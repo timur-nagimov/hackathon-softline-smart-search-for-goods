@@ -86,6 +86,14 @@ The earlier runner check on `e4478be` timed out after ten minutes around 64%
 cleared that global gate, but a new full check on R1002 still requires explicit
 lead admission under the shared-runner scheduling rules.
 
+Lead message #3500 explicitly withheld R1002 full-check admission while T-1323
+repairs the measured archive JSON parse memory blocker. The task therefore
+parks after bounded verification; no new unfiltered check or submission was
+attempted. On resume, obtain admission for the actual runner, integrate any
+new main changes, and run `bash scripts/check.sh` to completion before submitting.
+Preserve the original T-1304 oracle and the historical results above; its owner
+must resume the independent audit after the reviewed repair merges.
+
 ## One-shot real CLI observation
 
 During the previous attempt, a fresh one-shot control copied committed knowledge into a temporary Unicode

@@ -82,7 +82,10 @@ def test_a2_absent_partial_and_longer_requests_are_not_consumed(fixture_products
     assert resolve_exact_sku(query, fixture_products) is None
 
 
-@pytest.mark.parametrize("sku", ["365", "2019", "2024", "5", "5.0", "5,0", "v5", "V5.0"])
+@pytest.mark.parametrize(
+    "sku",
+    ["365", "2019", "2024", "5", "5.0", "5,0", "v5", "V5.0", "1.2.3-rc.1+build.7"],
+)
 def test_a2_synthetic_bare_family_year_and_release_tokens_require_explicit_marker(sku):
     products = [synthetic_product(sku)]
     assert resolve_exact_sku(sku, products) == resolved(sku, None, ambiguous=True)

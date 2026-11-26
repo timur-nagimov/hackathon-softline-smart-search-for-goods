@@ -10,7 +10,7 @@ _EXPLICIT = re.compile(r"(?ai:sku)\s+(\S+)")
 # These bare tokens can name a product family, year or release. This guard
 # declines identity selection; it does not extract or change query constraints.
 _VERSION_LIKE = re.compile(
-    r"(?:\d{1,3}|20\d{2}|[vV]?\d+(?:[.,]\d+)+(?:[-+][\w.-]+)?|[vV]\d+)"
+    r"(?:\d{1,3}|20\d{2}|[vV]?\d+(?:[.,]\d+)+(?:[-+][\w.+-]+)?|[vV]\d+)"
 )
 
 

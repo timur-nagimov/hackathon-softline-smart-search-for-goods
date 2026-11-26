@@ -6,7 +6,7 @@ import json
 import struct
 from datetime import datetime
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, urljoin, urlsplit
 
 from lxml import html
 
@@ -67,8 +67,126 @@ def test_captured_frozen_cohort_has_attributed_unchanged_source_spans():
     assert {s["query"] for s in sources + excluded} == set(frozen)
 
 
+def test_a1_frozen_cohort_original_rankings_and_conservative_mapping():
+    root = FIXTURES.parents[2]
+    corpus = root / "data/eval/queries.csv"
+    frozen = {r["query"]: r["query_id"] for r in csv.DictReader(corpus.open())
+              if r["split"] == "test"}
+    records = json.loads((root / "docs/evidence/site_results.json").read_text())
+    manifest = json.loads((root / "docs/evidence/site_results_manifest.json").read_text())
+    assert hashlib.sha256(corpus.read_bytes()).hexdigest() == manifest["corpus_sha256"]
+    assert manifest["products_sha256"] == (
+        "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab"
+    )
+    assert manifest["products_count"] == 12538
+    assert manifest["mapping_sqlite_sha256"] == (
+        "68f6deaae6e917a30c1e9ddffeb55a0606e08544b29d4f10b3d57925c89b04c6"
+    )
+    assert len(frozen) == manifest["frozen_test_count"] == 169
+    queries = [record["query"] for record in records]
+    assert len(queries) == len(set(queries)) >= 100
+    assert len(queries) == manifest["available_distinct_test_queries"]
+    assert manifest["full_response_parser_matches"] == len(queries)
+    assert manifest["final_provenance"] == "automated_authorized"
+    assert set(queries) <= set(frozen)
+    originals = {s["query"]: s for s in manifest["original_responses"]}
+    snapshot = json.loads((FIXTURES / "cohort_sources.json").read_text())
+    assert manifest["original_responses"] == snapshot["original_responses"]
+    assert set(originals) == set(queries)
+    mapped = unmapped = 0
+    for record in records:
+        query = record["query"]
+        source = originals[query]
+        assert record["sha256"] == source["sha256"]
+        assert source["query_id"] == frozen[query]
+        assert source["http_status"] == 200
+        assert record["status"] == "ok"
+        assert record["provenance"] == "automated_authorized"
+        assert record["http_status"] == 200
+        assert "agent:A-1355" in record["collector"]
+        assert record["robots"]["allowed"] is False
+        assert record["robots"]["sha256"] == (
+            "37095455e0a2a30a6055b17aa8116509a0f80baa6452ca80b13a13c2d20c7ec1"
+        )
+        assert record["authorization"] == {
+            "kind": "user_instruction", "reference": "person:3210",
+            "authorized_by": "person:3210", "scope": "https://store.softline.ru/search/",
+        }
+        assert record["source_url"] == source["source_url"]
+        assert parse_qs(urlsplit(source["source_url"]).query)["query"] == [query]
+        assert record["fetched_at"] == source["fetched_at"]
+        assert datetime.fromisoformat(source["fetched_at"]).utcoffset() is not None
+        assert source["saved_by"] == "agent:A-1355"
+        assert len(source["sha256"]) == 64 and source["raw_size"] > 100_000
+        snippet = (root / source["snippet_path"]).read_bytes()
+        assert hashlib.sha256(snippet).hexdigest() == source["snippet_sha256"]
+        anchors = html.fragments_fromstring(snippet.decode("utf-8"))
+        assert len(anchors) == len(record["results"]) <= 10
+        for anchor, result in zip(anchors, record["results"], strict=True):
+            assert result["name"] == " ".join(anchor.text_content().split())
+            assert urlsplit(result["url"]).netloc == "store.softline.ru"
+            assert result["url"] == urljoin("https://store.softline.ru", anchor.get("href"))
+            candidates = manifest["mapping_audit"][" ".join(result["name"].casefold().split())]
+            assert result["product_key"] == (candidates[0] if len(candidates) == 1 else None)
+            mapped += result["product_key"] is not None
+            unmapped += result["product_key"] is None
+    assert (mapped, unmapped) == (manifest["mapped_rows"], manifest["unmapped_rows"])
+    excluded = manifest["unavailable_redirects"]
+    assert set(queries).isdisjoint(s["query"] for s in excluded)
+    assert set(queries) | {s["query"] for s in excluded} == set(frozen)
 
 
+def test_genuine_rankings_replay_through_real_site_search_api(tmp_path, monkeypatch):
+    """Portable source spans use labelled synthetic wrappers, never full-HTTP claims.
+
+    replay.py separately exercises every genuine full-response cache record.
+    """
+    monkeypatch.syspath_prepend(str(FIXTURES.parents[2]))
+
+    from fastapi.testclient import TestClient
+
+    from scripts.import_baseline import import_authorized
+    from search.api import create_app
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError("Evidence replay must not acquire network data")
+
+    monkeypatch.setattr("urllib.request.urlopen", forbidden)
+    records = json.loads(
+        (FIXTURES.parents[2] / "docs/evidence/site_results.json").read_text()
+    )
+    manifest = json.loads(
+        (FIXTURES.parents[2] / "docs/evidence/site_results_manifest.json").read_text()
+    )
+    sources = {s["query"]: s for s in manifest["original_responses"]}
+    cache = tmp_path / "synthetic-wrapper-cache"
+    for number, record in enumerate(records):
+        snippet = (FIXTURES.parents[2] / sources[record["query"]]["snippet_path"]).read_bytes()
+        raw = (b'<html><head><meta charset="utf-8"></head><body>'
+               b'<div class="b-search__result">' + snippet + b'</div></body></html>')
+        path = tmp_path / f"synthetic-wrapper-{number}.html"
+        path.write_bytes(raw)
+        imported = import_authorized(
+            path, query=record["query"], source_url=record["source_url"],
+            fetched_at=record["fetched_at"], collector="pytest: explicitly synthetic HTML wrapper",
+            robots=record["robots"],
+            authorization={"kind": "user_instruction", "reference": "test:synthetic-wrapper",
+                           "authorized_by": "pytest", "scope": "https://store.softline.ru/search/"},
+            http_status=200, root=cache,
+            products=[{"name": r["name"], "product_key": r["product_key"]}
+                      for r in record["results"] if r["product_key"] is not None],
+        )
+        assert imported["sha256"] == hashlib.sha256(raw).hexdigest()
+    with TestClient(create_app(products=[], baseline_dir=cache)) as client:
+        for record in records:
+            response = client.get("/search", params={"q": record["query"], "mode": "site"})
+            assert response.status_code == 200
+            result = response.json()
+            assert result["baseline"]["status"] == "available"
+            assert result["baseline"]["source"] == record["source_url"]
+            assert result["baseline"]["date"] == record["fetched_at"]
+            assert [{k: r[k] for k in ("name", "url", "product_key")}
+                    for r in result["results"]] == record["results"]
 
 
 def test_a2_actual_dated_server_screenshot():
@@ -90,6 +208,14 @@ def test_a2_actual_dated_server_screenshot():
     assert screenshot["visible_result_count"] == 389
 
 
+def test_selector_validation_preserves_the_genuine_empty_evidence_gap():
+    root = FIXTURES.parents[2]
+    manifest = json.loads((root / "docs/evidence/site_results_manifest.json").read_text())
+    selectors = manifest["selector_validation"]
+    assert selectors["result_full_response_matches"] == 155
+    assert selectors["genuine_empty_observed"] is False
+    assert selectors["empty_blocker"]
+    assert selectors["repair_task"] == "T-1347"
 
 
 def test_browser_routing_releases_shared_lock_before_playwright_reentry(tmp_path, monkeypatch):

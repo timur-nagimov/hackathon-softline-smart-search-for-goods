@@ -197,6 +197,17 @@ def test_a2_english_category_never_overrides_exact_qualified_identity(genuine, s
     assert response["results"][0]["product_key"] == "group:391338"
 
 
+@pytest.mark.parametrize("query", ["AnyDesk without office", "AnyDesk не office suites"])
+def test_a2_english_workplace_category_can_itself_be_excluded(genuine, query):
+    products, index = genuine
+    response = search(query, products, index, limit=len(products))
+    excluded = response["understanding"]["constraints"]["excluded_entities"]
+    assert all(e["kind"] == "category" for e in excluded)
+    suite_keys = {key for e in understand("office", products).entities for key in e["product_keys"]}
+    assert suite_keys and not suite_keys.intersection(c["product_key"] for c in response["results"])
+    assert response["results"][0]["product_key"] == "group:306539"
+
+
 @pytest.fixture(scope="module")
 def optical(tmp_path_factory):
     root = Path(__file__).resolve().parents[1]

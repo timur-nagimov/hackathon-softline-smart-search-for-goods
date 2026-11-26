@@ -7,7 +7,10 @@ import sys
 from pathlib import Path
 
 root = Path(sys.argv[1] if len(sys.argv) > 1 else "data/t1249").resolve()
-destination = Path("docs/repeated-capacity-evidence")
+destination = Path(
+    sys.argv[2] if len(sys.argv) > 2 else "docs/repeated-capacity-evidence/corrected"
+)
+destination.mkdir(parents=True, exist_ok=True)
 
 
 def digest(path):

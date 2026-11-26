@@ -12,6 +12,16 @@ plus an exact assertion narrows the supported capacity to that exact count.
 Repeated overlapping ranges intersect rather than union. Title and parameter
 evidence both count; a description range cannot suppress an exact contradiction.
 
+The S-1248 review found that a colon or dash before `от` hid a description
+range. The corrected validator accepts punctuation separators in descriptions
+and titles while leaving numeric bounds raw. An exact 19 plus
+`Количество устройств: от 7 до 17` now conflicts, as does the equivalent user
+evidence with an em dash. Without the exact parameter, the range supports 13.
+Repeated punctuated ranges still intersect. Negative, leading-decimal and
+fractional lower bounds remain unknown rather than becoming positive integers.
+The 106 added review controls reproduced 74 failures and 32 passes before this
+correction; all 221 capacity regression cases and 524 extended focused tests pass.
+
 Raw parameter values retain range and decimal punctuation until parsing. Ordered
 parameters and original units survive unchanged in the returned variants. Positive
 integer counts, recognized count units, upper-bound fields, title counts and
@@ -31,7 +41,7 @@ one. Existing rank and term/version evidence tests are retained.
 
 The complete before/after responses, their source/input manifests, official
 `search.metrics.evaluate` results, and every changed response field are recorded
-under [repeated-capacity-evidence/](repeated-capacity-evidence/). This is a
+under [repeated-capacity-evidence/corrected/](repeated-capacity-evidence/corrected/). This is a
 466-query frozen DEV comparison, not customer traffic. There is no held-out
 tuning and no latency, profile, billing or market-currentness claim.
 
@@ -39,9 +49,10 @@ The complete comparison found **zero changed response fields across all 466
 queries**, and zero changes to aggregate, per-query or per-phenomenon metrics.
 This frozen population does not exercise the contradictory synthetic assertions;
 the regression tests provide that negative-control evidence. The first 99 new
-cases reproduced 32 failures and 67 passes on the original rank implementation;
-the final expanded 115-case regression suite passes. Together with existing rank
-and term evidence tests, the focused run passes 269 tests.
+cases reproduced 32 failures and 67 passes on the original rank implementation.
+The current expanded 221-case suite includes the punctuation review controls;
+the 524-test focused command also covers existing rank, term, SKU identity and
+version evidence.
 
 | Metric | Before | After | Denominator |
 | --- | ---: | ---: | ---: |
@@ -59,21 +70,29 @@ metric rules. The manifests preserve those coverage limits explicitly. Only
 `source/rank.py` differs between the paired source manifests; all catalogue,
 knowledge, evaluation, lock and tool-setting hashes remain identical.
 
-The pair ran against the source snapshots recorded in `before.json` and
-`after.json`, before merging main's standalone reachability audit module and
-additional audit tests at `20fd4dc`. That merge leaves the measured search
-implementation unchanged. The post-merge project check is recorded separately.
+The pair uses fresh source snapshots after merging main at `695929d`, with
+baseline `rank.py` from `8727278` and corrected `rank.py` from `ee1a3cf`. All
+other application source files match. The new manifests and complete bodies
+live in the separate `corrected/` directory. S-1248's rejected-revision
+evidence remains available in commit `610b52d` and ignored `s1248-*` files.
 
-Post-merge validation: `bash scripts/check.sh` passed ruff and **3,696 pytest
-tests** after merging `20fd4dc`. The existing FastAPI/Starlette deprecation warning
-remains unrelated to capacity validation. The whole task diff and owned-path
-list were reviewed, and `git diff --check` passed. No shared wiring change was
-needed outside the assigned paths.
+| Corrected evidence | SHA-256 |
+| --- | --- |
+| final rank.py | `3ec731b1cfaad79207f5762854b7a97f22ab63d2829ceff12f176ccfc30dfa1a` |
+| before response archive | `02e9765e2925163e65cb22c9f31bcf651460b46cfd8da1e3312e88781af206ca` |
+| after response archive | `e0431476707dc928800e891239dbf83d37e3a320329e3851d3d6c776544a4c24` |
+
+Final validation after merging `695929d`: `bash scripts/check.sh` passed ruff
+and **3,898 pytest tests**. The existing FastAPI/Starlette deprecation warning
+is unrelated. The archive-only comparison also verifies all 466 complete bodies
+without a catalogue and reproduces zero response and metric changes. The whole
+task diff was reviewed and `git diff --check` passed; no shared wiring edit was
+required.
 
 The complete raw gzip pair totals **33,467,713 bytes**, below the task's explicit
-50 MB evidence limit. `comparison.json` contains the two raw-file SHA-256 values;
+50 MB evidence limit. `corrected/comparison.json` contains the two raw-file SHA-256 values;
 `compare.py` verifies them, checks the complete frozen rows and compares every
-response field. `changes.json.gz` is the deterministic, unabridged empty change
+response field. `corrected/changes.json.gz` is the deterministic, unabridged empty change
 list. Original ignored raw files remain in `data/t1249/`.
 
 No full feed/index files are committed. The original feed was downloaded using
@@ -104,16 +123,23 @@ completed local generation, including its FTS and metadata, for their lifetime.
 
 Use an ignored consumer-owned `data/t1249` with the verified feed and completed
 index. Copy the current `src/search` package into
-`data/t1249/before-source/search`, excluding bytecode, and replace only its
+`data/t1249/review-before-source/search`, excluding bytecode, and replace only its
 `rank.py` with `git show 8727278:src/search/rank.py`. The baseline and corrected
 packages must otherwise match. Run from the checkout root:
 
 ```bash
-SEARCH_PROJECT_ROOT="$PWD" PYTHONHASHSEED=0 PYTHONPATH=data/t1249/before-source \
+SEARCH_PROJECT_ROOT="$PWD" PYTHONHASHSEED=0 PYTHONPATH=data/t1249/review-before-source \
   uv run --offline --no-sync python docs/repeated-capacity-evidence/pair.py before
 SEARCH_PROJECT_ROOT="$PWD" PYTHONHASHSEED=0 \
   uv run --offline --no-sync python docs/repeated-capacity-evidence/pair.py after
 uv run --offline --no-sync python docs/repeated-capacity-evidence/compare.py
+```
+
+Verify the published evidence alone, without a feed or index:
+
+```bash
+uv run --offline --no-sync python docs/repeated-capacity-evidence/compare.py \
+  docs/repeated-capacity-evidence/corrected
 ```
 
 The harness preserves catalogue and query order, checks the independently supplied
@@ -123,10 +149,9 @@ changed and that all 466 complete row/response pairs survived losslessly. The
 gzip response archives retain the original source catalogue fields as returned by
 public search; they contain neither the full feed nor the full index.
 
-The recorded runs invoked `python data/t1249/pair.py before` and `after` with
-the environment above. [executed-harness.txt](repeated-capacity-evidence/executed-harness.txt)
-retains that exact ignored execution script; the committed `pair.py` is its
-formatted counterpart with an optional consumer-directory argument. The
+The recorded review-fix runs invoke the committed `pair.py` commands above.
+[executed-harness.txt](repeated-capacity-evidence/executed-harness.txt) retains
+the exact execution script. The
 application source manifests identify the actual loaded baseline package snapshot
 and corrected package, rather than assuming the Git revision alone determines
 the snapshot's contents.

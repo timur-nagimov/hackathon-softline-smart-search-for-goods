@@ -1,6 +1,6 @@
 {
   "label": "before",
-  "commit": "d582b7f6d73fe26d127892ab71b6de96fcb13bf6",
+  "commit": "ee1a3cf2e8d9e8c6c0ac0d55922256d02ad2a99e",
   "hashes": {
     "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1249-e2-a1/data/t1249/.index-lh453rtx/metadata.json": "9802bf329bbd46a135651d55b30c69b2efd4e511e309c9312bc480614e61c7ef",
     "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1249-e2-a1/data/t1249/.index-lh453rtx/products.json": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
@@ -24,6 +24,7 @@
     "source/__init__.py": "792c044530a91f1c245b21a64e2ca7dc0426507a91bd6ec0f7002e55d4a55be4",
     "source/analytics.py": "04c671f887a15c9c406f265aa580f8c32d978292ff3bb44d06a4246ec13a972b",
     "source/api.py": "09fa8c33c69471a26336597361a578a164d763340acd7629b72b0c9304fd0bdd",
+    "source/audit_reachability.py": "fea4973c088fc41bc84d599958eaa3d251f5ac19872095521abec744a96b4f12",
     "source/badges.py": "a339b1e1cbf20119cb04dcac5d3ecea53d5d460ee735d26fd06e1f90ca0fa05e",
     "source/baseline.py": "109d9ec5a3e80828069022a400397c37ae488c97df12c0582258559491437eb4",
     "source/baseline_cache.py": "20cf839d11d7ec0366bc3147a1b556b650b2b54d7db5875c9a606bccc364ffc4",
@@ -44,6 +45,7 @@
     "source/metrics.py": "ab6b0ff3a6dd7df1f8c1084e3beb87137a4ca6c07db598ae1e5dec6d5eb63fcb",
     "source/models.py": "c3723d587994b8188c6610137556f6d9ca17d0dfd57b8bd32f418af487d962db",
     "source/normalize.py": "158ff1fe255339bbc3e517c82f772dc1cb66d99b15110d2efb1522f6041a224c",
+    "source/operating_cost.py": "95a608fbf83332703cc1b256fa88365d4df80a316cc11fe3c8691871611ed4fc",
     "source/rank.py": "8f2c33924c1267f910d5dcf82bb4de06ae7926dd5a6c807e31efe6b585a96e0c",
     "source/recommend.py": "dabaf3d63380a83a11281f0a0e5bbf217dd998d36d84218aeb2dbd2ad7e23cce",
     "source/suggest.py": "c82f755dce80659db8440a454c0986cf654daa7edc6c87aebaf013f41511dbf7",
@@ -17297,6 +17299,6 @@
       "percentile95": "Nearest rank: sorted values[ceil(0.95*n)-1]; empty -> None."
     }
   },
-  "raw_sha256": "4193e0f9198ab512102ed9439ae1d344f4ce4e06a0cd8dbc0f918e09f1ee09b3",
+  "raw_sha256": "02e9765e2925163e65cb22c9f31bcf651460b46cfd8da1e3312e88781af206ca",
   "index": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1249-e2-a1/data/t1249/.index-lh453rtx"
 }

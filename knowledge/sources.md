@@ -23,6 +23,8 @@ Both YAML files have `schema_version: 1` and an `entries` list. Each row require
 | `note` | Explanation, source limitation, or ambiguity to expose to the user. |
 
 Optional `mechanism` is `alias`, `transliteration`, or `normalization` for display explanations.
+Consumers translate data `transliteration` to the architecture's runtime mechanism `translit`;
+`slang`, `former_name`, and `successor` semantics come from `type`, not a generic alias label.
 Optional `effective_on` is the documented transition date, independent of check date.
 Intents may additionally specify `product_type`, `vendor`, `category_id`, and `product_keys` as
 catalogue selection hints. Product keys are a list, not four fabricated equivalent products.

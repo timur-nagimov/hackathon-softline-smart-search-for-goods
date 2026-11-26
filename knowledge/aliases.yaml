@@ -1,5 +1,16 @@
 schema_version: 1
 entries:
+  - id: "altn-short-history"
+    type: "former_name"
+    source: "Alt-N"
+    target: "vendor:MDaemon Technologies"
+    direction: "source_to_target"
+    source_url: "https://mdaemon.com/pages/about-us"
+    verified_on: "2026-11-26"
+    verified_by: "agent:A-1010"
+    evidence_status: "official_observed"
+    scope: "Short historical company name only; not all historical product SKUs."
+    note: "Official page identifies Alt-N Technologies as former company name; effective date not stated."
   - id: "astra"
     type: "alias"
     source: "astra linux"

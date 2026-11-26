@@ -84,6 +84,41 @@ def _identity(query: str) -> str:
     return " ".join(word for word in text.split() if word not in _STOP)
 
 
+def _entity_text(query: str) -> str:
+    """An explicit platform requirement is not another requested product identity."""
+    platform = (
+        r"(?:astra linux|астра линукс|astra|астр[аеу]|linux|линукс\w*|windows|винд\w*|"
+        r"macos|mac os|android|андроид\w*|ред ос)"
+    )
+    return normalize(re.sub(rf"\b(?:на|под|для|on|under)\s+{platform}\b", " ", query))
+
+
+def _prefer_specific(candidates: list, query: str, recognized: list[str]) -> list:
+    """A recognized longer name wins over its shorter organiser-preference prefix.
+
+    Only exact/separator matches qualify; fuzzy, transliteration and layout guesses
+    cannot suppress an exact name. Extra task words do not change this ordering.
+    """
+
+    def phrase(candidate: tuple) -> str:
+        return normalize(candidate[4]["source"] if candidate[4] else candidate[3][0]["matched"])
+
+    reliable = recognized + [
+        phrase(candidate)
+        for candidate in candidates
+        if (match := _match(query, phrase(candidate))) and match[0] >= 95
+    ]
+    return [
+        candidate
+        for candidate in candidates
+        if not any(
+            len(compact(longer)) > len(compact(phrase(candidate)))
+            and compact(longer).startswith(compact(phrase(candidate)))
+            for longer in reliable
+        )
+    ]
+
+
 def _contains(text: str, phrase: str) -> bool:
     return bool(phrase) and f" {phrase} " in f" {text} "
 
@@ -280,18 +315,21 @@ def understand(
         return result
     rows = load_knowledge(knowledge_dir)
     definitions = {}
+    recognized = []
     for row in rows:
         if row["target"].startswith("category:") and "product_type" in row:
             previous = definitions.get(row["target"])
             # A vendor-specific expression must not narrow every expression for the category.
             if previous is None or (previous.get("vendor") and not row.get("vendor")):
                 definitions[row["target"]] = row
-    identity = _identity(normalized)
+    entity_text = _entity_text(normalized)
+    identity = _identity(entity_text)
     # A candidate stores priority, phrase length, mechanism, entities and optional provenance.
     candidates = []
     for product in products:
         phrase = normalize(product.name)
-        if match := _match(normalized, phrase):
+        # A full exact catalogue name remains exact even if it contains a platform phrase.
+        if match := ((100, "exact") if normalized == phrase else _match(entity_text, phrase)):
             score, label = match
             candidates.append(
                 (
@@ -312,7 +350,7 @@ def understand(
                 )
             )
     for vendor in dict.fromkeys(p.vendor for p in products if p.vendor):
-        if match := _match(normalized, normalize(vendor)):
+        if match := _match(entity_text, normalize(vendor)):
             score, label = match
             candidates.append(
                 (
@@ -332,7 +370,7 @@ def understand(
             )
     for row in rows:
         phrase = normalize(row["source"])
-        match = _match(normalized, phrase)
+        match = _match(entity_text, phrase)
         if not match:
             continue
         score, label = match
@@ -341,6 +379,8 @@ def understand(
             continue
         if phrase.isdigit() and identity != phrase:
             continue
+        if score >= 95:
+            recognized.append(phrase)
         entities = _resolve(row, products, definitions)
         if not entities:
             continue
@@ -356,6 +396,7 @@ def understand(
             entity["matched"] = row["source"]
         candidates.append((score, len(phrase), label, entities, row))
     # Prefer the most specific exact expression; corrections cannot override exact vocabulary.
+    candidates = _prefer_specific(candidates, entity_text, recognized)
     candidates.sort(key=lambda candidate: (candidate[0], candidate[1]), reverse=True)
     if candidates:
         top = candidates[0]
@@ -366,10 +407,11 @@ def understand(
             for c in candidates[1:]
             if c[4]
             and c[4]["type"] in {"former_name", "successor"}
-            and _identity(normalized) == normalize(c[4]["source"])
+            and identity == normalize(c[4]["source"])
         )
     else:
-        selected = _fuzzy(identity, products, rows, definitions)
+        # An explicit known family missing from the catalogue is not a spelling error.
+        selected = [] if recognized else _fuzzy(identity, products, rows, definitions)
     seen = set()
     for _, _, label, entities, row in selected:
         if row:

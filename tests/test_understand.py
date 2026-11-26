@@ -378,3 +378,63 @@ def test_semantic_scope_does_not_trust_broad_paths_or_compatibility(products, qu
     keys = understand(query, [*products, unrelated]).entities[0]["product_keys"]
     assert keys
     assert unrelated.product_key not in keys
+
+
+@pytest.mark.parametrize(
+    ("family", "expected"),
+    [
+        ("vm", "synthetic:vm"),
+        ("siem", "synthetic:siem"),
+    ],
+)
+@pytest.mark.parametrize(
+    ("qualifier", "constraints"),
+    [
+        ("", {}),
+        ("на Linux", {"os": ["Linux"]}),
+        ("для Windows", {"os": ["Windows"]}),
+        (
+            "на Astra Linux для 15 пользователей на 2 года продление",
+            {"os": ["Astra Linux"], "users": 15, "duration_months": 24, "license_type": "renewal"},
+        ),
+        ("для отдела безопасности", {}),
+    ],
+)
+def test_explicit_split_family_survives_os_and_task_qualifiers(
+    family, expected, qualifier, constraints
+):
+    catalog = [
+        Product("group:437421", "MaxPatrol EPP"),
+        Product("synthetic:vm", "MaxPatrol VM 2.0"),
+        Product("synthetic:siem", "MaxPatrol SIEM 10"),
+    ]
+    result = understand(f"max patrol {family} {qualifier}", catalog)
+    assert [entity.get("product_key") for entity in result.entities] == [expected]
+    assert result.constraints == constraints
+    assert result.sources[0]["to"] == f"family:MaxPatrol {family.upper()}"
+
+
+def test_os_qualifier_does_not_become_the_requested_product(products):
+    result = understand("антивирь на Astra Linux для 8 компьютеров", products)
+    assert result.intent == "task"
+    assert result.entities[0]["semantic_category"] == "antivirus"
+    assert result.constraints == {"os": ["Astra Linux"], "devices": 8}
+
+
+def test_missing_explicit_family_is_not_redirected_to_organiser_default():
+    catalog = [Product("group:437421", "MaxPatrol EPP")]
+    result = understand("max patrol vm на Linux", catalog)
+    assert result.entities == []
+    assert result.constraints == {"os": ["Linux"]}
+
+
+def test_platform_qualifier_preserves_historical_name_and_constraints(products):
+    catalog = [
+        *products,
+        Product("synthetic:oldplan", "Office 365 Business Essentials", "Microsoft"),
+        Product("synthetic:newplan", "Microsoft 365 Business Basic", "Microsoft"),
+    ]
+    result = understand("Office 365 Business Essentials на Linux продление", catalog)
+    assert result.entities[0]["product_key"] == "synthetic:oldplan"
+    assert result.sources[0]["relation"] == "former_name"
+    assert result.constraints == {"os": ["Linux"], "license_type": "renewal"}

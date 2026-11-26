@@ -107,3 +107,42 @@ with the integrated revision and outcomes, then submit only if all checks pass.
 
 gap: T-1324 must repair UTC overflow handling and reach reviewed main.
 gap: T-1318 must resume after that merge and run unchanged regressions and canonical check.
+
+## Independent integration replay — 2026-11-26
+
+The sections above preserve the original failing observation and its then-pending gaps.
+Reviewed repair T-1324 is now integrated from main revision
+`b999d8d2ad4c9fec87e38d81c565ca14fb4d8adf`; the exact replay checkout is merge
+`0503a314e1fe0f983c76108fb3d682102b7dcaeb`. This attempt edits no production files.
+
+The original 150-case oracle is byte-identical to audit commit
+`b1b5f481054f9ae3f69ab042d36e8b740e79fa3a`: 7912 bytes, SHA-256
+`1598098eb0fbdd1c30173bfb5bfdd6e19dd409dc251f328c7fe050ff73010851`.
+No assertions, parameters, skips or exception expectations were changed.
+
+After `git fetch origin` and `git merge origin/main`, the first pytest invocation
+could not spawn pytest because this attempt had no installed dependencies.
+`bash scripts/install.sh` succeeded using the committed lock. Then:
+
+```sh
+uv run --offline --no-sync pytest -q tests/test_independent_badge_clock.py --tb=short
+```
+
+Result: **150 passed in 0.83s**. The invocation inventory above still applies:
+16 equivalent-instant controls, 88 observation gates, 16 promotion endpoints,
+6 leap-day controls and all 24 original strict overflow regressions pass through
+both public APIs. Unrepresentable dates now return no badge, preserving source inputs.
+This independently verifies A1 against the integrated repair.
+
+The fixture and both knowledge JSON files retain exactly the original sizes and
+SHA-256 values in the historical table, and match integrated main byte-for-byte.
+The only production byte change since the original observation is the reviewed repair:
+`src/search/badges.py` is now 17601 bytes with SHA-256
+`becc54a2cfcfe1b68204efcd001297c0eadadf3611dd5715637f651f6df5bcb4`, matching
+integrated main byte-for-byte. Source-file comparisons used `git show` and local
+bytes directly; the oracle also verifies product, observation and temporary input
+preservation on every invocation. All commercial controls remain explicitly synthetic.
+
+Canonical check scheduling was requested from the lead with the runner hostname;
+its result will be appended before submission. The original production dependency
+and unchanged-oracle replay gaps are resolved.

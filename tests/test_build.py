@@ -2,7 +2,7 @@
 
 Full-source measurement, 2026-11-26, Darwin / Python 3.15.0:
   uv run --offline --no-sync python -m search.build data/feed.xml
-  28.6477 seconds wall time (perf_counter), 1,603,059,712 bytes peak process
+  28.9944 seconds wall time (perf_counter), 1,609,187,328 bytes peak process
   RSS (resource.getrusage, Darwin bytes), including parse, JSON, FTS and SHA256.
   12,538 unique products: 4,413 software + 8,125 electronics; 136,040 SKUs.
   Genuine 291,988,701-byte feed dated 2026-11-25 14:12, SHA256:
@@ -12,6 +12,7 @@ Synthetic stress test below is separately scoped and never a full-feed claim.
 """
 
 import json
+import os
 import sqlite3
 import subprocess
 import sys
@@ -59,16 +60,16 @@ def test_a2_a3_cli_roundtrip_and_weighted_fts(tmp_path):
 def test_a3_failed_rebuild_preserves_generation_and_success_swaps(tmp_path):
     output = tmp_path / "index"
     build_index(FIXTURE, output)
-    generation = output.resolve()
+    generation = (output / ".current").resolve()
     before = (output / "products.json").read_bytes()
     broken = tmp_path / "broken.xml"
     broken.write_bytes(FIXTURE.read_bytes()[:-30])
     with pytest.raises(etree.XMLSyntaxError):
         build_index(broken, output)
-    assert output.resolve() == generation
+    assert (output / ".current").resolve() == generation
     assert (output / "products.json").read_bytes() == before
     build_index(FIXTURE, output)
-    assert output.resolve() != generation
+    assert (output / ".current").resolve() != generation
     assert (generation / "products.json").read_bytes() == before
     assert (output / "products.json").read_bytes() == before
 
@@ -76,7 +77,7 @@ def test_a3_failed_rebuild_preserves_generation_and_success_swaps(tmp_path):
 def test_a3_storage_failure_preserves_both_published_files(tmp_path, monkeypatch):
     output = tmp_path / "index"
     build_index(FIXTURE, output)
-    generation = output.resolve()
+    generation = (output / ".current").resolve()
     before = {p.name for p in tmp_path.iterdir()}
 
     def fail_connect(*args, **kwargs):
@@ -85,7 +86,7 @@ def test_a3_storage_failure_preserves_both_published_files(tmp_path, monkeypatch
     monkeypatch.setattr(sqlite3, "connect", fail_connect)
     with pytest.raises(sqlite3.OperationalError, match="synthetic storage"):
         build_index(FIXTURE, output)
-    assert output.resolve() == generation
+    assert (output / ".current").resolve() == generation
     assert {p.name for p in tmp_path.iterdir()} == before
     assert load_products(output)
 
@@ -94,13 +95,35 @@ def test_a3_accept_empty_directory_and_preserve_unmanaged_files(tmp_path):
     output = tmp_path / "empty"
     output.mkdir()
     build_index(FIXTURE, output)
-    assert output.is_symlink() and load_products(output)
+    assert output.is_dir() and not output.is_symlink() and load_products(output)
     unmanaged = tmp_path / "existing"
     unmanaged.mkdir()
     (unmanaged / "products.json").write_text("valuable existing data")
     with pytest.raises(ValueError, match="nonempty"):
         build_index(FIXTURE, unmanaged)
     assert (unmanaged / "products.json").read_text() == "valuable existing data"
+
+
+def test_a3_failed_first_publication_can_be_retried(tmp_path, monkeypatch):
+    output = tmp_path / "index"
+    real_replace = os.replace
+
+    def fail_replace(*args):
+        raise OSError("synthetic publish failure")
+
+    monkeypatch.setattr(os, "replace", fail_replace)
+    with pytest.raises(OSError, match="synthetic publish"):
+        build_index(FIXTURE, output)
+    assert output.is_dir() and list(output.iterdir()) == []
+    monkeypatch.setattr(os, "replace", real_replace)
+    build_index(FIXTURE, output)
+    assert load_products(output)
+    generation = (output / ".current").resolve()
+    monkeypatch.setattr(os, "replace", fail_replace)
+    with pytest.raises(OSError, match="synthetic publish"):
+        build_index(FIXTURE, output)
+    assert (output / ".current").resolve() == generation
+    assert load_products(output)
 
 
 def test_a3_optional_alias_data_without_query_dependency(tmp_path):

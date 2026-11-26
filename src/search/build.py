@@ -54,17 +54,26 @@ def build_index(
     *,
     aliases_path: str | Path | None = None,
 ) -> dict:
-    """Publish both files together using an atomic directory symlink swap.
+    """Publish files together through an atomic internal generation pointer.
 
-    Previous generations remain usable by readers. Nonempty ordinary directories
-    are rejected rather than moved out from under readers.
+    The output itself stays a real directory so tooling can traverse its paths.
+    Stable file symlinks address .current, swapped once a generation is complete.
+    Previous generations remain usable by readers.
     """
     started = time.perf_counter()
     output = Path(output) if output is not None else project_path("data/index")
     output = output.absolute()
     output.parent.mkdir(parents=True, exist_ok=True)
-    if output.exists() and not output.is_symlink():
-        if not output.is_dir() or any(output.iterdir()):
+    names = ("products.json", "search.sqlite3", "metadata.json")
+    managed = (output / ".current").is_symlink()
+    if output.is_symlink() or (output.exists() and not output.is_dir()):
+        raise ValueError("Output must be a real directory")
+    if output.exists() and any(output.iterdir()):
+        if not managed or any(
+            not (output / name).is_symlink()
+            or os.readlink(output / name) != f".current/{name}"
+            for name in names
+        ):
             raise ValueError("Output is nonempty and not a managed index; choose a new path")
     products = parse_feed(feed)
     aliases = _aliases(
@@ -72,6 +81,7 @@ def build_index(
     )
     generation = Path(tempfile.mkdtemp(prefix=f".{output.name}-", dir=output.parent))
     link = generation.with_name(generation.name + ".link")
+    created_links = []
     try:
         with (generation / "products.json").open("w", encoding="utf-8") as stream:
             stream.write("[")
@@ -125,13 +135,18 @@ def build_index(
         (generation / "metadata.json").write_text(
             json.dumps(stats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
-        link.symlink_to(generation.name, target_is_directory=True)
-        if output.is_dir() and not output.is_symlink():
-            output.rmdir()  # Only an empty, unpublished directory can reach this point.
-        os.replace(link, output)
+        output.mkdir(exist_ok=True)
+        if not managed:
+            for name in names:
+                (output / name).symlink_to(f".current/{name}")
+                created_links.append(output / name)
+        link.symlink_to(f"../{generation.name}", target_is_directory=True)
+        os.replace(link, output / ".current")
         return stats
     except BaseException:
         link.unlink(missing_ok=True)
+        for created in created_links:
+            created.unlink(missing_ok=True)
         shutil.rmtree(generation)
         raise
 

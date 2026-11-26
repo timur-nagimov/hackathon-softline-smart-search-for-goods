@@ -69,7 +69,7 @@ def variants(name: str) -> list[tuple[str, str]]:
         if name[i].isalpha() and name[i + 1].isalpha() and name[i] != name[i + 1]:
             result.append((name[:i] + name[i + 1] + name[i] + name[i + 2:], "typo"))
             break
-    table = str.maketrans(EN + RU, RU + EN)
+    table = {ord(a): b for a, b in zip(EN + RU, RU + EN, strict=True) if a.isalpha()}
     if any(c in EN + RU for c in name):
         result.append((name.translate(table), "layout"))
     translit = "".join(TRANSLIT.get(c, c) for c in name)
@@ -112,15 +112,105 @@ def build_rows() -> list[dict[str, str]]:
             add(query, [key], "", "product", [phenomenon, "generated"],
                 reason + f" Synthetic deterministic {phenomenon} of {name!r}.", family)
 
-    for query, keys, category, intent, tags, rationale, family in CURATED:
+    for query, keys, category, intent, tags, rationale, family in curated_rows():
         add(query, keys, category, intent, tags.split("|"), rationale, family)
     return sorted(rows.values(), key=lambda row: row["query_id"])
+
+
+def curated_rows():
+    products = {p["key"]: p for p in CATALOG}
+    rows = []
+
+    def product(query, ids, tags, reason, category="", intent="product"):
+        keys = ["group:" + gid for gid in ids.split("|")]
+        families = {products[k]["family"] for k in keys}
+        assert len(families) == 1, query
+        rows.append((query, keys, category, intent, tags, reason, families.pop()))
+
+    def category(query, cid, tags, reason, intent="software_category"):
+        rows.append((query, [], cid, intent, tags, reason, "category:" + cid))
+
+    official = [
+        ("astra linux", "121231"),
+        ("Microsoft Office для дома и бизнеса", "391338"),
+        ("kaspersky small office security", "3761"),
+        ("крипто про csp 5.0", "22268"),
+        ("anydesk", "306539"),
+        ("кибер бэкап", "173614|173615|442025|444870"),
+        ("сканер-вс", "46421"),
+        ("мтс", "414326|447242|447243"),
+        ("max patrol", "437421"),
+        ("365", "165034"),
+    ]
+    for query, ids in official:
+        extra = "|version" if "5.0" in query else ""
+        product(query, ids, "official|stress" + extra,
+                "SPEC section 1.2 organiser acceptance mapping; feed-profile section 7 confirms group membership. Ambiguous 365/MaxPatrol use organiser target, not universal synonym.",
+                "1033" if query == "кибер бэкап" else "",
+                "vendor" if query == "мтс" else "product")
+
+    for query, ids, tags in [
+        ("винда", "286676", "slang|stress|acceptance"),
+        ("мдаемон", "16940", "translit|stress|acceptance"),
+        ("астра линукс", "121231", "translit|stress|acceptance"),
+        ("фыекф дштгч", "121231", "layout|acceptance"),
+        ("каспер", "3761", "slang|acceptance|brand"),
+        ("крипто про", "22268", "alias|acceptance"),
+        ("макс патрол", "437421", "translit|acceptance"),
+        ("кибербэкап", "173614|173615|442025|444870", "alias|acceptance"),
+        ("анидеск", "306539", "translit|acceptance"),
+        ("офис 365", "165034", "former_name|acceptance"),
+        ("р7 офис", "399616", "alias|acceptance"),
+        ("мой офис", "344604", "alias|acceptance"),
+        ("Webinar", "414326|447242|447243", "former_name|brand"),
+        ("Webinar.ru", "414326|447242|447243", "former_name|brand"),
+        ("МТС Линк", "414326|447242|447243", "brand"),
+        ("Акронис-Инфозащита", "173614|173615|442025|444870", "former_name|brand"),
+        ("Office 365", "165034", "former_name"),
+        ("windows server", "161664", "intent"),
+        ("альт сервер", "408335", "intent"),
+        ("криптопро csp 5.0 на 2 года", "22268", "version|term"),
+        ("kaspersky small office security на 10 устройств", "3761", "seats"),
+        ("Astra Linux Special Edition новая лицензия", "121231", "license_type"),
+        ("продление AnyDesk", "306539", "license_type"),
+        ("Microsoft Office 2024 для дома и бизнеса", "391338", "year"),
+    ]:
+        product(query, ids, tags,
+                "Curated product-family relevance, not SKU eligibility; catalog name and docs/spec/external-knowledge.md sections 1-6 support vocabulary/intent. Broad brands accept a representative family; historical names do not relabel SKUs.")
+
+    for query, cid, tags, intent, reason in [
+        ("сервер", "86563", "stress|category|intent", "hardware_category", "Complete rack servers only; exclude software, chassis and accessories."),
+        ("серверы", "86563", "category|intent", "hardware_category", "Plural complete-server intent; conservative rack-server target."),
+        ("купить сервер", "86563", "category|intent", "hardware_category", "Purchase complete server hardware, not a software licence."),
+        ("ноутбук", "70824", "stress|category", "hardware_category", "Actual laptops under Computers, not misleading Portable computers/power banks."),
+        ("антивирус", "650", "stress|category", "software_category", "Business antivirus category, not literal name-only matches."),
+        ("антивирь", "650", "slang|stress|acceptance", "software_category", "Colloquial antivirus scope; no arbitrary single antivirus brand required."),
+        ("офис", "872", "slang|stress|acceptance", "software_category", "Office application scope; both local and Microsoft suites eligible."),
+        ("ПО для сервера", "2052", "category|intent", "software_category", "Operating-system software scope; explicit ПО excludes hardware."),
+        ("серверная лицензия", "2052", "category|intent", "software_category", "Software operating-system licence intent; not server hardware."),
+        ("коммутатор", "85741", "category", "hardware_category", "Network switches in observed catalog category."),
+        ("сетевой коммутатор", "85741", "category", "hardware_category", "Explicit network switching hardware."),
+        ("ноутбук для работы", "70824", "task", "task", "Task selects laptop category; configuration suitability remains to be checked."),
+        ("нужно хранить резервные копии на сетевом диске", "98190", "task", "task", "Network storage task selects NAS, not unsupported compatibility claims."),
+        ("защита компьютеров от вирусов", "650", "task", "task", "Endpoint security task maps to business antivirus category."),
+        ("офис на 10 человек на линуксе", "222323", "task|seats|os", "task", "Domestic office-suite candidates; seat count and Linux compatibility require SKU checks."),
+        ("операционная система российского производства", "222320", "task", "task", "Catalog import-substitution OS scope; not an asserted software-register certification."),
+        ("резервное копирование", "1033", "task", "task", "Backup task matches documented category 1033."),
+        ("wifi роутер", "85353", "category", "hardware_category", "Wireless routers, distinct from access points."),
+        ("точка доступа", "86348", "category", "hardware_category", "Observed hardware category for wireless access points."),
+    ]:
+        category(query, cid, tags, "Catalog category evidence; " + reason, intent)
+
+    for query in ("рецепт торта", "погода на луне", "жжжъъъщщщ", "qzxvplm123", "как сварить борщ", "билеты на балет", "синий слон танцует джаз", "!!!???"):
+        rows.append((query, [], "", "unknown", "nonsense|no_answer", "Curated out-of-catalog or meaningless intent; no relevant product target. Honest fallback still required.", "no-answer:" + normalize(query)))
+    return rows
 
 
 def validate_catalog(path: Path) -> None:
     """Validate every frozen product against real XML, streaming under low memory."""
     wanted = {item["key"]: item for item in CATALOG}
     seen = set()
+    evidence_seen = set()
     categories = {}
     for _, element in ET.iterparse(path, events=("end",)):
         if element.tag == "category":
@@ -131,8 +221,15 @@ def validate_catalog(path: Path) -> None:
             if key in wanted:
                 assert categories[group] == wanted[key]["name"], key
                 seen.add(key)
+                evidence = wanted[key]
+                if element.get("id") == evidence["offer_id"]:
+                    assert element.findtext("vendor") == evidence["vendor"], key
+                    assert element.findtext("url") == evidence["offer_url"], key
+                    assert element.findtext("categoryId") == evidence["category_id"], key
+                    evidence_seen.add(key)
             element.clear()
     assert seen == set(wanted), f"Missing products: {set(wanted) - seen}"
+    assert evidence_seen == set(wanted), "Missing source evidence offers"
     for category, evidence in CATEGORY_EVIDENCE.items():
         assert categories.get(category) == evidence["name"], category
 

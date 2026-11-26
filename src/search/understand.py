@@ -17,6 +17,26 @@ _COUNT = (
 )
 _TERM = r"(?:на\s+)?(\d+)\s+(год\w*|лет\b|месяц\w*|мес\b|years?\b|months?\b)"
 _STOP = {"купить", "нужен", "нужна", "нужны", "для", "на", "в", "с", "и", "лицензия"}
+_LEGAL = {
+    "ооо",
+    "ао",
+    "зао",
+    "пао",
+    "оао",
+    "ltd",
+    "limited",
+    "inc",
+    "corporation",
+    "corp",
+    "llc",
+    "программы",
+    "и",
+    "лицензии",
+}
+
+
+def _vendor_key(name: str) -> str:
+    return "".join(word for word in normalize(name).split() if word not in _LEGAL)
 
 
 def _constraints(query: str) -> dict:
@@ -109,7 +129,7 @@ def _match(query: str, phrase: str) -> tuple[int, str] | None:
 def _category_members(slug: str, scope: dict, products: Sequence[Product]) -> list[Product]:
     # Semantic scopes are not feed IDs. Match catalogue type and meaningful category/name text.
     patterns = {
-        "servers": r"\b(?:сервер\w*|rack server|microserver)\b",
+        "servers": r"\b(?:сервер\w*|микросервер\w*|rack server|microserver)\b",
         "notebooks": r"\b(?:ноутбук\w*|notebook|laptop)\b",
         "network-switches": r"\b(?:коммутатор\w*|switch\w*)\b",
         "antivirus": r"антивирус|antivirus|endpoint security|small office security|dr web",
@@ -122,7 +142,7 @@ def _category_members(slug: str, scope: dict, products: Sequence[Product]) -> li
     for product in products:
         if scope.get("product_type") and product.product_type != scope["product_type"]:
             continue
-        if scope.get("vendor") and compact(scope["vendor"]) != compact(product.vendor):
+        if scope.get("vendor") and _vendor_key(scope["vendor"]) != _vendor_key(product.vendor):
             continue
         if scope.get("category_id") and scope["category_id"] not in product.category_ids:
             continue
@@ -168,9 +188,25 @@ def _resolve(row: dict, products: Sequence[Product], definitions: dict) -> list[
             or compact(name) in _joined_spans(normalize(p.name))
         ]
     if namespace == "vendor":
-        vendors = dict.fromkeys(p.vendor for p in products if compact(p.vendor) == compact(name))
+        vendors = dict.fromkeys(
+            p.vendor for p in products if _vendor_key(p.vendor) == _vendor_key(name)
+        )
         return [dict(common, kind="vendor", vendor=vendor, name=vendor) for vendor in vendors]
     scope = {**definitions.get(target, {}), **row}
+    if scope.get("vendor") and not any(
+        _vendor_key(p.vendor) == _vendor_key(scope["vendor"]) for p in products
+    ):
+        # Canonical vendor labels can differ from the feed. Infer only from a unique
+        # vendor of the exact named software family, retaining the supplied scope evidence.
+        vendors = {
+            p.vendor
+            for p in products
+            if p.vendor
+            and p.product_type == scope.get("product_type")
+            and _contains(normalize(p.name), normalize(row["source"]))
+        }
+        if len(vendors) == 1:
+            scope["vendor"] = vendors.pop()
     members = _category_members(name, scope, products)
     entity = dict(
         common,

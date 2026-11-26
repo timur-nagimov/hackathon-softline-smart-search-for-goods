@@ -1,9 +1,11 @@
 """Runtime acceptance checks using an explicitly synthetic, scoped mini-catalogue."""
 
 from copy import deepcopy
+from pathlib import Path
 
 import pytest
 import yaml
+from lxml import etree
 
 from search.knowledge import load_knowledge
 from search.models import Product, QueryUnderstanding
@@ -246,3 +248,78 @@ def test_loader_validates_evidence_and_returns_independent_rows(tmp_path):
     path.write_text("schema_version: 2\nentries: []\n")
     with pytest.raises(ValueError, match="schema_version"):
         load_knowledge(tmp_path)
+
+
+@pytest.fixture(scope="module")
+def fixture_catalog():
+    """Read genuine fixture vocabulary; feed/build grouping is tested by its owner."""
+    root = etree.parse(Path(__file__).parent / "fixtures" / "feed_sample.xml")
+    categories = {node.get("id"): node for node in root.iter("category")}
+    products = {}
+    for offer in root.iter("offer"):
+        group = offer.get("group_id")
+        key = f"group:{group}" if group else f"url:{offer.findtext('url')}"
+        category_id = offer.findtext("categoryId")
+        path = []
+        current = category_id
+        while current in categories:
+            category = categories[current]
+            path.insert(0, category.text)
+            current = category.get("parentId")
+        products.setdefault(
+            key,
+            Product(
+                key,
+                categories[group].text if group else offer.findtext("name"),
+                offer.findtext("vendor") or "",
+                category_ids=[category_id],
+                category_path=path,
+                product_type=next(
+                    p.text for p in offer.findall("param") if p.get("name") == "Тип продукта"
+                ),
+            ),
+        )
+    return list(products.values())
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "антивирь",
+        "винда",
+        "офис",
+        "мдаемон",
+        "астра линукс",
+        "фыекф дштгч",
+        "каспер",
+        "крипто про",
+        "макс патрол",
+        "кибербэкап",
+        "анидеск",
+        "офис 365",
+        "р7 офис",
+        "мой офис",
+    ],
+)
+def test_ac3_resolves_real_fixture_vocabulary(fixture_catalog, query):
+    result = understand(query, fixture_catalog)
+    assert result.entities
+    assert result.mechanisms
+    assert all(entity.get("product_keys", [True]) for entity in result.entities)
+    if result.entities[0]["kind"] == "product":
+        real_keys = {p.product_key for p in fixture_catalog}
+        assert all(entity["product_key"] in real_keys for entity in result.entities)
+
+
+def test_real_fixture_hardware_and_software_scopes(fixture_catalog):
+    result = understand("купить сервер", fixture_catalog)
+    keys = result.entities[0]["product_keys"]
+    assert len(keys) >= 4
+    assert all(p.product_type == "электроника" for p in fixture_catalog if p.product_key in keys)
+    assert any("микросервер" in p.name.lower() for p in fixture_catalog if p.product_key in keys)
+    for query in ("windows server", "альт сервер", "серверная лицензия"):
+        result = understand(query, fixture_catalog)
+        keys = result.entities[0]["product_keys"]
+        assert keys
+        assert result.intent == "software_category"
+        assert all(p.product_type == "софт" for p in fixture_catalog if p.product_key in keys)

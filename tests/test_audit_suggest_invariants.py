@@ -208,16 +208,67 @@ def test_a1_http_valid_rejected_and_absent_evidence(tmp_path):
 
 
 if __name__ == "__main__":
-    # One-shot complete model payloads for the report, never a server or benchmark.
+    # One-shot complete payloads for the report, never a server or benchmark.
+    import platform
+    import subprocess
     import tempfile
 
     with tempfile.TemporaryDirectory() as directory:
         products = [synthetic_model()]
+        observations = []
+        for query, keys in MODEL_CASES:
+            response = suggest(query, products, directory)
+            assert_source(response, products, keys)
+            observations.append({"query": query, "expected_keys": keys, "actual": response})
+        fixture = parse_feed(FEED)
+        genuine = []
+        for query, keys in [
+            ("КРИПТО ПРО CSP5,0", ["group:22268"]),
+            ("КриптоПро CSP 9,73", []), ("ани", ["group:306539"]),
+        ]:
+            response = suggest(query, fixture)
+            assert_source(response, fixture, keys)
+            genuine.append({
+                "query": query, "expected_keys": keys, "actual": response,
+                "selected_source_variants": [
+                    v.to_dict() for p in fixture for v in p.variants
+                    if any(card["url"] == v.url for card in response["products"])
+                ],
+            })
+        pairs = [synthetic_model("A"), synthetic_model("B", "group:audit-other")]
+        knowledge = []
+        for name, product in zip(("one", "two"), pairs, strict=True):
+            path = Path(directory) / name
+            synthetic_knowledge(path, product.product_key, f"Synthetic {name}")
+            response = suggest("аудит маяк", pairs, path)
+            assert_source(response, pairs, [product.product_key])
+            knowledge.append({
+                "directory_control": name, "query": "аудит маяк",
+                "expected_keys": [product.product_key], "actual": response,
+                "source_yaml": (path / "aliases.yaml").read_text(encoding="utf-8"),
+            })
+        http = []
+        with TestClient(create_app(products=products, knowledge_dir=directory)) as client:
+            for query, expected_status in [
+                ("и\u0306ота е\u0308ж 7,25", 200), ("йота ёж 7.99", 200),
+                ("йота\x00ёж", 422), ("й" * 1001, 422),
+            ]:
+                response = client.get("/suggest", params={"q": query})
+                assert response.status_code == expected_status
+                http.append({"query": query, "expected_status": expected_status,
+                             "status": response.status_code, "actual": response.json()})
+        try:
+            suggest("йота", products, Path(directory) / "absent")
+        except FileNotFoundError as error:
+            unavailable = {"query": "йота", "expected": "FileNotFoundError",
+                           "actual_type": type(error).__name__, "detail": str(error)}
+        else:
+            raise AssertionError("Missing knowledge must not become observed-empty evidence")
         print(json.dumps({
-            "source": [p.to_dict() for p in products],
-            "observations": [
-                {"query": query, "expected_keys": keys,
-                 "actual": suggest(query, products, directory)}
-                for query, keys in MODEL_CASES
-            ],
+            "revision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+            "python": platform.python_version(), "platform": platform.platform(),
+            "synthetic_sources": [p.to_dict() for p in pairs],
+            "model_observations": observations, "genuine_fixture_observations": genuine,
+            "knowledge_path_observations": knowledge, "http_observations": http,
+            "unavailable_evidence": unavailable,
         }, ensure_ascii=False, indent=2))

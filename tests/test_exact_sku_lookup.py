@@ -137,3 +137,52 @@ def test_a2_synthetic_mutable_catalogue_is_read_afresh():
     assert resolve_exact_sku("changed", products) == resolved("changed", None, ambiguous=True)
     products.clear()
     assert resolve_exact_sku("changed", products) is None
+
+
+@pytest.mark.parametrize(
+    "sku,altered",
+    [
+        ("654321", "65432"),
+        ("AbC-009", "abc-009"),
+        ("Ключ-Ё7", "Ключ-Е7"),
+        ("clé-7", "cle\u0301-7"),
+        ("４８７９４１", "487941"),
+        ("Part‐007", "Part-007"),
+        ("id/007.03", "id/7.3"),
+    ],
+)
+def test_a1_a2_synthetic_case_unicode_and_punctuation_stay_literal(sku, altered):
+    product = synthetic_product(sku)
+    before = deepcopy(product)
+    for query, explicit in (
+        (sku, False), (f"\u2003{sku}\u00a0", False),
+        (f" \tSkU\u00a0{sku}\n", True),
+    ):
+        assert resolve_exact_sku(query, [product]) == resolved(sku, explicit=explicit)
+    assert resolve_exact_sku(altered, [product]) is None
+    assert resolve_exact_sku(f"SKU {altered}", [product]) is None
+    assert product == before
+
+
+@pytest.mark.parametrize("query", ["ſKU Novel-008901", "ＳＫＵ Novel-008901"])
+def test_a2_synthetic_unicode_lookalikes_do_not_become_sku_markers(query):
+    assert resolve_exact_sku(query, [synthetic_product()]) is None
+
+
+def test_a2_synthetic_repeated_product_key_requires_agreeing_source_rows():
+    one = synthetic_product(raw_fields={"fields": {"price": ["0"]}})
+    two = deepcopy(one)
+    for products in ([one, two], [two, one]):
+        assert resolve_exact_sku("Novel-008901", products) == resolved("Novel-008901")
+    two.variants[0].raw_fields["fields"]["price"] = ["0.0"]
+    for products in ([one, two], [two, one]):
+        before = deepcopy(products)
+        assert resolve_exact_sku("Novel-008901", products) == resolved(
+            "Novel-008901", None, ambiguous=True
+        )
+        assert products == before
+
+
+@pytest.mark.parametrize("query", ["365", "2019", "2024", "5.0", "SKU 5.0"])
+def test_a2_nonexistent_guarded_tokens_are_unresolved_in_genuine_fixture(fixture_products, query):
+    assert resolve_exact_sku(query, fixture_products) is None

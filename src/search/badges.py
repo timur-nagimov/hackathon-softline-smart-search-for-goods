@@ -20,8 +20,11 @@ def _time(value):
 def _public_url(value):
     if not isinstance(value, str):
         return False
-    parsed = urlparse(value)
-    return parsed.scheme in {"http", "https"} and bool(parsed.hostname)
+    try:
+        parsed = urlparse(value)
+        return parsed.scheme in {"http", "https"} and bool(parsed.hostname)
+    except ValueError:
+        return False
 
 
 def _positive(value):
@@ -64,6 +67,10 @@ def _known(value):
 def _catalog_matches(offer, product, variant):
     # Snapshots must bind to this SKU, not merely agree with each other.
     configuration = variant.raw_fields.get("commercial_configuration", {})
+    if not isinstance(configuration, dict):
+        return False
+    if offer["availability"] == "in_stock" and not variant.available:
+        return False
     aliases = {
         "duration_months": ("duration_months", "Срок действия (мес.)"),
         "devices": ("devices", "К-во узлов"),
@@ -197,7 +204,9 @@ def badges_for_variant(product, variant, *, promos=(), prices=(), now=None):
         unit = "₽" if variant.currency in {"RUR", "RUB"} else variant.currency
         badges.append(
             {
-                "label": f"На {checked:%d.%m.%Y} дешевле предложения {row['store']} на {delta:g} {unit}",
+                "label": (
+                    f"На {checked:%d.%m.%Y} дешевле предложения {row['store']} на {delta:g} {unit}"
+                ),
                 "source": row["source_url"],
                 "date": checked.isoformat(),
                 "store": row["store"],

@@ -32,7 +32,7 @@ uv run --offline --no-sync --with playwright python tests/test_audit_web_errors.
 bash scripts/check.sh
 ```
 
-Playwright is an optional one-shot runtime, already available from this runner's uv cache; no dependency/lock changes. Chromium required a sandbox exception on this macOS runner because its Mach port registration was denied. Two preliminary harness issues were corrected before recording evidence: the expected Astra response includes an OS match alongside its term conflict, and rendered suggestion text must be compared with rendered text rather than DOM textContent.
+Playwright 1.65.2 is an optional one-shot runtime, already available from this runner's uv cache; no dependency/lock changes. Chromium required a sandbox exception on this macOS runner because its Mach port registration was denied. Two preliminary harness issues were corrected before recording evidence: the expected Astra response includes an OS match alongside its term conflict, and rendered suggestion text must be compared with rendered text rather than DOM textContent.
 
 Sensitivity control (expected exit **1**, separately labelled synthetic):
 
@@ -2197,6 +2197,11 @@ The JSON retains every selected source variant and visible SKU details/price/URL
 
 ## Complete public API boundary responses
 
+Captured on revision `6c3d9e6633c389ba093514177ca42327cebd52cb`, Python 3.14.7,
+through `fastapi.testclient.TestClient(create_app(products=parse_feed(...)))`.
+The two dedicated pytest tests reproduce these statuses and the independently expected
+constraint verdicts, and additionally check recovery and complete caller-input preservation.
+
 ```json
 [
   {
@@ -2314,4 +2319,35 @@ The JSON retains every selected source variant and visible SKU details/price/URL
     }
   }
 ]
+```
+
+## Fresh committed-source export control
+
+Exported tracked src, knowledge, web, pyproject.toml, genuine feed fixture, existing HTTP harness and dedicated test using git archive at 38e6163. No ignored index/baseline inputs were copied. Fixture SHA-256 also matched the independently read e34b264 git blob. With PYTHONPATH and SEARCH_PROJECT_ROOT pointing to this export, targeted pytest passed 2 tests in 2.61s; the same optional browser command passed all ten cases with complete case objects identical to the original capture. This is a source-export reproducibility control using installed locked dependencies, not a claim of a new dependency installation.
+
+The fresh browser command was:
+
+```sh
+PYTHONPATH="$PWD/.agflow/run/fresh-recovery/src" SEARCH_PROJECT_ROOT="$PWD/.agflow/run/fresh-recovery" uv run --offline --no-sync --with playwright python .agflow/run/fresh-recovery/tests/test_audit_web_errors.py --browser > .agflow/run/T1310-browser-fresh.json
+```
+
+```json
+{
+  "revision": "38e616366563c36059179a7d3e0ca5cf7e6dcfc0",
+  "utc": "2026-11-26T19:49:27.914471+00:00",
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "chromium": "159.0.8154.6",
+  "seconds": 8.387,
+  "fixture_sha256": "33f98a92f94d4fa871f8dc2ee99bbfda8f709eef32926c0d96cf9b1c2c99f678",
+  "asset_sha256": {
+    "index.html": "3819943ced99be45ef92876909bb6ea9cb1f2892eea5db9bfa9ec95bffec8253",
+    "app.js": "4633b092916e9f4923988d20aea019a2e28aa93039614a47aad8512a66c79ba2",
+    "style.css": "bfec80e143800b9cbeb1640fb4fb2ea01d807fd65200af00fc274e4f8cb7cb4d"
+  },
+  "cleanup": "Chromium disconnected; real_http server closed and thread joined",
+  "javascript_errors": [],
+  "case_count": 10,
+  "cases_sha256": "cd4519cd3181996e3dc0e3d4c8c01bc25468ea5a6d63c6656b44e24e226516e9",
+  "comparison": "All ten complete case objects equal the original recorded browser evidence"
+}
 ```

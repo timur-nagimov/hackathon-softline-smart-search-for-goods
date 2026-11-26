@@ -296,6 +296,20 @@ Ignored local artifacts under `data/runner-recovery-check/` retain `guard.py`,
 `guard-terminal.json`. The monitor's 590.9038200001232 seconds includes waiting
 before check startup; it is not the command duration.
 
+Final readback found the check PID absent (`ps -p 31848` returned no rows).
+The working tree and index were clean. Git object identities for `src`, `tests`,
+`scripts`, `knowledge`, `data/eval`, `web`, `pyproject.toml` and `uv.lock` were
+equal at frozen 633ff6a and the report branch. In particular:
+
+| Frozen object / retained local artifact | Identity |
+| --- | --- |
+| `tests` Git tree | `8ffdf987365ac6ed423ffb1b5e0f4a5d4fda6f52` |
+| `data/eval` Git tree | `94ef71403daa04736de8261a1a878c1e48d469f9` |
+| `uv.lock` Git blob | `60202b6842580741d9c688bf51ae41cffe46e822` |
+| `check.log` SHA-256 | `c9aa787c63f40a76564c687d7b27b0de754a1ef2c9c2b2022f7bddefce09fbdb` |
+| `check-terminal.json` SHA-256 | `69f0ba3f8bdfbd0683c7dd97d8bb07c44ab88526290a8f9c66f68e1386792adf` |
+| `guard-terminal.json` SHA-256 | `4f0d0d672c01cd8cfed79417b61af57e848069cbf0b581395810c32d3931a310` |
+
 The observed service `checkMinutes` remains **10 (600 seconds)**. This author
 command completed 18.7624325000215 seconds below that allowance. One author
 run does not guarantee executor headroom under different load, and it is not

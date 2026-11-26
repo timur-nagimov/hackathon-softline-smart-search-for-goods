@@ -3,8 +3,9 @@
 Initial observation: **three nested scalar shapes silently publish lossy data**.
 The other twelve independent regression cases pass. These are fixture-bound
 observations, not full-population quality/performance or crash-durability claims.
-Production repair requested from the lead in agflow message #2883; this audit owns
-only this report and `tests/test_audit_rebuild_interrupt.py`.
+Production repair formally assigned to **T-1314**, added as this task's dependency
+(agflow #2893/#2894), after the finding in #2883. This audit owns only this report
+and `tests/test_audit_rebuild_interrupt.py`.
 
 ## Revision, runtime and reproducibility
 
@@ -15,7 +16,11 @@ only this report and `tests/test_audit_rebuild_interrupt.py`.
 - Initial command: `uv run --offline --no-sync pytest -q -s tests/test_audit_rebuild_interrupt.py`.
   Result: **3 failed, 12 passed in 0.95s**, exit 1. All three failures are
   `Failed: DID NOT RAISE ValueError` for nested price/currency/parameter cases.
-- Canonical unfiltered check: pending repair; no passing claim yet.
+- Canonical unfiltered check: `bash scripts/check.sh` launched on audit commit
+  `3a09125ace38392a696680b39c77b24bbfec36ec`; ruff passes and pytest collects
+  4,519 items. No completed/passing result at handoff; repair is still required.
+- `git fetch origin main` and `git merge origin/main --no-edit`: already up to date.
+  Dedicated ruff and `git diff --check` pass. Whole owned diff reviewed.
 
 The tests construct temporary consumer-owned XML copies containing unchanged
 committed fixture rows 504, 2467 and 57805, all original categories, and original
@@ -85,8 +90,10 @@ currency with an unrelated default. `src/search/feed.py` `_variant` currently
 reads only `.text`/`findtext`; none of these three controls raises. This is source
 value loss, not a request for a new currency whitelist or price-locale policy.
 
-The dedicated test keeps the rejection assertion enabled. A production owner must
-repair the parser before these three regressions and the canonical check can pass.
+The dedicated test keeps the rejection assertion enabled. T-1314 must repair the
+parser before these three regressions and the canonical check can pass. The lead
+requested blocking this audit to free capacity for that repair, then merging the
+repair and rerunning both the dedicated suite and unfiltered canonical command.
 No production file, existing test, shared configuration or wiring line was edited.
 
 ### Initial complete relevant outputs for shape controls

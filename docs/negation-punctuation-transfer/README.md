@@ -52,3 +52,30 @@ under [the historical transfer directory](../negation-transfer/).
 The 28 synthetic tests cover exact CLI readback, changed bytes, mismatched
 producer pins and revisions, missing, extra or duplicate entries, unsafe paths
 and preservation of an existing output when validation fails.
+
+## Full check on R-1002
+
+R-1002 ran `bash scripts/check.sh` on commit
+`7d6094f1c729efcbf6fde1dfdc44cb6880ea752c`, which includes main
+`ab5141a4559901e5c89a83eb837e9988637c30d8`. The stock locked install used
+CPython 3.14.7 and installed 31 packages from the offline cache. Ruff passed.
+Pytest passed all 5,050 tests in 588.59 seconds with one dependency warning.
+The command exited 0. The monitor ran from 2026-11-26 23:30:24.738 to
+23:40:25.474 UTC, a total of 600.735 seconds.
+
+Across 1,142 samples taken approximately every half second, the check process
+tree peaked at 5,066,539,008 bytes RSS. The check and runner trees together
+peaked at 5,996,118,016 bytes, counting each PID once. The limits were
+7,000,000,000 and 8,000,000,000 bytes respectively. The check process exited
+and the monitor reported no cleanup errors.
+
+| Verified input or record | Identifier |
+| --- | --- |
+| Application Git tree (`src`) | `3ae7ec851f763412b9b27112596ce4e8942e65ee` |
+| Tests Git tree | `c2a6e2850698866ce56ecd6410052e7765703ff5` |
+| Scripts Git tree | `8fd9dfff567d4fa2d045ffdd5b16da7071f18652` |
+| Dependency lock Git blob | `60202b6842580741d9c688bf51ae41cffe46e822` |
+| Evidence payload Git tree | `7baef07ecfc62a274449562b68afd658cc548d6d` |
+| Check log SHA-256 | `3ed006995348b37acbc6b116208704d1fe650a6028cc5d97cc4fffa21fb1fb74` |
+| RSS samples SHA-256 | `dc61c150e156ea8fa9e83af4bb54bb76976f3b4a5de6863e49d5891fc0146628` |
+| Terminal record SHA-256 | `f0e4e0bf7d38ea5d418e306e28bf8d86e0bee6796ca13b9c60aa02d173f1eea2` |

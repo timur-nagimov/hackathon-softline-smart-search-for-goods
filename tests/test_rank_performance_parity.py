@@ -7,6 +7,7 @@ directly with --baseline-rank and --index to reproduce the owned profile report.
 import argparse
 import cProfile
 import csv
+import gzip
 import hashlib
 import importlib.util
 import json
@@ -129,6 +130,46 @@ def stats(samples):
             "mean_ms": sum(samples) / len(samples), "samples_ms": samples}
 
 
+def verify_raw_pair(before_path, after_path, expected):
+    """Read durable artifacts independently; incomplete captures cannot pass."""
+    count = 0
+    with gzip.open(before_path, "rt", encoding="utf-8") as before, gzip.open(
+        after_path, "rt", encoding="utf-8"
+    ) as after:
+        for row, left_line, right_line in zip(expected, before, after, strict=True):
+            left, right = json.loads(left_line), json.loads(right_line)
+            assert left["query_id"] == right["query_id"] == row["query_id"]
+            left_payload, right_payload = canonical(left["response"]), canonical(right["response"])
+            assert left_payload == right_payload
+            assert hashlib.sha256(left_payload.encode()).hexdigest() == row["response_sha256"]
+            count += 1
+    return count
+
+
+@pytest.mark.parametrize("control", ["equal", "changed", "empty", "extra"])
+def test_a1_raw_capture_verification_rejects_changed_and_incomplete_controls(tmp_path, control):
+    # Synthetic artifact controls, not full-feed measurement evidence.
+    payload = {"query": "synthetic", "results": [{"selected_sku": "correct"}]}
+    expected = [{"query_id": "synthetic", "response_sha256":
+                 hashlib.sha256(canonical(payload).encode()).hexdigest()}]
+    before, after = tmp_path / "before.gz", tmp_path / "after.gz"
+    row = canonical({"query_id": "synthetic", "response": payload}) + "\n"
+    with gzip.open(before, "wt", encoding="utf-8") as stream:
+        stream.write(row)
+    with gzip.open(after, "wt", encoding="utf-8") as stream:
+        if control == "changed":
+            stream.write(row.replace("correct", "wrong"))
+        elif control == "extra":
+            stream.write(row + row)
+        elif control == "equal":
+            stream.write(row)
+    if control == "equal":
+        assert verify_raw_pair(before, after, expected) == 1
+    else:
+        with pytest.raises((AssertionError, ValueError)):
+            verify_raw_pair(before, after, expected)
+
+
 def profile_rows(function, products, index):
     profile = cProfile.Profile()
     profile.enable()
@@ -150,6 +191,8 @@ def run_profile():
     parser.add_argument("--index", type=Path, required=True)
     parser.add_argument("--output", type=Path, default=Path("reports/search-profile.json"))
     args = parser.parse_args()
+    # A failed/empty rerun must not leave a previous successful report in place.
+    args.output.write_text(json.dumps({"status": "running"}) + "\n")
     spec = importlib.util.spec_from_file_location("baseline_rank", args.baseline_rank)
     baseline = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(baseline)
@@ -212,7 +255,8 @@ def run_profile():
     assert inputs_before == inputs_after, "Inputs changed during run: rerun on fixed tree"
     assert {name: digest(source / name) for name in expected} == expected
     report = {
-        "schema_version": 1, "baseline_revision": "8803f7f9ad160138d0d91e6b3a32022fc7d82b65",
+        "schema_version": 1, "status": "complete",
+        "baseline_revision": "8803f7f9ad160138d0d91e6b3a32022fc7d82b65",
         "baseline_rank_sha256": digest(args.baseline_rank),
         "candidate_rank_sha256": digest("src/search/rank.py"),
         "command": "uv run --offline --no-sync python tests/test_rank_performance_parity.py "
@@ -252,5 +296,83 @@ def run_profile():
                               for k, v in report["wall"].items()}, "parity": len(parity)}))
 
 
+def capture_raw_only():
+    """Retain the completed fixed-tree timings; independently recapture parity."""
+    parser = argparse.ArgumentParser(description=capture_raw_only.__doc__)
+    parser.add_argument("--capture-raw-only", action="store_true", required=True)
+    parser.add_argument("--baseline-rank", type=Path, required=True)
+    parser.add_argument("--index", type=Path, required=True)
+    parser.add_argument("--output", type=Path, default=Path("reports/search-profile.json"))
+    parser.add_argument("--raw-dir", type=Path, default=Path("data/profile/raw"))
+    args = parser.parse_args()
+    report = json.loads(args.output.read_text())
+    report["raw_parity"] = {"status": "running"}
+    args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+    try:
+        assert digest(args.baseline_rank) == report["baseline_rank_sha256"]
+        original = report["frozen_inputs_sha256"]
+        # Only harness serialization changed after the completed timing run.
+        for name, sha in original.items():
+            if Path(name).resolve() != Path(__file__).resolve():
+                assert digest(name) == sha, name
+        frozen = {name: digest(name) for name in original}
+        expected = report["catalog"]["expected_sha256"]
+        source = args.index.parent
+        assert {name: digest(source / name) for name in expected} == expected
+        spec = importlib.util.spec_from_file_location("baseline_rank", args.baseline_rank)
+        baseline = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(baseline)
+        products = load_products(args.index)
+        with Path("data/eval/queries.csv").open() as stream:
+            queries = [(row["query_id"], row["query"]) for row in csv.DictReader(stream)
+                       if row["split"] == "dev"]
+        prior = report["dev_parity"]["responses"]
+        assert len(queries) == len(prior) == 466
+        args.raw_dir.mkdir(parents=True, exist_ok=True)
+        paths = [args.raw_dir / f"{arm}.jsonl.gz" for arm in ("before", "after")]
+        with gzip.open(paths[0], "wt", encoding="utf-8") as before_file, gzip.open(
+            paths[1], "wt", encoding="utf-8"
+        ) as after_file:
+            for number, ((query_id, query), old) in enumerate(zip(queries, prior, strict=True), 1):
+                before = canonical(baseline.search(query, products, args.index))
+                after = canonical(rank.search(query, products, args.index))
+                assert before == after
+                assert old["query_id"] == query_id
+                assert hashlib.sha256(before.encode()).hexdigest() == old["response_sha256"]
+                for stream, payload in ((before_file, before), (after_file, after)):
+                    stream.write('{"query_id":' + json.dumps(query_id) + ',"response":' +
+                                 payload + '}\n')
+                if number % 50 == 0:
+                    print(f"retained raw parity {number}/466", flush=True)
+        assert verify_raw_pair(*paths, prior) == 466
+        assert {name: digest(name) for name in frozen} == frozen
+        assert {name: digest(source / name) for name in expected} == expected
+        manifest = {
+            "status": "complete", "count": 466, "equal": True,
+            "format": "gzip UTF-8 JSON lines: query_id plus entire public response",
+            "measurement_fields_excluded": [],
+            "files": {str(path): {"sha256": digest(path), "bytes": path.stat().st_size}
+                      for path in paths},
+            "frozen_inputs_sha256": frozen,
+            "baseline_rank_sha256": report["baseline_rank_sha256"],
+            "candidate_rank_sha256": report["candidate_rank_sha256"],
+            "catalog_sha256": expected,
+            "command": report["command"] + " --capture-raw-only",
+        }
+        manifest_path = args.raw_dir / "manifest.json"
+        manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+        report["raw_parity"] = {**manifest, "manifest_path": str(manifest_path),
+                                "manifest_sha256": digest(manifest_path)}
+        print(json.dumps({"raw_count": 466, "files": manifest["files"]}), flush=True)
+    except Exception as error:
+        report["raw_parity"] = {"status": "failed", "error": str(error)}
+        raise
+    finally:
+        args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+
+
 if __name__ == "__main__":
-    run_profile()
+    if "--capture-raw-only" in sys.argv:
+        capture_raw_only()
+    else:
+        run_profile()

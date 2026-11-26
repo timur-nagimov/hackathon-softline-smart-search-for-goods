@@ -1,0 +1,3505 @@
+{
+  "schema_version": 1,
+  "baseline_revision": "8803f7f9ad160138d0d91e6b3a32022fc7d82b65",
+  "baseline_rank_sha256": "1593078cfeaea8194e24dcbe4f3ff21a6474d805ad32b2a49dbd7204681fc58f",
+  "candidate_rank_sha256": "8f2c33924c1267f910d5dcf82bb4de06ae7926dd5a6c807e31efe6b585a96e0c",
+  "command": "uv run --offline --no-sync python tests/test_rank_performance_parity.py --baseline-rank data/profile/baseline_rank.py --index data/full-handoff/index",
+  "baseline_preparation": "git show 8803f7f:src/search/rank.py > data/profile/baseline_rank.py",
+  "environment": {
+    "python": "3.15.0 (main, Oct  9 2026, 11:16:41) [Clang 21.0.0 (clang-2100.3.34.2)]",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "processor": "arm"
+  },
+  "policy": {
+    "entry_point": "search.rank.search",
+    "http_measured": false,
+    "workers": 1,
+    "concurrency": 1,
+    "warmup_calls_per_arm": 10,
+    "repetitions": 7,
+    "query_order": [
+      "антивирь",
+      "офис",
+      "винда",
+      "сервер",
+      "astra linux",
+      "anydesk",
+      "крипто про csp 5.0",
+      "Microsoft Excel 2021",
+      "крипто про csp 5.0 новая на 1 год",
+      "неизвестный zyxqv"
+    ],
+    "gc": "Python default enabled",
+    "arm_order": "AB BA AB BA AB BA AB",
+    "p95": "nearest rank ceil(.95*n)",
+    "cache": "existing bounded pure-text caches; no added cache; shared process",
+    "contention": "shared runner; no CPU affinity or exclusive resource reservation",
+    "timing_excludes": "loading, warmup, profiling, serialization for comparison",
+    "measurement_fields_excluded_from_parity": [],
+    "resource_maxrss": 2604285952,
+    "resource_maxrss_unit": "bytes on Darwin; KiB on Linux"
+  },
+  "catalog": {
+    "products": 12538,
+    "variants": 136040,
+    "expected_sha256": {
+      "feed.xml": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+      "index/products.json": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+      "index/search.sqlite3": "7b1ba7d9b205f2eeb2eca3c8065a0a1a2aeb2ceb66bb7c05dfc4a7de2dcb2e74",
+      "index/metadata.json": "b40d49c937f07c22336ff9ad55ba286a04481d3dcbf35cbc61c8c75668c6b62a"
+    },
+    "observed_sha256": {
+      "feed.xml": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+      "index/products.json": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+      "index/search.sqlite3": "7b1ba7d9b205f2eeb2eca3c8065a0a1a2aeb2ceb66bb7c05dfc4a7de2dcb2e74",
+      "index/metadata.json": "b40d49c937f07c22336ff9ad55ba286a04481d3dcbf35cbc61c8c75668c6b62a"
+    },
+    "independent_manifest_message": 2082,
+    "catalog_date": "2026-11-25"
+  },
+  "frozen_inputs_sha256": {
+    "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1132-e2-a1/tests/test_rank_performance_parity.py": "881786634cefbc1b178339721667876eb0e878fa1a609ebc5b9eb66660ba2be8",
+    "data/eval/challenge.csv": "391108ea2ecbdb6d8c09268fd27f4dd5449c98bdb6bce58a28b9f6ed2866e9ac",
+    "data/eval/challenge_manifest.json": "3fb8ba97dc229872945756bd806faf708539657a2b0ec16e77944e0321ee3f5f",
+    "data/eval/label_audit.json": "e3ade437a85259d5d98079b1993486b6d8bcb9acd6509dca743d55628fbf0a5d",
+    "data/eval/manifest.json": "fe2db0dffb5757d8ee39bdb4f2f6a9242c6c698b80f5206fe6a416a8e32ce7f3",
+    "data/eval/queries.csv": "c8f7c5f369a0f205c0f1249d47795555e2fd85c5c251f5383abcd9296884239c",
+    "data/eval/sku_constraints.csv": "9151ebeceda97c4aad0e6a09643c89ff0f8f609ade211de2c5646b2950b7ae8b",
+    "data/eval/sku_constraints_manifest.json": "d86e4d834aa737cd2f98cf4c7cb839b0a677728dcbb80f8d5851d6c9ae2fe0b6",
+    "knowledge/aliases.yaml": "9ccb3701532c0864ff9ec465b3b7dcc0a46d486f950a27012579b3e8ba11dfbf",
+    "knowledge/intents.yaml": "0b3410e37848a08a01c09200bb1d0112a6c4139c608e0250115e0b5a4bfa6d92",
+    "knowledge/prices.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "knowledge/promos.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "knowledge/relations.yaml": "470745eaa3bd94439ae566027aa0950e7a5b85cf423f587140c1c26828c715d3",
+    "knowledge/sources.md": "895d7db3bc00e08b661c6cc455446cb7001088c444ec237c8627c2488beab17d",
+    "src/search/__init__.py": "792c044530a91f1c245b21a64e2ca7dc0426507a91bd6ec0f7002e55d4a55be4",
+    "src/search/analytics.py": "04c671f887a15c9c406f265aa580f8c32d978292ff3bb44d06a4246ec13a972b",
+    "src/search/api.py": "aedf7858d518e47393463b5ae9287d37612023ff60535160ed43c93001bc1e85",
+    "src/search/badges.py": "ad0514ca7d70813d7edc04a6879c795186069955b1fe7d8591adccc23f5f3e50",
+    "src/search/baseline.py": "109d9ec5a3e80828069022a400397c37ae488c97df12c0582258559491437eb4",
+    "src/search/baseline_cache.py": "20cf839d11d7ec0366bc3147a1b556b650b2b54d7db5875c9a606bccc364ffc4",
+    "src/search/bench.py": "ccd47e3fd65acb9a5e22682bab5bc6f58904edd9082888ad34c5489fb5fac110",
+    "src/search/build.py": "d4f0c3b44f76dd7c6c7c3301b0c5dd624936a34e811cd71c584ccb9c8e08c771",
+    "src/search/catalog_audit.py": "76fb08ab95ef251ce9ba72d0cdf450b43e8d8ab645be6277b0c32f5466c420ab",
+    "src/search/demo.py": "547cfcbac893c09c7056967eaeb4969108a81a7e1076c134460e6e31ed1bffca",
+    "src/search/effect.py": "d2f6e95db9cf317d03d78f69da7e1ed382485df78f49ea917a877ee604b26543",
+    "src/search/eval.py": "d0336af9497f6ebd5e0bcd1b535a0ef6e08fb3334da1159cb06c7fac5afb5524",
+    "src/search/feed.py": "6034e18304f3235d949ca5c57e19ca2841c7fccfd48fcffcc827261ca3be64a0",
+    "src/search/knowledge.py": "98182b1e838fd39218adf0818aebf86159af259fae8686f33d859be1c0ba04f7",
+    "src/search/metrics.py": "ab6b0ff3a6dd7df1f8c1084e3beb87137a4ca6c07db598ae1e5dec6d5eb63fcb",
+    "src/search/models.py": "c3723d587994b8188c6610137556f6d9ca17d0dfd57b8bd32f418af487d962db",
+    "src/search/normalize.py": "158ff1fe255339bbc3e517c82f772dc1cb66d99b15110d2efb1522f6041a224c",
+    "src/search/rank.py": "8f2c33924c1267f910d5dcf82bb4de06ae7926dd5a6c807e31efe6b585a96e0c",
+    "src/search/recommend.py": "c3b1e85851d37efc4e2404eb7d57c30e3919e09c9bd38a36d0745bf751802e6c",
+    "src/search/suggest.py": "a59866f92cadfd3a8347c49c06f8ff1246666648e9b139dd7275a286a7e33a29",
+    "src/search/understand.py": "e03262140f577c86fd32aaa35794a0e81f4d89d589482856b6f5e07cfcbb2b6c",
+    "tests/test_rank_performance_parity.py": "881786634cefbc1b178339721667876eb0e878fa1a609ebc5b9eb66660ba2be8",
+    "uv.lock": "586800279ba9475ea1276fdac4a231f1fcac5dffeb5718dc7ec0886235257ead"
+  },
+  "inputs_unchanged": true,
+  "wall": {
+    "before": {
+      "count": 70,
+      "p95_ms": 1918.470375,
+      "mean_ms": 833.8255255142857,
+      "samples_ms": [
+        1144.237167,
+        776.07325,
+        686.569583,
+        794.844916,
+        820.745917,
+        554.800208,
+        534.681542,
+        1060.663416,
+        1689.825667,
+        1689.512333,
+        1151.422042,
+        750.061916,
+        770.174083,
+        944.782708,
+        1306.939,
+        2477.933666,
+        668.753792,
+        1135.882958,
+        569.533875,
+        1283.539208,
+        881.113041,
+        491.255334,
+        530.397708,
+        677.773125,
+        1918.470375,
+        481.346167,
+        472.140292,
+        877.584667,
+        556.205208,
+        1152.97475,
+        779.623083,
+        419.116375,
+        1212.9195,
+        502.735167,
+        628.197,
+        392.039083,
+        428.850916,
+        820.021834,
+        434.082625,
+        952.385583,
+        736.321709,
+        430.201875,
+        1233.547542,
+        524.479375,
+        661.631708,
+        399.067333,
+        499.402375,
+        840.198959,
+        450.789042,
+        1067.886292,
+        1415.306583,
+        501.132292,
+        450.496125,
+        510.887792,
+        617.057958,
+        433.087791,
+        467.029541,
+        1045.344791,
+        523.251666,
+        1070.911583,
+        2021.54575,
+        536.005166,
+        458.23575,
+        544.223875,
+        697.654041,
+        521.792917,
+        511.720708,
+        884.933167,
+        530.91325,
+        2362.52075
+      ]
+    },
+    "after": {
+      "count": 70,
+      "p95_ms": 1627.132,
+      "mean_ms": 799.4906297714285,
+      "samples_ms": [
+        667.818125,
+        584.299875,
+        640.872125,
+        688.726666,
+        913.636834,
+        526.091125,
+        836.867166,
+        3341.883833,
+        840.7445,
+        1941.119833,
+        1627.132,
+        1624.699917,
+        1106.292333,
+        679.674792,
+        883.834292,
+        787.738667,
+        2268.816583,
+        1075.336458,
+        568.196833,
+        1341.038833,
+        604.208167,
+        534.73175,
+        484.371,
+        660.261542,
+        1586.3375,
+        434.928833,
+        496.693042,
+        981.337042,
+        525.499292,
+        947.569375,
+        450.909125,
+        405.063292,
+        458.758584,
+        1293.897959,
+        582.38675,
+        396.398042,
+        502.936625,
+        835.824833,
+        404.087708,
+        859.973208,
+        585.793708,
+        1339.992458,
+        490.989834,
+        484.830208,
+        584.014208,
+        385.36025,
+        445.192417,
+        748.978375,
+        451.911375,
+        887.140375,
+        458.65925,
+        1137.345542,
+        440.06625,
+        498.881125,
+        584.383583,
+        377.571042,
+        427.613625,
+        798.496167,
+        412.527083,
+        893.650625,
+        557.183583,
+        562.374542,
+        525.775834,
+        610.684625,
+        695.766958,
+        505.438875,
+        546.631166,
+        824.933708,
+        1401.395292,
+        909.767542
+      ]
+    }
+  },
+  "cpu": {
+    "before": {
+      "count": 70,
+      "p95_ms": 1819.832,
+      "mean_ms": 776.0910428571428,
+      "samples_ms": [
+        1037.186,
+        668.781,
+        613.353,
+        679.953,
+        758.914,
+        502.547,
+        512.928,
+        988.339,
+        1570.414,
+        1378.58,
+        1003.04,
+        627.5,
+        629.544,
+        754.81,
+        928.6,
+        1874.358,
+        605.834,
+        1065.332,
+        531.696,
+        1204.579,
+        858.345,
+        464.43,
+        516.34,
+        634.848,
+        1819.832,
+        468.126,
+        457.342,
+        865.989,
+        521.382,
+        1107.945,
+        762.965,
+        416.532,
+        1205.4,
+        499.243,
+        622.587,
+        388.953,
+        425.126,
+        815.201,
+        428.13,
+        942.107,
+        732.31,
+        422.511,
+        1221.649,
+        516.362,
+        651.312,
+        395.773,
+        491.653,
+        834.572,
+        448.291,
+        1043.313,
+        1406.899,
+        492.312,
+        446.995,
+        505.557,
+        607.209,
+        415.816,
+        454.637,
+        978.283,
+        500.528,
+        1050.352,
+        1913.942,
+        515.389,
+        452.97,
+        530.737,
+        667.314,
+        470.117,
+        487.691,
+        867.977,
+        505.432,
+        2141.359
+      ]
+    },
+    "after": {
+      "count": 70,
+      "p95_ms": 1486.989,
+      "mean_ms": 730.0859999999999,
+      "samples_ms": [
+        611.014,
+        557.93,
+        568.169,
+        662.781,
+        863.123,
+        487.549,
+        631.569,
+        2519.07,
+        657.787,
+        1486.989,
+        1062.553,
+        1032.042,
+        795.422,
+        632.018,
+        814.95,
+        575.297,
+        1908.977,
+        1021.603,
+        530.917,
+        1257.602,
+        582.371,
+        518.789,
+        478.592,
+        626.512,
+        1547.507,
+        431.282,
+        482.558,
+        958.225,
+        519.359,
+        939.958,
+        444.201,
+        403.082,
+        453.206,
+        1285.224,
+        579.602,
+        391.405,
+        495.616,
+        830.322,
+        400.774,
+        855.813,
+        570.156,
+        1295.436,
+        485.059,
+        480.908,
+        581.044,
+        381.752,
+        436.64,
+        745.012,
+        438.919,
+        879.627,
+        456.389,
+        1130.617,
+        434.778,
+        493.123,
+        580.012,
+        375.712,
+        424.048,
+        791.581,
+        408.254,
+        889.738,
+        540.836,
+        527.949,
+        503.746,
+        591.379,
+        671.73,
+        484.415,
+        523.82,
+        806.792,
+        1377.712,
+        897.076
+      ]
+    }
+  },
+  "per_query_wall": {
+    "before": {
+      "антивирь": {
+        "count": 7,
+        "p95_ms": 2021.54575,
+        "mean_ms": 1161.3670535714286,
+        "samples_ms": [
+          1144.237167,
+          1151.422042,
+          881.113041,
+          779.623083,
+          736.321709,
+          1415.306583,
+          2021.54575
+        ]
+      },
+      "офис": {
+        "count": 7,
+        "p95_ms": 776.07325,
+        "mean_ms": 557.6923154285714,
+        "samples_ms": [
+          776.07325,
+          750.061916,
+          491.255334,
+          419.116375,
+          430.201875,
+          501.132292,
+          536.005166
+        ]
+      },
+      "винда": {
+        "count": 7,
+        "p95_ms": 1233.547542,
+        "mean_ms": 763.191470142857,
+        "samples_ms": [
+          686.569583,
+          770.174083,
+          530.397708,
+          1212.9195,
+          1233.547542,
+          450.496125,
+          458.23575
+        ]
+      },
+      "сервер": {
+        "count": 7,
+        "p95_ms": 944.782708,
+        "mean_ms": 642.8181368571429,
+        "samples_ms": [
+          794.844916,
+          944.782708,
+          677.773125,
+          502.735167,
+          524.479375,
+          510.887792,
+          544.223875
+        ]
+      },
+      "astra linux": {
+        "count": 7,
+        "p95_ms": 1918.470375,
+        "mean_ms": 950.0994284285715,
+        "samples_ms": [
+          820.745917,
+          1306.939,
+          1918.470375,
+          628.197,
+          661.631708,
+          617.057958,
+          697.654041
+        ]
+      },
+      "anydesk": {
+        "count": 7,
+        "p95_ms": 2477.933666,
+        "mean_ms": 751.4381664285713,
+        "samples_ms": [
+          554.800208,
+          2477.933666,
+          481.346167,
+          392.039083,
+          399.067333,
+          433.087791,
+          521.792917
+        ]
+      },
+      "крипто про csp 5.0": {
+        "count": 7,
+        "p95_ms": 668.753792,
+        "mean_ms": 511.79702371428573,
+        "samples_ms": [
+          534.681542,
+          668.753792,
+          472.140292,
+          428.850916,
+          499.402375,
+          467.029541,
+          511.720708
+        ]
+      },
+      "Microsoft Excel 2021": {
+        "count": 7,
+        "p95_ms": 1135.882958,
+        "mean_ms": 952.0899702857142,
+        "samples_ms": [
+          1060.663416,
+          1135.882958,
+          877.584667,
+          820.021834,
+          840.198959,
+          1045.344791,
+          884.933167
+        ]
+      },
+      "крипто про csp 5.0 новая на 1 год": {
+        "count": 7,
+        "p95_ms": 1689.825667,
+        "mean_ms": 679.2287618571428,
+        "samples_ms": [
+          1689.825667,
+          569.533875,
+          556.205208,
+          434.082625,
+          450.789042,
+          523.251666,
+          530.91325
+        ]
+      },
+      "неизвестный zyxqv": {
+        "count": 7,
+        "p95_ms": 2362.52075,
+        "mean_ms": 1368.5329284285713,
+        "samples_ms": [
+          1689.512333,
+          1283.539208,
+          1152.97475,
+          952.385583,
+          1067.886292,
+          1070.911583,
+          2362.52075
+        ]
+      }
+    },
+    "after": {
+      "антивирь": {
+        "count": 7,
+        "p95_ms": 1627.132,
+        "mean_ms": 707.3862797142857,
+        "samples_ms": [
+          667.818125,
+          1627.132,
+          604.208167,
+          450.909125,
+          585.793708,
+          458.65925,
+          557.183583
+        ]
+      },
+      "офис": {
+        "count": 7,
+        "p95_ms": 1624.699917,
+        "mean_ms": 884.0724822857143,
+        "samples_ms": [
+          584.299875,
+          1624.699917,
+          534.73175,
+          405.063292,
+          1339.992458,
+          1137.345542,
+          562.374542
+        ]
+      },
+      "винда": {
+        "count": 7,
+        "p95_ms": 1106.292333,
+        "mean_ms": 592.4465657142857,
+        "samples_ms": [
+          640.872125,
+          1106.292333,
+          484.371,
+          458.758584,
+          490.989834,
+          440.06625,
+          525.775834
+        ]
+      },
+      "сервер": {
+        "count": 7,
+        "p95_ms": 1293.897959,
+        "mean_ms": 702.4224167142856,
+        "samples_ms": [
+          688.726666,
+          679.674792,
+          660.261542,
+          1293.897959,
+          484.830208,
+          498.881125,
+          610.684625
+        ]
+      },
+      "astra linux": {
+        "count": 7,
+        "p95_ms": 1586.3375,
+        "mean_ms": 832.9085892857144,
+        "samples_ms": [
+          913.636834,
+          883.834292,
+          1586.3375,
+          582.38675,
+          584.014208,
+          584.383583,
+          695.766958
+        ]
+      },
+      "anydesk": {
+        "count": 7,
+        "p95_ms": 787.738667,
+        "mean_ms": 487.64669057142856,
+        "samples_ms": [
+          526.091125,
+          787.738667,
+          434.928833,
+          396.398042,
+          385.36025,
+          377.571042,
+          505.438875
+        ]
+      },
+      "крипто про csp 5.0": {
+        "count": 7,
+        "p95_ms": 2268.816583,
+        "mean_ms": 789.2500891428572,
+        "samples_ms": [
+          836.867166,
+          2268.816583,
+          496.693042,
+          502.936625,
+          445.192417,
+          427.613625,
+          546.631166
+        ]
+      },
+      "Microsoft Excel 2021": {
+        "count": 7,
+        "p95_ms": 3341.883833,
+        "mean_ms": 1229.541488,
+        "samples_ms": [
+          3341.883833,
+          1075.336458,
+          981.337042,
+          835.824833,
+          748.978375,
+          798.496167,
+          824.933708
+        ]
+      },
+      "крипто про csp 5.0 новая на 1 год": {
+        "count": 7,
+        "p95_ms": 1401.395292,
+        "mean_ms": 657.7660118571429,
+        "samples_ms": [
+          840.7445,
+          568.196833,
+          525.499292,
+          404.087708,
+          451.911375,
+          412.527083,
+          1401.395292
+        ]
+      },
+      "неизвестный zyxqv": {
+        "count": 7,
+        "p95_ms": 1941.119833,
+        "mean_ms": 1111.4656844285714,
+        "samples_ms": [
+          1941.119833,
+          1341.038833,
+          947.569375,
+          859.973208,
+          887.140375,
+          893.650625,
+          909.767542
+        ]
+      }
+    }
+  },
+  "cpu_profiles": {
+    "before": [
+      {
+        "function": "baseline_rank.py:427:search",
+        "calls": 10,
+        "primitive_calls": 10,
+        "own_s": 1.448742482,
+        "cumulative_s": 12.865701001000001
+      },
+      {
+        "function": "understand.py:739:understand",
+        "calls": 10,
+        "primitive_calls": 10,
+        "own_s": 0.000209542,
+        "cumulative_s": 8.246486875
+      },
+      {
+        "function": "understand.py:752:_understand",
+        "calls": 10,
+        "primitive_calls": 10,
+        "own_s": 0.256256342,
+        "cumulative_s": 8.246277333
+      },
+      {
+        "function": "normalize.py:49:normalize",
+        "calls": 928310,
+        "primitive_calls": 928310,
+        "own_s": 0.8830700530000001,
+        "cumulative_s": 5.938886626
+      },
+      {
+        "function": "understand.py:574:_match",
+        "calls": 168559,
+        "primitive_calls": 168559,
+        "own_s": 0.22839477900000002,
+        "cumulative_s": 5.333022005
+      },
+      {
+        "function": "~:0:<method 'join' of 'str' objects>",
+        "calls": 1446457,
+        "primitive_calls": 1412286,
+        "own_s": 1.6877842930000002,
+        "cumulative_s": 4.734996274
+      },
+      {
+        "function": "normalize.py:70:transliterate",
+        "calls": 168845,
+        "primitive_calls": 168845,
+        "own_s": 0.078425267,
+        "cumulative_s": 3.037952488
+      },
+      {
+        "function": "normalize.py:94:lemmas",
+        "calls": 168546,
+        "primitive_calls": 168546,
+        "own_s": 0.10056846900000001,
+        "cumulative_s": 1.814590605
+      },
+      {
+        "function": "understand.py:500:_layout_query",
+        "calls": 2,
+        "primitive_calls": 2,
+        "own_s": 0.013021783,
+        "cumulative_s": 1.697656083
+      },
+      {
+        "function": "understand.py:508:recognized",
+        "calls": 11,
+        "primitive_calls": 11,
+        "own_s": 0.011513495,
+        "cumulative_s": 1.417688666
+      },
+      {
+        "function": "understand.py:520:<genexpr>",
+        "calls": 142494,
+        "primitive_calls": 142494,
+        "own_s": 0.11907682100000001,
+        "cumulative_s": 1.403612391
+      },
+      {
+        "function": "normalize.py:74:<genexpr>",
+        "calls": 6315977,
+        "primitive_calls": 6315977,
+        "own_s": 0.8443447070000001,
+        "cumulative_s": 1.335509059
+      },
+      {
+        "function": "~:0:<method 'sub' of 're.Pattern' objects>",
+        "calls": 944372,
+        "primitive_calls": 944372,
+        "own_s": 1.321814901,
+        "cumulative_s": 1.321814901
+      },
+      {
+        "function": "~:0:<method 'findall' of 're.Pattern' objects>",
+        "calls": 929546,
+        "primitive_calls": 929546,
+        "own_s": 1.184811048,
+        "cumulative_s": 1.184811048
+      },
+      {
+        "function": "normalize.py:54:<genexpr>",
+        "calls": 6067778,
+        "primitive_calls": 6067778,
+        "own_s": 0.7494424820000001,
+        "cumulative_s": 1.166211799
+      },
+      {
+        "function": "understand.py:676:_resolve",
+        "calls": 12,
+        "primitive_calls": 12,
+        "own_s": 0.008208525000000001,
+        "cumulative_s": 0.9655902930000001
+      },
+      {
+        "function": "baseline_rank.py:353:_select_variants",
+        "calls": 146,
+        "primitive_calls": 146,
+        "own_s": 0.005173979,
+        "cumulative_s": 0.772245087
+      },
+      {
+        "function": "baseline_rank.py:267:_constraint_status",
+        "calls": 14903,
+        "primitive_calls": 14903,
+        "own_s": 0.020871965000000003,
+        "cumulative_s": 0.738890781
+      },
+      {
+        "function": "~:0:<built-in method builtins.sorted>",
+        "calls": 125234,
+        "primitive_calls": 125234,
+        "own_s": 0.32132847800000003,
+        "cumulative_s": 0.5897716430000001
+      },
+      {
+        "function": "~:0:<method 'replace' of 'str' objects>",
+        "calls": 6249580,
+        "primitive_calls": 6249580,
+        "own_s": 0.5538958420000001,
+        "cumulative_s": 0.5538958420000001
+      },
+      {
+        "function": "~:0:<method 'get' of 'dict' objects>",
+        "calls": 6555284,
+        "primitive_calls": 6555284,
+        "own_s": 0.5309827530000001,
+        "cumulative_s": 0.5309827530000001
+      },
+      {
+        "function": "understand.py:641:_category_members",
+        "calls": 5,
+        "primitive_calls": 5,
+        "own_s": 0.02754505,
+        "cumulative_s": 0.457899333
+      },
+      {
+        "function": "understand.py:592:_semantic_member",
+        "calls": 29489,
+        "primitive_calls": 29489,
+        "own_s": 0.034330034,
+        "cumulative_s": 0.41860139
+      },
+      {
+        "function": "normalize.py:95:<genexpr>",
+        "calls": 1149761,
+        "primitive_calls": 1149761,
+        "own_s": 0.39900434300000004,
+        "cumulative_s": 0.39900434300000004
+      },
+      {
+        "function": "understand.py:174:_family_member",
+        "calls": 12538,
+        "primitive_calls": 12538,
+        "own_s": 0.037690514,
+        "cumulative_s": 0.312144144
+      },
+      {
+        "function": "models.py:57:to_dict",
+        "calls": 5410,
+        "primitive_calls": 5410,
+        "own_s": 0.0011576070000000002,
+        "cumulative_s": 0.29700829
+      },
+      {
+        "function": "dataclasses.py:1491:asdict",
+        "calls": 5420,
+        "primitive_calls": 5420,
+        "own_s": 0.001733918,
+        "cumulative_s": 0.296106892
+      },
+      {
+        "function": "dataclasses.py:1516:_asdict_inner",
+        "calls": 947700,
+        "primitive_calls": 5420,
+        "own_s": 0.253988092,
+        "cumulative_s": 0.292790117
+      },
+      {
+        "function": "understand.py:1019:_fuzzy",
+        "calls": 2,
+        "primitive_calls": 2,
+        "own_s": 0.024571352,
+        "cumulative_s": 0.282655125
+      },
+      {
+        "function": "baseline_rank.py:581:<lambda>",
+        "calls": 1345497,
+        "primitive_calls": 1345497,
+        "own_s": 0.26844316500000004,
+        "cumulative_s": 0.26844316500000004
+      }
+    ],
+    "after": [
+      {
+        "function": "rank.py:429:search",
+        "calls": 10,
+        "primitive_calls": 10,
+        "own_s": 0.5525146160000001,
+        "cumulative_s": 11.022004291
+      },
+      {
+        "function": "understand.py:739:understand",
+        "calls": 10,
+        "primitive_calls": 10,
+        "own_s": 0.000150956,
+        "cumulative_s": 7.225491041000001
+      },
+      {
+        "function": "understand.py:752:_understand",
+        "calls": 10,
+        "primitive_calls": 10,
+        "own_s": 0.207340184,
+        "cumulative_s": 7.225340085
+      },
+      {
+        "function": "normalize.py:49:normalize",
+        "calls": 902302,
+        "primitive_calls": 902302,
+        "own_s": 0.7601883300000001,
+        "cumulative_s": 5.745599017
+      },
+      {
+        "function": "~:0:<method 'join' of 'str' objects>",
+        "calls": 1407445,
+        "primitive_calls": 1373274,
+        "own_s": 2.264445415,
+        "cumulative_s": 4.838210072
+      },
+      {
+        "function": "understand.py:574:_match",
+        "calls": 168559,
+        "primitive_calls": 168559,
+        "own_s": 0.19862046100000003,
+        "cumulative_s": 4.705729793000001
+      },
+      {
+        "function": "normalize.py:70:transliterate",
+        "calls": 168845,
+        "primitive_calls": 168845,
+        "own_s": 0.06806756,
+        "cumulative_s": 2.7067214080000004
+      },
+      {
+        "function": "normalize.py:94:lemmas",
+        "calls": 168546,
+        "primitive_calls": 168546,
+        "own_s": 0.087461144,
+        "cumulative_s": 1.5800135590000002
+      },
+      {
+        "function": "understand.py:500:_layout_query",
+        "calls": 2,
+        "primitive_calls": 2,
+        "own_s": 0.007976489,
+        "cumulative_s": 1.468140041
+      },
+      {
+        "function": "understand.py:508:recognized",
+        "calls": 11,
+        "primitive_calls": 11,
+        "own_s": 0.010236083,
+        "cumulative_s": 1.252118207
+      },
+      {
+        "function": "understand.py:520:<genexpr>",
+        "calls": 142494,
+        "primitive_calls": 142494,
+        "own_s": 0.09309964200000001,
+        "cumulative_s": 1.2395773490000002
+      },
+      {
+        "function": "normalize.py:74:<genexpr>",
+        "calls": 6315977,
+        "primitive_calls": 6315977,
+        "own_s": 0.753459259,
+        "cumulative_s": 1.1858411290000002
+      },
+      {
+        "function": "~:0:<method 'sub' of 're.Pattern' objects>",
+        "calls": 918364,
+        "primitive_calls": 918364,
+        "own_s": 1.100474219,
+        "cumulative_s": 1.100474219
+      },
+      {
+        "function": "~:0:<method 'findall' of 're.Pattern' objects>",
+        "calls": 903538,
+        "primitive_calls": 903538,
+        "own_s": 0.9679017710000001,
+        "cumulative_s": 0.9679017710000001
+      },
+      {
+        "function": "normalize.py:54:<genexpr>",
+        "calls": 5486964,
+        "primitive_calls": 5486964,
+        "own_s": 0.6138314330000001,
+        "cumulative_s": 0.9482366040000001
+      },
+      {
+        "function": "understand.py:676:_resolve",
+        "calls": 12,
+        "primitive_calls": 12,
+        "own_s": 0.005578742,
+        "cumulative_s": 0.85450225
+      },
+      {
+        "function": "~:0:<built-in method builtins.sorted>",
+        "calls": 125234,
+        "primitive_calls": 125234,
+        "own_s": 0.27318743700000003,
+        "cumulative_s": 0.507930222
+      },
+      {
+        "function": "~:0:<method 'get' of 'dict' objects>",
+        "calls": 6555284,
+        "primitive_calls": 6555284,
+        "own_s": 0.46702229,
+        "cumulative_s": 0.46702229
+      },
+      {
+        "function": "~:0:<method 'replace' of 'str' objects>",
+        "calls": 5668766,
+        "primitive_calls": 5668766,
+        "own_s": 0.453825847,
+        "cumulative_s": 0.453825847
+      },
+      {
+        "function": "understand.py:641:_category_members",
+        "calls": 5,
+        "primitive_calls": 5,
+        "own_s": 0.023041679000000002,
+        "cumulative_s": 0.39390625
+      },
+      {
+        "function": "understand.py:592:_semantic_member",
+        "calls": 29489,
+        "primitive_calls": 29489,
+        "own_s": 0.02649701,
+        "cumulative_s": 0.360675503
+      },
+      {
+        "function": "normalize.py:95:<genexpr>",
+        "calls": 1149761,
+        "primitive_calls": 1149761,
+        "own_s": 0.315784612,
+        "cumulative_s": 0.315784612
+      },
+      {
+        "function": "rank.py:355:_select_variants",
+        "calls": 146,
+        "primitive_calls": 146,
+        "own_s": 0.0033621130000000003,
+        "cumulative_s": 0.28065670600000003
+      },
+      {
+        "function": "models.py:57:to_dict",
+        "calls": 5410,
+        "primitive_calls": 5410,
+        "own_s": 0.0010587700000000001,
+        "cumulative_s": 0.279596012
+      },
+      {
+        "function": "dataclasses.py:1491:asdict",
+        "calls": 5420,
+        "primitive_calls": 5420,
+        "own_s": 0.0016518630000000002,
+        "cumulative_s": 0.278734241
+      },
+      {
+        "function": "dataclasses.py:1516:_asdict_inner",
+        "calls": 947700,
+        "primitive_calls": 5420,
+        "own_s": 0.23976454500000002,
+        "cumulative_s": 0.275770721
+      },
+      {
+        "function": "understand.py:1019:_fuzzy",
+        "calls": 2,
+        "primitive_calls": 2,
+        "own_s": 0.023466137,
+        "cumulative_s": 0.260219291
+      },
+      {
+        "function": "understand.py:174:_family_member",
+        "calls": 12538,
+        "primitive_calls": 12538,
+        "own_s": 0.030392431,
+        "cumulative_s": 0.257713468
+      },
+      {
+        "function": "rank.py:267:_constraint_status",
+        "calls": 14903,
+        "primitive_calls": 14903,
+        "own_s": 0.005938909,
+        "cumulative_s": 0.25430304400000003
+      },
+      {
+        "function": "rank.py:583:<lambda>",
+        "calls": 1345497,
+        "primitive_calls": 1345497,
+        "own_s": 0.234742785,
+        "cumulative_s": 0.234742785
+      }
+    ]
+  },
+  "dev_parity": {
+    "count": 466,
+    "equal": true,
+    "responses": [
+      {
+        "query_id": "q-000a8cc8bb37fc02",
+        "equal": true,
+        "response_sha256": "64098447b0c45f0c07993986c827f82c1fed88dc01ac935dc1753ce33079f757"
+      },
+      {
+        "query_id": "q-0156e5c55475f98e",
+        "equal": true,
+        "response_sha256": "f47b1fa0a0805770da546011d4d11f8cd747b568b9b60c56b430a015203bde43"
+      },
+      {
+        "query_id": "q-021988f7375e4f05",
+        "equal": true,
+        "response_sha256": "0472dea7ed7acfca9c1c9d441986920c939a7560bb8cb5025e7c46fa49bac043"
+      },
+      {
+        "query_id": "q-02c23a1151e3fb09",
+        "equal": true,
+        "response_sha256": "a92c4d8738817a5c627b025f8a4c00d8c9f475aad8a8cc33cf12ca8f00771522"
+      },
+      {
+        "query_id": "q-0358e75ba76967df",
+        "equal": true,
+        "response_sha256": "cd361ee7fcf0c4628a45cb567adfaca90aef446efe8ad59be885988eacdf6379"
+      },
+      {
+        "query_id": "q-03bccf2af5cd7119",
+        "equal": true,
+        "response_sha256": "c277192f6327c3f595939c100143568d9c09dbe2835a86cc86a54775d0786d46"
+      },
+      {
+        "query_id": "q-042cef688b87a7c6",
+        "equal": true,
+        "response_sha256": "1341f94538757e3e05edc374eba1ef048147a856505abb22366c72308f4c1f87"
+      },
+      {
+        "query_id": "q-04a7695cf744438a",
+        "equal": true,
+        "response_sha256": "e9f50781323a83e5dac0a92c68bd3a6c4c769e407bb7c29ea73b527c15016b38"
+      },
+      {
+        "query_id": "q-04d75fbfc52648fc",
+        "equal": true,
+        "response_sha256": "560788b4db3e2d36ba698c8d02a9a73bf5ab942731fffa27b61f4c714158a86e"
+      },
+      {
+        "query_id": "q-050058a13be076d3",
+        "equal": true,
+        "response_sha256": "9d7d211b10425c229add050c8ddc4ba5a5bac1a2ab6a7680b58b158ca246bd07"
+      },
+      {
+        "query_id": "q-05946525e4f79a7d",
+        "equal": true,
+        "response_sha256": "ae6482eb89335746189e669698c05409c2a2cf12ae73c714745b22b9e60af95d"
+      },
+      {
+        "query_id": "q-05ec0e802be01645",
+        "equal": true,
+        "response_sha256": "36e053dab9f002831511daac44f6cb7a53a5021f037b633be0ccdac58c70fd10"
+      },
+      {
+        "query_id": "q-063c9b0b19a3db0d",
+        "equal": true,
+        "response_sha256": "5f9d00b3e16b0d6208cc147c0fd9fc29037d75cc575e86ca6f240c1a0ce225fc"
+      },
+      {
+        "query_id": "q-069c5b2c1c84d979",
+        "equal": true,
+        "response_sha256": "1e6fd06d527cd4b8d0cf9f192e1572e767842d86f350d9350b29dd93cfcd8767"
+      },
+      {
+        "query_id": "q-07057b267a35152f",
+        "equal": true,
+        "response_sha256": "51e02a8283b61ef41211790b62bdcc9b6f0af28d4f146a8195704c83f136f937"
+      },
+      {
+        "query_id": "q-0740078f97bae094",
+        "equal": true,
+        "response_sha256": "18f0dadb4fd4cddf5661b5d1cb15d0a683fa834226f247686e4568eef0062ff3"
+      },
+      {
+        "query_id": "q-0928515330136af5",
+        "equal": true,
+        "response_sha256": "3abb039f700b01429a51ee17094a194266130b0591f2bb9c719193640d83b7fc"
+      },
+      {
+        "query_id": "q-09335c1f41e0a778",
+        "equal": true,
+        "response_sha256": "f14cc062ce5be843b4e489b96021276eef7eb2e340ce42ae59592ed802dd195e"
+      },
+      {
+        "query_id": "q-097529b30a215b53",
+        "equal": true,
+        "response_sha256": "84305514cd0e856e0a9c2a68c9a0f12ce3a3c65c673dd27fc668d52e588b8a16"
+      },
+      {
+        "query_id": "q-097db5f5dc3a5364",
+        "equal": true,
+        "response_sha256": "bf75f5dc9d4ce40d3ad9a3509f520859c8ce0f4d69be41ad9ee97972a4a610d9"
+      },
+      {
+        "query_id": "q-0986da655ca3fcc9",
+        "equal": true,
+        "response_sha256": "9c3b3d00620f9eba50bc873bb25b5d72c0e198e959943684cb57e52c27629844"
+      },
+      {
+        "query_id": "q-09e9ed61ba23d389",
+        "equal": true,
+        "response_sha256": "661341b136bfeacb3f2dd6de99676e80b83587d583deb94b9ebd649fb057d1b7"
+      },
+      {
+        "query_id": "q-0a27897719d94abd",
+        "equal": true,
+        "response_sha256": "ede2639bc2a89397ced44e4dcfea5f78fe744a2ee8f9087fd3487bfa59afbd3f"
+      },
+      {
+        "query_id": "q-0ab9a52908c99e71",
+        "equal": true,
+        "response_sha256": "4b70c1dc4c41aeed24b6bc7f39f9abffe1216b611c0d08e27cab46d4fe555231"
+      },
+      {
+        "query_id": "q-0abf36158eb1a696",
+        "equal": true,
+        "response_sha256": "ec8a0afd6317ba803d0df83ad724e4b7d14828b41dc83f501ead5a01be4dcc43"
+      },
+      {
+        "query_id": "q-0ae9519910a70633",
+        "equal": true,
+        "response_sha256": "943a8d0bed0cec7a12fb22a1f1c2ed2855cf1e1bb757799e0aa03b161a161ce3"
+      },
+      {
+        "query_id": "q-0b593f7eb1be9968",
+        "equal": true,
+        "response_sha256": "5a17a1c0deea1c18941fce7731ee0eb2c266323730dca01a3df2985cc76a89b2"
+      },
+      {
+        "query_id": "q-0c61a3a8640658bf",
+        "equal": true,
+        "response_sha256": "ffa3174f59139075e2382138f63acf2a7f2b125bab3c8aec2bdbeb91487b8d9b"
+      },
+      {
+        "query_id": "q-0cac435b788c5b41",
+        "equal": true,
+        "response_sha256": "664ff951cd95565ff9901c9a9adddb5d799b8958c2af2e0dc2ada75bc079e6f4"
+      },
+      {
+        "query_id": "q-0cb5176f05bd0f45",
+        "equal": true,
+        "response_sha256": "6137d031bbb839a235db9ce38d5cd9ba16beff5e59350dd9e9b0960013faeb78"
+      },
+      {
+        "query_id": "q-0d61723b6e52176f",
+        "equal": true,
+        "response_sha256": "0e3fb19dec0ba20406bba7103b865956535483a3a848fa4dff60012645da9e2b"
+      },
+      {
+        "query_id": "q-0d624b17da93e92d",
+        "equal": true,
+        "response_sha256": "8e435602ccefe005330fc798f29d9d660b84c9d4d47fe92f8fbd3dddc86e4600"
+      },
+      {
+        "query_id": "q-0e254bdeabd2efc0",
+        "equal": true,
+        "response_sha256": "22d3cbc751347a041254e68364558429b861ecf0a16d31a86f13d76520b917ce"
+      },
+      {
+        "query_id": "q-0e667253681fdc35",
+        "equal": true,
+        "response_sha256": "7b8e25114a131c3d3040d06a6c01d067c802f0157f2c44a9c1652ff0f1f4a6c4"
+      },
+      {
+        "query_id": "q-0fe8679f9c7eb885",
+        "equal": true,
+        "response_sha256": "824941b79a1cbc3b21f83c6c1c7680e21f6ff1e51c278cfb521f827d25418f68"
+      },
+      {
+        "query_id": "q-1007aaa208ab5548",
+        "equal": true,
+        "response_sha256": "0d1077d201c22589241e73f6b5798bc873cc09da92a3e417a8966593050359d8"
+      },
+      {
+        "query_id": "q-11027ef9d1167988",
+        "equal": true,
+        "response_sha256": "6fc4617a47f220f420102e8a98ed5f661f49ce399ca7db85470e9de8fe1278a8"
+      },
+      {
+        "query_id": "q-11782ef028585c87",
+        "equal": true,
+        "response_sha256": "eae3f525a1a58c847028ab984f830b02f8d8b02278e5f008cedc5bd3a67d6d54"
+      },
+      {
+        "query_id": "q-11bda292b695859e",
+        "equal": true,
+        "response_sha256": "01f04d35e1007cab0a55a80267a016c8119f2846fae122f8715cad32b83dc392"
+      },
+      {
+        "query_id": "q-1262f61e0c899e1f",
+        "equal": true,
+        "response_sha256": "0d4d620d0d49072536cb601520ac134de35f1bce5e89e2aa2a0681ea6a3a65e0"
+      },
+      {
+        "query_id": "q-12c916e17119fdff",
+        "equal": true,
+        "response_sha256": "d06cecc819d46837fba5d6633c7810ced7ddba1702b91dab2ba6ae28df4c718a"
+      },
+      {
+        "query_id": "q-132b694c74a223ba",
+        "equal": true,
+        "response_sha256": "d4e5622b1e3c1d00b615f8e9dd69f8c49500154996a9b9e15fe65ce2f3d5bbb9"
+      },
+      {
+        "query_id": "q-137790d809889eea",
+        "equal": true,
+        "response_sha256": "bea21c20e13ff961d2f549a24ceaf0433faee24f6bece90609bb8f3d5323c8ea"
+      },
+      {
+        "query_id": "q-149c3873c32e8d2b",
+        "equal": true,
+        "response_sha256": "af67ad933828b8fe4e140858781ef8a7acfdcec837fa49512d27be2e79cd7e51"
+      },
+      {
+        "query_id": "q-15f2571187285ff6",
+        "equal": true,
+        "response_sha256": "431dd7b8f87a34d09324661d1540ec18b7cdb84cc164716476d03a099c358f73"
+      },
+      {
+        "query_id": "q-165cbb67ae658400",
+        "equal": true,
+        "response_sha256": "154eb60d3aa4485c37fd5a6d589fb8acfd1d850235f4d3306a3bb76b53bcb41c"
+      },
+      {
+        "query_id": "q-16dc9a16e9d0169f",
+        "equal": true,
+        "response_sha256": "a227c07fcf308bbd8e3a86506fb77a6e4e3fc2c9fd47c38736214ad34f942746"
+      },
+      {
+        "query_id": "q-1706197e3402cf28",
+        "equal": true,
+        "response_sha256": "cc6c6ecf9db2fa13e00d993644670535bbe6a34125f37b7f4b1df055817fb210"
+      },
+      {
+        "query_id": "q-173fdc50c50f2da4",
+        "equal": true,
+        "response_sha256": "d0e15f3db5d399201ea535563d185a4e88c2d1d5adeb3af743719cf5c45181f8"
+      },
+      {
+        "query_id": "q-17b6b24688d8d20a",
+        "equal": true,
+        "response_sha256": "0dfc8c92d7a652969635233c35c42ea745e8c30826f024a9bdce3bd79df51c98"
+      },
+      {
+        "query_id": "q-181088b4b1b68a8b",
+        "equal": true,
+        "response_sha256": "95347d8454f23d735a39245b3066829a944ba5e474e75a8ece03a32b82e7e38a"
+      },
+      {
+        "query_id": "q-1844e2b895f65188",
+        "equal": true,
+        "response_sha256": "a19b0fff00bde31d031cf9b7f72701fa1f2b3ba9902166d8415de3986dc0e970"
+      },
+      {
+        "query_id": "q-19a8ba06e8664481",
+        "equal": true,
+        "response_sha256": "5fda5465e3209a1359d5c1b37806d9f30ae4ac9316b99ac31e470991141ddf9a"
+      },
+      {
+        "query_id": "q-1a51e6a6a764f9a1",
+        "equal": true,
+        "response_sha256": "91f14c1aa258c663cb69758640f54324a5586c8e785c5fee4b558dac34be9b3f"
+      },
+      {
+        "query_id": "q-1a924997972ca54a",
+        "equal": true,
+        "response_sha256": "d1545fc1500eae68aef7255e11bab24e70966f1af60c30d33e28efaacad1d8db"
+      },
+      {
+        "query_id": "q-1a9eed9397bdf2ca",
+        "equal": true,
+        "response_sha256": "d008b3568a1665c99fde7a14c1f146df0731a5ede78cc1b2fd44b5a65993ebdc"
+      },
+      {
+        "query_id": "q-1b6a0bb88166cd06",
+        "equal": true,
+        "response_sha256": "cb951a261cfe1c9cda803f9c2836a800a70b27b2a80d34239a17fd09f9b5d2f9"
+      },
+      {
+        "query_id": "q-1c90523adf1319fd",
+        "equal": true,
+        "response_sha256": "f29ec6c3347c234dc01e58f8251f749e3f95510a509a72f82a4b5353c1502617"
+      },
+      {
+        "query_id": "q-1ca1b4ac94cc6697",
+        "equal": true,
+        "response_sha256": "b892e39f0911e5bcae705df02580260936c18322bd28dcd7ce59c10b767af075"
+      },
+      {
+        "query_id": "q-1e5ef27f8a3d7b82",
+        "equal": true,
+        "response_sha256": "dc405b875dafd73eb6a3544f4ff62884cd5a7b960a4b8243d8dd2823c6fd1a3b"
+      },
+      {
+        "query_id": "q-1f0ed299b872cd01",
+        "equal": true,
+        "response_sha256": "24fcae9a375f286b8b31616b36cc0b924decb450970650b6571fff142296d248"
+      },
+      {
+        "query_id": "q-20b08956c75327fa",
+        "equal": true,
+        "response_sha256": "f8347418cebdfc3fa9b5f102f4e3ef94a52b93411dcf627924b924b70a97267f"
+      },
+      {
+        "query_id": "q-2196f88ccc48120b",
+        "equal": true,
+        "response_sha256": "7f0ac880de9fa8c2eea0fa5217967ff6a64d45db3d5cff489511d3a3ecdc7fb8"
+      },
+      {
+        "query_id": "q-225c81f4a7d20a79",
+        "equal": true,
+        "response_sha256": "ecdfe9eef833dfb37f1fcd05b247a2c300474ff735e7db1f8a8351cf2083790e"
+      },
+      {
+        "query_id": "q-22c301be8ca1a19a",
+        "equal": true,
+        "response_sha256": "3626d22ce76376526f6b7ecbe284007a6952dec6f2b3b9f242445265c2933d36"
+      },
+      {
+        "query_id": "q-22d7c7f4dd35db3d",
+        "equal": true,
+        "response_sha256": "875342e49677ebb61f6a78ca1c6bb0415d6bb20b3762cf6c28991bfe4fa62902"
+      },
+      {
+        "query_id": "q-22e3b83d772f5d9c",
+        "equal": true,
+        "response_sha256": "be1de75114de50b2110634a4edea4efe6d765c8d7bfd9aa2c240f7237723255e"
+      },
+      {
+        "query_id": "q-22f3722e01219919",
+        "equal": true,
+        "response_sha256": "919ea17c1e02da54ac7c92b2100c1bbf094809cc4fcc97d7ae619b656e11d33d"
+      },
+      {
+        "query_id": "q-2607e9bdcb72e609",
+        "equal": true,
+        "response_sha256": "f3aa27d405f6e356ea0aa7e66e97b4ea125244bae468664a8d534b8fe79c784b"
+      },
+      {
+        "query_id": "q-26cd1400b0911dae",
+        "equal": true,
+        "response_sha256": "05c536bc0cdbb8207f1d30799ad6cc6c41f26e4d9c49bb06ec5444fc626a15fb"
+      },
+      {
+        "query_id": "q-26fced3719b10bb6",
+        "equal": true,
+        "response_sha256": "226bd749bf7eb45a7e82762d4979431ba386c38d6ee99f220b7d1f08635a2550"
+      },
+      {
+        "query_id": "q-2920bfb2abdf9028",
+        "equal": true,
+        "response_sha256": "971faf1b9ed839ad03c8b8ccefd92884f7e2e3d5d66c4618ab759f9322947167"
+      },
+      {
+        "query_id": "q-2a682801fc6698ab",
+        "equal": true,
+        "response_sha256": "e6318318ef2d79daf632925d98f3900cbed465cfca79a29a8d437e60cfabb9ca"
+      },
+      {
+        "query_id": "q-2ad58c4d93fc9185",
+        "equal": true,
+        "response_sha256": "3277b4544ef54c8925f80719140e388131757a3d08519360519f747813925260"
+      },
+      {
+        "query_id": "q-2afc08cc3075bfc3",
+        "equal": true,
+        "response_sha256": "120bf1abd3321cc5151fb08a59004496aedeb3ea2e765d6c583182ec0dd134b3"
+      },
+      {
+        "query_id": "q-2b1c11a869ddc70d",
+        "equal": true,
+        "response_sha256": "c4888211a88da46bbafc2dd63fe2988c0259758cfe9457830795f59f48eade73"
+      },
+      {
+        "query_id": "q-2b6ad74d4e9d5418",
+        "equal": true,
+        "response_sha256": "0ab47800240625d331e2b7fc2744757db6d5aa13339c730226741cbde64f3456"
+      },
+      {
+        "query_id": "q-2b915360dbccc7ed",
+        "equal": true,
+        "response_sha256": "1780ac1c3ca3a8d9f4d5275f1ae95d8b6faa9f2db15c65f36feda6c911143f7d"
+      },
+      {
+        "query_id": "q-2bcc377badd1f4a4",
+        "equal": true,
+        "response_sha256": "81e9aabd7a79074dd36b897d5448da3d14a1168fbda6df621d8a72f625b2a8d8"
+      },
+      {
+        "query_id": "q-2c362685dc6480e8",
+        "equal": true,
+        "response_sha256": "bc5fc22dc1d9cf6097978ce6c831a96c5db2e144507d44660f9d08cee1253a33"
+      },
+      {
+        "query_id": "q-2d2e273047f1a917",
+        "equal": true,
+        "response_sha256": "26dc85fcb21e52e1d6576bd59c9262712d665f413dfaa3df1b998cb358dd331f"
+      },
+      {
+        "query_id": "q-2d944a70870d0f0e",
+        "equal": true,
+        "response_sha256": "26170b12d82b9786d18747f1b0ca2b11fe9c52a5d486f92b5f34de920fd46cc0"
+      },
+      {
+        "query_id": "q-2deb09d7235eaec3",
+        "equal": true,
+        "response_sha256": "8dabbd9512cbb9315f58aa5e73b144c273fb864845ec48308f2cf18da9407e39"
+      },
+      {
+        "query_id": "q-2e076f3b448742a1",
+        "equal": true,
+        "response_sha256": "7a5effec5d6beff0aa7a3301a7f853167615303b343779a286a377ba5fcc54df"
+      },
+      {
+        "query_id": "q-2eda7a570b8534b7",
+        "equal": true,
+        "response_sha256": "cee83b0de2be57ecddc9b8a5dfd2c55ef0d08668adf53f4f3ca575286dc5d6f0"
+      },
+      {
+        "query_id": "q-2f3af117bb3a9308",
+        "equal": true,
+        "response_sha256": "0868c2cb7fa717f6d60f74d310a76eef894d67a02aaa28e3787a8e431cc7e920"
+      },
+      {
+        "query_id": "q-2f6c9916b29bbf8e",
+        "equal": true,
+        "response_sha256": "de36653b456f170fc21c6319c9424db5a13ecaeb1135a7c6ea80c5d7f9b8b4d7"
+      },
+      {
+        "query_id": "q-30317eac141cbd82",
+        "equal": true,
+        "response_sha256": "f4ca08b4ca181d710e0fe213a32eb7ea35c494849c57fcc224bd2582924dbb4a"
+      },
+      {
+        "query_id": "q-31381925da0b6ea0",
+        "equal": true,
+        "response_sha256": "d3f602722e85cc58880cce15338ab7937b70c60efc974b8c7d97bbff4ef61211"
+      },
+      {
+        "query_id": "q-326b96d7dd29737b",
+        "equal": true,
+        "response_sha256": "92c033ba514345efc9e8521ffaf38fb88e4a9295e9b057b1c23e621ea449caea"
+      },
+      {
+        "query_id": "q-32d4b20eb8e0e4ec",
+        "equal": true,
+        "response_sha256": "8fa76b4cb86dc4f4cc2d4ed1bd1a2c827348c2b7632198fbfaa9b0a5700e7563"
+      },
+      {
+        "query_id": "q-32f9ee9ceaca826b",
+        "equal": true,
+        "response_sha256": "da43de0fc8a1441a2fbd52339e5c27272cb5ad113bd8e2d2ce558915fd2bb2c9"
+      },
+      {
+        "query_id": "q-34bb74bd93d585e4",
+        "equal": true,
+        "response_sha256": "ec7309f5e2959548c3794063d5e500e6f90bc3675e89b9a36134b3d9cba4ff47"
+      },
+      {
+        "query_id": "q-34d2f4df6e923e1b",
+        "equal": true,
+        "response_sha256": "fd1e965a06ba470191e028b85c84540a53c57b3b384bc973b89be1e7eee95316"
+      },
+      {
+        "query_id": "q-36aa4e0ff889b99b",
+        "equal": true,
+        "response_sha256": "6441825293126cbf85c398efc58c012560dc5d36f87ec49bd19255cdd49a6ff7"
+      },
+      {
+        "query_id": "q-3762dc0e86760e3e",
+        "equal": true,
+        "response_sha256": "2e3a80fbba14663f653cb8d0c674d1545cc573438c9a94af551aad456a5cfe36"
+      },
+      {
+        "query_id": "q-3772231b073b9d7b",
+        "equal": true,
+        "response_sha256": "18c0149b06bc86b7f5631c7686a863653a90445daa8fad6189626beed48f03e8"
+      },
+      {
+        "query_id": "q-3838456b4065e2fd",
+        "equal": true,
+        "response_sha256": "2a65a63e057827f49320ac9e456d2ee3b3e862897abb3882c26172c0dad40a53"
+      },
+      {
+        "query_id": "q-3a75c7ec4f3846a7",
+        "equal": true,
+        "response_sha256": "1be2c4c99a00476e85d2272a4bdf65a956d62071f30e9d95944ad178a8fdc71e"
+      },
+      {
+        "query_id": "q-3b91d04acb49f096",
+        "equal": true,
+        "response_sha256": "2d757603f1e94f0f50a9497204ee833426158c77e4a7aa02178254198327dc5f"
+      },
+      {
+        "query_id": "q-3bf68961646007a3",
+        "equal": true,
+        "response_sha256": "06c9d52dc08f564db7bd00761f20c45ac835e9bacbba81f2236314d27cb24beb"
+      },
+      {
+        "query_id": "q-3c81f1055dd898b6",
+        "equal": true,
+        "response_sha256": "100f12a81bec030ae47fecd85a6bb113ef40f820c35660427f33bca0d7bcf1f6"
+      },
+      {
+        "query_id": "q-3dc17d55cc4fb70e",
+        "equal": true,
+        "response_sha256": "4c46666d75d6f63d1e50415dd15012a54a79f662d09cbdc250cb679acbfeca77"
+      },
+      {
+        "query_id": "q-3eb3b95b34bc3011",
+        "equal": true,
+        "response_sha256": "dfa1ffbae36646f518ff6f0bf3b8dc73c67d345c9a81851291816c22d3506ecb"
+      },
+      {
+        "query_id": "q-3f21779ea9907ddf",
+        "equal": true,
+        "response_sha256": "153c9909141a0320701635a2f438ab25d3fea42f47bf2ae556231e842944bad5"
+      },
+      {
+        "query_id": "q-411c6bb6323bd755",
+        "equal": true,
+        "response_sha256": "13fcc57d90e7b9ce19a1f88d0c220cc37d0023acb3227c10c85d73fe2853d886"
+      },
+      {
+        "query_id": "q-4139534cb1bc2c61",
+        "equal": true,
+        "response_sha256": "c2ad7aaf7b5238665d87bb4722f58dfa3a4c6d1636e0d37025a2921219cdde2e"
+      },
+      {
+        "query_id": "q-423fb7bc9a7e2d31",
+        "equal": true,
+        "response_sha256": "a3c9fc01ac1f01fcc0e1ac18d54172326a659198f8e0c5a03e6146afe6065080"
+      },
+      {
+        "query_id": "q-425d15e9e73066cb",
+        "equal": true,
+        "response_sha256": "5517f3e40ae9a8ebd28e0ea3e0205d8a7da840324c5b5dc74867b0e412d29ac7"
+      },
+      {
+        "query_id": "q-426c1c0da5655098",
+        "equal": true,
+        "response_sha256": "381400f654ce40b3034a4ff07e1989a344a21ef180dff7a1d27ecfa1ff152286"
+      },
+      {
+        "query_id": "q-42a83f511fbc808a",
+        "equal": true,
+        "response_sha256": "16525944e19781c9201d304bc651d8212a3a2c5b36f977932f100263358e4b65"
+      },
+      {
+        "query_id": "q-4338e0419ce90e66",
+        "equal": true,
+        "response_sha256": "48bb5a07465fb3f728aece6f701010f0203768767b6c678c62f631a251d21138"
+      },
+      {
+        "query_id": "q-43c218ed4f18bbe0",
+        "equal": true,
+        "response_sha256": "c343d770bc3df7d732427332f9de4ae2e4421c4e59fbb9bcfbc0fb3220244e02"
+      },
+      {
+        "query_id": "q-450f85fe12b4b03a",
+        "equal": true,
+        "response_sha256": "db80052d2aac7205e1bffc772075e42a6dba569ed83d7a418e518036ca16513c"
+      },
+      {
+        "query_id": "q-46614e600c04e747",
+        "equal": true,
+        "response_sha256": "a2f5f6b58b0b2d1ebf5ea1585e19e910748bead59fdbe9fe7e3bfd43872d4d58"
+      },
+      {
+        "query_id": "q-46a2980f2fdd27e2",
+        "equal": true,
+        "response_sha256": "9ab3ec988bd4d22a7fa8207e04eb467a8c7e023a69cced40eea3b212a9da4673"
+      },
+      {
+        "query_id": "q-46de5870a0cd6f3e",
+        "equal": true,
+        "response_sha256": "b276d595da5146248f4c398ed309d597754b14e7bbe264374287c107738c3fce"
+      },
+      {
+        "query_id": "q-46e913366c2e14ac",
+        "equal": true,
+        "response_sha256": "11dfd162b337a294c5d888b38ea6b9dc9f45fb5e0998ade43ae8481d1e2e995e"
+      },
+      {
+        "query_id": "q-47a2b2149ab7d219",
+        "equal": true,
+        "response_sha256": "edb53c1cad19f520d6c6797f3f3be339eaa49ac9bdfb528593b933ccaf8d2561"
+      },
+      {
+        "query_id": "q-48762a80a01506ba",
+        "equal": true,
+        "response_sha256": "78fdbaa02063b5b07887a5388b0577d6a8868c94133c31a1117b3752c67acc4d"
+      },
+      {
+        "query_id": "q-48dffc067abb8af0",
+        "equal": true,
+        "response_sha256": "86900c7e657998a329bcf830da6dfe28ad73a9ba5f97fe057847d4a5b2d4ed26"
+      },
+      {
+        "query_id": "q-48f04a0710f35d0f",
+        "equal": true,
+        "response_sha256": "8537a1251aa720abf304ac2f42966771daa17a592fd04bd06534435dd1cc3351"
+      },
+      {
+        "query_id": "q-4943564fd56b5c67",
+        "equal": true,
+        "response_sha256": "e8be38ecf16809bcdf9e8590857a29bb1628d07069b4e422e6ba2a7e9421435b"
+      },
+      {
+        "query_id": "q-4974193afaee9d1a",
+        "equal": true,
+        "response_sha256": "407a71b0415f38fa64939fb650c0a934a8b544fcccaf84f85834c3560b2a263a"
+      },
+      {
+        "query_id": "q-49b0aaea93c73a98",
+        "equal": true,
+        "response_sha256": "ba1da143fbcdad1592c3d27db0369f36d294f6c1a766c543955b4a2bf3bfcb65"
+      },
+      {
+        "query_id": "q-49bf822db8d1f33f",
+        "equal": true,
+        "response_sha256": "ed8523938a7fa167510d23aab32b360dd4e7ae4eb44fe96c160a650b30977340"
+      },
+      {
+        "query_id": "q-4a3abe297309b23a",
+        "equal": true,
+        "response_sha256": "3d058fcc7709bf491a4094b9f3dcc77574a26ef4772ed8a97aaab560b431a0c8"
+      },
+      {
+        "query_id": "q-4a82232e20392a2c",
+        "equal": true,
+        "response_sha256": "b42f6fc991c71e84d3494b151ff88419cc36ed12bc8062218b49b0f701b59660"
+      },
+      {
+        "query_id": "q-4c059f8b65478f20",
+        "equal": true,
+        "response_sha256": "b7dbe5d27c794a2351c4664e066e1aa58dc96cbb2358df4397521918ab29134a"
+      },
+      {
+        "query_id": "q-4c14e4b78da4a019",
+        "equal": true,
+        "response_sha256": "b2c6bd354335248137519978fe33f4b18459873e61294834d177803225a6b5c5"
+      },
+      {
+        "query_id": "q-4c1a35524b78330e",
+        "equal": true,
+        "response_sha256": "10dabdef7e7b82ce1ce2c77931708640a7a6fe9986585e82bc12a6943136c6df"
+      },
+      {
+        "query_id": "q-4ca817a9817ab02f",
+        "equal": true,
+        "response_sha256": "8bb669cf7ef239e8de049de54bae3e6c40c4938832435ce746fa72773af51d62"
+      },
+      {
+        "query_id": "q-4d604618dbf34f6d",
+        "equal": true,
+        "response_sha256": "ad09647a76e27fc22afe49dc4a7591d8aa5339e6e8102727623e2852a7d4949f"
+      },
+      {
+        "query_id": "q-4d96c3fc189d9a9a",
+        "equal": true,
+        "response_sha256": "5d6a70a9b74db612dcec2dbe720c1219554aa40372b17fdec66a2dd3b4204709"
+      },
+      {
+        "query_id": "q-4d9a7e07d8e482d5",
+        "equal": true,
+        "response_sha256": "f2fbcc4acdf7852e9d5fde0a29be79e2f5c181037976171e272bfe432e704176"
+      },
+      {
+        "query_id": "q-4df55a8854552c4f",
+        "equal": true,
+        "response_sha256": "45435b3620c8d98343d2ec7fec87501f9f91e3c318937ed7a593cbca1252d761"
+      },
+      {
+        "query_id": "q-4df9ca37dd70805b",
+        "equal": true,
+        "response_sha256": "53d8ee37502458cb9e0dfde2ed6c74a6c207ae599e9ece8e299971352d5a3e94"
+      },
+      {
+        "query_id": "q-4e47eb5525df25f9",
+        "equal": true,
+        "response_sha256": "c797053edf73b07989e78aa252ea0166a4c529ad46aa4899a76b16b93f4490fe"
+      },
+      {
+        "query_id": "q-4f17267bf664dec3",
+        "equal": true,
+        "response_sha256": "131d324f00db7127b1d451d170b1da63524b3155c941e46f051270b1272451cb"
+      },
+      {
+        "query_id": "q-4f23f208a81f1ee7",
+        "equal": true,
+        "response_sha256": "02ce614ce1dd80ff18f4f0605c3d5adde5a69edcbc3240bb289357d5254b610f"
+      },
+      {
+        "query_id": "q-4f9bb2bdbdc3318c",
+        "equal": true,
+        "response_sha256": "f4253d1f4e1a1ac405194e89802f60f587b9d2364bb36721c174eab59f757cb5"
+      },
+      {
+        "query_id": "q-50fa45e9636f911e",
+        "equal": true,
+        "response_sha256": "82b6c377ba70cb6843c4659ef97a3d93ff31516fa6ed469fac36d9dc70640b5d"
+      },
+      {
+        "query_id": "q-517df3eb24235e3d",
+        "equal": true,
+        "response_sha256": "facde0b06e88b4b23b64a7c6185cfbd73e300d11293d23c7a467ca1f2ba7562c"
+      },
+      {
+        "query_id": "q-51c41b696739cd5d",
+        "equal": true,
+        "response_sha256": "f2baec78c5c2cd5560148571fc03b4ce0cdeafc5af19298c84d8c00440708cf3"
+      },
+      {
+        "query_id": "q-523804bb43a464df",
+        "equal": true,
+        "response_sha256": "06b81e52cfd4216e5edd65702fe3bbc7703fa1a5592661241ea0ab1e263201fe"
+      },
+      {
+        "query_id": "q-5363df8422e896fa",
+        "equal": true,
+        "response_sha256": "8bbbc8f54384736ab5839740bfb2de1c74d3c9ec869a899d8f2bc4b0cdd68c19"
+      },
+      {
+        "query_id": "q-53c015059f7f9ef8",
+        "equal": true,
+        "response_sha256": "35a7c629133588ff4caffb3c5eb178f285abeac5dc3ea712b5cf6f2e56b80da2"
+      },
+      {
+        "query_id": "q-561937fdd6600bda",
+        "equal": true,
+        "response_sha256": "5b26a2506882c101d9d0d9df7e626ff0bb6f69602206e739d9c2e9e3cd84910d"
+      },
+      {
+        "query_id": "q-58ef7c9a1f4da994",
+        "equal": true,
+        "response_sha256": "463e4b1955f9aff08a50d2382a8d03f9c85cbf6a6ca138012f2f398425290e81"
+      },
+      {
+        "query_id": "q-5a33392010446921",
+        "equal": true,
+        "response_sha256": "15e9db42d2ecd24734edf3e181f3d07615ab3358c8dabd5bd644316d783a318d"
+      },
+      {
+        "query_id": "q-5b9c3ab3745f51c0",
+        "equal": true,
+        "response_sha256": "c39209f6438d2c63821053e257337b08c635659163b84028d9df8cbf760fbd41"
+      },
+      {
+        "query_id": "q-5bd2ae1f348d7e8d",
+        "equal": true,
+        "response_sha256": "2d2bd6c3d85acde3e3453412203150f3e8aae34fe5a1f805347d3948c1fe80d8"
+      },
+      {
+        "query_id": "q-5cb3df0276b4e412",
+        "equal": true,
+        "response_sha256": "bc8ae98f7228b68e44bd1b71f97b0448ea62318d3e0b9439c3aec322956c1487"
+      },
+      {
+        "query_id": "q-5d11a402ef9652a2",
+        "equal": true,
+        "response_sha256": "0e9b3f6bb54249354ed519aa5073387f420618405a1d202415e6f72b717b3e04"
+      },
+      {
+        "query_id": "q-5d4d1ac6b296a36e",
+        "equal": true,
+        "response_sha256": "7f548b465bd897db7e4cdd5c5cba033d0bf2c57c46ca468db7f1f687b23b4696"
+      },
+      {
+        "query_id": "q-5db9c7481652dad2",
+        "equal": true,
+        "response_sha256": "ada17153c26efc9d86158799ac174040ef31170a4cdfd6845c295033b98c901f"
+      },
+      {
+        "query_id": "q-5fdf76e171ac761b",
+        "equal": true,
+        "response_sha256": "94a21724c7aa5f9c3c831629e203dbf2b08fe3f8793c6509ffffcd2be0e96d0c"
+      },
+      {
+        "query_id": "q-5ff0f6176af4d548",
+        "equal": true,
+        "response_sha256": "dd2d6fb011506e13dbb2889310c5db827720b18fc109e55c91e8bde0753a9322"
+      },
+      {
+        "query_id": "q-61adc106ee50d615",
+        "equal": true,
+        "response_sha256": "c1fef695ef84cbef2c28c7e2afb76508dc53da11b7f405bd488934a31d00c920"
+      },
+      {
+        "query_id": "q-620ad521df123d52",
+        "equal": true,
+        "response_sha256": "5d1045f99a72f8303aa44d318612085095e4e471225b79b8a3f83931cd628cc5"
+      },
+      {
+        "query_id": "q-623767edb5e5856c",
+        "equal": true,
+        "response_sha256": "5e95867bd126b398834ee22036a9a6234ab86d0ff0bf0cdc81e69e3c6ddaa52f"
+      },
+      {
+        "query_id": "q-62e10974b1ac79e3",
+        "equal": true,
+        "response_sha256": "48efe63a6c172c92dd12fc74c28cef4425836b5cf176aa0c865356ff2b0da73d"
+      },
+      {
+        "query_id": "q-637b72b69243a23a",
+        "equal": true,
+        "response_sha256": "dba1cac40492d32b27703406dac2d1dc7b811d142e8cc796d69de3daa2a0fa15"
+      },
+      {
+        "query_id": "q-65d2b4217f3620a8",
+        "equal": true,
+        "response_sha256": "be4dafbe18ade2b0be1c04bffb2aa5cf776196a558c43d64ca229e7a2faedcb4"
+      },
+      {
+        "query_id": "q-65f2043bc686fd64",
+        "equal": true,
+        "response_sha256": "e873cdaea65c1058fb1ad73c75b862382d52fca4787dd9e6e74b90f9bf11505f"
+      },
+      {
+        "query_id": "q-6608167fd131ae77",
+        "equal": true,
+        "response_sha256": "430cae6b910eea0bb343106a71e42cb349b16f82b7d86c9e0e5c177cd6368592"
+      },
+      {
+        "query_id": "q-6694be6febbea25e",
+        "equal": true,
+        "response_sha256": "e2373e744b5b74242bd250fdd42c0aa7f07380433bec2d814d7c0552eb680256"
+      },
+      {
+        "query_id": "q-66aeeaabf38e966e",
+        "equal": true,
+        "response_sha256": "97f51fc81102bc3d3d44ecaca2b598a4fc54ccea7eeafb3275a0aa742bf96267"
+      },
+      {
+        "query_id": "q-67166862bbb755fb",
+        "equal": true,
+        "response_sha256": "5100a46b42ead7511dfa2125f237655c876d540dda21e40d9fbf3afaebbd872a"
+      },
+      {
+        "query_id": "q-673af655dec42b0d",
+        "equal": true,
+        "response_sha256": "5017db1423622ea68abf58e793313fe71052e67f95845d132d0aa41ae62c37e8"
+      },
+      {
+        "query_id": "q-6740162bf35d8ecd",
+        "equal": true,
+        "response_sha256": "69db8318964dc9db1b322d4e87b7dd0cffc20bdc088ffa79c854e0bdfe4247f0"
+      },
+      {
+        "query_id": "q-67b3628ce2802ff7",
+        "equal": true,
+        "response_sha256": "2f2a6ed155440aaa93500bea94798b0d71150bd8ef6d75f82b7c323b2d1a77f1"
+      },
+      {
+        "query_id": "q-6ac69421491587f7",
+        "equal": true,
+        "response_sha256": "e5fc4e1726b94ed7dfd8713da2ecae9c1c70a83fa0939f986d1856fde1ec8907"
+      },
+      {
+        "query_id": "q-6acd055a65f7c510",
+        "equal": true,
+        "response_sha256": "150b95f9379b047ad52302ce054025b58df885d57fa60e777ec207d31fdd3418"
+      },
+      {
+        "query_id": "q-6b384ab4ea932816",
+        "equal": true,
+        "response_sha256": "68307bce2953def061aa9d81362aca6673052d4c3e08275c7971098fc97e3832"
+      },
+      {
+        "query_id": "q-6b8218a9f41a5dcc",
+        "equal": true,
+        "response_sha256": "a52620cac5f1f569d9239eea4e359560b401a3a18ce819cf1d0d60a94399b24a"
+      },
+      {
+        "query_id": "q-6baf8d3a870db6c3",
+        "equal": true,
+        "response_sha256": "2fc1b974cbaad0cfe6581e29c10c03214b295013363b958a3d2c366f5dc7b4ef"
+      },
+      {
+        "query_id": "q-6c4b7b6c98ac4be8",
+        "equal": true,
+        "response_sha256": "759de2743aaa9f878ef0d1c2acc4372364d1e929eab2156a8bc96f536c70de6f"
+      },
+      {
+        "query_id": "q-6d1b5b8248aee679",
+        "equal": true,
+        "response_sha256": "e4c95e720de3e97d669552431043fc6f803a85fe8c53190eaa0153b111e17f41"
+      },
+      {
+        "query_id": "q-6db2ad34fbb190fd",
+        "equal": true,
+        "response_sha256": "7919b084881adc67ad89cf25675c62e99e8efb10e557d89f5241f482318ee252"
+      },
+      {
+        "query_id": "q-6db6067b57da88bf",
+        "equal": true,
+        "response_sha256": "0edb301ca9aa8a7e91defcbc09bfc31b697f55ef2dd0de5d25796eb0944a21d0"
+      },
+      {
+        "query_id": "q-6dd57958399210ae",
+        "equal": true,
+        "response_sha256": "9b40a61187bb25556b011824d096b4169d999d5822a0cfdde3c56bf19e09966a"
+      },
+      {
+        "query_id": "q-6dd68ca9790e2da0",
+        "equal": true,
+        "response_sha256": "3e60dcb753b24c9753cb69ba2a4c1977254766657ab85750ff379af5b3e95af5"
+      },
+      {
+        "query_id": "q-6f63b28ced031968",
+        "equal": true,
+        "response_sha256": "701ac050cae0a9d50285e7a551a566db50b86b9dc3ea9b6b31cadd4106a24d78"
+      },
+      {
+        "query_id": "q-7046ebeaf064a62b",
+        "equal": true,
+        "response_sha256": "65ff5c729c54c25546829d1da0366df3d7c0eb7c7bfface542cc8ffad29c0f9f"
+      },
+      {
+        "query_id": "q-70d198435a505be1",
+        "equal": true,
+        "response_sha256": "a8be10921f79f2942f97372e6b18983689be89bd5b220f853786d8270b70314b"
+      },
+      {
+        "query_id": "q-70ec99431cc51eac",
+        "equal": true,
+        "response_sha256": "68607572abd782717ca59bd37400aa29695f84887c4d21c653a09bf0df9bd068"
+      },
+      {
+        "query_id": "q-71469b5500982b13",
+        "equal": true,
+        "response_sha256": "db0ec06d5e8113fba5854647cf1ee251e4aa1fcabde68cc9d6e96a90eba3d6f7"
+      },
+      {
+        "query_id": "q-716383ac2e242cea",
+        "equal": true,
+        "response_sha256": "63ae2bde783ec62c73f60efcf800cfeb95e16d282dad2b2c0cd34d4071346422"
+      },
+      {
+        "query_id": "q-7184fc94c2871b7c",
+        "equal": true,
+        "response_sha256": "e6d9db04107049b56665d7be8df2dc4b84924bfc5b5197cf97552fb2c2c8e82c"
+      },
+      {
+        "query_id": "q-719d18735c9607c9",
+        "equal": true,
+        "response_sha256": "1df64faa41e4948431f0a470c04b6c984b11f3832fa4598926c7a0487bc19fb2"
+      },
+      {
+        "query_id": "q-7235a001817cd3da",
+        "equal": true,
+        "response_sha256": "79dd060a289731127910a34eff04b5bd6845e85d284267ebf464a1a2f14999ed"
+      },
+      {
+        "query_id": "q-7246d1b74409d8b3",
+        "equal": true,
+        "response_sha256": "483d5b2cbcc88d6fccf26f9358e060b76cff38caa5c4f7afc6b63410b8069ad0"
+      },
+      {
+        "query_id": "q-72dbfe658a8a655b",
+        "equal": true,
+        "response_sha256": "39a6bcbb9a76e659ef2f732949f3be6819797ba65f035567dfd1df7e34a28490"
+      },
+      {
+        "query_id": "q-734cf2c1eff9a2c8",
+        "equal": true,
+        "response_sha256": "bc3cd594f7b4ded14939e057b06246b1258dc9b3e9e7ced239bbe0bba512954c"
+      },
+      {
+        "query_id": "q-7433aa089b89b238",
+        "equal": true,
+        "response_sha256": "7a190bc14ff707c3d84ba7356ac303161e96f5bda005db150443eb777c4731f7"
+      },
+      {
+        "query_id": "q-749e7fd9f9f9bf81",
+        "equal": true,
+        "response_sha256": "df150c74a002c59f785b43b86dcd9b8582d9c6c9f948afbd9b9610af935e6eee"
+      },
+      {
+        "query_id": "q-7507af0110a71522",
+        "equal": true,
+        "response_sha256": "e2ead53f3f43531aff08f2c8008535b9485fc3057343fb665adfa88fbd3631cb"
+      },
+      {
+        "query_id": "q-750b6314a6ad0f87",
+        "equal": true,
+        "response_sha256": "22401fe3247b168a8aa665a12d0aa3d0ec2e1cac94b3a265ca764df6629521f4"
+      },
+      {
+        "query_id": "q-752f7b5fa544486d",
+        "equal": true,
+        "response_sha256": "490d677572a2b563cb76fee941a079feec788c2ce74948870259b623967d211b"
+      },
+      {
+        "query_id": "q-753e48d84e0a11b1",
+        "equal": true,
+        "response_sha256": "bd87f038a2ba1bd3be2d7b46f8d86c330a29f68436b300444a86c9f6035bc14b"
+      },
+      {
+        "query_id": "q-76efd7c8e6d39f48",
+        "equal": true,
+        "response_sha256": "07d1dc21ab4eb742d994e49171497ee6c19d804ef4dea145f26a027f216ce748"
+      },
+      {
+        "query_id": "q-77534b712b086bca",
+        "equal": true,
+        "response_sha256": "8b651dc9796a02c2a2594408578e4459ba6bf997ec86f36df26c7b9464910e91"
+      },
+      {
+        "query_id": "q-779aed6d6028a86c",
+        "equal": true,
+        "response_sha256": "2c3ff128bf6d1ccde4faef6ade31b4e547dc95729ca9c5a3de69a180e0d55247"
+      },
+      {
+        "query_id": "q-77ab2349b099bb25",
+        "equal": true,
+        "response_sha256": "b0f09ca19e0803691d4dee7a7cb2ea2313834c3edb2eebfef82c23a2ee07fc6a"
+      },
+      {
+        "query_id": "q-782fea32447b3c2a",
+        "equal": true,
+        "response_sha256": "163573672de3b489e08e5ea9b4616cc14ddecc2e653a5b09e426ac1d5050d625"
+      },
+      {
+        "query_id": "q-79bd05f99c062abe",
+        "equal": true,
+        "response_sha256": "e0331a2703d1f23ae2e8c0d0d7f35bb4c6189e87d0ba303234f35e50efd4888d"
+      },
+      {
+        "query_id": "q-79f632d234c6a191",
+        "equal": true,
+        "response_sha256": "c25200ee61a9ff7e09c292d2af61070219c05066ed5b39b5397f29acc469c87f"
+      },
+      {
+        "query_id": "q-7abb3c0d8b6f01b8",
+        "equal": true,
+        "response_sha256": "3361e7a4a5b089dee76b5f6f977226c5234c01aed1086e23b29c2ab7bf80ff5a"
+      },
+      {
+        "query_id": "q-7b6abb0997522706",
+        "equal": true,
+        "response_sha256": "acacebbefd7d15d9804174f9f14b3317497b3088a820dec44a6a6002564c2d32"
+      },
+      {
+        "query_id": "q-7c2a02d1abb9074e",
+        "equal": true,
+        "response_sha256": "324b23094fbaa0ef72a38ab52dbaf462de3bad9e62ef2e98abe6308004f89385"
+      },
+      {
+        "query_id": "q-7d320f4e9b28e999",
+        "equal": true,
+        "response_sha256": "9f578b258e71531f154e773a202020563a5f92e7b702d8af568a5759bcf6da7a"
+      },
+      {
+        "query_id": "q-7db2af8171e7d079",
+        "equal": true,
+        "response_sha256": "a2915abca0a45f17e1862cdf78652287f5354a1f1ac146a9be4c76c406eee4d5"
+      },
+      {
+        "query_id": "q-7df34e1084062ba4",
+        "equal": true,
+        "response_sha256": "17e9ec5432ae798c5c4d482382883186734addbcee50fa1570c62821ca5495a2"
+      },
+      {
+        "query_id": "q-7e81689992ef3bff",
+        "equal": true,
+        "response_sha256": "346464ba4e66d2f16ce054201c7718c478beb47a5f83b4be847f359434b1a6e1"
+      },
+      {
+        "query_id": "q-7f7f09841472fd2e",
+        "equal": true,
+        "response_sha256": "816b93d8e9530eee891f5047bd26bb61b82fc333bd6737f059aa5b5e0ee9ae56"
+      },
+      {
+        "query_id": "q-7fc5d474f911bee8",
+        "equal": true,
+        "response_sha256": "05c39fa6037602e32a111d84b9dd13670bc5dc5f128eaec06639c62941a68d4d"
+      },
+      {
+        "query_id": "q-801f580cae33d69b",
+        "equal": true,
+        "response_sha256": "10bb67e376b7989c11a971bde3163d9c9b0da2533493f82884cb1ed173421d86"
+      },
+      {
+        "query_id": "q-817b396c0580149b",
+        "equal": true,
+        "response_sha256": "a61a797987388f0c50a4a1065cebfde8dcc11e7074242cfe30982e7e97499e57"
+      },
+      {
+        "query_id": "q-820cc58495be201b",
+        "equal": true,
+        "response_sha256": "39a8056b021c7caef26bdf243e2d2d01ae4a0329d88e5bc437c1dfcc56620b3e"
+      },
+      {
+        "query_id": "q-82200542a91bd3c9",
+        "equal": true,
+        "response_sha256": "0d5dfec540226cbef9d9328fadc63586d01e13330a27cd49b2b2f725133242dd"
+      },
+      {
+        "query_id": "q-834a0f6ffcdfc8e4",
+        "equal": true,
+        "response_sha256": "5fbf34af0009cb45da9466813d5bb95454b65025c0fede394755e81c4e5ecf9b"
+      },
+      {
+        "query_id": "q-83e5f196c5a70a9b",
+        "equal": true,
+        "response_sha256": "cf216d17f8fe5861569c5749813a9ff86cc3bcf0ab5138a5186dfbdb7ac81614"
+      },
+      {
+        "query_id": "q-846413694275c41a",
+        "equal": true,
+        "response_sha256": "2237fd9ea41282cdff87f9c4bd14815b22de987e5a05e93d80b3784e4fddfee0"
+      },
+      {
+        "query_id": "q-84bb0bea1233a3a9",
+        "equal": true,
+        "response_sha256": "379234938f7bf67e83940cb4b50d1ef1ea2cdb1a44b0b031cca8bd6c5a754482"
+      },
+      {
+        "query_id": "q-852498df2c6ef89e",
+        "equal": true,
+        "response_sha256": "165becb37ed8ce993f25fa751adea5dea63e96b8bb95b6a05c4f9288f36cf19c"
+      },
+      {
+        "query_id": "q-857119eda3741478",
+        "equal": true,
+        "response_sha256": "42aeca99e1538c91c07d5a344248c73d6e7593c09b84846b067e069939fd212e"
+      },
+      {
+        "query_id": "q-85ea4e161b7e3168",
+        "equal": true,
+        "response_sha256": "dc169cfd9c47da87df018ee005e5a2bb86128eeb9348c47e642090509dffdd8e"
+      },
+      {
+        "query_id": "q-862f1123581ba5e6",
+        "equal": true,
+        "response_sha256": "e8d48ca1bbca9233b3c6cbae46ccc0ad4e7ea6edbd9997a4f16cefb14ebd1a16"
+      },
+      {
+        "query_id": "q-864fe2c8257ce370",
+        "equal": true,
+        "response_sha256": "82de818fc59fbb3a80a64683ad5f686caa036817ecdcf9594d574ee128d01352"
+      },
+      {
+        "query_id": "q-867bc3d88097323d",
+        "equal": true,
+        "response_sha256": "c63c26d393cfdfae198407b129ebe1b04782920a62a6510485174729cbf0daa7"
+      },
+      {
+        "query_id": "q-86b02a76c40cedf7",
+        "equal": true,
+        "response_sha256": "5b773584aada5a027d42143573e6839128725890eddffe34b17421e374093876"
+      },
+      {
+        "query_id": "q-87f3b2fe6d6cd321",
+        "equal": true,
+        "response_sha256": "3fd4dac7f706b386f7695c07211b33aab520affbe3cf48512201e738671baa4d"
+      },
+      {
+        "query_id": "q-883c0915e7c7ed07",
+        "equal": true,
+        "response_sha256": "be04f714c214ccf13d16597956eb1017eacb702b32280b0ab423481706f7de7f"
+      },
+      {
+        "query_id": "q-8a8b1f340e1131bd",
+        "equal": true,
+        "response_sha256": "cb840a05886e7a16e43ca5e5af20bfd1e5eabccbea58641a5507cfacdee76891"
+      },
+      {
+        "query_id": "q-8abf0a64785b3a12",
+        "equal": true,
+        "response_sha256": "bd70c375c815b476e9a1c0c6ea3211d57ecb4393be886e6f5a5c6ca399c2a526"
+      },
+      {
+        "query_id": "q-8b31316287fef519",
+        "equal": true,
+        "response_sha256": "4b9156960d424cf6017414d00eeb86c2017a25de7abd3a8b7b3ddd1545f64dd5"
+      },
+      {
+        "query_id": "q-8b51cca166c57c75",
+        "equal": true,
+        "response_sha256": "2e32ed7de1e51811073bf522279da049b304b9a83f2ad88d281ce4684681c39e"
+      },
+      {
+        "query_id": "q-8d44e81b66f8062a",
+        "equal": true,
+        "response_sha256": "ae19bc6090e56f4f2e03160b280857d071897847d1ce2c67db986dcc47a33738"
+      },
+      {
+        "query_id": "q-8d506b9bfd0fd0ea",
+        "equal": true,
+        "response_sha256": "c1b802d362b92b09b0e2ff73526288e49ce16bfcc9ebc042c102ba09f01ad495"
+      },
+      {
+        "query_id": "q-8d7b727b2d99d8cc",
+        "equal": true,
+        "response_sha256": "b6154f1f70181943f106e815190228cf49bc0314b19ace41aadd77301fa711dc"
+      },
+      {
+        "query_id": "q-8dc6b2cbd2f2b8f7",
+        "equal": true,
+        "response_sha256": "d5feca3a6c7b6dc3dfba6dcefccdc396498670b67027c924cb33be4bed3e1b38"
+      },
+      {
+        "query_id": "q-8e0e32dff5527f64",
+        "equal": true,
+        "response_sha256": "e65781c3035ad902c86d0852907fd053452063a4a974ee6b014bb7232b531973"
+      },
+      {
+        "query_id": "q-8e1a80dec20ebcd2",
+        "equal": true,
+        "response_sha256": "53bd2c30343dadf7ee8935ac885bdc291daa8b2a33fb8ee66da728c5beabc521"
+      },
+      {
+        "query_id": "q-8fcb69153ffdf8ad",
+        "equal": true,
+        "response_sha256": "528c2de98c41184ca4fc766b9078eb3eaf52463e0591a06217aec6dee93d658b"
+      },
+      {
+        "query_id": "q-90f4783933f7d70f",
+        "equal": true,
+        "response_sha256": "83df5a73f1227ec3d2687224acb2b30b59739e4b53e328a023d31610557b6d3d"
+      },
+      {
+        "query_id": "q-9151beda8dc432af",
+        "equal": true,
+        "response_sha256": "a5e19a3a8bb002e265b48e32cfeac0353dc8748b198a1009eeb4a2bd8de647d5"
+      },
+      {
+        "query_id": "q-915ef338a8d83d85",
+        "equal": true,
+        "response_sha256": "58896aa6997258d3be19e662f4e371cd0f1f5e9ca8e7b8cabdc6b192b50d8c0d"
+      },
+      {
+        "query_id": "q-9190ba705ecfea13",
+        "equal": true,
+        "response_sha256": "fe08c6878d50a107fc463f9e857c2bed0b976fbe8653ed0b9f5a9bd8a243ee3e"
+      },
+      {
+        "query_id": "q-91a8209de2710675",
+        "equal": true,
+        "response_sha256": "3201a2a38fa7dd7b9927ffd451cdd6c36410dc6dc6849c221f31d6bcda618993"
+      },
+      {
+        "query_id": "q-929e2a019df0e964",
+        "equal": true,
+        "response_sha256": "dd40171431d4cf13505c15d6e3800bcba01e887c502d9707a1a0c507a84f3b65"
+      },
+      {
+        "query_id": "q-9316102fd06c375a",
+        "equal": true,
+        "response_sha256": "2fc252791ac8f2c6ced427db13a7e87131a8a1826f6b2bca201762d5f19f43fb"
+      },
+      {
+        "query_id": "q-945271ea41d7a043",
+        "equal": true,
+        "response_sha256": "008c6c88f91e362af1a6ea65041646bc437c3d55f97b1bbb40f492c44f543b76"
+      },
+      {
+        "query_id": "q-94cefbf296744c19",
+        "equal": true,
+        "response_sha256": "2478ccbb6c07f1f20a17bd28c1ce8c98ba48201ba554dbfea33cb455a8cde87c"
+      },
+      {
+        "query_id": "q-95ba852383b2d967",
+        "equal": true,
+        "response_sha256": "99502a2cad8005e3145def83c21132968382cf24d01047bd303ed7ce7cd3f7f3"
+      },
+      {
+        "query_id": "q-96ea5b421f4fe024",
+        "equal": true,
+        "response_sha256": "a95e935bd8f9b27d3513ff21056a3e34c2b701f71ca2efd6e49ed83abef6359a"
+      },
+      {
+        "query_id": "q-9705a8321256e77f",
+        "equal": true,
+        "response_sha256": "29cdb3e48091da373a962d8b5c81bde58885b17757bca1bdc836f8f1b281f891"
+      },
+      {
+        "query_id": "q-971a56ccc9401c73",
+        "equal": true,
+        "response_sha256": "86a43d6bd296e7a212b29c6292327125eb0095383e972540e9cceccdf8252b68"
+      },
+      {
+        "query_id": "q-9751e1877ae924da",
+        "equal": true,
+        "response_sha256": "c8819cb21b93272f3691a5c12e0fce7739492dadd6a3627c60c43ea2bc46b5db"
+      },
+      {
+        "query_id": "q-97fd7489bc991909",
+        "equal": true,
+        "response_sha256": "cadc9b9db7af55447f4d1c97e2db9a9ca9731cd6156a77cb21244f8f2bfed759"
+      },
+      {
+        "query_id": "q-98f5cacdb4b8c7a2",
+        "equal": true,
+        "response_sha256": "0215dc8b1d4c75bcc5c552bc0b45bd2caa490bc4413afa032a059dde676649ad"
+      },
+      {
+        "query_id": "q-99aca3120e7cd6cc",
+        "equal": true,
+        "response_sha256": "9b291d23d881a29fa85b4cbd92d619911f2b235a01ee0742296b6e193b2412ce"
+      },
+      {
+        "query_id": "q-99c44667ce7f4bfb",
+        "equal": true,
+        "response_sha256": "80a6fde3b3f6df858b7d840e62e1a6f9e50deb5d77fbced505c72d2eaf07f0c0"
+      },
+      {
+        "query_id": "q-9ad6932b4b6b7e14",
+        "equal": true,
+        "response_sha256": "5be45a849dc56598b323677166636f74ee73f8fe767996573a70a1d1a42958ad"
+      },
+      {
+        "query_id": "q-9c980b964258d8ae",
+        "equal": true,
+        "response_sha256": "3269bedca8c55687f679f3623afaf6fd1a4917607b43f80477c49dceebeece04"
+      },
+      {
+        "query_id": "q-9d95f803558c38fc",
+        "equal": true,
+        "response_sha256": "c7a31332df8c7019bec3895eadd2e78266de8c841cb3c7b53760c3a31aebdd62"
+      },
+      {
+        "query_id": "q-9e5c47df0b91c2a0",
+        "equal": true,
+        "response_sha256": "56e25ba8e934dc5263cd3659ab93a615917c1c4510e8c606ac7568260d8acedd"
+      },
+      {
+        "query_id": "q-9e63096d2f7f6138",
+        "equal": true,
+        "response_sha256": "174023c068e57747de4c0a13e400171a9d0a9217ab1dce4f20242f5497a0b1a8"
+      },
+      {
+        "query_id": "q-9e66549b487e714f",
+        "equal": true,
+        "response_sha256": "05504376e3d30e1669ba45bc2b66df8c7b8194d6c5d6783f4d9555e5cb17abcb"
+      },
+      {
+        "query_id": "q-9e7e6e547a7838d8",
+        "equal": true,
+        "response_sha256": "1db541f28b0be95438c01b4be147bbccf4d5115aab9090f80e804b3611f3962e"
+      },
+      {
+        "query_id": "q-9ecb929c680af46b",
+        "equal": true,
+        "response_sha256": "be076412b3d85c3a14f25aa254e3b5d2b5e00e02994baf8b7e3f2b14f89c6193"
+      },
+      {
+        "query_id": "q-9ef4488faf05b706",
+        "equal": true,
+        "response_sha256": "9b0fbf34b46f0f59570a1908b1a05c44c1be54b155f73a7aa2d52e8719ec03b8"
+      },
+      {
+        "query_id": "q-9ef67fa90e11906c",
+        "equal": true,
+        "response_sha256": "dd151e663ff0f23e84a7a17c6fc5f5eab6bbac0b009c3d81ca80af22c6e73879"
+      },
+      {
+        "query_id": "q-9f1436b853cf27a5",
+        "equal": true,
+        "response_sha256": "f55913927ce5fe3b758ca52f02ddb8f23a82f5dca65bda0109fe678c5ea48d69"
+      },
+      {
+        "query_id": "q-9f46c5f0141370eb",
+        "equal": true,
+        "response_sha256": "22751a55ae2cfabc771b159327b3bfaa5e7d246c26cb26e45db78154bc2f0f95"
+      },
+      {
+        "query_id": "q-9fcb1111d98d316b",
+        "equal": true,
+        "response_sha256": "564c91c210067eee695d413074949289bb1030d84d48f797d30bdc6b7b84f794"
+      },
+      {
+        "query_id": "q-a0770d5feba27809",
+        "equal": true,
+        "response_sha256": "68d9becab5e63abedae9486bc4c6e14d3bd18cf1ec1e17f26cf6b93d03d1bfc4"
+      },
+      {
+        "query_id": "q-a0cdc93053cedcf5",
+        "equal": true,
+        "response_sha256": "f7fd8df3f7cf8cf949f78424692126eeafcd354646e8a366543f180a3fae3403"
+      },
+      {
+        "query_id": "q-a0d5e3a5cdd7274a",
+        "equal": true,
+        "response_sha256": "b87d788634d64ec885e8be80ea6eff92b095ed7b42678f46ae5fc1ab65a5d78e"
+      },
+      {
+        "query_id": "q-a14fb0c13af9e213",
+        "equal": true,
+        "response_sha256": "7709fd1e7e54ab3ceb30724c83fc5f9e924216d5e1967479d00f1425065b78a6"
+      },
+      {
+        "query_id": "q-a185d6a03802e50d",
+        "equal": true,
+        "response_sha256": "2f4a05dfc232d82719175f31a725712296aa32cac833d277153c90fa13fc9135"
+      },
+      {
+        "query_id": "q-a1a7e04d03d8fcee",
+        "equal": true,
+        "response_sha256": "0fbc191b3fd4ac952d282dac1ad7e5251443daa235d4712dfc4bd3d539f77f17"
+      },
+      {
+        "query_id": "q-a1a9fa41173b2e32",
+        "equal": true,
+        "response_sha256": "31f854f0b04eea982433cea303447478b6ce400c258f1b8375a3a486c1ad5718"
+      },
+      {
+        "query_id": "q-a1e3b6b4117959fd",
+        "equal": true,
+        "response_sha256": "b84f42b4f1f8c0df4a95dc3915b1544716faaba754b09af063f6dcca1e5c761f"
+      },
+      {
+        "query_id": "q-a3077dec46e50b12",
+        "equal": true,
+        "response_sha256": "937bd665b90fb55e24676f9514ad8b129e85c15e24676abfc8c85a86c5738c84"
+      },
+      {
+        "query_id": "q-a383671ece87ac59",
+        "equal": true,
+        "response_sha256": "a9b5fa732d50ef4fc23d89b9578e37bd3526534d4f46e24fc28ee083d8daec6d"
+      },
+      {
+        "query_id": "q-a3da43e3c8f2e89a",
+        "equal": true,
+        "response_sha256": "111976392a2068d45d35a16ab03ebbb51606b809cc7e1c5b04095cfd0e534cf8"
+      },
+      {
+        "query_id": "q-a470e0868f1dfae2",
+        "equal": true,
+        "response_sha256": "7f4df893d5718c3834603fcc1d4e72974d6e22d101addacdb1823f47b2381e49"
+      },
+      {
+        "query_id": "q-a4f9d6c720068900",
+        "equal": true,
+        "response_sha256": "79de3d00d01109ba50797c4ea7db9aa76c876589531679b6a88a4784f76a3ba2"
+      },
+      {
+        "query_id": "q-a68474b65504bf53",
+        "equal": true,
+        "response_sha256": "e76bcedd9b27a4df1a8b9f632ae64979659c116247b4511de95a1a2951407799"
+      },
+      {
+        "query_id": "q-a6c78d00b27bbb94",
+        "equal": true,
+        "response_sha256": "ef8ae24e06922cb0dba22f356dc6374e6863c59cdea9612ce170aff90ed206ab"
+      },
+      {
+        "query_id": "q-a6e41635d13a2a2e",
+        "equal": true,
+        "response_sha256": "f15308efecf24f796f3075da094cfeb405f3f0b578da77311909cc50f96abb44"
+      },
+      {
+        "query_id": "q-a76005a6bd4fa013",
+        "equal": true,
+        "response_sha256": "4cfb21605f4556f56d03019f5280cedf205c319b506f042c7881b1b1418ce75a"
+      },
+      {
+        "query_id": "q-a9990448a3667f48",
+        "equal": true,
+        "response_sha256": "6e27d1c68543c4aaedce20033b0953739a816d2a5833f9c4b704ec97c8a29127"
+      },
+      {
+        "query_id": "q-a9ee0f4789d1e5b2",
+        "equal": true,
+        "response_sha256": "cc3cf5a90d5e6d49117bc253ca7bac992e4aeb185073710de9ab1b81bbb139aa"
+      },
+      {
+        "query_id": "q-aa2a7a81e8d1f628",
+        "equal": true,
+        "response_sha256": "dbc4e78f5f50926a443ec41a3c0a8475aedab88124eb2fc7e6228afa9b611074"
+      },
+      {
+        "query_id": "q-aa68c6d38e87d2b3",
+        "equal": true,
+        "response_sha256": "be1823c1f53ee59eec757b5caf31ed91a11a19fedf07524e1c65f103ea4fdb1c"
+      },
+      {
+        "query_id": "q-aaa1a6c2b86c8792",
+        "equal": true,
+        "response_sha256": "7edf9fad2b77071daeb7cd146de55618bd8bfe68bc35d36302ced6bd3d3ae657"
+      },
+      {
+        "query_id": "q-ac86400f82199c29",
+        "equal": true,
+        "response_sha256": "05a6b442e7c9cfb1e215c7dec4bbc238bb3414229abea62ca6568491b9a56db2"
+      },
+      {
+        "query_id": "q-ad0162dddf0fbc6e",
+        "equal": true,
+        "response_sha256": "a7659bd9d28786b471b723e6a29d351298a0f129e878476447514d5e8118748e"
+      },
+      {
+        "query_id": "q-ada350235840fbe9",
+        "equal": true,
+        "response_sha256": "353914d31a32dd61654846538880386a3ab93ec13c6f4c33364cd7c8ee2e8143"
+      },
+      {
+        "query_id": "q-ae24b2c14a9f7a5c",
+        "equal": true,
+        "response_sha256": "417c41c083f9d769d84fe08ded1317f18e992fab4762033586b4809dc2262ed3"
+      },
+      {
+        "query_id": "q-ae7cb8d31b4950ec",
+        "equal": true,
+        "response_sha256": "f489e39c766696037305ba9af43a479190fe85d7169e798b0ded5586267078e6"
+      },
+      {
+        "query_id": "q-aec34d23f4a936bd",
+        "equal": true,
+        "response_sha256": "c47fd1e450ba39269aacb1a3a71b6ccb3ee376159f59daeb675a85083fd371f6"
+      },
+      {
+        "query_id": "q-aed4c2e4923efb31",
+        "equal": true,
+        "response_sha256": "c9b1aa6072b21572b43e7d7cbe9a3f71b486a1e5abf26a5eba3e40d33c297e3e"
+      },
+      {
+        "query_id": "q-afeef24152b2aeb3",
+        "equal": true,
+        "response_sha256": "2c8683e9cd01d0bfd24e93b599ef3218047f69b76052857b8db347affda8fb1c"
+      },
+      {
+        "query_id": "q-b075d6e40ccc96f2",
+        "equal": true,
+        "response_sha256": "ef7524dd3176f1a7edab2876b5803f99f4b781e683fcd4d8a108c2df7ebc71d3"
+      },
+      {
+        "query_id": "q-b0dbc75c254b1a5b",
+        "equal": true,
+        "response_sha256": "d26ac5c4490f1671f46e02b66862380155a74a62773f8cca895e413215b14dc3"
+      },
+      {
+        "query_id": "q-b2c5ce28e8a0716e",
+        "equal": true,
+        "response_sha256": "00dc8811a6ad9097bfca76da3d9a683517ba5c5aaf23422e41cae86a2fcb3d93"
+      },
+      {
+        "query_id": "q-b3011d7a8796c30f",
+        "equal": true,
+        "response_sha256": "64c7d3657f48c0a9c42b59b40732c75ed6663d2ad93ba9308b61965203da904e"
+      },
+      {
+        "query_id": "q-b357535bc252612b",
+        "equal": true,
+        "response_sha256": "b5d3f12e62d875dab69515122390ae71e500069f561c4b3eb29f9eec35046558"
+      },
+      {
+        "query_id": "q-b36dbf40c7e75aa1",
+        "equal": true,
+        "response_sha256": "f8be3b59e424045eab7a83ea63a984cfbac8dc6e6914115ac1f20a5b82ed9185"
+      },
+      {
+        "query_id": "q-b38466eebbd45a44",
+        "equal": true,
+        "response_sha256": "6a547f0df63853f63b3c5c4c7c3fa1e76a4e5c68844d7fbbe68ec484416baee1"
+      },
+      {
+        "query_id": "q-b4612cab34dca82b",
+        "equal": true,
+        "response_sha256": "b0c83a21ddd56f5fd0efcc45efbc1c85db1bc7b54238c33149760ed92b24d37b"
+      },
+      {
+        "query_id": "q-b5d23dc4d4618b99",
+        "equal": true,
+        "response_sha256": "02ca4a55fbca4ca5bb12bf1f02bc57e498d48367fac6080377190c5109d2a6f8"
+      },
+      {
+        "query_id": "q-b61c73a1257d943b",
+        "equal": true,
+        "response_sha256": "42e5f2bb9c10b5bc2b69c5d174456ad657221d1c29079921239b195ee50f17d1"
+      },
+      {
+        "query_id": "q-b6f31f245a21d6ff",
+        "equal": true,
+        "response_sha256": "441e28b690c1bc5954d3c8e8939898fcd9c2febd1fe6d484e5def950386cbfc1"
+      },
+      {
+        "query_id": "q-b738a0f22e1ebda2",
+        "equal": true,
+        "response_sha256": "6fc6f43ee65a4e9a85dde74a65d5d567a9e0b8809b7f3495654bf308db8c87c8"
+      },
+      {
+        "query_id": "q-b7a65d44fba50529",
+        "equal": true,
+        "response_sha256": "9a40552adc6c3fc8aef5f63ddbdee9daa892b38640d7952f7788e71f734e3a7e"
+      },
+      {
+        "query_id": "q-b7cda69caea34876",
+        "equal": true,
+        "response_sha256": "e1d8c6e7188d5409f45cd6beb039bc91df2d0379649149f0a1dfc4cbfa046a40"
+      },
+      {
+        "query_id": "q-b7e9e03d3843b1ff",
+        "equal": true,
+        "response_sha256": "29f148b433a520150b2be6913b1c103ccaaf598ef4a8f96ce209f849940924ec"
+      },
+      {
+        "query_id": "q-b92a4fbf6355705f",
+        "equal": true,
+        "response_sha256": "32dec873edc26a9bc024fdf0f453248fe5ca02649e51917d5f327f0a5049c003"
+      },
+      {
+        "query_id": "q-b92d56c75c40c2b3",
+        "equal": true,
+        "response_sha256": "68ad1c9ae16e4213fcf4e02182aae1a982d04e7962bb1ff8f95903edaa32a1d5"
+      },
+      {
+        "query_id": "q-b990fab1857189c3",
+        "equal": true,
+        "response_sha256": "f76cd65bc62bdac858911968f8a845359d42abb5dd81abc365ea59e1917d2e26"
+      },
+      {
+        "query_id": "q-b9a3452e548299ad",
+        "equal": true,
+        "response_sha256": "cbd82feecb434e2536efb8d8ec0c7486c1cdec098d5c6ff67f086a3e535202b8"
+      },
+      {
+        "query_id": "q-b9dc6b0ba518b672",
+        "equal": true,
+        "response_sha256": "d5bafe6e0cb928c356e1315eaa83d38079498115c734e8c21dcf511e851acfb0"
+      },
+      {
+        "query_id": "q-bbb1593b60bd1f53",
+        "equal": true,
+        "response_sha256": "0ccfc36ba09109e484c360035518745b4b3f448d116d5e0cf7381e90c018f2bc"
+      },
+      {
+        "query_id": "q-bbd2ab99aaa76d35",
+        "equal": true,
+        "response_sha256": "99e4e015900949dfef2e3e60ddceabb4d341c76d1fd4a55e1bc48c274462316f"
+      },
+      {
+        "query_id": "q-bbf834c8a1dd98a7",
+        "equal": true,
+        "response_sha256": "30ebf6b38fef0dabe78a5588fd7ee8d308a05a51902e2c6e939f799d43ae4847"
+      },
+      {
+        "query_id": "q-bd51be8557313f7a",
+        "equal": true,
+        "response_sha256": "f866ea31da6bb006636ecef234632f301d94ed804c66ee64423348c93125c903"
+      },
+      {
+        "query_id": "q-bd9713479a5c9745",
+        "equal": true,
+        "response_sha256": "662777efa616e367ded86e27bea8cd05d799716c04c6c4cca2c44e3b06b378df"
+      },
+      {
+        "query_id": "q-bdcb661c26a83453",
+        "equal": true,
+        "response_sha256": "23ab43e1bd82be77f328f588250596432bff9d38f21fdb14dafa9df1c8ed10cb"
+      },
+      {
+        "query_id": "q-c0f6a7f805028916",
+        "equal": true,
+        "response_sha256": "f259be34f8a06e39ea09eaaa74261b9a239060710f7238f3e26c2b72849048f9"
+      },
+      {
+        "query_id": "q-c1411d8bebec950c",
+        "equal": true,
+        "response_sha256": "96784075d4bae2163c4f21c00fd9f69ba7daa8da950ac88bc27c96feb0273569"
+      },
+      {
+        "query_id": "q-c15b73ba9d1b3d0e",
+        "equal": true,
+        "response_sha256": "f254e8220098db452c0710a144ed91f940e089a0ae162ae55e2f364086c2bd9c"
+      },
+      {
+        "query_id": "q-c1a59ded18c3647f",
+        "equal": true,
+        "response_sha256": "e4f73e57b6d6627bad32febdc4dd916c46f3983655b423b793af5f19f9869c7f"
+      },
+      {
+        "query_id": "q-c296a79b2e14cee6",
+        "equal": true,
+        "response_sha256": "c1121cea4a880f46c9f54ab20512114bb7ac806dcee731289c45c6c3beb3f2e6"
+      },
+      {
+        "query_id": "q-c2cf67cc84d73aab",
+        "equal": true,
+        "response_sha256": "ca220b8fe4179f645935108cedb8a8b1f016d61e1a427d8df1848ff1d629145b"
+      },
+      {
+        "query_id": "q-c317a7356e84a633",
+        "equal": true,
+        "response_sha256": "100336fd34c8eb3ffb621b806066d80e509c4d9bdcf02d69464534e4459d0289"
+      },
+      {
+        "query_id": "q-c3afc45442caff16",
+        "equal": true,
+        "response_sha256": "f47122df16cd063c84bc1b1b92be2960d9ddc7359dbe04d2a4e17e0baac47ba7"
+      },
+      {
+        "query_id": "q-c4e526fe1312bc3d",
+        "equal": true,
+        "response_sha256": "cb6312e92019b50d33519d3c9b10eeeb39d552975de6f68c197bac83b5d4bf3e"
+      },
+      {
+        "query_id": "q-c4feb7b0115a81b9",
+        "equal": true,
+        "response_sha256": "55c0e297fdbcd0b94a9f56126e75dde4aebc126e0fa2b4e92021fe2af1af5a94"
+      },
+      {
+        "query_id": "q-c5a0dd227451c1ac",
+        "equal": true,
+        "response_sha256": "534cc6333572fad3b293aa8828265d9b8de84d833fba5f50c42f71f733a1dc57"
+      },
+      {
+        "query_id": "q-c5ffea4f6dff440a",
+        "equal": true,
+        "response_sha256": "d706f7c1aa98d6bbaab61bc303ee4211dd7aadd357bb3d23d8b544eadcf7f206"
+      },
+      {
+        "query_id": "q-c6a19ea8a7520604",
+        "equal": true,
+        "response_sha256": "ce604098dade5614425c8d028c0251e19f58d985d1ba07887d4d2a49612255c7"
+      },
+      {
+        "query_id": "q-c6a7f04e60446e00",
+        "equal": true,
+        "response_sha256": "8b837f044f276588d248cf0dcf0dbc22cd04efca2044c7120a01cfee68c16068"
+      },
+      {
+        "query_id": "q-c7d17c16a71b6c54",
+        "equal": true,
+        "response_sha256": "6404fbe175f9fae939d82f599bffa018b570cfc6e852d30e909d98a39b8d4176"
+      },
+      {
+        "query_id": "q-c7d5233016a9d8e3",
+        "equal": true,
+        "response_sha256": "6b88e11e50e6ab28973a73b3679fc0a2c9e9990bda73d24af0ea6a0807e3373b"
+      },
+      {
+        "query_id": "q-c84a18367e7c40d7",
+        "equal": true,
+        "response_sha256": "1e3522477d6d18f48f8f32701d3abaf51c56e66e1cd69671b9703f9019cd6b6d"
+      },
+      {
+        "query_id": "q-c9dfa1c286071474",
+        "equal": true,
+        "response_sha256": "2e8a92ddd3f37bce4773f33997d0dae9774dabe7db94dd9b954954aa421be8d6"
+      },
+      {
+        "query_id": "q-ca5a136094e73fc6",
+        "equal": true,
+        "response_sha256": "1e58326746e3d8f9b6dd65942964cb8268493fb70f35652f67ef737bab3f3fb6"
+      },
+      {
+        "query_id": "q-cb4ba6e61bda9610",
+        "equal": true,
+        "response_sha256": "23b14669e921892c808b4b01f2d3c1d83b82ab09a222c96d0350c789935bb6be"
+      },
+      {
+        "query_id": "q-cbfa64cb42fec791",
+        "equal": true,
+        "response_sha256": "006e93d6c41619bd5023940b01232bb2de75a22394f19b15266e750c9ea77fb5"
+      },
+      {
+        "query_id": "q-cc1b851b34131eda",
+        "equal": true,
+        "response_sha256": "133d12612b1b9ccf968cda5406388b86d5a5b5331893fde6939bc6b524d32092"
+      },
+      {
+        "query_id": "q-cd55ec0b88b83e90",
+        "equal": true,
+        "response_sha256": "6ac13b9fbd38599241758f665811a005d40c7d0834cf366d93f04e49c330cd35"
+      },
+      {
+        "query_id": "q-ce191b5f0f748588",
+        "equal": true,
+        "response_sha256": "22ee9305be203f1a13857cff57d46583ae58c431db4e6fb0fd379289cdb42884"
+      },
+      {
+        "query_id": "q-ceab48f28fa5cbde",
+        "equal": true,
+        "response_sha256": "745ccd0f202de78f5f530cc36aadbf98a10ec9e2acbb669ccb969cad5814a879"
+      },
+      {
+        "query_id": "q-ceb4e5c8f53a0abb",
+        "equal": true,
+        "response_sha256": "a168183ee94b832dc21269ef7ec1443b3f4da8d6678ff86612e4f674985017f3"
+      },
+      {
+        "query_id": "q-cfa9f4cd56c6acf1",
+        "equal": true,
+        "response_sha256": "090bd578b36f384a8b3e83f70429e0c831025cb614414294d6f07aab38839705"
+      },
+      {
+        "query_id": "q-cfd89a090539b751",
+        "equal": true,
+        "response_sha256": "c3d2c3de99a3787ab4e2663a808589fe604cb826d9ae94c957e515287dc75e8f"
+      },
+      {
+        "query_id": "q-cfe4f8c13e0d0831",
+        "equal": true,
+        "response_sha256": "ae9ac0542de86e9749ef17c8a527c65dac31df8ed316789c978c0a2d3a00c68d"
+      },
+      {
+        "query_id": "q-d07497ae8d3c3772",
+        "equal": true,
+        "response_sha256": "c22ae0411b52b6c6d48808fa6a1e511df5ead2ad30cd48cdbe9f3ecf073987d5"
+      },
+      {
+        "query_id": "q-d09e3373fb554161",
+        "equal": true,
+        "response_sha256": "cfb95bddfca32c313ac39251d04308895d9ac2ec1b8a55be34c212e1fd2dc08b"
+      },
+      {
+        "query_id": "q-d0d4354bebcae680",
+        "equal": true,
+        "response_sha256": "1a7be8554d8e68be675e165b5751c6a9324f0f243646bf3d7a68e7faa3a2a88d"
+      },
+      {
+        "query_id": "q-d0de8ae5fba48cfc",
+        "equal": true,
+        "response_sha256": "9d99ef6082ef946f64e384aaacb34e0cd736ec827324ac762317b284cb35763f"
+      },
+      {
+        "query_id": "q-d10c49e8be8f6837",
+        "equal": true,
+        "response_sha256": "3cff8486983aed1c6ecd0888662654592a46ddd413e7b853777bad6d54391c22"
+      },
+      {
+        "query_id": "q-d20c23069010c385",
+        "equal": true,
+        "response_sha256": "493172d93c92e37d620198e5e7e641a8da54e5d9e1aedc74131f26260de255af"
+      },
+      {
+        "query_id": "q-d20c7cdb75b41203",
+        "equal": true,
+        "response_sha256": "956808402702c61d0201d5985f1769eddec8c1605b9150c3058fed283eba694f"
+      },
+      {
+        "query_id": "q-d2475466b2010131",
+        "equal": true,
+        "response_sha256": "11412d7f81cee90f9aa85afa1fd33f6e913f4d8f68b28b8484a6003b7aefd49d"
+      },
+      {
+        "query_id": "q-d2702b6eccbea9df",
+        "equal": true,
+        "response_sha256": "9c4871cbaa5102bd1aa38e83060d741f9f030d93b202ae17660b00c908101b0c"
+      },
+      {
+        "query_id": "q-d339a8a1892987af",
+        "equal": true,
+        "response_sha256": "1a1cde7d0dd12e633a801926271d504d84f15d6609c8489b45777aa113615119"
+      },
+      {
+        "query_id": "q-d33c8ed4d25c5434",
+        "equal": true,
+        "response_sha256": "d3241066cdc41d5d37308b984f38182732ead05096d7a791ceebbda8e467ff90"
+      },
+      {
+        "query_id": "q-d38f29ddafd727c2",
+        "equal": true,
+        "response_sha256": "ae47fc2d076a26ff6cb97b65428db72a87a2569eeb33e9f394eda16c0aac5483"
+      },
+      {
+        "query_id": "q-d541a1a07f8cee89",
+        "equal": true,
+        "response_sha256": "8e09312c0a5456e7591c06f149c8d3c5a3abc718756180852a8035aefb54faeb"
+      },
+      {
+        "query_id": "q-d5a41a848e98a2c8",
+        "equal": true,
+        "response_sha256": "e0b7c229dba47a124e4d4d4e7729dd51bb15889b6b8d1eb3fa927087e66b6a46"
+      },
+      {
+        "query_id": "q-d5a7c8c7e482c075",
+        "equal": true,
+        "response_sha256": "4209fd08e9d642a45ad836b062fd50bd38f70002fcb691430580a70d5e5bf9f7"
+      },
+      {
+        "query_id": "q-d653fe91eda72ef0",
+        "equal": true,
+        "response_sha256": "33a538ed9f1e4d8d7ce3f1bb855b18f44217bc8861c65b4b6a9bea70ae384537"
+      },
+      {
+        "query_id": "q-d710b5f5ca6095d1",
+        "equal": true,
+        "response_sha256": "1ac44e64f2bd0c742ad4932ef2d07f8efebc2f8a3ef48100468042bbc75f5ac4"
+      },
+      {
+        "query_id": "q-d7fa585e1441cec2",
+        "equal": true,
+        "response_sha256": "66801af20d69a8752bd45c1adc2d79c609eaf2cfbd9a553db1ae03d8f70f3143"
+      },
+      {
+        "query_id": "q-d82ba830f3cb382a",
+        "equal": true,
+        "response_sha256": "3e822b83cb7be5032def309da7496d6b0da29c1af2c81d0c2c332eb42bcd4d36"
+      },
+      {
+        "query_id": "q-d82c17cfa4ab059a",
+        "equal": true,
+        "response_sha256": "6185c24d5ecb501d7e4e94bdf616f3d08cf490310bb09fa1d445d87aeb9adbc9"
+      },
+      {
+        "query_id": "q-d882b20e2d80410a",
+        "equal": true,
+        "response_sha256": "461cc03a09473356ebc9986a6844ee365872a28945e13d977e8493242529c1ce"
+      },
+      {
+        "query_id": "q-d9eb12ce3fcd8bf1",
+        "equal": true,
+        "response_sha256": "a3ca92157b971855889685dd3d2e5d5d49ac32e3b22757f2c6b302f9cc59efdb"
+      },
+      {
+        "query_id": "q-d9f0ad6b6b736d5b",
+        "equal": true,
+        "response_sha256": "2ba9c3eb2926debe62657dcbe7422643419aa6a163e21a7cd237e3aa19b3bd4f"
+      },
+      {
+        "query_id": "q-da0ef5dcf6c62181",
+        "equal": true,
+        "response_sha256": "3f34d81cbb2920c48842663c6801d2e039633cfd53d228ce3767f73bf8849222"
+      },
+      {
+        "query_id": "q-da35f76acece7e2d",
+        "equal": true,
+        "response_sha256": "7c5d646978dc5f502a43835d2c16b12c448bb8358db3f689ba54760fd159c11e"
+      },
+      {
+        "query_id": "q-db5666741d742588",
+        "equal": true,
+        "response_sha256": "c19f3f0ecdba595d7cacc71d143cacb98a8d576ee9ecb7f99063b92d7cf867ff"
+      },
+      {
+        "query_id": "q-dbc8e2fd2d5b824d",
+        "equal": true,
+        "response_sha256": "1099a60ba60044081a31cb822e8e0dfe47d34df5017eb494d3cc2343645ed9d9"
+      },
+      {
+        "query_id": "q-dcdd0ab66f9f2012",
+        "equal": true,
+        "response_sha256": "ce92f3d68ce048603164851f7ae1c0773a3c07d9e49d3fcca1187dc9e97883ac"
+      },
+      {
+        "query_id": "q-dd8aab8391f5961b",
+        "equal": true,
+        "response_sha256": "f0410be5092eef9fe1dab3849a9c4822f0177e2468813df24d0ad1f8c0818724"
+      },
+      {
+        "query_id": "q-ddabefa5d8189208",
+        "equal": true,
+        "response_sha256": "fae9049c0c4e51fe902108e3fc03c35e6026730bd131ee12e259119b4e6c6c2e"
+      },
+      {
+        "query_id": "q-ddeda0ec9ebaf2b1",
+        "equal": true,
+        "response_sha256": "d415ead83666072e328ea65ff2331ce44ed10e9dee4d06b09a3321ac388c9a25"
+      },
+      {
+        "query_id": "q-de3991abe74349cc",
+        "equal": true,
+        "response_sha256": "cf300cb3c3c112cc619bf34d7306d9f459988d29684e55ed34fbed774eb8f3d9"
+      },
+      {
+        "query_id": "q-de9f8547da2e624e",
+        "equal": true,
+        "response_sha256": "e599b76ba8bc400b3b6eb120bac4535a975ee3d56e9e50a7adee3b9c5e9684ff"
+      },
+      {
+        "query_id": "q-defdcf4db5dbf5d3",
+        "equal": true,
+        "response_sha256": "eaec9660e08a1246e100c9b09f0ece877039a3db8a7b7f31131c0b6327c44d10"
+      },
+      {
+        "query_id": "q-df08ab41d94d210d",
+        "equal": true,
+        "response_sha256": "b2915c0682925b4fa60bdfdf0107ca98ec8dd87d5bdf0bf1af5997a7ba825c66"
+      },
+      {
+        "query_id": "q-df1f8ccd10b379da",
+        "equal": true,
+        "response_sha256": "fbdbca68be2ad92f9779a9b4afda4457d4ea0e6cdcc8cc1aaf49b269b1769c9e"
+      },
+      {
+        "query_id": "q-df35540551975e66",
+        "equal": true,
+        "response_sha256": "de33810eb38888d2d37d0eb39a79d8146e9f7fd30cfb28e480376c5c146174ae"
+      },
+      {
+        "query_id": "q-df8b9d2c9b9b1be0",
+        "equal": true,
+        "response_sha256": "80a40285cb4ced9990725f7ad40c6ecd7d09b8cefc4cec1117a470d80e1586fc"
+      },
+      {
+        "query_id": "q-dfc7453d67c6727f",
+        "equal": true,
+        "response_sha256": "2a9c7699e31b01356ae157892b1245079b0148fa835b920ed9c88095b3e94cb8"
+      },
+      {
+        "query_id": "q-e02f74bdd8b42b01",
+        "equal": true,
+        "response_sha256": "465bc9628488d7613f0738aa834b27028864b7e4008e24eedc0ba45392c61251"
+      },
+      {
+        "query_id": "q-e0416093a22f6d55",
+        "equal": true,
+        "response_sha256": "e18680a44ddf012ed16681b528c585f4e8d322c14bdff8169ce0376ba3285aae"
+      },
+      {
+        "query_id": "q-e09b8fd5a9f6845e",
+        "equal": true,
+        "response_sha256": "d50ea7e48215cdb4c4c46e4417d62026cae8bd028522564ac3ca757db2a46c84"
+      },
+      {
+        "query_id": "q-e11cbfa46940eb01",
+        "equal": true,
+        "response_sha256": "c25fabf434ac67c334f4134c40c3c653841f02f4b1860b75e9d8e055187c6dfc"
+      },
+      {
+        "query_id": "q-e1271cd1f85f0889",
+        "equal": true,
+        "response_sha256": "3eab3a15e4d0f6441f49b488128dd2bca1ff426490a60649f124d3e1ebc02013"
+      },
+      {
+        "query_id": "q-e2b0af5bf3a733f5",
+        "equal": true,
+        "response_sha256": "fc62b941b0d709231f90df6720a6eb5fc2258ab674d49035b483fc014ee875bf"
+      },
+      {
+        "query_id": "q-e30908c39edd6815",
+        "equal": true,
+        "response_sha256": "94e48591ad6a0ae84f370188034cdbad03d61f1aa6443d812ee2f677304978ba"
+      },
+      {
+        "query_id": "q-e3bd8671e05c4366",
+        "equal": true,
+        "response_sha256": "6e9e12ec922f41d9b57f7cad29cd8f2ef0491298f05b7d3db4f7da965d4b2839"
+      },
+      {
+        "query_id": "q-e474648ba73109eb",
+        "equal": true,
+        "response_sha256": "0a0b7152ac4482ee10126e73550caeb462cfd4af6860712d747f84b2f08d026f"
+      },
+      {
+        "query_id": "q-e4769ecdcb7fef6c",
+        "equal": true,
+        "response_sha256": "2daf1c87900957cee83a299b40e2e762aaa3a01dce5f876dcf155c35b42cc10b"
+      },
+      {
+        "query_id": "q-e483a662ae8cb98d",
+        "equal": true,
+        "response_sha256": "973a0b5a6f93ce5c6448bb7324597f2bd86c8a2262ebeb96b7853b57cb7d398f"
+      },
+      {
+        "query_id": "q-e4dc5b2178831860",
+        "equal": true,
+        "response_sha256": "516b8cf95fd8e51e89ed87ac4a559866115d040c8055f074f2a1c8e1035a8901"
+      },
+      {
+        "query_id": "q-e4f98073e893ccd5",
+        "equal": true,
+        "response_sha256": "6d72b6f9cb44eda1271903c599aaa66cc90610b8589aa0af25fbc18abb8aaecf"
+      },
+      {
+        "query_id": "q-e579acde2eee77d9",
+        "equal": true,
+        "response_sha256": "a38bb8fc6d6d03bcf9368d50f817b22502210cb817c5ea6f2bd99c8681ea9dab"
+      },
+      {
+        "query_id": "q-e69fac8c12800259",
+        "equal": true,
+        "response_sha256": "4625de69c0409c8e84cc6b86779246fe7abf4177b5745fd6d8c48e5f457eda2c"
+      },
+      {
+        "query_id": "q-e736c5cebd168877",
+        "equal": true,
+        "response_sha256": "2bd1b5b23dc7a817d0f57ab2cce27cf8133d13bf723d44e490658d5ea123e7ba"
+      },
+      {
+        "query_id": "q-e75666fc5f05acc9",
+        "equal": true,
+        "response_sha256": "dfd222bc820db55d2682c6ca3abb011ff51d7ba69cd3cc7a0c2e5c33276ea4b4"
+      },
+      {
+        "query_id": "q-e7a57e6fee3aedb1",
+        "equal": true,
+        "response_sha256": "f30a52ef7561285f5795e448ef7bf9f92c29cbb6bc8d5722552924a5d4ac16a0"
+      },
+      {
+        "query_id": "q-e7b698d3eec7f625",
+        "equal": true,
+        "response_sha256": "aa39aa1532df7924319850f9b49a1d9b350f753806cf8b85e50e7527bc4c7890"
+      },
+      {
+        "query_id": "q-e7bd6113b0f9bc1e",
+        "equal": true,
+        "response_sha256": "2fb6d1b8d68204caf209c9262e3beed68a93d92cc29b437993abdcf78c77d9dc"
+      },
+      {
+        "query_id": "q-e984847a7762dccc",
+        "equal": true,
+        "response_sha256": "ddb3129b77d0db1797f1e9ef58a95b457ef54d2948dbb6f74dc18515d4b4c390"
+      },
+      {
+        "query_id": "q-e9d5f3e201ddcb87",
+        "equal": true,
+        "response_sha256": "9581d0f8123863bb7f540e2117c37cc9740ef686771af59c6c9a7e3152849c9d"
+      },
+      {
+        "query_id": "q-ea67613c2181ef75",
+        "equal": true,
+        "response_sha256": "2c893036e9f7fcebffd07581aa703eb7d8665fd4c9b6e86de9b0d7438fdfa0f1"
+      },
+      {
+        "query_id": "q-eac7f8a36c948727",
+        "equal": true,
+        "response_sha256": "2d9d5322c44067e0be546c06b8b675be1dfbb3959d4afdd779c93699ddb61de2"
+      },
+      {
+        "query_id": "q-eb12b80719e9a79a",
+        "equal": true,
+        "response_sha256": "ac180ddb788068734e260d24bedce3bea9bdedd3f0051066fb6543570b1fd2d1"
+      },
+      {
+        "query_id": "q-eb191962c5c2faeb",
+        "equal": true,
+        "response_sha256": "913ff14d8661c2cd7cf4a2323e2fdf9943962ab24175fee5bf1cf0779d65b335"
+      },
+      {
+        "query_id": "q-eb5aa490d91ce94f",
+        "equal": true,
+        "response_sha256": "56af93034cd5d4519f3bee4563536c30aa34e80f3b48d3c93eca03f45c4b4d0a"
+      },
+      {
+        "query_id": "q-ebdc7b124db54585",
+        "equal": true,
+        "response_sha256": "7eae8bdfa553f27e7c731832986cc5fb8551151d494f4cdec36012dedcac1a73"
+      },
+      {
+        "query_id": "q-eebe98f83404f3a6",
+        "equal": true,
+        "response_sha256": "1cc2dff2b61f6b6b9da9719e49ab14570e6a7f5b79d3a9c6b4bd5f20348dfcb9"
+      },
+      {
+        "query_id": "q-ef6cc12f5e4baffa",
+        "equal": true,
+        "response_sha256": "82a3e2493fc487402c2207e355666639385310fedb71baee436f5a1e91f396bf"
+      },
+      {
+        "query_id": "q-f0717c561e1fd559",
+        "equal": true,
+        "response_sha256": "31ecda7e06cf0b9c68f6c6be6e0ffe7c1380e94a579012ba0f1124516000d7d9"
+      },
+      {
+        "query_id": "q-f07bb359011e1f53",
+        "equal": true,
+        "response_sha256": "a8ccdb403d3a4f1e30c63f5440b3fca6c996a67f2fdc329aaf61277aa6cce245"
+      },
+      {
+        "query_id": "q-f15d3970d3444826",
+        "equal": true,
+        "response_sha256": "8ae27227a2c339c7216311fc3093915224534353ffe456ca8f046bc21f8dc79c"
+      },
+      {
+        "query_id": "q-f1bb4d5f4c275a8f",
+        "equal": true,
+        "response_sha256": "5b6f88f600b3ed2e07c9b5db3d154bc75031869b5b675748629b5bb81342c362"
+      },
+      {
+        "query_id": "q-f22238d51dcb59d0",
+        "equal": true,
+        "response_sha256": "9329f4acfee2dc57c68379dc0ce68a6958f868921026d7c9d1c47822d6a363c9"
+      },
+      {
+        "query_id": "q-f242adf271fbab91",
+        "equal": true,
+        "response_sha256": "6856f67886eb1825c9f7e51cf8e5d4bef1b6c85d646e1d6105b0db0dafd45d79"
+      },
+      {
+        "query_id": "q-f2d5951e3ed1db56",
+        "equal": true,
+        "response_sha256": "8f9d71081f79122d332bbea609dd633e092f79f7e1d9d7733fcf12cbaabfa14e"
+      },
+      {
+        "query_id": "q-f32f56430f84bea7",
+        "equal": true,
+        "response_sha256": "1b061366142a5d711c8da9d4cf78277c3b6a9f65e4f602c74da0d3675c035f93"
+      },
+      {
+        "query_id": "q-f34de94b7bf5afd2",
+        "equal": true,
+        "response_sha256": "7758c10191d1b83e64eb3f33e7463ac6e8e882cd03c3f158d8c34c2b6092de45"
+      },
+      {
+        "query_id": "q-f37f91c0dcbe5d83",
+        "equal": true,
+        "response_sha256": "550958849a000c286862e1269a6f2734abe87ad56b1a9742026bacc51982af45"
+      },
+      {
+        "query_id": "q-f3b26df7466becd5",
+        "equal": true,
+        "response_sha256": "b13366bc0716f7fc299dbcf7e2293d73c2d3a5df48ca98605c7c64ed0b4868f0"
+      },
+      {
+        "query_id": "q-f4b38650ac1ccd60",
+        "equal": true,
+        "response_sha256": "1bd9cceed001966401c2881207d2569abcef11a7c82895012daa8083f59284f2"
+      },
+      {
+        "query_id": "q-f4c116117c7556c5",
+        "equal": true,
+        "response_sha256": "2d0b08f2a271b81dff1c5dd2859295c9f0be97a1d9917c326c77f5ddf5ea201b"
+      },
+      {
+        "query_id": "q-f4c894ca1df85883",
+        "equal": true,
+        "response_sha256": "20cfb1798aac3960a6e2f621cdcbadd444f22f46fbfc6c946cb87b620f12531b"
+      },
+      {
+        "query_id": "q-f59011820fcd5146",
+        "equal": true,
+        "response_sha256": "df76e11ebd13b8ce300dcd91dbb608b747f60333a0471f8fb4a272249ab7e6b5"
+      },
+      {
+        "query_id": "q-f59223aaf4bf1a92",
+        "equal": true,
+        "response_sha256": "fb1c07c99d72b198609f262e87f42f9b0d22989e131987f5549fede322c16bc3"
+      },
+      {
+        "query_id": "q-f62dc58d60705159",
+        "equal": true,
+        "response_sha256": "c32e2baf0917548b5c33089fb245cd20f02193c198550b30fad1be834187b8c1"
+      },
+      {
+        "query_id": "q-f6980e69028cb55c",
+        "equal": true,
+        "response_sha256": "6c71a1924093fe1f35ec9ed3b9605ef4fc3db348eabaa24fbb55ffa54294d6cd"
+      },
+      {
+        "query_id": "q-f771ff2fdc4dfb42",
+        "equal": true,
+        "response_sha256": "e7eb5eaea5d22634b5fea6913304dd55143a264a60dcedd8f6710924e1190e04"
+      },
+      {
+        "query_id": "q-f88603d934d41bb3",
+        "equal": true,
+        "response_sha256": "932c13ef0c28f0d61afd894757d4837d3d31219c8dc60d1adeab95b19adf4fbe"
+      },
+      {
+        "query_id": "q-f8926484d06ea8b5",
+        "equal": true,
+        "response_sha256": "5f080d7225bebabf226116cf17a7995c0eb11ef8a7b613f5c4beb788835a2dab"
+      },
+      {
+        "query_id": "q-f8b0abfebe2011f7",
+        "equal": true,
+        "response_sha256": "6cdb81c18898c032250e941d57371438deeaaeccbbbfcf33c55bef43b530fb60"
+      },
+      {
+        "query_id": "q-f986ae0cbf0e49fb",
+        "equal": true,
+        "response_sha256": "16157c7a6c41335a7026ede0e3a0a44c05f3dd372d359465a8c5dc99b19ba46c"
+      },
+      {
+        "query_id": "q-f9957a2dd19cbfa8",
+        "equal": true,
+        "response_sha256": "d4056ca7fe369fe9102a094462ab100ce162fe7b51bfbdda11ae60411b5eab0c"
+      },
+      {
+        "query_id": "q-fb054743b0cf2c6b",
+        "equal": true,
+        "response_sha256": "7945ea8de19ec828b660f43b6e298bcb9e4c8eab05c0c780aca27caaf0985686"
+      },
+      {
+        "query_id": "q-fb6086a11d49b422",
+        "equal": true,
+        "response_sha256": "ab3b34463f55d777988cc718c7b4088cce96234055198a3600ac62a817d14a89"
+      },
+      {
+        "query_id": "q-fbea65d031a5f243",
+        "equal": true,
+        "response_sha256": "1348e4643d214717438c7d48295e3cca45a4cb6b5738f47c046feef555b19778"
+      },
+      {
+        "query_id": "q-fc064307faa34737",
+        "equal": true,
+        "response_sha256": "7b57cf7c88595de84581fc9008ee791ca7f301029aaf565be5b2b3956b884350"
+      },
+      {
+        "query_id": "q-fc0c034f332a88f4",
+        "equal": true,
+        "response_sha256": "a033c5ab5af8a08c799b4a3bb5d04b820ffb08ef4f363880fcabda6bcd05f57c"
+      },
+      {
+        "query_id": "q-fc2fc27401e8f7c1",
+        "equal": true,
+        "response_sha256": "4a1a2a166d2f16a8442a92e9e41821896148eb73d89d0a99231c2163e7d4d68c"
+      },
+      {
+        "query_id": "q-fcb65ec21dc0fbd5",
+        "equal": true,
+        "response_sha256": "ae782a56e799b962c6aae429a8a40631b596a687bd27ad50abf76cefadcb8870"
+      },
+      {
+        "query_id": "q-fd894732cb323d00",
+        "equal": true,
+        "response_sha256": "4002fa19684c8b6a84ca5fae78ea5d31389c2ab1936519fecd80aab2b5278d24"
+      },
+      {
+        "query_id": "q-fdf241734e178722",
+        "equal": true,
+        "response_sha256": "ddc1ff72d54d57683711277a8bddc986caa0552ebb9f2098f38148a01f0e9614"
+      },
+      {
+        "query_id": "q-ff0bd5a964a305e7",
+        "equal": true,
+        "response_sha256": "67b6b2d0100f8360656b13f38369bc718328a058904a96c43bbc1ee130befdc3"
+      },
+      {
+        "query_id": "q-ff193cc62b1abb3b",
+        "equal": true,
+        "response_sha256": "bf2e60515208c5df3f027ff7a1d3129fd3d8feda37fcfc6549ac5ec4e6977714"
+      },
+      {
+        "query_id": "q-ff31e9bc1eea3909",
+        "equal": true,
+        "response_sha256": "a842a0be7f7315a4faf5135998e59d6af653add32b416b630a6946d59ce8b9f0"
+      }
+    ]
+  },
+  "json_only_manual_parity": [
+    {
+      "query": "антивирь",
+      "equal": true
+    },
+    {
+      "query": "офис",
+      "equal": true
+    },
+    {
+      "query": "винда",
+      "equal": true
+    },
+    {
+      "query": "сервер",
+      "equal": true
+    },
+    {
+      "query": "astra linux",
+      "equal": true
+    },
+    {
+      "query": "anydesk",
+      "equal": true
+    },
+    {
+      "query": "крипто про csp 5.0",
+      "equal": true
+    },
+    {
+      "query": "Microsoft Excel 2021",
+      "equal": true
+    },
+    {
+      "query": "крипто про csp 5.0 новая на 1 год",
+      "equal": true
+    },
+    {
+      "query": "неизвестный zyxqv",
+      "equal": true
+    }
+  ],
+  "optimization": "Return empty SKU status before normalizing SKU text when constraints empty",
+  "limits": "In-process shared-runner measurements, not HTTP or exclusive-machine SLA; no held-out quality evaluation or synthetic-data extrapolation"
+}

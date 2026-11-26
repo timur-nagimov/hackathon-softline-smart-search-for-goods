@@ -1,6 +1,7 @@
 """Plan/edition identity checks on genuine feed rows; synthetic controls are labelled."""
 
 import os
+from copy import deepcopy
 from pathlib import Path
 
 import pytest
@@ -10,6 +11,7 @@ from search.feed import parse_feed
 from search.models import Product
 from search.normalize import correct_layout
 from search.rank import search
+from search.suggest import suggest
 from search.understand import understand
 
 
@@ -122,3 +124,73 @@ def test_synthetic_edition_availability_and_exact_priority(catalog):
     products = [*catalog, premium, suite]
     assert keys(understand(premium.name, products)) == {premium.product_key}
     assert keys(understand(suite.name, products)) == {suite.product_key}
+
+
+@pytest.mark.parametrize(
+    ("query", "expected"),
+    [
+        ("microsfot 365 Personal", {"group:283494"}),
+        ("microsfot 365 Business Premium", set()),
+        ("microsfot Office 2021 для дома и бизнеса", set()),
+        ("офис 365 Personal", {"group:283494"}),
+        ("office 365 F5", set()),
+        ("Microsoft 365 Персональный", {"group:283494"}),
+    ],
+)
+def test_qualified_identity_after_family_correction(catalog, query, expected):
+    assert keys(understand(query, catalog)) == expected
+
+
+@pytest.mark.parametrize(
+    ("query", "expected"),
+    [
+        ("Microsoft 365 Personal", {"group:283494"}),
+        ("Microsoft 365 Business Premium", set()),
+        ("Microsoft Office 2021 для дома и бизнеса", set()),
+        ("Microsoft Office 2024 для дома и бизнеса", {"group:391338"}),
+    ],
+)
+def test_public_suggestion_identity_controls(catalog, query, expected):
+    assert {card["product_key"] for card in suggest(query, catalog)["products"]} == expected
+
+
+def test_qualifier_rule_uses_supplied_family_vocabulary(tmp_path):
+    # Entirely synthetic vocabulary demonstrates that the rule has no Microsoft
+    # product keys or plan names baked into it. This is not verified knowledge.
+    (tmp_path / "aliases.yaml").write_text(
+        "schema_version: 1\nentries:\n"
+        "  - id: synthetic-suite\n    type: alias\n    source: Example Suite\n"
+        "    target: family:Example Suite\n    direction: source_to_target\n"
+        "    source_url: catalog\n    verified_on: '2026-11-26'\n"
+        "    verified_by: synthetic-test\n    evidence_status: proposed\n"
+        "    scope: Synthetic family only\n    note: Synthetic regression vocabulary\n"
+    )
+    products = [
+        Product("synthetic:basic", "Облачная платформа Example Suite Basic"),
+        Product("synthetic:team", "Example Suite Team (для команды)"),
+        Product("synthetic:home", "Example Suite 2024 для дома и бизнеса"),
+    ]
+    for query, expected in [
+        ("Example Suite Basic", {"synthetic:basic"}),
+        ("Example Suite Team", {"synthetic:team"}),
+        ("Example Suite Enterprise", set()),
+        ("Example Suite 2021 для школы", set()),
+        ("Example Suite 2021 для дома и бизнеса", set()),
+        ("Example Suite 2024 для дома и бизнеса", {"synthetic:home"}),
+    ]:
+        assert keys(understand(query, products, tmp_path)) == expected
+    # No available home edition is needed to preserve an unavailable home request.
+    assert understand(
+        "Example Suite 2021 для дома и бизнеса", products[:2], tmp_path
+    ).entities == []
+
+
+def test_qualified_public_responses_do_not_mutate_catalog(catalog):
+    before = deepcopy(catalog)
+    first = search("Microsoft 365 Personal", catalog)
+    first["understanding"]["entities"][0]["name"] = "changed"
+    first["results"][0]["variants"][0]["params"].clear()
+    second = search("Microsoft 365 Personal", catalog)
+    assert second["understanding"]["entities"][0]["name"] != "changed"
+    assert second["results"][0]["variants"][0]["params"]
+    assert catalog == before

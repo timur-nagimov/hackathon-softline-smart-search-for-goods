@@ -1,0 +1,5 @@
+extend = "../../pyproject.toml"
+
+[lint.per-file-ignores]
+# Producer bytes are evidence; sorting these imports changes the original SHA-256.
+"capture.py" = ["I001"]

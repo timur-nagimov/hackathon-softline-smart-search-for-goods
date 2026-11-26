@@ -210,3 +210,24 @@ def test_a2_exact_catalog_spelling_wins_over_marker_correction(neutral):
 
 def test_a2_empty_query_does_not_require_knowledge(tmp_path):
     assert understand("", [], tmp_path / "missing").entities == []
+
+
+@pytest.mark.parametrize("preposition", ["on", "на"])
+@pytest.mark.parametrize("marker", ["edtion", "editoin", "editiom"])
+@pytest.mark.parametrize("layout", [False, True])
+def test_a2_a3_platform_marker_typo_does_not_make_a_valid_product_unavailable(
+    preposition, marker, layout,
+):
+    products = [Product("synthetic:vm", "MaxPatrol VM 2.0")]
+    query = f"max patrol vm {preposition} astra linux common {marker}"
+    if layout:
+        query = correct_layout(query, "en_to_ru")
+    result = search(query, products)
+    assert result["understanding"]["constraints"] == {
+        "os": ["Astra Linux"], "os_edition": "common edition",
+    }
+    assert {entity["product_key"] for entity in result["understanding"]["entities"]} == {
+        "synthetic:vm",
+    }
+    assert result["results"][0]["relevant"]
+    assert result["results"][0]["product_key"] == "synthetic:vm"

@@ -328,11 +328,17 @@ def _correct_edition_marker(query: str, rows: list[dict], products: Sequence[Pro
         ):
             return query
         prefix = " ".join(words[: index - 1])
+        prefixes = [prefix]
+        if platform := re.search(r"\b(?:на|под|для|on|under)\s+(.+)$", prefix):
+            if _constraints(platform[1]).get("os"):
+                prefixes.append(platform[1])
         if any(
             row["type"] in {"alias", "slang"}
             and row["target"].startswith(("family:", "group:"))
-            and (match := _family_suffix(prefix, normalize(row["source"])))
-            and not match[0]
+            and any(
+                (match := _family_suffix(context, normalize(row["source"]))) and not match[0]
+                for context in prefixes
+            )
             for row in rows
         ):
             words[index] = markers[0]
@@ -495,16 +501,29 @@ def _layout_query(
             for phrase in phrases
         )
 
+    def convert(text: str, direction: str) -> str:
+        # A native preposition may precede an OS typed with the wrong keyboard.
+        # Preserve that syntax only when the converted following clause proves
+        # an actual platform; otherwise convert the complete raw keyboard text.
+        for match in re.finditer(r"\b(?:на|под|для|on|under)\s+", text):
+            suffix = normalize(correct_layout(text[match.end() :], direction))
+            clause = normalize(match[0] + suffix)
+            if _entity_text(clause) != clause:
+                return normalize(
+                    correct_layout(text[: match.start()], direction) + match[0] + suffix
+                )
+        return normalize(correct_layout(text, direction))
+
     if preserve_native and recognized(normalized):
         return None
     for direction in ("ru_to_en", "en_to_ru"):
-        corrected = normalize(correct_layout(query, direction))
+        corrected = convert(query, direction)
         if corrected != normalized and recognized(corrected):
             return corrected
         # A punctuation key may be decoration rather than a letter. Validate the
         # stripped interpretation separately and return its complete query, so
         # platform and edition guards never receive the rejected raw spelling.
-        corrected = normalize(correct_layout(normalized, direction))
+        corrected = convert(normalized, direction)
         corrected_entity = normalize(correct_layout(_entity_text(normalized), direction))
         if corrected != normalized and (recognized(corrected) or recognized(corrected_entity)):
             return corrected

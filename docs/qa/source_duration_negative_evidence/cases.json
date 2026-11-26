@@ -1,0 +1,433 @@
+[
+  {
+    "id": "ru-negative",
+    "acceptance": [
+      "A1",
+      "A2"
+    ],
+    "synthetic": true,
+    "product_key": "group:100",
+    "sku": "synthetic:ru-negative",
+    "query": "Synthetic Meridian Ru Negative на 12 месяцев",
+    "months": 12,
+    "expected_selected_sku": "synthetic:ru-negative",
+    "allowed_search_status": [
+      "unknown",
+      "conflict"
+    ],
+    "allowed_selection_status": [
+      "unknown",
+      "conflict"
+    ],
+    "rationale": "Separated Russian negation explicitly excludes the requested term."
+  },
+  {
+    "id": "en-negative",
+    "acceptance": [
+      "A1",
+      "A2"
+    ],
+    "synthetic": true,
+    "product_key": "group:101",
+    "sku": "synthetic:en-negative",
+    "query": "Synthetic Meridian En Negative на 12 месяцев",
+    "months": 12,
+    "expected_selected_sku": "synthetic:en-negative",
+    "allowed_search_status": [
+      "unknown",
+      "conflict"
+    ],
+    "allowed_selection_status": [
+      "unknown",
+      "conflict"
+    ],
+    "rationale": "Separated English negation explicitly excludes the requested term."
+  },
+  {
+    "id": "ru-compact",
+    "acceptance": [
+      "A1",
+      "A2"
+    ],
+    "synthetic": true,
+    "product_key": "group:102",
+    "sku": "synthetic:ru-compact",
+    "query": "Synthetic Meridian Ru Compact на 12 месяцев",
+    "months": 12,
+    "expected_selected_sku": "synthetic:ru-compact",
+    "allowed_search_status": [
+      "unknown",
+      "conflict"
+    ],
+    "allowed_selection_status": [
+      "unknown",
+      "conflict"
+    ],
+    "rationale": "Compact negation must not be split into positive evidence."
+  },
+  {
+    "id": "en-compact",
+    "acceptance": [
+      "A1",
+      "A2"
+    ],
+    "synthetic": true,
+    "product_key": "group:103",
+    "sku": "synthetic:en-compact",
+    "query": "Synthetic Meridian En Compact на 12 месяцев",
+    "months": 12,
+    "expected_selected_sku": "synthetic:en-compact",
+    "allowed_search_status": [
+      "unknown",
+      "conflict"
+    ],
+    "allowed_selection_status": [
+      "unknown",
+      "conflict"
+    ],
+    "rationale": "Compact English negation is a conservative boundary control."
+  },
+  {
+    "id": "title-negative",
+    "acceptance": [
+      "A1",
+      "A2"
+    ],
+    "synthetic": true,
+    "product_key": "group:104",
+    "sku": "synthetic:title-negative",
+    "query": "Synthetic Meridian Title Negative на 12 месяцев",
+    "months": 12,
+    "expected_selected_sku": "synthetic:title-negative",
+    "allowed_search_status": [
+      "unknown",
+      "conflict"
+    ],
+    "allowed_selection_status": [
+      "unknown",
+      "conflict"
+    ],
+    "rationale": "Without a term parameter the title fallback must preserve polarity."
+  },
+  {
+    "id": "title-unsupported",
+    "acceptance": [
+      "A1",
+      "A2"
+    ],
+    "synthetic": true,
+    "product_key": "group:105",
+    "sku": "synthetic:title-unsupported",
+    "query": "Synthetic Meridian Title Unsupported на 12 месяцев",
+    "months": 12,
+    "expected_selected_sku": "synthetic:title-unsupported",
+    "allowed_search_status": [
+      "unknown",
+      "conflict"
+    ],
+    "allowed_selection_status": [
+      "unknown",
+      "conflict"
+    ],
+    "rationale": "A suffix unsupported clause cannot certify the purchased period."
+  },
+  {
+    "id": "description-conflict",
+    "acceptance": [
+      "A1",
+      "A2"
+    ],
+    "synthetic": true,
+    "product_key": "group:106",
+    "sku": "synthetic:description-conflict",
+    "query": "Synthetic Meridian Description Conflict на 12 месяцев",
+    "months": 12,
+    "expected_selected_sku": "synthetic:description-conflict",
+    "allowed_search_status": [
+      "unknown",
+      "conflict"
+    ],
+    "allowed_selection_status": [
+      "unknown",
+      "conflict"
+    ],
+    "rationale": "Selected SKU description directly contradicts its positive term field."
+  },
+  {
+    "id": "repeat-positive-negative",
+    "acceptance": [
+      "A1",
+      "A2"
+    ],
+    "synthetic": true,
+    "product_key": "group:107",
+    "sku": "synthetic:repeat-positive-negative",
+    "query": "Synthetic Meridian Repeat Positive Negative на 12 месяцев",
+    "months": 12,
+    "expected_selected_sku": "synthetic:repeat-positive-negative",
+    "allowed_search_status": [
+      "unknown",
+      "conflict"
+    ],
+    "allowed_selection_status": [
+      "unknown",
+      "conflict"
+    ],
+    "rationale": "Repeated contradictory fields cannot discard negative evidence."
+  },
+  {
+    "id": "repeat-negative-positive",
+    "acceptance": [
+      "A1",
+      "A2"
+    ],
+    "synthetic": true,
+    "product_key": "group:108",
+    "sku": "synthetic:repeat-negative-positive",
+    "query": "Synthetic Meridian Repeat Negative Positive на 12 месяцев",
+    "months": 12,
+    "expected_selected_sku": "synthetic:repeat-negative-positive",
+    "allowed_search_status": [
+      "unknown",
+      "conflict"
+    ],
+    "allowed_selection_status": [
+      "unknown",
+      "conflict"
+    ],
+    "rationale": "Reversing repeated contradictory fields cannot repair the contradiction."
+  },
+  {
+    "id": "eighteen-not-twelve",
+    "acceptance": [
+      "A1",
+      "A2"
+    ],
+    "synthetic": true,
+    "product_key": "group:109",
+    "sku": "synthetic:eighteen-not-twelve",
+    "query": "Synthetic Meridian Eighteen Not Twelve на 12 месяцев",
+    "months": 12,
+    "expected_selected_sku": "synthetic:eighteen-not-twelve",
+    "allowed_search_status": [
+      "unknown",
+      "conflict"
+    ],
+    "allowed_selection_status": [
+      "unknown",
+      "conflict"
+    ],
+    "rationale": "Explicit 18 and negated 12 cannot certify 12."
+  },
+  {
+    "id": "eighteen-positive",
+    "acceptance": [
+      "A1",
+      "A2"
+    ],
+    "synthetic": true,
+    "product_key": "group:110",
+    "sku": "synthetic:eighteen-positive",
+    "query": "Synthetic Meridian Eighteen Positive на 18 месяцев",
+    "months": 18,
+    "expected_selected_sku": "synthetic:eighteen-positive",
+    "allowed_search_status": [
+      "unknown",
+      "match"
+    ],
+    "allowed_selection_status": [
+      "unknown",
+      "match"
+    ],
+    "rationale": "Negative 12 must not invent a contradictory positive 12 against explicit 18; unsupported syntax may be unknown."
+  },
+  {
+    "id": "negative-not-other",
+    "acceptance": [
+      "A1",
+      "A2"
+    ],
+    "synthetic": true,
+    "product_key": "group:111",
+    "sku": "synthetic:negative-not-other",
+    "query": "Synthetic Meridian Negative Not Other на 18 месяцев",
+    "months": 18,
+    "expected_selected_sku": "synthetic:negative-not-other",
+    "allowed_search_status": [
+      "unknown"
+    ],
+    "allowed_selection_status": [
+      "unknown"
+    ],
+    "rationale": "Excluding 12 alone supplies no positive period to compare with requested 18."
+  },
+  {
+    "id": "empty-title-negative",
+    "acceptance": [
+      "A1",
+      "A2"
+    ],
+    "synthetic": true,
+    "product_key": "group:112",
+    "sku": "synthetic:empty-title-negative",
+    "query": "Synthetic Meridian Empty Title Negative на 12 месяцев",
+    "months": 12,
+    "expected_selected_sku": "synthetic:empty-title-negative",
+    "allowed_search_status": [
+      "unknown",
+      "conflict"
+    ],
+    "allowed_selection_status": [
+      "unknown",
+      "conflict"
+    ],
+    "rationale": "An empty field permits title fallback but cannot erase title negation."
+  },
+  {
+    "id": "positive",
+    "acceptance": [
+      "A1",
+      "A2"
+    ],
+    "synthetic": true,
+    "product_key": "group:113",
+    "sku": "synthetic:positive",
+    "query": "Synthetic Meridian Positive на 12 месяцев",
+    "months": 12,
+    "expected_selected_sku": "synthetic:positive",
+    "allowed_search_status": [
+      "match"
+    ],
+    "allowed_selection_status": [
+      "match"
+    ],
+    "rationale": "Ordinary positive term is a required truthful control."
+  },
+  {
+    "id": "unknown",
+    "acceptance": [
+      "A1",
+      "A2"
+    ],
+    "synthetic": true,
+    "product_key": "group:114",
+    "sku": "synthetic:unknown",
+    "query": "Synthetic Meridian Unknown на 12 месяцев",
+    "months": 12,
+    "expected_selected_sku": "synthetic:unknown",
+    "allowed_search_status": [
+      "unknown"
+    ],
+    "allowed_selection_status": [
+      "unknown"
+    ],
+    "rationale": "Unknown source metadata cannot prove the requested term."
+  },
+  {
+    "id": "positive-title",
+    "acceptance": [
+      "A1",
+      "A2"
+    ],
+    "synthetic": true,
+    "product_key": "group:115",
+    "sku": "synthetic:positive-title",
+    "query": "Synthetic Meridian Positive Title на 12 месяцев",
+    "months": 12,
+    "expected_selected_sku": "synthetic:positive-title",
+    "allowed_search_status": [
+      "match"
+    ],
+    "allowed_selection_status": [
+      "match"
+    ],
+    "rationale": "Ordinary positive title fallback remains usable."
+  },
+  {
+    "id": "perpetual",
+    "acceptance": [
+      "A1",
+      "A2"
+    ],
+    "synthetic": true,
+    "product_key": "group:116",
+    "sku": "synthetic:perpetual",
+    "query": "Synthetic Meridian Perpetual на 12 месяцев",
+    "months": 12,
+    "expected_selected_sku": "synthetic:perpetual",
+    "allowed_search_status": [
+      "conflict"
+    ],
+    "allowed_selection_status": [
+      "conflict"
+    ],
+    "rationale": "Genuine perpetual source does not become a finite purchased period."
+  },
+  {
+    "id": "compound-source",
+    "acceptance": [
+      "A1",
+      "A2"
+    ],
+    "synthetic": true,
+    "product_key": "group:117",
+    "sku": "synthetic:compound-source",
+    "query": "Synthetic Meridian Compound Source на 18 месяцев",
+    "months": 18,
+    "expected_selected_sku": "synthetic:compound-source",
+    "allowed_search_status": [
+      "unknown",
+      "conflict",
+      "match"
+    ],
+    "allowed_selection_status": [
+      "unknown",
+      "conflict",
+      "match"
+    ],
+    "rationale": "Compound source control does not require new free-text grammar; separate fragment requests are checked independently."
+  },
+  {
+    "id": "compound-no-fragment",
+    "acceptance": [
+      "A1",
+      "A2"
+    ],
+    "synthetic": true,
+    "product_key": "group:118",
+    "sku": "synthetic:compound-no-fragment",
+    "query": "Synthetic Meridian Compound No Fragment на 12 месяцев",
+    "months": 12,
+    "expected_selected_sku": "synthetic:compound-no-fragment",
+    "allowed_search_status": [
+      "unknown",
+      "conflict"
+    ],
+    "allowed_selection_status": [
+      "unknown",
+      "conflict"
+    ],
+    "rationale": "One fragment of a compound term cannot certify a standalone 12-month purchase."
+  },
+  {
+    "id": "selection",
+    "acceptance": [
+      "A1",
+      "A2"
+    ],
+    "synthetic": true,
+    "product_key": "group:119",
+    "sku": "synthetic:selection",
+    "query": "Synthetic Meridian Selection на 12 месяцев",
+    "months": 12,
+    "expected_selected_sku": "synthetic:selection:positive",
+    "allowed_search_status": [
+      "match"
+    ],
+    "allowed_selection_status": [
+      "unknown",
+      "conflict"
+    ],
+    "rationale": "A cheaper available negated-term SKU must lose to the explicit positive SKU."
+  }
+]

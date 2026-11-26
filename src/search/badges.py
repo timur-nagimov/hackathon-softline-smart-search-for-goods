@@ -64,8 +64,61 @@ def _known(value):
     return isinstance(value, (int, float)) and isfinite(value) and value > 0
 
 
-def _catalog_matches(offer, product, variant):
+def _catalog_matches(offer, product, variant, row, now):
     # Snapshots must bind to this SKU, not merely agree with each other.
+    if "catalog_bindings" in row:
+        bindings = row["catalog_bindings"]
+        configuration = offer.get("configuration")
+        source = offer.get("source")
+        if not isinstance(bindings, dict) or not isinstance(configuration, dict):
+            return False
+        if not isinstance(source, dict):
+            return False
+        checked = _time(source.get("checked_at"))
+        if (
+            not checked
+            or not timedelta(0) <= now - checked <= timedelta(hours=24)
+            or source.get("source_url") != variant.url
+            or source.get("status") != "ok"
+            or source.get("authorized") is not True
+            or offer.get("name") != variant.name
+            or not variant.available
+        ):
+            return False
+        for field in (
+            "duration_months",
+            "devices",
+            "users",
+            "edition",
+            "version",
+            "license_type",
+            "os",
+        ):
+            value = configuration.get(field)
+            if not _known(value) or not _known(bindings.get(field)):
+                return False
+            actual = [p["value"] for p in variant.params if p["name"] == bindings[field]]
+            if actual != [value]:
+                return False
+            if field in {"duration_months", "devices", "users"}:
+                if str(offer[field]) != value:
+                    return False
+        return (
+            isinstance(offer["conditions"], dict)
+            and all(
+                _known(offer["conditions"].get(field))
+                for field in (
+                    "tax",
+                    "delivery",
+                    "region",
+                    "customer",
+                    "membership",
+                    "quantity",
+                    "combinability",
+                )
+            )
+            and offer["conditions"].get("tax") == offer["tax"]
+        )
     configuration = variant.raw_fields.get("commercial_configuration", {})
     if not isinstance(configuration, dict):
         return False
@@ -189,6 +242,32 @@ def badges_for_variant(product, variant, *, promos=(), prices=(), now=None):
             for f in fields
         ):
             continue
+        invalid_source = False
+        for offer, expected_url in ((own, variant.url), (competitor, row["source_url"])):
+            if "source" not in offer:
+                continue
+            source = offer["source"]
+            if not isinstance(source, dict):
+                invalid_source = True
+                break
+            captured = _time(source.get("checked_at"))
+            if (
+                not captured
+                or not timedelta(0) <= now - captured <= timedelta(hours=24)
+                or source.get("source_url") != expected_url
+                or source.get("status") != "ok"
+                or source.get("authorized") is not True
+            ):
+                invalid_source = True
+                break
+        if invalid_source:
+            continue
+        if any(
+            (field in own or field in competitor)
+            and (own.get(field) != competitor.get(field) or not _known(own.get(field)))
+            for field in ("configuration", "name")
+        ):
+            continue
         if (
             not variant.vendor_code
             or own["article"] != variant.vendor_code
@@ -197,7 +276,7 @@ def badges_for_variant(product, variant, *, promos=(), prices=(), now=None):
             or not _positive(competitor.get("price"))
             or own["price"] != variant.price
             or competitor["price"] <= own["price"]
-            or not _catalog_matches(own, product, variant)
+            or not _catalog_matches(own, product, variant, row, now)
         ):
             continue
         delta = competitor["price"] - own["price"]

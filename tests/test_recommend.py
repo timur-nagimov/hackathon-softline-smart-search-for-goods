@@ -168,9 +168,28 @@ def test_compatibility_requires_eligible_matrix_and_exact_scoped_skus(synthetic)
     write_rows(path, [row])
     assert recommend("source", products, [products[0].product_key], path, now=NOW) == []
     row["compatibility_badge_eligible"] = True
+    row.update(
+        valid_until="2026-11-30",
+        source_edition="Business",
+        target_edition="Business",
+        source_architecture="x86_64",
+        target_architecture="x86_64",
+    )
+    for product in products:
+        product.variants[0].params.extend(
+            [
+                {"name": "Редакция", "value": "Business", "unit": None},
+                {"name": "Архитектура", "value": "x86_64", "unit": None},
+            ]
+        )
     write_rows(path, [row])
     cards = recommend("source", products, [products[0].product_key], path, now=NOW)
     assert cards[0]["badges"][0]["source"] == row["matrix_url"]
+    row["valid_until"] = "2026-11-25"
+    write_rows(path, [row])
+    assert recommend("source", products, [products[0].product_key], path, now=NOW) == []
+    row["valid_until"] = "2026-11-30"
+    write_rows(path, [row])
     products[1].variants[0].params[0]["value"] = "3"
     assert recommend("source", products, [products[0].product_key], path, now=NOW) == []
 

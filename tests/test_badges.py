@@ -162,3 +162,49 @@ def test_file_adapter_fails_closed_and_clock_requires_timezone(commercial, tmp_p
     assert load_badges(product, variant, tmp_path, now=NOW) == []
     with pytest.raises(ValueError, match="timezone"):
         badges_for_variant(product, variant, now=datetime(2026, 11, 26))
+
+
+def test_importer_catalog_bindings_and_own_capture_are_revalidated(commercial):
+    product, variant, price, _ = commercial
+    variant.raw_fields.clear()
+    configuration = {
+        "duration_months": "12",
+        "devices": "10",
+        "users": "10",
+        "edition": "Business",
+        "version": "2026",
+        "license_type": "new",
+        "os": "Linux",
+    }
+    price["catalog_bindings"] = {field: field for field in configuration}
+    variant.params = [{"name": k, "value": v, "unit": None} for k, v in configuration.items()]
+    for offer in (price["own_offer"], price["competitor_offer"]):
+        offer["configuration"] = deepcopy(configuration)
+        offer["name"] = variant.name
+        offer["conditions"]["tax"] = offer["tax"]
+        offer["conditions"].update(
+            delivery="digital",
+            region="RU",
+            membership="public",
+            quantity="one",
+            combinability="standalone",
+        )
+        offer["source"] = {
+            "source_url": variant.url,
+            "checked_at": NOW.isoformat(),
+            "authorized": True,
+            "status": "ok",
+        }
+    price["competitor_offer"]["source"]["source_url"] = price["source_url"]
+    assert len(badges_for_variant(product, variant, prices=[price], now=NOW)) == 1
+    stale = deepcopy(price)
+    stale["own_offer"]["source"]["checked_at"] = (NOW - timedelta(days=2)).isoformat()
+    assert badges_for_variant(product, variant, prices=[stale], now=NOW) == []
+    future = deepcopy(price)
+    future["competitor_offer"]["source"]["checked_at"] = (NOW + timedelta(hours=1)).isoformat()
+    assert badges_for_variant(product, variant, prices=[future], now=NOW) == []
+    changed = deepcopy(price)
+    changed["competitor_offer"]["configuration"]["license_type"] = "renewal"
+    assert badges_for_variant(product, variant, prices=[changed], now=NOW) == []
+    variant.params[0]["value"] = "24"
+    assert badges_for_variant(product, variant, prices=[price], now=NOW) == []

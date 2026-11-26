@@ -50,7 +50,7 @@ def _variant(product):
     )
 
 
-def _compatible(row, source, target):
+def _compatible(row, source, target, today):
     # Generic platform mentions cannot certify an entire product family. Require
     # selected-SKU bindings and explicit version/platform values on both sides.
     if (
@@ -59,11 +59,21 @@ def _compatible(row, source, target):
         or not _public_url(row.get("matrix_url"))
     ):
         return False
+    try:
+        if date.fromisoformat(row.get("valid_until", "")) < today:
+            return False
+    except (ValueError, TypeError):
+        return False
     for prefix, product in (("source", source), ("target", target)):
         variant = _variant(product)
         if variant is None or row.get(f"{prefix}_sku") != variant.sku:
             return False
-        for field, parameter in (("version", "Версия"), ("platform", "ОС")):
+        for field, parameter in (
+            ("version", "Версия"),
+            ("platform", "ОС"),
+            ("edition", "Редакция"),
+            ("architecture", "Архитектура"),
+        ):
             value = row.get(f"{prefix}_{field}")
             actual = [p["value"] for p in variant.params if p["name"] == parameter]
             if not value or actual != [value]:
@@ -175,7 +185,7 @@ def recommend(query, products, matched_keys, knowledge_dir="knowledge", *, now=N
             if row.get("evidence_status") != expected[relation]:
                 continue
         elif relation == "compatible_with":
-            if not _compatible(row, catalog[row["source"]], catalog[target]):
+            if not _compatible(row, catalog[row["source"]], catalog[target], now.date()):
                 continue
         else:
             continue
@@ -192,7 +202,7 @@ def recommend(query, products, matched_keys, knowledge_dir="knowledge", *, now=N
     # curated replacement. Functional category IDs are kept separate from names.
     for key in sorted(matched):
         source = catalog[key]
-        if source.available:
+        if source.available or _variant(source) is None:
             continue
         for product in products:
             if (

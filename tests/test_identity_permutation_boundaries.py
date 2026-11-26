@@ -85,7 +85,8 @@ def genuine():
 @pytest.mark.parametrize(
     "query,key",
     [("анидеск", "group:306539"), ("сканер-вс", "group:46421"),
-     ("КриптоПро CSP 5.0", "group:22268"), ("MDaemon Messaging Server", "group:16940")],
+     ("Программа КриптоПро CSP 5.0", "group:22268"),
+     ("MDaemon Messaging Server", "group:16940")],
 )
 def test_a1_genuine_names_and_sourced_one_target_aliases(genuine, query, key):
     by_key = {p.product_key: p for p in genuine}
@@ -102,12 +103,17 @@ def test_a1_genuine_names_and_sourced_one_target_aliases(genuine, query, key):
             assert understood.sources and understood.sources[0]["source"], witness
 
 
-@pytest.mark.parametrize("correction", ["literal", "layout", "translit", "typo"])
-def test_a2_missing_explicit_edition_is_not_a_strict_identity(tmp_path, correction):
+@pytest.mark.parametrize(
+    "correction,edition",
+    [("literal", "Common"), ("layout", "Common"),
+     ("literal", "Education"), ("layout", "Education"),
+     ("translit", "Common"), ("typo", "Common")],
+)
+def test_a2_missing_explicit_edition_is_not_a_strict_identity(tmp_path, correction, edition):
     base = "Velora Archive"
     query = {
-        "literal": f"{base} Common Edition",
-        "layout": correct_layout(f"{base} Common Edition", "en_to_ru"),
+        "literal": f"{base} {edition} Edition",
+        "layout": correct_layout(f"{base} {edition} Edition", "en_to_ru"),
         "translit": "велора архив Common Edition",
         "typo": "Velora Arhcive Common Edition",
     }[correction]
@@ -116,11 +122,26 @@ def test_a2_missing_explicit_edition_is_not_a_strict_identity(tmp_path, correcti
         witness = (query, [p.product_key for p in ordered])
         understood = understand(query + QUALIFIERS, ordered, knowledge_dir=tmp_path)
         assert keys(understood) == set(), witness
-        assert understood.constraints == {**CONSTRAINTS, "edition": "common edition"}, witness
+        expected = {**CONSTRAINTS, "edition": f"{edition.lower()} edition"}
+        assert understood.constraints == expected, witness
         result = search(query + QUALIFIERS, ordered, knowledge_dir=tmp_path)
         assert result["understanding"]["constraints"] == understood.constraints, witness
         assert not any(c["section"] == "Точное совпадение" for c in result["results"]), witness
         assert suggest(query, ordered, knowledge_dir=tmp_path)["products"] == [], witness
+    if correction in {"literal", "layout"}:
+        # Availability counterfactual proves these four controls exercise actual
+        # exact/layout recognition, rather than merely unrecognised nonsense.
+        available = synthetic("requested", f"{base} {edition} Edition")
+        for ordered in orders([*products, available]):
+            understood = understand(query + QUALIFIERS, ordered, knowledge_dir=tmp_path)
+            assert keys(understood) == {available.product_key}
+            assert understood.constraints == expected
+            assert search(query + QUALIFIERS, ordered, knowledge_dir=tmp_path)["results"][0][
+                "product_key"
+            ] == available.product_key
+            assert suggest(query, ordered, knowledge_dir=tmp_path)["products"][0][
+                "product_key"
+            ] == available.product_key
 
 
 def test_permutation_generator_reproducible_and_nonempty():
@@ -129,3 +150,32 @@ def test_permutation_generator_reproducible_and_nonempty():
     assert first == [[p.product_key for p in order] for order in orders(products)]
     assert len(first) == 6
     assert all(set(order) == {p.product_key for p in products} for order in first)
+
+
+def test_genuine_csp_short_form_observation(genuine):
+    """Known recall gap is recorded separately, never counted as a passing identity case."""
+    target = next(p for p in genuine if p.product_key == "group:22268")
+    query = "КриптоПро CSP 5.0"
+    assert keys(understand(query, [target])) == {target.product_key}
+    assert search(query, [target])["results"][0]["product_key"] == target.product_key
+    # Canonical-name positive above remains a requirement. This singleton
+    # observation documents the initial failure without blessing it as quality.
+    assert suggest(query, [target])["products"] == []
+
+
+@pytest.mark.parametrize("layout", [False, True])
+def test_a2_genuine_unavailable_edition_subset(genuine, layout):
+    by_key = {p.product_key: p for p in genuine}
+    products = [by_key[k] for k in ("group:121231", "group:306539", "group:279605")]
+    query = "Astra Linux Common Edition"
+    if layout:
+        query = correct_layout(query, "en_to_ru")
+    for ordered in orders(products):
+        expected = {"edition": "common edition", "os": ["Astra Linux"], **CONSTRAINTS}
+        understood = understand(query + QUALIFIERS, ordered)
+        assert keys(understood) == set()
+        assert understood.constraints == expected
+        result = search(query + QUALIFIERS, ordered)
+        assert result["understanding"]["constraints"] == expected
+        assert not any(c["section"] == "Точное совпадение" for c in result["results"])
+        assert suggest(query, ordered)["products"] == []

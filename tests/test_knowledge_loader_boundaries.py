@@ -131,10 +131,12 @@ def _invalid_documents():
         ("blank-target-identity", "target", "group:  "),
         ("nonstring-mechanism", "mechanism", ["alias"]),
         ("empty-mechanism", "mechanism", ""),
+        ("blank-mechanism", "mechanism", "  "),
         ("nonstring-vendor", "vendor", ["Synthetic Vendor"]),
         ("nonlist-product-keys", "product_keys", 42),
         ("nonstring-product-key", "product_keys", ["group:alpha", {"key": "group:beta"}]),
         ("empty-product-key", "product_keys", [""]),
+        ("blank-product-key", "product_keys", ["  "]),
     ]:
         yield name, _document({**base, field: value})
     yield "raw-invalid-date", """schema_version: 1
@@ -177,12 +179,36 @@ def test_a2_rejection_names_file_and_valid_rewrite_recovers(
         with pytest.raises(ValueError) as error:
             calls[entry_point]()
         assert str(path) in str(error.value), f"{case}: rejection must identify source file"
+        if case.startswith("raw-"):
+            assert error.value.__cause__ is not None
     finally:
         # Recovery runs even when rejection assertions fail, without clearing caches.
         restored = _row("beta", "2026-11-23")
         _write(tmp_path, _document(restored), filename)
         assert load_knowledge(tmp_path) == [restored]
         _assert_public(tmp_path, restored, products)
+
+
+@pytest.mark.parametrize("filename", ["aliases.yaml", "intents.yaml"])
+@pytest.mark.parametrize("optional", [
+    {"mechanism": "transliteration"},
+    {"mechanism": "synthetic-mechanism", "vendor": ""},
+    {"vendor": "Synthetic Vendor"},
+    {"product_keys": []},
+])
+def test_a2_valid_optional_values_remain_supported(tmp_path, products, filename, optional):
+    row = {**_row(), **optional}
+    for product in products:
+        product.vendor = "Synthetic Vendor"
+    _write(tmp_path, _document(row), filename)
+    assert load_knowledge(tmp_path) == [row]
+    if row["product_keys"]:
+        _assert_public(tmp_path, row, products)
+    else:
+        result = understand(ALIAS, products, tmp_path)
+        assert result.sources == [evidence(row)]
+        assert result.entities[0]["product_keys"] == []
+        assert suggest(ALIAS, products, tmp_path)["products"] == []
 
 
 def test_a2_entries_only_build_compatibility_does_not_relax_runtime(tmp_path):

@@ -37,7 +37,11 @@ def _load(files: tuple) -> list[dict]:
     rows = []
     for filename, _, _ in files:
         with Path(filename).open(encoding="utf-8") as stream:
-            data = yaml.safe_load(stream)
+            try:
+                data = yaml.safe_load(stream)
+            except (yaml.YAMLError, ValueError) as error:
+                # Timestamp construction can fail before record validation runs.
+                raise ValueError(f"{filename}: invalid knowledge YAML: {error}") from error
         if not isinstance(data, dict) or data.get("schema_version") != 1:
             raise ValueError(f"{filename}: expected schema_version 1")
         if not isinstance(data.get("entries"), list):
@@ -47,6 +51,17 @@ def _load(files: tuple) -> list[dict]:
                 raise ValueError(f"{filename}: incomplete sourced knowledge entry")
             if any(not isinstance(row[field], str) or not row[field] for field in _REQUIRED):
                 raise ValueError(f"{filename}: evidence fields must be nonempty strings")
+            if "mechanism" in row and (
+                not isinstance(row["mechanism"], str) or not row["mechanism"].strip()
+            ):
+                raise ValueError(f"{filename}: mechanism must be a nonempty string")
+            if "vendor" in row and not isinstance(row["vendor"], str):
+                raise ValueError(f"{filename}: vendor must be a string")
+            if "product_keys" in row and (
+                not isinstance(row["product_keys"], list)
+                or any(not isinstance(key, str) or not key.strip() for key in row["product_keys"])
+            ):
+                raise ValueError(f"{filename}: product_keys must be a list of nonempty string keys")
             if row["type"] not in _RELATIONS or row["direction"] != "source_to_target":
                 raise ValueError(f"{filename}: unsupported relation or direction")
             try:

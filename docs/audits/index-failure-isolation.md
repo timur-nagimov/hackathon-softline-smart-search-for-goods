@@ -64,8 +64,11 @@ CLI three times (initial build, failed rebuild, successful replacement), capture
 its diagnostic, and inspects the resulting public index files. There are no
 actionable defects requiring a separate minimal reproduction or owner fix.
 
-Validation: focused pytest **5 passed**; focused ruff **passed**. Full repository
-validation after merging origin/main is recorded below when complete.
+Validation: focused pytest **5 passed**; focused ruff **passed**. Fetched and
+merged origin/main (`0cb6dac`, already up to date), then ran
+`bash scripts/check.sh`: ruff **passed**, **644 tests passed in 19.67s**.
+Reviewed the complete two-file diff against origin/main; `git diff --check`
+passed. No shared-file wiring or interface changes were needed.
 
 Limits: these cases do not simulate process termination, concurrent readers
 crossing a successful generation swap, disk-full errors or durability across

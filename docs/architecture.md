@@ -1,6 +1,9 @@
 # Shared application contracts
 
-SPEC.md §§0–7 define the product. This document fixes the interfaces shared by independently
+[SPEC.md §§0–7](../SPEC.md) define the product; this document describes implemented
+interfaces, not acceptance or measured readiness. Source audit: 2026-11-26,
+reviewed main `d8dc7733d24b7b4d45601cdfde0d28ab91d967f9`
+([revision](https://github.com/timur-nagimov/hackathon-softline-smart-search-for-goods/tree/d8dc7733d24b7b4d45601cdfde0d28ab91d967f9)). This document fixes the interfaces shared by independently
 owned features. Python 3.12+, uv, src/search and pytest are required. There is one in-process
 application and one offline index; no database service or frontend build is needed.
 
@@ -9,10 +12,10 @@ application and one offline index; no database service or frontend build is need
 From the checkout, run `bash scripts/install.sh` to install the locked runtime and development
 dependencies, then `bash scripts/check.sh` for offline ruff and pytest. Empty test collection
 is a failure. `bash scripts/demo.sh` runs the installed `demo = search.demo:main` entry point;
-arguments such as `--host`, `--port` and `--smoke` are forwarded. Smoke prints the same landing
-response used by HTTP and exits without opening a listening socket. Initially the stdlib
-landing page describes the planned scenario; the API owner replaces its implementation when
-the real search UI is integrated. No search endpoints are supplied by the skeleton.
+arguments such as `--host`, `--port` and `--smoke` are forwarded. [Smoke](../src/search/demo.py) uses TestClient to print the landing response and exercise
+`/search?q=сервер` and `/suggest?q=аст`, then exits without opening a listening socket.
+Normal mode runs uvicorn with the FastAPI application and the unbuilt assets in `web/`.
+The page includes smart/site comparison, grouped suggestions and licence selection.
 
 Scripts change to the checkout root, so they also work when invoked by absolute path from
 another directory. Python callers use `search.PROJECT_ROOT` and `search.project_path(path)`
@@ -22,9 +25,54 @@ relative to the caller's cwd. The default root derives from the installed editab
 set `SEARCH_PROJECT_ROOT` before import for a wheel deployed alongside external assets.
 Wheels contain Python code; catalogue, knowledge and web assets remain in the checkout.
 
+## Runtime flow and source map
+
+```mermaid
+flowchart LR
+    Feed[YML feed] --> Build[feed.parse_feed / build.build_index]
+    Build --> Index[products.json + search.sqlite3 + metadata.json]
+    Index --> App[api.create_app snapshot]
+    Fixture[Committed feed fixture or explicit products] --> App
+    Browser[web/index.html + app.js] --> App
+    App --> Understand[understand + rank]
+    Understand --> Recommend[recommend + badges]
+    App --> Suggest[suggest]
+    App --> Selection[variant-badges selected SKU evidence]
+    App --> Replay[Local dated site replay]
+```
+
+The [application factory](../src/search/api.py) accepts keyword-only `products=None`,
+`index_dir=None`, `knowledge_dir="knowledge"`, `baseline_dir=None`, `web_root="web"`.
+Use TestClient as a context manager to run its lifespan. Startup deep-copies explicit
+products, otherwise uses explicit `index_dir`, then `SEARCH_INDEX_DIR`, then the default
+index if its products.json exists; absent these it parses the committed fixture and labels
+it as a demonstration subset. An explicit broken index fails rather than falling back.
+Startup resolves products.json to pin one generation and uses its sibling SQLite file if
+present; a JSON-only export is supported without FTS. The snapshot is loaded once and
+suggestions are warmed once. Injected products bypass local index loading.
+
+| Public entry point | Implementation / verification |
+| --- | --- |
+| `GET /`, `/app.js`, `/style.css` | [API](../src/search/api.py), [page](../web/index.html), [browser](../web/app.js), [HTTP tests](../tests/test_api.py) |
+| `GET /search?q=&mode=smart` (default) | [rank](../src/search/rank.py), [understanding](../src/search/understand.py), [recommendations](../src/search/recommend.py) |
+| `GET /search?q=&mode=site` | [local replay](../src/search/api.py), [cache validation](../src/search/baseline_cache.py), [acquisition/provenance policy](baseline-acquisition.md) |
+| `GET /suggest?q=` | [grouped suggestions](../src/search/suggest.py) |
+| `GET /variant-badges?product_key=&sku=&q=` | [API selection handler](../src/search/api.py), [feed badges](../src/search/badges.py), [browser selection](../web/app.js) |
+| Offline build / JSON models / asset roots | [build](../src/search/build.py), [feed](../src/search/feed.py), [models](../src/search/models.py), [project_path](../src/search/__init__.py) |
+
+All query text parameters accept at most 1000 characters and reject forbidden control
+characters (422); invalid `mode` also yields 422. Smart search adds
+`catalog: {label, fixture, count}` to the rank response. Explicit injected products are
+labelled as a supplied snapshot (`fixture: false`); callers must still identify test
+provenance. Site mode returns the query/results/recommendations envelope with empty
+understanding and `baseline: {status, reason, source, date, original_status}`.
+It reads the newest dated exact-query cache entry, validates provenance and never fetches
+the website. Missing, denied or invalid evidence stays explicitly unavailable. Observed
+site rows retain order/name/URL and optional mapped key, without invented SKU prices.
+
 ## Dataclasses and JSON
 
-`search.models` exports mutable stdlib dataclasses. Each has `to_dict()` (a deep dataclass
+[`search.models`](../src/search/models.py) exports mutable stdlib dataclasses. Each has `to_dict()` (a deep dataclass
 snapshot) and `from_dict(mapping)`. Serialize via
 `json.dumps(product.to_dict(), ensure_ascii=False, allow_nan=False)`; reconstruct via
 `Product.from_dict(json.loads(text))`. Product reconstruction restores nested Variant objects.
@@ -73,7 +121,14 @@ identity, intent and hard constraints remain explicit. Additional SQLite tables 
 files may be added by the build owner without changing products.json. Build/load owners must
 coordinate schema changes with rank; retain the source JSON for deterministic rebuilds.
 
-The following are contracts for feature owners, not skeleton stubs:
+The [builder](../src/search/build.py) publishes complete generations through an atomic
+`.current` symlink swap. The public directory contains stable links to all three canonical
+files, including metadata with feed SHA-256, bytes, catalogue date and build statistics.
+Old generations remain usable. Consumers must pin a completed generation and copy durable,
+dereferenced data before measurement; follow [data handoff](data-handoff.md) rather than
+using a live pointer or depending on another workspace's lifetime.
+
+The following implemented entry points are shared contracts:
 
 ```python
 # search.build
@@ -90,7 +145,7 @@ search(query, products, index_dir=None, knowledge_dir="knowledge", limit=10) -> 
 suggest(query, products, knowledge_dir="knowledge", limit=8) -> dict
 
 # search.recommend
-recommend(query, products, matched_keys, knowledge_dir="knowledge") -> list[dict]
+recommend(query, products, matched_keys, knowledge_dir="knowledge", *, now=None) -> list[dict]
 ```
 
 `query` is a string; `products` is a sequence of Product objects; paths accept str or Path.
@@ -140,7 +195,7 @@ SKUs. Synthetic typo generation belongs in evaluation fixtures, not verified kno
 ## Search, cards and recommendations
 
 `search` returns `{query: str, understanding: dict, results: list[dict],
-recommendations: list[dict]}`; serialize understanding with to_dict(). Cards include:
+recommendations: list[dict], relevant_count: int}`; serialize understanding with to_dict(). Cards include:
 
 | Field | Contract |
 | --- | --- |
@@ -149,7 +204,12 @@ recommendations: list[dict]}`; serialize understanding with to_dict(). Cards inc
 | score, score_components | Finite numeric score and dictionary of named numeric contributions |
 | variants, selected_sku | Variant dictionaries; selected_sku identifies a listed variant |
 | price, url, picture | Selected variant's known price or None, actual SKU URL, image or None |
+| relevant, constraint_status | Retrieval relevance boolean; per-requirement match/conflict/unknown verdicts |
 | badges | List of JSON objects with label, source/date and supporting conditions |
+
+`relevant_count` counts strict relevant families before display limiting/padding; four
+fallback cards do not imply four relevant matches. [Ranking](../src/search/rank.py) owns
+per-SKU constraint evaluation, also reused by selection and optional context.
 
 Choose variants satisfying the query's version, term, user/device count, OS and licence status
 before relaxing other ranking signals. Unknown price remains null. Do not display an unrelated
@@ -212,13 +272,12 @@ hidden. Reselecting the originally ranked SKU restores its original explanation
 and badges. Recommendation reasons and their source dates refer to the product
 relationship. Discount badges have their own SKU, price, source and date checks.
 
-The API owner supplies FastAPI `search.api`, GET `/`, `/search?q=`, `/suggest?q=` and unbuilt
-web assets. Search/suggest HTTP responses use the contracts above. Tests inject fixture
+FastAPI `search.api` and the unbuilt web assets implement the routes above. Tests inject fixture
 products and local evidence, never fetch the network or start a lasting server. Runtime works
 without LLM keys and embeddings. Full-feed latency/build measurements must be recorded from
 the full feed; synthetic fixture results cannot be represented as production measurements.
 
-Shared settings, scripts, models, architecture and AGENTS conventions have the skeleton owner.
+Shared settings, scripts, models, architecture and AGENTS conventions require assigned ownership.
 Feed/build, query understanding, ranking, recommendations, suggestions, API/UI, evaluation and
 analytics owners implement only their assigned paths.
 
@@ -231,3 +290,84 @@ data/eval stays versioned. Tests label synthetic data explicitly. No catalogue r
 website results or metrics may be fabricated. Website baseline acquisition obeys robots:
 the live 2026-11-26 policy disallows automated `/search/`; genuine authorized manual snapshots
 may be imported with provenance. Missing baseline evidence stays unavailable.
+
+## Optional modules and pending integration
+
+[Context](../src/search/context.py) implements
+`apply_context(response, products, profile=None) -> dict`, a separate postprocessing step.
+Its [owned contract](context-contract.md) defines synthetic profiles, explicit-query precedence,
+selected-SKU evidence and bounded reordering. It neither selects new SKUs nor invents customer
+history. At the pinned revision `create_app` has no profile parameter or context HTTP route;
+API/UI integration T-1217 remains separate.
+
+[Events](../src/search/events.py) provides `build_event`, `validate_event` and
+`append_event`; [event analytics](../src/search/event_analytics.py) produces standalone local
+reports. See the [schema/CLI contract](search-events.md) and the later
+[duplicate/conflict policy](event-conflict-handling.md). These modules distinguish fixture,
+mock, offline evaluation and observed sessions. No automatic event logging, event-path
+factory argument or report endpoint exists in the pinned API; integration T-1221 is pending.
+These observations do not measure orders, conversion or causal revenue effects.
+
+As of this audit, T-1232 scoped vendor/category negation is submitted under review,
+T-1253 certificate-source validation and T-1314 nested-XML-scalar rejection are blocked;
+none is reviewed and merged into the pinned main. Their proposed behavior is pending,
+not a guarantee of this snapshot. In particular the compatibility requirements in SPEC
+remain requirements; this document does not certify every current knowledge relation.
+Current source is linked above; detailed context/event policies stay in their owned docs.
+Full-feed measurements and final quality claims belong to the separately owned reports.
+
+## Runnable fixture example
+
+After installation, save the following Python block to an absolute path such as
+`/tmp/architecture-example.py`. From an unrelated directory run the checkout's installed
+interpreter: `/absolute/checkout/.venv/bin/python /tmp/architecture-example.py`.
+The [regression](../tests/test_architecture_example.py) executes this exact block from a
+temporary unrelated cwd, denies network connections/listening sockets and independently
+checks identities against the original XML. No feed download, index build or lasting server
+is needed. This demonstrates a genuine committed subset, not full-feed performance.
+
+<!-- architecture-example -->
+```python
+import json
+from fastapi.testclient import TestClient
+from search import project_path
+from search.api import create_app
+from search.feed import parse_feed
+
+# Genuine committed subset; no default local index and no website acquisition.
+products = parse_feed(project_path("tests/fixtures/feed_sample.xml"))
+by_key = {product.product_key: product for product in products}
+with TestClient(create_app(products=products)) as client:
+    root = client.get("/")
+    search = client.get("/search", params={"q": "крипто про csp 5.0"})
+    suggest = client.get("/suggest", params={"q": "аст"})
+    assert [root.status_code, search.status_code, suggest.status_code] == [200] * 3
+    result, groups = search.json(), suggest.json()
+    assert result["results"][0]["product_key"] == "group:22268"
+    assert len({card["product_key"] for card in result["results"]}) >= 4
+    for card in result["results"]:
+        source = by_key[card["product_key"]]
+        sku = next(v for v in source.variants if v.sku == card["selected_sku"])
+        assert (card["price"], card["url"]) == (sku.price, sku.url)
+        assert card["selected_sku"] in {v["sku"] for v in card["variants"]}
+    first = result["results"][0]
+    selected = client.get("/variant-badges", params={
+        "product_key": first["product_key"], "sku": first["selected_sku"],
+        "q": result["query"],
+    })
+    assert selected.status_code == 200
+    evidence = selected.json()
+    assert (evidence["product_key"], evidence["sku"]) == (
+        first["product_key"], first["selected_sku"])
+    assert evidence["constraint_status"]["version"] == "match"
+    assert all(groups[name] for name in ("queries", "categories", "products"))
+    assert any(p["product_key"] == "group:121231" for p in groups["products"])
+    category_ids = {cid for p in products for cid in p.category_ids}
+    assert all(c["category_id"] in category_ids for c in groups["categories"])
+    assert all(q["query"] and q["explanation"] for q in groups["queries"])
+    for item in groups["products"]:
+        assert any((item["price"], item["url"]) == (v.price, v.url)
+                   for v in by_key[item["product_key"]].variants)
+    print(json.dumps({"results": result["results"], "suggestions": groups,
+                      "selection": evidence}, ensure_ascii=False))
+```

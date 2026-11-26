@@ -1,0 +1,110 @@
+"""Tiny synthetic preparation for corrected punctuation evidence retention."""
+
+import gzip
+import hashlib
+import json
+import runpy
+import subprocess
+import sys
+from copy import deepcopy
+from pathlib import Path
+
+import pytest
+
+READER = Path(__file__).resolve().parents[1] / "docs/negation-punctuation-evidence/pairs.py"
+
+
+def encode(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False).encode()
+
+
+def digest(value):
+    return hashlib.sha256(encode(value)).hexdigest()
+
+
+def write_rows(directory, arm, rows):
+    (directory / f"{arm}-dev.jsonl.gz").write_bytes(
+        gzip.compress(b"".join(encode(row) + b"\n" for row in rows), mtime=0))
+
+
+@pytest.fixture
+def miniature(tmp_path):
+    # Synthetic, deliberately different below SKU identity and ranking fields.
+    before = [{"query_id": f"novel-{i}", "response": {
+        "query": f"AnyDesk без Neutral, {i}",
+        "results": [{"product_key": "mock:allowed", "variants": [{
+            "sku": "mock:sku", "currency": "RUR", "params": [
+                {"name": "повтор", "value": "первый"},
+                {"name": "повтор", "value": "второй"}]}]}],
+        "evidence": {"source": None, "unknown_future_field": [False, 0, ""]}}}
+        for i in range(3)]
+    after = deepcopy(before)
+    after[0]["response"]["evidence"]["source"] = "synthetic"
+    after[2]["response"]["results"][0]["variants"][0]["params"].reverse()
+    report = {"response_sha256": [
+        {"query_id": left["query_id"], "before": digest(left["response"]),
+         "after": digest(right["response"])}
+        for left, right in zip(before, after, strict=True)],
+        "changes": [{"query_id": before[i]["query_id"], "before": before[i]["response"],
+                     "after": after[i]["response"]} for i in (0, 2)]}
+    for arm, rows in (("before", before), ("after", after)):
+        write_rows(tmp_path, arm, rows)
+    return tmp_path, report, before, after
+
+
+def test_a2_changed_miniature_preserves_complete_both_arms(miniature):
+    directory, report, before, after = miniature
+    pairs = []
+    reader = runpy.run_path(str(READER))["read_pairs"]
+    assert reader(directory, report, lambda *pair: pairs.append(pair)) == (
+        3, ["novel-0", "novel-2"])
+    assert pairs == [(left["query_id"], left["response"], right["response"])
+                     for left, right in zip(before, after, strict=True)]
+
+
+@pytest.mark.parametrize("arm", ["before", "after"])
+@pytest.mark.parametrize("fault", ["corruption", "truncation", "missing", "extra", "duplicate",
+                                   "order", "missing_change", "extra_change", "wrong_change"])
+def test_a2_rejects_damaged_streams_and_change_inventory(miniature, arm, fault):
+    directory, report, before, after = miniature
+    rows = before if arm == "before" else after
+    path = directory / f"{arm}-dev.jsonl.gz"
+    if fault == "truncation":
+        path.write_bytes(path.read_bytes()[:-7])
+    elif fault == "missing_change":
+        report["changes"].pop()
+    elif fault == "extra_change":
+        report["changes"].append({"query_id": "extra"})
+    elif fault == "wrong_change":
+        report["changes"][0]["after"] = before[0]["response"]
+    else:
+        if fault == "corruption":
+            rows[1]["response"]["evidence"]["source"] = "tampered"
+        elif fault == "missing":
+            rows.pop()
+        elif fault == "extra":
+            rows.append(rows[0])
+        elif fault == "duplicate":
+            rows[1]["query_id"] = rows[0]["query_id"]
+        elif fault == "order":
+            rows.reverse()
+        write_rows(directory, arm, rows)
+    with pytest.raises(ValueError):
+        runpy.run_path(str(READER))["read_pairs"](directory, report)
+
+
+def test_a1_reader_has_no_checkout_or_cwd_dependency(miniature, tmp_path):
+    directory, report, _, _ = miniature
+    exported = tmp_path / "detached"
+    exported.mkdir()
+    (exported / "pairs.py").write_bytes(READER.read_bytes())
+    (directory / "comparison.json").write_bytes(encode(report))
+    done = subprocess.run([sys.executable, "-B", "-E", "-S", "-c",
+        "import json,runpy,sys; from pathlib import Path; "
+        "reader=runpy.run_path(sys.argv[1])['read_pairs']; "
+        "root=Path(sys.argv[2]); "
+        "print(reader(root,json.loads((root/'comparison.json').read_bytes())))",
+        str(exported / "pairs.py"), str(directory)],
+        cwd=exported, capture_output=True, text=True, timeout=10)
+    assert done.returncode == 0, done.stderr
+    assert done.stdout.strip() == "(3, ['novel-0', 'novel-2'])"

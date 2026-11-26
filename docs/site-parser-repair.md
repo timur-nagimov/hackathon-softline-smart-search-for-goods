@@ -73,3 +73,12 @@ verify durable stopping after a visible challenge, and two successful requests
 without a stop marker when only invisible metadata accompanies valid results.
 The corrected parser and unchanged baseline/capture/cache regressions pass 217
 focused tests. Complete-body validation must be repeated on the corrected revision.
+
+The corrected tree, frozen at `92db90c43317cf2055063c8529e2c9ddc365da77`
+after integrating `origin/main` at `c69a82b`, passed one admitted unfiltered
+`/usr/bin/time -p bash scripts/check.sh` on the same R1001 runner. Ruff passed;
+pytest reported 4971 passed, one dependency deprecation warning and 424.70 seconds.
+The process exited 0. The external timer emitted `real 281.43`, `user 378.10`,
+`sys 25.47`; these differing timer readings are retained as emitted, without
+claiming they agree. Code, tests and source fixtures stayed frozen throughout;
+this result attribution was added afterward as a documentation-only change.

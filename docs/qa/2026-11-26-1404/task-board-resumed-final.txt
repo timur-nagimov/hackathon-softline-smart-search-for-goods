@@ -1,0 +1,165 @@
+T-1001 [merged] p0 Skeleton, contracts and Python tooling · A-1006
+T-1002 [merged] p1 Fetch real feed and deterministic representative fixture · A-1009
+T-1003 [merged] p1 Curate typed query vocabulary with source register · A-1010
+T-1004 [merged] p1 Freeze labeled evaluation corpus before ranking tuning · A-1007
+T-1005 [merged] p1 Capture lawful dated website baseline and screenshot · A-1008
+T-1006 [merged] p1 Curate recommendation and promotion evidence · A-1011
+T-1007 [merged] p2 Stream feed, group products and build SQLite index · A-1020
+T-1008 [merged] p2 Understand normalized queries and preserve constraints · A-1019
+T-1009 [merged] p2 Explainable product ranking and four honest cards · A-1039
+T-1010 [merged] p2 Sourced recommendations and safe commercial badges · A-1036
+T-1011 [merged] p2 Fast grouped suggestions and reproducible benchmark · A-1040
+T-1012 [working] p2 Baseline adapters and reproducible evaluation metrics · A-1150
+T-1013 [blocked] p2 Five-section analyst report and financial model · Independent owned work is complete and committed through a4ccacd; 21 analytics tests plus Ruff pass, genuine full catalog/build/demo/API verified. Fi…
+T-1014 [merged] p0 FastAPI and single-page live search demo · A-1125
+T-1015 [blocked] p2 Final pitch and reproducible README · A1 integrated real demo verification and A3 scope/provenance documentation completed and committed836cbee/0251071/94fe793; current fullcheck ruff+160…
+T-1016 [merged] p8 Close genuine website baseline and screenshot evidence gap · A-1025
+T-1017 [merged] p8 Align shared-file ownership conventions · A-1012
+T-1018 [cancelled] p1 Review of T-1003 (S-1002): Curate typed query vocabulary with source register
+T-1019 [merged] p3 Create requirement evidence ledger and organiser Q&A · A-1013
+T-1020 [cancelled] p1 Review of T-1005 (S-1003): Capture lawful dated website baseline and screenshot
+T-1021 [cancelled] p1 Review of T-1017 (S-1004): Align shared-file ownership conventions
+T-1022 [cancelled] p1 Review of T-1002 (S-1005): Fetch real feed and deterministic representative fixture
+T-1023 [cancelled] p1 Review of T-1004 (S-1006): Freeze labeled evaluation corpus before ranking tuning
+T-1024 [merged] p7 Freeze held-out coverage for aliases and licence constraints · A-1021
+T-1025 [cancelled] p1 Review of T-1019 (S-1011): Create requirement evidence ledger and organiser Q&A
+T-1026 [merged] p7 Audit fixture coverage directly from XML · A-1023
+T-1027 [merged] p1 Demo check after 5 tasks · A-1026
+T-1028 [cancelled] p1 Review of T-1006 (S-1013): Curate recommendation and promotion evidence
+T-1029 [merged] p8 Refresh defensible commercial evidence for demo · A-1028
+T-1030 [cancelled] p1 Review of T-1026 (S-1017): Audit fixture coverage directly from XML
+T-1031 [cancelled] p1 Review of T-1024 (S-1018): Freeze held-out coverage for aliases and licence constraints
+T-1032 [cancelled] p1 Review of T-1016 (S-1019): Close genuine website baseline and screenshot evidence gap
+T-1033 [cancelled] p1 Review of T-1008 (S-1021): Understand normalized queries and preserve constraints
+T-1034 [cancelled] p1 Review of T-1007 (S-1022): Stream feed, group products and build SQLite index
+T-1035 [merged] p7 Audit selected-SKU licence compliance separately from product relevance · A-1122
+T-1036 [blocked] p8 Import genuine site test responses and inspect server screenshot · External-data blocker persists after resumed attempt: no authorized genuine frozen-test website captures, dated actual сервер screenshot, or genuine …
+T-1037 [merged] p2 Build the single-page search interface against fixed API contracts · A-1035
+T-1038 [merged] p2 Implement independently verified ranking metric calculations · A-1034
+T-1039 [cancelled] p1 Review of T-1029 (S-1027): Refresh defensible commercial evidence for demo
+T-1040 [cancelled] p1 Review of T-1038 (S-1030): Implement independently verified ranking metric calculations
+T-1041 [merged] p1 Demo check after 13 tasks · A-1042
+T-1042 [merged] p3 Compute source-scoped catalogue diagnostics · A-1041
+T-1043 [merged] p3 Implement transparent financial scenario model · A-1043
+T-1044 [cancelled] p1 Review of T-1010 (S-1033): Sourced recommendations and safe commercial badges
+T-1045 [cancelled] p1 Review of T-1037 (S-1034): Build the single-page search interface against fixed API contracts
+T-1046 [cancelled] p1 Review of T-1042 (S-1035): Compute source-scoped catalogue diagnostics
+T-1047 [merged] p3 Exclude fallback padding from relevance scores · A-1047
+T-1048 [cancelled] p1 Review of T-1043 (S-1038): Implement transparent financial scenario model
+T-1049 [cancelled] p1 Review of T-1047 (S-1041): Exclude fallback padding from relevance scores
+T-1050 [cancelled] p1 Review of T-1011 (S-1043): Fast grouped suggestions and reproducible benchmark
+T-1051 [merged] p7 Preserve explicit product identities in query scopes · A-1055
+T-1052 [merged] p1 Demo check after 20 tasks · A-1056
+T-1053 [merged] p7 Verify complete feed-to-index field fidelity independently · A-1057
+T-1054 [merged] p7 Audit search UI keyboard access and safe rendering · A-1058
+T-1055 [cancelled] p1 Review of T-1053 (S-1048): Verify complete feed-to-index field fidelity independently
+T-1056 [cancelled] p1 Review of T-1054 (S-1051): Audit search UI keyboard access and safe rendering
+T-1057 [merged] p7 Fix search keyboard dismissal, error reset and licence labels · A-1062
+T-1058 [merged] p7 Wrap long search section headings on narrow screens · A-1063
+T-1059 [merged] p8 Verify native keyboard licence selection and announcement limits · A-1065
+T-1060 [cancelled] p1 Review of T-1051 (S-1053): Preserve explicit product identities in query scopes
+T-1061 [merged] p8 Audit normalization invariants on novel mixed text · A-1067
+T-1062 [merged] p8 Audit index rebuild failure isolation · A-1074
+T-1063 [merged] p8 Audit suggestion snapshot independence · A-1068
+T-1064 [merged] p8 Audit recommendation noninterference and provenance · A-1098
+T-1065 [merged] p8 Audit retrieval metric permutation boundaries · A-1076
+T-1066 [merged] p8 Audit commercial evidence configuration boundaries · A-1110
+T-1067 [merged] p8 Audit baseline cache integrity and unavailable states · A-1111
+T-1068 [merged] p7 Audit UI stale response ordering · A-1069
+T-1069 [cancelled] p1 Review of T-1063 (S-1055): Audit suggestion snapshot independence
+T-1070 [cancelled] p1 Review of T-1061 (S-1056): Audit normalization invariants on novel mixed text
+T-1071 [merged] p7 Preserve letter-prefixed dotted versions in normalization · A-1072
+T-1072 [merged] p8 Document durable raw data handoff conventions · A-1089
+T-1073 [merged] p7 Audit dev intent errors without heldout tuning · A-1073
+T-1074 [cancelled] p1 Review of T-1058 (S-1058): Wrap long search section headings on narrow screens
+T-1075 [merged] p1 Demo check after 25 tasks · A-1078
+T-1076 [merged] p8 Audit financial model units and scenario boundaries · A-1094
+T-1077 [cancelled] p1 Review of T-1068 (S-1060): Audit UI stale response ordering
+T-1078 [cancelled] p1 Review of T-1057 (S-1061): Fix search keyboard dismissal, error reset and licence labels
+T-1079 [cancelled] p1 Review of T-1059 (S-1062): Verify native keyboard licence selection and announcement limits
+T-1080 [cancelled] p1 Review of T-1071 (S-1063): Preserve letter-prefixed dotted versions in normalization
+T-1081 [cancelled] p1 Review of T-1062 (S-1064): Audit index rebuild failure isolation
+T-1082 [merged] p7 Isolate recommendation response lists from catalog state · A-1084
+T-1083 [merged] p9 Keep native Tab focus outlines within viewport · A-1135
+T-1084 [merged] p7 Preserve named software identities before generic server intent · A-1085
+T-1085 [merged] p7 Recover punctuation keys before destructive layout normalization · A-1113
+T-1086 [cancelled] p1 Review of T-1065 (S-1069): Audit retrieval metric permutation boundaries
+T-1087 [merged] p8 Audit checkout-independent path resolution · A-1095
+T-1088 [merged] p8 Audit literal rendering and catalog link schemes · A-1101
+T-1089 [cancelled] p1 Review of T-1009 (S-1070): Explainable product ranking and four honest cards
+T-1090 [merged] p8 Audit hardware scope identities beyond server examples · A-1102
+T-1091 [cancelled] p1 Review of T-1082 (S-1074): Isolate recommendation response lists from catalog state
+T-1092 [merged] p7 Reject price savings that contradict selected-SKU license identity · A-1091
+T-1093 [merged] p7 Validate cached baseline provenance before replay · A-1093
+T-1094 [merged] p8 Audit clean offline Python setup and demo smoke · A-1103
+T-1095 [cancelled] p1 Review of T-1072 (S-1076): Document durable raw data handoff conventions
+T-1096 [cancelled] p1 Review of T-1073 (S-1078): Audit dev intent errors without heldout tuning
+T-1097 [merged] p8 Audit model serialization fidelity at public boundaries · A-1104
+T-1098 [merged] p8 Audit repeated index builds for semantic determinism · A-1114
+T-1099 [cancelled] p1 Review of T-1092 (S-1080): Reject price savings that contradict selected-SKU license identity
+T-1100 [cancelled] p1 Review of T-1076 (S-1081): Audit financial model units and scenario boundaries
+T-1101 [cancelled] p1 Review of T-1084 (S-1084): Preserve named software identities before generic server intent
+T-1102 [cancelled] p1 Review of T-1093 (S-1085): Validate cached baseline provenance before replay
+T-1103 [cancelled] p1 Review of T-1064 (S-1086): Audit recommendation noninterference and provenance
+T-1104 [cancelled] p1 Review of T-1087 (S-1088): Audit checkout-independent path resolution
+T-1105 [working] p7 Preserve explicit Microsoft suite editions and 365 plans · A-1143
+T-1106 [merged] p1 Demo check after 38 tasks · A-1109
+T-1107 [blocked] p7 Include vendor-prefixed switch hardware in semantic scope · waiting on T-1105, T-1153
+T-1108 [merged] p8 Reject malformed cached baseline result rows · A-1117
+T-1109 [cancelled] p1 Review of T-1097 (S-1094): Audit model serialization fidelity at public boundaries
+T-1110 [cancelled] p1 Review of T-1094 (S-1095): Audit clean offline Python setup and demo smoke
+T-1111 [merged] p8 Expose missing query knowledge during index build · A-1123
+T-1112 [merged] p9 Make invalid index CLI errors concise and consistent · A-1136
+T-1113 [cancelled] p1 Review of T-1066 (S-1097): Audit commercial evidence configuration boundaries
+T-1114 [cancelled] p1 Review of T-1067 (S-1098): Audit baseline cache integrity and unavailable states
+T-1115 [cancelled] p1 Review of T-1088 (S-1099): Audit literal rendering and catalog link schemes
+T-1116 [cancelled] p1 Review of T-1090 (S-1101): Audit hardware scope identities beyond server examples
+T-1117 [merged] p7 Reject seat and term overrides of canonical SKU parameters · A-1120
+T-1118 [merged] p8 Require explicit cache-rejection CLI outcome in audit · A-1124
+T-1119 [cancelled] p1 Review of T-1098 (S-1105): Audit repeated index builds for semantic determinism
+T-1120 [merged] p8 Audit full-feed indexed variant fidelity independently · A-1129
+T-1121 [merged] p8 Audit full-catalog suggestion identities and displayed SKU evidence · A-1130
+T-1122 [cancelled] p1 Review of T-1108 (S-1108): Reject malformed cached baseline result rows
+T-1123 [merged] p7 Select SKU versions and years from variant evidence · A-1128
+T-1124 [cancelled] p7 Require selected-variant OS evidence for constraint matches
+T-1125 [blocked] p8 Refresh independent SKU audit after variant fixes · waiting on T-1148, T-1153
+T-1126 [cancelled] p1 Review of T-1117 (S-1110): Reject seat and term overrides of canonical SKU parameters
+T-1127 [cancelled] p1 Review of T-1118 (S-1111): Require explicit cache-rejection CLI outcome in audit
+T-1128 [cancelled] p1 Review of T-1085 (S-1112): Recover punctuation keys before destructive layout normalization
+T-1129 [cancelled] p1 Review of T-1111 (S-1114): Expose missing query knowledge during index build
+T-1130 [cancelled] p1 Review of T-1035 (S-1117): Audit selected-SKU licence compliance separately from product relevance
+T-1131 [cancelled] p1 Review of T-1014 (S-1116): FastAPI and single-page live search demo
+T-1132 [blocked] p8 Reduce full-catalog search latency with measured parity · waiting on T-1148, T-1153
+T-1133 [merged] p8 Inventory genuine licence parameter names and units · A-1139
+T-1134 [merged] p8 Audit XML text and external-entity boundaries · A-1140
+T-1135 [merged] p7 Verify real browser search and licence flows after API integration · A-1156
+T-1136 [cancelled] p1 Review of T-1121 (S-1123): Audit full-catalog suggestion identities and displayed SKU evidence
+T-1137 [cancelled] p1 Review of T-1112 (S-1125): Make invalid index CLI errors concise and consistent
+T-1138 [cancelled] p1 Review of T-1083 (S-1126): Keep native Tab focus outlines within viewport
+T-1139 [cancelled] p1 Review of T-1120 (S-1130): Audit full-feed indexed variant fidelity independently
+T-1140 [working] p1 Demo check after 57 tasks · A-1168
+T-1141 [cancelled] p1 Review of T-1123 (S-1131): Select SKU versions and years from variant evidence
+T-1142 [merged] p8 Derive suggestion audit conclusions from current observations · A-1148
+T-1143 [cancelled] p1 Review of T-1134 (S-1135): Audit XML text and external-entity boundaries
+T-1144 [blocked] p8 Audit SQLite retrieval syntax and hard identity boundaries · Independent tests/docs complete and committed eb8081d/67fda37, but A1/full required check cannot pass: 'astra linux common edtion' incorrectly strict…
+T-1145 [working] p8 Audit knowledge loader cache and evidence isolation · A-1169
+T-1146 [merged] p8 Audit unambiguous identity independence from catalog order · A-1162
+T-1147 [working] p8 Refuse empty fidelity audits and protect output aliases · A-1170
+T-1148 [submitted] p7 Preserve fractional term and explicit user-count evidence · A-1159
+T-1149 [blocked] p8 Suggest valid translated plan identities without losing specificity · waiting on T-1105, T-1153
+T-1150 [cancelled] p1 Review of T-1133 (S-1140): Inventory genuine licence parameter names and units
+T-1151 [merged] p7 Isolate demo smoke tests from ambient full-catalog data · A-1157
+T-1152 [cancelled] p1 Review of T-1142 (S-1141): Derive suggestion audit conclusions from current observations
+T-1153 [blocked] p7 Preserve unresolved qualified identity through retrieval · waiting on T-1105, T-1148
+T-1154 [cancelled] p1 Review of T-1145 (S-1142): Audit knowledge loader cache and evidence isolation
+T-1155 [blocked] p8 Refresh final evaluation after reviewed search fixes · waiting on T-1012, T-1132, T-1107, T-1149, T-1153
+T-1156 [blocked] p8 Regenerate analytics from final measured search · waiting on T-1155, T-1013
+T-1157 [blocked] p8 Synchronize final pitch and README with measured reports · waiting on T-1155, T-1156, T-1015
+T-1158 [merged] p7 Make audit prose assertions independent of timestamp digits · A-1161
+T-1159 [cancelled] p1 Review of T-1105 (S-1147): Preserve explicit Microsoft suite editions and 365 plans
+T-1160 [cancelled] p1 Review of T-1151 (S-1148): Isolate demo smoke tests from ambient full-catalog data
+T-1161 [cancelled] p1 Review of T-1158 (S-1149): Make audit prose assertions independent of timestamp digits
+T-1162 [cancelled] p1 Review of T-1146 (S-1151): Audit unambiguous identity independence from catalog order
+T-1163 [cancelled] p1 Review of T-1135 (S-1153): Verify real browser search and licence flows after API integration
+T-1164 [working] p1 Review of T-1148 (S-1156): Preserve fractional term and explicit user-count evidence · A-1173
+T-1165 [working] p7 Validate browser audit observations and capture changed licence cards · A-1172

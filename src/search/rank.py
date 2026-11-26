@@ -99,6 +99,27 @@ def _number_values(text: str) -> list[int]:
     return [int(n) for n in re.findall(r"(?<![\d.])\d+(?![\d.])", text)]
 
 
+def _sku_identity_title(name: str) -> str:
+    """Exclude qualified compatibility targets, retaining other identity clauses."""
+    platform = (
+        r"astra(?:\s+linux)?|астра(?:\s+линукс)?|linux|линукс\w*|"
+        r"(?:microsoft\s+)?windows|винд\w*|macos|mac\s+os|android|андроид\w*|ред\s+ос"
+    )
+    # Work before normalization so clause punctuation can preserve a subsequent
+    # repeated product identity. An unqualified OS name is still a product name:
+    # e.g. Windows Server 2025 must retain its own year. Ordinary edition phrases
+    # such as "для дома и бизнеса" are not compatibility qualifiers.
+    return normalize(
+        re.sub(
+            rf"\b(?:(?:совместим\w*\s+с|compatible\s+with)\s+|"
+            rf"(?:для|под|на|for|on|under)\s+(?:{platform})\b)[^,;()\n]*",
+            " ",
+            name,
+            flags=re.I,
+        )
+    )
+
+
 def _edition_status(text: str, requested: str) -> str:
     observed = set(re.findall(r"\b\w+ edition\b", normalize(text)))
     requested = normalize(requested)
@@ -157,6 +178,11 @@ def _constraint_status(variant: Variant, constraints: dict) -> dict[str, str]:
     """Three-valued evidence: missing metadata never proves suitability."""
     status = {}
     name = normalize(variant.name)
+    identity_title = (
+        _sku_identity_title(variant.name)
+        if "version" in constraints or "year" in constraints
+        else ""
+    )
     text = normalize(" ".join([variant.name, variant.description]))
     for key, requested in constraints.items():
         verdict = "unknown"
@@ -168,12 +194,16 @@ def _constraint_status(variant: Variant, constraints: dict) -> dict[str, str]:
                 # Integer versions need explicit evidence: an unrelated seat count
                 # in the title must not become a version merely because it is numeric.
                 observed = set(re.findall(r"\b\d+(?:\.\d+)*\b", values))
-                observed.update(re.findall(r"\b\d+\.\d+(?:\.\d+)*\b", name))
+                observed.update(re.findall(r"\b\d+\.\d+(?:\.\d+)*\b", identity_title))
                 observed.update(
-                    re.findall(r"\b(?:версия|версии|version)\s+(\d+(?:\.\d+)*)\b", name)
+                    re.findall(
+                        r"\b(?:версия|версии|version)\s+(\d+(?:\.\d+)*)\b", identity_title
+                    )
                 )
             else:
-                observed = set(re.findall(r"(?<![\w.])20\d{2}(?![\w.])", values + " " + name))
+                observed = set(
+                    re.findall(r"(?<![\w.])20\d{2}(?![\w.])", values + " " + identity_title)
+                )
             # Placeholder parameters must not mask the SKU title. Combine both
             # evidence sources, including repeated params; a matching number cannot
             # erase an explicit contradiction elsewhere. Group names are not proof.

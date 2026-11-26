@@ -2,8 +2,10 @@
 
 import importlib.util
 import json
+import os
 import subprocess
 import sys
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -80,9 +82,7 @@ def test_actual_robots_denies_search_and_replays_without_network(tmp_path):
         (200, b"<html>unknown markup", "unavailable_parse"),
     ],
 )
-def test_unavailable_response_preserves_raw_and_provenance(
-    tmp_path, code, body, status
-):
+def test_unavailable_response_preserves_raw_and_provenance(tmp_path, code, body, status):
     client, calls, clock = capture(tmp_path, (code, body, {"Retry-After": "60"}))
     record = client.get("novel query")
     assert record["status"] == status and record["results"] == []
@@ -170,7 +170,8 @@ def test_limiter_shared_across_instances_and_enforces_minimum(tmp_path):
         ("User-agent: *\nDisallow: /\nAllow: /search/", source_url("x"), True, 2),
         ("User-agent: *\nDisallow: /*?query=*", source_url("x"), False, 2),
         (
-            "User-agent: *\nDisallow: /\nUser-agent: SoftlineResearchBaseline\nAllow: /\nCrawl-delay: 4",
+            "User-agent: *\nDisallow: /\n"
+            "User-agent: SoftlineResearchBaseline\nAllow: /\nCrawl-delay: 4",
             source_url("x"),
             True,
             4,
@@ -182,9 +183,7 @@ def test_robots_rules(policy, url, allowed, delay):
 
 
 def test_robots_html_error_fails_closed(tmp_path):
-    client, calls, _ = capture(
-        tmp_path, (200, HTML, {}), b"<html>upstream error</html>"
-    )
+    client, calls, _ = capture(tmp_path, (200, HTML, {}), b"<html>upstream error</html>")
     assert client.get("query")["status"] == "unavailable_robots"
     assert len(calls) == 1
 
@@ -307,9 +306,7 @@ def test_csv_frozen_test_selection_and_cli_stop(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(sys, "argv", ["capture", "--queries", str(path)])
     assert module.main() == 2
     summary = json.loads(capsys.readouterr().out)
-    assert (
-        summary["planned"] == 2 and summary["recorded"] == 1 and summary["missing"] == 2
-    )
+    assert summary["planned"] == 2 and summary["recorded"] == 1 and summary["missing"] == 2
     assert len(calls) == 2
 
 
@@ -319,3 +316,42 @@ def test_committed_dated_actual_record_is_denial_not_results():
     assert record["provenance"] == "automated"
     assert record["robots"]["sha256"] == digest((FIXTURES / "robots.txt").read_bytes())
     assert record["fetched_at"].startswith("2026-11-26")
+
+
+def test_capture_cli_replays_offline_from_other_cwd(tmp_path):
+    date = datetime.now(UTC).isoformat()
+    record = {
+        "query": "synthetic",
+        "fetched_at": date,
+        "source_url": source_url("synthetic"),
+        "status": "unavailable_robots",
+        "results": [],
+        "robots": {"allowed": False},
+        "provenance": "synthetic_test",
+    }
+    target = cache_path(tmp_path / "data/baseline", "synthetic", date[:10])
+    target.parent.mkdir(parents=True)
+    target.write_text(json.dumps(record))
+    # No socket can be opened even if a regression accidentally misses the cache.
+    wrapper = (
+        "import runpy,socket,sys; "
+        "socket.socket.connect=lambda *a,**k: sys.exit('network forbidden in offline test'); "
+        "sys.argv=sys.argv[1:]; runpy.run_path(sys.argv[0],run_name='__main__')"
+    )
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            wrapper,
+            str(ROOT / "scripts/capture_baseline.py"),
+            "--query",
+            "synthetic",
+        ],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        env=dict(os.environ, SEARCH_PROJECT_ROOT=str(tmp_path)),
+        check=False,
+    )
+    assert result.returncode == 2
+    assert json.loads(result.stdout)["statuses"] == {"synthetic": "unavailable_robots"}

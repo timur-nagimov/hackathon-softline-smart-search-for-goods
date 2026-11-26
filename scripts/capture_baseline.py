@@ -7,20 +7,22 @@ import hashlib
 import json
 import re
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+from search import project_path
+
 SITE = "https://store.softline.ru"
 AGENT = "SoftlineResearchBaseline/1.0"
-CACHE = Path("data/baseline")
+CACHE = project_path("data/baseline")
 
 
 def utcnow():
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
 def source_url(query):
@@ -54,9 +56,7 @@ class SiteLimiter:
             fcntl.flock(lock, fcntl.LOCK_EX)
             stamp = self.root / ".last-request"
             if stamp.exists():
-                remaining = max(2.0, interval) - (
-                    self.clock() - float(stamp.read_text())
-                )
+                remaining = max(2.0, interval) - (self.clock() - float(stamp.read_text()))
                 if remaining > 0:
                     self.sleep(remaining)
             try:
@@ -99,11 +99,7 @@ def robots_policy(text, url):
     scores = [
         (
             max(
-                (
-                    len(a) if a != "*" else 0
-                    for a in aa
-                    if a == "*" or a in AGENT.lower()
-                ),
+                (len(a) if a != "*" else 0 for a in aa if a == "*" or a in AGENT.lower()),
                 default=-1,
             ),
             rr,
@@ -126,9 +122,7 @@ def robots_policy(text, url):
             pattern = value[:-1] if terminal else value
             pattern = "^" + ".*".join(re.escape(p) for p in pattern.split("*"))
             if re.search(pattern + ("$" if terminal else ""), path):
-                matched.append(
-                    (len(value.replace("*", "").rstrip("$")), key == "allow")
-                )
+                matched.append((len(value.replace("*", "").rstrip("$")), key == "allow"))
     return (max(matched)[1] if matched else True), delay
 
 
@@ -163,9 +157,7 @@ class ProductLinks(HTMLParser):
 
 def parse_results(raw):
     html = raw.decode("utf-8", errors="replace")
-    if re.search(
-        r"smartcaptcha|g-recaptcha|hcaptcha|подтвердите.{0,30}не робот", html, re.I
-    ):
+    if re.search(r"smartcaptcha|g-recaptcha|hcaptcha|подтвердите.{0,30}не робот", html, re.I):
         return "unavailable_captcha", []
     parser = ProductLinks()
     parser.feed(html)
@@ -191,9 +183,7 @@ def map_names(results, products):
 
 
 class Capture:
-    def __init__(
-        self, root=CACHE, transport=fetch, now=utcnow, limiter=None, products=()
-    ):
+    def __init__(self, root=CACHE, transport=fetch, now=utcnow, limiter=None, products=()):
         self.root, self.transport, self.now = Path(root), transport, now
         self.limiter = limiter or SiteLimiter(root)
         self.products = products
@@ -234,9 +224,7 @@ class Capture:
             "status": "unavailable_robots",
             "results": [],
             "http_status": None,
-            "robots": dict(
-                robots, allowed=allowed, user_agent=AGENT, interval_seconds=delay
-            ),
+            "robots": dict(robots, allowed=allowed, user_agent=AGENT, interval_seconds=delay),
             "provenance": "automated",
         }
         stop_path = folder / "site-stopped.json"
@@ -257,9 +245,7 @@ class Capture:
             if code == 200:
                 record["status"], record["results"] = parse_results(body)
             else:
-                record["status"] = (
-                    f"unavailable_http_{code}" if code else "unavailable_network"
-                )
+                record["status"] = f"unavailable_http_{code}" if code else "unavailable_network"
             if record["status"].startswith(
                 ("unavailable_captcha", "unavailable_http_", "unavailable_network")
             ):
@@ -296,9 +282,7 @@ def main():
     group.add_argument("--query")
     group.add_argument("--queries", type=Path, help="frozen CSV; only split=test rows")
     parser.add_argument("--cache", type=Path, default=CACHE)
-    parser.add_argument(
-        "--catalog", type=Path, help="products.json for unique exact-name mapping"
-    )
+    parser.add_argument("--catalog", type=Path, help="products.json for unique exact-name mapping")
     args = parser.parse_args()
     queries = [args.query] if args.query else read_queries(args.queries)
     capture = Capture(args.cache)

@@ -28,9 +28,7 @@ except ModuleNotFoundError:
     )
 
 
-def import_saved(
-    path, *, query, source_url, fetched_at, saved_by, root=CACHE, products=()
-):
+def import_saved(path, *, query, source_url, fetched_at, saved_by, root=CACHE, products=()):
     date = datetime.fromisoformat(fetched_at.replace("Z", "+00:00"))
     if date.tzinfo is None or not saved_by.strip():
         raise ValueError("Timezone-aware capture date and saved_by required")
@@ -57,21 +55,15 @@ def import_saved(
                 or urlsplit(row.get("url", "")).netloc != urlsplit(SITE).netloc
                 or urlsplit(row["url"]).scheme != "https"
             ):
-                raise ValueError(
-                    "Each result requires a name and absolute Softline HTTPS URL"
-                )
-            results.append(
-                {"name": row["name"], "url": row["url"], "product_key": None}
-            )
+                raise ValueError("Each result requires a name and absolute Softline HTTPS URL")
+            results.append({"name": row["name"], "url": row["url"], "product_key": None})
         status = "ok"
     else:
         status, results = parse_results(body)
     map_names(results, products)
     target = cache_path(root, query, date.date().isoformat())
     if target.exists():
-        raise FileExistsError(
-            "Preserve existing evidence; choose a separate import cache root"
-        )
+        raise FileExistsError("Preserve existing evidence; choose a separate import cache root")
     target.parent.mkdir(parents=True, exist_ok=True)
     raw_name = target.stem + ".saved" + path.suffix
     (target.parent / raw_name).write_bytes(body)
@@ -102,9 +94,7 @@ def main():
     for name in ("query", "source-url", "fetched-at", "saved-by"):
         parser.add_argument("--" + name, required=True)
     parser.add_argument("--cache", type=Path, default=CACHE)
-    parser.add_argument(
-        "--catalog", type=Path, help="products.json for unique exact-name mapping"
-    )
+    parser.add_argument("--catalog", type=Path, help="products.json for unique exact-name mapping")
     args = parser.parse_args()
     record = import_saved(
         args.path,

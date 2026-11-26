@@ -49,6 +49,11 @@ def changed_paths(left, right, path=""):
     return [path]
 
 
+def response_hashes(responses):
+    raw = encode(responses)
+    return sha(raw), sha(compress(raw))
+
+
 def verify(directory):
     directory = Path(directory)
     summary = json.loads((directory / "comparison.json").read_text())
@@ -79,13 +84,14 @@ def verify(directory):
     delta = json.loads(gzip.decompress((directory / "changed-responses.json.gz").read_bytes()))
     after = [delta.get(str(i), response) for i, response in enumerate(before)]
     assert len(before) == len(after) == summary["queries"] == 466
-    for label, body in (("before", before), ("after", after)):
-        raw = encode(body)
-        manifest = json.loads((directory / (label + ".manifest.json")).read_text())
-        assert sha(raw) == manifest["uncompressed_sha256"], label
-        assert sha(compress(raw)) == manifest["artifacts"][
-            label + ".responses.json.gz"
-        ], label
+    before_hashes = response_hashes(before)
+    # An empty delta reconstructs the same responses in the same order.
+    after_hashes = response_hashes(after) if delta else before_hashes
+    for label, manifest, (raw_hash, archive_hash) in zip(
+        ("before", "after"), manifests, (before_hashes, after_hashes), strict=True,
+    ):
+        assert raw_hash == manifest["uncompressed_sha256"], label
+        assert archive_hash == manifest["artifacts"][label + ".responses.json.gz"], label
     changes = [
         {"query": a["query"], "paths": changed_paths(a, b)}
         for a, b in zip(before, after, strict=True) if a != b

@@ -137,6 +137,7 @@
     }
     if (variants.length) {
       const label = el('label', 'Вариант лицензии / комплектации', 'variant-label'), select = el('select');
+      select.setAttribute('aria-label', `${label.textContent}: ${product.name}`);
       variants.forEach((variant, index) => { const option = el('option', variant.name || variant.sku); option.value = String(index); select.append(option); });
       const selectedIndex = Math.max(0, variants.findIndex(v => v.sku === product.selected_sku));
       select.value = String(selectedIndex); select.addEventListener('change', () => selectVariant(variants[Number(select.value)]));
@@ -225,11 +226,12 @@
   input.addEventListener('input', () => {
     cancelSuggestions(); ++searchSerial; searchController?.abort();
     $('results').replaceChildren(); $('recommendations').hidden = true; $('understanding').hidden = true;
+    status.className = '';
     status.textContent = input.value.trim() ? 'Нажмите «Найти» или выберите подсказку.' : 'Введите запрос для поиска.';
     timer = setTimeout(suggest, 180);
   });
   input.addEventListener('keydown', event => {
-    if (event.key === 'Escape') { cancelSuggestions(); return; }
+    if (event.key === 'Escape') { event.preventDefault(); cancelSuggestions(); return; }
     if (!choices.length) return;
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();

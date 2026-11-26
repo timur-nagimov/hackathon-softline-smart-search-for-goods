@@ -1,0 +1,61 @@
+{
+  "authority": "lead1967 independently supplied manifest; producer confirmation1862",
+  "source": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/lead-e2-a1008/.review/full-data",
+  "files": {
+    "feed.xml": {
+      "expected": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+      "observed": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+      "bytes": 291988701,
+      "ordinary": true
+    },
+    "index/products.json": {
+      "expected": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+      "observed": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+      "bytes": 417135612,
+      "ordinary": true
+    },
+    "index/search.sqlite3": {
+      "expected": "7b1ba7d9b205f2eeb2eca3c8065a0a1a2aeb2ceb66bb7c05dfc4a7de2dcb2e74",
+      "observed": "7b1ba7d9b205f2eeb2eca3c8065a0a1a2aeb2ceb66bb7c05dfc4a7de2dcb2e74",
+      "bytes": 7483392,
+      "ordinary": true
+    },
+    "index/metadata.json": {
+      "expected": "b40d49c937f07c22336ff9ad55ba286a04481d3dcbf35cbc61c8c75668c6b62a",
+      "observed": "b40d49c937f07c22336ff9ad55ba286a04481d3dcbf35cbc61c8c75668c6b62a",
+      "bytes": 799,
+      "ordinary": true
+    }
+  },
+  "integrity": "ok",
+  "fts_rows": 12538,
+  "metadata": {
+    "products": 12538,
+    "variants": 136040,
+    "products_by_type": {
+      "\u0441\u043e\u0444\u0442": 4413,
+      "\u044d\u043b\u0435\u043a\u0442\u0440\u043e\u043d\u0438\u043a\u0430": 8125
+    },
+    "source_bytes": 291988701,
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+    "source": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1012-e2-a2/data/feed.xml",
+    "catalog_date": "2026-11-25 14:12",
+    "elapsed_seconds": 81.15943008300383,
+    "peak_rss_bytes": 1604681728,
+    "fts_weights": [
+      0.0,
+      10.0,
+      5.0,
+      3.0,
+      2.0,
+      1.0
+    ],
+    "knowledge": {
+      "path": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1012-e2-a2/knowledge/aliases.yaml",
+      "status": "loaded",
+      "aliases_available": true,
+      "alias_count": 26,
+      "indexed_alias_count": 27
+    }
+  }
+}

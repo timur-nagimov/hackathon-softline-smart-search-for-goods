@@ -1,0 +1,5020 @@
+{
+  "full": {
+    "checked_head": "f56126e97828d8e8f0964c06c351f79e2c27d22f",
+    "understanding": {
+      "normalized": "сервер dell",
+      "intent": "hardware_category",
+      "entities": [
+        {
+          "target": "category:servers",
+          "relation": "alias",
+          "scope": "Complete rack/micro servers only; exclude chassis, options, parts and software.",
+          "evidence_status": "brief_supplied",
+          "kind": "category",
+          "name": "servers",
+          "semantic_category": "servers",
+          "product_type": "электроника",
+          "product_keys": [
+            "url:https://store.softline.ru/depo/3470s2a-1-438239/",
+            "url:https://store.softline.ru/depo/3470s2a-2-438240/",
+            "url:https://store.softline.ru/depo/3470s2a-3-438241/",
+            "url:https://store.softline.ru/depo/3470e2a-6-467607/",
+            "url:https://store.softline.ru/depo/3470e2a-7-467608/",
+            "url:https://store.softline.ru/depo/3470e2a-8-467609/",
+            "url:https://store.softline.ru/depo/3470z1a-4-467610/",
+            "url:https://store.softline.ru/supermicro/sys-621p-trt-482054/",
+            "url:https://store.softline.ru/supermicro/sys-621p-tr-482071/",
+            "url:https://store.softline.ru/depo/depo-storm-3470u1a-528223/",
+            "url:https://store.softline.ru/depo/depo-storm-3470g2a-528224/",
+            "url:https://store.softline.ru/depo/depo-storm-3470z1a-528225/",
+            "url:https://store.softline.ru/depo/1040c2x-op-n3060-4gb3sl1-1dt240-cc-4glan-bkt-car1s-531625/",
+            "url:https://store.softline.ru/inferit/ifs-00909-542026/",
+            "url:https://store.softline.ru/inferit/ifs-00908-542027/",
+            "url:https://store.softline.ru/inferit/ifs-00911-542028/",
+            "url:https://store.softline.ru/inferit/ifs-00912-542029/",
+            "url:https://store.softline.ru/inferit/ifs-00910-542030/",
+            "url:https://store.softline.ru/inferit/ifs-00886-542031/",
+            "url:https://store.softline.ru/inferit/ifs-00888-542032/"
+          ],
+          "category_ids": [
+            "86563",
+            "87268"
+          ],
+          "matched": "сервер",
+          "mechanism": "alias"
+        }
+      ],
+      "constraints": {},
+      "mechanisms": [
+        "normalization",
+        "alias"
+      ],
+      "sources": [
+        {
+          "source": "каталог",
+          "date": "2026-11-26",
+          "verified_by": "agent:A-1010",
+          "relation": "alias",
+          "from": "сервер",
+          "to": "category:servers",
+          "scope": "Complete rack/micro servers only; exclude chassis, options, parts and software.",
+          "evidence_status": "brief_supplied",
+          "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+        }
+      ]
+    },
+    "first": {
+      "product_key": "url:https://store.softline.ru/inferit/ifs-00908-542027/",
+      "name": "Сервер INFERIT RS108 R1G2D24/2x4216/2x16GB/2x240GB/9361-8i/2x800W",
+      "relevant": true,
+      "section": "По намерению",
+      "catalog_vendor": "Инферит"
+    }
+  },
+  "fixture": {
+    "checked_head": "e72694f8153274ee7ee4d17e32fba7fd711b2ca1",
+    "understanding": {
+      "normalized": "сервер dell",
+      "intent": "hardware_category",
+      "entities": [
+        {
+          "target": "category:servers",
+          "relation": "alias",
+          "scope": "Complete rack/micro servers only; exclude chassis, options, parts and software.",
+          "evidence_status": "brief_supplied",
+          "kind": "category",
+          "name": "servers",
+          "semantic_category": "servers",
+          "product_type": "электроника",
+          "product_keys": [
+            "url:https://store.softline.ru/depo/3470s2a-1-438239/",
+            "url:https://store.softline.ru/depo/3470s2a-2-438240/",
+            "url:https://store.softline.ru/depo/3470s2a-3-438241/",
+            "url:https://store.softline.ru/depo/3470e2a-6-467607/",
+            "url:https://store.softline.ru/depo/3470e2a-7-467608/",
+            "url:https://store.softline.ru/depo/3470e2a-8-467609/",
+            "url:https://store.softline.ru/depo/3470z1a-4-467610/",
+            "url:https://store.softline.ru/supermicro/sys-621p-trt-482054/",
+            "url:https://store.softline.ru/supermicro/sys-621p-tr-482071/",
+            "url:https://store.softline.ru/depo/depo-storm-3470u1a-528223/",
+            "url:https://store.softline.ru/depo/depo-storm-3470g2a-528224/",
+            "url:https://store.softline.ru/depo/depo-storm-3470z1a-528225/",
+            "url:https://store.softline.ru/depo/1040c2x-op-n3060-4gb3sl1-1dt240-cc-4glan-bkt-car1s-531625/",
+            "url:https://store.softline.ru/inferit/ifs-00909-542026/",
+            "url:https://store.softline.ru/inferit/ifs-00908-542027/",
+            "url:https://store.softline.ru/inferit/ifs-00911-542028/",
+            "url:https://store.softline.ru/inferit/ifs-00912-542029/",
+            "url:https://store.softline.ru/inferit/ifs-00910-542030/",
+            "url:https://store.softline.ru/inferit/ifs-00886-542031/",
+            "url:https://store.softline.ru/inferit/ifs-00888-542032/"
+          ],
+          "category_ids": [
+            "86563",
+            "87268"
+          ],
+          "matched": "сервер",
+          "mechanism": "alias"
+        }
+      ],
+      "constraints": {},
+      "mechanisms": [
+        "normalization",
+        "alias"
+      ],
+      "sources": [
+        {
+          "source": "каталог",
+          "date": "2026-11-26",
+          "verified_by": "agent:A-1010",
+          "relation": "alias",
+          "from": "сервер",
+          "to": "category:servers",
+          "scope": "Complete rack/micro servers only; exclude chassis, options, parts and software.",
+          "evidence_status": "brief_supplied",
+          "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+        }
+      ]
+    },
+    "first": {
+      "product_key": "url:https://store.softline.ru/depo/1040c2x-op-n3060-4gb3sl1-1dt240-cc-4glan-bkt-car1s-531625/",
+      "name": "Микросервер DEPO Stream 1040C2X",
+      "relevant": true,
+      "section": "По намерению",
+      "catalog_vendor": "DEPO"
+    }
+  },
+  "supported_controls": [
+    {
+      "query": "сервер DEPO",
+      "understanding": {
+        "normalized": "сервер depo",
+        "intent": "hardware_category",
+        "entities": [
+          {
+            "target": "category:servers",
+            "relation": "alias",
+            "scope": "Complete rack/micro servers only; exclude chassis, options, parts and software.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "servers",
+            "semantic_category": "servers",
+            "product_type": "электроника",
+            "product_keys": [
+              "url:https://store.softline.ru/depo/3470s2a-1-438239/",
+              "url:https://store.softline.ru/depo/3470s2a-2-438240/",
+              "url:https://store.softline.ru/depo/3470s2a-3-438241/",
+              "url:https://store.softline.ru/depo/3470e2a-6-467607/",
+              "url:https://store.softline.ru/depo/3470e2a-7-467608/",
+              "url:https://store.softline.ru/depo/3470e2a-8-467609/",
+              "url:https://store.softline.ru/depo/3470z1a-4-467610/",
+              "url:https://store.softline.ru/supermicro/sys-621p-trt-482054/",
+              "url:https://store.softline.ru/supermicro/sys-621p-tr-482071/",
+              "url:https://store.softline.ru/depo/depo-storm-3470u1a-528223/",
+              "url:https://store.softline.ru/depo/depo-storm-3470g2a-528224/",
+              "url:https://store.softline.ru/depo/depo-storm-3470z1a-528225/",
+              "url:https://store.softline.ru/depo/1040c2x-op-n3060-4gb3sl1-1dt240-cc-4glan-bkt-car1s-531625/",
+              "url:https://store.softline.ru/inferit/ifs-00909-542026/",
+              "url:https://store.softline.ru/inferit/ifs-00908-542027/",
+              "url:https://store.softline.ru/inferit/ifs-00911-542028/",
+              "url:https://store.softline.ru/inferit/ifs-00912-542029/",
+              "url:https://store.softline.ru/inferit/ifs-00910-542030/",
+              "url:https://store.softline.ru/inferit/ifs-00886-542031/",
+              "url:https://store.softline.ru/inferit/ifs-00888-542032/"
+            ],
+            "category_ids": [
+              "86563",
+              "87268"
+            ],
+            "matched": "сервер",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "сервер",
+            "to": "category:servers",
+            "scope": "Complete rack/micro servers only; exclude chassis, options, parts and software.",
+            "evidence_status": "brief_supplied",
+            "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+          }
+        ]
+      },
+      "relevant_count": 20,
+      "top4": [
+        {
+          "product_key": "url:https://store.softline.ru/depo/depo-storm-3470u1a-528223/",
+          "name": "Rack-сервер DEPO Storm 3470U1A",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "DEPO"
+        },
+        {
+          "product_key": "url:https://store.softline.ru/depo/depo-storm-3470z1a-528225/",
+          "name": "Rack-сервер DEPO Storm 3470Z1A",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "DEPO"
+        },
+        {
+          "product_key": "url:https://store.softline.ru/depo/3470e2a-6-467607/",
+          "name": "Rack-сервер DEPO Storm 3470E2A",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "DEPO"
+        },
+        {
+          "product_key": "url:https://store.softline.ru/depo/3470e2a-7-467608/",
+          "name": "Rack-сервер DEPO Storm 3470E2A",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "DEPO"
+        }
+      ]
+    },
+    {
+      "query": "сервер INFERIT",
+      "understanding": {
+        "normalized": "сервер inferit",
+        "intent": "hardware_category",
+        "entities": [
+          {
+            "target": "category:servers",
+            "relation": "alias",
+            "scope": "Complete rack/micro servers only; exclude chassis, options, parts and software.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "servers",
+            "semantic_category": "servers",
+            "product_type": "электроника",
+            "product_keys": [
+              "url:https://store.softline.ru/depo/3470s2a-1-438239/",
+              "url:https://store.softline.ru/depo/3470s2a-2-438240/",
+              "url:https://store.softline.ru/depo/3470s2a-3-438241/",
+              "url:https://store.softline.ru/depo/3470e2a-6-467607/",
+              "url:https://store.softline.ru/depo/3470e2a-7-467608/",
+              "url:https://store.softline.ru/depo/3470e2a-8-467609/",
+              "url:https://store.softline.ru/depo/3470z1a-4-467610/",
+              "url:https://store.softline.ru/supermicro/sys-621p-trt-482054/",
+              "url:https://store.softline.ru/supermicro/sys-621p-tr-482071/",
+              "url:https://store.softline.ru/depo/depo-storm-3470u1a-528223/",
+              "url:https://store.softline.ru/depo/depo-storm-3470g2a-528224/",
+              "url:https://store.softline.ru/depo/depo-storm-3470z1a-528225/",
+              "url:https://store.softline.ru/depo/1040c2x-op-n3060-4gb3sl1-1dt240-cc-4glan-bkt-car1s-531625/",
+              "url:https://store.softline.ru/inferit/ifs-00909-542026/",
+              "url:https://store.softline.ru/inferit/ifs-00908-542027/",
+              "url:https://store.softline.ru/inferit/ifs-00911-542028/",
+              "url:https://store.softline.ru/inferit/ifs-00912-542029/",
+              "url:https://store.softline.ru/inferit/ifs-00910-542030/",
+              "url:https://store.softline.ru/inferit/ifs-00886-542031/",
+              "url:https://store.softline.ru/inferit/ifs-00888-542032/"
+            ],
+            "category_ids": [
+              "86563",
+              "87268"
+            ],
+            "matched": "сервер",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "сервер",
+            "to": "category:servers",
+            "scope": "Complete rack/micro servers only; exclude chassis, options, parts and software.",
+            "evidence_status": "brief_supplied",
+            "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+          }
+        ]
+      },
+      "relevant_count": 20,
+      "top4": [
+        {
+          "product_key": "url:https://store.softline.ru/inferit/ifs-00908-542027/",
+          "name": "Сервер INFERIT RS108 R1G2D24/2x4216/2x16GB/2x240GB/9361-8i/2x800W",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "Инферит"
+        },
+        {
+          "product_key": "url:https://store.softline.ru/inferit/ifs-00912-542029/",
+          "name": "Сервер INFERIT RS108 R1G2D24/1x4216/2x16GB/4x240GB/9361-8i/2x800W",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "Инферит"
+        },
+        {
+          "product_key": "url:https://store.softline.ru/inferit/ifs-00886-542031/",
+          "name": "Сервер INFERIT RS108 R1G3D32/2x4314/2x16GB/2x1TB/9361-8i/4x1GbE/2x1200W",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "Инферит"
+        },
+        {
+          "product_key": "url:https://store.softline.ru/inferit/ifs-00888-542032/",
+          "name": "Сервер INFERIT RS108 R1G3D32/4314/1x16GB/2x1TB/9361-8i/4x1GbE/2x1200W",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "Инферит"
+        }
+      ]
+    },
+    {
+      "query": "ноутбук Lenovo",
+      "understanding": {
+        "normalized": "ноутбук lenovo",
+        "intent": "hardware_category",
+        "entities": [
+          {
+            "target": "category:notebooks",
+            "relation": "alias",
+            "scope": "Компьютеры > Ноутбуки; excludes power banks in Портативные компьютеры.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "notebooks",
+            "semantic_category": "notebooks",
+            "product_type": "электроника",
+            "product_keys": [
+              "url:https://store.softline.ru/iru/491028-125344/",
+              "url:https://store.softline.ru/hp/3xy57ea-acb-170339/",
+              "url:https://store.softline.ru/hp/7dd99ea-acb-254677/",
+              "url:https://store.softline.ru/hp/6hm04ea-acb-257778/",
+              "url:https://store.softline.ru/aquarius/specbuild-142937-432851/",
+              "url:https://store.softline.ru/lenovo/82x7004bps-436655/",
+              "url:https://store.softline.ru/lenovo/82rk013nrk-460304/",
+              "url:https://store.softline.ru/lenovo/83a100bvru-475627/",
+              "url:https://store.softline.ru/lenovo/21kh00smev-476180/",
+              "url:https://store.softline.ru/hp/8z4m8av-489135/",
+              "url:https://store.softline.ru/lenovo/21kh001eru-32g-491771/",
+              "url:https://store.softline.ru/asus/90nx0801-m00eu0-495888/",
+              "url:https://store.softline.ru/asus/90nb10n3-m02kz0-496397/",
+              "url:https://store.softline.ru/acer/nx-kdeer-00m-496935/",
+              "url:https://store.softline.ru/acer/nx-egyer-00r-496936/",
+              "url:https://store.softline.ru/asus/90nr0nj7-m001j0-498152/",
+              "url:https://store.softline.ru/asus/90nr0nn1-m00310-498943/",
+              "url:https://store.softline.ru/lenovo/21sg0033gq-501525/",
+              "url:https://store.softline.ru/lenovo/21sg003dgq-501526/",
+              "url:https://store.softline.ru/lenovo/21sg00h9gq-501527/",
+              "url:https://store.softline.ru/lenovo/21sh002vgq-501535/",
+              "url:https://store.softline.ru/lenovo/21sh0049gq-501536/",
+              "url:https://store.softline.ru/lenovo/21sh00jpgq-501537/",
+              "url:https://store.softline.ru/lenovo/21sh00jdfw-501538/",
+              "url:https://store.softline.ru/hp/a38bcet-bh5-501702/",
+              "url:https://store.softline.ru/lenovo/21sg00hagq-501743/",
+              "url:https://store.softline.ru/lenovo/21sh00jngq-501745/",
+              "url:https://store.softline.ru/lenovo/21sh0037gq-501747/",
+              "url:https://store.softline.ru/lenovo/21sg0034gq-501826/",
+              "url:https://store.softline.ru/lenovo/21sk0030gq-501853/",
+              "url:https://store.softline.ru/lenovo/21sk0027gq-503322/",
+              "url:https://store.softline.ru/msi/9s7-1587c1-617-504202/",
+              "url:https://store.softline.ru/gigabyte/3thk3kz893sd-504258/",
+              "url:https://store.softline.ru/gigabyte/3vhk3kz893sd-504261/",
+              "url:https://store.softline.ru/gigabyte/dxhg4kzcc4sd-509909/",
+              "url:https://store.softline.ru/lenovo/21sj0010gq-529712/",
+              "url:https://store.softline.ru/lenovo/21sj002agq-529720/",
+              "url:https://store.softline.ru/lenovo/21m5s09e00-529722/",
+              "url:https://store.softline.ru/asus/90nb14w1-m01z50-530901/",
+              "url:https://store.softline.ru/hp/a38bget-530949/",
+              "url:https://store.softline.ru/lenovo/21sk0030gq-531179/",
+              "url:https://store.softline.ru/dell/pro14-5653-532884/",
+              "url:https://store.softline.ru/lenovo/21mas04600-533072/",
+              "url:https://store.softline.ru/asus/90nx0801-m00eu0-538620/",
+              "url:https://store.softline.ru/graviton/149700-539400/",
+              "url:https://store.softline.ru/asus/90nb13y2-m02ft0-539692/",
+              "url:https://store.softline.ru/tecno/71005000824-541348/",
+              "url:https://store.softline.ru/acer/nx-jjjaa-004-541868/"
+            ],
+            "category_ids": [
+              "70824"
+            ],
+            "matched": "ноутбук",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "ноутбук",
+            "to": "category:notebooks",
+            "scope": "Компьютеры > Ноутбуки; excludes power banks in Портативные компьютеры.",
+            "evidence_status": "brief_supplied",
+            "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+          }
+        ]
+      },
+      "relevant_count": 48,
+      "top4": [
+        {
+          "product_key": "url:https://store.softline.ru/lenovo/21sg0033gq-501525/",
+          "name": "Ноутбук LENOVO Thinkbook 14 G8 IRL Intel Core 5 210H (серый)",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "LENOVO"
+        },
+        {
+          "product_key": "url:https://store.softline.ru/lenovo/21sg0034gq-501826/",
+          "name": "Ноутбук LENOVO Thinkbook 14 G8 IRL Intel Core 7 240H (серый)",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "LENOVO"
+        },
+        {
+          "product_key": "url:https://store.softline.ru/lenovo/21sg003dgq-501526/",
+          "name": "Ноутбук LENOVO Thinkbook 14 G8 IRL Intel Core 7 240H (серый)",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "LENOVO"
+        },
+        {
+          "product_key": "url:https://store.softline.ru/lenovo/21sg00h9gq-501527/",
+          "name": "Ноутбук LENOVO Thinkbook 14 G8 IRL Intel Core 5 210H (серый)",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "LENOVO"
+        }
+      ]
+    },
+    {
+      "query": "коммутатор D-Link",
+      "understanding": {
+        "normalized": "коммутатор d link",
+        "intent": "hardware_category",
+        "entities": [
+          {
+            "target": "category:network-switches",
+            "relation": "alias",
+            "scope": "Network switches, not arbitrary networking software.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "network-switches",
+            "semantic_category": "network-switches",
+            "product_type": "электроника",
+            "product_keys": [
+              "url:https://store.softline.ru/d-link/des-1008d-l2b-85372/",
+              "url:https://store.softline.ru/tp-link/tl-sf1005d-85465/",
+              "url:https://store.softline.ru/tp-link/tl-sf1008p-85467/",
+              "url:https://store.softline.ru/tp-link/tl-sf1016-85468/",
+              "url:https://store.softline.ru/tp-link/tl-sf1016d-85469/",
+              "url:https://store.softline.ru/tp-link/tl-sf1016ds-85470/",
+              "url:https://store.softline.ru/tp-link/tl-sf1024-85471/",
+              "url:https://store.softline.ru/tp-link/tl-sf1024d-85472/",
+              "url:https://store.softline.ru/tp-link/tl-sg1005d-85474/",
+              "url:https://store.softline.ru/tp-link/tl-sg1008d-85476/",
+              "url:https://store.softline.ru/tp-link/tl-sg1016-85479/",
+              "url:https://store.softline.ru/tp-link/tl-sg1016d-85480/",
+              "url:https://store.softline.ru/tp-link/tl-sg1016de-85481/",
+              "url:https://store.softline.ru/tp-link/tl-sg1024-85482/",
+              "url:https://store.softline.ru/tp-link/tl-sg1024d-85483/",
+              "url:https://store.softline.ru/tp-link/tl-sg1024de-85484/",
+              "url:https://store.softline.ru/tp-link/tl-sg1048-85485/",
+              "url:https://store.softline.ru/tp-link/tl-sg105-85486/",
+              "url:https://store.softline.ru/tp-link/tl-sg108-85487/",
+              "url:https://store.softline.ru/tp-link/tl-sg105e-85508/",
+              "url:https://store.softline.ru/tp-link/tl-sg108e-85514/",
+              "url:https://store.softline.ru/tp-link/tl-sf1024m-85515/",
+              "url:https://store.softline.ru/tp-link/tl-sg1008p-100938/",
+              "url:https://store.softline.ru/d-link/dgs-3000-28sc-a1a-124285/",
+              "url:https://store.softline.ru/d-link/dgs-1510-28x-a1a-124290/",
+              "url:https://store.softline.ru/d-link/dgs-1510-28p-a1a-124291/",
+              "url:https://store.softline.ru/d-link/dgs-1210-10-f1a-124301/",
+              "url:https://store.softline.ru/qtech/qsw-4610-52t-ac-129183/",
+              "url:https://store.softline.ru/qtech/qsw-4610-28t-poe-ac-129184/",
+              "url:https://store.softline.ru/d-link/dgs-1210-10p-me-a1a-148617/",
+              "url:https://store.softline.ru/qtech/qsw-2310-28t-ac-168050/",
+              "url:https://store.softline.ru/qtech/qsw-8330-56t-176151/",
+              "url:https://store.softline.ru/d-link/dgs-1210-10p-me-b1a-233235/",
+              "url:https://store.softline.ru/d-link/dgs-1210-52p-me-b1a-233239/",
+              "url:https://store.softline.ru/mikrotik/css106-5g-1s-233408/",
+              "url:https://store.softline.ru/mikrotik/crs326-24g-2s-rm-233412/",
+              "url:https://store.softline.ru/mikrotik/crs328-4c-20s-4s-rm-233414/",
+              "url:https://store.softline.ru/mikrotik/crs328-24p-4s-rm-233415/",
+              "url:https://store.softline.ru/mikrotik/crs317-1g-16s-rm-233416/",
+              "url:https://store.softline.ru/mikrotik/crs354-48p-4s-2q-rm-307149/",
+              "url:https://store.softline.ru/tp-link/oc300-366844/",
+              "url:https://store.softline.ru/tp-link/tl-sg1005lp-367464/",
+              "url:https://store.softline.ru/tp-link/tl-sf1008lp-367465/",
+              "url:https://store.softline.ru/tp-link/ls1005g-367468/",
+              "url:https://store.softline.ru/tp-link/tl-sf1006p-368330/",
+              "url:https://store.softline.ru/tp-link/tl-sg105pe-368331/",
+              "url:https://store.softline.ru/tp-link/tl-sg1210p-368334/",
+              "url:https://store.softline.ru/tp-link/tl-sg3428xmp-368335/",
+              "url:https://store.softline.ru/tp-link/tl-sf1009p-368336/",
+              "url:https://store.softline.ru/tp-link/tl-sg1218mpe-368338/",
+              "url:https://store.softline.ru/tp-link/tl-sg1210mpe-368344/",
+              "url:https://store.softline.ru/tp-link/tl-sg116e-368345/",
+              "url:https://store.softline.ru/tp-link/tl-sl1218mp-368346/",
+              "url:https://store.softline.ru/tp-link/oc200-368347/",
+              "url:https://store.softline.ru/tp-link/tl-sg1016pe-368348/",
+              "url:https://store.softline.ru/tp-link/tl-sl1218p-368350/",
+              "url:https://store.softline.ru/tp-link/ls105g-368354/",
+              "url:https://store.softline.ru/tp-link/tl-sg1428pe-368360/",
+              "url:https://store.softline.ru/tp-link/tl-sl1226p-368361/",
+              "url:https://store.softline.ru/tp-link/tl-sg1008mp-368364/",
+              "url:https://store.softline.ru/planet/igs-20160hpt-368644/",
+              "url:https://store.softline.ru/planet/igs-5225-4up1t2s-368647/",
+              "url:https://store.softline.ru/hikvision/ds-3e0109p-e-c-370389/",
+              "url:https://store.softline.ru/tp-link/ls108g-372534/",
+              "url:https://store.softline.ru/tp-link/tl-sf1005p-375806/",
+              "url:https://store.softline.ru/d-link/dgs-1100-05pdv2-a1a-376282/",
+              "url:https://store.softline.ru/d-link/dgs-3130-30s-b1a-376292/",
+              "url:https://store.softline.ru/osnovo/sw-64822-700w-376538/",
+              "url:https://store.softline.ru/osnovo/sw-8244-l-400w-376543/",
+              "url:https://store.softline.ru/osnovo/sw-61621-300w-377005/",
+              "url:https://store.softline.ru/d-link/dgs-1210-52mpp-me-b3a-377007/",
+              "url:https://store.softline.ru/osnovo/sw-80802-l-150w-377028/",
+              "url:https://store.softline.ru/osnovo/sw-20600-a-80w-377030/",
+              "url:https://store.softline.ru/tp-link/tl-sx105-384416/",
+              "url:https://store.softline.ru/tp-link/tl-sg1218mp-384420/",
+              "url:https://store.softline.ru/d-link/dgs-1210-28-me-a2b-386236/",
+              "url:https://store.softline.ru/qtech/qsw-4000-12f-389042/",
+              "url:https://store.softline.ru/tp-link/ls1005-390359/",
+              "url:https://store.softline.ru/tp-link/tl-sf1005lp-390820/",
+              "url:https://store.softline.ru/osnovo/sw-72402-l2-406509/",
+              "url:https://store.softline.ru/planet/igs-5225-8p2s2x-407058/",
+              "url:https://store.softline.ru/mikrotik/crs354-48g-4s-2q-rm-407059/",
+              "url:https://store.softline.ru/d-link/dgs-1100-24v2-a2a-407489/",
+              "url:https://store.softline.ru/d-link/dgs-1008a-f1a-409126/",
+              "url:https://store.softline.ru/d-link/dgs-1100-10-me-a2a-409128/",
+              "url:https://store.softline.ru/d-link/dgs-1250-28x-a1a-409131/",
+              "url:https://store.softline.ru/d-link/dwc-2000-a2a-409405/",
+              "url:https://store.softline.ru/d-link/dgs-1210-52mp-me-b2a-416786/",
+              "url:https://store.softline.ru/d-link/dgs-1520-28-a1a-416790/",
+              "url:https://store.softline.ru/d-link/dgs-1520-52-a1a-416791/",
+              "url:https://store.softline.ru/d-link/dgs-1100-05v2-a1a-416795/",
+              "url:https://store.softline.ru/d-link/dgs-1210-52mp-fl1a-419325/",
+              "url:https://store.softline.ru/d-link/dgs-1100-10mppv2-a3a-421513/",
+              "url:https://store.softline.ru/d-link/dgs-1210-52-f3a-421766/",
+              "url:https://store.softline.ru/d-link/dxs-1210-12sc-b1a-421999/",
+              "url:https://store.softline.ru/d-link/dxs-1210-28s-a1a-424442/",
+              "url:https://store.softline.ru/qtech/qsw-3310-28tx-poe-ac-426941/",
+              "url:https://store.softline.ru/qtech/qsw-3310-28tx-ac-ac-426942/",
+              "url:https://store.softline.ru/qtech/qsw-3310-28f-ac-ac-426943/",
+              "url:https://store.softline.ru/qtech/qsw-4700-52tx-426944/",
+              "url:https://store.softline.ru/d-link/dgs-1250-28xmp-a1a-427406/",
+              "url:https://store.softline.ru/d-link/dgs-1210-52mpp-e2a-427626/",
+              "url:https://store.softline.ru/d-link/dis-100e-8w-a1a-427894/",
+              "url:https://store.softline.ru/d-link/dgs-1520-28mp-a1a-427898/",
+              "url:https://store.softline.ru/d-link/des-1016a-e2a-427899/",
+              "url:https://store.softline.ru/tp-link/sg3428x-m2-431962/",
+              "url:https://store.softline.ru/qtech/qsw-3310-28tx-poe-ac-433907/",
+              "url:https://store.softline.ru/qtech/qsw-4700-52tx-poe-433909/",
+              "url:https://store.softline.ru/qtech/qsw-4700-28tx-poe-433911/",
+              "url:https://store.softline.ru/d-link/dss-200g-10mpp-a1a-434344/",
+              "url:https://store.softline.ru/d-link/dgs-1100-18pv2-a3a-434345/",
+              "url:https://store.softline.ru/d-link/dgs-1210-28mp-f4a-434347/",
+              "url:https://store.softline.ru/d-link/dgs-1052-a3a-434904/",
+              "url:https://store.softline.ru/d-link/dxs-1210-28t-a1a-434905/",
+              "url:https://store.softline.ru/d-link/dgs-1210-10mp-f3a-434906/",
+              "url:https://store.softline.ru/d-link/dss-200g-10mp-a1a-435313/",
+              "url:https://store.softline.ru/zyxel/xmg1930-30-zz0101f-435315/",
+              "url:https://store.softline.ru/qtech/qsw-3310-12t-i-poe-dc-437802/",
+              "url:https://store.softline.ru/osnovo/sw-70800-438785/",
+              "url:https://store.softline.ru/osnovo/sw-10800-438786/",
+              "url:https://store.softline.ru/d-link/dgs-1210-52mp-f4a-440017/",
+              "url:https://store.softline.ru/d-link/dgs-1210-28xs-me-b2a-440024/",
+              "url:https://store.softline.ru/qtech/qsw-4610-10t-ac-442031/",
+              "url:https://store.softline.ru/tp-link/sg3210x-m2-445118/",
+              "url:https://store.softline.ru/tp-link/tl-sg1006pp-445119/",
+              "url:https://store.softline.ru/tp-link/sg3210xhp-m2-445120/",
+              "url:https://store.softline.ru/tp-link/sg2005p-pd-445121/",
+              "url:https://store.softline.ru/tp-link/ls109p-445844/",
+              "url:https://store.softline.ru/tp-link/ls105lp-445882/",
+              "url:https://store.softline.ru/tp-link/ls105gp-445883/",
+              "url:https://store.softline.ru/tp-link/ls106lp-445884/",
+              "url:https://store.softline.ru/tp-link/sg3218xp-m2-445982/",
+              "url:https://store.softline.ru/tp-link/tl-sg1005p-pd-446435/",
+              "url:https://store.softline.ru/d-link/dms-3130-30ts-a1a-446791/",
+              "url:https://store.softline.ru/tp-link/tl-sg116p-447935/",
+              "url:https://store.softline.ru/qtech/qsw-3310-12ti-poe-dc-448358/",
+              "url:https://store.softline.ru/d-link/dgs-1210-28-fl2a-456724/",
+              "url:https://store.softline.ru/d-link/dgs-1026mp-b2a-456725/",
+              "url:https://store.softline.ru/tp-link/tl-sl1311p-457013/",
+              "url:https://store.softline.ru/tp-link/sg6428x-457015/",
+              "url:https://store.softline.ru/tp-link/sg6654xhp-457016/",
+              "url:https://store.softline.ru/ubiquiti/usw-enterprise-24-poe-457663/",
+              "url:https://store.softline.ru/qtech/qsw-3310-28tx-ac-459154/",
+              "url:https://store.softline.ru/qtech/qsw-3750-28t-ac-r-459155/",
+              "url:https://store.softline.ru/qtech/qsw-3750-52t-ac-r-459156/",
+              "url:https://store.softline.ru/qtech/qsw-4610-10t-poe-ac-459310/",
+              "url:https://store.softline.ru/qtech/qsw-6300-32f-459313/",
+              "url:https://store.softline.ru/snr/snr-s2989g-48tx-poe-459852/",
+              "url:https://store.softline.ru/tp-link/sg6428xhp-461598/",
+              "url:https://store.softline.ru/ubiquiti/usw-enterprisexg-24-461600/",
+              "url:https://store.softline.ru/ubiquiti/usw-pro-48-poe-461601/",
+              "url:https://store.softline.ru/snr/snr-s2989g-24tx-461621/",
+              "url:https://store.softline.ru/mikrotik/crs312-4c-8xg-rm-461993/",
+              "url:https://store.softline.ru/mikrotik/crs510-8xs-2xq-in-462605/",
+              "url:https://store.softline.ru/sofinet/sfn2200-24t4x-472917/",
+              "url:https://store.softline.ru/sofinet/sfn2200-24p4x-472918/",
+              "url:https://store.softline.ru/sofinet/sfn3300-48t4x-2ac-472919/",
+              "url:https://store.softline.ru/sofinet/sfn3300-48p4x-2ac-h-472921/",
+              "url:https://store.softline.ru/sofinet/sfn3300-48p4x-2ac-472924/",
+              "url:https://store.softline.ru/sofinet/sfn3300-48t4x-472925/",
+              "url:https://store.softline.ru/sofinet/sfn3300-48p4x-472929/",
+              "url:https://store.softline.ru/sofinet/sfn3300-24t4x-2ac-472930/",
+              "url:https://store.softline.ru/sofinet/sfn3300-24t4x-472931/",
+              "url:https://store.softline.ru/sofinet/sfn3300-24p4x-2ac-472932/",
+              "url:https://store.softline.ru/sofinet/sfn3300-24p4x-472933/",
+              "url:https://store.softline.ru/sofinet/sfn3600-24p6x-2ac-472934/",
+              "url:https://store.softline.ru/sofinet/sfn3600-48t6x-2ac-472935/",
+              "url:https://store.softline.ru/sofinet/sfn3600-48t6x-472936/",
+              "url:https://store.softline.ru/sofinet/sfn3600-48p6x-2ac-472937/",
+              "url:https://store.softline.ru/sofinet/sfn3600-48p6x-472938/",
+              "url:https://store.softline.ru/sofinet/sfn3600-24t6x-2ac-472939/",
+              "url:https://store.softline.ru/sofinet/sfn3600-24t6x-472940/",
+              "url:https://store.softline.ru/sofinet/sfn3600-24s4x-2ac-472941/",
+              "url:https://store.softline.ru/sofinet/sfn3600-24s4x-472942/",
+              "url:https://store.softline.ru/sofinet/sfn8500-32c-473120/",
+              "url:https://store.softline.ru/sofinet/sfn7300-24x2q-473121/",
+              "url:https://store.softline.ru/sofinet/sfn3600-24p6x-473123/",
+              "url:https://store.softline.ru/sofinet/sfn7400-48x8c-473124/",
+              "url:https://store.softline.ru/sofinet/sfn7400-24x8c-473125/",
+              "url:https://store.softline.ru/sofinet/sfn8500-48y8c-473126/",
+              "url:https://store.softline.ru/sofinet/sfn5500-wlc-256-473257/",
+              "url:https://store.softline.ru/sofinet/sfn5500-wlc-1024-473258/",
+              "url:https://store.softline.ru/snr/snr-s2989g-48tx-473453/",
+              "url:https://store.softline.ru/snr/snr-s5210g-24tx-poe-473454/",
+              "url:https://store.softline.ru/snr/snr-s5310g-48tx-473456/",
+              "url:https://store.softline.ru/snr/snr-s5210x-8f-ups-473529/",
+              "url:https://store.softline.ru/snr/snr-s5110g-24tx-473531/",
+              "url:https://store.softline.ru/snr/snr-s5210g-24fx-473535/",
+              "url:https://store.softline.ru/snr/snr-s5210g-24tx-ups-473537/",
+              "url:https://store.softline.ru/origo/os6112f-a1a-478660/",
+              "url:https://store.softline.ru/origo/os3254-a1a-478662/",
+              "url:https://store.softline.ru/planet/gs-4210-24t4s-484057/",
+              "url:https://store.softline.ru/planet/igs-4215-4t2s-484065/",
+              "url:https://store.softline.ru/d-link/dgs-3130-30ps-b2a-484153/",
+              "url:https://store.softline.ru/d-link/dgs-1210-28mp-f3a-484316/",
+              "url:https://store.softline.ru/d-link/os2328-a1a-484321/",
+              "url:https://store.softline.ru/origo/os2228-a1a-485296/",
+              "url:https://store.softline.ru/origo/os2105-a2a-485507/",
+              "url:https://store.softline.ru/origo/os2205-a2a-485508/",
+              "url:https://store.softline.ru/origo/os2216-a1a-485509/",
+              "url:https://store.softline.ru/d-link/dgs-1210-10p-fl2a-485645/",
+              "url:https://store.softline.ru/d-link/des-1016d-i1a-486527/",
+              "url:https://store.softline.ru/tenda/tef1126p-24-250w-486919/",
+              "url:https://store.softline.ru/ubiquiti/usw-pro-max-48-poe-487284/",
+              "url:https://store.softline.ru/ubiquiti/usw-pro-48-487372/",
+              "url:https://store.softline.ru/ubiquiti/usw-pro-max-24-487373/",
+              "url:https://store.softline.ru/ubiquiti/usw-pro-max-24-poe-487374/",
+              "url:https://store.softline.ru/ubiquiti/usw-pro-max-48-487404/",
+              "url:https://store.softline.ru/ubiquiti/usw-ultra-60w-487477/",
+              "url:https://store.softline.ru/ubiquiti/usw-flex-487478/",
+              "url:https://store.softline.ru/ubiquiti/usw-lite-16-poe-487480/",
+              "url:https://store.softline.ru/ubiquiti/usw-pro-max-16-487486/",
+              "url:https://store.softline.ru/ubiquiti/ep-s16-487495/",
+              "url:https://store.softline.ru/ubiquiti/usw-enterprise-8-poe-487505/",
+              "url:https://store.softline.ru/ubiquiti/usw-48-487506/",
+              "url:https://store.softline.ru/ubiquiti/usw-ultra-210w-487510/",
+              "url:https://store.softline.ru/ubiquiti/usw-aggregation-487511/",
+              "url:https://store.softline.ru/d-link/dgs-1210-08p-g3a-488902/",
+              "url:https://store.softline.ru/origo/os2228p-370w-b1a-488924/",
+              "url:https://store.softline.ru/mikrotik/crs320-8p-8b-4s-rm-488984/",
+              "url:https://store.softline.ru/tenda/teg1016d-489093/",
+              "url:https://store.softline.ru/ubiquiti/n-sw-489643/",
+              "url:https://store.softline.ru/asus/ebp15-490418/",
+              "url:https://store.softline.ru/d-link/dgs-1024d-j1a-491045/",
+              "url:https://store.softline.ru/d-link/des-1024d-h2a-496223/",
+              "url:https://store.softline.ru/ubiquiti/usw-flex-3-496624/",
+              "url:https://store.softline.ru/ubiquiti/usw-24-496626/",
+              "url:https://store.softline.ru/ubiquiti/es-48-500w-496627/",
+              "url:https://store.softline.ru/d-link/des-1008c-f6-e-496787/",
+              "url:https://store.softline.ru/d-link/dgs-1510-52xmp-a2a-500831/",
+              "url:https://store.softline.ru/d-link/dgs-1210-28p-fl2a-500881/",
+              "url:https://store.softline.ru/qtech/qsw-4700-28tx-501240/",
+              "url:https://store.softline.ru/qtech/qsw-3750-10t-ac-r-501242/",
+              "url:https://store.softline.ru/tenda/sg110pc-501243/",
+              "url:https://store.softline.ru/osnovo/sw-5f-501244/",
+              "url:https://store.softline.ru/tenda/teg1050f-501409/",
+              "url:https://store.softline.ru/qtech/qsw-6300-32t-501411/",
+              "url:https://store.softline.ru/qtech/qsw-6900-56lf-501414/",
+              "url:https://store.softline.ru/tenda/g1105pd-501528/",
+              "url:https://store.softline.ru/tp-link/ls1016g-501917/",
+              "url:https://store.softline.ru/mikrotik/crs326-24g-2s-in-502147/",
+              "url:https://store.softline.ru/d-link/dxs-3410-32sy-a1a-502148/",
+              "url:https://store.softline.ru/d-link/dgs-1024c-f6-e-502150/",
+              "url:https://store.softline.ru/osnovo/sw-80802-wlu-502462/",
+              "url:https://store.softline.ru/tp-link/ls1024g-502612/",
+              "url:https://store.softline.ru/tp-link/sg3210-502620/",
+              "url:https://store.softline.ru/tp-link/sg2210mp-502682/",
+              "url:https://store.softline.ru/tp-link/sg3428x-502683/",
+              "url:https://store.softline.ru/tp-link/sg3452-502685/",
+              "url:https://store.softline.ru/tp-link/sg3428-502710/",
+              "url:https://store.softline.ru/tp-link/sg3428mp-502711/",
+              "url:https://store.softline.ru/tp-link/sg2218-502713/",
+              "url:https://store.softline.ru/tp-link/sg3428xmp-502714/",
+              "url:https://store.softline.ru/tp-link/sg2016p-502853/",
+              "url:https://store.softline.ru/tp-link/sg2428p-502856/",
+              "url:https://store.softline.ru/tp-link/sg2210xmp-m2-503110/",
+              "url:https://store.softline.ru/tp-link/sg3428xpp-m2-503184/",
+              "url:https://store.softline.ru/tp-link/sg3452x-503185/",
+              "url:https://store.softline.ru/tp-link/tl-sg105mpe-503297/",
+              "url:https://store.softline.ru/mikrotik/crs310-1g-5s-4s-out-503486/",
+              "url:https://store.softline.ru/dahua/dh-as5500-24gt4xf-503761/",
+              "url:https://store.softline.ru/origo/os1116-a1a-515278/",
+              "url:https://store.softline.ru/origo/os1205-a1a-515279/",
+              "url:https://store.softline.ru/origo/os3110p-135w-a1a-515281/",
+              "url:https://store.softline.ru/origo/os1105-a1a-515464/",
+              "url:https://store.softline.ru/origo/os2108-a1a-515465/",
+              "url:https://store.softline.ru/origo/os1108-a1a-515468/",
+              "url:https://store.softline.ru/origo/os1208-a1a-515471/",
+              "url:https://store.softline.ru/origo/os1226p-285w-a1a-517007/",
+              "url:https://store.softline.ru/origo/os1225-a1a-517008/",
+              "url:https://store.softline.ru/origo/os1209p-80w-a1a-517009/",
+              "url:https://store.softline.ru/origo/os2218fp-200w-a1a-517010/",
+              "url:https://store.softline.ru/origo/os2210fp-120w-a1a-517149/",
+              "url:https://store.softline.ru/origo/os1216-a1a-517151/",
+              "url:https://store.softline.ru/d-link/dms-105-a2a-518843/",
+              "url:https://store.softline.ru/d-link/dgs-1210-10xs-me-c1a-518869/",
+              "url:https://store.softline.ru/d-link/dgs-1210-10xp-me-c1a-518870/",
+              "url:https://store.softline.ru/cudy/gs5024s4-520204/",
+              "url:https://store.softline.ru/cudy/gs2024s2-520205/",
+              "url:https://store.softline.ru/cudy/gs105p-520206/",
+              "url:https://store.softline.ru/cudy/fs106p-520221/",
+              "url:https://store.softline.ru/cudy/gs1016-520232/",
+              "url:https://store.softline.ru/cudy/hs105-520233/",
+              "url:https://store.softline.ru/cudy/gs108d-520234/",
+              "url:https://store.softline.ru/cudy/gs105d-520235/",
+              "url:https://store.softline.ru/cudy/fs105d-520236/",
+              "url:https://store.softline.ru/ubiquiti/usw-flex-2-5g-5-520333/",
+              "url:https://store.softline.ru/ubiquiti/usw-mission-critical-520335/",
+              "url:https://store.softline.ru/ubiquiti/usw-ultra-520340/",
+              "url:https://store.softline.ru/ubiquiti/es-24-250w-520352/",
+              "url:https://store.softline.ru/ubiquiti/usw-pro-hd-24-poe-520354/",
+              "url:https://store.softline.ru/ubiquiti/ecs-24-poe-520438/",
+              "url:https://store.softline.ru/ubiquiti/ecs-aggregation-520440/",
+              "url:https://store.softline.ru/dahua/dh-cs4220-16gt-240-520850/",
+              "url:https://store.softline.ru/cudy/gs1024-520985/",
+              "url:https://store.softline.ru/mikrotik/crs328-24p-4s-rm-521072/",
+              "url:https://store.softline.ru/mikrotik/crs354-48p-4s-2q-rm-521074/",
+              "url:https://store.softline.ru/mikrotik/crs305-1g-4s-out-521078/",
+              "url:https://store.softline.ru/mikrotik/crs520-4xs-16xq-rm-521080/",
+              "url:https://store.softline.ru/snr/snr-s5010g-8tm-524800/",
+              "url:https://store.softline.ru/cudy/fs108d-525526/",
+              "url:https://store.softline.ru/cudy/fs1016-525527/",
+              "url:https://store.softline.ru/cudy/gs105-525528/",
+              "url:https://store.softline.ru/cudy/gs2018ps2-200w-525651/",
+              "url:https://store.softline.ru/cudy/gs2008ps2-525755/",
+              "url:https://store.softline.ru/cudy/gs5048s4-525759/",
+              "url:https://store.softline.ru/origo/os1209p-a1a-525760/",
+              "url:https://store.softline.ru/d-link/des-1005c-c2a-525808/",
+              "url:https://store.softline.ru/origo/os1218p-190w-a1a-528204/",
+              "url:https://store.softline.ru/origo/os2410p-120w-a1a-528278/",
+              "url:https://store.softline.ru/dahua/dh-cs4220-16gt-190-530112/",
+              "url:https://store.softline.ru/dahua/dh-s4220-16gt-240-530113/",
+              "url:https://store.softline.ru/tp-link/sx3008f-530398/",
+              "url:https://store.softline.ru/dahua/dh-cs4218-16et-135-530859/",
+              "url:https://store.softline.ru/dahua/dh-cs4228-24gt-240-530952/",
+              "url:https://store.softline.ru/dahua/dh-cs4226-24et-375-530954/",
+              "url:https://store.softline.ru/cudy/gs1020ps2-531168/",
+              "url:https://store.softline.ru/dahua/dh-cs4226-24et-240-531352/",
+              "url:https://store.softline.ru/tp-link/sg3452xp-531428/",
+              "url:https://store.softline.ru/depo/2082mx-op-l2-8x100mrj-2x1gbc-ons1sw-531622/",
+              "url:https://store.softline.ru/depo/2244rk-op-l2-24x1rj-2xc-2x1s-kit-ons1sw-531623/",
+              "url:https://store.softline.ru/depo/2244rk-l2-24x1rj-2xc-2x1s-kit-ons1sw-531624/",
+              "url:https://store.softline.ru/ruijie/rg-s2910-24gt4xs-e-531750/",
+              "url:https://store.softline.ru/ruijie/rg-s6120-20xs4vs2qxs-531752/",
+              "url:https://store.softline.ru/cudy/if1008p-533262/",
+              "url:https://store.softline.ru/cudy/if1005p-533263/",
+              "url:https://store.softline.ru/snr/snr-s1100g-8t-536151/",
+              "url:https://store.softline.ru/mikrotik/crs326-24s-2q-rm-536696/",
+              "url:https://store.softline.ru/snr/snr-s1100g-5t-536724/",
+              "url:https://store.softline.ru/wi-tek/wi-pces306g-v2-537977/",
+              "url:https://store.softline.ru/wi-tek/wi-pces326gf-v2-537978/",
+              "url:https://store.softline.ru/wi-tek/wi-pces318gf-v2-537979/",
+              "url:https://store.softline.ru/wi-tek/wi-pces310gf-v2-537980/",
+              "url:https://store.softline.ru/cudy/ig1008-538286/",
+              "url:https://store.softline.ru/cudy/ig1005-538287/",
+              "url:https://store.softline.ru/cudy/if1005-538289/",
+              "url:https://store.softline.ru/cudy/ig1008p-538290/",
+              "url:https://store.softline.ru/cudy/ig1005p-538291/",
+              "url:https://store.softline.ru/cudy/gs108u-538479/",
+              "url:https://store.softline.ru/cudy/gs1016es2-538480/",
+              "url:https://store.softline.ru/cudy/gs1028eps2-538481/",
+              "url:https://store.softline.ru/cudy/gs1016eps2-538482/",
+              "url:https://store.softline.ru/dahua/dh-cs4006-4gt-60-538508/",
+              "url:https://store.softline.ru/dahua/dh-s3218-16et-135-538509/",
+              "url:https://store.softline.ru/tenda/g1016g-538575/",
+              "url:https://store.softline.ru/d-link/dms-1250-12tp-a1a-6kv-538578/",
+              "url:https://store.softline.ru/tp-link/sg2452lp-538590/",
+              "url:https://store.softline.ru/tp-link/sg2206mp-538592/",
+              "url:https://store.softline.ru/mikrotik/css610-8p-2s-in-538593/",
+              "url:https://store.softline.ru/dahua/dh-hs4412-8et-120-538817/",
+              "url:https://store.softline.ru/dahua/dh-s3228-24gt-240-538818/",
+              "url:https://store.softline.ru/digma/dsw708g-2s-t-538973/",
+              "url:https://store.softline.ru/digma/dsw724g-4c-r-538978/",
+              "url:https://store.softline.ru/digma/dsw-108gev2-538983/",
+              "url:https://store.softline.ru/digma/dsp708g-2s-t135-538988/",
+              "url:https://store.softline.ru/digma/dsp408f-2g1s-300-538989/",
+              "url:https://store.softline.ru/mikrotik/css610-8g-2s-in-539118/",
+              "url:https://store.softline.ru/tenda/g1008m-539119/",
+              "url:https://store.softline.ru/tp-link/sg3452p-539120/",
+              "url:https://store.softline.ru/planet/isw-501t-539134/",
+              "url:https://store.softline.ru/d-link/dxs-1210-10ts-b2a-539135/",
+              "url:https://store.softline.ru/tiandy/tc-p3s019-h-1621-at-180-539264/",
+              "url:https://store.softline.ru/tiandy/tc-p3s027-h-2421-at-260-539265/",
+              "url:https://store.softline.ru/ubiquiti/usw-flex-mini-5-539266/",
+              "url:https://store.softline.ru/mikrotik/crs310-1g-5s-4s-in-539268/",
+              "url:https://store.softline.ru/d-link/dgs-1010p-b1a-539269/",
+              "url:https://store.softline.ru/ubiquiti/us-xg-6poe-539280/",
+              "url:https://store.softline.ru/ubiquiti/usw-pro-xg-24-poe-539285/",
+              "url:https://store.softline.ru/hikvision/ds-3e0520hp-e-539288/",
+              "url:https://store.softline.ru/tenda/sg108-539334/",
+              "url:https://store.softline.ru/planet/ifb-244-ssc-539336/",
+              "url:https://store.softline.ru/planet/igs-1820tf-539337/",
+              "url:https://store.softline.ru/tenda/teg1016g-539338/",
+              "url:https://store.softline.ru/tp-link/sx3016f-539339/",
+              "url:https://store.softline.ru/osnovo/sw-80802-i-port-90w-300w-539340/",
+              "url:https://store.softline.ru/tenda/teg2226f-539341/",
+              "url:https://store.softline.ru/mellanox/mqm9790-ns2f-539399/",
+              "url:https://store.softline.ru/d-link/dgs-1210-28x-me-c1a-539462/",
+              "url:https://store.softline.ru/d-link/dgs-1210-28xs-me-c1a-539463/",
+              "url:https://store.softline.ru/d-link/dgs-1026p-a1a-539464/",
+              "url:https://store.softline.ru/tp-link/sg2428lp-539465/",
+              "url:https://store.softline.ru/tp-link/sl2428p-539466/",
+              "url:https://store.softline.ru/tp-link/sg2008p-539468/",
+              "url:https://store.softline.ru/tp-link/sg2210p-539469/",
+              "url:https://store.softline.ru/tp-link/sx3032f-539597/",
+              "url:https://store.softline.ru/tp-link/sg2008-539601/",
+              "url:https://store.softline.ru/tenda/s105-539606/",
+              "url:https://store.softline.ru/tenda/sm108-539639/",
+              "url:https://store.softline.ru/tenda/g5310p-8-150w-539640/",
+              "url:https://store.softline.ru/mikrotik/crs318-16p-2s-out-539643/",
+              "url:https://store.softline.ru/tenda/s110pc-539739/",
+              "url:https://store.softline.ru/tenda/teg1105pd-539829/",
+              "url:https://store.softline.ru/dahua/dh-cs4010-8gt-110-539830/",
+              "url:https://store.softline.ru/tenda/s106pc-539888/",
+              "url:https://store.softline.ru/tenda/teg1016m-539931/",
+              "url:https://store.softline.ru/tenda/f1118p-16-150w-539933/",
+              "url:https://store.softline.ru/mikrotik/crs518-16xs-2xq-rm-540061/",
+              "url:https://store.softline.ru/tenda/tef1109p-8-63w-540100/",
+              "url:https://store.softline.ru/huawei/98012554-540590/",
+              "url:https://store.softline.ru/huawei/98012556-540591/",
+              "url:https://store.softline.ru/huawei/02356eqh-001-540595/",
+              "url:https://store.softline.ru/huawei/02355nch-540596/",
+              "url:https://store.softline.ru/huawei/98012532-540613/",
+              "url:https://store.softline.ru/tenda/tef1118p-16-150w-540830/",
+              "url:https://store.softline.ru/huawei/98012384-540932/",
+              "url:https://store.softline.ru/d-link/dms-106xt-a2a-541166/",
+              "url:https://store.softline.ru/d-link/dgs-1005a-g1a-541192/",
+              "url:https://store.softline.ru/tenda/tem2010f-541414/",
+              "url:https://store.softline.ru/osnovo/sw-20600-d-541418/",
+              "url:https://store.softline.ru/tenda/g2206p-4-63w-541606/",
+              "url:https://store.softline.ru/tenda/g2224d-541607/",
+              "url:https://store.softline.ru/dahua/dh-cs4218-16et-240-542063/"
+            ],
+            "category_ids": [
+              "85741"
+            ],
+            "matched": "коммутатор",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "коммутатор",
+            "to": "category:network-switches",
+            "scope": "Network switches, not arbitrary networking software.",
+            "evidence_status": "brief_supplied",
+            "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+          }
+        ]
+      },
+      "relevant_count": 412,
+      "top4": [
+        {
+          "product_key": "url:https://store.softline.ru/d-link/dms-105-a2a-518843/",
+          "name": "Коммутатор D-LINK DMS-105",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "D-LINK"
+        },
+        {
+          "product_key": "url:https://store.softline.ru/d-link/dgs-1005a-g1a-541192/",
+          "name": "Коммутатор D-LINK DGS-1005A",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "D-LINK"
+        },
+        {
+          "product_key": "url:https://store.softline.ru/d-link/dgs-1008a-f1a-409126/",
+          "name": "Коммутатор D-LINK DGS-1008A",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "D-LINK"
+        },
+        {
+          "product_key": "url:https://store.softline.ru/d-link/dgs-1010p-b1a-539269/",
+          "name": "Коммутатор D-LINK DGS-1010P",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "D-LINK"
+        }
+      ]
+    }
+  ],
+  "independent_source": {
+    "method": "direct lxml source XML stream; no rank/understand/top-result inference",
+    "feed_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+    "dell_offer_count": 33,
+    "complete_server_category_rows": [],
+    "all_dell_offers": [
+      {
+        "sku": "532884",
+        "name": "Ноутбук Dell Technologies Pro 14 Intel Core Ultra 5 235U (неизвестно)",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/pro14-5653-532884/",
+        "category_id": "70824",
+        "category_path": [
+          "Компьютеры",
+          "Ноутбуки"
+        ],
+        "params": [
+          {
+            "name": "Производитель процессора",
+            "value": "Intel",
+            "unit": null
+          },
+          {
+            "name": "Оптический накопитель",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Поддержка карт памяти",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Операционная система",
+            "value": "Linux",
+            "unit": null
+          },
+          {
+            "name": "Интегрированные устройства",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Объем установленного eMMC",
+            "value": "не установлен",
+            "unit": null
+          },
+          {
+            "name": "Разъемы RJ45",
+            "value": "1",
+            "unit": null
+          },
+          {
+            "name": "Разъемы HDMI",
+            "value": "1",
+            "unit": null
+          },
+          {
+            "name": "Audio mini-jack",
+            "value": "1",
+            "unit": null
+          },
+          {
+            "name": "Объем установленного HDD",
+            "value": "не установлен",
+            "unit": null
+          },
+          {
+            "name": "Диагональ экрана",
+            "value": "14",
+            "unit": "дюйм"
+          },
+          {
+            "name": "Объем установленного SSD",
+            "value": "512 ГБ",
+            "unit": null
+          },
+          {
+            "name": "Вес нетто",
+            "value": "1.35",
+            "unit": "кг"
+          },
+          {
+            "name": "Разъемы Type-C",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Цвет корпуса",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Товар для геймеров",
+            "value": "Нет",
+            "unit": null
+          },
+          {
+            "name": "Быстрый выбор",
+            "value": "Офисный ноутбук",
+            "unit": null
+          },
+          {
+            "name": "Быстрый выбор",
+            "value": "Мультимедийный ноутбук",
+            "unit": null
+          },
+          {
+            "name": "Быстрый выбор",
+            "value": "Матовый экран",
+            "unit": null
+          },
+          {
+            "name": "Быстрый выбор",
+            "value": "Наличие SSD",
+            "unit": null
+          },
+          {
+            "name": "Быстрый выбор",
+            "value": "Много оперативной памяти",
+            "unit": null
+          },
+          {
+            "name": "Быстрый выбор",
+            "value": "Портативный ноутбук",
+            "unit": null
+          },
+          {
+            "name": "Быстрый выбор",
+            "value": "Без Windows",
+            "unit": null
+          },
+          {
+            "name": "Быстрый выбор",
+            "value": "Легкий ноутбук",
+            "unit": null
+          },
+          {
+            "name": "Производитель видео",
+            "value": "Intel",
+            "unit": null
+          },
+          {
+            "name": "Тип носителя",
+            "value": "SSD",
+            "unit": null
+          },
+          {
+            "name": "Форм-фактор",
+            "value": "Ноутбук",
+            "unit": null
+          },
+          {
+            "name": "Разрешение экрана",
+            "value": "FullHD (1920x1080)",
+            "unit": null
+          },
+          {
+            "name": "Объем установленной ОЗУ",
+            "value": "16 ГБ",
+            "unit": "ГБ"
+          },
+          {
+            "name": "Серия процессора",
+            "value": "Core Ultra",
+            "unit": null
+          },
+          {
+            "name": "Видеопроцессор",
+            "value": "Intel Graphics",
+            "unit": null
+          },
+          {
+            "name": "Серия ноутбука",
+            "value": "Pro",
+            "unit": null
+          },
+          {
+            "name": "Архитектура процессора",
+            "value": "Arrow Lake",
+            "unit": null
+          },
+          {
+            "name": "Модель процессора",
+            "value": "Intel Core Ultra 5 235U",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "479305",
+        "name": "Внутренний твердотельный накопитель Dell Technologies Read Intensive 480GB",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/400-axtv-479305/",
+        "category_id": "79574",
+        "category_path": [
+          "Комплектующие",
+          "Внутренние твердотельные накопители (SSD)"
+        ],
+        "params": [
+          {
+            "name": "Назначение",
+            "value": "для сервера",
+            "unit": null
+          },
+          {
+            "name": "Назначение",
+            "value": "для ноутбука",
+            "unit": null
+          },
+          {
+            "name": "Тип",
+            "value": "SSD",
+            "unit": null
+          },
+          {
+            "name": "Форм-фактор",
+            "value": "2.5in",
+            "unit": null
+          },
+          {
+            "name": "Интерфейс",
+            "value": "SATA3",
+            "unit": null
+          },
+          {
+            "name": "Ёмкость диска",
+            "value": "480",
+            "unit": "ГБ"
+          },
+          {
+            "name": "Скорость",
+            "value": "750",
+            "unit": "МБ/с"
+          },
+          {
+            "name": "Товар для геймеров",
+            "value": "Нет",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "487306",
+        "name": "Процессор/ Intel Xeon Gold 6430 2. 1G, 32C/64T,  16GT/s, 60M Cache, Turbo, HT (270W) DDR5-4400",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/338-chtk-487306/",
+        "category_id": "74232",
+        "category_path": [
+          "Комплектующие",
+          "Процессоры"
+        ],
+        "params": [
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "487307",
+        "name": "DELL BOSS-N1 controller card + with 2 M.2 960GB NVMe",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/403-bcrz-487307/",
+        "category_id": "80777",
+        "category_path": [
+          "Комплектующие",
+          "Контроллеры"
+        ],
+        "params": [
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "487336",
+        "name": "Жесткий диск  Dell Technologies Server HDD 3.5  12TB 7.2K SAS 12Gb/s",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/161-bcpd-487336/",
+        "category_id": "78997",
+        "category_path": [
+          "Комплектующие",
+          "Жесткие диски"
+        ],
+        "params": [
+          {
+            "name": "Назначение",
+            "value": "для сервера",
+            "unit": null
+          },
+          {
+            "name": "Тип",
+            "value": "HDD",
+            "unit": null
+          },
+          {
+            "name": "Форм-фактор",
+            "value": "3.5in",
+            "unit": null
+          },
+          {
+            "name": "Скорость вращения",
+            "value": "7200",
+            "unit": "об/мин"
+          },
+          {
+            "name": "Интерфейс",
+            "value": "SAS 12Gb/s",
+            "unit": null
+          },
+          {
+            "name": "Ёмкость диска",
+            "value": "12000",
+            "unit": "ГБ"
+          },
+          {
+            "name": "Скорость",
+            "value": "1500",
+            "unit": "МБ/с"
+          },
+          {
+            "name": "Товар для геймеров",
+            "value": "Нет",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "444775",
+        "name": "Монитор Dell Technologies U4924DW 49.0-inch серебристый",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/210-bgtx-444775/",
+        "category_id": "80843",
+        "category_path": [
+          "Компьютерная периферия",
+          "Мониторы"
+        ],
+        "params": [
+          {
+            "name": "Тип экрана",
+            "value": "LCD TFT LED",
+            "unit": null
+          },
+          {
+            "name": "Тип матрицы",
+            "value": "TFT IPS",
+            "unit": null
+          },
+          {
+            "name": "Цвет корпуса",
+            "value": "Серебристый",
+            "unit": null
+          },
+          {
+            "name": "Время отклика",
+            "value": "5",
+            "unit": "мс"
+          },
+          {
+            "name": "Яркость",
+            "value": "350",
+            "unit": "кд/м²"
+          },
+          {
+            "name": "Контрастность",
+            "value": "2000",
+            "unit": ":1"
+          },
+          {
+            "name": "Товар для геймеров",
+            "value": "Нет",
+            "unit": null
+          },
+          {
+            "name": "Разрешение экрана",
+            "value": "FullHD",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "HDMI",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "DisplayPort",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "Audio Mini-jack 3.5 мм",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB 3.0 Type-A",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB 3.0 Type-C",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "Gigabit Ethernet RJ45",
+            "unit": null
+          },
+          {
+            "name": "Диагональ",
+            "value": "49",
+            "unit": "дюйм"
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "461741",
+        "name": "Монитор Dell Technologies U2724D 27.0-inch черный",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/u2724d-461741/",
+        "category_id": "80843",
+        "category_path": [
+          "Компьютерная периферия",
+          "Мониторы"
+        ],
+        "params": [
+          {
+            "name": "Цвет корпуса",
+            "value": "Черный",
+            "unit": null
+          },
+          {
+            "name": "Тип экрана",
+            "value": "LCD TFT LED",
+            "unit": null
+          },
+          {
+            "name": "Тип матрицы",
+            "value": "TFT IPS",
+            "unit": null
+          },
+          {
+            "name": "Время отклика",
+            "value": "5",
+            "unit": "мс"
+          },
+          {
+            "name": "Яркость",
+            "value": "350",
+            "unit": "кд/м²"
+          },
+          {
+            "name": "Контрастность",
+            "value": "2000",
+            "unit": ":1"
+          },
+          {
+            "name": "Товар для геймеров",
+            "value": "Нет",
+            "unit": null
+          },
+          {
+            "name": "Разрешение экрана",
+            "value": "FullHD",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "HDMI",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "DisplayPort",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "Audio Mini-jack 3.5 мм",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB 3.1 Type-C",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB 3.1 Type-A",
+            "unit": null
+          },
+          {
+            "name": "Диагональ",
+            "value": "27",
+            "unit": "дюйм"
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "461742",
+        "name": "Монитор Dell Technologies U2724DE 27.0-inch серебристый",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/u2724de-461742/",
+        "category_id": "80843",
+        "category_path": [
+          "Компьютерная периферия",
+          "Мониторы"
+        ],
+        "params": [
+          {
+            "name": "Тип экрана",
+            "value": "LCD TFT LED",
+            "unit": null
+          },
+          {
+            "name": "Тип матрицы",
+            "value": "TFT IPS",
+            "unit": null
+          },
+          {
+            "name": "Цвет корпуса",
+            "value": "Серебристый",
+            "unit": null
+          },
+          {
+            "name": "Время отклика",
+            "value": "5",
+            "unit": "мс"
+          },
+          {
+            "name": "Яркость",
+            "value": "350",
+            "unit": "кд/м²"
+          },
+          {
+            "name": "Контрастность",
+            "value": "2000",
+            "unit": ":1"
+          },
+          {
+            "name": "Товар для геймеров",
+            "value": "Нет",
+            "unit": null
+          },
+          {
+            "name": "Разрешение экрана",
+            "value": "FullHD",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "DisplayPort",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "Audio Mini-jack 3.5 мм",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "HDMI+HDCP",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "Thunderbolt",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB 3.2 Type-A",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB 3.2 Type-C",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "2.5G Ethernet RJ45",
+            "unit": null
+          },
+          {
+            "name": "Диагональ",
+            "value": "27",
+            "unit": "дюйм"
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "462252",
+        "name": "Монитор Dell Technologies U2424HE 23.8-inch серебристый",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/u2424he-462252/",
+        "category_id": "80843",
+        "category_path": [
+          "Компьютерная периферия",
+          "Мониторы"
+        ],
+        "params": [
+          {
+            "name": "Тип экрана",
+            "value": "LCD TFT LED",
+            "unit": null
+          },
+          {
+            "name": "Тип матрицы",
+            "value": "TFT IPS",
+            "unit": null
+          },
+          {
+            "name": "Цвет корпуса",
+            "value": "Серебристый",
+            "unit": null
+          },
+          {
+            "name": "Время отклика",
+            "value": "5",
+            "unit": "мс"
+          },
+          {
+            "name": "Яркость",
+            "value": "250",
+            "unit": "кд/м²"
+          },
+          {
+            "name": "Контрастность",
+            "value": "1000",
+            "unit": ":1"
+          },
+          {
+            "name": "Товар для геймеров",
+            "value": "Нет",
+            "unit": null
+          },
+          {
+            "name": "Разрешение экрана",
+            "value": "FullHD",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "HDMI",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "DisplayPort",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "Audio Mini-jack 3.5 мм",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB 3.2 Type-A",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB 3.2 Type-C",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "2.5G Ethernet RJ45",
+            "unit": null
+          },
+          {
+            "name": "Диагональ",
+            "value": "23.8",
+            "unit": "дюйм"
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "464675",
+        "name": "Монитор Dell Technologies P2725HE 27.0-inch черный",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/p2725he-464675/",
+        "category_id": "80843",
+        "category_path": [
+          "Компьютерная периферия",
+          "Мониторы"
+        ],
+        "params": [
+          {
+            "name": "Цвет корпуса",
+            "value": "Черный",
+            "unit": null
+          },
+          {
+            "name": "Тип экрана",
+            "value": "LCD TFT LED",
+            "unit": null
+          },
+          {
+            "name": "Тип матрицы",
+            "value": "TFT IPS",
+            "unit": null
+          },
+          {
+            "name": "Время отклика",
+            "value": "5",
+            "unit": "мс"
+          },
+          {
+            "name": "Яркость",
+            "value": "300",
+            "unit": "кд/м²"
+          },
+          {
+            "name": "Контрастность",
+            "value": "1500",
+            "unit": ":1"
+          },
+          {
+            "name": "Товар для геймеров",
+            "value": "Нет",
+            "unit": null
+          },
+          {
+            "name": "Разрешение экрана",
+            "value": "FullHD",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "HDMI",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "DisplayPort",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "Gigabit Ethernet RJ45",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB 3.1 Type-C",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB 3.1 Type-A",
+            "unit": null
+          },
+          {
+            "name": "Диагональ",
+            "value": "27",
+            "unit": "дюйм"
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "465223",
+        "name": "Монитор Dell Technologies U2424H 23.8-inch серебристый",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/u2424h-465223/",
+        "category_id": "80843",
+        "category_path": [
+          "Компьютерная периферия",
+          "Мониторы"
+        ],
+        "params": [
+          {
+            "name": "Тип экрана",
+            "value": "LCD TFT LED",
+            "unit": null
+          },
+          {
+            "name": "Тип матрицы",
+            "value": "TFT IPS",
+            "unit": null
+          },
+          {
+            "name": "Цвет корпуса",
+            "value": "Серебристый",
+            "unit": null
+          },
+          {
+            "name": "Время отклика",
+            "value": "5",
+            "unit": "мс"
+          },
+          {
+            "name": "Яркость",
+            "value": "250",
+            "unit": "кд/м²"
+          },
+          {
+            "name": "Контрастность",
+            "value": "1000",
+            "unit": ":1"
+          },
+          {
+            "name": "Товар для геймеров",
+            "value": "Нет",
+            "unit": null
+          },
+          {
+            "name": "Разрешение экрана",
+            "value": "FullHD",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "HDMI",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "DisplayPort",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "Audio Mini-jack 3.5 мм",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB 3.1 Type-C",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB 3.1 Type-A",
+            "unit": null
+          },
+          {
+            "name": "Диагональ",
+            "value": "23.8",
+            "unit": "дюйм"
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "468321",
+        "name": "Монитор Dell Technologies P2425 23.8-inch черный",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/p2425-468321/",
+        "category_id": "80843",
+        "category_path": [
+          "Компьютерная периферия",
+          "Мониторы"
+        ],
+        "params": [
+          {
+            "name": "Цвет корпуса",
+            "value": "Черный",
+            "unit": null
+          },
+          {
+            "name": "Тип экрана",
+            "value": "LCD TFT LED",
+            "unit": null
+          },
+          {
+            "name": "Тип матрицы",
+            "value": "TFT IPS",
+            "unit": null
+          },
+          {
+            "name": "Время отклика",
+            "value": "5",
+            "unit": "мс"
+          },
+          {
+            "name": "Яркость",
+            "value": "300",
+            "unit": "кд/м²"
+          },
+          {
+            "name": "Контрастность",
+            "value": "1500",
+            "unit": ":1"
+          },
+          {
+            "name": "Товар для геймеров",
+            "value": "Нет",
+            "unit": null
+          },
+          {
+            "name": "Разрешение экрана",
+            "value": "FullHD",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "VGA",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "HDMI",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "DisplayPort",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB 3.1 Type-C",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB 3.1 Type-B",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB 3.1 Type-A",
+            "unit": null
+          },
+          {
+            "name": "Диагональ",
+            "value": "23.8",
+            "unit": "дюйм"
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "472221",
+        "name": "Монитор Dell Technologies P2425HE 23.8-inch черный",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/p2425he-472221/",
+        "category_id": "80843",
+        "category_path": [
+          "Компьютерная периферия",
+          "Мониторы"
+        ],
+        "params": [
+          {
+            "name": "Тип экрана",
+            "value": "LCD TFT LED Матовый",
+            "unit": null
+          },
+          {
+            "name": "Цвет корпуса",
+            "value": "Черный",
+            "unit": null
+          },
+          {
+            "name": "Тип матрицы",
+            "value": "TFT IPS",
+            "unit": null
+          },
+          {
+            "name": "Время отклика",
+            "value": "5",
+            "unit": "мс"
+          },
+          {
+            "name": "Яркость",
+            "value": "250",
+            "unit": "кд/м²"
+          },
+          {
+            "name": "Контрастность",
+            "value": "1500",
+            "unit": ":1"
+          },
+          {
+            "name": "Товар для геймеров",
+            "value": "Нет",
+            "unit": null
+          },
+          {
+            "name": "Разрешение экрана",
+            "value": "FullHD",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "HDMI",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "DisplayPort",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB Type-C",
+            "unit": null
+          },
+          {
+            "name": "Диагональ",
+            "value": "23.8",
+            "unit": "дюйм"
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "473413",
+        "name": "Монитор Dell Technologies U3425WE 34.1-inch серебристый",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/u3425we-473413/",
+        "category_id": "80843",
+        "category_path": [
+          "Компьютерная периферия",
+          "Мониторы"
+        ],
+        "params": [
+          {
+            "name": "Тип экрана",
+            "value": "LCD TFT LED",
+            "unit": null
+          },
+          {
+            "name": "Тип матрицы",
+            "value": "TFT IPS",
+            "unit": null
+          },
+          {
+            "name": "Цвет корпуса",
+            "value": "Серебристый",
+            "unit": null
+          },
+          {
+            "name": "Время отклика",
+            "value": "5",
+            "unit": "мс"
+          },
+          {
+            "name": "Яркость",
+            "value": "300",
+            "unit": "кд/м²"
+          },
+          {
+            "name": "Контрастность",
+            "value": "2000",
+            "unit": ":1"
+          },
+          {
+            "name": "Товар для геймеров",
+            "value": "Нет",
+            "unit": null
+          },
+          {
+            "name": "Разрешение экрана",
+            "value": "FullHD",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "HDMI",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "DisplayPort",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "Audio Mini-jack 3.5 мм",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "Thunderbolt",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB 3.2 Type-A",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB 3.2 Type-C",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "2.5G Ethernet RJ45",
+            "unit": null
+          },
+          {
+            "name": "Диагональ",
+            "value": "34.1",
+            "unit": "дюйм"
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "493325",
+        "name": "Монитор Dell Technologies P2225H 21.5-inch черный",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/p2225h-493325/",
+        "category_id": "80843",
+        "category_path": [
+          "Компьютерная периферия",
+          "Мониторы"
+        ],
+        "params": [
+          {
+            "name": "Тип экрана",
+            "value": "LCD TFT LED Матовый",
+            "unit": null
+          },
+          {
+            "name": "Цвет корпуса",
+            "value": "Черный",
+            "unit": null
+          },
+          {
+            "name": "Тип матрицы",
+            "value": "TFT IPS",
+            "unit": null
+          },
+          {
+            "name": "Время отклика",
+            "value": "5",
+            "unit": "мс"
+          },
+          {
+            "name": "Яркость",
+            "value": "250",
+            "unit": "кд/м²"
+          },
+          {
+            "name": "Контрастность",
+            "value": "1500",
+            "unit": ":1"
+          },
+          {
+            "name": "Товар для геймеров",
+            "value": "Нет",
+            "unit": null
+          },
+          {
+            "name": "Разрешение экрана",
+            "value": "FullHD",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "HDMI",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "DisplayPort",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "VGA D-sub DA-15",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB 3.0 Type-B",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB 3.0 Type-A",
+            "unit": null
+          },
+          {
+            "name": "Диагональ",
+            "value": "21.5",
+            "unit": "дюйм"
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "505708",
+        "name": "Монитор Dell Technologies P2425D 24.0-inch черный",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/p2425d-505708/",
+        "category_id": "80843",
+        "category_path": [
+          "Компьютерная периферия",
+          "Мониторы"
+        ],
+        "params": [
+          {
+            "name": "Тип экрана",
+            "value": "LCD TFT LED Матовый",
+            "unit": null
+          },
+          {
+            "name": "Цвет корпуса",
+            "value": "Черный",
+            "unit": null
+          },
+          {
+            "name": "Тип матрицы",
+            "value": "TFT IPS",
+            "unit": null
+          },
+          {
+            "name": "Время отклика",
+            "value": "5",
+            "unit": "мс"
+          },
+          {
+            "name": "Яркость",
+            "value": "350",
+            "unit": "кд/м²"
+          },
+          {
+            "name": "Контрастность",
+            "value": "1500",
+            "unit": ":1"
+          },
+          {
+            "name": "Товар для геймеров",
+            "value": "Нет",
+            "unit": null
+          },
+          {
+            "name": "Разрешение экрана",
+            "value": "FullHD",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "HDMI",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "DisplayPort",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB 3.0 Type-B",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB 3.0 Type-A",
+            "unit": null
+          },
+          {
+            "name": "Диагональ",
+            "value": "24",
+            "unit": "дюйм"
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "515366",
+        "name": "Монитор Dell Technologies S3425DW 34.0-inch белый",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/s3425dw-515366/",
+        "category_id": "80843",
+        "category_path": [
+          "Компьютерная периферия",
+          "Мониторы"
+        ],
+        "params": [
+          {
+            "name": "Тип экрана",
+            "value": "LCD TFT LED Матовый",
+            "unit": null
+          },
+          {
+            "name": "Цвет корпуса",
+            "value": "Белый",
+            "unit": null
+          },
+          {
+            "name": "Тип матрицы",
+            "value": "TFT VA",
+            "unit": null
+          },
+          {
+            "name": "Время отклика",
+            "value": "5",
+            "unit": "мс"
+          },
+          {
+            "name": "Яркость",
+            "value": "300",
+            "unit": "кд/м²"
+          },
+          {
+            "name": "Контрастность",
+            "value": "3000",
+            "unit": ":1"
+          },
+          {
+            "name": "Товар для геймеров",
+            "value": "Нет",
+            "unit": null
+          },
+          {
+            "name": "Разрешение экрана",
+            "value": "FullHD",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "HDMI",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB 3.0 Type-A",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB 3.0 Type-C",
+            "unit": null
+          },
+          {
+            "name": "Диагональ",
+            "value": "34",
+            "unit": "дюйм"
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "515373",
+        "name": "Монитор Dell Technologies U3225QE 31.5-inch серебристый",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/u3225qe-515373/",
+        "category_id": "80843",
+        "category_path": [
+          "Компьютерная периферия",
+          "Мониторы"
+        ],
+        "params": [
+          {
+            "name": "Тип экрана",
+            "value": "LCD TFT LED Матовый",
+            "unit": null
+          },
+          {
+            "name": "Тип матрицы",
+            "value": "TFT IPS",
+            "unit": null
+          },
+          {
+            "name": "Цвет корпуса",
+            "value": "Серебристый",
+            "unit": null
+          },
+          {
+            "name": "Время отклика",
+            "value": "5",
+            "unit": "мс"
+          },
+          {
+            "name": "Яркость",
+            "value": "450",
+            "unit": "кд/м²"
+          },
+          {
+            "name": "Контрастность",
+            "value": "3000",
+            "unit": ":1"
+          },
+          {
+            "name": "Товар для геймеров",
+            "value": "Нет",
+            "unit": null
+          },
+          {
+            "name": "Разрешение экрана",
+            "value": "FullHD",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "HDMI",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "DisplayPort",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "Audio Mini-jack 3.5 мм",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB 3.0 Type-A",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "Gigabit Ethernet RJ45",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB Type-C",
+            "unit": null
+          },
+          {
+            "name": "Диагональ",
+            "value": "31.5",
+            "unit": "дюйм"
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "529521",
+        "name": "Монитор Dell Technologies P3225QE 31.5-inch черный",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/p3225qe-529521/",
+        "category_id": "80843",
+        "category_path": [
+          "Компьютерная периферия",
+          "Мониторы"
+        ],
+        "params": [
+          {
+            "name": "Тип экрана",
+            "value": "LCD TFT LED Матовый",
+            "unit": null
+          },
+          {
+            "name": "Цвет корпуса",
+            "value": "Черный",
+            "unit": null
+          },
+          {
+            "name": "Тип матрицы",
+            "value": "TFT IPS",
+            "unit": null
+          },
+          {
+            "name": "Время отклика",
+            "value": "5",
+            "unit": "мс"
+          },
+          {
+            "name": "Яркость",
+            "value": "350",
+            "unit": "кд/м²"
+          },
+          {
+            "name": "Контрастность",
+            "value": "1500",
+            "unit": ":1"
+          },
+          {
+            "name": "Товар для геймеров",
+            "value": "Нет",
+            "unit": null
+          },
+          {
+            "name": "Разрешение экрана",
+            "value": "FullHD",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "HDMI",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "DisplayPort",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB 3.0 Type-A",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "Gigabit Ethernet RJ45",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB Type-C",
+            "unit": null
+          },
+          {
+            "name": "Диагональ",
+            "value": "31.5",
+            "unit": "дюйм"
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "529522",
+        "name": "Монитор Dell Technologies P3225DE 31.5-inch черный",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/p3225de-529522/",
+        "category_id": "80843",
+        "category_path": [
+          "Компьютерная периферия",
+          "Мониторы"
+        ],
+        "params": [
+          {
+            "name": "Тип экрана",
+            "value": "LCD TFT LED Матовый",
+            "unit": null
+          },
+          {
+            "name": "Цвет корпуса",
+            "value": "Черный",
+            "unit": null
+          },
+          {
+            "name": "Тип матрицы",
+            "value": "TFT IPS",
+            "unit": null
+          },
+          {
+            "name": "Время отклика",
+            "value": "5",
+            "unit": "мс"
+          },
+          {
+            "name": "Яркость",
+            "value": "350",
+            "unit": "кд/м²"
+          },
+          {
+            "name": "Контрастность",
+            "value": "1500",
+            "unit": ":1"
+          },
+          {
+            "name": "Товар для геймеров",
+            "value": "Нет",
+            "unit": null
+          },
+          {
+            "name": "Разрешение экрана",
+            "value": "FullHD",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "HDMI",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "DisplayPort",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "RJ45",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB Type-C",
+            "unit": null
+          },
+          {
+            "name": "Диагональ",
+            "value": "31.5",
+            "unit": "дюйм"
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "530190",
+        "name": "Монитор Dell Technologies P2725D 27.0-inch черный",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/p2725d-530190/",
+        "category_id": "80843",
+        "category_path": [
+          "Компьютерная периферия",
+          "Мониторы"
+        ],
+        "params": [
+          {
+            "name": "Цвет корпуса",
+            "value": "Черный",
+            "unit": null
+          },
+          {
+            "name": "Тип экрана",
+            "value": "LCD TFT LED",
+            "unit": null
+          },
+          {
+            "name": "Тип матрицы",
+            "value": "TFT IPS",
+            "unit": null
+          },
+          {
+            "name": "Время отклика",
+            "value": "5",
+            "unit": "мс"
+          },
+          {
+            "name": "Яркость",
+            "value": "350",
+            "unit": "кд/м²"
+          },
+          {
+            "name": "Контрастность",
+            "value": "1500",
+            "unit": ":1"
+          },
+          {
+            "name": "Товар для геймеров",
+            "value": "Нет",
+            "unit": null
+          },
+          {
+            "name": "Разрешение экрана",
+            "value": "FullHD",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "HDMI",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "DisplayPort",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB 3.0 Type-A",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB 3.0 Type-C",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB Type-B",
+            "unit": null
+          },
+          {
+            "name": "Диагональ",
+            "value": "27",
+            "unit": "дюйм"
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "532840",
+        "name": "Монитор Dell Technologies U2725QE 27.0-inch серебристый",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/u2725qe-532840/",
+        "category_id": "80843",
+        "category_path": [
+          "Компьютерная периферия",
+          "Мониторы"
+        ],
+        "params": [
+          {
+            "name": "Диагональ",
+            "value": "27",
+            "unit": "дюйм"
+          },
+          {
+            "name": "Разрешение экрана",
+            "value": "FullHD",
+            "unit": null
+          },
+          {
+            "name": "Тип экрана",
+            "value": "LCD TFT LED",
+            "unit": null
+          },
+          {
+            "name": "Тип матрицы",
+            "value": "TFT IPS",
+            "unit": null
+          },
+          {
+            "name": "Время отклика",
+            "value": "5",
+            "unit": "мс"
+          },
+          {
+            "name": "Яркость",
+            "value": "450",
+            "unit": "кд/м²"
+          },
+          {
+            "name": "Контрастность",
+            "value": "3000",
+            "unit": ":1"
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "HDMI",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "DisplayPort",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "Audio Mini-jack 3.5 мм",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "Gigabit Ethernet RJ45",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB 3.1 Type-C",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "Thunderbolt Type-C",
+            "unit": null
+          },
+          {
+            "name": "Интерфейсы",
+            "value": "USB 3.1 Type-A",
+            "unit": null
+          },
+          {
+            "name": "Цвет корпуса",
+            "value": "Серебристый",
+            "unit": null
+          },
+          {
+            "name": "Товар для геймеров",
+            "value": "Нет",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "487323",
+        "name": "Сетевой адаптер/ Broadcom 57412 Dual Port 10GbE SFP+, OCP NIC 3.0",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/540-bcnt-487323/",
+        "category_id": "86247",
+        "category_path": [
+          "Сетевое оборудование",
+          "Сетевые карты"
+        ],
+        "params": [
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "487325",
+        "name": "Сетевой адаптер/ Broadcom 5720 Quad Port 1GbE BASE-T Adapter, OCP NIC 3.0",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/540-bcob-487325/",
+        "category_id": "86247",
+        "category_path": [
+          "Сетевое оборудование",
+          "Сетевые карты"
+        ],
+        "params": [
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "540277",
+        "name": "Трансивер Dell Technologies 407-BCBE",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/407-bcbe-540277/",
+        "category_id": "86456",
+        "category_path": [
+          "Сетевое оборудование",
+          "Медиаконвертеры, трансиверы"
+        ],
+        "params": [
+          {
+            "name": "Длина волны лазера",
+            "value": "850 нм",
+            "unit": null
+          },
+          {
+            "name": "Тип опотволокна",
+            "value": "Многомодовое 62.5/125 µ",
+            "unit": null
+          },
+          {
+            "name": "Дальность передачи",
+            "value": "0.3",
+            "unit": "км"
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "441401",
+        "name": "Dell Technologies Hot Plug Redundant Power Supply 450-AKML",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/450-akml-441401/",
+        "category_id": "87956",
+        "category_path": [
+          "Серверы и опции",
+          "Серверные опции"
+        ],
+        "params": [
+          {
+            "name": "Мощность",
+            "value": "1400",
+            "unit": null
+          },
+          {
+            "name": "Коррекция фактора мощности",
+            "value": "Active PFC",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты",
+            "value": "80 PLUS Platinum",
+            "unit": null
+          },
+          {
+            "name": "Особенности",
+            "value": "Active PFC",
+            "unit": null
+          },
+          {
+            "name": "Особенности",
+            "value": "серверный",
+            "unit": null
+          },
+          {
+            "name": "Для серверов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Товар для геймеров",
+            "value": "Нет",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "441406",
+        "name": "Dell Technologies Heat Sink 412-AAVEt",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/412-aavet-441406/",
+        "category_id": "87956",
+        "category_path": [
+          "Серверы и опции",
+          "Серверные опции"
+        ],
+        "params": [
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "487313",
+        "name": "Вентиляторы/ Very High Performance Fan Gold Grade R750, R7525, R750xs",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/121-bbbk-487313/",
+        "category_id": "87956",
+        "category_path": [
+          "Серверы и опции",
+          "Серверные опции"
+        ],
+        "params": [
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "487314",
+        "name": "Заглушка OCP/ OCP blank filler for G15",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/0r19vd-487314/",
+        "category_id": "87956",
+        "category_path": [
+          "Серверы и опции",
+          "Серверные опции"
+        ],
+        "params": [
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "487319",
+        "name": "Радиатор процессора для сервера/ 1U STD CPU Heatsink for R660XS",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/412-bbfp-487319/",
+        "category_id": "87956",
+        "category_path": [
+          "Серверы и опции",
+          "Серверные опции"
+        ],
+        "params": [
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "487327",
+        "name": "DELL Power Supply 700W Single Hot-Plug, MM HLAC (ONLY FOR 200-240Vac) Titanium",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/450-amjz-487327/",
+        "category_id": "87956",
+        "category_path": [
+          "Серверы и опции",
+          "Серверные опции"
+        ],
+        "params": [
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "487341",
+        "name": "Салазки/ Dell Caddy 3.5\" Gen14/15 SAS/SATA",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/wh5d2-487341/",
+        "category_id": "87956",
+        "category_path": [
+          "Серверы и опции",
+          "Серверные опции"
+        ],
+        "params": [
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "487343",
+        "name": "Standard Fan for PE R550 / R750XS ( 121-BBBJ, 750-ADDY) - CusKit",
+        "vendor": "Dell Technologies",
+        "url": "https://store.softline.ru/dell/121-bbbj-487343/",
+        "category_id": "87956",
+        "category_path": [
+          "Серверы и опции",
+          "Серверные опции"
+        ],
+        "params": [
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "all_vendors_server_category_rows": [
+      {
+        "sku": "438239",
+        "name": "Rack-сервер DEPO Storm 3470S2A",
+        "vendor": "DEPO",
+        "url": "https://store.softline.ru/depo/3470s2a-1-438239/",
+        "category_id": "86563",
+        "category_path": [
+          "Серверы и опции",
+          "Rack-серверы"
+        ],
+        "params": [
+          {
+            "name": "Серия сервера",
+            "value": "Storm",
+            "unit": null
+          },
+          {
+            "name": "Высота Rackmount",
+            "value": "2U",
+            "unit": null
+          },
+          {
+            "name": "Производитель процессора",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Серия процессора",
+            "value": "Xeon Silver",
+            "unit": null
+          },
+          {
+            "name": "Архитектура процессора",
+            "value": "Ice Lake",
+            "unit": null
+          },
+          {
+            "name": "Сокет",
+            "value": "LGA 4189",
+            "unit": null
+          },
+          {
+            "name": "Частота процессора",
+            "value": "2.1",
+            "unit": "ГГц"
+          },
+          {
+            "name": "Установлено CPU",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Поддерживается CPU",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "К-во слотов памяти",
+            "value": "32",
+            "unit": null
+          },
+          {
+            "name": "Тип памяти",
+            "value": "DDR4",
+            "unit": null
+          },
+          {
+            "name": "Макс. объем памяти",
+            "value": "4096",
+            "unit": "ГБ"
+          },
+          {
+            "name": "LAN",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Контроллер дисков",
+            "value": "LSI MegaRAID 9361-24i",
+            "unit": null
+          },
+          {
+            "name": "Оптический накопитель",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Мощность БП",
+            "value": "1300",
+            "unit": "Вт"
+          },
+          {
+            "name": "К-во модулей БП",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Видеоинтерфейс",
+            "value": "VGA",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "438240",
+        "name": "Rack-сервер DEPO Storm 3470S2A",
+        "vendor": "DEPO",
+        "url": "https://store.softline.ru/depo/3470s2a-2-438240/",
+        "category_id": "86563",
+        "category_path": [
+          "Серверы и опции",
+          "Rack-серверы"
+        ],
+        "params": [
+          {
+            "name": "Тип памяти",
+            "value": "DDR4",
+            "unit": null
+          },
+          {
+            "name": "Оптический накопитель",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Высота Rackmount",
+            "value": "2U",
+            "unit": null
+          },
+          {
+            "name": "Серия процессора",
+            "value": "Xeon Gold",
+            "unit": null
+          },
+          {
+            "name": "LAN",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "К-во модулей БП",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Поддерживается CPU",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Установлено CPU",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Производитель процессора",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Частота процессора",
+            "value": "3",
+            "unit": "ГГц"
+          },
+          {
+            "name": "К-во слотов памяти",
+            "value": "32",
+            "unit": null
+          },
+          {
+            "name": "Видеоинтерфейс",
+            "value": "VGA",
+            "unit": null
+          },
+          {
+            "name": "Мощность БП",
+            "value": "1300",
+            "unit": "Вт"
+          },
+          {
+            "name": "Серия сервера",
+            "value": "Storm",
+            "unit": null
+          },
+          {
+            "name": "Архитектура процессора",
+            "value": "Ice Lake",
+            "unit": null
+          },
+          {
+            "name": "Макс. объем памяти",
+            "value": "4096",
+            "unit": "ГБ"
+          },
+          {
+            "name": "Контроллер дисков",
+            "value": "LSI MegaRAID 9361-24i",
+            "unit": null
+          },
+          {
+            "name": "Сокет",
+            "value": "LGA 4189",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "438241",
+        "name": "Rack-сервер DEPO Storm 3470S2A",
+        "vendor": "DEPO",
+        "url": "https://store.softline.ru/depo/3470s2a-3-438241/",
+        "category_id": "86563",
+        "category_path": [
+          "Серверы и опции",
+          "Rack-серверы"
+        ],
+        "params": [
+          {
+            "name": "Тип памяти",
+            "value": "DDR4",
+            "unit": null
+          },
+          {
+            "name": "Оптический накопитель",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Высота Rackmount",
+            "value": "2U",
+            "unit": null
+          },
+          {
+            "name": "Серия процессора",
+            "value": "Xeon Gold",
+            "unit": null
+          },
+          {
+            "name": "LAN",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "К-во модулей БП",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Поддерживается CPU",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Установлено CPU",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Производитель процессора",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Частота процессора",
+            "value": "3",
+            "unit": "ГГц"
+          },
+          {
+            "name": "К-во слотов памяти",
+            "value": "32",
+            "unit": null
+          },
+          {
+            "name": "Видеоинтерфейс",
+            "value": "VGA",
+            "unit": null
+          },
+          {
+            "name": "Мощность БП",
+            "value": "1300",
+            "unit": "Вт"
+          },
+          {
+            "name": "Серия сервера",
+            "value": "Storm",
+            "unit": null
+          },
+          {
+            "name": "Архитектура процессора",
+            "value": "Ice Lake",
+            "unit": null
+          },
+          {
+            "name": "Макс. объем памяти",
+            "value": "4096",
+            "unit": "ГБ"
+          },
+          {
+            "name": "Контроллер дисков",
+            "value": "LSI MegaRAID 9361-24i",
+            "unit": null
+          },
+          {
+            "name": "Сокет",
+            "value": "LGA 4189",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "467607",
+        "name": "Rack-сервер DEPO Storm 3470E2A",
+        "vendor": "DEPO",
+        "url": "https://store.softline.ru/depo/3470e2a-6-467607/",
+        "category_id": "86563",
+        "category_path": [
+          "Серверы и опции",
+          "Rack-серверы"
+        ],
+        "params": [
+          {
+            "name": "Тип памяти",
+            "value": "DDR4",
+            "unit": null
+          },
+          {
+            "name": "Оптический накопитель",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Высота Rackmount",
+            "value": "2U",
+            "unit": null
+          },
+          {
+            "name": "Серия процессора",
+            "value": "Xeon Silver",
+            "unit": null
+          },
+          {
+            "name": "LAN",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Контроллер дисков",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "К-во модулей БП",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Поддерживается CPU",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Мощность БП",
+            "value": "800",
+            "unit": "Вт"
+          },
+          {
+            "name": "Частота процессора",
+            "value": "2.1",
+            "unit": "ГГц"
+          },
+          {
+            "name": "Установлено CPU",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Производитель процессора",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "К-во слотов памяти",
+            "value": "32",
+            "unit": null
+          },
+          {
+            "name": "Видеоинтерфейс",
+            "value": "VGA",
+            "unit": null
+          },
+          {
+            "name": "Серия сервера",
+            "value": "Storm",
+            "unit": null
+          },
+          {
+            "name": "Архитектура процессора",
+            "value": "Ice Lake",
+            "unit": null
+          },
+          {
+            "name": "Макс. объем памяти",
+            "value": "4096",
+            "unit": "ГБ"
+          },
+          {
+            "name": "Сокет",
+            "value": "LGA 4189",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "467608",
+        "name": "Rack-сервер DEPO Storm 3470E2A",
+        "vendor": "DEPO",
+        "url": "https://store.softline.ru/depo/3470e2a-7-467608/",
+        "category_id": "86563",
+        "category_path": [
+          "Серверы и опции",
+          "Rack-серверы"
+        ],
+        "params": [
+          {
+            "name": "Тип памяти",
+            "value": "DDR4",
+            "unit": null
+          },
+          {
+            "name": "Оптический накопитель",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Высота Rackmount",
+            "value": "2U",
+            "unit": null
+          },
+          {
+            "name": "Серия процессора",
+            "value": "Xeon Gold",
+            "unit": null
+          },
+          {
+            "name": "LAN",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "К-во модулей БП",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Поддерживается CPU",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Мощность БП",
+            "value": "800",
+            "unit": "Вт"
+          },
+          {
+            "name": "Установлено CPU",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Производитель процессора",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Частота процессора",
+            "value": "3",
+            "unit": "ГГц"
+          },
+          {
+            "name": "К-во слотов памяти",
+            "value": "32",
+            "unit": null
+          },
+          {
+            "name": "Видеоинтерфейс",
+            "value": "VGA",
+            "unit": null
+          },
+          {
+            "name": "Серия сервера",
+            "value": "Storm",
+            "unit": null
+          },
+          {
+            "name": "Архитектура процессора",
+            "value": "Ice Lake",
+            "unit": null
+          },
+          {
+            "name": "Макс. объем памяти",
+            "value": "4096",
+            "unit": "ГБ"
+          },
+          {
+            "name": "Сокет",
+            "value": "LGA 4189",
+            "unit": null
+          },
+          {
+            "name": "Контроллер дисков",
+            "value": "LSI MegaRAID 9460-16i",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "467609",
+        "name": "Rack-сервер DEPO Storm 3470E2A",
+        "vendor": "DEPO",
+        "url": "https://store.softline.ru/depo/3470e2a-8-467609/",
+        "category_id": "86563",
+        "category_path": [
+          "Серверы и опции",
+          "Rack-серверы"
+        ],
+        "params": [
+          {
+            "name": "Тип памяти",
+            "value": "DDR4",
+            "unit": null
+          },
+          {
+            "name": "Оптический накопитель",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Высота Rackmount",
+            "value": "2U",
+            "unit": null
+          },
+          {
+            "name": "Серия процессора",
+            "value": "Xeon Gold",
+            "unit": null
+          },
+          {
+            "name": "LAN",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "К-во модулей БП",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Поддерживается CPU",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Мощность БП",
+            "value": "800",
+            "unit": "Вт"
+          },
+          {
+            "name": "Установлено CPU",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Производитель процессора",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Частота процессора",
+            "value": "3.6",
+            "unit": "ГГц"
+          },
+          {
+            "name": "К-во слотов памяти",
+            "value": "32",
+            "unit": null
+          },
+          {
+            "name": "Видеоинтерфейс",
+            "value": "VGA",
+            "unit": null
+          },
+          {
+            "name": "Серия сервера",
+            "value": "Storm",
+            "unit": null
+          },
+          {
+            "name": "Архитектура процессора",
+            "value": "Ice Lake",
+            "unit": null
+          },
+          {
+            "name": "Макс. объем памяти",
+            "value": "4096",
+            "unit": "ГБ"
+          },
+          {
+            "name": "Сокет",
+            "value": "LGA 4189",
+            "unit": null
+          },
+          {
+            "name": "Контроллер дисков",
+            "value": "LSI MegaRAID 9460-16i",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "467610",
+        "name": "Rack-сервер DEPO Storm 3470Z1A",
+        "vendor": "DEPO",
+        "url": "https://store.softline.ru/depo/3470z1a-4-467610/",
+        "category_id": "86563",
+        "category_path": [
+          "Серверы и опции",
+          "Rack-серверы"
+        ],
+        "params": [
+          {
+            "name": "Высота Rackmount",
+            "value": "1U",
+            "unit": null
+          },
+          {
+            "name": "Тип памяти",
+            "value": "DDR4",
+            "unit": null
+          },
+          {
+            "name": "Оптический накопитель",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Серия процессора",
+            "value": "Xeon Gold",
+            "unit": null
+          },
+          {
+            "name": "LAN",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "К-во модулей БП",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Поддерживается CPU",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Мощность БП",
+            "value": "800",
+            "unit": "Вт"
+          },
+          {
+            "name": "Установлено CPU",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Производитель процессора",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Частота процессора",
+            "value": "2.9",
+            "unit": "ГГц"
+          },
+          {
+            "name": "К-во слотов памяти",
+            "value": "32",
+            "unit": null
+          },
+          {
+            "name": "Видеоинтерфейс",
+            "value": "VGA",
+            "unit": null
+          },
+          {
+            "name": "Серия сервера",
+            "value": "Storm",
+            "unit": null
+          },
+          {
+            "name": "Архитектура процессора",
+            "value": "Ice Lake",
+            "unit": null
+          },
+          {
+            "name": "Макс. объем памяти",
+            "value": "4096",
+            "unit": "ГБ"
+          },
+          {
+            "name": "Сокет",
+            "value": "LGA 4189",
+            "unit": null
+          },
+          {
+            "name": "Контроллер дисков",
+            "value": "LSI MegaRAID 9361-8i",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "482054",
+        "name": "Rack-сервер SUPERMICRO SuperServer 621P-TRT",
+        "vendor": "SUPERMICRO",
+        "url": "https://store.softline.ru/supermicro/sys-621p-trt-482054/",
+        "category_id": "86563",
+        "category_path": [
+          "Серверы и опции",
+          "Rack-серверы"
+        ],
+        "params": [
+          {
+            "name": "Производитель процессора",
+            "value": "Intel",
+            "unit": null
+          },
+          {
+            "name": "Оптический накопитель",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Высота Rackmount",
+            "value": "2U",
+            "unit": null
+          },
+          {
+            "name": "Серия процессора",
+            "value": "Xeon Silver",
+            "unit": null
+          },
+          {
+            "name": "LAN",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Контроллер дисков",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "К-во модулей БП",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Поддерживается CPU",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Установлено CPU",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "К-во слотов памяти",
+            "value": "16",
+            "unit": null
+          },
+          {
+            "name": "Частота процессора",
+            "value": "2",
+            "unit": "ГГц"
+          },
+          {
+            "name": "Мощность БП",
+            "value": "1200",
+            "unit": "Вт"
+          },
+          {
+            "name": "Видеоинтерфейс",
+            "value": "VGA",
+            "unit": null
+          },
+          {
+            "name": "Макс. объем памяти",
+            "value": "4096",
+            "unit": "ГБ"
+          },
+          {
+            "name": "Архитектура процессора",
+            "value": "Sapphire Rapids",
+            "unit": null
+          },
+          {
+            "name": "Сокет",
+            "value": "LGA 4677",
+            "unit": null
+          },
+          {
+            "name": "Тип памяти",
+            "value": "DDR5",
+            "unit": null
+          },
+          {
+            "name": "Серия сервера",
+            "value": "SuperServer 621P",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "482071",
+        "name": "Rack-сервер SUPERMICRO SuperServer 621P-TR",
+        "vendor": "SUPERMICRO",
+        "url": "https://store.softline.ru/supermicro/sys-621p-tr-482071/",
+        "category_id": "86563",
+        "category_path": [
+          "Серверы и опции",
+          "Rack-серверы"
+        ],
+        "params": [
+          {
+            "name": "Производитель процессора",
+            "value": "Intel",
+            "unit": null
+          },
+          {
+            "name": "Оптический накопитель",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Высота Rackmount",
+            "value": "2U",
+            "unit": null
+          },
+          {
+            "name": "Серия процессора",
+            "value": "Xeon Silver",
+            "unit": null
+          },
+          {
+            "name": "LAN",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Контроллер дисков",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "К-во модулей БП",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Поддерживается CPU",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Установлено CPU",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "К-во слотов памяти",
+            "value": "16",
+            "unit": null
+          },
+          {
+            "name": "Частота процессора",
+            "value": "2",
+            "unit": "ГГц"
+          },
+          {
+            "name": "Мощность БП",
+            "value": "1200",
+            "unit": "Вт"
+          },
+          {
+            "name": "Видеоинтерфейс",
+            "value": "VGA",
+            "unit": null
+          },
+          {
+            "name": "Макс. объем памяти",
+            "value": "4096",
+            "unit": "ГБ"
+          },
+          {
+            "name": "Архитектура процессора",
+            "value": "Sapphire Rapids",
+            "unit": null
+          },
+          {
+            "name": "Сокет",
+            "value": "LGA 4677",
+            "unit": null
+          },
+          {
+            "name": "Тип памяти",
+            "value": "DDR5",
+            "unit": null
+          },
+          {
+            "name": "Серия сервера",
+            "value": "SuperServer 621P",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "528223",
+        "name": "Rack-сервер DEPO Storm 3470U1A",
+        "vendor": "DEPO",
+        "url": "https://store.softline.ru/depo/depo-storm-3470u1a-528223/",
+        "category_id": "86563",
+        "category_path": [
+          "Серверы и опции",
+          "Rack-серверы"
+        ],
+        "params": [
+          {
+            "name": "Высота Rackmount",
+            "value": "1U",
+            "unit": null
+          },
+          {
+            "name": "Тип памяти",
+            "value": "DDR4",
+            "unit": null
+          },
+          {
+            "name": "Оптический накопитель",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Серия процессора",
+            "value": "Xeon Silver",
+            "unit": null
+          },
+          {
+            "name": "LAN",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Контроллер дисков",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "К-во модулей БП",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Поддерживается CPU",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Мощность БП",
+            "value": "800",
+            "unit": "Вт"
+          },
+          {
+            "name": "Частота процессора",
+            "value": "2.1",
+            "unit": "ГГц"
+          },
+          {
+            "name": "Установлено CPU",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Производитель процессора",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Макс. объем памяти",
+            "value": "2048",
+            "unit": "ГБ"
+          },
+          {
+            "name": "К-во слотов памяти",
+            "value": "32",
+            "unit": null
+          },
+          {
+            "name": "Видеоинтерфейс",
+            "value": "VGA",
+            "unit": null
+          },
+          {
+            "name": "Серия сервера",
+            "value": "Storm",
+            "unit": null
+          },
+          {
+            "name": "Архитектура процессора",
+            "value": "Ice Lake",
+            "unit": null
+          },
+          {
+            "name": "Сокет",
+            "value": "LGA 4189",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "528224",
+        "name": "Rack-сервер DEPO Storm 3470G2A",
+        "vendor": "DEPO",
+        "url": "https://store.softline.ru/depo/depo-storm-3470g2a-528224/",
+        "category_id": "86563",
+        "category_path": [
+          "Серверы и опции",
+          "Rack-серверы"
+        ],
+        "params": [
+          {
+            "name": "Тип памяти",
+            "value": "DDR4",
+            "unit": null
+          },
+          {
+            "name": "Оптический накопитель",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Высота Rackmount",
+            "value": "2U",
+            "unit": null
+          },
+          {
+            "name": "Серия процессора",
+            "value": "Xeon Gold",
+            "unit": null
+          },
+          {
+            "name": "LAN",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Контроллер дисков",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "К-во модулей БП",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Поддерживается CPU",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Мощность БП",
+            "value": "800",
+            "unit": "Вт"
+          },
+          {
+            "name": "Установлено CPU",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Макс. объем памяти",
+            "value": "1024",
+            "unit": "ГБ"
+          },
+          {
+            "name": "Производитель процессора",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Частота процессора",
+            "value": "3",
+            "unit": "ГГц"
+          },
+          {
+            "name": "К-во слотов памяти",
+            "value": "32",
+            "unit": null
+          },
+          {
+            "name": "Видеоинтерфейс",
+            "value": "VGA",
+            "unit": null
+          },
+          {
+            "name": "Серия сервера",
+            "value": "Storm",
+            "unit": null
+          },
+          {
+            "name": "Архитектура процессора",
+            "value": "Ice Lake",
+            "unit": null
+          },
+          {
+            "name": "Сокет",
+            "value": "LGA 4189",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "528225",
+        "name": "Rack-сервер DEPO Storm 3470Z1A",
+        "vendor": "DEPO",
+        "url": "https://store.softline.ru/depo/depo-storm-3470z1a-528225/",
+        "category_id": "86563",
+        "category_path": [
+          "Серверы и опции",
+          "Rack-серверы"
+        ],
+        "params": [
+          {
+            "name": "Высота Rackmount",
+            "value": "1U",
+            "unit": null
+          },
+          {
+            "name": "Тип памяти",
+            "value": "DDR4",
+            "unit": null
+          },
+          {
+            "name": "Оптический накопитель",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Серия процессора",
+            "value": "Xeon Silver",
+            "unit": null
+          },
+          {
+            "name": "LAN",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Контроллер дисков",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "К-во модулей БП",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Поддерживается CPU",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Мощность БП",
+            "value": "800",
+            "unit": "Вт"
+          },
+          {
+            "name": "Установлено CPU",
+            "value": "2",
+            "unit": null
+          },
+          {
+            "name": "Производитель процессора",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Частота процессора",
+            "value": "2.8",
+            "unit": "ГГц"
+          },
+          {
+            "name": "Макс. объем памяти",
+            "value": "2048",
+            "unit": "ГБ"
+          },
+          {
+            "name": "К-во слотов памяти",
+            "value": "32",
+            "unit": null
+          },
+          {
+            "name": "Видеоинтерфейс",
+            "value": "VGA",
+            "unit": null
+          },
+          {
+            "name": "Серия сервера",
+            "value": "Storm",
+            "unit": null
+          },
+          {
+            "name": "Архитектура процессора",
+            "value": "Ice Lake",
+            "unit": null
+          },
+          {
+            "name": "Сокет",
+            "value": "LGA 4189",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "531625",
+        "name": "Микросервер DEPO Stream 1040C2X",
+        "vendor": "DEPO",
+        "url": "https://store.softline.ru/depo/1040c2x-op-n3060-4gb3sl1-1dt240-cc-4glan-bkt-car1s-531625/",
+        "category_id": "87268",
+        "category_path": [
+          "Серверы и опции",
+          "Микросерверы"
+        ],
+        "params": [
+          {
+            "name": "Серия сервера",
+            "value": "Stream",
+            "unit": null
+          },
+          {
+            "name": "Высота Rackmount",
+            "value": "1U",
+            "unit": null
+          },
+          {
+            "name": "Производитель процессора",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Серия процессора",
+            "value": "Celeron",
+            "unit": null
+          },
+          {
+            "name": "Архитектура процессора",
+            "value": "Braswell",
+            "unit": null
+          },
+          {
+            "name": "Сокет",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Частота процессора",
+            "value": "1.6",
+            "unit": "ГГц"
+          },
+          {
+            "name": "Установлено CPU",
+            "value": "1",
+            "unit": null
+          },
+          {
+            "name": "Тип памяти",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "LAN",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Контроллер дисков",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Оптический накопитель",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Видеоинтерфейс",
+            "value": "VGA",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "535372",
+        "name": "Рабочая станция DEPO Race ST918",
+        "vendor": "DEPO",
+        "url": "https://store.softline.ru/depo/depo-race-st918-535372/",
+        "category_id": "86563",
+        "category_path": [
+          "Серверы и опции",
+          "Rack-серверы"
+        ],
+        "params": [
+          {
+            "name": "Высота Rackmount",
+            "value": "2U",
+            "unit": null
+          },
+          {
+            "name": "LAN",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Контроллер дисков",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Установлено CPU",
+            "value": "1",
+            "unit": null
+          },
+          {
+            "name": "Производитель процессора",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Оптический накопитель",
+            "value": "DVD±RW",
+            "unit": null
+          },
+          {
+            "name": "Мощность БП",
+            "value": "600",
+            "unit": "Вт"
+          },
+          {
+            "name": "Макс. объем памяти",
+            "value": "128",
+            "unit": "ГБ"
+          },
+          {
+            "name": "Тип памяти",
+            "value": "DDR5",
+            "unit": null
+          },
+          {
+            "name": "Архитектура процессора",
+            "value": "Raptor Lake",
+            "unit": null
+          },
+          {
+            "name": "Сокет",
+            "value": "LGA 1700",
+            "unit": null
+          },
+          {
+            "name": "Серия сервера",
+            "value": "Race",
+            "unit": null
+          },
+          {
+            "name": "Серия процессора",
+            "value": "Core i5 Gen14",
+            "unit": null
+          },
+          {
+            "name": "Видеоинтерфейс",
+            "value": "DVI",
+            "unit": null
+          },
+          {
+            "name": "Видеоинтерфейс",
+            "value": "HDMI",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "535373",
+        "name": "Рабочая станция DEPO Race ST948",
+        "vendor": "DEPO",
+        "url": "https://store.softline.ru/depo/depo-race-st948-535373/",
+        "category_id": "86563",
+        "category_path": [
+          "Серверы и опции",
+          "Rack-серверы"
+        ],
+        "params": [
+          {
+            "name": "Оптический накопитель",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "LAN",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Контроллер дисков",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Установлено CPU",
+            "value": "1",
+            "unit": null
+          },
+          {
+            "name": "Мощность БП",
+            "value": "800",
+            "unit": "Вт"
+          },
+          {
+            "name": "Производитель процессора",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Высота Rackmount",
+            "value": "4U",
+            "unit": null
+          },
+          {
+            "name": "Макс. объем памяти",
+            "value": "128",
+            "unit": "ГБ"
+          },
+          {
+            "name": "Тип памяти",
+            "value": "DDR5",
+            "unit": null
+          },
+          {
+            "name": "Архитектура процессора",
+            "value": "Raptor Lake",
+            "unit": null
+          },
+          {
+            "name": "Сокет",
+            "value": "LGA 1700",
+            "unit": null
+          },
+          {
+            "name": "Серия сервера",
+            "value": "Race",
+            "unit": null
+          },
+          {
+            "name": "Серия процессора",
+            "value": "Core i7 Gen14",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "542026",
+        "name": "Сервер INFERIT RS212 R1G3D32/2x6346/32x64GB/12x900GB/9361-8i/2х1600W",
+        "vendor": "Инферит",
+        "url": "https://store.softline.ru/inferit/ifs-00909-542026/",
+        "category_id": "86563",
+        "category_path": [
+          "Серверы и опции",
+          "Rack-серверы"
+        ],
+        "params": [
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "542027",
+        "name": "Сервер INFERIT RS108 R1G2D24/2x4216/2x16GB/2x240GB/9361-8i/2x800W",
+        "vendor": "Инферит",
+        "url": "https://store.softline.ru/inferit/ifs-00908-542027/",
+        "category_id": "86563",
+        "category_path": [
+          "Серверы и опции",
+          "Rack-серверы"
+        ],
+        "params": [
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "542028",
+        "name": "Сервер INFERIT RS110 R1G2D24/2x4216/4x32GB/2x960GB/6x1.8ТB/9361-8i/2x800W",
+        "vendor": "Инферит",
+        "url": "https://store.softline.ru/inferit/ifs-00911-542028/",
+        "category_id": "86563",
+        "category_path": [
+          "Серверы и опции",
+          "Rack-серверы"
+        ],
+        "params": [
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "542029",
+        "name": "Сервер INFERIT RS108 R1G2D24/1x4216/2x16GB/4x240GB/9361-8i/2x800W",
+        "vendor": "Инферит",
+        "url": "https://store.softline.ru/inferit/ifs-00912-542029/",
+        "category_id": "86563",
+        "category_path": [
+          "Серверы и опции",
+          "Rack-серверы"
+        ],
+        "params": [
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "542030",
+        "name": "Сервер INFERIT RS212 R1G2D24R1/2x4216/8x32GB/2x960GB/6x2.4ТB/9361-8i/2x1200W",
+        "vendor": "Инферит",
+        "url": "https://store.softline.ru/inferit/ifs-00910-542030/",
+        "category_id": "86563",
+        "category_path": [
+          "Серверы и опции",
+          "Rack-серверы"
+        ],
+        "params": [
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "542031",
+        "name": "Сервер INFERIT RS108 R1G3D32/2x4314/2x16GB/2x1TB/9361-8i/4x1GbE/2x1200W",
+        "vendor": "Инферит",
+        "url": "https://store.softline.ru/inferit/ifs-00886-542031/",
+        "category_id": "86563",
+        "category_path": [
+          "Серверы и опции",
+          "Rack-серверы"
+        ],
+        "params": [
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "542032",
+        "name": "Сервер INFERIT RS108 R1G3D32/4314/1x16GB/2x1TB/9361-8i/4x1GbE/2x1200W",
+        "vendor": "Инферит",
+        "url": "https://store.softline.ru/inferit/ifs-00888-542032/",
+        "category_id": "86563",
+        "category_path": [
+          "Серверы и опции",
+          "Rack-серверы"
+        ],
+        "params": [
+          {
+            "name": "Тип продукта",
+            "value": "электроника",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      }
+    ]
+  }
+}

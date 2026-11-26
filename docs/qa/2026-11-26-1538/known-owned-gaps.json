@@ -1,0 +1,168 @@
+{
+  "population": "genuine committed fixture",
+  "queries": [
+    {
+      "query": "AnyDesk на 1,5 года",
+      "understanding": {
+        "normalized": "anydesk на 1.5 года",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:306539",
+            "name": "AnyDesk",
+            "matched": "anydesk",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "version": "1.5",
+          "duration_months": 60
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "first": {
+        "name": "AnyDesk",
+        "selected_sku": "494431",
+        "constraint_status": {
+          "version": "unknown",
+          "duration_months": "unknown"
+        }
+      }
+    },
+    {
+      "query": "AnyDesk на 0.5 года",
+      "understanding": {
+        "normalized": "anydesk на 0.5 года",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:306539",
+            "name": "AnyDesk",
+            "matched": "anydesk",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "version": "0.5",
+          "duration_months": 60
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "first": {
+        "name": "AnyDesk",
+        "selected_sku": "494431",
+        "constraint_status": {
+          "version": "unknown",
+          "duration_months": "unknown"
+        }
+      }
+    },
+    {
+      "query": "КриптоПро CSP 5.0 на 1,5 года",
+      "understanding": {
+        "normalized": "криптопро csp 5.0 на 1.5 года",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "group:22268",
+            "relation": "alias",
+            "scope": "Group mixes 4.0 and 5.0; preserve explicit version as mandatory SKU constraint.",
+            "evidence_status": "catalog_documented",
+            "kind": "product",
+            "product_key": "group:22268",
+            "name": "Программа КриптоПро CSP 5.0",
+            "matched": "крипто про csp",
+            "mechanism": "normalization"
+          }
+        ],
+        "constraints": {
+          "version": "5.0",
+          "duration_months": 60
+        },
+        "mechanisms": [
+          "normalization"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "крипто про csp",
+            "to": "group:22268",
+            "scope": "Group mixes 4.0 and 5.0; preserve explicit version as mandatory SKU constraint.",
+            "evidence_status": "catalog_documented",
+            "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification."
+          }
+        ]
+      },
+      "first": {
+        "name": "Программа КриптоПро CSP 5.0",
+        "selected_sku": "197894",
+        "constraint_status": {
+          "version": "match",
+          "duration_months": "conflict"
+        }
+      }
+    },
+    {
+      "query": "AnyDesk на 18 месяцев",
+      "understanding": {
+        "normalized": "anydesk на 18 месяцев",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:306539",
+            "name": "AnyDesk",
+            "matched": "anydesk",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "duration_months": 18
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "first": {
+        "name": "AnyDesk",
+        "selected_sku": "494431",
+        "constraint_status": {
+          "duration_months": "unknown"
+        }
+      }
+    }
+  ],
+  "feed_badge": {
+    "query": "365",
+    "sku": "195981",
+    "catalog_date": "2026-11-25 14:12",
+    "badges": [
+      {
+        "label": "Акция",
+        "source": "https://store.softline.ru/microsoft/6gq-00084-195981/",
+        "date": "2026-11-26",
+        "conditions": {
+          "sku": "195981",
+          "price": 11250.0,
+          "oldprice": 12362.0
+        },
+        "evidence_status": "feed"
+      }
+    ]
+  }
+}

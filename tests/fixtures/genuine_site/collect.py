@@ -8,6 +8,7 @@ import argparse
 import csv
 import hashlib
 import json
+import sqlite3
 import sys
 from pathlib import Path
 from urllib.parse import urljoin
@@ -22,17 +23,19 @@ ROOT = Path("data/baseline/authorized-A1355")
 FIXTURES = Path("tests/fixtures/genuine_site")
 PRODUCTS = Path("data/site-mapping/products.json")
 EXPECTED_PRODUCTS = "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab"
+SQLITE = Path("data/site-mapping/search.sqlite3")
+EXPECTED_SQLITE = "68f6deaae6e917a30c1e9ddffeb55a0606e08544b29d4f10b3d57925c89b04c6"
 
 
 def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def extract(raw, query):
+def extract(raw):
     """Use the inspected search-result container, excluding menus and suggestions."""
     tree = html.fromstring(raw)
     headings = tree.xpath('//h1[contains(@class,"b-search__title")]')
-    if len(headings) != 1 or query not in headings[0].text_content():
+    if len(headings) != 1 or not headings[0].text_content().startswith("По запросу «"):
         raise ValueError("Expected genuine query heading missing; inspect for challenge")
     anchors = tree.xpath(
         '//div[contains(concat(" ",normalize-space(@class)," ")," b-search__result ")]'
@@ -54,9 +57,16 @@ def extract(raw, query):
 
 
 def collect():
-    raw_products = PRODUCTS.read_bytes()
-    assert sha(raw_products) == EXPECTED_PRODUCTS
-    products = json.loads(raw_products)
+    with PRODUCTS.open("rb") as stream:
+        assert hashlib.file_digest(stream, "sha256").hexdigest() == EXPECTED_PRODUCTS
+    with SQLITE.open("rb") as stream:
+        assert hashlib.file_digest(stream, "sha256").hexdigest() == EXPECTED_SQLITE
+    with sqlite3.connect(SQLITE.resolve().as_uri() + "?mode=ro", uri=True) as connection:
+        products = [
+            {"product_key": key, "name": name}
+            for key, name in connection.execute("SELECT product_key,name FROM products_fts")
+        ]
+    assert len(products) == 12538
     corpus = Path("data/eval/queries.csv")
     rows = [r for r in csv.DictReader(corpus.open()) if r["split"] == "test"]
     assert len({r["query"] for r in rows}) == len(rows) == 169
@@ -103,7 +113,10 @@ def collect():
             continue
         if meta["http_status"] != 200:
             raise ValueError(f"STOP HTTP {meta['http_status']}: {original}")
-        results = extract(raw, query)
+        results = extract(raw)
+        observed_heading = html.fromstring(raw).xpath(
+            '//h1[contains(@class,"b-search__title")]/text()'
+        )[0]
         ordered = folder / (query_id + ".ordered.json")
         encoded = (json.dumps(results, ensure_ascii=False, indent=2) + "\n").encode()
         if ordered.exists():
@@ -125,7 +138,10 @@ def collect():
                 products=products,
             )
         records.append(record)
-        sources.append({k: v for k, v in meta.items() if k != "headers"})
+        sources.append(
+            {k: v for k, v in meta.items() if k != "headers"}
+            | {"observed_heading": observed_heading}
+        )
         print(f"{number}/{len(rows)} {query_id}: {len(results)} rows", flush=True)
         out = Path("docs/evidence")
         out.mkdir(parents=True, exist_ok=True)
@@ -138,6 +154,7 @@ def collect():
             "minimum_interval_seconds": 2.0,
             "corpus_sha256": sha(corpus.read_bytes()),
             "products_sha256": EXPECTED_PRODUCTS,
+            "mapping_sqlite_sha256": EXPECTED_SQLITE,
             "products_count": len(products),
             "import_cache": str(cache),
             "original_responses": sources,

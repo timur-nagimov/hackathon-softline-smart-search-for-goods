@@ -29,3 +29,12 @@ test queries and the independently verified full product index. It saves each
 original before extraction and passes ordered observed names/links through
 the existing offline importer. It stops for non-200 responses or unrecognized
 markup. Raw pages and imported caches stay ignored; no source rows are invented.
+
+`cohort_sources.json` and `rankings/` retain the completed source audit:
+155 genuine HTTP 200 rankings from 169 frozen test queries, with 14 exact-product
+HTTP 302 redirects excluded. The snippets preserve original anchor spans; the
+full original responses and headers remain ignored. `audit.py` independently
+checks all snippet bytes, ordered names/links and unique exact-name mappings
+using the hash-verified read-only SQLite projection. It observed 565 rows:
+541 uniquely mapped and 24 retained with null keys. No genuine empty page was
+observed; both frozen no-answer queries returned five actual product cards.

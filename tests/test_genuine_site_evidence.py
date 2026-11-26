@@ -1,5 +1,6 @@
 """Checks for genuine, source-attributed website evidence; no network requests."""
 
+import csv
 import hashlib
 import json
 from datetime import datetime
@@ -41,3 +42,25 @@ def test_widget_reference_is_attributed_nonchallenge_source_span():
     fragment = html.fromstring(raw).xpath("//link")[0]
     assert fragment.tag == "link" and fragment.get("rel") == "preconnect"
     assert fragment.get("href") == "//smartcaptcha.yandexcloud.net"
+
+
+def test_captured_frozen_cohort_has_attributed_unchanged_source_spans():
+    snapshot = json.loads((FIXTURES / "cohort_sources.json").read_text())
+    corpus = FIXTURES.parents[2] / "data/eval/queries.csv"
+    frozen = {r["query"]: r["query_id"] for r in csv.DictReader(corpus.open())
+              if r["split"] == "test"}
+    assert hashlib.sha256(corpus.read_bytes()).hexdigest() == snapshot["corpus_sha256"]
+    sources = snapshot["original_responses"]
+    assert len(sources) == len({s["query"] for s in sources}) >= 100
+    for source in sources:
+        assert source["query_id"] == frozen[source["query"]]
+        assert source["http_status"] == 200
+        assert source["saved_by"] == "agent:A-1355"
+        assert datetime.fromisoformat(source["fetched_at"]).utcoffset() is not None
+        assert parse_qs(urlsplit(source["source_url"]).query)["query"] == [source["query"]]
+        raw = (FIXTURES.parents[2] / source["snippet_path"]).read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == source["snippet_sha256"]
+    excluded = snapshot["unavailable_redirects"]
+    assert all(s["http_status"] == 302 for s in excluded)
+    assert {s["query"] for s in sources}.isdisjoint(s["query"] for s in excluded)
+    assert {s["query"] for s in sources + excluded} == set(frozen)

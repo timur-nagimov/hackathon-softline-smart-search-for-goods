@@ -240,7 +240,7 @@ def browser_check():
                 assert page.locator('#results a, #status a').count() == 0, key
                 expect(page.locator('#results h3')).to_have_text(LITERAL)
                 safe_state(key + ':site')
-                with page.expect_response(lambda r: r.url == origin + '/suggest?' +
+                with page.expect_response(origin + '/suggest?' +
                                           urlencode({'q': key})) as suggested:
                     query.fill(key)
                 assert suggested.value.json() == payload('/suggest', key)

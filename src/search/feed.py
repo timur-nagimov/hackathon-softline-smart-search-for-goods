@@ -110,6 +110,8 @@ def parse_feed(path: str | Path) -> list[Product]:
             if kind == "софт" and group not in categories:
                 raise ValueError(f"Unknown software group {group}")
             category_id = element.findtext("categoryId")
+            if not category_id:
+                raise ValueError("Offer requires categoryId")
             if kind == "софт" and category_id == group:
                 category_id = categories[group].parent_id
             path_names = category_path(category_id, categories)

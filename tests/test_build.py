@@ -24,6 +24,9 @@ def test_a2_a3_cli_roundtrip_and_weighted_fts(tmp_path):
     )
     stats = json.loads(result.stdout)
     assert stats["variants"] == 2263
+    assert sum(stats["products_by_type"].values()) == stats["products"]
+    assert stats["source_bytes"] == FIXTURE.stat().st_size
+    assert stats["catalog_date"] == "2026-11-25 14:12"
     products = load_products(output)
     assert products == load_products(output / "products.json")
     csp = next(p for p in products if p.product_key == "group:22268")
@@ -36,6 +39,9 @@ def test_a2_a3_cli_roundtrip_and_weighted_fts(tmp_path):
             "WHERE products_fts MATCH 'AnyDesk' ORDER BY 2"
         ).fetchall()
         assert rows and any("AnyDesk" in row[0] for row in rows)
+        assert db.execute(
+            "SELECT name,score FROM weighted_products WHERE name MATCH 'AnyDesk' ORDER BY score"
+        ).fetchall()
     assert json.loads((output / "metadata.json").read_text())["source_sha256"]
 
 
@@ -54,6 +60,36 @@ def test_a3_failed_rebuild_preserves_generation_and_success_swaps(tmp_path):
     assert output.resolve() != generation
     assert (generation / "products.json").read_bytes() == before
     assert (output / "products.json").read_bytes() == before
+
+
+def test_a3_storage_failure_preserves_both_published_files(tmp_path, monkeypatch):
+    output = tmp_path / "index"
+    build_index(FIXTURE, output)
+    generation = output.resolve()
+    before = {p.name for p in tmp_path.iterdir()}
+
+    def fail_connect(*args, **kwargs):
+        raise sqlite3.OperationalError("synthetic storage failure")
+
+    monkeypatch.setattr(sqlite3, "connect", fail_connect)
+    with pytest.raises(sqlite3.OperationalError, match="synthetic storage"):
+        build_index(FIXTURE, output)
+    assert output.resolve() == generation
+    assert {p.name for p in tmp_path.iterdir()} == before
+    assert load_products(output)
+
+
+def test_a3_accept_empty_directory_and_preserve_unmanaged_files(tmp_path):
+    output = tmp_path / "empty"
+    output.mkdir()
+    build_index(FIXTURE, output)
+    assert output.is_symlink() and load_products(output)
+    unmanaged = tmp_path / "existing"
+    unmanaged.mkdir()
+    (unmanaged / "products.json").write_text("valuable existing data")
+    with pytest.raises(ValueError, match="nonempty"):
+        build_index(FIXTURE, unmanaged)
+    assert (unmanaged / "products.json").read_text() == "valuable existing data"
 
 
 def test_a3_optional_alias_data_without_query_dependency(tmp_path):

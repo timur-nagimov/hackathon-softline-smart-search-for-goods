@@ -10,6 +10,7 @@ import sqlite3
 import sys
 import tempfile
 import time
+from collections import Counter
 from pathlib import Path
 
 import yaml
@@ -55,7 +56,7 @@ def build_index(
 ) -> dict:
     """Publish both files together using an atomic directory symlink swap.
 
-    Previous generations remain usable by readers. Existing ordinary directories
+    Previous generations remain usable by readers. Nonempty ordinary directories
     are rejected rather than moved out from under readers.
     """
     started = time.perf_counter()
@@ -63,7 +64,8 @@ def build_index(
     output = output.absolute()
     output.parent.mkdir(parents=True, exist_ok=True)
     if output.exists() and not output.is_symlink():
-        raise ValueError("Output already exists as a real directory; choose a new index path")
+        if not output.is_dir() or any(output.iterdir()):
+            raise ValueError("Output is nonempty and not a managed index; choose a new path")
     products = parse_feed(feed)
     aliases = _aliases(
         Path(aliases_path) if aliases_path else project_path("knowledge/aliases.yaml")
@@ -110,6 +112,8 @@ def build_index(
         stats = {
             "products": len(products),
             "variants": sum(len(p.variants) for p in products),
+            "products_by_type": dict(Counter(p.product_type for p in products)),
+            "source_bytes": Path(feed).stat().st_size,
             "source_sha256": digest.hexdigest(),
             "source": str(Path(feed).absolute()),
             "catalog_date": products[0].raw_fields.get("catalog_date"),
@@ -122,6 +126,8 @@ def build_index(
             json.dumps(stats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
         link.symlink_to(generation.name, target_is_directory=True)
+        if output.is_dir() and not output.is_symlink():
+            output.rmdir()  # Only an empty, unpublished directory can reach this point.
         os.replace(link, output)
         return stats
     except BaseException:

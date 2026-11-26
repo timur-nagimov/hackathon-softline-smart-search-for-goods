@@ -87,3 +87,20 @@ def test_a3_reject_unsafe_or_malformed_xml(tmp_path, document):
     path.write_text(document)
     with pytest.raises((ValueError, etree.XMLSyntaxError)):
         parse_feed(path)
+
+
+@pytest.mark.parametrize(
+    "fragment",
+    [
+        "<categoryId>999</categoryId>",
+        "",
+        "<categoryId>1</categoryId><price>NaN</price>",
+    ],
+)
+def test_a3_invalid_offer_does_not_silently_drop_data(tmp_path, fragment):
+    offer = (
+        '<offer id="a" group_id="2"><name>SKU</name>'
+        "<url>https://example.test/sku</url>" + fragment + "</offer>"
+    )
+    with pytest.raises(ValueError):
+        parse_feed(synthetic_feed(tmp_path, offer))

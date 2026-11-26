@@ -131,22 +131,58 @@
     if (product.caveats) node.append(el('p', Array.isArray(product.caveats) ? product.caveats.join('; ') : product.caveats, 'reason'));
     if (product.caveat) node.append(el('p', product.caveat, 'reason'));
     evidence(node, product);
-    const badgeNodes = [];
-    for (const badge of product.badges || []) {
+    const badgeNodes = [], badgeSlot = el('div'), selectionBadges = el('div');
+    node.append(badgeSlot, selectionBadges);
+    function renderBadge(badge, target, currency) {
       const badgeNode = el('div', badge.label, 'badge');
       badgeNode.append(el('p', badgeExplanation(badge)));
-      evidence(badgeNode, badge); node.append(badgeNode); badgeNodes.push([badgeNode, badge]);
+      const c = badge.conditions;
+      if (badge.evidence_status === 'feed' && c && Number.isFinite(c.price)
+          && Number.isFinite(c.oldprice) && c.oldprice > c.price && c.price > 0) {
+        badgeNode.append(el('span', `Прежняя цена: ${price(c.oldprice, currency)} · Экономия: ${price(c.oldprice - c.price, currency)}`, 'saving'));
+      }
+      evidence(badgeNode, badge); target.append(badgeNode); return badgeNode;
+    }
+    for (const badge of product.badges || []) {
+      badgeNodes.push([renderBadge(badge, badgeSlot,
+        (product.variants || []).find(v => v.sku === product.selected_sku)?.currency), badge]);
     }
     const variants = product.variants || [];
     const details = el('div', undefined, 'parameters'), amount = el('p', undefined, 'price');
     const linkSlot = el('div', undefined, 'product-link');
+    const cardSearchSerial = searchSerial;
+    let selectionSerial = 0, selectionController;
+    async function refreshDiscount(variant, serial) {
+      selectionController = new AbortController();
+      try {
+        const response = await fetch(`/variant-badges?${new URLSearchParams({product_key: product.product_key, sku: variant.sku})}`, {signal: selectionController.signal});
+        if (!response.ok) return;
+        const data = await response.json();
+        if (serial !== selectionSerial || cardSearchSerial !== searchSerial || !node.isConnected
+            || data.product_key !== product.product_key || data.sku !== variant.sku) return;
+        for (const badge of data.badges || []) {
+          const c = badge.conditions;
+          if (badge.evidence_status !== 'feed' || badge.sku !== variant.sku
+              || !badge.date || !safeURL(badge.source) || badge.source !== variant.url
+              || !c || c.sku !== variant.sku || c.price !== variant.price
+              || c.oldprice !== variant.oldprice || !(c.oldprice > c.price && c.price > 0)) continue;
+          renderBadge(badge, selectionBadges, variant.currency);
+        }
+      } catch { /* Missing selection evidence leaves the badge absent. */ }
+    }
     function selectVariant(variant) {
       const selected = variant || product;
+      const serial = ++selectionSerial;
+      selectionController?.abort(); selectionBadges.replaceChildren();
       // The API verified badges for its selected SKU. Do not carry those claims
       // onto a different licence without matching SKU evidence.
       badgeNodes.forEach(([badgeNode, badge]) => {
-        badgeNode.hidden = Boolean(variant && variant.sku !== product.selected_sku && badge.sku !== variant.sku);
+        const boundSku = badge.sku || badge.conditions?.sku || product.selected_sku;
+        badgeNode.hidden = Boolean(variant && boundSku !== variant.sku)
+          || (badge.evidence_status === 'feed' && (!badge.date || variant?.available === false));
       });
+      if (variant && variant.sku !== product.selected_sku && variant.available
+          && Number.isFinite(variant.price) && variant.price > 0) refreshDiscount(variant, serial);
       imageSlot.replaceChildren(picture(selected.picture || product.picture, product.name));
       amount.textContent = price(selected.price, selected.currency);
       details.textContent = (selected.params || []).map(p => `${p.name}: ${p.value}${p.unit ? ` ${p.unit}` : ''}`).join('\n');

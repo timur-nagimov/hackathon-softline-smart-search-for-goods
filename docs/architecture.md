@@ -118,6 +118,7 @@ contains stable labels such as `normalization`, `alias`, `slang`, `former_name`,
 whose specific sourced family/edition/plan or year is absent from the supplied catalogue.
 It retains the interpreted spelling after layout or bounded edition-marker repair and omits
 recognized purchase/platform clauses. It does not assert a correction of unknown plan labels.
+The parsed version syntax word is omitted while its identity number remains.
 Unknown text, broad families/categories and valid or exact historical identities omit it.
 Version, year, edition, OS, term and capacity constraints remain independently available.
 This key is identity metadata, not a SKU constraint: rank checks it before lexical/FTS

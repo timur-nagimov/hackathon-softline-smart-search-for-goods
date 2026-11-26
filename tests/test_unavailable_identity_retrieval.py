@@ -7,7 +7,7 @@ import pytest
 
 from search.build import build_index, load_products
 from search.models import Product
-from search.normalize import correct_layout, normalize
+from search.normalize import correct_layout, normalize, transliterate
 from search.rank import search
 from search.suggest import suggest
 from search.understand import understand
@@ -102,21 +102,22 @@ def test_a3_genuine_missing_edition_marker(entry, marker):
     assert suggest(f"astra linux common {marker}", products)["products"] == []
 
 
-@pytest.fixture
-def neutral(tmp_path):
+@pytest.fixture(params=["Nebula Workshop", "Cobalt Ledger"])
+def neutral(request, tmp_path):
+    family = request.param
     knowledge = tmp_path / "knowledge"
     knowledge.mkdir()
     (knowledge / "aliases.yaml").write_text(
         "schema_version: 1\nentries:\n  - id: synthetic-nebula\n    type: alias\n"
-        "    source: Nebula Workshop\n    target: family:Nebula Workshop\n"
+        f"    source: {family}\n    target: family:{family}\n"
         "    direction: source_to_target\n    source_url: catalog\n"
         "    verified_on: '2026-11-26'\n    verified_by: synthetic-test\n"
         "    evidence_status: proposed\n    scope: Synthetic family only\n"
         "    note: Synthetic regression vocabulary\n"
     )
     products = [Product(f"synthetic:{i}", name) for i, name in enumerate([
-        "Nebula Workshop Basic Edition", "Nebula Workshop 2024 Home",
-        "Nebula Workshop Team", "Nebula Workshop Legacy 2019", "Unrelated Utility",
+        f"{family} Basic Edition", f"{family} 2024 Home",
+        f"{family} Team", f"{family} Legacy 2019", "Unrelated Utility",
     ])]
     index = tmp_path / "index"
     index.mkdir()
@@ -128,28 +129,31 @@ def neutral(tmp_path):
             # Even a full FTS match in incidental description cannot prove identity.
             db.execute("INSERT INTO products_fts VALUES (?,?,?,?,?,?)", (
                 product.product_key, product.name, "", "", "",
-                "Nebula Workshop Pro Edition Nebula Workshop 2021 Home",
+                f"{family} Pro Edition {family} 2021 Home",
             ))
     return products, index, knowledge
 
 
 @pytest.mark.parametrize("fts", [False, True], ids=["memory", "sqlite"])
-@pytest.mark.parametrize("query", [
-    "Nebula Workshop Pro Edition", "Nebula Workshop Pro Edtion",
-    "Nebula Workshop 2021 Home", "Nbeula Workshop 2021 Home",
-    "nebula workshop 2021 khome",
-])
-def test_a1_a3_novel_sourced_family(neutral, fts, query):
+@pytest.mark.parametrize("suffix", ["Pro Edition", "Pro Edtion", "2021 Home", "2021"])
+@pytest.mark.parametrize("form", ["literal", "typo", "layout", "translit"])
+def test_a1_a3_novel_sourced_family(neutral, fts, suffix, form):
     products, index, knowledge = neutral
+    family = products[0].name.removesuffix(" Basic Edition")
+    if form == "typo":
+        family = family[1] + family[0] + family[2:]
+    elif form == "translit":
+        family = transliterate(family, "en_to_ru")
+    identity = f"{family} {suffix}"
+    query = correct_layout(identity, "en_to_ru") if form == "layout" else identity
     response = search(query, products, index if fts else None, knowledge)
-    assert_unavailable(response, query.replace("Edtion", "edition"))
+    assert_unavailable(response, identity.replace("Edtion", "edition"))
 
 
-@pytest.mark.parametrize("query", [
-    "Nebula Workshop Basic Edition", "Nebula Workshop Legacy 2019", "Nebula Workshop",
-])
-def test_a2_neutral_available_historical_broad(neutral, query):
+@pytest.mark.parametrize("suffix", ["Basic Edition", "Legacy 2019", "", "2024"])
+def test_a2_neutral_available_historical_broad(neutral, suffix):
     products, index, knowledge = neutral
+    query = products[0].name.removesuffix(" Basic Edition") + " " + suffix
     result = search(query, products, index, knowledge)
     assert "unavailable_identity" not in result["understanding"]["constraints"]
     assert result["relevant_count"] > 0
@@ -161,6 +165,19 @@ def test_a2_neutral_available_historical_broad(neutral, query):
 ])
 def test_a3_unrelated_words_are_not_edition_markers(neutral, query):
     products, _, knowledge = neutral
+    query = query.replace("Nebula Workshop", products[0].name.removesuffix(" Basic Edition"))
     result = understand(query, products, knowledge)
     assert "edition" not in result.constraints
     assert result.normalized == normalize(query)
+
+
+def test_a1_unavailable_identity_gates_retrieval_and_sku_selection(genuine, monkeypatch):
+    products, index = genuine
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("Unavailable identity must be checked before retrieval/SKU selection")
+
+    monkeypatch.setattr("search.rank._fts", forbidden)
+    monkeypatch.setattr("search.rank._select_variants", forbidden)
+    response = search("Microsoft 365 Business Premium", products, index)
+    assert_unavailable(response, "microsoft 365 business premium")

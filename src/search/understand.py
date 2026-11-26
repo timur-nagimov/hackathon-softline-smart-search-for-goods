@@ -113,6 +113,15 @@ def _identity(query: str) -> str:
     return " ".join(word for word in text.split() if word not in _STOP)
 
 
+def _without_version_marker(query: str) -> str:
+    """Keep the identity number while removing its already parsed syntax word."""
+    return re.sub(r"\b(?:версия|версии|version)\s+(?=\d)", "", query)
+
+
+def _unavailable_identity(query: str) -> str:
+    return normalize(_without_version_marker(_purchase_text(query)))
+
+
 def _without_platform(query: str) -> str:
     """Remove platform clauses without discarding punctuation keyboard keys."""
     platform = (
@@ -426,7 +435,7 @@ def _qualified_families(
         return candidates, False
     allowed = {entity["product_key"] for _, _, entities, _ in requests for entity in entities}
     if not allowed:
-        constraints["unavailable_identity"] = normalize(_purchase_text(query))
+        constraints["unavailable_identity"] = _unavailable_identity(query)
     narrowed = []
     for score, length, label, entities, row in candidates:
         if row and row["target"].startswith("family:"):
@@ -821,7 +830,7 @@ def _understand(
     candidates.sort(key=lambda candidate: (candidate[0], candidate[1]), reverse=True)
     if allow_layout and (not candidates or candidates[0][2] == "layout"):
         if corrected_query := _layout_query(
-            _without_platform(_purchase_text(query.casefold())),
+            _without_version_marker(_without_platform(_purchase_text(query.casefold()))),
             products, rows, preserve_native=not candidates
         ):
             # Punctuation can be a Cyrillic letter key (e.g. comma -> б). Keep
@@ -871,7 +880,7 @@ def _understand(
         and re.search(_EDITION, request[0])
         for row in rows
     ):
-        result.constraints["unavailable_identity"] = normalize(_purchase_text(entity_text))
+        result.constraints["unavailable_identity"] = _unavailable_identity(entity_text)
     seen = set()
     for _, _, label, entities, row in selected:
         if row:

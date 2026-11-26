@@ -48,7 +48,7 @@ entry point and is not claimed here.
 Minimal public-entry reproduction for both findings (run from repository root):
 
 ```bash
-uv run --offline --no-sync python -c 'from copy import deepcopy; from datetime import UTC, datetime; from search.feed import parse_feed; from search.recommend import recommend; p=parse_feed("tests/fixtures/feed_sample.xml"); before=deepcopy(p); c=recommend("audit",p,["group:286676"],now=datetime(2026,11,26,12,tzinfo=UTC)); siblings=deepcopy(c[1:]); c[0]["category_ids"].append("synthetic:caller-edit"); print("catalog preserved:",p==before); c[0]["task_templates"][0]["entry_ids"].append("synthetic:caller-edit"); print("siblings preserved:",c[1:]==siblings)'
+uv run --offline --no-sync python -c 'from copy import deepcopy; from datetime import UTC, datetime; from search.feed import parse_feed; from search.recommend import recommend; p=parse_feed("tests/fixtures/feed_sample.xml"); before=deepcopy(p); c=[card for card in recommend("audit",p,["group:286676"],now=datetime(2026,11,26,12,tzinfo=UTC)) if card["task_templates"]]; siblings=deepcopy(c[1:]); c[0]["category_ids"].append("synthetic:caller-edit"); print("catalog preserved:",p==before); c[0]["task_templates"][0]["entry_ids"].append("synthetic:caller-edit"); print("siblings preserved:",c[1:]==siblings)'
 ```
 
 Before the fix, both printed values are `False`. Expected fixed result is two `True` values.

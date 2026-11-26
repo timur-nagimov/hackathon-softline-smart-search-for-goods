@@ -57,7 +57,7 @@ def test_genuine_interleaved_calls_preserve_catalog_and_previous_results(product
 
 def test_genuine_duplicate_sources_keep_one_coherent_provenance_per_target(products):
     data = yaml.safe_load((ROOT / "knowledge/relations.yaml").read_text())
-    keys = ["group:121231", "group:391338", "group:121231"]
+    keys = ["group:121231", "group:121231", "group:391338"]
     cards = recommend("audit mixed sources", products, keys, now=NOW)
     assert {"group:344604", "group:222227"} <= {c["product_key"] for c in cards}
     assert_real_cards(cards, products, keys)

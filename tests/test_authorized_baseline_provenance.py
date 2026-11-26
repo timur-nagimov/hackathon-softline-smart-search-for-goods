@@ -78,10 +78,9 @@ def pairs(rows):
     return [(row["name"], row["url"]) for row in rows]
 
 
-@pytest.mark.parametrize("suffix", [".html", ".json"])
-def test_a1_offline_import_replays_in_cache_http_and_website(tmp_path, suffix):
-    body = HTML if suffix == ".html" else json.dumps(ROWS, indent=3).encode()
-    root, record = imported(tmp_path, suffix=suffix, body=body)
+def test_a1_offline_import_replays_in_cache_http_and_website(tmp_path):
+    body = HTML
+    root, record = imported(tmp_path, body=body)
     target = cache_path(root, QUERY, DATE[:10])
     original_cache = target.read_bytes()
     original_hash = hashlib.sha256(body).hexdigest()
@@ -112,15 +111,27 @@ def test_a1_offline_import_replays_in_cache_http_and_website(tmp_path, suffix):
     assert target.read_bytes() == original_cache
 
 
-@pytest.mark.parametrize("body,suffix", [
-    (b"[]", ".json"),
-    ('<div class="search-no-results">Ничего не найдено</div>'.encode(), ".html"),
-])
-def test_a1_explicit_empty_is_observed(tmp_path, body, suffix):
-    root, record = imported(tmp_path, body=body, suffix=suffix)
+def test_a1_explicit_empty_is_observed(tmp_path):
+    body = '<div class="search-no-results">Ничего не найдено</div>'.encode()
+    root, record = imported(tmp_path, body=body)
     assert record["status"] == "ok" and record["results"] == []
     assert replay(root) == record
     assert WebsiteBaseline([root], []).observation(QUERY)[0] == {"results": []}
+
+
+@pytest.mark.parametrize("suffix", [".json", ".JSON"])
+def test_a2_authorized_mode_requires_original_html_while_manual_json_is_unchanged(tmp_path, suffix):
+    body = json.dumps(ROWS, indent=3).encode()
+    with pytest.raises(ValueError, match="original HTML"):
+        imported(tmp_path, body=body, suffix=suffix)
+    assert not (tmp_path / "cache").exists()
+    if suffix == ".json":
+        raw = tmp_path / ("synthetic" + suffix)
+        record = import_saved(raw, query=QUERY, source_url=source_url(QUERY), fetched_at=DATE,
+                              saved_by="synthetic human saver", root=tmp_path / "cache")
+        assert record["provenance"] == "manual_import"
+        assert pairs(record["results"]) == pairs(ROWS)
+        assert replay(tmp_path / "cache") == record
 
 
 BAD_AUTHORIZATIONS = [None, True, False, [], "person:3210", {}]

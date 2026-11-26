@@ -53,11 +53,13 @@ def import_authorized(
     path, *, query, source_url, fetched_at, collector, robots, authorization,
     http_status, root=CACHE, products=(),
 ):
-    """Import an explicitly authorized automated capture, never issue a request.
+    """Import an explicitly authorized original HTML capture without a request.
 
     Caller supplies the actual HTTP/robots metadata and the user instruction.
     These are declarations, not independently verified access permission.
     """
+    if Path(path).suffix.lower() == ".json":
+        raise ValueError("Authorized automation requires original HTML, not a JSON transcription")
     provenance = {
         "http_status": http_status,
         "provenance": "automated_authorized",

@@ -1,6 +1,6 @@
 # Authorized automated baseline imports
 
-`scripts.import_baseline.import_authorized` imports an existing capture offline.
+`scripts.import_baseline.import_authorized` imports an original HTML capture offline.
 It never performs HTTP requests, changes acquisition policy, or bypasses a challenge.
 The default `import_saved` API and CLI still represent genuine manual saves.
 Default `automated` observations still require HTTP 200 and `robots.allowed=true`.
@@ -48,11 +48,12 @@ Use its real date, collector, HTTP status and robots evidence. An unrecognized p
 challenge remains explicitly unavailable under the shared result parser.
 
 HTML input is copied byte for byte, without decoding or reserialization. `sha256` hashes
-those exact input bytes. A `.json` input must be an ordered array of objects with names
-and absolute Softline HTTPS result URLs. It represents a declared transcription bound
-to the supplied query/source/date; its retained bytes and hash identify that JSON input,
-not an upstream HTTP response. Keep the original HTTP body, hash and transcription
-verification separately when using JSON. Name mapping uses only unique exact names;
+those exact HTTP body bytes. The authorized importer rejects `.json` transcriptions;
+its evidence must retain the original HTML rather than a derived ranking. Existing
+manual `import_saved` JSON behavior is unchanged: it accepts an ordered array with names
+and absolute Softline HTTPS result URLs, retaining its original JSON bytes/hash and
+declared query/source/date. A manual JSON hash identifies that input, not an upstream
+HTTP body. Name mapping uses only unique exact names;
 unmapped observations retain their positions. An explicit empty page/list remains an
 observed empty ranking, distinct from unavailable evidence.
 

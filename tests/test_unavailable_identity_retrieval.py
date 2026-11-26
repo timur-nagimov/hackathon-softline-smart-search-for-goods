@@ -48,13 +48,15 @@ def assert_unavailable(response, identity):
     "microsfot 365 Business Premium",
     "microsoft office 2021 dlya doma i biznesa",
 ])
-def test_a1_genuine_absent_identity_survives_retrieval(entry, query):
+@pytest.mark.parametrize("purchase", ["", " new license for 7 users on 2 years"])
+def test_a1_genuine_absent_identity_survives_retrieval(entry, query, purchase):
     products, index = entry
-    response = search(query + " new license for 7 users on 2 years", products, index)
+    response = search(query + purchase, products, index)
     assert_unavailable(response, query)
-    assert response["understanding"]["constraints"].items() >= {
-        "license_type": "new", "users": 7, "duration_months": 24,
-    }.items()
+    if purchase:
+        assert response["understanding"]["constraints"].items() >= {
+            "license_type": "new", "users": 7, "duration_months": 24,
+        }.items()
     if "2021" in query:
         assert response["understanding"]["constraints"]["year"] == 2021
     assert suggest(query, products)["products"] == []
@@ -83,6 +85,8 @@ def test_a2_valid_controls(entry, query, expected):
     assert "unavailable_identity" not in response["understanding"]["constraints"]
     assert response["results"][0]["product_key"] == expected
     assert response["results"][0]["relevant"]
+    if index:
+        assert response["results"][0]["score_components"]["full_text"] > 0
 
 
 @pytest.mark.parametrize("query", ["рецепт торта", "nebulous edtion", "сервер", "антивирус"])
@@ -131,6 +135,10 @@ def neutral(request, tmp_path):
                 product.product_key, product.name, "", "", "",
                 f"{family} Pro Edition {family} 2021 Home",
             ))
+        assert db.execute(
+            "SELECT count(*) FROM products_fts WHERE products_fts MATCH ?",
+            (f'"{family}" "Pro" "Edition"',),
+        ).fetchone() == (len(products),)
     return products, index, knowledge
 
 

@@ -67,6 +67,72 @@ def test_a1_invalid_json_or_product_shape(module, contents, tmp_path):
 
 
 @pytest.mark.parametrize("module", MODULES)
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("product_key", None),
+        ("name", None),
+        ("vendor", 123),
+        ("vendor_url", []),
+        ("product_type", {}),
+        ("description", None),
+        ("picture", False),
+        ("available", "false"),
+        ("category_ids", None),
+        ("category_ids", [123]),
+        ("category_path", "Server"),
+        ("category_path", [123]),
+        ("raw_fields", None),
+        ("raw_fields", []),
+        ("min_price", True),
+        ("min_price", 10**400),
+    ],
+)
+def test_a1_invalid_product_field_types(module, field, value, tmp_path):
+    # Synthetic malformed inputs include both independent review reproductions.
+    row = {"product_key": "synthetic:invalid", "name": "Synthetic invalid input", field: value}
+    path = tmp_path / "products.json"
+    path.write_text(json.dumps([row]))
+    process = cli(module, path)
+    diagnostic(process, path)
+    assert field in process.stderr
+
+
+@pytest.mark.parametrize("module", MODULES)
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("sku", None),
+        ("name", []),
+        ("url", 123),
+        ("currency", False),
+        ("description", None),
+        ("picture", {}),
+        ("vendor_code", []),
+        ("available", 1),
+        ("raw_fields", None),
+        ("raw_fields", {"fields": None}),
+        ("raw_fields", {"fields": {"price": None}}),
+        ("params", None),
+        ("params", [None]),
+        ("params", [{}]),
+        ("params", [{"name": "Version", "value": 123}]),
+        ("params", [{"name": "Version", "value": "1", "unit": []}]),
+        ("price", "10"),
+        ("oldprice", False),
+    ],
+)
+def test_a1_invalid_variant_field_types(module, field, value, tmp_path):
+    variant = {"sku": "invalid", "name": "Synthetic invalid input", "url": "", field: value}
+    row = {"product_key": "synthetic:invalid", "name": "Synthetic input", "variants": [variant]}
+    path = tmp_path / "products.json"
+    path.write_text(json.dumps([row]))
+    process = cli(module, path)
+    diagnostic(process, path)
+    assert field in process.stderr
+
+
+@pytest.mark.parametrize("module", MODULES)
 def test_a1_invalid_encoding(module, tmp_path):
     path = tmp_path / "products.json"
     path.write_bytes(b"\xff")
@@ -157,3 +223,34 @@ def test_a2_internal_errors_propagate(module, error, genuine_indexes, monkeypatc
     monkeypatch.setattr(sys, "argv", [module, "--index", str(genuine_indexes[1])])
     with pytest.raises(error, match="internal programming failure"):
         target.main()
+
+
+@pytest.mark.parametrize("module", MODULES)
+def test_a2_optional_defaults_nulls_and_extension_values(module, tmp_path):
+    # Synthetic success control: optional defaults and extension JSON stay supported.
+    row = {
+        "product_key": "synthetic:valid",
+        "name": "Synthetic valid input",
+        "vendor_url": None,
+        "picture": None,
+        "raw_fields": {"custom": [None, 123, {"nested": True}]},
+        "variants": [{
+            "sku": "valid",
+            "name": "Synthetic variant",
+            "url": "https://example.test/valid",
+            "vendor_code": None,
+            "params": [{"name": "Version", "value": "1", "unit": None}],
+            "raw_fields": {"fields": {"price": ["0"]}, "extra": None},
+        }],
+    }
+    path = tmp_path / "products.json"
+    path.write_text(json.dumps([row]))
+    process = cli(module, path)
+    assert process.returncode == 0, process.stderr
+    assert not process.stderr
+    report = json.loads(process.stdout)
+    if module == "catalog_audit":
+        assert report["counts"]["products"] == report["counts"]["variant_rows"] == 1
+        assert report["diagnostics"]["raw_zero_price_variants"]["count"] == 1
+    else:
+        assert report["catalogue"]["products"] == report["catalogue"]["variants"] == 1

@@ -273,6 +273,60 @@ def audit_catalog(
     }
 
 
+def _validate_cli_record(row, location, *, variant=False):
+    """Check serialized field shapes that dataclass constructors do not enforce."""
+    if not isinstance(row, dict):
+        raise ValueError(f"{location} must be a JSON object")
+
+    def field(name, expected, *, required=False, nullable=False):
+        if name not in row and not required:
+            return
+        value = row.get(name)
+        if nullable and value is None:
+            return
+        if not isinstance(value, expected):
+            suffix = " or null" if nullable else ""
+            raise ValueError(f"{location}.{name} must be {expected.__name__}{suffix}")
+
+    for name in (("sku", "name", "url") if variant else ("product_key", "name")):
+        field(name, str, required=True)
+    text_fields = (
+        ("currency", "description") if variant else ("vendor", "product_type", "description")
+    )
+    for name in text_fields:
+        field(name, str)
+    for name in (("picture", "vendor_code") if variant else ("picture", "vendor_url")):
+        field(name, str, nullable=True)
+    field("available", bool)
+    field("raw_fields", dict)
+    if variant:
+        field("params", list)
+        for i, param in enumerate(row.get("params", [])):
+            label = f"{location}.params[{i}]"
+            if not isinstance(param, dict):
+                raise ValueError(f"{label} must be a JSON object")
+            for name in ("name", "value"):
+                if not isinstance(param.get(name), str):
+                    raise ValueError(f"{label}.{name} must be str")
+            if param.get("unit") is not None and not isinstance(param["unit"], str):
+                raise ValueError(f"{label}.unit must be str or null")
+        # These retained feed containers are read by the raw-price diagnostic.
+        raw = row.get("raw_fields", {})
+        if "fields" in raw:
+            if not isinstance(raw["fields"], dict):
+                raise ValueError(f"{location}.raw_fields.fields must be a JSON object")
+            if "price" in raw["fields"] and not isinstance(raw["fields"]["price"], list):
+                raise ValueError(f"{location}.raw_fields.fields.price must be a list")
+    else:
+        for name in ("category_ids", "category_path"):
+            field(name, list)
+            if any(not isinstance(value, str) for value in row.get(name, [])):
+                raise ValueError(f"{location}.{name} must contain only strings")
+        field("variants", list)
+        for i, value in enumerate(row.get("variants", [])):
+            _validate_cli_record(value, f"{location}.variants[{i}]", variant=True)
+
+
 def _load_cli_index(parser, index):
     """Decode external input only; leave audit and measurement failures visible."""
     products_path = index / "products.json" if index.is_dir() else index
@@ -280,13 +334,16 @@ def _load_cli_index(parser, index):
         rows = json.loads(products_path.read_text(encoding="utf-8"))
         if not isinstance(rows, list):
             raise ValueError("expected a JSON array of product objects")
-        for row in rows:
-            if not isinstance(row, dict):
-                raise ValueError("each product must be a JSON object")
-            variants = row.get("variants", [])
-            if not isinstance(variants, list) or any(not isinstance(v, dict) for v in variants):
-                raise ValueError("product variants must be an array of objects")
-        products = [Product.from_dict(row) for row in rows]
+        for i, row in enumerate(rows):
+            _validate_cli_record(row, f"products[{i}]")
+        products = []
+        for i, row in enumerate(rows):
+            try:
+                products.append(Product.from_dict(row))
+            except OverflowError as exc:
+                raise ValueError(
+                    f"products[{i}] has an out-of-range min_price or variant price/oldprice"
+                ) from exc
     except (OSError, UnicodeError, ValueError, TypeError) as exc:
         parser.error(
             f"invalid index {str(index)!r} (products: {products_path}): {exc}; "

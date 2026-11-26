@@ -6,16 +6,15 @@ import json
 import os
 from contextlib import asynccontextmanager
 from copy import deepcopy
-from datetime import datetime
 from pathlib import Path
 from typing import Annotated, Literal
-from urllib.parse import parse_qs, urlsplit
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse, HTMLResponse
 
 from search import project_path
 from search.badges import load_badges
+from search.baseline_cache import validate_cached_record
 from search.build import load_products
 from search.feed import parse_feed
 from search.models import Product
@@ -40,41 +39,25 @@ def _site_response(query: str, root: Path) -> dict:
     if not paths:
         return result
     try:
-        record = json.loads(paths[0].read_text(encoding="utf-8"))
-        if not isinstance(record, dict) or record.get("query") != query:
-            raise ValueError("query mismatch")
-        baseline.update(
-            source=record.get("source_url"),
-            date=record.get("fetched_at"),
-            original_status=record.get("status"),
-        )
-        stamp = datetime.fromisoformat(record["fetched_at"].replace("Z", "+00:00"))
-        source = urlsplit(record["source_url"])
-        if (
-            stamp.tzinfo is None
-            or source.scheme != "https"
-            or source.netloc != "store.softline.ru"
-            or source.path != "/search/"
-            or parse_qs(source.query, keep_blank_values=True).get("query") != [query]
-        ):
-            raise ValueError("invalid provenance")
+        target = paths[0]
+        folder = root.resolve() / target.parent.name
+        if not target.resolve().is_relative_to(folder):
+            raise ValueError("Cached record must stay within its dated cache folder")
+        record = json.loads(target.read_text(encoding="utf-8"))
+        if isinstance(record, dict):
+            baseline.update(
+                source=record.get("source_url"),
+                date=record.get("fetched_at"),
+                original_status=record.get("status"),
+            )
+        validate_cached_record(record, query=query, day=target.parent.name, folder=folder)
         status = record.get("status")
         if status != "ok":
             baseline.update(
-                status=status
-                if isinstance(status, str) and status.startswith("unavailable_")
-                else "unavailable_invalid",
+                status=status,
                 reason=record.get("reason") or "Сохранённая выдача сайта недоступна",
             )
             return result
-        rows = record["results"]
-        if not isinstance(rows, list) or any(
-            not isinstance(row, dict)
-            or not isinstance(row.get("name"), str)
-            or not isinstance(row.get("url"), str)
-            for row in rows
-        ):
-            raise ValueError("invalid result rows")
         # Preserve observations, including unmapped identities. No SKU/price invention.
         result["results"] = [
             {
@@ -84,12 +67,12 @@ def _site_response(query: str, root: Path) -> dict:
                 "section": "Выдача сайта",
                 "explanation": "Сохранённое наблюдение выдачи сайта",
             }
-            for row in rows
+            for row in record["results"]
         ]
         baseline.update(status="available", reason="Сохранённая выдача сайта")
-    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+    except (OSError, UnicodeError, ValueError, RuntimeError) as error:
         baseline.update(
-            status="unavailable_invalid", reason="Повреждённый снимок или нет даты/источника"
+            status="unavailable_provenance", reason=f"Недостоверный снимок: {error}"
         )
     return result
 

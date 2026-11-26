@@ -104,14 +104,33 @@ def save_cache(root, query="сервер", **overrides):
         ],
     }
     record.update(overrides)
+    if record["status"] == "ok":
+        body = json.dumps(record["results"]).encode()
+        record.update(
+            provenance="manual_import", saved_by="synthetic-test-only",
+            raw_path="synthetic.saved.json", sha256=hashlib.sha256(body).hexdigest(),
+        )
+    else:
+        record["results"] = []
     path = root / record["fetched_at"][:10] / (hashlib.sha256(query.encode()).hexdigest() + ".json")
     path.parent.mkdir(parents=True, exist_ok=True)
+    if record["status"] == "ok":
+        (path.parent / record["raw_path"]).write_bytes(body)
     path.write_text(json.dumps(record), encoding="utf-8")
     return path
 
 
-def test_site_cache_provenance_unmapped_and_same_query(products, tmp_path):
-    save_cache(tmp_path)
+@pytest.mark.parametrize("product_key", [None, "group:121231"])
+@pytest.mark.parametrize("provenance", ["manual_import", "automated"])
+def test_site_cache_provenance_unmapped_and_same_query(products, tmp_path, product_key, provenance):
+    path = save_cache(tmp_path, results=[{
+        "name": "Synthetic observation", "url": "https://store.softline.ru/a/",
+        "product_key": product_key,
+    }])
+    record = json.loads(path.read_text())
+    if provenance == "automated":
+        record.update(provenance="automated", http_status=200, robots={"allowed": True})
+        path.write_text(json.dumps(record))
     with TestClient(create_app(products=products, baseline_dir=tmp_path)) as client:
         data = client.get("/search", params={"q": "сервер", "mode": "site"}).json()
         assert data["baseline"] == {
@@ -123,7 +142,7 @@ def test_site_cache_provenance_unmapped_and_same_query(products, tmp_path):
         }
         assert data["query"] == "сервер"
         row = data["results"][0]
-        assert row["product_key"] is None
+        assert row["product_key"] == product_key
         assert row["name"] == "Synthetic observation"
         assert "price" not in row and "variants" not in row
         missing = client.get("/search", params={"q": "серверы", "mode": "site"}).json()
@@ -164,7 +183,7 @@ def test_broken_cache_json_is_unavailable_not_server_error(products, tmp_path):
     with TestClient(create_app(products=products, baseline_dir=tmp_path)) as client:
         response = client.get("/search", params={"q": "сервер", "mode": "site"})
         assert response.status_code == 200
-        assert response.json()["baseline"]["status"] == "unavailable_invalid"
+        assert response.json()["baseline"]["status"] == "unavailable_provenance"
         assert response.json()["results"] == []
 
 
@@ -196,7 +215,7 @@ def test_malformed_cache_is_explicitly_unavailable(products, tmp_path, change):
     path.write_text(json.dumps(record))
     with TestClient(create_app(products=products, baseline_dir=tmp_path)) as client:
         data = client.get("/search", params={"q": "сервер", "mode": "site"}).json()
-        assert data["baseline"]["status"] == "unavailable_invalid"
+        assert data["baseline"]["status"] == "unavailable_provenance"
         assert data["results"] == []
 
 
@@ -293,3 +312,85 @@ def test_injected_snapshot_is_independent_of_caller_mutations(products):
         caller_products.clear()
         assert client.get("/search", params={"q": "astra linux"}).json() == original
         assert client.get("/suggest", params={"q": "аст"}).json() == suggestions
+
+
+@pytest.mark.parametrize("damage", [
+    "tampered_raw", "missing_raw", "unverified", "missing_provenance", "missing_saved_by",
+    "robots_denied", "bad_http_status", "raw_escape", "raw_symlink", "record_symlink",
+    "wrong_day", "missing_hash", "bad_row_url", "unavailable_with_rows",
+])
+def test_site_replay_rejects_invalid_imported_evidence(products, tmp_path, monkeypatch, damage):
+    # Disposable synthetic observation passed through the actual offline importer.
+    monkeypatch.syspath_prepend(str(project_path(".")))
+    from scripts.capture_baseline import Capture, cache_path, source_url
+    from scripts.import_baseline import import_saved
+
+    query = "синтетический аудит №1131"
+    date = "2026-11-26T12:00:00+00:00"
+    saved = tmp_path / "synthetic.json"
+    saved.write_text(json.dumps([
+        {"name": "SYNTHETIC REVIEW OBSERVATION", "url": "https://store.softline.ru/synthetic/"}
+    ]))
+    cache = tmp_path / "cache"
+    record = import_saved(
+        saved, query=query, source_url=source_url(query), fetched_at=date,
+        saved_by="synthetic-test-only", root=cache,
+    )
+    target = cache_path(cache, query, date[:10])
+    raw = target.parent / record["raw_path"]
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("Cache replay must not acquire evidence")
+
+    with TestClient(create_app(products=products, baseline_dir=cache)) as client:
+        params = {"q": query, "mode": "site"}
+        valid = client.get("/search", params=params).json()
+        assert valid["baseline"]["status"] == "available"
+        assert len(valid["results"]) == 1
+        if damage == "tampered_raw":
+            raw.write_bytes(b"tampered synthetic raw")
+        elif damage == "missing_raw":
+            raw.unlink()
+        elif damage == "unverified":
+            record["provenance"] = "unverified"
+            for key in ("saved_by", "raw_path", "sha256"):
+                record.pop(key)
+        elif damage == "missing_saved_by":
+            record.pop("saved_by")
+        elif damage == "missing_provenance":
+            record.pop("provenance")
+        elif damage == "unavailable_with_rows":
+            record["status"] = "unavailable_robots"
+        elif damage in ("robots_denied", "bad_http_status"):
+            record.update(provenance="automated", robots={"allowed": True}, http_status=200)
+            if damage == "robots_denied":
+                record["robots"]["allowed"] = False
+            else:
+                record["http_status"] = 403
+        elif damage == "raw_escape":
+            record["raw_path"] = "../outside.json"
+        elif damage == "raw_symlink":
+            raw.unlink()
+            raw.symlink_to(saved)
+        elif damage == "wrong_day":
+            record["fetched_at"] = "2026-11-25T12:00:00+00:00"
+        elif damage == "missing_hash":
+            record.pop("sha256")
+        elif damage == "bad_row_url":
+            record["results"][0]["url"] = "https://example.com/unverified/"
+        if damage == "record_symlink":
+            outside = tmp_path / "outside.json"
+            outside.write_text(json.dumps(record))
+            target.unlink()
+            target.symlink_to(outside)
+        else:
+            target.write_text(json.dumps(record))
+        replay = client.get("/search", params=params)
+        assert replay.status_code == 200
+        rejected = replay.json()
+        assert rejected["baseline"]["status"] == "unavailable_provenance"
+        assert rejected["baseline"]["reason"]
+        assert rejected["results"] == [] and rejected["recommendations"] == []
+        captured = Capture(cache, now=lambda: date, transport=forbidden).get(query)
+        assert captured["status"] == rejected["baseline"]["status"]
+        assert captured["results"] == []

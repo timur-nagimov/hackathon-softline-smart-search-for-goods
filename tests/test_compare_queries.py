@@ -252,3 +252,93 @@ def test_a2_diff_uses_raw_types_missing_and_escaped_json_paths():
     assert _differences({"a/b": None, "x": True}, {"a/b": 0, "x": 1, "~": None}) == [
         "/a~1b", "/x", "/~0"]
     assert _differences({"a": [1]}, {"a": [1, 2]}) == ["/a/1"]
+    assert _differences({"a": 1, "b": 2}, {"b": 2, "a": 1}) == []
+
+
+def test_a2_actual_cli_rejects_generation_pointer_swap(tmp_path, genuine_index):
+    public = tmp_path / "public"
+    public.mkdir()
+    first, second = tmp_path / "first", tmp_path / "second"
+    for generation in (first, second):
+        generation.mkdir()
+        for name in ("products.json", "metadata.json", "search.sqlite3"):
+            (generation / name).write_bytes((genuine_index / name).read_bytes())
+    (public / ".current").symlink_to(first, target_is_directory=True)
+    for name in ("products.json", "metadata.json", "search.sqlite3"):
+        (public / name).symlink_to(".current/" + name)
+    original = {p: digest(p) for folder in (first, second) for p in folder.iterdir()}
+    output = tmp_path / "keep.html"
+    output.write_text("keep")
+    injection = f'''from pathlib import Path
+import search.compare_queries as module
+real_search = module.search
+def change(*args, **kwargs):
+    response = real_search(*args, **kwargs)
+    pointer = Path({str(public / '.current')!r})
+    pointer.unlink()
+    pointer.symlink_to({str(second)!r}, target_is_directory=True)
+    return response
+module.search = change
+raise SystemExit(module.main())
+'''
+    result = cli(public, "КриптоПро CSP 5.0", "AnyDesk", output, injection=injection)
+    assert result.returncode == 1 and "inputs changed" in result.stderr
+    assert output.read_text() == "keep"
+    assert all(digest(path) == value for path, value in original.items())
+
+
+def test_a2_source_change_after_render_rejected_before_publishing(tmp_path):
+    index, knowledge = synthetic(tmp_path)
+    output = tmp_path / "keep.html"
+    output.write_text("keep")
+    injection = f'''from pathlib import Path
+import search.compare_queries as module
+render = module.render_html
+def change(report):
+    page = render(report)
+    Path({str(knowledge / 'intents.yaml')!r}).write_text('external change')
+    return page
+module.render_html = change
+raise SystemExit(module.main())
+'''
+    result = cli(index, "prism", "prism", output, "--knowledge-dir", knowledge,
+                 injection=injection)
+    assert result.returncode == 1 and "inputs changed" in result.stderr
+    assert output.read_text() == "keep"
+    assert not list(tmp_path.glob("tmp*"))
+
+
+def test_a2_hostile_source_url_and_date_preserved_without_active_content(tmp_path):
+    index, knowledge = synthetic(tmp_path)
+    source = knowledge / "aliases.yaml"
+    document = yaml.safe_load(source.read_text())
+    hostile = 'javascript:alert("☃<svg onload=evil()>")'
+    document["entries"][0]["source_url"] = hostile
+    source.write_text(yaml.safe_dump(document))
+    original = source.read_bytes()
+    output, json_output = tmp_path / "sources.html", tmp_path / "sources.json"
+    result = cli(index, "prism", "prism", output, "--knowledge-dir", knowledge,
+                 "--json-output", json_output)
+    assert result.returncode == 0, result.stderr
+    report = json.loads(json_output.read_text())
+    evidence = report["left"]["understanding"]["sources"][0]
+    assert evidence["source"] == hostile
+    assert evidence["date"] == "2026-10-17"
+    page = html.fromstring(output.read_text())
+    assert hostile in page.text_content()
+    assert hostile not in page.xpath("//a/@href")
+    assert not page.xpath("//script|//svg|//*[@onload]")
+    assert source.read_bytes() == original
+
+
+def test_a2_live_sqlite_journal_rejects_without_touching_source(tmp_path):
+    index, knowledge = synthetic(tmp_path)
+    journal = index / "search.sqlite3-wal"
+    journal.write_bytes(b"synthetic live journal sentinel")
+    original = journal.read_bytes()
+    output = tmp_path / "keep.html"
+    output.write_text("keep")
+    result = cli(index, "prism", "prism", output, "--knowledge-dir", knowledge)
+    assert result.returncode == 1 and "live SQLite journal" in result.stderr
+    assert output.read_text() == "keep"
+    assert journal.read_bytes() == original

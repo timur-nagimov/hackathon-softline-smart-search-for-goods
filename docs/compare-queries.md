@@ -47,8 +47,9 @@ identities and resolved paths after copying, after each search, and before publi
 changed source or public generation pointer aborts without publishing a report. This guards
 observed changes; it is not an operating-system lock against another process writing later.
 
-Outputs must be outside the index/generation and knowledge directories and must not alias
-input files or each other, including through symlinks or hardlinks. Parent output directories
+For directory indexes, outputs must be outside the index/generation directories. Outputs
+must also be outside the knowledge directory and must not alias input files or each other,
+including through symlinks or hardlinks. Parent output directories
 must already exist. Input files are never written. Each output is staged then atomically
 replaced only after validation; replacing the optional HTML/JSON pair is not one filesystem
 transaction. A filesystem failure during the final replacements can publish only the first
@@ -63,3 +64,10 @@ uv run --offline --no-sync pytest tests/test_compare_queries.py -q
 
 The task's canonical `bash scripts/check.sh` still requires the coordinator's separate
 actual-runner admission; a focused pass alone is not publication evidence.
+
+Development verification on 2026-11-27 (`nagimov-timur-x`): owned-path ruff passed; the
+complete focused file passed **30 tests in 4.06 seconds** using existing `.venv/bin/python`.
+This includes complete-response equality against public search for both example CSP forms,
+unavailable identity/fallback handling, hostile text and URLs, unknown constraints, output
+aliases, source mutation before publication, generation pointer changes, and a network/bind
+audit guard. The unfiltered canonical check remains pending separate runner admission.

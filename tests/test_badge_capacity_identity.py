@@ -1,0 +1,174 @@
+"""Canonical SKU capacity gates with explicitly synthetic commercial observations."""
+
+from copy import deepcopy
+from datetime import UTC, datetime
+
+import pytest
+
+from search.badges import badges_for_variant
+from search.models import Product, Variant
+
+NOW = datetime(2026, 11, 26, 12, tzinfo=UTC)
+CAPACITY = {"users": 2, "devices": 5, "duration_months": 12}
+OVERRIDES = {"users": 3, "devices": 10, "duration_months": 24}
+IDENTITY = {"version": "5.0", "license_type": "new", "edition": "Pro", "os": "Linux"}
+PARAMETERS = {
+    "users": "К-во пользователей до",
+    "devices": "К-во узлов",
+    "duration_months": "Срок действия (мес.)",
+    "version": "Версия",
+    "license_type": "Тип лицензии",
+    "edition": "Редакция",
+    "os": "Операционная система",
+}
+
+
+def synthetic_comparison(path="raw"):
+    configuration = {k: str(v) for k, v in {**CAPACITY, **IDENTITY}.items()}
+    terms = {
+        **CAPACITY,
+        "tax": "VAT included",
+        "availability": "in_stock",
+        "conditions": {
+            "tax": "VAT included",
+            "delivery": "digital",
+            "region": "RU",
+            "customer": "business",
+            "membership": "public",
+            "quantity": "one",
+            "combinability": "standalone",
+        },
+    }
+    variant = Variant(
+        "synthetic-capacity",
+        "Synthetic Pro license",
+        "https://example.org/synthetic-own",
+        price=100,
+        available=True,
+        vendor_code="SYNTHETIC-CAPACITY",
+        params=[
+            {"name": PARAMETERS[k], "value": v, "unit": None} for k, v in configuration.items()
+        ],
+        raw_fields={"commercial_configuration": {**deepcopy(terms), **IDENTITY}},
+    )
+    product = Product("group:synthetic-capacity", "Synthetic", variants=[variant])
+    own = {
+        **deepcopy(terms),
+        "article": variant.vendor_code,
+        "currency": variant.currency,
+        "price": variant.price,
+        # Raw evidence permits capacity at the top level, without repeating it here.
+        "configuration": deepcopy(IDENTITY),
+    }
+    row = {
+        "product_key": product.product_key,
+        "sku": variant.sku,
+        "store": "Synthetic capacity store",
+        "source_url": "https://example.org/synthetic-competitor",
+        "checked_at": NOW.isoformat(),
+        "own_offer": own,
+        "competitor_offer": {**deepcopy(own), "price": 150},
+    }
+    if path == "bindings":
+        row["catalog_bindings"] = dict(PARAMETERS)
+        for offer, url in (
+            (own, variant.url),
+            (row["competitor_offer"], row["source_url"]),
+        ):
+            offer.update(configuration=deepcopy(configuration), name=variant.name)
+            offer["source"] = {
+                "source_url": url,
+                "checked_at": NOW.isoformat(),
+                "authorized": True,
+                "status": "ok",
+            }
+    return product, variant, row
+
+
+def badges(product, variant, row):
+    return badges_for_variant(product, variant, prices=[row], now=NOW)
+
+
+@pytest.fixture(params=["raw", "bindings"])
+def comparison(request):
+    return synthetic_comparison(request.param)
+
+
+def test_complete_consistent_capacity_retains_named_dated_saving(comparison):
+    product, variant, row = comparison
+    result = badges(product, variant, row)
+    assert len(result) == 1
+    assert result[0]["label"] == (
+        "На 26.11.2026 дешевле предложения Synthetic capacity store на 50 ₽"
+    )
+    assert result[0]["delta"] == 50
+    assert result[0]["date"] == NOW.isoformat()
+    assert result[0]["store"] == row["store"]
+    assert result[0]["source"] == row["source_url"]
+
+
+@pytest.mark.parametrize("fields", [("users",), ("devices",), ("duration_months",), tuple(CAPACITY)])
+@pytest.mark.parametrize("direction", ["canonical", "raw_and_offers"])
+def test_capacity_contradictions_in_either_direction(comparison, fields, direction):
+    product, variant, row = comparison
+    for field in fields:
+        value = OVERRIDES[field]
+        if direction == "canonical":
+            next(p for p in variant.params if p["name"] == PARAMETERS[field])["value"] = str(value)
+        else:
+            variant.raw_fields["commercial_configuration"][field] = value
+            for offer in (row["own_offer"], row["competitor_offer"]):
+                offer[field] = value
+                if field in offer["configuration"]:
+                    offer["configuration"][field] = str(value)
+    assert badges(product, variant, row) == []
+
+
+@pytest.mark.parametrize("field", CAPACITY)
+@pytest.mark.parametrize("unknown", [None, "unknown", ""])
+def test_unknown_canonical_capacity_is_not_overridden(comparison, field, unknown):
+    product, variant, row = comparison
+    next(p for p in variant.params if p["name"] == PARAMETERS[field])["value"] = unknown
+    assert badges(product, variant, row) == []
+
+
+@pytest.mark.parametrize("field", CAPACITY)
+def test_missing_capacity_evidence_is_not_certified(comparison, field):
+    product, variant, row = comparison
+    variant.params = [p for p in variant.params if p["name"] != PARAMETERS[field]]
+    del variant.raw_fields["commercial_configuration"][field]
+    assert badges(product, variant, row) == []
+
+
+@pytest.mark.parametrize("field", CAPACITY)
+@pytest.mark.parametrize("parameter_name", ["canonical", "alias"])
+def test_each_repeated_or_alias_capacity_parameter_must_agree(comparison, field, parameter_name):
+    product, variant, row = comparison
+    variant.params.append(
+        {
+            "name": PARAMETERS[field] if parameter_name == "canonical" else field,
+            "value": str(OVERRIDES[field]),
+            "unit": None,
+        }
+    )
+    assert badges(product, variant, row) == []
+
+
+@pytest.mark.parametrize("field", CAPACITY)
+@pytest.mark.parametrize("source", ["params", "raw"])
+def test_raw_path_accepts_either_consistent_capacity_source(field, source):
+    product, variant, row = synthetic_comparison()
+    if source == "params":
+        del variant.raw_fields["commercial_configuration"][field]
+    else:
+        variant.params = [p for p in variant.params if p["name"] != PARAMETERS[field]]
+    assert len(badges(product, variant, row)) == 1
+
+
+@pytest.mark.parametrize("field", IDENTITY)
+def test_existing_identity_contradictions_stay_hidden(comparison, field):
+    product, variant, row = comparison
+    variant.raw_fields["commercial_configuration"][field] = "different"
+    for offer in (row["own_offer"], row["competitor_offer"]):
+        offer["configuration"][field] = "different"
+    assert badges(product, variant, row) == []

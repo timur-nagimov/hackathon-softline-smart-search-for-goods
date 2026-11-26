@@ -1,0 +1,696 @@
+{
+  "population": "genuine full feed; 12538 products, SHA verified",
+  "catalog_products": [
+    {
+      "key": "group:65743",
+      "name": "Облачная платформа Microsoft 365 Business Basic"
+    },
+    {
+      "key": "group:165034",
+      "name": "Microsoft 365 Family (для семьи)"
+    },
+    {
+      "key": "group:283494",
+      "name": "Microsoft 365 Personal (Персональный)"
+    },
+    {
+      "key": "group:169704",
+      "name": "Microsoft 365 бизнес стандарт"
+    }
+  ],
+  "cases": [
+    {
+      "query": "microsoft 365 business standard на 9 пользователей",
+      "understanding": {
+        "normalized": "microsoft 365 business standard на 9 пользователей",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:65743",
+            "name": "Облачная платформа Microsoft 365 Business Basic",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:65824",
+            "name": "Microsoft 365 корпоративный (Enterprise)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:165034",
+            "name": "Microsoft 365 Family (для семьи)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:283494",
+            "name": "Microsoft 365 Personal (Персональный)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:255172",
+            "name": "Microsoft 365 F3",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:169704",
+            "name": "Microsoft 365 бизнес стандарт",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {
+          "users": 9
+        },
+        "mechanisms": [
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "https://www.microsoft.com/en-us/microsoft-365",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "microsoft 365",
+            "to": "family:Microsoft 365",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+          }
+        ]
+      },
+      "suggest": {
+        "queries": [],
+        "categories": [],
+        "products": []
+      }
+    },
+    {
+      "query": "Microsoft 365 Business Standard",
+      "understanding": {
+        "normalized": "microsoft 365 business standard",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:65743",
+            "name": "Облачная платформа Microsoft 365 Business Basic",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:65824",
+            "name": "Microsoft 365 корпоративный (Enterprise)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:165034",
+            "name": "Microsoft 365 Family (для семьи)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:283494",
+            "name": "Microsoft 365 Personal (Персональный)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:255172",
+            "name": "Microsoft 365 F3",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:169704",
+            "name": "Microsoft 365 бизнес стандарт",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "https://www.microsoft.com/en-us/microsoft-365",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "microsoft 365",
+            "to": "family:Microsoft 365",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+          }
+        ]
+      },
+      "suggest": {
+        "queries": [],
+        "categories": [],
+        "products": []
+      }
+    },
+    {
+      "query": "Microsoft 365 Business Premium",
+      "understanding": {
+        "normalized": "microsoft 365 business premium",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:65743",
+            "name": "Облачная платформа Microsoft 365 Business Basic",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:65824",
+            "name": "Microsoft 365 корпоративный (Enterprise)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:165034",
+            "name": "Microsoft 365 Family (для семьи)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:283494",
+            "name": "Microsoft 365 Personal (Персональный)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:255172",
+            "name": "Microsoft 365 F3",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:169704",
+            "name": "Microsoft 365 бизнес стандарт",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "https://www.microsoft.com/en-us/microsoft-365",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "microsoft 365",
+            "to": "family:Microsoft 365",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+          }
+        ]
+      },
+      "suggest": {
+        "queries": [],
+        "categories": [],
+        "products": []
+      }
+    },
+    {
+      "query": "Microsoft 365 Business Basic",
+      "understanding": {
+        "normalized": "microsoft 365 business basic",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:65743",
+            "name": "Облачная платформа Microsoft 365 Business Basic",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:65824",
+            "name": "Microsoft 365 корпоративный (Enterprise)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:165034",
+            "name": "Microsoft 365 Family (для семьи)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:283494",
+            "name": "Microsoft 365 Personal (Персональный)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:255172",
+            "name": "Microsoft 365 F3",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:169704",
+            "name": "Microsoft 365 бизнес стандарт",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "https://www.microsoft.com/en-us/microsoft-365",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "microsoft 365",
+            "to": "family:Microsoft 365",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+          }
+        ]
+      },
+      "suggest": {
+        "queries": [],
+        "categories": [],
+        "products": []
+      }
+    },
+    {
+      "query": "Microsoft 365 Personal",
+      "understanding": {
+        "normalized": "microsoft 365 personal",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:65743",
+            "name": "Облачная платформа Microsoft 365 Business Basic",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:65824",
+            "name": "Microsoft 365 корпоративный (Enterprise)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:165034",
+            "name": "Microsoft 365 Family (для семьи)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:283494",
+            "name": "Microsoft 365 Personal (Персональный)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:255172",
+            "name": "Microsoft 365 F3",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:169704",
+            "name": "Microsoft 365 бизнес стандарт",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "https://www.microsoft.com/en-us/microsoft-365",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "microsoft 365",
+            "to": "family:Microsoft 365",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+          }
+        ]
+      },
+      "suggest": {
+        "queries": [
+          {
+            "query": "Microsoft 365 Personal (Персональный)",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "1145",
+            "name": "Офисные пакеты программ Microsoft Office"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "group:283494",
+            "name": "Microsoft 365 Personal (Персональный)",
+            "price": 9105.0,
+            "price_label": "9105 ₽",
+            "url": "https://store.softline.ru/microsoft/qq2-00004-195982/",
+            "picture": "https://img.softline.com/mcf/b108fac1efe61634b072c0ca94c65ec1/c37e2649ac8f0c37ea02/scale-dec-168x168.png",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      }
+    },
+    {
+      "query": "Microsoft 365 Family",
+      "understanding": {
+        "normalized": "microsoft 365 family",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:65743",
+            "name": "Облачная платформа Microsoft 365 Business Basic",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:65824",
+            "name": "Microsoft 365 корпоративный (Enterprise)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:165034",
+            "name": "Microsoft 365 Family (для семьи)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:283494",
+            "name": "Microsoft 365 Personal (Персональный)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:255172",
+            "name": "Microsoft 365 F3",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:169704",
+            "name": "Microsoft 365 бизнес стандарт",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "https://www.microsoft.com/en-us/microsoft-365",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "microsoft 365",
+            "to": "family:Microsoft 365",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+          }
+        ]
+      },
+      "suggest": {
+        "queries": [
+          {
+            "query": "Microsoft 365 Family (для семьи)",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "1145",
+            "name": "Офисные пакеты программ Microsoft Office"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "group:165034",
+            "name": "Microsoft 365 Family (для семьи)",
+            "price": 11250.0,
+            "price_label": "11250 ₽",
+            "url": "https://store.softline.ru/microsoft/6gq-00084-195981/",
+            "picture": "https://img.softline.com/mcf/2b73533f40f005935df3c5c44f42dbfc/870d6649ac8cc870df02/scale-dec-168x168.png",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      }
+    }
+  ]
+}

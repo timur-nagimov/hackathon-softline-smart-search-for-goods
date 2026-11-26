@@ -1,0 +1,5 @@
+0cb6dac Merge T-1061: Audit normalization invariants on novel mixed text
+e72a99c Merge T-1063: Audit suggestion snapshot independence
+4a35142 Merge T-1054: Audit search UI keyboard access and safe rendering
+53de385 Merge T-1053: Verify complete feed-to-index field fidelity independently
+6658ef4 Merge T-1052: Demo check after 20 tasks

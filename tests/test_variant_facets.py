@@ -173,6 +173,11 @@ def test_a2_exact_cli_membership_and_empty_results(tmp_path, param, value, indic
     page = html.fromstring(page_path.read_text())
     assert len(page.xpath("//article")) == len(indices)
     assert f"Matched rows: {len(indices)}" in page.text_content()
+    missing = page.xpath("//table[@id='missing']/tbody/tr[td[1]=$name]", name=param)
+    assert len(missing) == 1
+    expected_missing = sum(not any(p["name"] == param for p in v.params)
+                           for v in product.variants)
+    assert missing[0].xpath("./td[2]/text()") == [str(expected_missing)]
     assert source.read_bytes() == before
 
 

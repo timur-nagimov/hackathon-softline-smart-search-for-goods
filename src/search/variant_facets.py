@@ -112,7 +112,8 @@ def render_html(report: dict, limit: int = 50) -> str:
              'style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">',
              '<title>Source licence options</title><style>body{font:16px system-ui;margin:2rem}'
              'table{border-collapse:collapse;margin:1rem 0;width:100%}'
-             'td,th{border:1px solid #aaa;padding:.4rem;text-align:left;overflow-wrap:anywhere}'
+             'td,th{border:1px solid #aaa;padding:.4rem;text-align:left;overflow-wrap:anywhere;'
+             'white-space:pre-wrap}'
              '</style><body>', f'<h1>{_text(report["product"]["name"])}</h1>',
              f'<p>Product key: {_text(report["product"]["product_key"])}</p>',
              '<p>Source observations only. No licence suitability or compatibility confirmation. '
@@ -142,12 +143,22 @@ def render_html(report: dict, limit: int = 50) -> str:
                  bucket["unique_sku_count"],
                  len(facet["missing_variant_indices"]), len(facet["empty_value_variant_indices"])]
         parts.append('<tr>' + ''.join(f'<td>{_text(c)}</td>' for c in cells) + '</tr>')
+    parts.extend(['</tbody></table><h2>Missing metadata across all source rows</h2>',
+                  f'<p>Parameter names: {len(report["facets"])}; '
+                  f'omitted names: {max(0, len(report["facets"])-HTML_FACETS)}.</p>',
+                  '<table id="missing"><thead><tr><th>Name</th><th>Missing name rows</th>'
+                  '<th>Empty value rows</th></tr></thead><tbody>'])
+    for facet in report["facets"][:HTML_FACETS]:
+        cells = [facet["name"], len(facet["missing_variant_indices"]),
+                 len(facet["empty_value_variant_indices"])]
+        parts.append('<tr>' + ''.join(f'<td>{_text(c)}</td>' for c in cells) + '</tr>')
     parts.append('</tbody></table><h2>Matching source variants</h2>')
     for row in rows[:limit]:
         v = row["variant"]
         price = v["price"] if v["price"] is not None else "unknown / цена по запросу"
         # Conditions are displayed verbatim, with no interpretation as discounts.
-        notes = v["raw_fields"].get("fields", {}).get("sales_notes", [])
+        raw = v["raw_fields"].get("fields", {})
+        notes = raw.get("sales_notes", []) if isinstance(raw, dict) else None
         parts.extend([f'<article><h3>Row {row["variant_index"]}: SKU {_text(v["sku"])}</h3>',
                       f'<p>{_text(v["name"])}</p>',
                       f'<p>Duplicate ambiguous SKU: {row["duplicate_sku"]}; '

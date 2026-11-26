@@ -85,6 +85,14 @@ def check_controls(controls):
 
     witnesses = json.loads((HERE.parent / "audits/catalogue-name-sample/witness-source.xml.json")
                           .read_bytes())
+    expected_queries = {
+        "сервер, не антивирус", "офис без Microsoft", "office without Microsoft",
+        "AnyDesk without Kaspersky", "AnyDesk не Microsoft", "AnyDesk не антивирус",
+        "фыекф дштгч без Microsoft", "КриптоПро CSP5.0 без Microsoft",
+        "AnyDesk without office", "AnyDesk не office suites",
+        *(ET.fromstring(witnesses[sku]).findtext("name") + " без Microsoft"
+          for sku in ("451723", "453857")),
+    }
     seen, camera_seen = set(), set()
     for row in controls:
         query, backend, body = row["query"], row["backend"], row["after"]
@@ -131,7 +139,8 @@ def check_controls(controls):
                 require(card["selected_sku"] == sku and card["url"] == camera.findtext("url")
                         and card["price"] == float(camera.findtext("price")), "source camera SKU")
     queries = {query for _, query in seen}
-    require(len(queries) == 12 and len(seen) == 2 * len(queries), "control backend matrix")
+    require(queries == expected_queries and len(seen) == 2 * len(queries),
+            "control backend matrix")
     require(camera_seen == {(backend, sku) for backend in ("memory", "sqlite")
                             for sku in ("451723", "453857")}, "source camera matrix")
 

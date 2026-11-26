@@ -35,3 +35,18 @@ Initial validation on this task branch:
 
 The accepted T-1305 audit test and report are unchanged. These are fixture-based
 correctness checks, not measurements of customer traffic or search quality.
+
+## Integrated canonical validation
+
+After merging `origin/main` at `b999d8d2ad4c9fec87e38d81c565ca14fb4d8adf`,
+the unfiltered `bash scripts/check.sh` passed at frozen revision
+`9ed5529842f2670b0b14fd0df44549423a0aa0c8` on runner `nagimov-timur-x`
+under `/Users/nagimov-timur` (R1001). Repository ruff passed; pytest reported
+**4916 passed, 1 warning in 422.09s**. The command exited **0** after **433.99s**
+including startup and ruff. The warning was the existing Starlette TestClient
+deprecation concerning httpx. All 18 LF framing regression cases passed within
+that run, including the real CLI checks for A1 and A2.
+
+Runtime, test and input files remained frozen during the retained check. This
+validation attribution was added afterward as a documentation-only change; it
+does not claim the later documentation commit itself was the tested revision.

@@ -181,3 +181,21 @@ def test_a1_unavailable_identity_gates_retrieval_and_sku_selection(genuine, monk
     monkeypatch.setattr("search.rank._select_variants", forbidden)
     response = search("Microsoft 365 Business Premium", products, index)
     assert_unavailable(response, "microsoft 365 business premium")
+
+
+def test_a2_exact_catalog_spelling_wins_over_marker_correction(neutral):
+    products, index, knowledge = neutral
+    family = products[0].name.removesuffix(" Basic Edition")
+    historical = Product("synthetic:historical", f"{family} Common Edtion 2019")
+    result = search(historical.name + " new license for 7 users", [*products, historical],
+                    index, knowledge)
+    assert result["results"][0]["product_key"] == historical.product_key
+    assert result["results"][0]["relevant"]
+    assert result["understanding"]["constraints"] == {
+        "year": 2019, "license_type": "new", "users": 7,
+    }
+    assert "typo" not in result["understanding"]["mechanisms"]
+
+
+def test_a2_empty_query_does_not_require_knowledge(tmp_path):
+    assert understand("", [], tmp_path / "missing").entities == []

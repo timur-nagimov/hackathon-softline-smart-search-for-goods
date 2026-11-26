@@ -300,7 +300,7 @@ def _family_label(text: str) -> str:
     return " ".join(word for word in words if word not in stop)
 
 
-def _correct_edition_marker(query: str, rows: list[dict]) -> str:
+def _correct_edition_marker(query: str, rows: list[dict], products: Sequence[Product]) -> str:
     """Repair one marker edit only after a sourced prefix and a separate label.
 
     This corrects syntax, never the requested edition label. Ordinary words and
@@ -318,6 +318,15 @@ def _correct_edition_marker(query: str, rows: list[dict]) -> str:
         ]
         if not markers or not words[index - 1].isalpha():
             continue
+        # Literal catalogue evidence wins even when its spelling resembles a
+        # marker typo. Repair syntax only when it does not replace a real name.
+        year = _constraints(query).get("year")
+        if any(
+            _identity(_display_identity(product.name)) == _identity(_display_identity(query))
+            and (not year or str(year) in normalize(product.name).split())
+            for product in products
+        ):
+            return query
         prefix = " ".join(words[: index - 1])
         if any(
             row["type"] in {"alias", "slang"}
@@ -709,8 +718,8 @@ def _understand(
     preserved_constraints: dict | None = None,
 ) -> QueryUnderstanding:
     normalized = normalize(query)
-    rows = load_knowledge(knowledge_dir)
-    interpreted = _correct_edition_marker(normalized, rows)
+    rows = load_knowledge(knowledge_dir) if query.strip() else []
+    interpreted = _correct_edition_marker(normalized, rows, products)
     result = QueryUnderstanding(
         normalized, constraints={**_constraints(interpreted), **(preserved_constraints or {})}
     )

@@ -69,6 +69,23 @@ was reviewed against the contract and changes only the three owned paths;
 The independent oracle's 17-test result above remains historical; its commit is
 not available in this resumed checkout, and no fresh independent rerun is claimed.
 
+Resumed attempt A-1374 integrated main `78b4dbb` at
+`475d270c1c402874acf40426698151cd7361c36b` on R1002
+(`10.211.59.139-vpn.dhcp.yndx.net`, checkout prefix `/Users/mikemoiseev`).
+The exporter and its dedicated tests were unchanged by the merge. The fresh
+workspace initially lacked pytest (focused command exited 2); locked
+`bash scripts/install.sh` then succeeded without tracked dependency changes.
+With Python 3.14.7 / pytest 9.2.0, the same focused command above completed
+with **78 passed in 8.00s, exit 0**, and repository-wide
+`uv run --offline --no-sync ruff check .` exited 0.
+
+These results do not replace a successful full check of this integrated tree.
+The earlier runner check on `e4478be` timed out after ten minutes around 64%
+(all 52 alias cases passed before that point); dependency re-preparation exited
+101. Submission S-1293 was refused. Current main's successful check on R1001
+cleared that global gate, but a new full check on R1002 still requires explicit
+lead admission under the shared-runner scheduling rules.
+
 ## One-shot real CLI observation
 
 During the previous attempt, a fresh one-shot control copied committed knowledge into a temporary Unicode

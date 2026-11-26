@@ -4,7 +4,7 @@ Demo check **T-1075**, 2026-11-26. Authority: [SPEC §§0–7](../SPEC.md);
 appendices are reference material. Started clean at main
 0cb6dac26c1b87658023be96be8ab96ce15ee37a. Previous audit:
 [T-1052](qa/2026-11-26-1245/README.md). Current evidence:
-[manifest](qa/2026-11-26-1318/README.md). Merged origin/main through fa65a38;
+[manifest](qa/2026-11-26-1318/README.md). Merged origin/main through 1817512;
 each JSON records its actual revision, population and timestamp.
 
 **working** means observed in the stated scope; **broken** means implemented
@@ -24,19 +24,19 @@ quality, integrated search latency and measured revenue uplift remain unavailabl
 | E5 | [Initial fixture interpreter](qa/2026-11-26-1318/fixture-understanding.json) | 57 public official/phenomenon/hardware/software/task/licence/empty/wrong cases. Initial scope/version failures superseded by E11 where fixed; no ranked-quality claim. |
 | E6 | [Integration audit](qa/2026-11-26-1318/integration-audit.json) | Rank/API/eval/analytics and README/pitch/metrics/HTML absent; static UI exists. Explicit synthetic metric controls: fallback quality0/fourcard1; strict/unflagged quality1; unavailable site null/zero coverage. External promos/prices empty. |
 | E7 | [Full build](qa/2026-11-26-1318/full-build-observations.json), [source SHA](qa/2026-11-26-1318/source-sha256.txt), [index SHA](qa/2026-11-26-1318/index-sha256.txt) | Durable owned source copied/dereferenced from lead backup; SHA27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148 verified before build. Real CLI32.1606s/1,591,574,528peakRSSbytes;12,538unique products/136,040variants/12,538FTSrows. Products f59dc02c…f4ab and SQLite7b1ba7d9…2e74 independently match canonical hashes. |
-| E8 | Origin/main merges; [integration check](qa/2026-11-26-1318/check-after-integration.log), [final check](qa/2026-11-26-1318/check-final.log) | Integration check ruff+683tests after scope/UI merges. Final check records integrated result after normalization/doc updates. No test weakened/skipped. |
-| E9 | [Components](qa/2026-11-26-1318/components.json) | Genuine fixture: Astra4complements/3categories, Office2required alternatives,CSP/token,remote-access,backup/storage,scanner/endpoint,unavailable FineReader alternative;20genuine feed-discount badges. Catalogue/effect CLIs exit0 on fixture; money edge cases explicitly synthetic. Response mutation boundary tracked T-1082. |
-| E10 | [Final full bench](qa/2026-11-26-1318/final-full-bench.json), [initial suggestions](qa/2026-11-26-1318/suggestion-observations.json) | Own full-index hashes verified;240warmed calls/12queries,p95=13.173458ms,cold20.109s. Search unavailable. Initial fixture21cases; fresh bench all6prefixes,first letters,typo/unknown/absent-VM controls. No HTTP timing claim. |
+| E8 | Origin/main merges; [integration check](qa/2026-11-26-1318/check-after-integration.log), [final check](qa/2026-11-26-1318/check-final.log) | Integration check ruff+683tests after scope/UI merges. Final check: ruff and 715 tests pass in 23.01s after normalization, audit and recommendation-isolation merges. No test weakened/skipped. |
+| E9 | [Components](qa/2026-11-26-1318/components.json) | Genuine fixture: Astra4complements/3categories, Office2required alternatives,CSP/token,remote-access,backup/storage,scanner/endpoint,unavailable FineReader alternative;20genuine feed-discount badges. Catalogue/effect CLIs exit0 on fixture; money edge cases explicitly synthetic. Response mutation boundary fixed by merged T-1082; final check includes its public-entry regressions. |
+| E10 | [Final full bench](qa/2026-11-26-1318/final-full-bench.json), [initial suggestions](qa/2026-11-26-1318/suggestion-observations.json) | Own full-index hashes verified;240 warmed calls/12 queries,p95=13.173458ms,cold20.109s. Search unavailable. Initial fixture21cases; fresh bench all six prefixes,first letters,typo/unknown/absent-VM controls. No HTTP timing claim. |
 | E11 | [Final full interpreter](qa/2026-11-26-1318/final-full-understanding.json) | 57 public inputs at d79dfa9(mainfa65a38): absent Common/corrected Common unresolved with edition retained; Office365 excludes F-Secure; WindowsServer4OSkeys versus161broad server keys; attached v5.0 and17devices/36months/renewal retained. |
-| E12 | [Named-plan reproduction](qa/2026-11-26-1318/final-plan-identity.json), [helper](qa/2026-11-26-1318/probe_plan_identity.py) | Genuine full catalogue SHA-verified before use: English Business Standard/Personal and absent Business Premium expand to all6plans,first Basic,no plan constraint. Full canonical names resolve individually. No ranked/HTTP impact inferred. |
+| E12 | [Named-plan reproduction](qa/2026-11-26-1318/final-plan-identity.json), [helper](qa/2026-11-26-1318/probe_plan_identity.py) | Genuine full catalogue SHA-verified before use: English Business Standard/Personal and absent Business Premium expand to all six plans,first Basic, no plan constraint. Full canonical names resolve individually. No ranked/HTTP impact inferred. |
 
 Reviewed merges since previous checked main a9aff1d: independent field fidelity,
 keyboard/rendering, normalization and suggestion-snapshot audits, then UI fixes
 T-1057/T-1058, response-ordering T-1068, identity T-1051 and attached-version
 T-1071. UI fixes share the existing page/API contract; no duplicate search engine
-or interface was introduced. Live demo code is unchanged, so the12actual captures
+or interface was introduced. Live demo code is unchanged, so the 12 actual captures
 remain current. Browser-only synthetic UI evidence stays distinguished in owners'
-notes. Initial observations are retained with fixed final outputs at E11.
+notes. Final merges additionally bring T-1059 native keyboard evidence, T-1062 rebuild-failure isolation, T-1065 metric-boundary audit, and T-1082 recommendation isolation. None changes the live demo. Initial observations are retained with fixed final outputs at E11.
 
 ## SPEC §3 acceptance criteria
 
@@ -48,8 +48,8 @@ notes. Initial observations are retained with fixed final outputs at E11.
 | AC-4 | missing | 404 for nonempty, nonsense, novel, empty and wrong inputs (E2). No ≥4 distinct sectioned/explained products or honest popular fallback. T-1009/T-1014. |
 | AC-5 | missing | Numeric/OS/licence constraints extracted E11, including attached v5.0 after T-1071. Selected-SKU selection/order absent T-1009/T-1035. English Microsoft365 plan identity remains broken E12. |
 | AC-6 | working | Final recommend() E9: Astra four products in three categories, dated sources/reasons/caveats; Office→МойОфис group:344604 and Р7 group:222227. Endpoint/category integrity tests pass E8. Task complements, not certified compatibility. Display integration remains F7/T-1014. |
-| AC-7 | working | E8 runtime gating tests cover positive feed discounts, active/expired promos, article/configuration/conditions/freshness and missing evidence; E9 twenty genuine fixture discount badges. External examples in tests are labelled synthetic; current external arrays remain empty. API attachment/display remains F7/T-1014. |
-| AC-8 | broken | Fresh full-index E10:240 warmed samples,p95=13.173458ms; all6prefixes and first letter return groups. Cold20.109s reported separately. HTTP /suggest still404,T-1014. Windows source scope fixed E11. |
+| AC-7 | broken | Ordinary feed/active-expiry/freshness gates pass E8/E9; 20 genuine fixture discounts. Independent T-1066 audit found raw price-comparison configuration can contradict selected SKU version/licence while emitting a saving; fix owned T-1092, not merged at this snapshot. External examples are synthetic and current external arrays empty; no real saving claim. |
+| AC-8 | broken | Fresh full-index E10:240 warmed samples,p95=13.173458ms; all six prefixes and first letter return groups. Cold20.109s reported separately. HTTP /suggest still404,T-1014. Windows source scope fixed E11. |
 | AC-9 | missing | Targets Hit@1≥0.80, Recall@4≥0.90, empty=0%, ≥4=100%, intent≥0.90 and beating both baselines are unmeasured. Frozen corpus and pure metric calculations work (E1/E4); no end-to-end evaluator, ranked scores, timing or README/report consistency. No ≥100 genuine site test responses; comparison unavailable, not zero quality. T-1012/T-1015/T-1036. |
 | AC-10 | missing | `python -m search.analytics` exits 1; no five-section HTML report to inspect. T-1013; merged catalogue/model components verified E9. |
 | AC-11 | broken | Demo starts and root responds, but no search control/toggle and `/search`, `/suggest` 404. Twelve screenshots E2. T-1014 (static UI T-1037 merged). |
@@ -63,7 +63,7 @@ notes. Initial observations are retained with fixed final outputs at E11.
 | F1 index | working | Streaming/grouping/JSON/FTS build implemented; resource/full-source scope stated separately at E7. |
 | F2 understanding | broken | Common/Office365-incidental/WindowsServer scopes and attached versions fixed E11. Explicit English Microsoft365 plan qualifiers still expand to contradictory plans E12. Other named-software/layout roots owned T-1084/T-1085. |
 | F3 ranking | missing | No rank module or scored/product cards; T-1009. |
-| F4 recommendations | broken | Sourced cards and badges work E9; returned category/template lists can mutate caller/sibling state, already tracked T-1082. Live UI attachment remains absent. |
+| F4 recommendations | broken | Sourced cards and feed badges work E9. Response isolation is fixed by merged T-1082. Selected-SKU comparison identity contradiction is tracked T-1092; current external arrays are empty. Live UI attachment remains absent. |
 | F5 suggestions | broken | Public grouped suggestions and benchmark work E10; GET /suggest missing E2, T-1014. |
 | F6 analytics | missing | Catalogue diagnostics and financial model components work E9; integrated five-section HTML missing T-1013. |
 | F7 demo | broken | Skeleton launches; static UI exists but is not served, API integration T-1014. |
@@ -86,7 +86,7 @@ does not imply runtime compliance.
 | F2 typed directed alias/slang/former_name/successor/alternative/compatible_with/complements with source/date/checker | working | Knowledge integrity tests E1; synthetic typos separate, no invented certified-compatibility relation. |
 | F2 former names retain historical identity; successors distinct; exact ahead of typo | working | E1 exact historical, successor, fuzzy and malformed/scope evidence tests; E5 AnyDsek and exact AnyDesk. This does not establish all family-specific scope behavior below. |
 | F2 thresholded fuzzy dictionary candidates over names/vendors/aliases | working | rapidfuzz cutoff and unknown suppression tested E1; empty/nonsense probes E5 have no entities. |
-| F2 explicit longer edition/version/product identity and family scope exclude incidental mentions | broken | T-1051 fixes Common and corrected Common, incidental F-Secure and WindowsServer membership. Full E11: Office365 six ownfamily keys, WindowsServer4OSkeys. E12 still expands English Business Standard/Personal and absent Premium into all6plans with no plan constraint. Full canonical names are positive controls. |
+| F2 explicit longer edition/version/product identity and family scope exclude incidental mentions | broken | T-1051 fixes Common and corrected Common, incidental F-Secure and WindowsServer membership. Full E11: Office365 six ownfamily keys, WindowsServer4OSkeys. E12 still expands English Business Standard/Personal and absent Premium into all six plans with no plan constraint. Full canonical names are positive controls. |
 | F2 product, vendor, hardware/software category and task intents from source type/tree | broken | Official/hardware/task cases work E11; WindowsServer now4OSkeys versus161broad server-software keys. Named software losing to generic server/platform stripping is tracked T-1084; no ranked result proof. |
 | F2 hard version/year/term/users/devices/OS/new/renewal extracted before fuzzy | working | E11 extracts CSP v5.0,36months,17devices,renewal; Office2024,11users,macOS; original constraints survive corrected absent Common. This covers numeric/OS/licence fields, not every plan identity or selected-SKU compliance. |
 | F2 optional JSON-schema LLM, pluggable provider/env, timeout/rules fallback | missing | Optional provider absent. Mandatory offline/no-key rules work E1/E5. |
@@ -99,8 +99,8 @@ does not imply runtime compliance.
 | F4 Office→МойОфис/Р7; Windows→Astra/РЕД/Альт; TeamViewer/AnyDesk→RuDesktop/RMS; FineReader→ContentReader with suitability caveats | working | Static sourced alternative knowledge E1; unavailable source products have no fabricated product IDs. Runtime display absent. |
 | F4 unavailable-product same-business-category alternatives and Astra ≥3/≥2 categories with reason/source/date | working | Public recommend() returns real deduplicated cards E9; genuine/explicitly synthetic category fallback and missing family tests E8. Live display remains F7/T-1014. |
 | F4 “Акция” only oldprice>price>0 or dated active specials evidence; expired hidden | working | Runtime tests E8, twenty real fixture feed discounts E9. Current external promos empty; no active external offer claimed. |
-| F4 ≤6 dated URL/store price observations, same article/term/devices and comparable conditions; ≤24h freshness | working | Empty array and strict offline importer E1; runtime helper gating E8. No actual qualifying comparison observation; live UI attachment remains F7. |
-| F4 hide incomplete/stale comparisons; named-store dated N-ruble saving, no market-wide cheapest claim | working | Runtime helper tests E8 enforce full evidence and conservative gating; selected-SKU attachment still T-1014. External comparison fixtures are synthetic; no real competitor saving claimed. |
+| F4 ≤6 dated URL/store price observations, same article/term/devices and comparable conditions; ≤24h freshness | broken | Basic cardinality, freshness and matching gates pass; independent T-1066 audit reports offer-to-offer agreement overriding actual SKU version/licence identity. Open fix T-1092 covers this known boundary; no qualifying real comparison observation exists. |
+| F4 hide incomplete/stale comparisons; named-store dated N-ruble saving, no market-wide cheapest claim | broken | Missing/stale evidence is hidden in ordinary controls; selected-SKU identity contradiction remains T-1092. Empty current prices array means no actual competitor-saving badge is emitted. Live API attachment is absent. |
 | F5 GET /suggest from first character; prefix/layout/typo; query/category/product groups with price/image | broken | Public component and fresh full benchmark work E10 with real SKU fields and honest unknown prices. HTTP 404 E2, T-1014. T-1051 Windows scope fix is merged and verified E11. |
 | F5 in-process full-index p95 <50ms | working | Fresh E10: 240 warmed samples / 12 queries / 12,538 products, p95 13.173458ms. Cold first call 20.109s is separate. Canonical full-index hashes independently verified; search unavailable. |
 | F6.1 computation: SKU explosion, unknown/zero prices, truncation, duplicates, misleading branches | working | Current fixture CLI E9 explicitly identifies stratified_fixture and all denominators. Existing tests include genuine fixture and synthetic edge cases. No fresh full-catalogue diagnostics report claimed; HTML integration remains missing below. |
@@ -130,6 +130,7 @@ does not imply runtime compliance.
 | §1.1 genuine dated feed, scripted fetch, ignored raw/index/cache; committed fixture ≤5MB | working | E1/E4 and E7; prior source/fixture replay retained in previous QA evidence. No invented catalogue rows. |
 | §1.2 ten organiser targets by product_key, Cyberprotect/category scope and МТС vendor; real selected SKU URL | missing | Target labels and interpreter resolution work; ranked identity/selected URL unverified, T-1009. No guessed canonical URL substituted. |
 | §1.3 robots, ≥2s shared request interval, dated cache, atomic queued captcha/429 stop, no login/captcha bypass | working | Existing baseline safety/concurrency tests E1; this audit used loopback only, no automated store /search/. Saved policy is not a new live-policy check. |
+| §1.3 cached snapshot provenance remains verifiable before replay | broken | T-1067 independent audit found missing/tampered originals and mismatched query/source/date can be replayed as available by capture CLI. Fix T-1093 is open; no genuine website response is claimed by this audit. |
 | §1.3 genuine site responses/manual fallback and dated public vendor/compatibility/register sources | missing | Genuine site cohort/screenshot absent T-1036. Knowledge source/date integrity passes E1; marketing is not compatibility certification or register proof. External promo/price arrays empty. |
 | §4 Python≥3.12, uv/ruff/pytest; lxml/FastAPI/uvicorn/rapidfuzz/pymorphy3/PyYAML; SQLite, no DB service/Docker | working | Locked install/check E1/E8; Python3.15 satisfies >=3.12, dependencies and SQLite declared/installed. No DB service/Docker. FastAPI dependency present, integrated API module absent. |
 | §4 source, scripts, knowledge/data/tests layout; network-free offline check | working | E1 and shared architecture; runtime modules/reports still missing are explicitly itemized. |
@@ -147,12 +148,12 @@ does not imply runtime compliance.
 
 ## User flows and defect deduplication
 
-[Capture manifest](qa/2026-11-26-1318/README.md) identifies all12actual desktop,
-mobile and error screens. All10organiser queries,14AC-3phenomena, server-versus-
-software intents, task/licence queries, all6prefixes, first letter, nonsense,
+[Capture manifest](qa/2026-11-26-1318/README.md) identifies all 12 actual desktop,
+mobile and error screens. All ten organiser queries, fourteen AC-3 phenomena, server-versus-
+software intents, task/licence queries, all six prefixes, first letter, nonsense,
 empty/whitespace, HTML-like text, malformed/repeated query and negative limit
-were attempted. Novel cases:24-port switch, unavailable Common with17devices,
-CSP5.0/17devices/36months renewal. No controls exist on the actual landing page:
+were attempted. Novel cases: 24-port switch, unavailable Common with 17 devices,
+CSP 5.0 / 17 devices / 36 months renewal. No controls exist on the actual landing page:
 results/licence selection, upsell/badges and site toggle cannot be reached.
 Analytics/metrics/pitch are absent. Missing flows are not recorded as successful
 or as zero-quality website observations.
@@ -161,14 +162,14 @@ Called list_tasks repeatedly; saved [task board](qa/2026-11-26-1318/task-board.t
 Open owners cover rank/fourcards/SKU T-1009; API/static assets/prewarm T-1014;
 eval/search timing T-1012; analytics T-1013; README/pitch T-1015; independent SKU
 audit T-1035; genuine website cohort/screenshot T-1036; recommendation mutation
-T-1082; named-software/server/platform stripping T-1084; punctuation-key layout
+T-1082 (now merged); named-software/server/platform stripping T-1084; punctuation-key layout
 recovery T-1085; native focus outlines T-1083. Keyboard/error/licence-label T-1057,
 wrapping T-1058, identity T-1051 and attached-version T-1071 fixes are merged;
-no duplicate defects requested. Other audit tasks retain their bounded evidence.
+no duplicate defects requested. T-1082 response isolation is now merged. T-1092 owns the selected-SKU commercial identity defect; T-1093 owns cached baseline original/hash/identity validation. These already owned defects are excluded from the submission. Other audits retain their bounded evidence.
 English named-plan E12 is absent from open task contracts; agflow searches for
 Business Standard and Microsoft365 found no open fix owner.
 
-DEFECT: Medium — explicit Microsoft365 plan identity is lost by public understand(): build the genuine full feed, then run uv run --offline --no-sync python docs/qa/2026-11-26-1318/probe_plan_identity.py. Microsoft 365 Business Standard (also with9users) emits six plans starting group:65743 Business Basic instead of restricting requested group:169704; absent Business Premium likewise emits contradictory plans instead of preserving unavailable identity. Full canonical catalogue names are positive controls; no ranked/HTTP impact is claimed.
+DEFECT: Medium — explicit Microsoft365 plan identity is lost by public understand(): build the genuine full feed, then run uv run --offline --no-sync python docs/qa/2026-11-26-1318/probe_plan_identity.py. Microsoft 365 Business Standard (also with 9 users) emits six plans starting group:65743 Business Basic instead of restricting requested group:169704; absent Business Premium likewise emits contradictory plans instead of preserving unavailable identity. Full canonical catalogue names are positive controls; no ranked/HTTP impact is claimed.
 
 No product fix, test, wiring, dependency or demo-script change authored.
 Task changes are docs/STATUS.md and docs/qa/**; files received by origin/main

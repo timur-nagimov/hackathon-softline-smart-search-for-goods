@@ -3,13 +3,13 @@
 The directory name is contractual; actual timestamps/revisions are in the JSON
 artifacts. Started clean on assigned branch at main
 `0cb6dac26c1b87658023be96be8ab96ce15ee37a`. Required origin/main merges received
-UI fixes, identity scopes and attached-version normalization through `fa65a38`.
+UI fixes, identity scopes and attached-version normalization through `1817512`.
 The complete requirement crosswalk is [../../STATUS.md](../../STATUS.md).
 
 Locked install passed. [Initial check](check-initial.log): ruff and 639 tests.
 [Integration check](check-after-integration.log): ruff and 683 tests before the
 normalization merge. [Final check](check-final.log) records the final integrated
-result. No test, product code, shared wiring or dependency was authored here.
+result: ruff and 715 tests passed in 23.01s after merging main 1817512. No test, product code, shared wiring or dependency was authored here.
 
 ## Actual demo screens and attempted flows
 
@@ -72,7 +72,7 @@ in three categories, Office both required alternatives, CSP/token, remote access
 backup/storage, scanner/endpoint and unavailable FineReader alternative. Twenty
 real discounted variants receive evidence-based badges. Catalogue/effect CLIs
 succeed on the explicitly identified fixture. Money boundary inputs are synthetic.
-Mutable response-list isolation is separately owned by T-1082.
+Response-list isolation was subsequently fixed in merged T-1082; its public-entry regressions run in the final project check.
 
 [Integration audit](integration-audit.json) inventories absent runtime modules
 and artifacts, empty external promo/price arrays, and independently exercises the
@@ -108,22 +108,22 @@ bench/interpreter artifacts retain their original populations and revisions.
 
 ## Merged-feature review and defects
 
-[Merged history](merged-history.txt) and final verification record first-parent
+[Final merged history](merged-history-final.txt) and [artifact verification](audit-verification.json) record first-parent
 changes since previous checked main a9aff1d. Reviewed field-fidelity checks,
 normalization/suggestion-isolation audits, keyboard/rendering fixes, response-order
 regressions and identity scopes. These extend the existing shared contracts;
-no duplicate search engine or competing UI was found. The actual demo module
+no duplicate search engine or competing UI was found. Also reviewed the merged native-keyboard, rebuild-isolation and metric-boundary audits; none reports a new actionable defect. Spoken screen-reader announcements remain explicitly unverified in the native audit. The actual demo module
 remains unchanged, so the screenshots above remain current across these merges.
 Owner browser checks use labelled synthetic HTTP responses; they are not evidence
 that the live demo now serves those controls.
 
-Called list_tasks repeatedly; [board snapshot](task-board.txt) and read contracts
+Called list_tasks repeatedly; [initial board](task-board.txt), [final board](task-board-final.txt) and read contracts
 deduplicate known gaps: rank/SKU/four cards T-1009; API/static serving/prewarm
 T-1014; evaluator/search timing T-1012; analytics T-1013; README/pitch T-1015;
 independent SKU audit T-1035; genuine website cohort/screenshot T-1036;
-recommendation list isolation T-1082; native focus edges T-1083; named-software
+recommendation list isolation T-1082 (now merged); native focus edges T-1083; named-software
 server/platform identity T-1084; punctuation-key layout recovery T-1085.
-Accepted scope/UI/version fixes are not reported again.
+Accepted scope/UI/version and response-isolation fixes are not reported again. Later independent boundary findings already have open fix owners: selected-SKU price-comparison identity T-1092 and cached baseline original/hash/identity validation T-1093. Current commercial arrays remain empty, and no genuine website response is claimed.
 
 One additional issue has no open fix owner. Agflow searches for Business Standard
 and Microsoft365 found no existing plan-specific fix. The
@@ -156,3 +156,5 @@ bash scripts/check.sh
 Use another matching Playwright/Python/Chromium installation on a different host.
 Helpers overwrite their outputs and report the current revision. `probe_cli.py`
 builds the fixture at data/index, so run it before the full build when reproducing.
+
+Artifact verification confirms 86 requirement-status rows, all AC-1–13, 12 valid PNGs (four visually inspected equivalent screen states), 59 HTTP probes, server cleanup, valid local document links and only owned authored paths. Raw JSON evidence is retained without replacing missing website/HTTP quality with synthetic figures.

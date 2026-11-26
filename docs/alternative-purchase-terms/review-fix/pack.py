@@ -3,6 +3,7 @@
 import argparse
 import gzip
 import hashlib
+import io
 import json
 import shutil
 from pathlib import Path
@@ -14,6 +15,16 @@ def sha(raw):
 
 def encode(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False).encode()
+
+
+def compress(raw):
+    """Match historical level-9 archives, including their portable OS=255 header."""
+    # gzip.compress defaults changed in 3.15; its 3.12 mtime=0 fast path also
+    # delegates the OS header byte to zlib. GzipFile pins that byte to 255.
+    buffer = io.BytesIO()
+    with gzip.GzipFile(filename="", mode="wb", fileobj=buffer, compresslevel=9, mtime=0) as out:
+        out.write(raw)
+    return buffer.getvalue()
 
 
 def changed_paths(left, right, path=""):
@@ -72,7 +83,7 @@ def verify(directory):
         raw = encode(body)
         manifest = json.loads((directory / (label + ".manifest.json")).read_text())
         assert sha(raw) == manifest["uncompressed_sha256"], label
-        assert sha(gzip.compress(raw, mtime=0)) == manifest["artifacts"][
+        assert sha(compress(raw)) == manifest["artifacts"][
             label + ".responses.json.gz"
         ], label
     changes = [
@@ -135,7 +146,7 @@ def pack(source, destination):
                 sku_changes.append({"query": left["query"], "product_key": a["product_key"],
                                     "before": a["selected_sku"], "after": b["selected_sku"]})
     shutil.copyfile(source / "before.responses.json.gz", destination / "before.responses.json.gz")
-    (destination / "changed-responses.json.gz").write_bytes(gzip.compress(encode(delta), mtime=0))
+    (destination / "changed-responses.json.gz").write_bytes(compress(encode(delta)))
     names = [label + suffix for label in ("before", "after")
              for suffix in (".metrics.json", ".manifest.json", ".md")]
     names += ["before.responses.json.gz", "changed-responses.json.gz"]

@@ -225,8 +225,7 @@ def browser_check():
                 expect(page.locator('#results h3')).to_have_text(LITERAL)
                 assert page.locator('#results h3').text_content() == LITERAL
                 expect(page.locator('#results .badge p')).to_have_text(
-                    json.dumps({'nested': [NESTED, {'text': LITERAL}]},
-                               ensure_ascii=False, separators=(',', ':'))
+                    'Подробные условия не представлены. Уточните их в источнике.'
                 )
                 assert page.locator('#results a, #recommendations a, #understanding a, '
                                     '#status a').count() == 0, key
@@ -235,7 +234,7 @@ def browser_check():
                     expect(page.locator('#results .evidence').first).to_contain_text(uri)
                 safe_state(key)
                 observations.append({'case': key, 'uri': uri, 'smart_anchors': 0,
-                                     'smart_images': 0, 'nested_conditions': 'literal'})
+                                     'smart_images': 0, 'nested_conditions': 'readable fallback'})
                 search(key, site=True)
                 assert page.locator('#results a, #status a').count() == 0, key
                 expect(page.locator('#results h3')).to_have_text(LITERAL)

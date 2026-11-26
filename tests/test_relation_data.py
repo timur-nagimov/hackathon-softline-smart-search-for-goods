@@ -3,7 +3,8 @@
 import json
 import os
 import re
-from datetime import date
+import runpy
+from datetime import UTC, date, datetime
 from pathlib import Path
 from urllib.parse import urlparse
 from xml.etree import ElementTree
@@ -130,15 +131,49 @@ def test_unavailable_finereader_has_real_alternative_without_fake_source_key():
     assert row["source_url"].startswith("https://contentai.ru/")
 
 
-def test_commercial_data_is_explicitly_unavailable():
-    # This data-only task supplies no verified commercial observations.
-    # Runtime expiry/mismatch behavior belongs to the recommendation feature tests.
+def test_commercial_data_requires_complete_current_catalog_evidence():
+    # Empty arrays are valid; future curation must pass the same strict importer.
+    validate = runpy.run_path(str(ROOT / "scripts/refresh_commercial_evidence.py"))["validate"]
+    products = {}
+    for offer in ElementTree.parse(FEED_FIXTURE).findall(".//offer"):
+        url = offer.findtext("url")
+        key = f"group:{offer.get('group_id')}" if offer.get("group_id") else f"url:{url}"
+        raw_price = offer.findtext("price")
+        variant = {
+            "sku": offer.get("id"),
+            "name": offer.findtext("name"),
+            "url": url,
+            "vendor_code": offer.findtext("vendorCode"),
+            "currency": offer.findtext("currencyId"),
+            "price": float(raw_price) if raw_price and float(raw_price) > 0 else None,
+            "available": offer.get("available") == "true",
+            "params": [
+                {"name": p.get("name"), "value": p.text, "unit": p.get("unit")}
+                for p in offer.findall("param")
+            ],
+        }
+        products.setdefault(key, {"product_key": key, "variants": []})["variants"].append(variant)
+    count = 0
     for name in ("promos", "prices"):
         value = json.loads((ROOT / f"knowledge/{name}.json").read_text())
-        assert value == [], "New observations require curation and matching integrity checks"
+        assert isinstance(value, list)
+        count += len(value)
+        seen = set()
+        for row in value:
+            assert row["kind"] == name
+            identity = (row["product_key"], row["sku"])
+            assert identity not in seen
+            seen.add(identity)
+            validate(row, list(products.values()), ROOT, datetime.now(UTC))
+    assert count <= 6
     text = (ROOT / "docs/recommendation-evidence.md").read_text()
     for rule in (
-        "2026-01-31", "unusable", "24 hours", "compatibility_badge_eligible: false",
-        "oldprice > price > 0", "Missing dates", "Any absent comparison field",
+        "2026-01-31",
+        "unusable",
+        "24 hours",
+        "compatibility_badge_eligible: false",
+        "oldprice > price > 0",
+        "Missing dates",
+        "Any absent comparison field",
     ):
         assert rule in text

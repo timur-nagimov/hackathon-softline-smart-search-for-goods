@@ -1,9 +1,11 @@
 """Import reviewed public snapshots without making network requests (stdlib only)."""
 
 import argparse
+import copy
 import hashlib
 import json
 import math
+import os
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -34,7 +36,11 @@ def fresh(value, now):
 
 
 def nonempty(value):
-    return isinstance(value, str) and value.strip() and value.lower() not in {"unknown", "?"}
+    return (
+        isinstance(value, str)
+        and value.strip()
+        and value.strip().lower() not in {"unknown", "?", "not_applicable"}
+    )
 
 
 def positive(value):
@@ -56,13 +62,24 @@ def snapshot(source, base, now):
     raw = (base / source["raw_path"]).read_bytes()
     require(hashlib.sha256(raw).hexdigest() == source["sha256"], "snapshot hash mismatch")
     require(
-        not any(s in raw.lower() for s in (b"smartcaptcha", b"access denied")), "blocked snapshot"
+        not any(
+            s in raw.lower()
+            for s in (b"captcha required", b"verify you are human", b"access denied")
+        ),
+        "blocked snapshot",
     )
     robots = source["robots"]
+    require(
+        robots["status"] == "ok" and robots["http_status"] == 200, "robots unavailable or denied"
+    )
     require(robots["source_url"] == f"https://{url.netloc}/robots.txt", "robots origin mismatch")
     fresh(robots["checked_at"], now)
     body = (base / robots["raw_path"]).read_bytes()
     require(hashlib.sha256(body).hexdigest() == robots["sha256"], "robots hash mismatch")
+    require(
+        b"user-agent:" in body.lower() and b"<html" not in body.lower(),
+        "unrecognized robots policy",
+    )
     policy = RobotFileParser()
     policy.parse(body.decode("utf-8").splitlines())
     require(policy.can_fetch("*", source["source_url"]), "source denied by robots")
@@ -168,7 +185,19 @@ def refresh(rows, products, base, output, report, now=None):
                 ),
                 "duplicate SKU",
             )
-            accepted[row["kind"]].append(row)
+            published = copy.deepcopy(row)
+            sources = [published["own_offer"]["source"]]
+            sources.append(
+                published["competitor_offer"]["source"]
+                if row["kind"] == "prices"
+                else published["source"]
+            )
+            for source in sources:
+                for capture in (source, source["robots"]):
+                    capture["raw_path"] = os.path.relpath(
+                        (base / capture["raw_path"]).resolve(), output.resolve().parent
+                    )
+            accepted[row["kind"]].append(published)
         except (ValueError, KeyError, TypeError, AttributeError, StopIteration, OSError) as error:
             rejected.append({"record": number, "reason": str(error) or "catalog identity missing"})
     output.mkdir(parents=True, exist_ok=True)

@@ -38,6 +38,8 @@ def evidence(tmp_path):
             "raw_path": "page.html",
             "sha256": hashlib.sha256(raw).hexdigest(),
             "robots": {
+                "status": "ok",
+                "http_status": 200,
                 "source_url": f"https://{host}/robots.txt",
                 "checked_at": NOW.isoformat(),
                 "raw_path": "robots.txt",
@@ -148,6 +150,17 @@ def test_robots_denial_is_enforced_offline(evidence, tmp_path):
     assert "denied by robots" in result["rejected"][0]["reason"]
 
 
+def test_robots_challenge_is_not_a_policy(evidence, tmp_path):
+    row, products = evidence
+    row["own_offer"]["source"]["robots"]["http_status"] = 429
+    assert "robots unavailable" in run_refresh(tmp_path, [row], products)["rejected"][0]["reason"]
+    row["own_offer"]["source"]["robots"]["http_status"] = 200
+    raw = b"<html>Captcha required</html>"
+    (tmp_path / "robots.txt").write_bytes(raw)
+    row["own_offer"]["source"]["robots"]["sha256"] = hashlib.sha256(raw).hexdigest()
+    assert "unrecognized robots" in run_refresh(tmp_path, [row], products)["rejected"][0]["reason"]
+
+
 @pytest.mark.parametrize("offset,accepted", [(-1, False), (1, True), (0, True)])
 def test_promo_dates_and_real_sku(evidence, tmp_path, offset, accepted):
     row, products = evidence
@@ -206,3 +219,51 @@ def test_real_cli_replaces_old_data_and_reports_gap(tmp_path):
     )
     assert json.loads(completed.stdout)["gap"]
     assert json.loads((output / "prices.json").read_text()) == []
+
+
+def test_real_cli_accepts_complete_fresh_pair(evidence, tmp_path):
+    row, products = evidence
+    captured = datetime.now(UTC).isoformat()
+    row["checked_at"] = captured
+    for offer in (row["own_offer"], row["competitor_offer"]):
+        offer["source"]["checked_at"] = captured
+        offer["source"]["robots"]["checked_at"] = captured
+    (tmp_path / "manifest.json").write_text(json.dumps([row]))
+    (tmp_path / "products.json").write_text(json.dumps(products))
+    completed = subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "scripts/refresh_commercial_evidence.py"),
+            str(tmp_path / "manifest.json"),
+            "--catalog",
+            str(tmp_path / "products.json"),
+            "--output",
+            str(tmp_path / "out"),
+            "--report",
+            str(tmp_path / "report.json"),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert json.loads(completed.stdout)["accepted"]["prices"] == 1
+    published = json.loads((tmp_path / "out/prices.json").read_text())[0]
+    commercial.validate(published, products, tmp_path, datetime.now(UTC))
+
+
+@pytest.mark.parametrize("hours,accepted", [(24, True), (24.001, False), (-0.001, False)])
+def test_each_snapshot_freshness_boundary(evidence, tmp_path, hours, accepted):
+    row, products = evidence
+    row["own_offer"]["source"]["checked_at"] = (NOW - timedelta(hours=hours)).isoformat()
+    assert run_refresh(tmp_path, [row], products)["accepted"]["prices"] == int(accepted)
+
+
+def test_public_footer_is_not_a_captcha_bypass(evidence, tmp_path):
+    row, products = evidence
+    raw = b"Public offer with SmartCaptcha footer privacy notice"
+    (tmp_path / "page.html").write_bytes(raw)
+    for offer in (row["own_offer"], row["competitor_offer"]):
+        offer["source"]["sha256"] = hashlib.sha256(raw).hexdigest()
+    assert run_refresh(tmp_path, [row], products)["accepted"]["prices"] == 1
+    row["own_offer"]["source"]["status"] = "captcha"
+    assert run_refresh(tmp_path, [row], products)["accepted"]["prices"] == 0

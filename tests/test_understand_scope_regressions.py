@@ -1,10 +1,12 @@
 """Identity regressions on genuine feed rows and explicitly synthetic adversarial rows."""
 
+import os
 from copy import deepcopy
 from pathlib import Path
 
 import pytest
 
+from search.build import load_products
 from search.feed import parse_feed
 from search.models import Product, QueryUnderstanding
 from search.understand import understand
@@ -12,6 +14,8 @@ from search.understand import understand
 
 @pytest.fixture(scope="module")
 def catalog():
+    if index := os.environ.get("SEARCH_SCOPE_PRODUCTS"):
+        return load_products(index)
     return parse_feed(Path(__file__).parent / "fixtures" / "feed_sample.xml")
 
 
@@ -56,6 +60,8 @@ def test_a2_family_excludes_genuine_third_party_mention(catalog, query):
     [
         ("офис 365", "Backup for Microsoft 365", "Other"),
         ("office 365", "Поддержка Microsoft 365", "Microsoft"),
+        ("офис 365", "Microsoft 365 Technical Support", "Other"),
+        ("офис 365", "Microsoft 365 Connector", "Other"),
         ("microsoft office", "Connector for Microsoft Office", "Other"),
         ("maxpatrol", "Integration for MaxPatrol SIEM", "Other"),
         ("мдаемон", "Миграция на MDaemon", "Other"),
@@ -66,6 +72,23 @@ def test_a2_incidental_family_mentions_remain_exactly_discoverable(catalog, quer
     products = [*catalog, incidental]
     assert incidental.product_key not in product_keys(understand(query, products))
     assert product_keys(understand(name, products)) == {incidental.product_key}
+
+
+def test_a2_family_accepts_descriptors_and_separator_variants():
+    products = [
+        Product("synthetic:cloud", "Облачная платформа Microsoft 365 Business Basic"),
+        Product("synthetic:split", "Max Patrol SIEM 10"),
+        Product("synthetic:lookalike", "MaxPatrolPlus SIEM"),
+    ]
+    assert product_keys(understand("офис 365", products)) == {"synthetic:cloud"}
+    assert product_keys(understand("maxpatrol", products)) == {"synthetic:split"}
+
+
+def test_a1_explicit_edition_is_not_fuzzily_replaced():
+    products = [Product("synthetic:special", "Example Suite Special Edition")]
+    result = understand("Example Suite Common Edition", products)
+    assert result.entities == []
+    assert result.constraints == {"edition": "common edition"}
 
 
 @pytest.mark.parametrize("query", ["windows server", "windows ser", "купить windows server"])

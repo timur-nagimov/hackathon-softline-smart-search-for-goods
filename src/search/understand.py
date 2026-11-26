@@ -41,6 +41,9 @@ def _vendor_key(name: str) -> str:
 
 def _constraints(query: str) -> dict:
     result = {}
+    # An edition is an identity requirement even when it is absent from the catalogue.
+    if match := re.search(r"\b\w+ edition\b", query):
+        result["edition"] = match[0]
     if match := re.search(r"(?<!\w)\d+\.\d+(?:\.\d+)*(?!\w)", query):
         result["version"] = match[0]
     elif match := re.search(r"\b(?:версия|версии|version)\s+(\d+)\b", query):
@@ -121,6 +124,43 @@ def _prefer_specific(candidates: list, query: str, recognized: list[str]) -> lis
 
 def _contains(text: str, phrase: str) -> bool:
     return bool(phrase) and f" {phrase} " in f" {text} "
+
+
+def _family_member(product: Product, family: str) -> bool:
+    """A family starts the identity, optionally after a catalogue display descriptor.
+
+    A mention inside another product's name is compatibility evidence, not identity.
+    Exact catalogue-name lookup remains independent of this expansion rule.
+    """
+    name = normalize(product.name)
+    name = re.sub(r"^(?:операционная система|облачная платформа|программа|по) ", "", name)
+    phrase = normalize(family)
+    # Sources may omit the vendor (Windows Server vs Microsoft Windows Server).
+    vendor = " ".join(word for word in normalize(product.vendor).split() if word not in _LEGAL)
+    if vendor and not _contains(phrase, vendor) and name.startswith(vendor + " "):
+        name = name[len(vendor) + 1 :]
+    words = name.split()
+    starts_family = any(
+        compact(phrase) == "".join(words[:end]) for end in range(1, len(words) + 1)
+    )
+    return starts_family and not re.search(
+        r"\bsupport\b|поддерж\w*|сопровожд\w*|\bcompatible\b|совместим\w*|"
+        r"\bconnector\b|коннектор\w*|\bintegration\b|интеграц\w*",
+        name,
+    )
+
+
+def _source_prefix(query: str, phrase: str) -> bool:
+    """Complete only a multiword source's final token, after at least three letters."""
+    words = _identity(query).split()
+    source_words = phrase.split()
+    return (
+        len(words) >= 2
+        and len(words) == len(source_words)
+        and words[:-1] == source_words[:-1]
+        and len(words[-1]) >= 3
+        and source_words[-1].startswith(words[-1])
+    )
 
 
 @lru_cache(maxsize=256)
@@ -264,8 +304,7 @@ def _resolve(row: dict, products: Sequence[Product], definitions: dict) -> list[
         return [
             dict(common, kind="product", product_key=p.product_key, name=p.name, family=name)
             for p in products
-            if _contains(normalize(p.name), normalize(name))
-            or compact(name) in _joined_spans(normalize(p.name))
+            if _family_member(p, name)
         ]
     if namespace == "vendor":
         vendors = dict.fromkeys(
@@ -288,6 +327,12 @@ def _resolve(row: dict, products: Sequence[Product], definitions: dict) -> list[
         if len(vendors) == 1:
             scope["vendor"] = vendors.pop()
     members = _category_members(name, scope, products)
+    if name == "server-software" and row.get("vendor"):
+        # A vendor's named server OS is narrower than the shared server-software target.
+        members = [p for p in members if _family_member(p, row["source"])]
+        # Windows Server licences for clients/accessories are not the operating system.
+        if _contains(normalize(row["source"]), "windows"):
+            members = [p for p in members if _semantic_member("windows-os", p)]
     entity = dict(
         common,
         kind="category",
@@ -306,7 +351,11 @@ def _resolve(row: dict, products: Sequence[Product], definitions: dict) -> list[
 def understand(
     query: str, products: Sequence[Product], knowledge_dir: str | Path = "knowledge"
 ) -> QueryUnderstanding:
-    """Interpret query without changing products, SKU names or license requirements."""
+    """Interpret query without changing products, SKU names or license requirements.
+
+    constraints.edition retains a normalized '<label> edition' identity. An absent
+    explicit edition yields no substituted product entity and never triggers fuzzy repair.
+    """
     normalized = normalize(query)
     result = QueryUnderstanding(normalized, constraints=_constraints(normalized))
     if query != normalized:
@@ -324,10 +373,13 @@ def understand(
                 definitions[row["target"]] = row
     entity_text = _entity_text(normalized)
     identity = _identity(entity_text)
+    edition = _constraints(entity_text).get("edition")
     # A candidate stores priority, phrase length, mechanism, entities and optional provenance.
     candidates = []
     for product in products:
         phrase = normalize(product.name)
+        if edition and not _contains(phrase, edition):
+            continue
         # A full exact catalogue name remains exact even if it contains a platform phrase.
         if match := ((100, "exact") if normalized == phrase else _match(entity_text, phrase)):
             score, label = match
@@ -371,6 +423,13 @@ def understand(
     for row in rows:
         phrase = normalize(row["source"])
         match = _match(entity_text, phrase)
+        if (
+            not match
+            and row["target"].startswith("category:")
+            and row.get("vendor")
+            and _source_prefix(entity_text, phrase)
+        ):
+            match = (95, "prefix")
         if not match:
             continue
         score, label = match
@@ -382,6 +441,15 @@ def understand(
         if score >= 95:
             recognized.append(phrase)
         entities = _resolve(row, products, definitions)
+        if edition:
+            entities = [
+                entity
+                for entity in entities
+                if entity["kind"] != "product" or _contains(normalize(entity["name"]), edition)
+            ]
+            # Unknown explicit editions also suppress shorter aliases and vendor matches.
+            if not entities:
+                recognized.append(identity)
         if not entities:
             continue
         if compact(identity) == compact(phrase):
@@ -411,7 +479,7 @@ def understand(
         )
     else:
         # An explicit known family missing from the catalogue is not a spelling error.
-        selected = [] if recognized else _fuzzy(identity, products, rows, definitions)
+        selected = [] if recognized or edition else _fuzzy(identity, products, rows, definitions)
     seen = set()
     for _, _, label, entities, row in selected:
         if row:

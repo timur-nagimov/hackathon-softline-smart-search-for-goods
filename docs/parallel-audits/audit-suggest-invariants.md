@@ -99,7 +99,11 @@ SHA-256 at capture:
 - production suggest.py: `c82f755dce80659db8440a454c0986cf654daa7edc6c87aebaf013f41511dbf7`
 - dedicated test: `bce84e3197dd909d4008421e306efbb68c1c68c740668bb436810c7f5636dd49`
 
-Validation results: pending canonical completion.
+Validation results: **passed**. Unfiltered `bash scripts/check.sh` exited 0:
+Ruff reported `All checks passed!`; pytest reported **4,597 passed, 1 warning
+in 861.64 s (0:14:21)**. The full command took 875.480 s. Its start revision was
+`b62aedd8243f25212c6d1023929a84ef18b8d173`; subsequent audit commits only update
+this report. No tests were filtered, weakened, skipped or disabled by this audit.
 
 ### Verification after the second runner restart
 
@@ -116,8 +120,10 @@ source row, response, expected key, HTTP status and error type against the prese
 capture below: all equal, excluding only revision/Python/platform metadata and
 the temporary missing-directory error path. The original capture remains intact;
 this comparison does not reconstruct or replace historical evidence. The fresh
-unfiltered canonical run collects 4,597 tests; its final result follows here when
-complete. A Starlette TestClient deprecation warning is present on this runtime.
+unfiltered canonical run collected and passed all 4,597 tests, including the
+17 dedicated audit cases. A Starlette TestClient deprecation warning is present
+on this runtime. The run's full log and exit/runtime record were saved locally as
+`.agflow/run/T-1311-check.log` and `.agflow/run/T-1311-check-status.json`.
 
 ## Complete captured outputs
 

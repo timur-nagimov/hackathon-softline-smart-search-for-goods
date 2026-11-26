@@ -1,0 +1,497 @@
+"""Offline, evidence-preserving query interpretation over the supplied catalogue."""
+
+import re
+from collections.abc import Sequence
+from functools import lru_cache
+from pathlib import Path
+
+from rapidfuzz import fuzz, process
+
+from search.knowledge import evidence, load_knowledge, mechanism
+from search.models import Product, QueryUnderstanding
+from search.normalize import compact, correct_layout, lemmas, normalize, transliterate
+
+_COUNT = (
+    r"(\d+)\s+(пользовател\w*|человек\w*|сотрудник\w*|users?\b|компьютер\w*|"
+    r"устройств\w*|пк\b|devices?\b|узл\w*)"
+)
+_TERM = r"(?:на\s+)?(\d+)\s+(год\w*|лет\b|месяц\w*|мес\b|years?\b|months?\b)"
+_STOP = {"купить", "нужен", "нужна", "нужны", "для", "на", "в", "с", "и", "лицензия"}
+_LEGAL = {
+    "ооо",
+    "ао",
+    "зао",
+    "пао",
+    "оао",
+    "ltd",
+    "limited",
+    "inc",
+    "corporation",
+    "corp",
+    "llc",
+    "программы",
+    "и",
+    "лицензии",
+}
+
+
+def _vendor_key(name: str) -> str:
+    return "".join(word for word in normalize(name).split() if word not in _LEGAL)
+
+
+def _constraints(query: str) -> dict:
+    result = {}
+    if match := re.search(r"(?<!\w)\d+\.\d+(?:\.\d+)*(?!\w)", query):
+        result["version"] = match[0]
+    elif match := re.search(r"\b(?:версия|версии|version)\s+(\d+)\b", query):
+        result["version"] = match[1]
+    if match := re.search(r"\b(20\d{2})\b", query):
+        result["year"] = int(match[1])
+    if match := re.search(_TERM, query):
+        result["duration_months"] = int(match[1]) * (
+            1 if match[2].startswith(("ме", "month")) else 12
+        )
+    for match in re.finditer(_COUNT, query):
+        key = "users" if match[2].startswith(("польз", "человек", "сотруд", "user")) else "devices"
+        result[key] = int(match[1])
+    os_patterns = {
+        "Astra Linux": r"\b(?:astra|астра|астре|астру)\b",
+        "Linux": r"\b(?:linux|линукс\w*)\b",
+        "Windows": r"\b(?:windows|винд\w*)\b",
+        "macOS": r"\b(?:macos|mac os)\b",
+        "Android": r"\b(?:android|андроид\w*)\b",
+        "РЕД ОС": r"\bред ос\b",
+    }
+    operating_systems = [os for os, pattern in os_patterns.items() if re.search(pattern, query)]
+    if "Astra Linux" in operating_systems and "Linux" in operating_systems:
+        operating_systems.remove("Linux")
+    if operating_systems:
+        result["os"] = operating_systems
+    if re.search(r"\b(?:продлен\w*|renewal|renew)\b", query):
+        result["license_type"] = "renewal"
+    elif re.search(r"\b(?:новая|новую|новой|первичная|new)\s+(?:лиценз\w*|license)\b", query):
+        result["license_type"] = "new"
+    return result
+
+
+def _identity(query: str) -> str:
+    """Remove purchase qualifiers, retaining unknown edition/plan identifiers."""
+    text = re.sub(_COUNT, " ", query)
+    text = re.sub(_TERM, " ", text)
+    text = re.sub(r"\b(?:продлен\w*|renewal|renew|новая|новую|новой|первичная|new)\b", " ", text)
+    text = re.sub(r"\b(?:версия|версии|version)\s+\d+\b", " ", text)
+    text = re.sub(r"\b(?:20\d{2}|\d+\.\d+(?:\.\d+)*)\b", " ", text)
+    return " ".join(word for word in text.split() if word not in _STOP)
+
+
+def _entity_text(query: str) -> str:
+    """An explicit platform requirement is not another requested product identity."""
+    platform = (
+        r"(?:astra linux|астра линукс|astra|астр[аеу]|linux|линукс\w*|windows|винд\w*|"
+        r"macos|mac os|android|андроид\w*|ред ос)"
+    )
+    return normalize(re.sub(rf"\b(?:на|под|для|on|under)\s+{platform}\b", " ", query))
+
+
+def _prefer_specific(candidates: list, query: str, recognized: list[str]) -> list:
+    """A recognized longer name wins over its shorter organiser-preference prefix.
+
+    Only exact/separator matches qualify; fuzzy, transliteration and layout guesses
+    cannot suppress an exact name. Extra task words do not change this ordering.
+    """
+
+    def phrase(candidate: tuple) -> str:
+        return normalize(candidate[4]["source"] if candidate[4] else candidate[3][0]["matched"])
+
+    reliable = recognized + [
+        phrase(candidate)
+        for candidate in candidates
+        if (match := _match(query, phrase(candidate))) and match[0] >= 95
+    ]
+    return [
+        candidate
+        for candidate in candidates
+        if not any(
+            len(compact(longer)) > len(compact(phrase(candidate)))
+            and compact(longer).startswith(compact(phrase(candidate)))
+            for longer in reliable
+        )
+    ]
+
+
+def _contains(text: str, phrase: str) -> bool:
+    return bool(phrase) and f" {phrase} " in f" {text} "
+
+
+@lru_cache(maxsize=256)
+def _joined_spans(query: str) -> set[str]:
+    words = query.split()
+    return {
+        "".join(words[start:end])
+        for start in range(len(words))
+        for end in range(start + 1, len(words) + 1)
+    }
+
+
+@lru_cache(maxsize=256)
+def _query_forms(query: str) -> tuple:
+    return (
+        _joined_spans(query),
+        lemmas(query),
+        [normalize(correct_layout(query, direction)) for direction in ("ru_to_en", "en_to_ru")],
+        transliterate(query),
+    )
+
+
+@lru_cache(maxsize=65536)
+def _match(query: str, phrase: str) -> tuple[int, str] | None:
+    if _contains(query, phrase):
+        return (100, "exact")
+    joined, morphology, layouts, translit = _query_forms(query)
+    # Joining applies to whole token spans, never arbitrary substrings.
+    if phrase.replace(" ", "") in joined:
+        return (95, "normalization")
+    if _contains(morphology, lemmas(phrase)):
+        return (90, "morphology")
+    for layout in layouts:
+        if _contains(layout, phrase):
+            return (85, "layout")
+    if _contains(translit, transliterate(phrase)):
+        return (80, "translit")
+    return None
+
+
+def _semantic_member(slug: str, product: Product) -> bool:
+    """Require a product identity; raw ancestor labels are not semantic membership."""
+    name = normalize(product.name)
+    leaf = normalize(product.category_path[-1]) if product.category_path else ""
+    patterns = {
+        "servers": (
+            r"^(?:(?:rack|tower|стоечный|напольный) )?"
+            r"(?:сервер|микросервер|server|microserver|superserver)\b"
+        ),
+        "notebooks": r"^(?:ноутбук|notebook|laptop)\b",
+        "network-switches": r"^(?:коммутатор|switch)\b",
+        "windows-os": (
+            r"^(?:операционная система )?(?:microsoft )?windows"
+            r"(?:$| (?:\d+\b|server\b|multipoint\b|e[35]\b))"
+        ),
+        "office-suites": (
+            r"^(?:облачная платформа )?"
+            r"(?:microsoft (?:office|365)\b|мойофис\b|р7 офис\b)"
+        ),
+        "server-software": r"сервер|\bserver\b",
+        "remote-access": r"^(?:удален\w* доступ|remote|anydesk|teamviewer|rudesktop|rms)\b",
+    }
+    exclusions = {
+        "servers": (
+            r"шасси|опци\w*|комплект|процессор|память|блок питания|рейк|chassis|"
+            r"\boptions?\b|рабочая станция|workstation"
+        ),
+        "windows-os": r"\bcal\b|remote desktop services|rights management|external connector",
+        "office-suites": (
+            r"security|audit|control management|outlook|publisher|word|excel|"
+            r"powerpoint|access|почта|mail"
+        ),
+        "antivirus": r"services|услуг|safe kids|password|менеджер паролей",
+    }
+    if slug in exclusions and re.search(exclusions[slug], name):
+        return False
+    if slug == "antivirus":
+        # Only the functional leaf, never the broad 'Антивирусы и безопасность' ancestor.
+        return bool(
+            re.fullmatch(r"антивирусы?(?: для .+)?", leaf)
+            or re.search(
+                r"\b(?:антивирус\w*|antivirus|anti virus|endpoint security|endpoint protection|"
+                r"small office security)\b",
+                name,
+            )
+        )
+    return bool(re.search(patterns[slug], name)) if slug in patterns else True
+
+
+def _category_members(slug: str, scope: dict, products: Sequence[Product]) -> list[Product]:
+    # Semantic scopes are not feed IDs. Explicit feed IDs remain separate filters.
+    semantic_categories = {
+        "servers",
+        "notebooks",
+        "network-switches",
+        "antivirus",
+        "windows-os",
+        "office-suites",
+        "server-software",
+        "remote-access",
+    }
+    members = []
+    for product in products:
+        if scope.get("product_type") and product.product_type != scope["product_type"]:
+            continue
+        if scope.get("vendor") and _vendor_key(scope["vendor"]) != _vendor_key(product.vendor):
+            continue
+        if scope.get("category_id") and scope["category_id"] not in product.category_ids:
+            continue
+        if scope.get("product_keys") and product.product_key not in scope["product_keys"]:
+            continue
+        if not _semantic_member(slug, product):
+            continue
+        # Unrecognised semantic categories require explicit catalogue hints.
+        if (
+            slug not in semantic_categories
+            and not scope.get("category_id")
+            and not scope.get("product_keys")
+        ):
+            continue
+        members.append(product)
+    return members
+
+
+def _resolve(row: dict, products: Sequence[Product], definitions: dict) -> list[dict]:
+    target = row["target"]
+    namespace, name = target.split(":", 1)
+    common = {
+        "target": target,
+        "relation": row["type"],
+        "scope": row["scope"],
+        "evidence_status": row["evidence_status"],
+    }
+    if namespace == "group":
+        return [
+            dict(common, kind="product", product_key=p.product_key, name=p.name)
+            for p in products
+            if p.product_key == target
+        ]
+    if namespace == "family":
+        return [
+            dict(common, kind="product", product_key=p.product_key, name=p.name, family=name)
+            for p in products
+            if _contains(normalize(p.name), normalize(name))
+            or compact(name) in _joined_spans(normalize(p.name))
+        ]
+    if namespace == "vendor":
+        vendors = dict.fromkeys(
+            p.vendor for p in products if _vendor_key(p.vendor) == _vendor_key(name)
+        )
+        return [dict(common, kind="vendor", vendor=vendor, name=vendor) for vendor in vendors]
+    scope = {**definitions.get(target, {}), **row}
+    if scope.get("vendor") and not any(
+        _vendor_key(p.vendor) == _vendor_key(scope["vendor"]) for p in products
+    ):
+        # Canonical vendor labels can differ from the feed. Infer only from a unique
+        # vendor of the exact named software family, retaining the supplied scope evidence.
+        vendors = {
+            p.vendor
+            for p in products
+            if p.vendor
+            and p.product_type == scope.get("product_type")
+            and _contains(normalize(p.name), normalize(row["source"]))
+        }
+        if len(vendors) == 1:
+            scope["vendor"] = vendors.pop()
+    members = _category_members(name, scope, products)
+    entity = dict(
+        common,
+        kind="category",
+        name=name,
+        semantic_category=name,
+        product_type=scope.get("product_type"),
+        product_keys=[p.product_key for p in members],
+        category_ids=list(dict.fromkeys(c for p in members for c in p.category_ids)),
+    )
+    for field in ("category_id", "vendor"):
+        if field in scope:
+            entity[field] = scope[field]
+    return [entity]
+
+
+def understand(
+    query: str, products: Sequence[Product], knowledge_dir: str | Path = "knowledge"
+) -> QueryUnderstanding:
+    """Interpret query without changing products, SKU names or license requirements."""
+    normalized = normalize(query)
+    result = QueryUnderstanding(normalized, constraints=_constraints(normalized))
+    if query != normalized:
+        result.mechanisms.append("normalization")
+    if not normalized:
+        return result
+    rows = load_knowledge(knowledge_dir)
+    definitions = {}
+    recognized = []
+    for row in rows:
+        if row["target"].startswith("category:") and "product_type" in row:
+            previous = definitions.get(row["target"])
+            # A vendor-specific expression must not narrow every expression for the category.
+            if previous is None or (previous.get("vendor") and not row.get("vendor")):
+                definitions[row["target"]] = row
+    entity_text = _entity_text(normalized)
+    identity = _identity(entity_text)
+    # A candidate stores priority, phrase length, mechanism, entities and optional provenance.
+    candidates = []
+    for product in products:
+        phrase = normalize(product.name)
+        # A full exact catalogue name remains exact even if it contains a platform phrase.
+        if match := ((100, "exact") if normalized == phrase else _match(entity_text, phrase)):
+            score, label = match
+            candidates.append(
+                (
+                    score
+                    + (10 if label == "exact" else 0)
+                    + (8 if compact(identity) == compact(phrase) else 0),
+                    len(phrase),
+                    label,
+                    [
+                        {
+                            "kind": "product",
+                            "product_key": product.product_key,
+                            "name": product.name,
+                            "matched": phrase,
+                        }
+                    ],
+                    None,
+                )
+            )
+    for vendor in dict.fromkeys(p.vendor for p in products if p.vendor):
+        if match := _match(entity_text, normalize(vendor)):
+            score, label = match
+            candidates.append(
+                (
+                    score,
+                    len(normalize(vendor)),
+                    label,
+                    [
+                        {
+                            "kind": "vendor",
+                            "vendor": vendor,
+                            "name": vendor,
+                            "matched": vendor,
+                        }
+                    ],
+                    None,
+                )
+            )
+    for row in rows:
+        phrase = normalize(row["source"])
+        match = _match(entity_text, phrase)
+        if not match:
+            continue
+        score, label = match
+        # Company/plan history only applies to its full name, not longer conflicting plans.
+        if row["type"] in {"former_name", "successor"} and identity != phrase:
+            continue
+        if phrase.isdigit() and identity != phrase:
+            continue
+        if score >= 95:
+            recognized.append(phrase)
+        entities = _resolve(row, products, definitions)
+        if not entities:
+            continue
+        if compact(identity) == compact(phrase):
+            score += 8
+        if label == "exact" and row["target"].startswith("category:"):
+            scope = definitions.get(row["target"], {})
+            if scope.get("category_id") or scope.get("product_keys"):
+                # Explicit vendor/category acceptance scope outranks coincidental product names.
+                score += 20
+        label = mechanism(row) if label == "exact" else label
+        for entity in entities:
+            entity["matched"] = row["source"]
+        candidates.append((score, len(phrase), label, entities, row))
+    # Prefer the most specific exact expression; corrections cannot override exact vocabulary.
+    candidates = _prefer_specific(candidates, entity_text, recognized)
+    candidates.sort(key=lambda candidate: (candidate[0], candidate[1]), reverse=True)
+    if candidates:
+        top = candidates[0]
+        selected = [top]
+        # Keep an exact historical product first and the directed rename as separate evidence.
+        selected.extend(
+            c
+            for c in candidates[1:]
+            if c[4]
+            and c[4]["type"] in {"former_name", "successor"}
+            and identity == normalize(c[4]["source"])
+        )
+    else:
+        # An explicit known family missing from the catalogue is not a spelling error.
+        selected = [] if recognized else _fuzzy(identity, products, rows, definitions)
+    seen = set()
+    for _, _, label, entities, row in selected:
+        if row:
+            source = evidence(row)
+            if source not in result.sources:
+                result.sources.append(source)
+        for entity in entities:
+            if row and row["type"] == "successor":
+                entity["kind"] = "successor"
+            entity["mechanism"] = label
+            key = (
+                entity["kind"],
+                entity.get("product_key"),
+                entity.get("vendor"),
+                entity.get("semantic_category"),
+            )
+            if key not in seen:
+                result.entities.append(entity)
+                seen.add(key)
+        if label not in result.mechanisms:
+            result.mechanisms.append(label)
+    primary = next((e for e in result.entities if e["kind"] != "successor"), None)
+    if "layout" in result.mechanisms:
+        for direction in ("ru_to_en", "en_to_ru"):
+            for key, value in _constraints(
+                normalize(correct_layout(normalized, direction))
+            ).items():
+                result.constraints.setdefault(key, value)
+    if primary:
+        if primary["kind"] == "category":
+            result.intent = (
+                "hardware_category"
+                if primary.get("product_type") == "электроника"
+                else "software_category"
+            )
+        else:
+            result.intent = primary["kind"]
+    if result.intent == "software_category" and (
+        "users" in result.constraints or "devices" in result.constraints
+    ):
+        result.intent = "task"
+    return result
+
+
+def _fuzzy(identity: str, products: Sequence[Product], rows: list[dict], definitions: dict) -> list:
+    """Thresholded spelling candidates from real names, vendors and directed aliases."""
+    if len(identity) < 5 or not any(char.isalpha() for char in identity):
+        return []
+    vocabulary = {}
+    for product in products:
+        vocabulary.setdefault(normalize(product.name), []).append((product, None))
+        if product.vendor:
+            vocabulary.setdefault(normalize(product.vendor), []).append((None, product.vendor))
+    for row in rows:
+        if row["type"] in {"alias", "slang"}:
+            vocabulary.setdefault(normalize(row["source"]), []).append((None, row))
+    matches = process.extract(
+        identity, vocabulary.keys(), scorer=fuzz.ratio, score_cutoff=84, limit=3
+    )
+    selected = []
+    for phrase, score, _ in matches:
+        if matches[0][1] - score > 3:
+            continue
+        for product, reference in vocabulary[phrase]:
+            row = reference if isinstance(reference, dict) else None
+            if product:
+                entities = [
+                    {
+                        "kind": "product",
+                        "product_key": product.product_key,
+                        "name": product.name,
+                        "matched": phrase,
+                    }
+                ]
+            elif row:
+                entities = _resolve(row, products, definitions)
+            else:
+                entities = [
+                    {"kind": "vendor", "vendor": reference, "name": reference, "matched": phrase}
+                ]
+            if entities:
+                selected.append((score, len(phrase), "typo", entities, row))
+    return selected

@@ -194,6 +194,7 @@ def audit_case(case, response, products, inspection=None):
         "id": case["id"],
         "query": case["query"],
         "constraints": case["constraints"],
+        "query_understanding": response.get("understanding"),
         "expected_configuration": case["expectation"],
         "acceptable_skus": case["acceptable_skus"],
         "product_key": case["product_key"],
@@ -314,6 +315,7 @@ def run_audit(cases, products, manifest, search_fn, index_dir=None):
         status: sum(r["status"] == status for r in rows)
         for status in ("satisfied", "violated", "unverified")
     }
+    answerable = [r for r in rows if r["expected_configuration"] == "satisfiable"]
     return {
         "schema_version": 1,
         "case_version": manifest["version"],
@@ -329,6 +331,9 @@ def run_audit(cases, products, manifest, search_fn, index_dir=None):
         "Exact advertised counts; unknown fields unverified. No product-metric changes.",
         "configuration_counts": dict(Counter(c["expectation"] for c in cases)),
         "selected_sku_counts": dict(Counter(r.get("sku_match_status", "violated") for r in rows)),
+        "satisfiable_configuration_counts": {
+            status: sum(r["status"] == status for r in answerable) for status in counts
+        },
         "cases": rows,
     }
 

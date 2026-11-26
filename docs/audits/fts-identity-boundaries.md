@@ -1,9 +1,52 @@
 # SQLite identity-boundary audit
 
+## Completed rerun: 2026-11-26 16:45 UTC
+
+Application base `8803f7f` includes the reviewed T-1153 fix; merged into this
+branch as `1eb706b`. Validation ran on committed tree `3d61570` without source,
+fixture, test or measurement-input edits during the run. **Observed status:
+passing.** This is a dated manual observation, not a generated status report;
+future empty or failing reruns cannot inherit it.
+
+- Focused public retrieval audit: **22 passed in 3.38 s**, exit 0.
+- Required `bash scripts/check.sh`: Ruff passed; **2941 passed, 1 warning in
+  276.92 s**, exit 0. The complete local log is
+  `.agflow/run/fts-boundaries-resumed-check.log` (ignored).
+  The warning is FastAPI/Starlette's existing `httpx` TestClient deprecation.
+- Empty-selector control: **22 deselected in 0.08 s**, exit 5; no success claim.
+- The same 20 distinct inputs and both independent marker-typo tests remain.
+  The typo tests passed unchanged: Common Edition is retained and neither memory
+  nor actual built SQLite retrieval returns a contradictory relevant identity.
+- Five exact expected constraint mappings now additionally assert the documented
+  `unavailable_identity` value for absent Astra Common/MaxPatrol VM/SIEM identities.
+  All prior edition, OS, type, top-product and conflict assertions remain intact.
+  Before that expectation update, the resumed focused run was 17 passed/5 failed
+  solely on the additional metadata; it is not counted as a passing run.
+- Per-query JSON/SQLite SHA-256 equality, genuine explained distinct cards,
+  four-card minimum, available identity dominance, and JSON-only/missing-directory
+  fallback checks all pass. There are no newly observed production defects.
+
+The fixture SHA-256 below was rechecked. Source/test hashes also remained
+identical before and after the complete check:
+
+| File | SHA-256 |
+| --- | --- |
+| `src/search/understand.py` | `e03262140f577c86fd32aaa35794a0e81f4d89d589482856b6f5e07cfcbb2b6c` |
+| `src/search/rank.py` | `1593078cfeaea8194e24dcbe4f3ff21a6474d805ad32b2a49dbd7204681fc58f` |
+| `tests/test_fts_identity_boundaries.py` | `fea0ce8b866c1cb83006d6d6ed8775ee00faea0af73c98df5ceed428ea433037` |
+
+The observations below are archived evidence of the original failure and its
+deduplication, not the outcome of this completed rerun. No production or shared
+wiring changes belong to this audit. It makes no full-catalog quality or latency
+claim and does not independently read benchmark/held-out data; the required
+project check executes its existing project tests.
+
+## Archived observation before T-1153
+
 Historical observation: 2026-11-26 14:34 UTC, application base `697ba31`,
 audit tests `eb8081d`. This is a dated manual audit, not a generated current-success
 report. Rerun commands below to obtain current results; an empty or failing run
-cannot inherit these observations. **Overall status: failing identity boundary,
+cannot inherit these observations. **Historical status: failing identity boundary,
 awaiting T-1153.** No production fix is included in T-1144.
 
 ## Scope and reproduction

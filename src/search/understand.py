@@ -30,6 +30,20 @@ _TERM = (
     r"(?:\s*e[\d.,/⁄+\-−e]*(?:\s+[\d.,/⁄+\-−e]+)*)?)\s*"
     r"(год(?:а|у|ов|ом|ами|ах)?|лет|месяц(?:а|ы|ев|у|ем|ами|ах)?|мес|years?|months?)\b"
 )
+# Inspect optical dimensions before normalization separates model/unit tokens and
+# discards range dashes. The unit licenses the whole numeric range, not just its
+# last endpoint. This view is only for constraints; identity/display text is kept.
+_OPTICAL_NUMBER = r"\d+(?:[.,]\d+)?"
+_OPTICAL_UNIT = r"(?:mm|мм|nm|нм)\b"
+# NFKC maps the nonbreaking hyphen to U+2010, not ASCII '-'. Keep
+# Unicode hyphens/dashes and tilde range notation inside the unit-bound span.
+_OPTICAL_RANGE = r"[-‐‑‒–—―−~∼〜]"
+_OPTICAL_MEASUREMENT = (
+    rf"(?<![\d.,]){_OPTICAL_NUMBER}\s*"
+    rf"(?:{_OPTICAL_UNIT}\s*)?"
+    rf"(?:{_OPTICAL_RANGE}\s*{_OPTICAL_NUMBER}\s*)?{_OPTICAL_UNIT}"
+)
+_VERSION_MARKER = r"\b(?:версия|версии|version)\s*"
 _LICENSE_NOUN = r"(?:лиценз\w*|license)"
 _NEW_LICENSE = rf"\b(?:новая|новую|новой|первичная|new)\s+{_LICENSE_NOUN}\b"
 _RENEWAL = r"(?:продлен\w*|renewal|renew)"
@@ -72,7 +86,16 @@ def _constraints(query: str, *, term_query: str | None = None) -> dict:
     # syntax first; only the remaining text can supply a product version/year.
     numeric_text = unicodedata.normalize("NFKC", term_query if term_query is not None else query)
     numeric_text = numeric_text.casefold()
-    version_text = normalize(re.sub(_TERM, " ", numeric_text))
+    version_text = re.sub(_TERM, " ", numeric_text)
+    version_text = re.sub(
+        _OPTICAL_MEASUREMENT,
+        # Explicit version syntax remains authoritative even next to a unit.
+        lambda match: match[0] if re.search(
+            rf"{_VERSION_MARKER}$", version_text[:match.start()]
+        ) else " ",
+        version_text,
+    )
+    version_text = normalize(version_text)
     if match := re.search(r"(?<!\w)\d+\.\d+(?:\.\d+)*(?!\w)", version_text):
         result["version"] = match[0]
     elif match := re.search(r"\b(?:версия|версии|version)\s+(\d+)\b", version_text):

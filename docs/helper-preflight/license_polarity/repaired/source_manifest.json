@@ -1,0 +1,19 @@
+{
+  "commit": "bf3ad7158d4673e44efe7824f2f9e4f6e79f1933",
+  "path": "src/search/license_polarity.py",
+  "git_blob": "a9a4ddb31d65053ed9a87523e47aff2cf5b2299e",
+  "size_bytes": 6357,
+  "sha256": "e75935b20094ea50c88d99e6965c2d3bdfa1978ddd7ae4902055aaf4ab4119d8",
+  "acquisition": "git show <commit>:<path>; no author workspace used",
+  "independent_pins": "T-1383 repair continuation / operator message 4041",
+  "author_context": {
+    "tests/test_license_polarity_parser.py": {
+      "size_bytes": 9678,
+      "sha256": "d044ea3e96324ec327292000a1157d1550e7c9d0207f4b1c97e4d88db4d885c3"
+    },
+    "docs/license-polarity-parser.md": {
+      "size_bytes": 5486,
+      "sha256": "080a789b7665257f107628a69cc982871bd0ce3820699fad0593363413437bea"
+    }
+  }
+}

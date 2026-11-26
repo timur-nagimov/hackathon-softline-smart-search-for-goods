@@ -113,6 +113,8 @@ def browser_check():
         "utc": datetime.now(UTC).isoformat(), "python": sys.version,
         "fixture_sha256": hashlib.sha256(project_path(
             "tests/fixtures/feed_sample.xml").read_bytes()).hexdigest(), "cases": []}
+    evidence["asset_sha256"] = {name: hashlib.sha256(project_path(
+        "web/" + name).read_bytes()).hexdigest() for name in ("index.html", "app.js", "style.css")}
     with real_http() as origin, sync_playwright() as pw:
         browser = pw.chromium.launch(headless=True)
         evidence["chromium"] = browser.version
@@ -123,6 +125,16 @@ def browser_check():
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.route("**/*", lambda route: route.continue_()
                        if route.request.url.startswith(origin + "/") else route.abort())
+            if "--remove-selection-guard" in sys.argv:
+                # Explicit synthetic sensitivity control; never touches an on-disk asset.
+                def altered_script(route):
+                    response = route.fetch()
+                    script = response.text()
+                    guard = "serial !== selectionSerial || "
+                    assert script.count(guard) == 1
+                    route.fulfill(response=response, body=script.replace(guard, ""))
+
+                page.route("**/app.js", altered_script)
             page.goto(origin)
 
             def settle():
@@ -291,6 +303,8 @@ def browser_check():
             browser.close()
             assert not browser.is_connected()
     evidence["cleanup"] = "Chromium disconnected; real_http server closed and thread joined"
+    assert hashlib.sha256(project_path("tests/fixtures/feed_sample.xml").read_bytes()).hexdigest() \
+        == evidence["fixture_sha256"]
     evidence["seconds"] = round(monotonic() - started, 3)
     print(json.dumps(evidence, ensure_ascii=False, indent=2))
 

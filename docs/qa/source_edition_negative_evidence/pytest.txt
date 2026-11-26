@@ -1,0 +1,634 @@
+......FFFFFFFF....FFFF......FFFFFFFF....FFFF                             [100%]
+=================================== FAILURES ===================================
+_ test_source_edition_is_justified_for_actual_selected_sku[direct-negative-en-field] _
+
+row = {'id': 'negative-en-field', 'query': 'Orchid Ledger Special Edition', 'requested_edition': 'special edition', 'allowed_statuses': ['conflict', 'unknown'], ...}
+path = 'direct'
+
+    @pytest.mark.parametrize("row", CASES, ids=lambda row: row["id"])
+    @pytest.mark.parametrize("path", ["direct", "after-search"])
+    def test_source_edition_is_justified_for_actual_selected_sku(row, path):
+        product = catalogue()
+        original = snapshot(product)
+        with TestClient(create_app(products=[product])) as client:
+            if path == "after-search":
+                response = client.get("/search", params={"q": row["query"]})
+                assert response.status_code == 200
+                constraints = response.json()["understanding"]["constraints"]
+                assert constraints["edition"] == row["requested_edition"]
+            data = select(client, row)
+            # Preserve every ordered repeated parameter, SKU title, identity and URL.
+            assert snapshot(client.app.state.by_key[KEY]) == original
+            assert snapshot(product) == original
+>           assert data["constraint_status"]["edition"] in row["allowed_statuses"], row["reason"]
+E           AssertionError: English negation of the only mentioned edition must not confirm it.
+E           assert 'match' in ['conflict', 'unknown']
+
+tests/test_source_edition_negative_evidence.py:132: AssertionError
+_ test_source_edition_is_justified_for_actual_selected_sku[direct-negative-ru-field] _
+
+row = {'id': 'negative-ru-field', 'query': 'Orchid Ledger Special Edition', 'requested_edition': 'special edition', 'allowed_statuses': ['conflict', 'unknown'], ...}
+path = 'direct'
+
+    @pytest.mark.parametrize("row", CASES, ids=lambda row: row["id"])
+    @pytest.mark.parametrize("path", ["direct", "after-search"])
+    def test_source_edition_is_justified_for_actual_selected_sku(row, path):
+        product = catalogue()
+        original = snapshot(product)
+        with TestClient(create_app(products=[product])) as client:
+            if path == "after-search":
+                response = client.get("/search", params={"q": row["query"]})
+                assert response.status_code == 200
+                constraints = response.json()["understanding"]["constraints"]
+                assert constraints["edition"] == row["requested_edition"]
+            data = select(client, row)
+            # Preserve every ordered repeated parameter, SKU title, identity and URL.
+            assert snapshot(client.app.state.by_key[KEY]) == original
+            assert snapshot(product) == original
+>           assert data["constraint_status"]["edition"] in row["allowed_statuses"], row["reason"]
+E           AssertionError: Russian negation must retain the negative meaning of the edition clause.
+E           assert 'match' in ['conflict', 'unknown']
+
+tests/test_source_edition_negative_evidence.py:132: AssertionError
+_ test_source_edition_is_justified_for_actual_selected_sku[direct-excluded-field] _
+
+row = {'id': 'excluded-field', 'query': 'Orchid Ledger Special Edition', 'requested_edition': 'special edition', 'allowed_statuses': ['conflict', 'unknown'], ...}
+path = 'direct'
+
+    @pytest.mark.parametrize("row", CASES, ids=lambda row: row["id"])
+    @pytest.mark.parametrize("path", ["direct", "after-search"])
+    def test_source_edition_is_justified_for_actual_selected_sku(row, path):
+        product = catalogue()
+        original = snapshot(product)
+        with TestClient(create_app(products=[product])) as client:
+            if path == "after-search":
+                response = client.get("/search", params={"q": row["query"]})
+                assert response.status_code == 200
+                constraints = response.json()["understanding"]["constraints"]
+                assert constraints["edition"] == row["requested_edition"]
+            data = select(client, row)
+            # Preserve every ordered repeated parameter, SKU title, identity and URL.
+            assert snapshot(client.app.state.by_key[KEY]) == original
+            assert snapshot(product) == original
+>           assert data["constraint_status"]["edition"] in row["allowed_statuses"], row["reason"]
+E           AssertionError: An explicit excluded clause cannot become affirmative from label presence.
+E           assert 'match' in ['conflict', 'unknown']
+
+tests/test_source_edition_negative_evidence.py:132: AssertionError
+_ test_source_edition_is_justified_for_actual_selected_sku[direct-negative-common-field] _
+
+row = {'id': 'negative-common-field', 'query': 'Orchid Ledger Common Edition', 'requested_edition': 'common edition', 'allowed_statuses': ['conflict', 'unknown'], ...}
+path = 'direct'
+
+    @pytest.mark.parametrize("row", CASES, ids=lambda row: row["id"])
+    @pytest.mark.parametrize("path", ["direct", "after-search"])
+    def test_source_edition_is_justified_for_actual_selected_sku(row, path):
+        product = catalogue()
+        original = snapshot(product)
+        with TestClient(create_app(products=[product])) as client:
+            if path == "after-search":
+                response = client.get("/search", params={"q": row["query"]})
+                assert response.status_code == 200
+                constraints = response.json()["understanding"]["constraints"]
+                assert constraints["edition"] == row["requested_edition"]
+            data = select(client, row)
+            # Preserve every ordered repeated parameter, SKU title, identity and URL.
+            assert snapshot(client.app.state.by_key[KEY]) == original
+            assert snapshot(product) == original
+>           assert data["constraint_status"]["edition"] in row["allowed_statuses"], row["reason"]
+E           AssertionError: Polarity must apply symmetrically to the other extracted edition label.
+E           assert 'match' in ['conflict', 'unknown']
+
+tests/test_source_edition_negative_evidence.py:132: AssertionError
+_ test_source_edition_is_justified_for_actual_selected_sku[direct-negative-en-title] _
+
+row = {'id': 'negative-en-title', 'query': 'Orchid Ledger Special Edition', 'requested_edition': 'special edition', 'allowed_statuses': ['conflict', 'unknown'], ...}
+path = 'direct'
+
+    @pytest.mark.parametrize("row", CASES, ids=lambda row: row["id"])
+    @pytest.mark.parametrize("path", ["direct", "after-search"])
+    def test_source_edition_is_justified_for_actual_selected_sku(row, path):
+        product = catalogue()
+        original = snapshot(product)
+        with TestClient(create_app(products=[product])) as client:
+            if path == "after-search":
+                response = client.get("/search", params={"q": row["query"]})
+                assert response.status_code == 200
+                constraints = response.json()["understanding"]["constraints"]
+                assert constraints["edition"] == row["requested_edition"]
+            data = select(client, row)
+            # Preserve every ordered repeated parameter, SKU title, identity and URL.
+            assert snapshot(client.app.state.by_key[KEY]) == original
+            assert snapshot(product) == original
+>           assert data["constraint_status"]["edition"] in row["allowed_statuses"], row["reason"]
+E           AssertionError: A title-only exclusion cannot prove the edition being purchased.
+E           assert 'match' in ['conflict', 'unknown']
+
+tests/test_source_edition_negative_evidence.py:132: AssertionError
+_ test_source_edition_is_justified_for_actual_selected_sku[direct-negative-ru-title] _
+
+row = {'id': 'negative-ru-title', 'query': 'Orchid Ledger Common Edition', 'requested_edition': 'common edition', 'allowed_statuses': ['conflict', 'unknown'], ...}
+path = 'direct'
+
+    @pytest.mark.parametrize("row", CASES, ids=lambda row: row["id"])
+    @pytest.mark.parametrize("path", ["direct", "after-search"])
+    def test_source_edition_is_justified_for_actual_selected_sku(row, path):
+        product = catalogue()
+        original = snapshot(product)
+        with TestClient(create_app(products=[product])) as client:
+            if path == "after-search":
+                response = client.get("/search", params={"q": row["query"]})
+                assert response.status_code == 200
+                constraints = response.json()["understanding"]["constraints"]
+                assert constraints["edition"] == row["requested_edition"]
+            data = select(client, row)
+            # Preserve every ordered repeated parameter, SKU title, identity and URL.
+            assert snapshot(client.app.state.by_key[KEY]) == original
+            assert snapshot(product) == original
+>           assert data["constraint_status"]["edition"] in row["allowed_statuses"], row["reason"]
+E           AssertionError: Russian title-only exclusion is independent of edition-field handling.
+E           assert 'match' in ['conflict', 'unknown']
+
+tests/test_source_edition_negative_evidence.py:132: AssertionError
+_ test_source_edition_is_justified_for_actual_selected_sku[direct-repeat-positive-negative] _
+
+row = {'id': 'repeat-positive-negative', 'query': 'Orchid Ledger Special Edition', 'requested_edition': 'special edition', 'allowed_statuses': ['conflict', 'unknown'], ...}
+path = 'direct'
+
+    @pytest.mark.parametrize("row", CASES, ids=lambda row: row["id"])
+    @pytest.mark.parametrize("path", ["direct", "after-search"])
+    def test_source_edition_is_justified_for_actual_selected_sku(row, path):
+        product = catalogue()
+        original = snapshot(product)
+        with TestClient(create_app(products=[product])) as client:
+            if path == "after-search":
+                response = client.get("/search", params={"q": row["query"]})
+                assert response.status_code == 200
+                constraints = response.json()["understanding"]["constraints"]
+                assert constraints["edition"] == row["requested_edition"]
+            data = select(client, row)
+            # Preserve every ordered repeated parameter, SKU title, identity and URL.
+            assert snapshot(client.app.state.by_key[KEY]) == original
+            assert snapshot(product) == original
+>           assert data["constraint_status"]["edition"] in row["allowed_statuses"], row["reason"]
+E           AssertionError: A repeated negative assertion prevents confirmation from the positive one.
+E           assert 'match' in ['conflict', 'unknown']
+
+tests/test_source_edition_negative_evidence.py:132: AssertionError
+_ test_source_edition_is_justified_for_actual_selected_sku[direct-repeat-negative-positive] _
+
+row = {'id': 'repeat-negative-positive', 'query': 'Orchid Ledger Special Edition', 'requested_edition': 'special edition', 'allowed_statuses': ['conflict', 'unknown'], ...}
+path = 'direct'
+
+    @pytest.mark.parametrize("row", CASES, ids=lambda row: row["id"])
+    @pytest.mark.parametrize("path", ["direct", "after-search"])
+    def test_source_edition_is_justified_for_actual_selected_sku(row, path):
+        product = catalogue()
+        original = snapshot(product)
+        with TestClient(create_app(products=[product])) as client:
+            if path == "after-search":
+                response = client.get("/search", params={"q": row["query"]})
+                assert response.status_code == 200
+                constraints = response.json()["understanding"]["constraints"]
+                assert constraints["edition"] == row["requested_edition"]
+            data = select(client, row)
+            # Preserve every ordered repeated parameter, SKU title, identity and URL.
+            assert snapshot(client.app.state.by_key[KEY]) == original
+            assert snapshot(product) == original
+>           assert data["constraint_status"]["edition"] in row["allowed_statuses"], row["reason"]
+E           AssertionError: Reversing source order must not erase a contradictory assertion.
+E           assert 'match' in ['conflict', 'unknown']
+
+tests/test_source_edition_negative_evidence.py:132: AssertionError
+_ test_source_edition_is_justified_for_actual_selected_sku[direct-field-title-disagree] _
+
+row = {'id': 'field-title-disagree', 'query': 'Orchid Ledger Special Edition', 'requested_edition': 'special edition', 'allowed_statuses': ['conflict', 'unknown'], ...}
+path = 'direct'
+
+    @pytest.mark.parametrize("row", CASES, ids=lambda row: row["id"])
+    @pytest.mark.parametrize("path", ["direct", "after-search"])
+    def test_source_edition_is_justified_for_actual_selected_sku(row, path):
+        product = catalogue()
+        original = snapshot(product)
+        with TestClient(create_app(products=[product])) as client:
+            if path == "after-search":
+                response = client.get("/search", params={"q": row["query"]})
+                assert response.status_code == 200
+                constraints = response.json()["understanding"]["constraints"]
+                assert constraints["edition"] == row["requested_edition"]
+            data = select(client, row)
+            # Preserve every ordered repeated parameter, SKU title, identity and URL.
+            assert snapshot(client.app.state.by_key[KEY]) == original
+            assert snapshot(product) == original
+>           assert data["constraint_status"]["edition"] in row["allowed_statuses"], row["reason"]
+E           AssertionError: An affirmative field must not hide a contradictory purchased-SKU title.
+E           assert 'match' in ['conflict', 'unknown']
+
+tests/test_source_edition_negative_evidence.py:132: AssertionError
+_ test_source_edition_is_justified_for_actual_selected_sku[direct-common-field-title-disagree] _
+
+row = {'id': 'common-field-title-disagree', 'query': 'Orchid Ledger Common Edition', 'requested_edition': 'common edition', 'allowed_statuses': ['conflict', 'unknown'], ...}
+path = 'direct'
+
+    @pytest.mark.parametrize("row", CASES, ids=lambda row: row["id"])
+    @pytest.mark.parametrize("path", ["direct", "after-search"])
+    def test_source_edition_is_justified_for_actual_selected_sku(row, path):
+        product = catalogue()
+        original = snapshot(product)
+        with TestClient(create_app(products=[product])) as client:
+            if path == "after-search":
+                response = client.get("/search", params={"q": row["query"]})
+                assert response.status_code == 200
+                constraints = response.json()["understanding"]["constraints"]
+                assert constraints["edition"] == row["requested_edition"]
+            data = select(client, row)
+            # Preserve every ordered repeated parameter, SKU title, identity and URL.
+            assert snapshot(client.app.state.by_key[KEY]) == original
+            assert snapshot(product) == original
+>           assert data["constraint_status"]["edition"] in row["allowed_statuses"], row["reason"]
+E           AssertionError: Field precedence must not hide title conflict in the reverse direction.
+E           assert 'match' in ['conflict', 'unknown']
+
+tests/test_source_edition_negative_evidence.py:132: AssertionError
+_ test_source_edition_is_justified_for_actual_selected_sku[direct-positive-field-negative-title] _
+
+row = {'id': 'positive-field-negative-title', 'query': 'Orchid Ledger Special Edition', 'requested_edition': 'special edition', 'allowed_statuses': ['conflict', 'unknown'], ...}
+path = 'direct'
+
+    @pytest.mark.parametrize("row", CASES, ids=lambda row: row["id"])
+    @pytest.mark.parametrize("path", ["direct", "after-search"])
+    def test_source_edition_is_justified_for_actual_selected_sku(row, path):
+        product = catalogue()
+        original = snapshot(product)
+        with TestClient(create_app(products=[product])) as client:
+            if path == "after-search":
+                response = client.get("/search", params={"q": row["query"]})
+                assert response.status_code == 200
+                constraints = response.json()["understanding"]["constraints"]
+                assert constraints["edition"] == row["requested_edition"]
+            data = select(client, row)
+            # Preserve every ordered repeated parameter, SKU title, identity and URL.
+            assert snapshot(client.app.state.by_key[KEY]) == original
+            assert snapshot(product) == original
+>           assert data["constraint_status"]["edition"] in row["allowed_statuses"], row["reason"]
+E           AssertionError: A selected title exclusion remains evidence even beside an affirmative field.
+E           assert 'match' in ['conflict', 'unknown']
+
+tests/test_source_edition_negative_evidence.py:132: AssertionError
+_ test_source_edition_is_justified_for_actual_selected_sku[direct-negative-field-positive-title] _
+
+row = {'id': 'negative-field-positive-title', 'query': 'Orchid Ledger Special Edition', 'requested_edition': 'special edition', 'allowed_statuses': ['conflict', 'unknown'], ...}
+path = 'direct'
+
+    @pytest.mark.parametrize("row", CASES, ids=lambda row: row["id"])
+    @pytest.mark.parametrize("path", ["direct", "after-search"])
+    def test_source_edition_is_justified_for_actual_selected_sku(row, path):
+        product = catalogue()
+        original = snapshot(product)
+        with TestClient(create_app(products=[product])) as client:
+            if path == "after-search":
+                response = client.get("/search", params={"q": row["query"]})
+                assert response.status_code == 200
+                constraints = response.json()["understanding"]["constraints"]
+                assert constraints["edition"] == row["requested_edition"]
+            data = select(client, row)
+            # Preserve every ordered repeated parameter, SKU title, identity and URL.
+            assert snapshot(client.app.state.by_key[KEY]) == original
+            assert snapshot(product) == original
+>           assert data["constraint_status"]["edition"] in row["allowed_statuses"], row["reason"]
+E           AssertionError: A selected field exclusion remains evidence beside an affirmative title.
+E           assert 'match' in ['conflict', 'unknown']
+
+tests/test_source_edition_negative_evidence.py:132: AssertionError
+_ test_source_edition_is_justified_for_actual_selected_sku[after-search-negative-en-field] _
+
+row = {'id': 'negative-en-field', 'query': 'Orchid Ledger Special Edition', 'requested_edition': 'special edition', 'allowed_statuses': ['conflict', 'unknown'], ...}
+path = 'after-search'
+
+    @pytest.mark.parametrize("row", CASES, ids=lambda row: row["id"])
+    @pytest.mark.parametrize("path", ["direct", "after-search"])
+    def test_source_edition_is_justified_for_actual_selected_sku(row, path):
+        product = catalogue()
+        original = snapshot(product)
+        with TestClient(create_app(products=[product])) as client:
+            if path == "after-search":
+                response = client.get("/search", params={"q": row["query"]})
+                assert response.status_code == 200
+                constraints = response.json()["understanding"]["constraints"]
+                assert constraints["edition"] == row["requested_edition"]
+            data = select(client, row)
+            # Preserve every ordered repeated parameter, SKU title, identity and URL.
+            assert snapshot(client.app.state.by_key[KEY]) == original
+            assert snapshot(product) == original
+>           assert data["constraint_status"]["edition"] in row["allowed_statuses"], row["reason"]
+E           AssertionError: English negation of the only mentioned edition must not confirm it.
+E           assert 'match' in ['conflict', 'unknown']
+
+tests/test_source_edition_negative_evidence.py:132: AssertionError
+_ test_source_edition_is_justified_for_actual_selected_sku[after-search-negative-ru-field] _
+
+row = {'id': 'negative-ru-field', 'query': 'Orchid Ledger Special Edition', 'requested_edition': 'special edition', 'allowed_statuses': ['conflict', 'unknown'], ...}
+path = 'after-search'
+
+    @pytest.mark.parametrize("row", CASES, ids=lambda row: row["id"])
+    @pytest.mark.parametrize("path", ["direct", "after-search"])
+    def test_source_edition_is_justified_for_actual_selected_sku(row, path):
+        product = catalogue()
+        original = snapshot(product)
+        with TestClient(create_app(products=[product])) as client:
+            if path == "after-search":
+                response = client.get("/search", params={"q": row["query"]})
+                assert response.status_code == 200
+                constraints = response.json()["understanding"]["constraints"]
+                assert constraints["edition"] == row["requested_edition"]
+            data = select(client, row)
+            # Preserve every ordered repeated parameter, SKU title, identity and URL.
+            assert snapshot(client.app.state.by_key[KEY]) == original
+            assert snapshot(product) == original
+>           assert data["constraint_status"]["edition"] in row["allowed_statuses"], row["reason"]
+E           AssertionError: Russian negation must retain the negative meaning of the edition clause.
+E           assert 'match' in ['conflict', 'unknown']
+
+tests/test_source_edition_negative_evidence.py:132: AssertionError
+_ test_source_edition_is_justified_for_actual_selected_sku[after-search-excluded-field] _
+
+row = {'id': 'excluded-field', 'query': 'Orchid Ledger Special Edition', 'requested_edition': 'special edition', 'allowed_statuses': ['conflict', 'unknown'], ...}
+path = 'after-search'
+
+    @pytest.mark.parametrize("row", CASES, ids=lambda row: row["id"])
+    @pytest.mark.parametrize("path", ["direct", "after-search"])
+    def test_source_edition_is_justified_for_actual_selected_sku(row, path):
+        product = catalogue()
+        original = snapshot(product)
+        with TestClient(create_app(products=[product])) as client:
+            if path == "after-search":
+                response = client.get("/search", params={"q": row["query"]})
+                assert response.status_code == 200
+                constraints = response.json()["understanding"]["constraints"]
+                assert constraints["edition"] == row["requested_edition"]
+            data = select(client, row)
+            # Preserve every ordered repeated parameter, SKU title, identity and URL.
+            assert snapshot(client.app.state.by_key[KEY]) == original
+            assert snapshot(product) == original
+>           assert data["constraint_status"]["edition"] in row["allowed_statuses"], row["reason"]
+E           AssertionError: An explicit excluded clause cannot become affirmative from label presence.
+E           assert 'match' in ['conflict', 'unknown']
+
+tests/test_source_edition_negative_evidence.py:132: AssertionError
+_ test_source_edition_is_justified_for_actual_selected_sku[after-search-negative-common-field] _
+
+row = {'id': 'negative-common-field', 'query': 'Orchid Ledger Common Edition', 'requested_edition': 'common edition', 'allowed_statuses': ['conflict', 'unknown'], ...}
+path = 'after-search'
+
+    @pytest.mark.parametrize("row", CASES, ids=lambda row: row["id"])
+    @pytest.mark.parametrize("path", ["direct", "after-search"])
+    def test_source_edition_is_justified_for_actual_selected_sku(row, path):
+        product = catalogue()
+        original = snapshot(product)
+        with TestClient(create_app(products=[product])) as client:
+            if path == "after-search":
+                response = client.get("/search", params={"q": row["query"]})
+                assert response.status_code == 200
+                constraints = response.json()["understanding"]["constraints"]
+                assert constraints["edition"] == row["requested_edition"]
+            data = select(client, row)
+            # Preserve every ordered repeated parameter, SKU title, identity and URL.
+            assert snapshot(client.app.state.by_key[KEY]) == original
+            assert snapshot(product) == original
+>           assert data["constraint_status"]["edition"] in row["allowed_statuses"], row["reason"]
+E           AssertionError: Polarity must apply symmetrically to the other extracted edition label.
+E           assert 'match' in ['conflict', 'unknown']
+
+tests/test_source_edition_negative_evidence.py:132: AssertionError
+_ test_source_edition_is_justified_for_actual_selected_sku[after-search-negative-en-title] _
+
+row = {'id': 'negative-en-title', 'query': 'Orchid Ledger Special Edition', 'requested_edition': 'special edition', 'allowed_statuses': ['conflict', 'unknown'], ...}
+path = 'after-search'
+
+    @pytest.mark.parametrize("row", CASES, ids=lambda row: row["id"])
+    @pytest.mark.parametrize("path", ["direct", "after-search"])
+    def test_source_edition_is_justified_for_actual_selected_sku(row, path):
+        product = catalogue()
+        original = snapshot(product)
+        with TestClient(create_app(products=[product])) as client:
+            if path == "after-search":
+                response = client.get("/search", params={"q": row["query"]})
+                assert response.status_code == 200
+                constraints = response.json()["understanding"]["constraints"]
+                assert constraints["edition"] == row["requested_edition"]
+            data = select(client, row)
+            # Preserve every ordered repeated parameter, SKU title, identity and URL.
+            assert snapshot(client.app.state.by_key[KEY]) == original
+            assert snapshot(product) == original
+>           assert data["constraint_status"]["edition"] in row["allowed_statuses"], row["reason"]
+E           AssertionError: A title-only exclusion cannot prove the edition being purchased.
+E           assert 'match' in ['conflict', 'unknown']
+
+tests/test_source_edition_negative_evidence.py:132: AssertionError
+_ test_source_edition_is_justified_for_actual_selected_sku[after-search-negative-ru-title] _
+
+row = {'id': 'negative-ru-title', 'query': 'Orchid Ledger Common Edition', 'requested_edition': 'common edition', 'allowed_statuses': ['conflict', 'unknown'], ...}
+path = 'after-search'
+
+    @pytest.mark.parametrize("row", CASES, ids=lambda row: row["id"])
+    @pytest.mark.parametrize("path", ["direct", "after-search"])
+    def test_source_edition_is_justified_for_actual_selected_sku(row, path):
+        product = catalogue()
+        original = snapshot(product)
+        with TestClient(create_app(products=[product])) as client:
+            if path == "after-search":
+                response = client.get("/search", params={"q": row["query"]})
+                assert response.status_code == 200
+                constraints = response.json()["understanding"]["constraints"]
+                assert constraints["edition"] == row["requested_edition"]
+            data = select(client, row)
+            # Preserve every ordered repeated parameter, SKU title, identity and URL.
+            assert snapshot(client.app.state.by_key[KEY]) == original
+            assert snapshot(product) == original
+>           assert data["constraint_status"]["edition"] in row["allowed_statuses"], row["reason"]
+E           AssertionError: Russian title-only exclusion is independent of edition-field handling.
+E           assert 'match' in ['conflict', 'unknown']
+
+tests/test_source_edition_negative_evidence.py:132: AssertionError
+_ test_source_edition_is_justified_for_actual_selected_sku[after-search-repeat-positive-negative] _
+
+row = {'id': 'repeat-positive-negative', 'query': 'Orchid Ledger Special Edition', 'requested_edition': 'special edition', 'allowed_statuses': ['conflict', 'unknown'], ...}
+path = 'after-search'
+
+    @pytest.mark.parametrize("row", CASES, ids=lambda row: row["id"])
+    @pytest.mark.parametrize("path", ["direct", "after-search"])
+    def test_source_edition_is_justified_for_actual_selected_sku(row, path):
+        product = catalogue()
+        original = snapshot(product)
+        with TestClient(create_app(products=[product])) as client:
+            if path == "after-search":
+                response = client.get("/search", params={"q": row["query"]})
+                assert response.status_code == 200
+                constraints = response.json()["understanding"]["constraints"]
+                assert constraints["edition"] == row["requested_edition"]
+            data = select(client, row)
+            # Preserve every ordered repeated parameter, SKU title, identity and URL.
+            assert snapshot(client.app.state.by_key[KEY]) == original
+            assert snapshot(product) == original
+>           assert data["constraint_status"]["edition"] in row["allowed_statuses"], row["reason"]
+E           AssertionError: A repeated negative assertion prevents confirmation from the positive one.
+E           assert 'match' in ['conflict', 'unknown']
+
+tests/test_source_edition_negative_evidence.py:132: AssertionError
+_ test_source_edition_is_justified_for_actual_selected_sku[after-search-repeat-negative-positive] _
+
+row = {'id': 'repeat-negative-positive', 'query': 'Orchid Ledger Special Edition', 'requested_edition': 'special edition', 'allowed_statuses': ['conflict', 'unknown'], ...}
+path = 'after-search'
+
+    @pytest.mark.parametrize("row", CASES, ids=lambda row: row["id"])
+    @pytest.mark.parametrize("path", ["direct", "after-search"])
+    def test_source_edition_is_justified_for_actual_selected_sku(row, path):
+        product = catalogue()
+        original = snapshot(product)
+        with TestClient(create_app(products=[product])) as client:
+            if path == "after-search":
+                response = client.get("/search", params={"q": row["query"]})
+                assert response.status_code == 200
+                constraints = response.json()["understanding"]["constraints"]
+                assert constraints["edition"] == row["requested_edition"]
+            data = select(client, row)
+            # Preserve every ordered repeated parameter, SKU title, identity and URL.
+            assert snapshot(client.app.state.by_key[KEY]) == original
+            assert snapshot(product) == original
+>           assert data["constraint_status"]["edition"] in row["allowed_statuses"], row["reason"]
+E           AssertionError: Reversing source order must not erase a contradictory assertion.
+E           assert 'match' in ['conflict', 'unknown']
+
+tests/test_source_edition_negative_evidence.py:132: AssertionError
+_ test_source_edition_is_justified_for_actual_selected_sku[after-search-field-title-disagree] _
+
+row = {'id': 'field-title-disagree', 'query': 'Orchid Ledger Special Edition', 'requested_edition': 'special edition', 'allowed_statuses': ['conflict', 'unknown'], ...}
+path = 'after-search'
+
+    @pytest.mark.parametrize("row", CASES, ids=lambda row: row["id"])
+    @pytest.mark.parametrize("path", ["direct", "after-search"])
+    def test_source_edition_is_justified_for_actual_selected_sku(row, path):
+        product = catalogue()
+        original = snapshot(product)
+        with TestClient(create_app(products=[product])) as client:
+            if path == "after-search":
+                response = client.get("/search", params={"q": row["query"]})
+                assert response.status_code == 200
+                constraints = response.json()["understanding"]["constraints"]
+                assert constraints["edition"] == row["requested_edition"]
+            data = select(client, row)
+            # Preserve every ordered repeated parameter, SKU title, identity and URL.
+            assert snapshot(client.app.state.by_key[KEY]) == original
+            assert snapshot(product) == original
+>           assert data["constraint_status"]["edition"] in row["allowed_statuses"], row["reason"]
+E           AssertionError: An affirmative field must not hide a contradictory purchased-SKU title.
+E           assert 'match' in ['conflict', 'unknown']
+
+tests/test_source_edition_negative_evidence.py:132: AssertionError
+_ test_source_edition_is_justified_for_actual_selected_sku[after-search-common-field-title-disagree] _
+
+row = {'id': 'common-field-title-disagree', 'query': 'Orchid Ledger Common Edition', 'requested_edition': 'common edition', 'allowed_statuses': ['conflict', 'unknown'], ...}
+path = 'after-search'
+
+    @pytest.mark.parametrize("row", CASES, ids=lambda row: row["id"])
+    @pytest.mark.parametrize("path", ["direct", "after-search"])
+    def test_source_edition_is_justified_for_actual_selected_sku(row, path):
+        product = catalogue()
+        original = snapshot(product)
+        with TestClient(create_app(products=[product])) as client:
+            if path == "after-search":
+                response = client.get("/search", params={"q": row["query"]})
+                assert response.status_code == 200
+                constraints = response.json()["understanding"]["constraints"]
+                assert constraints["edition"] == row["requested_edition"]
+            data = select(client, row)
+            # Preserve every ordered repeated parameter, SKU title, identity and URL.
+            assert snapshot(client.app.state.by_key[KEY]) == original
+            assert snapshot(product) == original
+>           assert data["constraint_status"]["edition"] in row["allowed_statuses"], row["reason"]
+E           AssertionError: Field precedence must not hide title conflict in the reverse direction.
+E           assert 'match' in ['conflict', 'unknown']
+
+tests/test_source_edition_negative_evidence.py:132: AssertionError
+_ test_source_edition_is_justified_for_actual_selected_sku[after-search-positive-field-negative-title] _
+
+row = {'id': 'positive-field-negative-title', 'query': 'Orchid Ledger Special Edition', 'requested_edition': 'special edition', 'allowed_statuses': ['conflict', 'unknown'], ...}
+path = 'after-search'
+
+    @pytest.mark.parametrize("row", CASES, ids=lambda row: row["id"])
+    @pytest.mark.parametrize("path", ["direct", "after-search"])
+    def test_source_edition_is_justified_for_actual_selected_sku(row, path):
+        product = catalogue()
+        original = snapshot(product)
+        with TestClient(create_app(products=[product])) as client:
+            if path == "after-search":
+                response = client.get("/search", params={"q": row["query"]})
+                assert response.status_code == 200
+                constraints = response.json()["understanding"]["constraints"]
+                assert constraints["edition"] == row["requested_edition"]
+            data = select(client, row)
+            # Preserve every ordered repeated parameter, SKU title, identity and URL.
+            assert snapshot(client.app.state.by_key[KEY]) == original
+            assert snapshot(product) == original
+>           assert data["constraint_status"]["edition"] in row["allowed_statuses"], row["reason"]
+E           AssertionError: A selected title exclusion remains evidence even beside an affirmative field.
+E           assert 'match' in ['conflict', 'unknown']
+
+tests/test_source_edition_negative_evidence.py:132: AssertionError
+_ test_source_edition_is_justified_for_actual_selected_sku[after-search-negative-field-positive-title] _
+
+row = {'id': 'negative-field-positive-title', 'query': 'Orchid Ledger Special Edition', 'requested_edition': 'special edition', 'allowed_statuses': ['conflict', 'unknown'], ...}
+path = 'after-search'
+
+    @pytest.mark.parametrize("row", CASES, ids=lambda row: row["id"])
+    @pytest.mark.parametrize("path", ["direct", "after-search"])
+    def test_source_edition_is_justified_for_actual_selected_sku(row, path):
+        product = catalogue()
+        original = snapshot(product)
+        with TestClient(create_app(products=[product])) as client:
+            if path == "after-search":
+                response = client.get("/search", params={"q": row["query"]})
+                assert response.status_code == 200
+                constraints = response.json()["understanding"]["constraints"]
+                assert constraints["edition"] == row["requested_edition"]
+            data = select(client, row)
+            # Preserve every ordered repeated parameter, SKU title, identity and URL.
+            assert snapshot(client.app.state.by_key[KEY]) == original
+            assert snapshot(product) == original
+>           assert data["constraint_status"]["edition"] in row["allowed_statuses"], row["reason"]
+E           AssertionError: A selected field exclusion remains evidence beside an affirmative title.
+E           assert 'match' in ['conflict', 'unknown']
+
+tests/test_source_edition_negative_evidence.py:132: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1411-e2-a1/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_source_edition_negative_evidence.py::test_source_edition_is_justified_for_actual_selected_sku[direct-negative-en-field]
+FAILED tests/test_source_edition_negative_evidence.py::test_source_edition_is_justified_for_actual_selected_sku[direct-negative-ru-field]
+FAILED tests/test_source_edition_negative_evidence.py::test_source_edition_is_justified_for_actual_selected_sku[direct-excluded-field]
+FAILED tests/test_source_edition_negative_evidence.py::test_source_edition_is_justified_for_actual_selected_sku[direct-negative-common-field]
+FAILED tests/test_source_edition_negative_evidence.py::test_source_edition_is_justified_for_actual_selected_sku[direct-negative-en-title]
+FAILED tests/test_source_edition_negative_evidence.py::test_source_edition_is_justified_for_actual_selected_sku[direct-negative-ru-title]
+FAILED tests/test_source_edition_negative_evidence.py::test_source_edition_is_justified_for_actual_selected_sku[direct-repeat-positive-negative]
+FAILED tests/test_source_edition_negative_evidence.py::test_source_edition_is_justified_for_actual_selected_sku[direct-repeat-negative-positive]
+FAILED tests/test_source_edition_negative_evidence.py::test_source_edition_is_justified_for_actual_selected_sku[direct-field-title-disagree]
+FAILED tests/test_source_edition_negative_evidence.py::test_source_edition_is_justified_for_actual_selected_sku[direct-common-field-title-disagree]
+FAILED tests/test_source_edition_negative_evidence.py::test_source_edition_is_justified_for_actual_selected_sku[direct-positive-field-negative-title]
+FAILED tests/test_source_edition_negative_evidence.py::test_source_edition_is_justified_for_actual_selected_sku[direct-negative-field-positive-title]
+FAILED tests/test_source_edition_negative_evidence.py::test_source_edition_is_justified_for_actual_selected_sku[after-search-negative-en-field]
+FAILED tests/test_source_edition_negative_evidence.py::test_source_edition_is_justified_for_actual_selected_sku[after-search-negative-ru-field]
+FAILED tests/test_source_edition_negative_evidence.py::test_source_edition_is_justified_for_actual_selected_sku[after-search-excluded-field]
+FAILED tests/test_source_edition_negative_evidence.py::test_source_edition_is_justified_for_actual_selected_sku[after-search-negative-common-field]
+FAILED tests/test_source_edition_negative_evidence.py::test_source_edition_is_justified_for_actual_selected_sku[after-search-negative-en-title]
+FAILED tests/test_source_edition_negative_evidence.py::test_source_edition_is_justified_for_actual_selected_sku[after-search-negative-ru-title]
+FAILED tests/test_source_edition_negative_evidence.py::test_source_edition_is_justified_for_actual_selected_sku[after-search-repeat-positive-negative]
+FAILED tests/test_source_edition_negative_evidence.py::test_source_edition_is_justified_for_actual_selected_sku[after-search-repeat-negative-positive]
+FAILED tests/test_source_edition_negative_evidence.py::test_source_edition_is_justified_for_actual_selected_sku[after-search-field-title-disagree]
+FAILED tests/test_source_edition_negative_evidence.py::test_source_edition_is_justified_for_actual_selected_sku[after-search-common-field-title-disagree]
+FAILED tests/test_source_edition_negative_evidence.py::test_source_edition_is_justified_for_actual_selected_sku[after-search-positive-field-negative-title]
+FAILED tests/test_source_edition_negative_evidence.py::test_source_edition_is_justified_for_actual_selected_sku[after-search-negative-field-positive-title]
+24 failed, 20 passed, 1 warning in 1.84s

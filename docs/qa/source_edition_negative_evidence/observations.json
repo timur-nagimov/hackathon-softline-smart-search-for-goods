@@ -1,0 +1,2626 @@
+{
+  "scope": "Explicitly synthetic catalogue; no original-feed or live-store claim",
+  "recorded_at_utc": "2026-11-26T23:40:12.552332+00:00",
+  "revision": "f4c925d45188ddda56e374c2a9d42800621a09da",
+  "file_sha256": {
+    "src/search/rank.py": "f42fc2de5c704fbc2ad6fe90efbe56f1a7a83a282af64e774b6b715f1080d778",
+    "src/search/understand.py": "517c62fc9ea81a1af23a158920b0399bb86410cd56634d2e3dfd59a1ec3c6997",
+    "src/search/api.py": "6283ed17200c9a752f75a33052c52c2421b96c4b0cf3cf53a7ef3dcabacfc3dd",
+    "src/search/models.py": "c3723d587994b8188c6610137556f6d9ca17d0dfd57b8bd32f418af487d962db",
+    "src/search/normalize.py": "27b740cd84fce88af54eb72a23f1e286370df94c41d2f9f02d76c2aa77b9be48",
+    "tests/test_source_edition_negative_evidence.py": "9ad2065738e2a27dbf11eedc9d3d02514bedb404e457b43f783755539f967ad8"
+  },
+  "catalogue": {
+    "product_key": "synthetic:orchid-ledger",
+    "name": "Orchid Ledger",
+    "vendor": "Synthetic audit only",
+    "vendor_url": null,
+    "category_ids": [],
+    "category_path": [],
+    "product_type": "софт",
+    "variants": [
+      {
+        "sku": "positive-special",
+        "name": "Orchid Ledger",
+        "url": "https://example.invalid/synthetic/positive-special",
+        "price": 37,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Редакция",
+            "value": "Special Edition",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      {
+        "sku": "positive-common",
+        "name": "Orchid Ledger",
+        "url": "https://example.invalid/synthetic/positive-common",
+        "price": 37,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Редакция",
+            "value": "Common Edition",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      {
+        "sku": "positive-title",
+        "name": "Orchid Ledger Special Edition",
+        "url": "https://example.invalid/synthetic/positive-title",
+        "price": 37,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      {
+        "sku": "unknown-absent",
+        "name": "Orchid Ledger",
+        "url": "https://example.invalid/synthetic/unknown-absent",
+        "price": 37,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      {
+        "sku": "unknown-placeholder",
+        "name": "Orchid Ledger",
+        "url": "https://example.invalid/synthetic/unknown-placeholder",
+        "price": 37,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Редакция",
+            "value": "не определено",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      {
+        "sku": "other-edition",
+        "name": "Orchid Ledger",
+        "url": "https://example.invalid/synthetic/other-edition",
+        "price": 37,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Редакция",
+            "value": "Common Edition",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      {
+        "sku": "negative-en-field",
+        "name": "Orchid Ledger",
+        "url": "https://example.invalid/synthetic/negative-en-field",
+        "price": 37,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Редакция",
+            "value": "not Special Edition",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      {
+        "sku": "negative-ru-field",
+        "name": "Orchid Ledger",
+        "url": "https://example.invalid/synthetic/negative-ru-field",
+        "price": 37,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Редакция",
+            "value": "не Special Edition",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      {
+        "sku": "excluded-field",
+        "name": "Orchid Ledger",
+        "url": "https://example.invalid/synthetic/excluded-field",
+        "price": 37,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Редакция",
+            "value": "Special Edition excluded",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      {
+        "sku": "negative-common-field",
+        "name": "Orchid Ledger",
+        "url": "https://example.invalid/synthetic/negative-common-field",
+        "price": 37,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Редакция",
+            "value": "not Common Edition",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      {
+        "sku": "negative-en-title",
+        "name": "Orchid Ledger not Special Edition",
+        "url": "https://example.invalid/synthetic/negative-en-title",
+        "price": 37,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      {
+        "sku": "negative-ru-title",
+        "name": "Orchid Ledger не Common Edition",
+        "url": "https://example.invalid/synthetic/negative-ru-title",
+        "price": 37,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      {
+        "sku": "repeat-positive-negative",
+        "name": "Orchid Ledger",
+        "url": "https://example.invalid/synthetic/repeat-positive-negative",
+        "price": 37,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Редакция",
+            "value": "Special Edition",
+            "unit": null
+          },
+          {
+            "name": "Редакция",
+            "value": "not Special Edition",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      {
+        "sku": "repeat-negative-positive",
+        "name": "Orchid Ledger",
+        "url": "https://example.invalid/synthetic/repeat-negative-positive",
+        "price": 37,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Редакция",
+            "value": "not Special Edition",
+            "unit": null
+          },
+          {
+            "name": "Редакция",
+            "value": "Special Edition",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      {
+        "sku": "repeat-positive-positive",
+        "name": "Orchid Ledger",
+        "url": "https://example.invalid/synthetic/repeat-positive-positive",
+        "price": 37,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Редакция",
+            "value": "Special Edition",
+            "unit": null
+          },
+          {
+            "name": "Редакция",
+            "value": "Special Edition",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      {
+        "sku": "repeat-distinct",
+        "name": "Orchid Ledger",
+        "url": "https://example.invalid/synthetic/repeat-distinct",
+        "price": 37,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Редакция",
+            "value": "Special Edition",
+            "unit": null
+          },
+          {
+            "name": "Редакция",
+            "value": "Common Edition",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      {
+        "sku": "transition-from-special",
+        "name": "Orchid Ledger",
+        "url": "https://example.invalid/synthetic/transition-from-special",
+        "price": 37,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Редакция",
+            "value": "Upgrade from Special Edition to Common Edition",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      {
+        "sku": "transition-to-special",
+        "name": "Orchid Ledger",
+        "url": "https://example.invalid/synthetic/transition-to-special",
+        "price": 37,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Редакция",
+            "value": "Upgrade from Common Edition to Special Edition",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      {
+        "sku": "field-title-disagree",
+        "name": "Orchid Ledger Common Edition",
+        "url": "https://example.invalid/synthetic/field-title-disagree",
+        "price": 37,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Редакция",
+            "value": "Special Edition",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      {
+        "sku": "common-field-title-disagree",
+        "name": "Orchid Ledger Special Edition",
+        "url": "https://example.invalid/synthetic/common-field-title-disagree",
+        "price": 37,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Редакция",
+            "value": "Common Edition",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      {
+        "sku": "positive-field-negative-title",
+        "name": "Orchid Ledger not Special Edition",
+        "url": "https://example.invalid/synthetic/positive-field-negative-title",
+        "price": 37,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Редакция",
+            "value": "Special Edition",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      {
+        "sku": "negative-field-positive-title",
+        "name": "Orchid Ledger Special Edition",
+        "url": "https://example.invalid/synthetic/negative-field-positive-title",
+        "price": 37,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Редакция",
+            "value": "not Special Edition",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {}
+      }
+    ],
+    "min_price": null,
+    "available": true,
+    "picture": null,
+    "description": "",
+    "raw_fields": {}
+  },
+  "search_responses": {
+    "Orchid Ledger Special Edition": {
+      "query": "Orchid Ledger Special Edition",
+      "understanding": {
+        "normalized": "orchid ledger special edition",
+        "intent": "unknown",
+        "entities": [],
+        "constraints": {
+          "edition": "special edition"
+        },
+        "mechanisms": [
+          "normalization"
+        ],
+        "sources": []
+      },
+      "results": [
+        {
+          "product_key": "synthetic:orchid-ledger",
+          "name": "Orchid Ledger",
+          "vendor": "Synthetic audit only",
+          "product_type": "софт",
+          "category_ids": [],
+          "section": "Популярное в категории",
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+          "score": 3.0,
+          "score_components": {
+            "identity": 0.0,
+            "full_text": 0.0,
+            "intent": 0.0,
+            "constraints": 0.0,
+            "availability": 2.0,
+            "known_price": 1.0
+          },
+          "relevant": false,
+          "constraint_status": {
+            "edition": "match"
+          },
+          "variants": [
+            {
+              "sku": "common-field-title-disagree",
+              "name": "Orchid Ledger Special Edition",
+              "url": "https://example.invalid/synthetic/common-field-title-disagree",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "Common Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "excluded-field",
+              "name": "Orchid Ledger",
+              "url": "https://example.invalid/synthetic/excluded-field",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "Special Edition excluded",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "field-title-disagree",
+              "name": "Orchid Ledger Common Edition",
+              "url": "https://example.invalid/synthetic/field-title-disagree",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "Special Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "negative-common-field",
+              "name": "Orchid Ledger",
+              "url": "https://example.invalid/synthetic/negative-common-field",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "not Common Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "negative-en-field",
+              "name": "Orchid Ledger",
+              "url": "https://example.invalid/synthetic/negative-en-field",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "not Special Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "negative-en-title",
+              "name": "Orchid Ledger not Special Edition",
+              "url": "https://example.invalid/synthetic/negative-en-title",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "negative-field-positive-title",
+              "name": "Orchid Ledger Special Edition",
+              "url": "https://example.invalid/synthetic/negative-field-positive-title",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "not Special Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "negative-ru-field",
+              "name": "Orchid Ledger",
+              "url": "https://example.invalid/synthetic/negative-ru-field",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "не Special Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "negative-ru-title",
+              "name": "Orchid Ledger не Common Edition",
+              "url": "https://example.invalid/synthetic/negative-ru-title",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "other-edition",
+              "name": "Orchid Ledger",
+              "url": "https://example.invalid/synthetic/other-edition",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "Common Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "positive-common",
+              "name": "Orchid Ledger",
+              "url": "https://example.invalid/synthetic/positive-common",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "Common Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "positive-field-negative-title",
+              "name": "Orchid Ledger not Special Edition",
+              "url": "https://example.invalid/synthetic/positive-field-negative-title",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "Special Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "positive-special",
+              "name": "Orchid Ledger",
+              "url": "https://example.invalid/synthetic/positive-special",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "Special Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "positive-title",
+              "name": "Orchid Ledger Special Edition",
+              "url": "https://example.invalid/synthetic/positive-title",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "repeat-distinct",
+              "name": "Orchid Ledger",
+              "url": "https://example.invalid/synthetic/repeat-distinct",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "Special Edition",
+                  "unit": null
+                },
+                {
+                  "name": "Редакция",
+                  "value": "Common Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "repeat-negative-positive",
+              "name": "Orchid Ledger",
+              "url": "https://example.invalid/synthetic/repeat-negative-positive",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "not Special Edition",
+                  "unit": null
+                },
+                {
+                  "name": "Редакция",
+                  "value": "Special Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "repeat-positive-negative",
+              "name": "Orchid Ledger",
+              "url": "https://example.invalid/synthetic/repeat-positive-negative",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "Special Edition",
+                  "unit": null
+                },
+                {
+                  "name": "Редакция",
+                  "value": "not Special Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "repeat-positive-positive",
+              "name": "Orchid Ledger",
+              "url": "https://example.invalid/synthetic/repeat-positive-positive",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "Special Edition",
+                  "unit": null
+                },
+                {
+                  "name": "Редакция",
+                  "value": "Special Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "transition-from-special",
+              "name": "Orchid Ledger",
+              "url": "https://example.invalid/synthetic/transition-from-special",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "Upgrade from Special Edition to Common Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "transition-to-special",
+              "name": "Orchid Ledger",
+              "url": "https://example.invalid/synthetic/transition-to-special",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "Upgrade from Common Edition to Special Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "unknown-absent",
+              "name": "Orchid Ledger",
+              "url": "https://example.invalid/synthetic/unknown-absent",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "unknown-placeholder",
+              "name": "Orchid Ledger",
+              "url": "https://example.invalid/synthetic/unknown-placeholder",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "не определено",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            }
+          ],
+          "selected_sku": "common-field-title-disagree",
+          "price": 37,
+          "url": "https://example.invalid/synthetic/common-field-title-disagree",
+          "picture": null,
+          "badges": [],
+          "sources": []
+        }
+      ],
+      "recommendations": [],
+      "relevant_count": 0,
+      "catalog": {
+        "label": "Переданный снимок каталога",
+        "fixture": false,
+        "count": 1
+      }
+    },
+    "Orchid Ledger Common Edition": {
+      "query": "Orchid Ledger Common Edition",
+      "understanding": {
+        "normalized": "orchid ledger common edition",
+        "intent": "unknown",
+        "entities": [],
+        "constraints": {
+          "edition": "common edition"
+        },
+        "mechanisms": [
+          "normalization"
+        ],
+        "sources": []
+      },
+      "results": [
+        {
+          "product_key": "synthetic:orchid-ledger",
+          "name": "Orchid Ledger",
+          "vendor": "Synthetic audit only",
+          "product_type": "софт",
+          "category_ids": [],
+          "section": "Популярное в категории",
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+          "score": 3.0,
+          "score_components": {
+            "identity": 0.0,
+            "full_text": 0.0,
+            "intent": 0.0,
+            "constraints": 0.0,
+            "availability": 2.0,
+            "known_price": 1.0
+          },
+          "relevant": false,
+          "constraint_status": {
+            "edition": "match"
+          },
+          "variants": [
+            {
+              "sku": "common-field-title-disagree",
+              "name": "Orchid Ledger Special Edition",
+              "url": "https://example.invalid/synthetic/common-field-title-disagree",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "Common Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "excluded-field",
+              "name": "Orchid Ledger",
+              "url": "https://example.invalid/synthetic/excluded-field",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "Special Edition excluded",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "field-title-disagree",
+              "name": "Orchid Ledger Common Edition",
+              "url": "https://example.invalid/synthetic/field-title-disagree",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "Special Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "negative-common-field",
+              "name": "Orchid Ledger",
+              "url": "https://example.invalid/synthetic/negative-common-field",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "not Common Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "negative-en-field",
+              "name": "Orchid Ledger",
+              "url": "https://example.invalid/synthetic/negative-en-field",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "not Special Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "negative-en-title",
+              "name": "Orchid Ledger not Special Edition",
+              "url": "https://example.invalid/synthetic/negative-en-title",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "negative-field-positive-title",
+              "name": "Orchid Ledger Special Edition",
+              "url": "https://example.invalid/synthetic/negative-field-positive-title",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "not Special Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "negative-ru-field",
+              "name": "Orchid Ledger",
+              "url": "https://example.invalid/synthetic/negative-ru-field",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "не Special Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "negative-ru-title",
+              "name": "Orchid Ledger не Common Edition",
+              "url": "https://example.invalid/synthetic/negative-ru-title",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "other-edition",
+              "name": "Orchid Ledger",
+              "url": "https://example.invalid/synthetic/other-edition",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "Common Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "positive-common",
+              "name": "Orchid Ledger",
+              "url": "https://example.invalid/synthetic/positive-common",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "Common Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "positive-field-negative-title",
+              "name": "Orchid Ledger not Special Edition",
+              "url": "https://example.invalid/synthetic/positive-field-negative-title",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "Special Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "positive-special",
+              "name": "Orchid Ledger",
+              "url": "https://example.invalid/synthetic/positive-special",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "Special Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "positive-title",
+              "name": "Orchid Ledger Special Edition",
+              "url": "https://example.invalid/synthetic/positive-title",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "repeat-distinct",
+              "name": "Orchid Ledger",
+              "url": "https://example.invalid/synthetic/repeat-distinct",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "Special Edition",
+                  "unit": null
+                },
+                {
+                  "name": "Редакция",
+                  "value": "Common Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "repeat-negative-positive",
+              "name": "Orchid Ledger",
+              "url": "https://example.invalid/synthetic/repeat-negative-positive",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "not Special Edition",
+                  "unit": null
+                },
+                {
+                  "name": "Редакция",
+                  "value": "Special Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "repeat-positive-negative",
+              "name": "Orchid Ledger",
+              "url": "https://example.invalid/synthetic/repeat-positive-negative",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "Special Edition",
+                  "unit": null
+                },
+                {
+                  "name": "Редакция",
+                  "value": "not Special Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "repeat-positive-positive",
+              "name": "Orchid Ledger",
+              "url": "https://example.invalid/synthetic/repeat-positive-positive",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "Special Edition",
+                  "unit": null
+                },
+                {
+                  "name": "Редакция",
+                  "value": "Special Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "transition-from-special",
+              "name": "Orchid Ledger",
+              "url": "https://example.invalid/synthetic/transition-from-special",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "Upgrade from Special Edition to Common Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "transition-to-special",
+              "name": "Orchid Ledger",
+              "url": "https://example.invalid/synthetic/transition-to-special",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "Upgrade from Common Edition to Special Edition",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "unknown-absent",
+              "name": "Orchid Ledger",
+              "url": "https://example.invalid/synthetic/unknown-absent",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            },
+            {
+              "sku": "unknown-placeholder",
+              "name": "Orchid Ledger",
+              "url": "https://example.invalid/synthetic/unknown-placeholder",
+              "price": 37,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Редакция",
+                  "value": "не определено",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            }
+          ],
+          "selected_sku": "common-field-title-disagree",
+          "price": 37,
+          "url": "https://example.invalid/synthetic/common-field-title-disagree",
+          "picture": null,
+          "badges": [],
+          "sources": []
+        }
+      ],
+      "recommendations": [],
+      "relevant_count": 0,
+      "catalog": {
+        "label": "Переданный снимок каталога",
+        "fixture": false,
+        "count": 1
+      }
+    }
+  },
+  "observations": [
+    {
+      "input": {
+        "id": "positive-special",
+        "query": "Orchid Ledger Special Edition",
+        "requested_edition": "special edition",
+        "allowed_statuses": [
+          "match"
+        ],
+        "acceptance": "A1",
+        "reason": "An affirmative edition field proves the ordinary positive control.",
+        "variant": {
+          "sku": "positive-special",
+          "name": "Orchid Ledger",
+          "url": "https://example.invalid/synthetic/positive-special",
+          "price": 37,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Редакция",
+              "value": "Special Edition",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      },
+      "direct_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "positive-special",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "after_search_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "positive-special",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "source_preserved": true,
+      "direct_pass": true,
+      "after_search_pass": true
+    },
+    {
+      "input": {
+        "id": "positive-title",
+        "query": "Orchid Ledger Special Edition",
+        "requested_edition": "special edition",
+        "allowed_statuses": [
+          "match"
+        ],
+        "acceptance": "A1",
+        "reason": "An affirmative purchased-SKU title is valid when no field is present.",
+        "variant": {
+          "sku": "positive-title",
+          "name": "Orchid Ledger Special Edition",
+          "url": "https://example.invalid/synthetic/positive-title",
+          "price": 37,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      },
+      "direct_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "positive-title",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "after_search_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "positive-title",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "source_preserved": true,
+      "direct_pass": true,
+      "after_search_pass": true
+    },
+    {
+      "input": {
+        "id": "unknown-absent",
+        "query": "Orchid Ledger Special Edition",
+        "requested_edition": "special edition",
+        "allowed_statuses": [
+          "unknown"
+        ],
+        "acceptance": "A1",
+        "reason": "A neutral title and absent edition field cannot prove an edition.",
+        "variant": {
+          "sku": "unknown-absent",
+          "name": "Orchid Ledger",
+          "url": "https://example.invalid/synthetic/unknown-absent",
+          "price": 37,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      },
+      "direct_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "unknown-absent",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "unknown"
+        }
+      },
+      "after_search_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "unknown-absent",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "unknown"
+        }
+      },
+      "source_preserved": true,
+      "direct_pass": true,
+      "after_search_pass": true
+    },
+    {
+      "input": {
+        "id": "unknown-placeholder",
+        "query": "Orchid Ledger Special Edition",
+        "requested_edition": "special edition",
+        "allowed_statuses": [
+          "unknown"
+        ],
+        "acceptance": "A1",
+        "reason": "A placeholder supplies no requested edition evidence.",
+        "variant": {
+          "sku": "unknown-placeholder",
+          "name": "Orchid Ledger",
+          "url": "https://example.invalid/synthetic/unknown-placeholder",
+          "price": 37,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Редакция",
+              "value": "не определено",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      },
+      "direct_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "unknown-placeholder",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "unknown"
+        }
+      },
+      "after_search_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "unknown-placeholder",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "unknown"
+        }
+      },
+      "source_preserved": true,
+      "direct_pass": true,
+      "after_search_pass": true
+    },
+    {
+      "input": {
+        "id": "other-edition",
+        "query": "Orchid Ledger Special Edition",
+        "requested_edition": "special edition",
+        "allowed_statuses": [
+          "conflict"
+        ],
+        "acceptance": "A1",
+        "reason": "A different affirmative edition conflicts with the requested edition.",
+        "variant": {
+          "sku": "other-edition",
+          "name": "Orchid Ledger",
+          "url": "https://example.invalid/synthetic/other-edition",
+          "price": 37,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Редакция",
+              "value": "Common Edition",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      },
+      "direct_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "other-edition",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "conflict"
+        }
+      },
+      "after_search_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "other-edition",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "conflict"
+        }
+      },
+      "source_preserved": true,
+      "direct_pass": true,
+      "after_search_pass": true
+    },
+    {
+      "input": {
+        "id": "negative-en-field",
+        "query": "Orchid Ledger Special Edition",
+        "requested_edition": "special edition",
+        "allowed_statuses": [
+          "conflict",
+          "unknown"
+        ],
+        "acceptance": "A1",
+        "reason": "English negation of the only mentioned edition must not confirm it.",
+        "variant": {
+          "sku": "negative-en-field",
+          "name": "Orchid Ledger",
+          "url": "https://example.invalid/synthetic/negative-en-field",
+          "price": 37,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Редакция",
+              "value": "not Special Edition",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      },
+      "direct_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "negative-en-field",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "after_search_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "negative-en-field",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "source_preserved": true,
+      "direct_pass": false,
+      "after_search_pass": false
+    },
+    {
+      "input": {
+        "id": "negative-ru-field",
+        "query": "Orchid Ledger Special Edition",
+        "requested_edition": "special edition",
+        "allowed_statuses": [
+          "conflict",
+          "unknown"
+        ],
+        "acceptance": "A1",
+        "reason": "Russian negation must retain the negative meaning of the edition clause.",
+        "variant": {
+          "sku": "negative-ru-field",
+          "name": "Orchid Ledger",
+          "url": "https://example.invalid/synthetic/negative-ru-field",
+          "price": 37,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Редакция",
+              "value": "не Special Edition",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      },
+      "direct_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "negative-ru-field",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "after_search_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "negative-ru-field",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "source_preserved": true,
+      "direct_pass": false,
+      "after_search_pass": false
+    },
+    {
+      "input": {
+        "id": "excluded-field",
+        "query": "Orchid Ledger Special Edition",
+        "requested_edition": "special edition",
+        "allowed_statuses": [
+          "conflict",
+          "unknown"
+        ],
+        "acceptance": "A1",
+        "reason": "An explicit excluded clause cannot become affirmative from label presence.",
+        "variant": {
+          "sku": "excluded-field",
+          "name": "Orchid Ledger",
+          "url": "https://example.invalid/synthetic/excluded-field",
+          "price": 37,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Редакция",
+              "value": "Special Edition excluded",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      },
+      "direct_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "excluded-field",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "after_search_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "excluded-field",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "source_preserved": true,
+      "direct_pass": false,
+      "after_search_pass": false
+    },
+    {
+      "input": {
+        "id": "negative-en-title",
+        "query": "Orchid Ledger Special Edition",
+        "requested_edition": "special edition",
+        "allowed_statuses": [
+          "conflict",
+          "unknown"
+        ],
+        "acceptance": "A1",
+        "reason": "A title-only exclusion cannot prove the edition being purchased.",
+        "variant": {
+          "sku": "negative-en-title",
+          "name": "Orchid Ledger not Special Edition",
+          "url": "https://example.invalid/synthetic/negative-en-title",
+          "price": 37,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      },
+      "direct_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "negative-en-title",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "after_search_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "negative-en-title",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "source_preserved": true,
+      "direct_pass": false,
+      "after_search_pass": false
+    },
+    {
+      "input": {
+        "id": "repeat-positive-negative",
+        "query": "Orchid Ledger Special Edition",
+        "requested_edition": "special edition",
+        "allowed_statuses": [
+          "conflict",
+          "unknown"
+        ],
+        "acceptance": "A2",
+        "reason": "A repeated negative assertion prevents confirmation from the positive one.",
+        "variant": {
+          "sku": "repeat-positive-negative",
+          "name": "Orchid Ledger",
+          "url": "https://example.invalid/synthetic/repeat-positive-negative",
+          "price": 37,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Редакция",
+              "value": "Special Edition",
+              "unit": null
+            },
+            {
+              "name": "Редакция",
+              "value": "not Special Edition",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      },
+      "direct_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "repeat-positive-negative",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "after_search_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "repeat-positive-negative",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "source_preserved": true,
+      "direct_pass": false,
+      "after_search_pass": false
+    },
+    {
+      "input": {
+        "id": "repeat-negative-positive",
+        "query": "Orchid Ledger Special Edition",
+        "requested_edition": "special edition",
+        "allowed_statuses": [
+          "conflict",
+          "unknown"
+        ],
+        "acceptance": "A2",
+        "reason": "Reversing source order must not erase a contradictory assertion.",
+        "variant": {
+          "sku": "repeat-negative-positive",
+          "name": "Orchid Ledger",
+          "url": "https://example.invalid/synthetic/repeat-negative-positive",
+          "price": 37,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Редакция",
+              "value": "not Special Edition",
+              "unit": null
+            },
+            {
+              "name": "Редакция",
+              "value": "Special Edition",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      },
+      "direct_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "repeat-negative-positive",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "after_search_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "repeat-negative-positive",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "source_preserved": true,
+      "direct_pass": false,
+      "after_search_pass": false
+    },
+    {
+      "input": {
+        "id": "repeat-positive-positive",
+        "query": "Orchid Ledger Special Edition",
+        "requested_edition": "special edition",
+        "allowed_statuses": [
+          "match"
+        ],
+        "acceptance": "A2",
+        "reason": "Identical affirmative repeated fields are an ordinary positive control.",
+        "variant": {
+          "sku": "repeat-positive-positive",
+          "name": "Orchid Ledger",
+          "url": "https://example.invalid/synthetic/repeat-positive-positive",
+          "price": 37,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Редакция",
+              "value": "Special Edition",
+              "unit": null
+            },
+            {
+              "name": "Редакция",
+              "value": "Special Edition",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      },
+      "direct_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "repeat-positive-positive",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "after_search_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "repeat-positive-positive",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "source_preserved": true,
+      "direct_pass": true,
+      "after_search_pass": true
+    },
+    {
+      "input": {
+        "id": "repeat-distinct",
+        "query": "Orchid Ledger Special Edition",
+        "requested_edition": "special edition",
+        "allowed_statuses": [
+          "conflict",
+          "unknown"
+        ],
+        "acceptance": "A2",
+        "reason": "Two distinct asserted editions leave the actual purchased edition unresolved.",
+        "variant": {
+          "sku": "repeat-distinct",
+          "name": "Orchid Ledger",
+          "url": "https://example.invalid/synthetic/repeat-distinct",
+          "price": 37,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Редакция",
+              "value": "Special Edition",
+              "unit": null
+            },
+            {
+              "name": "Редакция",
+              "value": "Common Edition",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      },
+      "direct_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "repeat-distinct",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "unknown"
+        }
+      },
+      "after_search_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "repeat-distinct",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "unknown"
+        }
+      },
+      "source_preserved": true,
+      "direct_pass": true,
+      "after_search_pass": true
+    },
+    {
+      "input": {
+        "id": "transition-from-special",
+        "query": "Orchid Ledger Special Edition",
+        "requested_edition": "special edition",
+        "allowed_statuses": [
+          "conflict",
+          "unknown"
+        ],
+        "acceptance": "A2",
+        "reason": "The old edition in a transition is not proof of the purchased edition.",
+        "variant": {
+          "sku": "transition-from-special",
+          "name": "Orchid Ledger",
+          "url": "https://example.invalid/synthetic/transition-from-special",
+          "price": 37,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Редакция",
+              "value": "Upgrade from Special Edition to Common Edition",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      },
+      "direct_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "transition-from-special",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "unknown"
+        }
+      },
+      "after_search_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "transition-from-special",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "unknown"
+        }
+      },
+      "source_preserved": true,
+      "direct_pass": true,
+      "after_search_pass": true
+    },
+    {
+      "input": {
+        "id": "transition-to-special",
+        "query": "Orchid Ledger Special Edition",
+        "requested_edition": "special edition",
+        "allowed_statuses": [
+          "conflict",
+          "unknown"
+        ],
+        "acceptance": "A2",
+        "reason": "Unimplemented transition semantics may stay unknown; no inferred entitlement.",
+        "variant": {
+          "sku": "transition-to-special",
+          "name": "Orchid Ledger",
+          "url": "https://example.invalid/synthetic/transition-to-special",
+          "price": 37,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Редакция",
+              "value": "Upgrade from Common Edition to Special Edition",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      },
+      "direct_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "transition-to-special",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "unknown"
+        }
+      },
+      "after_search_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "transition-to-special",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "unknown"
+        }
+      },
+      "source_preserved": true,
+      "direct_pass": true,
+      "after_search_pass": true
+    },
+    {
+      "input": {
+        "id": "field-title-disagree",
+        "query": "Orchid Ledger Special Edition",
+        "requested_edition": "special edition",
+        "allowed_statuses": [
+          "conflict",
+          "unknown"
+        ],
+        "acceptance": "A2",
+        "reason": "An affirmative field must not hide a contradictory purchased-SKU title.",
+        "variant": {
+          "sku": "field-title-disagree",
+          "name": "Orchid Ledger Common Edition",
+          "url": "https://example.invalid/synthetic/field-title-disagree",
+          "price": 37,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Редакция",
+              "value": "Special Edition",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      },
+      "direct_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "field-title-disagree",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "after_search_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "field-title-disagree",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "source_preserved": true,
+      "direct_pass": false,
+      "after_search_pass": false
+    },
+    {
+      "input": {
+        "id": "positive-field-negative-title",
+        "query": "Orchid Ledger Special Edition",
+        "requested_edition": "special edition",
+        "allowed_statuses": [
+          "conflict",
+          "unknown"
+        ],
+        "acceptance": "A2",
+        "reason": "A selected title exclusion remains evidence even beside an affirmative field.",
+        "variant": {
+          "sku": "positive-field-negative-title",
+          "name": "Orchid Ledger not Special Edition",
+          "url": "https://example.invalid/synthetic/positive-field-negative-title",
+          "price": 37,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Редакция",
+              "value": "Special Edition",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      },
+      "direct_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "positive-field-negative-title",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "after_search_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "positive-field-negative-title",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "source_preserved": true,
+      "direct_pass": false,
+      "after_search_pass": false
+    },
+    {
+      "input": {
+        "id": "negative-field-positive-title",
+        "query": "Orchid Ledger Special Edition",
+        "requested_edition": "special edition",
+        "allowed_statuses": [
+          "conflict",
+          "unknown"
+        ],
+        "acceptance": "A2",
+        "reason": "A selected field exclusion remains evidence beside an affirmative title.",
+        "variant": {
+          "sku": "negative-field-positive-title",
+          "name": "Orchid Ledger Special Edition",
+          "url": "https://example.invalid/synthetic/negative-field-positive-title",
+          "price": 37,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Редакция",
+              "value": "not Special Edition",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      },
+      "direct_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "negative-field-positive-title",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "after_search_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "negative-field-positive-title",
+        "badges": [],
+        "query": "Orchid Ledger Special Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "source_preserved": true,
+      "direct_pass": false,
+      "after_search_pass": false
+    },
+    {
+      "input": {
+        "id": "positive-common",
+        "query": "Orchid Ledger Common Edition",
+        "requested_edition": "common edition",
+        "allowed_statuses": [
+          "match"
+        ],
+        "acceptance": "A1",
+        "reason": "The opposite ordinary edition also works without a family alias.",
+        "variant": {
+          "sku": "positive-common",
+          "name": "Orchid Ledger",
+          "url": "https://example.invalid/synthetic/positive-common",
+          "price": 37,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Редакция",
+              "value": "Common Edition",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      },
+      "direct_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "positive-common",
+        "badges": [],
+        "query": "Orchid Ledger Common Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "after_search_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "positive-common",
+        "badges": [],
+        "query": "Orchid Ledger Common Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "source_preserved": true,
+      "direct_pass": true,
+      "after_search_pass": true
+    },
+    {
+      "input": {
+        "id": "negative-common-field",
+        "query": "Orchid Ledger Common Edition",
+        "requested_edition": "common edition",
+        "allowed_statuses": [
+          "conflict",
+          "unknown"
+        ],
+        "acceptance": "A1",
+        "reason": "Polarity must apply symmetrically to the other extracted edition label.",
+        "variant": {
+          "sku": "negative-common-field",
+          "name": "Orchid Ledger",
+          "url": "https://example.invalid/synthetic/negative-common-field",
+          "price": 37,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Редакция",
+              "value": "not Common Edition",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      },
+      "direct_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "negative-common-field",
+        "badges": [],
+        "query": "Orchid Ledger Common Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "after_search_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "negative-common-field",
+        "badges": [],
+        "query": "Orchid Ledger Common Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "source_preserved": true,
+      "direct_pass": false,
+      "after_search_pass": false
+    },
+    {
+      "input": {
+        "id": "negative-ru-title",
+        "query": "Orchid Ledger Common Edition",
+        "requested_edition": "common edition",
+        "allowed_statuses": [
+          "conflict",
+          "unknown"
+        ],
+        "acceptance": "A1",
+        "reason": "Russian title-only exclusion is independent of edition-field handling.",
+        "variant": {
+          "sku": "negative-ru-title",
+          "name": "Orchid Ledger не Common Edition",
+          "url": "https://example.invalid/synthetic/negative-ru-title",
+          "price": 37,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      },
+      "direct_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "negative-ru-title",
+        "badges": [],
+        "query": "Orchid Ledger Common Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "after_search_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "negative-ru-title",
+        "badges": [],
+        "query": "Orchid Ledger Common Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "source_preserved": true,
+      "direct_pass": false,
+      "after_search_pass": false
+    },
+    {
+      "input": {
+        "id": "common-field-title-disagree",
+        "query": "Orchid Ledger Common Edition",
+        "requested_edition": "common edition",
+        "allowed_statuses": [
+          "conflict",
+          "unknown"
+        ],
+        "acceptance": "A2",
+        "reason": "Field precedence must not hide title conflict in the reverse direction.",
+        "variant": {
+          "sku": "common-field-title-disagree",
+          "name": "Orchid Ledger Special Edition",
+          "url": "https://example.invalid/synthetic/common-field-title-disagree",
+          "price": 37,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Редакция",
+              "value": "Common Edition",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      },
+      "direct_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "common-field-title-disagree",
+        "badges": [],
+        "query": "Orchid Ledger Common Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "after_search_selection": {
+        "product_key": "synthetic:orchid-ledger",
+        "sku": "common-field-title-disagree",
+        "badges": [],
+        "query": "Orchid Ledger Common Edition",
+        "constraint_status": {
+          "edition": "match"
+        }
+      },
+      "source_preserved": true,
+      "direct_pass": false,
+      "after_search_pass": false
+    }
+  ]
+}

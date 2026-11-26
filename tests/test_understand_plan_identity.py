@@ -135,6 +135,14 @@ def test_synthetic_edition_availability_and_exact_priority(catalog):
         ("офис 365 Personal", {"group:283494"}),
         ("office 365 F5", set()),
         ("Microsoft 365 Персональный", {"group:283494"}),
+        ("microsoft office 2024 dlya doma i biznesa", {"group:391338"}),
+        ("microsoft office 2021 dlya doma i biznesa", set()),
+        ("microsoft 365 family (dlya semi)", {"group:165034"}),
+        ("ьшскщыщае 365 афьшдн (lkz ctvmb)", {"group:165034"}),
+        ("ьшскщыщае щаашсу 2024 lkz ljvf b ,bpytcf", {"group:391338"}),
+        ("ьшскщыщае щаашсу 2021 lkz ljvf b ,bpytcf", set()),
+        ("«r7-ofis» dlya yuridicheskikh lits", {"group:222227"}),
+        ("Microsoft 365 Personal B", set()),
     ],
 )
 def test_qualified_identity_after_family_correction(catalog, query, expected):

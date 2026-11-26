@@ -217,7 +217,7 @@ def _qualifier_match(requested: str, observed: str) -> bool:
     left, right = requested.split(), observed.split()
     # Only cross-script mechanical spelling repair is allowed here. Require every
     # label token and its digits; a shared family prefix cannot inflate the score.
-    return (
+    if (
         len(left) <= len(right)
         and all(
             a == b
@@ -229,11 +229,44 @@ def _qualifier_match(requested: str, observed: str) -> bool:
             for a, b in zip(left, right, strict=False)
         )
         and fuzz.ratio(transliterate(requested), transliterate(" ".join(right[: len(left)]))) >= 80
-    )
+    ):
+        return True
+    # A mixed-layout display label can survive a corrected family prefix (e.g.
+    # an English plan name followed by Russian words typed on Latin keys). Each
+    # remaining token must validate against the actual label; dropping a keyboard
+    # stop word alone cannot turn an unknown suffix into an existing plan.
+    stop = _STOP | {transliterate(word) for word in _STOP}
+    repaired = []
+    for word in left:
+        forms = [
+            normalize(correct_layout(word, direction)) for direction in ("ru_to_en", "en_to_ru")
+        ]
+        if any(form in stop for form in forms):
+            continue
+        repaired.append((word, forms))
+    if not repaired or len(repaired) > len(right):
+        return False
+    used_layout = False
+    for (word, forms), expected in zip(repaired, right, strict=False):
+        if transliterate(word) == transliterate(expected):
+            continue
+        if not any(
+            re.findall(r"\d+", form) == re.findall(r"\d+", expected)
+            and fuzz.ratio(transliterate(form), transliterate(expected)) >= 84
+            for form in forms
+        ):
+            return False
+        used_layout = True
+    return used_layout
 
 
 def _family_label(text: str) -> str:
-    return " ".join(word for word in _identity(text).split() if word not in {"for", "on", "under"})
+    words = _identity(text).split()
+    stop = {"for", "on", "under"}
+    translit_stop = {transliterate(word) for word in _STOP}
+    if any(word in translit_stop and len(word) > 1 for word in words):
+        stop |= translit_stop
+    return " ".join(word for word in words if word not in stop)
 
 
 def _qualified_families(

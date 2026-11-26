@@ -1,6 +1,6 @@
 {
-  "checked_head": "0bdaa86f129c5139c23282986764baec3106e1bd",
-  "captured_at": "2026-11-26T14:07:11.601626+00:00",
+  "checked_head": "8278a5d2341b1a42b3aec265dc30458afb91cb5b",
+  "captured_at": "2026-11-26T14:14:33.519217+00:00",
   "synthetic_metric_observations": {
     "expected_only_in_fallback": {
       "per_query": {
@@ -306,7 +306,7 @@
   "module_files": {
     "rank": true,
     "suggest": true,
-    "api": false,
+    "api": true,
     "eval": false,
     "analytics": false,
     "bench": true,
@@ -328,5 +328,5 @@
     "promos": 0,
     "prices": 0
   },
-  "first_parent_since_last_demo": "0bdaa86 Merge T-1083: Keep native Tab focus outlines within viewport\nf9dcace Merge T-1106: Demo check after 38 tasks\nd9e2c32 Merge T-1121: Audit full-catalog suggestion identities and displayed SKU evidence\nbaeb164 Merge T-1085: Recover punctuation keys before destructive layout normalization\ned14c00 Merge T-1117: Reject seat and term overrides of canonical SKU parameters\nc1efcf5 Merge T-1035: Audit selected-SKU licence compliance separately from product relevance\nc876a23 Merge T-1111: Expose missing query knowledge during index build\nf9cc31e Merge T-1118: Require explicit cache-rejection CLI outcome in audit\n7ace9f8 Merge T-1108: Reject malformed cached baseline result rows\nd29e3d5 Merge T-1098: Audit repeated index builds for semantic determinism\n4e90992 Merge T-1090: Audit hardware scope identities beyond server examples\nc8d99c4 Merge T-1067: Audit baseline cache integrity and unavailable states\n5bdcc85 Merge T-1088: Audit literal rendering and catalog link schemes\n"
+  "first_parent_since_last_demo": "bfc3a1d Merge T-1112: Make invalid index CLI errors concise and consistent\nc76e0bd Merge T-1014: FastAPI and single-page live search demo\nb097159 Merge T-1120: Audit full-feed indexed variant fidelity independently\n0bdaa86 Merge T-1083: Keep native Tab focus outlines within viewport\nf9dcace Merge T-1106: Demo check after 38 tasks\nd9e2c32 Merge T-1121: Audit full-catalog suggestion identities and displayed SKU evidence\nbaeb164 Merge T-1085: Recover punctuation keys before destructive layout normalization\ned14c00 Merge T-1117: Reject seat and term overrides of canonical SKU parameters\nc1efcf5 Merge T-1035: Audit selected-SKU licence compliance separately from product relevance\nc876a23 Merge T-1111: Expose missing query knowledge during index build\nf9cc31e Merge T-1118: Require explicit cache-rejection CLI outcome in audit\n7ace9f8 Merge T-1108: Reject malformed cached baseline result rows\nd29e3d5 Merge T-1098: Audit repeated index builds for semantic determinism\n4e90992 Merge T-1090: Audit hardware scope identities beyond server examples\nc8d99c4 Merge T-1067: Audit baseline cache integrity and unavailable states\n5bdcc85 Merge T-1088: Audit literal rendering and catalog link schemes\n"
 }

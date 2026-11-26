@@ -1,0 +1,251 @@
+{
+  "checked_head": "951202be209b3f6a6472e6b3cae0e3d0510783db",
+  "requirement_rows": 86,
+  "statuses": {
+    "working": 50,
+    "broken": 12,
+    "missing": 24
+  },
+  "all_previous_requirement_names_retained": true,
+  "all_thirteen_acceptance_ids": true,
+  "screenshots": [
+    {
+      "file": "01-landing-desktop.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 69612
+    },
+    {
+      "file": "02-root-query-ignored.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 69612
+    },
+    {
+      "file": "03-search-server-404.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 19666
+    },
+    {
+      "file": "04-suggest-prefix-404.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 19666
+    },
+    {
+      "file": "05-search-empty-404.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 19666
+    },
+    {
+      "file": "06-search-invalid-404.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 19666
+    },
+    {
+      "file": "07-unknown-route-404.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 19666
+    },
+    {
+      "file": "08-landing-mobile.png",
+      "valid_png": true,
+      "dimensions": [
+        390,
+        1128
+      ],
+      "bytes": 71204
+    },
+    {
+      "file": "09-analytics-route-404.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 19484
+    },
+    {
+      "file": "10-static-ui-route-404.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 19484
+    },
+    {
+      "file": "11-suggest-empty-404.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 19484
+    },
+    {
+      "file": "12-search-licence-404.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 19484
+    }
+  ],
+  "http_requests": 59,
+  "server_exit": 143,
+  "listener_connect_errno": 61,
+  "ranked_card_structure": {
+    "observations": 67,
+    "all_card_structure_checks_pass": true
+  },
+  "empty_observation_control": {
+    "observations": 0,
+    "all_card_structure_checks_pass": false
+  },
+  "failing_observation_control": {
+    "observations": 1,
+    "all_card_structure_checks_pass": false
+  },
+  "links": [
+    {
+      "document": "docs/STATUS.md",
+      "target": "../SPEC.md",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/STATUS-before-T1140.txt",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/install.log",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/check-initial.log",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/demo-observations.json",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/capture_demo.py",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/cli-observations.json",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/full-build-observations.json",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/source-sha256.txt",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/index-sha256.txt",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/components.json",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/integration-audit.json",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/ranked-observations.json",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/probe_rank.py",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/final-plan-identity.json",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/suggestion-observations.json",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/full-bench.json",
+      "exists": false
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa.md",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/task-board-initial.txt",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "../../STATUS.md",
+      "exists": true
+    }
+  ],
+  "outside_owned_authored_paths": [],
+  "limits": "Card structure/price/URL agreement does not establish selected-SKU compliance. Manual observations are not frozen-test quality or HTTP latency metrics.",
+  "artifact_checks_pass": false
+}

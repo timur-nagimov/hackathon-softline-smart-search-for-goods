@@ -7504,6 +7504,1121 @@
     "input_sha256_after": "f1c8e9889467ddb5ee54c1224eb0bf2099c5c83bfc9d824b4e32f59cb5b4deae",
     "source_preserved": true
   },
+  "missing-variant": {
+    "input_sha256_before": "7d272a1bd9241aa98f4f8fa37753e9d48264476f6befd5ef77d0968690ec2619",
+    "source_rows": [
+      {
+        "product_key": "group:synthetic-stockprobe",
+        "name": "Synthetic Stockprobe",
+        "vendor": "Synthetic",
+        "vendor_url": null,
+        "category_ids": [],
+        "category_path": [],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "a-source",
+            "name": "Synthetic Stockprobe",
+            "url": "https://example.test/synthetic/a-source",
+            "price": 40,
+            "oldprice": 60,
+            "currency": "RUR",
+            "params": [],
+            "picture": null,
+            "vendor_code": "a-source",
+            "description": "",
+            "raw_fields": {
+              "synthetic": true
+            }
+          }
+        ],
+        "min_price": 40,
+        "available": true,
+        "picture": null,
+        "description": "",
+        "raw_fields": {
+          "synthetic": true,
+          "catalog_date": "2026-11-25",
+          "note": "Invented raw JSON; not a supplied-feed observation"
+        }
+      }
+    ],
+    "load": {
+      "status": "accepted",
+      "output": [
+        {
+          "product_key": "group:synthetic-stockprobe",
+          "name": "Synthetic Stockprobe",
+          "vendor": "Synthetic",
+          "vendor_url": null,
+          "category_ids": [],
+          "category_path": [],
+          "product_type": "софт",
+          "variants": [
+            {
+              "sku": "a-source",
+              "name": "Synthetic Stockprobe",
+              "url": "https://example.test/synthetic/a-source",
+              "price": 40,
+              "oldprice": 60,
+              "currency": "RUR",
+              "available": false,
+              "params": [],
+              "picture": null,
+              "vendor_code": "a-source",
+              "description": "",
+              "raw_fields": {
+                "synthetic": true
+              }
+            }
+          ],
+          "min_price": 40,
+          "available": true,
+          "picture": null,
+          "description": "",
+          "raw_fields": {
+            "synthetic": true,
+            "catalog_date": "2026-11-25",
+            "note": "Invented raw JSON; not a supplied-feed observation"
+          }
+        }
+      ]
+    },
+    "rank": {
+      "status": "accepted",
+      "output": {
+        "query": "Synthetic Stockprobe",
+        "understanding": {
+          "normalized": "synthetic stockprobe",
+          "intent": "product",
+          "entities": [
+            {
+              "kind": "product",
+              "product_key": "group:synthetic-stockprobe",
+              "name": "Synthetic Stockprobe",
+              "matched": "synthetic stockprobe",
+              "mechanism": "exact"
+            }
+          ],
+          "constraints": {},
+          "mechanisms": [
+            "normalization",
+            "exact"
+          ],
+          "sources": []
+        },
+        "results": [
+          {
+            "product_key": "group:synthetic-stockprobe",
+            "name": "Synthetic Stockprobe",
+            "vendor": "Synthetic",
+            "product_type": "софт",
+            "category_ids": [],
+            "section": "Точное совпадение",
+            "explanation": "Найдено по точному названию «synthetic stockprobe».",
+            "score": 100001.0,
+            "score_components": {
+              "identity": 100000.0,
+              "full_text": 0.0,
+              "intent": 0.0,
+              "constraints": 0,
+              "availability": 0.0,
+              "known_price": 1.0
+            },
+            "relevant": true,
+            "constraint_status": {},
+            "variants": [
+              {
+                "sku": "a-source",
+                "name": "Synthetic Stockprobe",
+                "url": "https://example.test/synthetic/a-source",
+                "price": 40,
+                "oldprice": 60,
+                "currency": "RUR",
+                "available": false,
+                "params": [],
+                "picture": null,
+                "vendor_code": "a-source",
+                "description": "",
+                "raw_fields": {
+                  "synthetic": true
+                }
+              }
+            ],
+            "selected_sku": "a-source",
+            "price": 40,
+            "url": "https://example.test/synthetic/a-source",
+            "picture": null,
+            "badges": [],
+            "sources": []
+          }
+        ],
+        "recommendations": [],
+        "relevant_count": 1
+      }
+    },
+    "suggest": {
+      "status": "accepted",
+      "output": {
+        "queries": [
+          {
+            "query": "Synthetic Stockprobe",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [],
+        "products": [
+          {
+            "product_key": "group:synthetic-stockprobe",
+            "name": "Synthetic Stockprobe",
+            "price": 40,
+            "price_label": "40 ₽",
+            "url": "https://example.test/synthetic/a-source",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      }
+    },
+    "caller_preserved": true,
+    "api": {
+      "status": "accepted",
+      "output": {
+        "search": {
+          "http_status": 200,
+          "body": {
+            "query": "Synthetic Stockprobe",
+            "understanding": {
+              "normalized": "synthetic stockprobe",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:synthetic-stockprobe",
+                  "name": "Synthetic Stockprobe",
+                  "matched": "synthetic stockprobe",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:synthetic-stockprobe",
+                "name": "Synthetic Stockprobe",
+                "vendor": "Synthetic",
+                "product_type": "софт",
+                "category_ids": [],
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «synthetic stockprobe».",
+                "score": 100001.0,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 1.0
+                },
+                "relevant": true,
+                "constraint_status": {},
+                "variants": [
+                  {
+                    "sku": "a-source",
+                    "name": "Synthetic Stockprobe",
+                    "url": "https://example.test/synthetic/a-source",
+                    "price": 40,
+                    "oldprice": 60,
+                    "currency": "RUR",
+                    "available": false,
+                    "params": [],
+                    "picture": null,
+                    "vendor_code": "a-source",
+                    "description": "",
+                    "raw_fields": {
+                      "synthetic": true
+                    }
+                  }
+                ],
+                "selected_sku": "a-source",
+                "price": 40,
+                "url": "https://example.test/synthetic/a-source",
+                "picture": null,
+                "badges": [
+                  {
+                    "label": "Акция",
+                    "source": "https://example.test/synthetic/a-source",
+                    "date": "2026-11-25",
+                    "conditions": {
+                      "sku": "a-source",
+                      "price": 40,
+                      "oldprice": 60
+                    },
+                    "evidence_status": "feed"
+                  }
+                ],
+                "sources": []
+              }
+            ],
+            "recommendations": [],
+            "relevant_count": 1,
+            "catalog": {
+              "label": "Индекс: /Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1399-e2-a1/docs/qa/json_stock_type_boundaries/inputs/missing-variant.json",
+              "fixture": false,
+              "count": 1
+            }
+          }
+        },
+        "suggest": {
+          "http_status": 200,
+          "body": {
+            "queries": [
+              {
+                "query": "Synthetic Stockprobe",
+                "explanation": "Совпадение префикса",
+                "mechanism": "exact",
+                "sources": []
+              }
+            ],
+            "categories": [],
+            "products": [
+              {
+                "product_key": "group:synthetic-stockprobe",
+                "name": "Synthetic Stockprobe",
+                "price": 40,
+                "price_label": "40 ₽",
+                "url": "https://example.test/synthetic/a-source",
+                "picture": null,
+                "explanation": "Совпадение префикса",
+                "mechanism": "exact",
+                "sources": []
+              }
+            ]
+          }
+        },
+        "selection": {
+          "http_status": 200,
+          "body": {
+            "product_key": "group:synthetic-stockprobe",
+            "sku": "a-source",
+            "badges": [],
+            "query": "Synthetic Stockprobe",
+            "constraint_status": {}
+          }
+        },
+        "catalogue_preserved": true
+      }
+    },
+    "inspection": {
+      "status": "accepted",
+      "output": {
+        "schema_version": 1,
+        "source": {
+          "products_sha256": "7d272a1bd9241aa98f4f8fa37753e9d48264476f6befd5ef77d0968690ec2619",
+          "product_count": 1,
+          "catalog_date": "2026-11-25"
+        },
+        "product": {
+          "product_key": "group:synthetic-stockprobe",
+          "name": "Synthetic Stockprobe",
+          "vendor": "Synthetic",
+          "vendor_url": null,
+          "category_ids": [],
+          "category_path": [],
+          "product_type": "софт",
+          "variants": [
+            {
+              "sku": "a-source",
+              "name": "Synthetic Stockprobe",
+              "url": "https://example.test/synthetic/a-source",
+              "price": 40,
+              "oldprice": 60,
+              "currency": "RUR",
+              "available": false,
+              "params": [],
+              "picture": null,
+              "vendor_code": "a-source",
+              "description": "",
+              "raw_fields": {
+                "synthetic": true
+              }
+            }
+          ],
+          "min_price": 40,
+          "available": true,
+          "picture": null,
+          "description": "",
+          "raw_fields": {
+            "synthetic": true,
+            "catalog_date": "2026-11-25",
+            "note": "Invented raw JSON; not a supplied-feed observation"
+          }
+        },
+        "variant_count": 1,
+        "variant_dimensions": []
+      }
+    },
+    "input_sha256_after": "7d272a1bd9241aa98f4f8fa37753e9d48264476f6befd5ef77d0968690ec2619",
+    "source_preserved": true
+  },
+  "missing-aggregate": {
+    "input_sha256_before": "8754a26c07100ac7dc48ae52a309012316d181e163d41a774e35f104aedb536b",
+    "source_rows": [
+      {
+        "product_key": "group:synthetic-stockprobe",
+        "name": "Synthetic Stockprobe",
+        "vendor": "Synthetic",
+        "vendor_url": null,
+        "category_ids": [],
+        "category_path": [],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "a-source",
+            "name": "Synthetic Stockprobe",
+            "url": "https://example.test/synthetic/a-source",
+            "price": 40,
+            "oldprice": 60,
+            "currency": "RUR",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": "a-source",
+            "description": "",
+            "raw_fields": {
+              "synthetic": true,
+              "source_stock": true
+            }
+          }
+        ],
+        "min_price": 40,
+        "picture": null,
+        "description": "",
+        "raw_fields": {
+          "synthetic": true,
+          "catalog_date": "2026-11-25",
+          "note": "Invented raw JSON; not a supplied-feed observation"
+        }
+      }
+    ],
+    "load": {
+      "status": "accepted",
+      "output": [
+        {
+          "product_key": "group:synthetic-stockprobe",
+          "name": "Synthetic Stockprobe",
+          "vendor": "Synthetic",
+          "vendor_url": null,
+          "category_ids": [],
+          "category_path": [],
+          "product_type": "софт",
+          "variants": [
+            {
+              "sku": "a-source",
+              "name": "Synthetic Stockprobe",
+              "url": "https://example.test/synthetic/a-source",
+              "price": 40,
+              "oldprice": 60,
+              "currency": "RUR",
+              "available": true,
+              "params": [],
+              "picture": null,
+              "vendor_code": "a-source",
+              "description": "",
+              "raw_fields": {
+                "synthetic": true,
+                "source_stock": true
+              }
+            }
+          ],
+          "min_price": 40,
+          "available": false,
+          "picture": null,
+          "description": "",
+          "raw_fields": {
+            "synthetic": true,
+            "catalog_date": "2026-11-25",
+            "note": "Invented raw JSON; not a supplied-feed observation"
+          }
+        }
+      ]
+    },
+    "rank": {
+      "status": "accepted",
+      "output": {
+        "query": "Synthetic Stockprobe",
+        "understanding": {
+          "normalized": "synthetic stockprobe",
+          "intent": "product",
+          "entities": [
+            {
+              "kind": "product",
+              "product_key": "group:synthetic-stockprobe",
+              "name": "Synthetic Stockprobe",
+              "matched": "synthetic stockprobe",
+              "mechanism": "exact"
+            }
+          ],
+          "constraints": {},
+          "mechanisms": [
+            "normalization",
+            "exact"
+          ],
+          "sources": []
+        },
+        "results": [
+          {
+            "product_key": "group:synthetic-stockprobe",
+            "name": "Synthetic Stockprobe",
+            "vendor": "Synthetic",
+            "product_type": "софт",
+            "category_ids": [],
+            "section": "Точное совпадение",
+            "explanation": "Найдено по точному названию «synthetic stockprobe».",
+            "score": 100003.0,
+            "score_components": {
+              "identity": 100000.0,
+              "full_text": 0.0,
+              "intent": 0.0,
+              "constraints": 0,
+              "availability": 2.0,
+              "known_price": 1.0
+            },
+            "relevant": true,
+            "constraint_status": {},
+            "variants": [
+              {
+                "sku": "a-source",
+                "name": "Synthetic Stockprobe",
+                "url": "https://example.test/synthetic/a-source",
+                "price": 40,
+                "oldprice": 60,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": "a-source",
+                "description": "",
+                "raw_fields": {
+                  "synthetic": true,
+                  "source_stock": true
+                }
+              }
+            ],
+            "selected_sku": "a-source",
+            "price": 40,
+            "url": "https://example.test/synthetic/a-source",
+            "picture": null,
+            "badges": [],
+            "sources": []
+          }
+        ],
+        "recommendations": [],
+        "relevant_count": 1
+      }
+    },
+    "suggest": {
+      "status": "accepted",
+      "output": {
+        "queries": [
+          {
+            "query": "Synthetic Stockprobe",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [],
+        "products": [
+          {
+            "product_key": "group:synthetic-stockprobe",
+            "name": "Synthetic Stockprobe",
+            "price": 40,
+            "price_label": "40 ₽",
+            "url": "https://example.test/synthetic/a-source",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      }
+    },
+    "caller_preserved": true,
+    "api": {
+      "status": "accepted",
+      "output": {
+        "search": {
+          "http_status": 200,
+          "body": {
+            "query": "Synthetic Stockprobe",
+            "understanding": {
+              "normalized": "synthetic stockprobe",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:synthetic-stockprobe",
+                  "name": "Synthetic Stockprobe",
+                  "matched": "synthetic stockprobe",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:synthetic-stockprobe",
+                "name": "Synthetic Stockprobe",
+                "vendor": "Synthetic",
+                "product_type": "софт",
+                "category_ids": [],
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «synthetic stockprobe».",
+                "score": 100003.0,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 2.0,
+                  "known_price": 1.0
+                },
+                "relevant": true,
+                "constraint_status": {},
+                "variants": [
+                  {
+                    "sku": "a-source",
+                    "name": "Synthetic Stockprobe",
+                    "url": "https://example.test/synthetic/a-source",
+                    "price": 40,
+                    "oldprice": 60,
+                    "currency": "RUR",
+                    "available": true,
+                    "params": [],
+                    "picture": null,
+                    "vendor_code": "a-source",
+                    "description": "",
+                    "raw_fields": {
+                      "synthetic": true,
+                      "source_stock": true
+                    }
+                  }
+                ],
+                "selected_sku": "a-source",
+                "price": 40,
+                "url": "https://example.test/synthetic/a-source",
+                "picture": null,
+                "badges": [
+                  {
+                    "label": "Акция",
+                    "source": "https://example.test/synthetic/a-source",
+                    "date": "2026-11-25",
+                    "conditions": {
+                      "sku": "a-source",
+                      "price": 40,
+                      "oldprice": 60
+                    },
+                    "evidence_status": "feed"
+                  }
+                ],
+                "sources": []
+              }
+            ],
+            "recommendations": [],
+            "relevant_count": 1,
+            "catalog": {
+              "label": "Индекс: /Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1399-e2-a1/docs/qa/json_stock_type_boundaries/inputs/missing-aggregate.json",
+              "fixture": false,
+              "count": 1
+            }
+          }
+        },
+        "suggest": {
+          "http_status": 200,
+          "body": {
+            "queries": [
+              {
+                "query": "Synthetic Stockprobe",
+                "explanation": "Совпадение префикса",
+                "mechanism": "exact",
+                "sources": []
+              }
+            ],
+            "categories": [],
+            "products": [
+              {
+                "product_key": "group:synthetic-stockprobe",
+                "name": "Synthetic Stockprobe",
+                "price": 40,
+                "price_label": "40 ₽",
+                "url": "https://example.test/synthetic/a-source",
+                "picture": null,
+                "explanation": "Совпадение префикса",
+                "mechanism": "exact",
+                "sources": []
+              }
+            ]
+          }
+        },
+        "selection": {
+          "http_status": 200,
+          "body": {
+            "product_key": "group:synthetic-stockprobe",
+            "sku": "a-source",
+            "badges": [
+              {
+                "label": "Акция",
+                "source": "https://example.test/synthetic/a-source",
+                "date": "2026-11-25",
+                "conditions": {
+                  "sku": "a-source",
+                  "price": 40,
+                  "oldprice": 60
+                },
+                "evidence_status": "feed",
+                "sku": "a-source"
+              }
+            ],
+            "query": "Synthetic Stockprobe",
+            "constraint_status": {}
+          }
+        },
+        "catalogue_preserved": true
+      }
+    },
+    "inspection": {
+      "status": "accepted",
+      "output": {
+        "schema_version": 1,
+        "source": {
+          "products_sha256": "8754a26c07100ac7dc48ae52a309012316d181e163d41a774e35f104aedb536b",
+          "product_count": 1,
+          "catalog_date": "2026-11-25"
+        },
+        "product": {
+          "product_key": "group:synthetic-stockprobe",
+          "name": "Synthetic Stockprobe",
+          "vendor": "Synthetic",
+          "vendor_url": null,
+          "category_ids": [],
+          "category_path": [],
+          "product_type": "софт",
+          "variants": [
+            {
+              "sku": "a-source",
+              "name": "Synthetic Stockprobe",
+              "url": "https://example.test/synthetic/a-source",
+              "price": 40,
+              "oldprice": 60,
+              "currency": "RUR",
+              "available": true,
+              "params": [],
+              "picture": null,
+              "vendor_code": "a-source",
+              "description": "",
+              "raw_fields": {
+                "synthetic": true,
+                "source_stock": true
+              }
+            }
+          ],
+          "min_price": 40,
+          "available": false,
+          "picture": null,
+          "description": "",
+          "raw_fields": {
+            "synthetic": true,
+            "catalog_date": "2026-11-25",
+            "note": "Invented raw JSON; not a supplied-feed observation"
+          }
+        },
+        "variant_count": 1,
+        "variant_dimensions": []
+      }
+    },
+    "input_sha256_after": "8754a26c07100ac7dc48ae52a309012316d181e163d41a774e35f104aedb536b",
+    "source_preserved": true
+  },
+  "missing-both": {
+    "input_sha256_before": "81da85b6ce7531eedf760ae28fc5290279c45c422f9ed70182377891f7240f21",
+    "source_rows": [
+      {
+        "product_key": "group:synthetic-stockprobe",
+        "name": "Synthetic Stockprobe",
+        "vendor": "Synthetic",
+        "vendor_url": null,
+        "category_ids": [],
+        "category_path": [],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "a-source",
+            "name": "Synthetic Stockprobe",
+            "url": "https://example.test/synthetic/a-source",
+            "price": 40,
+            "oldprice": 60,
+            "currency": "RUR",
+            "params": [],
+            "picture": null,
+            "vendor_code": "a-source",
+            "description": "",
+            "raw_fields": {
+              "synthetic": true
+            }
+          }
+        ],
+        "min_price": 40,
+        "picture": null,
+        "description": "",
+        "raw_fields": {
+          "synthetic": true,
+          "catalog_date": "2026-11-25",
+          "note": "Invented raw JSON; not a supplied-feed observation"
+        }
+      }
+    ],
+    "load": {
+      "status": "accepted",
+      "output": [
+        {
+          "product_key": "group:synthetic-stockprobe",
+          "name": "Synthetic Stockprobe",
+          "vendor": "Synthetic",
+          "vendor_url": null,
+          "category_ids": [],
+          "category_path": [],
+          "product_type": "софт",
+          "variants": [
+            {
+              "sku": "a-source",
+              "name": "Synthetic Stockprobe",
+              "url": "https://example.test/synthetic/a-source",
+              "price": 40,
+              "oldprice": 60,
+              "currency": "RUR",
+              "available": false,
+              "params": [],
+              "picture": null,
+              "vendor_code": "a-source",
+              "description": "",
+              "raw_fields": {
+                "synthetic": true
+              }
+            }
+          ],
+          "min_price": 40,
+          "available": false,
+          "picture": null,
+          "description": "",
+          "raw_fields": {
+            "synthetic": true,
+            "catalog_date": "2026-11-25",
+            "note": "Invented raw JSON; not a supplied-feed observation"
+          }
+        }
+      ]
+    },
+    "rank": {
+      "status": "accepted",
+      "output": {
+        "query": "Synthetic Stockprobe",
+        "understanding": {
+          "normalized": "synthetic stockprobe",
+          "intent": "product",
+          "entities": [
+            {
+              "kind": "product",
+              "product_key": "group:synthetic-stockprobe",
+              "name": "Synthetic Stockprobe",
+              "matched": "synthetic stockprobe",
+              "mechanism": "exact"
+            }
+          ],
+          "constraints": {},
+          "mechanisms": [
+            "normalization",
+            "exact"
+          ],
+          "sources": []
+        },
+        "results": [
+          {
+            "product_key": "group:synthetic-stockprobe",
+            "name": "Synthetic Stockprobe",
+            "vendor": "Synthetic",
+            "product_type": "софт",
+            "category_ids": [],
+            "section": "Точное совпадение",
+            "explanation": "Найдено по точному названию «synthetic stockprobe».",
+            "score": 100001.0,
+            "score_components": {
+              "identity": 100000.0,
+              "full_text": 0.0,
+              "intent": 0.0,
+              "constraints": 0,
+              "availability": 0.0,
+              "known_price": 1.0
+            },
+            "relevant": true,
+            "constraint_status": {},
+            "variants": [
+              {
+                "sku": "a-source",
+                "name": "Synthetic Stockprobe",
+                "url": "https://example.test/synthetic/a-source",
+                "price": 40,
+                "oldprice": 60,
+                "currency": "RUR",
+                "available": false,
+                "params": [],
+                "picture": null,
+                "vendor_code": "a-source",
+                "description": "",
+                "raw_fields": {
+                  "synthetic": true
+                }
+              }
+            ],
+            "selected_sku": "a-source",
+            "price": 40,
+            "url": "https://example.test/synthetic/a-source",
+            "picture": null,
+            "badges": [],
+            "sources": []
+          }
+        ],
+        "recommendations": [],
+        "relevant_count": 1
+      }
+    },
+    "suggest": {
+      "status": "accepted",
+      "output": {
+        "queries": [
+          {
+            "query": "Synthetic Stockprobe",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [],
+        "products": [
+          {
+            "product_key": "group:synthetic-stockprobe",
+            "name": "Synthetic Stockprobe",
+            "price": 40,
+            "price_label": "40 ₽",
+            "url": "https://example.test/synthetic/a-source",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      }
+    },
+    "caller_preserved": true,
+    "api": {
+      "status": "accepted",
+      "output": {
+        "search": {
+          "http_status": 200,
+          "body": {
+            "query": "Synthetic Stockprobe",
+            "understanding": {
+              "normalized": "synthetic stockprobe",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:synthetic-stockprobe",
+                  "name": "Synthetic Stockprobe",
+                  "matched": "synthetic stockprobe",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:synthetic-stockprobe",
+                "name": "Synthetic Stockprobe",
+                "vendor": "Synthetic",
+                "product_type": "софт",
+                "category_ids": [],
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «synthetic stockprobe».",
+                "score": 100001.0,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 1.0
+                },
+                "relevant": true,
+                "constraint_status": {},
+                "variants": [
+                  {
+                    "sku": "a-source",
+                    "name": "Synthetic Stockprobe",
+                    "url": "https://example.test/synthetic/a-source",
+                    "price": 40,
+                    "oldprice": 60,
+                    "currency": "RUR",
+                    "available": false,
+                    "params": [],
+                    "picture": null,
+                    "vendor_code": "a-source",
+                    "description": "",
+                    "raw_fields": {
+                      "synthetic": true
+                    }
+                  }
+                ],
+                "selected_sku": "a-source",
+                "price": 40,
+                "url": "https://example.test/synthetic/a-source",
+                "picture": null,
+                "badges": [
+                  {
+                    "label": "Акция",
+                    "source": "https://example.test/synthetic/a-source",
+                    "date": "2026-11-25",
+                    "conditions": {
+                      "sku": "a-source",
+                      "price": 40,
+                      "oldprice": 60
+                    },
+                    "evidence_status": "feed"
+                  }
+                ],
+                "sources": []
+              }
+            ],
+            "recommendations": [],
+            "relevant_count": 1,
+            "catalog": {
+              "label": "Индекс: /Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1399-e2-a1/docs/qa/json_stock_type_boundaries/inputs/missing-both.json",
+              "fixture": false,
+              "count": 1
+            }
+          }
+        },
+        "suggest": {
+          "http_status": 200,
+          "body": {
+            "queries": [
+              {
+                "query": "Synthetic Stockprobe",
+                "explanation": "Совпадение префикса",
+                "mechanism": "exact",
+                "sources": []
+              }
+            ],
+            "categories": [],
+            "products": [
+              {
+                "product_key": "group:synthetic-stockprobe",
+                "name": "Synthetic Stockprobe",
+                "price": 40,
+                "price_label": "40 ₽",
+                "url": "https://example.test/synthetic/a-source",
+                "picture": null,
+                "explanation": "Совпадение префикса",
+                "mechanism": "exact",
+                "sources": []
+              }
+            ]
+          }
+        },
+        "selection": {
+          "http_status": 200,
+          "body": {
+            "product_key": "group:synthetic-stockprobe",
+            "sku": "a-source",
+            "badges": [],
+            "query": "Synthetic Stockprobe",
+            "constraint_status": {}
+          }
+        },
+        "catalogue_preserved": true
+      }
+    },
+    "inspection": {
+      "status": "accepted",
+      "output": {
+        "schema_version": 1,
+        "source": {
+          "products_sha256": "81da85b6ce7531eedf760ae28fc5290279c45c422f9ed70182377891f7240f21",
+          "product_count": 1,
+          "catalog_date": "2026-11-25"
+        },
+        "product": {
+          "product_key": "group:synthetic-stockprobe",
+          "name": "Synthetic Stockprobe",
+          "vendor": "Synthetic",
+          "vendor_url": null,
+          "category_ids": [],
+          "category_path": [],
+          "product_type": "софт",
+          "variants": [
+            {
+              "sku": "a-source",
+              "name": "Synthetic Stockprobe",
+              "url": "https://example.test/synthetic/a-source",
+              "price": 40,
+              "oldprice": 60,
+              "currency": "RUR",
+              "available": false,
+              "params": [],
+              "picture": null,
+              "vendor_code": "a-source",
+              "description": "",
+              "raw_fields": {
+                "synthetic": true
+              }
+            }
+          ],
+          "min_price": 40,
+          "available": false,
+          "picture": null,
+          "description": "",
+          "raw_fields": {
+            "synthetic": true,
+            "catalog_date": "2026-11-25",
+            "note": "Invented raw JSON; not a supplied-feed observation"
+          }
+        },
+        "variant_count": 1,
+        "variant_dimensions": []
+      }
+    },
+    "input_sha256_after": "81da85b6ce7531eedf760ae28fc5290279c45c422f9ed70182377891f7240f21",
+    "source_preserved": true
+  },
   "selection-string-false": {
     "input_sha256_before": "505e7b9610cb1a956bca1da273d16c97d63ec0e315c063e4c532f134f4dd4b40",
     "source_rows": [

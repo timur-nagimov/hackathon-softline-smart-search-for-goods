@@ -29,6 +29,7 @@ INVALID = {
 }
 CASES = [f"{scope}-{token}" for scope in ("variant", "aggregate") for token in INVALID]
 CASES += ["valid-true", "valid-false", "aggregate-true-sku-false", "aggregate-false-sku-true"]
+CASES += ["missing-variant", "missing-aggregate", "missing-both"]
 CASES += [f"selection-{token}" for token in
           ("string-false", "integer-one", "nonempty-array", "nonempty-object")]
 
@@ -65,7 +66,7 @@ def input_rows(case):
     elif case.startswith("selection-"):
         stock = INVALID[case.removeprefix("selection-")]
         variants = [variant("z-boolean-true", True, 80)]
-    return [{
+    rows = [{
         "product_key": "group:synthetic-stockprobe", "name": QUERY,
         "vendor": "Synthetic", "vendor_url": None, "category_ids": [],
         "category_path": [], "product_type": "софт",
@@ -74,6 +75,12 @@ def input_rows(case):
         "raw_fields": {"synthetic": True, "catalog_date": "2026-11-25",
                        "note": "Invented raw JSON; not a supplied-feed observation"},
     }]
+    if case in {"missing-variant", "missing-both"}:
+        del rows[0]["variants"][0]["available"]
+        del rows[0]["variants"][0]["raw_fields"]["source_stock"]
+    if case in {"missing-aggregate", "missing-both"}:
+        del rows[0]["available"]
+    return rows
 
 
 def attempt(call):
@@ -152,15 +159,16 @@ def test_a1_only_boolean_true_proves_stock(observation):
         card, = output["results"]
         source = originals[card["selected_sku"]]
         bonus = card["score_components"]["availability"]
-        assert (bonus > 0) == (source["available"] is True), (case, entry, source, bonus)
+        stock = source.get("available", False)
+        assert (bonus > 0) == (stock is True), (case, entry, source, bonus)
         selected = next(v for v in card["variants"] if v["sku"] == card["selected_sku"])
         # Raw unknown values may be retained only with an explicitly unknown verdict.
-        if type(source["available"]) is not bool:
+        if type(stock) is not bool:
             assert selected["available"] in (None, False) and type(
                 selected["available"]
             ) in (type(None), bool), (case, entry, selected)
         else:
-            assert selected["available"] is source["available"]
+            assert selected["available"] is stock
 
 
 def test_a1_true_sku_beats_malformed_stock_in_selection(observation):
@@ -185,7 +193,7 @@ def test_a1_selection_evidence_requires_boolean_true(observation):
     response = record["api"]["output"]["selection"]
     assert response["http_status"] == 200
     source = record["source_rows"][0]["variants"][0]
-    assert bool(response["body"]["badges"]) == (source["available"] is True), case
+    assert bool(response["body"]["badges"]) == (source.get("available", False) is True), case
 
 
 def test_a2_source_and_selected_sku_attribution(observation):
@@ -208,21 +216,26 @@ def test_a2_source_and_selected_sku_attribution(observation):
 def test_a2_inspection_validates_stock_and_preserves_evidence(observation):
     case, record = observation
     rows = record["source_rows"]
-    malformed = type(rows[0]["available"]) is not bool or any(
-        type(v["available"]) is not bool for v in rows[0]["variants"]
+    malformed = type(rows[0].get("available", False)) is not bool or any(
+        type(v.get("available", False)) is not bool for v in rows[0]["variants"]
     )
     if malformed:
         assert record["inspection"]["status"] == "rejected", case
     else:
         report = record["inspection"]["output"]
-        assert canonical(report["product"]) == canonical(rows[0]), case
+        expected = deepcopy(rows[0])
+        expected.setdefault("available", False)
+        for sku in expected["variants"]:
+            sku.setdefault("available", False)
+        assert canonical(report["product"]) == canonical(expected), case
         assert report["source"]["products_sha256"] == record["input_sha256_before"]
 
 
 def test_a1_valid_boolean_controls_are_accepted(observation):
     case, record = observation
     if case not in {"valid-true", "valid-false", "aggregate-true-sku-false",
-                    "aggregate-false-sku-true"}:
+                    "aggregate-false-sku-true", "missing-variant", "missing-aggregate",
+                    "missing-both"}:
         return
     for entry in ("load", "rank", "suggest", "api", "inspection"):
         assert record[entry]["status"] == "accepted", (case, entry, record[entry])

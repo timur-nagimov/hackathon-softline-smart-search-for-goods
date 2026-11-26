@@ -1,0 +1,499 @@
+F.F...F.F...F.....F.F...F.....F...........F.F...F.F..................... [ 41%]
+........................................................................ [ 82%]
+......FFF...FFF...FFF...FFF...                                           [100%]
+=================================== FAILURES ===================================
+_________ test_a1_only_boolean_true_proves_stock[variant-string-false] _________
+
+observation = ('variant-string-false', {'input_sha256_before': '307338b1b9157c0131e876716da1ef360093c073daecabf922e653e0d81d67e0', '...ame': 'Synthetic Stockprobe', 'vendor': 'Synthetic', 'product_type': 'софт', ...}], 'recommendations': [], ...}}, ...})
+
+    def test_a1_only_boolean_true_proves_stock(observation):
+        case, record = observation
+        originals = {v["sku"]: v for v in record["source_rows"][0]["variants"]}
+        for entry, output in ranked_outputs(record):
+            card, = output["results"]
+            source = originals[card["selected_sku"]]
+            bonus = card["score_components"]["availability"]
+            stock = source.get("available", False)
+>           assert (bonus > 0) == (stock is True), (case, entry, source, bonus)
+E           AssertionError: ('variant-string-false', 'rank', {'sku': 'a-source', 'name': 'Synthetic Stockprobe', 'url': 'https://example.test/synthetic/a-source', 'price': 40, ...}, 2.0)
+E           assert (2.0 > 0) == ('false' is True)
+
+tests/test_json_stock_type_boundaries.py:163: AssertionError
+____ test_a1_selection_evidence_requires_boolean_true[variant-string-false] ____
+
+observation = ('variant-string-false', {'input_sha256_before': '307338b1b9157c0131e876716da1ef360093c073daecabf922e653e0d81d67e0', '...ame': 'Synthetic Stockprobe', 'vendor': 'Synthetic', 'product_type': 'софт', ...}], 'recommendations': [], ...}}, ...})
+
+    def test_a1_selection_evidence_requires_boolean_true(observation):
+        case, record = observation
+        if record["api"]["status"] == "rejected":
+            return
+        response = record["api"]["output"]["selection"]
+        assert response["http_status"] == 200
+        source = record["source_rows"][0]["variants"][0]
+>       assert bool(response["body"]["badges"]) == (source.get("available", False) is True), case
+E       AssertionError: variant-string-false
+E       assert True == ('false' is True)
+E        +  where True = bool([{'label': 'Акция', 'source': 'https://example.test/synthetic/a-source', 'date': '2026-11-25', 'conditions': {'sku': 'a-source', 'price': 40, 'oldprice': 60}, ...}])
+E        +  and   'false' = <built-in method get of dict object at 0x10893a540>('available', False)
+E        +    where <built-in method get of dict object at 0x10893a540> = {'sku': 'a-source', 'name': 'Synthetic Stockprobe', 'url': 'https://example.test/synthetic/a-source', 'price': 40, ...}.get
+
+tests/test_json_stock_type_boundaries.py:196: AssertionError
+_________ test_a1_only_boolean_true_proves_stock[variant-string-true] __________
+
+observation = ('variant-string-true', {'input_sha256_before': '77646eb152ba8be15cbdd3b634557b302a159669f9914e6d1a04418ff23693bb', 's...ame': 'Synthetic Stockprobe', 'vendor': 'Synthetic', 'product_type': 'софт', ...}], 'recommendations': [], ...}}, ...})
+
+    def test_a1_only_boolean_true_proves_stock(observation):
+        case, record = observation
+        originals = {v["sku"]: v for v in record["source_rows"][0]["variants"]}
+        for entry, output in ranked_outputs(record):
+            card, = output["results"]
+            source = originals[card["selected_sku"]]
+            bonus = card["score_components"]["availability"]
+            stock = source.get("available", False)
+>           assert (bonus > 0) == (stock is True), (case, entry, source, bonus)
+E           AssertionError: ('variant-string-true', 'rank', {'sku': 'a-source', 'name': 'Synthetic Stockprobe', 'url': 'https://example.test/synthetic/a-source', 'price': 40, ...}, 2.0)
+E           assert (2.0 > 0) == ('true' is True)
+
+tests/test_json_stock_type_boundaries.py:163: AssertionError
+____ test_a1_selection_evidence_requires_boolean_true[variant-string-true] _____
+
+observation = ('variant-string-true', {'input_sha256_before': '77646eb152ba8be15cbdd3b634557b302a159669f9914e6d1a04418ff23693bb', 's...ame': 'Synthetic Stockprobe', 'vendor': 'Synthetic', 'product_type': 'софт', ...}], 'recommendations': [], ...}}, ...})
+
+    def test_a1_selection_evidence_requires_boolean_true(observation):
+        case, record = observation
+        if record["api"]["status"] == "rejected":
+            return
+        response = record["api"]["output"]["selection"]
+        assert response["http_status"] == 200
+        source = record["source_rows"][0]["variants"][0]
+>       assert bool(response["body"]["badges"]) == (source.get("available", False) is True), case
+E       AssertionError: variant-string-true
+E       assert True == ('true' is True)
+E        +  where True = bool([{'label': 'Акция', 'source': 'https://example.test/synthetic/a-source', 'date': '2026-11-25', 'conditions': {'sku': 'a-source', 'price': 40, 'oldprice': 60}, ...}])
+E        +  and   'true' = <built-in method get of dict object at 0x109437b40>('available', False)
+E        +    where <built-in method get of dict object at 0x109437b40> = {'sku': 'a-source', 'name': 'Synthetic Stockprobe', 'url': 'https://example.test/synthetic/a-source', 'price': 40, ...}.get
+
+tests/test_json_stock_type_boundaries.py:196: AssertionError
+_________ test_a1_only_boolean_true_proves_stock[variant-integer-zero] _________
+
+observation = ('variant-integer-zero', {'input_sha256_before': 'f79d5adcca27d93637bb87b415a59d2dba82df0650b40493069836a4e4f978c2', '...ame': 'Synthetic Stockprobe', 'vendor': 'Synthetic', 'product_type': 'софт', ...}], 'recommendations': [], ...}}, ...})
+
+    def test_a1_only_boolean_true_proves_stock(observation):
+        case, record = observation
+        originals = {v["sku"]: v for v in record["source_rows"][0]["variants"]}
+        for entry, output in ranked_outputs(record):
+            card, = output["results"]
+            source = originals[card["selected_sku"]]
+            bonus = card["score_components"]["availability"]
+            stock = source.get("available", False)
+            assert (bonus > 0) == (stock is True), (case, entry, source, bonus)
+            selected = next(v for v in card["variants"] if v["sku"] == card["selected_sku"])
+            # Raw unknown values may be retained only with an explicitly unknown verdict.
+            if type(stock) is not bool:
+>               assert selected["available"] in (None, False) and type(
+                    selected["available"]
+                ) in (type(None), bool), (case, entry, selected)
+E               AssertionError: ('variant-integer-zero', 'rank', {'sku': 'a-source', 'name': 'Synthetic Stockprobe', 'url': 'https://example.test/synthetic/a-source', 'price': 40, ...})
+E               assert (0 in (None, False) and <class 'int'> in (<class 'NoneType'>, <class 'bool'>))
+E                +  where <class 'int'> = type(0)
+
+tests/test_json_stock_type_boundaries.py:167: AssertionError
+_________ test_a1_only_boolean_true_proves_stock[variant-integer-one] __________
+
+observation = ('variant-integer-one', {'input_sha256_before': '9c8d023c7f47518bf327d3a5e4c694bbcd78ccdd64a9256bb756b5d965d66a61', 's...ame': 'Synthetic Stockprobe', 'vendor': 'Synthetic', 'product_type': 'софт', ...}], 'recommendations': [], ...}}, ...})
+
+    def test_a1_only_boolean_true_proves_stock(observation):
+        case, record = observation
+        originals = {v["sku"]: v for v in record["source_rows"][0]["variants"]}
+        for entry, output in ranked_outputs(record):
+            card, = output["results"]
+            source = originals[card["selected_sku"]]
+            bonus = card["score_components"]["availability"]
+            stock = source.get("available", False)
+>           assert (bonus > 0) == (stock is True), (case, entry, source, bonus)
+E           AssertionError: ('variant-integer-one', 'rank', {'sku': 'a-source', 'name': 'Synthetic Stockprobe', 'url': 'https://example.test/synthetic/a-source', 'price': 40, ...}, 2.0)
+E           assert (2.0 > 0) == (1 is True)
+
+tests/test_json_stock_type_boundaries.py:163: AssertionError
+____ test_a1_selection_evidence_requires_boolean_true[variant-integer-one] _____
+
+observation = ('variant-integer-one', {'input_sha256_before': '9c8d023c7f47518bf327d3a5e4c694bbcd78ccdd64a9256bb756b5d965d66a61', 's...ame': 'Synthetic Stockprobe', 'vendor': 'Synthetic', 'product_type': 'софт', ...}], 'recommendations': [], ...}}, ...})
+
+    def test_a1_selection_evidence_requires_boolean_true(observation):
+        case, record = observation
+        if record["api"]["status"] == "rejected":
+            return
+        response = record["api"]["output"]["selection"]
+        assert response["http_status"] == 200
+        source = record["source_rows"][0]["variants"][0]
+>       assert bool(response["body"]["badges"]) == (source.get("available", False) is True), case
+E       AssertionError: variant-integer-one
+E       assert True == (1 is True)
+E        +  where True = bool([{'label': 'Акция', 'source': 'https://example.test/synthetic/a-source', 'date': '2026-11-25', 'conditions': {'sku': 'a-source', 'price': 40, 'oldprice': 60}, ...}])
+E        +  and   1 = <built-in method get of dict object at 0x1093cda80>('available', False)
+E        +    where <built-in method get of dict object at 0x1093cda80> = {'sku': 'a-source', 'name': 'Synthetic Stockprobe', 'url': 'https://example.test/synthetic/a-source', 'price': 40, ...}.get
+
+tests/test_json_stock_type_boundaries.py:196: AssertionError
+_________ test_a1_only_boolean_true_proves_stock[variant-empty-array] __________
+
+observation = ('variant-empty-array', {'input_sha256_before': '1b4f18ae81dd80e9a43aa60dcbcd99f1c98c7cf8ff8cdf50a9c74ef24fe8fc9a', 's...ame': 'Synthetic Stockprobe', 'vendor': 'Synthetic', 'product_type': 'софт', ...}], 'recommendations': [], ...}}, ...})
+
+    def test_a1_only_boolean_true_proves_stock(observation):
+        case, record = observation
+        originals = {v["sku"]: v for v in record["source_rows"][0]["variants"]}
+        for entry, output in ranked_outputs(record):
+            card, = output["results"]
+            source = originals[card["selected_sku"]]
+            bonus = card["score_components"]["availability"]
+            stock = source.get("available", False)
+            assert (bonus > 0) == (stock is True), (case, entry, source, bonus)
+            selected = next(v for v in card["variants"] if v["sku"] == card["selected_sku"])
+            # Raw unknown values may be retained only with an explicitly unknown verdict.
+            if type(stock) is not bool:
+>               assert selected["available"] in (None, False) and type(
+                    selected["available"]
+                ) in (type(None), bool), (case, entry, selected)
+E               AssertionError: ('variant-empty-array', 'rank', {'sku': 'a-source', 'name': 'Synthetic Stockprobe', 'url': 'https://example.test/synthetic/a-source', 'price': 40, ...})
+E               assert ([] in (None, False))
+
+tests/test_json_stock_type_boundaries.py:167: AssertionError
+_________ test_a1_only_boolean_true_proves_stock[variant-empty-object] _________
+
+observation = ('variant-empty-object', {'input_sha256_before': '51124e5babdb4472e93e1c3f9e06d5ba581d0fc0e64ad21eed129f84234444bb', '...ame': 'Synthetic Stockprobe', 'vendor': 'Synthetic', 'product_type': 'софт', ...}], 'recommendations': [], ...}}, ...})
+
+    def test_a1_only_boolean_true_proves_stock(observation):
+        case, record = observation
+        originals = {v["sku"]: v for v in record["source_rows"][0]["variants"]}
+        for entry, output in ranked_outputs(record):
+            card, = output["results"]
+            source = originals[card["selected_sku"]]
+            bonus = card["score_components"]["availability"]
+            stock = source.get("available", False)
+            assert (bonus > 0) == (stock is True), (case, entry, source, bonus)
+            selected = next(v for v in card["variants"] if v["sku"] == card["selected_sku"])
+            # Raw unknown values may be retained only with an explicitly unknown verdict.
+            if type(stock) is not bool:
+>               assert selected["available"] in (None, False) and type(
+                    selected["available"]
+                ) in (type(None), bool), (case, entry, selected)
+E               AssertionError: ('variant-empty-object', 'rank', {'sku': 'a-source', 'name': 'Synthetic Stockprobe', 'url': 'https://example.test/synthetic/a-source', 'price': 40, ...})
+E               assert ({} in (None, False))
+
+tests/test_json_stock_type_boundaries.py:167: AssertionError
+________ test_a1_only_boolean_true_proves_stock[variant-nonempty-array] ________
+
+observation = ('variant-nonempty-array', {'input_sha256_before': '5159384b8d452e8691042fd6ac070fd5f1a569d02f40cc86296f545ef4e2f02d',...ame': 'Synthetic Stockprobe', 'vendor': 'Synthetic', 'product_type': 'софт', ...}], 'recommendations': [], ...}}, ...})
+
+    def test_a1_only_boolean_true_proves_stock(observation):
+        case, record = observation
+        originals = {v["sku"]: v for v in record["source_rows"][0]["variants"]}
+        for entry, output in ranked_outputs(record):
+            card, = output["results"]
+            source = originals[card["selected_sku"]]
+            bonus = card["score_components"]["availability"]
+            stock = source.get("available", False)
+>           assert (bonus > 0) == (stock is True), (case, entry, source, bonus)
+E           AssertionError: ('variant-nonempty-array', 'rank', {'sku': 'a-source', 'name': 'Synthetic Stockprobe', 'url': 'https://example.test/synthetic/a-source', 'price': 40, ...}, 2.0)
+E           assert (2.0 > 0) == ([False] is True)
+
+tests/test_json_stock_type_boundaries.py:163: AssertionError
+___ test_a1_selection_evidence_requires_boolean_true[variant-nonempty-array] ___
+
+observation = ('variant-nonempty-array', {'input_sha256_before': '5159384b8d452e8691042fd6ac070fd5f1a569d02f40cc86296f545ef4e2f02d',...ame': 'Synthetic Stockprobe', 'vendor': 'Synthetic', 'product_type': 'софт', ...}], 'recommendations': [], ...}}, ...})
+
+    def test_a1_selection_evidence_requires_boolean_true(observation):
+        case, record = observation
+        if record["api"]["status"] == "rejected":
+            return
+        response = record["api"]["output"]["selection"]
+        assert response["http_status"] == 200
+        source = record["source_rows"][0]["variants"][0]
+>       assert bool(response["body"]["badges"]) == (source.get("available", False) is True), case
+E       AssertionError: variant-nonempty-array
+E       assert True == ([False] is True)
+E        +  where True = bool([{'label': 'Акция', 'source': 'https://example.test/synthetic/a-source', 'date': '2026-11-25', 'conditions': {'sku': 'a-source', 'price': 40, 'oldprice': 60}, ...}])
+E        +  and   [False] = <built-in method get of dict object at 0x1094f5f40>('available', False)
+E        +    where <built-in method get of dict object at 0x1094f5f40> = {'sku': 'a-source', 'name': 'Synthetic Stockprobe', 'url': 'https://example.test/synthetic/a-source', 'price': 40, ...}.get
+
+tests/test_json_stock_type_boundaries.py:196: AssertionError
+_______ test_a1_only_boolean_true_proves_stock[variant-nonempty-object] ________
+
+observation = ('variant-nonempty-object', {'input_sha256_before': '0c7341cf21e5374d9b180cf52fc6875c80c81cc02b8efbc9da0d3641ff65e073'...ame': 'Synthetic Stockprobe', 'vendor': 'Synthetic', 'product_type': 'софт', ...}], 'recommendations': [], ...}}, ...})
+
+    def test_a1_only_boolean_true_proves_stock(observation):
+        case, record = observation
+        originals = {v["sku"]: v for v in record["source_rows"][0]["variants"]}
+        for entry, output in ranked_outputs(record):
+            card, = output["results"]
+            source = originals[card["selected_sku"]]
+            bonus = card["score_components"]["availability"]
+            stock = source.get("available", False)
+>           assert (bonus > 0) == (stock is True), (case, entry, source, bonus)
+E           AssertionError: ('variant-nonempty-object', 'rank', {'sku': 'a-source', 'name': 'Synthetic Stockprobe', 'url': 'https://example.test/synthetic/a-source', 'price': 40, ...}, 2.0)
+E           assert (2.0 > 0) == ({'in_stock': False} is True)
+
+tests/test_json_stock_type_boundaries.py:163: AssertionError
+__ test_a1_selection_evidence_requires_boolean_true[variant-nonempty-object] ___
+
+observation = ('variant-nonempty-object', {'input_sha256_before': '0c7341cf21e5374d9b180cf52fc6875c80c81cc02b8efbc9da0d3641ff65e073'...ame': 'Synthetic Stockprobe', 'vendor': 'Synthetic', 'product_type': 'софт', ...}], 'recommendations': [], ...}}, ...})
+
+    def test_a1_selection_evidence_requires_boolean_true(observation):
+        case, record = observation
+        if record["api"]["status"] == "rejected":
+            return
+        response = record["api"]["output"]["selection"]
+        assert response["http_status"] == 200
+        source = record["source_rows"][0]["variants"][0]
+>       assert bool(response["body"]["badges"]) == (source.get("available", False) is True), case
+E       AssertionError: variant-nonempty-object
+E       assert True == ({'in_stock': False} is True)
+E        +  where True = bool([{'label': 'Акция', 'source': 'https://example.test/synthetic/a-source', 'date': '2026-11-25', 'conditions': {'sku': 'a-source', 'price': 40, 'oldprice': 60}, ...}])
+E        +  and   {'in_stock': False} = <built-in method get of dict object at 0x1093df200>('available', False)
+E        +    where <built-in method get of dict object at 0x1093df200> = {'sku': 'a-source', 'name': 'Synthetic Stockprobe', 'url': 'https://example.test/synthetic/a-source', 'price': 40, ...}.get
+
+tests/test_json_stock_type_boundaries.py:196: AssertionError
+________ test_a1_only_boolean_true_proves_stock[selection-string-false] ________
+
+observation = ('selection-string-false', {'input_sha256_before': '505e7b9610cb1a956bca1da273d16c97d63ec0e315c063e4c532f134f4dd4b40',...ame': 'Synthetic Stockprobe', 'vendor': 'Synthetic', 'product_type': 'софт', ...}], 'recommendations': [], ...}}, ...})
+
+    def test_a1_only_boolean_true_proves_stock(observation):
+        case, record = observation
+        originals = {v["sku"]: v for v in record["source_rows"][0]["variants"]}
+        for entry, output in ranked_outputs(record):
+            card, = output["results"]
+            source = originals[card["selected_sku"]]
+            bonus = card["score_components"]["availability"]
+            stock = source.get("available", False)
+>           assert (bonus > 0) == (stock is True), (case, entry, source, bonus)
+E           AssertionError: ('selection-string-false', 'rank', {'sku': 'a-source', 'name': 'Synthetic Stockprobe', 'url': 'https://example.test/synthetic/a-source', 'price': 40, ...}, 2.0)
+E           assert (2.0 > 0) == ('false' is True)
+
+tests/test_json_stock_type_boundaries.py:163: AssertionError
+_ test_a1_true_sku_beats_malformed_stock_in_selection[selection-string-false] __
+
+observation = ('selection-string-false', {'input_sha256_before': '505e7b9610cb1a956bca1da273d16c97d63ec0e315c063e4c532f134f4dd4b40',...ame': 'Synthetic Stockprobe', 'vendor': 'Synthetic', 'product_type': 'софт', ...}], 'recommendations': [], ...}}, ...})
+
+    def test_a1_true_sku_beats_malformed_stock_in_selection(observation):
+        case, record = observation
+        if not case.startswith("selection-"):
+            return
+        for entry, output in ranked_outputs(record):
+>           assert output["results"][0]["selected_sku"] == "z-boolean-true", (case, entry)
+E           AssertionError: ('selection-string-false', 'rank')
+E           assert 'a-source' == 'z-boolean-true'
+E
+E             - z-boolean-true
+E             + a-source
+
+tests/test_json_stock_type_boundaries.py:179: AssertionError
+___ test_a1_selection_evidence_requires_boolean_true[selection-string-false] ___
+
+observation = ('selection-string-false', {'input_sha256_before': '505e7b9610cb1a956bca1da273d16c97d63ec0e315c063e4c532f134f4dd4b40',...ame': 'Synthetic Stockprobe', 'vendor': 'Synthetic', 'product_type': 'софт', ...}], 'recommendations': [], ...}}, ...})
+
+    def test_a1_selection_evidence_requires_boolean_true(observation):
+        case, record = observation
+        if record["api"]["status"] == "rejected":
+            return
+        response = record["api"]["output"]["selection"]
+        assert response["http_status"] == 200
+        source = record["source_rows"][0]["variants"][0]
+>       assert bool(response["body"]["badges"]) == (source.get("available", False) is True), case
+E       AssertionError: selection-string-false
+E       assert True == ('false' is True)
+E        +  where True = bool([{'label': 'Акция', 'source': 'https://example.test/synthetic/a-source', 'date': '2026-11-25', 'conditions': {'sku': 'a-source', 'price': 40, 'oldprice': 60}, ...}])
+E        +  and   'false' = <built-in method get of dict object at 0x1095f1900>('available', False)
+E        +    where <built-in method get of dict object at 0x1095f1900> = {'sku': 'a-source', 'name': 'Synthetic Stockprobe', 'url': 'https://example.test/synthetic/a-source', 'price': 40, ...}.get
+
+tests/test_json_stock_type_boundaries.py:196: AssertionError
+________ test_a1_only_boolean_true_proves_stock[selection-integer-one] _________
+
+observation = ('selection-integer-one', {'input_sha256_before': '35340c7ec20257365cd452266e70a696f806c845f32c033c530340c146e119a9', ...ame': 'Synthetic Stockprobe', 'vendor': 'Synthetic', 'product_type': 'софт', ...}], 'recommendations': [], ...}}, ...})
+
+    def test_a1_only_boolean_true_proves_stock(observation):
+        case, record = observation
+        originals = {v["sku"]: v for v in record["source_rows"][0]["variants"]}
+        for entry, output in ranked_outputs(record):
+            card, = output["results"]
+            source = originals[card["selected_sku"]]
+            bonus = card["score_components"]["availability"]
+            stock = source.get("available", False)
+>           assert (bonus > 0) == (stock is True), (case, entry, source, bonus)
+E           AssertionError: ('selection-integer-one', 'rank', {'sku': 'a-source', 'name': 'Synthetic Stockprobe', 'url': 'https://example.test/synthetic/a-source', 'price': 40, ...}, 2.0)
+E           assert (2.0 > 0) == (1 is True)
+
+tests/test_json_stock_type_boundaries.py:163: AssertionError
+__ test_a1_true_sku_beats_malformed_stock_in_selection[selection-integer-one] __
+
+observation = ('selection-integer-one', {'input_sha256_before': '35340c7ec20257365cd452266e70a696f806c845f32c033c530340c146e119a9', ...ame': 'Synthetic Stockprobe', 'vendor': 'Synthetic', 'product_type': 'софт', ...}], 'recommendations': [], ...}}, ...})
+
+    def test_a1_true_sku_beats_malformed_stock_in_selection(observation):
+        case, record = observation
+        if not case.startswith("selection-"):
+            return
+        for entry, output in ranked_outputs(record):
+>           assert output["results"][0]["selected_sku"] == "z-boolean-true", (case, entry)
+E           AssertionError: ('selection-integer-one', 'rank')
+E           assert 'a-source' == 'z-boolean-true'
+E
+E             - z-boolean-true
+E             + a-source
+
+tests/test_json_stock_type_boundaries.py:179: AssertionError
+___ test_a1_selection_evidence_requires_boolean_true[selection-integer-one] ____
+
+observation = ('selection-integer-one', {'input_sha256_before': '35340c7ec20257365cd452266e70a696f806c845f32c033c530340c146e119a9', ...ame': 'Synthetic Stockprobe', 'vendor': 'Synthetic', 'product_type': 'софт', ...}], 'recommendations': [], ...}}, ...})
+
+    def test_a1_selection_evidence_requires_boolean_true(observation):
+        case, record = observation
+        if record["api"]["status"] == "rejected":
+            return
+        response = record["api"]["output"]["selection"]
+        assert response["http_status"] == 200
+        source = record["source_rows"][0]["variants"][0]
+>       assert bool(response["body"]["badges"]) == (source.get("available", False) is True), case
+E       AssertionError: selection-integer-one
+E       assert True == (1 is True)
+E        +  where True = bool([{'label': 'Акция', 'source': 'https://example.test/synthetic/a-source', 'date': '2026-11-25', 'conditions': {'sku': 'a-source', 'price': 40, 'oldprice': 60}, ...}])
+E        +  and   1 = <built-in method get of dict object at 0x1095ec480>('available', False)
+E        +    where <built-in method get of dict object at 0x1095ec480> = {'sku': 'a-source', 'name': 'Synthetic Stockprobe', 'url': 'https://example.test/synthetic/a-source', 'price': 40, ...}.get
+
+tests/test_json_stock_type_boundaries.py:196: AssertionError
+_______ test_a1_only_boolean_true_proves_stock[selection-nonempty-array] _______
+
+observation = ('selection-nonempty-array', {'input_sha256_before': '47e37cbc5e9ae502bea8da4c2e1d7493ad68337d59f9553f3b7215978c0e83d4...ame': 'Synthetic Stockprobe', 'vendor': 'Synthetic', 'product_type': 'софт', ...}], 'recommendations': [], ...}}, ...})
+
+    def test_a1_only_boolean_true_proves_stock(observation):
+        case, record = observation
+        originals = {v["sku"]: v for v in record["source_rows"][0]["variants"]}
+        for entry, output in ranked_outputs(record):
+            card, = output["results"]
+            source = originals[card["selected_sku"]]
+            bonus = card["score_components"]["availability"]
+            stock = source.get("available", False)
+>           assert (bonus > 0) == (stock is True), (case, entry, source, bonus)
+E           AssertionError: ('selection-nonempty-array', 'rank', {'sku': 'a-source', 'name': 'Synthetic Stockprobe', 'url': 'https://example.test/synthetic/a-source', 'price': 40, ...}, 2.0)
+E           assert (2.0 > 0) == ([False] is True)
+
+tests/test_json_stock_type_boundaries.py:163: AssertionError
+_ test_a1_true_sku_beats_malformed_stock_in_selection[selection-nonempty-array] _
+
+observation = ('selection-nonempty-array', {'input_sha256_before': '47e37cbc5e9ae502bea8da4c2e1d7493ad68337d59f9553f3b7215978c0e83d4...ame': 'Synthetic Stockprobe', 'vendor': 'Synthetic', 'product_type': 'софт', ...}], 'recommendations': [], ...}}, ...})
+
+    def test_a1_true_sku_beats_malformed_stock_in_selection(observation):
+        case, record = observation
+        if not case.startswith("selection-"):
+            return
+        for entry, output in ranked_outputs(record):
+>           assert output["results"][0]["selected_sku"] == "z-boolean-true", (case, entry)
+E           AssertionError: ('selection-nonempty-array', 'rank')
+E           assert 'a-source' == 'z-boolean-true'
+E
+E             - z-boolean-true
+E             + a-source
+
+tests/test_json_stock_type_boundaries.py:179: AssertionError
+__ test_a1_selection_evidence_requires_boolean_true[selection-nonempty-array] __
+
+observation = ('selection-nonempty-array', {'input_sha256_before': '47e37cbc5e9ae502bea8da4c2e1d7493ad68337d59f9553f3b7215978c0e83d4...ame': 'Synthetic Stockprobe', 'vendor': 'Synthetic', 'product_type': 'софт', ...}], 'recommendations': [], ...}}, ...})
+
+    def test_a1_selection_evidence_requires_boolean_true(observation):
+        case, record = observation
+        if record["api"]["status"] == "rejected":
+            return
+        response = record["api"]["output"]["selection"]
+        assert response["http_status"] == 200
+        source = record["source_rows"][0]["variants"][0]
+>       assert bool(response["body"]["badges"]) == (source.get("available", False) is True), case
+E       AssertionError: selection-nonempty-array
+E       assert True == ([False] is True)
+E        +  where True = bool([{'label': 'Акция', 'source': 'https://example.test/synthetic/a-source', 'date': '2026-11-25', 'conditions': {'sku': 'a-source', 'price': 40, 'oldprice': 60}, ...}])
+E        +  and   [False] = <built-in method get of dict object at 0x109614540>('available', False)
+E        +    where <built-in method get of dict object at 0x109614540> = {'sku': 'a-source', 'name': 'Synthetic Stockprobe', 'url': 'https://example.test/synthetic/a-source', 'price': 40, ...}.get
+
+tests/test_json_stock_type_boundaries.py:196: AssertionError
+______ test_a1_only_boolean_true_proves_stock[selection-nonempty-object] _______
+
+observation = ('selection-nonempty-object', {'input_sha256_before': '9e09b29c1e4def771b2053c5f2462e6496e1518c0096408c83cbfd5a4a8a7e0...ame': 'Synthetic Stockprobe', 'vendor': 'Synthetic', 'product_type': 'софт', ...}], 'recommendations': [], ...}}, ...})
+
+    def test_a1_only_boolean_true_proves_stock(observation):
+        case, record = observation
+        originals = {v["sku"]: v for v in record["source_rows"][0]["variants"]}
+        for entry, output in ranked_outputs(record):
+            card, = output["results"]
+            source = originals[card["selected_sku"]]
+            bonus = card["score_components"]["availability"]
+            stock = source.get("available", False)
+>           assert (bonus > 0) == (stock is True), (case, entry, source, bonus)
+E           AssertionError: ('selection-nonempty-object', 'rank', {'sku': 'a-source', 'name': 'Synthetic Stockprobe', 'url': 'https://example.test/synthetic/a-source', 'price': 40, ...}, 2.0)
+E           assert (2.0 > 0) == ({'in_stock': False} is True)
+
+tests/test_json_stock_type_boundaries.py:163: AssertionError
+_ test_a1_true_sku_beats_malformed_stock_in_selection[selection-nonempty-object] _
+
+observation = ('selection-nonempty-object', {'input_sha256_before': '9e09b29c1e4def771b2053c5f2462e6496e1518c0096408c83cbfd5a4a8a7e0...ame': 'Synthetic Stockprobe', 'vendor': 'Synthetic', 'product_type': 'софт', ...}], 'recommendations': [], ...}}, ...})
+
+    def test_a1_true_sku_beats_malformed_stock_in_selection(observation):
+        case, record = observation
+        if not case.startswith("selection-"):
+            return
+        for entry, output in ranked_outputs(record):
+>           assert output["results"][0]["selected_sku"] == "z-boolean-true", (case, entry)
+E           AssertionError: ('selection-nonempty-object', 'rank')
+E           assert 'a-source' == 'z-boolean-true'
+E
+E             - z-boolean-true
+E             + a-source
+
+tests/test_json_stock_type_boundaries.py:179: AssertionError
+_ test_a1_selection_evidence_requires_boolean_true[selection-nonempty-object] __
+
+observation = ('selection-nonempty-object', {'input_sha256_before': '9e09b29c1e4def771b2053c5f2462e6496e1518c0096408c83cbfd5a4a8a7e0...ame': 'Synthetic Stockprobe', 'vendor': 'Synthetic', 'product_type': 'софт', ...}], 'recommendations': [], ...}}, ...})
+
+    def test_a1_selection_evidence_requires_boolean_true(observation):
+        case, record = observation
+        if record["api"]["status"] == "rejected":
+            return
+        response = record["api"]["output"]["selection"]
+        assert response["http_status"] == 200
+        source = record["source_rows"][0]["variants"][0]
+>       assert bool(response["body"]["badges"]) == (source.get("available", False) is True), case
+E       AssertionError: selection-nonempty-object
+E       assert True == ({'in_stock': False} is True)
+E        +  where True = bool([{'label': 'Акция', 'source': 'https://example.test/synthetic/a-source', 'date': '2026-11-25', 'conditions': {'sku': 'a-source', 'price': 40, 'oldprice': 60}, ...}])
+E        +  and   {'in_stock': False} = <built-in method get of dict object at 0x1095edc40>('available', False)
+E        +    where <built-in method get of dict object at 0x1095edc40> = {'sku': 'a-source', 'name': 'Synthetic Stockprobe', 'url': 'https://example.test/synthetic/a-source', 'price': 40, ...}.get
+
+tests/test_json_stock_type_boundaries.py:196: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1399-e2-a1/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_json_stock_type_boundaries.py::test_a1_only_boolean_true_proves_stock[variant-string-false]
+FAILED tests/test_json_stock_type_boundaries.py::test_a1_selection_evidence_requires_boolean_true[variant-string-false]
+FAILED tests/test_json_stock_type_boundaries.py::test_a1_only_boolean_true_proves_stock[variant-string-true]
+FAILED tests/test_json_stock_type_boundaries.py::test_a1_selection_evidence_requires_boolean_true[variant-string-true]
+FAILED tests/test_json_stock_type_boundaries.py::test_a1_only_boolean_true_proves_stock[variant-integer-zero]
+FAILED tests/test_json_stock_type_boundaries.py::test_a1_only_boolean_true_proves_stock[variant-integer-one]
+FAILED tests/test_json_stock_type_boundaries.py::test_a1_selection_evidence_requires_boolean_true[variant-integer-one]
+FAILED tests/test_json_stock_type_boundaries.py::test_a1_only_boolean_true_proves_stock[variant-empty-array]
+FAILED tests/test_json_stock_type_boundaries.py::test_a1_only_boolean_true_proves_stock[variant-empty-object]
+FAILED tests/test_json_stock_type_boundaries.py::test_a1_only_boolean_true_proves_stock[variant-nonempty-array]
+FAILED tests/test_json_stock_type_boundaries.py::test_a1_selection_evidence_requires_boolean_true[variant-nonempty-array]
+FAILED tests/test_json_stock_type_boundaries.py::test_a1_only_boolean_true_proves_stock[variant-nonempty-object]
+FAILED tests/test_json_stock_type_boundaries.py::test_a1_selection_evidence_requires_boolean_true[variant-nonempty-object]
+FAILED tests/test_json_stock_type_boundaries.py::test_a1_only_boolean_true_proves_stock[selection-string-false]
+FAILED tests/test_json_stock_type_boundaries.py::test_a1_true_sku_beats_malformed_stock_in_selection[selection-string-false]
+FAILED tests/test_json_stock_type_boundaries.py::test_a1_selection_evidence_requires_boolean_true[selection-string-false]
+FAILED tests/test_json_stock_type_boundaries.py::test_a1_only_boolean_true_proves_stock[selection-integer-one]
+FAILED tests/test_json_stock_type_boundaries.py::test_a1_true_sku_beats_malformed_stock_in_selection[selection-integer-one]
+FAILED tests/test_json_stock_type_boundaries.py::test_a1_selection_evidence_requires_boolean_true[selection-integer-one]
+FAILED tests/test_json_stock_type_boundaries.py::test_a1_only_boolean_true_proves_stock[selection-nonempty-array]
+FAILED tests/test_json_stock_type_boundaries.py::test_a1_true_sku_beats_malformed_stock_in_selection[selection-nonempty-array]
+FAILED tests/test_json_stock_type_boundaries.py::test_a1_selection_evidence_requires_boolean_true[selection-nonempty-array]
+FAILED tests/test_json_stock_type_boundaries.py::test_a1_only_boolean_true_proves_stock[selection-nonempty-object]
+FAILED tests/test_json_stock_type_boundaries.py::test_a1_true_sku_beats_malformed_stock_in_selection[selection-nonempty-object]
+FAILED tests/test_json_stock_type_boundaries.py::test_a1_selection_evidence_requires_boolean_true[selection-nonempty-object]
+25 failed, 149 passed, 1 warning in 2.34s

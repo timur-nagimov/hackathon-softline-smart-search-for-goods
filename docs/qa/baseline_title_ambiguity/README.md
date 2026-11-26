@@ -7,8 +7,9 @@ Interface: `tests/test_baseline_title_ambiguity.py` consumes the explicitly synt
 
 Status: **blocked; A1 HTTP regression fails strictly**. A separate production owner
 must repair current-catalogue title ambiguity at site replay before this task can
-pass. Lead notified immediately in agflow #4055. Do not skip, xfail or weaken the
-regression. Canonical verification/publication also awaits explicit actual-runner
+pass. Lead notified immediately in agflow #4055 and assigned repair dependency
+T-1398 in #4069/#4070. Do not skip, xfail or weaken the regression.
+Canonical verification/publication also awaits explicit actual-runner
 serial admission under lead #4035/#4039.
 
 All names, catalogue entries, SKUs, prices, URLs and dates in these controls are

@@ -1919,3 +1919,55 @@ cleared the global main gate and permitted integration and focused verification.
 Full canonical validation on this integrated revision requires the lead's serial
 R1001 runner admission, requested in #3481; the focused result alone does not
 establish A2's full-check requirement.
+
+## Admitted canonical validation and subsequent main gate
+
+Recorded on 2026-11-26 UTC by attempt T-1302-e2-a4, on actual hostname
+`nagimov-timur-x`, checkout
+`/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1302-e2-a4`
+(R1001). Lead #3614 admitted one unfiltered canonical after identity, installed-tool,
+current-main and frozen-input verification; #3622 confirmed the conditions.
+
+- Before launch, `git fetch origin main` and `git merge origin/main` exited 0,
+  reporting already up to date at main
+  `c69a82bb36291627a11607fd590e5d3335612dc5`. The checked, clean revision was
+  `5b211dc8170aabc80f47ea92efa9b71949fb85ef`.
+- Installed tools: uv 0.13.8, Python 3.15.0, SQLite 3.54.1,
+  pytest 9.2.0, macOS 26.6.2 arm64. No installation or executor configuration
+  change was needed. A one-shot integrity check parsed the original evidence JSON,
+  verified all 12 `files_unchanged` observations and matched the preserved test and
+  fixture SHA-256 values. Source, tests, runtime and data stayed fixed during the run.
+- `/usr/bin/time -p bash scripts/check.sh`: exit 0; Ruff `All checks passed!`;
+  pytest `4932 passed, 1 warning in 412.98s (0:06:52)`. External timing was
+  `real 425.57`, `user 375.45`, `sys 19.24` seconds. Both timing observations are
+  retained as reported. All 12 dedicated reader-audit cases passed in this run.
+  The warning is the existing Starlette/httpx TestClient deprecation.
+- The command terminated normally; its serial runner slot was released in #3661.
+  No second canonical or listening server was started.
+
+While that admitted command was running, lead #3632/#3637 reported a separate
+current-main executor failure at
+`743d1c8e691b99a36ba1d5fbc91d41f89fb6f832`: uv failed before pytest. T-1355
+formally owns that incident and is blocked on operator action. This successful
+author run validates only the frozen revision above; it does not establish a pass
+for that newer main or correction of the failing executor.
+
+After the command exited, `git fetch origin main` and `git merge origin/main`
+exited 0 and integrated main `743d1c8` without conflicts as merge
+`dc76663aeda88c8312cedaafd4fe4519a6586f4f`. Only the two assigned audit paths
+differ from main. The audit test bytes and original evidence JSON remain unchanged.
+No full check was launched on this later merge: the current-main gate and the
+prohibition on new full-check admissions remain in force. Submission waits for
+authoritative current-main hub green and any required renewed runner admission.
+
+A1 evidence: the unchanged 12 public-entry-point cases passed in the admitted
+canonical, preserving source products, permissions, bytes, caller selection and
+retained/fresh reader behavior. T-1315 still owns the documented startup diagnostic.
+A2 evidence: the admitted unfiltered canonical passed on `5b211dc`; validation
+of the subsequent `dc76663` integration is not verified because of the T-1355 gate.
+
+gap: T-1355 needs an operator remedy and authoritative current-main hub green;
+then T-1302 needs any required admitted canonical validation before resubmission.
+gap: T-1315 must implement the already assigned startup diagnostic and update only
+the invalid-present-FTS timing assertions, preserving the dated report and all
+source/read-only/isolation assertions (lead #2902).

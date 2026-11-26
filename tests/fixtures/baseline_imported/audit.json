@@ -1,0 +1,29 @@
+{
+  "audited_at": "2026-11-26",
+  "audited_by": "agent:A-1025",
+  "scope": "This task checkout, including ignored data; no external artifact location supplied",
+  "corpus_sha256": "c8f7c5f369a0f205c0f1249d47795555e2fd85c5c251f5383abcd9296884239c",
+  "inventory_sha256": "95b6125871b6af126f7fcd8daa54f8ee877ee5bea32322fdf84ea9348dc20a44",
+  "frozen_test_queries": 169,
+  "usable_test_responses": 0,
+  "missing_test_responses": 169,
+  "minimum_required": 100,
+  "minimum_shortfall": 100,
+  "verified_product_mappings": 0,
+  "catalog_index_status": "absent",
+  "html_selector_verification": "not_verified_no_genuine_saved_page",
+  "ac9_complete": false,
+  "screenshot": {
+    "query": "сервер",
+    "split": "dev",
+    "status": "absent",
+    "source_url": "https://store.softline.ru/search/?query=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80",
+    "original_path": "docs/assets/server-before.png",
+    "verified_path": "docs/assets/server-before-verified.png",
+    "fetched_at": null,
+    "saved_by": null,
+    "sha256": null,
+    "content_inspected": false
+  },
+  "imported_records": []
+}

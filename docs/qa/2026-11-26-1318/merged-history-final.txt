@@ -1,0 +1,14 @@
+1817512 Merge T-1082: Isolate recommendation response lists from catalog state
+4924966 Merge T-1065: Audit retrieval metric permutation boundaries
+bf5245a Merge T-1059: Verify native keyboard licence selection and announcement limits
+7fc7eab Merge T-1062: Audit index rebuild failure isolation
+fa65a38 Merge T-1071: Preserve letter-prefixed dotted versions in normalization
+675f20b Merge T-1051: Preserve explicit product identities in query scopes
+7d3752b Merge T-1057: Fix search keyboard dismissal, error reset and licence labels
+ac6b588 Merge T-1068: Audit UI stale response ordering
+df77ed5 Merge T-1058: Wrap long search section headings on narrow screens
+0cb6dac Merge T-1061: Audit normalization invariants on novel mixed text
+e72a99c Merge T-1063: Audit suggestion snapshot independence
+4a35142 Merge T-1054: Audit search UI keyboard access and safe rendering
+53de385 Merge T-1053: Verify complete feed-to-index field fidelity independently
+6658ef4 Merge T-1052: Demo check after 20 tasks

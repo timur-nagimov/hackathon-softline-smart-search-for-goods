@@ -17,6 +17,12 @@ Python 3, managed with uv (pyproject.toml); tests with pytest; ruff when configu
 - `search.project_path()` resolves default data, knowledge and web assets from the checkout,
   independently of cwd. `SEARCH_PROJECT_ROOT` can override that root for a deployed wheel.
 - Raw files and generated caches under `data/` are ignored; `data/eval/` remains versioned.
+- Before measuring, keep a durable consumer-owned copy of the full feed/index and verify
+  SHA-256 against independently supplied expected hashes. Follow [data handoff](docs/data-handoff.md):
+  pin one completed generation and copy dereferenced canonical files or the complete generation;
+  never depend on another worker's workspace lifetime or symlink-only copies.
+- Preserve frozen evaluation queries, splits and labels; raw/cache handoffs do not authorize
+  changing them. Commit evaluation provenance and reports only within assigned ownership.
 - Workers change only their task's `ownedPaths`. Before modifying any shared file, including
   one-line wiring, the lead must assign ownership of that path via a task update or a separate
   curation task. Reporting a change does not authorize it.

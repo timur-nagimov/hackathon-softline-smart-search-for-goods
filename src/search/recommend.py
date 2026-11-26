@@ -13,6 +13,47 @@ def _normalize(value):
     return " ".join(re.findall(r"\w+", value.casefold().replace("ё", "е")))
 
 
+def _family_request(query, family):
+    """Recognize an explicit family with edition/version or OCR workflow qualifiers.
+
+    A leading family (optionally after a purchase verb) establishes intent;
+    arbitrary surrounding text and compatibility/support mentions do not.
+    """
+    query = re.sub(r"^(?:купить|нужен|нужна|нужно|ищу|лицензия на) ", "", query)
+    qualifiers = {
+        "pdf",
+        "ocr",
+        "standard",
+        "corporate",
+        "business",
+        "professional",
+        "enterprise",
+        "версия",
+        "лицензия",
+        "для",
+        "распознавания",
+        "сканирования",
+        "редактирования",
+        "документов",
+        "документы",
+        "текста",
+        "и",
+        "windows",
+        "mac",
+        "linux",
+    }
+    for name in (family, family.split(" ", 1)[-1]):
+        if not name:
+            continue
+        if query == name:
+            return True
+        if query.startswith(name + " "):
+            suffix = query[len(name) :].split()
+            if all(token.isdecimal() or token in qualifiers for token in suffix):
+                return True
+    return False
+
+
 def _load(directory):
     try:
         data = yaml.safe_load((directory / "relations.yaml").read_text(encoding="utf-8"))
@@ -163,10 +204,10 @@ def recommend(query, products, matched_keys, knowledge_dir="knowledge", *, now=N
         if not isinstance(row, dict) or row.get("source_status") != "not_in_feed":
             continue
         family = _normalize(row.get("source_name", ""))
-        # Family suffix permits FineReader without inventing aliases or matching
-        # incidental compatibility descriptions such as 'plugin for FineReader'.
+        # Keep explicit editions and task qualifiers without accepting incidental
+        # compatibility descriptions such as 'plugin for FineReader'.
         family_short = family.split(" ", 1)[-1]
-        if normalized and normalized in {family, family_short} and row.get("target") in catalog:
+        if _family_request(normalized, family) and row.get("target") in catalog:
             if not any(
                 _normalize(p.name) == name or _normalize(p.name).startswith(name + " ")
                 for p in products

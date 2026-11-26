@@ -59,7 +59,20 @@ def test_all_five_task_templates_via_real_entry(products, source, template, targ
         assert all(t["reason"] and t["caveat"] for t in card["task_templates"])
 
 
-@pytest.mark.parametrize("query", ["ABBYY FineReader", "FineReader", "finereader"])
+@pytest.mark.parametrize(
+    "query",
+    [
+        "ABBYY FineReader",
+        "FineReader",
+        "finereader",
+        "ABBYY FineReader 16",
+        "ABBYY FineReader PDF",
+        "FineReader для распознавания PDF",
+        "купить ABBYY FineReader PDF 16",
+        "FineReader Corporate",
+        "FineReader для сканирования документов",
+    ],
+)
 def test_absent_family_has_real_target_and_no_fake_source(products, query):
     cards = recommend(query, products, [], now=NOW)
     assert len(cards) == 1
@@ -71,7 +84,19 @@ def test_absent_family_has_real_target_and_no_fake_source(products, query):
 
 
 def test_incidental_or_unknown_request_cannot_trigger_absent_family(products):
-    for query in ("plugin for FineReader", "recipe", "", "ABBYY"):
+    for query in (
+        "plugin for FineReader",
+        "recipe",
+        "",
+        "ABBYY",
+        "совместимо с ABBYY FineReader 16",
+        "поддержка ABBYY FineReader PDF",
+        "ABBYY FineReader plugin",
+        "FineReader совместим с ContentReader",
+        "FineReader не нужен",
+        "FineReaderX",
+        "купить plugin for FineReader",
+    ):
         assert recommend(query, products, [], now=NOW) == []
 
 

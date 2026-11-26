@@ -7,12 +7,15 @@ import shutil
 import sqlite3
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
+from http.client import HTTPConnection
+from http.server import HTTPServer
 from pathlib import Path
 
 import pytest
 
 from search import PROJECT_ROOT, project_path
-from search.demo import landing_response, main
+from search.demo import LandingHandler, landing_response, main
 from search.models import Category, Product, QueryUnderstanding, Variant
 
 
@@ -141,6 +144,42 @@ def test_demo_script_forwards_smoke_from_another_directory(tmp_path):
     assert result.returncode == 0, result.stderr
     assert "HTTP/1.0 200 OK" in result.stdout
     assert "Сценарий:" in result.stdout
+
+
+@pytest.mark.parametrize(
+    ("path", "status"), [("/", 200), ("/?source=test", 200), ("/missing", 404)]
+)
+def test_landing_serves_one_real_http_request_then_closes(path, status):
+    # One request per server; both thread and listening socket close before the test returns.
+    with HTTPServer(("127.0.0.1", 0), LandingHandler) as server:
+        server.timeout = 3
+        with ThreadPoolExecutor(max_workers=1) as executor:
+            handled = executor.submit(server.handle_request)
+            connection = HTTPConnection("127.0.0.1", server.server_port, timeout=3)
+            try:
+                connection.request("GET", path)
+                response = connection.getresponse()
+                body = response.read()
+                assert response.status == status
+                if status == 200:
+                    assert body == landing_response()[2]
+                    assert response.getheader("Content-Type") == "text/html; charset=utf-8"
+            finally:
+                connection.close()
+            handled.result(timeout=5)
+
+
+def test_asset_root_override_in_fresh_process(tmp_path):
+    result = subprocess.run(
+        [sys.executable, "-c", "from search import project_path; print(project_path('web'))"],
+        cwd=tmp_path,
+        env={**os.environ, "SEARCH_PROJECT_ROOT": str(tmp_path)},
+        capture_output=True,
+        text=True,
+        timeout=10,
+    )
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.strip() == str(tmp_path / "web")
 
 
 @pytest.mark.parametrize(

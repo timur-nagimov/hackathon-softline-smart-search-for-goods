@@ -71,6 +71,7 @@ def test_a2_novel_typo_and_exact_precedence():
     assert not suggest("zzqx", products)["products"]
     assert not suggest("velo7", products)["products"]
     assert not suggest("vex", products)["products"]  # Too short for fuzzy correction.
+    assert suggest("veolx", products)["products"][0]["mechanism"] == "typo"
 
 
 def test_a2_cache_reused_and_response_independent(catalogue, monkeypatch):
@@ -108,6 +109,26 @@ def test_a2_scoped_historical_prefix_keeps_explicit_plan():
     assert suggest("astra linux comm", products)["products"][0]["product_key"] == "synthetic:common"
 
 
+def test_a2_novel_scoped_plan_history_and_successor_order():
+    products = [
+        synthetic("old", "Office 365 Business Premium"),
+        synthetic("standard", "Microsoft 365 Business Standard"),
+        synthetic("premium", "Microsoft 365 Business Premium"),
+        synthetic("apps", "Microsoft 365 Apps for business"),
+        synthetic("kis", "Kaspersky Internet Security"),
+        synthetic("standard-av", "Kaspersky Standard"),
+    ]
+    cards = suggest("office 365 business pre", products)["products"]
+    assert [p["product_key"] for p in cards] == ["synthetic:old", "synthetic:standard"]
+    assert cards[0]["mechanism"] == "exact"
+    assert cards[1]["mechanism"] == "former_name"
+    assert cards[1]["sources"][0]["scope"]
+    cards = suggest("kaspersky internet sec", products)["products"]
+    assert [p["product_key"] for p in cards] == ["synthetic:kis", "synthetic:standard-av"]
+    assert cards[1]["mechanism"] == "successor"
+    assert "Преемник" in cards[1]["explanation"]
+
+
 def test_a1_semantic_scope_excludes_incidental_ancestry():
     products = [
         synthetic("server", "Rack-сервер Synthetic", product_type="электроника"),
@@ -135,7 +156,10 @@ def test_a1_family_translit_and_honest_selected_price():
         )
     )
     p.variants[0].available = True
-    card = suggest("мдае", [p])["products"][0]
+    incidental = synthetic("compat", "Backup for MDaemon", category_path=["Почта"])
+    cards = suggest("мдае", [p, incidental])["products"]
+    assert [card["product_key"] for card in cards] == [p.product_key]
+    card = cards[0]
     assert card["mechanism"] == "translit"
     assert card["price"] is None and card["price_label"] == "Цена по запросу"
     assert card["picture"] == p.variants[0].picture

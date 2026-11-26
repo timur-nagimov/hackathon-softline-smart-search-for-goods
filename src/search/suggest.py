@@ -1,12 +1,13 @@
 """Scoped, cached catalogue prefix suggestions. Treat input sequences as snapshots."""
 
+import re
 from bisect import bisect_left
 from collections import OrderedDict
 from collections.abc import Sequence
 from copy import deepcopy
 from pathlib import Path
 
-from rapidfuzz.distance import Levenshtein
+from rapidfuzz.distance import OSA
 
 from search import project_path
 from search.knowledge import load_knowledge
@@ -56,6 +57,16 @@ class _Vocabulary:
                 keys = entity.get("product_keys", [])
                 if entity.get("product_key"):
                     keys = [entity["product_key"]]
+                    if family := entity.get("family"):
+                        # Family references identify products, not incidental mentions
+                        # in add-on/compatibility names such as «Backup for MDaemon».
+                        name = re.sub(
+                            r"^(?:программа|облачная платформа)\s+",
+                            "",
+                            self.by_key[keys[0]].name.casefold(),
+                        )
+                        if not compact(name).startswith(compact(family)):
+                            continue
                 elif entity["kind"] == "vendor":
                     keys = vendors.get(entity["vendor"], [])
                 if keys:
@@ -95,7 +106,10 @@ class _Vocabulary:
         for term in self.terms:
             if len(term) < len(text):
                 continue
-            distance = Levenshtein.distance(text, term[: len(text)], score_cutoff=threshold)
+            distance = min(
+                OSA.distance(text, term[:length], score_cutoff=threshold)
+                for length in range(max(1, len(text) - threshold), len(text) + threshold + 1)
+            )
             if distance <= threshold:
                 matches.append((distance, term))
         return [term for _, term in sorted(matches)[:24]]

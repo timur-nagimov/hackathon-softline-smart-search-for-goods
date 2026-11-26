@@ -81,6 +81,35 @@ def test_a2_corrected_explicit_edition_precedes_selection(edition):
     assert "typo" not in result.mechanisms
 
 
+def test_a2_whole_wrong_layout_query_recovers_purchase_constraints():
+    product = Product("synthetic:qualified", "Журнал Объект")
+    query = correct_layout(
+        "купить Журнал Объект 5.0 2024 для 6 компьютеров на 2 года новая лицензия на винде",
+        "ru_to_en",
+    )
+    result = understand(query, [product])
+    assert keys(result) == {product.product_key}
+    assert result.constraints == {
+        "version": "5.0", "year": 2024, "devices": 6, "duration_months": 24,
+        "license_type": "new", "os": ["Windows"],
+    }
+    assert result.normalized == normalize(query)
+    assert result.entities[0]["mechanism"] == "layout"
+
+
+def test_a2_original_native_edition_guard_survives_punctuation_correction():
+    products = [
+        Product("synthetic:short", "Журнал"),
+        Product("synthetic:edition", "Журнал Special Edition"),
+    ]
+    query = correct_layout("Журнал", "ru_to_en") + " Common Edition для 11 пользователей"
+    result = understand(query, products)
+    assert result.entities == []
+    assert result.constraints == {"edition": "common edition", "users": 11}
+    assert "layout" in result.mechanisms
+    assert "typo" not in result.mechanisms
+
+
 @pytest.mark.parametrize("query", ["ht,ec", ";ehyfk", "ht,ec-cjd"])
 def test_a2_exact_native_catalog_name_wins(query):
     products = [

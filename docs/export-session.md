@@ -82,3 +82,27 @@ The regression suite checks these large amounts and fractional SKU `3574`
 ```bash
 uv run --offline --no-sync python -m search.export_session --index data/export-fixture --query 'купить сервер' --query 'Kaspersky Security for xSP' --query 'Kaspersky Threat Intelligence Аналитические отчеты об АРТ-угрозах' --output data/prices.html --json-output data/prices.json
 ```
+
+Quantity conditions appear beside the selected SKU's price as safely escaped,
+verbatim source text from that variant's `raw_fields.fields.sales_notes`. Multiple
+nonblank notes retain their order, spacing and line breaks. Missing, blank and
+placeholder-only notes (`-`, `–`, `—`, `n/a`, `другое или отсутствует`,
+`не определено`, `не определен`, `не определена`, `не указано`, ignoring case and
+outer whitespace) produce no condition. Product-level notes and other SKUs' notes are not used.
+These are source quantity conditions, not inferred licence seats, discounts or
+order totals. A source condition can accompany «Цена по запросу» without making
+the price known. The complete JSON response and source metadata remain unchanged.
+
+For example, this one-shot export from the fixture index built above preserves
+SKU `3574` at `1054.17 RUR` with `Кол-во от 100 до 149 шт. `, and ContentReader
+SKU `324024` at `13566 RUR` with `Кол-во от 3 до 10 шт. ` (including each source
+note's trailing space):
+
+```bash
+uv run --offline --no-sync python -m search.export_session --index data/export-fixture --query 'Kaspersky Security for xSP' --query 'ContentReader PDF 15 Business' --output data/quantity.html --json-output data/quantity.json
+```
+
+Run `uv run --offline --no-sync pytest tests/test_export_quantity_conditions.py -q`
+for genuine CLI/API payload equivalence and source-note binding, plus explicitly
+synthetic multiple/hostile/missing/foreign-SKU notes, unknown price/currency,
+badge separation, output preservation and staging cleanup controls.

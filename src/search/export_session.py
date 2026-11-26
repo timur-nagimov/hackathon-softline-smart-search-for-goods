@@ -31,6 +31,10 @@ _SCOPE = (
     "Размер каталога указан ниже; полный каталог не подразумевается. "
     "«Популярное» — резервная выдача, а не измеренные продажи."
 )
+_MISSING_QUANTITY_NOTES = {
+    "", "-", "–", "—", "n/a", "другое или отсутствует", "не определено",
+    "не определен", "не определена", "не указано",
+}
 
 
 def _json(value) -> str:
@@ -194,8 +198,14 @@ def _card(card) -> str:
              f'<p>{_text(card.get("explanation") or card.get("reason") or "")}</p>',
              f'<p>{_text(variant.get("name", ""))}</p>',
              f'<p>Выбранный SKU: {_text(card.get("selected_sku") or "не выбран")}</p>',
-             f'<p class="price">{_text(price_text)}</p>',
-             f'<p>{_link(card.get("url"), "Страница варианта в магазине")}</p>']
+             f'<p class="price">{_text(price_text)}</p>']
+    notes = variant.get("raw_fields", {}).get("fields", {}).get("sales_notes", [])
+    if isinstance(notes, list):
+        for note in notes:
+            if isinstance(note, str) and note.strip().casefold() not in _MISSING_QUANTITY_NOTES:
+                parts.append('<p class="quantity-condition">Условия количества из фида: '
+                             f'<span>{_text(note)}</span></p>')
+    parts.append(f'<p>{_link(card.get("url"), "Страница варианта в магазине")}</p>')
     if variant:
         parts.append(f'<p>{"В наличии" if variant.get("available") else "Нет в наличии"}</p>')
     for badge in card.get("badges", []):
@@ -234,6 +244,7 @@ def render_session(session: dict) -> str:
              'margin-bottom:16px;min-width:0}h1,h2,h3,h4{line-height:1.25}'
              'h4{font-size:1.15rem;margin:8px 0}.section,.badge{color:#354cb0;font-weight:650}'
              '.price{font-size:1.2rem;font-weight:700}.evidence{font-size:.9rem;color:#43516b}'
+             '.quantity-condition span{white-space:pre-wrap}'
              'a{color:#2546a0}li{margin-bottom:8px}'
              '@media(max-width:480px){main{padding:12px}.card,header,details{padding:16px}}',
              '</style></head><body><main><header><h1>Сохранённая поисковая сессия</h1>',

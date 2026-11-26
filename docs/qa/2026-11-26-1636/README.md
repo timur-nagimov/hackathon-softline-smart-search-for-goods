@@ -147,6 +147,8 @@ terms;T1205 selected suggestion currency;T1206 refreshed selected-SKU reasons.
 New feature tools,encoding/concurrent HTTP and development-set audit tasks do
 not own the three new production findings. The submission
 lists only findings not already covered by an open task at submission.
+The [last submission-time board check](task-board-submission.txt) confirms no
+open task owns these three findings;new Q&A curation is formally T1213.
 
 ## Late-main integration, separately dated
 

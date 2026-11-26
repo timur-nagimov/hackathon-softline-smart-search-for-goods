@@ -198,3 +198,5 @@
 | [analytics-current-financial.png](analytics-current-financial.png) | analytics/current/financial | standalone report | 1150×817 |
 | [analytics-current-detail.png](analytics-current-detail.png) | analytics/current/expanded-source-detail | report | 1108×1413 |
 | [analytics-current-mobile.png](analytics-current-mobile.png) | analytics/current/mobile | report | 390×844 |
+| [ime-interim.png](ime-interim.png) | composition/interim | smart | 1280×900 |
+| [ime-committed.png](ime-committed.png) | composition/committed | smart | 1280×900 |

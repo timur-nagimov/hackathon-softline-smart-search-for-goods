@@ -71,7 +71,43 @@ def main():
                            "page_errors": report_data["page_errors"],
                            "overflow": [s["file"] for s in report_data["screenshots"]
                                         if s.get("horizontal_overflow")]}
+    ime = json.loads((HERE / "ime-observations.json").read_text())
+    assert ime["server_reaped"] and ime["listener_connect_errno"] != 0
+    assert not ime["page_errors"] and len(ime["screenshots"]) == 2
+    results["ime"] = {"screens": 2, "interim_requests": ime["interim_requests"],
+                       "scope": ime["scope"], "server_reaped": ime["server_reaped"]}
+    for screen in ime["screenshots"]:
+        content = (HERE / screen["file"]).read_bytes()
+        assert content.startswith(b"\x89PNG\r\n\x1a\n")
+        width, height = struct.unpack(">II", content[16:24])
+        rows.append({"file": screen["file"], "query": screen["query"],
+                     "mode": screen["mode"], "width": width, "height": height,
+                     "sha256": hashlib.sha256(content).hexdigest()})
     results["screens"] = rows
+    preliminary_rows = []
+    results["preliminary"] = {}
+    for folder in sorted(HERE.glob("preliminary-full-*")):
+        data = json.loads((folder / "live-observations.json").read_text())
+        status = summarize(data, 60, 81)
+        assert not status["shape_complete"] and data["server_reaped"]
+        assert data["listener_connect_errno"] != 0
+        results["preliminary"][folder.name] = status
+        for screen in data["screenshots"]:
+            file = folder / screen["file"]
+            content = file.read_bytes()
+            assert content.startswith(b"\x89PNG\r\n\x1a\n")
+            preliminary_rows.append({"file": str(file.relative_to(HERE)),
+                                     "query": screen["query"],
+                                     "sha256": hashlib.sha256(content).hexdigest()})
+    results["preliminary_screens"] = preliminary_rows
+    preliminary_table = "| Screen | Query | SHA256 |\n| --- | --- | --- |\n"
+    for row in preliminary_rows:
+        query = row["query"].replace("|", "\\|").replace("<", "&lt;").replace(">", "&gt;")
+        preliminary_table += (f"| [{row['file']}]({row['file']}) | {query or '(empty)'} | "
+                              f"{row['sha256']} |\n")
+    (HERE / "preliminary-screens.md").write_text(
+        "# Incomplete inspector-eviction attempts, not acceptance evidence\n\n"
+        + preliminary_table)
     results["checked_head"] = subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     results["source_hash_scope"] = (

@@ -31,6 +31,10 @@ def main():
         assert result["exit"] == expected, name
     assert cli["negative_outputs_absent"]
     metrics, bench = read("current-metrics.json"), read("full-bench.json")
+    known = read("known-owned-gaps.json")
+    ime = read("ime-observations.json")
+    assert known["queries"][0]["understanding"]["constraints"]["duration_months"] == 60
+    assert ime["interim_requests"] and ime["server_reaped"]
     split = metrics["quality"]["datasets"]["v1"]["splits"]["test"]
     engine = split["systems"]["engine"]["aggregate"]
     naive = split["systems"]["naive"]["aggregate"]
@@ -52,7 +56,7 @@ def main():
             proofs[index] = state, evidence
 
     org = "N1/N2/N5/N10: all ten current product-key checks pass; Cyberprotect first4/category1033 and MTS first3."
-    demo = "N2/N5: actual scripts/demo.sh; live cards/suggestions/upsell, licence/keyboard/mobile/error recovery; same-query site unavailable then smart restores."
+    demo = "N2/N5: ordinary demo/search/licence/keyboard/mobile/error/toggle flows work. N11 synthetic composing input incorrectly sends interim suggestions before commit (T1182); no physical-keyboard claim."
     structure = "N1 field/grouping/fidelity/serialization tests; N3 four verified ordinary copies/12538FTS rows; N4 real fixture/full CLI. Raw ancestry, repeated params and unknown prices retained."
     norm = "N1 normalization/layout/translit/morphology/knowledge tests; N2/N5 fourteen AC3 forms plus exact/typo/novel controls. Sources/date/checker retained; synthetic typos remain evaluation data."
     rec = "N1 relation/source/certificate/template/isolation tests; N2/N5 Astra4 complements across3 categories, Office MyOffice/R7 alternatives, reasons/source/date/caveats. No order-frequency or certified-installation claim."
@@ -66,20 +70,24 @@ def main():
                "Website0/169 unavailable; >=100 genuine comparison and website superiority remain missing T1036.")
     analytics = "N4/N8: real analytics CLI0, published/current standalone HTML all five sections, navigation/expanded evidence/mobile; no JS error/overflow. Site evidence still unavailable."
     corpus = "N1 frozen635-row corpus/generator/split/metric tests; N4 unchanged query/challenge/fixture hashes. Labels preserved, no tuning; fallback excluded from relevance, unavailable website metrics null."
-    commercial = "N1 promo/expiry/price/SKU-identity gates; N2/N5 current feed discounts show readable text/source/date. External promo/price arrays empty; positive external gates tested with labelled synthetic controls."
+    commercial = "N1 eligibility/price/SKU gates; N2/N5 readable feed badges. N11 genuine SKU195981 feed2026-11-25 wrongly displays request-day2026-11-26; external active promo age check also absent (T1185). No genuine external captures."
     robots = "N1 robots/rate-limit/atomic captcha-stop/cache provenance/schema/isolation tests. This audit uses local data/loopback only; no denied website acquisition or bypass, no new live-policy claim."
     stack = "N1 locked install; offline ruff+2458tests initially. Python3.15/uv/src/search/pytest, required dependencies/SQLite; no DB service/Docker/frontend build. Final integrated check linked below."
     rows([0,70], "working", org)
     rows([1], "working", "N1/N2/N5: all three hardware-server and four software-server forms pass; complete-source identities exclude chassis/parts/software.")
-    rows([2,28,29,30,31,32,35], "working", norm)
+    rows([2,28,29,30,31,32], "working", norm)
+    rows([35], "broken", "N11 real fixture API: AnyDesk1,5years/0.5years becomes60months plus invented version1.5/0.5; CSP5.0+1,5years also60months,18-month control works. Existing T1183.")
     rows([3,40], "working", cards)
     rows([4,14,15,33,34,38,83], broken, identity)
-    rows([5,16,41,42,43,44], "working", rec)
-    rows([6,45,46,47], "working", commercial)
-    rows([7,17,48,49], suggest, prefix)
+    rows([5,41,42,43,44], "working", rec)
+    rows([6,16,45], "broken", commercial)
+    rows([46,47], "working", "N1 <=6 comparison observations,article/term/devices/conditions and <=24h freshness gates. Unknown/stale hidden; positive controls synthetic, genuine external prices absent.")
+    rows([7,17,48], "broken", prefix + " N11 interim composition requests violate typing interaction (T1182).")
+    rows([49], suggest, prefix)
     rows([8,20,65], "missing", quality)
     rows([9,51,53,55], "working", analytics)
-    rows([10,19,56,57,58], "working", demo)
+    rows([10,19,56], "broken", demo)
+    rows([57,58], "working", "N2/N5 same-query unavailable site/smart restore; host/port/scenario and smoke0 work; all servers reaped/ports refused.")
     rows([11], "missing", "Current pitch has scheme,5min10official+5hard,metrics,3insights,money/next steps. T1180 now clarifies unknown suitability. Genuine original server screenshot remains missing T1036; final sync T1157.")
     rows([12], "working", "N1/N4 README3commands, actual locked install/build/demo and generator --check0; source/date/robots checks. Published numbers match their pinned report, not a claim of current final quality.")
     rows([13,21], "working", build)
@@ -126,9 +134,10 @@ No current website superiority, complete SPEC delivery, confirmed unknown SKU su
 | N5 | [Full actual demo](qa/2026-11-26-1538/live-observations.json):12538products/136040SKUs,81screens/60nonempty searches;0JS errors/overflow;reaped/port61. QA observes compact copies of real UI-parsed JSON and returns original objects unchanged. |
 | N6 | [SKU/vendor follow-up](qa/2026-11-26-1538/version-refresh.json):20screens;version/year/term/seats/OS/renewal and five hardware-vendor controls. All selected price/URL equal actual SKU;0JS errors/overflow;reaped/port61. |
 | N7 | [Full component benchmark](qa/2026-11-26-1538/full-bench.json):5rounds/1warmup,60suggest/70searchcalls. Suggestp95={bench['suggest']['p95_ms']:.3f}ms,cold={bench['suggest']['cold_first_call_ms']:.3f}ms;searchp95={bench['search']['p95_ms']:.3f}ms. Shared runner, not network p95. |
-| N8 | [Report browser observations](qa/2026-11-26-1538/report-observations.json):14screens,5sections in each published/current HTML,expanded detail/mobile,0JS errors/overflow. [All196 completed screens](qa/2026-11-26-1538/screens.md). |
+| N8 | [Report browser observations](qa/2026-11-26-1538/report-observations.json):14screens,5sections in each published/current HTML,expanded detail/mobile,0JS errors/overflow. [All198 completed screens](qa/2026-11-26-1538/screens.md). |
 | N9 | [Board](qa/2026-11-26-1538/task-board-final.txt), [merged history](qa/2026-11-26-1538/merged-history-final.txt), [audit narrative](qa/2026-11-26-1538/README.md). New finding deduplicated against open scopes. |
 | N10 | [Semantic checks](qa/2026-11-26-1538/semantic-observations.json), [structural summary](qa/2026-11-26-1538/observation-summary.json):10organiser checks pass clean/full;empty/truncated/emptied-card controls cannot pass;all4data hashes unchanged. Structural success does not certify every constraint. |
+| N11 | [Known owned gaps through real fixture API](qa/2026-11-26-1538/known-owned-gaps.json):fractional query years and feed-badge date reproduced. [Actual-demo composition](qa/2026-11-26-1538/ime-observations.json):2screens,interim suggest before composition commit,0JSerrors,server reaped/port61. Synthetic DOM events, not physical keyboard evidence. |
 
 ## Every normative requirement
 
@@ -155,6 +164,9 @@ Existing exclusions: T1036 genuine website/screenshot; T1107 vendor-prefixed swi
 catalogue identity coverage; T1153 unresolved/corrected qualified software identities;
 T1144 retrieval audit; T1149 translated suggestions; T1125 independent SKU audit;
 T1132 latency; T1155/1156/1157 final measured reports/docs. Those are not new defects.
+T1182 owns IME composition, T1183 fractional query-year extraction, T1184 future
+unavailable-identity metadata display, T1185 badge source dates/promo freshness.
+N11 independently reproduces current T1182/1183/1185 behavior; these are excluded.
 
 **New unowned defect:** absent hardware-vendor qualifier is silently discarded. Run
 `bash scripts/demo.sh`, search `сервер Dell`: full index shows four INFERIT servers
@@ -169,7 +181,7 @@ T1153 covers sourced qualified software family/edition identity.
 
 Two partial full captures stopped on Chromium inspector-body eviction for a large AV
 response. Both are explicitly preliminary archives, with servers reaped/ports refused;
-they are not acceptance evidence or product-failure claims. The completed196-screen
+they are not acceptance evidence or product-failure claims. The completed198-screen
 replay uses a transparent JSON-observation hook. External images were QA-blocked;
 offline placeholders are observed, external images/product-page availability unverified.
 """

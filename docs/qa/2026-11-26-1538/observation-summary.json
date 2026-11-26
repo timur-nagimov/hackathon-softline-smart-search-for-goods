@@ -112,6 +112,14 @@
     "page_errors": [],
     "overflow": []
   },
+  "ime": {
+    "screens": 2,
+    "interim_requests": [
+      "http://127.0.0.1:50305/suggest?q=%D0%BA%D0%B0%D1%81%D0%BF"
+    ],
+    "scope": "synthetic DOM composition events, not physical-keyboard evidence",
+    "server_reaped": true
+  },
   "screens": [
     {
       "file": "clean/live-01-landing-desktop.png",
@@ -1680,9 +1688,645 @@
       "width": 390,
       "height": 844,
       "sha256": "d6f3bb7fedbc836cac12be01ae77baaa78dda392e45ee6f22bf0fd88deb2ce00"
+    },
+    {
+      "file": "ime-interim.png",
+      "query": "composition/interim",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "366c140bc399ab8957b0f1e5cd4925e96577f26ddf1f94c8baa4f790258f37c2"
+    },
+    {
+      "file": "ime-committed.png",
+      "query": "composition/committed",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "366c140bc399ab8957b0f1e5cd4925e96577f26ddf1f94c8baa4f790258f37c2"
     }
   ],
-  "checked_head": "72fe48083e94e10cde3b2d4eae72fca76a07efe6",
+  "preliminary": {
+    "preliminary-full-inspector-eviction": {
+      "flows": 57,
+      "screens": 60,
+      "four_cards": 57,
+      "shape_complete": false,
+      "page_errors": [],
+      "listener_connect_errno": 61
+    },
+    "preliminary-full-larger-inspector-buffer": {
+      "flows": 57,
+      "screens": 60,
+      "four_cards": 57,
+      "shape_complete": false,
+      "page_errors": [],
+      "listener_connect_errno": 61
+    }
+  },
+  "preliminary_screens": [
+    {
+      "file": "preliminary-full-inspector-eviction/live-01-landing-desktop.png",
+      "query": "",
+      "sha256": "2b263366fc3e6794151dd2a987f0e7f6278a35a007ec99f17ff084fe24089c7f"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-02-official-01.png",
+      "query": "astra linux",
+      "sha256": "7126120854ec28af42bf6c8f9d51cf6a46fb715cffe552b5737add7c6b81d18e"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-03-official-02.png",
+      "query": "Microsoft Office для дома и бизнеса",
+      "sha256": "6ef695736ba2401c94ce527b38f96648ffa33c789cf7cbfb2a5d5fbbf637c58b"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-04-official-03.png",
+      "query": "kaspersky small office security",
+      "sha256": "22cf8a1baa74a265a5923e32e2293bed13d8cb736719fe860ad33ea0e1eb7d3d"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-05-official-04.png",
+      "query": "крипто про csp 5.0",
+      "sha256": "90815b7e9514a401777d064590d510f3d1b5d6098f1ccde755890ee92cdd1158"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-06-official-05.png",
+      "query": "anydesk",
+      "sha256": "b53b19b4081ecec3928f67d4d33c3ec56f057c10d3f1df391e2c21bdc1e4a2f9"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-07-official-06.png",
+      "query": "кибер бэкап",
+      "sha256": "8108d01c32330d86a34f32d05ebf1f05d22c7341401f8d9a8c7d23f05a5a3fd6"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-08-official-07.png",
+      "query": "сканер-вс",
+      "sha256": "8787401ee73cd0042e75d9c86fc65777fc1e54da2e80d2df6952ea30a96d52d5"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-09-official-08.png",
+      "query": "мтс",
+      "sha256": "6caf0b458a7205bab3ce848d744f00322f833bdb1da7e195accef413a94b8ddb"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-10-official-09.png",
+      "query": "max patrol",
+      "sha256": "07daef989efbf491e565f752b1be3748c35fc77b46a4dd7f5e8ce33435d54b04"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-11-official-10.png",
+      "query": "365",
+      "sha256": "1316c5b48be79f0ba07c4935b4bc7a43e554f1de159cddf47037a0031c5fafc1"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-12-phenomenon-01.png",
+      "query": "антивирь",
+      "sha256": "1d0210d42be7d06cdd3885ad76b6f7f2f8d39fb38eedc7bf7df28775dae69931"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-13-phenomenon-02.png",
+      "query": "винда",
+      "sha256": "ce902a1fab91e0be6fcce06ef22a6a83f92f08ce2856dfc4e795e0fd80b7102c"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-14-phenomenon-03.png",
+      "query": "офис",
+      "sha256": "d215b82be703906d29f24c547f635222d0c3a0218df1b51d69f6061564dfb2ce"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-15-phenomenon-04.png",
+      "query": "мдаемон",
+      "sha256": "0bee922e3b399861226a6c0eee56466e2e960645c932e40ed2f85ac1317c2ac8"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-16-phenomenon-05.png",
+      "query": "астра линукс",
+      "sha256": "08be2fd3924a16a1a34d6e38baba14b74f48b0cc4e826d541cadeccbd4675c45"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-17-phenomenon-06.png",
+      "query": "фыекф дштгч",
+      "sha256": "7ca7c1a029ef1b4f3135626dd20a15ed18a8f55f80c32780d934fb8e1b2fe605"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-18-phenomenon-07.png",
+      "query": "каспер",
+      "sha256": "98b7460446ba45a627ba00fe6a14589dc5c8fe74f3a4c2866751050805f66a35"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-19-phenomenon-08.png",
+      "query": "крипто про",
+      "sha256": "b0219af8dc51bf4c61b5565f73126834f15ca5c8931931a610c43a6cb2be525f"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-20-phenomenon-09.png",
+      "query": "макс патрол",
+      "sha256": "98fe3f712880d9b1240f16e73b5be23cc2d5098e5a0c11e5baebbd773c3ceb94"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-21-phenomenon-10.png",
+      "query": "кибербэкап",
+      "sha256": "335116abd51c7b83714845222e8ba6a261c5f940c079fb06c7967e96da1c2f4f"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-22-phenomenon-11.png",
+      "query": "анидеск",
+      "sha256": "049b7b540fb57a6a72fea81893df252fbad9d794651408f1ae90df25f592eb47"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-23-phenomenon-12.png",
+      "query": "офис 365",
+      "sha256": "ad3c1981941309147162c5f276ab85a6675c85e40878807309187b17ec52dc48"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-24-phenomenon-13.png",
+      "query": "р7 офис",
+      "sha256": "a730b3abe6faeb9b9e0f54328b6989be948e27bc2af2aebc70e552ca4b085ea6"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-25-phenomenon-14.png",
+      "query": "мой офис",
+      "sha256": "5a61acd0c93c5756dbe0ffbb3f015468f812b4d68307859c667d938bd1d6344e"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-26-intent-01.png",
+      "query": "сервер",
+      "sha256": "71a30643ba3c4dc426b3b7d9f3e95fe5da45726c460eb99e7c5dba75d9521572"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-27-intent-02.png",
+      "query": "серверы",
+      "sha256": "e8f23ad4b624be68982961a3da4edc2ad285d8a26ce45fcc00c27957554af0ba"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-28-intent-03.png",
+      "query": "купить сервер",
+      "sha256": "e65f310846a295ea97e1f75b2ec777e04977038c933a3b831c46dcfca5f3cccb"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-29-intent-04.png",
+      "query": "ПО для сервера",
+      "sha256": "d58284e84f7e228d3d35ab5ae126c0747432657124b6caf9825a55cb5f88083e"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-30-intent-05.png",
+      "query": "windows server",
+      "sha256": "75f2109c31d81990c3e8460daab5753fbcc15a82c419115a727d57a9a2afb78c"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-31-intent-06.png",
+      "query": "серверная лицензия",
+      "sha256": "282f846107b0688471bbaa2d8615b10fb3953fd586197317255619f173f1e2bb"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-32-intent-07.png",
+      "query": "альт сервер",
+      "sha256": "bb91a61529384c002d63a72b8bad5841528b999e9241d07423dc65d9d1fe0cd6"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-33-intent-08.png",
+      "query": "ноутбук",
+      "sha256": "146ab06d10d141c125321fef6dc9dfeb5162b20cbf7a8f2910bf94418ae536c4"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-34-intent-09.png",
+      "query": "коммутатор",
+      "sha256": "34ddcf92af185ba6e668d2034e1466f7139555a1fb0dd76b599e3e964835f627"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-35-intent-10.png",
+      "query": "офис на 10 человек на линуксе",
+      "sha256": "d19233a6a901dae91d205fc904057a67c53e9678ef88187a5b9da94ad10164fc"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-36-novel-01.png",
+      "query": "Microsoft 365 Business Standard",
+      "sha256": "42617c579bb1502b51becd204a29fd7c8d789a68e9c3630430d6976f18ec0e4e"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-37-novel-02.png",
+      "query": "Microsoft 365 Персональный",
+      "sha256": "0cbd252e257e8c364a332e7691a2caf32b2701a5c94cc6f0fc0187d659599455"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-38-novel-03.png",
+      "query": "Microsoft 365 Premium",
+      "sha256": "89d2715900160bba74c1514cb78c4fd444d17e05c47ac8c2247ba609a1caa316"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-39-novel-04.png",
+      "query": "KSOS на 7 устройств на 2 года",
+      "sha256": "c0d3901328ce58e2a4a00fc37fbdf9a78e170b35725016f59734d255c9c21a33"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-40-novel-05.png",
+      "query": "AnyDsek на 9 устройств",
+      "sha256": "bac52ca4d2062c87a129a7796b07e3a2a18f99c0a4cb003a8bb7ccb26471bfee"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-41-novel-06.png",
+      "query": "astra linux common edtion",
+      "sha256": "f34200430863e170c75924eb111100ac80b73f2e38a2137ad71e4a546a59f1e9"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-42-novel-07.png",
+      "query": "D-Link коммутатор на 24 порта",
+      "sha256": "36a48ee0f37e25cb4544860332238c186ae12bcaa4da54aab0577f4660be80bb"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-43-novel-08.png",
+      "query": "ABBYY FineReader",
+      "sha256": "40159a06b13637dd4d903f9220023da0edda6da73ac328f544400c305745157d"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-44-novel-09.png",
+      "query": "TeamViewer",
+      "sha256": "ae6dcea026f48fee4787edbe4ae9e9ef9f7a72fd78b5bc7d6729a428a03f56ca"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-45-novel-10.png",
+      "query": "microsoft office",
+      "sha256": "58f07c8964702144d906c4468d4a784016c869da2d09f3d4c3aca53ed2423db1"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-46-novel-11.png",
+      "query": "Интегрированная система безопасности «Интеллект»",
+      "sha256": "85ee549cc8b9308b10a4f15308b524c1e14bc01355b0425077aa9b1290e84c1b"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-47-novel-12.png",
+      "query": "Продление КриптоПро CSP 5.0 на 19 устройств на 4 года",
+      "sha256": "4a6868d06680a1bab4e4dc4a464ac36c94600d3bf545409fb34901036de99536"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-48-novel-13.png",
+      "query": "Microsoft Office 2024 для 3 пользователей",
+      "sha256": "dadfb14c34e9fdf2b8b66d2e827b89a2eccda8424ce26c07b5fdbb180da0289d"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-49-novel-14.png",
+      "query": "мicrosoft office",
+      "sha256": "2ddf346d329482f00fbdd468fa864d69eeaa09264302c1faf2831484bdbf4bff"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-50-novel-15.png",
+      "query": "коммутатор на 48 портов",
+      "sha256": "49f166d54fd3c79450b977b095c3af7b8207253c02c0a0e5f15de18a35424fec"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-51-novel-16.png",
+      "query": "Astra Linux Common Edition на 17 устройств",
+      "sha256": "84c2da9ee5493ad66cb3e24999b79d0bc8ad904e1389769c0ea18a2894cdc2cd"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-52-novel-17.png",
+      "query": "zzqx-72819?!",
+      "sha256": "2b84fd495b7eeff7152b6bf509abdd4e2ff3f4f489c66c6f0821794be61d5cce"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-53-novel-18.png",
+      "query": "рецепт торта",
+      "sha256": "b04150a9fc1626ef7b0b82cb4a1c6e9a3e3f1678d8af3292b04058902df57238"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-54-novel-19.png",
+      "query": "",
+      "sha256": "7aec7c5f8b449de21b8c7f84f7242c11dbf68d44a1f26b3759c7e35da3b97b74"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-55-novel-20.png",
+      "query": "   ",
+      "sha256": "9ce1700c7ba827b254919a8c5b167e36576348f151950a2943343f4e34a1964c"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-56-novel-21.png",
+      "query": "<script>alert(1)</script>",
+      "sha256": "33aa339fb6c9ccd1a5b88d774908dfc68505047c5fd064e6d12e667a3180206b"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-57-novel-22.png",
+      "query": "КриптоПро CSP версии 5",
+      "sha256": "f3aa204df90b0ffc80e2b75abc5c2d1204fec172e0a012828044949fafd3daf4"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-58-novel-23.png",
+      "query": "Microsoft 365 Business Premium на 6 пользователей",
+      "sha256": "d7da884054dd3d5e9859a8a0d4b13acf083ef87c5057a8ceda5a1dc5637cebc7"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-59-novel-24.png",
+      "query": "сервер Dell",
+      "sha256": "91f4392f1664d6b6c35e67c143c3f7720b84e9ce27875960e1bbf6c1dd735813"
+    },
+    {
+      "file": "preliminary-full-inspector-eviction/live-60-novel-25.png",
+      "query": "СЕРВЕР!!!",
+      "sha256": "d14fbc9074b554658aa8ae2651e278c88303570aef439b16ad8884088d08a555"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-01-landing-desktop.png",
+      "query": "",
+      "sha256": "2b263366fc3e6794151dd2a987f0e7f6278a35a007ec99f17ff084fe24089c7f"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-02-official-01.png",
+      "query": "astra linux",
+      "sha256": "7126120854ec28af42bf6c8f9d51cf6a46fb715cffe552b5737add7c6b81d18e"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-03-official-02.png",
+      "query": "Microsoft Office для дома и бизнеса",
+      "sha256": "6ef695736ba2401c94ce527b38f96648ffa33c789cf7cbfb2a5d5fbbf637c58b"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-04-official-03.png",
+      "query": "kaspersky small office security",
+      "sha256": "22cf8a1baa74a265a5923e32e2293bed13d8cb736719fe860ad33ea0e1eb7d3d"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-05-official-04.png",
+      "query": "крипто про csp 5.0",
+      "sha256": "90815b7e9514a401777d064590d510f3d1b5d6098f1ccde755890ee92cdd1158"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-06-official-05.png",
+      "query": "anydesk",
+      "sha256": "b53b19b4081ecec3928f67d4d33c3ec56f057c10d3f1df391e2c21bdc1e4a2f9"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-07-official-06.png",
+      "query": "кибер бэкап",
+      "sha256": "8108d01c32330d86a34f32d05ebf1f05d22c7341401f8d9a8c7d23f05a5a3fd6"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-08-official-07.png",
+      "query": "сканер-вс",
+      "sha256": "8787401ee73cd0042e75d9c86fc65777fc1e54da2e80d2df6952ea30a96d52d5"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-09-official-08.png",
+      "query": "мтс",
+      "sha256": "6caf0b458a7205bab3ce848d744f00322f833bdb1da7e195accef413a94b8ddb"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-10-official-09.png",
+      "query": "max patrol",
+      "sha256": "07daef989efbf491e565f752b1be3748c35fc77b46a4dd7f5e8ce33435d54b04"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-11-official-10.png",
+      "query": "365",
+      "sha256": "1316c5b48be79f0ba07c4935b4bc7a43e554f1de159cddf47037a0031c5fafc1"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-12-phenomenon-01.png",
+      "query": "антивирь",
+      "sha256": "1d0210d42be7d06cdd3885ad76b6f7f2f8d39fb38eedc7bf7df28775dae69931"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-13-phenomenon-02.png",
+      "query": "винда",
+      "sha256": "ce902a1fab91e0be6fcce06ef22a6a83f92f08ce2856dfc4e795e0fd80b7102c"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-14-phenomenon-03.png",
+      "query": "офис",
+      "sha256": "d215b82be703906d29f24c547f635222d0c3a0218df1b51d69f6061564dfb2ce"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-15-phenomenon-04.png",
+      "query": "мдаемон",
+      "sha256": "0bee922e3b399861226a6c0eee56466e2e960645c932e40ed2f85ac1317c2ac8"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-16-phenomenon-05.png",
+      "query": "астра линукс",
+      "sha256": "08be2fd3924a16a1a34d6e38baba14b74f48b0cc4e826d541cadeccbd4675c45"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-17-phenomenon-06.png",
+      "query": "фыекф дштгч",
+      "sha256": "7ca7c1a029ef1b4f3135626dd20a15ed18a8f55f80c32780d934fb8e1b2fe605"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-18-phenomenon-07.png",
+      "query": "каспер",
+      "sha256": "98b7460446ba45a627ba00fe6a14589dc5c8fe74f3a4c2866751050805f66a35"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-19-phenomenon-08.png",
+      "query": "крипто про",
+      "sha256": "b0219af8dc51bf4c61b5565f73126834f15ca5c8931931a610c43a6cb2be525f"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-20-phenomenon-09.png",
+      "query": "макс патрол",
+      "sha256": "98fe3f712880d9b1240f16e73b5be23cc2d5098e5a0c11e5baebbd773c3ceb94"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-21-phenomenon-10.png",
+      "query": "кибербэкап",
+      "sha256": "335116abd51c7b83714845222e8ba6a261c5f940c079fb06c7967e96da1c2f4f"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-22-phenomenon-11.png",
+      "query": "анидеск",
+      "sha256": "049b7b540fb57a6a72fea81893df252fbad9d794651408f1ae90df25f592eb47"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-23-phenomenon-12.png",
+      "query": "офис 365",
+      "sha256": "ad3c1981941309147162c5f276ab85a6675c85e40878807309187b17ec52dc48"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-24-phenomenon-13.png",
+      "query": "р7 офис",
+      "sha256": "a730b3abe6faeb9b9e0f54328b6989be948e27bc2af2aebc70e552ca4b085ea6"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-25-phenomenon-14.png",
+      "query": "мой офис",
+      "sha256": "5a61acd0c93c5756dbe0ffbb3f015468f812b4d68307859c667d938bd1d6344e"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-26-intent-01.png",
+      "query": "сервер",
+      "sha256": "71a30643ba3c4dc426b3b7d9f3e95fe5da45726c460eb99e7c5dba75d9521572"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-27-intent-02.png",
+      "query": "серверы",
+      "sha256": "e8f23ad4b624be68982961a3da4edc2ad285d8a26ce45fcc00c27957554af0ba"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-28-intent-03.png",
+      "query": "купить сервер",
+      "sha256": "e65f310846a295ea97e1f75b2ec777e04977038c933a3b831c46dcfca5f3cccb"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-29-intent-04.png",
+      "query": "ПО для сервера",
+      "sha256": "d58284e84f7e228d3d35ab5ae126c0747432657124b6caf9825a55cb5f88083e"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-30-intent-05.png",
+      "query": "windows server",
+      "sha256": "75f2109c31d81990c3e8460daab5753fbcc15a82c419115a727d57a9a2afb78c"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-31-intent-06.png",
+      "query": "серверная лицензия",
+      "sha256": "282f846107b0688471bbaa2d8615b10fb3953fd586197317255619f173f1e2bb"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-32-intent-07.png",
+      "query": "альт сервер",
+      "sha256": "bb91a61529384c002d63a72b8bad5841528b999e9241d07423dc65d9d1fe0cd6"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-33-intent-08.png",
+      "query": "ноутбук",
+      "sha256": "146ab06d10d141c125321fef6dc9dfeb5162b20cbf7a8f2910bf94418ae536c4"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-34-intent-09.png",
+      "query": "коммутатор",
+      "sha256": "34ddcf92af185ba6e668d2034e1466f7139555a1fb0dd76b599e3e964835f627"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-35-intent-10.png",
+      "query": "офис на 10 человек на линуксе",
+      "sha256": "d19233a6a901dae91d205fc904057a67c53e9678ef88187a5b9da94ad10164fc"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-36-novel-01.png",
+      "query": "Microsoft 365 Business Standard",
+      "sha256": "42617c579bb1502b51becd204a29fd7c8d789a68e9c3630430d6976f18ec0e4e"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-37-novel-02.png",
+      "query": "Microsoft 365 Персональный",
+      "sha256": "0cbd252e257e8c364a332e7691a2caf32b2701a5c94cc6f0fc0187d659599455"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-38-novel-03.png",
+      "query": "Microsoft 365 Premium",
+      "sha256": "89d2715900160bba74c1514cb78c4fd444d17e05c47ac8c2247ba609a1caa316"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-39-novel-04.png",
+      "query": "KSOS на 7 устройств на 2 года",
+      "sha256": "c0d3901328ce58e2a4a00fc37fbdf9a78e170b35725016f59734d255c9c21a33"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-40-novel-05.png",
+      "query": "AnyDsek на 9 устройств",
+      "sha256": "bac52ca4d2062c87a129a7796b07e3a2a18f99c0a4cb003a8bb7ccb26471bfee"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-41-novel-06.png",
+      "query": "astra linux common edtion",
+      "sha256": "f34200430863e170c75924eb111100ac80b73f2e38a2137ad71e4a546a59f1e9"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-42-novel-07.png",
+      "query": "D-Link коммутатор на 24 порта",
+      "sha256": "36a48ee0f37e25cb4544860332238c186ae12bcaa4da54aab0577f4660be80bb"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-43-novel-08.png",
+      "query": "ABBYY FineReader",
+      "sha256": "40159a06b13637dd4d903f9220023da0edda6da73ac328f544400c305745157d"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-44-novel-09.png",
+      "query": "TeamViewer",
+      "sha256": "ae6dcea026f48fee4787edbe4ae9e9ef9f7a72fd78b5bc7d6729a428a03f56ca"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-45-novel-10.png",
+      "query": "microsoft office",
+      "sha256": "58f07c8964702144d906c4468d4a784016c869da2d09f3d4c3aca53ed2423db1"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-46-novel-11.png",
+      "query": "Интегрированная система безопасности «Интеллект»",
+      "sha256": "85ee549cc8b9308b10a4f15308b524c1e14bc01355b0425077aa9b1290e84c1b"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-47-novel-12.png",
+      "query": "Продление КриптоПро CSP 5.0 на 19 устройств на 4 года",
+      "sha256": "4a6868d06680a1bab4e4dc4a464ac36c94600d3bf545409fb34901036de99536"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-48-novel-13.png",
+      "query": "Microsoft Office 2024 для 3 пользователей",
+      "sha256": "dadfb14c34e9fdf2b8b66d2e827b89a2eccda8424ce26c07b5fdbb180da0289d"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-49-novel-14.png",
+      "query": "мicrosoft office",
+      "sha256": "2ddf346d329482f00fbdd468fa864d69eeaa09264302c1faf2831484bdbf4bff"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-50-novel-15.png",
+      "query": "коммутатор на 48 портов",
+      "sha256": "49f166d54fd3c79450b977b095c3af7b8207253c02c0a0e5f15de18a35424fec"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-51-novel-16.png",
+      "query": "Astra Linux Common Edition на 17 устройств",
+      "sha256": "84c2da9ee5493ad66cb3e24999b79d0bc8ad904e1389769c0ea18a2894cdc2cd"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-52-novel-17.png",
+      "query": "zzqx-72819?!",
+      "sha256": "2b84fd495b7eeff7152b6bf509abdd4e2ff3f4f489c66c6f0821794be61d5cce"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-53-novel-18.png",
+      "query": "рецепт торта",
+      "sha256": "b04150a9fc1626ef7b0b82cb4a1c6e9a3e3f1678d8af3292b04058902df57238"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-54-novel-19.png",
+      "query": "",
+      "sha256": "7aec7c5f8b449de21b8c7f84f7242c11dbf68d44a1f26b3759c7e35da3b97b74"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-55-novel-20.png",
+      "query": "   ",
+      "sha256": "9ce1700c7ba827b254919a8c5b167e36576348f151950a2943343f4e34a1964c"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-56-novel-21.png",
+      "query": "<script>alert(1)</script>",
+      "sha256": "33aa339fb6c9ccd1a5b88d774908dfc68505047c5fd064e6d12e667a3180206b"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-57-novel-22.png",
+      "query": "КриптоПро CSP версии 5",
+      "sha256": "f3aa204df90b0ffc80e2b75abc5c2d1204fec172e0a012828044949fafd3daf4"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-58-novel-23.png",
+      "query": "Microsoft 365 Business Premium на 6 пользователей",
+      "sha256": "d7da884054dd3d5e9859a8a0d4b13acf083ef87c5057a8ceda5a1dc5637cebc7"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-59-novel-24.png",
+      "query": "сервер Dell",
+      "sha256": "91f4392f1664d6b6c35e67c143c3f7720b84e9ce27875960e1bbf6c1dd735813"
+    },
+    {
+      "file": "preliminary-full-larger-inspector-buffer/live-60-novel-25.png",
+      "query": "СЕРВЕР!!!",
+      "sha256": "d14fbc9074b554658aa8ae2651e278c88303570aef439b16ad8884088d08a555"
+    }
+  ],
+  "checked_head": "87e88a2124a61d09e760969c988e02a36c920d1c",
   "source_hash_scope": "Summarizer head; capture-time heads are separately recorded in each browser JSON.",
   "source_hashes": {
     "src/search/build.py": "d4f0c3b44f76dd7c6c7c3301b0c5dd624936a34e811cd71c584ccb9c8e08c771",

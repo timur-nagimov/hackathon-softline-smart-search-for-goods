@@ -1,0 +1,10 @@
+87e88a2 Merge remote-tracking branch 'origin/main' into agflow/T-1181-e2-demo-check-after-81-tasks
+04cd937 docs: record full catalogue demo metrics and analyst screens
+72fe480 docs: capture clean T1181 demo walkthrough and audit tooling
+e72694f Merge T-1169: Demo check after 72 tasks
+efbbf37 Merge T-1015: Final pitch and reproducible README
+1e96755 Merge T-1177: Render promotion evidence as readable badge text
+7e7327c Merge T-1168: Preserve requested major-version precision in SKU selection
+c797d3e Merge T-1013: Five-section analyst report and financial model
+4d94713 Merge T-1167: Reject invalid manual collector identities in evaluation cache
+27afa8b Merge T-1172: Report malformed browser audit rows as incomplete

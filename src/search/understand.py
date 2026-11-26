@@ -394,6 +394,7 @@ def _qualified_families(
         # OS editions/platform clauses already have their own explicit guard.
         if _constraints(normalize(family)).get("os"):
             continue
+        longest_source = max(longest_source, len(compact(source)))
         # Purchase/platform clauses are already extracted independently. A task
         # clause is not an edition. Retain other 'для/for' phrases even when no
         # catalogue member has their words: the requested edition may be absent.
@@ -403,8 +404,18 @@ def _qualified_families(
         qualifier = _family_label(tail)
         year = constraints.get("year")
         if not qualifier and not year:
-            continue
-        longest_source = max(longest_source, len(compact(source)))
+            # A complete specific sourced family (e.g. a named plan) may itself
+            # be absent. Keep available complete families at their original tier;
+            # shorter generic aliases must not reinterpret their display labels.
+            if _resolve(row, products, definitions) or not any(
+                other["type"] in {"alias", "slang"}
+                and other["target"].startswith("family:")
+                and len(compact(other["source"])) < len(compact(source))
+                and (prefix := _family_suffix(source, normalize(other["source"])))
+                and prefix[0]
+                for other in rows
+            ):
+                continue
         entities = []
         qualifier_correction = False
         for entity in _resolve(row, products, definitions):

@@ -399,7 +399,9 @@ def test_missing_explicit_family_is_not_redirected_to_organiser_default():
     catalog = [Product("group:437421", "MaxPatrol EPP")]
     result = understand("max patrol vm на Linux", catalog)
     assert result.entities == []
-    assert result.constraints == {"os": ["Linux"]}
+    assert result.constraints == {
+        "os": ["Linux"], "unavailable_identity": "max patrol vm",
+    }
 
 
 def test_platform_qualifier_preserves_historical_name_and_constraints(products):

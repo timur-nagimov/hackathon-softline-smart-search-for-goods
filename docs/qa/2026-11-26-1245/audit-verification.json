@@ -1,0 +1,10 @@
+{
+  "requirement_status_rows": 85,
+  "screenshots": 10,
+  "endpoint_probes": 58,
+  "all_probes_404": true,
+  "server_reaped": true,
+  "broken_document_links": [],
+  "authored_paths_within_contract": true,
+  "compared_against": "a9aff1d60e75309500650e0f91aa981ff1a4535f"
+}

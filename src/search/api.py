@@ -121,6 +121,9 @@ def create_app(
             path = project_path(chosen) if chosen is not None else default
             snapshot = load_products(path)
             index = path if path.is_dir() else path.parent
+            # A JSON export is a supported snapshot; FTS is optional for in-memory rank.
+            if not (index / "search.sqlite3").is_file():
+                index = None
             label, fixture = f"Индекс: {path}", False
         else:
             snapshot = parse_feed(project_path("tests/fixtures/feed_sample.xml"))

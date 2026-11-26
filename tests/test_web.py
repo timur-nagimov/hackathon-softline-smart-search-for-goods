@@ -28,11 +28,16 @@ def test_ui_served_with_same_query_toggle_and_license_fields(products, tmp_path)
             assert response.content == project_path("web" + asset).read_bytes()
         data = client.get("/search", params={"q": "крипто про csp 5.0"}).json()
         card = data["results"][0]
+        assert card["product_key"] == "group:22268"
         assert card["explanation"] and len(card["variants"]) > 1
         selected = next(v for v in card["variants"] if v["sku"] == card["selected_sku"])
         assert selected["price"] == card["price"]
         assert selected["url"] == card["url"]
-        assert any("5.0" in str(p["value"]) for p in selected["params"])
+        # Some genuine SKUs encode the version in their original name, not params.
+        assert "5.0" in selected["name"] or any(
+            "5.0" in str(p["value"]) for p in selected["params"]
+        )
+        assert card["constraint_status"]["version"] == "match"
         unavailable = client.get("/search", params={"q": data["query"], "mode": "site"}).json()
         assert unavailable["query"] == data["query"]
         assert unavailable["baseline"]["status"].startswith("unavailable_")

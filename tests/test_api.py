@@ -38,9 +38,11 @@ def test_real_search_cardinality_explanations_and_semantic_flags(client, query):
     for card in data["results"]:
         assert card["section"] and card["explanation"]
         assert isinstance(card["relevant"], bool)
-        assert card["constraint_status"]
+        assert isinstance(card["constraint_status"], dict)
+        assert set(card["constraint_status"].values()) <= {"match", "conflict", "unknown"}
         assert card["selected_sku"] in {v["sku"] for v in card["variants"]}
-    assert data["relevant_count"] == sum(c["relevant"] for c in data["results"])
+    # The engine counts strict retrieval before limiting the displayed cards.
+    assert data["relevant_count"] >= sum(c["relevant"] for c in data["results"])
     if query.startswith("Qzxv"):
         assert not data["relevant_count"]
         assert not data["recommendations"]
@@ -241,6 +243,21 @@ def test_index_loaded_once_env_and_cwd_independent(products, tmp_path, monkeypat
 def test_explicit_missing_index_never_silently_uses_fixture(tmp_path):
     with pytest.raises(FileNotFoundError), TestClient(create_app(index_dir=tmp_path / "missing")):
         pass
+
+
+def test_real_built_index_uses_fts_and_explicit_path_overrides_environment(tmp_path, monkeypatch):
+    from search.build import build_index
+
+    index = tmp_path / "index"
+    build_index(project_path("tests/fixtures/feed_sample.xml"), index)
+    monkeypatch.setenv("SEARCH_INDEX_DIR", str(tmp_path / "nonexistent"))
+    with TestClient(create_app(index_dir=index)) as client:
+        assert client.app.state.index == index
+        response = client.get("/search", params={"q": "сервер"})
+        assert response.status_code == 200
+        assert len({c["product_key"] for c in response.json()["results"]}) >= 4
+        assert client.get("/suggest", params={"q": "аст"}).json()["products"]
+        assert not response.json()["catalog"]["fixture"]
 
 
 def test_badges_bound_to_actual_selected_variant(products):

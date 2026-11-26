@@ -47,7 +47,8 @@ This changes only the delivered app.js response, removing exactly `serial !== se
 - Targeted pytest: 2 passed (2.38 seconds on the initial targeted run).
 - Final browser: exit 0, ten recorded observations, zero JavaScript errors, runtime below.
 - Synthetic serial-guard control: expected exit 1 at N2, visible badge count expected 0 / actual 1.
-- Canonical unfiltered check: pending final recorded run; see final validation entry below.
+- Canonical unfiltered check: `bash scripts/check.sh` exited **0**; Ruff passed and **4506 tests passed**, one existing FastAPI/Starlette deprecation warning, **762.32 seconds**. Started on revision `38e616366563c36059179a7d3e0ca5cf7e6dcfc0`; application and test source remained fixed throughout (final dedicated test source `6c3d9e6633c389ba093514177ca42327cebd52cb`). Subsequent changes were report-only evidence updates. `origin/main` had been fetched and merged before this check (already up to date at reviewed main `e34b264`).
+- An earlier unfiltered check also exited 0 (4506 passed in 594.62 seconds), but is explicitly preliminary because the optional browser sensitivity control was added while it ran. The 762.32-second completed run above is the submission evidence. These are test-suite execution durations, not search performance measurements.
 
 ## Complete relevant browser evidence
 

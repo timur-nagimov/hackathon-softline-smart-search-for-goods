@@ -41,3 +41,9 @@ For gzip-specific checks only, its separate environment uses pytest 9.0.2 and
 The unchanged real reconstruction test function is additionally executed directly
 from its parsed AST with ordinary Python assertions, bypassing unrelated module
 imports. This is not a claim that the whole application suite supports that alpha.
+
+On that Python 3.15.0a5 installation, the 10 new portability controls passed in
+80.30 seconds, including both complete raw and original compressed SHA checks.
+The directly executed unchanged
+`test_a3_review_pair_reconstructs_both_complete_artifacts` also passed. No
+assertions were disabled; no original test, artifact or manifest was edited.

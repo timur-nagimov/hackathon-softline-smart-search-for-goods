@@ -116,8 +116,8 @@ bash scripts/check.sh
 Focused result: ruff passed; **10 passed in 2.24s**, exit 0. Initial local test
 construction called `LiteralBaseline` with the wrong signature; corrected the
 test to pass the real fixture feed and catalogue, then reran all ten cases.
-No checks were skipped, weakened or marked xfail. Canonical check result is
-recorded below after completion.
+No checks were skipped, weakened or marked xfail. The successful canonical
+check result is recorded below.
 
 ### Restart and merge verification
 
@@ -139,7 +139,21 @@ The original observations and source bytes remain unchanged.
 
 A fresh unfiltered `bash scripts/check.sh` was started at the merged revision:
 Ruff passed and pytest collected 4,590 tests, including the ten dedicated audit
-instances. Its final result is recorded below once the command exits.
+instances. It completed on 2026-11-26 at approximately 20:22 UTC with exit 0:
+
+```text
+All checks passed!
+platform darwin -- Python 3.15.0, pytest-9.2.0, pluggy-1.7.0
+collected 4590 items
+4590 passed, 1 warning in 683.58s (0:11:23)
+exit_code: 0
+```
+
+The warning is FastAPI/Starlette's dependency deprecation notice about `httpx`
+in `TestClient`. The run used the complete merged source/test tree, without
+filters or disabled checks. Only this report's documentation changed after
+the command started. Whole owned-path diff review and `git diff --check`
+passed. No server was left running.
 
 A1 evidence: independent expectations above match public outputs/statuses below;
 ten regression instances include positive, altered and rejected controls.

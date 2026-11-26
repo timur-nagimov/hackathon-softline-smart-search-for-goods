@@ -114,6 +114,9 @@ def test_a2_unknown_prices_and_same_sku_image_evidence():
     )
     bad = dict(card, price=5, picture=p.variants[1].picture)
     assert audit_module.check_card(bad, by_key)["issues"]
+    missing = audit_module.check_card(dict(card, product_key="synthetic:missing"), by_key)
+    assert missing["issues"] == ["unknown_product"]
+    assert missing["unknown_price"]
 
 
 def test_a2_source_hash_rejects_unverified_input(tmp_path):

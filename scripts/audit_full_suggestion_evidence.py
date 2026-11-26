@@ -93,7 +93,11 @@ def check_card(card, by_key):
     p = by_key.get(card.get("product_key"))
     issues = []
     if p is None:
-        return {"issues": ["unknown_product"], "matching_skus": []}
+        return {
+            "issues": ["unknown_product"],
+            "matching_skus": [],
+            "unknown_price": card.get("price") is None,
+        }
     if card.get("name") != p.name:
         issues.append("name_identity_mismatch")
     url_matches = [v for v in p.variants if v.url == card.get("url")]

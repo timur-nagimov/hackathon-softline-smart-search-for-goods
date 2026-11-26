@@ -68,16 +68,21 @@ def test_actual_robots_denies_search_and_replays_without_network(tmp_path):
     assert len(calls) == 1
 
 
-@pytest.mark.parametrize("code,body,status", [
-    (429, b"Slow down", "unavailable_http_429"),
-    (403, b"Forbidden", "unavailable_http_403"),
-    (302, b"redirect", "unavailable_http_302"),
-    (0, b"offline", "unavailable_network"),
-    (200, b'<div class="SmartCaptcha">Challenge</div>', "unavailable_captcha"),
-    (200, b'<a class="product-name" href="/a/">unfinished', "unavailable_parse"),
-    (200, b"<html>unknown markup", "unavailable_parse"),
-])
-def test_unavailable_response_preserves_raw_and_provenance(tmp_path, code, body, status):
+@pytest.mark.parametrize(
+    "code,body,status",
+    [
+        (429, b"Slow down", "unavailable_http_429"),
+        (403, b"Forbidden", "unavailable_http_403"),
+        (302, b"redirect", "unavailable_http_302"),
+        (0, b"offline", "unavailable_network"),
+        (200, b'<div class="SmartCaptcha">Challenge</div>', "unavailable_captcha"),
+        (200, b'<a class="product-name" href="/a/">unfinished', "unavailable_parse"),
+        (200, b"<html>unknown markup", "unavailable_parse"),
+    ],
+)
+def test_unavailable_response_preserves_raw_and_provenance(
+    tmp_path, code, body, status
+):
     client, calls, clock = capture(tmp_path, (code, body, {"Retry-After": "60"}))
     record = client.get("novel query")
     assert record["status"] == status and record["results"] == []
@@ -94,9 +99,11 @@ def test_success_cache_dated_replay_and_new_day(tmp_path):
     client, calls, clock = capture(tmp_path, (200, HTML, {}))
     first = client.get("synthetic")
     assert first["status"] == "ok"
-    assert first["results"][0] == {"name": "Synthetic Product",
-                                   "url": "https://store.softline.ru/synthetic/item/",
-                                   "product_key": None}
+    assert first["results"][0] == {
+        "name": "Synthetic Product",
+        "url": "https://store.softline.ru/synthetic/item/",
+        "product_key": None,
+    }
     assert client.get("synthetic") == first and len(calls) == 2
     client.now = lambda: "2026-11-27T12:00:00+00:00"
     assert client.get("synthetic")["fetched_at"].startswith("2026-11-27")
@@ -110,7 +117,9 @@ def test_access_control_stops_subsequent_queries_across_instances(tmp_path, resp
     client, calls, _ = capture(tmp_path, response)
     first = client.get("first")
     assert first["status"] in {"unavailable_captcha", "unavailable_http_429"}
-    second = Capture(tmp_path, lambda url: pytest.fail("No further requests permitted"), lambda: DATE)
+    second = Capture(
+        tmp_path, lambda url: pytest.fail("No further requests permitted"), lambda: DATE
+    )
     record = second.get("second")
     assert record["status"] == "unavailable_stopped" and record["results"] == []
     assert record["stopped_by"]["source_url"] == source_url("first")
@@ -119,11 +128,26 @@ def test_access_control_stops_subsequent_queries_across_instances(tmp_path, resp
 
 def test_import_maps_catalog_names_but_discards_external_keys(tmp_path):
     path = tmp_path / "synthetic.json"
-    path.write_text(json.dumps([{"name": "Synthetic Product", "url": "https://store.softline.ru/synthetic/",
-                                 "product_key": "untrusted-key"}]))
-    result = import_saved(path, query="q", source_url=source_url("q"), fetched_at=DATE,
-                          saved_by="synthetic-test", root=tmp_path / "cache",
-                          products=[{"name": "Synthetic Product", "product_key": "software:42"}])
+    path.write_text(
+        json.dumps(
+            [
+                {
+                    "name": "Synthetic Product",
+                    "url": "https://store.softline.ru/synthetic/",
+                    "product_key": "untrusted-key",
+                }
+            ]
+        )
+    )
+    result = import_saved(
+        path,
+        query="q",
+        source_url=source_url("q"),
+        fetched_at=DATE,
+        saved_by="synthetic-test",
+        root=tmp_path / "cache",
+        products=[{"name": "Synthetic Product", "product_key": "software:42"}],
+    )
     assert result["results"][0]["product_key"] == "software:42"
 
 
@@ -133,47 +157,76 @@ def test_limiter_shared_across_instances_and_enforces_minimum(tmp_path):
     SiteLimiter(tmp_path, clock.now, clock.sleep).run(lambda: None, 0)
     assert clock.waits == [2.0]
     with pytest.raises(RuntimeError):
-        SiteLimiter(tmp_path, clock.now, clock.sleep).run(lambda: (_ for _ in ()).throw(RuntimeError()))
+        SiteLimiter(tmp_path, clock.now, clock.sleep).run(
+            lambda: (_ for _ in ()).throw(RuntimeError())
+        )
     assert clock.waits == [2.0, 2.0]
 
 
-@pytest.mark.parametrize("policy,url,allowed,delay", [
-    ("User-agent: *\nDisallow: /search/", source_url("x"), False, 2),
-    ("User-agent: *\nDisallow: /\nAllow: /search/", source_url("x"), True, 2),
-    ("User-agent: *\nDisallow: /*?query=*", source_url("x"), False, 2),
-    ("User-agent: *\nDisallow: /\nUser-agent: SoftlineResearchBaseline\nAllow: /\nCrawl-delay: 4", source_url("x"), True, 4),
-])
+@pytest.mark.parametrize(
+    "policy,url,allowed,delay",
+    [
+        ("User-agent: *\nDisallow: /search/", source_url("x"), False, 2),
+        ("User-agent: *\nDisallow: /\nAllow: /search/", source_url("x"), True, 2),
+        ("User-agent: *\nDisallow: /*?query=*", source_url("x"), False, 2),
+        (
+            "User-agent: *\nDisallow: /\nUser-agent: SoftlineResearchBaseline\nAllow: /\nCrawl-delay: 4",
+            source_url("x"),
+            True,
+            4,
+        ),
+    ],
+)
 def test_robots_rules(policy, url, allowed, delay):
     assert robots_policy(policy, url) == (allowed, delay)
 
 
 def test_robots_html_error_fails_closed(tmp_path):
-    client, calls, _ = capture(tmp_path, (200, HTML, {}), b"<html>upstream error</html>")
+    client, calls, _ = capture(
+        tmp_path, (200, HTML, {}), b"<html>upstream error</html>"
+    )
     assert client.get("query")["status"] == "unavailable_robots"
     assert len(calls) == 1
 
 
 def test_parser_is_conservative_and_distinguishes_genuine_empty():
-    assert parse_results(b'<a href="/random/">Navigation</a>') == ("unavailable_parse", [])
+    assert parse_results(b'<a href="/random/">Navigation</a>') == (
+        "unavailable_parse",
+        [],
+    )
     assert parse_results("Ничего не найдено".encode()) == ("ok", [])
     assert parse_results(HTML + b"SmartCaptcha") == ("unavailable_captcha", [])
 
 
 def test_mapping_exact_unique_only():
-    rows = [{"name": "  Exact Name ", "product_key": None},
-            {"name": "Exact Nam", "product_key": None},
-            {"name": "Ambiguous", "product_key": None}]
-    catalog = [{"name": "exact name", "product_key": "software:1"},
-               {"name": "Ambiguous", "product_key": "software:2"},
-               {"name": "Ambiguous", "product_key": "software:3"}]
-    assert [r["product_key"] for r in map_names(rows, catalog)] == ["software:1", None, None]
+    rows = [
+        {"name": "  Exact Name ", "product_key": None},
+        {"name": "Exact Nam", "product_key": None},
+        {"name": "Ambiguous", "product_key": None},
+    ]
+    catalog = [
+        {"name": "exact name", "product_key": "software:1"},
+        {"name": "Ambiguous", "product_key": "software:2"},
+        {"name": "Ambiguous", "product_key": "software:3"},
+    ]
+    assert [r["product_key"] for r in map_names(rows, catalog)] == [
+        "software:1",
+        None,
+        None,
+    ]
 
 
 def test_import_html_and_cli_json_preserve_external_provenance(tmp_path):
     saved = tmp_path / "synthetic.html"
     saved.write_bytes(HTML)
-    record = import_saved(saved, query="synthetic", source_url=source_url("synthetic"),
-                          fetched_at=DATE, saved_by="synthetic-test", root=tmp_path / "cache")
+    record = import_saved(
+        saved,
+        query="synthetic",
+        source_url=source_url("synthetic"),
+        fetched_at=DATE,
+        saved_by="synthetic-test",
+        root=tmp_path / "cache",
+    )
     assert record["status"] == "ok" and record["provenance"] == "manual_import"
     assert record["saved_by"] == "synthetic-test" and record["fetched_at"] == DATE
     assert record["robots"]["decision"] == "offline_manual_import_no_request"
@@ -181,33 +234,60 @@ def test_import_html_and_cli_json_preserve_external_provenance(tmp_path):
     assert record["sha256"] == digest(HTML)
     saved = tmp_path / "synthetic.json"
     saved.write_text(json.dumps(record["results"]))
-    command = [sys.executable, str(ROOT / "scripts/import_baseline.py"), str(saved),
-               "--query", "synthetic", "--source-url", source_url("synthetic"),
-               "--fetched-at", DATE, "--saved-by", "synthetic-test", "--cache", str(tmp_path / "cli")]
+    command = [
+        sys.executable,
+        str(ROOT / "scripts/import_baseline.py"),
+        str(saved),
+        "--query",
+        "synthetic",
+        "--source-url",
+        source_url("synthetic"),
+        "--fetched-at",
+        DATE,
+        "--saved-by",
+        "synthetic-test",
+        "--cache",
+        str(tmp_path / "cli"),
+    ]
     result = subprocess.run(command, capture_output=True, text=True, check=True)
     imported = json.loads(result.stdout)
     assert imported["results"] == record["results"]
     assert imported["robots"]["allowed"] is None
 
 
-@pytest.mark.parametrize("date,url,by", [
-    ("2026-11-26", source_url("q"), "tester"),
-    (DATE, source_url("different"), "tester"),
-    (DATE, "https://example.com/search/?query=q", "tester"),
-    (DATE, source_url("q"), ""),
-])
+@pytest.mark.parametrize(
+    "date,url,by",
+    [
+        ("2026-11-26", source_url("q"), "tester"),
+        (DATE, source_url("different"), "tester"),
+        (DATE, "https://example.com/search/?query=q", "tester"),
+        (DATE, source_url("q"), ""),
+    ],
+)
 def test_import_rejects_missing_or_mismatched_provenance(tmp_path, date, url, by):
     saved = tmp_path / "synthetic.html"
     saved.write_bytes(HTML)
     with pytest.raises(ValueError):
-        import_saved(saved, query="q", source_url=url, fetched_at=date, saved_by=by, root=tmp_path)
+        import_saved(
+            saved,
+            query="q",
+            source_url=url,
+            fetched_at=date,
+            saved_by=by,
+            root=tmp_path,
+        )
 
 
 def test_import_captcha_and_no_overwrite(tmp_path):
     saved = tmp_path / "synthetic.html"
     saved.write_text("SmartCaptcha")
-    kwargs = dict(query="q", source_url=source_url("q"), fetched_at=DATE,
-                  saved_by="synthetic-test", root=tmp_path)
+    kwargs = dict(
+        query="q",
+        source_url=source_url("q"),
+        fetched_at=DATE,
+        saved_by="synthetic-test",
+        root=tmp_path,
+    )
     assert import_saved(saved, **kwargs)["status"] == "unavailable_captcha"
     with pytest.raises(FileExistsError):
         import_saved(saved, **kwargs)
@@ -217,7 +297,9 @@ def test_csv_frozen_test_selection_and_cli_stop(tmp_path, monkeypatch, capsys):
     path = tmp_path / "queries.csv"
     path.write_text("query,split\nnovel,test\ntrain,dev\nnovel,test\nsecond,test\n")
     assert read_queries(path) == ["novel", "second"]
-    spec = importlib.util.spec_from_file_location("capture_cli", ROOT / "scripts/capture_baseline.py")
+    spec = importlib.util.spec_from_file_location(
+        "capture_cli", ROOT / "scripts/capture_baseline.py"
+    )
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     client, calls, _ = capture(tmp_path / "cache", (429, b"slow", {}))
@@ -225,7 +307,9 @@ def test_csv_frozen_test_selection_and_cli_stop(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(sys, "argv", ["capture", "--queries", str(path)])
     assert module.main() == 2
     summary = json.loads(capsys.readouterr().out)
-    assert summary["planned"] == 2 and summary["recorded"] == 1 and summary["missing"] == 2
+    assert (
+        summary["planned"] == 2 and summary["recorded"] == 1 and summary["missing"] == 2
+    )
     assert len(calls) == 2
 
 

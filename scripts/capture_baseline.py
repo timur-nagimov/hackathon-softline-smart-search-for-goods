@@ -54,7 +54,9 @@ class SiteLimiter:
             fcntl.flock(lock, fcntl.LOCK_EX)
             stamp = self.root / ".last-request"
             if stamp.exists():
-                remaining = max(2.0, interval) - (self.clock() - float(stamp.read_text()))
+                remaining = max(2.0, interval) - (
+                    self.clock() - float(stamp.read_text())
+                )
                 if remaining > 0:
                     self.sleep(remaining)
             try:
@@ -94,9 +96,20 @@ def robots_policy(text, url):
             agents.append(value.lower())
         elif agents and key in {"allow", "disallow", "crawl-delay"}:
             rules.append((key, value))
-    scores = [(max((len(a) if a != "*" else 0 for a in aa
-                    if a == "*" or a in AGENT.lower()), default=-1), rr)
-              for aa, rr in groups]
+    scores = [
+        (
+            max(
+                (
+                    len(a) if a != "*" else 0
+                    for a in aa
+                    if a == "*" or a in AGENT.lower()
+                ),
+                default=-1,
+            ),
+            rr,
+        )
+        for aa, rr in groups
+    ]
     best = max((s for s, _ in scores), default=-1)
     applicable = [r for s, rr in scores if s == best and s >= 0 for r in rr]
     parts = urlsplit(url)
@@ -113,7 +126,9 @@ def robots_policy(text, url):
             pattern = value[:-1] if terminal else value
             pattern = "^" + ".*".join(re.escape(p) for p in pattern.split("*"))
             if re.search(pattern + ("$" if terminal else ""), path):
-                matched.append((len(value.replace("*", "").rstrip("$")), key == "allow"))
+                matched.append(
+                    (len(value.replace("*", "").rstrip("$")), key == "allow")
+                )
     return (max(matched)[1] if matched else True), delay
 
 
@@ -127,7 +142,9 @@ class ProductLinks(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == "a" and set(attrs.get("class", "").split()) & {
-            "product-name", "product-title", "catalog-item__name"
+            "product-name",
+            "product-title",
+            "catalog-item__name",
         }:
             self.current, self.words = attrs.get("href"), []
 
@@ -146,7 +163,9 @@ class ProductLinks(HTMLParser):
 
 def parse_results(raw):
     html = raw.decode("utf-8", errors="replace")
-    if re.search(r"smartcaptcha|g-recaptcha|hcaptcha|подтвердите.{0,30}не робот", html, re.I):
+    if re.search(
+        r"smartcaptcha|g-recaptcha|hcaptcha|подтвердите.{0,30}не робот", html, re.I
+    ):
         return "unavailable_captcha", []
     parser = ProductLinks()
     parser.feed(html)
@@ -172,7 +191,9 @@ def map_names(results, products):
 
 
 class Capture:
-    def __init__(self, root=CACHE, transport=fetch, now=utcnow, limiter=None, products=()):
+    def __init__(
+        self, root=CACHE, transport=fetch, now=utcnow, limiter=None, products=()
+    ):
         self.root, self.transport, self.now = Path(root), transport, now
         self.limiter = limiter or SiteLimiter(root)
         self.products = products
@@ -189,20 +210,35 @@ class Capture:
             robots = json.loads(robots_path.read_text())
             raw_robots = (folder / "robots.txt").read_bytes()
         else:
-            code, raw_robots, headers = self.limiter.run(lambda: self.transport(SITE + "/robots.txt"))
+            code, raw_robots, headers = self.limiter.run(
+                lambda: self.transport(SITE + "/robots.txt")
+            )
             (folder / "robots.txt").write_bytes(raw_robots)
-            robots = {"source_url": SITE + "/robots.txt", "fetched_at": self.now(),
-                      "http_status": code, "headers": headers, "raw_path": "robots.txt",
-                      "sha256": digest(raw_robots)}
+            robots = {
+                "source_url": SITE + "/robots.txt",
+                "fetched_at": self.now(),
+                "http_status": code,
+                "headers": headers,
+                "raw_path": "robots.txt",
+                "sha256": digest(raw_robots),
+            }
             write_json(robots_path, robots)
         url = source_url(query)
         allowed, delay = robots_policy(raw_robots.decode("utf-8", "replace"), url)
         valid = robots["http_status"] == 200 and b"user-agent:" in raw_robots.lower()
         allowed = allowed and valid
-        record = {"query": query, "source_url": url, "fetched_at": self.now(),
-                  "status": "unavailable_robots", "results": [], "http_status": None,
-                  "robots": dict(robots, allowed=allowed, user_agent=AGENT, interval_seconds=delay),
-                  "provenance": "automated"}
+        record = {
+            "query": query,
+            "source_url": url,
+            "fetched_at": self.now(),
+            "status": "unavailable_robots",
+            "results": [],
+            "http_status": None,
+            "robots": dict(
+                robots, allowed=allowed, user_agent=AGENT, interval_seconds=delay
+            ),
+            "provenance": "automated",
+        }
         stop_path = folder / "site-stopped.json"
         if allowed and stop_path.exists():
             record["status"] = "unavailable_stopped"
@@ -211,15 +247,30 @@ class Capture:
             code, body, headers = self.limiter.run(lambda: self.transport(url), delay)
             raw_name = target.stem + ".html"
             (folder / raw_name).write_bytes(body)
-            record.update(http_status=code, headers=headers, raw_path=raw_name, sha256=digest(body))
+            record.update(
+                http_status=code,
+                headers=headers,
+                raw_path=raw_name,
+                sha256=digest(body),
+            )
             record["fetched_at"] = self.now()
             if code == 200:
                 record["status"], record["results"] = parse_results(body)
             else:
-                record["status"] = f"unavailable_http_{code}" if code else "unavailable_network"
-            if record["status"].startswith(("unavailable_captcha", "unavailable_http_", "unavailable_network")):
-                write_json(stop_path, {"source_url": url, "fetched_at": record["fetched_at"],
-                                       "status": record["status"]})
+                record["status"] = (
+                    f"unavailable_http_{code}" if code else "unavailable_network"
+                )
+            if record["status"].startswith(
+                ("unavailable_captcha", "unavailable_http_", "unavailable_network")
+            ):
+                write_json(
+                    stop_path,
+                    {
+                        "source_url": url,
+                        "fetched_at": record["fetched_at"],
+                        "status": record["status"],
+                    },
+                )
         map_names(record["results"], self.products)
         write_json(target, record)
         return record
@@ -230,8 +281,13 @@ def read_queries(path):
         rows = list(csv.DictReader(stream))
     if not rows or "query" not in rows[0]:
         raise ValueError("CSV requires query column")
-    return list(dict.fromkeys(r["query"].strip() for r in rows
-                             if r.get("split", "test") == "test" and r["query"].strip()))
+    return list(
+        dict.fromkeys(
+            r["query"].strip()
+            for r in rows
+            if r.get("split", "test") == "test" and r["query"].strip()
+        )
+    )
 
 
 def main():
@@ -240,7 +296,9 @@ def main():
     group.add_argument("--query")
     group.add_argument("--queries", type=Path, help="frozen CSV; only split=test rows")
     parser.add_argument("--cache", type=Path, default=CACHE)
-    parser.add_argument("--catalog", type=Path, help="products.json for unique exact-name mapping")
+    parser.add_argument(
+        "--catalog", type=Path, help="products.json for unique exact-name mapping"
+    )
     args = parser.parse_args()
     queries = [args.query] if args.query else read_queries(args.queries)
     capture = Capture(args.cache)
@@ -250,12 +308,28 @@ def main():
     for query in queries:
         record = capture.get(query)
         records.append(record)
-        if record["status"].startswith(("unavailable_captcha", "unavailable_http_", "unavailable_network", "unavailable_stopped")):
+        if record["status"].startswith(
+            (
+                "unavailable_captcha",
+                "unavailable_http_",
+                "unavailable_network",
+                "unavailable_stopped",
+            )
+        ):
             break
     ok = sum(r["status"] == "ok" for r in records)
-    print(json.dumps({"planned": len(queries), "recorded": len(records), "available": ok,
-                      "missing": len(queries) - ok,
-                      "statuses": {r["query"]: r["status"] for r in records}}, ensure_ascii=False))
+    print(
+        json.dumps(
+            {
+                "planned": len(queries),
+                "recorded": len(records),
+                "available": ok,
+                "missing": len(queries) - ok,
+                "statuses": {r["query"]: r["status"] for r in records},
+            },
+            ensure_ascii=False,
+        )
+    )
     return 0 if ok == len(queries) and queries else 2
 
 

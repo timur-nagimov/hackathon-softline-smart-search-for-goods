@@ -152,9 +152,12 @@ to the captured-output revision. The original inputs, tests and captured outputs
 have not been rewritten.
 
 A fresh unfiltered canonical run is still pending explicit serial admission for
-this actual runner under the lead's memory-contention rule. The focused result
-and main's passing check do not substitute for this branch's final canonical
-exit. No full suite or server was started in this resumed attempt.
+this actual runner under the lead's memory-contention rule. Lead message #3489
+explicitly withholds R1002 admission while T-1323 repairs an isolated archive
+JSON-parse memory failure; it directs this completed audit to block on the serial
+slot. The focused result and main's passing check do not substitute for this
+branch's final canonical exit. No full suite or server was started in this
+resumed attempt.
 
 No new production defect was established by these inputs. The separate exporter
 hard-link overwrite reported by T-1304 belongs to repair T-1312; this audit neither

@@ -272,7 +272,7 @@ def test_real_built_index_uses_fts_and_explicit_path_overrides_environment(tmp_p
     build_index(project_path("tests/fixtures/feed_sample.xml"), index)
     monkeypatch.setenv("SEARCH_INDEX_DIR", str(tmp_path / "nonexistent"))
     with TestClient(create_app(index_dir=index)) as client:
-        assert client.app.state.index == index
+        assert client.app.state.index == (index / "products.json").resolve(strict=True).parent
         response = client.get("/search", params={"q": "сервер"})
         assert response.status_code == 200
         assert len({c["product_key"] for c in response.json()["results"]}) >= 4

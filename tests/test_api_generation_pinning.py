@@ -70,7 +70,8 @@ def assert_source(client, source):
     assert metadata["source_sha256"] == digest(source)
     assert metadata["products"] == len(expected)
     by_key = {p.product_key: p for p in expected}
-    for payload in (observe(client)[q] for q in QUERIES):
+    responses = observe(client)
+    for payload in (responses[q] for q in QUERIES):
         assert payload["catalog"]["count"] == len(expected)
         for card in payload["results"]:
             product = by_key[card["product_key"]]

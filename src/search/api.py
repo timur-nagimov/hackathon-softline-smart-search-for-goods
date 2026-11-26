@@ -106,8 +106,11 @@ def create_app(
             label, fixture = "Переданный снимок каталога", False
         elif chosen is not None or (default / "products.json").exists():
             path = project_path(chosen) if chosen is not None else default
-            snapshot = load_products(path)
-            index = path if path.is_dir() else path.parent
+            # Pin before loading JSON: the public directory's .current pointer
+            # can move during startup or between subsequent FTS reads.
+            product_file = (path / "products.json" if path.is_dir() else path).resolve(strict=True)
+            snapshot = load_products(product_file)
+            index = product_file.parent
             # A JSON export is a supported snapshot; FTS is optional for in-memory rank.
             if not (index / "search.sqlite3").is_file():
                 index = None

@@ -1,0 +1,395 @@
+FFFFFFFFFFFFFFFF........FFFFFFFFFFFF........................FFFFFFFF.... [ 72%]
+FFFFFFFF................FFFF                                             [100%]
+=================================== FAILURES ===================================
+_____________ test_a1_a2_source_release_claims[v-en-glued-search] ______________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: v-en-glued/search: expected ['conflict', 'unknown'], got match; source=[{'name': 'Version', 'value': 'not5.0', 'unit': None}]; The only requested number is explicitly excluded; it cannot prove a purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+___________ test_a1_a2_source_release_claims[v-en-glued-api-direct] ____________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: v-en-glued/api-direct: expected ['conflict', 'unknown'], got match; source=[{'name': 'Version', 'value': 'not5.0', 'unit': None}]; The only requested number is explicitly excluded; it cannot prove a purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+___________ test_a1_a2_source_release_claims[v-en-glued-api-cached] ____________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: v-en-glued/api-cached: expected ['conflict', 'unknown'], got match; source=[{'name': 'Version', 'value': 'not5.0', 'unit': None}]; The only requested number is explicitly excluded; it cannot prove a purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+_____________ test_a1_a2_source_release_claims[v-en-glued-context] _____________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: v-en-glued/context: expected ['conflict', 'unknown'], got match; source=[{'name': 'Version', 'value': 'not5.0', 'unit': None}]; The only requested number is explicitly excluded; it cannot prove a purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+_____________ test_a1_a2_source_release_claims[v-ru-glued-search] ______________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: v-ru-glued/search: expected ['conflict', 'unknown'], got match; source=[{'name': 'Версия', 'value': 'не5.0', 'unit': None}]; The only requested number is explicitly excluded; it cannot prove a purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+___________ test_a1_a2_source_release_claims[v-ru-glued-api-direct] ____________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: v-ru-glued/api-direct: expected ['conflict', 'unknown'], got match; source=[{'name': 'Версия', 'value': 'не5.0', 'unit': None}]; The only requested number is explicitly excluded; it cannot prove a purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+___________ test_a1_a2_source_release_claims[v-ru-glued-api-cached] ____________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: v-ru-glued/api-cached: expected ['conflict', 'unknown'], got match; source=[{'name': 'Версия', 'value': 'не5.0', 'unit': None}]; The only requested number is explicitly excluded; it cannot prove a purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+_____________ test_a1_a2_source_release_claims[v-ru-glued-context] _____________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: v-ru-glued/context: expected ['conflict', 'unknown'], got match; source=[{'name': 'Версия', 'value': 'не5.0', 'unit': None}]; The only requested number is explicitly excluded; it cannot prove a purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+_____________ test_a1_a2_source_release_claims[v-en-spaced-search] _____________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: v-en-spaced/search: expected ['conflict', 'unknown'], got match; source=[{'name': 'Version', 'value': 'not 5.0', 'unit': None}]; The only requested number is explicitly excluded; it cannot prove a purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+___________ test_a1_a2_source_release_claims[v-en-spaced-api-direct] ___________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: v-en-spaced/api-direct: expected ['conflict', 'unknown'], got match; source=[{'name': 'Version', 'value': 'not 5.0', 'unit': None}]; The only requested number is explicitly excluded; it cannot prove a purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+___________ test_a1_a2_source_release_claims[v-en-spaced-api-cached] ___________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: v-en-spaced/api-cached: expected ['conflict', 'unknown'], got match; source=[{'name': 'Version', 'value': 'not 5.0', 'unit': None}]; The only requested number is explicitly excluded; it cannot prove a purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+____________ test_a1_a2_source_release_claims[v-en-spaced-context] _____________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: v-en-spaced/context: expected ['conflict', 'unknown'], got match; source=[{'name': 'Version', 'value': 'not 5.0', 'unit': None}]; The only requested number is explicitly excluded; it cannot prove a purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+_____________ test_a1_a2_source_release_claims[v-ru-spaced-search] _____________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: v-ru-spaced/search: expected ['conflict', 'unknown'], got match; source=[{'name': 'Версия', 'value': 'не 5.0', 'unit': None}]; The only requested number is explicitly excluded; it cannot prove a purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+___________ test_a1_a2_source_release_claims[v-ru-spaced-api-direct] ___________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: v-ru-spaced/api-direct: expected ['conflict', 'unknown'], got match; source=[{'name': 'Версия', 'value': 'не 5.0', 'unit': None}]; The only requested number is explicitly excluded; it cannot prove a purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+___________ test_a1_a2_source_release_claims[v-ru-spaced-api-cached] ___________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: v-ru-spaced/api-cached: expected ['conflict', 'unknown'], got match; source=[{'name': 'Версия', 'value': 'не 5.0', 'unit': None}]; The only requested number is explicitly excluded; it cannot prove a purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+____________ test_a1_a2_source_release_claims[v-ru-spaced-context] _____________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: v-ru-spaced/context: expected ['conflict', 'unknown'], got match; source=[{'name': 'Версия', 'value': 'не 5.0', 'unit': None}]; The only requested number is explicitly excluded; it cannot prove a purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+______ test_a1_a2_source_release_claims[v-repeated-contradiction-search] _______
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: v-repeated-contradiction/search: expected ['conflict', 'unknown'], got match; source=[{'name': 'Version', 'value': '5.0', 'unit': None}, {'name': 'Version', 'value': 'not 5.0', 'unit': None}]; Repeated positive and negative claims for the same release cannot confirm it.
+E   assert 'match' in ['conflict', 'unknown']
+____ test_a1_a2_source_release_claims[v-repeated-contradiction-api-direct] _____
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: v-repeated-contradiction/api-direct: expected ['conflict', 'unknown'], got match; source=[{'name': 'Version', 'value': '5.0', 'unit': None}, {'name': 'Version', 'value': 'not 5.0', 'unit': None}]; Repeated positive and negative claims for the same release cannot confirm it.
+E   assert 'match' in ['conflict', 'unknown']
+____ test_a1_a2_source_release_claims[v-repeated-contradiction-api-cached] _____
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: v-repeated-contradiction/api-cached: expected ['conflict', 'unknown'], got match; source=[{'name': 'Version', 'value': '5.0', 'unit': None}, {'name': 'Version', 'value': 'not 5.0', 'unit': None}]; Repeated positive and negative claims for the same release cannot confirm it.
+E   assert 'match' in ['conflict', 'unknown']
+______ test_a1_a2_source_release_claims[v-repeated-contradiction-context] ______
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: v-repeated-contradiction/context: expected ['conflict', 'unknown'], got match; source=[{'name': 'Version', 'value': '5.0', 'unit': None}, {'name': 'Version', 'value': 'not 5.0', 'unit': None}]; Repeated positive and negative claims for the same release cannot confirm it.
+E   assert 'match' in ['conflict', 'unknown']
+______ test_a1_a2_source_release_claims[v-reversed-contradiction-search] _______
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: v-reversed-contradiction/search: expected ['conflict', 'unknown'], got match; source=[{'name': 'Версия', 'value': 'не 5.0', 'unit': None}, {'name': 'Версия', 'value': '5.0', 'unit': None}]; Reversing source order does not erase an explicit negative claim.
+E   assert 'match' in ['conflict', 'unknown']
+____ test_a1_a2_source_release_claims[v-reversed-contradiction-api-direct] _____
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: v-reversed-contradiction/api-direct: expected ['conflict', 'unknown'], got match; source=[{'name': 'Версия', 'value': 'не 5.0', 'unit': None}, {'name': 'Версия', 'value': '5.0', 'unit': None}]; Reversing source order does not erase an explicit negative claim.
+E   assert 'match' in ['conflict', 'unknown']
+____ test_a1_a2_source_release_claims[v-reversed-contradiction-api-cached] _____
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: v-reversed-contradiction/api-cached: expected ['conflict', 'unknown'], got match; source=[{'name': 'Версия', 'value': 'не 5.0', 'unit': None}, {'name': 'Версия', 'value': '5.0', 'unit': None}]; Reversing source order does not erase an explicit negative claim.
+E   assert 'match' in ['conflict', 'unknown']
+______ test_a1_a2_source_release_claims[v-reversed-contradiction-context] ______
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: v-reversed-contradiction/context: expected ['conflict', 'unknown'], got match; source=[{'name': 'Версия', 'value': 'не 5.0', 'unit': None}, {'name': 'Версия', 'value': '5.0', 'unit': None}]; Reversing source order does not erase an explicit negative claim.
+E   assert 'match' in ['conflict', 'unknown']
+_________ test_a1_a2_source_release_claims[v-qualified-target-search] __________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: v-qualified-target/search: expected ['conflict', 'unknown'], got match; source=[{'name': 'Version', 'value': 'compatible with Astra Linux 5.0', 'unit': None}]; The number belongs to a compatibility target, not the purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+_______ test_a1_a2_source_release_claims[v-qualified-target-api-direct] ________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: v-qualified-target/api-direct: expected ['conflict', 'unknown'], got match; source=[{'name': 'Version', 'value': 'compatible with Astra Linux 5.0', 'unit': None}]; The number belongs to a compatibility target, not the purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+_______ test_a1_a2_source_release_claims[v-qualified-target-api-cached] ________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: v-qualified-target/api-cached: expected ['conflict', 'unknown'], got match; source=[{'name': 'Version', 'value': 'compatible with Astra Linux 5.0', 'unit': None}]; The number belongs to a compatibility target, not the purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+_________ test_a1_a2_source_release_claims[v-qualified-target-context] _________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: v-qualified-target/context: expected ['conflict', 'unknown'], got match; source=[{'name': 'Version', 'value': 'compatible with Astra Linux 5.0', 'unit': None}]; The number belongs to a compatibility target, not the purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+_____________ test_a1_a2_source_release_claims[y-en-spaced-search] _____________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: y-en-spaced/search: expected ['conflict', 'unknown'], got match; source=[{'name': 'Year', 'value': 'not 2024', 'unit': None}]; The only requested number is explicitly excluded; it cannot prove a purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+___________ test_a1_a2_source_release_claims[y-en-spaced-api-direct] ___________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: y-en-spaced/api-direct: expected ['conflict', 'unknown'], got match; source=[{'name': 'Year', 'value': 'not 2024', 'unit': None}]; The only requested number is explicitly excluded; it cannot prove a purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+___________ test_a1_a2_source_release_claims[y-en-spaced-api-cached] ___________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: y-en-spaced/api-cached: expected ['conflict', 'unknown'], got match; source=[{'name': 'Year', 'value': 'not 2024', 'unit': None}]; The only requested number is explicitly excluded; it cannot prove a purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+____________ test_a1_a2_source_release_claims[y-en-spaced-context] _____________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: y-en-spaced/context: expected ['conflict', 'unknown'], got match; source=[{'name': 'Year', 'value': 'not 2024', 'unit': None}]; The only requested number is explicitly excluded; it cannot prove a purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+_____________ test_a1_a2_source_release_claims[y-ru-spaced-search] _____________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: y-ru-spaced/search: expected ['conflict', 'unknown'], got match; source=[{'name': 'Год', 'value': 'не 2024', 'unit': None}]; The only requested number is explicitly excluded; it cannot prove a purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+___________ test_a1_a2_source_release_claims[y-ru-spaced-api-direct] ___________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: y-ru-spaced/api-direct: expected ['conflict', 'unknown'], got match; source=[{'name': 'Год', 'value': 'не 2024', 'unit': None}]; The only requested number is explicitly excluded; it cannot prove a purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+___________ test_a1_a2_source_release_claims[y-ru-spaced-api-cached] ___________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: y-ru-spaced/api-cached: expected ['conflict', 'unknown'], got match; source=[{'name': 'Год', 'value': 'не 2024', 'unit': None}]; The only requested number is explicitly excluded; it cannot prove a purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+____________ test_a1_a2_source_release_claims[y-ru-spaced-context] _____________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: y-ru-spaced/context: expected ['conflict', 'unknown'], got match; source=[{'name': 'Год', 'value': 'не 2024', 'unit': None}]; The only requested number is explicitly excluded; it cannot prove a purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+______ test_a1_a2_source_release_claims[y-repeated-contradiction-search] _______
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: y-repeated-contradiction/search: expected ['conflict', 'unknown'], got match; source=[{'name': 'Год', 'value': '2024', 'unit': None}, {'name': 'Год', 'value': 'не 2024', 'unit': None}]; Repeated positive and negative year statements cannot confirm the year.
+E   assert 'match' in ['conflict', 'unknown']
+____ test_a1_a2_source_release_claims[y-repeated-contradiction-api-direct] _____
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: y-repeated-contradiction/api-direct: expected ['conflict', 'unknown'], got match; source=[{'name': 'Год', 'value': '2024', 'unit': None}, {'name': 'Год', 'value': 'не 2024', 'unit': None}]; Repeated positive and negative year statements cannot confirm the year.
+E   assert 'match' in ['conflict', 'unknown']
+____ test_a1_a2_source_release_claims[y-repeated-contradiction-api-cached] _____
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: y-repeated-contradiction/api-cached: expected ['conflict', 'unknown'], got match; source=[{'name': 'Год', 'value': '2024', 'unit': None}, {'name': 'Год', 'value': 'не 2024', 'unit': None}]; Repeated positive and negative year statements cannot confirm the year.
+E   assert 'match' in ['conflict', 'unknown']
+______ test_a1_a2_source_release_claims[y-repeated-contradiction-context] ______
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: y-repeated-contradiction/context: expected ['conflict', 'unknown'], got match; source=[{'name': 'Год', 'value': '2024', 'unit': None}, {'name': 'Год', 'value': 'не 2024', 'unit': None}]; Repeated positive and negative year statements cannot confirm the year.
+E   assert 'match' in ['conflict', 'unknown']
+_________ test_a1_a2_source_release_claims[y-qualified-target-search] __________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: y-qualified-target/search: expected ['conflict', 'unknown'], got match; source=[{'name': 'Year', 'value': 'compatible with Windows Server 2024', 'unit': None}]; The number belongs to a compatibility target, not the purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+_______ test_a1_a2_source_release_claims[y-qualified-target-api-direct] ________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: y-qualified-target/api-direct: expected ['conflict', 'unknown'], got match; source=[{'name': 'Year', 'value': 'compatible with Windows Server 2024', 'unit': None}]; The number belongs to a compatibility target, not the purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+_______ test_a1_a2_source_release_claims[y-qualified-target-api-cached] ________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: y-qualified-target/api-cached: expected ['conflict', 'unknown'], got match; source=[{'name': 'Year', 'value': 'compatible with Windows Server 2024', 'unit': None}]; The number belongs to a compatibility target, not the purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+_________ test_a1_a2_source_release_claims[y-qualified-target-context] _________
+tests/test_source_release_negative_evidence.py:150: in test_a1_a2_source_release_claims
+    assert_release_verdict(observe(item, entry, tmp_path))
+tests/test_source_release_negative_evidence.py:141: in assert_release_verdict
+    assert record["actual"] in item["allowed"], (
+E   AssertionError: y-qualified-target/context: expected ['conflict', 'unknown'], got match; source=[{'name': 'Year', 'value': 'compatible with Windows Server 2024', 'unit': None}]; The number belongs to a compatibility target, not the purchased release.
+E   assert 'match' in ['conflict', 'unknown']
+__ test_a1_positive_sibling_wins_over_cheaper_negative_claim[version-search] ___
+tests/test_source_release_negative_evidence.py:207: in test_a1_positive_sibling_wins_over_cheaper_negative_claim
+    assert card["selected_sku"] == record["expected_selected_sku"]
+E   AssertionError: assert 'synthetic-release' == 'synthetic-positive'
+E     
+E     - synthetic-positive
+E     + synthetic-release
+_ test_a1_positive_sibling_wins_over_cheaper_negative_claim[version-recommend] _
+tests/test_source_release_negative_evidence.py:207: in test_a1_positive_sibling_wins_over_cheaper_negative_claim
+    assert card["selected_sku"] == record["expected_selected_sku"]
+E   AssertionError: assert 'synthetic-release' == 'synthetic-positive'
+E     
+E     - synthetic-positive
+E     + synthetic-release
+____ test_a1_positive_sibling_wins_over_cheaper_negative_claim[year-search] ____
+tests/test_source_release_negative_evidence.py:207: in test_a1_positive_sibling_wins_over_cheaper_negative_claim
+    assert card["selected_sku"] == record["expected_selected_sku"]
+E   AssertionError: assert 'synthetic-release' == 'synthetic-positive'
+E     
+E     - synthetic-positive
+E     + synthetic-release
+__ test_a1_positive_sibling_wins_over_cheaper_negative_claim[year-recommend] ___
+tests/test_source_release_negative_evidence.py:207: in test_a1_positive_sibling_wins_over_cheaper_negative_claim
+    assert card["selected_sku"] == record["expected_selected_sku"]
+E   AssertionError: assert 'synthetic-release' == 'synthetic-positive'
+E     
+E     - synthetic-positive
+E     + synthetic-release
+=============================== warnings summary ===============================
+.venv/lib/python3.15/site-packages/fastapi/testclient.py:1
+  /Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1403-e2-a1/.venv/lib/python3.15/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[v-en-glued-search]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[v-en-glued-api-direct]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[v-en-glued-api-cached]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[v-en-glued-context]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[v-ru-glued-search]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[v-ru-glued-api-direct]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[v-ru-glued-api-cached]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[v-ru-glued-context]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[v-en-spaced-search]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[v-en-spaced-api-direct]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[v-en-spaced-api-cached]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[v-en-spaced-context]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[v-ru-spaced-search]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[v-ru-spaced-api-direct]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[v-ru-spaced-api-cached]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[v-ru-spaced-context]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[v-repeated-contradiction-search]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[v-repeated-contradiction-api-direct]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[v-repeated-contradiction-api-cached]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[v-repeated-contradiction-context]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[v-reversed-contradiction-search]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[v-reversed-contradiction-api-direct]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[v-reversed-contradiction-api-cached]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[v-reversed-contradiction-context]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[v-qualified-target-search]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[v-qualified-target-api-direct]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[v-qualified-target-api-cached]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[v-qualified-target-context]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[y-en-spaced-search]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[y-en-spaced-api-direct]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[y-en-spaced-api-cached]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[y-en-spaced-context]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[y-ru-spaced-search]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[y-ru-spaced-api-direct]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[y-ru-spaced-api-cached]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[y-ru-spaced-context]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[y-repeated-contradiction-search]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[y-repeated-contradiction-api-direct]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[y-repeated-contradiction-api-cached]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[y-repeated-contradiction-context]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[y-qualified-target-search]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[y-qualified-target-api-direct]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[y-qualified-target-api-cached]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_a2_source_release_claims[y-qualified-target-context]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_positive_sibling_wins_over_cheaper_negative_claim[version-search]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_positive_sibling_wins_over_cheaper_negative_claim[version-recommend]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_positive_sibling_wins_over_cheaper_negative_claim[year-search]
+FAILED tests/test_source_release_negative_evidence.py::test_a1_positive_sibling_wins_over_cheaper_negative_claim[year-recommend]
+48 failed, 52 passed, 1 warning in 0.62s

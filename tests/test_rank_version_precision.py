@@ -77,6 +77,7 @@ def test_major_precision_selects_same_major_before_price_stock_and_other_majors(
     assert [v["sku"] for v in card["variants"]][0] == "correct"
     assert card["price"] == 100 and card["url"].endswith("/correct")
     assert "conflict" not in card["explanation"]
+    assert "основной версии «5»" in card["explanation"]
 
 
 @pytest.mark.parametrize("other", ["5.0", "5.20", "5.2.1", "15.2", "4.2", "5"])
@@ -173,6 +174,7 @@ def test_genuine_csp_selects_requested_precision_in_memory_and_built_fts(
     assert card["constraint_status"] == {"version": "match"}
     assert "conflict" not in card["explanation"]
     if requested == "5":
+        assert "основной версии «5»" in card["explanation"]
         last_five = max(i for i, v in enumerate(card["variants"]) if "5.0" in v["name"])
         first_four = min(i for i, v in enumerate(card["variants"]) if "4.0" in v["name"])
         assert last_five < first_four

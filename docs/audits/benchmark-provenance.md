@@ -78,3 +78,9 @@ A JSON-only control has no optional knowledge files: all five entries are
 non-array objects, null product rows and malformed JSON exit unsuccessfully
 without a benchmark success report. No source, evaluation labels or published
 reports are modified during the tests.
+
+The existing alternate-project-root benchmark assertion in
+`tests/test_project_root_boundaries.py` now independently checks all five
+knowledge hashes with exact mapping equality. T-1199 ownership was formally
+extended for this assertion; alternate-root and caller-directory guarantees
+remain covered.

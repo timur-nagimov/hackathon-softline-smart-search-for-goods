@@ -151,6 +151,11 @@ def _failure_section(metrics, splits, failures):
         body += _table(["Система", "Метрика", "Значение", "Знаменатель"], rows)
         body += _table(["Явление", "Система", "Hit@1", "Recall@4", "N Hit", "N Recall"],
                        phenomena)
+        body += _table(["Порог движка", "Измерено", "Цель", "Итог"], [
+            (name, _metric(threshold.get("value")), _metric(threshold.get("target")),
+             {True: "Пройден", False: "Не пройден"}.get(threshold.get("passed"),
+                                                        "Недоступно"))
+            for name, threshold in data.get("thresholds", {}).items()])
         body += _details("Покрытие сайта, сравнения и пороги", {
             "website_evidence": data.get("website_evidence"),
             "comparisons": data.get("comparisons"), "thresholds": data.get("thresholds")})

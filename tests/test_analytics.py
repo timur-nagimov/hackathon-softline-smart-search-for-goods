@@ -283,3 +283,49 @@ def test_missing_metrics_cli_fails_without_publishing(tmp_path, products):
                              "--output", str(output)], capture_output=True, text=True)
     assert result.returncode != 0
     assert not output.exists()
+
+
+def test_published_actual_report_matches_measured_artifacts():
+    measurements = ROOT / "reports/metrics.json"
+    metrics = json.loads(measurements.read_text())
+    report = (ROOT / "reports/analytics.html").read_text()
+    doc = html.fromstring(report)
+    assert doc.xpath("//section/@id") == [
+        "catalog", "queries", "failures", "recommendations", "financial"]
+    assert hashlib.sha256(measurements.read_bytes()).hexdigest() in report
+    assert metrics["quality_sha256"] in report
+    product_hashes = [v["sha256"] for k, v in metrics["quality"]["artifacts"].items()
+                      if Path(k).name == "products.json"]
+    assert product_hashes and all(value in report for value in product_hashes)
+    catalogue = metrics["quality"]["catalogue"]
+    assert f"Продуктов: {catalogue['products']}; вариантов: {catalogue['variants']}" in report
+    cases = {}
+    for dataset in metrics["quality"]["datasets"].values():
+        for split in dataset["splits"].values():
+            for case in split["cases"]:
+                cases[case["query_id"]] = (case, split["systems"])
+    articles = doc.xpath("//article[@class='failure']")
+    assert len(articles) >= 10
+    for article in articles:
+        text = article.text_content()
+        matches = [(case, systems) for qid, (case, systems) in cases.items()
+                   if f"; {qid}." in text]
+        assert len(matches) == 1
+        case, systems = matches[0]
+        assert article.xpath("./h4")[0].text_content() == case["query"]
+        records = [system["per_query"].get(case["query_id"], {})
+                   for system in systems.values()]
+        assert any(r.get("observed") is True and r.get("answerable") is True
+                   and (r.get("hit_at_1") == 0 or r.get("recall_at_4") == 0)
+                   for r in records)
+    test = metrics["quality"]["datasets"]["v1"]["splits"]["test"]
+    counts = test["systems"]["website"]["aggregate"]["counts"]
+    assert f"Покрытие сайта: наблюдалось {counts['observed']} из {counts['queries']}" in report
+    challenge = metrics["quality"]["datasets"]["challenge"]["splits"]["test"]
+    for metric, threshold in challenge["thresholds"].items():
+        if threshold["passed"] is False:
+            assert any(metric in row.text_content() and "Не пройден" in row.text_content()
+                       for row in doc.xpath("//table[thead/tr/th='Порог движка']/tbody/tr"))
+    assert "а не реальный клиентский трафик" in report
+    assert "не фактический средний чек" in report
+    assert not doc.xpath("//script|//link|//iframe|//img")

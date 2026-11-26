@@ -1,0 +1,419 @@
+#!/usr/bin/env python3
+"""Independent selected-SKU audit; never contributes to product relevance metrics.
+
+Run: uv run python scripts/audit_sku_constraints.py --feed <original-feed.xml>
+The frozen manifest holds source names/parameters and acceptable IDs, not rank output.
+Only explicit SKU evidence certifies a field; product names are never consulted.
+"""
+
+import argparse
+import csv
+import hashlib
+import importlib
+import json
+import re
+import subprocess
+from collections import Counter
+from pathlib import Path
+
+from search import project_path
+from search.build import load_products
+from search.feed import parse_feed
+
+CASES = project_path("data/eval/sku_constraints.csv")
+MANIFEST = project_path("data/eval/sku_constraints_manifest.json")
+FROZEN_PATHS = (
+    "data/eval/queries.csv",
+    "data/eval/manifest.json",
+    "data/eval/challenge.csv",
+    "data/eval/challenge_manifest.json",
+    "data/eval/label_audit.json",
+)
+
+
+def digest(path):
+    result = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            result.update(block)
+    return result.hexdigest()
+
+
+def canonical(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+def sku_fields(variant):
+    """Conservative evidence reader, independent of query understanding and ranking.
+
+    Counts mean the exact advertised licence configuration, not capacity >= demand.
+    Repeated conflicting values, placeholders, ESD and upgrade/support status stay unknown.
+    Version/year in compatibility text never proves the primary product version/year.
+    """
+    name = variant.name.casefold().replace("ё", "е")
+    candidates = {}
+
+    def add(key, value, evidence):
+        if value is not None:
+            candidates.setdefault(key, []).append((value, evidence))
+
+    for index, param in enumerate(variant.params):
+        key, value = param["name"].casefold(), param["value"].casefold().strip()
+        evidence = {"field": f"params[{index}]", **param}
+        if key == "версия" and re.fullmatch(r"\d+(?:\.\d+)+", value):
+            add("version", value, evidence)
+        if key == "срок действия":
+            match = re.fullmatch(r"(\d+)\s*мес\.?", value)
+            if match:
+                add("duration_months", int(match[1]), evidence)
+            elif value == "бессрочная":
+                add("duration_months", "perpetual", evidence)
+        if key in {"к-во пользователей до", "к-во узлов"} and value.isdecimal():
+            add("users" if "пользователей" in key else "devices", int(value), evidence)
+        if key == "тип лицензии":
+            status = {"полная версия": "new", "full": "new", "продление": "renewal"}
+            # Preserve incompatible support/upgrade values to avoid certifying a bundle.
+            add("license_type", status.get(value, f"other:{value}"), evidence)
+        if key in {"операционная система", "поддерживаемые ос", "операционные системы"}:
+            if value in {"windows", "linux", "macos"}:
+                add("os", value, evidence)
+
+    def named(key, value, match):
+        add(key, value, {"field": "name", "text": variant.name, "matched": match[0]})
+
+    # Primary CryptoPro identity only: OCSP Server/support mentions do not set CSP version.
+    match = re.match(r"криптопро csp (?:версии )?(\d+\.\d+)\b", name)
+    if not match:
+        match = re.match(r"криптопро csp \(бессрочная лицензия скзи криптопро csp (\d+\.\d+)", name)
+    if not match and name.startswith("криптопро csp для astra linux se, лицензия"):
+        match = re.search(r"скзи криптопро csp версии (\d+\.\d+)\b", name)
+    if match:
+        named("version", match[1], match)
+    # Ignore all years after the opening parenthesis (SA, compatibility, dates).
+    primary = name.split("(")[0]
+    if primary.startswith("microsoft office "):
+        years = re.findall(r"\b20\d{2}\b", primary)
+        if len(set(years)) == 1:
+            match = re.search(r"\b20\d{2}\b", primary)
+            named("year", int(match[0]), match)
+    for key, pattern in (
+        ("users", r"\b(\d+) пользователей\b"),
+        ("devices", r"\bна (\d+) (?:пк|компьютер(?:а|ов)?|устройств)\b"),
+    ):
+        if match := re.search(pattern, name):
+            named(key, int(match[1]), match)
+    # This exact slash-separated KSOS configuration explicitly covers both counts.
+    if match := re.search(r"на (\d+) пк/мобильных устройств/пользователей", name):
+        named("users", int(match[1]), match)
+        named("devices", int(match[1]), match)
+    if match := re.search(r"для рабочей станции (windows|linux)\b", name):
+        named("os", match[1], match)
+    if primary.startswith("microsoft office ") and "for mac" in primary:
+        match = re.search("for mac", primary)
+        named("os", "macos", match)
+    result = {}
+    for key, items in candidates.items():
+        values = {canonical(value) for value, _ in items}
+        value = items[0][0] if len(values) == 1 else None
+        if key == "license_type" and str(value).startswith("other:"):
+            value = None
+        result[key] = {"value": value, "evidence": [e for _, e in items]}
+    return result
+
+
+def match_fields(fields, constraints):
+    verdicts = {}
+    for key, wanted in constraints.items():
+        actual = fields.get(key, {}).get("value")
+        verdicts[key] = (
+            "unverified" if actual is None else "satisfied" if actual == wanted else "violated"
+        )
+    return verdicts
+
+
+def combined(verdicts):
+    values = set(verdicts.values())
+    return (
+        "violated"
+        if "violated" in values
+        else "unverified"
+        if "unverified" in values
+        else "satisfied"
+    )
+
+
+def same_source(variant, witness):
+    """Fixture projection omits exact documented placeholders, not meaningful fields."""
+    placeholders = {
+        "другое или отсутствует",
+        "не определено",
+        "не определен",
+        "не определена",
+        "не указано",
+    }
+
+    def meaningful(params):
+        return [p for p in params if p["value"].strip().casefold() not in placeholders]
+
+    return (
+        variant.name == witness["name"]
+        and variant.url == witness["url"]
+        and meaningful(variant.params) == meaningful(witness["params"])
+    )
+
+
+def load_cases(path=CASES, manifest_path=MANIFEST):
+    manifest = json.loads(Path(manifest_path).read_text())
+    if digest(path) != manifest["csv_sha256"]:
+        raise ValueError("Frozen SKU cases hash changed")
+    for relative, expected in manifest["frozen_product_corpora"].items():
+        if digest(project_path(relative)) != expected:
+            raise ValueError(f"Frozen product corpus changed: {relative}")
+    with Path(path).open(newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    for row in rows:
+        if (
+            hashlib.sha256(canonical(row).encode()).hexdigest()
+            != manifest["case_hashes"][row["id"]]
+        ):
+            raise ValueError(f"Frozen case changed: {row['id']}")
+        row["constraints"] = json.loads(row["constraints"])
+        row["acceptable_skus"] = json.loads(row["acceptable_skus"])
+    return rows, manifest
+
+
+def audit_case(case, response, products, inspection=None):
+    """Audit the requested product's first returned card; record relevance separately."""
+    cards = response.get("results", [])
+    target = next((p for p in products if p.product_key == case["product_key"]), None)
+    position, card = next(
+        ((i, c) for i, c in enumerate(cards, 1) if c["product_key"] == case["product_key"]),
+        (None, None),
+    )
+    result = {
+        "id": case["id"],
+        "query": case["query"],
+        "constraints": case["constraints"],
+        "expected_configuration": case["expectation"],
+        "acceptable_skus": case["acceptable_skus"],
+        "product_key": case["product_key"],
+        "product_hit_at_1": bool(cards and cards[0]["product_key"] == case["product_key"]),
+        "target_card_rank": position,
+        "selected_sku": card.get("selected_sku") if card else None,
+        "top_result": {k: cards[0].get(k) for k in ("product_key", "selected_sku")}
+        if cards
+        else None,
+    }
+    if card is None or target is None:
+        return {
+            **result,
+            "status": "violated",
+            "reason": "Requested product card missing",
+            "field_verdicts": {},
+            "evidence": {},
+        }
+    sku = card.get("selected_sku")
+    listed = any(v.get("sku") == sku for v in card.get("variants", []))
+    variant = next((v for v in target.variants if v.sku == sku), None)
+    if not listed or variant is None:
+        return {
+            **result,
+            "status": "violated",
+            "reason": "selected_sku absent from card/catalogue",
+            "field_verdicts": {},
+            "evidence": {},
+            "selected_sku_in_card": listed,
+        }
+    fields = sku_fields(variant)
+    verdicts = match_fields(fields, case["constraints"])
+    frozen = inspection.get(case["product_key"], {}) if inspection else {}
+    witnesses = frozen.get("variants", [])
+    witness = next((v for v in witnesses if v["sku"] == sku), None)
+    result.update(
+        {
+            "selected_sku_in_card": True,
+            "field_verdicts": verdicts,
+            "evidence": {
+                key: fields.get(key, {"value": None, "evidence": []}) for key in case["constraints"]
+            },
+            "source_sku": {
+                "sku": sku,
+                "name": variant.name,
+                "url": variant.url,
+                "params": variant.params,
+            },
+            "card_explanation": card.get("explanation"),
+            "card_constraint_status": card.get("constraint_status"),
+            "frozen_source_evidence_verified": bool(witness and same_source(variant, witness)),
+        }
+    )
+    status = combined(verdicts)
+    result["sku_match_status"] = status
+    if case["expectation"] == "unavailable":
+        current = {v.sku: v for v in target.variants}
+        complete = (
+            frozen.get("complete_group", False)
+            and set(current) == {v["sku"] for v in witnesses}
+            and all(same_source(current[v["sku"]], v) for v in witnesses)
+            and all(
+                combined(match_fields(sku_fields(v), case["constraints"])) == "violated"
+                for v in target.variants
+            )
+        )
+        result["complete_unavailable_scope_verified"] = bool(complete)
+        if not complete:
+            result.update(status="unverified", reason="Complete unavailable scope not verified")
+            return result
+        # A mismatch is honest only when explicitly acknowledged for this configuration.
+        marker = card.get("constraint_status", {})
+        marked = any(
+            isinstance(marker.get(key), str)
+            and marker[key] in {"conflict", "mismatch", "violated", "unavailable"}
+            for key in case["constraints"]
+        )
+        explanation = str(card.get("explanation", "")).casefold()
+        explained = any(
+            term in explanation
+            for term in (
+                "не найден",
+                "не соответств",
+                "нет подходящ",
+                "ограничен",
+                "недоступ",
+                "не выполн",
+            )
+        )
+        result["unavailable_explicitly_marked"] = bool(marked and explained)
+        result["status"] = "satisfied" if marked and explained else "violated"
+        result["reason"] = (
+            "Unavailable configuration handling; no selected SKU is certified as matching"
+        )
+    else:
+        result["status"] = status
+        result["reason"] = "Exact SKU field comparison; unknown evidence cannot certify a match"
+        if status == "satisfied" and sku not in case["acceptable_skus"]:
+            result.update(status="unverified", reason="Matching SKU outside frozen acceptable IDs")
+        elif status == "satisfied" and inspection and not result["frozen_source_evidence_verified"]:
+            result.update(
+                status="unverified", reason="Selected SKU differs from frozen source evidence"
+            )
+    return result
+
+
+def run_audit(cases, products, manifest, search_fn, index_dir=None):
+    rows = [
+        audit_case(
+            c,
+            search_fn(c["query"], products, index_dir=index_dir, limit=10),
+            products,
+            manifest.get("inspection"),
+        )
+        for c in cases
+    ]
+    counts = {
+        status: sum(r["status"] == status for r in rows)
+        for status in ("satisfied", "violated", "unverified")
+    }
+    return {
+        "schema_version": 1,
+        "case_version": manifest["version"],
+        "csv_sha256": manifest["csv_sha256"],
+        "case_count": len(rows),
+        "counts": counts,
+        "rates": {k: v / len(rows) if rows else 0 for k, v in counts.items()},
+        "policy": "Target product card within top10; product Hit@1 separately descriptive. "
+        "Satisfied includes honest unavailable handling, never a licence match. "
+        "Exact advertised counts; unknown fields unverified. No product-metric changes.",
+        "configuration_counts": dict(Counter(c["expectation"] for c in cases)),
+        "selected_sku_counts": dict(Counter(r.get("sku_match_status", "violated") for r in rows)),
+        "cases": rows,
+    }
+
+
+def markdown(report):
+    lines = [
+        "# Selected-SKU constraint compliance (separate from product relevance)",
+        "",
+        f"Frozen cases: `{report['csv_sha256']}`; version {report['case_version']}.",
+        "",
+        report["policy"],
+        "",
+        f"Scope: {report['catalogue']['scope']}",
+        "",
+        "| Verdict | Count | Rate |",
+        "|---|---:|---:|",
+    ]
+    for status, count in report["counts"].items():
+        lines.append(f"| {status} | {count} | {report['rates'][status]:.2%} |")
+    lines += [
+        "",
+        "| Case / actual query | Selected SKU | Verdict | Product Hit@1 | Fields |",
+        "|---|---|---|---|---|",
+    ]
+    for row in report["cases"]:
+        query = row["query"].replace("|", "\\|")
+        lines.append(
+            f"| {row['id']}: {query} | {row['selected_sku']} | {row['status']} | "
+            f"{row['product_hit_at_1']} | {canonical(row['field_verdicts'])} |"
+        )
+    lines += [
+        "",
+        "Exact names, parameter locations, requested/observed values, card explanations "
+        "and unavailable handling are in the companion JSON. No baseline/product score "
+        "is certified by this audit.",
+        "",
+        f"Reproduce: `{report['command']}`",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--feed", type=Path)
+    source.add_argument("--index", type=Path)
+    parser.add_argument("--output", type=Path, default=project_path("reports/sku_constraints"))
+    args = parser.parse_args(argv)
+    cases, manifest = load_cases()
+    try:
+        rank = importlib.import_module("search.rank")
+    except ModuleNotFoundError as exc:
+        if exc.name != "search.rank":
+            raise
+        parser.exit(
+            2, "Dependency unavailable: merged search.rank required; no compliance score.\n"
+        )
+    path = args.feed or args.index or project_path("tests/fixtures/feed_sample.xml")
+    products = parse_feed(path) if not args.index else load_products(path)
+    report = run_audit(cases, products, manifest, rank.search, args.index)
+    report["catalogue"] = {
+        "scope": "Provided source only; no claim about other catalogue snapshots",
+        "path": str(path),
+        "sha256": digest(path / "products.json" if path.is_dir() else path),
+        "products": len(products),
+        "skus": sum(len(p.variants) for p in products),
+    }
+    report["revision"] = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    report["audit_script_sha256"] = digest(__file__)
+    option = "--index" if args.index else "--feed"
+    report["command"] = f"uv run python scripts/audit_sku_constraints.py {option} {path}"
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.with_suffix(".json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n"
+    )
+    args.output.with_suffix(".md").write_text(markdown(report))
+    print(
+        canonical(
+            {
+                "case_count": report["case_count"],
+                "counts": report["counts"],
+                "rates": report["rates"],
+            }
+        )
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

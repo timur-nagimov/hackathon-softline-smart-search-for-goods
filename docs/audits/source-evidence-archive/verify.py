@@ -7,6 +7,7 @@ import json
 import stat
 import sys
 import zipfile
+import zlib
 from collections import Counter
 from pathlib import Path, PurePosixPath
 
@@ -66,7 +67,11 @@ def verify(archive, manifest, inventory):
     with zipfile.ZipFile(io.BytesIO(archive_bytes)) as bundle:
         members = bundle.infolist()
         names = [member.filename for member in members]
-        require(all(map(safe_name, names)), "unsafe archive member")
+        require(
+            all(safe_name(member.orig_filename) for member in members)
+            and all(map(safe_name, names)),
+            "unsafe archive member",
+        )
         require(len(names) == len(set(names)), "duplicate archive member")
         require(set(names) == set(expected), "missing or extra archive member")
         for member in members:
@@ -101,7 +106,9 @@ def main():
     args = parser.parse_args()
     try:
         result = verify(args.archive, args.manifest, args.inventory)
-    except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile, RuntimeError) as error:
+    except (
+        OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile, RuntimeError, zlib.error
+    ) as error:
         print(f"Verification failed: {error}", file=sys.stderr)
         return 1
     print(json.dumps(result, ensure_ascii=False, sort_keys=True))

@@ -83,6 +83,9 @@ def test_committed_budget_original_bindings_and_all_bodies():
         ("directory", "non-regular archive member"),
         ("broken-zip", "Verification failed"),
         ("archive-comment", "archive SHA-256 mismatch"),
+        ("nul", "unsafe archive member"),
+        ("crc", "Bad CRC-32"),
+        ("deflate", "Verification failed"),
     ],
 )
 def test_synthetic_archive_corruptions_fail_without_extraction(tmp_path, defect, message):
@@ -95,6 +98,8 @@ def test_synthetic_archive_corruptions_fail_without_extraction(tmp_path, defect,
         with zipfile.ZipFile(changed, "w", compression=zipfile.ZIP_DEFLATED) as bundle:
             for index, (info, data) in enumerate(members):
                 if index == 0:
+                    if defect == "crc":
+                        info.compress_type = zipfile.ZIP_STORED
                     if defect == "missing":
                         continue
                     if defect == "altered":
@@ -122,6 +127,18 @@ def test_synthetic_archive_corruptions_fail_without_extraction(tmp_path, defect,
                 bundle.comment = b"synthetic changed container"
     if defect == "broken-zip":
         changed.write_bytes(b"synthetic invalid ZIP")
+    elif defect == "nul":
+        name = first.filename.encode()
+        changed.write_bytes(changed.read_bytes().replace(name, name[:-1] + b"\x00"))
+    elif defect == "crc":
+        changed.write_bytes(changed.read_bytes().replace(body, b"!" + body[1:], 1))
+    elif defect == "deflate":
+        import struct
+
+        raw = bytearray(changed.read_bytes())
+        name_length, extra_length = struct.unpack_from("<HH", raw, 26)
+        raw[30 + name_length + extra_length] = 0xFF  # Invalid DEFLATE block type.
+        changed.write_bytes(raw)
     before = set(tmp_path.rglob("*"))
     result = run_verifier(tmp_path, "--archive", changed)
     assert result.returncode == 1

@@ -141,6 +141,30 @@ def test_unavailable_cache_never_exposes_rows(products, tmp_path, status):
         assert not data["results"] and not data["recommendations"]
 
 
+def test_genuine_robots_denial_retains_actual_date_and_source(products, tmp_path):
+    original = project_path("tests/fixtures/baseline/server-denied.json").read_text()
+    record = json.loads(original)
+    path = save_cache(tmp_path, **record)
+    path.write_text(original)
+    with TestClient(create_app(products=products, baseline_dir=tmp_path)) as client:
+        data = client.get("/search", params={"q": record["query"], "mode": "site"}).json()
+        assert data["baseline"]["status"] == "unavailable_robots"
+        assert data["baseline"]["source"] == record["source_url"]
+        assert data["baseline"]["date"] == record["fetched_at"]
+        assert data["baseline"]["original_status"] == record["status"]
+        assert data["results"] == []
+
+
+def test_broken_cache_json_is_unavailable_not_server_error(products, tmp_path):
+    path = save_cache(tmp_path)
+    path.write_text("{broken")
+    with TestClient(create_app(products=products, baseline_dir=tmp_path)) as client:
+        response = client.get("/search", params={"q": "сервер", "mode": "site"})
+        assert response.status_code == 200
+        assert response.json()["baseline"]["status"] == "unavailable_invalid"
+        assert response.json()["results"] == []
+
+
 def test_latest_cache_wins_and_empty_ok_is_available(products, tmp_path):
     save_cache(tmp_path, status="unavailable_robots")
     save_cache(tmp_path, fetched_at="2026-11-27T09:00:00Z", results=[])

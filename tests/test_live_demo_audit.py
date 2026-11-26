@@ -3,6 +3,8 @@
 import copy
 import importlib.util
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -88,3 +90,29 @@ def test_a1_a2_archived_real_entry_evidence():
     assert not data["network_images_loaded"]
     assert data["external_aborted"]
     assert all(row["type"] == "image" for row in data["external_aborted"])
+
+
+def test_a2_report_cli_recomputes_stale_summary(tmp_path):
+    data = synthetic_complete()
+    data["flows"] = []
+    data["summary"] = {"complete": True, "flow_count": 30, "cards_pass": 30}
+    evidence = tmp_path / "evidence.json"
+    evidence.write_text(json.dumps(data))
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "scripts/audit_live_demo.py"),
+            "--render-evidence",
+            str(evidence),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=10,
+    )
+    assert result.returncode == 1
+    assert json.loads(result.stdout)["summary"] == {
+        "complete": False,
+        "flow_count": 0,
+        "cards_pass": 0,
+    }
+    assert "checks: 0/0" in (tmp_path / "report.md").read_text()

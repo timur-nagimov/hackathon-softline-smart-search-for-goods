@@ -13,6 +13,14 @@ T1036 supplied these original-byte identifiers independently of this repair.
 The lead independently verified and retained the full source on R1002;
 the repair workspace is on R1001 and cannot read that runner's paths.
 
+`tests/fixtures/site_parser_20261126/server-fragments.json` retains exact fragments
+supplied by the lead in agflow #3338, with character offsets into that source.
+`server-first-eleven-anchors.html` contains the first eleven exact anchor spans
+supplied by T1036 in #3343 (source revision `0189071`), joined with newlines.
+The new tests supply explicitly synthetic container closing tags, verify the first
+ten decoded names and complete URLs, and check the genuine privacy fragment.
+These fragments are not represented as a complete unchanged response.
+
 The original adapter rejected global SmartCaptcha resource and privacy references
 before parsing, and omitted the actual result selector. The repair accepts
 `a.b-product-item__description` inside `.b-search__result`. Existing legacy

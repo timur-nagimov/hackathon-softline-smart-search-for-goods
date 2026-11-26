@@ -1,10 +1,66 @@
 """Genuine saved-source regressions and explicitly synthetic visibility controls."""
 
+import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.capture_baseline import parse_results  # noqa: E402
+
+
+def test_attributed_genuine_anchor_and_global_privacy_fragments():
+    fixture = Path(__file__).parent / "fixtures/site_parser_20261126/server-fragments.json"
+    source = json.loads(fixture.read_text())
+    assert source["raw_sha256"] == (
+        "55bcefd9687d846b642508f98d9d8001e49a92540f5b5eb4fd4f7d7e26f4e8f5"
+    )
+    assert source["raw_bytes"] == 807390
+    parts = {part["label"]: part["html"] for part in source["fragments"]}
+    # Only wrapper/closing tags are synthetic. Fragments retain exact source text.
+    html = (
+        parts["query_results_container"] + parts["first_product_anchor"] + "</div>"
+        + '<div><p><a href="/privacy/"' + parts["widget_context_2"]
+    )
+    assert parse_results(html.encode()) == (
+        "ok",
+        [{
+            "name": "Альт СП 10",
+            "url": "https://store.softline.ru/basealt/alt-sp-10/"
+            "?search_request=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80&position=1",
+            "product_key": None,
+        }],
+    )
+
+
+def test_genuine_first_ten_order_and_urls():
+    folder = Path(__file__).parent / "fixtures/site_parser_20261126"
+    source = json.loads((folder / "server-fragments.json").read_text())
+    container = source["fragments"][0]["html"]
+    # Exact eleven anchors supplied in T1036 message #3343; closing wrapper synthetic.
+    anchors = (folder / "server-first-eleven-anchors.html").read_text()
+    status, rows = parse_results((container + anchors + "</div>").encode())
+    assert status == "ok"
+    expected = [
+        ("Альт СП 10", "/basealt/alt-sp-10/"),
+        ("РЕД Виртуализация", "/redsoft/red-virtualizatsiya/"),
+        ("«Альт Домен»", "/basealt/alt-domen/"),
+        ("Wondershare PDFelement", "/wondershare/wondershare-pdfelement/"),
+        ("С-Терра Клиент", "/s-terra/s-terra-klient/"),
+        ("Кибер Бэкап Расширенная редакция", "/cyberprotect/kiber-bekap-rasshirennaya/"),
+        ("CryptExpert", "/cryptex/cryptexpert/"),
+        ("Альт Сервер 11", "/basealt/alt-server-11/"),
+        ("Websio SharePoint Document Preview", "/websio/websio-sharepoint-document-preview/"),
+        ("ГосJava", "/lab50/gosjava/"),
+    ]
+    assert rows == [
+        {
+            "name": name,
+            "url": f"https://store.softline.ru{path}"
+            f"?search_request=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80&position={i}",
+            "product_key": None,
+        }
+        for i, (name, path) in enumerate(expected, 1)
+    ]
 
 
 def result_html(name="Synthetic visible result"):

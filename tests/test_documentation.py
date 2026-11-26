@@ -45,6 +45,10 @@ def test_readme_regenerates_from_current_evidence():
         assert (ROOT / "reports/metrics.md").is_file()
         assert data["quality"]["artifacts"]
         assert generator.render(data) in (ROOT / "README.md").read_text()
+        from search.eval import render_markdown
+
+        assert render_markdown(data) == (ROOT / "reports/metrics.md").read_text()
+        assert data["quality_sha256"] == generator.quality_digest(data["quality"])
     else:
         assert generator.PENDING in (ROOT / "README.md").read_text()
 
@@ -91,6 +95,20 @@ def test_synthetic_zero_denominator_and_schema_rejected():
     report["quality"]["datasets"]["v1"]["splits"]["test"]["systems"]["website"][
         "aggregate"]["hit_at_1"] = 0
     with pytest.raises(ValueError, match="null"):
+        generator.render(report)
+
+
+def test_quality_hash_matches_evaluator_serialization_and_rejects_tampering():
+    import hashlib
+
+    report = synthetic_report()
+    expected = hashlib.sha256(json.dumps(
+        report["quality"], sort_keys=True, ensure_ascii=False, allow_nan=False
+    ).encode()).hexdigest()
+    report["quality_sha256"] = expected
+    assert expected in generator.render(report)
+    report["quality"]["catalogue"]["products"] += 1
+    with pytest.raises(ValueError, match="quality_sha256"):
         generator.render(report)
 
 

@@ -40,12 +40,22 @@ def count(value):
     return str(value)
 
 
+def quality_digest(quality):
+    # Match search.eval's pinned schema-v1 serialization, including JSON spaces.
+    return hashlib.sha256(json.dumps(
+        quality, sort_keys=True, ensure_ascii=False, allow_nan=False
+    ).encode()).hexdigest()
+
+
 def render(report):
     if report is None:
         return PENDING
     if report["schema_version"] != 1:
         raise ValueError("unsupported evaluator schema")
     quality = report["quality"]
+    digest = quality_digest(quality)
+    if "quality_sha256" in report and report["quality_sha256"] != digest:
+        raise ValueError("evaluator quality_sha256 does not match quality")
     split = quality["datasets"]["v1"]["splits"]["test"]
     systems = split["systems"]
     catalogue = quality["catalogue"]
@@ -81,8 +91,7 @@ def render(report):
         "Задержки измерены отдельно: см. latency в JSON; качество не доказывает скорость HTTP.",
         "",
         "SHA256 quality (канонический JSON): `"
-        + hashlib.sha256(json.dumps(quality, sort_keys=True, ensure_ascii=False,
-                                    separators=(",", ":"), allow_nan=False).encode()).hexdigest()
+        + digest
         + "`.",
     ])
     return "\n".join(lines)

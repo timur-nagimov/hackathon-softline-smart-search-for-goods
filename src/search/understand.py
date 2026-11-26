@@ -809,6 +809,30 @@ def _vendor_forms(product: Product) -> set[str]:
     return names - {""}
 
 
+def _separate_mentions(query: str, category: str, vendor: str) -> bool:
+    """The category and vendor need independent token spans, including joined names."""
+    words = query.split()
+
+    def spans(phrase):
+        matches = []
+        for start in range(len(words)):
+            for end in range(start + 1, len(words) + 1):
+                if not _match(" ".join(words[start:end]), phrase):
+                    continue
+                if end > start + 1 and (
+                    _match(" ".join(words[start + 1:end]), phrase)
+                    or _match(" ".join(words[start:end - 1]), phrase)
+                ):
+                    break
+                matches.append((start, end))
+                break
+        return matches
+
+    return any(left_end <= right_start or right_end <= left_start
+               for left_start, left_end in spans(category)
+               for right_start, right_end in spans(vendor))
+
+
 def _hardware_vendor_scope(selected: list, candidates: list, query: str,
                            products: Sequence[Product]) -> list:
     """Combine a complete-equipment category and an independently sourced vendor."""
@@ -841,6 +865,8 @@ def _hardware_vendor_scope(selected: list, candidates: list, query: str,
                 vendors.append((score, len(phrase), label, [{
                     "kind": "vendor", "vendor": vendor, "name": vendor, "matched": phrase,
                 }], None))
+    vendors = [c for c in vendors if _separate_mentions(
+        query, category_phrase, normalize(c[3][0]["matched"]))]
     if not vendors:
         return selected
     best = max((c[0], c[1]) for c in vendors)

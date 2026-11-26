@@ -154,6 +154,21 @@ def test_a2_synthetic_exact_model_wins_and_responses_remain_isolated(synthetic):
     assert [p.to_dict() for p in products] == before
 
 
+def test_a2_synthetic_category_word_inside_vendor_is_not_an_independent_request(synthetic):
+    products, knowledge = synthetic
+    web = Product("synthetic:web", "WebServer Service", vendor="WebServer",
+                  variants=[Variant("synthetic:web", "WebServer Service", "https://example.test/w")])
+    products = [*products, web]
+    for query in ("web server support", "support webserver",
+                  "rd web server security suite base price"):
+        response = search(query, products, knowledge_dir=knowledge)
+        assert response["understanding"]["intent"] == "vendor"
+        assert {c["product_key"] for c in response["results"] if c["relevant"]} == {web.product_key}
+    response = search("сервер WebServer", products, knowledge_dir=knowledge)
+    assert response["understanding"]["intent"] == "hardware_category"
+    assert response["relevant_count"] == 0
+
+
 def test_a2_rank_validates_vendor_binding_before_fts_relevance(synthetic, monkeypatch, tmp_path):
     import sqlite3
 

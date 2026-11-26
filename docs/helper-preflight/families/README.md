@@ -19,6 +19,16 @@ These expectations follow SPEC §§0, F1, F3 and F4 and the shared model contrac
 original SKU identity, source fields, repeated parameters and URLs survive;
 family evidence does not establish relevance or selected-SKU suitability.
 
+The current production parser (`src/search/feed.py`, base
+`b90c404f9b9f756b3f0a9c90e27d14eb5cc9887f`) preserves repeated non-parameter
+XML children in `Variant.raw_fields["fields"]` lists, and repeated parameters
+as separate ordered list elements. It takes the first `vendor` for the product
+and the first `Тип продукта` for product type. Thus a plausible public-helper
+input can contain additional contradictory raw evidence even when the product's
+display vendor/type is well formed. A first-value-only interpretation must not
+silently promote such contradictory evidence to proof. This is a review
+expectation, not a finding about the unavailable helper.
+
 The adversarial review will compare the author's original tests before selecting
 new cases. Boundaries to examine include repeated raw vendor/model/series/type
 fields, independent vendors sharing a model label, Unicode and punctuation model

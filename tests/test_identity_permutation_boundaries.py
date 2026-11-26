@@ -158,9 +158,10 @@ def test_genuine_csp_short_form_observation(genuine):
     query = "КриптоПро CSP 5.0"
     assert keys(understand(query, [target])) == {target.product_key}
     assert search(query, [target])["results"][0]["product_key"] == target.product_key
-    # Canonical-name positive above remains a requirement. This singleton
-    # observation documents the initial failure without blessing it as quality.
-    assert suggest(query, [target])["products"] == []
+    # T-1149 owns recall: allow its future correction without encoding this
+    # historical empty response as a requirement. Contradictory keys still fail.
+    suggested = suggest(query, [target])["products"]
+    assert {c["product_key"] for c in suggested} <= {target.product_key}
 
 
 @pytest.mark.parametrize("layout", [False, True])

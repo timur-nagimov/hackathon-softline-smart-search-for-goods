@@ -88,6 +88,7 @@ def test_a2_invalid_or_nonintegral_terms_are_unparsed(entry, value):
     "1.5e- 1", "1.5e--1", "1.5e - - 1", "1.5e+ +1", "1.5e 1",
     "1.5e+- 1", "1.5ee--1", "1,5E−\t1", "2.75e+ 2", "0.25e-- 2",
     "1.5e1.5", "1.5e1e- 2",
+    "1.5e-1 5", "1.5e- 1 5", "2.75e+2 3.25", "0.25e -- 2 7",
 ])
 @pytest.mark.parametrize("identity", ["anydesk", "csp-before", "csp-after"])
 def test_b1_malformed_exponents_cannot_supply_version_or_suffix_term(entry, value, identity):
@@ -178,6 +179,8 @@ def test_a2_unavailable_identity_keeps_fractional_term(entry):
     ("Prism Ledger for 3 months", {"duration_months": 3}),
     ("Prism Ledger 1.25 на 0.1 года", {"version": "1.25"}),
     ("на 1.2.5 года Prism Ledger 7.4", {"version": "7.4"}),
+    ("Prism Ledger 5.0 1.5 года", {"version": "5.0", "duration_months": 18}),
+    ("1.5 года Prism Ledger 5.0", {"version": "5.0", "duration_months": 18}),
 ])
 def test_a2_native_versions_and_integer_controls(query, expected):
     assert understand(query, []).constraints == expected
@@ -199,7 +202,8 @@ def test_a2_long_unknown_numeric_text_does_not_stall(tmp_path):
     script = tmp_path / "unknown_numeric.py"
     script.write_text(
         "from search.understand import understand\n"
-        "for query in ['1.' * 150 + 'x', '1.5e - ' * 60 + 'x', '1.5e' + ' -' * 150 + 'x']:\n"
+        "for query in ['1.' * 150 + 'x', '1.5e - ' * 60 + 'x',\n"
+        "              '1.5e' + ' -' * 150 + 'x', '1.5e' + '1' * 150 + 'x']:\n"
         "    result = understand(query, [])\n"
         "    assert 'duration_months' not in result.constraints\n"
     )

@@ -1,3 +1,5 @@
+6cf4279 Merge T-1142: Derive suggestion audit conclusions from current observations
+0d12705 Merge T-1134: Audit XML text and external-entity boundaries
 bfc3a1d Merge T-1112: Make invalid index CLI errors concise and consistent
 c76e0bd Merge T-1014: FastAPI and single-page live search demo
 b097159 Merge T-1120: Audit full-feed indexed variant fidelity independently

@@ -118,9 +118,6 @@ def main():
             for i, query in enumerate(NOVEL):
                 search(query, f"novel-{i + 1:02d}")
 
-            search("microsoft office", "office-alternatives")
-            search("Интегрированная система безопасности Интеллект", "feed-promotion")
-
             search("astra linux", "licence-before")
             selector = page.locator("#results .card select").first
             before = page.locator("#results .card").first.inner_text()

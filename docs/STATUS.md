@@ -15,7 +15,7 @@ measured revenue uplift remain unavailable.
 
 ## Current evidence and historical references
 
-The clause tables cite this run's N1–N11 observations. Historical measurements
+The clause tables cite this run's N1–N13 observations. Historical measurements
 and conclusions remain in the archived T-1106 ledger and are not current proof.
 Current manual observations are distinct from a frozen-test quality evaluation.
 
@@ -29,10 +29,14 @@ Current manual observations are distinct from a frozen-test quality evaluation.
 | N6 | [Inventory and metric controls](qa/2026-11-26-1404/integration-audit.json) | API is now present after T-1014 integration. Eval/analytics/README/pitch/metrics/analyticsHTML remain absent; initial inventory is separately archived. Pure metric synthetic fallback exclusion and unavailable-site null controls; no measured product-quality claim. |
 | N7 | [Ranked manual flows](qa/2026-11-26-1404/ranked-observations.json), [helper](qa/2026-11-26-1404/probe_rank.py) | Own SHA-verified full index/public search. Manual official/phenomenon/intent/constraint/novel cases; no frozen-test replay or tuning. Selected SKU evidence retained independently from price/URL agreement. |
 | N8 | [Identity follow-ups](qa/2026-11-26-1404/final-plan-identity.json) | Own SHA-verified full catalogue; explicit suite identities, absent editions, named-software controls and punctuation-layout controls. Known remaining suite specificity is T-1105. |
-| N9 | [Suggestions](qa/2026-11-26-1404/suggestion-observations.json) | Public full-catalogue prefixes, first letter, typo/layout, absent edition, nonsense/empty/wrong controls. Component behavior is separate from missing HTTP route. |
+| N9 | [Suggestions](qa/2026-11-26-1404/suggestion-observations.json) | Public full-catalogue prefixes, first letter, typo/layout, absent edition, nonsense/empty/wrong controls. Component content is separate from live HTTP/browser proof N11. |
 | N10 | [Current benchmark](qa/2026-11-26-1404/full-bench.json) | Fresh full-index component timing; HTTP latency/frozen quality remain unavailable. Suggestion60calls/p9515.867459ms/cold28530.354667ms; search70calls/p951741.056416ms. Complete component calls on shared runner; sample/cold/warm scope in artifact. |
 
 | N11 | [Live browser](qa/2026-11-26-1404/live-observations.json), [commercial screens](qa/2026-11-26-1404/commercial-browser-observations.json), [actual smoke](qa/2026-11-26-1404/live-smoke.log) | Integrated real demo on own full index:65screens/44nonempty UI searches +2commercialscreens;10HTTPedgeprobes. Licence option changes actual SKU/price/link, smart/site restores same query, keyboard/mobile/error recovery.0JSerrors/0horizontaloverflow. External images blocked only by QA; genuine feed-badges shown. Server stopped/reaped. |
+
+| N12 | [Isolated smoke regression](qa/2026-11-26-1404/isolated-smoke-test.json), [mid-merge check](qa/2026-11-26-1404/check-during-merge.log) | Unchanged30s shellsmoke forwarding test consumes ambient fullindex and times out even with no competing QA cold startup; exit1 after30.9512s. Lead assigned T-1151. Final project check is pending that external test-isolation fix; initial1351pass is historical and is not a final-tree success claim. |
+
+| N13 | [Integrated API/web regressions](qa/2026-11-26-1404/api-web-check.log) | Current integrated code:64existing API/web tests pass in34.91s, including provenance/schema/isolation and real asset/search routes. One upstream deprecation warning. This focused success does not replace the pending full project check. |
 
 ## Merged-feature review
 
@@ -47,7 +51,7 @@ commercial gate. T-1108 rejects malformed cached result rows; T-1118 makes cache
 audit rejection explicit. T-1111 reports missing/malformed optional alias knowledge
 instead of silently claiming a complete index. T-1035 separates product hit rates
 from actual selected-SKU compliance. T-1121 audits full-catalogue suggestions;
-its historical conclusion-generation gap is already T-1142. T-1120 full-index
+T-1142 fixes its historical conclusion-generation gap and is now merged. T-1120 full-index
 fidelity audit was merged into this branch from main b097159. These changes
 extend existing interfaces; no duplicate search engine or UI flow was introduced.
 T-1014 API/shared cache replay is now integrated from main c76e0bd; T-1112
@@ -64,9 +68,9 @@ isolation from ambient full-index data; no timeout or test is changed by this au
 | AC-2 | working | N7 full search: three bare-server forms return four complete hardware servers; four software forms return software. Source workstation/accessory negative controls pass N1. Raw ancestry is preserved, not used as identity proof. |
 | AC-3 | working | All fourteen phenomenon queries return relevant expected products in top4 with mechanism explanations through full-catalogue public search N7; genuine fixture official tests N1. Page display observed N11. |
 | AC-4 | working | N7 public full-catalogue search returns four distinct real products for every manual case, including nonsense, whitespace and novel values; fallback cards have honest popular/no-sales-data reasons. Entire corpus/random fixture property checks pass N1. HTTP/page assembly observed N11. |
-| AC-5 | broken | N7 fails CSP version selection: «крипто про csp 5.0» and «КриптоПро CSP версии 5» select SKU197905 explicitly named CSP4.0. Returned version=unknown is an incorrect classification of known contradictory title evidence, not proof of missing support. T-1123 owns the version/year fix. Selected price/URL bindings and specific Kaspersky term/count cases hold; these do not establish general constraint compliance. Suite specificity remains T-1105. |
+| AC-5 | broken | N7 fails CSP version selection: «крипто про csp 5.0» and «КриптоПро CSP версии 5» select SKU197905 explicitly named CSP4.0. Returned version=unknown is an incorrect classification of known contradictory title evidence, not proof of missing support. T-1123 owns the version/year fix; T-1148 owns fractional-term/user evidence. Selected price/URL bindings and specific Kaspersky term/count cases hold; these do not establish general constraint compliance. Suite specificity remains T-1105. |
 | AC-6 | working | Final recommend() N5: Astra four products in three categories, dated sources/reasons/caveats; Office→МойОфис group:344604 and Р7 group:222227. Endpoint/category integrity tests pass N1. Task complements, not certified compatibility. Actual page display observed N11. |
-| AC-7 | working | Feed, active-expiry, freshness and selected-SKU identity gates pass N1/N1/N5. Twenty genuine fixture discounts. T-1092/T-1117 merged: explicit version/licence/edition/OS requires independent consistent SKU evidence. Commercial observations remain empty; no real competitor saving claimed. Actual page badges observed N11. |
+| AC-7 | working | Feed, active-expiry, freshness and selected-SKU identity gates pass N1/N5. Twenty genuine fixture discounts. T-1092/T-1117 merged: explicit version/licence/edition/OS requires independent consistent SKU evidence. Commercial observations remain empty; no real competitor saving claimed. Actual page badges observed N11. |
 | AC-8 | working | N9/N11 real full-catalogue prefix/layout/typo suggestions and first letter. N10 component p95=15.867459ms over60warmed calls; cold28530.354667ms separately. No HTTP p95 claim. |
 | AC-9 | missing | Targets Hit@1≥0.80, Recall@4≥0.90, empty=0%, ≥4=100%, intent≥0.90 and beating both baselines are unmeasured. Frozen corpus/pure metrics work (N1/N3); manual ranked scores and component timing N7/N10 do not replace frozen-test evaluation or README/report consistency. No ≥100 genuine site test responses; comparison unavailable, not zero quality. T-1012/T-1015/T-1036. |
 | AC-10 | missing | `python -m search.analytics` exits 1; no five-section HTML report to inspect. T-1013; merged catalogue/model components verified N5. |
@@ -117,8 +121,8 @@ does not imply runtime compliance.
 | F4 Office→МойОфис/Р7; Windows→Astra/РЕД/Альт; TeamViewer/AnyDesk→RuDesktop/RMS; FineReader→ContentReader with suitability caveats | working | Static sourced alternative knowledge N1; unavailable source products have no fabricated product IDs. Actual page alternatives observed N11. |
 | F4 unavailable-product same-business-category alternatives and Astra ≥3/≥2 categories with reason/source/date | working | Public recommend() returns real deduplicated cards N5; genuine/explicitly synthetic category fallback and missing family tests N1. Actual page complements observed N11. |
 | F4 “Акция” only oldprice>price>0 or dated active specials evidence; expired hidden | working | Runtime tests N1, twenty real fixture feed discounts N5. Current external promos empty; no active external offer claimed. |
-| F4 ≤6 dated URL/store price observations, same article/term/devices and comparable conditions; ≤24h freshness | working | N1/N1 test cardinality, freshness, article/count/conditions and actual SKU identity. Merged T-1092/T-1117 validate explicit configuration against all canonical/repeated SKU params/raw evidence, with explicit duration-unit conversion and rejects contradiction or missing support. No qualifying genuine competitor observation exists; external prices remain empty. |
-| F4 hide incomplete/stale comparisons; named-store dated N-ruble saving, no market-wide cheapest claim | working | Existing gating and T-1092 identity regressions pass N1/N1. Missing/stale/contradictory evidence hidden; positive synthetic control retains named/date/N-ruble label. No actual competitor-saving badge claimed; feed badges are observed through real API/page N11. |
+| F4 ≤6 dated URL/store price observations, same article/term/devices and comparable conditions; ≤24h freshness | working | N1 test cardinality, freshness, article/count/conditions and actual SKU identity. Merged T-1092/T-1117 validate explicit configuration against all canonical/repeated SKU params/raw evidence, with explicit duration-unit conversion and reject contradiction or missing support. No qualifying genuine competitor observation exists; external prices remain empty. |
+| F4 hide incomplete/stale comparisons; named-store dated N-ruble saving, no market-wide cheapest claim | working | Existing gating and T-1092 identity regressions pass N1. Missing/stale/contradictory evidence hidden; positive synthetic control retains named/date/N-ruble label. No actual competitor-saving badge claimed; feed badges are observed through real API/page N11. |
 | F5 GET /suggest from first character; prefix/layout/typo; query/category/product groups with price/image | working | N9 real component fields and N11 real HTTP/browser groups for six prefixes and first character, corrected input and nonsense/empty controls. No invented price/image; external image requests blocked in QA to exercise placeholders. Suite specificity remains T-1105/T-1149. |
 | F5 in-process full-index p95 <50ms | working | N10 own12538product full index,60warmed suggestion calls: p95=15.867459ms; cold28530.354667ms separate.70warmed search calls: p95=1741.056416ms. Shared runner; complete component calls, no HTTP p95. |
 | F6.1 computation: SKU explosion, unknown/zero prices, truncation, duplicates, misleading branches | working | Current fixture CLI N5 explicitly identifies stratified_fixture and all denominators. Existing tests include genuine fixture and synthetic edge cases. No fresh full-catalogue diagnostics report claimed; HTML integration remains missing below. |
@@ -129,7 +133,7 @@ does not imply runtime compliance.
 | F6 all five sections rendered into reports/analytics.html | missing | No analytics module/HTML; component JSON from catalogue/model cannot substitute for integrated report, T-1013. |
 | F7 one unbuilt page with search, live suggestions, ≥4 sectioned cards, badges, reasons and upsell | working | N11 real integrated entry: ten organiser, fourteen AC-3, intent/task/novel cases;10distinct result cards for each nonempty completed UI search, sectioned upsell, reasons, sources/dates and licence selectors. N11 commercial screenshots show genuine feed badges and Office alternatives. |
 | F7 same-query cached site/our-search toggle | working | N11 astra linux remains unchanged across smart→site→smart. Missing genuine cache displays unavailable with zeroobservations; smart restores real results. Current API provenance/schema/isolation controls are in project suite. Successful genuine saved-site replay remains unavailable evidence, not zero quality. |
-| F7 demo launches, prints actual address and scenario, forwards host/port, smoke exits once | working | N2 ephemeral port and N3 smoke/bad-port validation. No server left running. |
+| F7 demo launches, prints actual address and scenario, forwards host/port, smoke exits once | working | N11 actual uvicorn uses a valid custom loopback port, prints address/scenario and serves the real page/API. Socket-free actual smoke exits0. Initial N2/N3 captures describe the historical skeleton. No server left running. |
 | F8 ≥400 query/target key-or-category/intent/phenomenon/dev-test/rationale rows | working | 635 frozen rows and schema/label checks N1/N3; curated/generated, not customer logs. |
 | F8 all ten organiser, “18 stress”, names/brands, deterministic typo/layout/translit, slang/rename, category/task/no-answer coverage | working | Corpus/freeze tests N1; 70-case supplemental challenge separate. Manifest resolves ambiguous “18 stress” reference as ten organiser + eight feed-profile cases. |
 | F8 hash/family split, test frozen before tuning, sourced general aliases | working | Frozen hashes N3, generator/challenge checks N1. No tuning or label changes by this task. Unverified proposed vocabulary remains distinguishable. |
@@ -150,8 +154,8 @@ does not imply runtime compliance.
 | §1.3 robots, ≥2s shared request interval, dated cache, atomic queued captcha/429 stop, no login/captcha bypass | working | Existing baseline safety/concurrency tests N1; this audit used loopback only, no automated store /search/. Saved policy is not a new live-policy check. |
 | §1.3 cached snapshot provenance remains verifiable before replay | working | T1093/T1108/T1014 share installed baseline_cache validator; current API/capture regressions cover rawhash/source/query/date/folder containment, malformed rows and genuine denials. N11 missing cache honestly unavailable. Synthetic regression observations are not genuine website measurements. |
 | §1.3 genuine site responses/manual fallback and dated public vendor/compatibility/register sources | missing | Genuine site cohort/screenshot absent T-1036. Knowledge source/date integrity passes N1; marketing is not compatibility certification or register proof. External promo/price arrays empty. |
-| §4 Python≥3.12, uv/ruff/pytest; lxml/FastAPI/uvicorn/rapidfuzz/pymorphy3/PyYAML; SQLite, no DB service/Docker | working | Locked install/check N1/N1; Python3.15 satisfies >=3.12, required dependencies and SQLite installed. No DB service/Docker. FastAPI API and actual uvicorn demo integrated and exercised N11. |
-| §4 source, scripts, knowledge/data/tests layout; network-free offline check | working | N1 and shared architecture; runtime modules/reports still missing are explicitly itemized. |
+| §4 Python≥3.12, uv/ruff/pytest; lxml/FastAPI/uvicorn/rapidfuzz/pymorphy3/PyYAML; SQLite, no DB service/Docker | working | Locked install/check N1; Python3.15 satisfies >=3.12, required dependencies and SQLite installed. No DB service/Docker. FastAPI API and actual uvicorn demo integrated and exercised N11. |
+| §4 source, scripts, knowledge/data/tests layout; network-free offline check | broken | Initial clean checkout N1 passed; current isolated full-index ambient smoke test times out30s (N12/T-1151). Full source/index retained; no test/timeout changed. Remaining missing modules/reports itemized above. |
 | §4 deterministic fixture includes all mandatory organiser SKUs, server/laptop/storage scopes, AC-3 and root strata | working | Independent actual-XML scope/membership/corruption tests N1; N3 checksum/provenance. Storage scope is 43 equipment rows + 8 options, not 51 complete systems. |
 | §4 optional LLM enrichment cached in knowledge with llm/date/human review | missing | Optional enrichment absent; no enrichment or human verification fabricated. Rules work without keys N7. |
 | §4 optional downloaded-at-build embeddings, no model/network in tests, use only if dev/test improves | missing | Optional feature absent; no semantic uplift claim. |
@@ -189,8 +193,10 @@ evaluation T-1012, analytics T-1013, README/pitch T-1015 and genuine website
 cohort/screenshot T-1036 cover the remaining absent reports/evidence. Microsoft suite identities
 T-1105, vendor-prefixed switches T-1107, selected-SKU versions/years T-1123,
 independent SKU refresh T-1125, search latency T-1132, real browser validation
-T-1135, concise CLI errors T-1112 and suggestion audit conclusions T-1142
-already have open owners. T-1151 covers full-index ambient smoke-test isolation; the30s timeout remains unchanged. Merged focus/layout/cache/capacity fixes are not
+T-1135 already have open owners. T-1112 concise CLI errors and T-1142 audit
+conclusions are now merged. T-1151 covers full-index ambient smoke-test isolation;
+the30s timeout remains unchanged. T-1148 owns fractional-term/user-SKU evidence.
+Merged focus/layout/cache/capacity fixes are not
 listed as open defects. No product fix, test, dependency, wiring or demo-script
 change is authored here; only docs/STATUS.md and docs/qa/**.
 

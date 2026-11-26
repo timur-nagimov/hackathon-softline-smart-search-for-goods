@@ -101,6 +101,24 @@ SHA-256 at capture:
 
 Validation results: pending canonical completion.
 
+### Verification after the second runner restart
+
+On 2026-11-26, merged current main `955b45e63fa8896894d4091d3faa5596225176c8`
+into audit revision `b62aedd8243f25212c6d1023929a84ef18b8d173`. This runner uses
+Python 3.14.7 on macOS-26.3.1-arm64-arm-64bit-Mach-O. Its environment initially
+lacked pytest; `uv sync --frozen --offline` restored the committed dependencies.
+The earlier canonical process and its local log were unavailable, so neither
+interrupted run is claimed as passing.
+
+At this revision, the focused command above exited 0: **17 passed in 3.32 s**.
+The one-shot command also exited 0. Parsed its complete JSON and compared every
+source row, response, expected key, HTTP status and error type against the preserved
+capture below: all equal, excluding only revision/Python/platform metadata and
+the temporary missing-directory error path. The original capture remains intact;
+this comparison does not reconstruct or replace historical evidence. The fresh
+unfiltered canonical run collects 4,597 tests; its final result follows here when
+complete. A Starlette TestClient deprecation warning is present on this runtime.
+
 ## Complete captured outputs
 
 ```json

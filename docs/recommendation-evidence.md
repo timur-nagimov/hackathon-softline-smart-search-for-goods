@@ -72,3 +72,48 @@ migrations require application and driver checks; remote-access alternatives
 require OS/session/security/licensing checks; OCR alternatives require language
 and workflow testing. A backup target needs capacity, protocol and restore tests.
 Russian-language marketing alone does not establish software-register status.
+
+## Unavailable source families
+
+`unavailable_source_alternatives` is separate from catalog-to-catalog `entries`.
+It has a `source_name` and `source_status: not_in_feed`, with no invented source
+product key. FineReader's historical category 36 is not proof of an active offer.
+The [vendor replacement case](https://contentai.ru/news/9d1y3ze351-contentreader-pdf-zamenil-inostrannii-so)
+supports considering ContentReader for PDF/OCR work; it does not rename FineReader.
+The actual target is group 433206, ContentReader PDF 16 Standard. The consumer may
+use this row when an unavailable FineReader family is requested, after resolving
+the real target against the current catalog. Never show stock or a fabricated
+card for the unavailable source.
+
+## Catalog identities
+
+The IDs below were checked against actual offer `group_id` values in the supplied
+2026-11-25 feed, not inferred from website slugs or dormant category leaves.
+The fixture integrity test checks every directed endpoint against genuine offers.
+
+| Product key | Leaf product name |
+| --- | --- |
+| group:121231 | Astra Linux Special Edition |
+| group:391338 | Microsoft Office 2024 для дома и бизнеса |
+| group:344604 | МойОфис Стандартный 3 |
+| group:222227 | «Р7-Офис» для юридических лиц |
+| group:286676 | Microsoft Windows 11 Pro (Профессиональная) |
+| group:165644 | Операционная система РЕД ОС |
+| group:407730 | Альт Рабочая станция 11 |
+| group:306539 | AnyDesk |
+| group:61968 | TeamViewer |
+| group:360667 | RuDesktop |
+| group:33846 | RMS Удаленный доступ 7.1 |
+| group:433206 | ContentReader PDF 16 Standard |
+| group:22268 | КриптоПро CSP 5.0 (contains historical 4.0 SKUs too) |
+| group:37267 | Рутокен ЭЦП (Rutoken) |
+| group:173614 | Кибер Бэкап Стандартная редакция |
+| group:412674 | Кибер Хранилище |
+| group:46421 | Эшелон СКАНЕР-ВС |
+| group:437421 | MaxPatrol EPP |
+| group:3761 | Kaspersky Small Office Security |
+
+Group 399616, Р7-Офис Профессиональный, was rejected as a dormant category;
+group 222227 has genuine offers. Group 37267 contains a token product but is
+grouped as software by this feed; preserve catalog identity and inspect the
+selected SKU/model rather than guessing product type from the name.

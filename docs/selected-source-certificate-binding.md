@@ -42,5 +42,30 @@ Bindings and returned nested certificate evidence are isolated between calls.
 
 All example.org matrices are synthetic behavior controls, not vendor certifications.
 The independent genuine ledger remains 12 unknown compatibility observations; no certificate
-was invented or added to knowledge. Full canonical validation follows integration of the
-separate T-1292 gzip portability dependency.
+was invented or added to knowledge.
+
+## Final integrated validation
+
+Reviewed main `e34b264`, including the merged T-1292 gzip portability fix, was integrated
+without conflicts in `6e8597e`. The merge did not change `api.py` or `recommend.py` from
+the implementation in `66cbe07`. The fresh attempt used `bash scripts/install.sh` to install
+the committed lock; no dependency manifest or lockfile changed.
+
+- `PYTHONHASHSEED=0 bash scripts/check.sh` on the fixed integrated tree: ruff passed;
+  **4,563 tests passed in 481.42 seconds** on Python 3.14.7. There was one existing
+  Starlette/httpx deprecation warning.
+- The focused command above was rerun after integration: **82 passed in 3.76 seconds**.
+  This includes the exact original independent actual-source regression and its positive
+  control. The original test (9,698 bytes), replay (9,263 bytes) and observations
+  (128,069 bytes) were restored losslessly from lead-supplied `0ef0612` artifacts into
+  ignored staging, with lengths and SHA-256 verified before execution. Test/replay hashes
+  match those above; the original observations SHA-256 is
+  `c94b0d149574c2eff294af6aaecc105f1e3e2944bfcac74b8c8dd0be0f2b72a1`.
+  No independent audit file was edited or added to this task's tracked tree.
+- `bash scripts/demo.sh --smoke`: HTTP 200 for the landing page, `/search` and `/suggest`;
+  the command exited without starting a lasting server.
+- Full owned diff reviewed against the contract; `git diff --check` passed. Changes stay
+  within the nine assigned paths, with no additional shared wiring.
+
+These are author verification results. T-1246 still needs its own post-merge audit run
+and independent signoff after this change is reviewed and merged.

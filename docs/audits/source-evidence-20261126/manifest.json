@@ -1,0 +1,558 @@
+{
+  "audited_commit": "8803f7f9ad160138d0d91e6b3a32022fc7d82b65",
+  "frozen_eval_git_tree": "94ef71403daa04736de8261a1a878c1e48d469f9",
+  "dictionary_sha256": {
+    "knowledge/aliases.yaml": "9ccb3701532c0864ff9ec465b3b7dcc0a46d486f950a27012579b3e8ba11dfbf",
+    "knowledge/intents.yaml": "0b3410e37848a08a01c09200bb1d0112a6c4139c608e0250115e0b5a4bfa6d92"
+  },
+  "sources": {
+    "S01": {
+      "url": "https://free.drweb.ru/feedback/view/?page=37",
+      "final_url": "https://free.drweb.ru/feedback/view/?page=37",
+      "retrieved_at": "2026-11-26T16:57:37+00:00",
+      "http_status": 200,
+      "capture": "software/antivirus-usage.html",
+      "sha256": "0acf65375f10a6747bf1e550ab682c46015da5b1e8c3223cd8a64291f4935167"
+    },
+    "S02": {
+      "url": "https://download.drweb.ru/doc?lng=ru",
+      "final_url": "https://download.drweb.ru/doc?lng=ru",
+      "retrieved_at": "2026-11-26T16:57:41+00:00",
+      "http_status": 200,
+      "capture": "software/antivirus.html",
+      "sha256": "05bba9909681190e6aea15d77c928a9d83ee5616ea0a977b2eb1a3fc201bcb26"
+    },
+    "S03": {
+      "url": "https://support.myoffice.ru/docs/for-admin/documents-desktop/installation/general_information/",
+      "final_url": "https://support.myoffice.ru/docs/for-admin/documents-desktop/installation/general_information/",
+      "retrieved_at": "2026-11-26T16:57:36+00:00",
+      "http_status": 200,
+      "capture": "software/office.html",
+      "sha256": "44511937fadbef3c178fe36d5c72e4d934830cc3f1509c6081509e0f67e65291"
+    },
+    "S04": {
+      "url": "https://learn.microsoft.com/ru-ru/answers/questions/5699448/windows-10",
+      "final_url": "https://learn.microsoft.com/ru-ru/answers/questions/5699448/windows-10",
+      "retrieved_at": "2026-11-26T16:57:14+00:00",
+      "http_status": 200,
+      "sha256": "d316a3c5b00bf3ad99e84b8626c76b0b405c9eb1deda96041f602027c731028d",
+      "capture": "windows/community.html"
+    },
+    "S05": {
+      "url": "https://learn.microsoft.com/en-us/windows/whats-new/windows-11-overview",
+      "final_url": "https://learn.microsoft.com/en-us/windows/whats-new/windows-11-overview",
+      "retrieved_at": "2026-11-26T16:57:13+00:00",
+      "http_status": 200,
+      "sha256": "79b72bd028e57244579d2c873cc77f583bc8d2a189c9a05f9e9e44f452068752",
+      "capture": "windows/client.html"
+    },
+    "S06": {
+      "url": "https://www.basealt.ru/alt-server-10",
+      "final_url": "https://www.basealt.ru/alt-server-10",
+      "retrieved_at": "2026-11-26T16:57:36+00:00",
+      "http_status": 200,
+      "capture": "software/alt.html",
+      "sha256": "d523d8bd633c06c2ef2b64ed045641d229b2992c762da9cd799c567d653165d2"
+    },
+    "S07": {
+      "url": "https://docs.cyberprotect.ru/ru-RU/CyberBackup/18.6/user/welcome.html",
+      "final_url": "https://docs.cyberprotect.ru/ru-RU/CyberBackup/18.6/user/welcome.html",
+      "retrieved_at": "2026-11-26T16:58:02+00:00",
+      "http_status": 200,
+      "capture": "software/backup-intro.html",
+      "sha256": "202e14d9bace5f035c45dd463f42426a94e59cb00349502c23e8465187d91777"
+    },
+    "S08": {
+      "url": "https://docs.cyberprotect.ru/ru-RU/CyberBackup/18.6/user/about-cyber-infrastructure-and-cyber-storage.html",
+      "final_url": "https://docs.cyberprotect.ru/ru-RU/CyberBackup/18.6/user/about-cyber-infrastructure-and-cyber-storage.html",
+      "retrieved_at": "2026-11-26T16:57:37+00:00",
+      "http_status": 200,
+      "capture": "software/backup-storage.html",
+      "sha256": "44995d2fcbd6a2eef71b6d66254cc92655287ca232723e63c2e8d386fb2e8d1d"
+    },
+    "S09": {
+      "url": "https://www.aq.ru/catalog/collection/notebooks-reestr/",
+      "final_url": "https://www.aq.ru/catalog/collection/notebooks-reestr/",
+      "retrieved_at": "2026-11-26T16:57:20+00:00",
+      "http_status": 200,
+      "sha256": "7070fa1c0b1b099cc527699cabfed0aa4cce05da7b942c110cbd91929dcffd65",
+      "capture": "hardware/aquarius-notebooks.html"
+    },
+    "S10": {
+      "url": "https://rudesktop.ru/solutions/udalennyj-dostup-i-podderzhka/",
+      "final_url": "https://rudesktop.ru/solutions/udalennyj-dostup-i-podderzhka/",
+      "retrieved_at": "2026-11-26T16:57:36+00:00",
+      "http_status": 200,
+      "capture": "software/remote.html",
+      "sha256": "ca3117d4cda4ed1859cc6e0e94e41fb69a64a4f977409594f4be9947783186a9"
+    },
+    "S11": {
+      "url": "https://www.aq.ru/upload/pdfBrochures/tech/t57-d35.pdf",
+      "final_url": "https://www.aq.ru/upload/pdfBrochures/tech/t57-d35.pdf",
+      "retrieved_at": "2026-11-26T16:57:54+00:00",
+      "http_status": 200,
+      "sha256": "596ba4c48323f58c411c40503d8cc9f81ee528980dfac41f6989404e462257d1",
+      "capture": "hardware/aquarius-rack.pdf"
+    },
+    "S12": {
+      "url": "https://yadro.com/ru/vegman/r220g3/",
+      "final_url": "https://yadro.com/ru/vegman/r220g3/",
+      "retrieved_at": "2026-11-26T16:57:19+00:00",
+      "http_status": 200,
+      "sha256": "0cd4c3531bc8aacc5af8f1c8134ca09984652df8955f58cf2d56c99bca10dadc",
+      "capture": "hardware/yadro-server.html"
+    },
+    "S13": {
+      "url": "https://asilan.ru/servery/",
+      "final_url": "https://asilan.ru/servery/",
+      "retrieved_at": "2026-11-26T16:57:20+00:00",
+      "http_status": 200,
+      "sha256": "a403f6d06e73319779370a2ce8090ff7d3a6bdb3b1b6ed5f53997f87cc700919",
+      "capture": "hardware/asilan-servers.html"
+    },
+    "S14": {
+      "url": "https://yadro.com/ru/products/servers/",
+      "final_url": "https://yadro.com/ru/products/servers/",
+      "retrieved_at": "2026-11-26T16:57:19+00:00",
+      "http_status": 200,
+      "sha256": "efdf3933a9ab5b63a98e41e54cfa96cc7032c4d06071d8bcf688eed308d39256",
+      "capture": "hardware/yadro-family.html"
+    },
+    "S15": {
+      "url": "https://www.microsoft.com/licensing/guidance/Base-and-Additive-CALs",
+      "final_url": "https://www.microsoft.com/licensing/guidance/Base-and-Additive-CALs",
+      "retrieved_at": "2026-11-26T16:57:14+00:00",
+      "http_status": 200,
+      "sha256": "60ecbb00d4e940ce9aed0ff682757b7f5fe5c8b313cf6dc516388467a907a85a",
+      "capture": "windows/models.html"
+    },
+    "S16": {
+      "url": "https://learn.microsoft.com/en-us/windows-server/get-started/server-application-compatibility",
+      "final_url": "https://learn.microsoft.com/en-us/windows-server/get-started/application-compatibility?pivots=windows-server-2016",
+      "retrieved_at": "2026-11-26T16:57:13+00:00",
+      "http_status": 200,
+      "sha256": "99f8a552517818d9d80fe6d1b79e679f6cae56f5d1da75d6406e8258b14be7f1",
+      "capture": "windows/apps.html"
+    },
+    "S17": {
+      "url": "https://eltex.ru/product/mes2324/",
+      "final_url": "https://eltex.ru/product/mes2324/",
+      "retrieved_at": "2026-11-26T16:57:21+00:00",
+      "http_status": 200,
+      "sha256": "3b44ad8dd179ba4ea16a4af872e9fcd0f3619dbc9ff37f15a678aefc51d94733",
+      "capture": "hardware/eltex-switch.html"
+    },
+    "S18": {
+      "url": "https://learn.microsoft.com/en-us/windows-server/get-started/overview",
+      "final_url": "https://learn.microsoft.com/en-us/windows-server/get-started/overview",
+      "retrieved_at": "2026-11-26T16:57:13+00:00",
+      "http_status": 200,
+      "sha256": "21ad919f8bacd139e671d10a382369cf3c25c057393be97b1bdf1ec618ca5c7c",
+      "capture": "windows/server.html"
+    }
+  },
+  "records": [
+    {
+      "knowledge_file": "knowledge/aliases.yaml",
+      "id": "antivirus-slang",
+      "type": "slang",
+      "source": "антивирь",
+      "target": "category:antivirus",
+      "direction": "source_to_target",
+      "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+      "evidence_status": "brief_supplied",
+      "source_url": "catalog",
+      "catalog_hints": {},
+      "verdict": "supported",
+      "finding": "An independent occurrence on a vendor-hosted customer feedback page uses the exact colloquial spelling for antivirus software. It supports a category reading, with no evidence about query frequency, product preference or licence suitability.",
+      "citations": [
+        {
+          "ref": "S01",
+          "evidence": "A customer on Dr.Web’s public CureIt feedback page uses the spelling «антивирь» when describing antivirus software; this is firsthand usage."
+        },
+        {
+          "ref": "S02",
+          "evidence": "Dr.Web publishes antivirus software manuals under a common heading, with separate entries for products and operating systems."
+        }
+      ]
+    },
+    {
+      "knowledge_file": "knowledge/aliases.yaml",
+      "id": "office-generic",
+      "type": "slang",
+      "source": "офис",
+      "target": "category:office-suites",
+      "direction": "source_to_target",
+      "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+      "evidence_status": "brief_supplied",
+      "source_url": "catalog",
+      "catalog_hints": {},
+      "verdict": "partial",
+      "finding": "The documentation establishes the office-suite category and distinguishes editions. It does not establish how shoppers use the isolated word «офис», which may also refer to a workplace.",
+      "citations": [
+        {
+          "ref": "S03",
+          "evidence": "MyOffice installation documentation describes a desktop office suite with text, spreadsheet and presentation applications across product editions."
+        }
+      ]
+    },
+    {
+      "knowledge_file": "knowledge/aliases.yaml",
+      "id": "windows-slang",
+      "type": "slang",
+      "source": "винда",
+      "target": "category:windows-os",
+      "direction": "source_to_target",
+      "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+      "evidence_status": "brief_supplied",
+      "source_url": "catalog",
+      "catalog_hints": {},
+      "verdict": "supported",
+      "finding": "One user on Microsoft Q&A uses the Russian slang for a named Windows operating system, supporting the narrow category mapping. This single observation establishes neither customer-search frequency nor an edition or licence preference.",
+      "citations": [
+        {
+          "ref": "S04",
+          "evidence": "A first-person Microsoft Q&A report uses «Слетела винда» under the question title «Восстановление Windows 10». This is a community author’s actual usage on Microsoft’s site."
+        },
+        {
+          "ref": "S05",
+          "evidence": "The Windows 11 overview identifies a client operating system and separately lists Microsoft 365 applications that can be installed on it."
+        }
+      ]
+    },
+    {
+      "knowledge_file": "knowledge/intents.yaml",
+      "id": "alt-server",
+      "type": "alias",
+      "source": "альт сервер",
+      "target": "category:server-software",
+      "direction": "source_to_target",
+      "scope": "Альт server OS; preserve exact edition.",
+      "evidence_status": "brief_supplied",
+      "source_url": "catalog",
+      "catalog_hints": {
+        "product_type": "софт",
+        "vendor": "Базальт СПО"
+      },
+      "verdict": "supported",
+      "finding": "The exact Альт Сервер name denotes BaseALT server operating-system software. The source identifies version 10.4 explicitly, so the bare product name does not establish a requested edition.",
+      "citations": [
+        {
+          "ref": "S06",
+          "evidence": "BaseALT identifies Альт Сервер 10.4 as a server operating system and lists other versions separately."
+        }
+      ]
+    },
+    {
+      "knowledge_file": "knowledge/intents.yaml",
+      "id": "antivirus",
+      "type": "alias",
+      "source": "антивирус",
+      "target": "category:antivirus",
+      "direction": "source_to_target",
+      "scope": "Antivirus software; retain OS and device count.",
+      "evidence_status": "brief_supplied",
+      "source_url": "catalog",
+      "catalog_hints": {
+        "product_type": "софт"
+      },
+      "verdict": "supported",
+      "finding": "The vendor documentation supports the antivirus-software category and distinguishes platform-specific products. A device count or licence cannot be derived from the one-word query.",
+      "citations": [
+        {
+          "ref": "S02",
+          "evidence": "Dr.Web publishes antivirus software manuals under a common heading, with separate entries for products and operating systems."
+        }
+      ]
+    },
+    {
+      "knowledge_file": "knowledge/intents.yaml",
+      "id": "cyber-backup-scope",
+      "type": "alias",
+      "source": "резервное копирование киберпротект",
+      "target": "category:cyber-backup",
+      "direction": "source_to_target",
+      "scope": "Exact organiser vendor/category scope; data-centre storage member is not universal backup synonym.",
+      "evidence_status": "brief_supplied",
+      "source_url": "catalog",
+      "catalog_hints": {
+        "product_type": "софт",
+        "vendor": "Киберпротект",
+        "category_id": "1033",
+        "product_keys": [
+          "group:173614",
+          "group:173615",
+          "group:442025",
+          "group:444870"
+        ]
+      },
+      "verdict": "partial",
+      "finding": "The manufacturer confirms the backup/recovery product and distinguishes compatible storage from the backup product itself. The merchant category 1033 and its four product-group keys are catalogue-local and cannot be verified from these vendor guides.",
+      "citations": [
+        {
+          "ref": "S07",
+          "evidence": "Cyberprotect defines Кибер Бэкап as its backup and recovery system in the product’s user guide."
+        },
+        {
+          "ref": "S08",
+          "evidence": "The guide describes Кибер Инфраструктура and Кибер Хранилище as separate products with version-specific integration with Кибер Бэкап."
+        }
+      ]
+    },
+    {
+      "knowledge_file": "knowledge/intents.yaml",
+      "id": "notebooks",
+      "type": "alias",
+      "source": "ноутбук",
+      "target": "category:notebooks",
+      "direction": "source_to_target",
+      "scope": "Компьютеры > Ноутбуки; excludes power banks in Портативные компьютеры.",
+      "evidence_status": "brief_supplied",
+      "source_url": "catalog",
+      "catalog_hints": {
+        "product_type": "электроника"
+      },
+      "verdict": "partial",
+      "finding": "The vendor uses ноутбук for a portable computer with a CPU and display. Its catalogue does not establish Softline's exact category path or where Softline places power banks.",
+      "citations": [
+        {
+          "ref": "S09",
+          "evidence": "Aquarius lists the AQbook NS626 as a notebook and specifies its processor and display. Several AQbook models appear in the notebook collection."
+        }
+      ]
+    },
+    {
+      "knowledge_file": "knowledge/intents.yaml",
+      "id": "office-suites",
+      "type": "alias",
+      "source": "офисные программы",
+      "target": "category:office-suites",
+      "direction": "source_to_target",
+      "scope": "Office suites/workplace task; no specific vendor or Family licence.",
+      "evidence_status": "brief_supplied",
+      "source_url": "catalog",
+      "catalog_hints": {
+        "product_type": "софт"
+      },
+      "verdict": "supported",
+      "finding": "The vendor describes office programs bundled for text, spreadsheets and presentations. This supports an office-software category without selecting a vendor or a Family licence.",
+      "citations": [
+        {
+          "ref": "S03",
+          "evidence": "MyOffice installation documentation describes a desktop office suite with text, spreadsheet and presentation applications across product editions."
+        }
+      ]
+    },
+    {
+      "knowledge_file": "knowledge/intents.yaml",
+      "id": "remote-access",
+      "type": "alias",
+      "source": "удаленный доступ",
+      "target": "category:remote-access",
+      "direction": "source_to_target",
+      "scope": "Remote administration task; check platform and rights.",
+      "evidence_status": "brief_supplied",
+      "source_url": "catalog",
+      "catalog_hints": {
+        "product_type": "софт"
+      },
+      "verdict": "supported",
+      "finding": "The vendor uses the exact remote-access concept for software that supports remote administration. Platform eligibility and access rights still depend on the chosen deployment.",
+      "citations": [
+        {
+          "ref": "S10",
+          "evidence": "RuDesktop describes its application for remote access to users’ computers and device administration by IT support staff."
+        }
+      ]
+    },
+    {
+      "knowledge_file": "knowledge/intents.yaml",
+      "id": "server-hardware",
+      "type": "alias",
+      "source": "сервер",
+      "target": "category:servers",
+      "direction": "source_to_target",
+      "scope": "Complete rack/micro servers only; exclude chassis, options, parts and software.",
+      "evidence_status": "brief_supplied",
+      "source_url": "catalog",
+      "catalog_hints": {
+        "product_type": "электроника"
+      },
+      "verdict": "partial",
+      "finding": "The singular term describes complete physical servers, including a documented rack model. These captures do not establish the microserver part of the scope or an exclusive interpretation of every unqualified query.",
+      "citations": [
+        {
+          "ref": "S11",
+          "evidence": "The T57 D35 specification calls the complete two-socket 1U system a rack server. Its accessories and additional power options are listed separately."
+        },
+        {
+          "ref": "S12",
+          "evidence": "YADRO describes the VEGMAN R220 G3 as a server and specifies Xeon processors, DDR5 memory and drive bays for the system."
+        }
+      ]
+    },
+    {
+      "knowledge_file": "knowledge/intents.yaml",
+      "id": "server-hardware-buy",
+      "type": "alias",
+      "source": "купить сервер",
+      "target": "category:servers",
+      "direction": "source_to_target",
+      "scope": "Complete servers only; buying verb does not change category.",
+      "evidence_status": "brief_supplied",
+      "source_url": "catalog",
+      "catalog_hints": {
+        "product_type": "электроника"
+      },
+      "verdict": "supported",
+      "finding": "The manufacturer uses the exact purchase phrase to request a configured server from its hardware category. This supports the physical-server reading in this shopping context. No claim about all customer searches or available stock follows.",
+      "citations": [
+        {
+          "ref": "S13",
+          "evidence": "Asilan identifies itself as a server manufacturer and uses the phrase купить сервер when explaining how to request a configured physical server."
+        }
+      ]
+    },
+    {
+      "knowledge_file": "knowledge/intents.yaml",
+      "id": "server-hardware-plural",
+      "type": "alias",
+      "source": "серверы",
+      "target": "category:servers",
+      "direction": "source_to_target",
+      "scope": "Complete servers only; same scope as сервер.",
+      "evidence_status": "brief_supplied",
+      "source_url": "catalog",
+      "catalog_hints": {
+        "product_type": "электроника"
+      },
+      "verdict": "partial",
+      "finding": "The plural category lists complete machines and the individual product is itself called a server. This supports the singular/plural link for physical products. The shared rack/microserver restriction is not fully evidenced.",
+      "citations": [
+        {
+          "ref": "S14",
+          "evidence": "The manufacturer's Russian servers category lists the VEGMAN R220 G3 and other complete models."
+        },
+        {
+          "ref": "S12",
+          "evidence": "YADRO describes the VEGMAN R220 G3 as a server and specifies Xeon processors, DDR5 memory and drive bays for the system."
+        },
+        {
+          "ref": "S11",
+          "evidence": "The T57 D35 specification calls the complete two-socket 1U system a rack server. Its accessories and additional power options are listed separately."
+        }
+      ]
+    },
+    {
+      "knowledge_file": "knowledge/intents.yaml",
+      "id": "server-license",
+      "type": "alias",
+      "source": "серверная лицензия",
+      "target": "category:server-software",
+      "direction": "source_to_target",
+      "scope": "Server software licence; preserve licence type and coverage.",
+      "evidence_status": "brief_supplied",
+      "source_url": "catalog",
+      "catalog_hints": {
+        "product_type": "софт"
+      },
+      "verdict": "partial",
+      "finding": "The server-software category is defensible for this licence query. The generic wording does not establish the licensed product, whether the buyer needs a base licence or access rights, or coverage for users or devices.",
+      "citations": [
+        {
+          "ref": "S15",
+          "evidence": "Microsoft distinguishes licences for running server software from CALs for accessing it. A CAL grants access rights and supplies no software."
+        }
+      ]
+    },
+    {
+      "knowledge_file": "knowledge/intents.yaml",
+      "id": "server-software",
+      "type": "alias",
+      "source": "по для сервера",
+      "target": "category:server-software",
+      "direction": "source_to_target",
+      "scope": "Explicit software intent takes precedence over сервер substring.",
+      "evidence_status": "brief_supplied",
+      "source_url": "catalog",
+      "catalog_hints": {
+        "product_type": "софт"
+      },
+      "verdict": "partial",
+      "finding": "The vendor documents a software class for server applications, including Exchange Server. Giving the explicit Russian software phrase priority over the nested hardware term is an organiser search rule, unmeasured by this source.",
+      "citations": [
+        {
+          "ref": "S16",
+          "evidence": "Microsoft lists Exchange Server and Project Server among applications installed on Windows Server. Compatibility varies by product and installation option."
+        }
+      ]
+    },
+    {
+      "knowledge_file": "knowledge/intents.yaml",
+      "id": "switches",
+      "type": "alias",
+      "source": "коммутатор",
+      "target": "category:network-switches",
+      "direction": "source_to_target",
+      "scope": "Network switches, not arbitrary networking software.",
+      "evidence_status": "brief_supplied",
+      "source_url": "catalog",
+      "catalog_hints": {
+        "product_type": "электроника"
+      },
+      "verdict": "supported",
+      "finding": "The vendor calls a physical Ethernet networking device a коммутатор. Its network role and ports support the rule's hardware meaning within the stated network-equipment scope.",
+      "citations": [
+        {
+          "ref": "S17",
+          "evidence": "Eltex describes its MES2324 as an access switch connecting users to enterprise networks and specifies physical RJ-45 and SFP+ ports."
+        }
+      ]
+    },
+    {
+      "knowledge_file": "knowledge/intents.yaml",
+      "id": "windows-os",
+      "type": "alias",
+      "source": "windows",
+      "target": "category:windows-os",
+      "direction": "source_to_target",
+      "scope": "Windows OS, not applications merely compatible with Windows.",
+      "evidence_status": "brief_supplied",
+      "source_url": "catalog",
+      "catalog_hints": {
+        "product_type": "софт"
+      },
+      "verdict": "supported",
+      "finding": "Microsoft documents Windows as an operating-system family and distinguishes it from programs installed on Windows. The bare name identifies no particular SKU or edition.",
+      "citations": [
+        {
+          "ref": "S05",
+          "evidence": "The Windows 11 overview identifies a client operating system and separately lists Microsoft 365 applications that can be installed on it."
+        }
+      ]
+    },
+    {
+      "knowledge_file": "knowledge/intents.yaml",
+      "id": "windows-server",
+      "type": "alias",
+      "source": "windows server",
+      "target": "category:server-software",
+      "direction": "source_to_target",
+      "scope": "Windows Server OS; not hardware mentioning Windows.",
+      "evidence_status": "brief_supplied",
+      "source_url": "catalog",
+      "catalog_hints": {
+        "product_type": "софт",
+        "vendor": "Microsoft"
+      },
+      "verdict": "supported",
+      "finding": "Windows Server is Microsoft server operating-system software. Its deployment on physical servers does not turn a hardware listing that mentions Windows into this product.",
+      "citations": [
+        {
+          "ref": "S18",
+          "evidence": "The overview describes Microsoft’s Windows Server platform, its OS replacement installation path and support for hosting applications on physical servers or virtual machines."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "query": "сервер",
+  "source_url": "https://store.softline.ru/search/?query=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80",
+  "fetched_at": "2026-11-26T11:56:54.317258+00:00",
+  "status": "unavailable_robots",
+  "results": [],
+  "http_status": null,
+  "robots": {
+    "source_url": "https://store.softline.ru/robots.txt",
+    "fetched_at": "2026-11-26T11:56:54.302556+00:00",
+    "http_status": 200,
+    "headers": {
+      "Server": "nginx",
+      "Date": "Thu, 26 Nov 2026 11:56:55 GMT",
+      "Content-Type": "text/plain; charset=utf-8",
+      "Content-Length": "12107",
+      "Connection": "close",
+      "Last-Modified": "Mon, 22 Jun 2026 15:55:46 GMT",
+      "ETag": "\"6a395b02-2f4b\"",
+      "Strict-Transport-Security": "max-age=15768000",
+      "Accept-Ranges": "bytes"
+    },
+    "raw_path": "robots.txt",
+    "sha256": "37095455e0a2a30a6055b17aa8116509a0f80baa6452ca80b13a13c2d20c7ec1",
+    "allowed": false,
+    "user_agent": "SoftlineResearchBaseline/1.0",
+    "interval_seconds": 2.0
+  },
+  "provenance": "automated"
+}

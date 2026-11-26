@@ -5,6 +5,7 @@
   const input = $('query'), suggestions = $('suggestions'), status = $('status');
   let searchSerial = 0, suggestSerial = 0, searchController, suggestController, timer;
   let choices = [], active = -1;
+  let composing = false, committedInput = null;
   const el = (tag, text, cls) => {
     const node = document.createElement(tag);
     if (text !== undefined) node.textContent = text;
@@ -83,6 +84,7 @@
     input.value = choices[index].query; runSearch();
   }
   async function suggest() {
+    if (composing) return;
     const q = input.value.trim(), serial = ++suggestSerial;
     suggestController?.abort();
     if (!q) { closeSuggestions(); return; }
@@ -91,7 +93,7 @@
       const response = await fetch(`/suggest?${new URLSearchParams({q})}`, {signal: suggestController.signal});
       if (!response.ok) throw new Error();
       const data = await response.json();
-      if (serial !== suggestSerial || q !== input.value.trim()) return;
+      if (composing || serial !== suggestSerial || q !== input.value.trim()) return;
       closeSuggestions(); suggestions.replaceChildren();
       for (const [key, title] of [['queries', 'Запросы'], ['categories', 'Категории'], ['products', 'Продукты']]) {
         const rows = Array.isArray(data[key]) ? data[key] : [];
@@ -204,6 +206,7 @@
   const constraintLabels = {version: 'Версия', year: 'Год', duration_months: 'Срок, мес.', users: 'Пользователи', devices: 'Устройства', os: 'ОС', license_type: 'Тип лицензии'};
   const mechanismLabels = {normalization: 'нормализация', alias: 'алиас', slang: 'жаргон', former_name: 'бывшее название', layout: 'раскладка', translit: 'транслитерация', morphology: 'морфология', typo: 'опечатка', exact: 'точное совпадение'};
   async function runSearch() {
+    if (composing) return;
     cancelSuggestions();
     const serial = ++searchSerial, q = input.value.trim();
     searchController?.abort();
@@ -242,14 +245,34 @@
       status.className = 'error'; status.textContent = `Не удалось выполнить поиск (${error.message}). Попробуйте ещё раз.`;
     }
   }
-  input.addEventListener('input', () => {
+  function queryEdited() {
     cancelSuggestions(); ++searchSerial; searchController?.abort();
     $('results').replaceChildren(); $('recommendations').hidden = true; $('understanding').hidden = true;
     status.className = '';
     status.textContent = input.value.trim() ? 'Нажмите «Найти» или выберите подсказку.' : 'Введите запрос для поиска.';
-    timer = setTimeout(suggest, 180);
+  }
+  function scheduleSuggestions() {
+    queryEdited();
+    if (input.value.trim()) timer = setTimeout(suggest, 180);
+  }
+  input.addEventListener('compositionstart', () => {
+    composing = true; committedInput = null;
+    queryEdited();
+  });
+  input.addEventListener('compositionend', () => {
+    composing = false; committedInput = input.value;
+    scheduleSuggestions();
+  });
+  input.addEventListener('input', event => {
+    if (composing || event.isComposing) { queryEdited(); return; }
+    // Some browsers emit a final input after compositionend, others do not.
+    // Keep the commit debounce/response even if that duplicate arrives late.
+    if (input.value === committedInput) { committedInput = null; return; }
+    committedInput = null;
+    scheduleSuggestions();
   });
   input.addEventListener('keydown', event => {
+    if (composing || event.isComposing || event.keyCode === 229) return;
     if (event.key === 'Escape') { event.preventDefault(); cancelSuggestions(); return; }
     if (!choices.length) return;
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {

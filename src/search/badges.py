@@ -18,6 +18,28 @@ def _time(value):
         return None
 
 
+def _feed_observation_date(value, now: datetime) -> str | None:
+    """Expose the catalogue's calendar date. YML timestamps may have no timezone."""
+    if not isinstance(value, str) or not re.fullmatch(
+        r"[0-9]{4}-[0-9]{2}-[0-9]{2}"
+        r"(?:[ T][0-9]{2}:[0-9]{2}(?::[0-9]{2}(?:\.[0-9]+)?)?"
+        r"(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])?)?",
+        value,
+    ):
+        return None
+    try:
+        observed = datetime.fromisoformat(value)
+    except ValueError:
+        return None
+    if observed.tzinfo is not None:
+        if observed > now:
+            return None
+    elif observed.date() > now.astimezone(UTC).date():
+        # Without an offset we can compare only the reported calendar day.
+        return None
+    return observed.date().isoformat()
+
+
 def _public_url(value):
     if not isinstance(value, str):
         return False
@@ -283,7 +305,7 @@ def badges_for_variant(product, variant, *, promos=(), prices=(), now=None):
             {
                 "label": "Акция",
                 "source": variant.url,
-                "date": now.date().isoformat(),
+                "date": _feed_observation_date(product.raw_fields.get("catalog_date"), now),
                 "conditions": {
                     "sku": variant.sku,
                     "price": variant.price,
@@ -302,7 +324,7 @@ def badges_for_variant(product, variant, *, promos=(), prices=(), now=None):
             and checked
             and start
             and end
-            and checked <= now
+            and timedelta(0) <= now - checked <= timedelta(hours=24)
             and start <= now <= end
             and _public_url(row.get("source_url"))
             and _known(row.get("title"))

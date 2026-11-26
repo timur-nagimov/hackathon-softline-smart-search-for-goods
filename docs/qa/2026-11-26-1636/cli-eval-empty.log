@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 201, in _run_module_as_main
+  File "<frozen runpy>", line 87, in _run_code
+  File "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1193-e2-a1/src/search/eval.py", line 598, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1193-e2-a1/src/search/eval.py", line 512, in main
+    rows, info = corpus(path)
+                 ~~~~~~^^^^^^
+  File "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1193-e2-a1/src/search/eval.py", line 93, in corpus
+    rows = read_queries(path)
+  File "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1193-e2-a1/src/search/eval.py", line 74, in read_queries
+    raise ValueError("Queries require the frozen ten-column CSV schema")
+ValueError: Queries require the frozen ten-column CSV schema

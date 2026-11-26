@@ -28,12 +28,12 @@ def summarize(data, expected_flows=None, expected_screens=None):
 def main():
     results = {}
     rows = []
-    for relative in ["clean/live-observations.json", "live-observations.json",
-                     "version-refresh.json"]:
+    populations = {"clean/live-observations.json": (60, 81),
+                   "live-observations.json": (72, 93), "version-refresh.json": (20, 20),
+                   "identity-regression/version-refresh.json": (5, 5)}
+    for relative, expected in populations.items():
         path = HERE / relative
         data = json.loads(path.read_text())
-        expected = (20, 20) if relative == "version-refresh.json" else (
-            (60, 81) if relative.startswith("clean/") else (72, 93))
         observed = summarize(data, *expected)
         damaged = copy.deepcopy(data)
         for flow in damaged.get("flows", []):

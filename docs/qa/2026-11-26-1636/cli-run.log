@@ -1,3 +1,13 @@
 bad-port 2
 smoke 0
 fixture-build 0
+full-build 0
+eval 0
+analytics 0
+catalog 0
+effect 0
+readme 0
+eval-empty 1
+eval-wrong-split 2
+analytics-mismatch 2
+bench 0

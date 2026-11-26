@@ -1,0 +1,587 @@
+{
+  "population": "genuine committed fixture",
+  "queries": [
+    {
+      "query": "microsoft office",
+      "status": 200,
+      "understanding": {
+        "normalized": "microsoft office",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162110",
+            "name": "Microsoft Office Outlook 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162269",
+            "name": "Microsoft Office Outlook for Mac 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162160",
+            "name": "Microsoft Office Publisher 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162037",
+            "name": "Microsoft Office Word 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162090",
+            "name": "Microsoft Office Excel 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162222",
+            "name": "Microsoft Office PowerPoint 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162199",
+            "name": "Microsoft Office Access 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162056",
+            "name": "Microsoft Office Standard for Mac 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:161807",
+            "name": "Microsoft Office Professional Plus 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:161788",
+            "name": "Microsoft Office Standard 2019",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:24300",
+            "name": "Microsoft Office Professional Plus (Open Value)",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:107777",
+            "name": "Microsoft Office 365 Advanced Security Management",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162725",
+            "name": "Microsoft Office Excel for Mac 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162743",
+            "name": "Microsoft Office Word for Mac 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:174247",
+            "name": "Microsoft Office Audit and Control Management",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:284105",
+            "name": "Microsoft Office Standard 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:3170",
+            "name": "Microsoft Office Профессиональный 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:391335",
+            "name": "Microsoft Office 2024 для дома и учёбы",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:391338",
+            "name": "Microsoft Office 2024 для дома и бизнеса",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "https://www.microsoft.com/en-us/microsoft-365",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "microsoft office",
+            "to": "family:Microsoft Office",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+          }
+        ]
+      },
+      "results": [
+        {
+          "product_key": "group:391338",
+          "name": "Microsoft Office 2024 для дома и бизнеса",
+          "section": "Поиск по смыслу",
+          "relevant": true,
+          "explanation": "Найдено по алиасу «microsoft office». Предложенная интерпретация; область: Named entity only; preserve version, edition, OS, counts, term and renewal constraints. Приоритет продукта из проверенного каталожного словаря."
+        },
+        {
+          "product_key": "group:391335",
+          "name": "Microsoft Office 2024 для дома и учёбы",
+          "section": "Поиск по смыслу",
+          "relevant": true,
+          "explanation": "Найдено по алиасу «microsoft office». Предложенная интерпретация; область: Named entity only; preserve version, edition, OS, counts, term and renewal constraints."
+        },
+        {
+          "product_key": "group:107777",
+          "name": "Microsoft Office 365 Advanced Security Management",
+          "section": "Поиск по смыслу",
+          "relevant": true,
+          "explanation": "Найдено по алиасу «microsoft office». Предложенная интерпретация; область: Named entity only; preserve version, edition, OS, counts, term and renewal constraints."
+        },
+        {
+          "product_key": "group:161788",
+          "name": "Microsoft Office Standard 2019",
+          "section": "Поиск по смыслу",
+          "relevant": true,
+          "explanation": "Найдено по алиасу «microsoft office». Предложенная интерпретация; область: Named entity only; preserve version, edition, OS, counts, term and renewal constraints."
+        },
+        {
+          "product_key": "group:161807",
+          "name": "Microsoft Office Professional Plus 2021",
+          "section": "Поиск по смыслу",
+          "relevant": true,
+          "explanation": "Найдено по алиасу «microsoft office». Предложенная интерпретация; область: Named entity only; preserve version, edition, OS, counts, term and renewal constraints."
+        },
+        {
+          "product_key": "group:162037",
+          "name": "Microsoft Office Word 2021",
+          "section": "Поиск по смыслу",
+          "relevant": true,
+          "explanation": "Найдено по алиасу «microsoft office». Предложенная интерпретация; область: Named entity only; preserve version, edition, OS, counts, term and renewal constraints."
+        },
+        {
+          "product_key": "group:162056",
+          "name": "Microsoft Office Standard for Mac 2021",
+          "section": "Поиск по смыслу",
+          "relevant": true,
+          "explanation": "Найдено по алиасу «microsoft office». Предложенная интерпретация; область: Named entity only; preserve version, edition, OS, counts, term and renewal constraints."
+        },
+        {
+          "product_key": "group:162090",
+          "name": "Microsoft Office Excel 2021",
+          "section": "Поиск по смыслу",
+          "relevant": true,
+          "explanation": "Найдено по алиасу «microsoft office». Предложенная интерпретация; область: Named entity only; preserve version, edition, OS, counts, term and renewal constraints."
+        },
+        {
+          "product_key": "group:162110",
+          "name": "Microsoft Office Outlook 2021",
+          "section": "Поиск по смыслу",
+          "relevant": true,
+          "explanation": "Найдено по алиасу «microsoft office». Предложенная интерпретация; область: Named entity only; preserve version, edition, OS, counts, term and renewal constraints."
+        },
+        {
+          "product_key": "group:162160",
+          "name": "Microsoft Office Publisher 2021",
+          "section": "Поиск по смыслу",
+          "relevant": true,
+          "explanation": "Найдено по алиасу «microsoft office». Предложенная интерпретация; область: Named entity only; preserve version, edition, OS, counts, term and renewal constraints."
+        }
+      ],
+      "recommendations": [
+        {
+          "product_key": "group:344604",
+          "name": "МойОфис Стандартный 3",
+          "section": "Альтернатива",
+          "relation": "alternative",
+          "source": "https://support.myoffice.ru/docs/getting-started/system-requirements/",
+          "date": "2026-11-26"
+        },
+        {
+          "product_key": "group:222227",
+          "name": "«Р7-Офис» для юридических лиц",
+          "section": "Альтернатива",
+          "relation": "alternative",
+          "source": "https://r7-office.ru/",
+          "date": "2026-11-26"
+        },
+        {
+          "product_key": "group:165034",
+          "name": "Microsoft 365 Family (для семьи)",
+          "section": "Альтернатива",
+          "relation": "alternative",
+          "source": "https://store.softline.ru/microsoft/2ur-00009-12mo-109380/",
+          "date": "2026-11-26"
+        },
+        {
+          "product_key": "group:283494",
+          "name": "Microsoft 365 Personal (Персональный)",
+          "section": "Альтернатива",
+          "relation": "alternative",
+          "source": "https://store.softline.ru/microsoft/2ur-00009-12mo-109380/",
+          "date": "2026-11-26"
+        },
+        {
+          "product_key": "group:16940",
+          "name": "MDaemon Messaging Server",
+          "section": "Альтернатива",
+          "relation": "alternative",
+          "source": "https://store.softline.ru/microsoft/543-01427-1580/",
+          "date": "2026-11-26"
+        },
+        {
+          "product_key": "group:394683",
+          "name": "MDaemon",
+          "section": "Альтернатива",
+          "relation": "alternative",
+          "source": "https://store.softline.ru/microsoft/543-01427-1580/",
+          "date": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "query": "Microsoft Office 2024 для дома и бизнеса",
+      "status": 200,
+      "understanding": {
+        "normalized": "microsoft office 2024 для дома и бизнеса",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:391338",
+            "name": "Microsoft Office 2024 для дома и бизнеса",
+            "matched": "microsoft office 2024 для дома и бизнеса",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "year": 2024
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "results": [
+        {
+          "product_key": "group:391338",
+          "name": "Microsoft Office 2024 для дома и бизнеса",
+          "section": "Точное совпадение",
+          "relevant": true,
+          "explanation": "Найдено по точному названию «microsoft office 2024 для дома и бизнеса»."
+        },
+        {
+          "product_key": "group:165034",
+          "name": "Microsoft 365 Family (для семьи)",
+          "section": "Популярное в категории",
+          "relevant": false,
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+        },
+        {
+          "product_key": "group:283494",
+          "name": "Microsoft 365 Personal (Персональный)",
+          "section": "Популярное в категории",
+          "relevant": false,
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+        },
+        {
+          "product_key": "group:391335",
+          "name": "Microsoft Office 2024 для дома и учёбы",
+          "section": "Популярное в категории",
+          "relevant": false,
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+        },
+        {
+          "product_key": "group:107777",
+          "name": "Microsoft Office 365 Advanced Security Management",
+          "section": "Популярное в категории",
+          "relevant": false,
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+        },
+        {
+          "product_key": "group:161788",
+          "name": "Microsoft Office Standard 2019",
+          "section": "Популярное в категории",
+          "relevant": false,
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+        },
+        {
+          "product_key": "group:161807",
+          "name": "Microsoft Office Professional Plus 2021",
+          "section": "Популярное в категории",
+          "relevant": false,
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+        },
+        {
+          "product_key": "group:162037",
+          "name": "Microsoft Office Word 2021",
+          "section": "Популярное в категории",
+          "relevant": false,
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+        },
+        {
+          "product_key": "group:162056",
+          "name": "Microsoft Office Standard for Mac 2021",
+          "section": "Популярное в категории",
+          "relevant": false,
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+        },
+        {
+          "product_key": "group:162090",
+          "name": "Microsoft Office Excel 2021",
+          "section": "Популярное в категории",
+          "relevant": false,
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+        }
+      ],
+      "recommendations": [
+        {
+          "product_key": "group:344604",
+          "name": "МойОфис Стандартный 3",
+          "section": "Альтернатива",
+          "relation": "alternative",
+          "source": "https://support.myoffice.ru/docs/getting-started/system-requirements/",
+          "date": "2026-11-26"
+        },
+        {
+          "product_key": "group:222227",
+          "name": "«Р7-Офис» для юридических лиц",
+          "section": "Альтернатива",
+          "relation": "alternative",
+          "source": "https://r7-office.ru/",
+          "date": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "query": "Microsoft Office 2021 для дома и бизнеса",
+      "status": 200,
+      "understanding": {
+        "normalized": "microsoft office 2021 для дома и бизнеса",
+        "intent": "unknown",
+        "entities": [],
+        "constraints": {
+          "year": 2021,
+          "unavailable_identity": "microsoft office 2021 для дома и бизнеса"
+        },
+        "mechanisms": [
+          "normalization"
+        ],
+        "sources": []
+      },
+      "results": [
+        {
+          "product_key": "group:121231",
+          "name": "Astra Linux Special Edition",
+          "section": "Популярное в категории",
+          "relevant": false,
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «microsoft office 2021 для дома и бизнеса» в каталоге не найден."
+        },
+        {
+          "product_key": "group:123659",
+          "name": "Traffic Inspector Anti-Spam powered by Kaspersky",
+          "section": "Популярное в категории",
+          "relevant": false,
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «microsoft office 2021 для дома и бизнеса» в каталоге не найден."
+        },
+        {
+          "product_key": "group:124091",
+          "name": "Kaspersky Security для Microsoft Office 365",
+          "section": "Популярное в категории",
+          "relevant": false,
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «microsoft office 2021 для дома и бизнеса» в каталоге не найден."
+        },
+        {
+          "product_key": "group:165034",
+          "name": "Microsoft 365 Family (для семьи)",
+          "section": "Популярное в категории",
+          "relevant": false,
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «microsoft office 2021 для дома и бизнеса» в каталоге не найден."
+        },
+        {
+          "product_key": "group:165644",
+          "name": "Операционная система РЕД ОС",
+          "section": "Популярное в категории",
+          "relevant": false,
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «microsoft office 2021 для дома и бизнеса» в каталоге не найден."
+        },
+        {
+          "product_key": "group:16940",
+          "name": "MDaemon Messaging Server",
+          "section": "Популярное в категории",
+          "relevant": false,
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «microsoft office 2021 для дома и бизнеса» в каталоге не найден."
+        },
+        {
+          "product_key": "group:17067",
+          "name": "MDaemon Connector for Outlook",
+          "section": "Популярное в категории",
+          "relevant": false,
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «microsoft office 2021 для дома и бизнеса» в каталоге не найден."
+        },
+        {
+          "product_key": "group:17104",
+          "name": "MDaemon ActiveSync",
+          "section": "Популярное в категории",
+          "relevant": false,
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «microsoft office 2021 для дома и бизнеса» в каталоге не найден."
+        },
+        {
+          "product_key": "group:171992",
+          "name": "Paragon Hard Disk Manager Business",
+          "section": "Популярное в категории",
+          "relevant": false,
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «microsoft office 2021 для дома и бизнеса» в каталоге не найден."
+        },
+        {
+          "product_key": "group:173614",
+          "name": "Кибер Бэкап Стандартная редакция",
+          "section": "Популярное в категории",
+          "relevant": false,
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «microsoft office 2021 для дома и бизнеса» в каталоге не найден."
+        }
+      ],
+      "recommendations": []
+    }
+  ]
+}

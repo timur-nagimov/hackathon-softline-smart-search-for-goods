@@ -1,0 +1,190 @@
+{
+  "comparison": "dated audit observations on same independently verified catalogue and frozen query hashes; no tuning",
+  "previous_artifact": "../2026-11-26-1538/current-metrics.json",
+  "previous_quality_sha256": "a3c114dd83e076cadec7551de5ecd93bbc4442ae6450d0b26253b31e736e2b0d",
+  "current_quality_sha256": "a14c918cec0d0f551af6216928412f972fa61b50c388d95e6511bf9ec00404be",
+  "changes": [
+    {
+      "dataset": "v1",
+      "split": "test",
+      "query_id": "q-b36f73ad792ec1c7",
+      "before": {
+        "answerable": true,
+        "duplicate_count": 0,
+        "empty_rate": 0.0,
+        "expected_intent": "product",
+        "four_card_rate": 1.0,
+        "hit_at_1": 1.0,
+        "intent_accuracy": 0.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "observed": true,
+        "phenomena": [
+          "generated",
+          "typo"
+        ],
+        "query_id": "q-b36f73ad792ec1c7",
+        "raw_result_count": 10,
+        "recall_at_4": 1.0,
+        "relevance_status": "available",
+        "relevant_set_size": 1,
+        "result_count": 10,
+        "target": "product_keys"
+      },
+      "after": {
+        "answerable": true,
+        "duplicate_count": 0,
+        "empty_rate": 0.0,
+        "expected_intent": "product",
+        "four_card_rate": 1.0,
+        "hit_at_1": 0.0,
+        "intent_accuracy": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "observed": true,
+        "phenomena": [
+          "generated",
+          "typo"
+        ],
+        "query_id": "q-b36f73ad792ec1c7",
+        "raw_result_count": 10,
+        "recall_at_4": 0.0,
+        "relevance_status": "available",
+        "relevant_set_size": 1,
+        "result_count": 10,
+        "target": "product_keys"
+      },
+      "case": {
+        "answerable": "true",
+        "expected_category": "",
+        "expected_product_keys": "group:121231",
+        "family": "vendor:группа астра",
+        "intent": "product",
+        "phenomenon": "generated|typo",
+        "query": "satra linux special edition",
+        "query_id": "q-b36f73ad792ec1c7",
+        "rationale": "Catalog 2026-11-25 category-name product; offer 482091; group:121231. Synthetic deterministic typo of 'Astra Linux Special Edition'.",
+        "systems": {
+          "engine": {
+            "failures": [
+              "hit_at_1",
+              "recall_at_4",
+              "ndcg_at_10",
+              "mrr",
+              "intent_accuracy"
+            ],
+            "predicted_intent": "unknown",
+            "relevant_count": 0,
+            "results": [
+              {
+                "name": "Отдел Кадров Плюс",
+                "product_key": "group:100419",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "selected_sku": "101157"
+              },
+              {
+                "name": "Клиент Плюс",
+                "product_key": "group:100420",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "selected_sku": "101151"
+              },
+              {
+                "name": "ДокПартнер",
+                "product_key": "group:100421",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "selected_sku": "101135"
+              },
+              {
+                "name": "Договор Партнер",
+                "product_key": "group:100422",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "selected_sku": "197174"
+              },
+              {
+                "name": "Lingvo x6 Европейская",
+                "product_key": "group:103",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "selected_sku": "324058"
+              },
+              {
+                "name": "aytoSchema",
+                "product_key": "group:103737",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "selected_sku": "417992"
+              },
+              {
+                "name": "Cerebro",
+                "product_key": "group:103866",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "selected_sku": "103389"
+              },
+              {
+                "name": "Технософт ФизХим 3.1",
+                "product_key": "group:103944",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "selected_sku": "525511"
+              },
+              {
+                "name": "X-Formation License Statistics",
+                "product_key": "group:103956",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "selected_sku": "503409"
+              },
+              {
+                "name": "Devprom ALM",
+                "product_key": "group:105815",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "selected_sku": "499523"
+              }
+            ],
+            "understanding": {
+              "constraints": {
+                "edition": "special edition",
+                "os": [
+                  "Linux"
+                ],
+                "unavailable_identity": "satra linux special edition"
+              },
+              "entities": [],
+              "intent": "unknown",
+              "mechanisms": [],
+              "normalized": "satra linux special edition",
+              "sources": []
+            }
+          },
+          "naive": {
+            "failures": [
+              "hit_at_1",
+              "recall_at_4",
+              "ndcg_at_10",
+              "mrr",
+              "empty_rate",
+              "four_card_rate"
+            ],
+            "predicted_intent": null,
+            "relevant_count": null,
+            "results": [],
+            "understanding": null
+          },
+          "website": {
+            "failures": [],
+            "predicted_intent": null,
+            "relevant_count": null,
+            "results": null,
+            "understanding": null
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1920 @@
+{
+  "clean/live-observations.json": {
+    "observed": {
+      "flows": 60,
+      "screens": 81,
+      "four_cards": 60,
+      "shape_complete": true,
+      "page_errors": [],
+      "listener_connect_errno": 61
+    },
+    "controls": {
+      "empty": {
+        "flows": 0,
+        "screens": 0,
+        "four_cards": 0,
+        "shape_complete": false,
+        "page_errors": [],
+        "listener_connect_errno": null
+      },
+      "emptied_cards": {
+        "flows": 60,
+        "screens": 81,
+        "four_cards": 0,
+        "shape_complete": false,
+        "page_errors": [],
+        "listener_connect_errno": 61
+      },
+      "truncated": {
+        "flows": 1,
+        "screens": 1,
+        "four_cards": 1,
+        "shape_complete": false,
+        "page_errors": [],
+        "listener_connect_errno": 61
+      }
+    }
+  },
+  "live-observations.json": {
+    "observed": {
+      "flows": 72,
+      "screens": 93,
+      "four_cards": 72,
+      "shape_complete": true,
+      "page_errors": [],
+      "listener_connect_errno": 61
+    },
+    "controls": {
+      "empty": {
+        "flows": 0,
+        "screens": 0,
+        "four_cards": 0,
+        "shape_complete": false,
+        "page_errors": [],
+        "listener_connect_errno": null
+      },
+      "emptied_cards": {
+        "flows": 72,
+        "screens": 93,
+        "four_cards": 0,
+        "shape_complete": false,
+        "page_errors": [],
+        "listener_connect_errno": 61
+      },
+      "truncated": {
+        "flows": 1,
+        "screens": 1,
+        "four_cards": 1,
+        "shape_complete": false,
+        "page_errors": [],
+        "listener_connect_errno": 61
+      }
+    }
+  },
+  "version-refresh.json": {
+    "observed": {
+      "flows": 20,
+      "screens": 20,
+      "four_cards": 20,
+      "shape_complete": true,
+      "page_errors": [],
+      "listener_connect_errno": 61
+    },
+    "controls": {
+      "empty": {
+        "flows": 0,
+        "screens": 0,
+        "four_cards": 0,
+        "shape_complete": false,
+        "page_errors": [],
+        "listener_connect_errno": null
+      },
+      "emptied_cards": {
+        "flows": 20,
+        "screens": 20,
+        "four_cards": 0,
+        "shape_complete": false,
+        "page_errors": [],
+        "listener_connect_errno": 61
+      },
+      "truncated": {
+        "flows": 1,
+        "screens": 1,
+        "four_cards": 1,
+        "shape_complete": false,
+        "page_errors": [],
+        "listener_connect_errno": 61
+      }
+    }
+  },
+  "identity-regression/version-refresh.json": {
+    "observed": {
+      "flows": 5,
+      "screens": 5,
+      "four_cards": 5,
+      "shape_complete": true,
+      "page_errors": [],
+      "listener_connect_errno": 61
+    },
+    "controls": {
+      "empty": {
+        "flows": 0,
+        "screens": 0,
+        "four_cards": 0,
+        "shape_complete": false,
+        "page_errors": [],
+        "listener_connect_errno": null
+      },
+      "emptied_cards": {
+        "flows": 5,
+        "screens": 5,
+        "four_cards": 0,
+        "shape_complete": false,
+        "page_errors": [],
+        "listener_connect_errno": 61
+      },
+      "truncated": {
+        "flows": 1,
+        "screens": 1,
+        "four_cards": 1,
+        "shape_complete": false,
+        "page_errors": [],
+        "listener_connect_errno": 61
+      }
+    }
+  },
+  "reports": {
+    "screens": 14,
+    "page_errors": [],
+    "overflow": []
+  },
+  "ime": {
+    "screens": 2,
+    "interim_requests": [],
+    "scope": "synthetic DOM composition events, not physical-keyboard evidence",
+    "server_reaped": true
+  },
+  "screens": [
+    {
+      "file": "clean/live-01-landing-desktop.png",
+      "query": "",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "24720c6d1a51f93ca9a1ec746bbc3be36ed5f8a6fe529795a854cbe9c99b26b4"
+    },
+    {
+      "file": "clean/live-02-official-01.png",
+      "query": "astra linux",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5750,
+      "sha256": "72a36813d1ae65d88a4ee2940e90967c7244b49cc3ace7b6b1f446fab1a111b4"
+    },
+    {
+      "file": "clean/live-03-official-02.png",
+      "query": "Microsoft Office для дома и бизнеса",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4759,
+      "sha256": "18e0efb4a3db70686b854f1ce1ba3fdec2d406ec22acf367b268187fc9691cf7"
+    },
+    {
+      "file": "clean/live-04-official-03.png",
+      "query": "kaspersky small office security",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4180,
+      "sha256": "cafcf3a30f9e2cfe9788954d86477189b03a07083c3f418bdd4b976d7555d148"
+    },
+    {
+      "file": "clean/live-05-official-04.png",
+      "query": "крипто про csp 5.0",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5739,
+      "sha256": "9c7dba579f0404c4fc9e69b1b043517dafa56de5a5e73eda9f8c1a9d378ee6bb"
+    },
+    {
+      "file": "clean/live-06-official-05.png",
+      "query": "anydesk",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4972,
+      "sha256": "acd511203ace27f815110bb08d4960526b433618260b5624f986fc42b7df299e"
+    },
+    {
+      "file": "clean/live-07-official-06.png",
+      "query": "кибер бэкап",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4562,
+      "sha256": "ba98d28619e07da3deff1580fec846f357c07458240f79f061908ae8dc116023"
+    },
+    {
+      "file": "clean/live-08-official-07.png",
+      "query": "сканер-вс",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5114,
+      "sha256": "2f23e6a0e7d859125f494d1caeb20db5795f5383b08ce3da177474858a9cfd4c"
+    },
+    {
+      "file": "clean/live-09-official-08.png",
+      "query": "мтс",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4323,
+      "sha256": "bf7a976829ce4b389be10972a73975a6df23ff5f60f09f9e000fcae6bb0bae29"
+    },
+    {
+      "file": "clean/live-10-official-09.png",
+      "query": "max patrol",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4162,
+      "sha256": "1078746c3d2f4b5aed67b241ddb1fa8692c248efe2676c6259a7d1edaf1c5c76"
+    },
+    {
+      "file": "clean/live-11-official-10.png",
+      "query": "365",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4194,
+      "sha256": "e4afb0451e4dbfbb09e6091d83bee6835bf196d972720346ff813ad8e87d20c1"
+    },
+    {
+      "file": "clean/live-12-phenomenon-01.png",
+      "query": "антивирь",
+      "mode": "smart",
+      "width": 1280,
+      "height": 3520,
+      "sha256": "83fb2d9548dcc8c888c3dd5125bc6de7e02cd3b1a882c0af9ee112445a9211e0"
+    },
+    {
+      "file": "clean/live-13-phenomenon-02.png",
+      "query": "винда",
+      "mode": "smart",
+      "width": 1280,
+      "height": 6495,
+      "sha256": "6e03a0548e25c3d561ec4c2276ed0815987b9f3daf0ca361c86b145820952d8a"
+    },
+    {
+      "file": "clean/live-14-phenomenon-03.png",
+      "query": "офис",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4463,
+      "sha256": "ca75a28b668c1ba86c7a62ae19139b7e85c886b22026300de2391a4b12e6fea6"
+    },
+    {
+      "file": "clean/live-15-phenomenon-04.png",
+      "query": "мдаемон",
+      "mode": "smart",
+      "width": 1280,
+      "height": 3641,
+      "sha256": "5612c8d8d5b2c628e3d2e543aa06e92a8e0a39bfa7f2b0eba778aef823cafec6"
+    },
+    {
+      "file": "clean/live-16-phenomenon-05.png",
+      "query": "астра линукс",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5813,
+      "sha256": "a7e4cbd756963005a3af79232b39e31ab3a32587925c9c4dbd36cf263199bf7e"
+    },
+    {
+      "file": "clean/live-17-phenomenon-06.png",
+      "query": "фыекф дштгч",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5750,
+      "sha256": "68f59bf5bc14cd6600490fa3cd0efda5e792972d038d3bfc87d0ab67d3f0e005"
+    },
+    {
+      "file": "clean/live-18-phenomenon-07.png",
+      "query": "каспер",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4602,
+      "sha256": "16224164f0300c86b45e00c77bf3d829f0d55f8d0ebb1d6b26de82c1eb3950ec"
+    },
+    {
+      "file": "clean/live-19-phenomenon-08.png",
+      "query": "крипто про",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5777,
+      "sha256": "4cba042c89914a124d653a99e24ec344ea1a2e95cef8ce2717b919d40bef2861"
+    },
+    {
+      "file": "clean/live-20-phenomenon-09.png",
+      "query": "макс патрол",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4204,
+      "sha256": "98047ed6fd5cee6ad13f6b1a2df6406e7f7bfdb50ce2b2d4362741b45e868eec"
+    },
+    {
+      "file": "clean/live-21-phenomenon-10.png",
+      "query": "кибербэкап",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4646,
+      "sha256": "8e296c40d5bc692bf9d74fa5d9ee6ca439e0d9c77976d74bcf827dbbcca5a7ac"
+    },
+    {
+      "file": "clean/live-22-phenomenon-11.png",
+      "query": "анидеск",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5035,
+      "sha256": "5bac6eb526d18948f85fdec84371ad39c75df43a44a9ada401edf76317e0b17e"
+    },
+    {
+      "file": "clean/live-23-phenomenon-12.png",
+      "query": "офис 365",
+      "mode": "smart",
+      "width": 1280,
+      "height": 3729,
+      "sha256": "fe551fdfc3056c5d8beaffd0c52e3aa0f91961b6c8e1513ee427c8007b69a995"
+    },
+    {
+      "file": "clean/live-24-phenomenon-13.png",
+      "query": "р7 офис",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4485,
+      "sha256": "955088fb82d929eb71452fa19e2b888f79d21e9c71874e50e9e10cc5e052524c"
+    },
+    {
+      "file": "clean/live-25-phenomenon-14.png",
+      "query": "мой офис",
+      "mode": "smart",
+      "width": 1280,
+      "height": 3880,
+      "sha256": "fff88e8fde8e5caeb38b387efffd0a04182857761bc02aee407b044477e38811"
+    },
+    {
+      "file": "clean/live-26-intent-01.png",
+      "query": "сервер",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4234,
+      "sha256": "a4bce17a81619622663bbf065b59b9e3375502ebc71f742e788a3e8a3c3fb2b9"
+    },
+    {
+      "file": "clean/live-27-intent-02.png",
+      "query": "серверы",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4339,
+      "sha256": "99f45237a828d5f005ef5bd87000494749cd7748a480dfb569dc5b311d051719"
+    },
+    {
+      "file": "clean/live-28-intent-03.png",
+      "query": "купить сервер",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4234,
+      "sha256": "18e190c7b2d97e1a3543d233b260bfb8738dc8c8bd76fef8c782c77af45b51e4"
+    },
+    {
+      "file": "clean/live-29-intent-04.png",
+      "query": "ПО для сервера",
+      "mode": "smart",
+      "width": 1280,
+      "height": 3337,
+      "sha256": "a72500ac48d57a76cef094ebeda9dee43f8e6f55b53ce0a5ac5934aed7773ecf"
+    },
+    {
+      "file": "clean/live-30-intent-05.png",
+      "query": "windows server",
+      "mode": "smart",
+      "width": 1280,
+      "height": 3407,
+      "sha256": "6fc0de20dccc086eeb9c9d6b0215cb1952a16a0789ec8c25cb6f827e63ad7d2d"
+    },
+    {
+      "file": "clean/live-31-intent-06.png",
+      "query": "серверная лицензия",
+      "mode": "smart",
+      "width": 1280,
+      "height": 3442,
+      "sha256": "332adb1dfdeeedb21cb97e09afdf7287fa275778ed0b68464baaba606e409202"
+    },
+    {
+      "file": "clean/live-32-intent-07.png",
+      "query": "альт сервер",
+      "mode": "smart",
+      "width": 1280,
+      "height": 3986,
+      "sha256": "cfeeb07bcfd8826a2a20a637111cd4da2a12797eee286b6a2db9b37c7cdb6d02"
+    },
+    {
+      "file": "clean/live-33-intent-08.png",
+      "query": "ноутбук",
+      "mode": "smart",
+      "width": 1280,
+      "height": 6090,
+      "sha256": "6c60f3f6a78d274f6232469acabdf26206343f10866029a879de0736cc9dcd09"
+    },
+    {
+      "file": "clean/live-34-intent-09.png",
+      "query": "коммутатор",
+      "mode": "smart",
+      "width": 1280,
+      "height": 3858,
+      "sha256": "c0410ce83fce375078e19d0f89f91c3fe30d4c477173882f8aaaf7b22d0929a3"
+    },
+    {
+      "file": "clean/live-35-intent-10.png",
+      "query": "офис на 10 человек на линуксе",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5024,
+      "sha256": "82c0cc924d1d53e12cad270456c19f3e0d8931563f2ffc380f9a4e8a72cd178d"
+    },
+    {
+      "file": "clean/live-36-novel-01.png",
+      "query": "Microsoft 365 Business Standard",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4132,
+      "sha256": "b6c8332865bd64097d9f34fbde70ee5b167c92540563f662ef79c8f6a2e8492b"
+    },
+    {
+      "file": "clean/live-37-novel-02.png",
+      "query": "Microsoft 365 Персональный",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4236,
+      "sha256": "ee288ce6de50cb117b0f5968432bc880eb6218266753b22ef784de5fe6653d28"
+    },
+    {
+      "file": "clean/live-38-novel-03.png",
+      "query": "Microsoft 365 Premium",
+      "mode": "smart",
+      "width": 1280,
+      "height": 3967,
+      "sha256": "5a21136c80576311e827402ff9aea14d7f0badac9649346d1a6bd4709ebcaaa4"
+    },
+    {
+      "file": "clean/live-39-novel-04.png",
+      "query": "KSOS на 7 устройств на 2 года",
+      "mode": "smart",
+      "width": 1280,
+      "height": 3862,
+      "sha256": "e602637e87850ff81d7619b6bb895edd22d11cc1c6c221f8357d15292a217837"
+    },
+    {
+      "file": "clean/live-40-novel-05.png",
+      "query": "AnyDsek на 9 устройств",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5039,
+      "sha256": "f0390b9b22569469dbcc18ed7c1ab8b92fc44c710cf48676be6f62e6cc78ba1c"
+    },
+    {
+      "file": "clean/live-41-novel-06.png",
+      "query": "astra linux common edtion",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4072,
+      "sha256": "4caa9167e8ad81a1f8956b058e5945281114483645a9c774791b697baf57aad7"
+    },
+    {
+      "file": "clean/live-42-novel-07.png",
+      "query": "D-Link коммутатор на 24 порта",
+      "mode": "smart",
+      "width": 1280,
+      "height": 3858,
+      "sha256": "f3bb239ff58760d9cc192f7fae24787747cf2c7bd851bb3659fa029ff063909b"
+    },
+    {
+      "file": "clean/live-43-novel-08.png",
+      "query": "ABBYY FineReader",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4662,
+      "sha256": "7f8cab490e05dae03e8c6ea8f8fbdae18be4fb50bf7196e2568d34f7c7d26b3e"
+    },
+    {
+      "file": "clean/live-44-novel-09.png",
+      "query": "TeamViewer",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4933,
+      "sha256": "1d17dd85c4568fdc387d276ddf4492e1a8042dc33873e028de0cd60aebeba954"
+    },
+    {
+      "file": "clean/live-45-novel-10.png",
+      "query": "microsoft office",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5695,
+      "sha256": "0a84b5729e5b6156e9cd35360edcabaf313621aac3f3f779890e85ed8d15bcdd"
+    },
+    {
+      "file": "clean/live-46-novel-11.png",
+      "query": "Интегрированная система безопасности «Интеллект»",
+      "mode": "smart",
+      "width": 1280,
+      "height": 3837,
+      "sha256": "36776180c02c3e567d33f6a2d52956fd1c20b78dea7d0468f5e8dbb6511f5d3d"
+    },
+    {
+      "file": "clean/live-47-novel-12.png",
+      "query": "Продление КриптоПро CSP 5.0 на 19 устройств на 4 года",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5839,
+      "sha256": "e37f4010b313b29543dc383f62c679074fbfcea1ab59a8d8f8e723dd9d9b66ac"
+    },
+    {
+      "file": "clean/live-48-novel-13.png",
+      "query": "Microsoft Office 2024 для 3 пользователей",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4355,
+      "sha256": "dca2b9f1100df5dd97a3439733eacceab69e79ce749e71000addbbe2208245a7"
+    },
+    {
+      "file": "clean/live-49-novel-14.png",
+      "query": "мicrosoft office",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5695,
+      "sha256": "dd411486a0a0d36093681353228099a87dbab9f73d59ec321f76638b6c493568"
+    },
+    {
+      "file": "clean/live-50-novel-15.png",
+      "query": "коммутатор на 48 портов",
+      "mode": "smart",
+      "width": 1280,
+      "height": 3858,
+      "sha256": "5c9c0e25b0ce78177fd7107051f5779a45c1f85e71dd3c1f5d72cf9612536783"
+    },
+    {
+      "file": "clean/live-51-novel-16.png",
+      "query": "Astra Linux Common Edition на 17 устройств",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4072,
+      "sha256": "3ef10e021329a5f0250ddf941438a4f313a53f8aa26d6b2f364273c637027156"
+    },
+    {
+      "file": "clean/live-52-novel-17.png",
+      "query": "zzqx-72819?!",
+      "mode": "smart",
+      "width": 1280,
+      "height": 3837,
+      "sha256": "9d34c9b78c960c5f453930f575de619ff74a031ba6d1331393fc597059218bf1"
+    },
+    {
+      "file": "clean/live-53-novel-18.png",
+      "query": "рецепт торта",
+      "mode": "smart",
+      "width": 1280,
+      "height": 3812,
+      "sha256": "44f4893624b8085c96a6f54e8ebd11e6ea1c79755885d831298880626884db86"
+    },
+    {
+      "file": "clean/live-54-novel-19.png",
+      "query": "",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "5b833fb09f13afdd716a6762609044570c80c2fa6bf2ff1d760ad7198183716c"
+    },
+    {
+      "file": "clean/live-55-novel-20.png",
+      "query": "   ",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "e7b8d6730e05ddb5f0e69ea5418ac2f8b26034ece5c89066c751552b569f193a"
+    },
+    {
+      "file": "clean/live-56-novel-21.png",
+      "query": "<script>alert(1)</script>",
+      "mode": "smart",
+      "width": 1280,
+      "height": 3837,
+      "sha256": "4a05d7430079ba7710ce0d73f99642111ed3af38700235d85d8f76dbad43e9e6"
+    },
+    {
+      "file": "clean/live-57-novel-22.png",
+      "query": "КриптоПро CSP версии 5",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5760,
+      "sha256": "cbd9c1e74253f8f36c04a497207c29f22196cee02813e881faa554a5b514aa29"
+    },
+    {
+      "file": "clean/live-58-novel-23.png",
+      "query": "Microsoft 365 Business Premium на 6 пользователей",
+      "mode": "smart",
+      "width": 1280,
+      "height": 3967,
+      "sha256": "8e5ad539f3c2b6a0efd778656048c04320b3b5dc7303083ff1f945dc6edba0da"
+    },
+    {
+      "file": "clean/live-59-novel-24.png",
+      "query": "сервер Dell",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4234,
+      "sha256": "7aa59841f24b0e27d9e0d8d9b07ec553c961ff3b041b2c27b458eaa68711574c"
+    },
+    {
+      "file": "clean/live-60-novel-25.png",
+      "query": "СЕРВЕР!!!",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4234,
+      "sha256": "09182c9fb38ec31c486d1d370aaacebc53056ca2e5d296ba5fd51ed5ecc029a4"
+    },
+    {
+      "file": "clean/live-61-novel-26.png",
+      "query": "антивирус на 8 компьютеров на 18 месяцев",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4236,
+      "sha256": "a8dcaa7fd00c06d417091fc4915676ba7fad3ea4ecf4ddebf3963396b14e19ca"
+    },
+    {
+      "file": "clean/live-62-licence-before.png",
+      "query": "astra linux",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5750,
+      "sha256": "72a36813d1ae65d88a4ee2940e90967c7244b49cc3ace7b6b1f446fab1a111b4"
+    },
+    {
+      "file": "clean/live-63-licence-after.png",
+      "query": "astra linux",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5646,
+      "sha256": "13e18e1167d1242489abf01b24506728d4fc513087ae7bcfdc5405e58bb5ce84"
+    },
+    {
+      "file": "clean/live-64-site-unavailable-same-query.png",
+      "query": "astra linux",
+      "mode": "site",
+      "width": 1280,
+      "height": 900,
+      "sha256": "76275ff1991e1985d826cefa153b527b3c7182aac340fbcd8c7f8e0d9063072e"
+    },
+    {
+      "file": "clean/live-65-smart-restored-same-query.png",
+      "query": "astra linux",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5750,
+      "sha256": "c5a567220e2457a93936979e6b7256e554d8bfb70116707dd48c8589de183959"
+    },
+    {
+      "file": "clean/live-66-prefix-01.png",
+      "query": "аст",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "b62f39ff53e69837bfa489452dd4bff362f9b11052cefd47be8d22cf04818fe2"
+    },
+    {
+      "file": "clean/live-67-prefix-02.png",
+      "query": "фыек",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "88ab86a527fbfb46fabde77feedfbdf8066828f6e3a1b1db6b23000ffc983fe5"
+    },
+    {
+      "file": "clean/live-68-prefix-03.png",
+      "query": "каспер",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "4c81a80beeb1b7f6cd44b431c482f052371651d44b68c445a69aa2e206561bbd"
+    },
+    {
+      "file": "clean/live-69-prefix-04.png",
+      "query": "криптоп",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "888fb26c558701c783d530b1ce9573079a9aad3ee4970d5e70ca0a6f72019b29"
+    },
+    {
+      "file": "clean/live-70-prefix-05.png",
+      "query": "мдае",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "7d0f5e7fd781c43c0cde8b086cc450d0bc955042f8c435f16c8e900eb4b6c003"
+    },
+    {
+      "file": "clean/live-71-prefix-06.png",
+      "query": "серв",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "f79d1c3b6af4b712cd19fc0febe66b1f4ba976d49967446245288bbbaf8dc767"
+    },
+    {
+      "file": "clean/live-72-prefix-07.png",
+      "query": "а",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "d870f81dc2b86579f8173d9150dafa1cf51ec4db7eebd77c83076541815f7605"
+    },
+    {
+      "file": "clean/live-73-prefix-08.png",
+      "query": "",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "ec6757ebf3ce1412584c9ac1506f40644efe064a24dafa915a140ce1e7da89a1"
+    },
+    {
+      "file": "clean/live-74-prefix-09.png",
+      "query": "☃??",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "41033f068a3a9634bfbb45b9d840ce844c509cc6ea1ae3fd4774f7e2416dd216"
+    },
+    {
+      "file": "clean/live-75-keyboard-active-suggestion.png",
+      "query": "аст",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "cd8fad6dec7ec749db0af69b2d972cb3a2f3c958dc7ab03ed99656f68afd4539"
+    },
+    {
+      "file": "clean/live-76-keyboard-selected-result.png",
+      "query": "астра линукс",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5813,
+      "sha256": "3face44b7a6f28831c88847cbcd2c58d507680767f90decfc1ffafcd037b6aff"
+    },
+    {
+      "file": "clean/live-77-mobile-results.png",
+      "query": "астра линукс",
+      "mode": "smart",
+      "width": 390,
+      "height": 9652,
+      "sha256": "95a573ec41f0ca3fec4e5f1d778dee15ec70a4716f3f2970fb2240ab58104dba"
+    },
+    {
+      "file": "clean/live-78-mobile-suggestions.png",
+      "query": "серв",
+      "mode": "smart",
+      "width": 390,
+      "height": 855,
+      "sha256": "e3d3720dd7eacb3070a046011f35a9b3bb47431c3570ecc555cf519c308fd925"
+    },
+    {
+      "file": "clean/live-79-mobile-suggestions-dismissed.png",
+      "query": "серв",
+      "mode": "smart",
+      "width": 390,
+      "height": 844,
+      "sha256": "393533644ef21268d6d66ad603e06d05e9675ce41448851faab32ca4f2a43e55"
+    },
+    {
+      "file": "clean/live-80-deliberate-transport-error.png",
+      "query": "сервер",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "36bd2ed6d0c1decd45bc3b12aecc0dafe3432ae527b95e2c316a956d5744ee22"
+    },
+    {
+      "file": "clean/live-81-recovered-after-error.png",
+      "query": "сервер",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4234,
+      "sha256": "a4bce17a81619622663bbf065b59b9e3375502ebc71f742e788a3e8a3c3fb2b9"
+    },
+    {
+      "file": "live-01-landing-desktop.png",
+      "query": "",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "97abce4b37dc77501c250940db3c4eab50f02235815987eabe7149fe137773a9"
+    },
+    {
+      "file": "live-02-official-01.png",
+      "query": "astra linux",
+      "mode": "smart",
+      "width": 1280,
+      "height": 6945,
+      "sha256": "34e0ee94d5d2b8adb12d5a16c89e0d405253e5d28257ec833a4d97a5e6f986f4"
+    },
+    {
+      "file": "live-03-official-02.png",
+      "query": "Microsoft Office для дома и бизнеса",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5819,
+      "sha256": "18302fc3163a0f214f6dee99811c141728631ed4daa9b4f0c0fa1e1dcf88737e"
+    },
+    {
+      "file": "live-04-official-03.png",
+      "query": "kaspersky small office security",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4966,
+      "sha256": "35a6a13230c462a04a1a622379b1327cd5cf8d9fcaf22fa6c1df17afaad080b7"
+    },
+    {
+      "file": "live-05-official-04.png",
+      "query": "крипто про csp 5.0",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5797,
+      "sha256": "249efd8d02c573b42b7c9a8b483b0874a0252bb39ecab79ea01349ff1b5dc720"
+    },
+    {
+      "file": "live-06-official-05.png",
+      "query": "anydesk",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5771,
+      "sha256": "94ded906a2a45b997036594a807137228cd05740f46d0393992d1959703c548e"
+    },
+    {
+      "file": "live-07-official-06.png",
+      "query": "кибер бэкап",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5049,
+      "sha256": "0fbef8d8f653bae93b9ff9dfd71282814b0c372e6367b87743db4af92a3e6111"
+    },
+    {
+      "file": "live-08-official-07.png",
+      "query": "сканер-вс",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5718,
+      "sha256": "85d705be9e1be64cf5e433f9edece7047d86474425ff160ff3e2aae2cd52e553"
+    },
+    {
+      "file": "live-09-official-08.png",
+      "query": "мтс",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4732,
+      "sha256": "8556b9d7be5565a0cab457f2ae12998912c592704221ba4a96212fdc7dcccc7e"
+    },
+    {
+      "file": "live-10-official-09.png",
+      "query": "max patrol",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4967,
+      "sha256": "2e9cc445078e0db31e7fb599270f6d6569295799ae3ca8a868bb34cbb8e037d3"
+    },
+    {
+      "file": "live-11-official-10.png",
+      "query": "365",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5097,
+      "sha256": "64146731736c1e1ab867ea9411f11b2397647949564a9cab6bd10e1c7f38f9b2"
+    },
+    {
+      "file": "live-12-phenomenon-01.png",
+      "query": "антивирь",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4242,
+      "sha256": "d8630d9f5e70c353439d7af11e6984eb14b74717192e8ae3bf5f2d166023dc1d"
+    },
+    {
+      "file": "live-13-phenomenon-02.png",
+      "query": "винда",
+      "mode": "smart",
+      "width": 1280,
+      "height": 7807,
+      "sha256": "6727e3e92d0a2c1e122911ab62d7c8b5be82bc970f529a4985bdb572e1dd3cd8"
+    },
+    {
+      "file": "live-14-phenomenon-03.png",
+      "query": "офис",
+      "mode": "smart",
+      "width": 1280,
+      "height": 11688,
+      "sha256": "210e4f4d4744fb93afadb3e225d9452025fff40bea4a3fb3ea050820c303541d"
+    },
+    {
+      "file": "live-15-phenomenon-04.png",
+      "query": "мдаемон",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4285,
+      "sha256": "403b70f91d4fdf34df634462348abaa5986fec2f3f89dd03744c8eb4c62ac600"
+    },
+    {
+      "file": "live-16-phenomenon-05.png",
+      "query": "астра линукс",
+      "mode": "smart",
+      "width": 1280,
+      "height": 7008,
+      "sha256": "af162e240bc7c019f90f26b15545964ec6167c0058fa90b220b7c1f6cab0c1a6"
+    },
+    {
+      "file": "live-17-phenomenon-06.png",
+      "query": "фыекф дштгч",
+      "mode": "smart",
+      "width": 1280,
+      "height": 6945,
+      "sha256": "7be939cbf4941f9004fb28bbfaab68f40d9c4f40df4f7974f1abbfcdaa77ef01"
+    },
+    {
+      "file": "live-18-phenomenon-07.png",
+      "query": "каспер",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4348,
+      "sha256": "7962980038c0757874e788b79031e4f494336972c8998b704c2a9c8917137d33"
+    },
+    {
+      "file": "live-19-phenomenon-08.png",
+      "query": "крипто про",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5171,
+      "sha256": "5ca72b537345cfabfe7fcbc63b2ac36ac10d40d1b8110adfc659d02e2acd8bbb"
+    },
+    {
+      "file": "live-20-phenomenon-09.png",
+      "query": "макс патрол",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5009,
+      "sha256": "a4a7b019cb6e4a04245050b4fda3ea790db25a008c8a56cf38dc67e6d25681e2"
+    },
+    {
+      "file": "live-21-phenomenon-10.png",
+      "query": "кибербэкап",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5133,
+      "sha256": "a577f8fcdff121cd40a971dd154754b1e4a78c34baee82497d915698a47775aa"
+    },
+    {
+      "file": "live-22-phenomenon-11.png",
+      "query": "анидеск",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5834,
+      "sha256": "76c416d2a54a1a36c849a47b065e72fdba4c0d3d06e0f9816b2e96f9b48eff8d"
+    },
+    {
+      "file": "live-23-phenomenon-12.png",
+      "query": "офис 365",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5356,
+      "sha256": "ec34bd071cf336192ba965ec9dfa81ed0e9f765218157232b0a30289db3103e3"
+    },
+    {
+      "file": "live-24-phenomenon-13.png",
+      "query": "р7 офис",
+      "mode": "smart",
+      "width": 1280,
+      "height": 8196,
+      "sha256": "e22febafea44f46316cf2977fec0735da6de9c9ea0dddc4fe93d236aae153d00"
+    },
+    {
+      "file": "live-25-phenomenon-14.png",
+      "query": "мой офис",
+      "mode": "smart",
+      "width": 1280,
+      "height": 6720,
+      "sha256": "88d4c1d21b8a8439714ef8f42bdf670ac7d858c42a853a54bb2482bdeb381342"
+    },
+    {
+      "file": "live-26-intent-01.png",
+      "query": "сервер",
+      "mode": "smart",
+      "width": 1280,
+      "height": 3886,
+      "sha256": "96fb0dcbc06b8f8dfe5dad4485c98e931dc27c1061b40cd21f51c5b0259f6577"
+    },
+    {
+      "file": "live-27-intent-02.png",
+      "query": "серверы",
+      "mode": "smart",
+      "width": 1280,
+      "height": 3991,
+      "sha256": "e58f11f014e2018df6c6e1d80f31fea7ebd694da9e6d5fd270c350535ea023ce"
+    },
+    {
+      "file": "live-28-intent-03.png",
+      "query": "купить сервер",
+      "mode": "smart",
+      "width": 1280,
+      "height": 3886,
+      "sha256": "8ff2b6457b3422734f8692311a4042da108561f9a2364ef1ba9a401d8eb46260"
+    },
+    {
+      "file": "live-29-intent-04.png",
+      "query": "ПО для сервера",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4000,
+      "sha256": "c01607e1cd1ca2955844702c8e112977386b027a37214c064ae06c7bb543b4fa"
+    },
+    {
+      "file": "live-30-intent-05.png",
+      "query": "windows server",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4245,
+      "sha256": "87e9c7c65d299df52dfabbd551b3e7d90068684e81a1fe983b7c1009a789c4a6"
+    },
+    {
+      "file": "live-31-intent-06.png",
+      "query": "серверная лицензия",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4105,
+      "sha256": "97356ccbb747b2145f1f8075896d7c1c0c86f2c5f6e107a9affb240f8cc2fc01"
+    },
+    {
+      "file": "live-32-intent-07.png",
+      "query": "альт сервер",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5045,
+      "sha256": "3b3918b9943d86d7169a3d0363bddd1d3f58cf07e4a26cbd2064a5ac0b59fe6a"
+    },
+    {
+      "file": "live-33-intent-08.png",
+      "query": "ноутбук",
+      "mode": "smart",
+      "width": 1280,
+      "height": 6489,
+      "sha256": "856df0165e926f249e8ae17cabdbefb27bdc94e6318262e02d7944fd59c92f24"
+    },
+    {
+      "file": "live-34-intent-09.png",
+      "query": "коммутатор",
+      "mode": "smart",
+      "width": 1280,
+      "height": 3825,
+      "sha256": "6fee14ddfdbf33df993842f222f50a19d4dbec69fe984a3a936ce701a2cb67a9"
+    },
+    {
+      "file": "live-35-intent-10.png",
+      "query": "офис на 10 человек на линуксе",
+      "mode": "smart",
+      "width": 1280,
+      "height": 13385,
+      "sha256": "e3de0f0cd20cb847b90edd6fa3cf3fdd005a6f2b88c67e69996ecc51d0aaace7"
+    },
+    {
+      "file": "live-36-novel-01.png",
+      "query": "Microsoft 365 Business Standard",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5094,
+      "sha256": "512ce85c55de06cc38c15c307d9f42f8057df29d2cb3adbf694f89741cbf951e"
+    },
+    {
+      "file": "live-37-novel-02.png",
+      "query": "Microsoft 365 Персональный",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5139,
+      "sha256": "585ffdd639b5b62ea3b09ef3666e45dac325e04c73e5504ba4570310c27680e8"
+    },
+    {
+      "file": "live-38-novel-03.png",
+      "query": "Microsoft 365 Premium",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4292,
+      "sha256": "de188409cc8ebb73162242710768603ab1122484e4d0ada29e2f78815133d401"
+    },
+    {
+      "file": "live-39-novel-04.png",
+      "query": "KSOS на 7 устройств на 2 года",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4187,
+      "sha256": "346a99c56c88ab804edb75ca448ff987838cbea59e9f3663b66b1be65cf8faa3"
+    },
+    {
+      "file": "live-40-novel-05.png",
+      "query": "AnyDsek на 9 устройств",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5838,
+      "sha256": "8b6811492414cbb89c86336cf2571ad18069d12cdd213a55e4b960ca0755ee68"
+    },
+    {
+      "file": "live-41-novel-06.png",
+      "query": "astra linux common edtion",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4397,
+      "sha256": "8f122222c4818bb904408d2c47a01c35886c1ff6d00bcbcec1f85b8e3daf0bed"
+    },
+    {
+      "file": "live-42-novel-07.png",
+      "query": "D-Link коммутатор на 24 порта",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5079,
+      "sha256": "4420cebc4ebb814775f76c10939ca1fbcb9d407b59e2e1ee5668ba908f5d6fc0"
+    },
+    {
+      "file": "live-43-novel-08.png",
+      "query": "ABBYY FineReader",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5129,
+      "sha256": "e31f3d1598f46cc3442bcd0fe5857eb5c2b8b00b520e0fd3ce77a740eeef6a9d"
+    },
+    {
+      "file": "live-44-novel-09.png",
+      "query": "TeamViewer",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5771,
+      "sha256": "dfb205090b567c8632605b5edf7d07acda334b9470da9dbb578119711df0268e"
+    },
+    {
+      "file": "live-45-novel-10.png",
+      "query": "microsoft office",
+      "mode": "smart",
+      "width": 1280,
+      "height": 7719,
+      "sha256": "14d9a5f0cc6bba5017daf2803d02dfc2c0c2b3436fbbf73f8d78b1464e9e6943"
+    },
+    {
+      "file": "live-46-novel-11.png",
+      "query": "Интегрированная система безопасности «Интеллект»",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4772,
+      "sha256": "4e2077163a23fe12cebfec0f1b370ac736500bba19c7d5d80663bf8407b50244"
+    },
+    {
+      "file": "live-47-novel-12.png",
+      "query": "Продление КриптоПро CSP 5.0 на 19 устройств на 4 года",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5878,
+      "sha256": "550736aa0fe466617f281284274442f266412068084ed08be05b1f85c53b10dd"
+    },
+    {
+      "file": "live-48-novel-13.png",
+      "query": "Microsoft Office 2024 для 3 пользователей",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5279,
+      "sha256": "7bd86d893eae6ee71ed44f5d08faef90a3997c92fdfac9f5fd7db5d3518a335e"
+    },
+    {
+      "file": "live-49-novel-14.png",
+      "query": "мicrosoft office",
+      "mode": "smart",
+      "width": 1280,
+      "height": 7719,
+      "sha256": "24a422b83b3aab978bef608ab93702ef0ad2083e4987c3c1dffc8efdf14ac70e"
+    },
+    {
+      "file": "live-50-novel-15.png",
+      "query": "коммутатор на 48 портов",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4176,
+      "sha256": "19e1a8b06a8b7087066a63af47e899a36ed3a70514ba5169a50b1bd35f3e6df7"
+    },
+    {
+      "file": "live-51-novel-16.png",
+      "query": "Astra Linux Common Edition на 17 устройств",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4397,
+      "sha256": "460d5b5b731195607008f0750a3fec829da7c365780df50198688c1f8be8dbda"
+    },
+    {
+      "file": "live-52-novel-17.png",
+      "query": "zzqx-72819?!",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4162,
+      "sha256": "9281435df6d693611e369a46bd17990cba5edb90ca5ef32955aec4ca98592b8d"
+    },
+    {
+      "file": "live-53-novel-18.png",
+      "query": "рецепт торта",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4137,
+      "sha256": "56e729bcd66610467d1c4011a49b0e3906fa4e7d035aed5a520592f7bbd9b79b"
+    },
+    {
+      "file": "live-54-novel-19.png",
+      "query": "",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "1256cbef4eeeec940391a72dc0c7ad57e22594db81abbd6a87058da6399c303d"
+    },
+    {
+      "file": "live-55-novel-20.png",
+      "query": "   ",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "9dbfd25db56736c3218c36b06623895e1f288cfe033c2bd027b64e54dff40994"
+    },
+    {
+      "file": "live-56-novel-21.png",
+      "query": "<script>alert(1)</script>",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4162,
+      "sha256": "f4d37060cb5b96e25f7b390badc36c61a08dd452fb1b9319e01de75f21fda91c"
+    },
+    {
+      "file": "live-57-novel-22.png",
+      "query": "КриптоПро CSP версии 5",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5818,
+      "sha256": "7f418323abfda9e161d1225cd383215e2e0f0f8b347787d5f720816cc2a2cec3"
+    },
+    {
+      "file": "live-58-novel-23.png",
+      "query": "Microsoft 365 Business Premium на 6 пользователей",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4292,
+      "sha256": "9f32d1cc75b06113bba83b9a373000cbda387ab9c8a44c079e80c7796451e0e2"
+    },
+    {
+      "file": "live-59-novel-24.png",
+      "query": "сервер Dell",
+      "mode": "smart",
+      "width": 1280,
+      "height": 3886,
+      "sha256": "001fcd89fbf9c14b5d3e69257dbcb94d313541349ce89336c3507551bc4e88d4"
+    },
+    {
+      "file": "live-60-novel-25.png",
+      "query": "СЕРВЕР!!!",
+      "mode": "smart",
+      "width": 1280,
+      "height": 3886,
+      "sha256": "88c7cc177b3496473e986e5fc43d2b3674f3f7e444307b19571baf043ab3b0ec"
+    },
+    {
+      "file": "live-61-novel-26.png",
+      "query": "антивирус на 8 компьютеров на 18 месяцев",
+      "mode": "smart",
+      "width": 1280,
+      "height": 19252,
+      "sha256": "5eb6c22d8f63d2f08b8eed7641842a4b20af138f83ec7e666e0ad700279c44b1"
+    },
+    {
+      "file": "live-62-novel-27.png",
+      "query": "Astra Linux версии 1.7 Common edtion на 5 устройств",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4397,
+      "sha256": "8864b3ba315b413d86543c66ea53c5a9100d916361e2cb6edb2fc041c069377d"
+    },
+    {
+      "file": "live-63-novel-28.png",
+      "query": "Astra Linux 2024 Common edtion на 2 года",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4397,
+      "sha256": "09e3973ec969bcdde9cf313a3aee0d7165714c609fd3ad50177d3f9d013b87a9"
+    },
+    {
+      "file": "live-64-novel-29.png",
+      "query": "Microsoft Office для дома и бизнеса на Astra Linux Common Edition",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5865,
+      "sha256": "33e66262e04390958fa26a9a6509485c6799734b2140c98bce767d74c37e77ec"
+    },
+    {
+      "file": "live-65-novel-30.png",
+      "query": "Microsoft Office на 12 пользователей на 2 года",
+      "mode": "smart",
+      "width": 1280,
+      "height": 7747,
+      "sha256": "e9349c6e6fc09664fff7d3bea07e039e61dd02e02dae2c664ba4936a8dc71683"
+    },
+    {
+      "file": "live-66-novel-31.png",
+      "query": "AnyDesk на 4 пользователя на 12 месяцев",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5817,
+      "sha256": "69f56cfd74e336d3a61bb0e516d22c4b1c5a7c3fab2df11c2583aa3ab76cee8c"
+    },
+    {
+      "file": "live-67-novel-32.png",
+      "query": "ABBYY FineReader на 3 пользователя",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5154,
+      "sha256": "1fcf34d6c789b0d2397fd46f1094ff4bf76482e8c732024dea58a833092e8d03"
+    },
+    {
+      "file": "live-68-novel-33.png",
+      "query": "Microsoft 365 Business Basic на 11 пользователей",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5060,
+      "sha256": "e52d0f1f3006d0bb16f00ec452b68e4e32188b172befbd9a24f0cc27c1ca0ed2"
+    },
+    {
+      "file": "live-69-novel-34.png",
+      "query": "нетбуки",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4137,
+      "sha256": "de00f0871b3abbe14de4943fe8b090c0b4cb4fffbfa57b92cdca7c48947eca4b"
+    },
+    {
+      "file": "live-70-novel-35.png",
+      "query": "маршрутизатор",
+      "mode": "smart",
+      "width": 1280,
+      "height": 27381,
+      "sha256": "1f6ca95c21916ae3684ffa468c2058f1bfc364610bc8607dc647cfa383e74860"
+    },
+    {
+      "file": "live-71-novel-36.png",
+      "query": "резервное копирование",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4829,
+      "sha256": "9ed685d5952b1bc3eb8fd65ef15a965ae3077b2fe8a4fe318985cf6f2ee64244"
+    },
+    {
+      "file": "live-72-novel-37.png",
+      "query": "  ЁЖИК?!  ",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4162,
+      "sha256": "99e5e25ce7958fff33af1334110ad089d735a31549bd72ca5f0dedad0381cd66"
+    },
+    {
+      "file": "live-73-novel-38.png",
+      "query": "\\\" OR 1=1 --",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4222,
+      "sha256": "75ae9495aa5f3aeeb31120118ef480f0c6ee7eae740302c169e0eb0f22b48e54"
+    },
+    {
+      "file": "live-74-licence-before.png",
+      "query": "astra linux",
+      "mode": "smart",
+      "width": 1280,
+      "height": 6945,
+      "sha256": "34e0ee94d5d2b8adb12d5a16c89e0d405253e5d28257ec833a4d97a5e6f986f4"
+    },
+    {
+      "file": "live-75-licence-after.png",
+      "query": "astra linux",
+      "mode": "smart",
+      "width": 1280,
+      "height": 6841,
+      "sha256": "f4787fb899be8821ff75c04a817f0c70bcda4378dcd48b20a43b5ad38ace2b63"
+    },
+    {
+      "file": "live-76-site-unavailable-same-query.png",
+      "query": "astra linux",
+      "mode": "site",
+      "width": 1280,
+      "height": 900,
+      "sha256": "3b5e24df0cd9c439ec59748193c4771c00cd53bc83f6319b82b3d29139b60161"
+    },
+    {
+      "file": "live-77-smart-restored-same-query.png",
+      "query": "astra linux",
+      "mode": "smart",
+      "width": 1280,
+      "height": 6945,
+      "sha256": "6f97ef823bab1647bdf2b1aa2721c30f29ee4346c8288deadfaa61d87e80eba2"
+    },
+    {
+      "file": "live-78-prefix-01.png",
+      "query": "аст",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "13b57b9b25763a34f7e04794c60b2d50befaed36c256533eaf33ea81d0b95068"
+    },
+    {
+      "file": "live-79-prefix-02.png",
+      "query": "фыек",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "c0ca5448bc151121f86c50b40d7ef04fca54796c386a03a399f8c1477e92e62e"
+    },
+    {
+      "file": "live-80-prefix-03.png",
+      "query": "каспер",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "6cad20288b22a86821ea50cadd4fbf181a4eab2963f4a800f564fc5b6208a28d"
+    },
+    {
+      "file": "live-81-prefix-04.png",
+      "query": "криптоп",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "07c44277fcfef9c4c9a35b12deb562f5cc00c82905e2e252ef458cc75beed067"
+    },
+    {
+      "file": "live-82-prefix-05.png",
+      "query": "мдае",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "6cdfd56d7be21127d771ec4a4b4386d54fb2bc817d48c6fc56c155ddb3aad836"
+    },
+    {
+      "file": "live-83-prefix-06.png",
+      "query": "серв",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "e016fc2312f3a38d5fa890b53bfef6d784a7bc9e85a1b86dcb7d68757fd17463"
+    },
+    {
+      "file": "live-84-prefix-07.png",
+      "query": "а",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "c4e0cc399132143cf461be067801f331c9d5ab3b89b276efd5f8a7c839cd04d5"
+    },
+    {
+      "file": "live-85-prefix-08.png",
+      "query": "",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "20fdf6e9b6e2a6a8434dbfa32c7c2233542897176fe7dddb07e8c9492b7c9bd4"
+    },
+    {
+      "file": "live-86-prefix-09.png",
+      "query": "☃??",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "3b5a99cc6e3a87a512ea8a4a521a1dbcfbade15d4673348bfc4a0f1f3740fb03"
+    },
+    {
+      "file": "live-87-keyboard-active-suggestion.png",
+      "query": "аст",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "1d9edbbb02ac40109d02030ff32f5442346ef724b7ff9509f64fa0690cfc07da"
+    },
+    {
+      "file": "live-88-keyboard-selected-result.png",
+      "query": "астра линукс",
+      "mode": "smart",
+      "width": 1280,
+      "height": 7008,
+      "sha256": "a8eb0e177c95ae6e390f77d0c509f6e0c554b2f6ebbd8f8ebcd78a605179e89b"
+    },
+    {
+      "file": "live-89-mobile-results.png",
+      "query": "астра линукс",
+      "mode": "smart",
+      "width": 390,
+      "height": 12832,
+      "sha256": "ddae27f4646bc1574a985d1c0f706fbd0078037c3573b132510b8db76e666e9a"
+    },
+    {
+      "file": "live-90-mobile-suggestions.png",
+      "query": "серв",
+      "mode": "smart",
+      "width": 390,
+      "height": 879,
+      "sha256": "65558d4a0a45dd41068dbd0d786db8729606d17fa7b4c567dcd0849dfa129650"
+    },
+    {
+      "file": "live-91-mobile-suggestions-dismissed.png",
+      "query": "серв",
+      "mode": "smart",
+      "width": 390,
+      "height": 844,
+      "sha256": "132370e4286ae49ada6448db11d34c7251e2a23baabfcdbc01eee5ef53f001a4"
+    },
+    {
+      "file": "live-92-deliberate-transport-error.png",
+      "query": "сервер",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "8d5e88f294cdd51849c1924a06c13fe07a8399b3614658e6f3e9c76fc3b24e56"
+    },
+    {
+      "file": "live-93-recovered-after-error.png",
+      "query": "сервер",
+      "mode": "smart",
+      "width": 1280,
+      "height": 3886,
+      "sha256": "96fb0dcbc06b8f8dfe5dad4485c98e931dc27c1061b40cd21f51c5b0259f6577"
+    },
+    {
+      "file": "refresh-01.png",
+      "query": "крипто про csp 5.0",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5797,
+      "sha256": "249efd8d02c573b42b7c9a8b483b0874a0252bb39ecab79ea01349ff1b5dc720"
+    },
+    {
+      "file": "refresh-02.png",
+      "query": "КриптоПро CSP версии 5",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5818,
+      "sha256": "7f418323abfda9e161d1225cd383215e2e0f0f8b347787d5f720816cc2a2cec3"
+    },
+    {
+      "file": "refresh-03.png",
+      "query": "КриптоПро CSP 4.0",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5797,
+      "sha256": "07643bd3e99d9e4a1c8afd96cc181257c2d32cae929778bbda603eb4ad42fe2b"
+    },
+    {
+      "file": "refresh-04.png",
+      "query": "Продление КриптоПро CSP 5.0 на 19 устройств на 4 года",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5878,
+      "sha256": "550736aa0fe466617f281284274442f266412068084ed08be05b1f85c53b10dd"
+    },
+    {
+      "file": "refresh-05.png",
+      "query": "Microsoft Office 2024 для дома и бизнеса",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5844,
+      "sha256": "db168ec9fa16120f2f01fdb4657cb7d4467efc72428e369ce2fc46bac7ca2f71"
+    },
+    {
+      "file": "refresh-06.png",
+      "query": "Microsoft Office 2021 для дома и бизнеса",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4292,
+      "sha256": "edc4266f5d81288b89942ba5447ffad5beb652f3c8ee4c4770d3ec326ebedf95"
+    },
+    {
+      "file": "refresh-07.png",
+      "query": "Microsoft Office 2019",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5060,
+      "sha256": "2f61bf79081f682658bd9c4bbb8b1ce9915b600be871fb68f5d3147fc6db6199"
+    },
+    {
+      "file": "refresh-08.png",
+      "query": "Targetprocess On-Site workshop на 329 месяцев",
+      "mode": "smart",
+      "width": 1280,
+      "height": 22753,
+      "sha256": "3ff37d4003f0e6545f8de6d96b9829b3ab5780a1c7291a33edb299fb276f45db"
+    },
+    {
+      "file": "refresh-09.png",
+      "query": "BotMek на 9856 месяцев",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4739,
+      "sha256": "a3d2bc3ccf5859c3b2d02e36e6e0821783491f3b001da4b23c4e6fc4cb1d6352"
+    },
+    {
+      "file": "refresh-10.png",
+      "query": "EB Strada FormReturn на 1 пользователя",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4712,
+      "sha256": "57da3c4cbb54f73d236aa87a93d7bff50cd819f02d1c31284381a3a149e339b3"
+    },
+    {
+      "file": "refresh-11.png",
+      "query": "PRO32 на 21 пользователя",
+      "mode": "smart",
+      "width": 1280,
+      "height": 6843,
+      "sha256": "1ffa1d4d93001d586f23fd7fba826c1a47a6925a7265254826fa90efe65e4b68"
+    },
+    {
+      "file": "refresh-12.png",
+      "query": "КриптоПро CSP 5.0 на Linux на 23 устройства на 3 года",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5877,
+      "sha256": "9b0fbf79ad3713a23edcf8687f46d65383fd70e880aff6704a1668c701199054"
+    },
+    {
+      "file": "refresh-13.png",
+      "query": "Microsoft 365 Business Standard на 7 пользователей",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5140,
+      "sha256": "b84333aac5864add82e4a49fb39b7020a61462d9f872457f036448098bdebc8d"
+    },
+    {
+      "file": "refresh-14.png",
+      "query": "Microsoft 365 Персональный на 2 года",
+      "mode": "smart",
+      "width": 1280,
+      "height": 5185,
+      "sha256": "fa3acf46b5d7ac214587aaeed13ad2078c5524527e2d826e16b5f54557502053"
+    },
+    {
+      "file": "refresh-15.png",
+      "query": "zzqx-62837?!",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4162,
+      "sha256": "540e80cc6bbf5e504eb67e13c39fabf987d3f5601b7f71a39856849b42111424"
+    },
+    {
+      "file": "refresh-16.png",
+      "query": "сервер Dell",
+      "mode": "smart",
+      "width": 1280,
+      "height": 3886,
+      "sha256": "001fcd89fbf9c14b5d3e69257dbcb94d313541349ce89336c3507551bc4e88d4"
+    },
+    {
+      "file": "refresh-17.png",
+      "query": "сервер DEPO",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4566,
+      "sha256": "a18c489ba6d2f75e94fa0fb516df59c339cbae983a61627b14d8fb4dc36d33f0"
+    },
+    {
+      "file": "refresh-18.png",
+      "query": "сервер INFERIT",
+      "mode": "smart",
+      "width": 1280,
+      "height": 3545,
+      "sha256": "132d1b7bb210a22ed574ba434ddb4b9d968ba848b3189d2e4a38644f9ceca030"
+    },
+    {
+      "file": "refresh-19.png",
+      "query": "ноутбук Lenovo",
+      "mode": "smart",
+      "width": 1280,
+      "height": 6489,
+      "sha256": "9fbda2b88069c92fa2cad8200bdbe97b42388cd7fab9ed3ef8d4c5284133188f"
+    },
+    {
+      "file": "refresh-20.png",
+      "query": "коммутатор D-Link",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4039,
+      "sha256": "606c3bba7d66a0205985bf0d7de9efc8f3670031672e3dc5120f513e987271e9"
+    },
+    {
+      "file": "identity-regression/refresh-01.png",
+      "query": "satra linux special edition",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4372,
+      "sha256": "2ff4874b950ed6274357df15bc42f3b26f222c3602af9e8d2fb365d3c2db68d9"
+    },
+    {
+      "file": "identity-regression/refresh-02.png",
+      "query": "atsra linux special edition",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4372,
+      "sha256": "23c6b012cc47361c08a19c643c873e1a0462bfa76a2dee96b79d0e3143aaa7d8"
+    },
+    {
+      "file": "identity-regression/refresh-03.png",
+      "query": "satra linux",
+      "mode": "smart",
+      "width": 1280,
+      "height": 6822,
+      "sha256": "bbd1f2ef47790173301f87b46a93474969091d0b42f3b7e62a646e21ab2492f7"
+    },
+    {
+      "file": "identity-regression/refresh-04.png",
+      "query": "astra linux special edition",
+      "mode": "smart",
+      "width": 1280,
+      "height": 7029,
+      "sha256": "55e93c5d45ae4c681b9d67ad0abeae3c030c2877697aed7e9112184a96a487f1"
+    },
+    {
+      "file": "identity-regression/refresh-05.png",
+      "query": "astra linux common edtion",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4397,
+      "sha256": "8f122222c4818bb904408d2c47a01c35886c1ff6d00bcbcec1f85b8e3daf0bed"
+    },
+    {
+      "file": "analytics-published-catalog.png",
+      "query": "analytics/published/catalog",
+      "mode": "standalone report",
+      "width": 1150,
+      "height": 1327,
+      "sha256": "c204d8caf4079148d9a24a230e01355a8b57ed6404fcdc0da6d3265f34dfdae0"
+    },
+    {
+      "file": "analytics-published-queries.png",
+      "query": "analytics/published/queries",
+      "mode": "standalone report",
+      "width": 1150,
+      "height": 3361,
+      "sha256": "da6e8b3899b08b3328f8987a56f36174231b13416791ee68677920de3df266b9"
+    },
+    {
+      "file": "analytics-published-failures.png",
+      "query": "analytics/published/failures",
+      "mode": "standalone report",
+      "width": 1150,
+      "height": 28343,
+      "sha256": "4b9a3cac0ef40406abfd5e2cabae1089c864be4419052a62baa42eea6b5cc366"
+    },
+    {
+      "file": "analytics-published-recommendations.png",
+      "query": "analytics/published/recommendations",
+      "mode": "standalone report",
+      "width": 1150,
+      "height": 1070,
+      "sha256": "6de3b317b9d2986322c3cbacdbe4e79a193ae4c60d33b8913fbd4eb7fa8a30e0"
+    },
+    {
+      "file": "analytics-published-financial.png",
+      "query": "analytics/published/financial",
+      "mode": "standalone report",
+      "width": 1150,
+      "height": 817,
+      "sha256": "7634f57b940227431b17c25a6d0fe711d4ace62cdaea09d3eec6644349bd04aa"
+    },
+    {
+      "file": "analytics-published-detail.png",
+      "query": "analytics/published/expanded-source-detail",
+      "mode": "report",
+      "width": 1108,
+      "height": 1413,
+      "sha256": "e0e2991b2db906ddedb9abd1a6c5abf5ef53aa302b5ad163843a68b4f10e3b40"
+    },
+    {
+      "file": "analytics-published-mobile.png",
+      "query": "analytics/published/mobile",
+      "mode": "report",
+      "width": 390,
+      "height": 844,
+      "sha256": "d6f3bb7fedbc836cac12be01ae77baaa78dda392e45ee6f22bf0fd88deb2ce00"
+    },
+    {
+      "file": "analytics-current-catalog.png",
+      "query": "analytics/current/catalog",
+      "mode": "standalone report",
+      "width": 1150,
+      "height": 1327,
+      "sha256": "c204d8caf4079148d9a24a230e01355a8b57ed6404fcdc0da6d3265f34dfdae0"
+    },
+    {
+      "file": "analytics-current-queries.png",
+      "query": "analytics/current/queries",
+      "mode": "standalone report",
+      "width": 1150,
+      "height": 2017,
+      "sha256": "c80492bf03714da6e906abfaa3ec95a9e5f440c151de3d8dda4e5ac9a66b24c4"
+    },
+    {
+      "file": "analytics-current-failures.png",
+      "query": "analytics/current/failures",
+      "mode": "standalone report",
+      "width": 1150,
+      "height": 28253,
+      "sha256": "f40e68d41420036ed97d9a71922f97dcce8a24b2f7c2233f7dd1a3dd7fe9d998"
+    },
+    {
+      "file": "analytics-current-recommendations.png",
+      "query": "analytics/current/recommendations",
+      "mode": "standalone report",
+      "width": 1150,
+      "height": 994,
+      "sha256": "1f005b22968640f0acbd24b3a34d392b040fc74eefc18628b8abfb25d32669c0"
+    },
+    {
+      "file": "analytics-current-financial.png",
+      "query": "analytics/current/financial",
+      "mode": "standalone report",
+      "width": 1150,
+      "height": 817,
+      "sha256": "005b3d84877e68ff197dba1f8212e10fbbef0f39f7bbc3f3953886f95d5e5216"
+    },
+    {
+      "file": "analytics-current-detail.png",
+      "query": "analytics/current/expanded-source-detail",
+      "mode": "report",
+      "width": 1108,
+      "height": 1413,
+      "sha256": "e0e2991b2db906ddedb9abd1a6c5abf5ef53aa302b5ad163843a68b4f10e3b40"
+    },
+    {
+      "file": "analytics-current-mobile.png",
+      "query": "analytics/current/mobile",
+      "mode": "report",
+      "width": 390,
+      "height": 844,
+      "sha256": "d6f3bb7fedbc836cac12be01ae77baaa78dda392e45ee6f22bf0fd88deb2ce00"
+    },
+    {
+      "file": "ime-interim.png",
+      "query": "composition/interim",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "f96bc1b31d6bef84ded0a2e02841a3620c2c8460c5814d68cf71854b92bcfd29"
+    },
+    {
+      "file": "ime-committed.png",
+      "query": "composition/committed",
+      "mode": "smart",
+      "width": 1280,
+      "height": 900,
+      "sha256": "f7ed5107f64299bc47132bb553960bba663319f8afaef652a5d29001df9aaa06"
+    }
+  ],
+  "preliminary": {},
+  "preliminary_screens": [],
+  "checked_head": "aea6eadd4b462aee9a6c58caa1e3e90746e20030",
+  "source_hash_scope": "Summarizer head; capture-time heads are separately recorded in each browser JSON.",
+  "source_hashes": {
+    "src/search/build.py": "d4f0c3b44f76dd7c6c7c3301b0c5dd624936a34e811cd71c584ccb9c8e08c771",
+    "src/search/metrics.py": "ab6b0ff3a6dd7df1f8c1084e3beb87137a4ca6c07db598ae1e5dec6d5eb63fcb",
+    "src/search/baseline_cache.py": "20cf839d11d7ec0366bc3147a1b556b650b2b54d7db5875c9a606bccc364ffc4",
+    "src/search/models.py": "c3723d587994b8188c6610137556f6d9ca17d0dfd57b8bd32f418af487d962db",
+    "src/search/suggest.py": "a59866f92cadfd3a8347c49c06f8ff1246666648e9b139dd7275a286a7e33a29",
+    "src/search/baseline.py": "109d9ec5a3e80828069022a400397c37ae488c97df12c0582258559491437eb4",
+    "src/search/catalog_audit.py": "76fb08ab95ef251ce9ba72d0cdf450b43e8d8ab645be6277b0c32f5466c420ab",
+    "src/search/normalize.py": "158ff1fe255339bbc3e517c82f772dc1cb66d99b15110d2efb1522f6041a224c",
+    "src/search/__init__.py": "792c044530a91f1c245b21a64e2ca7dc0426507a91bd6ec0f7002e55d4a55be4",
+    "src/search/feed.py": "6034e18304f3235d949ca5c57e19ca2841c7fccfd48fcffcc827261ca3be64a0",
+    "src/search/bench.py": "ccd47e3fd65acb9a5e22682bab5bc6f58904edd9082888ad34c5489fb5fac110",
+    "src/search/api.py": "aedf7858d518e47393463b5ae9287d37612023ff60535160ed43c93001bc1e85",
+    "src/search/recommend.py": "c3b1e85851d37efc4e2404eb7d57c30e3919e09c9bd38a36d0745bf751802e6c",
+    "src/search/understand.py": "e03262140f577c86fd32aaa35794a0e81f4d89d589482856b6f5e07cfcbb2b6c",
+    "src/search/badges.py": "ad0514ca7d70813d7edc04a6879c795186069955b1fe7d8591adccc23f5f3e50",
+    "src/search/analytics.py": "04c671f887a15c9c406f265aa580f8c32d978292ff3bb44d06a4246ec13a972b",
+    "src/search/eval.py": "d0336af9497f6ebd5e0bcd1b535a0ef6e08fb3334da1159cb06c7fac5afb5524",
+    "src/search/demo.py": "547cfcbac893c09c7056967eaeb4969108a81a7e1076c134460e6e31ed1bffca",
+    "src/search/rank.py": "1593078cfeaea8194e24dcbe4f3ff21a6474d805ad32b2a49dbd7204681fc58f",
+    "src/search/knowledge.py": "98182b1e838fd39218adf0818aebf86159af259fae8686f33d859be1c0ba04f7",
+    "src/search/effect.py": "d2f6e95db9cf317d03d78f69da7e1ed382485df78f49ea917a877ee604b26543",
+    "web/index.html": "3819943ced99be45ef92876909bb6ea9cb1f2892eea5db9bfa9ec95bffec8253",
+    "web/style.css": "bfec80e143800b9cbeb1640fb4fb2ea01d807fd65200af00fc274e4f8cb7cb4d",
+    "web/app.js": "df2c2a57a0ce55e61c5af51c3b6d0ebd6d7e0181dcc0a406c610de298e390557",
+    "knowledge/aliases.yaml": "9ccb3701532c0864ff9ec465b3b7dcc0a46d486f950a27012579b3e8ba11dfbf",
+    "knowledge/relations.yaml": "470745eaa3bd94439ae566027aa0950e7a5b85cf423f587140c1c26828c715d3",
+    "knowledge/intents.yaml": "0b3410e37848a08a01c09200bb1d0112a6c4139c608e0250115e0b5a4bfa6d92",
+    "knowledge/promos.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "knowledge/prices.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "unchanged_data": {
+    "feed.xml": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+    "index/products.json": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+    "index/search.sqlite3": "7b1ba7d9b205f2eeb2eca3c8065a0a1a2aeb2ceb66bb7c05dfc4a7de2dcb2e74",
+    "index/metadata.json": "b40d49c937f07c22336ff9ad55ba286a04481d3dcbf35cbc61c8c75668c6b62a"
+  }
+}

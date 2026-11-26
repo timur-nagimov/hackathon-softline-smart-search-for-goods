@@ -37,7 +37,245 @@
       ],
       "exit": 0,
       "elapsed_seconds": 0.44766779197379947
+    },
+    "full-build": {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "-m",
+        "search.build",
+        "data/feed.xml",
+        "--output",
+        "data/qa-full-build"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 33.86605845903978
+    },
+    "eval": {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "-m",
+        "search.eval",
+        "--split",
+        "test",
+        "--latency-samples",
+        "10",
+        "--output",
+        "docs/qa/2026-11-26-1636/current-metrics.md",
+        "--json-output",
+        "docs/qa/2026-11-26-1636/current-metrics.json"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 392.43162749998737
+    },
+    "analytics": {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "-m",
+        "search.analytics",
+        "--metrics",
+        "docs/qa/2026-11-26-1636/current-metrics.json",
+        "--output",
+        "docs/qa/2026-11-26-1636/current-analytics.html"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 7.534169249935076
+    },
+    "catalog": {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "-m",
+        "search.catalog_audit",
+        "--index",
+        "data/index"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 8.00930375000462
+    },
+    "effect": {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "-m",
+        "search.effect",
+        "--index",
+        "data/index"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 4.125039207981899
+    },
+    "readme": {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "scripts/update_readme_metrics.py",
+        "--check"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.09883808402810246
+    },
+    "eval-empty": {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "-m",
+        "search.eval",
+        "--queries",
+        "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1193-e2-a1/docs/qa/2026-11-26-1636/empty-audit-control.csv",
+        "--output",
+        "docs/qa/2026-11-26-1636/must-not-exist.md",
+        "--json-output",
+        "docs/qa/2026-11-26-1636/must-not-exist.json"
+      ],
+      "exit": 1,
+      "elapsed_seconds": 22.051116165937856
+    },
+    "eval-wrong-split": {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "-m",
+        "search.eval",
+        "--split",
+        "nonsense"
+      ],
+      "exit": 2,
+      "elapsed_seconds": 0.09718437504488975
+    },
+    "analytics-mismatch": {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "-m",
+        "search.analytics",
+        "--index",
+        "data/qa-fixture-index",
+        "--output",
+        "docs/qa/2026-11-26-1636/mismatch-must-not-exist.html"
+      ],
+      "exit": 2,
+      "elapsed_seconds": 0.16388454101979733
+    },
+    "bench": {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "-m",
+        "search.bench",
+        "--iterations",
+        "5",
+        "--warmup",
+        "1",
+        "--output",
+        "docs/qa/2026-11-26-1636/full-bench.json"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 94.3598579170648
     }
   },
-  "artifacts": {}
+  "artifacts": {
+    "README.md": {
+      "exists": true,
+      "bytes": 8682,
+      "sha256": "91e2757d2953473b832b989180bd41ef91232220bc29c943bcc86892eac2da47"
+    },
+    "docs/pitch.md": {
+      "exists": true,
+      "bytes": 12130,
+      "sha256": "a420abd60bcde18140e7ebf17138399e9dd58916ce9eedeedf52f8f0cad3be69"
+    },
+    "reports/metrics.md": {
+      "exists": true,
+      "bytes": 24197,
+      "sha256": "1fd855139e776f45eff570fa5840f15f479a8654a89f0f906af8d47a04c4034c"
+    },
+    "reports/metrics.json": {
+      "exists": true,
+      "bytes": 6808250,
+      "sha256": "e23c5151820f734f1ddabff1423f3afe49d93cdd425827ab8c06284889c470b1"
+    },
+    "reports/analytics.html": {
+      "exists": true,
+      "bytes": 482719,
+      "sha256": "755311dfa98a4cde1a5d51442d5c465b52ebffb881851b40639c11c1e1682b2b"
+    },
+    "data/eval/queries.csv": {
+      "exists": true,
+      "bytes": 172098,
+      "sha256": "c8f7c5f369a0f205c0f1249d47795555e2fd85c5c251f5383abcd9296884239c"
+    },
+    "data/eval/challenge.csv": {
+      "exists": true,
+      "bytes": 26510,
+      "sha256": "391108ea2ecbdb6d8c09268fd27f4dd5449c98bdb6bce58a28b9f6ed2866e9ac"
+    },
+    "tests/fixtures/feed_sample.xml": {
+      "exists": true,
+      "bytes": 4213999,
+      "sha256": "33f98a92f94d4fa871f8dc2ee99bbfda8f709eef32926c0d96cf9b1c2c99f678"
+    }
+  },
+  "full_build_metadata": {
+    "products": 12538,
+    "variants": 136040,
+    "products_by_type": {
+      "\u0441\u043e\u0444\u0442": 4413,
+      "\u044d\u043b\u0435\u043a\u0442\u0440\u043e\u043d\u0438\u043a\u0430": 8125
+    },
+    "source_bytes": 291988701,
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+    "source": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1193-e2-a1/data/feed.xml",
+    "catalog_date": "2026-11-25 14:12",
+    "elapsed_seconds": 33.390754083986394,
+    "peak_rss_bytes": 1612169216,
+    "fts_weights": [
+      0.0,
+      10.0,
+      5.0,
+      3.0,
+      2.0,
+      1.0
+    ],
+    "knowledge": {
+      "path": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1193-e2-a1/knowledge/aliases.yaml",
+      "status": "loaded",
+      "aliases_available": true,
+      "alias_count": 26,
+      "indexed_alias_count": 27
+    }
+  },
+  "negative_outputs_absent": true
 }

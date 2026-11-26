@@ -181,3 +181,16 @@ def test_a3_suggestion_prefix_consumes_resolved_windows_server_scope(catalog):
     assert all(not card["product_key"].startswith("synthetic:") for card in result["products"])
     assert result["queries"][0]["sources"][0]["from"] == "windows server"
     assert all(card["url"] and card["explanation"] for card in result["products"])
+
+
+def test_a3_specific_source_prefix_beats_incidental_vendor_token():
+    # Synthetic reproduction of the SER vendor collision found in the full feed.
+    products = [
+        Product("synthetic:os", "Microsoft Windows Server 2025", "Microsoft Corporation"),
+        Product("synthetic:workflow", "Document Workflow", "SER"),
+    ]
+    result = understand("windows ser", products)
+    assert result.entities[0]["semantic_category"] == "server-software"
+    assert result.entities[0]["product_keys"] == ["synthetic:os"]
+    assert result.entities[0]["mechanism"] == "prefix"
+    assert understand("SER", products).entities[0]["vendor"] == "SER"

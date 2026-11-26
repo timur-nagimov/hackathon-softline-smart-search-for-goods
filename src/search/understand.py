@@ -437,7 +437,9 @@ def understand(
             and row.get("vendor")
             and _source_prefix(entity_text, phrase)
         ):
-            match = (95, "prefix")
+            # A specific multiword source completion wins over an incidental exact
+            # vendor token (e.g. SER in 'windows ser'), but not an exact product name.
+            match = (100, "prefix")
         if not match:
             continue
         score, label = match

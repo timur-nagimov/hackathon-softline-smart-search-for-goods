@@ -361,6 +361,11 @@ guards. Every new control verifies byte-identical input SHA-256 values afterward
 All alias experiments use disposable synthetic files; no genuine data was linked
 or changed.
 
+Final T-1147 validation after fetching and merging `origin/main` (already current):
+`bash scripts/check.sh` passed ruff and **1,654 tests in 210.57 seconds**, with one
+dependency deprecation warning. The complete diff contains only the three owned
+audit paths, and `git diff --check` passed. No shared wiring was needed.
+
 ```bash
 uv run --offline --no-sync pytest -q tests/test_full_index_fidelity_audit.py
 ```

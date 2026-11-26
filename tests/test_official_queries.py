@@ -99,6 +99,22 @@ def test_ac3_mechanisms_and_real_products(catalog, query, fragment):
     )
 
 
+@pytest.mark.parametrize(
+    ("query", "key"),
+    [
+        ("каспер", "group:3761"),
+        ("крипто про", "group:22268"),
+        ("макс патрол", "group:437421"),
+        ("астра линукс", "group:121231"),
+        ("фыекф дштгч", "group:121231"),
+        ("анидеск", "group:306539"),
+    ],
+)
+def test_ac3_curated_products_stay_in_top_four(catalog, query, key):
+    cards = search(query, catalog)["results"][:4]
+    assert key in {card["product_key"] for card in cards if card["relevant"]}
+
+
 def test_real_csp_version_and_kaspersky_term_devices(catalog):
     card = search("крипто про csp 5.0", catalog)["results"][0]
     assert "5.0" in card["variants"][0]["name"]

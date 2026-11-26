@@ -10,8 +10,9 @@ from collections.abc import Sequence
 from functools import lru_cache
 from pathlib import Path
 
+from search.knowledge import evidence, load_knowledge
 from search.models import Product, Variant
-from search.normalize import lemmas, normalize
+from search.normalize import compact, lemmas, normalize
 from search.understand import understand
 
 _POPULAR = "Популярное в категории"
@@ -210,6 +211,18 @@ def _select_variants(product: Product, constraints: dict) -> tuple[list[Variant]
 
 
 def _entity_match(product: Product, entity: dict) -> bool:
+    if family := entity.get("family"):
+        # Family vocabulary names an identity, not any product mentioning that
+        # family as a platform, compatibility target or support dependency.
+        name = re.sub(
+            r"^(?:(?:операционная система|программа|программное обеспечение|"
+            r"облачная платформа|лицензия) )+",
+            "",
+            normalize(product.name),
+        )
+        words = name.split()
+        if not any("".join(words[:end]) == compact(family) for end in range(1, len(words) + 1)):
+            return False
     if entity.get("product_key"):
         return product.product_key == entity["product_key"]
     if entity["kind"] == "vendor":
@@ -230,6 +243,16 @@ def search(
     """Return unique real cards; relevance is established before fallback padding."""
     products = list({p.product_key: p for p in products}.values())
     understanding = understand(query, products, knowledge_dir)
+    # The sourced catalogue vocabulary identifies preferred storefront products.
+    # Use those documented group identities within broad vendor/family scopes;
+    # proposed vocabulary is not evidence of merchandising preference.
+    curated = {
+        row["target"]: evidence(row)
+        for row in load_knowledge(knowledge_dir)
+        if row["type"] == "alias"
+        and row["target"].startswith("group:")
+        and row["evidence_status"] == "catalog_documented"
+    }
     normalized = understanding.normalized
     constraints = understanding.constraints
     entities = understanding.entities
@@ -355,6 +378,14 @@ def search(
         )
         selected = variants[0] if variants else None
         if relevant:
+            if (
+                product.product_key in curated
+                and entity
+                and (entity["kind"] in {"vendor", "category"} or entity.get("family"))
+                and all(value == "match" for value in status.values())
+            ):
+                components["catalog_preference"] = 50.0
+                reason += " Приоритет продукта из проверенного каталожного словаря."
             components["full_text"] += fts.get(product.product_key, 0) if entity else 0
             components["constraints"] = sum(
                 {"match": 10, "unknown": -20, "conflict": -150}[value] for value in status.values()
@@ -401,7 +432,13 @@ def search(
                     "url": selected.url if selected else None,
                     "picture": (selected.picture if selected else None) or product.picture,
                     "badges": [],
-                    "sources": understanding.sources if entity else [],
+                    "sources": (
+                        understanding.sources + [curated[product.product_key]]
+                        if components.get("catalog_preference")
+                        else understanding.sources
+                        if entity
+                        else []
+                    ),
                 },
             )
         )

@@ -4,6 +4,10 @@ import json
 import sqlite3
 from copy import deepcopy
 
+import pytest
+import yaml
+
+from search.knowledge import load_knowledge
 from search.models import Product, Variant
 from search.rank import search
 
@@ -228,3 +232,70 @@ def test_synthetic_fallback_is_curated_by_actual_category_without_claiming_relat
     assert related["score_components"]["category_context"] == 8
     assert response["relevant_count"] == 1
     assert response["recommendations"] == []
+
+
+@pytest.mark.parametrize("status", ["catalog_documented", "proposed"])
+def test_synthetic_vendor_preference_requires_documented_catalogue_evidence(tmp_path, status):
+    template = load_knowledge()[0]
+    rows = [
+        dict(
+            template,
+            type="alias",
+            source="suitevendor",
+            target="vendor:Example",
+            evidence_status="official_observed",
+            scope="Vendor identity",
+        ),
+        dict(
+            template,
+            type="alias",
+            source="Known Suite",
+            target="group:preferred",
+            evidence_status=status,
+            scope="Catalogue preferred product",
+        ),
+    ]
+    (tmp_path / "aliases.yaml").write_text(yaml.safe_dump({"schema_version": 1, "entries": rows}))
+    products = [
+        Product("group:preferred", "Known Suite", "Example", variants=[variant("unknown")]),
+        Product(
+            "group:stocked",
+            "Other Suite",
+            "Example",
+            variants=[variant("stocked", available=True, price=10)],
+        ),
+    ]
+    card = search("suitevendor", products, knowledge_dir=tmp_path)["results"][0]
+    if status == "catalog_documented":
+        assert card["product_key"] == "group:preferred"
+        assert card["score_components"]["catalog_preference"] == 50
+        assert any(source.get("evidence_status") == status for source in card["sources"])
+    else:
+        assert card["product_key"] == "group:stocked"
+        assert "catalog_preference" not in card["score_components"]
+    products[1].variants[0].name = "Other Suite на 12 пользователей"
+    card = search("suitevendor для 12 пользователей", products, knowledge_dir=tmp_path)["results"][
+        0
+    ]
+    assert card["product_key"] == "group:stocked"
+    assert card["constraint_status"] == {"users": "match"}
+
+
+def test_synthetic_family_alias_excludes_incidental_compatibility_but_named_product_survives():
+    products = [
+        Product("group:121231", "Astra Linux Special Edition"),
+        Product("synthetic:common", "Операционная система Astra Linux Common Edition"),
+        Product("synthetic:compatibility", "КриптоПро CSP для Astra Linux"),
+        Product("synthetic:support", "Техническая поддержка Astra Linux", product_type="услуга"),
+    ]
+    original = deepcopy(products)
+    cards = search("астра линукс", products)["results"]
+    assert {c["product_key"] for c in cards if c["relevant"]} == {
+        "group:121231",
+        "synthetic:common",
+    }
+    assert all(c["section"].startswith("Популярное") for c in cards[2:])
+    assert search("КриптоПро CSP для Astra Linux", products)["results"][0]["product_key"] == (
+        "synthetic:compatibility"
+    )
+    assert products == original

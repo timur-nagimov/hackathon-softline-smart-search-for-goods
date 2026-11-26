@@ -9,6 +9,7 @@ import cProfile
 import hashlib
 import importlib.util
 import json
+import os
 import platform
 import pstats
 import subprocess
@@ -176,7 +177,8 @@ def test_a2_alternating_raw_constraints_limits_and_nullable_sku_fields(tmp_path)
             )
 
 
-def test_a1_failed_audit_cannot_retain_success(tmp_path):
+def test_a1_failed_audit_cannot_retain_success(tmp_path, monkeypatch):
+    monkeypatch.setenv("PYTHONHASHSEED", "0")
     (tmp_path / "expected.json").write_text("{}")
     (tmp_path / "before.json").write_text('{"status": "measured", "payloads": {}}')
     with pytest.raises(AssertionError):
@@ -186,20 +188,46 @@ def test_a1_failed_audit_cannot_retain_success(tmp_path):
     assert "payloads" not in result
 
 
+@pytest.mark.parametrize("seed", [None, "1"])
+def test_a1_measurement_requires_fixed_hash_seed(tmp_path, monkeypatch, seed):
+    if seed is None:
+        monkeypatch.delenv("PYTHONHASHSEED", raising=False)
+    else:
+        monkeypatch.setenv("PYTHONHASHSEED", seed)
+    with pytest.raises(AssertionError, match="PYTHONHASHSEED=0"):
+        measure("before", tmp_path)
+    assert json.loads((tmp_path / "before.json").read_text())["status"] == "failed"
+
+
 def _measure(phase, root):
     import search.suggest as current
 
+    assert os.environ.get("PYTHONHASHSEED") == "0", "Run with PYTHONHASHSEED=0"
     expected = json.loads((root / "expected.json").read_text())
     observed = {name: digest(root / name) for name in expected}
-    assert expected == observed and len(expected) == 4
+    assert expected == observed and set(expected) == {
+        "feed.xml",
+        "index/products.json",
+        "index/search.sqlite3",
+        "index/metadata.json",
+    }
+    assert digest(root / "T1149-audit.json") == (
+        "745456975700527092a1abc66dc14083f4afb401287e96c11e35793338f51478"
+    )
     baseline_path = root / "suggest_before.py"
     module = module_at(baseline_path) if phase == "before" else current
     source_paths = sorted(Path("src/search").glob("*.py")) + sorted(Path("knowledge").glob("*"))
-    source_paths += [Path(__file__), baseline_path]
+    source_paths += [
+        Path(__file__),
+        baseline_path,
+        root / "expected.json",
+        root / "T1149-audit.json",
+    ]
     source_paths = [p for p in source_paths if p.is_file()]
     sources = {str(p): digest(p) for p in source_paths}
     old = json.loads((root / "T1149-audit.json").read_text())
     audit = old["unique_identity_fallback_first_use"]["queries"]
+    assert len(audit) == len(set(audit)) == 13
     queries = list(dict.fromkeys([*audit, *NOVEL, *SUGGEST_QUERIES]))
     start = perf_counter_ns()
     products = load_products(root / "index")
@@ -251,6 +279,7 @@ def _measure(phase, root):
         "phase": phase,
         "revision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "python": platform.python_version(),
+        "python_hash_seed": os.environ["PYTHONHASHSEED"],
         "machine": platform.platform(),
         "catalogue_products": len(products),
         "catalogue_variants": 136040,
@@ -276,6 +305,7 @@ def _measure(phase, root):
         assert before["status"] == "measured"
         assert before["source_sha256"] == sources
         assert before["machine"] == result["machine"] and before["python"] == result["python"]
+        assert before["python_hash_seed"] == result["python_hash_seed"] == "0"
         assert before["queries"] == queries
         assert before["payloads"] == payloads
         assert before["startup_payload"] == startup_payload
@@ -342,6 +372,7 @@ def write_report(root):
         "revision": after["revision"],
         "machine": after["machine"],
         "python": after["python"],
+        "python_hash_seed": after["python_hash_seed"],
         "catalogue": {
             "products": 12538,
             "variants": 136040,
@@ -354,7 +385,8 @@ def write_report(root):
         "inputs_unchanged_within_and_between_phases": before["source_sha256"]
         == after["source_sha256"],
         "method": (
-            "Fresh process per phase, same ordered inputs, cold vocabulary via аст; "
+            "Fresh process per phase with PYTHONHASHSEED=0, same ordered inputs, "
+            "cold vocabulary via аст; "
             "unique calls then three repeated rounds. Separate instrumented pass clears "
             "resolver and match caches; its times excluded from latency statistics. "
             "No held-out evaluation queries read."
@@ -406,9 +438,9 @@ def write_report(root):
         "artifact_sha256": manifest,
         "manifest_sha256": digest(root / "sha256-manifest.json"),
         "reproduce": [
-            "uv run --offline --no-sync python "
+            "PYTHONHASHSEED=0 uv run --offline --no-sync python "
             "tests/test_suggest_first_use_performance.py --phase before",
-            "uv run --offline --no-sync python "
+            "PYTHONHASHSEED=0 uv run --offline --no-sync python "
             "tests/test_suggest_first_use_performance.py --phase after",
         ],
     }

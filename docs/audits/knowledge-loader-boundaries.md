@@ -116,3 +116,18 @@ one unrelated current-audit prose control: its global ban on substring `497`
 matched timestamp `2026-11-26T14:29:08.154977+00:00`. All loader cases passed;
 the affected full-suggestion module also passed all 12 tests in isolation.
 This failed full run is not recorded as a successful project check.
+
+## Final integration verification (2026-11-26, attempt T-1145-e2-a2)
+
+After the reviewed T-1158 timestamp assertion fix merged, this branch fetched and
+merged `origin/main` in commit `90d7e45`. The required `bash scripts/check.sh`
+passed ruff and all 1,817 tests in 229.63 seconds, including all 168 loader audit
+cases, 71 existing understanding cases and 18 full-suggestion evidence audit
+cases. One dependency deprecation warning was emitted by FastAPI's test client.
+This successful run supersedes the failed integration run as the final observed
+check result; both runs remain dated historical observations.
+
+The explicit empty-selection control again exited 5 with 168 deselections, and
+the missing-test-file control exited 4 with no tests run. Neither is a successful
+audit. The complete owned diff was reviewed against A1/A2 and the review feedback;
+only the three assigned paths differ from main, with no shared wiring changes.

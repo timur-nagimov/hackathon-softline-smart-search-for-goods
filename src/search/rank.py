@@ -393,7 +393,12 @@ def _entity_match(product: Product, entity: dict) -> bool:
         return product.vendor == entity.get("vendor")
     if entity["kind"] == "category":
         # An explicitly resolved empty scope stays empty; ancestry cannot widen it.
-        return product.product_key in entity.get("product_keys", [])
+        return (
+            product.product_key in entity.get("product_keys", [])
+            and (entity.get("product_type") != "электроника"
+                 or not entity.get("vendor") or product.vendor == entity["vendor"])
+            and (not entity.get("product_type") or product.product_type == entity["product_type"])
+        )
     return False
 
 
@@ -408,7 +413,7 @@ def _resolved_entities(products: Sequence[Product], entities: list[dict]) -> dic
                 matched.setdefault(key, entity)
         elif entity["kind"] == "category":
             for key in entity.get("product_keys", []):
-                if key in by_key:
+                if key in by_key and _entity_match(by_key[key], entity):
                     matched.setdefault(key, entity)
         elif entity["kind"] == "vendor":
             for product in products:
@@ -512,6 +517,8 @@ def search(
                     if (entity.get("semantic_category") == "servers")
                     else " Соответствует области категории."
                 )
+                if entity.get("product_type") == "электроника" and entity.get("vendor"):
+                    reason += f" Вендор: «{entity['vendor']}»."
                 if entity.get("semantic_category") == "servers" and not _complete_server(product):
                     relevant = False
         elif not unavailable_identity and (not entities or accessory):

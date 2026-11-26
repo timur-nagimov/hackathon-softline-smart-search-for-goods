@@ -2,6 +2,7 @@
 
 Only external requests are aborted; local API responses are never substituted.
 """
+
 import argparse
 import hashlib
 import json
@@ -16,14 +17,34 @@ from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 QUERIES = [
-    "astra linux", "Microsoft Office для дома и бизнеса", "kaspersky small office security",
-    "крипто про csp 5.0", "anydesk", "кибер бэкап", "сканер-вс", "мтс", "max patrol", "365",
-    "крипто про csp 4.0 на 2 года", "AnyDesk Solo на 3 пользователя",
-    "антивирус на 17 устройств на 2 года", "офис на 13 человек на линуксе",
+    "astra linux",
+    "Microsoft Office для дома и бизнеса",
+    "kaspersky small office security",
+    "крипто про csp 5.0",
+    "anydesk",
+    "кибер бэкап",
+    "сканер-вс",
+    "мтс",
+    "max patrol",
+    "365",
+    "крипто про csp 4.0 на 2 года",
+    "AnyDesk Solo на 3 пользователя",
+    "антивирус на 17 устройств на 2 года",
+    "офис на 13 человек на линуксе",
     "межгалактический чайник из мармелада",
 ]
-EXPECTED = ["group:121231", "group:391338", "group:3761", "group:22268", "group:306539",
-            None, "group:46421", None, "group:437421", "group:165034"]
+EXPECTED = [
+    "group:121231",
+    "group:391338",
+    "group:3761",
+    "group:22268",
+    "group:306539",
+    None,
+    "group:46421",
+    None,
+    "group:437421",
+    "group:165034",
+]
 EXPECTED_HASHES = {
     "feed.xml": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
     "products.json": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
@@ -38,12 +59,25 @@ def sha(path):
 def summarize(data):
     """Never inherit historical success from an empty or failed rerun."""
     flows = data.get("flows", [])
-    complete = len(flows) == 30 and all(f.get("cards_ok") for f in flows)
-    cleanup = all(data.get(k) is True for k in
-                  ("browser_closed", "server_closed", "port_refuses_connection"))
-    return {"flow_count": len(flows),
-            "cards_pass": sum(bool(f.get("cards_ok")) for f in flows),
-            "complete": complete and cleanup and not data.get("error")}
+    complete = (
+        {(f.get("layout"), f.get("query")) for f in flows}
+        == {(layout, q) for layout in ("desktop", "mobile") for q in QUERIES}
+        and len(flows) == 30
+        and all(f.get("cards_ok") for f in flows)
+        and all(
+            len(data.get(k, [])) == 2
+            for k in ("licence", "site", "escape", "latest_query", "suggestion_selection")
+        )
+        and not data.get("page_errors")
+    )
+    cleanup = all(
+        data.get(k) is True for k in ("browser_closed", "server_closed", "port_refuses_connection")
+    )
+    return {
+        "flow_count": len(flows),
+        "cards_pass": sum(bool(f.get("cards_ok")) for f in flows),
+        "complete": complete and cleanup and not data.get("error"),
+    }
 
 
 def observe_cards(page):
@@ -62,27 +96,39 @@ def run(index, out):
     from playwright.sync_api import expect, sync_playwright
 
     out.mkdir(parents=True, exist_ok=True)
-    data = {"date_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-            "flows": [], "external_aborted": [], "responses": [], "page_errors": [],
-            "browser_closed": False, "server_closed": False,
-            "index_mode": "full genuine JSON export; optional FTS absent",
-            "mocked_api_responses": False, "network_images_loaded": False}
+    data = {
+        "date_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "flows": [],
+        "external_aborted": [],
+        "responses": [],
+        "page_errors": [],
+        "browser_closed": False,
+        "server_closed": False,
+        "index_mode": "full genuine JSON export; optional FTS absent",
+        "mocked_api_responses": False,
+        "network_images_loaded": False,
+    }
     proc = None
     port = None
     try:
         data["head"] = subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-        data["source_hashes"] = {str(p.relative_to(ROOT)): sha(p) for folder in
-                                 (ROOT / "src/search", ROOT / "web", ROOT / "knowledge")
-                                 for p in sorted(folder.rglob("*"))
-                                 if p.is_file() and "__pycache__" not in p.parts}
+            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
+        ).strip()
+        data["source_hashes"] = {
+            str(p.relative_to(ROOT)): sha(p)
+            for folder in (ROOT / "src/search", ROOT / "web", ROOT / "knowledge")
+            for p in sorted(folder.rglob("*"))
+            if p.is_file() and "__pycache__" not in p.parts
+        }
         data["audit_sha256"] = sha(__file__)
         data["input_hashes"] = {name: sha(index.parent / name) for name in EXPECTED_HASHES}
         if data["input_hashes"] != EXPECTED_HASHES:
             raise ValueError("Full feed/products differ from independent lead handoff #1647")
         products = json.loads(index.read_text())
-        data["population"] = {"products": len(products),
-                              "variants": sum(len(p["variants"]) for p in products)}
+        data["population"] = {
+            "products": len(products),
+            "variants": sum(len(p["variants"]) for p in products),
+        }
         del products
         with socket.socket() as sock:
             sock.bind(("127.0.0.1", 0))
@@ -93,12 +139,20 @@ def run(index, out):
         baseline.mkdir(exist_ok=True)
         if any(baseline.iterdir()):
             raise ValueError("Missing-site control directory must be empty")
-        env = dict(os.environ, SEARCH_INDEX_DIR=str(index.resolve()),
-                   SEARCH_BASELINE_DIR=str(baseline.resolve()))
+        env = dict(
+            os.environ,
+            SEARCH_INDEX_DIR=str(index.resolve()),
+            SEARCH_BASELINE_DIR=str(baseline.resolve()),
+        )
         with (out / "server.log").open("w") as log:
-            proc = subprocess.Popen(["bash", "scripts/demo.sh", "--port", str(port)],
-                                    cwd=ROOT, env=env, stdout=log, stderr=log,
-                                    start_new_session=True)
+            proc = subprocess.Popen(
+                ["bash", "scripts/demo.sh", "--port", str(port)],
+                cwd=ROOT,
+                env=env,
+                stdout=log,
+                stderr=log,
+                start_new_session=True,
+            )
             deadline = time.monotonic() + 90
             while True:
                 try:
@@ -108,14 +162,24 @@ def run(index, out):
                 except OSError:
                     if proc.poll() is not None or time.monotonic() > deadline:
                         raise RuntimeError("Demo failed readiness; see server.log") from None
-                    time.sleep(.2)
+                    time.sleep(0.2)
             with sync_playwright() as pw:
-                browser = pw.chromium.launch(headless=True, timeout=20000)
-                data["browser"] = {"name": "Chromium", "version": browser.version,
-                                   "headless": True, "mobile": "390x844 viewport emulation"}
+                browser = pw.chromium.launch(
+                    headless=True,
+                    timeout=20000,
+                    executable_path=os.environ.get("AUDIT_CHROMIUM_EXECUTABLE"),
+                )
+                data["browser"] = {
+                    "name": "Chromium",
+                    "version": browser.version,
+                    "headless": True,
+                    "mobile": "390x844 viewport emulation",
+                }
                 try:
-                    for layout, viewport in (("desktop", {"width": 1440, "height": 1000}),
-                                             ("mobile", {"width": 390, "height": 844})):
+                    for layout, viewport in (
+                        ("desktop", {"width": 1440, "height": 1000}),
+                        ("mobile", {"width": 390, "height": 844}),
+                    ):
                         context = browser.new_context(viewport=viewport)
                         page = context.new_page()
                         page.set_default_timeout(20000)
@@ -124,15 +188,16 @@ def run(index, out):
                             if route.request.url.startswith(origin + "/"):
                                 route.continue_()
                             else:
-                                data["external_aborted"].append({"url": route.request.url,
-                                                                 "type": route.request.resource_type})
+                                data["external_aborted"].append(
+                                    {"url": route.request.url, "type": route.request.resource_type}
+                                )
                                 route.abort()
 
                         context.route("**/*", route_request)
                         page.on("pageerror", lambda error: data["page_errors"].append(str(error)))
                         payloads = {}
 
-                        def response_seen(response):
+                        def response_seen(response, payloads=payloads, layout=layout):
                             parsed = urlparse(response.url)
                             if parsed.path not in ("/search", "/suggest"):
                                 return
@@ -142,17 +207,24 @@ def run(index, out):
                                 q = parse_qs(parsed.query).get("q", [""])[0]
                                 mode = parse_qs(parsed.query).get("mode", ["smart"])[0]
                                 payloads[(parsed.path, q, mode)] = payload
-                                data["responses"].append({"layout": layout, "url": response.url,
-                                                          "status": response.status,
-                                                          "sha256": hashlib.sha256(body).hexdigest()})
+                                data["responses"].append(
+                                    {
+                                        "layout": layout,
+                                        "url": response.url,
+                                        "status": response.status,
+                                        "sha256": hashlib.sha256(body).hexdigest(),
+                                    }
+                                )
                             except Exception as error:
-                                data["responses"].append({"url": response.url, "aborted": str(error)})
+                                data["responses"].append(
+                                    {"url": response.url, "aborted": str(error)}
+                                )
 
                         page.on("response", response_seen)
                         page.goto(origin)
                         query = page.locator("#query")
 
-                        def search(q):
+                        def search(q, query=query, page=page, payloads=payloads):
                             query.fill(q)
                             query.press("Enter")
                             expect(page.locator("#status")).to_contain_text(f"«{q}» ·")
@@ -162,12 +234,20 @@ def run(index, out):
                         expect(page.locator("#suggestions")).to_be_visible()
                         prefix = page.locator("#suggestions").inner_text()
                         query.press("ArrowDown")
-                        selected = page.locator('[role="option"][aria-selected="true"]').inner_text()
+                        selected = page.locator(
+                            '[role="option"][aria-selected="true"]'
+                        ).inner_text()
                         query.press("Enter")
                         expect(page.locator("#results .card").first).to_be_visible()
                         data.setdefault("suggestion_selection", []).append(
-                            {"layout": layout, "prefix": "а", "groups": prefix,
-                             "selected": selected, "query": query.input_value()})
+                            {
+                                "layout": layout,
+                                "prefix": "а",
+                                "groups": prefix,
+                                "selected": selected,
+                                "query": query.input_value(),
+                            }
+                        )
                         query.fill("аст")
                         expect(page.locator("#suggestions")).to_be_visible()
                         page.screenshot(path=str(out / f"{layout}-suggestions.png"))
@@ -178,20 +258,36 @@ def run(index, out):
                         for number, q in enumerate(QUERIES):
                             payload = search(q)
                             cards = observe_cards(page)
-                            flow = {"layout": layout, "query": q, "cards": cards,
-                                    "understanding": payload.get("understanding"),
-                                    "catalog": payload.get("catalog"),
-                                    "recommendations": [
-                                        {k: r.get(k) for k in ("product_key", "name", "relation",
-                                                              "source", "date", "reason")}
-                                        for r in payload.get("recommendations", [])],
-                                    "recommendations_visible": page.locator(
-                                        "#recommendations").is_visible(),
-                                    "understanding_visible": page.locator(
-                                        "#understanding").inner_text(),
-                                    "cards_ok": len(cards) >= 4 and
-                                    len({c["key"] for c in cards}) == len(cards) and
-                                    all(c["reason"] and c["section"] for c in cards)}
+                            flow = {
+                                "layout": layout,
+                                "query": q,
+                                "cards": cards,
+                                "understanding": payload.get("understanding"),
+                                "catalog": payload.get("catalog"),
+                                "recommendations": [
+                                    {
+                                        k: r.get(k)
+                                        for k in (
+                                            "product_key",
+                                            "name",
+                                            "relation",
+                                            "source",
+                                            "date",
+                                            "reason",
+                                        )
+                                    }
+                                    for r in payload.get("recommendations", [])
+                                ],
+                                "recommendations_visible": page.locator(
+                                    "#recommendations"
+                                ).is_visible(),
+                                "understanding_visible": page.locator(
+                                    "#understanding"
+                                ).inner_text(),
+                                "cards_ok": len(cards) >= 4
+                                and len({c["key"] for c in cards}) == len(cards)
+                                and all(c["reason"] and c["section"] for c in cards),
+                            }
                             if number < 10:
                                 target = EXPECTED[number]
                                 flow["expected_first"] = target
@@ -202,11 +298,18 @@ def run(index, out):
                             if number == 3:
                                 product = payload["results"][0]
                                 variants = product["variants"]
-                                initial = next(v for v in variants
-                                               if v["sku"] == product["selected_sku"])
-                                other = next((i for i, v in enumerate(variants)
-                                              if v["url"] != initial["url"] and
-                                              v["price"] != initial["price"]), None)
+                                initial = next(
+                                    v for v in variants if v["sku"] == product["selected_sku"]
+                                )
+                                other = next(
+                                    (
+                                        i
+                                        for i, v in enumerate(variants)
+                                        if v["url"] != initial["url"]
+                                        and v["price"] != initial["price"]
+                                    ),
+                                    None,
+                                )
                                 assert other is not None, "No genuine differing price/link variant"
                                 card = page.locator("#results .card").first
                                 before = observe_cards(page)[0]
@@ -214,11 +317,17 @@ def run(index, out):
                                 after = observe_cards(page)[0]
                                 assert after["link"] == variants[other]["url"]
                                 assert before["price"] != after["price"]
-                                assert f'SKU: {variants[other]["sku"]}' in after["parameters"]
-                                data.setdefault("licence", []).append({"layout": layout,
-                                    "before": before, "after": after,
-                                    "api_badges": product["badges"],
-                                    "initial_variant": initial, "chosen_variant": variants[other]})
+                                assert f"SKU: {variants[other]['sku']}" in after["parameters"]
+                                data.setdefault("licence", []).append(
+                                    {
+                                        "layout": layout,
+                                        "before": before,
+                                        "after": after,
+                                        "api_badges": product["badges"],
+                                        "initial_variant": initial,
+                                        "chosen_variant": variants[other],
+                                    }
+                                )
                                 page.screenshot(path=str(out / f"{layout}-licence.png"))
                         query.fill("anydesk")
                         query.press("Enter")
@@ -227,17 +336,28 @@ def run(index, out):
                         expect(page.locator("#status")).to_contain_text("«astra linux» ·")
                         page.wait_for_timeout(700)
                         assert observe_cards(page)[0]["key"] == "group:121231"
-                        data.setdefault("latest_query", []).append({"layout": layout,
-                            "status": page.locator("#status").inner_text(),
-                            "first": observe_cards(page)[0]["key"],
-                            "limit": "Natural request race only; no forced response ordering"})
+                        data.setdefault("latest_query", []).append(
+                            {
+                                "layout": layout,
+                                "status": page.locator("#status").inner_text(),
+                                "first": observe_cards(page)[0]["key"],
+                                "limit": "Natural request race only; no forced response ordering",
+                            }
+                        )
                         page.locator('input[value="site"]').check()
                         expect(page.locator("#status")).to_contain_text("Выдача сайта недоступна")
                         assert query.input_value() == "astra linux"
                         assert page.locator("#results .card").count() == 0
-                        data.setdefault("site", []).append({"layout": layout,
-                            "query": query.input_value(), "status": page.locator("#status").inner_text(),
-                            "baseline": payloads[("/search", "astra linux", "site")]["baseline"]})
+                        data.setdefault("site", []).append(
+                            {
+                                "layout": layout,
+                                "query": query.input_value(),
+                                "status": page.locator("#status").inner_text(),
+                                "baseline": payloads[("/search", "astra linux", "site")][
+                                    "baseline"
+                                ],
+                            }
+                        )
                         page.screenshot(path=str(out / f"{layout}-site-unavailable.png"))
                         page.locator('input[value="smart"]').check()
                         expect(page.locator("#results .card").first).to_be_visible()

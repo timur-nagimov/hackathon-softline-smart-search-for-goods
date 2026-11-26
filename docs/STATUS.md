@@ -1,7 +1,9 @@
 # Requirement evidence ledger
 
-Snapshot: **2026-11-26 12:03 UTC**. Requirement authority: [SPEC §§0–7](../SPEC.md).
-Checked main: `0a07f1b3aac31db1bc9db4884454aa8c0f5f54c4` (T-1001 skeleton).
+Initial snapshot: **2026-11-26 12:03 UTC**, refreshed after the required main merge
+on the same date. Requirement authority: [SPEC §§0–7](../SPEC.md).
+Initial checked main: `0a07f1b3aac31db1bc9db4884454aa8c0f5f54c4` (T-1001 skeleton).
+Latest checked main: `9bad5ea` (T-1003 vocabulary and T-1017 ownership curation merged).
 This is a dated snapshot, not a live board. T-1019 owns updates to this ledger and
 [organiser Q&A](qa.md); later changes require this owner or a follow-up task.
 T-1015 owns final README, pitch and their documentation consistency test.
@@ -19,7 +21,8 @@ Sources for ownership/status: agflow `get_goal`, `list_tasks`, `get_task T-1002`
 `get_task T-1016`, read on the snapshot date, fetched `origin/main`, and lead update
 #1095 received during drafting. That update reports T-1002/T-1004 submitted and
 T-1003/T-1005 under review; these reports do not change locally verified evidence.
-No full product AC is verified yet. Only the foundation is verified.
+No full product AC is verified yet. Foundation and vocabulary data checks are verified;
+query interpretation and ranking remain unbuilt.
 
 ## Observed foundation
 
@@ -28,6 +31,7 @@ No full product AC is verified yet. Only the foundation is verified.
 | E1 | `bash scripts/check.sh` | Ruff passed; **25 passed in 9.19s**, Python 3.15.0, offline/no-sync. These are skeleton tests, using explicitly synthetic catalogue objects. They cover model round trips, repeated parameters, price validation, paths, scripts, FTS5 availability and one-shot landing HTTP. No real-feed search quality or latency measured. |
 | E2 | `bash scripts/demo.sh --smoke` | Exit 0; `HTTP/1.0 200 OK`, Russian landing page and scenario printed once, no server left running. Page explicitly says search/catalogue come next. This is not the F7 search UI or AC-11 endpoint evidence. |
 | E3 | `git rev-parse HEAD origin/main` | Both equal the checked main revision above before these documentation changes. Only T-1001 is merged on the board at this snapshot. |
+| E4 | After `git fetch origin main` and `git merge origin/main`: `bash scripts/check.sh` | Ruff passed; **71 passed in 0.96s** (25 skeleton + 46 vocabulary data-contract cases). T-1003 files and T-1017 curation now merged. Offline checks validate typed/directed provenance, evidence-status distinctions and vocabulary integrity; they do not reverify live sources or prove query/ranking behavior. |
 
 The installed dependency/model contracts and planned interfaces are in
 [architecture.md](architecture.md). `products.json` and SQLite FTS5 are contracts,
@@ -43,7 +47,7 @@ from SPEC are required/planned checks, not claims those files currently exist.
 | --- | --- | --- | --- |
 | AC-1 | T-1009; T-1004 labels, T-1007/T-1008 dependencies | All ten §1.2 organiser queries → specified product first, keyed by product identity rather than canonical URL. `кибер бэкап` → first four from category 1033, vendor Киберпротект; `мтс` → МТС Линк products first. | **Pending**, ranking dependency-blocked. Run planned `tests/test_official_queries.py` after implementation; no search outputs observed. |
 | AC-2 | T-1008 + T-1009 | `сервер`, `серверы`, `купить сервер` → top four complete servers, excluding chassis/software. `ПО для сервера`, `windows server`, `серверная лицензия`, `альт сервер` → software. | **Pending**, query/rank dependencies blocked. Future intent/rank tests must inspect product types and full-server categories, not word matches alone. |
-| AC-3 | T-1003 + T-1008 + T-1009; T-1004 labels | `антивирь`, `винда`, `офис`, `мдаемон`, `астра линукс`, `фыекф дштгч`, `каспер`, `крипто про`, `макс патрол`, `кибербэкап`, `анидеск`, `офис 365`, `р7 офис`, `мой офис` → expected product in top four and an explanation naming alias/layout/transliteration/typo mechanism. | **Pending**. T-1003 submitted for review, not merged/verified here. Future acceptance-tagged corpus tests must check both identity and mechanism. |
+| AC-3 | T-1003 + T-1008 + T-1009; T-1004 labels | `антивирь`, `винда`, `офис`, `мдаемон`, `астра линукс`, `фыекф дштгч`, `каспер`, `крипто про`, `макс патрол`, `кибербэкап`, `анидеск`, `офис 365`, `р7 офис`, `мой офис` → expected product in top four and an explanation naming alias/layout/transliteration/typo mechanism. | **Pending** runtime behavior. T-1003 vocabulary merged and data-contract tests verified (E4); this does not prove top-four retrieval. Future acceptance-tagged corpus tests must check both identity and mechanism. |
 | AC-4 | T-1009 | Every nonempty corpus query and random string → ≥4 distinct real product keys, every card with section and explanation; gibberish → honest «Популярное» section, no exact-match claim. | **Pending**, rank blocked. Future property tests also try novel `жжж-91827?!` and verify deduplication. A catalogue with fewer than four products cannot justify invented rows (shared contract). |
 | AC-5 | T-1008 + T-1009 | `крипто про csp 5.0` → 5.0 variants above 4.0; requested term/device count → matching SKU selected in card, with its price. | **Pending**. Future tests include novel `антивирус на 17 устройств на 2 года` and verify preserved constraints before ranking. Model serialization of constraints alone (E1) does not prove extraction or SKU selection. |
 | AC-6 | T-1006 + T-1010 | `astra linux` → ≥3 related products from ≥2 categories, each source/date; `microsoft office` → МойОфис and Р7-Офис alternatives with reason. All knowledge links resolve to real catalogue products. | **Pending**, recommendation dependencies blocked. Future integrity and recommendation tests must distinguish certified compatibility from task complements. |
@@ -60,7 +64,7 @@ from SPEC are required/planned checks, not claims those files currently exist.
 | Feature | Planned owners / board state at snapshot | Required observable behavior and pending evidence |
 | --- | --- | --- |
 | F1 index | T-1002 submitted; T-1007 blocked on T-1002 | Streaming full feed → software grouped by group_id, hardware by URL; product/variant fidelity, normalized vendors, category paths, known minimum price/availability. `search.build` writes products.json + search.sqlite3; full-feed build <10min, memory <2GB. Fixture coverage/size and full-feed measurements pending. |
-| F2 understanding | T-1003 submitted; T-1008 blocked on T-1003 | Normalization (case, ё, punctuation, spacing, split/join), morphology, layout/translit, sourced typed relations, thresholded typos with exact-match priority; intent and version/year/term/users/devices/OS/licence constraints. Rules work without optional LLM keys; optional LLM uses schema/timeout/fallback. AC-2/3/5 pending. |
+| F2 understanding | T-1003 merged, data checks verified E4; T-1008 pending implementation | Normalization (case, ё, punctuation, spacing, split/join), morphology, layout/translit, sourced typed relations, thresholded typos with exact-match priority; intent and version/year/term/users/devices/OS/licence constraints. Rules work without optional LLM keys; optional LLM uses schema/timeout/fallback. AC-2/3/5 pending. |
 | F3 ranking | T-1009 blocked on T-1002/1003/1007/1008/1004 | Entity + weighted FTS5 BM25 + fuzzy candidates, explainable exact > alias > typo > FTS > optional semantic scores; products rather than SKUs, honest sections and explanations, ≥4 distinct cards, licence-aware selection. AC-1–5 pending. Embeddings optional and only after measured improvement. |
 | F4 recommendations | T-1006 working; T-1010 blocked on T-1002/1006/1007 | Sourced compatibility; reasoned OS/office/AV/backup, CSP/token, remote-access, backup/storage and scanner/endpoint task bundles; caveated domestic alternatives, safe promos/comparisons. No order-frequency claims without orders. AC-6/7 pending. |
 | F5 suggestions | T-1011 blocked on T-1003/1007/1008 | `/suggest?q=` from first character, corrected layout/typos; separate queries/categories/products, prices/images; full-index p95 <50ms. AC-8 pending. |
@@ -125,7 +129,7 @@ uv run python -m search.analytics
 ```
 
 Then `bash scripts/check.sh` must include the feature owners' acceptance tests, not
-just the current 25 foundation tests. Inspect `reports/metrics.md`,
+just the 25 foundation tests or 46 vocabulary data cases. Inspect `reports/metrics.md`,
 `reports/analytics.html`, provenance and the pitch. Once API integration lands, use
 TestClient tests for `/`, `/search?q=сервер`, `/suggest?q=аст` and the site toggle;
 `bash scripts/demo.sh --smoke` must remain a one-shot entry check. A launch of a
@@ -155,6 +159,7 @@ for prefix, count in [('AC-', 13), ('F', 8)]:
         assert re.search(r'T-10\d{2}', rows[0]), rows[0]
         assert re.search(r'Pending|Blocked|pending|blocked', rows[0]), rows[0]
 assert '25 passed in 9.19s' in status and 'HTTP/1.0 200 OK' in status
+assert '71 passed in 0.96s' in status and '9bad5ea' in status
 assert 'T-1016' in status and '5,079,397' in status and '4,213,999' in status
 questions = spec.split('## 6. Вопросы организаторам', 1)[1].split('## 7.', 1)[0]
 questions = re.findall(r'^\d+\. (.+)$', questions, re.M)

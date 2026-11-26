@@ -104,3 +104,22 @@ def test_a3_invalid_offer_does_not_silently_drop_data(tmp_path, fragment):
     )
     with pytest.raises(ValueError):
         parse_feed(synthetic_feed(tmp_path, offer))
+
+
+def test_a1_a3_genuine_standard_doctype_is_inert(tmp_path):
+    path = synthetic_feed(
+        tmp_path,
+        '<offer id="a" group_id="2"><name>SKU</name>'
+        "<url>https://example.test/sku</url><categoryId>1</categoryId></offer>",
+    )
+    # This deliberately invalid external DTD would fail if the parser loaded it.
+    (tmp_path / "shops.dtd").write_text("THIS MUST NEVER BE PARSED AS A DTD")
+    path.write_text('<!DOCTYPE yml_catalog SYSTEM "shops.dtd">' + path.read_text())
+    assert parse_feed(path)[0].name == "Long untruncated product"
+    path.write_text(
+        path.read_text().replace(
+            'SYSTEM "shops.dtd">', 'SYSTEM "shops.dtd" [<!ENTITY x "injected">]>'
+        )
+    )
+    with pytest.raises(ValueError, match="inert"):
+        parse_feed(path)

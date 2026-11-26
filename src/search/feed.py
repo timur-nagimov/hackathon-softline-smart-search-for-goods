@@ -71,7 +71,7 @@ def _variant(offer) -> Variant:
 
 
 def parse_feed(path: str | Path) -> list[Product]:
-    """Release XML subtrees while retaining all SKUs. Reject DTDs and entities."""
+    """Release XML subtrees; accept inert shops.dtd, never load it or entities."""
     categories: dict[str, Category] = {}
     products: dict[str, Product] = {}
     context = etree.iterparse(
@@ -88,8 +88,13 @@ def parse_feed(path: str | Path) -> list[Product]:
             root = element
             if root.tag != "yml_catalog":
                 raise ValueError("Expected yml_catalog")
-        if root.getroottree().docinfo.doctype:
-            raise ValueError("DTD declarations are not accepted")
+        info = root.getroottree().docinfo
+        if info.doctype and (
+            info.system_url != "shops.dtd"
+            or info.public_id
+            or (info.internalDTD is not None and list(info.internalDTD.iterentities()))
+        ):
+            raise ValueError("Only the inert standard shops.dtd declaration is accepted")
         if event != "end" or element.tag not in {"category", "offer"}:
             continue
         if element.tag == "category":

@@ -1,0 +1,16 @@
+{
+  "label": "Explicitly synthetic independently counted ledger; no measured sales or FX rates",
+  "currency_rows": {"RUB": 2, "RUR": 3, "USD": 3, "EUR": 2, "GBP": 1, "JPY": 1},
+  "positive_currency_rows": {"RUB": 2, "RUR": 2, "USD": 1, "EUR": 1},
+  "zero_currency_rows": {"USD": 2, "JPY": 1},
+  "missing_currency_rows": {"EUR": 1, "GBP": 1, "RUR": 1},
+  "unique_skus": ["K", "U", "V", "W", "X", "Y", "Z"],
+  "conflicts": [
+    {"sku": "X", "reason": "contradictory_known_price_or_currency", "known_evidence": [{"amount": 19, "currency": "EUR"}, {"amount": 19, "currency": "USD"}]},
+    {"sku": "Y", "reason": "contradictory_known_price_or_currency", "known_evidence": [{"amount": 75, "currency": "RUB"}, {"amount": 90, "currency": "RUB"}]}
+  ],
+  "sparse": {"raw": 12, "raw_known": 6, "raw_unknown": 6, "unique": 7, "known": 1, "unknown": 4, "excluded": 2, "proxy": 37.5},
+  "no_eligible": {"raw": 12, "raw_known": 4, "raw_unknown": 8, "unique": 7, "known": 0, "unknown": 5, "excluded": 2, "proxy": null},
+  "sparse_period_revenue": [{"low": 1125, "high": 2250}, {"low": 2812.5, "high": 5625}, {"low": 5625, "high": 11250}],
+  "period_orders": [{"low": 30, "high": 60}, {"low": 75, "high": 150}, {"low": 150, "high": 300}]
+}

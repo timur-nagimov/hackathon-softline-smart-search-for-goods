@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Explicitly synthetic, never a Softline feed or measured business evidence. -->
+<yml_catalog date="2026-11-27 00:00">
+  <shop>
+    <categories>
+      <category id="root">Synthetic software</category>
+      <category id="a" parentId="root">Synthetic family A</category>
+      <category id="b" parentId="root">Synthetic family B</category>
+      <category id="c" parentId="root">Synthetic family C</category>
+    </categories>
+    <offers>
+      <offer id="K" group_id="a"><name>Synthetic anchor</name><url>https://example.test/K-rub</url><categoryId>root</categoryId><price>37.50</price><currencyId>RUB</currencyId></offer>
+      <offer id="K" group_id="b"><name>Synthetic anchor repeat</name><url>https://example.test/K-rur</url><categoryId>root</categoryId><price>37.50</price><currencyId>RUR</currencyId></offer>
+      <offer id="K" group_id="c"><name>Synthetic unknown repeat</name><url>https://example.test/K-zero</url><categoryId>root</categoryId><price>0.00</price><currencyId>USD</currencyId></offer>
+      <offer id="X" group_id="a"><name>Synthetic currency conflict USD</name><url>https://example.test/X-usd</url><categoryId>root</categoryId><price>19</price><currencyId>USD</currencyId></offer>
+      <offer id="X" group_id="b"><name>Synthetic currency conflict EUR</name><url>https://example.test/X-eur</url><categoryId>root</categoryId><price>19</price><currencyId>EUR</currencyId></offer>
+      <offer id="Y" group_id="a"><name>Synthetic amount conflict RUB</name><url>https://example.test/Y-rub</url><categoryId>root</categoryId><price>75</price><currencyId>RUB</currencyId></offer>
+      <offer id="Y" group_id="b"><name>Synthetic amount conflict RUR</name><url>https://example.test/Y-rur</url><categoryId>root</categoryId><price>90</price><currencyId>RUR</currencyId></offer>
+      <offer id="U" group_id="a"><name>Synthetic zero USD</name><url>https://example.test/U-zero</url><categoryId>root</categoryId><price>0</price><currencyId>USD</currencyId></offer>
+      <offer id="U" group_id="b"><name>Synthetic missing EUR</name><url>https://example.test/U-missing</url><categoryId>root</categoryId><currencyId>EUR</currencyId></offer>
+      <offer id="V" group_id="c"><name>Synthetic missing GBP</name><url>https://example.test/V</url><categoryId>root</categoryId><currencyId>GBP</currencyId></offer>
+      <offer id="W" group_id="c"><name>Synthetic zero JPY</name><url>https://example.test/W</url><categoryId>root</categoryId><price>0</price><currencyId>JPY</currencyId></offer>
+      <offer id="Z" group_id="c"><name>Synthetic missing RUR</name><url>https://example.test/Z</url><categoryId>root</categoryId><currencyId>RUR</currencyId></offer>
+    </offers>
+  </shop>
+</yml_catalog>

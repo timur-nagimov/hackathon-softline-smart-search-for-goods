@@ -1,0 +1,6 @@
+All ten organiser checks pass in clean/full; empty control fails honestly
+сервер Dell [('Инферит', True), ('Инферит', True), ('Инферит', True), ('Инферит', True)]
+сервер DEPO [('DEPO', True), ('DEPO', True), ('DEPO', True), ('DEPO', True)]
+сервер INFERIT [('Инферит', True), ('Инферит', True), ('Инферит', True), ('Инферит', True)]
+ноутбук Lenovo [('LENOVO', True), ('LENOVO', True), ('LENOVO', True), ('LENOVO', True)]
+коммутатор D-Link [('D-LINK', True), ('D-LINK', True), ('D-LINK', True), ('D-LINK', True)]

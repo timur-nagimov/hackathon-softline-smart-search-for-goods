@@ -1,0 +1,3 @@
+8803f7f Merge T-1153: Preserve unresolved qualified identity through retrieval
+b21ff4f Merge T-1191: Expose measured intent failures in analytics
+2a2af5d Merge T-1188: Keep sourced alternatives when purchase constraints are added

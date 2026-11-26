@@ -1,0 +1,43 @@
+{
+  "head": "ea6d8ce906f8727db38945f74f3a6288a2c1fc7c",
+  "commands": {
+    "bad-port": {
+      "command": [
+        "bash",
+        "scripts/demo.sh",
+        "--port",
+        "0"
+      ],
+      "exit": 2,
+      "elapsed_seconds": 0.5623846249654889
+    },
+    "smoke": {
+      "command": [
+        "bash",
+        "scripts/demo.sh",
+        "--smoke",
+        "--port",
+        "8127"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 30.485950083937496
+    },
+    "fixture-build": {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "-m",
+        "search.build",
+        "tests/fixtures/feed_sample.xml",
+        "--output",
+        "data/qa-fixture-index"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.44766779197379947
+    }
+  },
+  "artifacts": {}
+}

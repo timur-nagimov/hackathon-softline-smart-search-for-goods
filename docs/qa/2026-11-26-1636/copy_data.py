@@ -6,7 +6,7 @@ import sqlite3
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-SOURCE = ROOT.parent / "lead-e2-a1008/.review/full-data"
+SOURCE = ROOT.parent / "lead-e2-a1009/.review/full-data"
 EXPECTED = {
     "feed.xml": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
     "index/products.json": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
@@ -16,7 +16,7 @@ EXPECTED = {
 
 
 def main():
-    report = {"authority": "lead2085 independently supplied manifest; producer confirmation1862",
+    report = {"authority": "lead2095 independently supplied manifest; producer confirmation1862",
               "source": str(SOURCE), "files": {}}
     for name, expected in EXPECTED.items():
         target = ROOT / "data" / name

@@ -1,0 +1,13 @@
+ docs/architecture.md                          |  17 ++
+ src/search/analytics.py                       |  70 ++++-
+ src/search/rank.py                            |  15 +-
+ src/search/recommend.py                       |  26 +-
+ src/search/understand.py                      | 157 ++++++++++--
+ tests/test_analytics_intent_failures.py       | 226 ++++++++++++++++
+ tests/test_identity_permutation_boundaries.py |   5 +-
+ tests/test_recommend_purchase_clauses.py      | 107 ++++++++
+ tests/test_unavailable_identity_retrieval.py  | 355 ++++++++++++++++++++++++++
+ tests/test_understand.py                      |   4 +-
+ tests/test_understand_plan_identity.py        |  16 +-
+ tests/test_understand_scope_regressions.py    |  31 ++-
+ 12 files changed, 972 insertions(+), 57 deletions(-)

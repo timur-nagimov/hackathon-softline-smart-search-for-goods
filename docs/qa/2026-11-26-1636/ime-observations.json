@@ -1,0 +1,23 @@
+{
+  "scope": "synthetic DOM composition events, not physical-keyboard evidence",
+  "screenshots": [
+    {
+      "file": "ime-interim.png",
+      "query": "composition/interim",
+      "mode": "smart"
+    },
+    {
+      "file": "ime-committed.png",
+      "query": "composition/committed",
+      "mode": "smart"
+    }
+  ],
+  "requests": [
+    "http://127.0.0.1:64494/suggest?q=%D0%BA%D0%B0%D1%81%D0%BF"
+  ],
+  "page_errors": [],
+  "interim_requests": [],
+  "server_exit": 143,
+  "server_reaped": true,
+  "listener_connect_errno": 61
+}

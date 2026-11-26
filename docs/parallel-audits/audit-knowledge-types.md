@@ -1,11 +1,15 @@
 # Typed knowledge across public consumers — T-1307
 
 Dated observation: 2026-11-26. Initial production revision:
-`e34b26438f4332638a120a73b070df3d977b3173`; final integrated revision:
+`e34b26438f4332638a120a73b070df3d977b3173`; captured-output integrated revision:
 `037141568ea55a34d50fecaa404dffe2933a51c3`, merging origin/main
 `4b88025` and dedicated regression revision `eb5e05b`.
 This task changes only its dedicated test/report paths; the merge includes the
 production owner's separately reviewed optical-measurement change T-1260.
+After the runner restart, reviewed origin/main `955b45e63fa8896894d4091d3faa5596225176c8`
+was merged at `a69286f8f071b390231edce52cc851fe9bd8b931`. That merge adds
+optical-measurement evidence and tests; application code and the four source
+files below are unchanged from the captured-output revision.
 The audit uses the real `load_knowledge`, `understand`, `recommend`, and
 `python -m search.explore_knowledge` entry points. Each CLI invocation exits;
 no server, network request, full-feed benchmark or new certificate was used.
@@ -104,6 +108,12 @@ The final focused run before integration passed all 17 collected cases in
 6.37 seconds, exit 0; ruff passed. Origin/main was fetched and merged before
 the final canonical check, incorporating reviewed T-1260. The canonical result
 is recorded in the final validation paragraph below.
+
+On the resumed checkout at `a69286f8f071b390231edce52cc851fe9bd8b931`, the same
+focused command passed all 17 cases in 12.25 seconds, exit 0. Runtime versions
+and all four source hashes above were independently recomputed on that checkout
+and matched. Earlier canonical runs interrupted by runner restarts have no
+recoverable successful exit and are not counted as passing evidence.
 
 No new production defect was established by these inputs. The separate exporter
 hard-link overwrite reported by T-1304 belongs to repair T-1312; this audit neither

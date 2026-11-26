@@ -36,3 +36,26 @@ The synthetic tests in `tests/test_models_deserialization_ownership.py` exercise
 input/sibling isolation, nested snapshots, ordered repeated parameters, validation
 and unknown-field rejection. Independent T1340 audit tests remain unchanged and
 provide additional ownership and SKU permutation controls.
+
+## Focused verification, 2026-11-27
+
+Runtime and test revision: `404bc573614e1f3168504978dc6a5f35467d44be`.
+Runner: `nagimov-timur-x`, workspace prefix `/Users/nagimov-timur` (R1001).
+
+- `.venv/bin/ruff check src/search/models.py tests/test_models_deserialization_ownership.py`:
+  exit 0.
+- `.venv/bin/pytest -q tests/test_models_deserialization_ownership.py tests/test_skeleton.py
+  tests/test_model_boundary_audit.py`: 74 passed, exit 0 (4.89 seconds).
+- Unchanged T1340 module from `dde7aad:tests/test_independent_serialization_isolation.py`,
+  copied to `/tmp/t1346-oracle-iolxfh13/test_independent_serialization_isolation.py`:
+  `.venv/bin/python -m pytest -q <that path>`: 12 passed, exit 0 (0.14 seconds).
+  This includes all five strict ownership regressions, six SKU permutation controls
+  and the snapshot/JSON round-trip check. The module is 5,930 bytes with SHA-256
+  `6c5ba51bbf12aff794b8716567ab9874fb7fe2da86fc6b61fe8b6c9c2430c3ab`.
+
+`origin/main` at `b999d8d` was merged (already up to date). The full required
+`bash scripts/check.sh` remains unverified, awaiting explicit lead admission to
+the serial R1001 runner slot. These focused results do not replace that gate.
+This verification note is a later documentation-only addition; runtime and test
+bytes remain frozen at the tested revision above. After reviewed merge, the
+T1338 architecture owner must incorporate the strengthened ownership contract.

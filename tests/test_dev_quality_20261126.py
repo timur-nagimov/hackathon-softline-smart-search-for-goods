@@ -2,11 +2,17 @@
 
 import hashlib
 import importlib.util
+import json
 from pathlib import Path
 
 import pytest
+from fastapi.testclient import TestClient
 
+from search.api import create_app
+from search.feed import parse_feed
 from search.metrics import evaluate
+from search.models import Product
+from search.rank import search
 
 HARNESS = (Path(__file__).resolve().parents[1] /
            "docs/audits/dev-quality-20261126/replay.py")
@@ -96,3 +102,72 @@ def test_a2_independent_source_hash_required(tmp_path):
     expected["feed.xml"] = audit.SOURCE_SHA
     with pytest.raises(ValueError, match="SHA-256 mismatch: feed.xml"):
         audit.verify_source(tmp_path, expected)
+
+
+@pytest.fixture(scope="module")
+def genuine_products():
+    return parse_feed(HARNESS.parents[3] / "tests/fixtures/feed_sample.xml")
+
+
+@pytest.mark.parametrize(("query", "key", "name", "constraints"), [
+    ("MDaemon Messgaing Server", "group:16940", "MDaemon Messaging Server", {}),
+    ("купить Технософт ПВ-Безопасность для Windows 3.X на 3 года", "group:64086",
+     "Технософт ПВ-Безопасность для Windows 3.X",
+     {"duration_months": 36, "os": ["Windows"]}),
+    ("анидеск на 3 года", "group:306539", "AnyDesk", {"duration_months": 36}),
+])
+def test_a2_novel_source_supported_positive_boundaries(
+    genuine_products, query, key, name, constraints
+):
+    """New inputs test repaired boundaries; product/term recognition is not SKU proof."""
+    source = next(p for p in genuine_products if p.product_key == key)
+    assert source.name == name and source.product_type == "софт"
+    assert source.variants and all(v.url.startswith("https://store.softline.ru/")
+                                   for v in source.variants)
+    result = search(query, genuine_products)
+    assert result["understanding"]["intent"] == "product"
+    assert result["understanding"]["constraints"] == constraints
+    assert result["results"][0]["product_key"] == key
+    assert result["results"][0]["relevant"] is True
+    assert len({card["product_key"] for card in result["results"]}) >= 4
+
+
+@pytest.fixture(scope="module")
+def genuine_scad_products():
+    source = json.loads((HARNESS.parent / "scad-source-products.json").read_text())
+    assert source["source_products_sha256"] == (
+        "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab"
+    )
+    return [Product.from_dict(p) for p in source["products"]]
+
+
+@pytest.mark.parametrize(("query", "key"), [
+    ("SCAD", "group:254115"), ("SCAD Кристалл", "group:33800"),
+    ("SCAD Декор", "group:33818"),
+])
+def test_a2_scad_native_source_controls(genuine_scad_products, query, key):
+    result = search(query, genuine_scad_products)
+    assert result["results"][0]["product_key"] == key
+    assert result["results"][0]["relevant"] is True
+
+
+@pytest.mark.parametrize("entry", ["memory", "http"])
+@pytest.mark.parametrize(("query", "key"), [
+    ("scad kristall", "group:33800"), ("scad dekor", "group:33818"),
+])
+def test_a2_complete_transliterated_product_beats_short_exact_product(
+    genuine_scad_products, query, key, entry
+):
+    """Active independent regressions; genuine failures require production-owner handoff."""
+    source = next(p for p in genuine_scad_products if p.product_key == key)
+    assert source.vendor == "SCAD Soft" and len(source.variants) == 1
+    if entry == "http":
+        with TestClient(create_app(products=genuine_scad_products)) as client:
+            response = client.get("/search", params={"q": query})
+            assert response.status_code == 200
+            result = response.json()
+    else:
+        result = search(query, genuine_scad_products)
+    assert result["understanding"]["intent"] == "product"
+    assert result["results"][0]["product_key"] == key
+    assert result["results"][0]["relevant"] is True

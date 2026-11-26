@@ -1,0 +1,1346 @@
+{
+  "verified_raw_observations": 466,
+  "source_products": 12538,
+  "official_metrics_equal": true,
+  "aggregate": {
+    "hit_at_1": 0.9586956521739131,
+    "recall_at_4": 0.9652173913043478,
+    "ndcg_at_10": 0.9671539574701183,
+    "mrr": 0.9615424430641821,
+    "empty_rate": 0.0,
+    "four_card_rate": 1.0,
+    "intent_accuracy": 0.924892703862661,
+    "counts": {
+      "queries": 466,
+      "observed": 466,
+      "unavailable": 0,
+      "answerable": 460,
+      "no_answer": 6,
+      "answerable_observed": 460
+    },
+    "denominators": {
+      "hit_at_1": 460,
+      "recall_at_4": 460,
+      "ndcg_at_10": 457,
+      "mrr": 460,
+      "empty_rate": 466,
+      "four_card_rate": 466,
+      "intent_accuracy": 466
+    },
+    "coverage": 1.0,
+    "metric_coverage": {
+      "hit_at_1": 1.0,
+      "recall_at_4": 1.0,
+      "ndcg_at_10": 0.9934782608695653,
+      "mrr": 1.0,
+      "empty_rate": 1.0,
+      "four_card_rate": 1.0,
+      "intent_accuracy": 1.0
+    }
+  },
+  "failure_witnesses": [
+    {
+      "query_id": "q-181088b4b1b68a8b",
+      "query": "ьшскщыщае цштвщцы 11 зкщ (ghjatccbjyfkmyfz)",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:286676",
+          "name": "Microsoft Windows 11 Pro (Профессиональная)",
+          "vendor": "Программы и лицензии Microsoft Corporation",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "380385",
+            "group_id": "286676",
+            "name": "Microsoft Windows 11 Pro FQC-10572, электронный ключ",
+            "url": "https://store.softline.ru/microsoft/fqc-10572-380385/",
+            "category_id": "445047"
+          },
+          "category_ids": [
+            "445047"
+          ],
+          "category_path": [
+            "Операционные системы",
+            "Windows 11: лицензии Home и Pro"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-1e5ef27f8a3d7b82",
+      "query": "винда",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:286676",
+          "name": "Microsoft Windows 11 Pro (Профессиональная)",
+          "vendor": "Программы и лицензии Microsoft Corporation",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "380385",
+            "group_id": "286676",
+            "name": "Microsoft Windows 11 Pro FQC-10572, электронный ключ",
+            "url": "https://store.softline.ru/microsoft/fqc-10572-380385/",
+            "category_id": "445047"
+          },
+          "category_ids": [
+            "445047"
+          ],
+          "category_path": [
+            "Операционные системы",
+            "Windows 11: лицензии Home и Pro"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-2196f88ccc48120b",
+      "query": "sike. elektronnyy kurs dorozhnaya tekhnika: avtotoplivozapravschik",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:406539",
+          "name": "Sike. Электронный курс Дорожная техника: Автотопливозаправщик",
+          "vendor": "ООО «Корпоративные системы Плюс»",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "519634",
+            "group_id": "406539",
+            "name": "ООО «Корпоративные системы Плюс» Электронный курс Дорожная техника: Автотопливозаправщик, базовая версия",
+            "url": "https://store.softline.ru/ksplus/eec-06582-519634/",
+            "category_id": "62564"
+          },
+          "category_ids": [
+            "62564"
+          ],
+          "category_path": [
+            "Программы для образования и науки",
+            "Обучающие программы"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-225c81f4a7d20a79",
+      "query": "ноутбук для работы",
+      "expected_source_witnesses": [
+        {
+          "product_key": "url:https://store.softline.ru/iru/491028-125344/",
+          "name": "Ноутбук IRU Office С1502 Intel Pentium G4600 (черный)",
+          "vendor": "IRU",
+          "product_type": "электроника",
+          "raw_offer": {
+            "sku": "125344",
+            "group_id": null,
+            "name": "Ноутбук IRU Office С1502 Intel Pentium G4600 (черный)",
+            "url": "https://store.softline.ru/iru/491028-125344/",
+            "category_id": "70824"
+          },
+          "category_ids": [
+            "70824"
+          ],
+          "category_path": [
+            "Компьютеры",
+            "Ноутбуки"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-22e3b83d772f5d9c",
+      "query": "tekhnosoft pv-bezopasnost dlya windows 3.x",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:64086",
+          "name": "Технософт ПВ-Безопасность для Windows 3.X",
+          "vendor": "Технософт",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "525548",
+            "group_id": "64086",
+            "name": "Технософт ПВ-Безопасность 3.X для Windows (лицензия на 1 год, при первоначальной покупке), Дополнительный пользователь",
+            "url": "https://store.softline.ru/technosoft/-525548/",
+            "category_id": "35626"
+          },
+          "category_ids": [
+            "35626"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для пожарной безопасности"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-2a682801fc6698ab",
+      "query": "нужно хранить резервные копии на сетевом диске",
+      "expected_source_witnesses": [
+        {
+          "product_key": "url:https://store.softline.ru/qnap/d2-126049/",
+          "name": "Сетевое хранилище QNAP D2",
+          "vendor": "QNAP",
+          "product_type": "электроника",
+          "raw_offer": {
+            "sku": "126049",
+            "group_id": null,
+            "name": "Сетевое хранилище QNAP D2",
+            "url": "https://store.softline.ru/qnap/d2-126049/",
+            "category_id": "98190"
+          },
+          "category_ids": [
+            "98190"
+          ],
+          "category_path": [
+            "Системы хранения данных",
+            "Сетевые хранилища (NAS)"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-2d2e273047f1a917",
+      "query": "етхнософт пв-безопасность для windows 3.x",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:64086",
+          "name": "Технософт ПВ-Безопасность для Windows 3.X",
+          "vendor": "Технософт",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "525548",
+            "group_id": "64086",
+            "name": "Технософт ПВ-Безопасность 3.X для Windows (лицензия на 1 год, при первоначальной покупке), Дополнительный пользователь",
+            "url": "https://store.softline.ru/technosoft/-525548/",
+            "category_id": "35626"
+          },
+          "category_ids": [
+            "35626"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для пожарной безопасности"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-31381925da0b6ea0",
+      "query": "'ktrnhjyyst dbpbnrb lkz ,bpytcf ьнйксфквы",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:354056",
+          "name": "Электронные визитки для бизнеса MyQRcards",
+          "vendor": "ООО «Смарт-Сервис»",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "455974",
+            "group_id": "354056",
+            "name": "ООО «Смарт-Сервис» MyQRcards (тариф Премиум), для частных лиц, в год",
+            "url": "https://store.softline.ru/smartservice/-455974/",
+            "category_id": "1140"
+          },
+          "category_ids": [
+            "1140"
+          ],
+          "category_path": [
+            "Управление бизнесом, CRM/ERP",
+            "Программное обеспечение для управления бизнесом"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-3f21779ea9907ddf",
+      "query": "серверная лицензия",
+      "expected_source_witnesses": []
+    },
+    {
+      "query_id": "q-4338e0419ce90e66",
+      "query": "резервное копирование",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:5633",
+          "name": "Paragon Hard Disk Manager for Business",
+          "vendor": "Paragon Software Group",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "8165",
+            "group_id": "5633",
+            "name": "Paragon Software Group Paragon Hard Disk Manager for Business (лицензия Basic Technician),",
+            "url": "https://store.softline.ru/paragon/-8165/",
+            "category_id": "1033"
+          },
+          "category_ids": [
+            "1033"
+          ],
+          "category_path": [
+            "Программное обеспечение для работы с файлами и дисками",
+            "Программное обеспечение для резервного копирования"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-4c14e4b78da4a019",
+      "query": "autosoft normyvremeni",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:426879",
+          "name": "Autosoft НормыВремени",
+          "vendor": "AutoSoft",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "519079",
+            "group_id": "426879",
+            "name": "AutoSoft НормыВремени (лицензия SP8), Базовый пакет на одно рабочее место",
+            "url": "https://store.softline.ru/autosoft/-519079/",
+            "category_id": "2942"
+          },
+          "category_ids": [
+            "2942"
+          ],
+          "category_path": [
+            "Управление бизнесом, CRM/ERP",
+            "Системы автоматизации"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-5cb3df0276b4e412",
+      "query": "rjl ,tpjgfcyjcnb: оштт-сдшуте lkz gjlrk.xtybz r afe «ukfdujc'rcgthnbpf»",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:100033",
+          "name": "Код безопасности: Jinn-Client для подключения к ФАУ «Главгосэкспертиза»",
+          "vendor": "Код безопасности",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "100452",
+            "group_id": "100033",
+            "name": "Код безопасности Jinn-Client для подключения к ФАУ «Главгосэкспертиза» 1.0 (лицензия),",
+            "url": "https://store.softline.ru/kod-bezopasnosti/jinn-client-1-0-gge-100452/",
+            "category_id": "687"
+          },
+          "category_ids": [
+            "687"
+          ],
+          "category_path": [
+            "Антивирусы и безопасность",
+            "Программы для защиты информации"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-620ad521df123d52",
+      "query": "virtualnaya laboratoriya obschey fiziki: termodinamika i molekulyarnaya fizika",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:436801",
+          "name": "Виртуальная лаборатория общей физики: Термодинамика и молекулярная физика",
+          "vendor": "Илья Образцов",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "530349",
+            "group_id": "436801",
+            "name": "Илья Образцов Виртуальная лаборатория общей физики: Термодинамика и молекулярная физика, цена за 1 лицензию",
+            "url": "https://store.softline.ru/obraztsov/-530349/",
+            "category_id": "62564"
+          },
+          "category_ids": [
+            "62564"
+          ],
+          "category_path": [
+            "Программы для образования и науки",
+            "Обучающие программы"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-637b72b69243a23a",
+      "query": "поерационная система microsoft windows server standard",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:161664",
+          "name": "Операционная система Microsoft Windows Server Standard",
+          "vendor": "Программы и лицензии Microsoft Corporation",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "235429",
+            "group_id": "161664",
+            "name": "Microsoft Windows Server Standard 2019 (бессрочная лицензия для государственных организаций), ALNG 16License D Each",
+            "url": "https://store.softline.ru/microsoft/9em-00628-235429/",
+            "category_id": "2050"
+          },
+          "category_ids": [
+            "2050"
+          ],
+          "category_path": [
+            "Операционные системы",
+            "Операционные системы Windows"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-6608167fd131ae77",
+      "query": "operatsionnaya sistema microsoft windows server standard",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:161664",
+          "name": "Операционная система Microsoft Windows Server Standard",
+          "vendor": "Программы и лицензии Microsoft Corporation",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "235429",
+            "group_id": "161664",
+            "name": "Microsoft Windows Server Standard 2019 (бессрочная лицензия для государственных организаций), ALNG 16License D Each",
+            "url": "https://store.softline.ru/microsoft/9em-00628-235429/",
+            "category_id": "2050"
+          },
+          "category_ids": [
+            "2050"
+          ],
+          "category_path": [
+            "Операционные системы",
+            "Операционные системы Windows"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-6db2ad34fbb190fd",
+      "query": "каспер",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:3761",
+          "name": "Kaspersky Small Office Security",
+          "vendor": "«Лаборатория Касперского»",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "248970",
+            "group_id": "3761",
+            "name": "Kaspersky Small Office Security новая лицензия на 5 ПК/мобильных устройств/пользователей на 1 год",
+            "url": "https://store.softline.ru/kaspersky/kl4141rcefs-248970/",
+            "category_id": "650"
+          },
+          "category_ids": [
+            "650"
+          ],
+          "category_path": [
+            "Антивирусы и безопасность",
+            "Антивирусы для организаций"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-7433aa089b89b238",
+      "query": "microsoft windows 11 pro (professionalnaya)",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:286676",
+          "name": "Microsoft Windows 11 Pro (Профессиональная)",
+          "vendor": "Программы и лицензии Microsoft Corporation",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "380385",
+            "group_id": "286676",
+            "name": "Microsoft Windows 11 Pro FQC-10572, электронный ключ",
+            "url": "https://store.softline.ru/microsoft/fqc-10572-380385/",
+            "category_id": "445047"
+          },
+          "category_ids": [
+            "445047"
+          ],
+          "category_path": [
+            "Операционные системы",
+            "Windows 11: лицензии Home и Pro"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-7c2a02d1abb9074e",
+      "query": "windows server",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:161664",
+          "name": "Операционная система Microsoft Windows Server Standard",
+          "vendor": "Программы и лицензии Microsoft Corporation",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "235429",
+            "group_id": "161664",
+            "name": "Microsoft Windows Server Standard 2019 (бессрочная лицензия для государственных организаций), ALNG 16License D Each",
+            "url": "https://store.softline.ru/microsoft/9em-00628-235429/",
+            "category_id": "2050"
+          },
+          "category_ids": [
+            "2050"
+          ],
+          "category_path": [
+            "Операционные системы",
+            "Операционные системы Windows"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-817b396c0580149b",
+      "query": "дб «гранд-стройматериалы»",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:413851",
+          "name": "БД «ГРАНД-СтройМатериалы»",
+          "vendor": "Гранд",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "501596",
+            "group_id": "413851",
+            "name": "Право на использование с лицензией на одно рабочее место: Годовая подписка на обновление БД ГРАНД-СтройМатериалы, цена",
+            "url": "https://store.softline.ru/grand/1227-501596/",
+            "category_id": "8983"
+          },
+          "category_ids": [
+            "8983"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для документооборота"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-820cc58495be201b",
+      "query": "зщыепкуы зкщ сукешашув (acn'r)",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:69455",
+          "name": "Postgres Pro Certified (ФСТЭК)",
+          "vendor": "Postgres Professional",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "66776",
+            "group_id": "69455",
+            "name": "Postgres Professional Postgres Pro Certified, ФСТЭК (лицензия на 1 ядро х86),",
+            "url": "https://store.softline.ru/postgrespro/pps-86-lic-66776/",
+            "category_id": "233020"
+          },
+          "category_ids": [
+            "233020"
+          ],
+          "category_path": [
+            "Программы для программирования",
+            "Российские базы данных (Импортозамещение)"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-846413694275c41a",
+      "query": "ысфв fh,fn",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:33803",
+          "name": "SCAD Арбат",
+          "vendor": "SCAD Soft",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "525215",
+            "group_id": "33803",
+            "name": "SCAD Soft SCAD Арбат (коробочная версия),",
+            "url": "https://store.softline.ru/scad-soft/-525215/",
+            "category_id": "6718"
+          },
+          "category_ids": [
+            "6718"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Строительное программное обеспечение"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-883c0915e7c7ed07",
+      "query": "крипто про",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:22268",
+          "name": "Программа КриптоПро CSP 5.0",
+          "vendor": "КриптоПро",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "25266",
+            "group_id": "22268",
+            "name": "КриптоПро CSP версии 4.0 (Номер ЕРРП: 515), Лицензия на право использования СКЗИ КриптоПро CSP версии 4.0 на одном",
+            "url": "https://store.softline.ru/kripto-pro/-25266/",
+            "category_id": "687"
+          },
+          "category_ids": [
+            "687"
+          ],
+          "category_path": [
+            "Антивирусы и безопасность",
+            "Программы для защиты информации"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-9ef4488faf05b706",
+      "query": "кибер бэкап",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:173614",
+          "name": "Кибер Бэкап Стандартная редакция",
+          "vendor": "Киберпротект",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "418697",
+            "group_id": "173614",
+            "name": "Киберпротект Кибер Бэкап Стандартная редакция (лицензия для коммерческих организаций), для физического сервера",
+            "url": "https://store.softline.ru/cyberprotect/ps16nl-418697/",
+            "category_id": "1033"
+          },
+          "category_ids": [
+            "1033"
+          ],
+          "category_path": [
+            "Программное обеспечение для работы с файлами и дисками",
+            "Программное обеспечение для резервного копирования"
+          ]
+        },
+        {
+          "product_key": "group:173615",
+          "name": "Кибер Бэкап Расширенная редакция",
+          "vendor": "Киберпротект",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "418698",
+            "group_id": "173615",
+            "name": "Киберпротект Кибер Бэкап Расширенная редакция (бессрочная лицензия для коммерческих организаций), для физического",
+            "url": "https://store.softline.ru/cyberprotect/pa16nl-418698/",
+            "category_id": "1033"
+          },
+          "category_ids": [
+            "1033"
+          ],
+          "category_path": [
+            "Программное обеспечение для работы с файлами и дисками",
+            "Программное обеспечение для резервного копирования"
+          ]
+        },
+        {
+          "product_key": "group:442025",
+          "name": "Кибер Бэкап Облачный",
+          "vendor": "Киберпротект",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "536456",
+            "group_id": "442025",
+            "name": "Киберпротект Кибер Бэкап Облачный (лицензия), Лицензия для физического сервера",
+            "url": "https://store.softline.ru/cyberprotect/speam1-536456/",
+            "category_id": "1033"
+          },
+          "category_ids": [
+            "1033"
+          ],
+          "category_path": [
+            "Программное обеспечение для работы с файлами и дисками",
+            "Программное обеспечение для резервного копирования"
+          ]
+        },
+        {
+          "product_key": "group:444870",
+          "name": "Кибер Бэкап Старт",
+          "vendor": "Киберпротект",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "539763",
+            "group_id": "444870",
+            "name": "Киберпротект Кибер Бэкап Старт (подписка на 1 год, включая услугу по технической поддержке), 1 ПК",
+            "url": "https://store.softline.ru/cyberprotect/bss1pc0gb-1y-sub-539763/",
+            "category_id": "1033"
+          },
+          "category_ids": [
+            "1033"
+          ],
+          "category_path": [
+            "Программное обеспечение для работы с файлами и дисками",
+            "Программное обеспечение для резервного копирования"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-a3077dec46e50b12",
+      "query": "операционная система российского производства",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:99019",
+          "name": "РОСА «КОБАЛЬТ»",
+          "vendor": "РОСА",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "197175",
+            "group_id": "99019",
+            "name": "РОСА «КОБАЛЬТ» (техподдержка на 1 год), Расширенная техподдержка для лицензии сервер (RELS)",
+            "url": "https://store.softline.ru/rosa/rt-00165-1e-197175/",
+            "category_id": "222320"
+          },
+          "category_ids": [
+            "222320"
+          ],
+          "category_path": [
+            "Операционные системы",
+            "Российские операционные системы (Импортозамещение)"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-a383671ece87ac59",
+      "query": "imcrosoft windows 11 pro (профессиональная)",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:286676",
+          "name": "Microsoft Windows 11 Pro (Профессиональная)",
+          "vendor": "Программы и лицензии Microsoft Corporation",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "380385",
+            "group_id": "286676",
+            "name": "Microsoft Windows 11 Pro FQC-10572, электронный ключ",
+            "url": "https://store.softline.ru/microsoft/fqc-10572-380385/",
+            "category_id": "445047"
+          },
+          "category_ids": [
+            "445047"
+          ],
+          "category_path": [
+            "Операционные системы",
+            "Windows 11: лицензии Home и Pro"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-b075d6e40ccc96f2",
+      "query": "фгещыщае yjhvsdhtvtyb",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:426879",
+          "name": "Autosoft НормыВремени",
+          "vendor": "AutoSoft",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "519079",
+            "group_id": "426879",
+            "name": "AutoSoft НормыВремени (лицензия SP8), Базовый пакет на одно рабочее место",
+            "url": "https://store.softline.ru/autosoft/-519079/",
+            "category_id": "2942"
+          },
+          "category_ids": [
+            "2942"
+          ],
+          "category_path": [
+            "Управление бизнесом, CRM/ERP",
+            "Системы автоматизации"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-b7cda69caea34876",
+      "query": "ышлу. 'ktrnhjyysq rehc ljhj;yfz nt[ybrf: fdnjnjgkbdjpfghfdobr",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:406539",
+          "name": "Sike. Электронный курс Дорожная техника: Автотопливозаправщик",
+          "vendor": "ООО «Корпоративные системы Плюс»",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "519634",
+            "group_id": "406539",
+            "name": "ООО «Корпоративные системы Плюс» Электронный курс Дорожная техника: Автотопливозаправщик, базовая версия",
+            "url": "https://store.softline.ru/ksplus/eec-06582-519634/",
+            "category_id": "62564"
+          },
+          "category_ids": [
+            "62564"
+          ],
+          "category_path": [
+            "Программы для образования и науки",
+            "Обучающие программы"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-b9a3452e548299ad",
+      "query": "ghjuhfvvf rhbgnjghj сыз 5.0",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:22268",
+          "name": "Программа КриптоПро CSP 5.0",
+          "vendor": "КриптоПро",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "25266",
+            "group_id": "22268",
+            "name": "КриптоПро CSP версии 4.0 (Номер ЕРРП: 515), Лицензия на право использования СКЗИ КриптоПро CSP версии 4.0 на одном",
+            "url": "https://store.softline.ru/kripto-pro/-25266/",
+            "category_id": "687"
+          },
+          "category_ids": [
+            "687"
+          ],
+          "category_path": [
+            "Антивирусы и безопасность",
+            "Программы для защиты информации"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-cb4ba6e61bda9610",
+      "query": "rd.web server security suite base price",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:409060",
+          "name": "Dr.Web Server Security Suite Base Price",
+          "vendor": "Доктор Веб",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "496050",
+            "group_id": "409060",
+            "name": "Доктор Веб Антивирус + Центр Управления лицензия на 1 год на 1 год на 5 ПК",
+            "url": "https://store.softline.ru/drweb/lbs-ac-12m-5-a3-496050/",
+            "category_id": "650"
+          },
+          "category_ids": [
+            "650"
+          ],
+          "category_path": [
+            "Антивирусы и безопасность",
+            "Антивирусы для организаций"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-cfa9f4cd56c6acf1",
+      "query": "МТС Линк",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:414326",
+          "name": "МТС Линк Optimum 30",
+          "vendor": "МТС Линк",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "535950",
+            "group_id": "414326",
+            "name": "МТС Линк (Webinar Group) МТС Линк Optimum 30 (лицензия в месяц при покупке на год, до 30 участников вебинара), цена за",
+            "url": "https://store.softline.ru/webinar/-535950/",
+            "category_id": "7388"
+          },
+          "category_ids": [
+            "7388"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Связь"
+          ]
+        },
+        {
+          "product_key": "group:447242",
+          "name": "МТС Линк Стандарт",
+          "vendor": "МТС Линк",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "541589",
+            "group_id": "447242",
+            "name": "МТС Линк (Webinar Group) МТС Линк Стандарт (лицензия), на 1 год",
+            "url": "https://store.softline.ru/webinar/-541589/",
+            "category_id": "7388"
+          },
+          "category_ids": [
+            "7388"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Связь"
+          ]
+        },
+        {
+          "product_key": "group:447243",
+          "name": "МТС Линк Про",
+          "vendor": "МТС Линк",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "541591",
+            "group_id": "447243",
+            "name": "МТС Линк (Webinar Group) МТС Линк Про (лицензия), на 1 год",
+            "url": "https://store.softline.ru/webinar/-541591/",
+            "category_id": "7388"
+          },
+          "category_ids": [
+            "7388"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Связь"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-d33c8ed4d25c5434",
+      "query": "Акронис-Инфозащита",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:173614",
+          "name": "Кибер Бэкап Стандартная редакция",
+          "vendor": "Киберпротект",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "418697",
+            "group_id": "173614",
+            "name": "Киберпротект Кибер Бэкап Стандартная редакция (лицензия для коммерческих организаций), для физического сервера",
+            "url": "https://store.softline.ru/cyberprotect/ps16nl-418697/",
+            "category_id": "1033"
+          },
+          "category_ids": [
+            "1033"
+          ],
+          "category_path": [
+            "Программное обеспечение для работы с файлами и дисками",
+            "Программное обеспечение для резервного копирования"
+          ]
+        },
+        {
+          "product_key": "group:173615",
+          "name": "Кибер Бэкап Расширенная редакция",
+          "vendor": "Киберпротект",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "418698",
+            "group_id": "173615",
+            "name": "Киберпротект Кибер Бэкап Расширенная редакция (бессрочная лицензия для коммерческих организаций), для физического",
+            "url": "https://store.softline.ru/cyberprotect/pa16nl-418698/",
+            "category_id": "1033"
+          },
+          "category_ids": [
+            "1033"
+          ],
+          "category_path": [
+            "Программное обеспечение для работы с файлами и дисками",
+            "Программное обеспечение для резервного копирования"
+          ]
+        },
+        {
+          "product_key": "group:442025",
+          "name": "Кибер Бэкап Облачный",
+          "vendor": "Киберпротект",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "536456",
+            "group_id": "442025",
+            "name": "Киберпротект Кибер Бэкап Облачный (лицензия), Лицензия для физического сервера",
+            "url": "https://store.softline.ru/cyberprotect/speam1-536456/",
+            "category_id": "1033"
+          },
+          "category_ids": [
+            "1033"
+          ],
+          "category_path": [
+            "Программное обеспечение для работы с файлами и дисками",
+            "Программное обеспечение для резервного копирования"
+          ]
+        },
+        {
+          "product_key": "group:444870",
+          "name": "Кибер Бэкап Старт",
+          "vendor": "Киберпротект",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "539763",
+            "group_id": "444870",
+            "name": "Киберпротект Кибер Бэкап Старт (подписка на 1 год, включая услугу по технической поддержке), 1 ПК",
+            "url": "https://store.softline.ru/cyberprotect/bss1pc0gb-1y-sub-539763/",
+            "category_id": "1033"
+          },
+          "category_ids": [
+            "1033"
+          ],
+          "category_path": [
+            "Программное обеспечение для работы с файлами и дисками",
+            "Программное обеспечение для резервного копирования"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-d7fa585e1441cec2",
+      "query": "jgthfwbjyyfz cbcntvf ьшскщыщае цштвщцы ыукмук ыефтвфкв",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:161664",
+          "name": "Операционная система Microsoft Windows Server Standard",
+          "vendor": "Программы и лицензии Microsoft Corporation",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "235429",
+            "group_id": "161664",
+            "name": "Microsoft Windows Server Standard 2019 (бессрочная лицензия для государственных организаций), ALNG 16License D Each",
+            "url": "https://store.softline.ru/microsoft/9em-00628-235429/",
+            "category_id": "2050"
+          },
+          "category_ids": [
+            "2050"
+          ],
+          "category_path": [
+            "Операционные системы",
+            "Операционные системы Windows"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-da0ef5dcf6c62181",
+      "query": "Webinar",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:414326",
+          "name": "МТС Линк Optimum 30",
+          "vendor": "МТС Линк",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "535950",
+            "group_id": "414326",
+            "name": "МТС Линк (Webinar Group) МТС Линк Optimum 30 (лицензия в месяц при покупке на год, до 30 участников вебинара), цена за",
+            "url": "https://store.softline.ru/webinar/-535950/",
+            "category_id": "7388"
+          },
+          "category_ids": [
+            "7388"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Связь"
+          ]
+        },
+        {
+          "product_key": "group:447242",
+          "name": "МТС Линк Стандарт",
+          "vendor": "МТС Линк",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "541589",
+            "group_id": "447242",
+            "name": "МТС Линк (Webinar Group) МТС Линк Стандарт (лицензия), на 1 год",
+            "url": "https://store.softline.ru/webinar/-541589/",
+            "category_id": "7388"
+          },
+          "category_ids": [
+            "7388"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Связь"
+          ]
+        },
+        {
+          "product_key": "group:447243",
+          "name": "МТС Линк Про",
+          "vendor": "МТС Линк",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "541591",
+            "group_id": "447243",
+            "name": "МТС Линк (Webinar Group) МТС Линк Про (лицензия), на 1 год",
+            "url": "https://store.softline.ru/webinar/-541591/",
+            "category_id": "7388"
+          },
+          "category_ids": [
+            "7388"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Связь"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-e30908c39edd6815",
+      "query": "vnc kbyr щзешьгь 30",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:414326",
+          "name": "МТС Линк Optimum 30",
+          "vendor": "МТС Линк",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "535950",
+            "group_id": "414326",
+            "name": "МТС Линк (Webinar Group) МТС Линк Optimum 30 (лицензия в месяц при покупке на год, до 30 участников вебинара), цена за",
+            "url": "https://store.softline.ru/webinar/-535950/",
+            "category_id": "7388"
+          },
+          "category_ids": [
+            "7388"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Связь"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-e3bd8671e05c4366",
+      "query": "ПО для сервера",
+      "expected_source_witnesses": []
+    },
+    {
+      "query_id": "q-e69fac8c12800259",
+      "query": "офис",
+      "expected_source_witnesses": []
+    },
+    {
+      "query_id": "q-e7a57e6fee3aedb1",
+      "query": "scad arbat",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:33803",
+          "name": "SCAD Арбат",
+          "vendor": "SCAD Soft",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "525215",
+            "group_id": "33803",
+            "name": "SCAD Soft SCAD Арбат (коробочная версия),",
+            "url": "https://store.softline.ru/scad-soft/-525215/",
+            "category_id": "6718"
+          },
+          "category_ids": [
+            "6718"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Строительное программное обеспечение"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-e7bd6113b0f9bc1e",
+      "query": "кибербэкап",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:173614",
+          "name": "Кибер Бэкап Стандартная редакция",
+          "vendor": "Киберпротект",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "418697",
+            "group_id": "173614",
+            "name": "Киберпротект Кибер Бэкап Стандартная редакция (лицензия для коммерческих организаций), для физического сервера",
+            "url": "https://store.softline.ru/cyberprotect/ps16nl-418697/",
+            "category_id": "1033"
+          },
+          "category_ids": [
+            "1033"
+          ],
+          "category_path": [
+            "Программное обеспечение для работы с файлами и дисками",
+            "Программное обеспечение для резервного копирования"
+          ]
+        },
+        {
+          "product_key": "group:173615",
+          "name": "Кибер Бэкап Расширенная редакция",
+          "vendor": "Киберпротект",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "418698",
+            "group_id": "173615",
+            "name": "Киберпротект Кибер Бэкап Расширенная редакция (бессрочная лицензия для коммерческих организаций), для физического",
+            "url": "https://store.softline.ru/cyberprotect/pa16nl-418698/",
+            "category_id": "1033"
+          },
+          "category_ids": [
+            "1033"
+          ],
+          "category_path": [
+            "Программное обеспечение для работы с файлами и дисками",
+            "Программное обеспечение для резервного копирования"
+          ]
+        },
+        {
+          "product_key": "group:442025",
+          "name": "Кибер Бэкап Облачный",
+          "vendor": "Киберпротект",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "536456",
+            "group_id": "442025",
+            "name": "Киберпротект Кибер Бэкап Облачный (лицензия), Лицензия для физического сервера",
+            "url": "https://store.softline.ru/cyberprotect/speam1-536456/",
+            "category_id": "1033"
+          },
+          "category_ids": [
+            "1033"
+          ],
+          "category_path": [
+            "Программное обеспечение для работы с файлами и дисками",
+            "Программное обеспечение для резервного копирования"
+          ]
+        },
+        {
+          "product_key": "group:444870",
+          "name": "Кибер Бэкап Старт",
+          "vendor": "Киберпротект",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "539763",
+            "group_id": "444870",
+            "name": "Киберпротект Кибер Бэкап Старт (подписка на 1 год, включая услугу по технической поддержке), 1 ПК",
+            "url": "https://store.softline.ru/cyberprotect/bss1pc0gb-1y-sub-539763/",
+            "category_id": "1033"
+          },
+          "category_ids": [
+            "1033"
+          ],
+          "category_path": [
+            "Программное обеспечение для работы с файлами и дисками",
+            "Программное обеспечение для резервного копирования"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-f1bb4d5f4c275a8f",
+      "query": "р7 офис",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:222227",
+          "name": "«Р7-Офис» для юридических лиц",
+          "vendor": "АО «Р7»",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "267672",
+            "group_id": "222227",
+            "name": "АО «Р7» «Р7-Офис» для юридических лиц (именные корпоративные лицензии), Профессиональный (Десктопная версия), лицензия",
+            "url": "https://store.softline.ru/novcommtech/r7dt1y001-267672/",
+            "category_id": "222323"
+          },
+          "category_ids": [
+            "222323"
+          ],
+          "category_path": [
+            "Офисные программы",
+            "Российское офисное ПО (Импортозамещение)"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-fbea65d031a5f243",
+      "query": "nt[yjcjan gd-,tpjgfcyjcnm lkz цштвщцы 3.ч",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:64086",
+          "name": "Технософт ПВ-Безопасность для Windows 3.X",
+          "vendor": "Технософт",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "525548",
+            "group_id": "64086",
+            "name": "Технософт ПВ-Безопасность 3.X для Windows (лицензия на 1 год, при первоначальной покупке), Дополнительный пользователь",
+            "url": "https://store.softline.ru/technosoft/-525548/",
+            "category_id": "35626"
+          },
+          "category_ids": [
+            "35626"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для пожарной безопасности"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "q-fd894732cb323d00",
+      "query": "Webinar.ru",
+      "expected_source_witnesses": [
+        {
+          "product_key": "group:414326",
+          "name": "МТС Линк Optimum 30",
+          "vendor": "МТС Линк",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "535950",
+            "group_id": "414326",
+            "name": "МТС Линк (Webinar Group) МТС Линк Optimum 30 (лицензия в месяц при покупке на год, до 30 участников вебинара), цена за",
+            "url": "https://store.softline.ru/webinar/-535950/",
+            "category_id": "7388"
+          },
+          "category_ids": [
+            "7388"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Связь"
+          ]
+        },
+        {
+          "product_key": "group:447242",
+          "name": "МТС Линк Стандарт",
+          "vendor": "МТС Линк",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "541589",
+            "group_id": "447242",
+            "name": "МТС Линк (Webinar Group) МТС Линк Стандарт (лицензия), на 1 год",
+            "url": "https://store.softline.ru/webinar/-541589/",
+            "category_id": "7388"
+          },
+          "category_ids": [
+            "7388"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Связь"
+          ]
+        },
+        {
+          "product_key": "group:447243",
+          "name": "МТС Линк Про",
+          "vendor": "МТС Линк",
+          "product_type": "софт",
+          "raw_offer": {
+            "sku": "541591",
+            "group_id": "447243",
+            "name": "МТС Линк (Webinar Group) МТС Линк Про (лицензия), на 1 год",
+            "url": "https://store.softline.ru/webinar/-541591/",
+            "category_id": "7388"
+          },
+          "category_ids": [
+            "7388"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Связь"
+          ]
+        }
+      ]
+    }
+  ]
+}

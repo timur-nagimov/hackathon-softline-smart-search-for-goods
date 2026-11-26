@@ -315,6 +315,10 @@ def run_audit(cases, products, manifest, search_fn, index_dir=None):
         status: sum(r["status"] == status for r in rows)
         for status in ("satisfied", "violated", "unverified")
     }
+    sku_counts = {
+        status: sum(r.get("sku_match_status", "violated") == status for r in rows)
+        for status in counts
+    }
     answerable = [r for r in rows if r["expected_configuration"] == "satisfiable"]
     return {
         "schema_version": 1,
@@ -330,7 +334,8 @@ def run_audit(cases, products, manifest, search_fn, index_dir=None):
         "Satisfied includes honest unavailable handling, never a licence match. "
         "Exact advertised counts; unknown fields unverified. No product-metric changes.",
         "configuration_counts": dict(Counter(c["expectation"] for c in cases)),
-        "selected_sku_counts": dict(Counter(r.get("sku_match_status", "violated") for r in rows)),
+        "selected_sku_counts": sku_counts,
+        "selected_sku_rates": {k: v / len(rows) if rows else 0 for k, v in sku_counts.items()},
         "satisfiable_configuration_counts": {
             status: sum(r["status"] == status for r in answerable) for status in counts
         },
@@ -369,20 +374,33 @@ def markdown(report):
         "",
         f"Scope: {report['catalogue']['scope']}",
         "",
-        "| Verdict | Count | Rate |",
+        "Audit outcome (including honest handling of unavailable requests):",
+        "",
+        "| Audit outcome | Count | Rate |",
         "|---|---:|---:|",
     ]
     for status, count in report["counts"].items():
         lines.append(f"| {status} | {count} | {report['rates'][status]:.2%} |")
     lines += [
         "",
-        "| Case / actual query | Selected SKU | Verdict | Product Hit@1 | Fields |",
-        "|---|---|---|---|---|",
+        "Selected-SKU field matching (unavailable configurations cannot match):",
+        "",
+        "| SKU match | Count | Rate |",
+        "|---|---:|---:|",
+    ]
+    for status, count in report["selected_sku_counts"].items():
+        lines.append(f"| {status} | {count} | {report['selected_sku_rates'][status]:.2%} |")
+    lines += [
+        "",
+        "| Case / actual query | Selected SKU | Configuration | SKU match | Audit outcome | "
+        "Product Hit@1 | Fields |",
+        "|---|---|---|---|---|---|---|",
     ]
     for row in report["cases"]:
         query = row["query"].replace("|", "\\|")
         lines.append(
-            f"| {row['id']}: {query} | {row['selected_sku']} | {row['status']} | "
+            f"| {row['id']}: {query} | {row['selected_sku']} | {row['expected_configuration']} | "
+            f"{row.get('sku_match_status', 'violated')} | {row['status']} | "
             f"{row['product_hit_at_1']} | {canonical(row['field_verdicts'])} |"
         )
     lines += [

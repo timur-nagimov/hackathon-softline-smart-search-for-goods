@@ -69,6 +69,11 @@ Locked dependencies installed with `bash scripts/install.sh` (exit 0).
   Dedicated ruff check also passed.
 - `origin/main` was fetched and merged before the canonical check, incorporating
   reviewed main revision `4b88025`.
+- On merged revision `89d3bbf` (report committed as `322a0e3` while the check ran),
+  unfiltered `bash scripts/check.sh` passed: ruff clean, **4584 passed, 1 warning
+  in 768.38s (12:48)**, exit 0. The warning is the dependency's Starlette/httpx
+  deprecation. All 24 dedicated rejection/preservation/positive regressions and
+  the unchanged protected XML boundary suite passed in this run.
 
 This evidence covers parser/build correctness on committed genuine fixture data
 and labelled synthetic mutations. It is not a full-catalogue performance or

@@ -176,7 +176,16 @@ def test_a2_changed_real_evidence_cannot_be_certified_from_frozen_id(frozen, rea
         case, {"results": [card(product, variant.sku)]}, [product], manifest["inspection"]
     )
     assert result["status"] == "unverified"
+    assert result["sku_match_status"] == "unverified"
     assert not result["frozen_source_evidence_verified"]
+
+    def synthetic_search(query, products, **kwargs):
+        return {"results": [card(product, variant.sku)]}
+
+    report = audit.run_audit([case], [product], manifest, synthetic_search)
+    assert report["selected_sku_counts"] == {
+        "satisfied": 0, "violated": 0, "unverified": 1
+    }
 
 
 def test_a1_unavailable_real_group_requires_complete_scope_and_explicit_explanation(

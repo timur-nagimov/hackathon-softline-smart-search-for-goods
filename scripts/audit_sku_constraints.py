@@ -300,6 +300,7 @@ def audit_case(case, response, products, inspection=None):
             result.update(
                 status="unverified", reason="Selected SKU differs from frozen source evidence"
             )
+        result["sku_match_status"] = result["status"]
     return result
 
 
@@ -425,6 +426,10 @@ def markdown(report):
         report["policy"],
         "",
         f"Scope: {report['catalogue']['scope']}",
+        f"Measured catalogue: {report['catalogue']['products']} products / "
+        f"{report['catalogue']['skus']} SKUs; SHA-256 `{report['catalogue']['sha256']}`.",
+        f"Code revision: `{report['revision']}`; rank SHA-256 "
+        f"`{report['rank_module_sha256']}`.",
         "",
         "Audit outcome (including honest handling of unavailable requests):",
         "",
@@ -442,6 +447,13 @@ def markdown(report):
     ]
     for status, count in report["selected_sku_counts"].items():
         lines.append(f"| {status} | {count} | {report['selected_sku_rates'][status]:.2%} |")
+    if verification := report.get("raw_source_verification"):
+        lines += [
+            "",
+            f"Independent raw XML verification: {verification['raw_offers']} offers, "
+            f"{verification['exact_frozen_witnesses']} exact frozen SKU witnesses, "
+            f"{len(verification['complete_group_counts'])} complete groups.",
+        ]
     lines += [
         "",
         "| Case / actual query | Selected SKU | Configuration | SKU match | Audit outcome | "

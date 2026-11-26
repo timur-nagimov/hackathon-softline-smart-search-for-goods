@@ -14,11 +14,17 @@ def parameter(field, value, unit=None):
 
 def card(key, params, requested=20, *, title="", description=""):
     product = Product(
-        "synthetic:capacity", "Synthetic Capacity",
-        variants=[Variant(
-            "synthetic:sku", "Synthetic Capacity " + title, "https://example.test/sku",
-            params=params, description=description,
-        )],
+        "synthetic:capacity",
+        "Synthetic Capacity",
+        variants=[
+            Variant(
+                "synthetic:sku",
+                "Synthetic Capacity " + title,
+                "https://example.test/sku",
+                params=params,
+                description=description,
+            )
+        ],
     )
     original = deepcopy(product)
     noun = "устройств" if key == "devices" else "пользователей"
@@ -31,35 +37,56 @@ def card(key, params, requested=20, *, title="", description=""):
 
 
 @pytest.mark.parametrize("key,field", [("devices", "К-во узлов"), ("users", "Users")])
-@pytest.mark.parametrize("values,status", [
-    (["5", "50"], "conflict"), (["50", "5"], "conflict"),
-    (["5-50", "5"], "conflict"), (["5", "5-50"], "conflict"),
-    (["5-50"], "match"), (["от 5 до 50"], "match"),
-    (["5"], "conflict"), ([], "unknown"), (["20", "20"], "match"),
-])
+@pytest.mark.parametrize(
+    "values,status",
+    [
+        (["5", "50"], "conflict"),
+        (["50", "5"], "conflict"),
+        (["5-50", "5"], "conflict"),
+        (["5", "5-50"], "conflict"),
+        (["5-50"], "match"),
+        (["от 5 до 50"], "match"),
+        (["5"], "conflict"),
+        ([], "unknown"),
+        (["20", "20"], "match"),
+    ],
+)
 def test_a1_repeated_exact_counts_never_manufacture_a_range(key, field, values, status):
     result = card(key, [parameter(field, value) for value in values])
     assert result["constraint_status"] == {key: status}
 
 
-@pytest.mark.parametrize("key,field,suffix", [
-    ("devices", "К-во узлов", "узлов"), ("devices", "Devices", "devices"),
-    ("devices", "Количество компьютеров", "компьютеров"),
-    ("users", "Users", "users"), ("users", "Число пользователей", "человек"),
-])
+@pytest.mark.parametrize(
+    "key,field,suffix",
+    [
+        ("devices", "К-во узлов", "узлов"),
+        ("devices", "Devices", "devices"),
+        ("devices", "Количество компьютеров", "компьютеров"),
+        ("users", "Users", "users"),
+        ("users", "Число пользователей", "человек"),
+    ],
+)
 @pytest.mark.parametrize("requested", [7, 19, 31])
 @pytest.mark.parametrize("reverse", [False, True])
 def test_a1_novel_unit_suffixed_assertions_conflict_even_at_endpoints(
-    key, field, suffix, requested, reverse,
+    key,
+    field,
+    suffix,
+    requested,
+    reverse,
 ):
     params = [parameter(field, f"7 {suffix}"), parameter(field, f"31 {suffix}")]
     result = card(key, params[::-1] if reverse else params, requested)
     assert result["constraint_status"] == {key: "conflict"}
 
 
-@pytest.mark.parametrize("key,field,suffix", [
-    ("devices", "Devices", "devices"), ("users", "Users", "users"),
-])
+@pytest.mark.parametrize(
+    "key,field,suffix",
+    [
+        ("devices", "Devices", "devices"),
+        ("users", "Users", "users"),
+    ],
+)
 @pytest.mark.parametrize("source", ["params", "title", "description"])
 def test_a1_ranges_do_not_override_independent_exact_evidence(key, field, suffix, source):
     params = [parameter(field, "7", suffix)]
@@ -73,22 +100,30 @@ def test_a1_ranges_do_not_override_independent_exact_evidence(key, field, suffix
     assert card(key, params, 19, **kwargs)["constraint_status"] == {key: "conflict"}
 
 
-@pytest.mark.parametrize("key,field,suffix", [
-    ("devices", "К-во узлов", "устройств"), ("users", "Users", "пользователей"),
-])
+@pytest.mark.parametrize(
+    "key,field,suffix",
+    [
+        ("devices", "К-во узлов", "устройств"),
+        ("users", "Users", "пользователей"),
+    ],
+)
 def test_a1_title_contradictions_are_not_hidden_by_parameters(key, field, suffix):
     for requested in (7, 19, 31):
         assert card(key, [parameter(field, "31")], requested, title=f"7 {suffix}")[
             "constraint_status"
         ] == {key: "conflict"}
-        assert card(key, [], requested, title=f"7 {suffix}; 31 {suffix}")[
-            "constraint_status"
-        ] == {key: "conflict"}
+        assert card(key, [], requested, title=f"7 {suffix}; 31 {suffix}")["constraint_status"] == {
+            key: "conflict"
+        }
 
 
-@pytest.mark.parametrize("key,field,suffix", [
-    ("devices", "К-во узлов", "devices"), ("users", "Users", "users"),
-])
+@pytest.mark.parametrize(
+    "key,field,suffix",
+    [
+        ("devices", "К-во узлов", "devices"),
+        ("users", "Users", "users"),
+    ],
+)
 @pytest.mark.parametrize("value", ["7-31", "от 7 до 31", "7—31"])
 @pytest.mark.parametrize("requested,status", [(6, "conflict"), (19, "match"), (32, "conflict")])
 def test_a2_genuine_unit_ranges_preserve_both_bounds(key, field, suffix, value, requested, status):
@@ -97,9 +132,13 @@ def test_a2_genuine_unit_ranges_preserve_both_bounds(key, field, suffix, value, 
     }
 
 
-@pytest.mark.parametrize("key,field,suffix", [
-    ("devices", "Devices", "devices"), ("users", "Users", "users"),
-])
+@pytest.mark.parametrize(
+    "key,field,suffix",
+    [
+        ("devices", "Devices", "devices"),
+        ("users", "Users", "users"),
+    ],
+)
 @pytest.mark.parametrize("source", ["title", "description", "upper_field", "upper_value"])
 def test_a2_existing_title_description_and_upper_bound_evidence(key, field, suffix, source):
     params, kwargs = [], {}
@@ -114,11 +153,37 @@ def test_a2_existing_title_description_and_upper_bound_evidence(key, field, suff
     assert card(key, params, 19, **kwargs)["constraint_status"] == {key: "match"}
 
 
+@pytest.mark.parametrize("key,field", [("devices", "К-во узлов"), ("users", "Users")])
+@pytest.mark.parametrize(
+    "values,requested,status",
+    [
+        (["7-31", "19"], 19, "match"),
+        (["7-31", "19"], 20, "conflict"),
+        (["7-31", "19-41"], 20, "match"),
+        (["7-31", "19-41"], 10, "conflict"),
+        (["7-17", "19-31"], 19, "conflict"),
+        (["19 шт.", "19"], 19, "match"),
+    ],
+)
+def test_a2_repeated_supported_assertions_intersect(key, field, values, requested, status):
+    result = card(key, [parameter(field, value) for value in values], requested)
+    assert result["constraint_status"] == {key: status}
+
+
 @pytest.mark.parametrize("key,field", [("devices", "Devices"), ("users", "Users")])
-@pytest.mark.parametrize("value,unit", [
-    (".19", None), ("0,19", None), ("1/19", None), ("19 plus 7", None),
-    ("19", "GB"), ("не ограничено", None), ("0", None), ("", None),
-])
+@pytest.mark.parametrize(
+    "value,unit",
+    [
+        (".19", None),
+        ("0,19", None),
+        ("1/19", None),
+        ("19 plus 7", None),
+        ("19", "GB"),
+        ("не ограничено", None),
+        ("0", None),
+        ("", None),
+    ],
+)
 def test_a2_absent_or_unbounded_numeric_fragments_do_not_prove_capacity(key, field, value, unit):
     assert card(key, [parameter(field, value, unit)], 19)["constraint_status"] == {
         key: "unknown",
@@ -127,16 +192,32 @@ def test_a2_absent_or_unbounded_numeric_fragments_do_not_prove_capacity(key, fie
 
 def test_a2_shared_variant_selection_keeps_identity_term_and_capacity_checks():
     params = [parameter("Версия", "5.0"), parameter("Срок действия", "24 мес.")]
-    product = Product("synthetic:capacity", "Synthetic Capacity", variants=[
-        Variant("bad", "Synthetic Capacity", "https://example.test/bad", price=1,
-                available=True, params=params + [parameter("К-во узлов", "7"),
-                                                parameter("К-во узлов", "31")]),
-        Variant("good", "Synthetic Capacity", "https://example.test/good", price=100,
-                params=params + [parameter("К-во узлов", "7-31")]),
-    ])
+    product = Product(
+        "synthetic:capacity",
+        "Synthetic Capacity",
+        variants=[
+            Variant(
+                "bad",
+                "Synthetic Capacity",
+                "https://example.test/bad",
+                price=1,
+                available=True,
+                params=params + [parameter("К-во узлов", "7"), parameter("К-во узлов", "31")],
+            ),
+            Variant(
+                "good",
+                "Synthetic Capacity",
+                "https://example.test/good",
+                price=100,
+                params=params + [parameter("К-во узлов", "7-31")],
+            ),
+        ],
+    )
     result = search("Synthetic Capacity 5.0 на 19 устройств на 2 года", [product])["results"][0]
     assert result["selected_sku"] == "good"
     assert result["price"] == 100
     assert result["constraint_status"] == {
-        "version": "match", "duration_months": "match", "devices": "match",
+        "version": "match",
+        "duration_months": "match",
+        "devices": "match",
     }

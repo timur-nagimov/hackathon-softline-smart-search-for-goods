@@ -2,6 +2,9 @@
 
 import copy
 import importlib.util
+import json
+import subprocess
+import sys
 
 import pytest
 
@@ -266,3 +269,49 @@ def test_cli_dependency_error_never_fabricates_metrics(frozen, monkeypatch, tmp_
     assert error.value.code == 2
     assert "no compliance score" in capsys.readouterr().err
     assert not (tmp_path / "report.json").exists()
+
+
+def test_a1_real_rank_cli_audits_all_frozen_cases_on_genuine_fixture(
+    frozen,
+    real_products,
+    tmp_path,
+):
+    cases, manifest = frozen
+    output = tmp_path / "sku-audit"
+    completed = subprocess.run(
+        [
+            sys.executable,
+            str(SCRIPT),
+            "--feed",
+            str(project_path("tests/fixtures/feed_sample.xml")),
+            "--output",
+            str(output),
+        ],
+        cwd=project_path("."),
+        text=True,
+        capture_output=True,
+        check=True,
+    )
+    report = json.loads(output.with_suffix(".json").read_text())
+    assert json.loads(completed.stdout)["case_count"] == report["case_count"] == 30
+    assert [row["query"] for row in report["cases"]] == [c["query"] for c in cases]
+    assert sum(report["counts"].values()) == 30
+    assert sum(report["selected_sku_counts"].values()) == 30
+    assert sum(report["rates"].values()) == pytest.approx(1)
+    assert sum(report["selected_sku_rates"].values()) == pytest.approx(1)
+    assert report["csv_sha256"] == manifest["csv_sha256"]
+    assert report["rank_module_sha256"] == audit.digest(project_path("src/search/rank.py"))
+    assert not report["frozen_evidence_validation"]["group:162090"][
+        "complete_frozen_group_verified"
+    ]
+    assert report["raw_source_verification"] is None  # Fixture is not the complete raw source.
+    actual = {p.product_key: {v.sku for v in p.variants} for p in real_products}
+    for row in report["cases"]:
+        assert row["status"] in {"satisfied", "violated", "unverified"}
+        if row.get("selected_sku_in_card", False):
+            assert row["selected_sku"] in actual[row["product_key"]]
+        else:
+            assert row["status"] == "violated"
+    rendered = output.with_suffix(".md").read_text()
+    assert "Selected-SKU field matching" in rendered
+    assert all(case["id"] in rendered for case in cases)

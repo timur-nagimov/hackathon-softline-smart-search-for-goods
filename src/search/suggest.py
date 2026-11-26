@@ -159,7 +159,7 @@ def suggest(
     # A short category prefix proposes its nearest expression first: «серв»
     # means «сервер», while explicit «серверное п» retains its software scope.
     scoped = [entry for entry in entries if entry["category"]]
-    if scoped:
+    if scoped and len(text) >= 3:
         shortest = min(len(compact(entry["query"])) for entry in scoped)
         targets = {
             entry["category"]["target"]
@@ -170,6 +170,21 @@ def suggest(
             entry
             for entry in entries
             if not entry["category"] or entry["category"]["target"] in targets
+        ]
+        members = {key for entry in entries if entry["category"] for key in entry["keys"]}
+        # «серв» also prefixes «Сервис-Склад» and «Серверная платформа».
+        # Resolved category identity governs ambiguous partial product names;
+        # a full exact catalogue identity and a longer explicit prefix survive.
+        entries = [
+            dict(entry, keys=keys)
+            for entry in entries
+            if (
+                keys := (
+                    entry["keys"]
+                    if compact(entry["query"]) == text and entry["priority"] == 0
+                    else [key for key in entry["keys"] if key in members]
+                )
+            )
         ]
     entries.sort(key=lambda e: (e["priority"], len(compact(e["query"])), e["query"]))
     seen_queries, seen_categories, seen_products = set(), set(), set()
@@ -204,6 +219,7 @@ def suggest(
                 p.variants,
                 key=lambda v: (not v.available, v.price is None, v.price or float("inf"), v.sku),
             )
+            currency = "₽" if variant.currency in {"RUR", "RUB"} else variant.currency
             output["products"].append(
                 {
                     "product_key": key,
@@ -211,7 +227,7 @@ def suggest(
                     "price": variant.price,
                     "price_label": "Цена по запросу"
                     if variant.price is None
-                    else f"{variant.price:g} ₽",
+                    else f"{variant.price:g} {currency}",
                     "url": variant.url,
                     "picture": variant.picture or p.picture,
                     "explanation": explanation,

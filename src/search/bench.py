@@ -128,11 +128,18 @@ def benchmark(
             "build_metadata": metadata,
         },
         "knowledge_sha256": knowledge_hashes,
+        "implementation_sha256": {
+            name: hashlib.sha256(path.read_bytes()).hexdigest()
+            for name in ("suggest.py", "bench.py", "rank.py")
+            if (path := Path(__file__).with_name(name)).is_file()
+        },
         "config": {
             "iterations": iterations,
             "warmup_rounds": warmup,
             "suggest_limit": 8,
             "search_limit": 10,
+            "suggest_queries": list(SUGGEST_QUERIES),
+            "search_queries": list(SEARCH_QUERIES),
         },
         "suggest": measure(
             lambda q: suggest(q, products, knowledge_dir), SUGGEST_QUERIES, iterations, warmup

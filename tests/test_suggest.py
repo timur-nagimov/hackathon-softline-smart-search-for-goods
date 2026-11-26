@@ -139,12 +139,16 @@ def test_a1_semantic_scope_excludes_incidental_ancestry():
             category_path=["Серверы и опции"],
         ),
         synthetic("software", "Windows Server 2025", category_path=["Серверы"]),
+        synthetic("service", "Сервис-Склад 10"),
+        synthetic("platform", "Серверная платформа", product_type="электроника"),
     ]
     cards = suggest("серв", products)["products"]
     assert [p["product_key"] for p in cards] == ["synthetic:server"]
     assert any(
         c["category_id"] == "category:servers" for c in suggest("серв", products)["categories"]
     )
+    assert suggest("сервис", products)["products"][0]["product_key"] == "synthetic:service"
+    assert suggest("серверная п", products)["products"][0]["product_key"] == "synthetic:platform"
 
 
 def test_a1_family_translit_and_honest_selected_price():
@@ -165,3 +169,12 @@ def test_a1_family_translit_and_honest_selected_price():
     assert card["picture"] == p.variants[0].picture
     assert card["url"] == p.variants[0].url
     assert card["sources"][0]["scope"]
+
+
+def test_a1_known_price_uses_selected_currency():
+    product = synthetic("currency", "Synthetic Currency")
+    product.variants[0].price = 25
+    product.variants[0].currency = "USD"
+    card = suggest("synthetic curr", [product])["products"][0]
+    assert card["price"] == 25
+    assert card["price_label"] == "25 USD"

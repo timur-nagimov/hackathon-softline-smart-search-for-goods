@@ -5,6 +5,7 @@ import json
 import os
 import subprocess
 import sys
+from pathlib import Path
 from types import ModuleType
 
 import pytest
@@ -107,3 +108,24 @@ def test_a3_cli_one_shot_json(index, tmp_path):
 def test_a3_invalid_sample_counts(iterations, warmup):
     with pytest.raises(ValueError, match="positive"):
         module.measure(lambda q: None, ("query",), iterations, warmup)
+
+
+def test_a3_archived_genuine_full_catalogue_measurements():
+    report = json.loads((Path(__file__).parents[1] / "reports/bench.json").read_text())
+    assert report["catalogue"]["products"] == 12538
+    assert report["catalogue"]["variants"] == 136040
+    assert report["catalogue"]["build_metadata"]["source_sha256"] == (
+        "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+    )
+    assert len(report["catalogue"]["sha256"]) == 64
+    assert report["machine"]["platform"] and report["machine"]["python"]
+    assert report["implementation_sha256"]["suggest.py"]
+    result = report["suggest"]
+    samples = [value for query in result["per_query"].values() for value in query["samples_ms"]]
+    assert len(samples) == report["config"]["iterations"] * len(report["config"]["suggest_queries"])
+    assert all(value > 0 for value in samples)
+    assert module._stats(samples)["p95_ms"] == result["p95_ms"]
+    assert 0 < result["p95_ms"] < 50
+    assert result["cold_first_call_ms"] > 0
+    if report["search"]["status"] == "unavailable":
+        assert "p95_ms" not in report["search"]

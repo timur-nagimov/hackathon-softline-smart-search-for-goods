@@ -1,0 +1,50 @@
+{
+  "path": "reports/bench.json",
+  "measured_at": "2026-11-26T12:45:48.345780+00:00",
+  "catalogue": {
+    "path": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1011-e2-a1/data/index/products.json",
+    "sha256": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+    "products": 12538,
+    "variants": 136040,
+    "build_metadata": {
+      "products": 12538,
+      "variants": 136040,
+      "products_by_type": {
+        "софт": 4413,
+        "электроника": 8125
+      },
+      "source_bytes": 291988701,
+      "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+      "source": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1011-e2-a1/data/feed.xml",
+      "catalog_date": "2026-11-25 14:12",
+      "elapsed_seconds": 28.099474958027713,
+      "peak_rss_bytes": 1604321280,
+      "fts_weights": [
+        0.0,
+        10.0,
+        5.0,
+        3.0,
+        2.0,
+        1.0
+      ]
+    }
+  },
+  "sample_count": 240,
+  "recomputed_p95_ms": 13.618625,
+  "recorded_p95_ms": 13.618625,
+  "cold_first_call_ms": 17894.128417,
+  "implementation_hash_matches": {
+    "suggest.py": true,
+    "bench.py": true
+  },
+  "knowledge_hash_matches": {
+    "aliases.yaml": true,
+    "intents.yaml": true
+  },
+  "search": {
+    "status": "unavailable",
+    "reason": "search.rank is not installed"
+  },
+  "scope": "Archived genuine full-index measurement; not rerun as full-index QA here"
+}
+[('аст', 1), ('фыек', 1), ('каспер', 8), ('криптоп', 1), ('мдае', 5), ('серв', 8), ('а', 8), ('асрта', 1), ('anydsek', 1), ('вин', 8), ('офис', 8), ('р7', 3), ('windows ser', 8), ('max patrol vm', 0), ('maxpatrol vm', 0), ('Astra Linux Common Edition', 0), ('', 0), ('   ', 0), ('☃??', 0), ('рецепт торта', 0), ('<script>alert(1)</script>', 0)]

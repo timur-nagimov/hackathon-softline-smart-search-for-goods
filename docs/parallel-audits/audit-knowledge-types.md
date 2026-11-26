@@ -115,7 +115,7 @@ and all four source hashes above were independently recomputed on that checkout
 and matched. Earlier canonical runs interrupted by runner restarts have no
 recoverable successful exit and are not counted as passing evidence.
 
-Final canonical validation: unfiltered `bash scripts/check.sh` at
+Prior attempt's local canonical validation: unfiltered `bash scripts/check.sh` at
 `a69286f8f071b390231edce52cc851fe9bd8b931` exited **0**. Ruff printed
 `All checks passed!`; pytest collected and passed **4,597 tests**, with one
 upstream Starlette/httpx deprecation warning, in **638.22 seconds**. The durable
@@ -123,6 +123,38 @@ wrapper recorded start `2026-11-26T20:11:09.177909+00:00`, completion
 `2026-11-26T20:22:05.050367+00:00`, and total elapsed **655.867 seconds**.
 The only subsequent changes are this report's validation paragraphs. The complete
 owned diff was reviewed and `git diff --check` passed. No server was left running.
+
+### Resume on 2026-11-27
+
+Submission S-1295 was subsequently refused: the R1001 runner's canonical command
+timed out after ten minutes, despite printing `4597 passed, 1 warning in 595.05s`.
+That runner invocation has no successful exit and is not passing evidence. The
+earlier local exit 0 above remains a separate historical observation.
+
+Reviewed main `78b4dbb` was merged into this branch at
+`12c41afdc5f2de6a6e902f8bb6eb76bd4063e612`. System message #3454, confirmed by
+lead messages #3460/#3473, reports that main revision green on R1001. This does
+not establish that R1002's executor configuration has been repaired.
+
+This resumed checkout is on `10.211.59.139-vpn.dhcp.yndx.net`, under
+`/Users/mikemoiseev` (R1002). The initial focused invocation could not spawn
+pytest because this fresh worktree had no installed dependencies; it exited 2
+before collecting tests. Unmodified `bash scripts/install.sh` then exited 0,
+installing all 31 locked packages with uv 0.9.27. Runtime is now CPython 3.14.7,
+Clang 21.0.0, macOS 26.3.1 arm64, PyYAML 6.0.4 and pytest 9.2.0.
+
+At `12c41af`, `uv run --offline --no-sync pytest -q
+tests/test_audit_knowledge_types.py` passed all **17 cases in 5.14 seconds**, exit
+0. `uv run --offline --no-sync ruff check .` also exited 0. All four source hashes
+were independently recomputed and exactly match the table above. The loader,
+explorer and recommendation modules and these source files remain byte-identical
+to the captured-output revision. The original inputs, tests and captured outputs
+have not been rewritten.
+
+A fresh unfiltered canonical run is still pending explicit serial admission for
+this actual runner under the lead's memory-contention rule. The focused result
+and main's passing check do not substitute for this branch's final canonical
+exit. No full suite or server was started in this resumed attempt.
 
 No new production defect was established by these inputs. The separate exporter
 hard-link overwrite reported by T-1304 belongs to repair T-1312; this audit neither

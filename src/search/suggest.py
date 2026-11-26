@@ -12,8 +12,9 @@ from rapidfuzz.distance import OSA
 from search import project_path
 from search.knowledge import load_knowledge
 from search.models import Product
-from search.normalize import compact, correct_layout, transliterate
-from search.understand import understand
+from search.normalize import compact, correct_layout, normalize, transliterate
+from search.rank import _select_variants
+from search.understand import _constraints, _entity_text, _identity, understand
 
 _CACHE: OrderedDict = OrderedDict()
 _LABELS = {
@@ -40,6 +41,7 @@ class _Vocabulary:
         self.products = products  # Retain identity for the lifetime of the cache key.
         self.by_key = {p.product_key: p for p in products}
         self.entries: dict[str, list[dict]] = {}
+        self.resolutions: OrderedDict = OrderedDict()
         vendors: dict[str, list[str]] = {}
         for p in products:
             self.add(p.name, [p.product_key], "exact", 0)
@@ -121,6 +123,50 @@ class _Vocabulary:
                 matches.append((distance, term))
         return [term for _, term in sorted(matches)[:24]]
 
+    def resolve(self, query, directory):
+        """Cache complete identity evidence within this catalogue/knowledge snapshot."""
+        if query not in self.resolutions:
+            self.resolutions[query] = understand(query, self.products, directory)
+            if len(self.resolutions) > 256:
+                self.resolutions.popitem(last=False)
+        self.resolutions.move_to_end(query)
+        return self.resolutions[query]
+
+
+def _resolved_entries(query, resolved, vocab):
+    # Qualified-family resolution validates the complete requested label. Other
+    # entities must cover the whole parsed identity in their display or sourced
+    # alias; a contained short alias alone cannot discard unknown identity words.
+    forms = [query, *(correct_layout(query, d) for d in ("ru_to_en", "en_to_ru"))]
+    identities = {
+        compact(transliterate(_identity(_entity_text(normalize(form))))) for form in forms
+    } - {""}
+    entries = []
+    for entity in resolved.entities:
+        key = entity.get("product_key")
+        if key not in vocab.by_key or entity["kind"] not in {"product", "successor"}:
+            continue
+        product = vocab.by_key[key]
+        observed = {
+            compact(transliterate(_identity(normalize(phrase))))
+            for phrase in (product.name, entity.get("matched", ""))
+        }
+        if not entity.get("requested_identity") and not any(
+            identity in phrase for identity in identities for phrase in observed
+        ):
+            continue
+        entries.append(
+            {
+                "query": product.name,
+                "keys": [key],
+                "mechanism": entity["mechanism"],
+                "priority": 1,
+                "sources": resolved.sources,
+                "category": None,
+            }
+        )
+    return entries
+
 
 def _vocabulary(products, knowledge_dir):
     directory = project_path(knowledge_dir)
@@ -159,10 +205,20 @@ def suggest(
         transformed = compact(transliterate(query))
         terms = vocab.prefix(transformed) if transformed != text else []
         correction = "translit" if terms else None
-    if not terms:
-        terms = vocab.fuzzy(text)
-        correction = "typo" if terms else None
     entries = [entry for term in terms for entry in vocab.entries[term]]
+    constraints = _constraints(normalize(query))
+    if not entries:
+        resolved = vocab.resolve(query, knowledge_dir)
+        if resolved.constraints.get("unavailable_identity"):
+            return output
+        constraints = resolved.constraints
+        entries = _resolved_entries(query, resolved, vocab)
+        if entries:
+            correction = None  # Each entity carries its actual interpretation mechanism.
+        elif not terms:
+            terms = vocab.fuzzy(text)
+            correction = "typo" if terms else None
+            entries = [entry for term in terms for entry in vocab.entries[term]]
     # A short category prefix proposes its nearest expression first: «серв»
     # means «сервер», while explicit «серверное п» retains its software scope.
     scoped = [entry for entry in entries if entry["category"]]
@@ -222,10 +278,10 @@ def suggest(
                     seen_categories.add(category_id)
             if key in seen_products or len(output["products"]) >= limit or not p.variants:
                 continue
-            variant = min(
-                p.variants,
-                key=lambda v: (not v.available, v.price is None, v.price or float("inf"), v.sku),
-            )
+            variants, status = _select_variants(p, constraints)
+            if any(status.get(key) == "conflict" for key in ("version", "year", "edition")):
+                continue
+            variant = variants[0]
             currency = "₽" if variant.currency in {"RUR", "RUB"} else variant.currency
             output["products"].append(
                 {

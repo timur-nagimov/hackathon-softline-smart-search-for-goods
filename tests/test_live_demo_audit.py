@@ -209,3 +209,63 @@ def test_a1_intact_history_retains_supported_conclusion():
         "complete": True,
         "invalid_observations": [],
     }
+
+
+def test_a1_all_placeholder_phases_reject_historical_success():
+    data = archived_complete()
+    for phase in ("licence", "site", "escape", "latest_query", "suggestion_selection"):
+        data[phase] = [{}, {}]
+    summary = audit.summarize(data)
+    assert summary["cards_pass"] == 30
+    assert not summary["complete"]
+    assert all(
+        any(phase in e for e in summary["invalid_observations"])
+        for phase in ("licence", "site", "escape", "latest_query", "suggestion_selection")
+    )
+
+
+def test_a2_fresh_real_licence_cards_match_original_response_and_manifest():
+    folder = ROOT / "docs/audits/live-demo-flows/20261126T1453Z-follow-up"
+    data = json.loads((folder / "evidence.json").read_text())
+    assert audit.summarize(data)["complete"], audit.summarize(data)["invalid_observations"]
+    assert data["population"] == {"products": 12538, "variants": 136040}
+    assert data["input_hashes"] == audit.EXPECTED_HASHES
+    assert "#1824" in data["input_handoff"]
+    assert data["mocked_api_responses"] is False
+    assert data["network_images_loaded"] is False
+    assert data["date_utc"].startswith("2026-11-26T")
+    assert data["source_hashes"]
+    assert len(data["head"]) == 40 and len(data["audit_sha256"]) == 64
+    assert all(len(value) == 64 for value in data["source_hashes"].values())
+    manifest = json.loads((folder / "artifact-hashes.json").read_text())
+    for filename, expected in manifest.items():
+        assert audit.sha(folder / filename) == expected, filename
+    assert {row["layout"] for row in data["licence"]} == {"desktop", "mobile"}
+    for row in data["licence"]:
+        raw = folder / row["original_response"]
+        response = json.loads(raw.read_bytes())
+        product = response["results"][0]
+        assert product["product_key"] == row["before"]["key"] == row["after"]["key"]
+        assert product["selected_sku"] == row["initial_variant"]["sku"]
+        assert row["initial_variant"] in product["variants"]
+        assert row["chosen_variant"] in product["variants"]
+        assert audit.variant_matches(row["before"], row["initial_variant"])
+        assert audit.variant_matches(row["after"], row["chosen_variant"])
+        observed = [
+            r
+            for r in data["responses"]
+            if r.get("layout") == row["layout"] and r.get("sha256") == audit.sha(raw)
+        ]
+        assert observed
+        assert all(
+            r["status"] == 200 and r["body_source"].startswith("original_browser_response")
+            for r in observed
+        )
+        for state in ("before", "after"):
+            screenshot = folder / row["screenshots"][state]
+            assert screenshot.name in manifest
+            assert screenshot.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+            assert screenshot.stat().st_size > 10000
+    assert all(
+        data[key] is True for key in ("browser_closed", "server_closed", "port_refuses_connection")
+    )

@@ -164,3 +164,106 @@ def test_new_ignored_delta_index_cannot_reuse_previously_valid_work(synthetic_pa
     rewrite_retained(directory, "changed-responses.json.gz", packed)
     with pytest.raises(AssertionError):
         verify(directory)
+
+
+@pytest.mark.parametrize("chunk_size", [1, 2, 7, 64])
+@pytest.mark.parametrize("encoding", [
+    "utf-8", "utf-8-sig", "utf-16", "utf-16-be", "utf-32", "utf-32-be",
+])
+def test_read_responses_matches_json_across_chunk_and_member_boundaries(
+    tmp_path, chunk_size, encoding,
+):
+    text = (
+        " \n[12345678901234567890, -0.0, 0.125e+12, -4E-19, true, false, null, "
+        + json.dumps('кириллица 🙂 ",] [} \\ \n\t', ensure_ascii=False)
+        + ', {"repeated": 1, "repeated": 2, "nested": [{"key": []}, {}]}, '
+        + '"\\u005d", NaN, Infinity, -Infinity]\r\n'
+    )
+    raw = text.encode(encoding)
+    # Each gzip member has independent framing. Text tokens, UTF code units and
+    # even a BOM can cross a member boundary in the decompressed byte stream.
+    path = tmp_path / "members.gz"
+    members = [gzip.compress(raw[:1])]
+    members.extend(gzip.compress(raw[i:i + 11]) for i in range(1, len(raw), 11))
+    path.write_bytes(b"".join(members))
+    observed = portability.PACK["read_responses"](path, chunk_size=chunk_size)
+    expected = json.loads(raw)
+    assert type(observed) is list
+    # Re-serialization preserves -0.0, int/float and NaN; simple list equality
+    # alone cannot distinguish all of these values.
+    assert json.dumps(observed, ensure_ascii=False) == json.dumps(expected, ensure_ascii=False)
+
+
+def test_read_responses_accepts_empty_array_with_json_whitespace(tmp_path):
+    path = tmp_path / "empty.gz"
+    path.write_bytes(gzip.compress(b"\t\n[\r ]\n"))
+    assert portability.PACK["read_responses"](path, chunk_size=1) == []
+
+
+@pytest.mark.parametrize("chunk_size", [-1, 0])
+def test_read_responses_rejects_unbounded_or_zero_chunk_sizes(tmp_path, chunk_size):
+    path = tmp_path / "invalid-size.gz"
+    path.write_bytes(gzip.compress(b"[]"))
+    with pytest.raises(ValueError):
+        portability.PACK["read_responses"](path, chunk_size=chunk_size)
+
+
+@pytest.mark.parametrize("document", [
+    b"", b"123", b"null", b'{"key":1}', b'"string"',
+    b"[] true", b"[] []", b"[true false]", b"[1,]", b"[,1]", b"[0,,1]",
+    b"[01]", b"[1e+]", b'["unclosed]', b'[{"x":[1,2}]', b'["\\u123Z"]',
+    "[1]\u00a0".encode(), b'["\xff"]',
+])
+def test_read_responses_rejects_incomplete_or_non_array_documents(tmp_path, document):
+    path = tmp_path / "invalid.gz"
+    path.write_bytes(gzip.compress(document))
+    with pytest.raises(ValueError):
+        portability.PACK["read_responses"](path, chunk_size=2)
+
+
+@pytest.mark.parametrize("damage", ["truncated", "bad-crc"])
+def test_read_responses_checks_final_gzip_member_after_json_ends(tmp_path, damage):
+    # Even when the complete JSON array was in the first member, the second
+    # must be consumed through its trailer to verify the stored original.
+    trailing = bytearray(gzip.compress(b"\n"))
+    if damage == "truncated":
+        del trailing[-3:]
+    else:
+        trailing[-8] ^= 1
+    path = tmp_path / "damaged.gz"
+    path.write_bytes(gzip.compress(b'[{"query":"ok"}]') + trailing)
+    with pytest.raises((gzip.BadGzipFile, EOFError)):
+        portability.PACK["read_responses"](path, chunk_size=1)
+
+
+def test_read_responses_uses_bounded_decompressed_reads(tmp_path, monkeypatch):
+    value = [{"query": "x" * 4096}] * 32
+    raw = reference_encoding(value)
+    path = tmp_path / "bounded.gz"
+    path.write_bytes(gzip.compress(raw))
+    sizes = []
+
+    def observe(original):
+        def bounded_read(stream, size=-1):
+            assert 0 <= size < len(raw), "read requested the entire decompressed document"
+            sizes.append(size)
+            return original(stream, size)
+        return bounded_read
+
+    for name in ("read", "read1"):
+        monkeypatch.setattr(gzip.GzipFile, name, observe(getattr(gzip.GzipFile, name)))
+    assert portability.PACK["read_responses"](path, chunk_size=1024) == value
+    assert sizes
+
+
+def test_verify_streams_the_retained_base_archive(synthetic_pair, monkeypatch):
+    directory, before, after = pack_pair(synthetic_pair, changed=True)
+    base = (directory / "before.responses.json.gz").read_bytes()
+    original = gzip.decompress
+
+    def refuse_whole_base(data):
+        assert data != base, "verify materialized the complete source JSON byte string"
+        return original(data)
+
+    monkeypatch.setattr(gzip, "decompress", refuse_whole_base)
+    assert portability.PACK["verify"](directory) == (before, after)

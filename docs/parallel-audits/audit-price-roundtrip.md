@@ -623,7 +623,9 @@ Evidence availability controls use fully bound synthetic commercial conditions. 
 - `git fetch origin main` then `git merge origin/main --no-edit`: already up to date at baseline e34b264.
 - Evidence capture: `uv run --offline --no-sync python -c` using runpy on the dedicated test module and its exercise helper to capture each full relevant selected variant, selection response and rendered amount, as printed above. All boundary assertions passed again at the observed revision.
 - Initial canonical unfiltered `bash scripts/check.sh` reached approximately 30% (including all 15 new tests) without a reported failure; the runner restarted before an exit status was observed. This interrupted run is not counted as a pass.
-- Restarted canonical `bash scripts/check.sh` at report commit 02624cf with log and exit marker saved under ignored `.pytest_cache/price-audit-check.{log,exit}`; final result is recorded before submission.
+- Restarted canonical `bash scripts/check.sh` at report commit 02624cf with a local log/exit marker; neither file transferred to the next runner workspace. No exit was recoverable, so this run also is not counted as a pass.
+- On resumption, fetched and merged `origin/main` at `955b45e63fa8896894d4091d3faa5596225176c8`, producing integrated revision `f04a02c14d6d420d88b8fabbb598cacf446e4993`. Python remains 3.15.0. An independent `uv run --offline --no-sync python -c` replay through the test module's public-boundary helper compared all eight captured selection/source projections above with this integrated tree: all matched exactly, and the fixture SHA-256 remained unchanged.
+- Started a fresh unfiltered canonical `bash scripts/check.sh` at f04a02c; local log and exit marker are `.pytest_cache/price-audit-check.{log,exit}`. Its successful exit must be recorded before submission.
 
 No new production defect observed in the asserted cases. No shared wiring, production repair, frozen label change, evidence overwrite, network fetch or listening server was used.
 

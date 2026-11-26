@@ -1,0 +1,1885 @@
+{
+  "synthetic": true,
+  "source_sha256": "9201ab4365e69c10d9243b8f3d803c48245f3441d02086a8d1e3d44632ef01d9",
+  "cases": [
+    {
+      "id": "duplicate-identical-vendor",
+      "rationale": "The grammar requires one original vendor field; identical duplication still lacks that cardinality.",
+      "novelty": "Author tests duplicate a conflicting vendor; no identical-duplicate vendor control.",
+      "inputs": [
+        {
+          "product_key": "url:https://example.test/preflight/duplicate-vendor",
+          "name": "Rack-сервер Review Works Axis RV-12",
+          "vendor": "Review Works",
+          "vendor_url": null,
+          "category_ids": [
+            "86563"
+          ],
+          "category_path": [
+            "Synthetic rack servers"
+          ],
+          "product_type": "электроника",
+          "variants": [
+            {
+              "sku": "duplicate-vendor",
+              "name": "Rack-сервер Review Works Axis RV-12",
+              "url": "https://example.test/preflight/duplicate-vendor",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Серия сервера",
+                  "value": "Axis",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "Labelled synthetic review input",
+              "raw_fields": {
+                "attributes": {
+                  "id": "duplicate-vendor"
+                },
+                "fields": {
+                  "vendor": [
+                    "Review Works",
+                    "Review Works"
+                  ],
+                  "name": [
+                    "Rack-сервер Review Works Axis RV-12"
+                  ],
+                  "url": [
+                    "https://example.test/preflight/duplicate-vendor"
+                  ],
+                  "categoryId": [
+                    "86563"
+                  ]
+                }
+              }
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "Labelled synthetic review input",
+          "raw_fields": {
+            "vendor": "Review Works"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "key": "url:https://example.test/preflight/duplicate-vendor",
+          "proven": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-identical-series",
+      "rationale": "Exactly one source series is required even if two values agree.",
+      "novelty": "Author repeated-series test uses Storm plus Stream, not identical series.",
+      "inputs": [
+        {
+          "product_key": "url:https://example.test/preflight/duplicate-series",
+          "name": "Rack-сервер Review Works Axis RV-12",
+          "vendor": "Review Works",
+          "vendor_url": null,
+          "category_ids": [
+            "86563"
+          ],
+          "category_path": [
+            "Synthetic rack servers"
+          ],
+          "product_type": "электроника",
+          "variants": [
+            {
+              "sku": "duplicate-series",
+              "name": "Rack-сервер Review Works Axis RV-12",
+              "url": "https://example.test/preflight/duplicate-series",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Серия сервера",
+                  "value": "Axis",
+                  "unit": null
+                },
+                {
+                  "name": "Серия сервера",
+                  "value": "Axis",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "Labelled synthetic review input",
+              "raw_fields": {
+                "attributes": {
+                  "id": "duplicate-series"
+                },
+                "fields": {
+                  "vendor": [
+                    "Review Works"
+                  ],
+                  "name": [
+                    "Rack-сервер Review Works Axis RV-12"
+                  ],
+                  "url": [
+                    "https://example.test/preflight/duplicate-series"
+                  ],
+                  "categoryId": [
+                    "86563"
+                  ]
+                }
+              }
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "Labelled synthetic review input",
+          "raw_fields": {
+            "vendor": "Review Works"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "key": "url:https://example.test/preflight/duplicate-series",
+          "proven": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-identical-type",
+      "rationale": "Exactly one hardware type parameter is required; duplicates are preserved.",
+      "novelty": "Author conflicting-type test mixes hardware/software, not repeated identical hardware.",
+      "inputs": [
+        {
+          "product_key": "url:https://example.test/preflight/duplicate-type",
+          "name": "Rack-сервер Review Works Axis RV-12",
+          "vendor": "Review Works",
+          "vendor_url": null,
+          "category_ids": [
+            "86563"
+          ],
+          "category_path": [
+            "Synthetic rack servers"
+          ],
+          "product_type": "электроника",
+          "variants": [
+            {
+              "sku": "duplicate-type",
+              "name": "Rack-сервер Review Works Axis RV-12",
+              "url": "https://example.test/preflight/duplicate-type",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Серия сервера",
+                  "value": "Axis",
+                  "unit": null
+                },
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "Labelled synthetic review input",
+              "raw_fields": {
+                "attributes": {
+                  "id": "duplicate-type"
+                },
+                "fields": {
+                  "vendor": [
+                    "Review Works"
+                  ],
+                  "name": [
+                    "Rack-сервер Review Works Axis RV-12"
+                  ],
+                  "url": [
+                    "https://example.test/preflight/duplicate-type"
+                  ],
+                  "categoryId": [
+                    "86563"
+                  ]
+                }
+              }
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "Labelled synthetic review input",
+          "raw_fields": {
+            "vendor": "Review Works"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "key": "url:https://example.test/preflight/duplicate-type",
+          "proven": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "agreeing-repeated-model-aliases",
+      "rationale": "All explicit models corroborate the same complete model. Unlike series/type, repeated models are permitted if every value agrees.",
+      "novelty": "Author positive model control has a single bare model; none combines both aliases and all accepted prefixes.",
+      "inputs": [
+        {
+          "product_key": "url:https://example.test/preflight/agreeing-model-aliases",
+          "name": "Rack-сервер Review Works Axis RV-12",
+          "vendor": "Review Works",
+          "vendor_url": null,
+          "category_ids": [
+            "86563"
+          ],
+          "category_path": [
+            "Synthetic rack servers"
+          ],
+          "product_type": "электроника",
+          "variants": [
+            {
+              "sku": "agreeing-model-aliases",
+              "name": "Rack-сервер Review Works Axis RV-12",
+              "url": "https://example.test/preflight/agreeing-model-aliases",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Серия сервера",
+                  "value": "Axis",
+                  "unit": null
+                },
+                {
+                  "name": "Модель",
+                  "value": "RV-12",
+                  "unit": null
+                },
+                {
+                  "name": "Модель сервера",
+                  "value": "Axis RV-12",
+                  "unit": null
+                },
+                {
+                  "name": "Модель",
+                  "value": "Review Works Axis RV-12",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "Labelled synthetic review input",
+              "raw_fields": {
+                "attributes": {
+                  "id": "agreeing-model-aliases"
+                },
+                "fields": {
+                  "vendor": [
+                    "Review Works"
+                  ],
+                  "name": [
+                    "Rack-сервер Review Works Axis RV-12"
+                  ],
+                  "url": [
+                    "https://example.test/preflight/agreeing-model-aliases"
+                  ],
+                  "categoryId": [
+                    "86563"
+                  ]
+                }
+              }
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "Labelled synthetic review input",
+          "raw_fields": {
+            "vendor": "Review Works"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "key": "hardware-family:[\"review works\",\"axis\",\"rv-12\"]",
+          "proven": true,
+          "evidence": [
+            {
+              "source": "каталог",
+              "review": "docs/audits/family-diversity/README.md#minimal-server-failure-witness",
+              "sku": "agreeing-model-aliases",
+              "url": "https://example.test/preflight/agreeing-model-aliases",
+              "vendor": {
+                "field": "vendor",
+                "value": "Review Works"
+              },
+              "model": {
+                "field": "name",
+                "value": "Rack-сервер Review Works Axis RV-12",
+                "identity": "rv-12"
+              },
+              "series": {
+                "field": "param:Серия сервера",
+                "value": "Axis"
+              },
+              "category": {
+                "field": "categoryId",
+                "value": "86563"
+              },
+              "product_type": {
+                "field": "param:Тип продукта",
+                "value": "электроника"
+              },
+              "explicit_models": [
+                {
+                  "field": "param:Модель",
+                  "value": "RV-12"
+                },
+                {
+                  "field": "param:Модель сервера",
+                  "value": "Axis RV-12"
+                },
+                {
+                  "field": "param:Модель",
+                  "value": "Review Works Axis RV-12"
+                }
+              ],
+              "inference": "Complete rack-server title and source server series identify the model; CPU, RAM and storage configuration do not define another family."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "late-conflicting-alias",
+      "rationale": "A late model-server contradiction overrides earlier agreeing model fields and preserves the exact key.",
+      "novelty": "Combines all three accepted forms before a conflicting second alias, rather than the author's two same-name values or sole conflicting alias.",
+      "inputs": [
+        {
+          "product_key": " original key with spaces ",
+          "name": "Rack-сервер Review Works Axis RV-12",
+          "vendor": "Review Works",
+          "vendor_url": null,
+          "category_ids": [
+            "86563"
+          ],
+          "category_path": [
+            "Synthetic rack servers"
+          ],
+          "product_type": "электроника",
+          "variants": [
+            {
+              "sku": "agreeing-model-aliases",
+              "name": "Rack-сервер Review Works Axis RV-12",
+              "url": "https://example.test/preflight/agreeing-model-aliases",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Серия сервера",
+                  "value": "Axis",
+                  "unit": null
+                },
+                {
+                  "name": "Модель",
+                  "value": "RV-12",
+                  "unit": null
+                },
+                {
+                  "name": "Модель сервера",
+                  "value": "Axis RV-12",
+                  "unit": null
+                },
+                {
+                  "name": "Модель",
+                  "value": "Review Works Axis RV-12",
+                  "unit": null
+                },
+                {
+                  "name": "Модель сервера",
+                  "value": "RV-13",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "Labelled synthetic review input",
+              "raw_fields": {
+                "attributes": {
+                  "id": "agreeing-model-aliases"
+                },
+                "fields": {
+                  "vendor": [
+                    "Review Works"
+                  ],
+                  "name": [
+                    "Rack-сервер Review Works Axis RV-12"
+                  ],
+                  "url": [
+                    "https://example.test/preflight/agreeing-model-aliases"
+                  ],
+                  "categoryId": [
+                    "86563"
+                  ]
+                }
+              }
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "Labelled synthetic review input",
+          "raw_fields": {
+            "vendor": "Review Works"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "key": " original key with spaces ",
+          "proven": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "same-title-independent-vendor-boundaries",
+      "rationale": "Independent original vendor and series fields define different tuples despite identical full titles and the same model label.",
+      "novelty": "Author distinct-vendor case also changes the title. Here title/model are identical and the boundary alone differs.",
+      "inputs": [
+        {
+          "product_key": "url:https://example.test/preflight/boundary-a",
+          "name": "Rack-сервер North Star Ridge PX9",
+          "vendor": "North",
+          "vendor_url": null,
+          "category_ids": [
+            "86563"
+          ],
+          "category_path": [
+            "Synthetic rack servers"
+          ],
+          "product_type": "электроника",
+          "variants": [
+            {
+              "sku": "boundary-a",
+              "name": "Rack-сервер North Star Ridge PX9",
+              "url": "https://example.test/preflight/boundary-a",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Серия сервера",
+                  "value": "Star Ridge",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "Labelled synthetic review input",
+              "raw_fields": {
+                "attributes": {
+                  "id": "boundary-a"
+                },
+                "fields": {
+                  "vendor": [
+                    "North"
+                  ],
+                  "name": [
+                    "Rack-сервер North Star Ridge PX9"
+                  ],
+                  "url": [
+                    "https://example.test/preflight/boundary-a"
+                  ],
+                  "categoryId": [
+                    "86563"
+                  ]
+                }
+              }
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "Labelled synthetic review input",
+          "raw_fields": {
+            "vendor": "North"
+          }
+        },
+        {
+          "product_key": "url:https://example.test/preflight/boundary-b",
+          "name": "Rack-сервер North Star Ridge PX9",
+          "vendor": "North Star",
+          "vendor_url": null,
+          "category_ids": [
+            "86563"
+          ],
+          "category_path": [
+            "Synthetic rack servers"
+          ],
+          "product_type": "электроника",
+          "variants": [
+            {
+              "sku": "boundary-b",
+              "name": "Rack-сервер North Star Ridge PX9",
+              "url": "https://example.test/preflight/boundary-b",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Серия сервера",
+                  "value": "Ridge",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "Labelled synthetic review input",
+              "raw_fields": {
+                "attributes": {
+                  "id": "boundary-b"
+                },
+                "fields": {
+                  "vendor": [
+                    "North Star"
+                  ],
+                  "name": [
+                    "Rack-сервер North Star Ridge PX9"
+                  ],
+                  "url": [
+                    "https://example.test/preflight/boundary-b"
+                  ],
+                  "categoryId": [
+                    "86563"
+                  ]
+                }
+              }
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "Labelled synthetic review input",
+          "raw_fields": {
+            "vendor": "North Star"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "key": "hardware-family:[\"north\",\"star ridge\",\"px9\"]",
+          "proven": true,
+          "evidence": [
+            {
+              "source": "каталог",
+              "review": "docs/audits/family-diversity/README.md#minimal-server-failure-witness",
+              "sku": "boundary-a",
+              "url": "https://example.test/preflight/boundary-a",
+              "vendor": {
+                "field": "vendor",
+                "value": "North"
+              },
+              "model": {
+                "field": "name",
+                "value": "Rack-сервер North Star Ridge PX9",
+                "identity": "px9"
+              },
+              "series": {
+                "field": "param:Серия сервера",
+                "value": "Star Ridge"
+              },
+              "category": {
+                "field": "categoryId",
+                "value": "86563"
+              },
+              "product_type": {
+                "field": "param:Тип продукта",
+                "value": "электроника"
+              },
+              "explicit_models": [],
+              "inference": "Complete rack-server title and source server series identify the model; CPU, RAM and storage configuration do not define another family."
+            }
+          ]
+        },
+        {
+          "key": "hardware-family:[\"north star\",\"ridge\",\"px9\"]",
+          "proven": true,
+          "evidence": [
+            {
+              "source": "каталог",
+              "review": "docs/audits/family-diversity/README.md#minimal-server-failure-witness",
+              "sku": "boundary-b",
+              "url": "https://example.test/preflight/boundary-b",
+              "vendor": {
+                "field": "vendor",
+                "value": "North Star"
+              },
+              "model": {
+                "field": "name",
+                "value": "Rack-сервер North Star Ridge PX9",
+                "identity": "px9"
+              },
+              "series": {
+                "field": "param:Серия сервера",
+                "value": "Ridge"
+              },
+              "category": {
+                "field": "categoryId",
+                "value": "86563"
+              },
+              "product_type": {
+                "field": "param:Тип продукта",
+                "value": "электроника"
+              },
+              "explicit_models": [],
+              "inference": "Complete rack-server title and source server series identify the model; CPU, RAM and storage configuration do not define another family."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "punctuation-distinguishes-models",
+      "rationale": "Hyphen, dot and absent separator are significant model identity characters; all satisfy documented grammar.",
+      "novelty": "Author changes model numbers/suffixes but does not compare punctuation-only differences.",
+      "inputs": [
+        {
+          "product_key": "url:https://example.test/preflight/punctuation-0",
+          "name": "Rack-сервер Review Works Axis RV-12",
+          "vendor": "Review Works",
+          "vendor_url": null,
+          "category_ids": [
+            "86563"
+          ],
+          "category_path": [
+            "Synthetic rack servers"
+          ],
+          "product_type": "электроника",
+          "variants": [
+            {
+              "sku": "punctuation-0",
+              "name": "Rack-сервер Review Works Axis RV-12",
+              "url": "https://example.test/preflight/punctuation-0",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Серия сервера",
+                  "value": "Axis",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "Labelled synthetic review input",
+              "raw_fields": {
+                "attributes": {
+                  "id": "punctuation-0"
+                },
+                "fields": {
+                  "vendor": [
+                    "Review Works"
+                  ],
+                  "name": [
+                    "Rack-сервер Review Works Axis RV-12"
+                  ],
+                  "url": [
+                    "https://example.test/preflight/punctuation-0"
+                  ],
+                  "categoryId": [
+                    "86563"
+                  ]
+                }
+              }
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "Labelled synthetic review input",
+          "raw_fields": {
+            "vendor": "Review Works"
+          }
+        },
+        {
+          "product_key": "url:https://example.test/preflight/punctuation-1",
+          "name": "Rack-сервер Review Works Axis RV.12",
+          "vendor": "Review Works",
+          "vendor_url": null,
+          "category_ids": [
+            "86563"
+          ],
+          "category_path": [
+            "Synthetic rack servers"
+          ],
+          "product_type": "электроника",
+          "variants": [
+            {
+              "sku": "punctuation-1",
+              "name": "Rack-сервер Review Works Axis RV.12",
+              "url": "https://example.test/preflight/punctuation-1",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Серия сервера",
+                  "value": "Axis",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "Labelled synthetic review input",
+              "raw_fields": {
+                "attributes": {
+                  "id": "punctuation-1"
+                },
+                "fields": {
+                  "vendor": [
+                    "Review Works"
+                  ],
+                  "name": [
+                    "Rack-сервер Review Works Axis RV.12"
+                  ],
+                  "url": [
+                    "https://example.test/preflight/punctuation-1"
+                  ],
+                  "categoryId": [
+                    "86563"
+                  ]
+                }
+              }
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "Labelled synthetic review input",
+          "raw_fields": {
+            "vendor": "Review Works"
+          }
+        },
+        {
+          "product_key": "url:https://example.test/preflight/punctuation-2",
+          "name": "Rack-сервер Review Works Axis RV12",
+          "vendor": "Review Works",
+          "vendor_url": null,
+          "category_ids": [
+            "86563"
+          ],
+          "category_path": [
+            "Synthetic rack servers"
+          ],
+          "product_type": "электроника",
+          "variants": [
+            {
+              "sku": "punctuation-2",
+              "name": "Rack-сервер Review Works Axis RV12",
+              "url": "https://example.test/preflight/punctuation-2",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Серия сервера",
+                  "value": "Axis",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "Labelled synthetic review input",
+              "raw_fields": {
+                "attributes": {
+                  "id": "punctuation-2"
+                },
+                "fields": {
+                  "vendor": [
+                    "Review Works"
+                  ],
+                  "name": [
+                    "Rack-сервер Review Works Axis RV12"
+                  ],
+                  "url": [
+                    "https://example.test/preflight/punctuation-2"
+                  ],
+                  "categoryId": [
+                    "86563"
+                  ]
+                }
+              }
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "Labelled synthetic review input",
+          "raw_fields": {
+            "vendor": "Review Works"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "key": "hardware-family:[\"review works\",\"axis\",\"rv-12\"]",
+          "proven": true,
+          "evidence": [
+            {
+              "source": "каталог",
+              "review": "docs/audits/family-diversity/README.md#minimal-server-failure-witness",
+              "sku": "punctuation-0",
+              "url": "https://example.test/preflight/punctuation-0",
+              "vendor": {
+                "field": "vendor",
+                "value": "Review Works"
+              },
+              "model": {
+                "field": "name",
+                "value": "Rack-сервер Review Works Axis RV-12",
+                "identity": "rv-12"
+              },
+              "series": {
+                "field": "param:Серия сервера",
+                "value": "Axis"
+              },
+              "category": {
+                "field": "categoryId",
+                "value": "86563"
+              },
+              "product_type": {
+                "field": "param:Тип продукта",
+                "value": "электроника"
+              },
+              "explicit_models": [],
+              "inference": "Complete rack-server title and source server series identify the model; CPU, RAM and storage configuration do not define another family."
+            }
+          ]
+        },
+        {
+          "key": "hardware-family:[\"review works\",\"axis\",\"rv.12\"]",
+          "proven": true,
+          "evidence": [
+            {
+              "source": "каталог",
+              "review": "docs/audits/family-diversity/README.md#minimal-server-failure-witness",
+              "sku": "punctuation-1",
+              "url": "https://example.test/preflight/punctuation-1",
+              "vendor": {
+                "field": "vendor",
+                "value": "Review Works"
+              },
+              "model": {
+                "field": "name",
+                "value": "Rack-сервер Review Works Axis RV.12",
+                "identity": "rv.12"
+              },
+              "series": {
+                "field": "param:Серия сервера",
+                "value": "Axis"
+              },
+              "category": {
+                "field": "categoryId",
+                "value": "86563"
+              },
+              "product_type": {
+                "field": "param:Тип продукта",
+                "value": "электроника"
+              },
+              "explicit_models": [],
+              "inference": "Complete rack-server title and source server series identify the model; CPU, RAM and storage configuration do not define another family."
+            }
+          ]
+        },
+        {
+          "key": "hardware-family:[\"review works\",\"axis\",\"rv12\"]",
+          "proven": true,
+          "evidence": [
+            {
+              "source": "каталог",
+              "review": "docs/audits/family-diversity/README.md#minimal-server-failure-witness",
+              "sku": "punctuation-2",
+              "url": "https://example.test/preflight/punctuation-2",
+              "vendor": {
+                "field": "vendor",
+                "value": "Review Works"
+              },
+              "model": {
+                "field": "name",
+                "value": "Rack-сервер Review Works Axis RV12",
+                "identity": "rv12"
+              },
+              "series": {
+                "field": "param:Серия сервера",
+                "value": "Axis"
+              },
+              "category": {
+                "field": "categoryId",
+                "value": "86563"
+              },
+              "product_type": {
+                "field": "param:Тип продукта",
+                "value": "электроника"
+              },
+              "explicit_models": [],
+              "inference": "Complete rack-server title and source server series identify the model; CPU, RAM and storage configuration do not define another family."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unicode-model-lookalikes",
+      "rationale": "Only ASCII AB12 is supported. Cyrillic A and fullwidth A are unsupported model tokens; no transliteration or compatibility normalization is authorized.",
+      "novelty": "Author lacks Unicode confusable model comparisons; these are interface limits, not alleged defects.",
+      "inputs": [
+        {
+          "product_key": "url:https://example.test/preflight/unicode-0",
+          "name": "Rack-сервер Review Works Axis AB12",
+          "vendor": "Review Works",
+          "vendor_url": null,
+          "category_ids": [
+            "86563"
+          ],
+          "category_path": [
+            "Synthetic rack servers"
+          ],
+          "product_type": "электроника",
+          "variants": [
+            {
+              "sku": "unicode-0",
+              "name": "Rack-сервер Review Works Axis AB12",
+              "url": "https://example.test/preflight/unicode-0",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Серия сервера",
+                  "value": "Axis",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "Labelled synthetic review input",
+              "raw_fields": {
+                "attributes": {
+                  "id": "unicode-0"
+                },
+                "fields": {
+                  "vendor": [
+                    "Review Works"
+                  ],
+                  "name": [
+                    "Rack-сервер Review Works Axis AB12"
+                  ],
+                  "url": [
+                    "https://example.test/preflight/unicode-0"
+                  ],
+                  "categoryId": [
+                    "86563"
+                  ]
+                }
+              }
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "Labelled synthetic review input",
+          "raw_fields": {
+            "vendor": "Review Works"
+          }
+        },
+        {
+          "product_key": "url:https://example.test/preflight/unicode-1",
+          "name": "Rack-сервер Review Works Axis АB12",
+          "vendor": "Review Works",
+          "vendor_url": null,
+          "category_ids": [
+            "86563"
+          ],
+          "category_path": [
+            "Synthetic rack servers"
+          ],
+          "product_type": "электроника",
+          "variants": [
+            {
+              "sku": "unicode-1",
+              "name": "Rack-сервер Review Works Axis АB12",
+              "url": "https://example.test/preflight/unicode-1",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Серия сервера",
+                  "value": "Axis",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "Labelled synthetic review input",
+              "raw_fields": {
+                "attributes": {
+                  "id": "unicode-1"
+                },
+                "fields": {
+                  "vendor": [
+                    "Review Works"
+                  ],
+                  "name": [
+                    "Rack-сервер Review Works Axis АB12"
+                  ],
+                  "url": [
+                    "https://example.test/preflight/unicode-1"
+                  ],
+                  "categoryId": [
+                    "86563"
+                  ]
+                }
+              }
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "Labelled synthetic review input",
+          "raw_fields": {
+            "vendor": "Review Works"
+          }
+        },
+        {
+          "product_key": "url:https://example.test/preflight/unicode-2",
+          "name": "Rack-сервер Review Works Axis ＡB12",
+          "vendor": "Review Works",
+          "vendor_url": null,
+          "category_ids": [
+            "86563"
+          ],
+          "category_path": [
+            "Synthetic rack servers"
+          ],
+          "product_type": "электроника",
+          "variants": [
+            {
+              "sku": "unicode-2",
+              "name": "Rack-сервер Review Works Axis ＡB12",
+              "url": "https://example.test/preflight/unicode-2",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Серия сервера",
+                  "value": "Axis",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "Labelled synthetic review input",
+              "raw_fields": {
+                "attributes": {
+                  "id": "unicode-2"
+                },
+                "fields": {
+                  "vendor": [
+                    "Review Works"
+                  ],
+                  "name": [
+                    "Rack-сервер Review Works Axis ＡB12"
+                  ],
+                  "url": [
+                    "https://example.test/preflight/unicode-2"
+                  ],
+                  "categoryId": [
+                    "86563"
+                  ]
+                }
+              }
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "Labelled synthetic review input",
+          "raw_fields": {
+            "vendor": "Review Works"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "key": "hardware-family:[\"review works\",\"axis\",\"ab12\"]",
+          "proven": true,
+          "evidence": [
+            {
+              "source": "каталог",
+              "review": "docs/audits/family-diversity/README.md#minimal-server-failure-witness",
+              "sku": "unicode-0",
+              "url": "https://example.test/preflight/unicode-0",
+              "vendor": {
+                "field": "vendor",
+                "value": "Review Works"
+              },
+              "model": {
+                "field": "name",
+                "value": "Rack-сервер Review Works Axis AB12",
+                "identity": "ab12"
+              },
+              "series": {
+                "field": "param:Серия сервера",
+                "value": "Axis"
+              },
+              "category": {
+                "field": "categoryId",
+                "value": "86563"
+              },
+              "product_type": {
+                "field": "param:Тип продукта",
+                "value": "электроника"
+              },
+              "explicit_models": [],
+              "inference": "Complete rack-server title and source server series identify the model; CPU, RAM and storage configuration do not define another family."
+            }
+          ]
+        },
+        {
+          "key": "url:https://example.test/preflight/unicode-1",
+          "proven": false,
+          "evidence": []
+        },
+        {
+          "key": "url:https://example.test/preflight/unicode-2",
+          "proven": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "unicode-and-regex-vendor-series",
+      "rationale": "Unicode vendor/series and literal regex punctuation are valid independent boundaries; ASCII model BX7 remains explicit.",
+      "novelty": "Author has ASCII vendors/series without regex metacharacters.",
+      "inputs": [
+        {
+          "product_key": "url:https://example.test/preflight/unicode-vendor",
+          "name": "Rack-сервер Рубеж (Lab)+ Серия.2 BX7",
+          "vendor": "Рубеж (Lab)+",
+          "vendor_url": null,
+          "category_ids": [
+            "86563"
+          ],
+          "category_path": [
+            "Synthetic rack servers"
+          ],
+          "product_type": "электроника",
+          "variants": [
+            {
+              "sku": "unicode-vendor",
+              "name": "Rack-сервер Рубеж (Lab)+ Серия.2 BX7",
+              "url": "https://example.test/preflight/unicode-vendor",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Серия сервера",
+                  "value": "Серия.2",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "Labelled synthetic review input",
+              "raw_fields": {
+                "attributes": {
+                  "id": "unicode-vendor"
+                },
+                "fields": {
+                  "vendor": [
+                    "Рубеж (Lab)+"
+                  ],
+                  "name": [
+                    "Rack-сервер Рубеж (Lab)+ Серия.2 BX7"
+                  ],
+                  "url": [
+                    "https://example.test/preflight/unicode-vendor"
+                  ],
+                  "categoryId": [
+                    "86563"
+                  ]
+                }
+              }
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "Labelled synthetic review input",
+          "raw_fields": {
+            "vendor": "Рубеж (Lab)+"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "key": "hardware-family:[\"рубеж (lab)+\",\"серия.2\",\"bx7\"]",
+          "proven": true,
+          "evidence": [
+            {
+              "source": "каталог",
+              "review": "docs/audits/family-diversity/README.md#minimal-server-failure-witness",
+              "sku": "unicode-vendor",
+              "url": "https://example.test/preflight/unicode-vendor",
+              "vendor": {
+                "field": "vendor",
+                "value": "Рубеж (Lab)+"
+              },
+              "model": {
+                "field": "name",
+                "value": "Rack-сервер Рубеж (Lab)+ Серия.2 BX7",
+                "identity": "bx7"
+              },
+              "series": {
+                "field": "param:Серия сервера",
+                "value": "Серия.2"
+              },
+              "category": {
+                "field": "categoryId",
+                "value": "86563"
+              },
+              "product_type": {
+                "field": "param:Тип продукта",
+                "value": "электроника"
+              },
+              "explicit_models": [],
+              "inference": "Complete rack-server title and source server series identify the model; CPU, RAM and storage configuration do not define another family."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mixed-internally-consistent-models",
+      "rationale": "Each variant has consistent own raw/title fields, but one Product cannot prove two complete models; changing which title is displayed or visited first cannot select one.",
+      "novelty": "Author multivariant negative changes only a second variant model parameter while both titles remain identical.",
+      "inputs": [
+        {
+          "product_key": "url:https://example.test/preflight/mixed-first",
+          "name": "Rack-сервер Review Works Axis RV-12",
+          "vendor": "Review Works",
+          "vendor_url": null,
+          "category_ids": [
+            "86563"
+          ],
+          "category_path": [
+            "Synthetic rack servers"
+          ],
+          "product_type": "электроника",
+          "variants": [
+            {
+              "sku": "mixed-first",
+              "name": "Rack-сервер Review Works Axis RV-12",
+              "url": "https://example.test/preflight/mixed-first",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Серия сервера",
+                  "value": "Axis",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "Labelled synthetic review input",
+              "raw_fields": {
+                "attributes": {
+                  "id": "mixed-first"
+                },
+                "fields": {
+                  "vendor": [
+                    "Review Works"
+                  ],
+                  "name": [
+                    "Rack-сервер Review Works Axis RV-12"
+                  ],
+                  "url": [
+                    "https://example.test/preflight/mixed-first"
+                  ],
+                  "categoryId": [
+                    "86563"
+                  ]
+                }
+              }
+            },
+            {
+              "sku": "mixed-second",
+              "name": "Rack-сервер Review Works Axis RV-13",
+              "url": "https://example.test/preflight/mixed-second",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Серия сервера",
+                  "value": "Axis",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "Labelled synthetic review input",
+              "raw_fields": {
+                "attributes": {
+                  "id": "mixed-second"
+                },
+                "fields": {
+                  "vendor": [
+                    "Review Works"
+                  ],
+                  "name": [
+                    "Rack-сервер Review Works Axis RV-13"
+                  ],
+                  "url": [
+                    "https://example.test/preflight/mixed-second"
+                  ],
+                  "categoryId": [
+                    "86563"
+                  ]
+                }
+              }
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "Labelled synthetic review input",
+          "raw_fields": {
+            "vendor": "Review Works"
+          }
+        },
+        {
+          "product_key": "url:https://example.test/preflight/mixed-first",
+          "name": "Rack-сервер Review Works Axis RV-13",
+          "vendor": "Review Works",
+          "vendor_url": null,
+          "category_ids": [
+            "86563"
+          ],
+          "category_path": [
+            "Synthetic rack servers"
+          ],
+          "product_type": "электроника",
+          "variants": [
+            {
+              "sku": "mixed-second",
+              "name": "Rack-сервер Review Works Axis RV-13",
+              "url": "https://example.test/preflight/mixed-second",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Серия сервера",
+                  "value": "Axis",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "Labelled synthetic review input",
+              "raw_fields": {
+                "attributes": {
+                  "id": "mixed-second"
+                },
+                "fields": {
+                  "vendor": [
+                    "Review Works"
+                  ],
+                  "name": [
+                    "Rack-сервер Review Works Axis RV-13"
+                  ],
+                  "url": [
+                    "https://example.test/preflight/mixed-second"
+                  ],
+                  "categoryId": [
+                    "86563"
+                  ]
+                }
+              }
+            },
+            {
+              "sku": "mixed-first",
+              "name": "Rack-сервер Review Works Axis RV-12",
+              "url": "https://example.test/preflight/mixed-first",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Серия сервера",
+                  "value": "Axis",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "Labelled synthetic review input",
+              "raw_fields": {
+                "attributes": {
+                  "id": "mixed-first"
+                },
+                "fields": {
+                  "vendor": [
+                    "Review Works"
+                  ],
+                  "name": [
+                    "Rack-сервер Review Works Axis RV-12"
+                  ],
+                  "url": [
+                    "https://example.test/preflight/mixed-first"
+                  ],
+                  "categoryId": [
+                    "86563"
+                  ]
+                }
+              }
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "Labelled synthetic review input",
+          "raw_fields": {
+            "vendor": "Review Works"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "key": "url:https://example.test/preflight/mixed-first",
+          "proven": false,
+          "evidence": []
+        },
+        {
+          "key": "url:https://example.test/preflight/mixed-first",
+          "proven": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "proof-independent-of-unknown-twin",
+      "rationale": "The duplicate-type twin has the identical vendor/title/model yet remains unknown; it must neither inherit nor revoke the other Product's independent proof.",
+      "novelty": "Author order tests use an unsupported Stream microserver; this twin differs only by duplicate evidence/cardinality.",
+      "inputs": [
+        {
+          "product_key": "url:https://example.test/preflight/proof-independent",
+          "name": "Rack-сервер Review Works Axis RV-12",
+          "vendor": "Review Works",
+          "vendor_url": null,
+          "category_ids": [
+            "86563"
+          ],
+          "category_path": [
+            "Synthetic rack servers"
+          ],
+          "product_type": "электроника",
+          "variants": [
+            {
+              "sku": "proof-independent",
+              "name": "Rack-сервер Review Works Axis RV-12",
+              "url": "https://example.test/preflight/proof-independent",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Серия сервера",
+                  "value": "Axis",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "Labelled synthetic review input",
+              "raw_fields": {
+                "attributes": {
+                  "id": "proof-independent"
+                },
+                "fields": {
+                  "vendor": [
+                    "Review Works"
+                  ],
+                  "name": [
+                    "Rack-сервер Review Works Axis RV-12"
+                  ],
+                  "url": [
+                    "https://example.test/preflight/proof-independent"
+                  ],
+                  "categoryId": [
+                    "86563"
+                  ]
+                }
+              }
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "Labelled synthetic review input",
+          "raw_fields": {
+            "vendor": "Review Works"
+          }
+        },
+        {
+          "product_key": "url:https://example.test/preflight/independent-unknown",
+          "name": "Rack-сервер Review Works Axis RV-12",
+          "vendor": "Review Works",
+          "vendor_url": null,
+          "category_ids": [
+            "86563"
+          ],
+          "category_path": [
+            "Synthetic rack servers"
+          ],
+          "product_type": "электроника",
+          "variants": [
+            {
+              "sku": "proof-independent",
+              "name": "Rack-сервер Review Works Axis RV-12",
+              "url": "https://example.test/preflight/proof-independent",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Серия сервера",
+                  "value": "Axis",
+                  "unit": null
+                },
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "Labelled synthetic review input",
+              "raw_fields": {
+                "attributes": {
+                  "id": "proof-independent"
+                },
+                "fields": {
+                  "vendor": [
+                    "Review Works"
+                  ],
+                  "name": [
+                    "Rack-сервер Review Works Axis RV-12"
+                  ],
+                  "url": [
+                    "https://example.test/preflight/proof-independent"
+                  ],
+                  "categoryId": [
+                    "86563"
+                  ]
+                }
+              }
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "Labelled synthetic review input",
+          "raw_fields": {
+            "vendor": "Review Works"
+          }
+        },
+        {
+          "product_key": "url:https://example.test/preflight/proof-independent",
+          "name": "Rack-сервер Review Works Axis RV-12",
+          "vendor": "Review Works",
+          "vendor_url": null,
+          "category_ids": [
+            "86563"
+          ],
+          "category_path": [
+            "Synthetic rack servers"
+          ],
+          "product_type": "электроника",
+          "variants": [
+            {
+              "sku": "proof-independent",
+              "name": "Rack-сервер Review Works Axis RV-12",
+              "url": "https://example.test/preflight/proof-independent",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Серия сервера",
+                  "value": "Axis",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "Labelled synthetic review input",
+              "raw_fields": {
+                "attributes": {
+                  "id": "proof-independent"
+                },
+                "fields": {
+                  "vendor": [
+                    "Review Works"
+                  ],
+                  "name": [
+                    "Rack-сервер Review Works Axis RV-12"
+                  ],
+                  "url": [
+                    "https://example.test/preflight/proof-independent"
+                  ],
+                  "categoryId": [
+                    "86563"
+                  ]
+                }
+              }
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "Labelled synthetic review input",
+          "raw_fields": {
+            "vendor": "Review Works"
+          }
+        }
+      ],
+      "expected": [
+        {
+          "key": "hardware-family:[\"review works\",\"axis\",\"rv-12\"]",
+          "proven": true,
+          "evidence": [
+            {
+              "source": "каталог",
+              "review": "docs/audits/family-diversity/README.md#minimal-server-failure-witness",
+              "sku": "proof-independent",
+              "url": "https://example.test/preflight/proof-independent",
+              "vendor": {
+                "field": "vendor",
+                "value": "Review Works"
+              },
+              "model": {
+                "field": "name",
+                "value": "Rack-сервер Review Works Axis RV-12",
+                "identity": "rv-12"
+              },
+              "series": {
+                "field": "param:Серия сервера",
+                "value": "Axis"
+              },
+              "category": {
+                "field": "categoryId",
+                "value": "86563"
+              },
+              "product_type": {
+                "field": "param:Тип продукта",
+                "value": "электроника"
+              },
+              "explicit_models": [],
+              "inference": "Complete rack-server title and source server series identify the model; CPU, RAM and storage configuration do not define another family."
+            }
+          ]
+        },
+        {
+          "key": "url:https://example.test/preflight/independent-unknown",
+          "proven": false,
+          "evidence": []
+        },
+        {
+          "key": "hardware-family:[\"review works\",\"axis\",\"rv-12\"]",
+          "proven": true,
+          "evidence": [
+            {
+              "source": "каталог",
+              "review": "docs/audits/family-diversity/README.md#minimal-server-failure-witness",
+              "sku": "proof-independent",
+              "url": "https://example.test/preflight/proof-independent",
+              "vendor": {
+                "field": "vendor",
+                "value": "Review Works"
+              },
+              "model": {
+                "field": "name",
+                "value": "Rack-сервер Review Works Axis RV-12",
+                "identity": "rv-12"
+              },
+              "series": {
+                "field": "param:Серия сервера",
+                "value": "Axis"
+              },
+              "category": {
+                "field": "categoryId",
+                "value": "86563"
+              },
+              "product_type": {
+                "field": "param:Тип продукта",
+                "value": "электроника"
+              },
+              "explicit_models": [],
+              "inference": "Complete rack-server title and source server series identify the model; CPU, RAM and storage configuration do not define another family."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -57,8 +57,9 @@ for old, new in zip(left, right, strict=True):
     diff = differences(old["response"], new["response"])
     if diff:
         changes.append({"row": old["row"], "differences": diff})
-with gzip.open(destination / "changes.json.gz", "wt", encoding="utf-8") as stream:
-    json.dump(changes, stream, ensure_ascii=False, indent=2)
+(destination / "changes.json.gz").write_bytes(
+    gzip.compress(json.dumps(changes, ensure_ascii=False, indent=2).encode("utf-8"), mtime=0)
+)
 report = {
     "scope": "Frozen DEV only; no held-out tuning; no latency claims",
     "changed_queries": len(changes),

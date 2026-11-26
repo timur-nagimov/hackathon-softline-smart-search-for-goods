@@ -22,18 +22,42 @@ SOURCE_URL = (
 )
 MAX_BYTES = 5_000_000
 TARGET_GROUPS = {
-    "121231", "391338", "3761", "22268", "306539", "173614", "173615",
-    "442025", "444870", "46421", "414326", "447242", "447243", "437421", "165034",
+    "121231",
+    "391338",
+    "3761",
+    "22268",
+    "306539",
+    "173614",
+    "173615",
+    "442025",
+    "444870",
+    "46421",
+    "414326",
+    "447242",
+    "447243",
+    "437421",
+    "165034",
 }
 HARDWARE_SCOPES = {"86563", "87268", "70824", "98189"}
 RELATION_GROUPS = {
-    "344604", "399616", "286676", "165644", "407730", "61968", "360667",
-    "33846", "36", "433206", "37267", "412674",
+    "344604",
+    "399616",
+    "286676",
+    "165644",
+    "407730",
+    "61968",
+    "360667",
+    "33846",
+    "36",
+    "433206",
+    "37267",
+    "412674",
 }
 FAMILIES = re.compile(
     r"windows|mdaemon|р7|мойофис|каспер|kaspersky|microsoft office|microsoft 365|"
     r"ред ос|альт |teamviewer|rudesktop|rms|finereader|contentreader|рутокен|rutoken|"
-    r"dr\.web|veeam", re.I,
+    r"dr\.web|veeam",
+    re.I,
 )
 
 
@@ -53,7 +77,9 @@ def records(path):
             stack.append(element)
             if len(stack) == 1:
                 if element.tag != "yml_catalog":
-                    raise ValueError("Expected yml_catalog XML, not an HTML/download error")
+                    raise ValueError(
+                        "Expected yml_catalog XML, not an HTML/download error"
+                    )
                 yield "catalog", dict(element.attrib)
         else:
             if element.tag in {"category", "offer"}:
@@ -61,7 +87,11 @@ def records(path):
                 if len(stack) > 1:
                     stack[-2].remove(element)
                 element.clear()
-            elif len(stack) == 3 and stack[-2].tag == "shop" and element.tag not in {"categories", "offers"}:
+            elif (
+                len(stack) == 3
+                and stack[-2].tag == "shop"
+                and element.tag not in {"categories", "offers"}
+            ):
                 yield "metadata", element
                 stack[-2].remove(element)
                 element.clear()
@@ -114,6 +144,7 @@ def generate(source, output, provenance, source_url=SOURCE_URL, source_date=None
     total = 0
     catalog = {}
     metadata = []
+    needed_categories = set()
 
     def ancestry(identifier):
         result = []
@@ -131,7 +162,9 @@ def generate(source, output, provenance, source_url=SOURCE_URL, source_date=None
             metadata.append(compact(element))
         elif kind == "category":
             categories[element.get("id")] = (
-                element.get("parentId"), element.text or "", compact(element),
+                element.get("parentId"),
+                element.text or "",
+                compact(element),
             )
         elif kind == "offer":
             total += 1
@@ -150,13 +183,17 @@ def generate(source, output, provenance, source_url=SOURCE_URL, source_date=None
             if scopes:
                 why.append("full_hardware_scope")
             name = categories.get(group, (None, "", b""))[1]
-            if (FAMILIES.search(name) or group in RELATION_GROUPS) and group not in families_seen:
+            if (
+                FAMILIES.search(name) or group in RELATION_GROUPS
+            ) and group not in families_seen:
                 why.append("query_or_relation_family")
                 families_seen.add(group)
             if root not in roots_seen:
                 why.append("root_stratum")
                 roots_seen.add(root)
             if why:
+                needed_categories.update(path)
+                needed_categories.update(ancestry(group))
                 selected.append((element.get("id"), compact(element), why))
                 reasons.update(why)
                 if group:
@@ -167,11 +204,19 @@ def generate(source, output, provenance, source_url=SOURCE_URL, source_date=None
         raise ValueError("Catalogue must contain categories and offers")
     root_element = ET.Element("yml_catalog", catalog)
     prefix = ET.tostring(root_element, encoding="utf-8").replace(b" />", b">")
-    xml = (b'<?xml version="1.0" encoding="utf-8"?>\n' + prefix
-           + b"<shop>" + b"".join(metadata) + b"<categories>"
-           + b"".join(value[2] for value in categories.values())
-           + b"</categories><offers>" + b"".join(item[1] for item in selected)
-           + b"</offers></shop></yml_catalog>\n")
+    xml = (
+        b'<?xml version="1.0" encoding="utf-8"?>\n'
+        + prefix
+        + b"<shop>"
+        + b"".join(metadata)
+        + b"<categories>"
+        + b"".join(
+            value[2] for key, value in categories.items() if key in needed_categories
+        )
+        + b"</categories><offers>"
+        + b"".join(item[1] for item in selected)
+        + b"</offers></shop></yml_catalog>\n"
+    )
     if len(xml) > MAX_BYTES:
         raise ValueError(
             f"Required coverage is {len(xml)} bytes after whitespace compaction; "
@@ -180,18 +225,26 @@ def generate(source, output, provenance, source_url=SOURCE_URL, source_date=None
     report = {
         "source_url": source_url,
         "source_date": source_date or catalog.get("date", "unknown"),
-        "source_sha256": digest(source), "source_bytes": Path(source).stat().st_size,
-        "source_offers": total, "source_categories": len(categories),
-        "fixture_sha256": hashlib.sha256(xml).hexdigest(), "fixture_bytes": len(xml),
-        "fixture_offers": len(selected), "max_bytes": MAX_BYTES,
+        "source_sha256": digest(source),
+        "source_bytes": Path(source).stat().st_size,
+        "source_offers": total,
+        "source_categories": len(categories),
+        "fixture_categories": len(needed_categories),
+        "fixture_sha256": hashlib.sha256(xml).hexdigest(),
+        "fixture_bytes": len(xml),
+        "fixture_offers": len(selected),
+        "max_bytes": MAX_BYTES,
         "rules": {
             "organiser_groups_all_skus": sorted(TARGET_GROUPS),
-            "organiser_scopes_all_skus": ["vendorUrl=/webinar/", "vendorUrl=/cyberprotect/ AND category subtree 1033"],
+            "organiser_scopes_all_skus": [
+                "vendorUrl=/webinar/",
+                "vendorUrl=/cyberprotect/ AND category subtree 1033",
+            ],
             "hardware_subtrees_all_skus": sorted(HARDWARE_SCOPES),
             "family_first_sku_per_group_regex": FAMILIES.pattern,
             "relation_groups_first_sku": sorted(RELATION_GROUPS),
             "stratification": "first offer per populated root, source order",
-            "serialization": "source order; all categories; formatting whitespace removed only",
+            "serialization": "source order; selected offers' categories, groups and ancestors; formatting whitespace removed only",
         },
         "selection_reason_counts": dict(sorted(reasons.items())),
         "selected_group_counts": dict(sorted(groups.items())),
@@ -200,15 +253,21 @@ def generate(source, output, provenance, source_url=SOURCE_URL, source_date=None
         "offers": [{"id": item[0], "reasons": item[2]} for item in selected],
     }
     atomic_write(output, xml)
-    atomic_write(provenance, (json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode())
+    atomic_write(
+        provenance, (json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode()
+    )
     return report
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, nargs="?", default=Path("data/feed.xml"))
-    parser.add_argument("--output", type=Path, default=Path("tests/fixtures/feed_sample.xml"))
-    parser.add_argument("--provenance", type=Path, default=Path("tests/fixtures/feed_provenance.json"))
+    parser.add_argument(
+        "--output", type=Path, default=Path("tests/fixtures/feed_sample.xml")
+    )
+    parser.add_argument(
+        "--provenance", type=Path, default=Path("tests/fixtures/feed_provenance.json")
+    )
     parser.add_argument("--source-url", default=SOURCE_URL)
     parser.add_argument("--source-date")
     parser.add_argument("--validate", type=Path)
@@ -216,8 +275,12 @@ def main():
     if args.validate:
         print(validate(args.validate))
     else:
-        report = generate(args.source, args.output, args.provenance, args.source_url, args.source_date)
-        print(f"Selected {report['fixture_offers']} offers; {report['fixture_bytes']} bytes")
+        report = generate(
+            args.source, args.output, args.provenance, args.source_url, args.source_date
+        )
+        print(
+            f"Selected {report['fixture_offers']} offers; {report['fixture_bytes']} bytes"
+        )
 
 
 if __name__ == "__main__":

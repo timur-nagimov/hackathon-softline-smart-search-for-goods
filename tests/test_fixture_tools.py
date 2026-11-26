@@ -11,7 +11,9 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = importlib.util.spec_from_file_location("make_fixture", ROOT / "scripts/make_fixture.py")
+SPEC = importlib.util.spec_from_file_location(
+    "make_fixture", ROOT / "scripts/make_fixture.py"
+)
 fixture_tools = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(fixture_tools)
 
@@ -22,10 +24,14 @@ def synthetic_feed(tmp_path):
     shop = ET.SubElement(catalog, "shop")
     categories = ET.SubElement(shop, "categories")
     for identifier, parent, name in [
-        ("1", None, "Software"), ("2", None, "Hardware"),
-        ("121231", "1", "Astra Linux"), ("win", "1", "Windows 11"),
-        ("86563", "2", "Rack-серверы"), ("87268", "2", "Микросерверы"),
-        ("70824", "2", "Ноутбуки"), ("98189", "2", "Системы хранения данных"),
+        ("1", None, "Software"),
+        ("2", None, "Hardware"),
+        ("121231", "1", "Astra Linux"),
+        ("win", "1", "Windows 11"),
+        ("86563", "2", "Rack-серверы"),
+        ("87268", "2", "Микросерверы"),
+        ("70824", "2", "Ноутбуки"),
+        ("98189", "2", "Системы хранения данных"),
         ("nas", "98189", "NAS"),
     ]:
         attrs = {"id": identifier}
@@ -33,7 +39,9 @@ def synthetic_feed(tmp_path):
             attrs["parentId"] = parent
         ET.SubElement(categories, "category", attrs).text = name
     offers = ET.SubElement(shop, "offers")
-    for index, category in enumerate(["121231", "121231", "86563", "87268", "70824", "nas", "win", "win"]):
+    for index, category in enumerate(
+        ["121231", "121231", "86563", "87268", "70824", "nas", "win", "win"]
+    ):
         attrs = {"id": str(index), "available": "true"}
         if category in {"121231", "win"}:
             attrs["group_id"] = category
@@ -59,9 +67,16 @@ def test_a1_repeat_coverage_and_provenance(tmp_path):
     assert len(original[0]) <= 5_000_000
     offers = ET.parse(output).findall(".//offer")
     assert [offer.get("id") for offer in offers] == [str(i) for i in range(7)]
-    assert all([p.text for p in offer.findall("param")] == ["RU", "EN"] for offer in offers)
+    assert all(
+        [p.text for p in offer.findall("param")] == ["RU", "EN"] for offer in offers
+    )
     assert first["selected_group_counts"]["121231"] == 2
-    assert first["hardware_scope_counts"] == {"70824": 1, "86563": 1, "87268": 1, "98189": 1}
+    assert first["hardware_scope_counts"] == {
+        "70824": 1,
+        "86563": 1,
+        "87268": 1,
+        "98189": 1,
+    }
     assert first["populated_roots"] == ["1", "2"]
     assert first["fixture_sha256"] == hashlib.sha256(original[0]).hexdigest()
 
@@ -71,12 +86,43 @@ def test_a1_size_failure_keeps_existing_output(tmp_path, monkeypatch):
     output = tmp_path / "fixture.xml"
     output.write_bytes(b"previous valid fixture")
     monkeypatch.setattr(fixture_tools, "MAX_BYTES", 10)
-    with pytest.raises(ValueError, match=r"Required coverage is \d+ bytes.*no SKUs dropped"):
+    with pytest.raises(
+        ValueError, match=r"Required coverage is \d+ bytes.*no SKUs dropped"
+    ):
         fixture_tools.generate(source, output, tmp_path / "fixture.json")
     assert output.read_bytes() == b"previous valid fixture"
 
 
-@pytest.mark.parametrize("payload", [b"<html>download error</html>", b"<yml_catalog><shop>", b"<yml_catalog/>"])
+def test_a1_vendor_and_category_scopes_are_not_limited_to_known_groups(tmp_path):
+    source = synthetic_feed(tmp_path)
+    tree = ET.parse(source)
+    categories = tree.find(".//categories")
+    ET.SubElement(categories, "category", id="1033", parentId="1").text = "Backup"
+    ET.SubElement(
+        categories, "category", id="future", parentId="1033"
+    ).text = "New product"
+    offers = tree.find(".//offers")
+    for identifier, category, vendor in [
+        ("new-cyber", "future", "cyberprotect"),
+        ("new-mts", "1", "webinar"),
+    ]:
+        offer = ET.SubElement(offers, "offer", id=identifier)
+        ET.SubElement(offer, "name").text = "Synthetic scope offer"
+        ET.SubElement(offer, "categoryId").text = category
+        ET.SubElement(offer, "vendorUrl").text = f"https://store.softline.ru/{vendor}/"
+    tree.write(source, encoding="utf-8")
+    report = fixture_tools.generate(
+        source, tmp_path / "output.xml", tmp_path / "report.json"
+    )
+    selected = {offer["id"]: offer["reasons"] for offer in report["offers"]}
+    assert selected["new-cyber"] == ["organiser_cyber_category"]
+    assert selected["new-mts"] == ["organiser_mts_vendor"]
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [b"<html>download error</html>", b"<yml_catalog><shop>", b"<yml_catalog/>"],
+)
 def test_a2_invalid_download_preserves_feed(tmp_path, payload):
     existing = synthetic_feed(tmp_path)
     before = existing.read_bytes()
@@ -84,7 +130,9 @@ def test_a2_invalid_download_preserves_feed(tmp_path, payload):
     invalid.write_bytes(payload)
     result = subprocess.run(
         ["bash", str(ROOT / "scripts/fetch_data.sh"), str(existing)],
-        env={**os.environ, "FEED_URL": invalid.as_uri()}, capture_output=True, text=True,
+        env={**os.environ, "FEED_URL": invalid.as_uri()},
+        capture_output=True,
+        text=True,
     )
     assert result.returncode != 0
     assert existing.read_bytes() == before
@@ -96,7 +144,9 @@ def test_a2_valid_download_and_untracked_feed(tmp_path):
     target = tmp_path / "published.xml"
     subprocess.run(
         ["bash", str(ROOT / "scripts/fetch_data.sh"), str(target)],
-        env={**os.environ, "FEED_URL": source.as_uri()}, check=True, capture_output=True,
+        env={**os.environ, "FEED_URL": source.as_uri()},
+        check=True,
+        capture_output=True,
     )
     assert target.read_bytes() == source.read_bytes()
     tracked = subprocess.check_output(["git", "ls-files", "data/feed.xml"], cwd=ROOT)
@@ -112,4 +162,9 @@ def test_a1_real_fixture_manifest():
     assert len(offers) == report["fixture_offers"]
     assert fixture_tools.TARGET_GROUPS <= report["selected_group_counts"].keys()
     assert report["source_offers"] == 136_040
-    assert report["hardware_scope_counts"] == {"70824": 49, "86563": 21, "87268": 1, "98189": 51}
+    assert report["hardware_scope_counts"] == {
+        "70824": 49,
+        "86563": 21,
+        "87268": 1,
+        "98189": 51,
+    }

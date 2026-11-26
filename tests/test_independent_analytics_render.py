@@ -98,9 +98,16 @@ def assert_report(report, all_unknown):
     assert len(site_rows) == 7
     assert all(row[2:] == ["Недоступно", "0"] for row in site_rows)
     assert "Сайт: кэш: Сравнение недоступно: фактической выдачи нет." in failures.text_content()
-    comparison = next(value["comparisons"] for value in evidence
-                      if isinstance(value, dict) and "comparisons" in value)
-    assert comparison == {"website": {"status": "unavailable", "reason": UNUSUAL}}
+    baseline = next(value for value in evidence
+                    if isinstance(value, dict) and "comparisons" in value)
+    assert baseline["comparisons"] == {
+        "website": {"status": "unavailable", "reason": UNUSUAL}}
+    assert baseline["website_evidence"] == {"status": "unavailable", "reason": PAYLOAD}
+    assert table_rows(failures, "Порог движка") == [
+        [PAYLOAD, "Недоступно", "0.8000", "Недоступно"]]
+    assert any(isinstance(value, dict) and value.get("command") == PAYLOAD for value in evidence)
+    assert any(isinstance(value, dict) and value.get("limitations") == [PAYLOAD, UNUSUAL]
+               for value in evidence)
     assert "а не реальный клиентский трафик" in doc.get_element_by_id("queries").text_content()
     assert "не означает невозможность" in doc.get_element_by_id("recommendations").text_content()
     financial = doc.get_element_by_id("financial")

@@ -1,0 +1,28 @@
+{
+  "baseline_git_revision": "ab5141a4559901e5c89a83eb837e9988637c30d8",
+  "test_commit": "41a0cde",
+  "hostname": "nagimov-timur-x",
+  "runner": "R1001 (lead4154)",
+  "python": "3.15.0 (main, Oct  9 2026, 11:16:41) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "packages": {
+    "pytest": "9.2.0",
+    "fastapi": "0.165.0",
+    "starlette": "1.10.0",
+    "httpx": "0.28.1",
+    "pymorphy3": "2.0.6",
+    "ruff": "0.17.6",
+    "PyYAML": "6.0.4"
+  },
+  "sha256": {
+    "AGENTS.md": "e27d70eafea7f7761e428e6bcccd7b8c23a4155d828d9de6516587f73fcdbde6",
+    "SPEC.md": "16c24874f51c6968a455a3c735298d58dd3c0ed474e0452d66d0f42dd81f996b",
+    "src/search/models.py": "c3723d587994b8188c6610137556f6d9ca17d0dfd57b8bd32f418af487d962db",
+    "docs/architecture.md": "698f77dd6632aa4cce38870c804339df8822f34f5992e2614e96330ca4d624ee",
+    "pyproject.toml": "fcbcbe040a5597e9e1fc2699453f9a587463ac8b1ba7ef98da77d26fcac148aa",
+    "uv.lock": "586800279ba9475ea1276fdac4a231f1fcac5dffeb5718dc7ec0886235257ead",
+    "tests/test_source_licence_negative_evidence.py": "b014efd26772d3263fa010081320d3cd2c9b3686e582cb5c621ed59cd741b7ea",
+    "docs/qa/source_licence_negative_evidence/baseline-ab5141a.json": "5a13e90a1e24bc1bcc3ae9d13498aa5f1e470e8ff28e9c3f4578b74c67360ad4",
+    "docs/qa/source_licence_negative_evidence/summary.json": "59ea43e29a096ca0033fd0c81d46dea5bbb24283d7a9a686e5a935ff3cf4d0c5",
+    "docs/qa/source_licence_negative_evidence/pytest.txt": "21262e582811e39e60123bad36ab519d0b4063b004b45f1dee900b644456ff7f"
+  }
+}

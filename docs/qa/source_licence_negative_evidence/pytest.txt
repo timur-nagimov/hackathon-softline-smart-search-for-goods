@@ -1,0 +1,82 @@
+F.F..F..F.F...F.F.F.FF.FF...                                             [100%]
+=================================== FAILURES ===================================
+________ test_selected_source_licence_polarity[new-ru-new-not-renewal] _________
+tests/test_source_licence_negative_evidence.py:175: in test_selected_source_licence_polarity
+    assert not failures, (
+E   AssertionError: ru-new-not-renewal request=new, expected=['match'], actual={'search': 'conflict', 'context': 'conflict', 'recommend': 'conflict', 'recommend_context': 'conflict', 'api_search': 'conflict', 'api_selection_direct': 'conflict', 'api_selection_cached': 'conflict'}, source_sha256=1ddf271735d05241365282be6e86f1f9cee3ea0fdbbaa658c028b87ddc1d87a4
+E   assert not {'search': 'conflict', 'context': 'conflict', 'recommend': 'conflict', 'recommend_context': 'conflict', ...}
+________ test_selected_source_licence_polarity[new-en-new-not-renewal] _________
+tests/test_source_licence_negative_evidence.py:175: in test_selected_source_licence_polarity
+    assert not failures, (
+E   AssertionError: en-new-not-renewal request=new, expected=['match'], actual={'search': 'conflict', 'context': 'conflict', 'recommend': 'conflict', 'recommend_context': 'conflict', 'api_search': 'conflict', 'api_selection_direct': 'conflict', 'api_selection_cached': 'conflict'}, source_sha256=cd15a84dbb8f677040381cd80e5338769049714c07ed7e0b565f3a95a9cca15a
+E   assert not {'search': 'conflict', 'context': 'conflict', 'recommend': 'conflict', 'recommend_context': 'conflict', ...}
+_______ test_selected_source_licence_polarity[new-en-negative-only-new] ________
+tests/test_source_licence_negative_evidence.py:175: in test_selected_source_licence_polarity
+    assert not failures, (
+E   AssertionError: en-negative-only-new request=new, expected=['conflict', 'unknown'], actual={'search': 'match', 'context': 'match', 'recommend': 'match', 'recommend_context': 'match', 'api_search': 'match', 'api_selection_direct': 'match', 'api_selection_cached': 'match'}, source_sha256=ce11eee0ec0a3ed7bd03df1c977c567b4c58ffa0862de78f9ece4fa8db98e918
+E   assert not {'search': 'match', 'context': 'match', 'recommend': 'match', 'recommend_context': 'match', ...}
+______ test_selected_source_licence_polarity[new-param-new-title-renewal] ______
+tests/test_source_licence_negative_evidence.py:175: in test_selected_source_licence_polarity
+    assert not failures, (
+E   AssertionError: param-new-title-renewal request=new, expected=['conflict', 'unknown'], actual={'search': 'match', 'context': 'match', 'recommend': 'match', 'recommend_context': 'match', 'api_search': 'match', 'api_selection_direct': 'match', 'api_selection_cached': 'match'}, source_sha256=1511df864f57c3a9ce8bdb34804a88ff4c473731d7aff84116b65b419c006d35
+E   assert not {'search': 'match', 'context': 'match', 'recommend': 'match', 'recommend_context': 'match', ...}
+_______ test_selected_source_licence_polarity[new-title-new-not-renewal] _______
+tests/test_source_licence_negative_evidence.py:175: in test_selected_source_licence_polarity
+    assert not failures, (
+E   AssertionError: title-new-not-renewal request=new, expected=['match'], actual={'search': 'conflict', 'context': 'conflict', 'recommend': 'conflict', 'recommend_context': 'conflict', 'api_search': 'conflict', 'api_selection_direct': 'conflict', 'api_selection_cached': 'conflict'}, source_sha256=9863e8eef0c2fab326d9da9d4f78e8b7bc90ff4ca411a3f6445112362d52dda9
+E   assert not {'search': 'conflict', 'context': 'conflict', 'recommend': 'conflict', 'recommend_context': 'conflict', ...}
+______ test_selected_source_licence_polarity[renewal-ru-new-not-renewal] _______
+tests/test_source_licence_negative_evidence.py:175: in test_selected_source_licence_polarity
+    assert not failures, (
+E   AssertionError: ru-new-not-renewal request=renewal, expected=['conflict', 'unknown'], actual={'search': 'match', 'context': 'match', 'recommend': 'match', 'recommend_context': 'match', 'api_search': 'match', 'api_selection_direct': 'match', 'api_selection_cached': 'match'}, source_sha256=1ddf271735d05241365282be6e86f1f9cee3ea0fdbbaa658c028b87ddc1d87a4
+E   assert not {'search': 'match', 'context': 'match', 'recommend': 'match', 'recommend_context': 'match', ...}
+______ test_selected_source_licence_polarity[renewal-en-new-not-renewal] _______
+tests/test_source_licence_negative_evidence.py:175: in test_selected_source_licence_polarity
+    assert not failures, (
+E   AssertionError: en-new-not-renewal request=renewal, expected=['conflict', 'unknown'], actual={'search': 'match', 'context': 'match', 'recommend': 'match', 'recommend_context': 'match', 'api_search': 'match', 'api_selection_direct': 'match', 'api_selection_cached': 'match'}, source_sha256=cd15a84dbb8f677040381cd80e5338769049714c07ed7e0b565f3a95a9cca15a
+E   assert not {'search': 'match', 'context': 'match', 'recommend': 'match', 'recommend_context': 'match', ...}
+___ test_selected_source_licence_polarity[renewal-ru-negative-only-renewal] ____
+tests/test_source_licence_negative_evidence.py:175: in test_selected_source_licence_polarity
+    assert not failures, (
+E   AssertionError: ru-negative-only-renewal request=renewal, expected=['conflict', 'unknown'], actual={'search': 'match', 'context': 'match', 'recommend': 'match', 'recommend_context': 'match', 'api_search': 'match', 'api_selection_direct': 'match', 'api_selection_cached': 'match'}, source_sha256=a60d38fab304f59ef020ab8e7232ce1062416180fa539eb72a87205600e61ad7
+E   assert not {'search': 'match', 'context': 'match', 'recommend': 'match', 'recommend_context': 'match', ...}
+___ test_selected_source_licence_polarity[renewal-repeated-new-then-renewal] ___
+tests/test_source_licence_negative_evidence.py:175: in test_selected_source_licence_polarity
+    assert not failures, (
+E   AssertionError: repeated-new-then-renewal request=renewal, expected=['conflict', 'unknown'], actual={'search': 'match', 'context': 'match', 'recommend': 'match', 'recommend_context': 'match', 'api_search': 'match', 'api_selection_direct': 'match', 'api_selection_cached': 'match'}, source_sha256=1667ec51c14dc100d46be110909634d72076c8f56e4dc4c9a2e0f5eb5f5f2f37
+E   assert not {'search': 'match', 'context': 'match', 'recommend': 'match', 'recommend_context': 'match', ...}
+___ test_selected_source_licence_polarity[renewal-repeated-renewal-then-new] ___
+tests/test_source_licence_negative_evidence.py:175: in test_selected_source_licence_polarity
+    assert not failures, (
+E   AssertionError: repeated-renewal-then-new request=renewal, expected=['conflict', 'unknown'], actual={'search': 'match', 'context': 'match', 'recommend': 'match', 'recommend_context': 'match', 'api_search': 'match', 'api_selection_direct': 'match', 'api_selection_cached': 'match'}, source_sha256=a967d3c09cf16344caa7887049cfeb5d3343521ca842f031e857bb1900601655
+E   assert not {'search': 'match', 'context': 'match', 'recommend': 'match', 'recommend_context': 'match', ...}
+____ test_selected_source_licence_polarity[renewal-param-renewal-title-new] ____
+tests/test_source_licence_negative_evidence.py:175: in test_selected_source_licence_polarity
+    assert not failures, (
+E   AssertionError: param-renewal-title-new request=renewal, expected=['conflict', 'unknown'], actual={'search': 'match', 'context': 'match', 'recommend': 'match', 'recommend_context': 'match', 'api_search': 'match', 'api_selection_direct': 'match', 'api_selection_cached': 'match'}, source_sha256=b4f510741bfd6e104fab50b22d2ea135124da28438610af75294c4226cdf1425
+E   assert not {'search': 'match', 'context': 'match', 'recommend': 'match', 'recommend_context': 'match', ...}
+_____ test_selected_source_licence_polarity[renewal-title-new-not-renewal] _____
+tests/test_source_licence_negative_evidence.py:175: in test_selected_source_licence_polarity
+    assert not failures, (
+E   AssertionError: title-new-not-renewal request=renewal, expected=['conflict', 'unknown'], actual={'search': 'match', 'context': 'match', 'recommend': 'match', 'recommend_context': 'match', 'api_search': 'match', 'api_selection_direct': 'match', 'api_selection_cached': 'match'}, source_sha256=9863e8eef0c2fab326d9da9d4f78e8b7bc90ff4ca411a3f6445112362d52dda9
+E   assert not {'search': 'match', 'context': 'match', 'recommend': 'match', 'recommend_context': 'match', ...}
+=============================== warnings summary ===============================
+.venv/lib/python3.15/site-packages/fastapi/testclient.py:1
+  /Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1404-e2-a1/.venv/lib/python3.15/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_source_licence_negative_evidence.py::test_selected_source_licence_polarity[new-ru-new-not-renewal]
+FAILED tests/test_source_licence_negative_evidence.py::test_selected_source_licence_polarity[new-en-new-not-renewal]
+FAILED tests/test_source_licence_negative_evidence.py::test_selected_source_licence_polarity[new-en-negative-only-new]
+FAILED tests/test_source_licence_negative_evidence.py::test_selected_source_licence_polarity[new-param-new-title-renewal]
+FAILED tests/test_source_licence_negative_evidence.py::test_selected_source_licence_polarity[new-title-new-not-renewal]
+FAILED tests/test_source_licence_negative_evidence.py::test_selected_source_licence_polarity[renewal-ru-new-not-renewal]
+FAILED tests/test_source_licence_negative_evidence.py::test_selected_source_licence_polarity[renewal-en-new-not-renewal]
+FAILED tests/test_source_licence_negative_evidence.py::test_selected_source_licence_polarity[renewal-ru-negative-only-renewal]
+FAILED tests/test_source_licence_negative_evidence.py::test_selected_source_licence_polarity[renewal-repeated-new-then-renewal]
+FAILED tests/test_source_licence_negative_evidence.py::test_selected_source_licence_polarity[renewal-repeated-renewal-then-new]
+FAILED tests/test_source_licence_negative_evidence.py::test_selected_source_licence_polarity[renewal-param-renewal-title-new]
+FAILED tests/test_source_licence_negative_evidence.py::test_selected_source_licence_polarity[renewal-title-new-not-renewal]
+12 failed, 16 passed, 1 warning in 0.43s

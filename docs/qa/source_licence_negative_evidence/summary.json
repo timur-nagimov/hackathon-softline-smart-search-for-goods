@@ -1,0 +1,825 @@
+{
+  "observations": 28,
+  "surface_failures": 84,
+  "failures": [
+    {
+      "case": "ru-new-not-renewal",
+      "requested": "new",
+      "surface": "search",
+      "allowed": [
+        "match"
+      ],
+      "actual": "conflict"
+    },
+    {
+      "case": "ru-new-not-renewal",
+      "requested": "new",
+      "surface": "context",
+      "allowed": [
+        "match"
+      ],
+      "actual": "conflict"
+    },
+    {
+      "case": "ru-new-not-renewal",
+      "requested": "new",
+      "surface": "recommend",
+      "allowed": [
+        "match"
+      ],
+      "actual": "conflict"
+    },
+    {
+      "case": "ru-new-not-renewal",
+      "requested": "new",
+      "surface": "recommend_context",
+      "allowed": [
+        "match"
+      ],
+      "actual": "conflict"
+    },
+    {
+      "case": "ru-new-not-renewal",
+      "requested": "new",
+      "surface": "api_search",
+      "allowed": [
+        "match"
+      ],
+      "actual": "conflict"
+    },
+    {
+      "case": "ru-new-not-renewal",
+      "requested": "new",
+      "surface": "api_selection_direct",
+      "allowed": [
+        "match"
+      ],
+      "actual": "conflict"
+    },
+    {
+      "case": "ru-new-not-renewal",
+      "requested": "new",
+      "surface": "api_selection_cached",
+      "allowed": [
+        "match"
+      ],
+      "actual": "conflict"
+    },
+    {
+      "case": "ru-new-not-renewal",
+      "requested": "renewal",
+      "surface": "search",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "ru-new-not-renewal",
+      "requested": "renewal",
+      "surface": "context",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "ru-new-not-renewal",
+      "requested": "renewal",
+      "surface": "recommend",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "ru-new-not-renewal",
+      "requested": "renewal",
+      "surface": "recommend_context",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "ru-new-not-renewal",
+      "requested": "renewal",
+      "surface": "api_search",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "ru-new-not-renewal",
+      "requested": "renewal",
+      "surface": "api_selection_direct",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "ru-new-not-renewal",
+      "requested": "renewal",
+      "surface": "api_selection_cached",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "en-new-not-renewal",
+      "requested": "new",
+      "surface": "search",
+      "allowed": [
+        "match"
+      ],
+      "actual": "conflict"
+    },
+    {
+      "case": "en-new-not-renewal",
+      "requested": "new",
+      "surface": "context",
+      "allowed": [
+        "match"
+      ],
+      "actual": "conflict"
+    },
+    {
+      "case": "en-new-not-renewal",
+      "requested": "new",
+      "surface": "recommend",
+      "allowed": [
+        "match"
+      ],
+      "actual": "conflict"
+    },
+    {
+      "case": "en-new-not-renewal",
+      "requested": "new",
+      "surface": "recommend_context",
+      "allowed": [
+        "match"
+      ],
+      "actual": "conflict"
+    },
+    {
+      "case": "en-new-not-renewal",
+      "requested": "new",
+      "surface": "api_search",
+      "allowed": [
+        "match"
+      ],
+      "actual": "conflict"
+    },
+    {
+      "case": "en-new-not-renewal",
+      "requested": "new",
+      "surface": "api_selection_direct",
+      "allowed": [
+        "match"
+      ],
+      "actual": "conflict"
+    },
+    {
+      "case": "en-new-not-renewal",
+      "requested": "new",
+      "surface": "api_selection_cached",
+      "allowed": [
+        "match"
+      ],
+      "actual": "conflict"
+    },
+    {
+      "case": "en-new-not-renewal",
+      "requested": "renewal",
+      "surface": "search",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "en-new-not-renewal",
+      "requested": "renewal",
+      "surface": "context",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "en-new-not-renewal",
+      "requested": "renewal",
+      "surface": "recommend",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "en-new-not-renewal",
+      "requested": "renewal",
+      "surface": "recommend_context",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "en-new-not-renewal",
+      "requested": "renewal",
+      "surface": "api_search",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "en-new-not-renewal",
+      "requested": "renewal",
+      "surface": "api_selection_direct",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "en-new-not-renewal",
+      "requested": "renewal",
+      "surface": "api_selection_cached",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "ru-negative-only-renewal",
+      "requested": "renewal",
+      "surface": "search",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "ru-negative-only-renewal",
+      "requested": "renewal",
+      "surface": "context",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "ru-negative-only-renewal",
+      "requested": "renewal",
+      "surface": "recommend",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "ru-negative-only-renewal",
+      "requested": "renewal",
+      "surface": "recommend_context",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "ru-negative-only-renewal",
+      "requested": "renewal",
+      "surface": "api_search",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "ru-negative-only-renewal",
+      "requested": "renewal",
+      "surface": "api_selection_direct",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "ru-negative-only-renewal",
+      "requested": "renewal",
+      "surface": "api_selection_cached",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "en-negative-only-new",
+      "requested": "new",
+      "surface": "search",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "en-negative-only-new",
+      "requested": "new",
+      "surface": "context",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "en-negative-only-new",
+      "requested": "new",
+      "surface": "recommend",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "en-negative-only-new",
+      "requested": "new",
+      "surface": "recommend_context",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "en-negative-only-new",
+      "requested": "new",
+      "surface": "api_search",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "en-negative-only-new",
+      "requested": "new",
+      "surface": "api_selection_direct",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "en-negative-only-new",
+      "requested": "new",
+      "surface": "api_selection_cached",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "repeated-new-then-renewal",
+      "requested": "renewal",
+      "surface": "search",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "repeated-new-then-renewal",
+      "requested": "renewal",
+      "surface": "context",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "repeated-new-then-renewal",
+      "requested": "renewal",
+      "surface": "recommend",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "repeated-new-then-renewal",
+      "requested": "renewal",
+      "surface": "recommend_context",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "repeated-new-then-renewal",
+      "requested": "renewal",
+      "surface": "api_search",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "repeated-new-then-renewal",
+      "requested": "renewal",
+      "surface": "api_selection_direct",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "repeated-new-then-renewal",
+      "requested": "renewal",
+      "surface": "api_selection_cached",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "repeated-renewal-then-new",
+      "requested": "renewal",
+      "surface": "search",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "repeated-renewal-then-new",
+      "requested": "renewal",
+      "surface": "context",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "repeated-renewal-then-new",
+      "requested": "renewal",
+      "surface": "recommend",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "repeated-renewal-then-new",
+      "requested": "renewal",
+      "surface": "recommend_context",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "repeated-renewal-then-new",
+      "requested": "renewal",
+      "surface": "api_search",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "repeated-renewal-then-new",
+      "requested": "renewal",
+      "surface": "api_selection_direct",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "repeated-renewal-then-new",
+      "requested": "renewal",
+      "surface": "api_selection_cached",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "param-new-title-renewal",
+      "requested": "new",
+      "surface": "search",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "param-new-title-renewal",
+      "requested": "new",
+      "surface": "context",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "param-new-title-renewal",
+      "requested": "new",
+      "surface": "recommend",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "param-new-title-renewal",
+      "requested": "new",
+      "surface": "recommend_context",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "param-new-title-renewal",
+      "requested": "new",
+      "surface": "api_search",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "param-new-title-renewal",
+      "requested": "new",
+      "surface": "api_selection_direct",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "param-new-title-renewal",
+      "requested": "new",
+      "surface": "api_selection_cached",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "param-renewal-title-new",
+      "requested": "renewal",
+      "surface": "search",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "param-renewal-title-new",
+      "requested": "renewal",
+      "surface": "context",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "param-renewal-title-new",
+      "requested": "renewal",
+      "surface": "recommend",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "param-renewal-title-new",
+      "requested": "renewal",
+      "surface": "recommend_context",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "param-renewal-title-new",
+      "requested": "renewal",
+      "surface": "api_search",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "param-renewal-title-new",
+      "requested": "renewal",
+      "surface": "api_selection_direct",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "param-renewal-title-new",
+      "requested": "renewal",
+      "surface": "api_selection_cached",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "title-new-not-renewal",
+      "requested": "new",
+      "surface": "search",
+      "allowed": [
+        "match"
+      ],
+      "actual": "conflict"
+    },
+    {
+      "case": "title-new-not-renewal",
+      "requested": "new",
+      "surface": "context",
+      "allowed": [
+        "match"
+      ],
+      "actual": "conflict"
+    },
+    {
+      "case": "title-new-not-renewal",
+      "requested": "new",
+      "surface": "recommend",
+      "allowed": [
+        "match"
+      ],
+      "actual": "conflict"
+    },
+    {
+      "case": "title-new-not-renewal",
+      "requested": "new",
+      "surface": "recommend_context",
+      "allowed": [
+        "match"
+      ],
+      "actual": "conflict"
+    },
+    {
+      "case": "title-new-not-renewal",
+      "requested": "new",
+      "surface": "api_search",
+      "allowed": [
+        "match"
+      ],
+      "actual": "conflict"
+    },
+    {
+      "case": "title-new-not-renewal",
+      "requested": "new",
+      "surface": "api_selection_direct",
+      "allowed": [
+        "match"
+      ],
+      "actual": "conflict"
+    },
+    {
+      "case": "title-new-not-renewal",
+      "requested": "new",
+      "surface": "api_selection_cached",
+      "allowed": [
+        "match"
+      ],
+      "actual": "conflict"
+    },
+    {
+      "case": "title-new-not-renewal",
+      "requested": "renewal",
+      "surface": "search",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "title-new-not-renewal",
+      "requested": "renewal",
+      "surface": "context",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "title-new-not-renewal",
+      "requested": "renewal",
+      "surface": "recommend",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "title-new-not-renewal",
+      "requested": "renewal",
+      "surface": "recommend_context",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "title-new-not-renewal",
+      "requested": "renewal",
+      "surface": "api_search",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "title-new-not-renewal",
+      "requested": "renewal",
+      "surface": "api_selection_direct",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    },
+    {
+      "case": "title-new-not-renewal",
+      "requested": "renewal",
+      "surface": "api_selection_cached",
+      "allowed": [
+        "conflict",
+        "unknown"
+      ],
+      "actual": "match"
+    }
+  ]
+}

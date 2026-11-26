@@ -93,6 +93,16 @@ def main():
         robots=robots,
         mapping_sqlite_sha256=EXPECTED_SQLITE,
         full_response_parser_matches=len(final),
+        selector_validation={
+            "result_full_response_matches": len(final),
+            "genuine_empty_observed": False,
+            "empty_blocker": "No genuine empty page was observed in the captured cohort. "
+            "qzxvplm123 and !!!??? each returned five actual AI-assisted product cards; "
+            "synthetic empty controls do not establish genuine empty markup.",
+            "repair_task": "T-1347",
+            "initial_failure": "Global SmartCaptcha references caused unavailable_captcha; "
+            "the real result-anchor selector was missing. Exact original and repro sent for repair.",
+        },
         integrated_revision=subprocess.check_output(
             ["git", "rev-parse", "HEAD"], text=True
         ).strip(),

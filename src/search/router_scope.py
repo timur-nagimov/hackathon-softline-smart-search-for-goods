@@ -1,0 +1,116 @@
+"""Conservative source evidence for complete physical routers; no query interpretation."""
+
+import re
+import unicodedata
+
+from search.models import Product
+
+_ROUTER = re.compile(r"\b(?:routers?|маршрутизатор\w*|роутер\w*)\b")
+_ACCESSORY = re.compile(
+    r"\b(?:modules?|expansions?|chassis|options?|accessor(?:y|ies)|parts?|spares?|"
+    r"cards?|boards?|adapters?|cables?|transceivers?|antennas?|brackets?|rails?|"
+    r"mount\w*|kits?|fans?|batter(?:y|ies)|psus?|enclosures?|covers?|"
+    r"support|maintenance|services?|warrant\w*|software|firmware|licen[cs]\w*|"
+    r"subscriptions?|renewals?|модул\w*|расширени\w*|шасси|опци\w*|"
+    r"аксессуар\w*|запчаст\w*|зип|плат[аы]\w*|карт[аы]\w*|адаптер\w*|кабел\w*|"
+    r"трансивер\w*|антенн\w*|креплен\w*|направляющ\w*|комплект\w*|"
+    r"вентилятор\w*|аккумулятор\w*|корпус\w*|крышк\w*|поддерж\w*|техподдерж\w*|"
+    r"обслуживани\w*|услуг\w*|гаранти\w*|программ\w*|прошивк\w*|"
+    r"лиценз\w*|подписк\w*|продлен\w*)\b|"
+    r"\b(?:power suppl\w*|блок\w* питания|операционн\w* систем\w*)\b"
+)
+_OTHER_DEVICE = re.compile(
+    r"\b(?:servers?|microservers?|switch\w*|workstations?|modems?|"
+    r"сервер\w*|микросервер\w*|коммутатор\w*|модем\w*|"
+    r"ноутбук\w*|принтер\w*|хранилищ\w*)\b|"
+    r"\b(?:access points?|wireless bridges?|точк\w* доступа|рабоч\w* станци\w*)\b"
+)
+_INCIDENTAL = re.compile(
+    r"\b(?:for|для|под|совместим\w*|compatib\w*|replacement|замен\w*)\b"
+)
+_ROUTER_CATEGORY = re.compile(
+    r"(?:(?:3g|4g|5g|lte|wi fi|vpn|сетевые|беспроводные|проводные)\s+)*"
+    r"(?:routers?|маршрутизаторы?|роутеры?)"
+)
+_DEVICE_PARAMS = frozenset({"тип устройства", "тип оборудования", "тип", "device type"})
+
+
+def _normal(value: str) -> str:
+    value = unicodedata.normalize("NFKC", value).casefold().replace("ё", "е")
+    return " ".join(re.sub(r"[^\w]+", " ", value).split())
+
+
+def router_evidence(product: Product) -> dict:
+    """Return detached JSON evidence; false means unconfirmed, never hide the product.
+
+    Explicit electronics type and router title need corroborating functional leaf
+    or device-type parameter. Every supplied SKU/original title must agree. Negative
+    identity evidence wins regardless of its position or the vendor's spelling.
+    Descriptions, availability, price, query text and broad ancestors prove nothing.
+    """
+    evidence: list[dict] = []
+    exclusions: list[str] = []
+
+    def record(field: str, value: str, reason: str = "") -> None:
+        evidence.append({"field": field, "value": value, "reason": reason})
+        if reason and reason not in exclusions:
+            exclusions.append(reason)
+
+    record("product_type", product.product_type,
+           "type_unconfirmed" if _normal(product.product_type) != "электроника" else "")
+    titles = [("name", product.name)]
+    corroborated = False
+    for variant in product.variants:
+        prefix = f"variants[{variant.sku}]"
+        titles.append((f"{prefix}.name", variant.name))
+        # Feed preserves repeated original names here. Never trust a shortened or
+        # rewritten public title if the original identity says something else.
+        for name in variant.raw_fields.get("fields", {}).get("name", []):
+            titles.append((f"{prefix}.raw_fields.fields.name", name))
+        for index, param in enumerate(variant.params):
+            field = f"{prefix}.params[{index}]"
+            key, value = _normal(param["name"]), _normal(param["value"])
+            if key == "тип продукта":
+                record(field, param["value"],
+                       "type_conflict" if value != "электроника" else "")
+            elif key == "тип поставки":
+                record(field, param["value"],
+                       "delivery_unconfirmed" if value != "физическая" else "")
+            elif key in _DEVICE_PARAMS:
+                is_router = bool(_ROUTER_CATEGORY.fullmatch(value))
+                record(field, param["value"], "" if is_router else "device_type_unconfirmed")
+                corroborated |= is_router
+
+    for field, title in titles:
+        normalized = _normal(title)
+        reason = ""
+        if _ACCESSORY.search(normalized):
+            reason = "accessory_or_service"
+        elif _OTHER_DEVICE.search(normalized):
+            reason = "other_device_identity"
+        elif _INCIDENTAL.search(normalized):
+            reason = "incidental_router_reference"
+        elif not _ROUTER.search(normalized):
+            reason = "router_identity_missing"
+        record(field, title, reason)
+        if normalized != _normal(product.name):
+            record(field, title, "source_identity_conflict")
+
+    # Only the functional leaf can corroborate identity. Router ancestors do not
+    # make network cards/options or unrelated appliances complete routers.
+    if product.category_path:
+        leaf = product.category_path[-1]
+        normalized = _normal(leaf)
+        reason = ""
+        if _ACCESSORY.search(normalized):
+            reason = "accessory_or_service"
+        elif _OTHER_DEVICE.search(normalized):
+            reason = "category_conflict"
+        elif not _ROUTER_CATEGORY.fullmatch(normalized) and normalized != "сетевое оборудование":
+            reason = "category_unconfirmed"
+        record("category_path[-1]", leaf, reason)
+        corroborated |= bool(_ROUTER_CATEGORY.fullmatch(normalized))
+    if not corroborated:
+        record("corroboration", "", "router_kind_unconfirmed")
+
+    return {"complete": not exclusions, "evidence": evidence, "exclusions": exclusions}

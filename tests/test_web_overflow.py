@@ -16,7 +16,7 @@ from urllib.parse import urlparse
 WEB = Path(__file__).resolve().parents[1] / "web"
 HEADINGS = [
     'SYNTHETIC section <img src=x onerror="window.auditExecuted=1">'
-    '<script>window.auditExecuted=2</script>',
+    "<script>window.auditExecuted=2</script>",
     "https://example.invalid/" + "longSyntheticPathSegment" * 18,
     "СинтетическоезаглавиеΩЖ" * 24,
     "Совместимо / может понадобиться",
@@ -45,18 +45,25 @@ def synthetic_response():
     def card(index, heading):
         return {
             "product_key": f"synthetic:overflow-{index}",
-            "name": f"SYNTHETIC товар {index}", "section": heading,
+            "name": f"SYNTHETIC товар {index}",
+            "section": heading,
             "explanation": "Синтетическая проверка вёрстки",
-            "variants": [{
-                "sku": f"synthetic-{index}", "name": "Тестовая лицензия",
-                "price": None, "available": True, "params": [],
-                "url": "https://example.invalid/product",
-            }],
+            "variants": [
+                {
+                    "sku": f"synthetic-{index}",
+                    "name": "Тестовая лицензия",
+                    "price": None,
+                    "available": True,
+                    "params": [],
+                    "url": "https://example.invalid/product",
+                }
+            ],
             "selected_sku": f"synthetic-{index}",
         }
 
     return {
-        "query": "layout", "understanding": {},
+        "query": "layout",
+        "understanding": {},
         "results": [card(i, heading) for i, heading in enumerate(HEADINGS)]
         + [card(4, HEADINGS[-1])],
         "recommendations": [card(5, HEADINGS[1])],
@@ -68,16 +75,21 @@ def synthetic_http():
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             path = urlparse(self.path).path
-            assets = {"/": ("index.html", "text/html"),
-                      "/app.js": ("app.js", "text/javascript"),
-                      "/style.css": ("style.css", "text/css")}
+            assets = {
+                "/": ("index.html", "text/html"),
+                "/app.js": ("app.js", "text/javascript"),
+                "/style.css": ("style.css", "text/css"),
+            }
             if path in assets:
                 name, content_type = assets[path]
                 body = (WEB / name).read_bytes()
             elif path in ("/search", "/suggest"):
                 content_type = "application/json"
-                data = synthetic_response() if path == "/search" else {
-                    "queries": [], "categories": [], "products": []}
+                data = (
+                    synthetic_response()
+                    if path == "/search"
+                    else {"queries": [], "categories": [], "products": []}
+                )
                 body = json.dumps(data, ensure_ascii=False).encode()
             else:
                 self.send_error(404)
@@ -112,9 +124,15 @@ def browser_check(before_fix=False):
             for width in (360, 1280):
                 page = browser.new_page(viewport={"width": width, "height": 900})
                 errors = []
-                page.on("pageerror", lambda error: errors.append(str(error)))
-                page.route("**/*", lambda route: route.continue_()
-                           if route.request.url.startswith(origin + "/") else route.abort())
+                page.on("pageerror", lambda error, errors=errors: errors.append(str(error)))
+                page.route(
+                    "**/*",
+                    lambda route: (
+                        route.continue_()
+                        if route.request.url.startswith(origin + "/")
+                        else route.abort()
+                    ),
+                )
                 page.goto(origin)
                 page.locator("#query").fill("layout")
                 page.locator("#query").press("Enter")
@@ -123,7 +141,9 @@ def browser_check(before_fix=False):
                 for index, heading in enumerate(HEADINGS):
                     expect(page.locator("#results h2").nth(index)).to_have_text(heading)
                 assert page.evaluate("window.auditExecuted") is None
-                assert page.locator(".result-section h2 img, .result-section h2 script").count() == 0
+                assert (
+                    page.locator(".result-section h2 img, .result-section h2 script").count() == 0
+                )
                 sizes = page.evaluate("""() => ({viewport: innerWidth,
                     document: document.documentElement.scrollWidth,
                     headings: [...document.querySelectorAll('.result-section h2')].map(h => ({
@@ -147,8 +167,11 @@ def browser_check(before_fix=False):
                     })""")
                 cards = page.locator("#results .result-section").last.locator(".card")
                 first, second = cards.nth(0).bounding_box(), cards.nth(1).bounding_box()
-                assert (second["y"] > first["y"]) if width == 360 else (
-                    second["y"] == first["y"] and second["x"] > first["x"])
+                assert (
+                    (second["y"] > first["y"])
+                    if width == 360
+                    else (second["y"] == first["y"] and second["x"] > first["x"])
+                )
                 page.locator("#query").focus()
                 for _ in range(12):
                     page.keyboard.press("Tab")
@@ -156,6 +179,7 @@ def browser_check(before_fix=False):
                         break
                 assert page.locator(".card select:focus").count() == 1
                 for _ in range(2):  # SKU selector, then product link
+                    page.locator(":focus").evaluate("el => el.scrollIntoView({block: 'center'})")
                     focus = page.evaluate("""() => {
                       const el = document.activeElement, s = getComputedStyle(el);
                       const r = el.getBoundingClientRect(), pad =
@@ -172,8 +196,12 @@ def browser_check(before_fix=False):
                 page.close()
         finally:
             browser.close()
-    print(json.dumps({"synthetic_layout_only": True, "before_fix": before_fix,
-                      "measurements": measurements}, ensure_ascii=False))
+    print(
+        json.dumps(
+            {"synthetic_layout_only": True, "before_fix": before_fix, "measurements": measurements},
+            ensure_ascii=False,
+        )
+    )
 
 
 if __name__ == "__main__" and "--browser" in sys.argv:

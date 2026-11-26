@@ -1,0 +1,4359 @@
+{
+  "checked_head": "119766b70dedd6f21e9f992ea938b15346959fee",
+  "captured_at": "2026-11-26T12:49:28.462266+00:00",
+  "recommendation_population": "genuine committed fixture, not synthetic products",
+  "recommendations": [
+    {
+      "query": "astra linux",
+      "matched_keys": [
+        "group:121231"
+      ],
+      "cards": [
+        {
+          "product_key": "group:344604",
+          "name": "МойОфис Стандартный 3",
+          "section": "Совместимо / может понадобиться",
+          "explanation": "Для работы с документами на рабочем месте рассмотрите МойОфис. Общие требования упоминают Astra; для МойОфис Стандартный 3 проверьте точную редакцию ОС и руководство версии. Сертификат этой пары не проверен.",
+          "reason": "Для работы с документами на рабочем месте рассмотрите МойОфис.",
+          "caveat": "Общие требования упоминают Astra; для МойОфис Стандартный 3 проверьте точную редакцию ОС и руководство версии. Сертификат этой пары не проверен.",
+          "relation": "complements",
+          "source": "https://support.myoffice.ru/docs/getting-started/system-requirements/",
+          "date": "2026-11-26",
+          "verified_by": "agent:A-1011 (public vendor page review)",
+          "evidence_status": "task_template",
+          "compatibility_badge_eligible": false,
+          "category": "office",
+          "category_ids": [
+            "222323"
+          ],
+          "score": 1.0,
+          "score_components": {
+            "sourced_relation": 1.0
+          },
+          "selected_sku": "420216",
+          "price": null,
+          "url": "https://store.softline.ru/ncloudtech/x3-std-nb-lnl-a-420216/",
+          "picture": "https://img.softline.com/mcf/15459bd621d86f9139efe4ea275d7bd1/496446464952f4964e02/scale-dec-168x168.png",
+          "badges": [],
+          "provenance": {
+            "id": "astra_myoffice",
+            "source": "group:121231",
+            "target": "group:344604",
+            "direction": "source_to_target",
+            "type": "complements",
+            "category": "office",
+            "reason": "Для работы с документами на рабочем месте рассмотрите МойОфис.",
+            "caveat": "Общие требования упоминают Astra; для МойОфис Стандартный 3 проверьте точную редакцию ОС и руководство версии. Сертификат этой пары не проверен.",
+            "source_url": "https://support.myoffice.ru/docs/getting-started/system-requirements/",
+            "verified_on": "2026-11-26",
+            "verified_by": "agent:A-1011 (public vendor page review)",
+            "evidence_status": "task_template",
+            "compatibility_badge_eligible": false
+          },
+          "task_templates": [],
+          "variant_count": 1,
+          "selected_sku_in_variants": true
+        },
+        {
+          "product_key": "group:222227",
+          "name": "«Р7-Офис» для юридических лиц",
+          "section": "Совместимо / может понадобиться",
+          "explanation": "Для документов и таблиц рассмотрите Р7-Офис. Платформы Linux указаны вендором; поддержку вашей версии Р7 и Astra, архитектуры и макросов нужно проверить.",
+          "reason": "Для документов и таблиц рассмотрите Р7-Офис.",
+          "caveat": "Платформы Linux указаны вендором; поддержку вашей версии Р7 и Astra, архитектуры и макросов нужно проверить.",
+          "relation": "complements",
+          "source": "https://r7-office.ru/",
+          "date": "2026-11-26",
+          "verified_by": "agent:A-1011 (public vendor page review)",
+          "evidence_status": "task_template",
+          "compatibility_badge_eligible": false,
+          "category": "office",
+          "category_ids": [
+            "222323"
+          ],
+          "score": 1.0,
+          "score_components": {
+            "sourced_relation": 1.0
+          },
+          "selected_sku": "267672",
+          "price": null,
+          "url": "https://store.softline.ru/novcommtech/r7dt1y001-267672/",
+          "picture": "https://img.softline.com/mcf/d6bd71e06ec823537898a4ab0ec3f1dd/8bb095df78c618bb1002/scale-dec-168x168.png",
+          "badges": [],
+          "provenance": {
+            "id": "astra_r7",
+            "source": "group:121231",
+            "target": "group:222227",
+            "direction": "source_to_target",
+            "type": "complements",
+            "category": "office",
+            "reason": "Для документов и таблиц рассмотрите Р7-Офис.",
+            "caveat": "Платформы Linux указаны вендором; поддержку вашей версии Р7 и Astra, архитектуры и макросов нужно проверить.",
+            "source_url": "https://r7-office.ru/",
+            "verified_on": "2026-11-26",
+            "verified_by": "agent:A-1011 (public vendor page review)",
+            "evidence_status": "task_template",
+            "compatibility_badge_eligible": false
+          },
+          "task_templates": [],
+          "variant_count": 1,
+          "selected_sku_in_variants": true
+        },
+        {
+          "product_key": "group:173614",
+          "name": "Кибер Бэкап Стандартная редакция",
+          "section": "Совместимо / может понадобиться",
+          "explanation": "Для восстановления рабочего места после сбоя рассмотрите резервное копирование. Проверьте поддерживаемые версии Astra, агент, защищаемую нагрузку и восстановление. Это шаблон задачи без сертификата пары.",
+          "reason": "Для восстановления рабочего места после сбоя рассмотрите резервное копирование.",
+          "caveat": "Проверьте поддерживаемые версии Astra, агент, защищаемую нагрузку и восстановление. Это шаблон задачи без сертификата пары.",
+          "relation": "complements",
+          "source": "https://cyberprotect.ru/products/",
+          "date": "2026-11-26",
+          "verified_by": "agent:A-1011 (public vendor page review)",
+          "evidence_status": "task_template",
+          "compatibility_badge_eligible": false,
+          "category": "backup",
+          "category_ids": [
+            "1033"
+          ],
+          "score": 1.0,
+          "score_components": {
+            "sourced_relation": 1.0
+          },
+          "selected_sku": "530623",
+          "price": 284.0,
+          "url": "https://store.softline.ru/cyberprotect/epcscnv-s-530623/",
+          "picture": "https://img.softline.com/mcf/c1c9a181a45b5306ebd3041bed037b0f/7afd66ad0cf727afe702/scale-dec-168x168.png",
+          "badges": [],
+          "provenance": {
+            "id": "astra_backup",
+            "source": "group:121231",
+            "target": "group:173614",
+            "direction": "source_to_target",
+            "type": "complements",
+            "category": "backup",
+            "reason": "Для восстановления рабочего места после сбоя рассмотрите резервное копирование.",
+            "caveat": "Проверьте поддерживаемые версии Astra, агент, защищаемую нагрузку и восстановление. Это шаблон задачи без сертификата пары.",
+            "source_url": "https://cyberprotect.ru/products/",
+            "verified_on": "2026-11-26",
+            "verified_by": "agent:A-1011 (public vendor page review)",
+            "evidence_status": "task_template",
+            "compatibility_badge_eligible": false
+          },
+          "task_templates": [],
+          "variant_count": 48,
+          "selected_sku_in_variants": true
+        },
+        {
+          "product_key": "group:360667",
+          "name": "RuDesktop",
+          "section": "Совместимо / может понадобиться",
+          "explanation": "Для удаленной поддержки рабочего места рассмотрите RuDesktop. Проверьте версии Astra и клиента, права доступа, аудит и единицы лицензирования; точная конфигурация не сертифицирована этой записью.",
+          "reason": "Для удаленной поддержки рабочего места рассмотрите RuDesktop.",
+          "caveat": "Проверьте версии Astra и клиента, права доступа, аудит и единицы лицензирования; точная конфигурация не сертифицирована этой записью.",
+          "relation": "complements",
+          "source": "https://rudesktop.ru/",
+          "date": "2026-11-26",
+          "verified_by": "agent:A-1011 (public vendor page review)",
+          "evidence_status": "task_template",
+          "compatibility_badge_eligible": false,
+          "category": "remote_access",
+          "category_ids": [
+            "327029"
+          ],
+          "score": 1.0,
+          "score_components": {
+            "sourced_relation": 1.0
+          },
+          "selected_sku": "487234",
+          "price": 14000.0,
+          "url": "https://store.softline.ru/peredovietechnologii/lrd2501-487234/",
+          "picture": "https://img.softline.com/mcf/70245a5093aa0cd06d0cb92c161604a0/d1d4563eb591ad1d4c02/scale-dec-168x168.png",
+          "badges": [],
+          "provenance": {
+            "id": "astra_remote",
+            "source": "group:121231",
+            "target": "group:360667",
+            "direction": "source_to_target",
+            "type": "complements",
+            "category": "remote_access",
+            "reason": "Для удаленной поддержки рабочего места рассмотрите RuDesktop.",
+            "caveat": "Проверьте версии Astra и клиента, права доступа, аудит и единицы лицензирования; точная конфигурация не сертифицирована этой записью.",
+            "source_url": "https://rudesktop.ru/",
+            "verified_on": "2026-11-26",
+            "verified_by": "agent:A-1011 (public vendor page review)",
+            "evidence_status": "task_template",
+            "compatibility_badge_eligible": false
+          },
+          "task_templates": [],
+          "variant_count": 1,
+          "selected_sku_in_variants": true
+        }
+      ]
+    },
+    {
+      "query": "microsoft office",
+      "matched_keys": [
+        "group:391338"
+      ],
+      "cards": [
+        {
+          "product_key": "group:344604",
+          "name": "МойОфис Стандартный 3",
+          "section": "Альтернатива",
+          "explanation": "Альтернатива для редактирования документов: МойОфис. Проверьте документы DOCX/XLSX/PPTX, макросы, почту и права лицензии; функциональная замена не гарантирована.",
+          "reason": "Альтернатива для редактирования документов: МойОфис.",
+          "caveat": "Проверьте документы DOCX/XLSX/PPTX, макросы, почту и права лицензии; функциональная замена не гарантирована.",
+          "relation": "alternative",
+          "source": "https://support.myoffice.ru/docs/getting-started/system-requirements/",
+          "date": "2026-11-26",
+          "verified_by": "agent:A-1011 (public vendor page review)",
+          "evidence_status": "functional_alternative",
+          "compatibility_badge_eligible": false,
+          "category": "office",
+          "category_ids": [
+            "222323"
+          ],
+          "score": 1.0,
+          "score_components": {
+            "sourced_relation": 1.0
+          },
+          "selected_sku": "420216",
+          "price": null,
+          "url": "https://store.softline.ru/ncloudtech/x3-std-nb-lnl-a-420216/",
+          "picture": "https://img.softline.com/mcf/15459bd621d86f9139efe4ea275d7bd1/496446464952f4964e02/scale-dec-168x168.png",
+          "badges": [],
+          "provenance": {
+            "id": "office_myoffice",
+            "source": "group:391338",
+            "target": "group:344604",
+            "direction": "source_to_target",
+            "type": "alternative",
+            "category": "office",
+            "reason": "Альтернатива для редактирования документов: МойОфис.",
+            "caveat": "Проверьте документы DOCX/XLSX/PPTX, макросы, почту и права лицензии; функциональная замена не гарантирована.",
+            "source_url": "https://support.myoffice.ru/docs/getting-started/system-requirements/",
+            "verified_on": "2026-11-26",
+            "verified_by": "agent:A-1011 (public vendor page review)",
+            "evidence_status": "functional_alternative",
+            "compatibility_badge_eligible": false
+          },
+          "task_templates": [],
+          "variant_count": 1,
+          "selected_sku_in_variants": true
+        },
+        {
+          "product_key": "group:222227",
+          "name": "«Р7-Офис» для юридических лиц",
+          "section": "Альтернатива",
+          "explanation": "Альтернатива для документов, таблиц и презентаций: Р7-Офис. Проверьте документы DOCX/XLSX/PPTX, макросы, почту и права лицензии; функциональная замена не гарантирована.",
+          "reason": "Альтернатива для документов, таблиц и презентаций: Р7-Офис.",
+          "caveat": "Проверьте документы DOCX/XLSX/PPTX, макросы, почту и права лицензии; функциональная замена не гарантирована.",
+          "relation": "alternative",
+          "source": "https://r7-office.ru/",
+          "date": "2026-11-26",
+          "verified_by": "agent:A-1011 (public vendor page review)",
+          "evidence_status": "functional_alternative",
+          "compatibility_badge_eligible": false,
+          "category": "office",
+          "category_ids": [
+            "222323"
+          ],
+          "score": 1.0,
+          "score_components": {
+            "sourced_relation": 1.0
+          },
+          "selected_sku": "267672",
+          "price": null,
+          "url": "https://store.softline.ru/novcommtech/r7dt1y001-267672/",
+          "picture": "https://img.softline.com/mcf/d6bd71e06ec823537898a4ab0ec3f1dd/8bb095df78c618bb1002/scale-dec-168x168.png",
+          "badges": [],
+          "provenance": {
+            "id": "office_r7",
+            "source": "group:391338",
+            "target": "group:222227",
+            "direction": "source_to_target",
+            "type": "alternative",
+            "category": "office",
+            "reason": "Альтернатива для документов, таблиц и презентаций: Р7-Офис.",
+            "caveat": "Проверьте документы DOCX/XLSX/PPTX, макросы, почту и права лицензии; функциональная замена не гарантирована.",
+            "source_url": "https://r7-office.ru/",
+            "verified_on": "2026-11-26",
+            "verified_by": "agent:A-1011 (public vendor page review)",
+            "evidence_status": "functional_alternative",
+            "compatibility_badge_eligible": false
+          },
+          "task_templates": [],
+          "variant_count": 1,
+          "selected_sku_in_variants": true
+        }
+      ]
+    },
+    {
+      "query": "КриптоПро CSP 5.0",
+      "matched_keys": [
+        "group:22268"
+      ],
+      "cards": [
+        {
+          "product_key": "group:37267",
+          "name": "Рутокен ЭЦП (Rutoken)",
+          "section": "Совместимо / может понадобиться",
+          "explanation": "Для хранения ключей электронной подписи рассмотрите Рутокен ЭЦП. Уточните модель токена, драйвер, версию CSP и ОС. Токен не означает наличие сертификата подписи или права на CSP.",
+          "reason": "Для хранения ключей электронной подписи рассмотрите Рутокен ЭЦП.",
+          "caveat": "Уточните модель токена, драйвер, версию CSP и ОС. Токен не означает наличие сертификата подписи или права на CSP.",
+          "relation": "complements",
+          "source": "https://cryptopro.ru/products/equipment/usbtokens/rutoken",
+          "date": "2026-11-26",
+          "verified_by": "agent:A-1011 (public vendor page review)",
+          "evidence_status": "task_template",
+          "compatibility_badge_eligible": false,
+          "category": "signature_token",
+          "category_ids": [
+            "687"
+          ],
+          "score": 1.0,
+          "score_components": {
+            "sourced_relation": 1.0
+          },
+          "selected_sku": "434393",
+          "price": 2185.0,
+          "url": "https://store.softline.ru/aktiv/-434393/",
+          "picture": "https://img.softline.com/mcf/6f7a2c4a32bc7c78d7f80667208fd392/56d1265ae146956d1602/scale-dec-168x168.png",
+          "badges": [],
+          "provenance": {
+            "id": "csp_token",
+            "source": "group:22268",
+            "target": "group:37267",
+            "direction": "source_to_target",
+            "type": "complements",
+            "category": "signature_token",
+            "reason": "Для хранения ключей электронной подписи рассмотрите Рутокен ЭЦП.",
+            "caveat": "Уточните модель токена, драйвер, версию CSP и ОС. Токен не означает наличие сертификата подписи или права на CSP.",
+            "source_url": "https://cryptopro.ru/products/equipment/usbtokens/rutoken",
+            "verified_on": "2026-11-26",
+            "verified_by": "agent:A-1011 (public vendor page review)",
+            "evidence_status": "task_template",
+            "compatibility_badge_eligible": false
+          },
+          "task_templates": [
+            {
+              "id": "signing",
+              "reason": "Криптопровайдер и носитель ключа для электронной подписи.",
+              "caveat": "Сертификат, модель носителя и права CSP проверяются отдельно.",
+              "entry_ids": [
+                "csp_token"
+              ]
+            }
+          ],
+          "variant_count": 1,
+          "selected_sku_in_variants": true
+        }
+      ]
+    },
+    {
+      "query": "купить ABBYY FineReader PDF 17",
+      "matched_keys": [],
+      "cards": [
+        {
+          "product_key": "group:433206",
+          "name": "ContentReader PDF 16 Standard",
+          "section": "Альтернатива",
+          "explanation": "ABBYY FineReader отсутствует в каталоге. Альтернатива для распознавания и редактирования PDF: ContentReader PDF. FineReader не найден среди офферов фида. Проверьте языки OCR, пакетную обработку, PDF-функции, ОС и права лицензии; это не переименование и не перенос лицензии.",
+          "reason": "ABBYY FineReader отсутствует в каталоге. Альтернатива для распознавания и редактирования PDF: ContentReader PDF.",
+          "caveat": "FineReader не найден среди офферов фида. Проверьте языки OCR, пакетную обработку, PDF-функции, ОС и права лицензии; это не переименование и не перенос лицензии.",
+          "relation": "alternative",
+          "source": "https://contentai.ru/news/9d1y3ze351-contentreader-pdf-zamenil-inostrannii-so",
+          "date": "2026-11-26",
+          "verified_by": "agent:A-1011 (public vendor page review)",
+          "evidence_status": "functional_alternative",
+          "compatibility_badge_eligible": false,
+          "category": "ocr_pdf",
+          "category_ids": [
+            "127"
+          ],
+          "score": 1.0,
+          "score_components": {
+            "sourced_relation": 1.0
+          },
+          "selected_sku": "525822",
+          "price": 8055.0,
+          "url": "https://store.softline.ru/contentai/cr16-sds1-525822/",
+          "picture": "https://img.softline.com/mcf/b277e982d116fdceb641aa0ace31554f/6c99169ba43156c99701/scale-dec-168x168.jpg",
+          "badges": [],
+          "provenance": {
+            "id": "finereader_contentreader",
+            "source_name": "ABBYY FineReader",
+            "source_status": "not_in_feed",
+            "target": "group:433206",
+            "direction": "source_to_target",
+            "type": "alternative",
+            "category": "ocr_pdf",
+            "reason": "Альтернатива для распознавания и редактирования PDF: ContentReader PDF.",
+            "caveat": "FineReader не найден среди офферов фида. Проверьте языки OCR, пакетную обработку, PDF-функции, ОС и права лицензии; это не переименование и не перенос лицензии.",
+            "source_url": "https://contentai.ru/news/9d1y3ze351-contentreader-pdf-zamenil-inostrannii-so",
+            "verified_on": "2026-11-26",
+            "verified_by": "agent:A-1011 (public vendor page review)",
+            "evidence_status": "functional_alternative",
+            "compatibility_badge_eligible": false
+          },
+          "task_templates": [],
+          "variant_count": 1,
+          "selected_sku_in_variants": true
+        }
+      ]
+    },
+    {
+      "query": "Windows 11 Pro",
+      "matched_keys": [],
+      "cards": []
+    },
+    {
+      "query": "AnyDesk",
+      "matched_keys": [
+        "group:306539"
+      ],
+      "cards": [
+        {
+          "product_key": "group:360667",
+          "name": "RuDesktop",
+          "section": "Альтернатива",
+          "explanation": "Альтернатива для удаленной поддержки: RuDesktop. Проверьте ОС обоих концов, доступ без оператора, одновременные сеансы, свой сервер, аудит и лицензионные единицы.",
+          "reason": "Альтернатива для удаленной поддержки: RuDesktop.",
+          "caveat": "Проверьте ОС обоих концов, доступ без оператора, одновременные сеансы, свой сервер, аудит и лицензионные единицы.",
+          "relation": "alternative",
+          "source": "https://rudesktop.ru/",
+          "date": "2026-11-26",
+          "verified_by": "agent:A-1011 (public vendor page review)",
+          "evidence_status": "functional_alternative",
+          "compatibility_badge_eligible": false,
+          "category": "remote_access",
+          "category_ids": [
+            "327029"
+          ],
+          "score": 1.0,
+          "score_components": {
+            "sourced_relation": 1.0
+          },
+          "selected_sku": "487234",
+          "price": 14000.0,
+          "url": "https://store.softline.ru/peredovietechnologii/lrd2501-487234/",
+          "picture": "https://img.softline.com/mcf/70245a5093aa0cd06d0cb92c161604a0/d1d4563eb591ad1d4c02/scale-dec-168x168.png",
+          "badges": [],
+          "provenance": {
+            "id": "anydesk_rudesktop",
+            "source": "group:306539",
+            "target": "group:360667",
+            "direction": "source_to_target",
+            "type": "alternative",
+            "category": "remote_access",
+            "reason": "Альтернатива для удаленной поддержки: RuDesktop.",
+            "caveat": "Проверьте ОС обоих концов, доступ без оператора, одновременные сеансы, свой сервер, аудит и лицензионные единицы.",
+            "source_url": "https://rudesktop.ru/",
+            "verified_on": "2026-11-26",
+            "verified_by": "agent:A-1011 (public vendor page review)",
+            "evidence_status": "functional_alternative",
+            "compatibility_badge_eligible": false
+          },
+          "task_templates": [],
+          "variant_count": 1,
+          "selected_sku_in_variants": true
+        },
+        {
+          "product_key": "group:33846",
+          "name": "RMS Удаленный доступ 7.1",
+          "section": "Альтернатива",
+          "explanation": "Альтернатива для администрирования удаленных компьютеров: RMS. Проверьте платформы версии RMS 7.1, доменные права, доступ через интернет и лицензирование; равенство функций не гарантировано.",
+          "reason": "Альтернатива для администрирования удаленных компьютеров: RMS.",
+          "caveat": "Проверьте платформы версии RMS 7.1, доменные права, доступ через интернет и лицензирование; равенство функций не гарантировано.",
+          "relation": "alternative",
+          "source": "https://rmansys.ru/features/remote-administration/",
+          "date": "2026-11-26",
+          "verified_by": "agent:A-1011 (public vendor page review)",
+          "evidence_status": "functional_alternative",
+          "compatibility_badge_eligible": false,
+          "category": "remote_access",
+          "category_ids": [
+            "327029"
+          ],
+          "score": 1.0,
+          "score_components": {
+            "sourced_relation": 1.0
+          },
+          "selected_sku": "173820",
+          "price": 700.0,
+          "url": "https://store.softline.ru/tektonit/-173820/",
+          "picture": "https://img.softline.com/mcf/60fc4b3c6aea127170a1e8efc2644fac/bae706239ac68bae7902/scale-dec-168x168.png",
+          "badges": [],
+          "provenance": {
+            "id": "anydesk_rms",
+            "source": "group:306539",
+            "target": "group:33846",
+            "direction": "source_to_target",
+            "type": "alternative",
+            "category": "remote_access",
+            "reason": "Альтернатива для администрирования удаленных компьютеров: RMS.",
+            "caveat": "Проверьте платформы версии RMS 7.1, доменные права, доступ через интернет и лицензирование; равенство функций не гарантировано.",
+            "source_url": "https://rmansys.ru/features/remote-administration/",
+            "verified_on": "2026-11-26",
+            "verified_by": "agent:A-1011 (public vendor page review)",
+            "evidence_status": "functional_alternative",
+            "compatibility_badge_eligible": false
+          },
+          "task_templates": [],
+          "variant_count": 1,
+          "selected_sku_in_variants": true
+        }
+      ]
+    },
+    {
+      "query": "Кибер Бэкап",
+      "matched_keys": [
+        "group:173614"
+      ],
+      "cards": [
+        {
+          "product_key": "group:412674",
+          "name": "Кибер Хранилище",
+          "section": "Совместимо / может понадобиться",
+          "explanation": "Для резервных копий нужно спланировать хранилище достаточной емкости. Проверьте протоколы, емкость, размещение, версии и тест восстановления; портфель вендора не является матрицей совместимости.",
+          "reason": "Для резервных копий нужно спланировать хранилище достаточной емкости.",
+          "caveat": "Проверьте протоколы, емкость, размещение, версии и тест восстановления; портфель вендора не является матрицей совместимости.",
+          "relation": "complements",
+          "source": "https://cyberprotect.ru/products/",
+          "date": "2026-11-26",
+          "verified_by": "agent:A-1011 (public vendor page review)",
+          "evidence_status": "task_template",
+          "compatibility_badge_eligible": false,
+          "category": "storage",
+          "category_ids": [
+            "14574"
+          ],
+          "score": 1.0,
+          "score_components": {
+            "sourced_relation": 1.0
+          },
+          "selected_sku": "500230",
+          "price": 15008.0,
+          "url": "https://store.softline.ru/cyberprotect/cst1tbnl-500230/",
+          "picture": "https://img.softline.com/mcf/996c521d9ce7769ebc3792e92e949514/e00c56a86fd70e00d201/scale-dec-168x168.jpg",
+          "badges": [],
+          "provenance": {
+            "id": "backup_storage",
+            "source": "group:173614",
+            "target": "group:412674",
+            "direction": "source_to_target",
+            "type": "complements",
+            "category": "storage",
+            "reason": "Для резервных копий нужно спланировать хранилище достаточной емкости.",
+            "caveat": "Проверьте протоколы, емкость, размещение, версии и тест восстановления; портфель вендора не является матрицей совместимости.",
+            "source_url": "https://cyberprotect.ru/products/",
+            "verified_on": "2026-11-26",
+            "verified_by": "agent:A-1011 (public vendor page review)",
+            "evidence_status": "task_template",
+            "compatibility_badge_eligible": false
+          },
+          "task_templates": [
+            {
+              "id": "backup_storage",
+              "reason": "Резервное копирование с целевым хранилищем.",
+              "caveat": "Емкость, протоколы и успешное восстановление нужно проверить.",
+              "entry_ids": [
+                "backup_storage"
+              ]
+            }
+          ],
+          "variant_count": 1,
+          "selected_sku_in_variants": true
+        }
+      ]
+    },
+    {
+      "query": "СКАНЕР-ВС",
+      "matched_keys": [
+        "group:46421"
+      ],
+      "cards": [
+        {
+          "product_key": "group:437421",
+          "name": "MaxPatrol Endpoint Protection Platform",
+          "section": "Совместимо / может понадобиться",
+          "explanation": "После выявления уязвимостей отдельно спланируйте защиту рабочих мест. Сканер-ВС выявляет уязвимости, а EPP выполняет другую роль. Проверьте ОС, агенты и политики; автоматическая интеграция не подтверждена.",
+          "reason": "После выявления уязвимостей отдельно спланируйте защиту рабочих мест.",
+          "caveat": "Сканер-ВС выявляет уязвимости, а EPP выполняет другую роль. Проверьте ОС, агенты и политики; автоматическая интеграция не подтверждена.",
+          "relation": "complements",
+          "source": "https://npo-echelon.ru/scaner_vs/",
+          "date": "2026-11-26",
+          "verified_by": "agent:A-1011 (public vendor page review)",
+          "evidence_status": "task_template",
+          "compatibility_badge_eligible": false,
+          "category": "endpoint_protection",
+          "category_ids": [
+            "650"
+          ],
+          "score": 1.0,
+          "score_components": {
+            "sourced_relation": 1.0
+          },
+          "selected_sku": "531245",
+          "price": 1360.0,
+          "url": "https://store.softline.ru/positive-technologies/pt-mxepp-ep-101-249-531245/",
+          "picture": "https://img.softline.com/mcf/a7ac28de4ff6d5aef84cf6609a9def57/875e7637252a5875f002/scale-dec-168x168.png",
+          "badges": [],
+          "provenance": {
+            "id": "scanner_protection",
+            "source": "group:46421",
+            "target": "group:437421",
+            "direction": "source_to_target",
+            "type": "complements",
+            "category": "endpoint_protection",
+            "reason": "После выявления уязвимостей отдельно спланируйте защиту рабочих мест.",
+            "caveat": "Сканер-ВС выявляет уязвимости, а EPP выполняет другую роль. Проверьте ОС, агенты и политики; автоматическая интеграция не подтверждена.",
+            "source_url": "https://npo-echelon.ru/scaner_vs/",
+            "verified_on": "2026-11-26",
+            "verified_by": "agent:A-1011 (public vendor page review)",
+            "evidence_status": "task_template",
+            "compatibility_badge_eligible": false,
+            "supporting_source_urls": [
+              "https://ptsecurity.com/products/epp/"
+            ]
+          },
+          "task_templates": [
+            {
+              "id": "vulnerability_protection",
+              "reason": "Анализ уязвимостей и отдельная защита рабочих мест.",
+              "caveat": "Сканер и EPP не заменяют друг друга и не обещают интеграцию.",
+              "entry_ids": [
+                "scanner_protection"
+              ]
+            }
+          ],
+          "variant_count": 6,
+          "selected_sku_in_variants": true
+        }
+      ]
+    },
+    {
+      "query": "plugin for FineReader",
+      "matched_keys": [],
+      "cards": []
+    },
+    {
+      "query": "жжж-91827?!",
+      "matched_keys": [],
+      "cards": []
+    },
+    {
+      "query": "",
+      "matched_keys": [],
+      "cards": []
+    }
+  ],
+  "actual_feed_discounts": [
+    {
+      "product_key": "group:165034",
+      "sku": "195981",
+      "price": 11250.0,
+      "oldprice": 12362.0,
+      "badges": [
+        {
+          "label": "Акция",
+          "source": "https://store.softline.ru/microsoft/6gq-00084-195981/",
+          "date": "2026-11-26",
+          "conditions": {
+            "sku": "195981",
+            "price": 11250.0,
+            "oldprice": 12362.0
+          },
+          "evidence_status": "feed"
+        }
+      ]
+    },
+    {
+      "product_key": "group:283494",
+      "sku": "195982",
+      "price": 9105.0,
+      "oldprice": 10006.0,
+      "badges": [
+        {
+          "label": "Акция",
+          "source": "https://store.softline.ru/microsoft/qq2-00004-195982/",
+          "date": "2026-11-26",
+          "conditions": {
+            "sku": "195982",
+            "price": 9105.0,
+            "oldprice": 10006.0
+          },
+          "evidence_status": "feed"
+        }
+      ]
+    },
+    {
+      "product_key": "group:121231",
+      "sku": "517968",
+      "price": 35000.0,
+      "oldprice": 45600.0,
+      "badges": [
+        {
+          "label": "Акция",
+          "source": "https://store.softline.ru/astralinux/os2001x8618dig000ws01-bs36msp-517968/",
+          "date": "2026-11-26",
+          "conditions": {
+            "sku": "517968",
+            "price": 35000.0,
+            "oldprice": 45600.0
+          },
+          "evidence_status": "feed"
+        }
+      ]
+    },
+    {
+      "product_key": "group:121231",
+      "sku": "517969",
+      "price": 28400.0,
+      "oldprice": 37700.0,
+      "badges": [
+        {
+          "label": "Акция",
+          "source": "https://store.softline.ru/astralinux/os2001x8618dig000ws01-es12msp-517969/",
+          "date": "2026-11-26",
+          "conditions": {
+            "sku": "517969",
+            "price": 28400.0,
+            "oldprice": 37700.0
+          },
+          "evidence_status": "feed"
+        }
+      ]
+    },
+    {
+      "product_key": "group:121231",
+      "sku": "517970",
+      "price": 54500.0,
+      "oldprice": 85100.0,
+      "badges": [
+        {
+          "label": "Акция",
+          "source": "https://store.softline.ru/astralinux/os2001x8618dig000ws01-es36msp-517970/",
+          "date": "2026-11-26",
+          "conditions": {
+            "sku": "517970",
+            "price": 54500.0,
+            "oldprice": 85100.0
+          },
+          "evidence_status": "feed"
+        }
+      ]
+    },
+    {
+      "product_key": "group:121231",
+      "sku": "517982",
+      "price": 8000.0,
+      "oldprice": 14550.0,
+      "badges": [
+        {
+          "label": "Акция",
+          "source": "https://store.softline.ru/astralinux/os2001x8618dig000ws02-bs12msp-517982/",
+          "date": "2026-11-26",
+          "conditions": {
+            "sku": "517982",
+            "price": 8000.0,
+            "oldprice": 14550.0
+          },
+          "evidence_status": "feed"
+        }
+      ]
+    },
+    {
+      "product_key": "group:121231",
+      "sku": "517983",
+      "price": 10600.0,
+      "oldprice": 21200.0,
+      "badges": [
+        {
+          "label": "Акция",
+          "source": "https://store.softline.ru/astralinux/os2001x8618dig000ws02-es12msp-517983/",
+          "date": "2026-11-26",
+          "conditions": {
+            "sku": "517983",
+            "price": 10600.0,
+            "oldprice": 21200.0
+          },
+          "evidence_status": "feed"
+        }
+      ]
+    },
+    {
+      "product_key": "group:121231",
+      "sku": "517986",
+      "price": 19200.0,
+      "oldprice": 20400.0,
+      "badges": [
+        {
+          "label": "Акция",
+          "source": "https://store.softline.ru/astralinux/os2200x8618digsktws01-bs36msp-517986/",
+          "date": "2026-11-26",
+          "conditions": {
+            "sku": "517986",
+            "price": 19200.0,
+            "oldprice": 20400.0
+          },
+          "evidence_status": "feed"
+        }
+      ]
+    },
+    {
+      "product_key": "group:121231",
+      "sku": "517987",
+      "price": 15650.0,
+      "oldprice": 20400.0,
+      "badges": [
+        {
+          "label": "Акция",
+          "source": "https://store.softline.ru/astralinux/os2200x8618digsktws01-es12msp-517987/",
+          "date": "2026-11-26",
+          "conditions": {
+            "sku": "517987",
+            "price": 15650.0,
+            "oldprice": 20400.0
+          },
+          "evidence_status": "feed"
+        }
+      ]
+    },
+    {
+      "product_key": "group:121231",
+      "sku": "517988",
+      "price": 30150.0,
+      "oldprice": 37700.0,
+      "badges": [
+        {
+          "label": "Акция",
+          "source": "https://store.softline.ru/astralinux/os2200x8618digsktws01-es36msp-517988/",
+          "date": "2026-11-26",
+          "conditions": {
+            "sku": "517988",
+            "price": 30150.0,
+            "oldprice": 37700.0
+          },
+          "evidence_status": "feed"
+        }
+      ]
+    },
+    {
+      "product_key": "group:121231",
+      "sku": "517989",
+      "price": 5100.0,
+      "oldprice": 6150.0,
+      "badges": [
+        {
+          "label": "Акция",
+          "source": "https://store.softline.ru/astralinux/os2200x8618digsktws02-bs12msp-517989/",
+          "date": "2026-11-26",
+          "conditions": {
+            "sku": "517989",
+            "price": 5100.0,
+            "oldprice": 6150.0
+          },
+          "evidence_status": "feed"
+        }
+      ]
+    },
+    {
+      "product_key": "group:121231",
+      "sku": "517990",
+      "price": 6800.0,
+      "oldprice": 11400.0,
+      "badges": [
+        {
+          "label": "Акция",
+          "source": "https://store.softline.ru/astralinux/os2200x8618digsktws02-es12msp-517990/",
+          "date": "2026-11-26",
+          "conditions": {
+            "sku": "517990",
+            "price": 6800.0,
+            "oldprice": 11400.0
+          },
+          "evidence_status": "feed"
+        }
+      ]
+    },
+    {
+      "product_key": "group:121231",
+      "sku": "517991",
+      "price": 3100.0,
+      "oldprice": 4200.0,
+      "badges": [
+        {
+          "label": "Акция",
+          "source": "https://store.softline.ru/astralinux/tc1000x8600digsktws00-bs12msp-517991/",
+          "date": "2026-11-26",
+          "conditions": {
+            "sku": "517991",
+            "price": 3100.0,
+            "oldprice": 4200.0
+          },
+          "evidence_status": "feed"
+        }
+      ]
+    },
+    {
+      "product_key": "group:121231",
+      "sku": "517992",
+      "price": 9300.0,
+      "oldprice": 12600.0,
+      "badges": [
+        {
+          "label": "Акция",
+          "source": "https://store.softline.ru/astralinux/tc1000x8600digsktws00-bs36msp-517992/",
+          "date": "2026-11-26",
+          "conditions": {
+            "sku": "517992",
+            "price": 9300.0,
+            "oldprice": 12600.0
+          },
+          "evidence_status": "feed"
+        }
+      ]
+    },
+    {
+      "product_key": "group:121231",
+      "sku": "517993",
+      "price": 6300.0,
+      "oldprice": 12600.0,
+      "badges": [
+        {
+          "label": "Акция",
+          "source": "https://store.softline.ru/astralinux/tc1000x8600digsktws00-es12msp-517993/",
+          "date": "2026-11-26",
+          "conditions": {
+            "sku": "517993",
+            "price": 6300.0,
+            "oldprice": 12600.0
+          },
+          "evidence_status": "feed"
+        }
+      ]
+    },
+    {
+      "product_key": "group:121231",
+      "sku": "517994",
+      "price": 18900.0,
+      "oldprice": 37800.0,
+      "badges": [
+        {
+          "label": "Акция",
+          "source": "https://store.softline.ru/astralinux/tc1000x8600digsktws00-es36msp-517994/",
+          "date": "2026-11-26",
+          "conditions": {
+            "sku": "517994",
+            "price": 18900.0,
+            "oldprice": 37800.0
+          },
+          "evidence_status": "feed"
+        }
+      ]
+    },
+    {
+      "product_key": "group:121231",
+      "sku": "517995",
+      "price": 5600.0,
+      "oldprice": 7900.0,
+      "badges": [
+        {
+          "label": "Акция",
+          "source": "https://store.softline.ru/astralinux/tc1100x8600dig000ws00-bs12msp-517995/",
+          "date": "2026-11-26",
+          "conditions": {
+            "sku": "517995",
+            "price": 5600.0,
+            "oldprice": 7900.0
+          },
+          "evidence_status": "feed"
+        }
+      ]
+    },
+    {
+      "product_key": "group:121231",
+      "sku": "517996",
+      "price": 16800.0,
+      "oldprice": 23700.0,
+      "badges": [
+        {
+          "label": "Акция",
+          "source": "https://store.softline.ru/astralinux/tc1100x8600dig000ws00-bs36msp-517996/",
+          "date": "2026-11-26",
+          "conditions": {
+            "sku": "517996",
+            "price": 16800.0,
+            "oldprice": 23700.0
+          },
+          "evidence_status": "feed"
+        }
+      ]
+    },
+    {
+      "product_key": "group:121231",
+      "sku": "517997",
+      "price": 11100.0,
+      "oldprice": 22200.0,
+      "badges": [
+        {
+          "label": "Акция",
+          "source": "https://store.softline.ru/astralinux/tc1100x8600dig000ws00-es12msp-517997/",
+          "date": "2026-11-26",
+          "conditions": {
+            "sku": "517997",
+            "price": 11100.0,
+            "oldprice": 22200.0
+          },
+          "evidence_status": "feed"
+        }
+      ]
+    },
+    {
+      "product_key": "group:121231",
+      "sku": "517998",
+      "price": 33300.0,
+      "oldprice": 66600.0,
+      "badges": [
+        {
+          "label": "Акция",
+          "source": "https://store.softline.ru/astralinux/tc1100x8600dig000ws00-es36msp-517998/",
+          "date": "2026-11-26",
+          "conditions": {
+            "sku": "517998",
+            "price": 33300.0,
+            "oldprice": 66600.0
+          },
+          "evidence_status": "feed"
+        }
+      ]
+    }
+  ],
+  "synthetic_model_boundary_observations": [
+    {
+      "prices": [],
+      "result": {
+        "kind": "financial_scenario_model",
+        "assumptions": {
+          "searches_per_day": 500.0,
+          "failure_rate": 0.4,
+          "conversion_range": [
+            0.05,
+            0.1
+          ],
+          "recovery_rates": [
+            0.1,
+            0.25,
+            0.5
+          ],
+          "days": 30,
+          "sources": {
+            "searches_per_day": "SPEC §0 / F6 defaults; caller-configurable assumption",
+            "failure_rate": "SPEC §0 / F6 default; caller-configurable assumption",
+            "conversion_range": "SPEC §0 / F6 defaults; assumed for recovered searches",
+            "recovery_rates": "Scenario assumptions; not observed recovery rates",
+            "days": "Caller-configurable modeling horizon",
+            "basket_proxy": "Arithmetic mean of supplied positive actual variant prices"
+          },
+          "basket_proxy": "mean_positive_catalog_variant_price",
+          "recovery_is_assumed": true,
+          "measured_order_data_available": false,
+          "causal_uplift_claimed": false,
+          "price_unit": "input_price_units",
+          "formulas": {
+            "daily_failed_queries": "searches_per_day * failure_rate",
+            "daily_recovered_queries": "daily_failed_queries * recovery_rate",
+            "daily_modeled_incremental_orders": "daily_recovered_queries * conversion_range",
+            "daily_modeled_incremental_revenue": "daily_modeled_incremental_orders * basket_proxy",
+            "period": "daily * days"
+          }
+        },
+        "prices": {
+          "total_count": 0,
+          "known_count": 0,
+          "excluded_unknown_count": 0,
+          "mean": null,
+          "median": null,
+          "basket_proxy": null,
+          "unavailable_reason": "No positive known variant prices; basket proxy unavailable"
+        },
+        "daily_failed_queries": 200.0,
+        "scenarios": [
+          {
+            "recovery_rate": 0.1,
+            "daily_recovered_queries": 20.0,
+            "modeled_incremental_orders": {
+              "daily": {
+                "low": 1.0,
+                "high": 2.0
+              },
+              "period": {
+                "low": 30.0,
+                "high": 60.0
+              }
+            },
+            "modeled_incremental_revenue": {
+              "daily": null,
+              "period": null
+            },
+            "unavailable_reason": "No positive known variant prices; basket proxy unavailable"
+          },
+          {
+            "recovery_rate": 0.25,
+            "daily_recovered_queries": 50.0,
+            "modeled_incremental_orders": {
+              "daily": {
+                "low": 2.5,
+                "high": 5.0
+              },
+              "period": {
+                "low": 75.0,
+                "high": 150.0
+              }
+            },
+            "modeled_incremental_revenue": {
+              "daily": null,
+              "period": null
+            },
+            "unavailable_reason": "No positive known variant prices; basket proxy unavailable"
+          },
+          {
+            "recovery_rate": 0.5,
+            "daily_recovered_queries": 100.0,
+            "modeled_incremental_orders": {
+              "daily": {
+                "low": 5.0,
+                "high": 10.0
+              },
+              "period": {
+                "low": 150.0,
+                "high": 300.0
+              }
+            },
+            "modeled_incremental_revenue": {
+              "daily": null,
+              "period": null
+            },
+            "unavailable_reason": "No positive known variant prices; basket proxy unavailable"
+          }
+        ],
+        "limitations": [
+          "Scenario model, not a measurement or causal revenue uplift claim.",
+          "Catalogue basket proxy is not measured average order value; unknown prices excluded",
+          "No order or traffic logs used; conversion and recovery are assumptions.",
+          "Known catalogue prices may not represent actual baskets or license quantities.",
+          "Revenue is gross modeled value, not profit; costs, taxes and repeats unmodeled."
+        ]
+      }
+    },
+    {
+      "prices": [
+        null,
+        0
+      ],
+      "result": {
+        "kind": "financial_scenario_model",
+        "assumptions": {
+          "searches_per_day": 500.0,
+          "failure_rate": 0.4,
+          "conversion_range": [
+            0.05,
+            0.1
+          ],
+          "recovery_rates": [
+            0.1,
+            0.25,
+            0.5
+          ],
+          "days": 30,
+          "sources": {
+            "searches_per_day": "SPEC §0 / F6 defaults; caller-configurable assumption",
+            "failure_rate": "SPEC §0 / F6 default; caller-configurable assumption",
+            "conversion_range": "SPEC §0 / F6 defaults; assumed for recovered searches",
+            "recovery_rates": "Scenario assumptions; not observed recovery rates",
+            "days": "Caller-configurable modeling horizon",
+            "basket_proxy": "Arithmetic mean of supplied positive actual variant prices"
+          },
+          "basket_proxy": "mean_positive_catalog_variant_price",
+          "recovery_is_assumed": true,
+          "measured_order_data_available": false,
+          "causal_uplift_claimed": false,
+          "price_unit": "input_price_units",
+          "formulas": {
+            "daily_failed_queries": "searches_per_day * failure_rate",
+            "daily_recovered_queries": "daily_failed_queries * recovery_rate",
+            "daily_modeled_incremental_orders": "daily_recovered_queries * conversion_range",
+            "daily_modeled_incremental_revenue": "daily_modeled_incremental_orders * basket_proxy",
+            "period": "daily * days"
+          }
+        },
+        "prices": {
+          "total_count": 2,
+          "known_count": 0,
+          "excluded_unknown_count": 2,
+          "mean": null,
+          "median": null,
+          "basket_proxy": null,
+          "unavailable_reason": "No positive known variant prices; basket proxy unavailable"
+        },
+        "daily_failed_queries": 200.0,
+        "scenarios": [
+          {
+            "recovery_rate": 0.1,
+            "daily_recovered_queries": 20.0,
+            "modeled_incremental_orders": {
+              "daily": {
+                "low": 1.0,
+                "high": 2.0
+              },
+              "period": {
+                "low": 30.0,
+                "high": 60.0
+              }
+            },
+            "modeled_incremental_revenue": {
+              "daily": null,
+              "period": null
+            },
+            "unavailable_reason": "No positive known variant prices; basket proxy unavailable"
+          },
+          {
+            "recovery_rate": 0.25,
+            "daily_recovered_queries": 50.0,
+            "modeled_incremental_orders": {
+              "daily": {
+                "low": 2.5,
+                "high": 5.0
+              },
+              "period": {
+                "low": 75.0,
+                "high": 150.0
+              }
+            },
+            "modeled_incremental_revenue": {
+              "daily": null,
+              "period": null
+            },
+            "unavailable_reason": "No positive known variant prices; basket proxy unavailable"
+          },
+          {
+            "recovery_rate": 0.5,
+            "daily_recovered_queries": 100.0,
+            "modeled_incremental_orders": {
+              "daily": {
+                "low": 5.0,
+                "high": 10.0
+              },
+              "period": {
+                "low": 150.0,
+                "high": 300.0
+              }
+            },
+            "modeled_incremental_revenue": {
+              "daily": null,
+              "period": null
+            },
+            "unavailable_reason": "No positive known variant prices; basket proxy unavailable"
+          }
+        ],
+        "limitations": [
+          "Scenario model, not a measurement or causal revenue uplift claim.",
+          "Catalogue basket proxy is not measured average order value; unknown prices excluded",
+          "No order or traffic logs used; conversion and recovery are assumptions.",
+          "Known catalogue prices may not represent actual baskets or license quantities.",
+          "Revenue is gross modeled value, not profit; costs, taxes and repeats unmodeled."
+        ]
+      }
+    },
+    {
+      "prices": [
+        -1
+      ],
+      "result": {
+        "rejected": "price must be finite and between 0 and infinity"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "-m",
+        "search.effect"
+      ],
+      "exit": 0,
+      "stdout": {
+        "kind": "financial_scenario_model",
+        "assumptions": {
+          "searches_per_day": 500.0,
+          "failure_rate": 0.4,
+          "conversion_range": [
+            0.05,
+            0.1
+          ],
+          "recovery_rates": [
+            0.1,
+            0.25,
+            0.5
+          ],
+          "days": 30,
+          "sources": {
+            "searches_per_day": "SPEC §0 / F6 defaults; caller-configurable assumption",
+            "failure_rate": "SPEC §0 / F6 default; caller-configurable assumption",
+            "conversion_range": "SPEC §0 / F6 defaults; assumed for recovered searches",
+            "recovery_rates": "Scenario assumptions; not observed recovery rates",
+            "days": "Caller-configurable modeling horizon",
+            "basket_proxy": "Arithmetic mean of supplied positive actual variant prices"
+          },
+          "basket_proxy": "mean_positive_catalog_variant_price",
+          "recovery_is_assumed": true,
+          "measured_order_data_available": false,
+          "causal_uplift_claimed": false,
+          "price_unit": "input_price_units",
+          "formulas": {
+            "daily_failed_queries": "searches_per_day * failure_rate",
+            "daily_recovered_queries": "daily_failed_queries * recovery_rate",
+            "daily_modeled_incremental_orders": "daily_recovered_queries * conversion_range",
+            "daily_modeled_incremental_revenue": "daily_modeled_incremental_orders * basket_proxy",
+            "period": "daily * days"
+          }
+        },
+        "prices": {
+          "total_count": 2263,
+          "known_count": 2161,
+          "excluded_unknown_count": 102,
+          "mean": 393286.51253586303,
+          "median": 66168.9,
+          "basket_proxy": 393286.51253586303,
+          "unavailable_reason": null
+        },
+        "daily_failed_queries": 200.0,
+        "scenarios": [
+          {
+            "recovery_rate": 0.1,
+            "daily_recovered_queries": 20.0,
+            "modeled_incremental_orders": {
+              "daily": {
+                "low": 1.0,
+                "high": 2.0
+              },
+              "period": {
+                "low": 30.0,
+                "high": 60.0
+              }
+            },
+            "modeled_incremental_revenue": {
+              "daily": {
+                "low": 393286.51253586303,
+                "high": 786573.0250717261
+              },
+              "period": {
+                "low": 11798595.37607589,
+                "high": 23597190.75215178
+              }
+            },
+            "unavailable_reason": null
+          },
+          {
+            "recovery_rate": 0.25,
+            "daily_recovered_queries": 50.0,
+            "modeled_incremental_orders": {
+              "daily": {
+                "low": 2.5,
+                "high": 5.0
+              },
+              "period": {
+                "low": 75.0,
+                "high": 150.0
+              }
+            },
+            "modeled_incremental_revenue": {
+              "daily": {
+                "low": 983216.2813396576,
+                "high": 1966432.5626793152
+              },
+              "period": {
+                "low": 29496488.440189727,
+                "high": 58992976.88037945
+              }
+            },
+            "unavailable_reason": null
+          },
+          {
+            "recovery_rate": 0.5,
+            "daily_recovered_queries": 100.0,
+            "modeled_incremental_orders": {
+              "daily": {
+                "low": 5.0,
+                "high": 10.0
+              },
+              "period": {
+                "low": 150.0,
+                "high": 300.0
+              }
+            },
+            "modeled_incremental_revenue": {
+              "daily": {
+                "low": 1966432.5626793152,
+                "high": 3932865.1253586304
+              },
+              "period": {
+                "low": 58992976.88037945,
+                "high": 117985953.7607589
+              }
+            },
+            "unavailable_reason": null
+          }
+        ],
+        "limitations": [
+          "Scenario model, not a measurement or causal revenue uplift claim.",
+          "Catalogue basket proxy is not measured average order value; unknown prices excluded",
+          "No order or traffic logs used; conversion and recovery are assumptions.",
+          "Known catalogue prices may not represent actual baskets or license quantities.",
+          "Revenue is gross modeled value, not profit; costs, taxes and repeats unmodeled."
+        ],
+        "input": {
+          "index": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1052-e2-a1/data/index",
+          "product_count": 348,
+          "price_population": "actual_catalog_variants_once_per_sku; no product minima",
+          "currency": "RUB"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "-m",
+        "search.catalog_audit",
+        "--source-population",
+        "stratified_fixture"
+      ],
+      "exit": 0,
+      "stdout": {
+        "schema_version": 1,
+        "population": {
+          "kind": "stratified_fixture",
+          "label": "Stratified fixture; not full-catalogue prevalence",
+          "products": 348,
+          "variant_rows": 2263,
+          "unique_skus": 2263,
+          "source_metadata": {
+            "products": 348,
+            "variants": 2263,
+            "products_by_type": {
+              "софт": 205,
+              "электроника": 143
+            },
+            "source_bytes": 4213999,
+            "source_sha256": "33f98a92f94d4fa871f8dc2ee99bbfda8f709eef32926c0d96cf9b1c2c99f678",
+            "source": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1052-e2-a1/tests/fixtures/feed_sample.xml",
+            "catalog_date": "2026-11-25 14:12",
+            "elapsed_seconds": 0.32358820794615895,
+            "peak_rss_bytes": 65716224,
+            "fts_weights": [
+              0.0,
+              10.0,
+              5.0,
+              3.0,
+              2.0,
+              1.0
+            ]
+          },
+          "limitations": [
+            "Denominators refer only to supplied products; no population extrapolation.",
+            "No customer frequency, traffic, orders, revenue or search-quality measurements.",
+            "Examples capped at 10 per diagnostic; raw paths are not semantic classifications.",
+            "Root counts use retained paths; alternate variant ancestry is not reconstructed."
+          ]
+        },
+        "counts": {
+          "products": 348,
+          "variant_rows": 2263,
+          "unique_skus": 2263,
+          "by_type": [
+            {
+              "name": "софт",
+              "products": 205,
+              "variant_rows": 2120
+            },
+            {
+              "name": "электроника",
+              "products": 143,
+              "variant_rows": 143
+            }
+          ],
+          "by_root": [
+            {
+              "name": "3D Оборудование",
+              "products": 1,
+              "variant_rows": 1
+            },
+            {
+              "name": "Аксессуары к компьютерной технике",
+              "products": 1,
+              "variant_rows": 1
+            },
+            {
+              "name": "Антивирусы и безопасность",
+              "products": 71,
+              "variant_rows": 618
+            },
+            {
+              "name": "Бухгалтерия. Склад. Кадры",
+              "products": 1,
+              "variant_rows": 1
+            },
+            {
+              "name": "Бытовая техника",
+              "products": 1,
+              "variant_rows": 1
+            },
+            {
+              "name": "Дом и дача",
+              "products": 1,
+              "variant_rows": 1
+            },
+            {
+              "name": "Здоровье",
+              "products": 1,
+              "variant_rows": 1
+            },
+            {
+              "name": "ИИ",
+              "products": 1,
+              "variant_rows": 1
+            },
+            {
+              "name": "Карты, навигация, путешествия",
+              "products": 1,
+              "variant_rows": 1
+            },
+            {
+              "name": "Комплектующие",
+              "products": 1,
+              "variant_rows": 1
+            },
+            {
+              "name": "Компьютерная периферия",
+              "products": 1,
+              "variant_rows": 1
+            },
+            {
+              "name": "Компьютеры",
+              "products": 50,
+              "variant_rows": 50
+            },
+            {
+              "name": "Мебель, товары для офиса",
+              "products": 1,
+              "variant_rows": 1
+            },
+            {
+              "name": "Мультимедиа",
+              "products": 3,
+              "variant_rows": 3
+            },
+            {
+              "name": "Облачные решения (IaaS)",
+              "products": 1,
+              "variant_rows": 1
+            },
+            {
+              "name": "Облачные решения (SaaS)",
+              "products": 4,
+              "variant_rows": 4
+            },
+            {
+              "name": "Операционные системы",
+              "products": 27,
+              "variant_rows": 829
+            },
+            {
+              "name": "Офисная техника",
+              "products": 1,
+              "variant_rows": 1
+            },
+            {
+              "name": "Офисные программы",
+              "products": 28,
+              "variant_rows": 28
+            },
+            {
+              "name": "Портативные компьютеры",
+              "products": 1,
+              "variant_rows": 1
+            },
+            {
+              "name": "Портативные носители информации",
+              "products": 1,
+              "variant_rows": 1
+            },
+            {
+              "name": "Программное обеспечение для графики и дизайна",
+              "products": 2,
+              "variant_rows": 2
+            },
+            {
+              "name": "Программное обеспечение для дистанционного обучения",
+              "products": 2,
+              "variant_rows": 2
+            },
+            {
+              "name": "Программное обеспечение для работы с файлами и дисками",
+              "products": 9,
+              "variant_rows": 565
+            },
+            {
+              "name": "Программы САПР и ГИС",
+              "products": 3,
+              "variant_rows": 3
+            },
+            {
+              "name": "Программы для macOS",
+              "products": 1,
+              "variant_rows": 1
+            },
+            {
+              "name": "Программы для образования и науки",
+              "products": 2,
+              "variant_rows": 2
+            },
+            {
+              "name": "Программы для программирования",
+              "products": 10,
+              "variant_rows": 10
+            },
+            {
+              "name": "Программы для работы с текстом",
+              "products": 5,
+              "variant_rows": 5
+            },
+            {
+              "name": "Программы для смартфонов",
+              "products": 1,
+              "variant_rows": 1
+            },
+            {
+              "name": "Программы для удаленного доступа",
+              "products": 4,
+              "variant_rows": 14
+            },
+            {
+              "name": "Рекламные материалы",
+              "products": 1,
+              "variant_rows": 1
+            },
+            {
+              "name": "Серверы и опции",
+              "products": 22,
+              "variant_rows": 22
+            },
+            {
+              "name": "Сервисные решения",
+              "products": 1,
+              "variant_rows": 1
+            },
+            {
+              "name": "Сетевое оборудование",
+              "products": 1,
+              "variant_rows": 1
+            },
+            {
+              "name": "Сеть и интернет",
+              "products": 14,
+              "variant_rows": 14
+            },
+            {
+              "name": "Системные программы",
+              "products": 5,
+              "variant_rows": 5
+            },
+            {
+              "name": "Системы безопасности",
+              "products": 1,
+              "variant_rows": 1
+            },
+            {
+              "name": "Системы хранения данных",
+              "products": 51,
+              "variant_rows": 51
+            },
+            {
+              "name": "Смартфоны и гаджеты",
+              "products": 1,
+              "variant_rows": 1
+            },
+            {
+              "name": "Спорт и активный отдых",
+              "products": 1,
+              "variant_rows": 1
+            },
+            {
+              "name": "Телефония",
+              "products": 1,
+              "variant_rows": 1
+            },
+            {
+              "name": "Торговое оборудование",
+              "products": 1,
+              "variant_rows": 1
+            },
+            {
+              "name": "Управление бизнесом, CRM/ERP",
+              "products": 8,
+              "variant_rows": 8
+            },
+            {
+              "name": "Фото-, видео-, аудиотехника",
+              "products": 1,
+              "variant_rows": 1
+            },
+            {
+              "name": "Электроинструменты",
+              "products": 1,
+              "variant_rows": 1
+            },
+            {
+              "name": "Электронные книги",
+              "products": 1,
+              "variant_rows": 1
+            }
+          ]
+        },
+        "diagnostics": {
+          "large_families": {
+            "count": 0,
+            "denominator": 348,
+            "unit": "products",
+            "definition": "Products with at least 1000 variant rows",
+            "examples": []
+          },
+          "unknown_price_variants": {
+            "count": 102,
+            "denominator": 2263,
+            "unit": "variant_rows",
+            "definition": "Normalized price is null; includes raw zero and absent prices",
+            "examples": [
+              {
+                "product_key": "group:107777",
+                "name": "Microsoft Office 365 Advanced Security Management",
+                "category_ids": [
+                  "1145"
+                ],
+                "category_path": [
+                  "Офисные программы",
+                  "Офисные пакеты программ Microsoft Office"
+                ],
+                "sku": "109380",
+                "raw_name": "Microsoft Office 365 Advanced Security Management (Subscription license, 1 month), hosted - GOV - Open Value - level D",
+                "url": "https://store.softline.ru/microsoft/2ur-00009-12mo-109380/"
+              },
+              {
+                "product_key": "group:1107",
+                "name": "Microsoft Core CAL",
+                "category_ids": [
+                  "369"
+                ],
+                "category_path": [
+                  "Сеть и интернет",
+                  "Серверное ПО"
+                ],
+                "sku": "1465",
+                "raw_name": "Microsoft Core CAL (продление Software Assurance), Single No Level Device",
+                "url": "https://store.softline.ru/microsoft/w06-00008-1465/"
+              },
+              {
+                "product_key": "group:11877",
+                "name": "Lahey Fortran для Windows",
+                "category_ids": [
+                  "414"
+                ],
+                "category_path": [
+                  "Программы для программирования",
+                  "Программы для разработки ПО"
+                ],
+                "sku": "14440",
+                "raw_name": "Lahey Computer Systems, Inc. Lahey Fortran для Windows (коробочная академическая версия 7.3),",
+                "url": "https://store.softline.ru/lahey-computer-systems-inc/-14440/"
+              },
+              {
+                "product_key": "group:12018",
+                "name": "C360 Multi-Forms for Microsoft Dynamics CRM 4.0",
+                "category_ids": [
+                  "3101"
+                ],
+                "category_path": [
+                  "Управление бизнесом, CRM/ERP",
+                  "CRM/ERP-системы"
+                ],
+                "sku": "14532",
+                "raw_name": "c360 Solutions Incorporated Лицензия C360 Multi-Forms for Microsoft Dynamics CRM , версия 2011-2016",
+                "url": "https://store.softline.ru/c360-solutions-incorporated/-14532/"
+              },
+              {
+                "product_key": "group:127446",
+                "name": "NiceLabel PowerForms Suite",
+                "category_ids": [
+                  "241"
+                ],
+                "category_path": [
+                  "Программное обеспечение для графики и дизайна",
+                  "Графические редакторы"
+                ],
+                "sku": "140941",
+                "raw_name": "NiceLabel PowerForms Suite (лицензия), 3 printers",
+                "url": "https://store.softline.ru/nicelabel/nlpsxx003s-140941/"
+              },
+              {
+                "product_key": "group:12812",
+                "name": "VMware Workstation 16 Pro for Linux and Windows",
+                "category_ids": [
+                  "2500"
+                ],
+                "category_path": [
+                  "Системные программы",
+                  "Программы для виртуализации"
+                ],
+                "sku": "299523",
+                "raw_name": "VMware Workstation Basic Support/Subscription, на 1 год",
+                "url": "https://store.softline.ru/vmware/ws-pro-g-sss-c-299523/"
+              },
+              {
+                "product_key": "group:12985",
+                "name": "VMware Workstation 16 Player for Linux and Windows",
+                "category_ids": [
+                  "2500"
+                ],
+                "category_path": [
+                  "Системные программы",
+                  "Программы для виртуализации"
+                ],
+                "sku": "299528",
+                "raw_name": "Basic Support/Subscription for VMware Workstation Player, на 1 год",
+                "url": "https://store.softline.ru/vmware/ws-play-g-sss-c-299528/"
+              },
+              {
+                "product_key": "group:14321",
+                "name": "Infragistics Windows Forms 17.2",
+                "category_ids": [
+                  "414"
+                ],
+                "category_path": [
+                  "Программы для программирования",
+                  "Программы для разработки ПО"
+                ],
+                "sku": "16198",
+                "raw_name": "Infragistics Ultimate UI for Windows Forms (обновление техподдержки до Priority Support), Обновление",
+                "url": "https://store.softline.ru/infragistics/4899pu-16198/"
+              },
+              {
+                "product_key": "group:14417",
+                "name": "Infragistics Android 16.1",
+                "category_ids": [
+                  "11511"
+                ],
+                "category_path": [
+                  "Программы для смартфонов",
+                  "Средства разработки"
+                ],
+                "sku": "16276",
+                "raw_name": "Infragistics Ultimate UI for Android (лицензии на 1 год), Лицензия",
+                "url": "https://store.softline.ru/infragistics/03d1c-16276/"
+              },
+              {
+                "product_key": "group:158326",
+                "name": "Retrospect for Windows",
+                "category_ids": [
+                  "1033"
+                ],
+                "category_path": [
+                  "Программное обеспечение для работы с файлами и дисками",
+                  "Программное обеспечение для резервного копирования"
+                ],
+                "sku": "246022",
+                "raw_name": "Retrospect, Inc. Retrospect (лицензия Workstation), 10-Pack",
+                "url": "https://store.softline.ru/retrospect/bcx16r1wn-246022/"
+              }
+            ]
+          },
+          "raw_zero_price_variants": {
+            "count": 102,
+            "denominator": 2263,
+            "unit": "variant_rows",
+            "definition": "Explicit raw price equals zero; absent raw price is not zero",
+            "examples": [
+              {
+                "product_key": "group:107777",
+                "name": "Microsoft Office 365 Advanced Security Management",
+                "category_ids": [
+                  "1145"
+                ],
+                "category_path": [
+                  "Офисные программы",
+                  "Офисные пакеты программ Microsoft Office"
+                ],
+                "sku": "109380",
+                "raw_name": "Microsoft Office 365 Advanced Security Management (Subscription license, 1 month), hosted - GOV - Open Value - level D",
+                "url": "https://store.softline.ru/microsoft/2ur-00009-12mo-109380/",
+                "raw_price": [
+                  "0.00"
+                ]
+              },
+              {
+                "product_key": "group:1107",
+                "name": "Microsoft Core CAL",
+                "category_ids": [
+                  "369"
+                ],
+                "category_path": [
+                  "Сеть и интернет",
+                  "Серверное ПО"
+                ],
+                "sku": "1465",
+                "raw_name": "Microsoft Core CAL (продление Software Assurance), Single No Level Device",
+                "url": "https://store.softline.ru/microsoft/w06-00008-1465/",
+                "raw_price": [
+                  "0.00"
+                ]
+              },
+              {
+                "product_key": "group:11877",
+                "name": "Lahey Fortran для Windows",
+                "category_ids": [
+                  "414"
+                ],
+                "category_path": [
+                  "Программы для программирования",
+                  "Программы для разработки ПО"
+                ],
+                "sku": "14440",
+                "raw_name": "Lahey Computer Systems, Inc. Lahey Fortran для Windows (коробочная академическая версия 7.3),",
+                "url": "https://store.softline.ru/lahey-computer-systems-inc/-14440/",
+                "raw_price": [
+                  "0.00"
+                ]
+              },
+              {
+                "product_key": "group:12018",
+                "name": "C360 Multi-Forms for Microsoft Dynamics CRM 4.0",
+                "category_ids": [
+                  "3101"
+                ],
+                "category_path": [
+                  "Управление бизнесом, CRM/ERP",
+                  "CRM/ERP-системы"
+                ],
+                "sku": "14532",
+                "raw_name": "c360 Solutions Incorporated Лицензия C360 Multi-Forms for Microsoft Dynamics CRM , версия 2011-2016",
+                "url": "https://store.softline.ru/c360-solutions-incorporated/-14532/",
+                "raw_price": [
+                  "0.00"
+                ]
+              },
+              {
+                "product_key": "group:127446",
+                "name": "NiceLabel PowerForms Suite",
+                "category_ids": [
+                  "241"
+                ],
+                "category_path": [
+                  "Программное обеспечение для графики и дизайна",
+                  "Графические редакторы"
+                ],
+                "sku": "140941",
+                "raw_name": "NiceLabel PowerForms Suite (лицензия), 3 printers",
+                "url": "https://store.softline.ru/nicelabel/nlpsxx003s-140941/",
+                "raw_price": [
+                  "0.00"
+                ]
+              },
+              {
+                "product_key": "group:12812",
+                "name": "VMware Workstation 16 Pro for Linux and Windows",
+                "category_ids": [
+                  "2500"
+                ],
+                "category_path": [
+                  "Системные программы",
+                  "Программы для виртуализации"
+                ],
+                "sku": "299523",
+                "raw_name": "VMware Workstation Basic Support/Subscription, на 1 год",
+                "url": "https://store.softline.ru/vmware/ws-pro-g-sss-c-299523/",
+                "raw_price": [
+                  "0.00"
+                ]
+              },
+              {
+                "product_key": "group:12985",
+                "name": "VMware Workstation 16 Player for Linux and Windows",
+                "category_ids": [
+                  "2500"
+                ],
+                "category_path": [
+                  "Системные программы",
+                  "Программы для виртуализации"
+                ],
+                "sku": "299528",
+                "raw_name": "Basic Support/Subscription for VMware Workstation Player, на 1 год",
+                "url": "https://store.softline.ru/vmware/ws-play-g-sss-c-299528/",
+                "raw_price": [
+                  "0.00"
+                ]
+              },
+              {
+                "product_key": "group:14321",
+                "name": "Infragistics Windows Forms 17.2",
+                "category_ids": [
+                  "414"
+                ],
+                "category_path": [
+                  "Программы для программирования",
+                  "Программы для разработки ПО"
+                ],
+                "sku": "16198",
+                "raw_name": "Infragistics Ultimate UI for Windows Forms (обновление техподдержки до Priority Support), Обновление",
+                "url": "https://store.softline.ru/infragistics/4899pu-16198/",
+                "raw_price": [
+                  "0.00"
+                ]
+              },
+              {
+                "product_key": "group:14417",
+                "name": "Infragistics Android 16.1",
+                "category_ids": [
+                  "11511"
+                ],
+                "category_path": [
+                  "Программы для смартфонов",
+                  "Средства разработки"
+                ],
+                "sku": "16276",
+                "raw_name": "Infragistics Ultimate UI for Android (лицензии на 1 год), Лицензия",
+                "url": "https://store.softline.ru/infragistics/03d1c-16276/",
+                "raw_price": [
+                  "0.00"
+                ]
+              },
+              {
+                "product_key": "group:158326",
+                "name": "Retrospect for Windows",
+                "category_ids": [
+                  "1033"
+                ],
+                "category_path": [
+                  "Программное обеспечение для работы с файлами и дисками",
+                  "Программное обеспечение для резервного копирования"
+                ],
+                "sku": "246022",
+                "raw_name": "Retrospect, Inc. Retrospect (лицензия Workstation), 10-Pack",
+                "url": "https://store.softline.ru/retrospect/bcx16r1wn-246022/",
+                "raw_price": [
+                  "0.00"
+                ]
+              }
+            ]
+          },
+          "all_unknown_price_products": {
+            "count": 102,
+            "denominator": 348,
+            "unit": "products",
+            "definition": "Nonempty families with no known positive variant price",
+            "examples": [
+              {
+                "product_key": "group:107777",
+                "name": "Microsoft Office 365 Advanced Security Management",
+                "category_ids": [
+                  "1145"
+                ],
+                "category_path": [
+                  "Офисные программы",
+                  "Офисные пакеты программ Microsoft Office"
+                ]
+              },
+              {
+                "product_key": "group:1107",
+                "name": "Microsoft Core CAL",
+                "category_ids": [
+                  "369"
+                ],
+                "category_path": [
+                  "Сеть и интернет",
+                  "Серверное ПО"
+                ]
+              },
+              {
+                "product_key": "group:11877",
+                "name": "Lahey Fortran для Windows",
+                "category_ids": [
+                  "414"
+                ],
+                "category_path": [
+                  "Программы для программирования",
+                  "Программы для разработки ПО"
+                ]
+              },
+              {
+                "product_key": "group:12018",
+                "name": "C360 Multi-Forms for Microsoft Dynamics CRM 4.0",
+                "category_ids": [
+                  "3101"
+                ],
+                "category_path": [
+                  "Управление бизнесом, CRM/ERP",
+                  "CRM/ERP-системы"
+                ]
+              },
+              {
+                "product_key": "group:127446",
+                "name": "NiceLabel PowerForms Suite",
+                "category_ids": [
+                  "241"
+                ],
+                "category_path": [
+                  "Программное обеспечение для графики и дизайна",
+                  "Графические редакторы"
+                ]
+              },
+              {
+                "product_key": "group:12812",
+                "name": "VMware Workstation 16 Pro for Linux and Windows",
+                "category_ids": [
+                  "2500"
+                ],
+                "category_path": [
+                  "Системные программы",
+                  "Программы для виртуализации"
+                ]
+              },
+              {
+                "product_key": "group:12985",
+                "name": "VMware Workstation 16 Player for Linux and Windows",
+                "category_ids": [
+                  "2500"
+                ],
+                "category_path": [
+                  "Системные программы",
+                  "Программы для виртуализации"
+                ]
+              },
+              {
+                "product_key": "group:14321",
+                "name": "Infragistics Windows Forms 17.2",
+                "category_ids": [
+                  "414"
+                ],
+                "category_path": [
+                  "Программы для программирования",
+                  "Программы для разработки ПО"
+                ]
+              },
+              {
+                "product_key": "group:14417",
+                "name": "Infragistics Android 16.1",
+                "category_ids": [
+                  "11511"
+                ],
+                "category_path": [
+                  "Программы для смартфонов",
+                  "Средства разработки"
+                ]
+              },
+              {
+                "product_key": "group:158326",
+                "name": "Retrospect for Windows",
+                "category_ids": [
+                  "1033"
+                ],
+                "category_path": [
+                  "Программное обеспечение для работы с файлами и дисками",
+                  "Программное обеспечение для резервного копирования"
+                ]
+              }
+            ]
+          },
+          "truncated_name_proxy": {
+            "count": 204,
+            "denominator": 2263,
+            "unit": "variant_rows",
+            "definition": "Raw name length exactly 119; proxy, not proven truncation",
+            "examples": [
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "487935",
+                "raw_name": "Astra Linux Special Edition 1.8, х86-64, «Усиленный» («Воронеж»), РУСБ.10015-01 (ФСТЭК), способ передачи BOX, серверная",
+                "url": "https://store.softline.ru/astralinux/os2001x8618boxsktsr01-po12-487935/"
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "487936",
+                "raw_name": "Astra Linux Special Edition 1.8, х86-64, «Усиленный» («Воронеж»), РУСБ.10015-01 (ФСТЭК), способ передачи BOX, серверная",
+                "url": "https://store.softline.ru/astralinux/os2001x8618boxsktsr01-po24-487936/"
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "487937",
+                "raw_name": "Astra Linux Special Edition 1.8, х86-64, «Усиленный» («Воронеж»), РУСБ.10015-01 (ФСТЭК), способ передачи BOX, серверная",
+                "url": "https://store.softline.ru/astralinux/os2001x8618boxsktsr01-po36-487937/"
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "487938",
+                "raw_name": "Astra Linux Special Edition 1.8, х86-64, «Усиленный» («Воронеж»), РУСБ.10015-01 (ФСТЭК), способ передачи BOX, серверная",
+                "url": "https://store.softline.ru/astralinux/os2001x8618boxsktsr01-so12-487938/"
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "487939",
+                "raw_name": "Astra Linux Special Edition 1.8, х86-64, «Усиленный» («Воронеж»), РУСБ.10015-01 (ФСТЭК), способ передачи BOX, серверная",
+                "url": "https://store.softline.ru/astralinux/os2001x8618boxsktsr01-so24-487939/"
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "487940",
+                "raw_name": "Astra Linux Special Edition 1.8, х86-64, «Усиленный» («Воронеж»), РУСБ.10015-01 (ФСТЭК), способ передачи BOX, серверная",
+                "url": "https://store.softline.ru/astralinux/os2001x8618boxsktsr01-so36-487940/"
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "488340",
+                "raw_name": "Astra Linux Special Edition 1.8, х86-64, «Максимальный» («Смоленск»), РУСБ.10015-01 (ФСТЭК), способ передачи BOX, для 1",
+                "url": "https://store.softline.ru/astralinux/os2101x8618box000vs01-po36-488340/"
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "488341",
+                "raw_name": "Astra Linux Special Edition 1.8, х86-64, «Максимальный» («Смоленск»), РУСБ.10015-01 (ФСТЭК), способ передачи BOX, для 1",
+                "url": "https://store.softline.ru/astralinux/os2101x8618box000vs01-po24-488341/"
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "488342",
+                "raw_name": "Astra Linux Special Edition 1.8, х86-64, «Максимальный» («Смоленск»), РУСБ.10015-01 (ФСТЭК), способ передачи BOX, для 1",
+                "url": "https://store.softline.ru/astralinux/os2101x8618box000vs01-po12-488342/"
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "488343",
+                "raw_name": "Astra Linux Special Edition 1.8, х86-64, «Максимальный» («Смоленск»), РУСБ.10015-01 (ФСТЭК), способ передачи BOX, для 1",
+                "url": "https://store.softline.ru/astralinux/os2101x8618box000vs01-so12-488343/"
+              }
+            ]
+          },
+          "duplicate_raw_names": {
+            "count": 1652,
+            "denominator": 2263,
+            "unit": "variant_rows",
+            "definition": "Rows participating in exact nonempty raw_name groups of size >= 2; review candidates, not necessarily redundant products",
+            "examples": [
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "531948",
+                "raw_name": "ALSE 1.8 на базе п/а х86-64, «Орел», РУСБ.10015-10, электронный, для рабочей станции, на срок действия исключительного",
+                "url": "https://store.softline.ru/astralinux/os2200x8618digsktws01-po36ed-531948/",
+                "group_rows": 8
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "531949",
+                "raw_name": "ALSE 1.8 на базе п/а х86-64, «Орел», РУСБ.10015-10, электронный, для рабочей станции, на срок действия исключительного",
+                "url": "https://store.softline.ru/astralinux/os2200x8618digsktws01-po24ed-531949/",
+                "group_rows": 8
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "531950",
+                "raw_name": "ALSE 1.8 на базе п/а х86-64, «Орел», РУСБ.10015-10, электронный, для рабочей станции, на срок действия исключительного",
+                "url": "https://store.softline.ru/astralinux/os2200x8618digsktws01-po12ed-531950/",
+                "group_rows": 8
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "531951",
+                "raw_name": "ALSE 1.8 на базе п/а х86-64, «Орел», РУСБ.10015-10, электронный, для рабочей станции, на срок действия исключительного",
+                "url": "https://store.softline.ru/astralinux/os2200x8618digsktws01-so12ed-531951/",
+                "group_rows": 8
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "531952",
+                "raw_name": "ALSE 1.8 на базе п/а х86-64, «Орел», РУСБ.10015-10, электронный, для рабочей станции, на срок действия исключительного",
+                "url": "https://store.softline.ru/astralinux/os2200x8618digsktws01-so24ed-531952/",
+                "group_rows": 8
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "531953",
+                "raw_name": "ALSE 1.8 на базе п/а х86-64, «Орел», РУСБ.10015-10, электронный, для рабочей станции, на срок действия исключительного",
+                "url": "https://store.softline.ru/astralinux/os2200x8618digsktws01-so36ed-531953/",
+                "group_rows": 8
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "531954",
+                "raw_name": "ALSE 1.8 на базе п/а х86-64, «Орел», РУСБ.10015-10, электронный, для рабочей станции, на срок действия исключительного",
+                "url": "https://store.softline.ru/astralinux/os2200x8618digsktws01-so12sc-531954/",
+                "group_rows": 8
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "531955",
+                "raw_name": "ALSE 1.8 на базе п/а х86-64, «Орел», РУСБ.10015-10, электронный, для рабочей станции, на срок действия исключительного",
+                "url": "https://store.softline.ru/astralinux/os2200x8618digsktws01-so36sc-531955/",
+                "group_rows": 8
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "531924",
+                "raw_name": "ALSE 1.8 на базе п/а х86-64, «Орел», РУСБ.10015-10, электронный, серверная до 2 сокетов и неограниченного количества",
+                "url": "https://store.softline.ru/astralinux/os2200x8618digsuvsr02-po36ed-531924/",
+                "group_rows": 6
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "531925",
+                "raw_name": "ALSE 1.8 на базе п/а х86-64, «Орел», РУСБ.10015-10, электронный, серверная до 2 сокетов и неограниченного количества",
+                "url": "https://store.softline.ru/astralinux/os2200x8618digsuvsr02-po24ed-531925/",
+                "group_rows": 6
+              }
+            ]
+          },
+          "duplicate_display_names": {
+            "count": 27,
+            "denominator": 348,
+            "unit": "products",
+            "definition": "Rows participating in exact nonempty name groups of size >= 2; review candidates, not necessarily redundant products",
+            "examples": [
+              {
+                "product_key": "url:https://store.softline.ru/depo/3470e2a-6-467607/",
+                "name": "Rack-сервер DEPO Storm 3470E2A",
+                "category_ids": [
+                  "86563"
+                ],
+                "category_path": [
+                  "Серверы и опции",
+                  "Rack-серверы"
+                ],
+                "group_rows": 3
+              },
+              {
+                "product_key": "url:https://store.softline.ru/depo/3470e2a-7-467608/",
+                "name": "Rack-сервер DEPO Storm 3470E2A",
+                "category_ids": [
+                  "86563"
+                ],
+                "category_path": [
+                  "Серверы и опции",
+                  "Rack-серверы"
+                ],
+                "group_rows": 3
+              },
+              {
+                "product_key": "url:https://store.softline.ru/depo/3470e2a-8-467609/",
+                "name": "Rack-сервер DEPO Storm 3470E2A",
+                "category_ids": [
+                  "86563"
+                ],
+                "category_path": [
+                  "Серверы и опции",
+                  "Rack-серверы"
+                ],
+                "group_rows": 3
+              },
+              {
+                "product_key": "url:https://store.softline.ru/depo/3470s2a-1-438239/",
+                "name": "Rack-сервер DEPO Storm 3470S2A",
+                "category_ids": [
+                  "86563"
+                ],
+                "category_path": [
+                  "Серверы и опции",
+                  "Rack-серверы"
+                ],
+                "group_rows": 3
+              },
+              {
+                "product_key": "url:https://store.softline.ru/depo/3470s2a-2-438240/",
+                "name": "Rack-сервер DEPO Storm 3470S2A",
+                "category_ids": [
+                  "86563"
+                ],
+                "category_path": [
+                  "Серверы и опции",
+                  "Rack-серверы"
+                ],
+                "group_rows": 3
+              },
+              {
+                "product_key": "url:https://store.softline.ru/depo/3470s2a-3-438241/",
+                "name": "Rack-сервер DEPO Storm 3470S2A",
+                "category_ids": [
+                  "86563"
+                ],
+                "category_path": [
+                  "Серверы и опции",
+                  "Rack-серверы"
+                ],
+                "group_rows": 3
+              },
+              {
+                "product_key": "url:https://store.softline.ru/depo/3470z1a-4-467610/",
+                "name": "Rack-сервер DEPO Storm 3470Z1A",
+                "category_ids": [
+                  "86563"
+                ],
+                "category_path": [
+                  "Серверы и опции",
+                  "Rack-серверы"
+                ],
+                "group_rows": 2
+              },
+              {
+                "product_key": "url:https://store.softline.ru/depo/depo-storm-3470z1a-528225/",
+                "name": "Rack-сервер DEPO Storm 3470Z1A",
+                "category_ids": [
+                  "86563"
+                ],
+                "category_path": [
+                  "Серверы и опции",
+                  "Rack-серверы"
+                ],
+                "group_rows": 2
+              },
+              {
+                "product_key": "url:https://store.softline.ru/asus/90nx0801-m00eu0-495888/",
+                "name": "Ноутбук ASUS ExpertBook B1 B1503CVA Intel Core 7 150U (серый)",
+                "category_ids": [
+                  "70824"
+                ],
+                "category_path": [
+                  "Компьютеры",
+                  "Ноутбуки"
+                ],
+                "group_rows": 2
+              },
+              {
+                "product_key": "url:https://store.softline.ru/asus/90nx0801-m00eu0-538620/",
+                "name": "Ноутбук ASUS ExpertBook B1 B1503CVA Intel Core 7 150U (серый)",
+                "category_ids": [
+                  "70824"
+                ],
+                "category_path": [
+                  "Компьютеры",
+                  "Ноутбуки"
+                ],
+                "group_rows": 2
+              }
+            ]
+          },
+          "repeated_skus": {
+            "count": 0,
+            "denominator": 2263,
+            "unit": "variant_rows",
+            "definition": "Rows participating in exact nonempty sku groups of size >= 2; review candidates, not necessarily redundant products",
+            "examples": []
+          },
+          "category_anomalies": {
+            "count": 2,
+            "denominator": 348,
+            "unit": "products",
+            "definition": "Explicit identity/category or typed-parameter contradictions; rule-based candidates, not exhaustive category validation",
+            "examples": [
+              {
+                "product_key": "url:https://store.softline.ru/depo/depo-race-st918-535372/",
+                "name": "Рабочая станция DEPO Race ST918",
+                "category_ids": [
+                  "86563"
+                ],
+                "category_path": [
+                  "Серверы и опции",
+                  "Rack-серверы"
+                ],
+                "reasons": [
+                  "Workstation identity in raw Rack-server category; review placement, do not treat category membership as server identity"
+                ],
+                "product_type": "электроника",
+                "raw_fields": {
+                  "vendor": "DEPO",
+                  "catalog_date": "2026-11-25 14:12",
+                  "group_id": null,
+                  "complete_server": true
+                },
+                "variants": [
+                  {
+                    "sku": "535372",
+                    "name": "Рабочая станция DEPO Race ST918",
+                    "url": "https://store.softline.ru/depo/depo-race-st918-535372/",
+                    "price": 103600.0,
+                    "oldprice": null,
+                    "currency": "RUR",
+                    "available": true,
+                    "params": [
+                      {
+                        "name": "Высота Rackmount",
+                        "value": "2U",
+                        "unit": null
+                      },
+                      {
+                        "name": "Установлено CPU",
+                        "value": "1",
+                        "unit": null
+                      },
+                      {
+                        "name": "Оптический накопитель",
+                        "value": "DVD±RW",
+                        "unit": null
+                      },
+                      {
+                        "name": "Мощность БП",
+                        "value": "600",
+                        "unit": "Вт"
+                      },
+                      {
+                        "name": "Макс. объем памяти",
+                        "value": "128",
+                        "unit": "ГБ"
+                      },
+                      {
+                        "name": "Тип памяти",
+                        "value": "DDR5",
+                        "unit": null
+                      },
+                      {
+                        "name": "Архитектура процессора",
+                        "value": "Raptor Lake",
+                        "unit": null
+                      },
+                      {
+                        "name": "Сокет",
+                        "value": "LGA 1700",
+                        "unit": null
+                      },
+                      {
+                        "name": "Серия сервера",
+                        "value": "Race",
+                        "unit": null
+                      },
+                      {
+                        "name": "Серия процессора",
+                        "value": "Core i5 Gen14",
+                        "unit": null
+                      },
+                      {
+                        "name": "Видеоинтерфейс",
+                        "value": "DVI",
+                        "unit": null
+                      },
+                      {
+                        "name": "Видеоинтерфейс",
+                        "value": "HDMI",
+                        "unit": null
+                      },
+                      {
+                        "name": "Тип продукта",
+                        "value": "электроника",
+                        "unit": null
+                      },
+                      {
+                        "name": "Тип поставки",
+                        "value": "физическая",
+                        "unit": null
+                      }
+                    ],
+                    "picture": "https://img.softline.com/mcf/bdf61516826bee517aacfe1078205509/652336a5dcfe26524001/scale-dec-168x168.jpg",
+                    "vendor_code": "DEPO Race ST918",
+                    "description": "Rackmount, 2U, 16GB DDR5, SSD 2000GB, 600Вт, DVD±RW, Без ОС",
+                    "raw_fields": {
+                      "attributes": {
+                        "id": "535372",
+                        "available": "true"
+                      },
+                      "fields": {
+                        "name": [
+                          "Рабочая станция DEPO Race ST918"
+                        ],
+                        "vendor": [
+                          "DEPO"
+                        ],
+                        "vendorUrl": [
+                          "https://store.softline.ru/depo/"
+                        ],
+                        "vendorCode": [
+                          "DEPO Race ST918"
+                        ],
+                        "url": [
+                          "https://store.softline.ru/depo/depo-race-st918-535372/"
+                        ],
+                        "price": [
+                          "103600"
+                        ],
+                        "currencyId": [
+                          "RUR"
+                        ],
+                        "categoryId": [
+                          "86563"
+                        ],
+                        "picture": [
+                          "https://img.softline.com/mcf/bdf61516826bee517aacfe1078205509/652336a5dcfe26524001/scale-dec-168x168.jpg"
+                        ],
+                        "delivery": [
+                          "true"
+                        ],
+                        "pickup": [
+                          "false"
+                        ],
+                        "description": [
+                          "Rackmount, 2U, 16GB DDR5, SSD 2000GB, 600Вт, DVD±RW, Без ОС"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "product_key": "url:https://store.softline.ru/depo/depo-race-st948-535373/",
+                "name": "Рабочая станция DEPO Race ST948",
+                "category_ids": [
+                  "86563"
+                ],
+                "category_path": [
+                  "Серверы и опции",
+                  "Rack-серверы"
+                ],
+                "reasons": [
+                  "Workstation identity in raw Rack-server category; review placement, do not treat category membership as server identity"
+                ],
+                "product_type": "электроника",
+                "raw_fields": {
+                  "vendor": "DEPO",
+                  "catalog_date": "2026-11-25 14:12",
+                  "group_id": null,
+                  "complete_server": true
+                },
+                "variants": [
+                  {
+                    "sku": "535373",
+                    "name": "Рабочая станция DEPO Race ST948",
+                    "url": "https://store.softline.ru/depo/depo-race-st948-535373/",
+                    "price": 781284.0,
+                    "oldprice": null,
+                    "currency": "RUR",
+                    "available": true,
+                    "params": [
+                      {
+                        "name": "Установлено CPU",
+                        "value": "1",
+                        "unit": null
+                      },
+                      {
+                        "name": "Мощность БП",
+                        "value": "800",
+                        "unit": "Вт"
+                      },
+                      {
+                        "name": "Высота Rackmount",
+                        "value": "4U",
+                        "unit": null
+                      },
+                      {
+                        "name": "Макс. объем памяти",
+                        "value": "128",
+                        "unit": "ГБ"
+                      },
+                      {
+                        "name": "Тип памяти",
+                        "value": "DDR5",
+                        "unit": null
+                      },
+                      {
+                        "name": "Архитектура процессора",
+                        "value": "Raptor Lake",
+                        "unit": null
+                      },
+                      {
+                        "name": "Сокет",
+                        "value": "LGA 1700",
+                        "unit": null
+                      },
+                      {
+                        "name": "Серия сервера",
+                        "value": "Race",
+                        "unit": null
+                      },
+                      {
+                        "name": "Серия процессора",
+                        "value": "Core i7 Gen14",
+                        "unit": null
+                      },
+                      {
+                        "name": "Тип продукта",
+                        "value": "электроника",
+                        "unit": null
+                      },
+                      {
+                        "name": "Тип поставки",
+                        "value": "физическая",
+                        "unit": null
+                      }
+                    ],
+                    "picture": "https://img.softline.com/mcf/e845b697e092ef944990766204968988/5a96e6a5dd5a05a97c01/scale-dec-168x168.jpg",
+                    "vendor_code": "DEPO Race ST948",
+                    "description": "Rackmount, 4U, 64GB DDR5, HDD 16TB, SSD 1512GB, 800Вт, Без ОС",
+                    "raw_fields": {
+                      "attributes": {
+                        "id": "535373",
+                        "available": "true"
+                      },
+                      "fields": {
+                        "name": [
+                          "Рабочая станция DEPO Race ST948"
+                        ],
+                        "vendor": [
+                          "DEPO"
+                        ],
+                        "vendorUrl": [
+                          "https://store.softline.ru/depo/"
+                        ],
+                        "vendorCode": [
+                          "DEPO Race ST948"
+                        ],
+                        "url": [
+                          "https://store.softline.ru/depo/depo-race-st948-535373/"
+                        ],
+                        "price": [
+                          "781284"
+                        ],
+                        "currencyId": [
+                          "RUR"
+                        ],
+                        "categoryId": [
+                          "86563"
+                        ],
+                        "picture": [
+                          "https://img.softline.com/mcf/e845b697e092ef944990766204968988/5a96e6a5dd5a05a97c01/scale-dec-168x168.jpg"
+                        ],
+                        "delivery": [
+                          "true"
+                        ],
+                        "pickup": [
+                          "false"
+                        ],
+                        "description": [
+                          "Rackmount, 4U, 64GB DDR5, HDD 16TB, SSD 1512GB, 800Вт, Без ОС"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "missing_descriptions": {
+            "count": 19,
+            "denominator": 348,
+            "unit": "products",
+            "definition": "Empty description; no claim about search discoverability",
+            "examples": [
+              {
+                "product_key": "url:https://store.softline.ru/aic/j4078-01-35x-xj1-40781-02-524722/",
+                "name": "Корпус AIC XJ1-40781-02 J4078-01-35X J4078-01, 4U, 78xSATA/SAS HS 3.5\" bay, hot swap JBOD, 2xSAS 12G expander with",
+                "category_ids": [
+                  "98448"
+                ],
+                "category_path": [
+                  "Системы хранения данных",
+                  "Опции к системам хранения"
+                ]
+              },
+              {
+                "product_key": "url:https://store.softline.ru/deko/063-4233-348527/",
+                "name": "Триммер электрический Deko DKTR400 (063-4233) 400Вт разбор.штан. реж.эл.:леска",
+                "category_ids": [
+                  "284661"
+                ],
+                "category_path": [
+                  "Дом и дача",
+                  "Триммеры садовые"
+                ]
+              },
+              {
+                "product_key": "url:https://store.softline.ru/hewlett-packard/q2014a-521601/",
+                "name": "HPE Ultrium7 15 Tb bar code label pack (100 data + 10 cleaning) for C7977A (for libraries & autoloaders)",
+                "category_ids": [
+                  "98448"
+                ],
+                "category_path": [
+                  "Системы хранения данных",
+                  "Опции к системам хранения"
+                ]
+              },
+              {
+                "product_key": "url:https://store.softline.ru/hewlett-packard/r1r75b-521596/",
+                "name": "HPE Storage MSL 1/8 Gen3 0-drive Tape Autoloader",
+                "category_ids": [
+                  "98412"
+                ],
+                "category_path": [
+                  "Системы хранения данных",
+                  "Сетевые системы хранения данных"
+                ]
+              },
+              {
+                "product_key": "url:https://store.softline.ru/hikvision/ds-kh8350-wte1-267387/",
+                "name": "Видеодомофон Hikvision DS-KH8350-WTE1 белый",
+                "category_ids": [
+                  "137173"
+                ],
+                "category_path": [
+                  "Системы безопасности",
+                  "Домофоны"
+                ]
+              },
+              {
+                "product_key": "url:https://store.softline.ru/hp/q2079an-450596/",
+                "name": "HPE Ultrium LTO9 45TB bar code non custom labeled cartridge 20 pack (for libraries & autoloaders; incl. 20 x Q2078L)",
+                "category_ids": [
+                  "98448"
+                ],
+                "category_path": [
+                  "Системы хранения данных",
+                  "Опции к системам хранения"
+                ]
+              },
+              {
+                "product_key": "url:https://store.softline.ru/inferit/ifs-00886-542031/",
+                "name": "Сервер INFERIT RS108 R1G3D32/2x4314/2x16GB/2x1TB/9361-8i/4x1GbE/2x1200W",
+                "category_ids": [
+                  "86563"
+                ],
+                "category_path": [
+                  "Серверы и опции",
+                  "Rack-серверы"
+                ]
+              },
+              {
+                "product_key": "url:https://store.softline.ru/inferit/ifs-00888-542032/",
+                "name": "Сервер INFERIT RS108 R1G3D32/4314/1x16GB/2x1TB/9361-8i/4x1GbE/2x1200W",
+                "category_ids": [
+                  "86563"
+                ],
+                "category_path": [
+                  "Серверы и опции",
+                  "Rack-серверы"
+                ]
+              },
+              {
+                "product_key": "url:https://store.softline.ru/inferit/ifs-00908-542027/",
+                "name": "Сервер INFERIT RS108 R1G2D24/2x4216/2x16GB/2x240GB/9361-8i/2x800W",
+                "category_ids": [
+                  "86563"
+                ],
+                "category_path": [
+                  "Серверы и опции",
+                  "Rack-серверы"
+                ]
+              },
+              {
+                "product_key": "url:https://store.softline.ru/inferit/ifs-00911-542028/",
+                "name": "Сервер INFERIT RS110 R1G2D24/2x4216/4x32GB/2x960GB/6x1.8ТB/9361-8i/2x800W",
+                "category_ids": [
+                  "86563"
+                ],
+                "category_path": [
+                  "Серверы и опции",
+                  "Rack-серверы"
+                ]
+              }
+            ]
+          }
+        },
+        "recommendations": [
+          {
+            "diagnostic": "unknown_price_variants",
+            "action": "Show price on request; review completeness with supplier.",
+            "count": 102,
+            "denominator": 2263,
+            "unit": "variant_rows",
+            "definition": "Normalized price is null; includes raw zero and absent prices",
+            "examples": [
+              {
+                "product_key": "group:107777",
+                "name": "Microsoft Office 365 Advanced Security Management",
+                "category_ids": [
+                  "1145"
+                ],
+                "category_path": [
+                  "Офисные программы",
+                  "Офисные пакеты программ Microsoft Office"
+                ],
+                "sku": "109380",
+                "raw_name": "Microsoft Office 365 Advanced Security Management (Subscription license, 1 month), hosted - GOV - Open Value - level D",
+                "url": "https://store.softline.ru/microsoft/2ur-00009-12mo-109380/"
+              },
+              {
+                "product_key": "group:1107",
+                "name": "Microsoft Core CAL",
+                "category_ids": [
+                  "369"
+                ],
+                "category_path": [
+                  "Сеть и интернет",
+                  "Серверное ПО"
+                ],
+                "sku": "1465",
+                "raw_name": "Microsoft Core CAL (продление Software Assurance), Single No Level Device",
+                "url": "https://store.softline.ru/microsoft/w06-00008-1465/"
+              },
+              {
+                "product_key": "group:11877",
+                "name": "Lahey Fortran для Windows",
+                "category_ids": [
+                  "414"
+                ],
+                "category_path": [
+                  "Программы для программирования",
+                  "Программы для разработки ПО"
+                ],
+                "sku": "14440",
+                "raw_name": "Lahey Computer Systems, Inc. Lahey Fortran для Windows (коробочная академическая версия 7.3),",
+                "url": "https://store.softline.ru/lahey-computer-systems-inc/-14440/"
+              },
+              {
+                "product_key": "group:12018",
+                "name": "C360 Multi-Forms for Microsoft Dynamics CRM 4.0",
+                "category_ids": [
+                  "3101"
+                ],
+                "category_path": [
+                  "Управление бизнесом, CRM/ERP",
+                  "CRM/ERP-системы"
+                ],
+                "sku": "14532",
+                "raw_name": "c360 Solutions Incorporated Лицензия C360 Multi-Forms for Microsoft Dynamics CRM , версия 2011-2016",
+                "url": "https://store.softline.ru/c360-solutions-incorporated/-14532/"
+              },
+              {
+                "product_key": "group:127446",
+                "name": "NiceLabel PowerForms Suite",
+                "category_ids": [
+                  "241"
+                ],
+                "category_path": [
+                  "Программное обеспечение для графики и дизайна",
+                  "Графические редакторы"
+                ],
+                "sku": "140941",
+                "raw_name": "NiceLabel PowerForms Suite (лицензия), 3 printers",
+                "url": "https://store.softline.ru/nicelabel/nlpsxx003s-140941/"
+              },
+              {
+                "product_key": "group:12812",
+                "name": "VMware Workstation 16 Pro for Linux and Windows",
+                "category_ids": [
+                  "2500"
+                ],
+                "category_path": [
+                  "Системные программы",
+                  "Программы для виртуализации"
+                ],
+                "sku": "299523",
+                "raw_name": "VMware Workstation Basic Support/Subscription, на 1 год",
+                "url": "https://store.softline.ru/vmware/ws-pro-g-sss-c-299523/"
+              },
+              {
+                "product_key": "group:12985",
+                "name": "VMware Workstation 16 Player for Linux and Windows",
+                "category_ids": [
+                  "2500"
+                ],
+                "category_path": [
+                  "Системные программы",
+                  "Программы для виртуализации"
+                ],
+                "sku": "299528",
+                "raw_name": "Basic Support/Subscription for VMware Workstation Player, на 1 год",
+                "url": "https://store.softline.ru/vmware/ws-play-g-sss-c-299528/"
+              },
+              {
+                "product_key": "group:14321",
+                "name": "Infragistics Windows Forms 17.2",
+                "category_ids": [
+                  "414"
+                ],
+                "category_path": [
+                  "Программы для программирования",
+                  "Программы для разработки ПО"
+                ],
+                "sku": "16198",
+                "raw_name": "Infragistics Ultimate UI for Windows Forms (обновление техподдержки до Priority Support), Обновление",
+                "url": "https://store.softline.ru/infragistics/4899pu-16198/"
+              },
+              {
+                "product_key": "group:14417",
+                "name": "Infragistics Android 16.1",
+                "category_ids": [
+                  "11511"
+                ],
+                "category_path": [
+                  "Программы для смартфонов",
+                  "Средства разработки"
+                ],
+                "sku": "16276",
+                "raw_name": "Infragistics Ultimate UI for Android (лицензии на 1 год), Лицензия",
+                "url": "https://store.softline.ru/infragistics/03d1c-16276/"
+              },
+              {
+                "product_key": "group:158326",
+                "name": "Retrospect for Windows",
+                "category_ids": [
+                  "1033"
+                ],
+                "category_path": [
+                  "Программное обеспечение для работы с файлами и дисками",
+                  "Программное обеспечение для резервного копирования"
+                ],
+                "sku": "246022",
+                "raw_name": "Retrospect, Inc. Retrospect (лицензия Workstation), 10-Pack",
+                "url": "https://store.softline.ru/retrospect/bcx16r1wn-246022/"
+              }
+            ]
+          },
+          {
+            "diagnostic": "raw_zero_price_variants",
+            "action": "Keep raw zero evidence; display price on request, never free.",
+            "count": 102,
+            "denominator": 2263,
+            "unit": "variant_rows",
+            "definition": "Explicit raw price equals zero; absent raw price is not zero",
+            "examples": [
+              {
+                "product_key": "group:107777",
+                "name": "Microsoft Office 365 Advanced Security Management",
+                "category_ids": [
+                  "1145"
+                ],
+                "category_path": [
+                  "Офисные программы",
+                  "Офисные пакеты программ Microsoft Office"
+                ],
+                "sku": "109380",
+                "raw_name": "Microsoft Office 365 Advanced Security Management (Subscription license, 1 month), hosted - GOV - Open Value - level D",
+                "url": "https://store.softline.ru/microsoft/2ur-00009-12mo-109380/",
+                "raw_price": [
+                  "0.00"
+                ]
+              },
+              {
+                "product_key": "group:1107",
+                "name": "Microsoft Core CAL",
+                "category_ids": [
+                  "369"
+                ],
+                "category_path": [
+                  "Сеть и интернет",
+                  "Серверное ПО"
+                ],
+                "sku": "1465",
+                "raw_name": "Microsoft Core CAL (продление Software Assurance), Single No Level Device",
+                "url": "https://store.softline.ru/microsoft/w06-00008-1465/",
+                "raw_price": [
+                  "0.00"
+                ]
+              },
+              {
+                "product_key": "group:11877",
+                "name": "Lahey Fortran для Windows",
+                "category_ids": [
+                  "414"
+                ],
+                "category_path": [
+                  "Программы для программирования",
+                  "Программы для разработки ПО"
+                ],
+                "sku": "14440",
+                "raw_name": "Lahey Computer Systems, Inc. Lahey Fortran для Windows (коробочная академическая версия 7.3),",
+                "url": "https://store.softline.ru/lahey-computer-systems-inc/-14440/",
+                "raw_price": [
+                  "0.00"
+                ]
+              },
+              {
+                "product_key": "group:12018",
+                "name": "C360 Multi-Forms for Microsoft Dynamics CRM 4.0",
+                "category_ids": [
+                  "3101"
+                ],
+                "category_path": [
+                  "Управление бизнесом, CRM/ERP",
+                  "CRM/ERP-системы"
+                ],
+                "sku": "14532",
+                "raw_name": "c360 Solutions Incorporated Лицензия C360 Multi-Forms for Microsoft Dynamics CRM , версия 2011-2016",
+                "url": "https://store.softline.ru/c360-solutions-incorporated/-14532/",
+                "raw_price": [
+                  "0.00"
+                ]
+              },
+              {
+                "product_key": "group:127446",
+                "name": "NiceLabel PowerForms Suite",
+                "category_ids": [
+                  "241"
+                ],
+                "category_path": [
+                  "Программное обеспечение для графики и дизайна",
+                  "Графические редакторы"
+                ],
+                "sku": "140941",
+                "raw_name": "NiceLabel PowerForms Suite (лицензия), 3 printers",
+                "url": "https://store.softline.ru/nicelabel/nlpsxx003s-140941/",
+                "raw_price": [
+                  "0.00"
+                ]
+              },
+              {
+                "product_key": "group:12812",
+                "name": "VMware Workstation 16 Pro for Linux and Windows",
+                "category_ids": [
+                  "2500"
+                ],
+                "category_path": [
+                  "Системные программы",
+                  "Программы для виртуализации"
+                ],
+                "sku": "299523",
+                "raw_name": "VMware Workstation Basic Support/Subscription, на 1 год",
+                "url": "https://store.softline.ru/vmware/ws-pro-g-sss-c-299523/",
+                "raw_price": [
+                  "0.00"
+                ]
+              },
+              {
+                "product_key": "group:12985",
+                "name": "VMware Workstation 16 Player for Linux and Windows",
+                "category_ids": [
+                  "2500"
+                ],
+                "category_path": [
+                  "Системные программы",
+                  "Программы для виртуализации"
+                ],
+                "sku": "299528",
+                "raw_name": "Basic Support/Subscription for VMware Workstation Player, на 1 год",
+                "url": "https://store.softline.ru/vmware/ws-play-g-sss-c-299528/",
+                "raw_price": [
+                  "0.00"
+                ]
+              },
+              {
+                "product_key": "group:14321",
+                "name": "Infragistics Windows Forms 17.2",
+                "category_ids": [
+                  "414"
+                ],
+                "category_path": [
+                  "Программы для программирования",
+                  "Программы для разработки ПО"
+                ],
+                "sku": "16198",
+                "raw_name": "Infragistics Ultimate UI for Windows Forms (обновление техподдержки до Priority Support), Обновление",
+                "url": "https://store.softline.ru/infragistics/4899pu-16198/",
+                "raw_price": [
+                  "0.00"
+                ]
+              },
+              {
+                "product_key": "group:14417",
+                "name": "Infragistics Android 16.1",
+                "category_ids": [
+                  "11511"
+                ],
+                "category_path": [
+                  "Программы для смартфонов",
+                  "Средства разработки"
+                ],
+                "sku": "16276",
+                "raw_name": "Infragistics Ultimate UI for Android (лицензии на 1 год), Лицензия",
+                "url": "https://store.softline.ru/infragistics/03d1c-16276/",
+                "raw_price": [
+                  "0.00"
+                ]
+              },
+              {
+                "product_key": "group:158326",
+                "name": "Retrospect for Windows",
+                "category_ids": [
+                  "1033"
+                ],
+                "category_path": [
+                  "Программное обеспечение для работы с файлами и дисками",
+                  "Программное обеспечение для резервного копирования"
+                ],
+                "sku": "246022",
+                "raw_name": "Retrospect, Inc. Retrospect (лицензия Workstation), 10-Pack",
+                "url": "https://store.softline.ru/retrospect/bcx16r1wn-246022/",
+                "raw_price": [
+                  "0.00"
+                ]
+              }
+            ]
+          },
+          {
+            "diagnostic": "all_unknown_price_products",
+            "action": "Provide a quote-request route for these families.",
+            "count": 102,
+            "denominator": 348,
+            "unit": "products",
+            "definition": "Nonempty families with no known positive variant price",
+            "examples": [
+              {
+                "product_key": "group:107777",
+                "name": "Microsoft Office 365 Advanced Security Management",
+                "category_ids": [
+                  "1145"
+                ],
+                "category_path": [
+                  "Офисные программы",
+                  "Офисные пакеты программ Microsoft Office"
+                ]
+              },
+              {
+                "product_key": "group:1107",
+                "name": "Microsoft Core CAL",
+                "category_ids": [
+                  "369"
+                ],
+                "category_path": [
+                  "Сеть и интернет",
+                  "Серверное ПО"
+                ]
+              },
+              {
+                "product_key": "group:11877",
+                "name": "Lahey Fortran для Windows",
+                "category_ids": [
+                  "414"
+                ],
+                "category_path": [
+                  "Программы для программирования",
+                  "Программы для разработки ПО"
+                ]
+              },
+              {
+                "product_key": "group:12018",
+                "name": "C360 Multi-Forms for Microsoft Dynamics CRM 4.0",
+                "category_ids": [
+                  "3101"
+                ],
+                "category_path": [
+                  "Управление бизнесом, CRM/ERP",
+                  "CRM/ERP-системы"
+                ]
+              },
+              {
+                "product_key": "group:127446",
+                "name": "NiceLabel PowerForms Suite",
+                "category_ids": [
+                  "241"
+                ],
+                "category_path": [
+                  "Программное обеспечение для графики и дизайна",
+                  "Графические редакторы"
+                ]
+              },
+              {
+                "product_key": "group:12812",
+                "name": "VMware Workstation 16 Pro for Linux and Windows",
+                "category_ids": [
+                  "2500"
+                ],
+                "category_path": [
+                  "Системные программы",
+                  "Программы для виртуализации"
+                ]
+              },
+              {
+                "product_key": "group:12985",
+                "name": "VMware Workstation 16 Player for Linux and Windows",
+                "category_ids": [
+                  "2500"
+                ],
+                "category_path": [
+                  "Системные программы",
+                  "Программы для виртуализации"
+                ]
+              },
+              {
+                "product_key": "group:14321",
+                "name": "Infragistics Windows Forms 17.2",
+                "category_ids": [
+                  "414"
+                ],
+                "category_path": [
+                  "Программы для программирования",
+                  "Программы для разработки ПО"
+                ]
+              },
+              {
+                "product_key": "group:14417",
+                "name": "Infragistics Android 16.1",
+                "category_ids": [
+                  "11511"
+                ],
+                "category_path": [
+                  "Программы для смартфонов",
+                  "Средства разработки"
+                ]
+              },
+              {
+                "product_key": "group:158326",
+                "name": "Retrospect for Windows",
+                "category_ids": [
+                  "1033"
+                ],
+                "category_path": [
+                  "Программное обеспечение для работы с файлами и дисками",
+                  "Программное обеспечение для резервного копирования"
+                ]
+              }
+            ]
+          },
+          {
+            "diagnostic": "truncated_name_proxy",
+            "action": "Review source names; use full family names and parameters.",
+            "count": 204,
+            "denominator": 2263,
+            "unit": "variant_rows",
+            "definition": "Raw name length exactly 119; proxy, not proven truncation",
+            "examples": [
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "487935",
+                "raw_name": "Astra Linux Special Edition 1.8, х86-64, «Усиленный» («Воронеж»), РУСБ.10015-01 (ФСТЭК), способ передачи BOX, серверная",
+                "url": "https://store.softline.ru/astralinux/os2001x8618boxsktsr01-po12-487935/"
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "487936",
+                "raw_name": "Astra Linux Special Edition 1.8, х86-64, «Усиленный» («Воронеж»), РУСБ.10015-01 (ФСТЭК), способ передачи BOX, серверная",
+                "url": "https://store.softline.ru/astralinux/os2001x8618boxsktsr01-po24-487936/"
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "487937",
+                "raw_name": "Astra Linux Special Edition 1.8, х86-64, «Усиленный» («Воронеж»), РУСБ.10015-01 (ФСТЭК), способ передачи BOX, серверная",
+                "url": "https://store.softline.ru/astralinux/os2001x8618boxsktsr01-po36-487937/"
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "487938",
+                "raw_name": "Astra Linux Special Edition 1.8, х86-64, «Усиленный» («Воронеж»), РУСБ.10015-01 (ФСТЭК), способ передачи BOX, серверная",
+                "url": "https://store.softline.ru/astralinux/os2001x8618boxsktsr01-so12-487938/"
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "487939",
+                "raw_name": "Astra Linux Special Edition 1.8, х86-64, «Усиленный» («Воронеж»), РУСБ.10015-01 (ФСТЭК), способ передачи BOX, серверная",
+                "url": "https://store.softline.ru/astralinux/os2001x8618boxsktsr01-so24-487939/"
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "487940",
+                "raw_name": "Astra Linux Special Edition 1.8, х86-64, «Усиленный» («Воронеж»), РУСБ.10015-01 (ФСТЭК), способ передачи BOX, серверная",
+                "url": "https://store.softline.ru/astralinux/os2001x8618boxsktsr01-so36-487940/"
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "488340",
+                "raw_name": "Astra Linux Special Edition 1.8, х86-64, «Максимальный» («Смоленск»), РУСБ.10015-01 (ФСТЭК), способ передачи BOX, для 1",
+                "url": "https://store.softline.ru/astralinux/os2101x8618box000vs01-po36-488340/"
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "488341",
+                "raw_name": "Astra Linux Special Edition 1.8, х86-64, «Максимальный» («Смоленск»), РУСБ.10015-01 (ФСТЭК), способ передачи BOX, для 1",
+                "url": "https://store.softline.ru/astralinux/os2101x8618box000vs01-po24-488341/"
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "488342",
+                "raw_name": "Astra Linux Special Edition 1.8, х86-64, «Максимальный» («Смоленск»), РУСБ.10015-01 (ФСТЭК), способ передачи BOX, для 1",
+                "url": "https://store.softline.ru/astralinux/os2101x8618box000vs01-po12-488342/"
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "488343",
+                "raw_name": "Astra Linux Special Edition 1.8, х86-64, «Максимальный» («Смоленск»), РУСБ.10015-01 (ФСТЭК), способ передачи BOX, для 1",
+                "url": "https://store.softline.ru/astralinux/os2101x8618box000vs01-so12-488343/"
+              }
+            ]
+          },
+          {
+            "diagnostic": "duplicate_raw_names",
+            "action": "Review names with licence parameters before merging anything.",
+            "count": 1652,
+            "denominator": 2263,
+            "unit": "variant_rows",
+            "definition": "Rows participating in exact nonempty raw_name groups of size >= 2; review candidates, not necessarily redundant products",
+            "examples": [
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "531948",
+                "raw_name": "ALSE 1.8 на базе п/а х86-64, «Орел», РУСБ.10015-10, электронный, для рабочей станции, на срок действия исключительного",
+                "url": "https://store.softline.ru/astralinux/os2200x8618digsktws01-po36ed-531948/",
+                "group_rows": 8
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "531949",
+                "raw_name": "ALSE 1.8 на базе п/а х86-64, «Орел», РУСБ.10015-10, электронный, для рабочей станции, на срок действия исключительного",
+                "url": "https://store.softline.ru/astralinux/os2200x8618digsktws01-po24ed-531949/",
+                "group_rows": 8
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "531950",
+                "raw_name": "ALSE 1.8 на базе п/а х86-64, «Орел», РУСБ.10015-10, электронный, для рабочей станции, на срок действия исключительного",
+                "url": "https://store.softline.ru/astralinux/os2200x8618digsktws01-po12ed-531950/",
+                "group_rows": 8
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "531951",
+                "raw_name": "ALSE 1.8 на базе п/а х86-64, «Орел», РУСБ.10015-10, электронный, для рабочей станции, на срок действия исключительного",
+                "url": "https://store.softline.ru/astralinux/os2200x8618digsktws01-so12ed-531951/",
+                "group_rows": 8
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "531952",
+                "raw_name": "ALSE 1.8 на базе п/а х86-64, «Орел», РУСБ.10015-10, электронный, для рабочей станции, на срок действия исключительного",
+                "url": "https://store.softline.ru/astralinux/os2200x8618digsktws01-so24ed-531952/",
+                "group_rows": 8
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "531953",
+                "raw_name": "ALSE 1.8 на базе п/а х86-64, «Орел», РУСБ.10015-10, электронный, для рабочей станции, на срок действия исключительного",
+                "url": "https://store.softline.ru/astralinux/os2200x8618digsktws01-so36ed-531953/",
+                "group_rows": 8
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "531954",
+                "raw_name": "ALSE 1.8 на базе п/а х86-64, «Орел», РУСБ.10015-10, электронный, для рабочей станции, на срок действия исключительного",
+                "url": "https://store.softline.ru/astralinux/os2200x8618digsktws01-so12sc-531954/",
+                "group_rows": 8
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "531955",
+                "raw_name": "ALSE 1.8 на базе п/а х86-64, «Орел», РУСБ.10015-10, электронный, для рабочей станции, на срок действия исключительного",
+                "url": "https://store.softline.ru/astralinux/os2200x8618digsktws01-so36sc-531955/",
+                "group_rows": 8
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "531924",
+                "raw_name": "ALSE 1.8 на базе п/а х86-64, «Орел», РУСБ.10015-10, электронный, серверная до 2 сокетов и неограниченного количества",
+                "url": "https://store.softline.ru/astralinux/os2200x8618digsuvsr02-po36ed-531924/",
+                "group_rows": 6
+              },
+              {
+                "product_key": "group:121231",
+                "name": "Astra Linux Special Edition",
+                "category_ids": [
+                  "222320"
+                ],
+                "category_path": [
+                  "Операционные системы",
+                  "Российские операционные системы (Импортозамещение)"
+                ],
+                "sku": "531925",
+                "raw_name": "ALSE 1.8 на базе п/а х86-64, «Орел», РУСБ.10015-10, электронный, серверная до 2 сокетов и неограниченного количества",
+                "url": "https://store.softline.ru/astralinux/os2200x8618digsuvsr02-po24ed-531925/",
+                "group_rows": 6
+              }
+            ]
+          },
+          {
+            "diagnostic": "duplicate_display_names",
+            "action": "Disambiguate with model/configuration or licence details.",
+            "count": 27,
+            "denominator": 348,
+            "unit": "products",
+            "definition": "Rows participating in exact nonempty name groups of size >= 2; review candidates, not necessarily redundant products",
+            "examples": [
+              {
+                "product_key": "url:https://store.softline.ru/depo/3470e2a-6-467607/",
+                "name": "Rack-сервер DEPO Storm 3470E2A",
+                "category_ids": [
+                  "86563"
+                ],
+                "category_path": [
+                  "Серверы и опции",
+                  "Rack-серверы"
+                ],
+                "group_rows": 3
+              },
+              {
+                "product_key": "url:https://store.softline.ru/depo/3470e2a-7-467608/",
+                "name": "Rack-сервер DEPO Storm 3470E2A",
+                "category_ids": [
+                  "86563"
+                ],
+                "category_path": [
+                  "Серверы и опции",
+                  "Rack-серверы"
+                ],
+                "group_rows": 3
+              },
+              {
+                "product_key": "url:https://store.softline.ru/depo/3470e2a-8-467609/",
+                "name": "Rack-сервер DEPO Storm 3470E2A",
+                "category_ids": [
+                  "86563"
+                ],
+                "category_path": [
+                  "Серверы и опции",
+                  "Rack-серверы"
+                ],
+                "group_rows": 3
+              },
+              {
+                "product_key": "url:https://store.softline.ru/depo/3470s2a-1-438239/",
+                "name": "Rack-сервер DEPO Storm 3470S2A",
+                "category_ids": [
+                  "86563"
+                ],
+                "category_path": [
+                  "Серверы и опции",
+                  "Rack-серверы"
+                ],
+                "group_rows": 3
+              },
+              {
+                "product_key": "url:https://store.softline.ru/depo/3470s2a-2-438240/",
+                "name": "Rack-сервер DEPO Storm 3470S2A",
+                "category_ids": [
+                  "86563"
+                ],
+                "category_path": [
+                  "Серверы и опции",
+                  "Rack-серверы"
+                ],
+                "group_rows": 3
+              },
+              {
+                "product_key": "url:https://store.softline.ru/depo/3470s2a-3-438241/",
+                "name": "Rack-сервер DEPO Storm 3470S2A",
+                "category_ids": [
+                  "86563"
+                ],
+                "category_path": [
+                  "Серверы и опции",
+                  "Rack-серверы"
+                ],
+                "group_rows": 3
+              },
+              {
+                "product_key": "url:https://store.softline.ru/depo/3470z1a-4-467610/",
+                "name": "Rack-сервер DEPO Storm 3470Z1A",
+                "category_ids": [
+                  "86563"
+                ],
+                "category_path": [
+                  "Серверы и опции",
+                  "Rack-серверы"
+                ],
+                "group_rows": 2
+              },
+              {
+                "product_key": "url:https://store.softline.ru/depo/depo-storm-3470z1a-528225/",
+                "name": "Rack-сервер DEPO Storm 3470Z1A",
+                "category_ids": [
+                  "86563"
+                ],
+                "category_path": [
+                  "Серверы и опции",
+                  "Rack-серверы"
+                ],
+                "group_rows": 2
+              },
+              {
+                "product_key": "url:https://store.softline.ru/asus/90nx0801-m00eu0-495888/",
+                "name": "Ноутбук ASUS ExpertBook B1 B1503CVA Intel Core 7 150U (серый)",
+                "category_ids": [
+                  "70824"
+                ],
+                "category_path": [
+                  "Компьютеры",
+                  "Ноутбуки"
+                ],
+                "group_rows": 2
+              },
+              {
+                "product_key": "url:https://store.softline.ru/asus/90nx0801-m00eu0-538620/",
+                "name": "Ноутбук ASUS ExpertBook B1 B1503CVA Intel Core 7 150U (серый)",
+                "category_ids": [
+                  "70824"
+                ],
+                "category_path": [
+                  "Компьютеры",
+                  "Ноутбуки"
+                ],
+                "group_rows": 2
+              }
+            ]
+          },
+          {
+            "diagnostic": "category_anomalies",
+            "action": "Review placement; keep raw ancestry separate from semantic type.",
+            "count": 2,
+            "denominator": 348,
+            "unit": "products",
+            "definition": "Explicit identity/category or typed-parameter contradictions; rule-based candidates, not exhaustive category validation",
+            "examples": [
+              {
+                "product_key": "url:https://store.softline.ru/depo/depo-race-st918-535372/",
+                "name": "Рабочая станция DEPO Race ST918",
+                "category_ids": [
+                  "86563"
+                ],
+                "category_path": [
+                  "Серверы и опции",
+                  "Rack-серверы"
+                ],
+                "reasons": [
+                  "Workstation identity in raw Rack-server category; review placement, do not treat category membership as server identity"
+                ],
+                "product_type": "электроника",
+                "raw_fields": {
+                  "vendor": "DEPO",
+                  "catalog_date": "2026-11-25 14:12",
+                  "group_id": null,
+                  "complete_server": true
+                },
+                "variants": [
+                  {
+                    "sku": "535372",
+                    "name": "Рабочая станция DEPO Race ST918",
+                    "url": "https://store.softline.ru/depo/depo-race-st918-535372/",
+                    "price": 103600.0,
+                    "oldprice": null,
+                    "currency": "RUR",
+                    "available": true,
+                    "params": [
+                      {
+                        "name": "Высота Rackmount",
+                        "value": "2U",
+                        "unit": null
+                      },
+                      {
+                        "name": "Установлено CPU",
+                        "value": "1",
+                        "unit": null
+                      },
+                      {
+                        "name": "Оптический накопитель",
+                        "value": "DVD±RW",
+                        "unit": null
+                      },
+                      {
+                        "name": "Мощность БП",
+                        "value": "600",
+                        "unit": "Вт"
+                      },
+                      {
+                        "name": "Макс. объем памяти",
+                        "value": "128",
+                        "unit": "ГБ"
+                      },
+                      {
+                        "name": "Тип памяти",
+                        "value": "DDR5",
+                        "unit": null
+                      },
+                      {
+                        "name": "Архитектура процессора",
+                        "value": "Raptor Lake",
+                        "unit": null
+                      },
+                      {
+                        "name": "Сокет",
+                        "value": "LGA 1700",
+                        "unit": null
+                      },
+                      {
+                        "name": "Серия сервера",
+                        "value": "Race",
+                        "unit": null
+                      },
+                      {
+                        "name": "Серия процессора",
+                        "value": "Core i5 Gen14",
+                        "unit": null
+                      },
+                      {
+                        "name": "Видеоинтерфейс",
+                        "value": "DVI",
+                        "unit": null
+                      },
+                      {
+                        "name": "Видеоинтерфейс",
+                        "value": "HDMI",
+                        "unit": null
+                      },
+                      {
+                        "name": "Тип продукта",
+                        "value": "электроника",
+                        "unit": null
+                      },
+                      {
+                        "name": "Тип поставки",
+                        "value": "физическая",
+                        "unit": null
+                      }
+                    ],
+                    "picture": "https://img.softline.com/mcf/bdf61516826bee517aacfe1078205509/652336a5dcfe26524001/scale-dec-168x168.jpg",
+                    "vendor_code": "DEPO Race ST918",
+                    "description": "Rackmount, 2U, 16GB DDR5, SSD 2000GB, 600Вт, DVD±RW, Без ОС",
+                    "raw_fields": {
+                      "attributes": {
+                        "id": "535372",
+                        "available": "true"
+                      },
+                      "fields": {
+                        "name": [
+                          "Рабочая станция DEPO Race ST918"
+                        ],
+                        "vendor": [
+                          "DEPO"
+                        ],
+                        "vendorUrl": [
+                          "https://store.softline.ru/depo/"
+                        ],
+                        "vendorCode": [
+                          "DEPO Race ST918"
+                        ],
+                        "url": [
+                          "https://store.softline.ru/depo/depo-race-st918-535372/"
+                        ],
+                        "price": [
+                          "103600"
+                        ],
+                        "currencyId": [
+                          "RUR"
+                        ],
+                        "categoryId": [
+                          "86563"
+                        ],
+                        "picture": [
+                          "https://img.softline.com/mcf/bdf61516826bee517aacfe1078205509/652336a5dcfe26524001/scale-dec-168x168.jpg"
+                        ],
+                        "delivery": [
+                          "true"
+                        ],
+                        "pickup": [
+                          "false"
+                        ],
+                        "description": [
+                          "Rackmount, 2U, 16GB DDR5, SSD 2000GB, 600Вт, DVD±RW, Без ОС"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "product_key": "url:https://store.softline.ru/depo/depo-race-st948-535373/",
+                "name": "Рабочая станция DEPO Race ST948",
+                "category_ids": [
+                  "86563"
+                ],
+                "category_path": [
+                  "Серверы и опции",
+                  "Rack-серверы"
+                ],
+                "reasons": [
+                  "Workstation identity in raw Rack-server category; review placement, do not treat category membership as server identity"
+                ],
+                "product_type": "электроника",
+                "raw_fields": {
+                  "vendor": "DEPO",
+                  "catalog_date": "2026-11-25 14:12",
+                  "group_id": null,
+                  "complete_server": true
+                },
+                "variants": [
+                  {
+                    "sku": "535373",
+                    "name": "Рабочая станция DEPO Race ST948",
+                    "url": "https://store.softline.ru/depo/depo-race-st948-535373/",
+                    "price": 781284.0,
+                    "oldprice": null,
+                    "currency": "RUR",
+                    "available": true,
+                    "params": [
+                      {
+                        "name": "Установлено CPU",
+                        "value": "1",
+                        "unit": null
+                      },
+                      {
+                        "name": "Мощность БП",
+                        "value": "800",
+                        "unit": "Вт"
+                      },
+                      {
+                        "name": "Высота Rackmount",
+                        "value": "4U",
+                        "unit": null
+                      },
+                      {
+                        "name": "Макс. объем памяти",
+                        "value": "128",
+                        "unit": "ГБ"
+                      },
+                      {
+                        "name": "Тип памяти",
+                        "value": "DDR5",
+                        "unit": null
+                      },
+                      {
+                        "name": "Архитектура процессора",
+                        "value": "Raptor Lake",
+                        "unit": null
+                      },
+                      {
+                        "name": "Сокет",
+                        "value": "LGA 1700",
+                        "unit": null
+                      },
+                      {
+                        "name": "Серия сервера",
+                        "value": "Race",
+                        "unit": null
+                      },
+                      {
+                        "name": "Серия процессора",
+                        "value": "Core i7 Gen14",
+                        "unit": null
+                      },
+                      {
+                        "name": "Тип продукта",
+                        "value": "электроника",
+                        "unit": null
+                      },
+                      {
+                        "name": "Тип поставки",
+                        "value": "физическая",
+                        "unit": null
+                      }
+                    ],
+                    "picture": "https://img.softline.com/mcf/e845b697e092ef944990766204968988/5a96e6a5dd5a05a97c01/scale-dec-168x168.jpg",
+                    "vendor_code": "DEPO Race ST948",
+                    "description": "Rackmount, 4U, 64GB DDR5, HDD 16TB, SSD 1512GB, 800Вт, Без ОС",
+                    "raw_fields": {
+                      "attributes": {
+                        "id": "535373",
+                        "available": "true"
+                      },
+                      "fields": {
+                        "name": [
+                          "Рабочая станция DEPO Race ST948"
+                        ],
+                        "vendor": [
+                          "DEPO"
+                        ],
+                        "vendorUrl": [
+                          "https://store.softline.ru/depo/"
+                        ],
+                        "vendorCode": [
+                          "DEPO Race ST948"
+                        ],
+                        "url": [
+                          "https://store.softline.ru/depo/depo-race-st948-535373/"
+                        ],
+                        "price": [
+                          "781284"
+                        ],
+                        "currencyId": [
+                          "RUR"
+                        ],
+                        "categoryId": [
+                          "86563"
+                        ],
+                        "picture": [
+                          "https://img.softline.com/mcf/e845b697e092ef944990766204968988/5a96e6a5dd5a05a97c01/scale-dec-168x168.jpg"
+                        ],
+                        "delivery": [
+                          "true"
+                        ],
+                        "pickup": [
+                          "false"
+                        ],
+                        "description": [
+                          "Rackmount, 4U, 64GB DDR5, HDD 16TB, SSD 1512GB, 800Вт, Без ОС"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "diagnostic": "missing_descriptions",
+            "action": "Add sourced purpose and feature descriptions for these products.",
+            "count": 19,
+            "denominator": 348,
+            "unit": "products",
+            "definition": "Empty description; no claim about search discoverability",
+            "examples": [
+              {
+                "product_key": "url:https://store.softline.ru/aic/j4078-01-35x-xj1-40781-02-524722/",
+                "name": "Корпус AIC XJ1-40781-02 J4078-01-35X J4078-01, 4U, 78xSATA/SAS HS 3.5\" bay, hot swap JBOD, 2xSAS 12G expander with",
+                "category_ids": [
+                  "98448"
+                ],
+                "category_path": [
+                  "Системы хранения данных",
+                  "Опции к системам хранения"
+                ]
+              },
+              {
+                "product_key": "url:https://store.softline.ru/deko/063-4233-348527/",
+                "name": "Триммер электрический Deko DKTR400 (063-4233) 400Вт разбор.штан. реж.эл.:леска",
+                "category_ids": [
+                  "284661"
+                ],
+                "category_path": [
+                  "Дом и дача",
+                  "Триммеры садовые"
+                ]
+              },
+              {
+                "product_key": "url:https://store.softline.ru/hewlett-packard/q2014a-521601/",
+                "name": "HPE Ultrium7 15 Tb bar code label pack (100 data + 10 cleaning) for C7977A (for libraries & autoloaders)",
+                "category_ids": [
+                  "98448"
+                ],
+                "category_path": [
+                  "Системы хранения данных",
+                  "Опции к системам хранения"
+                ]
+              },
+              {
+                "product_key": "url:https://store.softline.ru/hewlett-packard/r1r75b-521596/",
+                "name": "HPE Storage MSL 1/8 Gen3 0-drive Tape Autoloader",
+                "category_ids": [
+                  "98412"
+                ],
+                "category_path": [
+                  "Системы хранения данных",
+                  "Сетевые системы хранения данных"
+                ]
+              },
+              {
+                "product_key": "url:https://store.softline.ru/hikvision/ds-kh8350-wte1-267387/",
+                "name": "Видеодомофон Hikvision DS-KH8350-WTE1 белый",
+                "category_ids": [
+                  "137173"
+                ],
+                "category_path": [
+                  "Системы безопасности",
+                  "Домофоны"
+                ]
+              },
+              {
+                "product_key": "url:https://store.softline.ru/hp/q2079an-450596/",
+                "name": "HPE Ultrium LTO9 45TB bar code non custom labeled cartridge 20 pack (for libraries & autoloaders; incl. 20 x Q2078L)",
+                "category_ids": [
+                  "98448"
+                ],
+                "category_path": [
+                  "Системы хранения данных",
+                  "Опции к системам хранения"
+                ]
+              },
+              {
+                "product_key": "url:https://store.softline.ru/inferit/ifs-00886-542031/",
+                "name": "Сервер INFERIT RS108 R1G3D32/2x4314/2x16GB/2x1TB/9361-8i/4x1GbE/2x1200W",
+                "category_ids": [
+                  "86563"
+                ],
+                "category_path": [
+                  "Серверы и опции",
+                  "Rack-серверы"
+                ]
+              },
+              {
+                "product_key": "url:https://store.softline.ru/inferit/ifs-00888-542032/",
+                "name": "Сервер INFERIT RS108 R1G3D32/4314/1x16GB/2x1TB/9361-8i/4x1GbE/2x1200W",
+                "category_ids": [
+                  "86563"
+                ],
+                "category_path": [
+                  "Серверы и опции",
+                  "Rack-серверы"
+                ]
+              },
+              {
+                "product_key": "url:https://store.softline.ru/inferit/ifs-00908-542027/",
+                "name": "Сервер INFERIT RS108 R1G2D24/2x4216/2x16GB/2x240GB/9361-8i/2x800W",
+                "category_ids": [
+                  "86563"
+                ],
+                "category_path": [
+                  "Серверы и опции",
+                  "Rack-серверы"
+                ]
+              },
+              {
+                "product_key": "url:https://store.softline.ru/inferit/ifs-00911-542028/",
+                "name": "Сервер INFERIT RS110 R1G2D24/2x4216/4x32GB/2x960GB/6x1.8ТB/9361-8i/2x800W",
+                "category_ids": [
+                  "86563"
+                ],
+                "category_path": [
+                  "Серверы и опции",
+                  "Rack-серверы"
+                ]
+              }
+            ]
+          }
+        ],
+        "not_measured": {
+          "orphan_categories": "not_measured: products.json has no complete category tree; missing paths do not prove orphan categories",
+          "missing_aliases": "not_measured: requires sourced knowledge and query evaluation",
+          "undiscoverable_products": "not_measured: requires natural-query evaluation"
+        }
+      },
+      "stderr": ""
+    }
+  ]
+}

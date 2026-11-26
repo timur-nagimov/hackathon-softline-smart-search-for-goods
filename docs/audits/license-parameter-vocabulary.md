@@ -62,7 +62,7 @@ not inferred by subtracting from a hardware-inclusive denominator.
 | Version | `Версия` occurs on 127,828 software offers. All 17 values are placeholders or labels; none is a numeric version. `другое или отсутствует` occurs 125,699 times; `Другое` another 36. Labels such as Standard/Enterprise/Смоленск are not proof of a numbered release. Numeric evidence can instead be in SKU titles. |
 | Year | No dedicated software release-year parameter was observed. `Год выпуска модели=2020` belongs to hardware SKU356199 (Samsung smartphone), not a software release. Title year hits below are lexical evidence requiring product-context review. |
 | Duration | `Срок действия` occurs on 126,968 software offers: 69,689 explicit positive integer month forms, 42,160 placeholders, 14,728 perpetual forms and 391 other/ambiguous terms. The latter include 335 `мес.` with no count, 53 fractional-month values and 3 day values. There is no actual `Срок действия (мес.)` field in this source. `Срок техподдержки` is a separate field on 1,444 offers, not automatically the licence term. |
-| Users | `К-во пользователей до` occurs on 21,996 offers: 21,628 positive integers and 368 `0` values. A numeric upper bound and exact purchased seat configuration are different semantics. `Пользователь` describes customer type (`Юрлицо`, `Физлицо`, `НКО`, placeholder), not seat count. |
+| Users | `К-во пользователей до` occurs on 21,996 offers: 21,628 positive integers and 368 raw `000` values. A numeric upper bound and exact purchased seat configuration are different semantics. `Пользователь` describes customer type (`Юрлицо`, `Физлицо`, `НКО`, placeholder), not seat count. |
 | Devices | `К-во узлов` has 26,305 elements on only 5,835 offers. All elements are positive integers; 721 offers repeat the name with distinct values. These may encode allowed ranges/options, so repeated distinct values are not automatically contradictory exact counts. `Тип устройства` is hardware classification; `Модель лицензирования=ПК` does not give a device count. |
 | New/renewal | `Тип лицензии` has 119,003 elements on 111,470 offers, with 33 raw values. `Полная версия`/`Full` account for 49,299 elements and `Продление` for 14,260. Other statuses include subscription/support/upgrade/module/migration and remain separate. `Лицензионная программа=CSP` is a programme, not proof of new/renewal status. |
 
@@ -716,10 +716,10 @@ Repeated-name offers: 0; distinct raw value/unit offers: 0.
 
 Repeated-name offers: 0; distinct raw value/unit offers: 0.
 
-Title lexical hints: 52859 offers (not certified identities).
+Title lexical hints: 52706 offers (not certified identities).
 - SKU 504, group 556: `"Adobe Systems Adobe InCopy CC (лицензии для коммерческих организаций), лицензия, 12 мес."`
-- SKU 19177, group 16500: `"Irislink IRISReadiris Pro (коробочная академическая версия), Classroom на 25 мест для Windows"`
-- SKU 19208, group 16540: `"Irislink IRISCompressor (коробочная академическая версия ), Classroom на 25 мест для Windows"`
+- SKU 48037, group 46899: `"Лицензия TranslateIt! для Mac сроком использования 1 год,"`
+- SKU 48095, group 46956: `"Iceni Technology Iceni Infix (обновление на 1 год),"`
 
 ## Review scope: users
 

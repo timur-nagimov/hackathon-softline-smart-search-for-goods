@@ -89,7 +89,7 @@ def inventory(path, expected_sha256):
     title_patterns = {
         "version": r"\b\d+\.\d+(?:\.\d+)*\b",
         "year": r"\b20\d{2}\b",
-        "duration": r"\b\d+\s*(?:мес\w*|год\w*|лет|months?|years?)\b",
+        "duration": r"\b\d+\s*(?:мес(?:яц\w*)?|год\w*|лет|months?|years?)\b",
         "users": r"\b\d+\s*(?:пользовател\w*|users?)\b",
         "devices": r"\b\d+\s*(?:устройств\w*|компьютер\w*|ПК|devices?)\b",
         "new-renewal": r"продлен\w*|полная версия|renewal|\bfull\b",

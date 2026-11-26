@@ -190,3 +190,13 @@ def test_failing_cli_does_not_write_success_report(source, tmp_path):
     )
     assert result.returncode != 0
     assert not output.exists() and not md.exists()
+
+
+def test_title_term_hints_exclude_russian_seat_word(source):
+    source.write_text('''<yml_catalog><shop><offers>
+<offer id="synthetic-seats"><name>Example на 25 мест</name></offer>
+<offer id="synthetic-months"><name>Example на 3 месяца</name></offer>
+</offers></shop></yml_catalog>''')
+    report = run(source)
+    assert report["title_hints"]["duration"]["offers"] == 1
+    assert report["title_hints"]["duration"]["witnesses"][0]["sku"] == "synthetic-months"

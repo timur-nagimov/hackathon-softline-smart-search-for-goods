@@ -152,6 +152,12 @@ def main():
             ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
         ).strip(),
         "fixture": "SYNTHETIC HTTP responses; no ranking, API or website claims",
+        "main_revision": subprocess.check_output(
+            ["git", "rev-parse", "origin/main"], cwd=ROOT, text=True
+        ).strip(),
+        "asset_revision": subprocess.check_output(
+            ["git", "log", "-1", "--format=%H", "--", "web"], cwd=ROOT, text=True
+        ).strip(),
         "observations": {},
     }
     observed = evidence["observations"]
@@ -263,6 +269,8 @@ def main():
                 assert page.locator(".site-observation a, .site-observation select").count() == 0
                 enter("cache-empty")
                 expect(page.locator("#status")).to_contain_text("0 наблюдений")
+                assert page.evaluate("window.auditExecuted") is None
+                observed["desktop_cache_inert"] = True
                 page.goto(origin)
                 page.keyboard.press("Tab")
                 page.keyboard.press("Tab")
@@ -302,6 +310,17 @@ def main():
                     "right:e.getBoundingClientRect().right,text:e.textContent.slice(0,100)}))"
                 )
                 observed["mobile_width"] = page.evaluate("document.documentElement.scrollWidth")
+                observed["mobile_overflow_text"] = page.evaluate("""() => {
+                    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+                    const found = []; let node;
+                    while ((node = walker.nextNode())) {
+                      const range = document.createRange(); range.selectNodeContents(node);
+                      if ([...range.getClientRects()].some(r=>r.right>innerWidth+1))
+                        found.push({tag:node.parentElement.tagName,
+                          cls:node.parentElement.className,text:node.textContent});
+                    }
+                    return found;
+                }""")
                 page.screenshot(path=str(OUT / "mobile-results.png"), full_page=True)
                 assert page.evaluate("window.auditExecuted") is None
                 assert (

@@ -84,6 +84,28 @@ def test_a2_invalid_or_nonintegral_terms_are_unparsed(entry, value):
     assert all("duration_months" not in c["constraint_status"] for c in response["results"])
 
 
+@pytest.mark.parametrize("value", [
+    "1.5e- 1", "1.5e--1", "1.5e - - 1", "1.5e+ +1", "1.5e 1",
+    "1.5e+- 1", "1.5ee--1", "1,5E−\t1", "2.75e+ 2", "0.25e-- 2",
+    "1.5e1.5", "1.5e1e- 2",
+])
+@pytest.mark.parametrize("identity", ["anydesk", "csp-before", "csp-after"])
+def test_b1_malformed_exponents_cannot_supply_version_or_suffix_term(entry, value, identity):
+    term = f"на {value} года"
+    if identity == "anydesk":
+        query, key, expected = f"AnyDesk {term}", "group:306539", {}
+    else:
+        product = "КриптоПро CSP 5.0"
+        query = f"{product} {term}" if identity == "csp-before" else f"{term} {product}"
+        key, expected = "group:22268", {"version": "5.0"}
+    response = entry(query)
+    assert response["understanding"]["constraints"] == expected
+    assert response["results"][0]["product_key"] == key
+    assert all("duration_months" not in c["constraint_status"] for c in response["results"])
+    if expected:
+        assert response["results"][0]["constraint_status"]["version"] == "match"
+
+
 @pytest.mark.parametrize("version", ["5.0", "03.009.07"])
 @pytest.mark.parametrize("term", ["на 0.25 года", "for 1,25 years", "на 2.75 года"])
 @pytest.mark.parametrize("order", ["before", "after"])

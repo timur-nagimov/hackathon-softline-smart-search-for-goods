@@ -26,7 +26,8 @@ the builder's private implementation functions.
 
 The complete synthetic XML is the `FEED` constant in
 `tests/test_independent_build_alias.py`: one electronics offer `alias-47`, category
-`734`, name `Лабораторные приборы`, dated `2026-11-24 09:17`. These are hand-derived
+`734` (`Лабораторные приборы`), product `QuartzScope 47`, dated
+`2026-11-24 09:17`. These are hand-derived
 audit data, not acquired catalogue records or evaluation labels. UTF-8 bytes:
 487; SHA-256 `92b452efbd9d75979fdf0fbebf22dae7b55b662f842d7d2f9916ab64efa09e3d`.
 There are no external sources or frozen-corpus changes.
@@ -85,4 +86,11 @@ performance, or the separately assigned `explore_knowledge` export repair.
 ## Canonical gate
 
 Pending explicit serial runner admission; no full suite launched during focused
-work. Final canonical evidence will be appended after the admitted run.
+work. Lead message #3297 queues R1001 behind T1334, T1321, T1344 and T1339 and
+instructs commit/handoff/block until admission. The canonical check remains
+unverified; this audit is not submitted as complete.
+
+Focused tests and their original report were committed at
+`29da3c9490c0a58adfa4ed89e546b58e7d91ef0d`. This subsequent report-only edit
+clarifies the product/category names and records the scheduling dependency;
+runtime, test and synthetic input bytes remain unchanged from the focused run.

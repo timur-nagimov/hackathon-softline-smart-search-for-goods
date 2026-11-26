@@ -1,6 +1,7 @@
 """Synthetic hand-calculated orchestration tests; no published quality measurements."""
 
 import csv
+import hashlib
 import json
 import math
 import subprocess
@@ -276,3 +277,150 @@ def test_engine_fallback_integration_evidence_is_required():
         validate_engine_response(response(["a"]))
     with pytest.raises(ValueError, match="contradicts"):
         validate_engine_response({**valid, "relevant_count": 0})
+
+
+def test_real_fixture_cli_twice_with_route_timings_and_report_roundtrip(tmp_path):
+    """Genuine fixture catalogue; custom labels are test evidence, never held-out tuning."""
+    from search.build import build_index
+
+    root = Path(__file__).resolve().parents[1]
+    feed = root / "tests/fixtures/feed_sample.xml"
+    index = tmp_path / "index"
+    build_index(feed, index)
+    queries = tmp_path / "queries.csv"
+    challenge = tmp_path / "challenge.csv"
+    write_csv(
+        queries,
+        [
+            row("fixture-dev", query="AnyDesk", expected_product_keys="group:306539", split="dev"),
+            row("fixture-test", query="астра линукс", expected_product_keys="group:121231"),
+            row(
+                "fixture-empty",
+                query="Qzxv 9812?!",
+                expected_product_keys="",
+                answerable="false",
+                intent="unknown",
+                phenomenon="no_answer",
+            ),
+        ],
+    )
+    write_csv(
+        challenge,
+        [
+            row(
+                "fixture-challenge",
+                query="крипто про csp 5.0",
+                expected_product_keys="group:22268",
+                phenomenon="version",
+            )
+        ],
+    )
+    reports = []
+    for attempt in range(2):
+        markdown = tmp_path / f"report-{attempt}.md"
+        output = tmp_path / f"report-{attempt}.json"
+        subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "search.eval",
+                "--split",
+                "all",
+                "--index",
+                str(index),
+                "--feed",
+                str(feed),
+                "--queries",
+                str(queries),
+                "--challenge",
+                str(challenge),
+                "--baseline-cache",
+                str(tmp_path / "missing"),
+                "--latency-samples",
+                "2",
+                "--output",
+                str(markdown),
+                "--json-output",
+                str(output),
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        report = json.loads(output.read_text())
+        assert markdown.read_text() == render_markdown(report)
+        canonical = json.dumps(
+            report["quality"], sort_keys=True, ensure_ascii=False, allow_nan=False
+        ).encode()
+        assert hashlib.sha256(canonical).hexdigest() == report["quality_sha256"]
+        assert report["quality"]["catalogue"]["products"] >= 4
+        assert report["quality"]["catalogue"]["scope"].startswith("other catalogue")
+        datasets = report["quality"]["datasets"]
+        assert set(datasets["v1"]["splits"]) == {"dev", "test"}
+        assert set(datasets["challenge"]["splits"]) == {"test"}
+        for dataset in datasets.values():
+            for split in dataset["splits"].values():
+                assert split["comparisons"]["website"]["status"] == "blocked"
+                assert split["systems"]["website"]["aggregate"]["hit_at_1"] is None
+                assert split["systems"]["engine"]["aggregate"]["four_card_rate"] == 1
+                for case in split["cases"]:
+                    assert isinstance(case["systems"]["engine"]["relevant_count"], int)
+        for name in ("engine_search", "engine_suggest", "route_search", "route_suggest"):
+            timing = report["latency"][name]
+            assert timing["status"] == "measured"
+            assert timing["sample_count"] == len(timing["samples_ms"]) == 2
+            assert timing["p95_ms"] > 0
+        reports.append(report)
+    assert reports[0]["quality"] == reports[1]["quality"]
+    assert reports[0]["quality_sha256"] == reports[1]["quality_sha256"]
+    assert reports[0]["latency"]["measured_at"] != reports[1]["latency"]["measured_at"]
+
+
+@pytest.mark.parametrize(
+    "evidence,status", [("03.009.07", "match"), ("3.9.8", "conflict"), (None, "unknown")]
+)
+def test_public_attached_dotted_versions_keep_full_constraint(evidence, status):
+    """Real CSP fixture plus explicitly synthetic novel multi-part product control."""
+    from fastapi.testclient import TestClient
+
+    from search.api import create_app
+    from search.feed import parse_feed
+    from search.models import Product, Variant
+    from search.rank import search
+
+    root = Path(__file__).resolve().parents[1]
+    products = parse_feed(root / "tests/fixtures/feed_sample.xml")
+    synthetic = Product(
+        "synthetic:attached-version",
+        "Synthetic Engine",
+        variants=[
+            Variant(
+                "synthetic:engine-sku",
+                "Synthetic Engine licence",
+                "https://example.test/engine",
+                params=[]
+                if evidence is None
+                else [{"name": "Версия", "value": evidence, "unit": None}],
+            )
+        ],
+    )
+    products.append(synthetic)
+    with TestClient(create_app(products=products)) as client:
+        for query, key, version, expected_status in (
+            ("КриптоПро CSP5.0", "group:22268", "5.0", "match"),
+            ("Synthetic Engine03.009.07", synthetic.product_key, "03.009.07", status),
+        ):
+            engine = search(query, products)
+            response = client.get("/search", params={"q": query})
+            assert response.status_code == 200
+            for payload in (engine, response.json()):
+                assert payload["understanding"]["constraints"]["version"] == version
+                card = next(c for c in payload["results"] if c["product_key"] == key)
+                assert card["constraint_status"]["version"] == expected_status
+                selected = next(v for v in card["variants"] if v["sku"] == card["selected_sku"])
+                if key == synthetic.product_key:
+                    assert selected["params"] == synthetic.variants[0].params
+                else:
+                    assert "5.0" in selected["name"] or any(
+                        p["name"] == "Версия" and p["value"] == "5.0" for p in selected["params"]
+                    )

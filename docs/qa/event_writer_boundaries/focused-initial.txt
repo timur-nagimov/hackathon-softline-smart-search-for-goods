@@ -1,0 +1,64 @@
+..................FF                                                     [100%]
+=================================== FAILURES ===================================
+____ test_short_write_must_not_return_success_with_incomplete_record[short] ____
+
+fault = 'short'
+tmp_path = PosixPath('/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1386-e2-a1/.agflow/run/tmp/pytest-of-mikemoiseev/pytest-0/test_short_write_must_not_retu0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10a3b12b0>
+
+    @pytest.mark.parametrize("fault", ["short", "zero"])
+    def test_short_write_must_not_return_success_with_incomplete_record(fault, tmp_path, monkeypatch):
+        path = tmp_path / "short.jsonl"
+        existing, attempted = observation("existing"), observation("attempted")
+        append_event(path, existing)
+        before = path.read_bytes()
+        with monkeypatch.context() as patch:
+            inject_fault(patch, path, fault)
+            try:
+                append_event(path, attempted)
+            except OSError:
+                pass  # Explicit failure is truthful even if some bytes remain.
+            else:
+                # Alternatively a writer may retry to completion; success needs the whole record.
+>               assert path.read_bytes() == before + payload(attempted), (
+                    "append_event returned success without writing a complete observation"
+                )
+E               AssertionError: append_event returned success without writing a complete observation
+E               assert b'{"schema_ve...k"}}\n{"schem' == b'{"schema_ve...": "mock"}}\n'
+E                 
+E                 Use -v to get more diff
+
+tests/test_event_writer_boundaries.py:236: AssertionError
+____ test_short_write_must_not_return_success_with_incomplete_record[zero] _____
+
+fault = 'zero'
+tmp_path = PosixPath('/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1386-e2-a1/.agflow/run/tmp/pytest-of-mikemoiseev/pytest-0/test_short_write_must_not_retu1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10ab3b1d0>
+
+    @pytest.mark.parametrize("fault", ["short", "zero"])
+    def test_short_write_must_not_return_success_with_incomplete_record(fault, tmp_path, monkeypatch):
+        path = tmp_path / "short.jsonl"
+        existing, attempted = observation("existing"), observation("attempted")
+        append_event(path, existing)
+        before = path.read_bytes()
+        with monkeypatch.context() as patch:
+            inject_fault(patch, path, fault)
+            try:
+                append_event(path, attempted)
+            except OSError:
+                pass  # Explicit failure is truthful even if some bytes remain.
+            else:
+                # Alternatively a writer may retry to completion; success needs the whole record.
+>               assert path.read_bytes() == before + payload(attempted), (
+                    "append_event returned success without writing a complete observation"
+                )
+E               AssertionError: append_event returned success without writing a complete observation
+E               assert b'{"schema_ve...": "mock"}}\n' == b'{"schema_ve...": "mock"}}\n'
+E                 
+E                 Use -v to get more diff
+
+tests/test_event_writer_boundaries.py:236: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_event_writer_boundaries.py::test_short_write_must_not_return_success_with_incomplete_record[short]
+FAILED tests/test_event_writer_boundaries.py::test_short_write_must_not_return_success_with_incomplete_record[zero]
+2 failed, 18 passed in 0.06s

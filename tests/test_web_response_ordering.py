@@ -112,7 +112,7 @@ TRANSPORT = """(() => {
     const parsed = new URL(url, location.href);
     window.audit.calls.push({token, path: parsed.pathname,
       q: parsed.searchParams.get('q'), mode: parsed.searchParams.get('mode') || 'smart'});
-    const response = await original(url, {...options, signal: undefined,
+    const response = await original(url, {...options, signal: undefined, cache: 'no-store',
       headers: {'X-Audit-Id': token}});
     const body = await response.text();
     window.audit.completed.push(token);
@@ -186,9 +186,17 @@ def browser_check():
                     f"SYNTHETIC {mode} {q} #{token} / 0"
                 )
                 expect(page.locator("#suggestions")).to_be_hidden()
-                expect(page.locator("#status")).to_contain_text(
-                    "Сохранённая выдача сайта" if mode == "site" else "4 продуктов"
+                expect(page.locator("#status")).to_have_text(
+                    f"«{q}» · Сохранённая выдача сайта: 4 наблюдений"
+                    if mode == "site" else f"«{q}» · 4 продуктов"
                 )
+                if mode == "smart":
+                    expect(page.locator("#understanding")).to_be_visible()
+                    expect(page.locator("#understanding")).to_contain_text(
+                        f"SYNTHETIC smart {q} #{token}"
+                    )
+                else:
+                    expect(page.locator("#understanding")).to_be_hidden()
 
             # Same-query ABA: text equality alone cannot reject the first response.
             old = submit("хранилище Ω")
@@ -211,7 +219,7 @@ def browser_check():
             finish(site)
             finish(old)
             latest(new, "режим Ω")
-            snapshot("smart → site → smart; obsolete site completes last")
+            snapshot("smart → site → smart; obsolete contexts complete after newest")
             # Also require latest site response to survive older engine completion.
             old = submit("снимок β")
             page.locator('input[value="site"]').check()

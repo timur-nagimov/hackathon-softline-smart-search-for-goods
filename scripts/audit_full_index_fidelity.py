@@ -16,10 +16,6 @@ from lxml import etree
 
 ROOT = Path(__file__).resolve().parents[1]
 ABSENT = {"audit_value": "absent"}
-SOURCE_URL = (
-    "https://drive.usercontent.google.com/download?"
-    "id=1l0PIJWQ6u7nwymZhp-A2tVTTkg7ugg2E&export=download&confirm=t"
-)
 
 
 def sha256(path):
@@ -158,7 +154,8 @@ def ancestry(category_id, categories):
 
 
 def audit(feed, products_path, expected_hashes, *, max_diagnostics=100,
-          expected_offers=None, expected_products=None, index_build_revision="unspecified"):
+          expected_offers=None, expected_products=None, index_build_revision="unspecified",
+          source_url=None):
     feed, products_path = Path(feed).resolve(strict=True), Path(products_path).resolve(strict=True)
     paths = {"feed.xml": feed, "products.json": products_path}
     if set(expected_hashes) != set(paths):
@@ -327,7 +324,7 @@ def audit(feed, products_path, expected_hashes, *, max_diagnostics=100,
                      Path(__file__).resolve(), ROOT / "src/search/feed.py",
                      ROOT / "src/search/build.py", ROOT / "src/search/models.py",
                      ROOT / "knowledge/aliases.yaml")}},
-        "source_url": SOURCE_URL,
+        "source_url": source_url,
         "catalog_dates": sorted(catalog_dates), "population": dict(sorted(population.items())),
         "normalizations": dict(sorted(normalizations.items())),
         "source_field_occurrences": dict(sorted(source_tags.items())),
@@ -346,6 +343,7 @@ def main(argv=None):
     parser.add_argument("--expected-offers", type=int)
     parser.add_argument("--expected-products", type=int)
     parser.add_argument("--index-build-revision", default="unspecified")
+    parser.add_argument("--source-url", help="Supplied acquisition provenance; no network request")
     parser.add_argument("--max-diagnostics", type=int, default=100)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
@@ -360,6 +358,7 @@ def main(argv=None):
             max_diagnostics=args.max_diagnostics, expected_offers=args.expected_offers,
             expected_products=args.expected_products,
             index_build_revision=args.index_build_revision,
+            source_url=args.source_url,
         )
     except (ValueError, OSError, KeyError, etree.XMLSyntaxError) as error:
         print(f"Audit refused: {error}", file=sys.stderr)

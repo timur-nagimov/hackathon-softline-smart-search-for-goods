@@ -99,6 +99,7 @@ def test_a1_population_accounting_and_a2_intended_normalization(synthetic_audit_
     report = json.loads(result.stdout)
     assert report == json.loads(report_path.read_text())
     assert report["status"] == "pass"
+    assert report["source_url"] is None  # Synthetic controls never inherit genuine feed provenance.
     assert report["mismatching_checks"] == 0
     assert report["diagnostics"] == []
     assert report["population"]["source_offers"] == report["population"]["index_variants"] == 3

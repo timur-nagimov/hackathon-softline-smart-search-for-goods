@@ -129,6 +129,7 @@ def main():
             evidence["browser"] = {"name": "Chromium", "version": browser.version}
             try:
                 page = browser.new_page(viewport={"width": 1280, "height": 900})
+                evidence["user_agent"] = page.evaluate("navigator.userAgent")
                 page.route(
                     "**/*",
                     lambda route: route.continue_()
@@ -174,6 +175,8 @@ def main():
                     ["Alt+ArrowDown", "End", "Enter"],
                     ["End", "Enter"],
                     ["c", "Enter"],
+                    ["b", "Enter"],
+                    ["c", "Enter", "a", "Enter"],
                     ["Space", "ArrowDown", "ArrowDown", "Enter"],
                 ]
                 for keys in sequences:
@@ -205,6 +208,8 @@ def main():
                         "selection_changed": before["index"] != after["index"],
                         "events": page.evaluate("window.auditEvents"),
                     })
+                    if before["index"] != after["index"]:
+                        page.screenshot(path=str(OUT / f"headed-{after['selected_sku']}.png"))
                     # Close any native popup before the next independent navigation.
                     page.keyboard.press("Escape")
                 page.screenshot(path=str(OUT / "headed-final.png"))
@@ -228,6 +233,13 @@ def main():
                 evidence["native_selection_changed"] = any(
                     attempt["selection_changed"] for attempt in evidence["attempts"]
                 )
+                assert evidence["native_selection_changed"], "No native selection change observed"
+                for key, index in (("b", 1), ("c", 2)):
+                    attempt = next(a for a in evidence["attempts"] if a["keys"] == [key, "Enter"])
+                    assert attempt["after"]["index"] == index, attempt
+                    assert any(
+                        e["type"] == "change" and e["trusted"] for e in attempt["events"]
+                    ), attempt
                 assert not evidence["screenreader"]["announcements_measured"]
                 assert evidence["screenreader"]["validation"] == "unavailable"
             finally:

@@ -6,11 +6,16 @@ full-population analytics, performance, multiprocess durability or API wiring.
 
 ## Revision, inputs and commands
 
-- Production revision: `e34b26438f4332638a120a73b070df3d977b3173`
+- Initial production revision: `e34b26438f4332638a120a73b070df3d977b3173`
   (reviewed main, including T-1288 conflict handling).
 - Dedicated regression revision: `1ddd8acb8825151153bebf901b2f22bbd31f12cd`.
-  `git fetch origin main` followed by `git merge origin/main` reported
-  `Already up to date.` before the canonical check. No production files changed.
+  The first `git fetch origin main` / `git merge origin/main` reported
+  `Already up to date.`. After runner restarts, current main
+  `955b45e63fa8896894d4091d3faa5596225176c8` was merged at
+  `329c106957dddd73a73e1e7013b1a6aea88b59ab` before final validation.
+  The incoming optical-identity and retained-evidence changes leave
+  `events.py`, `event_analytics.py` and the source fixture bytes unchanged.
+  This task changes only its dedicated test and report.
 - Runtime: Python 3.15.0, pytest 9.2.0, uv 0.13.8, Darwin 25.6.0 arm64.
 - Genuine committed input: `tests/fixtures/feed_sample.xml`, SHA-256
   `33f98a92f94d4fa871f8dc2ee99bbfda8f709eef32926c0d96cf9b1c2c99f678`.
@@ -32,11 +37,11 @@ bash scripts/check.sh
 
 Targeted result: `All checks passed!` and `9 passed in 5.21s` (exit 0).
 Canonical check result is recorded below after completion.
-The runner restarted during the first canonical attempt, after the dedicated
-audit and existing event tests passed. That interrupted attempt has no retained
-exit result and is not counted as a successful check. The unfiltered command
-was restarted at 2026-11-26 19:59 UTC; the interruption exceeded the original
-bounded wall-clock window, with no expansion of the audit scope.
+Runner restarts interrupted earlier canonical attempts, including the retry at
+2026-11-26 19:59 UTC. Those attempts have no retained exit result and are not
+counted as successful checks. Final validation runs the same unfiltered command
+on the merged revision above. Interruptions exceeded the original bounded
+wall-clock window, with no expansion of the audit scope.
 
 All test sessions, including the injected `observed_demo` and `observed_traffic`
 classification controls, are synthetic. The fixture product rows are genuine;

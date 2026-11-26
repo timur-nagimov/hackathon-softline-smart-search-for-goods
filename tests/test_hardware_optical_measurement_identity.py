@@ -27,6 +27,18 @@ CAMERAS = [ET.fromstring(WITNESSES[sku]) for sku in ("451723", "453857")]
 def catalogue(tmp_path_factory):
     directory = tmp_path_factory.mktemp("optical-source")
     tree = ET.parse(ROOT / "tests/fixtures/feed_sample.xml")
+    categories = tree.find("shop/categories")
+    # Original full-feed category rows, retained with the unchanged camera offers.
+    for category_id, name, parent in [
+        ("98672", "Системы безопасности", None),
+        ("98673", "IP-видеокамеры", "98672"),
+        ("98826", "Аналоговые видеокамеры", "98672"),
+    ]:
+        if not any(row.get("id") == category_id for row in categories):
+            attributes = {"id": category_id}
+            if parent:
+                attributes["parentId"] = parent
+            ET.SubElement(categories, "category", attributes).text = name
     offers = tree.find("shop/offers")
     for camera in CAMERAS:
         assert not any(row.get("id") == camera.get("id") for row in offers)

@@ -13,7 +13,7 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse, HTMLResponse
 
 from search import project_path
-from search.badges import load_badges
+from search.badges import load_badges, selected_feed_badges
 from search.baseline_cache import validate_cached_record
 from search.build import load_products
 from search.feed import parse_feed
@@ -172,6 +172,18 @@ def create_app(
     @app.get("/suggest")
     def suggest_endpoint(q: QueryText = ""):
         return app.state.suggest(q, app.state.products, knowledge_dir=knowledge)
+
+    @app.get("/variant-badges")
+    def variant_badges_endpoint(product_key: QueryText, sku: QueryText):
+        product = app.state.by_key.get(product_key)
+        variant = next((v for v in product.variants if v.sku == sku), None) if product else None
+        if variant is None:
+            raise HTTPException(404, "Product or SKU not found")
+        return {
+            "product_key": product_key,
+            "sku": sku,
+            "badges": selected_feed_badges(product, variant),
+        }
 
     return app
 

@@ -171,19 +171,34 @@ def browser_check():
             def absent(card):
                 expect(card.locator(".badge:visible")).to_have_count(0)
                 expect(card.locator(".sku-constraint")).to_have_count(0)
-                expect(card.locator(".reason").first).not_to_have_text("")
+                expected = {
+                    ASTRA: 'В словаре «astra linux» указывает на товар '
+                           '«Astra Linux Special Edition».',
+                    "group:22268": 'В словаре «крипто про csp» указывает на товар '
+                                   '«Программа КриптоПро CSP 5.0».',
+                }
+                expect(card.locator(".reason").first).to_have_text(
+                    expected[card.get_attribute("data-product-key")])
 
             def verified(card, status="conflict", badges=1):
                 expect(card.locator('[data-constraint="duration_months"]')).to_have_attribute(
                     "data-status", status)
                 expect(card.locator(".badge:visible")).to_have_count(badges)
+                if badges:
+                    expect(card.locator(".badge:visible")).to_contain_text("2026-11-25")
+                    expect(card.locator(".badge:visible a")).to_have_attribute(
+                        "href", card.locator(".product-link a").get_attribute("href"))
 
             def record(name, card, row, sku, expected):
                 variant = selected(card, row, sku)
                 evidence["cases"].append({"case": name,
                     "query": page.locator("#query").input_value(), "expected": expected,
                     "source_variant": variant,
+                    "ranked": {k: row[k] for k in (
+                        "product_key", "selected_sku", "price", "url", "explanation",
+                        "constraint_status", "badges")},
                     "actual": {"sku": sku, "price": card.locator(".price").inner_text(),
+                               "parameters": card.locator(".parameters").inner_text(),
                                "url": card.locator(".product-link a").get_attribute("href"),
                                "reasons": card.locator(".reason").all_text_contents(),
                                "badges": card.locator(".badge:visible").all_text_contents()}})

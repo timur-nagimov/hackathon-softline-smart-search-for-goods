@@ -64,6 +64,8 @@ def test_a1_negative_price_preserves_genuine_source_and_build(tmp_path):
     result = refresh(source, destination, tmp_path)
 
     assert result.returncode != 0
+    assert "Feed validation failed" in result.stderr
+    assert "Traceback" not in result.stderr
     assert "Invalid catalogue price" in result.stderr
     assert "Validated feed saved" not in result.stdout
     assert digest(destination) == before
@@ -114,6 +116,8 @@ def test_a2_invalid_fixture_never_publishes(tmp_path, existing, pattern, replace
     result = refresh(source, destination, tmp_path)
 
     assert result.returncode != 0
+    assert "Feed validation failed" in result.stderr
+    assert "Traceback" not in result.stderr
     assert diagnostic in result.stderr
     assert "Validated feed saved" not in result.stdout
     if existing:
@@ -133,6 +137,7 @@ def test_a2_valid_genuine_refresh_parses_and_builds(tmp_path):
     result = refresh(FIXTURE, destination, tmp_path)
 
     assert result.returncode == 0, result.stderr
+    assert "2263 SKUs" in result.stdout
     assert "Validated feed saved" in result.stdout
     assert digest(destination) == digest(FIXTURE) != before
     assert not list(destination.parent.glob("*.download.*"))
@@ -155,3 +160,19 @@ def test_a2_download_failure_cleans_temp_without_publication(tmp_path, existing)
     else:
         assert not destination.exists()
     assert not list(tmp_path.glob("*.download.*"))
+
+
+def test_a2_validation_cli_missing_input_has_clear_diagnostic(tmp_path):
+    source = tmp_path / "missing.xml"
+    result = subprocess.run(
+        [sys.executable, "-m", "search.validate_feed", str(source)],
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    assert result.returncode == 1
+    assert "Feed validation failed" in result.stderr
+    assert str(source) in result.stderr
+    assert "Traceback" not in result.stderr
+    assert result.stdout == ""
+    assert list(tmp_path.iterdir()) == []

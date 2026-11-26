@@ -9,7 +9,7 @@ import yaml
 from search import project_path
 from search.badges import _feed_observation_date, _public_url, load_badges
 from search.normalize import normalize
-from search.understand import _constraints, _entity_text, _purchase_text
+from search.understand import _constraints, _entity_text, _purchase_text, understand
 
 
 def _normalize(value):
@@ -244,7 +244,7 @@ def recommend(query, products, matched_keys, knowledge_dir="knowledge", *, now=N
     # Purchase terms can transfer between functional alternatives; identity and
     # platform constraints describe the requested source, not its replacement.
     constraints = {
-        key: value for key, value in _constraints(normalize(query)).items()
+        key: value for key, value in understand(query, products, directory).constraints.items()
         if key in {"duration_months", "users", "devices", "license_type"}
     }
     # Only explicit leading product names establish identities here. Understanding

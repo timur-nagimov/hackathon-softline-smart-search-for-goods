@@ -94,6 +94,22 @@ def test_synthetic_zero_denominator_and_schema_rejected():
         generator.render(report)
 
 
+def test_missing_or_failed_report_cannot_retain_prior_success(tmp_path):
+    readme = tmp_path / "README.md"
+    readme.write_text(generator.update("<!-- metrics:start --><!-- metrics:end -->",
+                                      generator.render(synthetic_report())))
+    missing = tmp_path / "missing.json"
+    run(sys.executable, "scripts/update_readme_metrics.py", "--report", str(missing),
+        "--readme", str(readme))
+    assert generator.PENDING in readme.read_text()
+    assert "0.812500" not in readme.read_text()
+    missing.write_text(json.dumps({"schema_version": 1, "quality": {}}))
+    with pytest.raises(subprocess.CalledProcessError):
+        run(sys.executable, "scripts/update_readme_metrics.py", "--report", str(missing),
+            "--readme", str(readme))
+    assert generator.PENDING in readme.read_text()
+
+
 def test_real_fixture_documented_entry_commands(tmp_path):
     readme = (ROOT / "README.md").read_text()
     first = re.findall(r"```bash\n(.*?)```", readme, re.S)[0].strip().splitlines()
@@ -112,9 +128,61 @@ def test_real_fixture_documented_entry_commands(tmp_path):
     env.pop("SEARCH_LLM_API_KEY", None)
     smoke = run("bash", "scripts/demo.sh", "--smoke", env=env)
     assert "200" in smoke.stdout
+    assert "GET /search?q=сервер: 200" in smoke.stdout
+    assert "GET /suggest?q=аст: 200" in smoke.stdout
     assert "Умный поиск" in smoke.stdout or "Softline" in smoke.stdout
     tracked = run("git", "ls-files", "data/feed.xml", "data/index").stdout
     assert not tracked
+
+
+def test_pitch_queries_through_real_http(tmp_path):
+    from fastapi.testclient import TestClient
+
+    from search.api import create_app
+    from search.feed import parse_feed
+
+    products = parse_feed(ROOT / "tests/fixtures/feed_sample.xml")
+    by_key = {product.product_key: product for product in products}
+    pitch = (ROOT / "docs/pitch.md").read_text()
+    # Execute the published table itself, including all ten organiser queries.
+    table = pitch.split("| Время |", 1)[1].split("## До/после", 1)[0]
+    queries = re.findall(r"`([^`]+)`", table)
+    assert len(queries) == 15 and len(set(queries)) == 15
+    targets = {
+        "astra linux": "group:121231",
+        "Microsoft Office для дома и бизнеса": "group:391338",
+        "kaspersky small office security": "group:3761",
+        "крипто про csp 5.0": "group:22268",
+        "anydesk": "group:306539", "сканер-вс": "group:46421",
+        "max patrol": "group:437421", "365": "group:165034",
+    }
+    with TestClient(create_app(products=products, baseline_dir=tmp_path)) as client:
+        for path in ("/", "/app.js", "/style.css"):
+            assert client.get(path).status_code == 200
+        for query in [*queries, "резервное копирование на 17 устройств"]:
+            response = client.get("/search", params={"q": query})
+            assert response.status_code == 200, query
+            data = response.json()
+            cards = data["results"]
+            assert len({card["product_key"] for card in cards}) >= 4, query
+            for card in cards:
+                product = by_key[card["product_key"]]
+                assert card["selected_sku"] in {v.sku for v in product.variants}
+                assert card["explanation"] and card["section"]
+            if query in targets:
+                assert cards[0]["product_key"] == targets[query], query
+            if query == "кибер бэкап":
+                assert all("1033" in card["category_ids"] for card in cards[:4])
+            if query == "мтс":
+                assert {card["product_key"] for card in cards[:3]} == {
+                    "group:414326", "group:447242", "group:447243",
+                }
+            if query == "сервер":
+                assert all(card["product_type"] == "электроника" for card in cards[:4])
+        assert client.get("/suggest", params={"q": "аст"}).json()["products"]
+        site = client.get("/search", params={"q": "сервер", "mode": "site"}).json()
+        assert site["baseline"]["status"] == "unavailable_missing"
+        assert site["results"] == []
 
 
 def test_fetch_entry_preserves_genuine_fixture_bytes(tmp_path):

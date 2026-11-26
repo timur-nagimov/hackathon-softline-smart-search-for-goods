@@ -1,4 +1,4 @@
-"""One-shot genuine full-catalogue plan-identity observations, not a product test."""
+"""One-shot genuine full-catalogue identity observations, not a product test."""
 
 import hashlib
 import json
@@ -28,6 +28,16 @@ def main():
         "Microsoft 365 Family (для семьи)",
         "Облачная платформа Microsoft 365 Business Basic",
         "Microsoft 365 Business Premium",
+        "Microsoft Office 2021 для дома и бизнеса",
+        "Microsoft Office 2024 для дома и бизнеса",
+        "Microsoft Office 2024 для дома и учебы",
+        "Microsoft Office для дома и учебы",
+        "Microsoft Office Professional Plus 2021",
+        "MDeamon Messaging Server",
+        "OPC Server Simualtor",
+        "купить Технософт ПВ-Безопасность для Windows 3.X на 2 года",
+        "ht,ec",
+        "Ребус",
     ]
     report = {
         "checked_head": subprocess.check_output(

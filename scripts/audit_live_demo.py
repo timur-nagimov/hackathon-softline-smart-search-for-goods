@@ -8,10 +8,13 @@ import base64
 import hashlib
 import json
 import os
+import re
 import signal
 import socket
 import subprocess
 import time
+from collections import Counter
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 from urllib.request import urlopen
@@ -57,27 +60,136 @@ def sha(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def summarize(data):
-    """Never inherit historical success from an empty or failed rerun."""
-    flows = data.get("flows", [])
-    complete = (
-        {(f.get("layout"), f.get("query")) for f in flows}
-        == {(layout, q) for layout in ("desktop", "mobile") for q in QUERIES}
-        and len(flows) == 30
-        and all(f.get("cards_ok") for f in flows)
-        and all(
-            len(data.get(k, [])) == 2
-            for k in ("licence", "site", "escape", "latest_query", "suggestion_selection")
+def card_errors(cards):
+    if not isinstance(cards, list) or len(cards) < 4:
+        return ["fewer than four recorded cards"]
+    if any(not isinstance(c, dict) for c in cards):
+        return ["invalid card record"]
+    keys = [c.get("key") for c in cards]
+    errors = []
+    if any(not isinstance(k, str) or not k.strip() for k in keys):
+        errors.append("missing product key")
+    elif len(set(keys)) != len(keys):
+        errors.append("duplicate product keys")
+    for field in ("name", "reason", "section", "price", "link", "parameters"):
+        if any(not isinstance(c.get(field), str) or not c[field].strip() for c in cards):
+            errors.append(f"missing card {field}")
+    return errors
+
+
+def variant_matches(card, variant):
+    if not isinstance(card, dict) or not isinstance(variant, dict):
+        return False
+    sku = variant.get("sku")
+    if not sku or card.get("link") != variant.get("url"):
+        return False
+    if not re.search(rf"SKU: {re.escape(sku)}(?: ·|$)", card.get("parameters", "")):
+        return False
+    amount = card.get("price", "")
+    if variant.get("price") is None:
+        return amount == "Цена по запросу"
+    currency = variant.get("currency", "RUR")
+    suffix = "₽" if currency in ("RUR", "RUB") else currency
+    if not amount.endswith(" " + suffix):
+        return False
+    try:
+        visible = "".join(amount.removesuffix(" " + suffix).split()).replace(",", ".")
+        return Decimal(visible) == Decimal(str(variant["price"]))
+    except InvalidOperation:
+        return False
+
+
+def phase_errors(phase, row, flows):
+    if phase == "escape":
+        return [] if row.get("closed") is True else ["suggestions not recorded closed"]
+    if phase == "site":
+        baseline = row.get("baseline") or {}
+        valid = (
+            row.get("query") == "astra linux"
+            and "Выдача сайта недоступна" in row.get("status", "")
+            and baseline.get("status") == "unavailable_missing"
+            and bool(baseline.get("reason"))
         )
-        and not data.get("page_errors")
+        return [] if valid else ["missing same-query unavailable-site observation"]
+    if phase == "latest_query":
+        valid = (
+            "«astra linux» ·" in row.get("status", "")
+            and row.get("first") == "group:121231"
+            and bool(row.get("limit"))
+        )
+        return [] if valid else ["missing latest-query status/identity/race scope"]
+    if phase == "suggestion_selection":
+        groups, selected, query = (row.get(k, "") for k in ("groups", "selected", "query"))
+        valid = (
+            row.get("prefix") == "а"
+            and bool(query)
+            and bool(selected)
+            and selected in groups
+            and selected.splitlines()[0] == query
+            and all(k in groups for k in ("ЗАПРОСЫ", "КАТЕГОРИИ", "ПРОДУКТЫ"))
+        )
+        return [] if valid else ["missing grouped suggestion/selected query observation"]
+    before, after = row.get("before") or {}, row.get("after") or {}
+    initial, chosen = row.get("initial_variant") or {}, row.get("chosen_variant") or {}
+    recorded = next(
+        (f for f in flows if f.get("layout") == row.get("layout") and f.get("query") == QUERIES[3]),
+        {},
     )
-    cleanup = all(
-        data.get(k) is True for k in ("browser_closed", "server_closed", "port_refuses_connection")
+    cards = recorded.get("cards") or []
+    valid = (
+        cards
+        and before == cards[0]
+        and before.get("key") == after.get("key")
+        and before.get("key") == "group:22268"
+        and variant_matches(before, initial)
+        and variant_matches(after, chosen)
+        and initial.get("sku") != chosen.get("sku")
+        and before.get("price") != after.get("price")
+        and before.get("link") != after.get("link")
     )
+    return [] if valid else ["missing or mismatched licence card/SKU/price/link transition"]
+
+
+def summarize(data):
+    """Derive conclusions from observations, never cached flags or prior summaries."""
+    flows = data.get("flows", [])
+    errors = []
+    expected = {(layout, q) for layout in ("desktop", "mobile") for q in QUERIES}
+    pairs = Counter((f.get("layout"), f.get("query")) for f in flows)
+    for pair in sorted(expected):
+        if pairs[pair] != 1:
+            errors.append(f"flow {pair}: expected once, recorded {pairs[pair]}")
+    for pair in pairs.keys() - expected:
+        errors.append(f"unexpected flow {pair}")
+    cards_pass = 0
+    for f in flows:
+        invalid = card_errors(f.get("cards"))
+        cards_pass += not invalid
+        errors.extend(f"flow {f.get('layout')}/{f.get('query')}: {e}" for e in invalid)
+    for phase in ("licence", "site", "escape", "latest_query", "suggestion_selection"):
+        rows = data.get(phase, [])
+        layouts = Counter(r.get("layout") for r in rows)
+        for layout in ("desktop", "mobile"):
+            if layouts[layout] != 1:
+                errors.append(f"{phase}/{layout}: expected once, recorded {layouts[layout]}")
+        for row in rows:
+            if row.get("layout") not in ("desktop", "mobile"):
+                errors.append(f"{phase}: invalid layout {row.get('layout')}")
+            errors.extend(
+                f"{phase}/{row.get('layout')}: {e}" for e in phase_errors(phase, row, flows)
+            )
+    for key in ("browser_closed", "server_closed", "port_refuses_connection"):
+        if data.get(key) is not True:
+            errors.append(f"cleanup: {key} not confirmed")
+    if data.get("page_errors"):
+        errors.append("JavaScript page errors recorded")
+    if data.get("error"):
+        errors.append(f"run error: {data['error']}")
     return {
         "flow_count": len(flows),
-        "cards_pass": sum(bool(f.get("cards_ok")) for f in flows),
-        "complete": complete and cleanup and not data.get("error"),
+        "cards_pass": cards_pass,
+        "complete": not errors,
+        "invalid_observations": errors,
     }
 
 
@@ -131,6 +243,11 @@ def render_report(data):
         )
     lines += [
         "",
+        "Invalid/missing observations:",
+        *[f"- {e}" for e in summary["invalid_observations"]],
+    ]
+    lines += [
+        "",
         f"External requests aborted: {len(data.get('external_aborted', []))}. "
         "External images were not loaded; missing-image placeholders are expected.",
         "",
@@ -149,6 +266,8 @@ def run(index, out):
     expect.set_options(timeout=30000)
 
     out.mkdir(parents=True, exist_ok=True)
+    if (out / "evidence.json").exists():
+        raise ValueError("Choose a new output directory; archived evidence is immutable")
     data = {
         "date_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "flows": [],
@@ -160,6 +279,8 @@ def run(index, out):
         "index_mode": "full genuine JSON export; optional FTS absent",
         "mocked_api_responses": False,
         "network_images_loaded": False,
+        "input_handoff": "Independent lead message #1824; consumer-owned ordinary copies",
+        "input_paths": {name: str((index.parent / name).resolve()) for name in EXPECTED_HASHES},
     }
     proc = None
     port = None
@@ -176,7 +297,7 @@ def run(index, out):
         data["audit_sha256"] = sha(__file__)
         data["input_hashes"] = {name: sha(index.parent / name) for name in EXPECTED_HASHES}
         if data["input_hashes"] != EXPECTED_HASHES:
-            raise ValueError("Full feed/products differ from independent lead handoff #1647")
+            raise ValueError("Full feed/products differ from independent lead handoff #1824")
         products = json.loads(index.read_text())
         data["population"] = {
             "products": len(products),
@@ -308,9 +429,15 @@ def run(index, out):
                                             "capture": capture,
                                         }
                                     )
+                                if capture == "supplementary_real_HTTP_replay":
+                                    raise RuntimeError(
+                                        "Original response required; replay cannot support this run"
+                                    )
                                 payload = json.loads(body)
                                 q = parse_qs(parsed.query).get("q", [""])[0]
                                 mode = parse_qs(parsed.query).get("mode", ["smart"])[0]
+                                if parsed.path == "/search" and q == QUERIES[3] and mode == "smart":
+                                    (out / f"{layout}-licence-response.json").write_bytes(body)
                                 payloads[(parsed.path, q, mode)] = payload
                                 data["responses"].append(
                                     {
@@ -439,6 +566,7 @@ def run(index, out):
                                 assert other is not None, "No genuine differing price/link variant"
                                 card = page.locator("#results .card").first
                                 before = observe_cards(page)[0]
+                                card.screenshot(path=str(out / f"{layout}-licence-before.png"))
                                 card.locator("select").select_option(str(other))
                                 after = observe_cards(page)[0]
                                 assert after["link"] == variants[other]["url"]
@@ -452,9 +580,14 @@ def run(index, out):
                                         "api_badges": product["badges"],
                                         "initial_variant": initial,
                                         "chosen_variant": variants[other],
+                                        "screenshots": {
+                                            state: f"{layout}-licence-{state}.png"
+                                            for state in ("before", "after")
+                                        },
+                                        "original_response": f"{layout}-licence-response.json",
                                     }
                                 )
-                                page.screenshot(path=str(out / f"{layout}-licence.png"))
+                                card.screenshot(path=str(out / f"{layout}-licence-after.png"))
                         query.fill("anydesk")
                         query.press("Enter")
                         query.fill("astra linux")
@@ -509,13 +642,25 @@ def run(index, out):
         data["summary"] = summarize(data)
         (out / "evidence.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
         (out / "report.md").write_text(render_report(data))
+        artifacts = {
+            p.name: sha(p)
+            for p in sorted(out.iterdir())
+            if p.is_file() and p.name != "artifact-hashes.json"
+        }
+        (out / "artifact-hashes.json").write_text(json.dumps(artifacts, indent=2) + "\n")
     return data
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--index", type=Path, default=ROOT / "data/live-demo-full/products.json")
-    parser.add_argument("--out", type=Path, default=ROOT / "docs/audits/live-demo-flows/real-run")
+    parser.add_argument(
+        "--out",
+        type=Path,
+        default=ROOT
+        / "docs/audits/live-demo-flows"
+        / time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()),
+    )
     parser.add_argument(
         "--render-evidence", type=Path, help="Render observations without rerunning the browser"
     )

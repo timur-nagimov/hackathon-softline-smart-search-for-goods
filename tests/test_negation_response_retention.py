@@ -11,6 +11,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 OPTICAL = ROOT / "docs/hardware-optical-measurement-evidence/verify.py"
+AUDIT = ROOT / "docs/negation-response-evidence/audit.py"
 
 
 def encoded(body):
@@ -61,6 +62,27 @@ def test_complete_changed_bodies_are_delivered(miniature):
     assert pairs[1][1] != pairs[1][2]
 
 
+def producer_inventory(report):
+    report = deepcopy(report)
+    for row in report["changes"]:
+        for arm in ("before", "after"):
+            row[arm] = digest(row[arm])
+    return report
+
+
+def test_original_hash_inventory_adapter_preserves_complete_arms(miniature):
+    directory, old, new, report = miniature
+    write_streams(directory, old, new)
+    original = producer_inventory(report)
+    snapshot = deepcopy(original)
+    pairs = []
+    result = runpy.run_path(str(AUDIT))["read_final_pairs"](
+        directory, original, lambda key, left, right: pairs.append((key, left, right)))
+    assert result == (3, ["novel-1"])
+    assert pairs[1] == ("novel-1", old[1]["response"], new[1]["response"])
+    assert original == snapshot
+
+
 @pytest.mark.parametrize("arm", ("before", "after"))
 @pytest.mark.parametrize("fault", ("missing", "extra", "corrupt", "truncated", "body", "order"))
 def test_malformed_complete_arm_fails(miniature, arm, fault):
@@ -84,3 +106,5 @@ def test_malformed_complete_arm_fails(miniature, arm, fault):
         path.write_bytes(path.read_bytes()[:-6])
     with pytest.raises((ValueError, OSError, EOFError)):
         runpy.run_path(str(OPTICAL))["read_pairs"](directory, report, None)
+    with pytest.raises((ValueError, OSError, EOFError)):
+        runpy.run_path(str(AUDIT))["read_final_pairs"](directory, producer_inventory(report))

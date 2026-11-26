@@ -47,6 +47,20 @@ def verify(directory=HERE, consume_pair=None):
                 "baseline module identity")
     for name in ("before-dev.jsonl.gz", "after-dev.jsonl.gz", "controls.json.gz"):
         require(comparison["files"][name] == expected[name], "original compressed identity")
+    count, changed = read_final_pairs(directory, comparison, consume_pair)
+    require(count == comparison["dev_pairs"] == 466, "final DEV count")
+    require(changed == ["q-de9f8547da2e624e"], "final changed inventory")
+    require(comparison["metrics"]["before"] == comparison["metrics"]["after"],
+            "official metric objects differ")
+    with gzip.open(directory / "controls.json.gz", "rt", encoding="utf-8") as stream:
+        controls = json.load(stream)
+    require(len(controls) == comparison["controls_count"] == 24, "final control count")
+    check_controls(controls)
+    return {"rows": count, "changed_ids": changed, "controls": len(controls),
+            "metrics": comparison["metrics"]}
+
+
+def read_final_pairs(directory, comparison, consume_pair=None):
     reader = runpy.run_path(str(HERE.parent / "hardware-optical-measurement-evidence/verify.py"))
     # The original producer change inventory stores body digests, while the shared
     # optical reader accepts complete changed bodies. Adapt only an in-memory copy.
@@ -62,17 +76,7 @@ def verify(directory=HERE, consume_pair=None):
                             "original changed-body SHA")
                     change[arm] = row["response"]
         require(not wanted, "missing original changed body")
-    count, changed = reader["read_pairs"](directory, adapted, consume_pair)
-    require(count == comparison["dev_pairs"] == 466, "final DEV count")
-    require(changed == ["q-de9f8547da2e624e"], "final changed inventory")
-    require(comparison["metrics"]["before"] == comparison["metrics"]["after"],
-            "official metric objects differ")
-    with gzip.open(directory / "controls.json.gz", "rt", encoding="utf-8") as stream:
-        controls = json.load(stream)
-    require(len(controls) == comparison["controls_count"] == 24, "final control count")
-    check_controls(controls)
-    return {"rows": count, "changed_ids": changed, "controls": len(controls),
-            "metrics": comparison["metrics"]}
+    return reader["read_pairs"](directory, adapted, consume_pair)
 
 
 def check_controls(controls):

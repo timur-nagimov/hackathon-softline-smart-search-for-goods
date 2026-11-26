@@ -54,12 +54,47 @@ git diff --check
   reports retain their SHA-256 bytes. The generated report preserves the quality,
   metrics-file and catalogue hashes; an unrelated index is rejected before output.
 
+## Admitted canonical attempt: incomplete
+
+Lead messages 3836/3837 and the amended task admitted one unfiltered
+`bash scripts/check.sh` on actual R1001. The checkout was clean and frozen at
+`47417a48c47a02e8eb82ccf47b93f338c9cc7fe0`; `git merge origin/main` had reported
+already up to date with reviewed main `b90c404`. No network or installation ran.
+
+The check started at 2026-11-26 23:00:07.637500 UTC, PID/process group 1811,
+tool session 98267, cwd `/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1368-e2-a1`.
+External monitors sampled `/bin/ps` PID/parent/RSS data every 0.5 seconds, summing
+each descendant PID once. The runner ancestor was PID 28926. Summed RSS is
+conservative: shared mappings can appear in more than one process's RSS.
+
+The initial monitor used binary 7/8 GiB bounds. Lead correction 3851/3853 required
+decimal 7,000,000,000/8,000,000,000 bytes. A supplemental monitor enforced these
+stricter bounds on the same check from 23:01:05.964215 UTC (58.33 seconds after
+start); no check restart or application/input change occurred. Its 393 samples
+peaked at 6,028,312,576 check-tree bytes and 8,018,395,136 runner bytes. At
+23:04:31.397645 UTC it stopped the check because the runner exceeded 8 GB.
+The original monitor separately observed peaks of 6,020,218,880 and 8,008,826,880
+bytes; the readings differ because the monitors sampled at different instants.
+
+The check ended by SIGTERM (`-15`) after 264.0975 seconds. Ruff passed and pytest
+had reached 33%, `tests/test_evidence_gzip_portability.py`, without a reported
+test failure. **This interrupted run is not a canonical pass.** The original
+monitor's `stop_reason: null` reflects termination by the supplemental monitor;
+`decimal-result.json` records the actual memory-limit stop. Full before/after
+tracked-file SHA-256 manifests matched with zero changed files during the run.
+Both monitor sessions completed; a subsequent process-group probe found no
+remaining check or primary guard processes. No automatic retry was attempted.
+
+Ignored evidence is under `data/analytics-identity-check/`: `start.json`,
+`check.log`, `memory.jsonl`, `decimal-memory.jsonl`, `result.json`,
+`decimal-result.json` and `inputs-before.json`/`inputs-after.json`.
+
 ## Remaining integration verification
 
 The independent T-1365 oracle/report belongs to its assigned owner and was not
-edited. Canonical `bash scripts/check.sh`, installation and publication require
-separate runner admission under standing rule 3731. At this bounded checkpoint,
-canonical verification is pending admission and current-main T-1355 recovery;
-the focused pass does not establish a full-suite pass. `origin/main` at the
-checkpoint is `b90c404`, the branch's existing base. T-1156 owns regeneration of
-the final published analytics report after integration.
+edited. Its commit `9bdbed1` is unavailable in this runner's local object store;
+the unchanged oracle remains for its owner to verify after integration.
+Required unfiltered canonical success remains unverified pending a new explicit
+actual-runner admission. Publication also awaits authoritative T-1355/current-main
+recovery. T-1156 owns regeneration of the final published analytics report after
+integration. The focused pass does not establish a full-suite pass.

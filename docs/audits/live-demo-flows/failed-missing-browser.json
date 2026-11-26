@@ -1,0 +1,59 @@
+{
+  "date_utc": "2026-11-26T14:24:48Z",
+  "flows": [],
+  "external_aborted": [],
+  "responses": [],
+  "page_errors": [],
+  "browser_closed": false,
+  "server_closed": true,
+  "index_mode": "full genuine JSON export; optional FTS absent",
+  "mocked_api_responses": false,
+  "network_images_loaded": false,
+  "head": "31b7922613a5e97b8005c13aa2fa27ef4b754081",
+  "source_hashes": {
+    "src/search/__init__.py": "792c044530a91f1c245b21a64e2ca7dc0426507a91bd6ec0f7002e55d4a55be4",
+    "src/search/api.py": "aedf7858d518e47393463b5ae9287d37612023ff60535160ed43c93001bc1e85",
+    "src/search/badges.py": "d6bcf97199537eefe2ef58171063b528a4f9d512cbb7da98169dd937d1d80739",
+    "src/search/baseline_cache.py": "20cf839d11d7ec0366bc3147a1b556b650b2b54d7db5875c9a606bccc364ffc4",
+    "src/search/bench.py": "ccd47e3fd65acb9a5e22682bab5bc6f58904edd9082888ad34c5489fb5fac110",
+    "src/search/build.py": "d4f0c3b44f76dd7c6c7c3301b0c5dd624936a34e811cd71c584ccb9c8e08c771",
+    "src/search/catalog_audit.py": "76fb08ab95ef251ce9ba72d0cdf450b43e8d8ab645be6277b0c32f5466c420ab",
+    "src/search/demo.py": "547cfcbac893c09c7056967eaeb4969108a81a7e1076c134460e6e31ed1bffca",
+    "src/search/effect.py": "d2f6e95db9cf317d03d78f69da7e1ed382485df78f49ea917a877ee604b26543",
+    "src/search/feed.py": "6034e18304f3235d949ca5c57e19ca2841c7fccfd48fcffcc827261ca3be64a0",
+    "src/search/knowledge.py": "7f892295097e7f6fae0a2121f3ae7565729bd4c9d73105b3eee8b9a95b32801d",
+    "src/search/metrics.py": "ab6b0ff3a6dd7df1f8c1084e3beb87137a4ca6c07db598ae1e5dec6d5eb63fcb",
+    "src/search/models.py": "c3723d587994b8188c6610137556f6d9ca17d0dfd57b8bd32f418af487d962db",
+    "src/search/normalize.py": "158ff1fe255339bbc3e517c82f772dc1cb66d99b15110d2efb1522f6041a224c",
+    "src/search/rank.py": "c77dd7410285df5a81e05a4cb82b831b7e164a436ab3c8cde81048c5823fe00f",
+    "src/search/recommend.py": "a91cd75d2876edcde0e53d6a0ee5a718ec12e0fdeedef03ac03164261cb5ec53",
+    "src/search/suggest.py": "a59866f92cadfd3a8347c49c06f8ff1246666648e9b139dd7275a286a7e33a29",
+    "src/search/understand.py": "721d4ad478a7e174baeb12f6d0924750aa78832b9088284dc1f656fe071951b7",
+    "web/app.js": "0a0b20711e8f6cacd43d0b8fec02c1f91a9fc616c3d7ebee7ae5259123097726",
+    "web/index.html": "3819943ced99be45ef92876909bb6ea9cb1f2892eea5db9bfa9ec95bffec8253",
+    "web/style.css": "bfec80e143800b9cbeb1640fb4fb2ea01d807fd65200af00fc274e4f8cb7cb4d",
+    "knowledge/aliases.yaml": "9ccb3701532c0864ff9ec465b3b7dcc0a46d486f950a27012579b3e8ba11dfbf",
+    "knowledge/intents.yaml": "0b3410e37848a08a01c09200bb1d0112a6c4139c608e0250115e0b5a4bfa6d92",
+    "knowledge/prices.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "knowledge/promos.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "knowledge/relations.yaml": "470745eaa3bd94439ae566027aa0950e7a5b85cf423f587140c1c26828c715d3",
+    "knowledge/sources.md": "895d7db3bc00e08b661c6cc455446cb7001088c444ec237c8627c2488beab17d"
+  },
+  "audit_sha256": "87b0f31fc7d64446a8aa19e577dede743b27f85358b8b3b04223d491e26a810d",
+  "input_hashes": {
+    "feed.xml": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+    "products.json": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab"
+  },
+  "population": {
+    "products": 12538,
+    "variants": 136040
+  },
+  "origin": "http://127.0.0.1:51132",
+  "error": "Error: BrowserType.launch: Executable doesn't exist at /Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1135-e2-a1/.agflow/run/home/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     playwright install                                     ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+  "port_refuses_connection": true,
+  "summary": {
+    "flow_count": 0,
+    "cards_pass": 0,
+    "complete": false
+  }
+}

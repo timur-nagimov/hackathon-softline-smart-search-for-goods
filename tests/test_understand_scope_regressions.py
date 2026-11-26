@@ -30,7 +30,10 @@ def product_keys(result):
 def test_a1_absent_explicit_edition_keeps_identity(catalog, edition, qualifier):
     result = understand(f"Astra Linux {edition} Edition{qualifier}", catalog)
     assert result.entities == []
-    expected = {"edition": f"{edition.lower()} edition", "os": ["Astra Linux"]}
+    expected = {
+        "edition": f"{edition.lower()} edition", "os": ["Astra Linux"],
+        "unavailable_identity": f"astra linux {edition.lower()} edition",
+    }
     if qualifier:
         expected.update(users=12, duration_months=24, license_type="renewal")
     assert result.constraints == expected
@@ -107,6 +110,7 @@ def test_a1_unavailable_edition_keeps_year_version_and_device_constraints(catalo
         "devices": 4,
         "os": ["Astra Linux"],
         "license_type": "new",
+        "unavailable_identity": "astra linux common edition 1.7 2024",
     }
 
 
@@ -203,7 +207,10 @@ def test_b1_layout_correction_preserves_absent_explicit_edition(catalog, edition
     query = correct_layout(f"astra linux {edition} edition{qualifiers}", "en_to_ru")
     result = understand(query, catalog)
     assert result.entities == []
-    expected = {"edition": f"{edition} edition", "os": ["Astra Linux"]}
+    expected = {
+        "edition": f"{edition} edition", "os": ["Astra Linux"],
+        "unavailable_identity": f"astra linux {edition} edition",
+    }
     if qualifiers:
         expected.update(devices=8, duration_months=24, license_type="renewal")
     assert result.constraints == expected
@@ -214,7 +221,10 @@ def test_b1_layout_correction_preserves_absent_explicit_edition(catalog, edition
 def test_b1_review_reproducer(catalog):
     result = understand("фыекф дштгч сщььщт увшешщт", catalog)
     assert result.entities == []
-    assert result.constraints == {"edition": "common edition", "os": ["Astra Linux"]}
+    assert result.constraints == {
+        "edition": "common edition", "os": ["Astra Linux"],
+        "unavailable_identity": "astra linux common edition",
+    }
 
 
 def test_b1_layout_correction_keeps_available_edition_and_generic_preference(catalog):
@@ -253,7 +263,10 @@ def test_b1_layout_correction_cannot_discard_an_original_edition_constraint(cata
     query = correct_layout("astra linux", "en_to_ru") + " common edition"
     result = understand(query, catalog)
     assert result.entities == []
-    assert result.constraints == {"edition": "common edition", "os": ["Astra Linux"]}
+    assert result.constraints == {
+        "edition": "common edition", "os": ["Astra Linux"],
+        "unavailable_identity": "astra linux common edition",
+    }
 
 
 def test_b1_layout_correction_does_not_request_a_platform_as_the_product(catalog):
@@ -267,7 +280,10 @@ def test_b1_transliterated_edition_cannot_admit_a_different_edition(catalog):
     result = understand("астра линукс коммон едитион", catalog)
     assert result.entities == []
     # This is mechanical transliteration, not evidence that two plan names are aliases.
-    assert result.constraints == {"edition": "kommon edition", "os": ["Astra Linux"]}
+    assert result.constraints == {
+        "edition": "kommon edition", "os": ["Astra Linux"],
+        "unavailable_identity": "астра линукс коммон едитион",
+    }
     assert "translit" in result.mechanisms
 
 
@@ -295,7 +311,10 @@ def test_b1_layout_identity_guard_survives_an_inline_native_platform_clause(cata
     )
     result = understand(query, catalog)
     assert result.entities == []
-    assert result.constraints == {"edition": "common edition", "os": ["Linux"]}
+    assert result.constraints == {
+        "edition": "common edition", "os": ["Linux"],
+        "unavailable_identity": "astra linux common edition",
+    }
 
 
 def test_b1_exact_cyrillic_edition_identity_remains_discoverable():

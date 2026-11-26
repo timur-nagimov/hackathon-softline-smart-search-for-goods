@@ -114,6 +114,23 @@ inventing values. Additional documented JSON constraint keys are allowed. `mecha
 contains stable labels such as `normalization`, `alias`, `slang`, `former_name`, `layout`,
 `translit`, `morphology`, `typo`, `exact`. These labels support explanations and evaluation.
 
+`constraints.unavailable_identity`, when present, is a nonempty normalized requested identity
+whose specific sourced family/edition/plan or year is absent from the supplied catalogue.
+It retains the interpreted spelling after layout or bounded edition-marker repair and omits
+recognized purchase/platform clauses. It does not assert a correction of unknown plan labels.
+The parsed version syntax word is omitted while its identity number remains.
+Edition syntax matching may cross complete parsed version/year spans, including constraints
+preserved through layout correction, without changing their values in the interpreted request.
+Platform context is checked across all clauses: a preposition inside a product name cannot
+hide a later sourced OS clause, whose edition remains separate as `os_edition`.
+Unknown text, broad families/categories and valid or exact historical identities omit it.
+Version, year, edition, OS, term and capacity constraints remain independently available.
+This key is identity metadata, not a SKU constraint: rank checks it before lexical/FTS
+candidate relevance, excludes it from `constraint_status` and constraint scoring, and fills
+the response with genuine nonrelevant fallback cards. Human explanations describe the absent
+requested product without exposing the metadata key. No QueryUnderstanding dataclass change
+is required.
+
 `sources` holds the evidence actually used: objects with `source` (URL or 'каталог'), `date`
 (ISO YYYY-MM-DD), `verified_by` (person/agent identifier), and optional `relation`, `from`, `to`,
 `note`. Alias, slang, former_name, successor, alternative, compatible_with and complements

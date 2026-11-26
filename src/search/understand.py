@@ -6,6 +6,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from rapidfuzz import fuzz, process
+from rapidfuzz.distance import DamerauLevenshtein
 
 from search.knowledge import evidence, load_knowledge, mechanism
 from search.models import Product, QueryUnderstanding
@@ -107,25 +108,37 @@ def _purchase_text(query: str) -> str:
 def _identity(query: str) -> str:
     """Remove purchase qualifiers, retaining unknown edition/plan identifiers."""
     text = _purchase_text(query)
-    text = re.sub(r"\b(?:версия|версии|version)\s+\d+\b", " ", text)
+    text = re.sub(r"\b(?:версия|версии|version)\s+\d+(?:\.\d+)*\b", " ", text)
     text = re.sub(r"\b(?:20\d{2}|\d+\.\d+(?:\.\d+)*)\b", " ", text)
     return " ".join(word for word in text.split() if word not in _STOP)
+
+
+def _without_version_marker(query: str) -> str:
+    """Keep the identity number while removing its already parsed syntax word."""
+    return re.sub(r"\b(?:версия|версии|version)\s+(?=\d)", "", query)
+
+
+def _unavailable_identity(query: str) -> str:
+    return normalize(_without_version_marker(_purchase_text(query)))
+
+
+def _without_platform(query: str) -> str:
+    """Remove platform clauses without discarding punctuation keyboard keys."""
+    platform = (
+        r"(?:astra linux|астра линукс|astra|астр[аеу]|linux|линукс\w*|windows|винд\w*|"
+        r"macos|mac os|android|андроид\w*|ред ос)"
+    )
+    return re.sub(
+        rf"\b(?:на|под|для|on|under)\s+{platform}\b(?: \w+ {_EDITION_MARKER}\b)?",
+        " ",
+        query,
+    )
 
 
 @lru_cache(maxsize=65536)
 def _entity_text(query: str) -> str:
     """An explicit platform requirement is not another requested product identity."""
-    platform = (
-        r"(?:astra linux|астра линукс|astra|астр[аеу]|linux|линукс\w*|windows|винд\w*|"
-        r"macos|mac os|android|андроид\w*|ред ос)"
-    )
-    return normalize(
-        re.sub(
-            rf"\b(?:на|под|для|on|under)\s+{platform}\b(?: \w+ {_EDITION_MARKER}\b)?",
-            " ",
-            query,
-        )
-    )
+    return normalize(_without_platform(query))
 
 
 def _prefer_specific(candidates: list, query: str, recognized: list[str]) -> list:
@@ -287,6 +300,72 @@ def _family_label(text: str) -> str:
     return " ".join(word for word in words if word not in stop)
 
 
+def _edition_context_tail(text: str, preserved_constraints: dict) -> str:
+    """Remove parsed number spans for syntax matching, never from the request.
+
+    A year or purchased release before the edition label does not invalidate the
+    known family. Unparsed numbers and unrelated words still block correction.
+    """
+    constraints = {**preserved_constraints, **_constraints(text)}
+    text = _without_version_marker(text)
+    for key in ("version", "year"):
+        if (value := constraints.get(key)) is not None:
+            text = re.sub(rf"(?<![\w.]){re.escape(str(value))}(?![\w.])", " ", text)
+    return normalize(text)
+
+
+def _correct_edition_marker(
+    query: str, rows: list[dict], products: Sequence[Product], preserved_constraints: dict,
+) -> str:
+    """Repair one marker edit only after a sourced prefix and a separate label.
+
+    This corrects syntax, never the requested edition label. Ordinary words and
+    unrecognized product prefixes cannot acquire an edition constraint this way.
+    """
+    words = query.split()
+    constraints = {**_constraints(query), **preserved_constraints}
+    for index in range(2, len(words)):
+        word = words[index]
+        if re.fullmatch(_EDITION_MARKER, word):
+            continue
+        markers = [
+            marker
+            for marker in ("edition", "едитион", "эдитион")
+            if len(word) >= 6 and DamerauLevenshtein.distance(word, marker) == 1
+        ]
+        if not markers or not words[index - 1].isalpha():
+            continue
+        # Literal catalogue evidence wins even when its spelling resembles a
+        # marker typo. Repair syntax only when it does not replace a real name.
+        year = constraints.get("year")
+        if any(
+            _identity(_display_identity(product.name)) == _identity(_display_identity(query))
+            and (not year or str(year) in normalize(product.name).split())
+            for product in products
+        ):
+            return query
+        prefix = " ".join(words[: index - 1])
+        prefixes = [prefix]
+        # Product labels can themselves contain prepositions. Inspect every
+        # later clause; a sourced OS prefix must validate the selected context.
+        for platform in re.finditer(r"\b(?:на|под|для|on|under)\s+", prefix):
+            context = prefix[platform.end() :]
+            if _constraints(context).get("os"):
+                prefixes.append(context)
+        if any(
+            row["type"] in {"alias", "slang"}
+            and row["target"].startswith(("family:", "group:"))
+            and any(
+                (match := _family_suffix(context, normalize(row["source"])))
+                and not _edition_context_tail(match[0], constraints)
+                for context in prefixes
+            )
+            for row in rows
+        ):
+            words[index] = markers[0]
+    return " ".join(words)
+
+
 def _qualified_families(
     candidates: list,
     query: str,
@@ -358,10 +437,21 @@ def _qualified_families(
         tail = re.split(
             r"\b(?:для (?:отдел\w*|задач\w*)|for (?:department|task)\b)", tail, maxsplit=1
         )[0]
-        qualifier = _family_label(tail)
+        qualifier = _family_label(_edition_context_tail(tail, constraints))
         year = constraints.get("year")
-        if not qualifier:
-            continue
+        if not qualifier and not year:
+            # A complete specific sourced family (e.g. a named plan) may itself
+            # be absent. Keep available complete families at their original tier;
+            # shorter generic aliases must not reinterpret their display labels.
+            if _resolve(row, products, definitions) or not any(
+                other["type"] in {"alias", "slang"}
+                and other["target"].startswith("family:")
+                and len(compact(other["source"])) < len(compact(source))
+                and (prefix := _family_suffix(source, normalize(other["source"])))
+                and prefix[0]
+                for other in rows
+            ):
+                continue
         entities = []
         qualifier_correction = False
         for entity in _resolve(row, products, definitions):
@@ -391,6 +481,8 @@ def _qualified_families(
     if not requests:
         return candidates, False
     allowed = {entity["product_key"] for _, _, entities, _ in requests for entity in entities}
+    if not allowed:
+        constraints["unavailable_identity"] = _unavailable_identity(query)
     narrowed = []
     for score, length, label, entities, row in candidates:
         if row and row["target"].startswith("family:"):
@@ -430,16 +522,29 @@ def _layout_query(
             for phrase in phrases
         )
 
+    def convert(text: str, direction: str) -> str:
+        # A native preposition may precede an OS typed with the wrong keyboard.
+        # Preserve that syntax only when the converted following clause proves
+        # an actual platform; otherwise convert the complete raw keyboard text.
+        for match in re.finditer(r"\b(?:на|под|для|on|under)\s+", text):
+            suffix = normalize(correct_layout(text[match.end() :], direction))
+            clause = normalize(match[0] + suffix)
+            if _entity_text(clause) != clause:
+                return normalize(
+                    correct_layout(text[: match.start()], direction) + match[0] + suffix
+                )
+        return normalize(correct_layout(text, direction))
+
     if preserve_native and recognized(normalized):
         return None
     for direction in ("ru_to_en", "en_to_ru"):
-        corrected = normalize(correct_layout(query, direction))
+        corrected = convert(query, direction)
         if corrected != normalized and recognized(corrected):
             return corrected
         # A punctuation key may be decoration rather than a letter. Validate the
         # stripped interpretation separately and return its complete query, so
         # platform and edition guards never receive the rejected raw spelling.
-        corrected = normalize(correct_layout(normalized, direction))
+        corrected = convert(normalized, direction)
         corrected_entity = normalize(correct_layout(_entity_text(normalized), direction))
         if corrected != normalized and (recognized(corrected) or recognized(corrected_entity)):
             return corrected
@@ -653,16 +758,19 @@ def _understand(
     preserved_constraints: dict | None = None,
 ) -> QueryUnderstanding:
     normalized = normalize(query)
+    rows = load_knowledge(knowledge_dir) if query.strip() else []
+    interpreted = _correct_edition_marker(normalized, rows, products, preserved_constraints or {})
     result = QueryUnderstanding(
-        normalized, constraints={**_constraints(normalized), **(preserved_constraints or {})}
+        normalized, constraints={**_constraints(interpreted), **(preserved_constraints or {})}
     )
+    if interpreted != normalized:
+        result.mechanisms.append("typo")
     if query != normalized:
         result.mechanisms.append("normalization")
     if any(transliterate(match[0]) != match[0] for match in re.finditer(_EDITION, normalized)):
         result.mechanisms.append("translit")
     if not query.strip():
         return result
-    rows = load_knowledge(knowledge_dir)
     definitions = {}
     recognized = []
     for row in rows:
@@ -671,7 +779,7 @@ def _understand(
             # A vendor-specific expression must not narrow every expression for the category.
             if previous is None or (previous.get("vendor") and not row.get("vendor")):
                 definitions[row["target"]] = row
-    entity_text = _entity_text(normalized)
+    entity_text = _entity_text(interpreted)
     identity = _identity(entity_text)
     edition = result.constraints.get("edition")
     # A candidate stores priority, phrase length, mechanism, entities and optional provenance.
@@ -782,7 +890,8 @@ def _understand(
     candidates.sort(key=lambda candidate: (candidate[0], candidate[1]), reverse=True)
     if allow_layout and (not candidates or candidates[0][2] == "layout"):
         if corrected_query := _layout_query(
-            query, products, rows, preserve_native=not candidates
+            _without_version_marker(_without_platform(_purchase_text(query.casefold()))),
+            products, rows, preserve_native=not candidates
         ):
             # Punctuation can be a Cyrillic letter key (e.g. comma -> б). Keep
             # that evidence until conversion; the public payload stays normalized.
@@ -824,6 +933,14 @@ def _understand(
             if recognized or edition or qualified_family
             else _fuzzy(identity, products, rows, definitions)
         )
+    if edition and not selected and any(
+        row["type"] in {"alias", "slang"}
+        and row["target"].startswith(("family:", "group:"))
+        and (request := _family_suffix(entity_text, normalize(row["source"])))
+        and re.search(_EDITION, request[0])
+        for row in rows
+    ):
+        result.constraints["unavailable_identity"] = _unavailable_identity(entity_text)
     seen = set()
     for _, _, label, entities, row in selected:
         if row:
@@ -833,7 +950,7 @@ def _understand(
         for entity in entities:
             if row and row["type"] == "successor":
                 entity["kind"] = "successor"
-            entity["mechanism"] = label
+            entity["mechanism"] = "typo" if interpreted != normalized else label
             key = (
                 entity["kind"],
                 entity.get("product_key"),

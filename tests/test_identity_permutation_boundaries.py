@@ -172,7 +172,10 @@ def test_a2_genuine_unavailable_edition_subset(genuine, layout):
     if layout:
         query = correct_layout(query, "en_to_ru")
     for ordered in orders(products):
-        expected = {"edition": "common edition", "os": ["Astra Linux"], **CONSTRAINTS}
+        expected = {
+            "edition": "common edition", "os": ["Astra Linux"], **CONSTRAINTS,
+            "unavailable_identity": "astra linux common edition 7.3 2027",
+        }
         understood = understand(query + QUALIFIERS, ordered)
         assert keys(understood) == set()
         assert understood.constraints == expected

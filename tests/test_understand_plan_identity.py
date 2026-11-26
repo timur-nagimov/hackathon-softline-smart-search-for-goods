@@ -9,7 +9,7 @@ import pytest
 from search.build import load_products
 from search.feed import parse_feed
 from search.models import Product
-from search.normalize import correct_layout
+from search.normalize import correct_layout, normalize
 from search.rank import search
 from search.suggest import suggest
 from search.understand import understand
@@ -55,7 +55,9 @@ def test_a1_specific_plan_and_purchase_constraints(catalog, query, expected, qua
 def test_a1_missing_plan_is_not_another_plan(catalog, query):
     result = understand(query + " для 7 устройств на Linux", catalog)
     assert result.entities == []
-    assert result.constraints == {"devices": 7, "os": ["Linux"]}
+    assert result.constraints == {
+        "devices": 7, "os": ["Linux"], "unavailable_identity": normalize(query),
+    }
     assert "typo" not in result.mechanisms
 
 
@@ -74,7 +76,10 @@ def test_a1_missing_plan_is_not_another_plan(catalog, query):
 def test_a2_suite_edition_and_year_remain_one_identity(catalog, query, year, expected):
     result = understand(query + " для 3 устройств новая лицензия", catalog)
     assert keys(result) == expected
-    assert result.constraints == {"year": year, "devices": 3, "license_type": "new"}
+    constraints = {"year": year, "devices": 3, "license_type": "new"}
+    if not expected:
+        constraints["unavailable_identity"] = normalize(query)
+    assert result.constraints == constraints
     if not expected:
         assert result.entities == []
         assert "typo" not in result.mechanisms
@@ -316,7 +321,10 @@ def test_a3_unrecognized_suffix_is_not_a_purchase_clause(catalog, name):
             {"group:391338"},
             {"year": 2024, "license_type": "new"},
         ),
-        ("new license Microsoft 365 Business Premium", set(), {"license_type": "new"}),
+        (
+            "new license Microsoft 365 Business Premium", set(),
+            {"license_type": "new", "unavailable_identity": "microsoft 365 business premium"},
+        ),
     ],
 )
 def test_a3_purchase_spans_can_precede_or_interrupt_identity(catalog, query, expected, constraints):

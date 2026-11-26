@@ -50,6 +50,61 @@ This changes only the delivered app.js response, removing exactly `serial !== se
 - Canonical unfiltered check: `bash scripts/check.sh` exited **0**; Ruff passed and **4506 tests passed**, one existing FastAPI/Starlette deprecation warning, **762.32 seconds**. Started on revision `38e616366563c36059179a7d3e0ca5cf7e6dcfc0`; application and test source remained fixed throughout (final dedicated test source `6c3d9e6633c389ba093514177ca42327cebd52cb`). Subsequent changes were report-only evidence updates. `origin/main` had been fetched and merged before this check (already up to date at reviewed main `e34b264`).
 - An earlier unfiltered check also exited 0 (4506 passed in 594.62 seconds), but is explicitly preliminary because the optional browser sensitivity control was added while it ran. The 762.32-second completed run above is the submission evidence. These are test-suite execution durations, not search performance measurements.
 
+## Integrated continuation after the refused submission
+
+The earlier S-1292 submission was refused: the runner's integrated check exceeded
+600 seconds and dependency preparation exited 101. The historical successful
+4506-test run above remains attributed to its original revision; it does not
+establish a successful check on the subsequently integrated source.
+
+This continuation runs on `nagimov-timur-x`, cwd prefix `/Users/nagimov-timur`
+(R1001), with uv 0.13.8, Python 3.15.0, Playwright 1.65.2 and Chromium
+159.0.8154.6. Fetched and merged `origin/main` at
+`c69a82b` into `9a908341e52ef5df1417d07e9ddee5fba4989d66`.
+No application, harness or fixture edits were made. Independently compared the
+fixture against the original `e34b264` git blob and the dedicated test against
+`6c3d9e6`: both are byte-identical. All three web asset hashes still match the
+original browser evidence.
+
+Commands and results at that integrated revision:
+
+```sh
+uv run --offline --no-sync pytest -q tests/test_audit_web_errors.py
+uv run --offline --no-sync ruff check tests/test_audit_web_errors.py
+PLAYWRIGHT_BROWSERS_PATH="$PWD/data/t1310-recovery/browsers" uv run --offline --no-sync --with playwright playwright install chromium
+TMPDIR="$PWD/data/t1310-recovery" PLAYWRIGHT_BROWSERS_PATH="$PWD/data/t1310-recovery/browsers" uv run --offline --no-sync --with playwright python tests/test_audit_web_errors.py --browser
+TMPDIR="$PWD/data/t1310-recovery" PLAYWRIGHT_BROWSERS_PATH="$PWD/data/t1310-recovery/browsers" uv run --offline --no-sync --with playwright python tests/test_audit_web_errors.py --browser --remove-selection-guard
+```
+
+- Dedicated pytest: exit 0, **2 passed**, one existing deprecation warning,
+  **10.41 seconds**. Focused Ruff: exit 0.
+- Browser: exit 0, **10 observations**, **6.335 seconds**, zero JavaScript errors,
+  capture UTC `2026-11-26T21:18:44.012069+00:00`. Compared every complete case
+  object and every complete request object with the original JSON below: all
+  **10 cases and 30 requests are identical**. Thus the complete relevant outputs
+  below also describe this replay. Fixture and asset hashes are unchanged.
+- Case SHA-256 (UTF-8 `json.dumps(cases, ensure_ascii=False, sort_keys=True)`):
+  `cd4519cd3181996e3dc0e3d4c8c01bc25468ea5a6d63c6656b44e24e226516e9`.
+  Request SHA-256 using the same serialization:
+  `8e52ada5bbc66c73687d034ebc63fc6d558d2c12842661529d51358027bd6e83`.
+- Synthetic guard-removal control: expected exit 1 at N2, visible badge count
+  expected 0 / actual 1. On-disk assets remain unchanged. Both browser runs
+  close their browser and temporary HTTP bridge.
+
+Chromium was initially absent in this migrated workspace. Installed it into
+ignored `data/t1310-recovery/browsers`; no dependency or lockfile changes.
+The sandbox then denied macOS Mach-port registration before any browser case;
+the recorded browser runs used approved escalation. Neither setup failure is a
+product observation. Runtime source and input bytes stayed fixed during checks;
+this subsequent update changes only the report.
+
+**Still open:** no new unfiltered canonical check was launched. Lead message
+3504 requires a serial R1001 admission, with T-1346, T-1253 and T-1314 ahead of
+this audit. The global main-pass gate is cleared, but A2 integrated acceptance
+and resubmission wait for that slot. Preserve all strict assertions; after
+admission merge current main, run `bash scripts/check.sh` unfiltered, record its
+exact revision/count/runtime/exit, then commit the report and submit.
+
 ## Complete relevant browser evidence
 
 The JSON retains every selected source variant and visible SKU details/price/URL/reasons/badges, ranked identity/explanation, every queued licence-evidence body and its exact delivered synthetic status/body, and complete unavailable-site responses. Search API bodies are projected to the relevant card fields; unrelated cards/images are not audit outputs.

@@ -45,6 +45,7 @@ def synthetic_feed(tmp_path):
             attrs["group_id"] = category
         offer = ET.SubElement(offers, "offer", attrs)
         ET.SubElement(offer, "name").text = f"Synthetic offer {index}"
+        ET.SubElement(offer, "url").text = f"https://store.softline.ru/synthetic/sku-{index}/"
         ET.SubElement(offer, "categoryId").text = category
         for value in ["RU", "EN"]:
             ET.SubElement(offer, "param", name="Language").text = value
@@ -164,6 +165,12 @@ def test_a2_invalid_download_preserves_feed(tmp_path, payload):
 
 def test_a2_valid_download_and_untracked_feed(tmp_path):
     source = synthetic_feed(tmp_path)
+    tree = ET.parse(source)
+    for offer in tree.findall(".//offer"):
+        ET.SubElement(offer, "param", name="Тип продукта").text = (
+            "софт" if offer.get("group_id") else "электроника"
+        )
+    tree.write(source, encoding="utf-8", xml_declaration=True)
     target = tmp_path / "published.xml"
     subprocess.run(
         ["bash", str(ROOT / "scripts/fetch_data.sh"), str(target)],

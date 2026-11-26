@@ -57,4 +57,12 @@ is not claimed resolved. For deployment, supply an absolute root containing
 `tests/fixtures/feed_sample.xml` intentionally enables the labelled demo fallback.
 Relative override values, wheels and a real network server are outside scope.
 
-Validation results are recorded below after the final merge/check.
+Validation on 2026-11-26:
+
+- Targeted audit: **12 passed** in 34.20 seconds; ruff passed.
+- Merged `origin/main` at `0f45e4e` into audit branch (`a548438`).
+- Post-merge `bash scripts/check.sh`: ruff passed; **3,426 passed** in
+  456.60 seconds, including all 12 audit cases. One dependency deprecation
+  warning concerned Starlette TestClient's use of httpx.
+- Reviewed the complete owned diff; only the two assigned audit files differ
+  from that merged main. No runtime correction or wiring line was needed.

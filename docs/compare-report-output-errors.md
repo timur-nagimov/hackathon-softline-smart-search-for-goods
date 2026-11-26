@@ -29,3 +29,15 @@ Verification:
   users that bypass filesystem write permissions. It ran successfully without skipping here.
 
 No evaluation labels, measured reports, source data, shared settings or existing tests changed.
+
+## Integration verification, 2026-11-27
+
+On merged revision `580997ae328349694aa6395802b108e82a089bd5`, the exact acceptance
+command (`uv run --offline --no-sync pytest -q tests/test_compare_report_output_errors.py`)
+passed all 11 tests without skips. The combined comparison suite passed all 56 tests
+in 6.51 seconds, and Ruff passed for both owned Python files. Runtime, tests and
+report inputs were unchanged during these checks; this note was added afterward.
+
+The current full `bash scripts/check.sh` remains unverified on this revision pending
+lead admission for runner R1002 (`10.211.59.139-vpn.dhcp.yndx.net`). The earlier
+4515-test pass recorded in the task handoff applies to its earlier revision only.

@@ -626,18 +626,27 @@ def _semantic_member(slug: str, product: Product) -> bool:
         return False
     if slug == "network-switches":
         # A complete switch may start with its vendor/model rather than the
-        # equipment noun. Only use the title, never compatibility descriptions
-        # or broad raw ancestry, and retain accessory/service identity guards.
+        # equipment noun. Component/service nouns anywhere in the title or its
+        # functional leaf remain contrary evidence, even after the word Switch.
+        # Broad ancestors and compatibility descriptions never prove identity.
         if re.search(
-            r"\b(?:support|maintenance|service|software|licen[cs]e|subscription|"
-            r"transceiver|adapter|cable|module|router|antenna|"
+            r"\b(?:support|maintenance|services?|software|licen[cs]es?|subscriptions?|"
+            r"transceivers?|adapters?|cables?|modules?|routers?|antennas?|"
+            r"kits?|fans?|blowers?|brackets?|rails?|chassis|cards?|boards?|"
+            r"assembl(?:y|ies)|parts?|accessor(?:y|ies)|batter(?:y|ies)|psus?|"
             r"поддерж\w*|услуг\w*|лиценз\w*|продлен\w*|программ\w*|"
             r"модул\w*|адаптер\w*|кабел\w*|трансивер\w*|маршрутизатор\w*|"
-            r"антенн\w*|креплен\w*)\b|"
-            r"\b(?:power supply|mounting kit|mounting bracket|rack ears|"
-            r"блок питания|монтажный комплект)\b",
-            name,
+            r"антенн\w*|креплен\w*|вентилятор\w*|комплект\w*|набор\w*|"
+            r"аксессуар\w*|сопутствующ\w*|запчаст\w*|зип)\b|"
+            r"\b(?:power suppl(?:y|ies)|rack ears?|access points?|wireless bridges?|"
+            r"блок\w* питания|запасн\w* част\w*|точк\w* доступа)\b",
+            name + " " + leaf,
         ):
+            return False
+        # Hyphen normalization makes Switch-compatible an ordinary token pair.
+        # Check this adjectival use before either leading or trailing noun paths;
+        # otherwise an access point can masquerade as a switch after its vendor.
+        if re.search(r"\b(?:switch|коммутатор\w*) (?:compatib\w*|совместим\w*)\b", name):
             return False
         vendor = normalize(product.vendor)
         title = name[len(vendor) + 1 :] if vendor and name.startswith(vendor + " ") else name

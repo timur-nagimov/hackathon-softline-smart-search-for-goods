@@ -599,7 +599,6 @@ def _semantic_member(slug: str, product: Product) -> bool:
             r"(?:сервер|микросервер|server|microserver|superserver)\b"
         ),
         "notebooks": r"^(?:ноутбук|notebook|laptop)\b",
-        "network-switches": r"^(?:коммутатор|switch)\b",
         "windows-os": (
             r"^(?:операционная система )?(?:microsoft )?windows"
             r"(?:$| (?:\d+\b|server\b|multipoint\b|e[35]\b))"
@@ -625,6 +624,43 @@ def _semantic_member(slug: str, product: Product) -> bool:
     }
     if slug in exclusions and re.search(exclusions[slug], name):
         return False
+    if slug == "network-switches":
+        # A complete switch may start with its vendor/model rather than the
+        # equipment noun. Component/service nouns anywhere in the title or its
+        # functional leaf remain contrary evidence, even after the word Switch.
+        # Broad ancestors and compatibility descriptions never prove identity.
+        if re.search(
+            r"\b(?:support|maintenance|services?|software|licen[cs]es?|subscriptions?|"
+            r"transceivers?|adapters?|cables?|modules?|routers?|antennas?|"
+            r"kits?|fans?|blowers?|brackets?|rails?|chassis|cards?|boards?|"
+            r"assembl(?:y|ies)|parts?|accessor(?:y|ies)|batter(?:y|ies)|psus?|"
+            r"поддерж\w*|услуг\w*|лиценз\w*|продлен\w*|программ\w*|"
+            r"модул\w*|адаптер\w*|кабел\w*|трансивер\w*|маршрутизатор\w*|"
+            r"антенн\w*|креплен\w*|вентилятор\w*|комплект\w*|набор\w*|"
+            r"аксессуар\w*|сопутствующ\w*|запчаст\w*|зип)\b|"
+            r"\b(?:power suppl(?:y|ies)|rack ears?|access points?|wireless bridges?|"
+            r"блок\w* питания|запасн\w* част\w*|точк\w* доступа)\b",
+            name + " " + leaf,
+        ):
+            return False
+        # Hyphen normalization makes Switch-compatible an ordinary token pair.
+        # Check this adjectival use before either leading or trailing noun paths;
+        # otherwise an access point can masquerade as a switch after its vendor.
+        if re.search(r"\b(?:switch|коммутатор\w*) (?:compatib\w*|совместим\w*)\b", name):
+            return False
+        vendor = normalize(product.vendor)
+        title = name[len(vendor) + 1 :] if vendor and name.startswith(vendor + " ") else name
+        if re.match(r"(?:коммутатор|switch)\b", title):
+            return True
+        # English catalogue titles put Switch after vendor/model descriptors.
+        # Russian equipment identities lead with Коммутатор; a later mention
+        # can instead describe a telephone accessory or an audio/video hub.
+        identity = re.search(r"\bswitch\b", title)
+        # Noninitial nouns need a known vendor prefix. Prepositions before the
+        # noun identify something *for* a switch, not the switch.
+        return title != name and identity is not None and not re.search(
+            r"\b(?:for|with|compatible|для|под|совместим\w*)\b", title[: identity.start()]
+        )
     if slug == "antivirus":
         # Only the functional leaf, never the broad 'Антивирусы и безопасность' ancestor.
         return bool(

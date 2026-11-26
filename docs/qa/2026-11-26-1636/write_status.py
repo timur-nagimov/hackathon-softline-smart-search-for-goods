@@ -17,7 +17,7 @@ def read(name):
 
 
 def main():
-    check = (HERE / "check-late-main.log").read_text()
+    check = (HERE / "check-retry.log").read_text()
     passed = re.search(r"(\d+) passed.*? in ([0-9.]+)s", check.splitlines()[-1])
     assert passed and "All checks passed!" in check
     assert not re.search(r"\b(failed|errors?)\b", check.splitlines()[-1])
@@ -131,7 +131,7 @@ No complete SPEC delivery, website superiority, guaranteed unknown SKU suitabili
 
 | ID | Current evidence |
 | --- | --- |
-| N1 | [Install](qa/2026-11-26-1636/install.log), [original fixed-tree check](qa/2026-11-26-1636/check-final.log):2919passed/287.73s; [late-main integrated check](qa/2026-11-26-1636/check-late-main.log):ruff+{passed.group(1)}passed/{passed.group(2)}s. No application/test code authored. Initial check is preliminary because ignored data was installed during it. |
+| N1 | [Install](qa/2026-11-26-1636/install.log), [original fixed-tree check](qa/2026-11-26-1636/check-final.log):2919passed/287.73s; [late-main check](qa/2026-11-26-1636/check-late-main.log):2944passed/337.16s; [publication-retry check](qa/2026-11-26-1636/check-retry.log):ruff+{passed.group(1)}passed/{passed.group(2)}s. No application/test code authored. Initial check is preliminary because ignored data was installed during it. |
 | N2 | [Clean actual demo](qa/2026-11-26-1636/clean/live-observations.json):81screens/60nonempty searches,genuine348-product fixture. |
 | N3 | [Lead2095 independent handoff](qa/2026-11-26-1636/data-verification.json):four ordinary owned files, all expected=observed SHA,SQLite integrityok/12538rows; original feed2026-11-25. |
 | N4 | [CLI commands/exits](qa/2026-11-26-1636/cli-observations.json), [current metrics](qa/2026-11-26-1636/current-metrics.md), [JSON](qa/2026-11-26-1636/current-metrics.json), [frozen inputs](qa/2026-11-26-1636/frozen-inputs.json). All success and failing controls verified; shared reports unchanged. |
@@ -149,7 +149,11 @@ No complete SPEC delivery, website superiority, guaranteed unknown SKU suitabili
 | --- | --- | --- |
 """
     table = "\n".join(f"{old[i][0]} | {rows[i][0]} | {rows[i][1]} |" for i in range(86))
-    (ROOT / "docs/STATUS.md").write_text(header + table + "\n")
+    footer = """
+
+Submission update: S-1209 timed out during runner publication after15minutes, with no acceptance-criterion rejection. Its three previously unowned findings are now formally assigned: **T-1235** qualified brand typo, **T-1236** router/module intent, **T-1237** unavailable Office-year alternatives. They remain observed defects,not resolved behavior. The retry reports `DEFECTS: none` because there are no remaining unowned findings. Runner merge d139c7f adds only cache-audit docs/tests; application/SPEC/knowledge/evaluation inputs are unchanged. See the [retry note](qa/2026-11-26-1636/submission-retry.md).
+"""
+    (ROOT / "docs/STATUS.md").write_text(header + table + footer)
     print(dict(counts))
 
 

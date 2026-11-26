@@ -1,5 +1,9 @@
 # Demo audit T-1193, 2026-11-26
 
+[Publication retry note](submission-retry.md): S-1209 timed out;the three
+historical findings are now owned by T1235/T1236/T1237. They are not duplicated
+in the retry summary. Original observations remain dated and unchanged.
+
 Normative scope: SPEC §§0–7. Started with clean main `8803f7f`, installed with
 `bash scripts/install.sh`, and exercised the product through its real
 `bash scripts/demo.sh` entry. This task changes documentation and QA tools only;
@@ -205,7 +209,7 @@ uv run --offline --no-sync python docs/qa/2026-11-26-1636/inspect_known_gaps.py
 uv run --offline --no-sync python docs/qa/2026-11-26-1636/inspect_alternative_interaction.py
 uv run --offline --no-sync python docs/qa/2026-11-26-1636/inspect_observations.py
 uv run --offline --no-sync python docs/qa/2026-11-26-1636/summarize.py
-bash scripts/check.sh > docs/qa/2026-11-26-1636/check-late-main.log 2>&1
+bash scripts/check.sh > docs/qa/2026-11-26-1636/check-retry.log 2>&1
 uv run --offline --no-sync python docs/qa/2026-11-26-1636/write_status.py
 ```
 

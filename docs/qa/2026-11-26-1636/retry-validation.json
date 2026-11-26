@@ -1,0 +1,19 @@
+{
+  "head_before_retry_commit": "d139c7f5343842f6d9ec0efc9c4bd6ff64ca1cb5",
+  "exact_runner_main_base": "848ec3d",
+  "original_failed_submission": "S-1209",
+  "failure": "remote push timed out after120000ms; system2316",
+  "required_check": "2951 passed,1warning,316.27s; Ruff passed",
+  "requirements": 86,
+  "screens": 220,
+  "all_screenshot_hashes_match_original": true,
+  "frozen_runtime_inputs_match": true,
+  "owned_delta_only": true,
+  "assigned_historical_defects": [
+    "T-1235",
+    "T-1236",
+    "T-1237"
+  ],
+  "unowned_defect_count": 0,
+  "summary_defect_line": "DEFECTS: none"
+}

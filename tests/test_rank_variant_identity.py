@@ -119,8 +119,14 @@ def test_synthetic_matching_parameter_cannot_hide_contradictory_sku_name(request
     assert card["constraint_status"] == {key: "conflict"}
 
 
-def test_synthetic_repeated_parameters_preserve_all_numeric_identity_evidence():
-    params = [parameter("не определено"), parameter("7.3"), parameter("6.2")]
+@pytest.mark.parametrize(
+    "requested,wrong,key,field",
+    [("7.3", "6.2", "version", "Версия"), ("2027", "2025", "year", "Year")],
+)
+def test_synthetic_repeated_parameters_preserve_all_numeric_identity_evidence(
+    requested, wrong, key, field
+):
+    params = [parameter(value, field) for value in ("не определено", requested, wrong)]
     product = Product(
         "synthetic:vault",
         "Synthetic Vault",
@@ -129,11 +135,11 @@ def test_synthetic_repeated_parameters_preserve_all_numeric_identity_evidence():
             synthetic_variant("correct", "Synthetic Vault", params[:2], price=80),
         ],
     )
-    card = search("Synthetic Vault 6.2", [product])["results"][0]
-    assert card["constraint_status"] == {"version": "conflict"}
-    card = search("Synthetic Vault 7.3", [product])["results"][0]
+    card = search(f"Synthetic Vault {wrong}", [product])["results"][0]
+    assert card["constraint_status"] == {key: "conflict"}
+    card = search(f"Synthetic Vault {requested}", [product])["results"][0]
     assert card["selected_sku"] == "correct"
-    assert card["constraint_status"] == {"version": "match"}
+    assert card["constraint_status"] == {key: "match"}
     assert product.variants[0].params == params
 
 
@@ -154,7 +160,8 @@ def test_genuine_csp_fixture_selects_explicit_5_before_4(genuine_catalog, suffix
         assert selected["sku"] == "411620"
         assert card["price"] == selected["price"] == 1850
     first_wrong = next(i for i, v in enumerate(card["variants"]) if "4.0" in v["name"])
-    assert all("4.0" not in v["name"] for v in card["variants"][:first_wrong])
+    last_match = max(i for i, v in enumerate(card["variants"]) if "5.0" in v["name"])
+    assert last_match < first_wrong
 
 
 @pytest.mark.parametrize(

@@ -161,22 +161,24 @@ def _constraint_status(variant: Variant, constraints: dict) -> dict[str, str]:
     for key, requested in constraints.items():
         verdict = "unknown"
         if key in {"version", "year"}:
-            values = _values(variant, r"верси|version" if key == "version" else r"год|верси")
+            values = _values(
+                variant, r"верси|version" if key == "version" else r"год|year|верси|version"
+            )
             if key == "version":
                 # Integer versions need explicit evidence: an unrelated seat count
                 # in the title must not become a version merely because it is numeric.
-                observed = (
-                    re.findall(r"\b\d+(?:\.\d+)*\b", values)
-                    if values
-                    else (
-                        re.findall(r"\b\d+\.\d+(?:\.\d+)*\b", name)
-                        + re.findall(r"\b(?:версия|версии|version)\s+(\d+(?:\.\d+)*)\b", name)
-                    )
+                observed = set(re.findall(r"\b\d+(?:\.\d+)*\b", values))
+                observed.update(re.findall(r"\b\d+\.\d+(?:\.\d+)*\b", name))
+                observed.update(
+                    re.findall(r"\b(?:версия|версии|version)\s+(\d+(?:\.\d+)*)\b", name)
                 )
             else:
-                observed = re.findall(r"\b20\d{2}\b", values or name)
+                observed = set(re.findall(r"(?<![\w.])20\d{2}(?![\w.])", values + " " + name))
+            # Placeholder parameters must not mask the SKU title. Combine both
+            # evidence sources, including repeated params; a matching number cannot
+            # erase an explicit contradiction elsewhere. Group names are not proof.
             if observed:
-                verdict = "match" if str(requested) in observed else "conflict"
+                verdict = "match" if observed == {str(requested)} else "conflict"
         elif key == "edition":
             verdict = _variant_edition(variant, requested)
         elif key == "duration_months":

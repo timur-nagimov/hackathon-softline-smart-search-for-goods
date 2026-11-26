@@ -47,3 +47,8 @@ On that Python 3.15.0a5 installation, the 10 new portability controls passed in
 The directly executed unchanged
 `test_a3_review_pair_reconstructs_both_complete_artifacts` also passed. No
 assertions were disabled; no original test, artifact or manifest was edited.
+
+After merging origin/main `d3af49f` via `31f7476`, the canonical
+`bash scripts/check.sh` passed ruff and all 4,503 tests in 430.18 seconds on
+Python 3.14.7, with one existing Starlette/httpx deprecation warning. The final
+diff contains only the three assigned paths; there is no shared wiring change.

@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import subprocess
+from datetime import UTC, datetime
 from pathlib import Path
 
 from search.build import load_products
@@ -177,6 +178,68 @@ def revision():
     return subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
 
 
+def summarize(plan, observations):
+    """Count only the current responses and their audit evidence."""
+    return {
+        "probes": len(observations),
+        "identities": len(plan["identities"]),
+        "product_cards": sum(len(o["actual"]["products"]) for o in observations),
+        "unknown_prices": sum(
+            c.get("price") is None for o in observations for c in o["actual"]["products"]
+        ),
+        "probe_issues": [
+            {"query": o["probe"]["query"], "issues": o["issues"]}
+            for o in observations
+            if o["issues"]
+        ],
+        "card_issues": [e for o in observations for e in o["sku_evidence"] if e["issues"]],
+    }
+
+
+def current_report(plan, observations, products, source):
+    summary = summarize(plan, observations)
+    probe_issues = sum(len(row["issues"]) for row in summary["probe_issues"])
+    card_issues = sum(len(row["issues"]) for row in summary["card_issues"])
+    supported = sum(not e["issues"] for o in observations for e in o["sku_evidence"])
+    coverage = []
+    for mode in ("full_name", "prefix", "short_prefix", "vendor"):
+        rows = [o for o in observations if o["probe"]["mode"] == mode]
+        coverage.append(f"| {mode} | {sum(o['target_present'] for o in rows)}/{len(rows)} |")
+    if probe_issues or card_issues:
+        conclusion = "Current checks found issues; inspect the recorded evidence below."
+    elif not observations or not summary["product_cards"]:
+        conclusion = "No displayed-card evidence; this run cannot establish card correctness."
+    else:
+        conclusion = (
+            "No automated audit issues in these current observations. "
+            "Manual specificity review has not been performed for this rerun."
+        )
+    report = (
+        "\n## Current run\n\n"
+        f"Observed at: `{datetime.now(UTC).isoformat()}`. Code revision: `{revision()}`.\n\n"
+        f"Source: `{source}`; {len(products)} products / "
+        f"{sum(len(p.variants) for p in products)} SKUs loaded. "
+        "The run command SHA-verifies consumer-owned ordinary source files before loading. "
+        f"Expected source hashes: `{json.dumps(plan['source_hashes'], sort_keys=True)}`.\n\n"
+        f"Current observations: {summary['probes']} probes, {summary['product_cards']} displayed "
+        f"cards, {summary['unknown_prices']} null prices, {probe_issues} probe issues, "
+        f"{card_issues} card issues. {supported} displayed card tuples match their own-product "
+        "SKU evidence. Duplicate identities and full-name failures are counted separately "
+        "as probe issues.\n\n"
+        f"{conclusion} Historical conclusions elsewhere in this document apply only to "
+        "their dated archived observations. No general catalogue quality, live commercial "
+        "validation or latency claim is made. Null prices stay unknown.\n\n"
+        "Short prefixes and vendor queries are ambiguous; target absence is descriptive. "
+        "Missing-edition returns require manual review.\n\n"
+        "| Probe type | Chosen target present |\n| --- | --- |\n"
+        + "\n".join(coverage)
+        + f"\n\n```json\n{encoded(summary)}```\n\n"
+        "Current query/category/product groups and supporting SKU rows:\n\n"
+        f"```json\n{encoded(observations)}```\n"
+    )
+    return report, summary
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("phase", choices=("freeze", "run"))
@@ -204,61 +267,8 @@ def main():
     if plan["source_hashes"] != {"feed.xml": FEED_SHA, "products.json": PRODUCTS_SHA}:
         raise ValueError("Plan source mismatch")
     observations = audit(plan, products)
-    summary = {
-        "probes": len(observations),
-        "identities": len(plan["identities"]),
-        "product_cards": sum(len(o["actual"]["products"]) for o in observations),
-        "unknown_prices": sum(e["unknown_price"] for o in observations for e in o["sku_evidence"]),
-        "probe_issues": [
-            {"query": o["probe"]["query"], "issues": o["issues"]}
-            for o in observations
-            if o["issues"]
-        ],
-        "card_issues": [e for o in observations for e in o["sku_evidence"] if e["issues"]],
-    }
-    text = text.split("\n## Observations", 1)[0]
-    coverage = []
-    for mode in ("full_name", "prefix", "short_prefix", "vendor"):
-        rows = [o for o in observations if o["probe"]["mode"] == mode]
-        coverage.append(f"| {mode} | {sum(o['target_present'] for o in rows)}/{len(rows)} |")
-    text += (
-        "\n## Observations\n\n"
-        f"Code revision: `{revision()}`. Full source: 12,538 products / 136,040 SKUs.\n\n"
-        "Consumer-owned ordinary copies in `data/suggestion-audit/` were SHA-verified before "
-        "loading. Expected hashes came independently from lead message #1577; source backup "
-        "was `lead-e2-a1006/.review/full-data/`. Feed: official SPEC Google Drive download, "
-        "catalogue 2026-11-25, acquired 2026-11-26 via T1013, copied through T1009 to lead. "
-        "Products: T1075 real build, revision `61da1002c346d89bddc5c61598832aeb27ff365a`, "
-        "2026-11-26T13:24:48Z; provenance in "
-        "`docs/qa/2026-11-26-1318/full-build-observations.json`. No SQLite or metadata "
-        "backup was supplied or used; this in-memory public entry point needs products only.\n\n"
-        "Frozen plan committed in `4e545b0` before the first call. "
-        "No evaluation queries, splits or labels were read.\n\n"
-        "| Probe type | Chosen target present |\n| --- | --- |\n" + "\n".join(coverage) + "\n\n"
-        "Command: `uv run --offline --no-sync python "
-        "scripts/audit_full_suggestion_evidence.py run`.\n\n"
-        "Short and half-name prefixes and vendor queries are ambiguous: absence of the selected "
-        "identity is descriptive, not a failure. Full names require the first product to have "
-        "the exact normalized catalogue name. Missing-edition controls require manual review "
-        "of every returned identity. SKU checks join by product key AND URL, then compare price "
-        "and image together; product-level image fallback is explicitly recorded. Null prices "
-        "stay unknown. No price is imputed.\n\n"
-        "Manual specificity review: Power2Go 13 and Лира-САПФИР 2026 selected SKU names "
-        "confirm those versions. Exchange Server 2019 returns its correct product group, "
-        "but selected SKU 1704 has a truncated name with no year and a placeholder version "
-        "parameter: SKU-year specificity is unverified, not a proven contradiction. "
-        "Prices/images here are feed evidence, not live commercial validation; image URLs "
-        "were compared without fetching images. The six missing Common Edition/MaxPatrol VM "
-        "controls all returned empty groups. The four correction controls record actual "
-        "suggestions below. No new actionable defect was identified in this sample; this "
-        "does not resolve or retest T1105 Microsoft suite/plan or T1107 switch-scope defects. "
-        "All 497 cards have distinct identity within their response and a matching own-product "
-        "SKU tuple, including the 133 null prices. These bounded correctness observations "
-        "make no general catalogue quality or latency claim.\n\n"
-        f"```json\n{encoded(summary)}```\n\n"
-        "Actual query/category/product groups and supporting SKU rows follow for every probe.\n\n"
-        f"```json\n{encoded(observations)}```\n"
-    )
+    report, summary = current_report(plan, observations, products, args.source)
+    text = text.split("\n## Current run", 1)[0] + report
     REPORT.write_text(text, encoding="utf-8")
     print(encoded(summary))
 

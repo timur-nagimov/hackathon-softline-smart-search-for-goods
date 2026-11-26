@@ -124,9 +124,10 @@ print("synthetic control passed; unavailable observation excluded")
 
 The one-shot exits; no server or network acquisition is started.
 
-Final repository validation: merged `origin/main` (already up to date at
-`0cb6dac`), then `bash scripts/check.sh`: ruff passed and **642 tests passed**
-in 20.86 seconds. Read the entire owned diff against the task contract;
+Final repository validation: initially `origin/main` was up to date at
+`0cb6dac`; ruff and 642 tests passed. Fetched and merged the subsequent main
+`ac6b588`, then reran `bash scripts/check.sh`: ruff passed and **645 tests passed**
+in 14.78 seconds. Read the entire owned diff against the task contract;
 `git diff --check` passed. A1 is covered by the independent fractions and
 unavailable-evidence assertions; A2 is covered by the coverage inventory, novel
 controls, provenance limits and reproducible public-entry command above.

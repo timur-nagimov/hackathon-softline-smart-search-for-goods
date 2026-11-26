@@ -9,6 +9,7 @@ Pytest checks harness delivery; the one-shot browser command checks interaction.
 import json
 import sys
 import threading
+import traceback
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
@@ -107,7 +108,16 @@ def browser_a1_interim_input_keys_and_obsolete_response(s):
 
 
 def browser_a1_visible_choice_and_queued_timer(s):
-    s.query.fill("候補 β")
+    s.query.fill("未送信 ζ")
+    s.event("compositionstart")
+    s.advance()
+    s.hidden("未送信 ζ")
+    assert s.calls() == []  # Invalidate an ordinary input's queued debounce.
+    s.event("input", "途中")  # Composition state also covers missing event flags.
+    s.advance()
+    assert s.calls() == []
+    s.event("compositionend", "候補 β")
+    s.event("input", "候補 β")
     s.advance()
     s.finish(s.request("/suggest", "候補 β"))
     s.expect(s.popup).to_be_visible()
@@ -215,6 +225,15 @@ def browser_a2_repeated_cancel_empty_and_ordinary_controls(s):
     s.page.locator("#search-form").evaluate("form => form.requestSubmit()")
     s.finish(s.request("/search", "ещё один ввод δ"))
     s.expect(s.page.locator("#results .card")).to_have_count(4)
+    # Losing focus after a commit must still cancel its queued suggestions.
+    before = s.calls()
+    s.event("compositionstart")
+    s.event("input", "離席 ζ", isComposing=True)
+    s.event("compositionend", "離席 ζ")
+    s.query.blur()
+    s.advance()
+    s.hidden("離席 ζ")
+    assert s.calls() == before
 
 
 def browser_check():
@@ -245,7 +264,7 @@ def browser_check():
                     assert not errors, errors
                     print(f"{check.__name__}: PASS")
                 except Exception as error:
-                    failures.append(f"{check.__name__}: {error}")
+                    failures.append(f"{check.__name__}: {error}\n{traceback.format_exc()}")
                     print(failures[-1])
                 finally:
                     for row in list(pending.values()):

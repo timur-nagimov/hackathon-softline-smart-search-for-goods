@@ -1,0 +1,158 @@
+{
+  "head": "eaa5dde8654b88ccbdcd3919dfc97309c4bd97ed",
+  "commands": {
+    "bad-port": {
+      "command": [
+        "bash",
+        "scripts/demo.sh",
+        "--port",
+        "0"
+      ],
+      "exit": 2,
+      "elapsed_seconds": 0.7136448749806732
+    },
+    "fixture-build": {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "-m",
+        "search.build",
+        "tests/fixtures/feed_sample.xml",
+        "--output",
+        "data/qa-fixture-index"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.4490488750161603
+    },
+    "full-build": {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "-m",
+        "search.build",
+        "data/feed.xml",
+        "--output",
+        "data/qa-full-build"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 34.56563941703644
+    },
+    "eval": {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "-m",
+        "search.eval",
+        "--split",
+        "test"
+      ],
+      "exit": 1,
+      "elapsed_seconds": 0.034116874914616346
+    },
+    "analytics": {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "-m",
+        "search.analytics"
+      ],
+      "exit": 1,
+      "elapsed_seconds": 0.029919165885075927
+    },
+    "catalog": {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "-m",
+        "search.catalog_audit",
+        "--index",
+        "data/index"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 9.237225541030057
+    },
+    "effect": {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "-m",
+        "search.effect",
+        "--index",
+        "data/index"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 4.152820707997307
+    }
+  },
+  "artifacts": {
+    "README.md": {
+      "exists": false
+    },
+    "docs/pitch.md": {
+      "exists": false
+    },
+    "reports/metrics.md": {
+      "exists": false
+    },
+    "reports/analytics.html": {
+      "exists": false
+    },
+    "data/eval/queries.csv": {
+      "exists": true,
+      "bytes": 172098,
+      "sha256": "c8f7c5f369a0f205c0f1249d47795555e2fd85c5c251f5383abcd9296884239c"
+    },
+    "tests/fixtures/feed_sample.xml": {
+      "exists": true,
+      "bytes": 4213999,
+      "sha256": "33f98a92f94d4fa871f8dc2ee99bbfda8f709eef32926c0d96cf9b1c2c99f678"
+    }
+  },
+  "full_build_metadata": {
+    "products": 12538,
+    "variants": 136040,
+    "products_by_type": {
+      "\u0441\u043e\u0444\u0442": 4413,
+      "\u044d\u043b\u0435\u043a\u0442\u0440\u043e\u043d\u0438\u043a\u0430": 8125
+    },
+    "source_bytes": 291988701,
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+    "source": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1169-e2-a1/data/feed.xml",
+    "catalog_date": "2026-11-25 14:12",
+    "elapsed_seconds": 34.21991470805369,
+    "peak_rss_bytes": 1603928064,
+    "fts_weights": [
+      0.0,
+      10.0,
+      5.0,
+      3.0,
+      2.0,
+      1.0
+    ],
+    "knowledge": {
+      "path": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1169-e2-a1/knowledge/aliases.yaml",
+      "status": "loaded",
+      "aliases_available": true,
+      "alias_count": 26,
+      "indexed_alias_count": 27
+    }
+  }
+}

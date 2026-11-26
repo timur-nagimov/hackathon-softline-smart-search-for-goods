@@ -1,0 +1,7 @@
+usage: python -m search.eval [-h] [--split {dev,test,all}] [--index INDEX]
+                             [--feed FEED] [--queries QUERIES]
+                             [--challenge CHALLENGE] [--knowledge KNOWLEDGE]
+                             [--baseline-cache BASELINE_CACHE]
+                             [--output OUTPUT] [--json-output JSON_OUTPUT]
+                             [--latency-samples LATENCY_SAMPLES]
+python -m search.eval: error: --latency-samples must be positive

@@ -1,0 +1,16 @@
+{
+  "requirements": 86,
+  "statuses": {
+    "working": 59,
+    "broken": 7,
+    "missing": 20
+  },
+  "status_links": "all exist",
+  "screens": 167,
+  "quality_sha256": "32acf9b1f348c013f0d3188d8f14454d022cf9ab7df9ca71214bf5fce00490c3",
+  "report_artifacts_current": 31,
+  "owned_scope": "all authored files owned",
+  "final_check": "ruff + 2153 passed, 193.71s",
+  "new_unowned_defects": 0,
+  "badge_fix_owner": "T-1177"
+}

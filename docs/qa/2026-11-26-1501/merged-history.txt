@@ -1,0 +1,16 @@
+e6be4dc Merge T-1148: Preserve fractional term and explicit user-count evidence
+39daff6 Merge T-1140: Demo check after 57 tasks
+b4c4725 Merge T-1145: Audit knowledge loader cache and evidence isolation
+fd4fc68 Merge T-1105: Preserve explicit Microsoft suite editions and 365 plans
+61ba34b Merge T-1147: Refuse empty fidelity audits and protect output aliases
+5b4e774 Merge T-1135: Verify real browser search and licence flows after API integration
+41e8a2f Merge T-1146: Audit unambiguous identity independence from catalog order
+4182f89 Merge T-1158: Make audit prose assertions independent of timestamp digits
+e543a1d Merge T-1151: Isolate demo smoke tests from ambient full-catalog data
+697ba31 Merge T-1123: Select SKU versions and years from variant evidence
+efbdcff Merge T-1133: Inventory genuine licence parameter names and units
+6cf4279 Merge T-1142: Derive suggestion audit conclusions from current observations
+0d12705 Merge T-1134: Audit XML text and external-entity boundaries
+bfc3a1d Merge T-1112: Make invalid index CLI errors concise and consistent
+c76e0bd Merge T-1014: FastAPI and single-page live search demo
+b097159 Merge T-1120: Audit full-feed indexed variant fidelity independently

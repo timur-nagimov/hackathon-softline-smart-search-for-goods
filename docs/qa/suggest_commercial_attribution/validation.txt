@@ -1,0 +1,26 @@
+T-1393 bounded validation, actual hostname 10.211.59.139-vpn.dhcp.yndx.net
+Base: ab5141a4559901e5c89a83eb837e9988637c30d8
+
+$ uv run --offline --no-sync pytest -q tests/test_suggest_commercial_attribution.py
+13 passed, 1 warning in 2.16s
+Warning: existing FastAPI/Starlette TestClient httpx deprecation.
+
+$ uv run --offline --no-sync ruff check tests/test_suggest_commercial_attribution.py docs/qa/suggest_commercial_attribution/probe.py
+All checks passed!
+
+$ uv run --offline --no-sync python docs/qa/suggest_commercial_attribution/probe.py
+29 public-entry observations passed; wrote observations.json
+The same existing TestClient deprecation warning was emitted.
+
+Artifact review: all 29 complete source/expected/actual tuples and all five
+source hashes validated. Full source/test/doc diff reviewed against A1/A2.
+
+$ git merge origin/main
+Already up to date.
+Local origin/main: ab5141a4559901e5c89a83eb837e9988637c30d8
+No network fetch: the contract prohibits network acquisition for this audit.
+
+Canonical bash scripts/check.sh: NOT RUN. Awaiting explicit actual-runner
+serial admission; lead message #4035 says the global main.checked gate is
+pending on ab5141a. No claim of full-suite success or current-main quality.
+T-1205 frontend currency rendering is still separately attributed.

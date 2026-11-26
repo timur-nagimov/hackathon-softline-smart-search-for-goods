@@ -1,0 +1,3468 @@
+{
+  "task": "T-1393",
+  "scope": "Entirely synthetic; no feed, market, frontend or latency certification",
+  "recorded_at": "2026-11-26T23:23:43.102115+00:00",
+  "hostname": "10.211.59.139-vpn.dhcp.yndx.net",
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "revision": "b29aa0acf47f833e19f76e15c4ca68fc2005badb",
+  "sha256": {
+    "tests/test_suggest_commercial_attribution.py": "a1adad706a6a4d412382861a14f5c2849b7bbabb42d62257a80fef73ca12546b",
+    "docs/qa/suggest_commercial_attribution/probe.py": "74ee70c52f88070f22499d79b9c1cb9f6feec9108ae06e0b90ab4019b2895c83",
+    "src/search/suggest.py": "c82f755dce80659db8440a454c0986cf654daa7edc6c87aebaf013f41511dbf7",
+    "src/search/api.py": "6283ed17200c9a752f75a33052c52c2421b96c4b0cf3cf53a7ef3dcabacfc3dd",
+    "src/search/models.py": "c3723d587994b8188c6610137556f6d9ca17d0dfd57b8bd32f418af487d962db"
+  },
+  "observations": [
+    {
+      "case": "mixed-fields",
+      "entry": "suggest",
+      "query": "Synthetic Lumen",
+      "input": {
+        "product_key": "synthetic:lumen",
+        "name": "Synthetic Lumen Suite",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [
+          "synthetic:tools"
+        ],
+        "category_path": [
+          "Synthetic tools"
+        ],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "synthetic:unavailable",
+            "name": "Synthetic Lumen USD 900",
+            "url": "https://example.test/lumen/usd-900",
+            "price": 1,
+            "oldprice": null,
+            "currency": "EUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:selected",
+            "name": "Synthetic Lumen RUB 700",
+            "url": "https://example.test/lumen/rub-700",
+            "price": 25,
+            "oldprice": null,
+            "currency": "USD",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:rub",
+            "name": "Synthetic Lumen EUR 1",
+            "url": "https://example.test/lumen/eur-1",
+            "price": 90,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unknown",
+            "name": "Synthetic Lumen CHF 0",
+            "url": "https://example.test/lumen/chf-0",
+            "price": null,
+            "oldprice": null,
+            "currency": "CHF",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": 1,
+        "available": true,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "expected": {
+        "sku": "synthetic:selected",
+        "price": 25,
+        "url": "https://example.test/lumen/rub-700",
+        "price_label": "25 USD",
+        "available_if_emitted": true,
+        "currency_if_emitted": "USD"
+      },
+      "actual": {
+        "queries": [
+          {
+            "query": "Synthetic Lumen Suite",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "synthetic:tools",
+            "name": "Synthetic tools"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "synthetic:lumen",
+            "name": "Synthetic Lumen Suite",
+            "price": 25,
+            "price_label": "25 USD",
+            "url": "https://example.test/lumen/rub-700",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "mixed-fields",
+      "entry": "GET /suggest (TestClient; no listening socket)",
+      "query": "Synthetic Lumen",
+      "input": {
+        "product_key": "synthetic:lumen",
+        "name": "Synthetic Lumen Suite",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [
+          "synthetic:tools"
+        ],
+        "category_path": [
+          "Synthetic tools"
+        ],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "synthetic:unavailable",
+            "name": "Synthetic Lumen USD 900",
+            "url": "https://example.test/lumen/usd-900",
+            "price": 1,
+            "oldprice": null,
+            "currency": "EUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:selected",
+            "name": "Synthetic Lumen RUB 700",
+            "url": "https://example.test/lumen/rub-700",
+            "price": 25,
+            "oldprice": null,
+            "currency": "USD",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:rub",
+            "name": "Synthetic Lumen EUR 1",
+            "url": "https://example.test/lumen/eur-1",
+            "price": 90,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unknown",
+            "name": "Synthetic Lumen CHF 0",
+            "url": "https://example.test/lumen/chf-0",
+            "price": null,
+            "oldprice": null,
+            "currency": "CHF",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": 1,
+        "available": true,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "expected": {
+        "sku": "synthetic:selected",
+        "price": 25,
+        "url": "https://example.test/lumen/rub-700",
+        "price_label": "25 USD",
+        "available_if_emitted": true,
+        "currency_if_emitted": "USD"
+      },
+      "actual": {
+        "queries": [
+          {
+            "query": "Synthetic Lumen Suite",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "synthetic:tools",
+            "name": "Synthetic tools"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "synthetic:lumen",
+            "name": "Synthetic Lumen Suite",
+            "price": 25,
+            "price_label": "25 USD",
+            "url": "https://example.test/lumen/rub-700",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "shared-url",
+      "entry": "suggest",
+      "query": "Synthetic Lumen",
+      "input": {
+        "product_key": "synthetic:lumen",
+        "name": "Synthetic Lumen Suite",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [
+          "synthetic:tools"
+        ],
+        "category_path": [
+          "Synthetic tools"
+        ],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "synthetic:unavailable",
+            "name": "Synthetic Lumen USD 900",
+            "url": "https://example.test/lumen/rub-700",
+            "price": 1,
+            "oldprice": null,
+            "currency": "EUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:selected",
+            "name": "Synthetic Lumen RUB 700",
+            "url": "https://example.test/lumen/rub-700",
+            "price": 25,
+            "oldprice": null,
+            "currency": "USD",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:rub",
+            "name": "Synthetic Lumen EUR 1",
+            "url": "https://example.test/lumen/eur-1",
+            "price": 90,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unknown",
+            "name": "Synthetic Lumen CHF 0",
+            "url": "https://example.test/lumen/chf-0",
+            "price": null,
+            "oldprice": null,
+            "currency": "CHF",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": 1,
+        "available": true,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "expected": {
+        "sku": "synthetic:selected",
+        "price": 25,
+        "url": "https://example.test/lumen/rub-700",
+        "price_label": "25 USD",
+        "available_if_emitted": true,
+        "currency_if_emitted": "USD"
+      },
+      "actual": {
+        "queries": [
+          {
+            "query": "Synthetic Lumen Suite",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "synthetic:tools",
+            "name": "Synthetic tools"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "synthetic:lumen",
+            "name": "Synthetic Lumen Suite",
+            "price": 25,
+            "price_label": "25 USD",
+            "url": "https://example.test/lumen/rub-700",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "all-unavailable",
+      "entry": "suggest",
+      "query": "Synthetic Lumen",
+      "input": {
+        "product_key": "synthetic:lumen",
+        "name": "Synthetic Lumen Suite",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [
+          "synthetic:tools"
+        ],
+        "category_path": [
+          "Synthetic tools"
+        ],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "synthetic:unavailable",
+            "name": "Synthetic Lumen USD 900",
+            "url": "https://example.test/lumen/usd-900",
+            "price": 1,
+            "oldprice": null,
+            "currency": "EUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:selected",
+            "name": "Synthetic Lumen RUB 700",
+            "url": "https://example.test/lumen/rub-700",
+            "price": 25,
+            "oldprice": null,
+            "currency": "USD",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:rub",
+            "name": "Synthetic Lumen EUR 1",
+            "url": "https://example.test/lumen/eur-1",
+            "price": 90,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unknown",
+            "name": "Synthetic Lumen CHF 0",
+            "url": "https://example.test/lumen/chf-0",
+            "price": null,
+            "oldprice": null,
+            "currency": "CHF",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": 1,
+        "available": false,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "expected": {
+        "sku": "synthetic:unavailable",
+        "price": 1,
+        "url": "https://example.test/lumen/usd-900",
+        "price_label": "1 EUR",
+        "available_if_emitted": false,
+        "currency_if_emitted": "EUR"
+      },
+      "actual": {
+        "queries": [
+          {
+            "query": "Synthetic Lumen Suite",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "synthetic:tools",
+            "name": "Synthetic tools"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "synthetic:lumen",
+            "name": "Synthetic Lumen Suite",
+            "price": 1,
+            "price_label": "1 EUR",
+            "url": "https://example.test/lumen/usd-900",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "only-available-price-unknown",
+      "entry": "suggest",
+      "query": "Synthetic Lumen",
+      "input": {
+        "product_key": "synthetic:lumen",
+        "name": "Synthetic Lumen Suite",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [
+          "synthetic:tools"
+        ],
+        "category_path": [
+          "Synthetic tools"
+        ],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "synthetic:unavailable",
+            "name": "Synthetic Lumen USD 900",
+            "url": "https://example.test/lumen/usd-900",
+            "price": 1,
+            "oldprice": null,
+            "currency": "EUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:selected",
+            "name": "Synthetic Lumen RUB 700",
+            "url": "https://example.test/lumen/rub-700",
+            "price": 25,
+            "oldprice": null,
+            "currency": "USD",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:rub",
+            "name": "Synthetic Lumen EUR 1",
+            "url": "https://example.test/lumen/eur-1",
+            "price": 90,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unknown",
+            "name": "Synthetic Lumen CHF 0",
+            "url": "https://example.test/lumen/chf-0",
+            "price": null,
+            "oldprice": null,
+            "currency": "CHF",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": 1,
+        "available": true,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "expected": {
+        "sku": "synthetic:unknown",
+        "price": null,
+        "url": "https://example.test/lumen/chf-0",
+        "price_label": "Цена по запросу",
+        "available_if_emitted": true,
+        "currency_if_emitted": "CHF"
+      },
+      "actual": {
+        "queries": [
+          {
+            "query": "Synthetic Lumen Suite",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "synthetic:tools",
+            "name": "Synthetic tools"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "synthetic:lumen",
+            "name": "Synthetic Lumen Suite",
+            "price": null,
+            "price_label": "Цена по запросу",
+            "url": "https://example.test/lumen/chf-0",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "source-order-00",
+      "entry": "suggest",
+      "query": "Synthetic Lumen",
+      "input": {
+        "product_key": "synthetic:lumen",
+        "name": "Synthetic Lumen Suite",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [
+          "synthetic:tools"
+        ],
+        "category_path": [
+          "Synthetic tools"
+        ],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "synthetic:unavailable",
+            "name": "Synthetic Lumen USD 900",
+            "url": "https://example.test/lumen/usd-900",
+            "price": 1,
+            "oldprice": null,
+            "currency": "EUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:selected",
+            "name": "Synthetic Lumen RUB 700",
+            "url": "https://example.test/lumen/rub-700",
+            "price": 25,
+            "oldprice": null,
+            "currency": "USD",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:rub",
+            "name": "Synthetic Lumen EUR 1",
+            "url": "https://example.test/lumen/eur-1",
+            "price": 90,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unknown",
+            "name": "Synthetic Lumen CHF 0",
+            "url": "https://example.test/lumen/chf-0",
+            "price": null,
+            "oldprice": null,
+            "currency": "CHF",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": 1,
+        "available": true,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "expected": {
+        "sku": "synthetic:selected",
+        "price": 25,
+        "url": "https://example.test/lumen/rub-700",
+        "price_label": "25 USD",
+        "available_if_emitted": true,
+        "currency_if_emitted": "USD"
+      },
+      "actual": {
+        "queries": [
+          {
+            "query": "Synthetic Lumen Suite",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "synthetic:tools",
+            "name": "Synthetic tools"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "synthetic:lumen",
+            "name": "Synthetic Lumen Suite",
+            "price": 25,
+            "price_label": "25 USD",
+            "url": "https://example.test/lumen/rub-700",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "source-order-01",
+      "entry": "suggest",
+      "query": "Synthetic Lumen",
+      "input": {
+        "product_key": "synthetic:lumen",
+        "name": "Synthetic Lumen Suite",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [
+          "synthetic:tools"
+        ],
+        "category_path": [
+          "Synthetic tools"
+        ],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "synthetic:unavailable",
+            "name": "Synthetic Lumen USD 900",
+            "url": "https://example.test/lumen/usd-900",
+            "price": 1,
+            "oldprice": null,
+            "currency": "EUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:selected",
+            "name": "Synthetic Lumen RUB 700",
+            "url": "https://example.test/lumen/rub-700",
+            "price": 25,
+            "oldprice": null,
+            "currency": "USD",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unknown",
+            "name": "Synthetic Lumen CHF 0",
+            "url": "https://example.test/lumen/chf-0",
+            "price": null,
+            "oldprice": null,
+            "currency": "CHF",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:rub",
+            "name": "Synthetic Lumen EUR 1",
+            "url": "https://example.test/lumen/eur-1",
+            "price": 90,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": 1,
+        "available": true,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "expected": {
+        "sku": "synthetic:selected",
+        "price": 25,
+        "url": "https://example.test/lumen/rub-700",
+        "price_label": "25 USD",
+        "available_if_emitted": true,
+        "currency_if_emitted": "USD"
+      },
+      "actual": {
+        "queries": [
+          {
+            "query": "Synthetic Lumen Suite",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "synthetic:tools",
+            "name": "Synthetic tools"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "synthetic:lumen",
+            "name": "Synthetic Lumen Suite",
+            "price": 25,
+            "price_label": "25 USD",
+            "url": "https://example.test/lumen/rub-700",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "source-order-02",
+      "entry": "suggest",
+      "query": "Synthetic Lumen",
+      "input": {
+        "product_key": "synthetic:lumen",
+        "name": "Synthetic Lumen Suite",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [
+          "synthetic:tools"
+        ],
+        "category_path": [
+          "Synthetic tools"
+        ],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "synthetic:unavailable",
+            "name": "Synthetic Lumen USD 900",
+            "url": "https://example.test/lumen/usd-900",
+            "price": 1,
+            "oldprice": null,
+            "currency": "EUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:rub",
+            "name": "Synthetic Lumen EUR 1",
+            "url": "https://example.test/lumen/eur-1",
+            "price": 90,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:selected",
+            "name": "Synthetic Lumen RUB 700",
+            "url": "https://example.test/lumen/rub-700",
+            "price": 25,
+            "oldprice": null,
+            "currency": "USD",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unknown",
+            "name": "Synthetic Lumen CHF 0",
+            "url": "https://example.test/lumen/chf-0",
+            "price": null,
+            "oldprice": null,
+            "currency": "CHF",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": 1,
+        "available": true,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "expected": {
+        "sku": "synthetic:selected",
+        "price": 25,
+        "url": "https://example.test/lumen/rub-700",
+        "price_label": "25 USD",
+        "available_if_emitted": true,
+        "currency_if_emitted": "USD"
+      },
+      "actual": {
+        "queries": [
+          {
+            "query": "Synthetic Lumen Suite",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "synthetic:tools",
+            "name": "Synthetic tools"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "synthetic:lumen",
+            "name": "Synthetic Lumen Suite",
+            "price": 25,
+            "price_label": "25 USD",
+            "url": "https://example.test/lumen/rub-700",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "source-order-03",
+      "entry": "suggest",
+      "query": "Synthetic Lumen",
+      "input": {
+        "product_key": "synthetic:lumen",
+        "name": "Synthetic Lumen Suite",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [
+          "synthetic:tools"
+        ],
+        "category_path": [
+          "Synthetic tools"
+        ],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "synthetic:unavailable",
+            "name": "Synthetic Lumen USD 900",
+            "url": "https://example.test/lumen/usd-900",
+            "price": 1,
+            "oldprice": null,
+            "currency": "EUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:rub",
+            "name": "Synthetic Lumen EUR 1",
+            "url": "https://example.test/lumen/eur-1",
+            "price": 90,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unknown",
+            "name": "Synthetic Lumen CHF 0",
+            "url": "https://example.test/lumen/chf-0",
+            "price": null,
+            "oldprice": null,
+            "currency": "CHF",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:selected",
+            "name": "Synthetic Lumen RUB 700",
+            "url": "https://example.test/lumen/rub-700",
+            "price": 25,
+            "oldprice": null,
+            "currency": "USD",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": 1,
+        "available": true,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "expected": {
+        "sku": "synthetic:selected",
+        "price": 25,
+        "url": "https://example.test/lumen/rub-700",
+        "price_label": "25 USD",
+        "available_if_emitted": true,
+        "currency_if_emitted": "USD"
+      },
+      "actual": {
+        "queries": [
+          {
+            "query": "Synthetic Lumen Suite",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "synthetic:tools",
+            "name": "Synthetic tools"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "synthetic:lumen",
+            "name": "Synthetic Lumen Suite",
+            "price": 25,
+            "price_label": "25 USD",
+            "url": "https://example.test/lumen/rub-700",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "source-order-04",
+      "entry": "suggest",
+      "query": "Synthetic Lumen",
+      "input": {
+        "product_key": "synthetic:lumen",
+        "name": "Synthetic Lumen Suite",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [
+          "synthetic:tools"
+        ],
+        "category_path": [
+          "Synthetic tools"
+        ],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "synthetic:unavailable",
+            "name": "Synthetic Lumen USD 900",
+            "url": "https://example.test/lumen/usd-900",
+            "price": 1,
+            "oldprice": null,
+            "currency": "EUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unknown",
+            "name": "Synthetic Lumen CHF 0",
+            "url": "https://example.test/lumen/chf-0",
+            "price": null,
+            "oldprice": null,
+            "currency": "CHF",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:selected",
+            "name": "Synthetic Lumen RUB 700",
+            "url": "https://example.test/lumen/rub-700",
+            "price": 25,
+            "oldprice": null,
+            "currency": "USD",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:rub",
+            "name": "Synthetic Lumen EUR 1",
+            "url": "https://example.test/lumen/eur-1",
+            "price": 90,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": 1,
+        "available": true,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "expected": {
+        "sku": "synthetic:selected",
+        "price": 25,
+        "url": "https://example.test/lumen/rub-700",
+        "price_label": "25 USD",
+        "available_if_emitted": true,
+        "currency_if_emitted": "USD"
+      },
+      "actual": {
+        "queries": [
+          {
+            "query": "Synthetic Lumen Suite",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "synthetic:tools",
+            "name": "Synthetic tools"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "synthetic:lumen",
+            "name": "Synthetic Lumen Suite",
+            "price": 25,
+            "price_label": "25 USD",
+            "url": "https://example.test/lumen/rub-700",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "source-order-05",
+      "entry": "suggest",
+      "query": "Synthetic Lumen",
+      "input": {
+        "product_key": "synthetic:lumen",
+        "name": "Synthetic Lumen Suite",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [
+          "synthetic:tools"
+        ],
+        "category_path": [
+          "Synthetic tools"
+        ],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "synthetic:unavailable",
+            "name": "Synthetic Lumen USD 900",
+            "url": "https://example.test/lumen/usd-900",
+            "price": 1,
+            "oldprice": null,
+            "currency": "EUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unknown",
+            "name": "Synthetic Lumen CHF 0",
+            "url": "https://example.test/lumen/chf-0",
+            "price": null,
+            "oldprice": null,
+            "currency": "CHF",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:rub",
+            "name": "Synthetic Lumen EUR 1",
+            "url": "https://example.test/lumen/eur-1",
+            "price": 90,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:selected",
+            "name": "Synthetic Lumen RUB 700",
+            "url": "https://example.test/lumen/rub-700",
+            "price": 25,
+            "oldprice": null,
+            "currency": "USD",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": 1,
+        "available": true,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "expected": {
+        "sku": "synthetic:selected",
+        "price": 25,
+        "url": "https://example.test/lumen/rub-700",
+        "price_label": "25 USD",
+        "available_if_emitted": true,
+        "currency_if_emitted": "USD"
+      },
+      "actual": {
+        "queries": [
+          {
+            "query": "Synthetic Lumen Suite",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "synthetic:tools",
+            "name": "Synthetic tools"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "synthetic:lumen",
+            "name": "Synthetic Lumen Suite",
+            "price": 25,
+            "price_label": "25 USD",
+            "url": "https://example.test/lumen/rub-700",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "source-order-06",
+      "entry": "suggest",
+      "query": "Synthetic Lumen",
+      "input": {
+        "product_key": "synthetic:lumen",
+        "name": "Synthetic Lumen Suite",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [
+          "synthetic:tools"
+        ],
+        "category_path": [
+          "Synthetic tools"
+        ],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "synthetic:selected",
+            "name": "Synthetic Lumen RUB 700",
+            "url": "https://example.test/lumen/rub-700",
+            "price": 25,
+            "oldprice": null,
+            "currency": "USD",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unavailable",
+            "name": "Synthetic Lumen USD 900",
+            "url": "https://example.test/lumen/usd-900",
+            "price": 1,
+            "oldprice": null,
+            "currency": "EUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:rub",
+            "name": "Synthetic Lumen EUR 1",
+            "url": "https://example.test/lumen/eur-1",
+            "price": 90,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unknown",
+            "name": "Synthetic Lumen CHF 0",
+            "url": "https://example.test/lumen/chf-0",
+            "price": null,
+            "oldprice": null,
+            "currency": "CHF",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": 1,
+        "available": true,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "expected": {
+        "sku": "synthetic:selected",
+        "price": 25,
+        "url": "https://example.test/lumen/rub-700",
+        "price_label": "25 USD",
+        "available_if_emitted": true,
+        "currency_if_emitted": "USD"
+      },
+      "actual": {
+        "queries": [
+          {
+            "query": "Synthetic Lumen Suite",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "synthetic:tools",
+            "name": "Synthetic tools"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "synthetic:lumen",
+            "name": "Synthetic Lumen Suite",
+            "price": 25,
+            "price_label": "25 USD",
+            "url": "https://example.test/lumen/rub-700",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "source-order-07",
+      "entry": "suggest",
+      "query": "Synthetic Lumen",
+      "input": {
+        "product_key": "synthetic:lumen",
+        "name": "Synthetic Lumen Suite",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [
+          "synthetic:tools"
+        ],
+        "category_path": [
+          "Synthetic tools"
+        ],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "synthetic:selected",
+            "name": "Synthetic Lumen RUB 700",
+            "url": "https://example.test/lumen/rub-700",
+            "price": 25,
+            "oldprice": null,
+            "currency": "USD",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unavailable",
+            "name": "Synthetic Lumen USD 900",
+            "url": "https://example.test/lumen/usd-900",
+            "price": 1,
+            "oldprice": null,
+            "currency": "EUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unknown",
+            "name": "Synthetic Lumen CHF 0",
+            "url": "https://example.test/lumen/chf-0",
+            "price": null,
+            "oldprice": null,
+            "currency": "CHF",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:rub",
+            "name": "Synthetic Lumen EUR 1",
+            "url": "https://example.test/lumen/eur-1",
+            "price": 90,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": 1,
+        "available": true,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "expected": {
+        "sku": "synthetic:selected",
+        "price": 25,
+        "url": "https://example.test/lumen/rub-700",
+        "price_label": "25 USD",
+        "available_if_emitted": true,
+        "currency_if_emitted": "USD"
+      },
+      "actual": {
+        "queries": [
+          {
+            "query": "Synthetic Lumen Suite",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "synthetic:tools",
+            "name": "Synthetic tools"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "synthetic:lumen",
+            "name": "Synthetic Lumen Suite",
+            "price": 25,
+            "price_label": "25 USD",
+            "url": "https://example.test/lumen/rub-700",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "source-order-08",
+      "entry": "suggest",
+      "query": "Synthetic Lumen",
+      "input": {
+        "product_key": "synthetic:lumen",
+        "name": "Synthetic Lumen Suite",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [
+          "synthetic:tools"
+        ],
+        "category_path": [
+          "Synthetic tools"
+        ],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "synthetic:selected",
+            "name": "Synthetic Lumen RUB 700",
+            "url": "https://example.test/lumen/rub-700",
+            "price": 25,
+            "oldprice": null,
+            "currency": "USD",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:rub",
+            "name": "Synthetic Lumen EUR 1",
+            "url": "https://example.test/lumen/eur-1",
+            "price": 90,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unavailable",
+            "name": "Synthetic Lumen USD 900",
+            "url": "https://example.test/lumen/usd-900",
+            "price": 1,
+            "oldprice": null,
+            "currency": "EUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unknown",
+            "name": "Synthetic Lumen CHF 0",
+            "url": "https://example.test/lumen/chf-0",
+            "price": null,
+            "oldprice": null,
+            "currency": "CHF",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": 1,
+        "available": true,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "expected": {
+        "sku": "synthetic:selected",
+        "price": 25,
+        "url": "https://example.test/lumen/rub-700",
+        "price_label": "25 USD",
+        "available_if_emitted": true,
+        "currency_if_emitted": "USD"
+      },
+      "actual": {
+        "queries": [
+          {
+            "query": "Synthetic Lumen Suite",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "synthetic:tools",
+            "name": "Synthetic tools"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "synthetic:lumen",
+            "name": "Synthetic Lumen Suite",
+            "price": 25,
+            "price_label": "25 USD",
+            "url": "https://example.test/lumen/rub-700",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "source-order-09",
+      "entry": "suggest",
+      "query": "Synthetic Lumen",
+      "input": {
+        "product_key": "synthetic:lumen",
+        "name": "Synthetic Lumen Suite",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [
+          "synthetic:tools"
+        ],
+        "category_path": [
+          "Synthetic tools"
+        ],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "synthetic:selected",
+            "name": "Synthetic Lumen RUB 700",
+            "url": "https://example.test/lumen/rub-700",
+            "price": 25,
+            "oldprice": null,
+            "currency": "USD",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:rub",
+            "name": "Synthetic Lumen EUR 1",
+            "url": "https://example.test/lumen/eur-1",
+            "price": 90,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unknown",
+            "name": "Synthetic Lumen CHF 0",
+            "url": "https://example.test/lumen/chf-0",
+            "price": null,
+            "oldprice": null,
+            "currency": "CHF",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unavailable",
+            "name": "Synthetic Lumen USD 900",
+            "url": "https://example.test/lumen/usd-900",
+            "price": 1,
+            "oldprice": null,
+            "currency": "EUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": 1,
+        "available": true,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "expected": {
+        "sku": "synthetic:selected",
+        "price": 25,
+        "url": "https://example.test/lumen/rub-700",
+        "price_label": "25 USD",
+        "available_if_emitted": true,
+        "currency_if_emitted": "USD"
+      },
+      "actual": {
+        "queries": [
+          {
+            "query": "Synthetic Lumen Suite",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "synthetic:tools",
+            "name": "Synthetic tools"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "synthetic:lumen",
+            "name": "Synthetic Lumen Suite",
+            "price": 25,
+            "price_label": "25 USD",
+            "url": "https://example.test/lumen/rub-700",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "source-order-10",
+      "entry": "suggest",
+      "query": "Synthetic Lumen",
+      "input": {
+        "product_key": "synthetic:lumen",
+        "name": "Synthetic Lumen Suite",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [
+          "synthetic:tools"
+        ],
+        "category_path": [
+          "Synthetic tools"
+        ],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "synthetic:selected",
+            "name": "Synthetic Lumen RUB 700",
+            "url": "https://example.test/lumen/rub-700",
+            "price": 25,
+            "oldprice": null,
+            "currency": "USD",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unknown",
+            "name": "Synthetic Lumen CHF 0",
+            "url": "https://example.test/lumen/chf-0",
+            "price": null,
+            "oldprice": null,
+            "currency": "CHF",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unavailable",
+            "name": "Synthetic Lumen USD 900",
+            "url": "https://example.test/lumen/usd-900",
+            "price": 1,
+            "oldprice": null,
+            "currency": "EUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:rub",
+            "name": "Synthetic Lumen EUR 1",
+            "url": "https://example.test/lumen/eur-1",
+            "price": 90,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": 1,
+        "available": true,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "expected": {
+        "sku": "synthetic:selected",
+        "price": 25,
+        "url": "https://example.test/lumen/rub-700",
+        "price_label": "25 USD",
+        "available_if_emitted": true,
+        "currency_if_emitted": "USD"
+      },
+      "actual": {
+        "queries": [
+          {
+            "query": "Synthetic Lumen Suite",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "synthetic:tools",
+            "name": "Synthetic tools"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "synthetic:lumen",
+            "name": "Synthetic Lumen Suite",
+            "price": 25,
+            "price_label": "25 USD",
+            "url": "https://example.test/lumen/rub-700",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "source-order-11",
+      "entry": "suggest",
+      "query": "Synthetic Lumen",
+      "input": {
+        "product_key": "synthetic:lumen",
+        "name": "Synthetic Lumen Suite",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [
+          "synthetic:tools"
+        ],
+        "category_path": [
+          "Synthetic tools"
+        ],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "synthetic:selected",
+            "name": "Synthetic Lumen RUB 700",
+            "url": "https://example.test/lumen/rub-700",
+            "price": 25,
+            "oldprice": null,
+            "currency": "USD",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unknown",
+            "name": "Synthetic Lumen CHF 0",
+            "url": "https://example.test/lumen/chf-0",
+            "price": null,
+            "oldprice": null,
+            "currency": "CHF",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:rub",
+            "name": "Synthetic Lumen EUR 1",
+            "url": "https://example.test/lumen/eur-1",
+            "price": 90,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unavailable",
+            "name": "Synthetic Lumen USD 900",
+            "url": "https://example.test/lumen/usd-900",
+            "price": 1,
+            "oldprice": null,
+            "currency": "EUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": 1,
+        "available": true,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "expected": {
+        "sku": "synthetic:selected",
+        "price": 25,
+        "url": "https://example.test/lumen/rub-700",
+        "price_label": "25 USD",
+        "available_if_emitted": true,
+        "currency_if_emitted": "USD"
+      },
+      "actual": {
+        "queries": [
+          {
+            "query": "Synthetic Lumen Suite",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "synthetic:tools",
+            "name": "Synthetic tools"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "synthetic:lumen",
+            "name": "Synthetic Lumen Suite",
+            "price": 25,
+            "price_label": "25 USD",
+            "url": "https://example.test/lumen/rub-700",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "source-order-12",
+      "entry": "suggest",
+      "query": "Synthetic Lumen",
+      "input": {
+        "product_key": "synthetic:lumen",
+        "name": "Synthetic Lumen Suite",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [
+          "synthetic:tools"
+        ],
+        "category_path": [
+          "Synthetic tools"
+        ],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "synthetic:rub",
+            "name": "Synthetic Lumen EUR 1",
+            "url": "https://example.test/lumen/eur-1",
+            "price": 90,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unavailable",
+            "name": "Synthetic Lumen USD 900",
+            "url": "https://example.test/lumen/usd-900",
+            "price": 1,
+            "oldprice": null,
+            "currency": "EUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:selected",
+            "name": "Synthetic Lumen RUB 700",
+            "url": "https://example.test/lumen/rub-700",
+            "price": 25,
+            "oldprice": null,
+            "currency": "USD",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unknown",
+            "name": "Synthetic Lumen CHF 0",
+            "url": "https://example.test/lumen/chf-0",
+            "price": null,
+            "oldprice": null,
+            "currency": "CHF",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": 1,
+        "available": true,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "expected": {
+        "sku": "synthetic:selected",
+        "price": 25,
+        "url": "https://example.test/lumen/rub-700",
+        "price_label": "25 USD",
+        "available_if_emitted": true,
+        "currency_if_emitted": "USD"
+      },
+      "actual": {
+        "queries": [
+          {
+            "query": "Synthetic Lumen Suite",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "synthetic:tools",
+            "name": "Synthetic tools"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "synthetic:lumen",
+            "name": "Synthetic Lumen Suite",
+            "price": 25,
+            "price_label": "25 USD",
+            "url": "https://example.test/lumen/rub-700",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "source-order-13",
+      "entry": "suggest",
+      "query": "Synthetic Lumen",
+      "input": {
+        "product_key": "synthetic:lumen",
+        "name": "Synthetic Lumen Suite",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [
+          "synthetic:tools"
+        ],
+        "category_path": [
+          "Synthetic tools"
+        ],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "synthetic:rub",
+            "name": "Synthetic Lumen EUR 1",
+            "url": "https://example.test/lumen/eur-1",
+            "price": 90,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unavailable",
+            "name": "Synthetic Lumen USD 900",
+            "url": "https://example.test/lumen/usd-900",
+            "price": 1,
+            "oldprice": null,
+            "currency": "EUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unknown",
+            "name": "Synthetic Lumen CHF 0",
+            "url": "https://example.test/lumen/chf-0",
+            "price": null,
+            "oldprice": null,
+            "currency": "CHF",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:selected",
+            "name": "Synthetic Lumen RUB 700",
+            "url": "https://example.test/lumen/rub-700",
+            "price": 25,
+            "oldprice": null,
+            "currency": "USD",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": 1,
+        "available": true,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "expected": {
+        "sku": "synthetic:selected",
+        "price": 25,
+        "url": "https://example.test/lumen/rub-700",
+        "price_label": "25 USD",
+        "available_if_emitted": true,
+        "currency_if_emitted": "USD"
+      },
+      "actual": {
+        "queries": [
+          {
+            "query": "Synthetic Lumen Suite",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "synthetic:tools",
+            "name": "Synthetic tools"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "synthetic:lumen",
+            "name": "Synthetic Lumen Suite",
+            "price": 25,
+            "price_label": "25 USD",
+            "url": "https://example.test/lumen/rub-700",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "source-order-14",
+      "entry": "suggest",
+      "query": "Synthetic Lumen",
+      "input": {
+        "product_key": "synthetic:lumen",
+        "name": "Synthetic Lumen Suite",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [
+          "synthetic:tools"
+        ],
+        "category_path": [
+          "Synthetic tools"
+        ],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "synthetic:rub",
+            "name": "Synthetic Lumen EUR 1",
+            "url": "https://example.test/lumen/eur-1",
+            "price": 90,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:selected",
+            "name": "Synthetic Lumen RUB 700",
+            "url": "https://example.test/lumen/rub-700",
+            "price": 25,
+            "oldprice": null,
+            "currency": "USD",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unavailable",
+            "name": "Synthetic Lumen USD 900",
+            "url": "https://example.test/lumen/usd-900",
+            "price": 1,
+            "oldprice": null,
+            "currency": "EUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unknown",
+            "name": "Synthetic Lumen CHF 0",
+            "url": "https://example.test/lumen/chf-0",
+            "price": null,
+            "oldprice": null,
+            "currency": "CHF",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": 1,
+        "available": true,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "expected": {
+        "sku": "synthetic:selected",
+        "price": 25,
+        "url": "https://example.test/lumen/rub-700",
+        "price_label": "25 USD",
+        "available_if_emitted": true,
+        "currency_if_emitted": "USD"
+      },
+      "actual": {
+        "queries": [
+          {
+            "query": "Synthetic Lumen Suite",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "synthetic:tools",
+            "name": "Synthetic tools"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "synthetic:lumen",
+            "name": "Synthetic Lumen Suite",
+            "price": 25,
+            "price_label": "25 USD",
+            "url": "https://example.test/lumen/rub-700",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "source-order-15",
+      "entry": "suggest",
+      "query": "Synthetic Lumen",
+      "input": {
+        "product_key": "synthetic:lumen",
+        "name": "Synthetic Lumen Suite",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [
+          "synthetic:tools"
+        ],
+        "category_path": [
+          "Synthetic tools"
+        ],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "synthetic:rub",
+            "name": "Synthetic Lumen EUR 1",
+            "url": "https://example.test/lumen/eur-1",
+            "price": 90,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:selected",
+            "name": "Synthetic Lumen RUB 700",
+            "url": "https://example.test/lumen/rub-700",
+            "price": 25,
+            "oldprice": null,
+            "currency": "USD",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unknown",
+            "name": "Synthetic Lumen CHF 0",
+            "url": "https://example.test/lumen/chf-0",
+            "price": null,
+            "oldprice": null,
+            "currency": "CHF",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unavailable",
+            "name": "Synthetic Lumen USD 900",
+            "url": "https://example.test/lumen/usd-900",
+            "price": 1,
+            "oldprice": null,
+            "currency": "EUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": 1,
+        "available": true,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "expected": {
+        "sku": "synthetic:selected",
+        "price": 25,
+        "url": "https://example.test/lumen/rub-700",
+        "price_label": "25 USD",
+        "available_if_emitted": true,
+        "currency_if_emitted": "USD"
+      },
+      "actual": {
+        "queries": [
+          {
+            "query": "Synthetic Lumen Suite",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "synthetic:tools",
+            "name": "Synthetic tools"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "synthetic:lumen",
+            "name": "Synthetic Lumen Suite",
+            "price": 25,
+            "price_label": "25 USD",
+            "url": "https://example.test/lumen/rub-700",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "source-order-16",
+      "entry": "suggest",
+      "query": "Synthetic Lumen",
+      "input": {
+        "product_key": "synthetic:lumen",
+        "name": "Synthetic Lumen Suite",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [
+          "synthetic:tools"
+        ],
+        "category_path": [
+          "Synthetic tools"
+        ],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "synthetic:rub",
+            "name": "Synthetic Lumen EUR 1",
+            "url": "https://example.test/lumen/eur-1",
+            "price": 90,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unknown",
+            "name": "Synthetic Lumen CHF 0",
+            "url": "https://example.test/lumen/chf-0",
+            "price": null,
+            "oldprice": null,
+            "currency": "CHF",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unavailable",
+            "name": "Synthetic Lumen USD 900",
+            "url": "https://example.test/lumen/usd-900",
+            "price": 1,
+            "oldprice": null,
+            "currency": "EUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:selected",
+            "name": "Synthetic Lumen RUB 700",
+            "url": "https://example.test/lumen/rub-700",
+            "price": 25,
+            "oldprice": null,
+            "currency": "USD",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": 1,
+        "available": true,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "expected": {
+        "sku": "synthetic:selected",
+        "price": 25,
+        "url": "https://example.test/lumen/rub-700",
+        "price_label": "25 USD",
+        "available_if_emitted": true,
+        "currency_if_emitted": "USD"
+      },
+      "actual": {
+        "queries": [
+          {
+            "query": "Synthetic Lumen Suite",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "synthetic:tools",
+            "name": "Synthetic tools"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "synthetic:lumen",
+            "name": "Synthetic Lumen Suite",
+            "price": 25,
+            "price_label": "25 USD",
+            "url": "https://example.test/lumen/rub-700",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "source-order-17",
+      "entry": "suggest",
+      "query": "Synthetic Lumen",
+      "input": {
+        "product_key": "synthetic:lumen",
+        "name": "Synthetic Lumen Suite",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [
+          "synthetic:tools"
+        ],
+        "category_path": [
+          "Synthetic tools"
+        ],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "synthetic:rub",
+            "name": "Synthetic Lumen EUR 1",
+            "url": "https://example.test/lumen/eur-1",
+            "price": 90,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unknown",
+            "name": "Synthetic Lumen CHF 0",
+            "url": "https://example.test/lumen/chf-0",
+            "price": null,
+            "oldprice": null,
+            "currency": "CHF",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:selected",
+            "name": "Synthetic Lumen RUB 700",
+            "url": "https://example.test/lumen/rub-700",
+            "price": 25,
+            "oldprice": null,
+            "currency": "USD",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unavailable",
+            "name": "Synthetic Lumen USD 900",
+            "url": "https://example.test/lumen/usd-900",
+            "price": 1,
+            "oldprice": null,
+            "currency": "EUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": 1,
+        "available": true,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "expected": {
+        "sku": "synthetic:selected",
+        "price": 25,
+        "url": "https://example.test/lumen/rub-700",
+        "price_label": "25 USD",
+        "available_if_emitted": true,
+        "currency_if_emitted": "USD"
+      },
+      "actual": {
+        "queries": [
+          {
+            "query": "Synthetic Lumen Suite",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "synthetic:tools",
+            "name": "Synthetic tools"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "synthetic:lumen",
+            "name": "Synthetic Lumen Suite",
+            "price": 25,
+            "price_label": "25 USD",
+            "url": "https://example.test/lumen/rub-700",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "source-order-18",
+      "entry": "suggest",
+      "query": "Synthetic Lumen",
+      "input": {
+        "product_key": "synthetic:lumen",
+        "name": "Synthetic Lumen Suite",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [
+          "synthetic:tools"
+        ],
+        "category_path": [
+          "Synthetic tools"
+        ],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "synthetic:unknown",
+            "name": "Synthetic Lumen CHF 0",
+            "url": "https://example.test/lumen/chf-0",
+            "price": null,
+            "oldprice": null,
+            "currency": "CHF",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unavailable",
+            "name": "Synthetic Lumen USD 900",
+            "url": "https://example.test/lumen/usd-900",
+            "price": 1,
+            "oldprice": null,
+            "currency": "EUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:selected",
+            "name": "Synthetic Lumen RUB 700",
+            "url": "https://example.test/lumen/rub-700",
+            "price": 25,
+            "oldprice": null,
+            "currency": "USD",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:rub",
+            "name": "Synthetic Lumen EUR 1",
+            "url": "https://example.test/lumen/eur-1",
+            "price": 90,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": 1,
+        "available": true,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "expected": {
+        "sku": "synthetic:selected",
+        "price": 25,
+        "url": "https://example.test/lumen/rub-700",
+        "price_label": "25 USD",
+        "available_if_emitted": true,
+        "currency_if_emitted": "USD"
+      },
+      "actual": {
+        "queries": [
+          {
+            "query": "Synthetic Lumen Suite",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "synthetic:tools",
+            "name": "Synthetic tools"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "synthetic:lumen",
+            "name": "Synthetic Lumen Suite",
+            "price": 25,
+            "price_label": "25 USD",
+            "url": "https://example.test/lumen/rub-700",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "source-order-19",
+      "entry": "suggest",
+      "query": "Synthetic Lumen",
+      "input": {
+        "product_key": "synthetic:lumen",
+        "name": "Synthetic Lumen Suite",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [
+          "synthetic:tools"
+        ],
+        "category_path": [
+          "Synthetic tools"
+        ],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "synthetic:unknown",
+            "name": "Synthetic Lumen CHF 0",
+            "url": "https://example.test/lumen/chf-0",
+            "price": null,
+            "oldprice": null,
+            "currency": "CHF",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unavailable",
+            "name": "Synthetic Lumen USD 900",
+            "url": "https://example.test/lumen/usd-900",
+            "price": 1,
+            "oldprice": null,
+            "currency": "EUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:rub",
+            "name": "Synthetic Lumen EUR 1",
+            "url": "https://example.test/lumen/eur-1",
+            "price": 90,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:selected",
+            "name": "Synthetic Lumen RUB 700",
+            "url": "https://example.test/lumen/rub-700",
+            "price": 25,
+            "oldprice": null,
+            "currency": "USD",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": 1,
+        "available": true,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "expected": {
+        "sku": "synthetic:selected",
+        "price": 25,
+        "url": "https://example.test/lumen/rub-700",
+        "price_label": "25 USD",
+        "available_if_emitted": true,
+        "currency_if_emitted": "USD"
+      },
+      "actual": {
+        "queries": [
+          {
+            "query": "Synthetic Lumen Suite",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "synthetic:tools",
+            "name": "Synthetic tools"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "synthetic:lumen",
+            "name": "Synthetic Lumen Suite",
+            "price": 25,
+            "price_label": "25 USD",
+            "url": "https://example.test/lumen/rub-700",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "source-order-20",
+      "entry": "suggest",
+      "query": "Synthetic Lumen",
+      "input": {
+        "product_key": "synthetic:lumen",
+        "name": "Synthetic Lumen Suite",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [
+          "synthetic:tools"
+        ],
+        "category_path": [
+          "Synthetic tools"
+        ],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "synthetic:unknown",
+            "name": "Synthetic Lumen CHF 0",
+            "url": "https://example.test/lumen/chf-0",
+            "price": null,
+            "oldprice": null,
+            "currency": "CHF",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:selected",
+            "name": "Synthetic Lumen RUB 700",
+            "url": "https://example.test/lumen/rub-700",
+            "price": 25,
+            "oldprice": null,
+            "currency": "USD",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unavailable",
+            "name": "Synthetic Lumen USD 900",
+            "url": "https://example.test/lumen/usd-900",
+            "price": 1,
+            "oldprice": null,
+            "currency": "EUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:rub",
+            "name": "Synthetic Lumen EUR 1",
+            "url": "https://example.test/lumen/eur-1",
+            "price": 90,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": 1,
+        "available": true,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "expected": {
+        "sku": "synthetic:selected",
+        "price": 25,
+        "url": "https://example.test/lumen/rub-700",
+        "price_label": "25 USD",
+        "available_if_emitted": true,
+        "currency_if_emitted": "USD"
+      },
+      "actual": {
+        "queries": [
+          {
+            "query": "Synthetic Lumen Suite",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "synthetic:tools",
+            "name": "Synthetic tools"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "synthetic:lumen",
+            "name": "Synthetic Lumen Suite",
+            "price": 25,
+            "price_label": "25 USD",
+            "url": "https://example.test/lumen/rub-700",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "source-order-21",
+      "entry": "suggest",
+      "query": "Synthetic Lumen",
+      "input": {
+        "product_key": "synthetic:lumen",
+        "name": "Synthetic Lumen Suite",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [
+          "synthetic:tools"
+        ],
+        "category_path": [
+          "Synthetic tools"
+        ],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "synthetic:unknown",
+            "name": "Synthetic Lumen CHF 0",
+            "url": "https://example.test/lumen/chf-0",
+            "price": null,
+            "oldprice": null,
+            "currency": "CHF",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:selected",
+            "name": "Synthetic Lumen RUB 700",
+            "url": "https://example.test/lumen/rub-700",
+            "price": 25,
+            "oldprice": null,
+            "currency": "USD",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:rub",
+            "name": "Synthetic Lumen EUR 1",
+            "url": "https://example.test/lumen/eur-1",
+            "price": 90,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unavailable",
+            "name": "Synthetic Lumen USD 900",
+            "url": "https://example.test/lumen/usd-900",
+            "price": 1,
+            "oldprice": null,
+            "currency": "EUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": 1,
+        "available": true,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "expected": {
+        "sku": "synthetic:selected",
+        "price": 25,
+        "url": "https://example.test/lumen/rub-700",
+        "price_label": "25 USD",
+        "available_if_emitted": true,
+        "currency_if_emitted": "USD"
+      },
+      "actual": {
+        "queries": [
+          {
+            "query": "Synthetic Lumen Suite",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "synthetic:tools",
+            "name": "Synthetic tools"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "synthetic:lumen",
+            "name": "Synthetic Lumen Suite",
+            "price": 25,
+            "price_label": "25 USD",
+            "url": "https://example.test/lumen/rub-700",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "source-order-22",
+      "entry": "suggest",
+      "query": "Synthetic Lumen",
+      "input": {
+        "product_key": "synthetic:lumen",
+        "name": "Synthetic Lumen Suite",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [
+          "synthetic:tools"
+        ],
+        "category_path": [
+          "Synthetic tools"
+        ],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "synthetic:unknown",
+            "name": "Synthetic Lumen CHF 0",
+            "url": "https://example.test/lumen/chf-0",
+            "price": null,
+            "oldprice": null,
+            "currency": "CHF",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:rub",
+            "name": "Synthetic Lumen EUR 1",
+            "url": "https://example.test/lumen/eur-1",
+            "price": 90,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unavailable",
+            "name": "Synthetic Lumen USD 900",
+            "url": "https://example.test/lumen/usd-900",
+            "price": 1,
+            "oldprice": null,
+            "currency": "EUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:selected",
+            "name": "Synthetic Lumen RUB 700",
+            "url": "https://example.test/lumen/rub-700",
+            "price": 25,
+            "oldprice": null,
+            "currency": "USD",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": 1,
+        "available": true,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "expected": {
+        "sku": "synthetic:selected",
+        "price": 25,
+        "url": "https://example.test/lumen/rub-700",
+        "price_label": "25 USD",
+        "available_if_emitted": true,
+        "currency_if_emitted": "USD"
+      },
+      "actual": {
+        "queries": [
+          {
+            "query": "Synthetic Lumen Suite",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "synthetic:tools",
+            "name": "Synthetic tools"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "synthetic:lumen",
+            "name": "Synthetic Lumen Suite",
+            "price": 25,
+            "price_label": "25 USD",
+            "url": "https://example.test/lumen/rub-700",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "source-order-23",
+      "entry": "suggest",
+      "query": "Synthetic Lumen",
+      "input": {
+        "product_key": "synthetic:lumen",
+        "name": "Synthetic Lumen Suite",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [
+          "synthetic:tools"
+        ],
+        "category_path": [
+          "Synthetic tools"
+        ],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "synthetic:unknown",
+            "name": "Synthetic Lumen CHF 0",
+            "url": "https://example.test/lumen/chf-0",
+            "price": null,
+            "oldprice": null,
+            "currency": "CHF",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:rub",
+            "name": "Synthetic Lumen EUR 1",
+            "url": "https://example.test/lumen/eur-1",
+            "price": 90,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:selected",
+            "name": "Synthetic Lumen RUB 700",
+            "url": "https://example.test/lumen/rub-700",
+            "price": 25,
+            "oldprice": null,
+            "currency": "USD",
+            "available": true,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "synthetic:unavailable",
+            "name": "Synthetic Lumen USD 900",
+            "url": "https://example.test/lumen/usd-900",
+            "price": 1,
+            "oldprice": null,
+            "currency": "EUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": 1,
+        "available": true,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "expected": {
+        "sku": "synthetic:selected",
+        "price": 25,
+        "url": "https://example.test/lumen/rub-700",
+        "price_label": "25 USD",
+        "available_if_emitted": true,
+        "currency_if_emitted": "USD"
+      },
+      "actual": {
+        "queries": [
+          {
+            "query": "Synthetic Lumen Suite",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "synthetic:tools",
+            "name": "Synthetic tools"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "synthetic:lumen",
+            "name": "Synthetic Lumen Suite",
+            "price": 25,
+            "price_label": "25 USD",
+            "url": "https://example.test/lumen/rub-700",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "verdict": "pass"
+    }
+  ]
+}

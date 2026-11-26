@@ -1,0 +1,171 @@
+"""Pack a lossless complete base and complete changed HTTP responses; verify both."""
+
+import argparse
+import gzip
+import hashlib
+import json
+import shutil
+from pathlib import Path
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def encode(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False).encode()
+
+
+def changed_paths(left, right, path=""):
+    if left == right:
+        return []
+    if type(left) is not type(right):
+        return [path]
+    if isinstance(left, dict):
+        return [
+            change
+            for key in sorted(left.keys() | right.keys())
+            for change in (
+                [path + "/" + key] if key not in left or key not in right
+                else changed_paths(left[key], right[key], path + "/" + key)
+            )
+        ]
+    if isinstance(left, list) and len(left) == len(right):
+        return [
+            change for index, (a, b) in enumerate(zip(left, right, strict=True))
+            for change in changed_paths(a, b, path + "/" + str(index))
+        ]
+    return [path]
+
+
+def verify(directory):
+    directory = Path(directory)
+    summary = json.loads((directory / "comparison.json").read_text())
+    for name, expected in summary["retained_artifacts"].items():
+        assert sha((directory / name).read_bytes()) == expected, name
+    assert sha((directory / "capture.py").read_bytes()) == summary["capture_script_sha256"]
+    manifests = [json.loads((directory / (label + ".manifest.json")).read_text())
+                 for label in ("before", "after")]
+    assert all(m["fixed_tree"] and m["responses"] == 466 for m in manifests)
+    assert manifests[0]["tree"].keys() == manifests[1]["tree"].keys()
+    assert [p for p, h in manifests[0]["tree"].items()
+            if h != manifests[1]["tree"][p]] == ["src/search/recommend.py"]
+    assert all(m["hash_seed"] == "0" for m in manifests)
+    assert manifests[0]["recommendation_clock"] == manifests[1]["recommendation_clock"]
+    metrics = [json.loads((directory / (label + ".metrics.json")).read_text())
+               for label in ("before", "after")]
+    for name, dataset in metrics[0]["quality"]["datasets"].items():
+        if "dev" in dataset["splits"]:
+            left = dataset["splits"]["dev"]["systems"]["engine"]
+            right = metrics[1]["quality"]["datasets"][name]["splits"]["dev"]["systems"]["engine"]
+            assert left == right
+            assert summary["official_metrics"][name] == {
+                "before": left["aggregate"], "after": right["aggregate"],
+                "entire_engine_metric_object_equal": True,
+            }
+    base = (directory / "before.responses.json.gz").read_bytes()
+    before = json.loads(gzip.decompress(base))
+    delta = json.loads(gzip.decompress((directory / "changed-responses.json.gz").read_bytes()))
+    after = [delta.get(str(i), response) for i, response in enumerate(before)]
+    assert len(before) == len(after) == summary["queries"] == 466
+    for label, body in (("before", before), ("after", after)):
+        raw = encode(body)
+        manifest = json.loads((directory / (label + ".manifest.json")).read_text())
+        assert sha(raw) == manifest["uncompressed_sha256"], label
+        assert sha(gzip.compress(raw, mtime=0)) == manifest["artifacts"][
+            label + ".responses.json.gz"
+        ], label
+    changes = [
+        {"query": a["query"], "paths": changed_paths(a, b)}
+        for a, b in zip(before, after, strict=True) if a != b
+    ]
+    assert changes == summary["changed_queries"]
+    assert set(delta) == {
+        str(i) for i, (a, b) in enumerate(zip(before, after, strict=True)) if a != b
+    }
+    return before, after
+
+
+def pack(source, destination):
+    destination.mkdir(parents=True, exist_ok=True)
+    manifests = [json.loads((source / (label + ".manifest.json")).read_text())
+                 for label in ("before", "after")]
+    assert manifests[0]["tree"].keys() == manifests[1]["tree"].keys()
+    changed_tree = [p for p, h in manifests[0]["tree"].items()
+                    if h != manifests[1]["tree"][p]]
+    assert changed_tree == ["src/search/recommend.py"], changed_tree
+    assert all(m["fixed_tree"] and m["responses"] == 466 for m in manifests)
+    assert manifests[0]["capture_script_sha256"] == manifests[1]["capture_script_sha256"]
+    assert manifests[0]["hash_seed"] == manifests[1]["hash_seed"] == "0"
+    assert manifests[0]["recommendation_clock"] == manifests[1]["recommendation_clock"]
+    responses, metrics = [], []
+    for label, manifest in zip(("before", "after"), manifests, strict=True):
+        for name, expected in manifest["artifacts"].items():
+            assert sha((source / name).read_bytes()) == expected, name
+        responses.append(json.loads(gzip.decompress(
+            (source / (label + ".responses.json.gz")).read_bytes()
+        )))
+        metrics.append(json.loads((source / (label + ".metrics.json")).read_text()))
+        for suffix in (".metrics.json", ".manifest.json", ".md"):
+            shutil.copyfile(source / (label + suffix), destination / (label + suffix))
+    official = {}
+    for name, dataset in metrics[0]["quality"]["datasets"].items():
+        if "dev" in dataset["splits"]:
+            left = dataset["splits"]["dev"]["systems"]["engine"]
+            right = metrics[1]["quality"]["datasets"][name]["splits"]["dev"]["systems"]["engine"]
+            assert left == right, name
+            official[name] = {"before": left["aggregate"], "after": right["aggregate"],
+                              "entire_engine_metric_object_equal": True}
+    changed, sku_changes, delta = [], [], {}
+    for index, (left, right) in enumerate(zip(*responses, strict=True)):
+        assert left["query"] == right["query"]
+        if left != right:
+            delta[str(index)] = right
+            changed.append({"query": left["query"], "paths": changed_paths(left, right)})
+        for card in right["recommendations"]:
+            variant = next(v for v in card["variants"] if v["sku"] == card["selected_sku"])
+            assert (card["price"], card["url"]) == (variant["price"], variant["url"])
+            observations = card["provenance"].get("catalog_observations")
+            if observations:
+                assert observations["target"]["sku"] == card["selected_sku"]
+                assert observations["target"]["url"] == card["url"]
+        for a, b in zip(left["recommendations"], right["recommendations"], strict=True):
+            assert a["product_key"] == b["product_key"]
+            if a["selected_sku"] != b["selected_sku"]:
+                sku_changes.append({"query": left["query"], "product_key": a["product_key"],
+                                    "before": a["selected_sku"], "after": b["selected_sku"]})
+    shutil.copyfile(source / "before.responses.json.gz", destination / "before.responses.json.gz")
+    (destination / "changed-responses.json.gz").write_bytes(gzip.compress(encode(delta), mtime=0))
+    names = [label + suffix for label in ("before", "after")
+             for suffix in (".metrics.json", ".manifest.json", ".md")]
+    names += ["before.responses.json.gz", "changed-responses.json.gz"]
+    summary = {
+        "queries": 466, "fixed_tree_during_each_run": True,
+        "scope": "Review correction on reviewed main; original raw/layout interpreter reuse",
+        "revisions": [m["revision"] for m in manifests], "changed_tree_paths": changed_tree,
+        "hash_seed": "0", "capture_script_sha256": manifests[0]["capture_script_sha256"],
+        "changed_complete_responses": len(changed), "changed_queries": changed,
+        "selected_sku_changes": sku_changes, "official_metrics": official,
+        "retained_artifacts": {name: sha((destination / name).read_bytes()) for name in names},
+        "retained_artifact_bytes": sum((destination / name).stat().st_size for name in names),
+    }
+    assert summary["retained_artifact_bytes"] <= 50 * 1024 * 1024
+    (destination / "comparison.json").write_text(
+        json.dumps(summary, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+    )
+    verify(destination)
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--source", type=Path, default=Path("data/review-pair"))
+    parser.add_argument("--destination", type=Path,
+                        default=Path("docs/alternative-purchase-terms/review-fix"))
+    options = parser.parse_args()
+    if options.verify:
+        verify(options.destination)
+        print("Verified both complete 466-response artifacts and expected SHA-256 values")
+    else:
+        pack(options.source, options.destination)

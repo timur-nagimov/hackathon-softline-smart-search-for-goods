@@ -1,0 +1,105 @@
+{
+  "capture_script_sha256": "702f36a65ec7400ac17297263fa41d3c3bdc1f66f246402598c98fb59138d1b9",
+  "changed_complete_responses": 0,
+  "changed_queries": [],
+  "changed_tree_paths": [
+    "src/search/recommend.py"
+  ],
+  "fixed_tree_during_each_run": true,
+  "hash_seed": "0",
+  "official_metrics": {
+    "v1": {
+      "after": {
+        "counts": {
+          "answerable": 460,
+          "answerable_observed": 460,
+          "no_answer": 6,
+          "observed": 466,
+          "queries": 466,
+          "unavailable": 0
+        },
+        "coverage": 1.0,
+        "denominators": {
+          "empty_rate": 466,
+          "four_card_rate": 466,
+          "hit_at_1": 460,
+          "intent_accuracy": 466,
+          "mrr": 460,
+          "ndcg_at_10": 457,
+          "recall_at_4": 460
+        },
+        "empty_rate": 0.0,
+        "four_card_rate": 1.0,
+        "hit_at_1": 0.9586956521739131,
+        "intent_accuracy": 0.924892703862661,
+        "metric_coverage": {
+          "empty_rate": 1.0,
+          "four_card_rate": 1.0,
+          "hit_at_1": 1.0,
+          "intent_accuracy": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.9934782608695653,
+          "recall_at_4": 1.0
+        },
+        "mrr": 0.9615424430641821,
+        "ndcg_at_10": 0.9671539574701183,
+        "recall_at_4": 0.9652173913043478
+      },
+      "before": {
+        "counts": {
+          "answerable": 460,
+          "answerable_observed": 460,
+          "no_answer": 6,
+          "observed": 466,
+          "queries": 466,
+          "unavailable": 0
+        },
+        "coverage": 1.0,
+        "denominators": {
+          "empty_rate": 466,
+          "four_card_rate": 466,
+          "hit_at_1": 460,
+          "intent_accuracy": 466,
+          "mrr": 460,
+          "ndcg_at_10": 457,
+          "recall_at_4": 460
+        },
+        "empty_rate": 0.0,
+        "four_card_rate": 1.0,
+        "hit_at_1": 0.9586956521739131,
+        "intent_accuracy": 0.924892703862661,
+        "metric_coverage": {
+          "empty_rate": 1.0,
+          "four_card_rate": 1.0,
+          "hit_at_1": 1.0,
+          "intent_accuracy": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.9934782608695653,
+          "recall_at_4": 1.0
+        },
+        "mrr": 0.9615424430641821,
+        "ndcg_at_10": 0.9671539574701183,
+        "recall_at_4": 0.9652173913043478
+      },
+      "entire_engine_metric_object_equal": true
+    }
+  },
+  "queries": 466,
+  "retained_artifact_bytes": 40647725,
+  "retained_artifacts": {
+    "after.manifest.json": "403bd66bea8df09955c55510bdc6d7d15a19b9f76119e73fae93d0bb916dae0e",
+    "after.md": "07593edeefd3ada4db3403c9e6b23dc26e6c98a5dabdde454027a5238241ff83",
+    "after.metrics.json": "02a65bbfea07666532d83f56e0ef3e1bab6f2774f4ffdc783c89f5ad9144563c",
+    "before.manifest.json": "5ad658d528ebc192eec9361fcf0f0631cc5de5e57cdea793acd4755b8a85108e",
+    "before.md": "31739fe3985c583bd45a4bfeb3baef20d4a7b1a24cd26bdafea9456700a78c33",
+    "before.metrics.json": "cef166eaf6e1d34e3d5b62974e73717bec3163aa6c575ede95eda4db6421a124",
+    "before.responses.json.gz": "c004c14ecbf3a7c6641f0323ff09998e80c9d8c7f7af7efa8386cc153d3ab6b1",
+    "changed-responses.json.gz": "c14bfcf1832a180081ce0abd2061eeb1dc780074f0c2cdfd923be805f2407368"
+  },
+  "revisions": [
+    "270ed95db14853b1a5d5edacc469798ef6ec31ce",
+    "2a69f729ba55d57012eb5f6d470b1bbe95be3ab8"
+  ],
+  "scope": "Review correction on reviewed main; original raw/layout interpreter reuse",
+  "selected_sku_changes": []
+}

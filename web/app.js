@@ -203,7 +203,7 @@
     }
   }
   const intents = {product: 'продукт', vendor: 'вендор', hardware_category: 'оборудование', software_category: 'категория ПО', task: 'задача', unknown: 'не определено'};
-  const constraintLabels = {version: 'Версия', year: 'Год', duration_months: 'Срок, мес.', users: 'Пользователи', devices: 'Устройства', os: 'ОС', license_type: 'Тип лицензии'};
+  const constraintLabels = {version: 'Версия', year: 'Год', edition: 'Редакция', os_edition: 'Редакция ОС', duration_months: 'Срок, мес.', users: 'Пользователи', devices: 'Устройства', os: 'ОС', license_type: 'Тип лицензии'};
   const mechanismLabels = {normalization: 'нормализация', alias: 'алиас', slang: 'жаргон', former_name: 'бывшее название', layout: 'раскладка', translit: 'транслитерация', morphology: 'морфология', typo: 'опечатка', exact: 'точное совпадение'};
   async function runSearch() {
     if (composing) return;
@@ -236,7 +236,9 @@
       if (data.understanding && mode === 'smart') {
         const u = data.understanding, box = $('understanding'); box.hidden = false;
         box.append(el('p', `Поняли запрос: ${u.normalized || q} · Намерение: ${intents[u.intent] || u.intent || 'не определено'}`));
-        if (Object.keys(u.constraints || {}).length) box.append(el('p', `Ограничения: ${Object.entries(u.constraints).map(([k,v]) => `${constraintLabels[k] || k}: ${Array.isArray(v) ? v.join(', ') : v === 'renewal' ? 'продление' : v === 'new' ? 'новая' : v}`).join('; ')}`));
+        // Retrieval identity metadata is not a licence/SKU requirement.
+        const constraints = Object.entries(u.constraints || {}).filter(([key]) => key !== 'unavailable_identity');
+        if (constraints.length) box.append(el('p', `Ограничения: ${constraints.map(([k,v]) => `${constraintLabels[k] || k}: ${Array.isArray(v) ? v.join(', ') : v === 'renewal' ? 'продление' : v === 'new' ? 'новая' : v}`).join('; ')}`));
         if (u.mechanisms?.length) box.append(el('p', `Механизмы: ${u.mechanisms.map(value => mechanismLabels[value] || value).join(', ')}`));
         (u.sources || []).forEach(source => evidence(box, source));
       }

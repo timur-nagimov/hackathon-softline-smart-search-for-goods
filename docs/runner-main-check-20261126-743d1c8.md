@@ -107,3 +107,66 @@ These are attributed historical results, not experiments repeated by T-1355.
 T-1337 independently recorded the same persisted uv selection and ten-minute
 budget. A prior main pass on R-1001, including `78b4dbb` in system #3454, does
 not establish R-1002 remediation or a passing check on current `743d1c8`.
+
+## Operator action and completion gate
+
+The project owner reserved runner configuration to the AgFlow operator in
+T-1316. T-1337 message #3183 preserves the concrete procedure from
+#2931/#2993/#2996. T-1355 has not performed any of these changes:
+
+1. Preserve the exact original `capturedPath` privately. Drain R-1002 and wait
+   until all attempts, pushes and main checks are idle; then stop the runner.
+   Its configuration is read at startup, and setup refuses locked edits.
+2. Through the supported runner setup, select the already installed
+   `/Users/mikemoiseev/.agflow/bin/uv` by prepending only its directory to the
+   original captured PATH. The historical handoff specifies
+   `setup --yes --no-service` with `SHELL=/bin/sh` and that PATH, followed by
+   runner installation and undrain. Preserve runner identity, vendor and
+   capacity; verify the intended PATH prefix change. Operator tooling/version
+   compatibility must be confirmed before executing this historical procedure.
+3. Assess the supported check-time allowance separately. The persisted
+   ten-minute limit remains a second concern because the prior controlled
+   full run was killed at 600.17 seconds. Fifteen minutes was a historical
+   trial suggestion, not a measured guarantee of sufficient headroom for the
+   current suite. Do not alter the repository's check or tests to fit it.
+4. In the actual executor, verify selected uv/Python, successful locked install,
+   and one admitted full unfiltered `bash scripts/check.sh` exit 0 on the
+   exact current main. Obtain authoritative hub `main.checked` evidence with
+   SHA, runner, timestamp and passed status. A worker-shell success or old
+   R-1001 main pass cannot satisfy this gate.
+
+Rollback uses the same drain/idle/stop conditions and restores the exact original
+PATH via supported setup/install/undrain, together with any operator-owned
+timeout setting that was changed. Do not restart active jobs. Historical
+#3183 also warns that the staged RAM-guard runner protocol required a hub
+upgrade acknowledgement; this investigation did not verify current protocol
+compatibility and does not authorize activating a staged binary.
+
+T-1316's tool/source investigation found no supported force/requeue of a
+terminal same-SHA main result. The operator must confirm current tooling before
+choosing a supported validation path. Preserve the recorded failure; use an
+independent authorized check and a normal genuine subsequent merge/hub check
+where appropriate. Do not manufacture a source commit or edit events to trigger
+a green result. This documentation records the incident and is not a claimed
+runner remedy.
+
+## Validation and remaining acceptance
+
+T-1355 performed only bounded read-only diagnostics, wrote this incident report
+and reviewed its diff. No install, full suite, reduced suite, alternate-uv
+reproduction or product entry point was launched. The amended contract and
+lead #3640 explicitly prohibit a canonical retry while the operator condition
+is unresolved and T-1323 holds R-1002's admitted heavy slot.
+
+- **A1: not verified.** Exact current-main executor evidence is failed with
+  install/check exit 101. A successful actual current-main canonical and hub
+  confirmation remain required from the operator. No completion claim is made.
+- **A2: verified by the task diff.** The only changed path is this incident
+  report. No tests were removed, edited or skipped, and no runtime, dependency,
+  check, install, hub or runner settings changed.
+
+Recheck the newest main SHA and authoritative result after maintenance; this
+report's exact SHA remains the historical incident identity if main advances.
+The local SQLite journal alone is not a global hub event readback. Current hub
+failure attribution comes from system #3627/#3628 and the lead's confirmation;
+no newer authoritative main pass was available during this investigation.

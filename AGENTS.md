@@ -12,12 +12,23 @@ Python 3, managed with uv (pyproject.toml); tests with pytest; ruff when configu
 - `pyproject.toml`: the dependencies (`uv add <package>`) and the tools' settings; `uv.lock` is committed.
 - A `demo` entry under `[project.scripts]` is what `scripts/demo.sh` runs.
 - `scripts/`: the three commands below. `docs/`: notes, and the spec's originals in `docs/spec/`.
+- `src/search/models.py` and `docs/architecture.md` fix shared data and feature contracts. Read
+  them before implementing a feature; coordinate interface changes with the shared-files owner.
+- `search.project_path()` resolves default data, knowledge and web assets from the checkout,
+  independently of cwd. `SEARCH_PROJECT_ROOT` can override that root for a deployed wheel.
+- Raw files and generated caches under `data/` are ignored; `data/eval/` remains versioned.
+- Only the assigned owner changes shared settings/scripts/contracts; feature owners stay in
+  their assigned paths, apart from a reported one-line wiring change.
 
 ## Commands
 
 - `bash scripts/install.sh`: installs the dependencies. The runner runs it before agents start.
 - `bash scripts/check.sh`: the linters and the tests. It must pass before you submit.
 - `bash scripts/demo.sh`: shows the product as a person would see it.
+
+Install uses the committed uv lock including dev tools. Check runs ruff and pytest offline
+without syncing; no tests collected is a failure. Demo forwards arguments (`--host`, `--port`,
+`--smoke`); smoke prints the landing response once and exits without starting a server.
 
 ## Definition of done
 

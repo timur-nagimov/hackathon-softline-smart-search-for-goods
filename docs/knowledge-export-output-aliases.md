@@ -1,0 +1,91 @@
+# Knowledge export destination identity (T-1312)
+
+`search.explore_knowledge` validates both HTML/JSON destinations against all
+three consumed YAML inputs and each other before either write. The private
+helper combines resolved-path equality for missing paths and symlinks with
+`Path.samefile()` for existing hard links. Missing files have no inode to compare;
+other filesystem errors retain the existing CLI failure path.
+
+Public CLI arguments, `explore()` schema, original directed records, HTML
+rendering and safe symlink writes remain unchanged. No cross-module API, shared
+wiring, knowledge records, loaders or independent audit tests were changed.
+This is a preflight alias guard, without an adversarial concurrent-path-change
+guarantee or a general multi-file atomic publication redesign.
+
+## Reproduction and coverage
+
+Read the independent T-1304 report and unchanged test at commit `e01cf9e`.
+At production `e34b264`, its HTML hardlink to `aliases.yaml` exited 0 and
+replaced YAML with HTML. Before this repair, new subprocess regressions also
+observed exit 0 for source and output-output hardlink collisions. Tests were
+committed first in `d3132ec`; the production repair is `7a0655d`.
+
+The dedicated suite has 52 real subprocess cases, using copied genuine knowledge
+and explicitly synthetic link/output sentinels:
+
+- A1: 36 combinations of all three knowledge files, direct/symlink/hardlink
+  aliases, HTML/JSON destinations and missing/existing peer outputs. Every
+  rejection requires exit 2, useful input/output diagnostics, original source
+  hashes and an untouched peer. Three additional HTML-only cases protect
+  consumed inputs that themselves are symlinks to files outside the knowledge directory.
+- A2: nine output-output alias cases cover existing hardlinks, direct names,
+  symlinks, parent-directory symlinks and normalized paths, including missing
+  destinations. Four separate-output controls cover new/existing files and
+  existing/dangling safe symlinks in distinct Unicode/spaced directories. JSON
+  and parsed HTML retain independently read YAML records, direction, templates
+  and hashes; JSON also matches the public Python API.
+
+## Validation
+
+Runtime: Python 3.15.0. Integrated code revision:
+`7af068f4f92ecb94218d5d73eb60c71b8122c956`, after merging `origin/main` at
+`4b88025`. No server or network acquisition was used.
+
+- `uv run --offline --no-sync pytest -q tests/test_knowledge_export_output_aliases.py tests/test_explore_knowledge.py`:
+  78 passed in 17.88s (the first run preceded the final diagnostic assertions).
+- `uv run --offline --no-sync pytest -q tests/test_knowledge_export_output_aliases.py`:
+  **52 passed in 12.02s**, with the final diagnostic assertions included.
+- Canonical check: running; its completed result will be recorded before submission.
+- The independent `e01cf9e:tests/test_audit_cli_failure.py` was copied
+  byte-for-byte to ignored `.agflow/run/tmp/test_audit_cli_failure_original.py`.
+  `uv run --offline --no-sync pytest -q .agflow/run/tmp/test_audit_cli_failure_original.py`:
+  **17 passed in 10.51s**, including the original hardlink source preservation
+  oracle. Its tracked source/report remain untouched. Formal T-1304 resumption
+  and integrated audit documentation belong to its owner.
+
+## One-shot real CLI observation
+
+A fresh one-shot control copied committed knowledge into a temporary Unicode
+path, used `os.link(knowledge / "aliases.yaml", output)`, created an existing
+synthetic peer, and ran the real module. It independently hashed every consumed
+YAML before/after. Only the disposable temporary prefix is replaced with
+`<temp>` below; process stdout/stderr otherwise retain complete content.
+
+```json
+{
+  "argv": [
+    "-m", "search.explore_knowledge",
+    "--knowledge-dir", "<temp>/Знания с пробелами",
+    "--output", "<temp>/hardlink.html",
+    "--json-output", "<temp>/другой.json",
+    "--query", "WEBINAR", "--type", "former_name"
+  ],
+  "returncode": 2,
+  "stdout": "",
+  "stderr": "Knowledge export failed: output <temp>/hardlink.html cannot overwrite knowledge input <temp>/Знания с пробелами/aliases.yaml\n",
+  "before": {
+    "aliases.yaml": "9ccb3701532c0864ff9ec465b3b7dcc0a46d486f950a27012579b3e8ba11dfbf",
+    "intents.yaml": "0b3410e37848a08a01c09200bb1d0112a6c4139c608e0250115e0b5a4bfa6d92",
+    "relations.yaml": "470745eaa3bd94439ae566027aa0950e7a5b85cf423f587140c1c26828c715d3"
+  },
+  "after": {
+    "aliases.yaml": "9ccb3701532c0864ff9ec465b3b7dcc0a46d486f950a27012579b3e8ba11dfbf",
+    "intents.yaml": "0b3410e37848a08a01c09200bb1d0112a6c4139c608e0250115e0b5a4bfa6d92",
+    "relations.yaml": "470745eaa3bd94439ae566027aa0950e7a5b85cf423f587140c1c26828c715d3"
+  },
+  "peer_unchanged": true
+}
+```
+
+These results establish filesystem/source preservation. They are not
+full-catalogue search measurements or evidence certification.

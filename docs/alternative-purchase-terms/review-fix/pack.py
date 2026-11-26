@@ -5,6 +5,7 @@ import gzip
 import hashlib
 import io
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -72,6 +73,70 @@ def response_hashes(responses):
     return sha(raw), sha(compress(raw))
 
 
+_JSON_SPACE = " \t\r\n"
+# Skip an escaped character together with its backslash. A lone backslash can
+# occur at the end of a chunk, with the escaped character in the next one.
+_JSON_MARKS = re.compile(r'\\.|["\\{}\[\],]', re.DOTALL)
+
+
+def read_responses(path, chunk_size=256 * 1024):
+    """Read one gzip JSON array, materializing one element's source text at a time."""
+    if chunk_size <= 0:
+        raise ValueError("chunk_size must be positive")
+    with gzip.open(path, "rb") as raw:
+        encoding = json.detect_encoding(raw.read(4))
+        raw.seek(0)
+        with io.TextIOWrapper(raw, encoding=encoding, errors="surrogatepass", newline="") as stream:
+            chunks = iter(lambda: stream.read(chunk_size), "")
+            for chunk in chunks:
+                first = chunk.lstrip(_JSON_SPACE)
+                if first.startswith("["):
+                    return _read_array(first[1:], chunks)
+                if first:
+                    break
+            raise ValueError("expected an array of responses")
+
+
+def _read_array(chunk, chunks):
+    responses, parts = [], []
+    depth = 0
+    in_string = escaped = False
+    while True:
+        start = 0
+        marks = _JSON_MARKS.finditer(chunk, int(escaped))
+        escaped = False
+        for mark in marks:
+            token = mark[0]
+            if token == '"':
+                in_string = not in_string
+            elif in_string:
+                escaped = token == "\\"
+            elif token in ("[", "{"):
+                depth += 1
+            elif token == "}" or (token == "]" and depth):
+                if not depth:
+                    raise ValueError("unexpected closing brace in response array")
+                depth -= 1
+            elif not depth and token in (",", "]"):
+                parts.append(chunk[start:mark.start()])
+                element = "".join(parts)
+                # Only the empty array may end without an element.
+                if responses or token == "," or element.strip(_JSON_SPACE):
+                    responses.append(json.loads(element))
+                parts.clear()
+                del element
+                start = mark.end()
+                if token == "]":
+                    if (chunk[start:].strip(_JSON_SPACE)
+                            or any(s.strip(_JSON_SPACE) for s in chunks)):
+                        raise ValueError("unexpected data after response array")
+                    return responses
+        parts.append(chunk[start:])
+        chunk = next(chunks, "")
+        if not chunk:
+            raise ValueError("unterminated response array")
+
+
 def verify(directory):
     directory = Path(directory)
     summary = json.loads((directory / "comparison.json").read_text())
@@ -97,8 +162,7 @@ def verify(directory):
                 "before": left["aggregate"], "after": right["aggregate"],
                 "entire_engine_metric_object_equal": True,
             }
-    base = (directory / "before.responses.json.gz").read_bytes()
-    before = json.loads(gzip.decompress(base))
+    before = read_responses(directory / "before.responses.json.gz")
     delta = json.loads(gzip.decompress((directory / "changed-responses.json.gz").read_bytes()))
     after = [delta.get(str(i), response) for i, response in enumerate(before)]
     assert len(before) == len(after) == summary["queries"] == 466

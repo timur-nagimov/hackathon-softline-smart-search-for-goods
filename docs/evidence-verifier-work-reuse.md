@@ -40,6 +40,22 @@ Two fresh CPython 3.12.12 processes encoded twelve references to the first genui
 
 Buffered encoding reduced memory use and took longer on this input. The comparison covers serialization alone. The test suite also exercises non-BMP text, escaping, negative zero, invalid inputs, a changed arm and independently corrupted manifests.
 
+## Memory during gzip and JSON decoding
+
+An isolated run of the original historical test at `a42c429` recorded the phase boundaries. At 0.67 seconds gzip had returned all 1,311,508,622 uncompressed bytes, and process peak RSS was 2,759,245,824 bytes. The next call, `json.loads`, was still parsing when the process-tree guard stopped the test. The stop threshold was 5,500,000,000 bytes and the sampled peak was 5,667,143,680 bytes. The monitor exited with code 75 after approximately 8.44 seconds including shutdown. Reconstruction and its hash checks had yet to run.
+
+The revised verifier reads the baseline gzip in text chunks of 262,144 characters. It locates the outer array separators across chunk boundaries and passes each complete element to the standard JSON decoder. It keeps both complete response lists for its callers and consumes the gzip through its trailer on success. The transient source text is bounded by the largest element plus the read buffers.
+
+The following medians cover five fresh processes per reader on macOS with CPython 3.12.12, alternating which reader ran first. Each parsed the same 11,481,864-byte JSON array containing twelve copies of the first genuine response. Across all ten processes, the ordered digest of the twelve canonical responses, each followed by one LF, was `56407465b23ad48a06ccbb30c67e391b28bb41a754507bd4e70af00add01b3c2`. The digest was computed after the timing and RSS measurements.
+
+| Parsing the small input | Whole-document decoder | Per-element decoder |
+| --- | ---: | ---: |
+| Process peak RSS, bytes | 105,611,264 | 70,057,984 |
+| Process CPU time, seconds | 0.0487 | 0.2683 |
+| Elapsed time, seconds | 0.0489 | 0.2683 |
+
+The focused tests cover chunk and gzip-member boundaries, Unicode encodings, invalid documents, truncated or corrupt gzip trailers, and the calls through the verifier. The table measures the parsing phase on the small input only.
+
 ## Reproduce the initial work counts
 
 Run from the repository root. The baseline is the verifier at `955b45e63fa8896894d4091d3faa5596225176c8` (script SHA-256 `2910c0abfae2c9c271cddbda1ba536a71628cb0a08d6a7c3cb4b61afa614ae90`). The measured verifier with reuse had script SHA-256 `aa7b7588bc4b8dd442bcabcbc5a9a3c34e21b849ee923a0bf3827a93bc2c7bf3`. This compact probe counts the full JSON and gzip operations and times the same verification path.

@@ -64,6 +64,9 @@ def test_a1_independent_arithmetic_oracle(years, months, reverse):
     "0.1 года и 0.8 месяца", "1 год и месяцев", "год и 6 месяцев",
     "1 год и 6 месяцев и 2 года", "1 год и 6 месяцев или 9 месяцев",
     "0 years and 0 months",
+    "between 1 year and 6 months", "между 1 годом и 6 месяцами",
+    "1 year through 6 months", "1 год по 6 месяцев",
+    "1~2 years and 6 months", "½ года и 6 месяцев", "e1 years and 6 months",
 ])
 def test_a2_rejected_regions_are_complete_bounded_and_unchanged(term):
     text = f"Quartz CSP5.0 2024 12 users {term} для 17 устройств"
@@ -91,3 +94,18 @@ def test_a1_return_values_are_independent():
     first = parse_compound_duration("1 year 6 months")
     first["spans"][0][0] = 999
     assert parse_compound_duration("1 year 6 months")["spans"] == [[0, 15]]
+
+
+def test_a1_offsets_survive_case_mapping_and_unicode_spaces():
+    # Casefold/NFKC change lengths in this prefix; the helper must not use them.
+    prefix = "İß ﬃ CSP5.0 2024 9 users "
+    term = "на\u00a01\u202fгод\tи\n6 месяцев"
+    text = prefix + term + " 17 devices"
+    assert parse_compound_duration(text) == expected(text, [term], 18)
+
+
+@pytest.mark.parametrize("value", ["9" * 5000, "1e- " + "9 " * 5000])
+def test_a2_long_unsupported_numeric_regions_are_rejected_whole(value):
+    term = f"{value}years and 6 months"
+    text = f"Quartz CSP5.0 {term} 9 users"
+    assert parse_compound_duration(text) == expected(text, [term], None)

@@ -81,6 +81,9 @@ def exported(directory, rows, *args):
     report = json.loads((directory / "out.json").read_text())
     assert [entry["record"] for entry in report["entries"]] == rows
     assert report["matched_entries"] == len(rows)
+    assert report["total_entries"] == sum(
+        len(yaml.safe_load((directory / name).read_text())["entries"]) for name in FILES
+    )
     assert report["inputs"] == [
         {"path": name, "sha256": hashlib.sha256((directory / name).read_bytes()).hexdigest()}
         for name in FILES
@@ -206,6 +209,13 @@ def test_same_phrase_former_name_and_successor_stay_distinct(tmp_path, products)
         ("former_name", former["source"], former["target"]),
         ("successor", successor["source"], successor["target"]),
     ]
+    for source, row in zip(result.sources, (former, successor), strict=True):
+        assert source == {
+            "source": row["source_url"], "date": row["verified_on"],
+            "verified_by": row["verified_by"], "relation": row["type"],
+            "from": row["source"], "to": row["target"], "scope": row["scope"],
+            "evidence_status": row["evidence_status"], "note": row["note"],
+        }
     exported(tmp_path, [successor, successor], "--type", "successor")
     for key in (former["target"], successor["target"]):
         product = next(p for p in products if p.product_key == key)

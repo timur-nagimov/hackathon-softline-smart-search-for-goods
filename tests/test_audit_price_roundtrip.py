@@ -34,9 +34,10 @@ QUERY = "Synthetic Nimbus на 2 года"
 
 
 def synthetic_product(price, currency, oldprice):
-    """A cheaper, discounted ruble sibling must not supply the selected SKU's data."""
+    """A discounted ruble sibling must not supply the selected SKU's data."""
     return Product(
-        "group:audit-synthetic", "Synthetic Nimbus", available=True, min_price=0.01,
+        "group:audit-synthetic", "Synthetic Nimbus", available=True,
+        min_price=min(0.01, price) if price is not None else 0.01,
         raw_fields={"catalog_date": "2026-11-25 14:12", "synthetic": True},
         variants=[
             Variant("cheap-rur", "Synthetic Nimbus 12 месяцев",

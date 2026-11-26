@@ -72,6 +72,10 @@ migrations require application and driver checks; remote-access alternatives
 require OS/session/security/licensing checks; OCR alternatives require language
 and workflow testing. A backup target needs capacity, protocol and restore tests.
 Russian-language marketing alone does not establish software-register status.
+Sources were reviewed as public vendor pages on the curation date. Astra's
+desktop page and Microsoft's Office product function were available through
+indexed official-page excerpts; direct overview requests timed out. Those rows
+record this verification method and establish only a candidate's function.
 
 ## Unavailable source families
 
@@ -97,6 +101,9 @@ FineReader group 36. Feed SHA-256:
 `27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148`.
 The full feed stays outside git. Static tests exercise the same membership rule
 on the committed genuine fixture via `uv run pytest tests/test_relation_data.py`.
+For an independent genuine feed snapshot, set `RELATION_DATA_FEED=/path/to/feed.xml`
+on that command; it changes only the integrity input and never skips any assertion.
+The default remains `tests/fixtures/feed_sample.xml`.
 
 | Product key | Leaf product name |
 | --- | --- |

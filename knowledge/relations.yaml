@@ -106,6 +106,7 @@ entries:
     verified_by: "agent:A-1011 (public vendor page review)"
     evidence_status: "functional_alternative"
     compatibility_badge_eligible: false
+    verification_method: "official_page_indexed_excerpt; direct request timed out"
   - id: "windows_red"
     source: "group:286676"
     target: "group:165644"
@@ -197,6 +198,7 @@ entries:
     verified_by: "agent:A-1011 (public vendor page review)"
     evidence_status: "task_template"
     compatibility_badge_eligible: false
+    verification_method: "official_page_indexed_excerpt; original overview request timed out"
   - id: "windows_protection"
     source: "group:286676"
     target: "group:3761"

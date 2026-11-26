@@ -1,6 +1,7 @@
 """Static curation checks against genuine feed fixture; no feature imports."""
 
 import json
+import os
 import re
 from datetime import date
 from pathlib import Path
@@ -10,6 +11,9 @@ from xml.etree import ElementTree
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+FEED_FIXTURE = Path(
+    os.environ.get("RELATION_DATA_FEED", ROOT / "tests/fixtures/feed_sample.xml")
+)
 
 
 def relation_data():
@@ -17,7 +21,7 @@ def relation_data():
 
 
 def fixture_groups():
-    tree = ElementTree.parse(ROOT / "tests/fixtures/feed_sample.xml")
+    tree = ElementTree.parse(FEED_FIXTURE)
     return {
         f"group:{offer.attrib['group_id']}"
         for offer in tree.findall(".//offer")
@@ -66,7 +70,7 @@ def test_astra_and_office_acceptance_coverage():
     astra = [r for r in rows if r["source"] == "group:121231"]
     assert len({r["target"] for r in astra}) >= 3
     assert len({r["category"] for r in astra}) >= 2
-    tree = ElementTree.parse(ROOT / "tests/fixtures/feed_sample.xml")
+    tree = ElementTree.parse(FEED_FIXTURE)
     target_keys = {r["target"] for r in astra}
     actual_categories = {
         offer.findtext("categoryId")
@@ -82,7 +86,7 @@ def test_astra_and_office_acceptance_coverage():
 
 
 def test_office_targets_are_office_products_in_genuine_category_tree():
-    tree = ElementTree.parse(ROOT / "tests/fixtures/feed_sample.xml")
+    tree = ElementTree.parse(FEED_FIXTURE)
     names = {node.get("id"): node.text for node in tree.findall(".//category")}
     assert "МойОфис" in names["344604"]
     assert "Р7-Офис" in names["222227"]

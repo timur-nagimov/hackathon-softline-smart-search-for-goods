@@ -1,0 +1,137 @@
+{
+  "kind": "financial_scenario_model",
+  "assumptions": {
+    "searches_per_day": 500.0,
+    "failure_rate": 0.4,
+    "conversion_range": [
+      0.05,
+      0.1
+    ],
+    "recovery_rates": [
+      0.1,
+      0.25,
+      0.5
+    ],
+    "days": 30,
+    "sources": {
+      "searches_per_day": "SPEC §0 / F6 defaults; caller-configurable assumption",
+      "failure_rate": "SPEC §0 / F6 default; caller-configurable assumption",
+      "conversion_range": "SPEC §0 / F6 defaults; assumed for recovered searches",
+      "recovery_rates": "Scenario assumptions; not observed recovery rates",
+      "days": "Caller-configurable modeling horizon",
+      "basket_proxy": "Arithmetic mean of supplied positive actual variant prices"
+    },
+    "basket_proxy": "mean_positive_catalog_variant_price",
+    "recovery_is_assumed": true,
+    "measured_order_data_available": false,
+    "causal_uplift_claimed": false,
+    "price_unit": "input_price_units",
+    "formulas": {
+      "daily_failed_queries": "searches_per_day * failure_rate",
+      "daily_recovered_queries": "daily_failed_queries * recovery_rate",
+      "daily_modeled_incremental_orders": "daily_recovered_queries * conversion_range",
+      "daily_modeled_incremental_revenue": "daily_modeled_incremental_orders * basket_proxy",
+      "period": "daily * days"
+    }
+  },
+  "prices": {
+    "total_count": 136040,
+    "known_count": 55771,
+    "excluded_unknown_count": 80269,
+    "mean": 404346.8391133385,
+    "median": 63100.0,
+    "basket_proxy": 404346.8391133385,
+    "unavailable_reason": null
+  },
+  "daily_failed_queries": 200.0,
+  "scenarios": [
+    {
+      "recovery_rate": 0.1,
+      "daily_recovered_queries": 20.0,
+      "modeled_incremental_orders": {
+        "daily": {
+          "low": 1.0,
+          "high": 2.0
+        },
+        "period": {
+          "low": 30.0,
+          "high": 60.0
+        }
+      },
+      "modeled_incremental_revenue": {
+        "daily": {
+          "low": 404346.8391133385,
+          "high": 808693.678226677
+        },
+        "period": {
+          "low": 12130405.173400154,
+          "high": 24260810.34680031
+        }
+      },
+      "unavailable_reason": null
+    },
+    {
+      "recovery_rate": 0.25,
+      "daily_recovered_queries": 50.0,
+      "modeled_incremental_orders": {
+        "daily": {
+          "low": 2.5,
+          "high": 5.0
+        },
+        "period": {
+          "low": 75.0,
+          "high": 150.0
+        }
+      },
+      "modeled_incremental_revenue": {
+        "daily": {
+          "low": 1010867.0977833462,
+          "high": 2021734.1955666924
+        },
+        "period": {
+          "low": 30326012.933500387,
+          "high": 60652025.86700077
+        }
+      },
+      "unavailable_reason": null
+    },
+    {
+      "recovery_rate": 0.5,
+      "daily_recovered_queries": 100.0,
+      "modeled_incremental_orders": {
+        "daily": {
+          "low": 5.0,
+          "high": 10.0
+        },
+        "period": {
+          "low": 150.0,
+          "high": 300.0
+        }
+      },
+      "modeled_incremental_revenue": {
+        "daily": {
+          "low": 2021734.1955666924,
+          "high": 4043468.391133385
+        },
+        "period": {
+          "low": 60652025.86700077,
+          "high": 121304051.73400155
+        }
+      },
+      "unavailable_reason": null
+    }
+  ],
+  "limitations": [
+    "Scenario model, not a measurement or causal revenue uplift claim.",
+    "Catalogue basket proxy is not measured average order value; unknown prices excluded",
+    "No order or traffic logs used; conversion and recovery are assumptions.",
+    "Known catalogue prices may not represent actual baskets or license quantities.",
+    "Revenue is gross modeled value, not profit; costs, taxes and repeats unmodeled."
+  ],
+  "input": {
+    "index": "data/index",
+    "product_count": 12538,
+    "price_population": "actual_catalog_variants_once_per_sku; no product minima",
+    "currency": "RUB"
+  }
+}

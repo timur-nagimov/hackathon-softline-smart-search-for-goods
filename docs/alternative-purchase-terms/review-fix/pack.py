@@ -14,7 +14,25 @@ def sha(raw):
 
 
 def encode(value):
-    return json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False).encode()
+    encoder = json.JSONEncoder(ensure_ascii=False, sort_keys=True, allow_nan=False)
+    output = io.BytesIO()
+    batch = []
+    characters = 0
+    chunk_size = 64 * 1024
+    for fragment in encoder.iterencode(value):
+        if characters + len(fragment) > chunk_size:
+            output.write("".join(batch).encode())
+            batch.clear()
+            characters = 0
+        # A long string token can itself span several UTF-8 writes.
+        if len(fragment) > chunk_size:
+            for offset in range(0, len(fragment), chunk_size):
+                output.write(fragment[offset:offset + chunk_size].encode())
+        else:
+            batch.append(fragment)
+            characters += len(fragment)
+    output.write("".join(batch).encode())
+    return output.getvalue()
 
 
 def compress(raw):

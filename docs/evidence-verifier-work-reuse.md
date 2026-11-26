@@ -6,6 +6,8 @@ The verifier computes the canonical UTF-8 JSON and deterministic level-9 gzip di
 
 ## Measured work on the retained pair
 
+These measurements compare the baseline with the first reuse implementation at `68d4378`, before the change to buffered JSON encoding.
+
 | Per complete `verify(directory)` call | Baseline | With reuse |
 | --- | ---: | ---: |
 | Responses verified (before / after capture) | 466 / 466 | 466 / 466 |
@@ -21,7 +23,24 @@ The reconstructed JSON is 1,311,508,622 bytes with SHA-256 `d15303486c7c0363a7b3
 
 The two runs used the same evidence directory, Python 3.12.12 interpreter, zlib 1.2.12 and `PYTHONHASHSEED=0` on macOS 26.3.1 arm64. Each ran once in a fresh process, sequentially, baseline first. Timers covered the entire public verification call, including reads, decompression, parsing, checks and reconstruction. Wrappers around `encode`, `sha`, `compress` and the two file-read methods recorded sizes, digests or counts without retaining response bodies. The measured CPU saving was 15.569 seconds. Wall time differed by 0.736 seconds on a shared machine with uncontrolled filesystem cache and host load. One observation per version gives no estimate of timing variability or suite-wide speedup.
 
-## Reproduce the work counts
+## Memory during canonical JSON encoding
+
+The historical test re-encodes each returned array to check its original SHA-256. On the first reuse implementation a guarded suite stopped after 1,365 completed tests. The process tree reached 7,225,769,984 bytes of sampled RSS while running the original archive test. The sample identifies the test and leaves the exact allocation site unresolved.
+
+The current encoder consumes the standard JSON encoder's fragments and writes UTF-8 into a byte buffer. It batches at most 65,536 characters per write and slices longer individual tokens. This avoids building one Unicode string spanning all 466 responses. The returned bytes, parsed response objects and individual tokens still require memory.
+
+Two fresh CPython 3.12.12 processes encoded twelve references to the first genuine response. This synthetic repetition produced 11,481,864 identical bytes in both processes (SHA-256 `3de91baabfb2cd896b5ef063291afafab2446a76fc3040a7b85accd416ce6d38`). Timing and macOS process peak RSS were recorded on the first call, then each process repeated the call under `tracemalloc` to measure peak Python allocations.
+
+| Encoding phase on the small input | Whole-string encoding | Buffered encoding |
+| --- | ---: | ---: |
+| Peak Python allocations, bytes | 44,937,331 | 13,317,830 |
+| Process peak RSS, bytes | 61,407,232 | 47,775,744 |
+| Process CPU time, seconds | 0.0492 | 0.2899 |
+| Elapsed time, seconds | 0.0492 | 0.2899 |
+
+Buffered encoding reduced memory use and took longer on this input. The comparison covers serialization alone. The test suite also exercises non-BMP text, escaping, negative zero, invalid inputs, a changed arm and independently corrupted manifests.
+
+## Reproduce the initial work counts
 
 Run from the repository root. The baseline is the verifier at `955b45e63fa8896894d4091d3faa5596225176c8` (script SHA-256 `2910c0abfae2c9c271cddbda1ba536a71628cb0a08d6a7c3cb4b61afa614ae90`). The measured verifier with reuse had script SHA-256 `aa7b7588bc4b8dd442bcabcbc5a9a3c34e21b849ee923a0bf3827a93bc2c7bf3`. This compact probe counts the full JSON and gzip operations and times the same verification path.
 
@@ -29,7 +48,8 @@ Run from the repository root. The baseline is the verifier at `955b45e63fa889689
 evidence=docs/alternative-purchase-terms/review-fix
 scratch=$(mktemp -d)
 git show "955b45e63fa8896894d4091d3faa5596225176c8:$evidence/pack.py" > "$scratch/baseline_pack.py"
-for verifier in "$scratch/baseline_pack.py" "$evidence/pack.py"
+git show "68d43788145161aa948dccebd7e274778143d1ee:$evidence/pack.py" > "$scratch/reuse_pack.py"
+for verifier in "$scratch/baseline_pack.py" "$scratch/reuse_pack.py"
 do
     PYTHONHASHSEED=0 uv run --offline --no-sync python - "$verifier" "$evidence" <<'PY'
 import importlib.util

@@ -4,13 +4,20 @@ import gzip
 import hashlib
 import json
 import shutil
+import subprocess
+import sys
 from collections import Counter
+from textwrap import dedent
 
 import pytest
 import test_evidence_gzip_portability as portability
 
 # Reuse the portable synthetic 466-query fixture, including its distinct after records.
 synthetic_pair = portability.tiny_pair
+
+
+def reference_encoding(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False).encode()
 
 
 def pack_pair(pair, *, changed):
@@ -35,21 +42,17 @@ def test_complete_arm_encoding_and_compression_are_paid_once_per_distinct_arm(
     synthetic_pair, changed, monkeypatch,
 ):
     directory, before, after = pack_pair(synthetic_pair, changed=changed)
-    # Instrument standard-library operations below the packer's helpers. Exclude the
-    # short manifests, metrics and delta, counting only an entire canonical arm.
-    raw_arms = {
-        json.dumps(arm, ensure_ascii=False, sort_keys=True, allow_nan=False).encode()
-        for arm in (before, after)
-    }
+    raw_arms = {reference_encoding(arm) for arm in (before, after)}
     assert len(raw_arms) == (2 if changed else 1)
     expected = Counter({hashlib.sha256(raw).hexdigest(): 1 for raw in raw_arms})
     encodes, compressions = Counter(), Counter()
-    dumps, write = json.dumps, gzip.GzipFile.write
+    verify = portability.PACK["verify"]
+    original_encode, write = portability.PACK["encode"], gzip.GzipFile.write
 
-    def count_encoding(value, *args, **kwargs):
-        result = dumps(value, *args, **kwargs)
+    def count_encoding(value):
+        result = original_encode(value)
         if isinstance(value, list) and len(value) == 466:
-            encodes[hashlib.sha256(result.encode()).hexdigest()] += 1
+            encodes[hashlib.sha256(result).hexdigest()] += 1
         return result
 
     def count_compression(stream, data):
@@ -57,9 +60,9 @@ def test_complete_arm_encoding_and_compression_are_paid_once_per_distinct_arm(
             compressions[hashlib.sha256(data).hexdigest()] += 1
         return write(stream, data)
 
-    monkeypatch.setattr(json, "dumps", count_encoding)
+    monkeypatch.setitem(verify.__globals__, "encode", count_encoding)
     monkeypatch.setattr(gzip.GzipFile, "write", count_compression)
-    assert portability.PACK["verify"](directory) == (before, after)
+    assert verify(directory) == (before, after)
     assert encodes == expected
     assert compressions == expected
 
@@ -89,6 +92,66 @@ def test_every_manifest_digest_is_checked_again_on_empty_delta(synthetic_pair, a
     # must still fail, including immediately after a successful run in this process.
     with pytest.raises(AssertionError):
         verify(directory)
+
+
+@pytest.mark.parametrize("value", [
+    None, True, "", [], {}, (),
+    [-0.0, 1e-250, 1.7976931348623157e308, 2**100],
+    {"я": "🙂", "a": ["e\u0301", "中", "\x00\n\t\"\\", {"z": 2, "a": None}]},
+    {101: ("a", False), -3: []},
+    [None, {"query": "λ" * 8192 + "🚀"}] * 6,
+])
+def test_encode_matches_historical_json_bytes(value):
+    observed = portability.PACK["encode"](value)
+    assert type(observed) is bytes
+    assert observed == reference_encoding(value)
+
+
+@pytest.mark.parametrize("value", [
+    float("nan"), [float("inf")], {"x": -float("inf")},
+    {3: "int", "4": "str"}, {(1, 2): None}, [b"x"], {"x": object()}, ["\ud800"],
+])
+def test_encode_preserves_json_errors(value):
+    with pytest.raises((ValueError, TypeError, UnicodeError)) as expected:
+        reference_encoding(value)
+    with pytest.raises(type(expected.value)):
+        portability.PACK["encode"](value)
+
+
+def test_encode_rejects_circular_references():
+    value = []
+    value.append(value)
+    with pytest.raises(ValueError, match="Circular reference"):
+        portability.PACK["encode"](value)
+
+
+def test_encode_avoids_whole_array_wide_unicode_allocation():
+    # Isolate allocator tracing from pytest plugins and the rest of the suite.
+    # A single non-BMP character forces a whole intermediate Unicode string to
+    # store four bytes per character in CPython; the returned UTF-8 is mostly ASCII.
+    probe = dedent("""
+        import hashlib, json, runpy, sys, tracemalloc
+        candidate = runpy.run_path(sys.argv[1])["encode"]
+        records = [{"s": "🙂"}] + [{"s": "a" * 8192}] * 512
+        def measure(encoder):
+            tracemalloc.start()
+            raw = encoder(records)
+            peak = tracemalloc.get_traced_memory()[1]
+            tracemalloc.stop()
+            return len(raw), hashlib.sha256(raw).hexdigest(), peak
+        def original(value):
+            return json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False).encode()
+        print(json.dumps([measure(original), measure(candidate)]))
+    """)
+    result = subprocess.check_output(
+        [sys.executable, "-I", "-S", "-c", probe, str(portability.DIRECTORY / "pack.py")],
+        text=True,
+    )
+    original, candidate = json.loads(result)
+    assert candidate[:2] == original[:2]
+    # The reference's full Unicode string alone exceeds this bound. Leave room
+    # below it for output growth, the current batch and interpreter overhead.
+    assert candidate[2] < 4 * candidate[0] < original[2]
 
 
 def test_new_ignored_delta_index_cannot_reuse_previously_valid_work(synthetic_pair):

@@ -1,0 +1,1654 @@
+{
+  "checked_head": "fde8ab3235086d004c7d21df77d8ed05d6600b68",
+  "requirement_rows": 86,
+  "statuses": {
+    "working": 58,
+    "broken": 7,
+    "missing": 21
+  },
+  "all_previous_requirement_names_retained": true,
+  "all_thirteen_acceptance_ids": true,
+  "screenshots": [
+    {
+      "file": "01-landing-desktop.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 69612
+    },
+    {
+      "file": "02-root-query-ignored.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 69612
+    },
+    {
+      "file": "03-search-server-404.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 19666
+    },
+    {
+      "file": "04-suggest-prefix-404.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 19666
+    },
+    {
+      "file": "05-search-empty-404.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 19666
+    },
+    {
+      "file": "06-search-invalid-404.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 19666
+    },
+    {
+      "file": "07-unknown-route-404.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 19666
+    },
+    {
+      "file": "08-landing-mobile.png",
+      "valid_png": true,
+      "dimensions": [
+        390,
+        1128
+      ],
+      "bytes": 71204
+    },
+    {
+      "file": "09-analytics-route-404.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 19484
+    },
+    {
+      "file": "10-static-ui-route-404.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 19484
+    },
+    {
+      "file": "11-suggest-empty-404.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 19484
+    },
+    {
+      "file": "12-search-licence-404.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 19484
+    },
+    {
+      "file": "live-01-landing-desktop.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 67098
+    },
+    {
+      "file": "live-02-official-01.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        6945
+      ],
+      "bytes": 1111137
+    },
+    {
+      "file": "live-03-official-02.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        5819
+      ],
+      "bytes": 929790
+    },
+    {
+      "file": "live-04-official-03.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        4966
+      ],
+      "bytes": 757732
+    },
+    {
+      "file": "live-05-official-04.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        5818
+      ],
+      "bytes": 860628
+    },
+    {
+      "file": "live-06-official-05.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        5771
+      ],
+      "bytes": 875306
+    },
+    {
+      "file": "live-07-official-06.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        5049
+      ],
+      "bytes": 720013
+    },
+    {
+      "file": "live-08-official-07.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        5718
+      ],
+      "bytes": 812540
+    },
+    {
+      "file": "live-09-official-08.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        4732
+      ],
+      "bytes": 633501
+    },
+    {
+      "file": "live-10-official-09.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        4967
+      ],
+      "bytes": 747641
+    },
+    {
+      "file": "live-11-official-10.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        5097
+      ],
+      "bytes": 735428
+    },
+    {
+      "file": "live-12-phenomenon-01.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        4242
+      ],
+      "bytes": 674191
+    },
+    {
+      "file": "live-13-phenomenon-02.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        7807
+      ],
+      "bytes": 1315742
+    },
+    {
+      "file": "live-14-phenomenon-03.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        11688
+      ],
+      "bytes": 1990063
+    },
+    {
+      "file": "live-15-phenomenon-04.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        4285
+      ],
+      "bytes": 649264
+    },
+    {
+      "file": "live-16-phenomenon-05.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        7008
+      ],
+      "bytes": 1133226
+    },
+    {
+      "file": "live-17-phenomenon-06.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        6945
+      ],
+      "bytes": 1113141
+    },
+    {
+      "file": "live-18-phenomenon-07.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        4348
+      ],
+      "bytes": 718121
+    },
+    {
+      "file": "live-19-phenomenon-08.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        5171
+      ],
+      "bytes": 775681
+    },
+    {
+      "file": "live-20-phenomenon-09.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        5009
+      ],
+      "bytes": 765108
+    },
+    {
+      "file": "live-21-phenomenon-10.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        5133
+      ],
+      "bytes": 749091
+    },
+    {
+      "file": "live-22-phenomenon-11.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        5834
+      ],
+      "bytes": 888763
+    },
+    {
+      "file": "live-23-phenomenon-12.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        5356
+      ],
+      "bytes": 852371
+    },
+    {
+      "file": "live-24-phenomenon-13.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        8196
+      ],
+      "bytes": 1287728
+    },
+    {
+      "file": "live-25-phenomenon-14.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        6720
+      ],
+      "bytes": 1136316
+    },
+    {
+      "file": "live-26-intent-01.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        3886
+      ],
+      "bytes": 514182
+    },
+    {
+      "file": "live-27-intent-02.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        3991
+      ],
+      "bytes": 522137
+    },
+    {
+      "file": "live-28-intent-03.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        3886
+      ],
+      "bytes": 515698
+    },
+    {
+      "file": "live-29-intent-04.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        4000
+      ],
+      "bytes": 605259
+    },
+    {
+      "file": "live-30-intent-05.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        4245
+      ],
+      "bytes": 676700
+    },
+    {
+      "file": "live-31-intent-06.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        4105
+      ],
+      "bytes": 611618
+    },
+    {
+      "file": "live-32-intent-07.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        5045
+      ],
+      "bytes": 714688
+    },
+    {
+      "file": "live-33-intent-08.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        6489
+      ],
+      "bytes": 984371
+    },
+    {
+      "file": "live-34-intent-09.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        3825
+      ],
+      "bytes": 522348
+    },
+    {
+      "file": "live-35-intent-10.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        13405
+      ],
+      "bytes": 2289822
+    },
+    {
+      "file": "live-36-novel-01.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        5839
+      ],
+      "bytes": 882052
+    },
+    {
+      "file": "live-37-novel-02.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        7828
+      ],
+      "bytes": 1351000
+    },
+    {
+      "file": "live-38-novel-03.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        7719
+      ],
+      "bytes": 1342830
+    },
+    {
+      "file": "live-39-novel-04.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        4176
+      ],
+      "bytes": 643830
+    },
+    {
+      "file": "live-40-novel-05.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        4292
+      ],
+      "bytes": 654002
+    },
+    {
+      "file": "live-41-novel-06.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        4162
+      ],
+      "bytes": 605063
+    },
+    {
+      "file": "live-42-novel-07.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        4137
+      ],
+      "bytes": 600167
+    },
+    {
+      "file": "live-43-novel-08.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 64334
+    },
+    {
+      "file": "live-44-novel-09.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 60718
+    },
+    {
+      "file": "live-45-novel-10.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        4162
+      ],
+      "bytes": 607288
+    },
+    {
+      "file": "live-46-licence-before.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        6945
+      ],
+      "bytes": 1111137
+    },
+    {
+      "file": "live-47-licence-after.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        6841
+      ],
+      "bytes": 1096463
+    },
+    {
+      "file": "live-48-site-unavailable-same-query.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 64824
+    },
+    {
+      "file": "live-49-smart-restored-same-query.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        6945
+      ],
+      "bytes": 1111141
+    },
+    {
+      "file": "live-50-prefix-01.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 73154
+    },
+    {
+      "file": "live-51-prefix-02.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 82631
+    },
+    {
+      "file": "live-52-prefix-03.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 80129
+    },
+    {
+      "file": "live-53-prefix-04.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 84444
+    },
+    {
+      "file": "live-54-prefix-05.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 79128
+    },
+    {
+      "file": "live-55-prefix-06.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 124662
+    },
+    {
+      "file": "live-56-prefix-07.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 78133
+    },
+    {
+      "file": "live-57-prefix-08.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 65304
+    },
+    {
+      "file": "live-58-prefix-09.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 64387
+    },
+    {
+      "file": "live-59-keyboard-active-suggestion.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 73253
+    },
+    {
+      "file": "live-60-keyboard-selected-result.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        7008
+      ],
+      "bytes": 1134635
+    },
+    {
+      "file": "live-61-mobile-results.png",
+      "valid_png": true,
+      "dimensions": [
+        390,
+        12813
+      ],
+      "bytes": 1177622
+    },
+    {
+      "file": "live-62-mobile-suggestions.png",
+      "valid_png": true,
+      "dimensions": [
+        390,
+        879
+      ],
+      "bytes": 79930
+    },
+    {
+      "file": "live-63-mobile-suggestions-dismissed.png",
+      "valid_png": true,
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 51368
+    },
+    {
+      "file": "live-64-deliberate-transport-error.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "bytes": 65480
+    },
+    {
+      "file": "live-65-recovered-after-error.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        3886
+      ],
+      "bytes": 514182
+    },
+    {
+      "file": "live-commercial-office-alternatives.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        7719
+      ],
+      "bytes": 1330463
+    },
+    {
+      "file": "live-commercial-feed-promotion.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        4772
+      ],
+      "bytes": 720933
+    },
+    {
+      "file": "refresh-01.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        5797
+      ],
+      "bytes": 855986
+    },
+    {
+      "file": "refresh-02.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        5818
+      ],
+      "bytes": 866953
+    },
+    {
+      "file": "refresh-03.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        5797
+      ],
+      "bytes": 857155
+    },
+    {
+      "file": "refresh-04.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        5878
+      ],
+      "bytes": 889948
+    },
+    {
+      "file": "refresh-05.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        5844
+      ],
+      "bytes": 933294
+    },
+    {
+      "file": "refresh-06.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        9397
+      ],
+      "bytes": 1457256
+    },
+    {
+      "file": "refresh-07.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        7763
+      ],
+      "bytes": 1231164
+    },
+    {
+      "file": "refresh-08.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        22713
+      ],
+      "bytes": 3581960
+    },
+    {
+      "file": "refresh-09.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        4718
+      ],
+      "bytes": 672602
+    },
+    {
+      "file": "refresh-10.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        4733
+      ],
+      "bytes": 656063
+    },
+    {
+      "file": "refresh-11.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        6864
+      ],
+      "bytes": 1095472
+    },
+    {
+      "file": "refresh-12.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        4162
+      ],
+      "bytes": 605374
+    }
+  ],
+  "http_requests": 59,
+  "server_exit": 143,
+  "listener_connect_errno": 61,
+  "live_server_reaped": true,
+  "live_listener_connect_errno": 61,
+  "live_flows": 44,
+  "live_minimum_distinct_results": 10,
+  "live_http_edges": 10,
+  "live_page_errors": [],
+  "live_overflow_screens": [],
+  "refresh_card_structure": {
+    "observations": 12,
+    "all_card_structure_checks_pass": true
+  },
+  "refresh_server_reaped": true,
+  "refresh_listener_connect_errno": 61,
+  "refresh_page_errors": [],
+  "refresh_overflow_screens": [],
+  "project_check_latest_passed": true,
+  "ranked_card_structure": {
+    "observations": 67,
+    "all_card_structure_checks_pass": true
+  },
+  "empty_observation_control": {
+    "observations": 0,
+    "all_card_structure_checks_pass": false
+  },
+  "failing_observation_control": {
+    "observations": 1,
+    "all_card_structure_checks_pass": false
+  },
+  "links": [
+    {
+      "document": "docs/STATUS.md",
+      "target": "../SPEC.md",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/STATUS-before-T1140.txt",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/install.log",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/check-initial.log",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/demo-observations.json",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/capture_demo.py",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/cli-observations.json",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/full-build-observations.json",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/source-sha256.txt",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/index-sha256.txt",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/components.json",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/integration-audit.json",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/ranked-observations.json",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/probe_rank.py",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/final-plan-identity.json",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/suggestion-observations.json",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/full-bench.json",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/live-observations.json",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/commercial-browser-observations.json",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/live-smoke.log",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/isolated-smoke-test.json",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/check-during-merge.log",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/api-web-check.log",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/resumed-data-verification.json",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/check-after1151.log",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/check-final.log",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/final-project-check.json",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/version-refresh.json",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/capture_version_refresh.py",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/STATUS-at-56d3be7.txt",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa.md",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/task-board-initial.txt",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "../../STATUS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "check-after1151.log",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "check-final.log",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "final-project-check.json",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "check-initial.log",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "check-during-merge.log",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "isolated-smoke-test.json",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "resumed-data-verification.json",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "resumed-check.json",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "api-web-check.log",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "artifact-verification.json",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "full-build-observations.json",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "index-sha256.txt",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "ranked-observations.json",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "final-plan-identity.json",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "suggestion-observations.json",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "full-bench.json",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-observations.json",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "commercial-browser-observations.json",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-smoke.log",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "cli-observations.json",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "components.json",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "integration-audit.json",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "initial-integration-audit.json",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "version-refresh.json",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "STATUS-at-56d3be7.txt",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "01-landing-desktop.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "02-root-query-ignored.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "03-search-server-404.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "04-suggest-prefix-404.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "05-search-empty-404.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "06-search-invalid-404.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "07-unknown-route-404.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "08-landing-mobile.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "09-analytics-route-404.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "10-static-ui-route-404.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "11-suggest-empty-404.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "12-search-licence-404.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-01-landing-desktop.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-02-official-01.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-03-official-02.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-04-official-03.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-05-official-04.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-06-official-05.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-07-official-06.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-08-official-07.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-09-official-08.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-10-official-09.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-11-official-10.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-12-phenomenon-01.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-13-phenomenon-02.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-14-phenomenon-03.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-15-phenomenon-04.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-16-phenomenon-05.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-17-phenomenon-06.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-18-phenomenon-07.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-19-phenomenon-08.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-20-phenomenon-09.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-21-phenomenon-10.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-22-phenomenon-11.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-23-phenomenon-12.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-24-phenomenon-13.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-25-phenomenon-14.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-26-intent-01.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-27-intent-02.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-28-intent-03.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-29-intent-04.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-30-intent-05.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-31-intent-06.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-32-intent-07.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-33-intent-08.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-34-intent-09.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-35-intent-10.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-36-novel-01.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-37-novel-02.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-38-novel-03.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-39-novel-04.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-40-novel-05.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-41-novel-06.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-42-novel-07.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-43-novel-08.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-44-novel-09.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-45-novel-10.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-46-licence-before.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-47-licence-after.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-48-site-unavailable-same-query.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-49-smart-restored-same-query.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-50-prefix-01.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-51-prefix-02.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-52-prefix-03.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-53-prefix-04.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-54-prefix-05.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-55-prefix-06.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-56-prefix-07.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-57-prefix-08.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-58-prefix-09.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-59-keyboard-active-suggestion.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-60-keyboard-selected-result.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-61-mobile-results.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-62-mobile-suggestions.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-63-mobile-suggestions-dismissed.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-64-deliberate-transport-error.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-65-recovered-after-error.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-commercial-office-alternatives.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "live-commercial-feed-promotion.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "refresh-01.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "refresh-02.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "refresh-03.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "refresh-04.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "refresh-05.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "refresh-06.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "refresh-07.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "refresh-08.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "refresh-09.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "refresh-10.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "refresh-11.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "refresh-12.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "merged-history-resumed.txt",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "merged-history-final.txt",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "task-board-initial.txt",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "task-board-final.txt",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "task-board-resumed-final.txt",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "task-board-submit.txt",
+      "exists": true
+    }
+  ],
+  "outside_owned_authored_paths": [],
+  "limits": "Card structure/price/URL agreement does not establish selected-SKU compliance. Manual observations are not frozen-test quality or HTTP latency metrics.",
+  "artifact_checks_pass": true,
+  "ready_to_submit": true
+}

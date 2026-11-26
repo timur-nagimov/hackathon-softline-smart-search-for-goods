@@ -1,0 +1,29 @@
+"""Manual queries for the current QA walkthrough."""
+OFFICIAL = [
+    "astra linux", "Microsoft Office для дома и бизнеса",
+    "kaspersky small office security", "крипто про csp 5.0", "anydesk",
+    "кибер бэкап", "сканер-вс", "мтс", "max patrol", "365",
+]
+PHENOMENA = [
+    "антивирь", "винда", "офис", "мдаемон", "астра линукс", "фыекф дштгч",
+    "каспер", "крипто про", "макс патрол", "кибербэкап", "анидеск",
+    "офис 365", "р7 офис", "мой офис",
+]
+INTENTS = [
+    "сервер", "серверы", "купить сервер", "ПО для сервера", "windows server",
+    "серверная лицензия", "альт сервер", "ноутбук", "коммутатор",
+    "офис на 10 человек на линуксе",
+]
+NOVEL = [
+    "Microsoft 365 Business Standard", "Microsoft 365 Персональный", "Microsoft 365 Premium",
+    "KSOS на 7 устройств на 2 года", "AnyDsek на 9 устройств", "astra linux common edtion",
+    "D-Link коммутатор на 24 порта", "ABBYY FineReader", "TeamViewer",
+    "microsoft office", "Интегрированная система безопасности «Интеллект»",
+    "Продление КриптоПро CSP 5.0 на 19 устройств на 4 года",
+    "Microsoft Office 2024 для 3 пользователей", "мicrosoft office",
+    "коммутатор на 48 портов", "Astra Linux Common Edition на 17 устройств",
+    "zzqx-72819?!", "рецепт торта", "", "   ",
+    "<script>alert(1)</script>",
+]
+PREFIXES = ["аст", "фыек", "каспер", "криптоп", "мдае", "серв", "а", "", "☃??"]
+

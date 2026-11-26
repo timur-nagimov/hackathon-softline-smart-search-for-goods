@@ -5,6 +5,7 @@
   const input = $('query'), suggestions = $('suggestions'), status = $('status');
   let searchSerial = 0, suggestSerial = 0, searchController, suggestController, timer;
   let choices = [], active = -1;
+  let composing = false, committedInput = null;
   const el = (tag, text, cls) => {
     const node = document.createElement(tag);
     if (text !== undefined) node.textContent = text;
@@ -44,6 +45,25 @@
     if (record.verified_by) line.append(document.createTextNode(` · ${record.verified_by}`));
     if (line.textContent) parent.append(line);
   }
+  function badgeExplanation(badge) {
+    const conditions = badge.conditions;
+    if (typeof conditions === 'string' && conditions.trim()) return conditions;
+    // Eligibility is verified by the API. Only interpret known evidence shapes;
+    // never turn arbitrary commercial metadata into customer-facing claims.
+    if (conditions && typeof conditions === 'object' && !Array.isArray(conditions)) {
+      if (badge.evidence_status === 'feed'
+          && typeof conditions.price === 'number' && Number.isFinite(conditions.price)
+          && typeof conditions.oldprice === 'number' && Number.isFinite(conditions.oldprice)
+          && conditions.oldprice > conditions.price && conditions.price > 0) {
+        return 'Цена снижена относительно прежней цены в каталоге.';
+      }
+      if (badge.evidence_status === 'dated_comparison') {
+        return 'Сравнение относится к выбранному варианту товара. Подробные условия — в источнике.';
+      }
+      if (badge.evidence_status === 'dated_snapshot') return 'Условия акции — в источнике.';
+    }
+    return 'Подробные условия не представлены. Уточните их в источнике.';
+  }
   function closeSuggestions() {
     suggestions.hidden = true; choices = []; active = -1;
     input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant');
@@ -64,6 +84,7 @@
     input.value = choices[index].query; runSearch();
   }
   async function suggest() {
+    if (composing) return;
     const q = input.value.trim(), serial = ++suggestSerial;
     suggestController?.abort();
     if (!q) { closeSuggestions(); return; }
@@ -72,7 +93,7 @@
       const response = await fetch(`/suggest?${new URLSearchParams({q})}`, {signal: suggestController.signal});
       if (!response.ok) throw new Error();
       const data = await response.json();
-      if (serial !== suggestSerial || q !== input.value.trim()) return;
+      if (composing || serial !== suggestSerial || q !== input.value.trim()) return;
       closeSuggestions(); suggestions.replaceChildren();
       for (const [key, title] of [['queries', 'Запросы'], ['categories', 'Категории'], ['products', 'Продукты']]) {
         const rows = Array.isArray(data[key]) ? data[key] : [];
@@ -113,7 +134,7 @@
     const badgeNodes = [];
     for (const badge of product.badges || []) {
       const badgeNode = el('div', badge.label, 'badge');
-      if (badge.conditions) badgeNode.append(el('p', typeof badge.conditions === 'string' ? badge.conditions : JSON.stringify(badge.conditions)));
+      badgeNode.append(el('p', badgeExplanation(badge)));
       evidence(badgeNode, badge); node.append(badgeNode); badgeNodes.push([badgeNode, badge]);
     }
     const variants = product.variants || [];
@@ -185,6 +206,7 @@
   const constraintLabels = {version: 'Версия', year: 'Год', duration_months: 'Срок, мес.', users: 'Пользователи', devices: 'Устройства', os: 'ОС', license_type: 'Тип лицензии'};
   const mechanismLabels = {normalization: 'нормализация', alias: 'алиас', slang: 'жаргон', former_name: 'бывшее название', layout: 'раскладка', translit: 'транслитерация', morphology: 'морфология', typo: 'опечатка', exact: 'точное совпадение'};
   async function runSearch() {
+    if (composing) return;
     cancelSuggestions();
     const serial = ++searchSerial, q = input.value.trim();
     searchController?.abort();
@@ -223,14 +245,34 @@
       status.className = 'error'; status.textContent = `Не удалось выполнить поиск (${error.message}). Попробуйте ещё раз.`;
     }
   }
-  input.addEventListener('input', () => {
+  function queryEdited() {
     cancelSuggestions(); ++searchSerial; searchController?.abort();
     $('results').replaceChildren(); $('recommendations').hidden = true; $('understanding').hidden = true;
     status.className = '';
     status.textContent = input.value.trim() ? 'Нажмите «Найти» или выберите подсказку.' : 'Введите запрос для поиска.';
-    timer = setTimeout(suggest, 180);
+  }
+  function scheduleSuggestions() {
+    queryEdited();
+    if (input.value.trim()) timer = setTimeout(suggest, 180);
+  }
+  input.addEventListener('compositionstart', () => {
+    composing = true; committedInput = null;
+    queryEdited();
+  });
+  input.addEventListener('compositionend', () => {
+    composing = false; committedInput = input.value;
+    scheduleSuggestions();
+  });
+  input.addEventListener('input', event => {
+    if (composing || event.isComposing) { queryEdited(); return; }
+    // Some browsers emit a final input after compositionend, others do not.
+    // Keep the commit debounce/response even if that duplicate arrives late.
+    if (input.value === committedInput) { committedInput = null; return; }
+    committedInput = null;
+    scheduleSuggestions();
   });
   input.addEventListener('keydown', event => {
+    if (composing || event.isComposing || event.keyCode === 229) return;
     if (event.key === 'Escape') { event.preventDefault(); cancelSuggestions(); return; }
     if (!choices.length) return;
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {

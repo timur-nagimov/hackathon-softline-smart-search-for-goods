@@ -1,0 +1,87 @@
+{
+  "clean/live-observations.json": {
+    "observed": {
+      "flows": 55,
+      "screens": 76,
+      "four_cards": 55,
+      "shape_complete": true,
+      "page_errors": [],
+      "listener_connect_errno": 61
+    },
+    "controls": {
+      "empty": {
+        "flows": 0,
+        "screens": 0,
+        "four_cards": 0,
+        "shape_complete": false,
+        "page_errors": [],
+        "listener_connect_errno": null
+      },
+      "emptied_cards": {
+        "flows": 55,
+        "screens": 76,
+        "four_cards": 0,
+        "shape_complete": false,
+        "page_errors": [],
+        "listener_connect_errno": 61
+      }
+    }
+  },
+  "live-observations.json": {
+    "observed": {
+      "flows": 55,
+      "screens": 76,
+      "four_cards": 55,
+      "shape_complete": true,
+      "page_errors": [],
+      "listener_connect_errno": 61
+    },
+    "controls": {
+      "empty": {
+        "flows": 0,
+        "screens": 0,
+        "four_cards": 0,
+        "shape_complete": false,
+        "page_errors": [],
+        "listener_connect_errno": null
+      },
+      "emptied_cards": {
+        "flows": 55,
+        "screens": 76,
+        "four_cards": 0,
+        "shape_complete": false,
+        "page_errors": [],
+        "listener_connect_errno": 61
+      }
+    }
+  },
+  "version-refresh.json": {
+    "observed": {
+      "flows": 15,
+      "screens": 15,
+      "four_cards": 15,
+      "shape_complete": true,
+      "page_errors": [],
+      "listener_connect_errno": 61
+    },
+    "controls": {
+      "empty": {
+        "flows": 0,
+        "screens": 0,
+        "four_cards": 0,
+        "shape_complete": false,
+        "page_errors": [],
+        "listener_connect_errno": null
+      },
+      "emptied_cards": {
+        "flows": 15,
+        "screens": 15,
+        "four_cards": 0,
+        "shape_complete": false,
+        "page_errors": [],
+        "listener_connect_errno": 61
+      }
+    }
+  }
+}
+Verified 167 PNG screens and all four unchanged data hashes

@@ -1,0 +1,3881 @@
+{
+  "schema_version": 1,
+  "population": {
+    "kind": "unspecified",
+    "label": "Inspected products; source coverage unspecified",
+    "products": 12538,
+    "variant_rows": 136040,
+    "unique_skus": 136040,
+    "source_metadata": {
+      "products": 12538,
+      "variants": 136040,
+      "products_by_type": {
+        "софт": 4413,
+        "электроника": 8125
+      },
+      "source_bytes": 291988701,
+      "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+      "source": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1012-e2-a2/data/feed.xml",
+      "catalog_date": "2026-11-25 14:12",
+      "elapsed_seconds": 81.15943008300383,
+      "peak_rss_bytes": 1604681728,
+      "fts_weights": [
+        0.0,
+        10.0,
+        5.0,
+        3.0,
+        2.0,
+        1.0
+      ],
+      "knowledge": {
+        "path": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1012-e2-a2/knowledge/aliases.yaml",
+        "status": "loaded",
+        "aliases_available": true,
+        "alias_count": 26,
+        "indexed_alias_count": 27
+      }
+    },
+    "limitations": [
+      "Denominators refer only to supplied products; no population extrapolation.",
+      "No customer frequency, traffic, orders, revenue or search-quality measurements.",
+      "Examples capped at 10 per diagnostic; raw paths are not semantic classifications.",
+      "Root counts use retained paths; alternate variant ancestry is not reconstructed."
+    ]
+  },
+  "counts": {
+    "products": 12538,
+    "variant_rows": 136040,
+    "unique_skus": 136040,
+    "by_type": [
+      {
+        "name": "софт",
+        "products": 4413,
+        "variant_rows": 127915
+      },
+      {
+        "name": "электроника",
+        "products": 8125,
+        "variant_rows": 8125
+      }
+    ],
+    "by_root": [
+      {
+        "name": "3D Оборудование",
+        "products": 25,
+        "variant_rows": 25
+      },
+      {
+        "name": "Аксессуары к компьютерной технике",
+        "products": 206,
+        "variant_rows": 206
+      },
+      {
+        "name": "Антивирусы и безопасность",
+        "products": 486,
+        "variant_rows": 35260
+      },
+      {
+        "name": "Бухгалтерия. Склад. Кадры",
+        "products": 40,
+        "variant_rows": 249
+      },
+      {
+        "name": "Бытовая техника",
+        "products": 239,
+        "variant_rows": 239
+      },
+      {
+        "name": "Дом и дача",
+        "products": 28,
+        "variant_rows": 28
+      },
+      {
+        "name": "Здоровье",
+        "products": 9,
+        "variant_rows": 9
+      },
+      {
+        "name": "ИИ",
+        "products": 12,
+        "variant_rows": 63
+      },
+      {
+        "name": "Карты, навигация, путешествия",
+        "products": 68,
+        "variant_rows": 525
+      },
+      {
+        "name": "Комплектующие",
+        "products": 1573,
+        "variant_rows": 1573
+      },
+      {
+        "name": "Компьютерная периферия",
+        "products": 1913,
+        "variant_rows": 1913
+      },
+      {
+        "name": "Компьютеры",
+        "products": 76,
+        "variant_rows": 76
+      },
+      {
+        "name": "Мебель, товары для офиса",
+        "products": 214,
+        "variant_rows": 214
+      },
+      {
+        "name": "Мультимедиа",
+        "products": 183,
+        "variant_rows": 2563
+      },
+      {
+        "name": "Облачные решения (IaaS)",
+        "products": 5,
+        "variant_rows": 172
+      },
+      {
+        "name": "Облачные решения (SaaS)",
+        "products": 70,
+        "variant_rows": 989
+      },
+      {
+        "name": "Операционные системы",
+        "products": 82,
+        "variant_rows": 2230
+      },
+      {
+        "name": "Офисная техника",
+        "products": 1234,
+        "variant_rows": 1234
+      },
+      {
+        "name": "Офисные программы",
+        "products": 96,
+        "variant_rows": 2319
+      },
+      {
+        "name": "Портативные компьютеры",
+        "products": 22,
+        "variant_rows": 22
+      },
+      {
+        "name": "Портативные носители информации",
+        "products": 120,
+        "variant_rows": 120
+      },
+      {
+        "name": "Программное обеспечение для графики и дизайна",
+        "products": 222,
+        "variant_rows": 5692
+      },
+      {
+        "name": "Программное обеспечение для дистанционного обучения",
+        "products": 24,
+        "variant_rows": 287
+      },
+      {
+        "name": "Программное обеспечение для работы с файлами и дисками",
+        "products": 181,
+        "variant_rows": 5337
+      },
+      {
+        "name": "Программы САПР и ГИС",
+        "products": 485,
+        "variant_rows": 13147
+      },
+      {
+        "name": "Программы для macOS",
+        "products": 1,
+        "variant_rows": 8
+      },
+      {
+        "name": "Программы для образования и науки",
+        "products": 349,
+        "variant_rows": 1825
+      },
+      {
+        "name": "Программы для программирования",
+        "products": 513,
+        "variant_rows": 13907
+      },
+      {
+        "name": "Программы для работы с текстом",
+        "products": 55,
+        "variant_rows": 786
+      },
+      {
+        "name": "Программы для смартфонов",
+        "products": 16,
+        "variant_rows": 263
+      },
+      {
+        "name": "Программы для удаленного доступа",
+        "products": 10,
+        "variant_rows": 180
+      },
+      {
+        "name": "Рекламные материалы",
+        "products": 6,
+        "variant_rows": 6
+      },
+      {
+        "name": "Серверы и опции",
+        "products": 78,
+        "variant_rows": 78
+      },
+      {
+        "name": "Сервисные решения",
+        "products": 8,
+        "variant_rows": 44
+      },
+      {
+        "name": "Сетевое оборудование",
+        "products": 1041,
+        "variant_rows": 1041
+      },
+      {
+        "name": "Сеть и интернет",
+        "products": 575,
+        "variant_rows": 21021
+      },
+      {
+        "name": "Системные программы",
+        "products": 178,
+        "variant_rows": 5232
+      },
+      {
+        "name": "Системы безопасности",
+        "products": 132,
+        "variant_rows": 132
+      },
+      {
+        "name": "Системы хранения данных",
+        "products": 51,
+        "variant_rows": 51
+      },
+      {
+        "name": "Смартфоны и гаджеты",
+        "products": 352,
+        "variant_rows": 352
+      },
+      {
+        "name": "Спорт и активный отдых",
+        "products": 6,
+        "variant_rows": 6
+      },
+      {
+        "name": "Телефония",
+        "products": 279,
+        "variant_rows": 279
+      },
+      {
+        "name": "Торговое оборудование",
+        "products": 279,
+        "variant_rows": 279
+      },
+      {
+        "name": "Управление бизнесом, CRM/ERP",
+        "products": 740,
+        "variant_rows": 15797
+      },
+      {
+        "name": "Фото-, видео-, аудиотехника",
+        "products": 138,
+        "variant_rows": 138
+      },
+      {
+        "name": "Электроинструменты",
+        "products": 104,
+        "variant_rows": 104
+      },
+      {
+        "name": "Электронные книги",
+        "products": 14,
+        "variant_rows": 19
+      }
+    ]
+  },
+  "diagnostics": {
+    "large_families": {
+      "count": 6,
+      "denominator": 12538,
+      "unit": "products",
+      "definition": "Products with at least 1000 variant rows",
+      "examples": [
+        {
+          "product_key": "group:252513",
+          "name": "Zoho Manageengine Servicedesk Plus",
+          "category_ids": [
+            "2942"
+          ],
+          "category_path": [
+            "Управление бизнесом, CRM/ERP",
+            "Системы автоматизации"
+          ],
+          "variant_rows": 1099
+        },
+        {
+          "product_key": "group:325675",
+          "name": "PRO32 Endpoint Security Advanced",
+          "category_ids": [
+            "650"
+          ],
+          "category_path": [
+            "Антивирусы и безопасность",
+            "Антивирусы для организаций"
+          ],
+          "variant_rows": 1755
+        },
+        {
+          "product_key": "group:329406",
+          "name": "PRO32 Endpoint Security Standard",
+          "category_ids": [
+            "650"
+          ],
+          "category_path": [
+            "Антивирусы и безопасность",
+            "Антивирусы для организаций"
+          ],
+          "variant_rows": 1755
+        },
+        {
+          "product_key": "group:344102",
+          "name": "Zoho ManageEngine Endpoint Central",
+          "category_ids": [
+            "687"
+          ],
+          "category_path": [
+            "Антивирусы и безопасность",
+            "Программы для защиты информации"
+          ],
+          "variant_rows": 1006
+        },
+        {
+          "product_key": "group:4069",
+          "name": "Dr.Web Desktop Security Suite",
+          "category_ids": [
+            "650"
+          ],
+          "category_path": [
+            "Антивирусы и безопасность",
+            "Антивирусы для организаций"
+          ],
+          "variant_rows": 2952
+        },
+        {
+          "product_key": "group:48775",
+          "name": "Zoho ManageEngine OpManager",
+          "category_ids": [
+            "3205"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Сетевые утилиты"
+          ],
+          "variant_rows": 1012
+        }
+      ]
+    },
+    "unknown_price_variants": {
+      "count": 80269,
+      "denominator": 136040,
+      "unit": "variant_rows",
+      "definition": "Normalized price is null; includes raw zero and absent prices",
+      "examples": [
+        {
+          "product_key": "group:100033",
+          "name": "Код безопасности: Jinn-Client для подключения к ФАУ «Главгосэкспертиза»",
+          "category_ids": [
+            "687"
+          ],
+          "category_path": [
+            "Антивирусы и безопасность",
+            "Программы для защиты информации"
+          ],
+          "sku": "100452",
+          "raw_name": "Код безопасности Jinn-Client для подключения к ФАУ «Главгосэкспертиза» 1.0 (лицензия),",
+          "url": "https://store.softline.ru/kod-bezopasnosti/jinn-client-1-0-gge-100452/"
+        },
+        {
+          "product_key": "group:100033",
+          "name": "Код безопасности: Jinn-Client для подключения к ФАУ «Главгосэкспертиза»",
+          "category_ids": [
+            "687"
+          ],
+          "category_path": [
+            "Антивирусы и безопасность",
+            "Программы для защиты информации"
+          ],
+          "sku": "295328",
+          "raw_name": "Код безопасности Jinn-Client для подключения к ФАУ «Главгосэкспертиза» 1.0 (лицензия), Код безопасности Jinn-Client +",
+          "url": "https://store.softline.ru/kod-bezopasnosti/jinn-client-1-0-gge-xspider-295328/"
+        },
+        {
+          "product_key": "group:100107",
+          "name": "Контроллер доставки приложений BIG-IP",
+          "category_ids": [
+            "100104"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Контроллер доставки приложений"
+          ],
+          "sku": "100598",
+          "raw_name": "F5 Networks F5 BIG-IP Local Traffic Manager (LTM), Модуль",
+          "url": "https://store.softline.ru/f5-networks/-100598/"
+        },
+        {
+          "product_key": "group:100107",
+          "name": "Контроллер доставки приложений BIG-IP",
+          "category_ids": [
+            "100104"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Контроллер доставки приложений"
+          ],
+          "sku": "100600",
+          "raw_name": "F5 Networks F5 BIG-IP Application Acceleration Manager (AAM), Модуль",
+          "url": "https://store.softline.ru/f5-networks/-100600/"
+        },
+        {
+          "product_key": "group:100107",
+          "name": "Контроллер доставки приложений BIG-IP",
+          "category_ids": [
+            "100104"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Контроллер доставки приложений"
+          ],
+          "sku": "100601",
+          "raw_name": "F5 Networks F5 BIG-IP Advanced Firewall Manager (AFM), Модуль",
+          "url": "https://store.softline.ru/f5-networks/-100601/"
+        },
+        {
+          "product_key": "group:100107",
+          "name": "Контроллер доставки приложений BIG-IP",
+          "category_ids": [
+            "100104"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Контроллер доставки приложений"
+          ],
+          "sku": "100605",
+          "raw_name": "F5 Networks F5 BIG-IP Application Security Manager (ASM), Модуль",
+          "url": "https://store.softline.ru/f5-networks/-100605/"
+        },
+        {
+          "product_key": "group:100107",
+          "name": "Контроллер доставки приложений BIG-IP",
+          "category_ids": [
+            "100104"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Контроллер доставки приложений"
+          ],
+          "sku": "100606",
+          "raw_name": "F5 Networks F5 BIG-IP Access Policy Manager (APM), Модуль",
+          "url": "https://store.softline.ru/f5-networks/-100606/"
+        },
+        {
+          "product_key": "group:100160",
+          "name": "Visual Studio Enterprise",
+          "category_ids": [
+            "414"
+          ],
+          "category_path": [
+            "Программы для программирования",
+            "Программы для разработки ПО"
+          ],
+          "sku": "100659",
+          "raw_name": "Microsoft Visual Studio Enterprise Sub MSDN, VSEntSubMSDN ALNG LicSAPk OLP C",
+          "url": "https://store.softline.ru/microsoft/mx3-00097-100659/"
+        },
+        {
+          "product_key": "group:100160",
+          "name": "Visual Studio Enterprise",
+          "category_ids": [
+            "414"
+          ],
+          "category_path": [
+            "Программы для программирования",
+            "Программы для разработки ПО"
+          ],
+          "sku": "100660",
+          "raw_name": "Microsoft Visual Studio Enterprise Sub MSDN, VSEntSubMSDN ALNG SA OLP C",
+          "url": "https://store.softline.ru/microsoft/mx3-00099-100660/"
+        },
+        {
+          "product_key": "group:100160",
+          "name": "Visual Studio Enterprise",
+          "category_ids": [
+            "414"
+          ],
+          "category_path": [
+            "Программы для программирования",
+            "Программы для разработки ПО"
+          ],
+          "sku": "100661",
+          "raw_name": "Microsoft Visual Studio Enterprise Sub MSDN, VSEntSubMSDN ALNG LicSAPk OLP NL Qlfd",
+          "url": "https://store.softline.ru/microsoft/mx3-00098-100661/"
+        }
+      ]
+    },
+    "raw_zero_price_variants": {
+      "count": 80269,
+      "denominator": 136040,
+      "unit": "variant_rows",
+      "definition": "Explicit raw price equals zero; absent raw price is not zero",
+      "examples": [
+        {
+          "product_key": "group:100033",
+          "name": "Код безопасности: Jinn-Client для подключения к ФАУ «Главгосэкспертиза»",
+          "category_ids": [
+            "687"
+          ],
+          "category_path": [
+            "Антивирусы и безопасность",
+            "Программы для защиты информации"
+          ],
+          "sku": "100452",
+          "raw_name": "Код безопасности Jinn-Client для подключения к ФАУ «Главгосэкспертиза» 1.0 (лицензия),",
+          "url": "https://store.softline.ru/kod-bezopasnosti/jinn-client-1-0-gge-100452/",
+          "raw_price": [
+            "0.00"
+          ]
+        },
+        {
+          "product_key": "group:100033",
+          "name": "Код безопасности: Jinn-Client для подключения к ФАУ «Главгосэкспертиза»",
+          "category_ids": [
+            "687"
+          ],
+          "category_path": [
+            "Антивирусы и безопасность",
+            "Программы для защиты информации"
+          ],
+          "sku": "295328",
+          "raw_name": "Код безопасности Jinn-Client для подключения к ФАУ «Главгосэкспертиза» 1.0 (лицензия), Код безопасности Jinn-Client +",
+          "url": "https://store.softline.ru/kod-bezopasnosti/jinn-client-1-0-gge-xspider-295328/",
+          "raw_price": [
+            "0.00"
+          ]
+        },
+        {
+          "product_key": "group:100107",
+          "name": "Контроллер доставки приложений BIG-IP",
+          "category_ids": [
+            "100104"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Контроллер доставки приложений"
+          ],
+          "sku": "100598",
+          "raw_name": "F5 Networks F5 BIG-IP Local Traffic Manager (LTM), Модуль",
+          "url": "https://store.softline.ru/f5-networks/-100598/",
+          "raw_price": [
+            "0.00"
+          ]
+        },
+        {
+          "product_key": "group:100107",
+          "name": "Контроллер доставки приложений BIG-IP",
+          "category_ids": [
+            "100104"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Контроллер доставки приложений"
+          ],
+          "sku": "100600",
+          "raw_name": "F5 Networks F5 BIG-IP Application Acceleration Manager (AAM), Модуль",
+          "url": "https://store.softline.ru/f5-networks/-100600/",
+          "raw_price": [
+            "0.00"
+          ]
+        },
+        {
+          "product_key": "group:100107",
+          "name": "Контроллер доставки приложений BIG-IP",
+          "category_ids": [
+            "100104"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Контроллер доставки приложений"
+          ],
+          "sku": "100601",
+          "raw_name": "F5 Networks F5 BIG-IP Advanced Firewall Manager (AFM), Модуль",
+          "url": "https://store.softline.ru/f5-networks/-100601/",
+          "raw_price": [
+            "0.00"
+          ]
+        },
+        {
+          "product_key": "group:100107",
+          "name": "Контроллер доставки приложений BIG-IP",
+          "category_ids": [
+            "100104"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Контроллер доставки приложений"
+          ],
+          "sku": "100605",
+          "raw_name": "F5 Networks F5 BIG-IP Application Security Manager (ASM), Модуль",
+          "url": "https://store.softline.ru/f5-networks/-100605/",
+          "raw_price": [
+            "0.00"
+          ]
+        },
+        {
+          "product_key": "group:100107",
+          "name": "Контроллер доставки приложений BIG-IP",
+          "category_ids": [
+            "100104"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Контроллер доставки приложений"
+          ],
+          "sku": "100606",
+          "raw_name": "F5 Networks F5 BIG-IP Access Policy Manager (APM), Модуль",
+          "url": "https://store.softline.ru/f5-networks/-100606/",
+          "raw_price": [
+            "0.00"
+          ]
+        },
+        {
+          "product_key": "group:100160",
+          "name": "Visual Studio Enterprise",
+          "category_ids": [
+            "414"
+          ],
+          "category_path": [
+            "Программы для программирования",
+            "Программы для разработки ПО"
+          ],
+          "sku": "100659",
+          "raw_name": "Microsoft Visual Studio Enterprise Sub MSDN, VSEntSubMSDN ALNG LicSAPk OLP C",
+          "url": "https://store.softline.ru/microsoft/mx3-00097-100659/",
+          "raw_price": [
+            "0.00"
+          ]
+        },
+        {
+          "product_key": "group:100160",
+          "name": "Visual Studio Enterprise",
+          "category_ids": [
+            "414"
+          ],
+          "category_path": [
+            "Программы для программирования",
+            "Программы для разработки ПО"
+          ],
+          "sku": "100660",
+          "raw_name": "Microsoft Visual Studio Enterprise Sub MSDN, VSEntSubMSDN ALNG SA OLP C",
+          "url": "https://store.softline.ru/microsoft/mx3-00099-100660/",
+          "raw_price": [
+            "0.00"
+          ]
+        },
+        {
+          "product_key": "group:100160",
+          "name": "Visual Studio Enterprise",
+          "category_ids": [
+            "414"
+          ],
+          "category_path": [
+            "Программы для программирования",
+            "Программы для разработки ПО"
+          ],
+          "sku": "100661",
+          "raw_name": "Microsoft Visual Studio Enterprise Sub MSDN, VSEntSubMSDN ALNG LicSAPk OLP NL Qlfd",
+          "url": "https://store.softline.ru/microsoft/mx3-00098-100661/",
+          "raw_price": [
+            "0.00"
+          ]
+        }
+      ]
+    },
+    "all_unknown_price_products": {
+      "count": 2656,
+      "denominator": 12538,
+      "unit": "products",
+      "definition": "Nonempty families with no known positive variant price",
+      "examples": [
+        {
+          "product_key": "group:100033",
+          "name": "Код безопасности: Jinn-Client для подключения к ФАУ «Главгосэкспертиза»",
+          "category_ids": [
+            "687"
+          ],
+          "category_path": [
+            "Антивирусы и безопасность",
+            "Программы для защиты информации"
+          ]
+        },
+        {
+          "product_key": "group:100160",
+          "name": "Visual Studio Enterprise",
+          "category_ids": [
+            "414"
+          ],
+          "category_path": [
+            "Программы для программирования",
+            "Программы для разработки ПО"
+          ]
+        },
+        {
+          "product_key": "group:100742",
+          "name": "e-on Plant Factory",
+          "category_ids": [
+            "828"
+          ],
+          "category_path": [
+            "Программное обеспечение для графики и дизайна",
+            "Программное обеспечение для 3D графики"
+          ]
+        },
+        {
+          "product_key": "group:100766",
+          "name": "SOLIDWORKS Electrical",
+          "category_ids": [
+            "8842"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для машиностроения"
+          ]
+        },
+        {
+          "product_key": "group:100767",
+          "name": "SOLIDWORKS Simulation",
+          "category_ids": [
+            "8842"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для машиностроения"
+          ]
+        },
+        {
+          "product_key": "group:100768",
+          "name": "SOLIDWORKS CAM",
+          "category_ids": [
+            "8842"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для машиностроения"
+          ]
+        },
+        {
+          "product_key": "group:100769",
+          "name": "SOLIDWORKS Composer",
+          "category_ids": [
+            "8842"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для машиностроения"
+          ]
+        },
+        {
+          "product_key": "group:100770",
+          "name": "SOLIDWORKS Visualize",
+          "category_ids": [
+            "8842"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для машиностроения"
+          ]
+        },
+        {
+          "product_key": "group:100771",
+          "name": "SOLIDWORKS DraftSight Enterprise",
+          "category_ids": [
+            "8842"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для машиностроения"
+          ]
+        },
+        {
+          "product_key": "group:100773",
+          "name": "SolidWorks PDM",
+          "category_ids": [
+            "8983"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для документооборота"
+          ]
+        }
+      ]
+    },
+    "truncated_name_proxy": {
+      "count": 7810,
+      "denominator": 136040,
+      "unit": "variant_rows",
+      "definition": "Raw name length exactly 119; proxy, not proven truncation",
+      "examples": [
+        {
+          "product_key": "group:100419",
+          "name": "Отдел Кадров Плюс",
+          "category_ids": [
+            "414"
+          ],
+          "category_path": [
+            "Программы для программирования",
+            "Программы для разработки ПО"
+          ],
+          "sku": "520982",
+          "raw_name": "RPintegra Отдел Кадров Плюс (стандарт Дополнительная организация), (за 1 пользователя) Количество пользователей от 4 до",
+          "url": "https://store.softline.ru/rpintegra/-520982/"
+        },
+        {
+          "product_key": "group:100422",
+          "name": "Договор Партнер",
+          "category_ids": [
+            "414"
+          ],
+          "category_path": [
+            "Программы для программирования",
+            "Программы для разработки ПО"
+          ],
+          "sku": "197174",
+          "raw_name": "RPintegra Договор Партнер (дополнительные лицензии), Дополнительный пользователь Количество пользователей более 7 (за 1",
+          "url": "https://store.softline.ru/rpintegra/-197174/"
+        },
+        {
+          "product_key": "group:100422",
+          "name": "Договор Партнер",
+          "category_ids": [
+            "414"
+          ],
+          "category_path": [
+            "Программы для программирования",
+            "Программы для разработки ПО"
+          ],
+          "sku": "300538",
+          "raw_name": "RPintegra Договор Партнер (дополнительные лицензии), Модуль первичной учетной документации по учету работ в капитальном",
+          "url": "https://store.softline.ru/rpintegra/-300538/"
+        },
+        {
+          "product_key": "group:100766",
+          "name": "SOLIDWORKS Electrical",
+          "category_ids": [
+            "8842"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для машиностроения"
+          ],
+          "sku": "223036",
+          "raw_name": "Dassault Systèmes SOLIDWORKS Corp. SOLIDWORKS Electrical Schematic Professional Service Initial (подписка для локальной",
+          "url": "https://store.softline.ru/dassault/scs0068-223036/"
+        },
+        {
+          "product_key": "group:100766",
+          "name": "SOLIDWORKS Electrical",
+          "category_ids": [
+            "8842"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для машиностроения"
+          ],
+          "sku": "223038",
+          "raw_name": "Dassault Systèmes SOLIDWORKS Corp. SOLIDWORKS Electrical 3D Service Initial (подписка для локальной лицензии), на 1 год",
+          "url": "https://store.softline.ru/dassault/scs0012-223038/"
+        },
+        {
+          "product_key": "group:100766",
+          "name": "SOLIDWORKS Electrical",
+          "category_ids": [
+            "8842"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для машиностроения"
+          ],
+          "sku": "223039",
+          "raw_name": "Dassault Systèmes SOLIDWORKS Corp. SOLIDWORKS Electrical Schematic Professional Service Initial (подписка для локальной",
+          "url": "https://store.softline.ru/dassault/scs0068-223039/"
+        },
+        {
+          "product_key": "group:100766",
+          "name": "SOLIDWORKS Electrical",
+          "category_ids": [
+            "8842"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для машиностроения"
+          ],
+          "sku": "267102",
+          "raw_name": "Dassault Systèmes SOLIDWORKS Corp. SOLIDWORKS Electrical 3D Network Service Initial (подписка для сетевой лицензии), на",
+          "url": "https://store.softline.ru/dassault/scs0021-267102/"
+        },
+        {
+          "product_key": "group:100766",
+          "name": "SOLIDWORKS Electrical",
+          "category_ids": [
+            "8842"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для машиностроения"
+          ],
+          "sku": "267103",
+          "raw_name": "Dassault Systèmes SOLIDWORKS Corp. SOLIDWORKS Electrical 3D Network Service Initial (подписка для сетевой лицензии), на",
+          "url": "https://store.softline.ru/dassault/scs0021-267103/"
+        },
+        {
+          "product_key": "group:100767",
+          "name": "SOLIDWORKS Simulation",
+          "category_ids": [
+            "8842"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для машиностроения"
+          ],
+          "sku": "267048",
+          "raw_name": "Dassault Systèmes SOLIDWORKS Corp. SolidWorks Simulation (подписка для сетевой лицензии), Professional Network на 1 год",
+          "url": "https://store.softline.ru/dassault/cws0931-267048/"
+        },
+        {
+          "product_key": "group:100768",
+          "name": "SOLIDWORKS CAM",
+          "category_ids": [
+            "8842"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для машиностроения"
+          ],
+          "sku": "222893",
+          "raw_name": "Dassault Systèmes SOLIDWORKS Corp. SOLIDWORKS CAM Standard Service Initial (подписка для локальной лицензии), на 3 года",
+          "url": "https://store.softline.ru/dassault/css0000-222893/"
+        }
+      ]
+    },
+    "duplicate_raw_names": {
+      "count": 57302,
+      "denominator": 136040,
+      "unit": "variant_rows",
+      "definition": "Rows participating in exact nonempty raw_name groups of size >= 2; review candidates, not necessarily redundant products",
+      "examples": [
+        {
+          "product_key": "group:48068",
+          "name": "«10-Страйк: Полный набор программ администратора»",
+          "category_ids": [
+            "369"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Серверное ПО"
+          ],
+          "sku": "291391",
+          "raw_name": "10-Strike Software Полный набор программ администратора Pro (лицензии), Лицензии для установки на один компьютер и",
+          "url": "https://store.softline.ru/10-strike-software/-291391/",
+          "group_rows": 2
+        },
+        {
+          "product_key": "group:48068",
+          "name": "«10-Страйк: Полный набор программ администратора»",
+          "category_ids": [
+            "369"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Серверное ПО"
+          ],
+          "sku": "291392",
+          "raw_name": "10-Strike Software Полный набор программ администратора Pro (лицензии), Лицензии для установки на один компьютер и",
+          "url": "https://store.softline.ru/10-strike-software/-291392/",
+          "group_rows": 2
+        },
+        {
+          "product_key": "group:299217",
+          "name": "3iTech Речевая аналитика",
+          "category_ids": [
+            "6035"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "ПО для IP-телефонии"
+          ],
+          "sku": "365942",
+          "raw_name": "3iTech Речевая аналитика (лицензия на 1 месяц),",
+          "url": "https://store.softline.ru/3itech/-365942/",
+          "group_rows": 5
+        },
+        {
+          "product_key": "group:299217",
+          "name": "3iTech Речевая аналитика",
+          "category_ids": [
+            "6035"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "ПО для IP-телефонии"
+          ],
+          "sku": "365943",
+          "raw_name": "3iTech Речевая аналитика (лицензия на 1 месяц),",
+          "url": "https://store.softline.ru/3itech/-365943/",
+          "group_rows": 5
+        },
+        {
+          "product_key": "group:299217",
+          "name": "3iTech Речевая аналитика",
+          "category_ids": [
+            "6035"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "ПО для IP-телефонии"
+          ],
+          "sku": "365944",
+          "raw_name": "3iTech Речевая аналитика (лицензия на 1 месяц),",
+          "url": "https://store.softline.ru/3itech/-365944/",
+          "group_rows": 5
+        },
+        {
+          "product_key": "group:299217",
+          "name": "3iTech Речевая аналитика",
+          "category_ids": [
+            "6035"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "ПО для IP-телефонии"
+          ],
+          "sku": "365945",
+          "raw_name": "3iTech Речевая аналитика (лицензия на 1 месяц),",
+          "url": "https://store.softline.ru/3itech/-365945/",
+          "group_rows": 5
+        },
+        {
+          "product_key": "group:299217",
+          "name": "3iTech Речевая аналитика",
+          "category_ids": [
+            "6035"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "ПО для IP-телефонии"
+          ],
+          "sku": "365946",
+          "raw_name": "3iTech Речевая аналитика (лицензия на 1 месяц),",
+          "url": "https://store.softline.ru/3itech/-365946/",
+          "group_rows": 5
+        },
+        {
+          "product_key": "group:333984",
+          "name": "EasyCatalog",
+          "category_ids": [
+            "241"
+          ],
+          "category_path": [
+            "Программное обеспечение для графики и дизайна",
+            "Графические редакторы"
+          ],
+          "sku": "525896",
+          "raw_name": "65bit Software EasyCatalog (лицензия),",
+          "url": "https://store.softline.ru/65bitsoftware/-525896/",
+          "group_rows": 4
+        },
+        {
+          "product_key": "group:333984",
+          "name": "EasyCatalog",
+          "category_ids": [
+            "241"
+          ],
+          "category_path": [
+            "Программное обеспечение для графики и дизайна",
+            "Графические редакторы"
+          ],
+          "sku": "525897",
+          "raw_name": "65bit Software EasyCatalog (лицензия),",
+          "url": "https://store.softline.ru/65bitsoftware/-525897/",
+          "group_rows": 4
+        },
+        {
+          "product_key": "group:333984",
+          "name": "EasyCatalog",
+          "category_ids": [
+            "241"
+          ],
+          "category_path": [
+            "Программное обеспечение для графики и дизайна",
+            "Графические редакторы"
+          ],
+          "sku": "525898",
+          "raw_name": "65bit Software EasyCatalog (лицензия),",
+          "url": "https://store.softline.ru/65bitsoftware/-525898/",
+          "group_rows": 4
+        }
+      ]
+    },
+    "duplicate_display_names": {
+      "count": 1352,
+      "denominator": 12538,
+      "unit": "products",
+      "definition": "Rows participating in exact nonempty name groups of size >= 2; review candidates, not necessarily redundant products",
+      "examples": [
+        {
+          "product_key": "group:274408",
+          "name": "Adobe Premiere Pro",
+          "category_ids": [
+            "495"
+          ],
+          "category_path": [
+            "Мультимедиа",
+            "Видеоредакторы"
+          ],
+          "group_rows": 2
+        },
+        {
+          "product_key": "group:580",
+          "name": "Adobe Premiere Pro",
+          "category_ids": [
+            "495"
+          ],
+          "category_path": [
+            "Мультимедиа",
+            "Видеоредакторы"
+          ],
+          "group_rows": 2
+        },
+        {
+          "product_key": "group:188210",
+          "name": "Aspose GroupDocs.Redaction",
+          "category_ids": [
+            "180"
+          ],
+          "category_path": [
+            "Управление бизнесом, CRM/ERP",
+            "Программное обеспечение для работы с документами"
+          ],
+          "group_rows": 2
+        },
+        {
+          "product_key": "group:210136",
+          "name": "Aspose GroupDocs.Redaction",
+          "category_ids": [
+            "3252"
+          ],
+          "category_path": [
+            "Программы для программирования",
+            "Другие библиотеки"
+          ],
+          "group_rows": 2
+        },
+        {
+          "product_key": "url:https://store.softline.ru/buro/bu-cca-050-334937/",
+          "name": "Buro Витая пара cat5E",
+          "category_ids": [
+            "80081"
+          ],
+          "category_path": [
+            "Комплектующие",
+            "Кабели, переходники, разъемы"
+          ],
+          "group_rows": 5
+        },
+        {
+          "product_key": "url:https://store.softline.ru/buro/bu-cop-042-339875/",
+          "name": "Buro Витая пара cat5E",
+          "category_ids": [
+            "80081"
+          ],
+          "category_path": [
+            "Комплектующие",
+            "Кабели, переходники, разъемы"
+          ],
+          "group_rows": 5
+        },
+        {
+          "product_key": "url:https://store.softline.ru/buro/bu-cop-045-339876/",
+          "name": "Buro Витая пара cat5E",
+          "category_ids": [
+            "80081"
+          ],
+          "category_path": [
+            "Комплектующие",
+            "Кабели, переходники, разъемы"
+          ],
+          "group_rows": 5
+        },
+        {
+          "product_key": "url:https://store.softline.ru/buro/bu-cop-048-339877/",
+          "name": "Buro Витая пара cat5E",
+          "category_ids": [
+            "80081"
+          ],
+          "category_path": [
+            "Комплектующие",
+            "Кабели, переходники, разъемы"
+          ],
+          "group_rows": 5
+        },
+        {
+          "product_key": "url:https://store.softline.ru/buro/bu-cop-050-342634/",
+          "name": "Buro Витая пара cat5E",
+          "category_ids": [
+            "80081"
+          ],
+          "category_path": [
+            "Комплектующие",
+            "Кабели, переходники, разъемы"
+          ],
+          "group_rows": 5
+        },
+        {
+          "product_key": "url:https://store.softline.ru/canon/2315c009-146454/",
+          "name": "Canon Pixma G3410",
+          "category_ids": [
+            "93995"
+          ],
+          "category_path": [
+            "Офисная техника",
+            "Принтеры и МФУ"
+          ],
+          "group_rows": 2
+        }
+      ]
+    },
+    "repeated_skus": {
+      "count": 0,
+      "denominator": 136040,
+      "unit": "variant_rows",
+      "definition": "Rows participating in exact nonempty sku groups of size >= 2; review candidates, not necessarily redundant products",
+      "examples": []
+    },
+    "category_anomalies": {
+      "count": 5,
+      "denominator": 12538,
+      "unit": "products",
+      "definition": "Explicit identity/category or typed-parameter contradictions; rule-based candidates, not exhaustive category validation",
+      "examples": [
+        {
+          "product_key": "url:https://store.softline.ru/depo/depo-race-st918-535372/",
+          "name": "Рабочая станция DEPO Race ST918",
+          "category_ids": [
+            "86563"
+          ],
+          "category_path": [
+            "Серверы и опции",
+            "Rack-серверы"
+          ],
+          "reasons": [
+            "Workstation identity in raw Rack-server category; review placement, do not treat category membership as server identity"
+          ],
+          "product_type": "электроника",
+          "raw_fields": {
+            "vendor": "DEPO",
+            "catalog_date": "2026-11-25 14:12",
+            "group_id": null,
+            "complete_server": true
+          },
+          "variants": [
+            {
+              "sku": "535372",
+              "name": "Рабочая станция DEPO Race ST918",
+              "url": "https://store.softline.ru/depo/depo-race-st918-535372/",
+              "price": 103600.0,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Высота Rackmount",
+                  "value": "2U",
+                  "unit": null
+                },
+                {
+                  "name": "LAN",
+                  "value": "другое или отсутствует",
+                  "unit": null
+                },
+                {
+                  "name": "Контроллер дисков",
+                  "value": "другое или отсутствует",
+                  "unit": null
+                },
+                {
+                  "name": "Установлено CPU",
+                  "value": "1",
+                  "unit": null
+                },
+                {
+                  "name": "Производитель процессора",
+                  "value": "другое или отсутствует",
+                  "unit": null
+                },
+                {
+                  "name": "Оптический накопитель",
+                  "value": "DVD±RW",
+                  "unit": null
+                },
+                {
+                  "name": "Мощность БП",
+                  "value": "600",
+                  "unit": "Вт"
+                },
+                {
+                  "name": "Макс. объем памяти",
+                  "value": "128",
+                  "unit": "ГБ"
+                },
+                {
+                  "name": "Тип памяти",
+                  "value": "DDR5",
+                  "unit": null
+                },
+                {
+                  "name": "Архитектура процессора",
+                  "value": "Raptor Lake",
+                  "unit": null
+                },
+                {
+                  "name": "Сокет",
+                  "value": "LGA 1700",
+                  "unit": null
+                },
+                {
+                  "name": "Серия сервера",
+                  "value": "Race",
+                  "unit": null
+                },
+                {
+                  "name": "Серия процессора",
+                  "value": "Core i5 Gen14",
+                  "unit": null
+                },
+                {
+                  "name": "Видеоинтерфейс",
+                  "value": "DVI",
+                  "unit": null
+                },
+                {
+                  "name": "Видеоинтерфейс",
+                  "value": "HDMI",
+                  "unit": null
+                },
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Тип поставки",
+                  "value": "физическая",
+                  "unit": null
+                }
+              ],
+              "picture": "https://img.softline.com/mcf/bdf61516826bee517aacfe1078205509/652336a5dcfe26524001/scale-dec-168x168.jpg",
+              "vendor_code": "DEPO Race ST918",
+              "description": "Rackmount, 2U, 16GB DDR5, SSD 2000GB, 600Вт, DVD±RW, Без ОС",
+              "raw_fields": {
+                "attributes": {
+                  "id": "535372",
+                  "available": "true"
+                },
+                "fields": {
+                  "name": [
+                    "Рабочая станция DEPO Race ST918"
+                  ],
+                  "vendor": [
+                    "DEPO"
+                  ],
+                  "vendorUrl": [
+                    "https://store.softline.ru/depo/"
+                  ],
+                  "vendorCode": [
+                    "DEPO Race ST918"
+                  ],
+                  "url": [
+                    "https://store.softline.ru/depo/depo-race-st918-535372/"
+                  ],
+                  "price": [
+                    "103600"
+                  ],
+                  "currencyId": [
+                    "RUR"
+                  ],
+                  "categoryId": [
+                    "86563"
+                  ],
+                  "picture": [
+                    "https://img.softline.com/mcf/bdf61516826bee517aacfe1078205509/652336a5dcfe26524001/scale-dec-168x168.jpg"
+                  ],
+                  "delivery": [
+                    "true"
+                  ],
+                  "pickup": [
+                    "false"
+                  ],
+                  "description": [
+                    "Rackmount, 2U, 16GB DDR5, SSD 2000GB, 600Вт, DVD±RW, Без ОС"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "product_key": "url:https://store.softline.ru/depo/depo-race-st948-535373/",
+          "name": "Рабочая станция DEPO Race ST948",
+          "category_ids": [
+            "86563"
+          ],
+          "category_path": [
+            "Серверы и опции",
+            "Rack-серверы"
+          ],
+          "reasons": [
+            "Workstation identity in raw Rack-server category; review placement, do not treat category membership as server identity"
+          ],
+          "product_type": "электроника",
+          "raw_fields": {
+            "vendor": "DEPO",
+            "catalog_date": "2026-11-25 14:12",
+            "group_id": null,
+            "complete_server": true
+          },
+          "variants": [
+            {
+              "sku": "535373",
+              "name": "Рабочая станция DEPO Race ST948",
+              "url": "https://store.softline.ru/depo/depo-race-st948-535373/",
+              "price": 781284.0,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Оптический накопитель",
+                  "value": "другое или отсутствует",
+                  "unit": null
+                },
+                {
+                  "name": "LAN",
+                  "value": "другое или отсутствует",
+                  "unit": null
+                },
+                {
+                  "name": "Контроллер дисков",
+                  "value": "другое или отсутствует",
+                  "unit": null
+                },
+                {
+                  "name": "Установлено CPU",
+                  "value": "1",
+                  "unit": null
+                },
+                {
+                  "name": "Мощность БП",
+                  "value": "800",
+                  "unit": "Вт"
+                },
+                {
+                  "name": "Производитель процессора",
+                  "value": "другое или отсутствует",
+                  "unit": null
+                },
+                {
+                  "name": "Высота Rackmount",
+                  "value": "4U",
+                  "unit": null
+                },
+                {
+                  "name": "Макс. объем памяти",
+                  "value": "128",
+                  "unit": "ГБ"
+                },
+                {
+                  "name": "Тип памяти",
+                  "value": "DDR5",
+                  "unit": null
+                },
+                {
+                  "name": "Архитектура процессора",
+                  "value": "Raptor Lake",
+                  "unit": null
+                },
+                {
+                  "name": "Сокет",
+                  "value": "LGA 1700",
+                  "unit": null
+                },
+                {
+                  "name": "Серия сервера",
+                  "value": "Race",
+                  "unit": null
+                },
+                {
+                  "name": "Серия процессора",
+                  "value": "Core i7 Gen14",
+                  "unit": null
+                },
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Тип поставки",
+                  "value": "физическая",
+                  "unit": null
+                }
+              ],
+              "picture": "https://img.softline.com/mcf/e845b697e092ef944990766204968988/5a96e6a5dd5a05a97c01/scale-dec-168x168.jpg",
+              "vendor_code": "DEPO Race ST948",
+              "description": "Rackmount, 4U, 64GB DDR5, HDD 16TB, SSD 1512GB, 800Вт, Без ОС",
+              "raw_fields": {
+                "attributes": {
+                  "id": "535373",
+                  "available": "true"
+                },
+                "fields": {
+                  "name": [
+                    "Рабочая станция DEPO Race ST948"
+                  ],
+                  "vendor": [
+                    "DEPO"
+                  ],
+                  "vendorUrl": [
+                    "https://store.softline.ru/depo/"
+                  ],
+                  "vendorCode": [
+                    "DEPO Race ST948"
+                  ],
+                  "url": [
+                    "https://store.softline.ru/depo/depo-race-st948-535373/"
+                  ],
+                  "price": [
+                    "781284"
+                  ],
+                  "currencyId": [
+                    "RUR"
+                  ],
+                  "categoryId": [
+                    "86563"
+                  ],
+                  "picture": [
+                    "https://img.softline.com/mcf/e845b697e092ef944990766204968988/5a96e6a5dd5a05a97c01/scale-dec-168x168.jpg"
+                  ],
+                  "delivery": [
+                    "true"
+                  ],
+                  "pickup": [
+                    "false"
+                  ],
+                  "description": [
+                    "Rackmount, 4U, 64GB DDR5, HDD 16TB, SSD 1512GB, 800Вт, Без ОС"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "product_key": "url:https://store.softline.ru/vention/fhob0-501641/",
+          "name": "Внешний аккумулятор Vention 10000mAh 22.5W",
+          "category_ids": [
+            "91451"
+          ],
+          "category_path": [
+            "Портативные компьютеры",
+            "Внешние аккумуляторы"
+          ],
+          "reasons": [
+            "Powerbank identity in portable-computer branch; do not interpret ancestry as laptop identity"
+          ],
+          "product_type": "электроника",
+          "raw_fields": {
+            "vendor": "Vention",
+            "catalog_date": "2026-11-25 14:12",
+            "group_id": null,
+            "complete_server": false
+          },
+          "variants": [
+            {
+              "sku": "501641",
+              "name": "Внешний аккумулятор Vention 10000mAh 22.5W",
+              "url": "https://store.softline.ru/vention/fhob0-501641/",
+              "price": 2229.0,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Особенности",
+                  "value": "Одновременная зарядка двух устройств",
+                  "unit": null
+                },
+                {
+                  "name": "Цвет корпуса",
+                  "value": "Черный",
+                  "unit": null
+                },
+                {
+                  "name": "Ёмкость",
+                  "value": "10000",
+                  "unit": "мА·ч"
+                },
+                {
+                  "name": "Ток на выходе",
+                  "value": "3",
+                  "unit": "А"
+                },
+                {
+                  "name": "Вес нетто",
+                  "value": "303",
+                  "unit": "г"
+                },
+                {
+                  "name": "РазъемыUSB 2.0",
+                  "value": "2",
+                  "unit": null
+                },
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Тип поставки",
+                  "value": "физическая",
+                  "unit": null
+                }
+              ],
+              "picture": "https://img.softline.com/mcf/317332e04aaa924083127b81b515e52d/5cdea68dfb14f5cdf102/scale-dec-168x168.png",
+              "vendor_code": "FHOB0",
+              "description": "Ёмкость 10000 мА·ч, макс. ток на выходе 3 А, выход. разъемы 2 × USB, цвет черный",
+              "raw_fields": {
+                "attributes": {
+                  "id": "501641",
+                  "available": "true"
+                },
+                "fields": {
+                  "name": [
+                    "Внешний аккумулятор Vention 10000mAh 22.5W"
+                  ],
+                  "vendor": [
+                    "Vention"
+                  ],
+                  "vendorUrl": [
+                    "https://store.softline.ru/vention/"
+                  ],
+                  "vendorCode": [
+                    "FHOB0"
+                  ],
+                  "url": [
+                    "https://store.softline.ru/vention/fhob0-501641/"
+                  ],
+                  "price": [
+                    "2229"
+                  ],
+                  "currencyId": [
+                    "RUR"
+                  ],
+                  "categoryId": [
+                    "91451"
+                  ],
+                  "picture": [
+                    "https://img.softline.com/mcf/317332e04aaa924083127b81b515e52d/5cdea68dfb14f5cdf102/scale-dec-168x168.png"
+                  ],
+                  "delivery": [
+                    "true"
+                  ],
+                  "pickup": [
+                    "false"
+                  ],
+                  "description": [
+                    "Ёмкость 10000 мА·ч, макс. ток на выходе 3 А, выход. разъемы 2 × USB, цвет черный"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "product_key": "url:https://store.softline.ru/vention/fhow0-501651/",
+          "name": "Внешний аккумулятор Vention 10000mAh 22.5W",
+          "category_ids": [
+            "91451"
+          ],
+          "category_path": [
+            "Портативные компьютеры",
+            "Внешние аккумуляторы"
+          ],
+          "reasons": [
+            "Powerbank identity in portable-computer branch; do not interpret ancestry as laptop identity"
+          ],
+          "product_type": "электроника",
+          "raw_fields": {
+            "vendor": "Vention",
+            "catalog_date": "2026-11-25 14:12",
+            "group_id": null,
+            "complete_server": false
+          },
+          "variants": [
+            {
+              "sku": "501651",
+              "name": "Внешний аккумулятор Vention 10000mAh 22.5W",
+              "url": "https://store.softline.ru/vention/fhow0-501651/",
+              "price": 2229.0,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Особенности",
+                  "value": "Одновременная зарядка двух устройств",
+                  "unit": null
+                },
+                {
+                  "name": "Цвет корпуса",
+                  "value": "Белый",
+                  "unit": null
+                },
+                {
+                  "name": "РазъемыUSB 2.0",
+                  "value": "2",
+                  "unit": null
+                },
+                {
+                  "name": "Ёмкость",
+                  "value": "10000",
+                  "unit": "мА·ч"
+                },
+                {
+                  "name": "Ток на выходе",
+                  "value": "3",
+                  "unit": "А"
+                },
+                {
+                  "name": "Вес нетто",
+                  "value": "303",
+                  "unit": "г"
+                },
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Тип поставки",
+                  "value": "физическая",
+                  "unit": null
+                }
+              ],
+              "picture": "https://img.softline.com/mcf/ac9d66de61bb5b27a994aa134e6ce2ba/406bc68dfb13d406c202/scale-dec-168x168.png",
+              "vendor_code": "FHOW0",
+              "description": "Ёмкость 10000 мА·ч, макс. ток на выходе 3 А, выход. разъемы 2 × USB, цвет белый",
+              "raw_fields": {
+                "attributes": {
+                  "id": "501651",
+                  "available": "true"
+                },
+                "fields": {
+                  "name": [
+                    "Внешний аккумулятор Vention 10000mAh 22.5W"
+                  ],
+                  "vendor": [
+                    "Vention"
+                  ],
+                  "vendorUrl": [
+                    "https://store.softline.ru/vention/"
+                  ],
+                  "vendorCode": [
+                    "FHOW0"
+                  ],
+                  "url": [
+                    "https://store.softline.ru/vention/fhow0-501651/"
+                  ],
+                  "price": [
+                    "2229"
+                  ],
+                  "currencyId": [
+                    "RUR"
+                  ],
+                  "categoryId": [
+                    "91451"
+                  ],
+                  "picture": [
+                    "https://img.softline.com/mcf/ac9d66de61bb5b27a994aa134e6ce2ba/406bc68dfb13d406c202/scale-dec-168x168.png"
+                  ],
+                  "delivery": [
+                    "true"
+                  ],
+                  "pickup": [
+                    "false"
+                  ],
+                  "description": [
+                    "Ёмкость 10000 мА·ч, макс. ток на выходе 3 А, выход. разъемы 2 × USB, цвет белый"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "product_key": "url:https://store.softline.ru/vention/fhpb0-501633/",
+          "name": "Внешний аккумулятор Vention 20000mAh 22.5W",
+          "category_ids": [
+            "91451"
+          ],
+          "category_path": [
+            "Портативные компьютеры",
+            "Внешние аккумуляторы"
+          ],
+          "reasons": [
+            "Powerbank identity in portable-computer branch; do not interpret ancestry as laptop identity"
+          ],
+          "product_type": "электроника",
+          "raw_fields": {
+            "vendor": "Vention",
+            "catalog_date": "2026-11-25 14:12",
+            "group_id": null,
+            "complete_server": false
+          },
+          "variants": [
+            {
+              "sku": "501633",
+              "name": "Внешний аккумулятор Vention 20000mAh 22.5W",
+              "url": "https://store.softline.ru/vention/fhpb0-501633/",
+              "price": 3087.0,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Ёмкость",
+                  "value": "20000",
+                  "unit": "мА·ч"
+                },
+                {
+                  "name": "Особенности",
+                  "value": "Одновременная зарядка двух устройств",
+                  "unit": null
+                },
+                {
+                  "name": "Особенности",
+                  "value": "Защита от короткого замыкания",
+                  "unit": null
+                },
+                {
+                  "name": "Особенности",
+                  "value": "Защита от перезаряда",
+                  "unit": null
+                },
+                {
+                  "name": "Цвет корпуса",
+                  "value": "Черный",
+                  "unit": null
+                },
+                {
+                  "name": "Ток на выходе",
+                  "value": "3",
+                  "unit": "А"
+                },
+                {
+                  "name": "Вес нетто",
+                  "value": "383",
+                  "unit": "г"
+                },
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Тип поставки",
+                  "value": "физическая",
+                  "unit": null
+                }
+              ],
+              "picture": "https://img.softline.com/mcf/2f5ddea6d92d60572e0772ee86f766ff/2c8ef68dfbfaf2c8f502/scale-dec-168x168.png",
+              "vendor_code": "FHPB0",
+              "description": "Ёмкость 20000 мА·ч, макс. ток на выходе 3 А, цвет черный",
+              "raw_fields": {
+                "attributes": {
+                  "id": "501633",
+                  "available": "true"
+                },
+                "fields": {
+                  "name": [
+                    "Внешний аккумулятор Vention 20000mAh 22.5W"
+                  ],
+                  "vendor": [
+                    "Vention"
+                  ],
+                  "vendorUrl": [
+                    "https://store.softline.ru/vention/"
+                  ],
+                  "vendorCode": [
+                    "FHPB0"
+                  ],
+                  "url": [
+                    "https://store.softline.ru/vention/fhpb0-501633/"
+                  ],
+                  "price": [
+                    "3087"
+                  ],
+                  "currencyId": [
+                    "RUR"
+                  ],
+                  "categoryId": [
+                    "91451"
+                  ],
+                  "picture": [
+                    "https://img.softline.com/mcf/2f5ddea6d92d60572e0772ee86f766ff/2c8ef68dfbfaf2c8f502/scale-dec-168x168.png"
+                  ],
+                  "delivery": [
+                    "true"
+                  ],
+                  "pickup": [
+                    "false"
+                  ],
+                  "description": [
+                    "Ёмкость 20000 мА·ч, макс. ток на выходе 3 А, цвет черный"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "missing_descriptions": {
+      "count": 1412,
+      "denominator": 12538,
+      "unit": "products",
+      "definition": "Empty description; no claim about search discoverability",
+      "examples": [
+        {
+          "product_key": "url:https://store.softline.ru/a-data/ad4u32008g22-sgn-520659/",
+          "name": "ADATA DDR4 DIMM 8GB 3200MHz 1*8GB 22-22-22 SINGLE TRAY",
+          "category_ids": [
+            "76963"
+          ],
+          "category_path": [
+            "Комплектующие",
+            "Оперативная память"
+          ]
+        },
+        {
+          "product_key": "url:https://store.softline.ru/a4tech/2076752-512201/",
+          "name": "Клавиатура + мышь A4Tech Fstyler FB2800C Air2 White клав:белый/серый мышь:белый/серый USB беспроводная Bluetooth/Радио",
+          "category_ids": [
+            "82833"
+          ],
+          "category_path": [
+            "Компьютерная периферия",
+            "Клавиатуры, мыши, комплекты"
+          ]
+        },
+        {
+          "product_key": "url:https://store.softline.ru/a4tech/3330n-470751/",
+          "name": "Клавиатура + мышь A4Tech 3330N клав:черный мышь:черный USB беспроводная Multimedia",
+          "category_ids": [
+            "82833"
+          ],
+          "category_path": [
+            "Компьютерная периферия",
+            "Клавиатуры, мыши, комплекты"
+          ]
+        },
+        {
+          "product_key": "url:https://store.softline.ru/a4tech/9300f-526388/",
+          "name": "Клавиатура + мышь A4Tech 9300F клав:черный мышь:черный USB беспроводная Multimedia",
+          "category_ids": [
+            "82833"
+          ],
+          "category_path": [
+            "Компьютерная периферия",
+            "Клавиатуры, мыши, комплекты"
+          ]
+        },
+        {
+          "product_key": "url:https://store.softline.ru/a4tech/at87-474337/",
+          "name": "Клавиатура A4Tech Bloody AT87 Renegade механическая черный/зеленый USB for gamer LED (AT87)",
+          "category_ids": [
+            "82833"
+          ],
+          "category_path": [
+            "Компьютерная периферия",
+            "Клавиатуры, мыши, комплекты"
+          ]
+        },
+        {
+          "product_key": "url:https://store.softline.ru/a4tech/b1700-b140n-es7-bp-50m-429462/",
+          "name": "Клавиатура + мышь A4Tech Bloody B1700 клав:черный мышь:черный USB LED (B1700 (B140N + ES7 + BP-50M))",
+          "category_ids": [
+            "82833"
+          ],
+          "category_path": [
+            "Компьютерная периферия",
+            "Клавиатуры, мыши, комплекты"
+          ]
+        },
+        {
+          "product_key": "url:https://store.softline.ru/a4tech/bd-cc114-bk-527565/",
+          "name": "Корпус Bloody BD-CC114 черный без БП ATX 8x120mm 1xUSB2.0 1xUSB3.0 audio bott PSU",
+          "category_ids": [
+            "75448"
+          ],
+          "category_path": [
+            "Комплектующие",
+            "Корпуса"
+          ]
+        },
+        {
+          "product_key": "url:https://store.softline.ru/a4tech/es8-panda-white-512204/",
+          "name": "Мышь A4Tech Bloody ES8 белый оптическая 6000dpi USB 7but (ES8 PANDA WHITE)",
+          "category_ids": [
+            "82833"
+          ],
+          "category_path": [
+            "Компьютерная периферия",
+            "Клавиатуры, мыши, комплекты"
+          ]
+        },
+        {
+          "product_key": "url:https://store.softline.ru/a4tech/es8-stone-black-512203/",
+          "name": "Мышь A4Tech Bloody ES8 черный оптическая 6000dpi USB 7but (ES8 STONE BLACK)",
+          "category_ids": [
+            "82833"
+          ],
+          "category_path": [
+            "Компьютерная периферия",
+            "Клавиатуры, мыши, комплекты"
+          ]
+        },
+        {
+          "product_key": "url:https://store.softline.ru/a4tech/fb10c-ash-blue-526389/",
+          "name": "Мышь беспроводная A4Tech Fstyler FB10C черный/синий (FB10C ASH BLUE)",
+          "category_ids": [
+            "82833"
+          ],
+          "category_path": [
+            "Компьютерная периферия",
+            "Клавиатуры, мыши, комплекты"
+          ]
+        }
+      ]
+    }
+  },
+  "recommendations": [
+    {
+      "diagnostic": "large_families",
+      "action": "Expose licence/version filters; retain original SKUs.",
+      "count": 6,
+      "denominator": 12538,
+      "unit": "products",
+      "definition": "Products with at least 1000 variant rows",
+      "examples": [
+        {
+          "product_key": "group:252513",
+          "name": "Zoho Manageengine Servicedesk Plus",
+          "category_ids": [
+            "2942"
+          ],
+          "category_path": [
+            "Управление бизнесом, CRM/ERP",
+            "Системы автоматизации"
+          ],
+          "variant_rows": 1099
+        },
+        {
+          "product_key": "group:325675",
+          "name": "PRO32 Endpoint Security Advanced",
+          "category_ids": [
+            "650"
+          ],
+          "category_path": [
+            "Антивирусы и безопасность",
+            "Антивирусы для организаций"
+          ],
+          "variant_rows": 1755
+        },
+        {
+          "product_key": "group:329406",
+          "name": "PRO32 Endpoint Security Standard",
+          "category_ids": [
+            "650"
+          ],
+          "category_path": [
+            "Антивирусы и безопасность",
+            "Антивирусы для организаций"
+          ],
+          "variant_rows": 1755
+        },
+        {
+          "product_key": "group:344102",
+          "name": "Zoho ManageEngine Endpoint Central",
+          "category_ids": [
+            "687"
+          ],
+          "category_path": [
+            "Антивирусы и безопасность",
+            "Программы для защиты информации"
+          ],
+          "variant_rows": 1006
+        },
+        {
+          "product_key": "group:4069",
+          "name": "Dr.Web Desktop Security Suite",
+          "category_ids": [
+            "650"
+          ],
+          "category_path": [
+            "Антивирусы и безопасность",
+            "Антивирусы для организаций"
+          ],
+          "variant_rows": 2952
+        },
+        {
+          "product_key": "group:48775",
+          "name": "Zoho ManageEngine OpManager",
+          "category_ids": [
+            "3205"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Сетевые утилиты"
+          ],
+          "variant_rows": 1012
+        }
+      ]
+    },
+    {
+      "diagnostic": "unknown_price_variants",
+      "action": "Show price on request; review completeness with supplier.",
+      "count": 80269,
+      "denominator": 136040,
+      "unit": "variant_rows",
+      "definition": "Normalized price is null; includes raw zero and absent prices",
+      "examples": [
+        {
+          "product_key": "group:100033",
+          "name": "Код безопасности: Jinn-Client для подключения к ФАУ «Главгосэкспертиза»",
+          "category_ids": [
+            "687"
+          ],
+          "category_path": [
+            "Антивирусы и безопасность",
+            "Программы для защиты информации"
+          ],
+          "sku": "100452",
+          "raw_name": "Код безопасности Jinn-Client для подключения к ФАУ «Главгосэкспертиза» 1.0 (лицензия),",
+          "url": "https://store.softline.ru/kod-bezopasnosti/jinn-client-1-0-gge-100452/"
+        },
+        {
+          "product_key": "group:100033",
+          "name": "Код безопасности: Jinn-Client для подключения к ФАУ «Главгосэкспертиза»",
+          "category_ids": [
+            "687"
+          ],
+          "category_path": [
+            "Антивирусы и безопасность",
+            "Программы для защиты информации"
+          ],
+          "sku": "295328",
+          "raw_name": "Код безопасности Jinn-Client для подключения к ФАУ «Главгосэкспертиза» 1.0 (лицензия), Код безопасности Jinn-Client +",
+          "url": "https://store.softline.ru/kod-bezopasnosti/jinn-client-1-0-gge-xspider-295328/"
+        },
+        {
+          "product_key": "group:100107",
+          "name": "Контроллер доставки приложений BIG-IP",
+          "category_ids": [
+            "100104"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Контроллер доставки приложений"
+          ],
+          "sku": "100598",
+          "raw_name": "F5 Networks F5 BIG-IP Local Traffic Manager (LTM), Модуль",
+          "url": "https://store.softline.ru/f5-networks/-100598/"
+        },
+        {
+          "product_key": "group:100107",
+          "name": "Контроллер доставки приложений BIG-IP",
+          "category_ids": [
+            "100104"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Контроллер доставки приложений"
+          ],
+          "sku": "100600",
+          "raw_name": "F5 Networks F5 BIG-IP Application Acceleration Manager (AAM), Модуль",
+          "url": "https://store.softline.ru/f5-networks/-100600/"
+        },
+        {
+          "product_key": "group:100107",
+          "name": "Контроллер доставки приложений BIG-IP",
+          "category_ids": [
+            "100104"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Контроллер доставки приложений"
+          ],
+          "sku": "100601",
+          "raw_name": "F5 Networks F5 BIG-IP Advanced Firewall Manager (AFM), Модуль",
+          "url": "https://store.softline.ru/f5-networks/-100601/"
+        },
+        {
+          "product_key": "group:100107",
+          "name": "Контроллер доставки приложений BIG-IP",
+          "category_ids": [
+            "100104"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Контроллер доставки приложений"
+          ],
+          "sku": "100605",
+          "raw_name": "F5 Networks F5 BIG-IP Application Security Manager (ASM), Модуль",
+          "url": "https://store.softline.ru/f5-networks/-100605/"
+        },
+        {
+          "product_key": "group:100107",
+          "name": "Контроллер доставки приложений BIG-IP",
+          "category_ids": [
+            "100104"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Контроллер доставки приложений"
+          ],
+          "sku": "100606",
+          "raw_name": "F5 Networks F5 BIG-IP Access Policy Manager (APM), Модуль",
+          "url": "https://store.softline.ru/f5-networks/-100606/"
+        },
+        {
+          "product_key": "group:100160",
+          "name": "Visual Studio Enterprise",
+          "category_ids": [
+            "414"
+          ],
+          "category_path": [
+            "Программы для программирования",
+            "Программы для разработки ПО"
+          ],
+          "sku": "100659",
+          "raw_name": "Microsoft Visual Studio Enterprise Sub MSDN, VSEntSubMSDN ALNG LicSAPk OLP C",
+          "url": "https://store.softline.ru/microsoft/mx3-00097-100659/"
+        },
+        {
+          "product_key": "group:100160",
+          "name": "Visual Studio Enterprise",
+          "category_ids": [
+            "414"
+          ],
+          "category_path": [
+            "Программы для программирования",
+            "Программы для разработки ПО"
+          ],
+          "sku": "100660",
+          "raw_name": "Microsoft Visual Studio Enterprise Sub MSDN, VSEntSubMSDN ALNG SA OLP C",
+          "url": "https://store.softline.ru/microsoft/mx3-00099-100660/"
+        },
+        {
+          "product_key": "group:100160",
+          "name": "Visual Studio Enterprise",
+          "category_ids": [
+            "414"
+          ],
+          "category_path": [
+            "Программы для программирования",
+            "Программы для разработки ПО"
+          ],
+          "sku": "100661",
+          "raw_name": "Microsoft Visual Studio Enterprise Sub MSDN, VSEntSubMSDN ALNG LicSAPk OLP NL Qlfd",
+          "url": "https://store.softline.ru/microsoft/mx3-00098-100661/"
+        }
+      ]
+    },
+    {
+      "diagnostic": "raw_zero_price_variants",
+      "action": "Keep raw zero evidence; display price on request, never free.",
+      "count": 80269,
+      "denominator": 136040,
+      "unit": "variant_rows",
+      "definition": "Explicit raw price equals zero; absent raw price is not zero",
+      "examples": [
+        {
+          "product_key": "group:100033",
+          "name": "Код безопасности: Jinn-Client для подключения к ФАУ «Главгосэкспертиза»",
+          "category_ids": [
+            "687"
+          ],
+          "category_path": [
+            "Антивирусы и безопасность",
+            "Программы для защиты информации"
+          ],
+          "sku": "100452",
+          "raw_name": "Код безопасности Jinn-Client для подключения к ФАУ «Главгосэкспертиза» 1.0 (лицензия),",
+          "url": "https://store.softline.ru/kod-bezopasnosti/jinn-client-1-0-gge-100452/",
+          "raw_price": [
+            "0.00"
+          ]
+        },
+        {
+          "product_key": "group:100033",
+          "name": "Код безопасности: Jinn-Client для подключения к ФАУ «Главгосэкспертиза»",
+          "category_ids": [
+            "687"
+          ],
+          "category_path": [
+            "Антивирусы и безопасность",
+            "Программы для защиты информации"
+          ],
+          "sku": "295328",
+          "raw_name": "Код безопасности Jinn-Client для подключения к ФАУ «Главгосэкспертиза» 1.0 (лицензия), Код безопасности Jinn-Client +",
+          "url": "https://store.softline.ru/kod-bezopasnosti/jinn-client-1-0-gge-xspider-295328/",
+          "raw_price": [
+            "0.00"
+          ]
+        },
+        {
+          "product_key": "group:100107",
+          "name": "Контроллер доставки приложений BIG-IP",
+          "category_ids": [
+            "100104"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Контроллер доставки приложений"
+          ],
+          "sku": "100598",
+          "raw_name": "F5 Networks F5 BIG-IP Local Traffic Manager (LTM), Модуль",
+          "url": "https://store.softline.ru/f5-networks/-100598/",
+          "raw_price": [
+            "0.00"
+          ]
+        },
+        {
+          "product_key": "group:100107",
+          "name": "Контроллер доставки приложений BIG-IP",
+          "category_ids": [
+            "100104"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Контроллер доставки приложений"
+          ],
+          "sku": "100600",
+          "raw_name": "F5 Networks F5 BIG-IP Application Acceleration Manager (AAM), Модуль",
+          "url": "https://store.softline.ru/f5-networks/-100600/",
+          "raw_price": [
+            "0.00"
+          ]
+        },
+        {
+          "product_key": "group:100107",
+          "name": "Контроллер доставки приложений BIG-IP",
+          "category_ids": [
+            "100104"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Контроллер доставки приложений"
+          ],
+          "sku": "100601",
+          "raw_name": "F5 Networks F5 BIG-IP Advanced Firewall Manager (AFM), Модуль",
+          "url": "https://store.softline.ru/f5-networks/-100601/",
+          "raw_price": [
+            "0.00"
+          ]
+        },
+        {
+          "product_key": "group:100107",
+          "name": "Контроллер доставки приложений BIG-IP",
+          "category_ids": [
+            "100104"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Контроллер доставки приложений"
+          ],
+          "sku": "100605",
+          "raw_name": "F5 Networks F5 BIG-IP Application Security Manager (ASM), Модуль",
+          "url": "https://store.softline.ru/f5-networks/-100605/",
+          "raw_price": [
+            "0.00"
+          ]
+        },
+        {
+          "product_key": "group:100107",
+          "name": "Контроллер доставки приложений BIG-IP",
+          "category_ids": [
+            "100104"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Контроллер доставки приложений"
+          ],
+          "sku": "100606",
+          "raw_name": "F5 Networks F5 BIG-IP Access Policy Manager (APM), Модуль",
+          "url": "https://store.softline.ru/f5-networks/-100606/",
+          "raw_price": [
+            "0.00"
+          ]
+        },
+        {
+          "product_key": "group:100160",
+          "name": "Visual Studio Enterprise",
+          "category_ids": [
+            "414"
+          ],
+          "category_path": [
+            "Программы для программирования",
+            "Программы для разработки ПО"
+          ],
+          "sku": "100659",
+          "raw_name": "Microsoft Visual Studio Enterprise Sub MSDN, VSEntSubMSDN ALNG LicSAPk OLP C",
+          "url": "https://store.softline.ru/microsoft/mx3-00097-100659/",
+          "raw_price": [
+            "0.00"
+          ]
+        },
+        {
+          "product_key": "group:100160",
+          "name": "Visual Studio Enterprise",
+          "category_ids": [
+            "414"
+          ],
+          "category_path": [
+            "Программы для программирования",
+            "Программы для разработки ПО"
+          ],
+          "sku": "100660",
+          "raw_name": "Microsoft Visual Studio Enterprise Sub MSDN, VSEntSubMSDN ALNG SA OLP C",
+          "url": "https://store.softline.ru/microsoft/mx3-00099-100660/",
+          "raw_price": [
+            "0.00"
+          ]
+        },
+        {
+          "product_key": "group:100160",
+          "name": "Visual Studio Enterprise",
+          "category_ids": [
+            "414"
+          ],
+          "category_path": [
+            "Программы для программирования",
+            "Программы для разработки ПО"
+          ],
+          "sku": "100661",
+          "raw_name": "Microsoft Visual Studio Enterprise Sub MSDN, VSEntSubMSDN ALNG LicSAPk OLP NL Qlfd",
+          "url": "https://store.softline.ru/microsoft/mx3-00098-100661/",
+          "raw_price": [
+            "0.00"
+          ]
+        }
+      ]
+    },
+    {
+      "diagnostic": "all_unknown_price_products",
+      "action": "Provide a quote-request route for these families.",
+      "count": 2656,
+      "denominator": 12538,
+      "unit": "products",
+      "definition": "Nonempty families with no known positive variant price",
+      "examples": [
+        {
+          "product_key": "group:100033",
+          "name": "Код безопасности: Jinn-Client для подключения к ФАУ «Главгосэкспертиза»",
+          "category_ids": [
+            "687"
+          ],
+          "category_path": [
+            "Антивирусы и безопасность",
+            "Программы для защиты информации"
+          ]
+        },
+        {
+          "product_key": "group:100160",
+          "name": "Visual Studio Enterprise",
+          "category_ids": [
+            "414"
+          ],
+          "category_path": [
+            "Программы для программирования",
+            "Программы для разработки ПО"
+          ]
+        },
+        {
+          "product_key": "group:100742",
+          "name": "e-on Plant Factory",
+          "category_ids": [
+            "828"
+          ],
+          "category_path": [
+            "Программное обеспечение для графики и дизайна",
+            "Программное обеспечение для 3D графики"
+          ]
+        },
+        {
+          "product_key": "group:100766",
+          "name": "SOLIDWORKS Electrical",
+          "category_ids": [
+            "8842"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для машиностроения"
+          ]
+        },
+        {
+          "product_key": "group:100767",
+          "name": "SOLIDWORKS Simulation",
+          "category_ids": [
+            "8842"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для машиностроения"
+          ]
+        },
+        {
+          "product_key": "group:100768",
+          "name": "SOLIDWORKS CAM",
+          "category_ids": [
+            "8842"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для машиностроения"
+          ]
+        },
+        {
+          "product_key": "group:100769",
+          "name": "SOLIDWORKS Composer",
+          "category_ids": [
+            "8842"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для машиностроения"
+          ]
+        },
+        {
+          "product_key": "group:100770",
+          "name": "SOLIDWORKS Visualize",
+          "category_ids": [
+            "8842"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для машиностроения"
+          ]
+        },
+        {
+          "product_key": "group:100771",
+          "name": "SOLIDWORKS DraftSight Enterprise",
+          "category_ids": [
+            "8842"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для машиностроения"
+          ]
+        },
+        {
+          "product_key": "group:100773",
+          "name": "SolidWorks PDM",
+          "category_ids": [
+            "8983"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для документооборота"
+          ]
+        }
+      ]
+    },
+    {
+      "diagnostic": "truncated_name_proxy",
+      "action": "Review source names; use full family names and parameters.",
+      "count": 7810,
+      "denominator": 136040,
+      "unit": "variant_rows",
+      "definition": "Raw name length exactly 119; proxy, not proven truncation",
+      "examples": [
+        {
+          "product_key": "group:100419",
+          "name": "Отдел Кадров Плюс",
+          "category_ids": [
+            "414"
+          ],
+          "category_path": [
+            "Программы для программирования",
+            "Программы для разработки ПО"
+          ],
+          "sku": "520982",
+          "raw_name": "RPintegra Отдел Кадров Плюс (стандарт Дополнительная организация), (за 1 пользователя) Количество пользователей от 4 до",
+          "url": "https://store.softline.ru/rpintegra/-520982/"
+        },
+        {
+          "product_key": "group:100422",
+          "name": "Договор Партнер",
+          "category_ids": [
+            "414"
+          ],
+          "category_path": [
+            "Программы для программирования",
+            "Программы для разработки ПО"
+          ],
+          "sku": "197174",
+          "raw_name": "RPintegra Договор Партнер (дополнительные лицензии), Дополнительный пользователь Количество пользователей более 7 (за 1",
+          "url": "https://store.softline.ru/rpintegra/-197174/"
+        },
+        {
+          "product_key": "group:100422",
+          "name": "Договор Партнер",
+          "category_ids": [
+            "414"
+          ],
+          "category_path": [
+            "Программы для программирования",
+            "Программы для разработки ПО"
+          ],
+          "sku": "300538",
+          "raw_name": "RPintegra Договор Партнер (дополнительные лицензии), Модуль первичной учетной документации по учету работ в капитальном",
+          "url": "https://store.softline.ru/rpintegra/-300538/"
+        },
+        {
+          "product_key": "group:100766",
+          "name": "SOLIDWORKS Electrical",
+          "category_ids": [
+            "8842"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для машиностроения"
+          ],
+          "sku": "223036",
+          "raw_name": "Dassault Systèmes SOLIDWORKS Corp. SOLIDWORKS Electrical Schematic Professional Service Initial (подписка для локальной",
+          "url": "https://store.softline.ru/dassault/scs0068-223036/"
+        },
+        {
+          "product_key": "group:100766",
+          "name": "SOLIDWORKS Electrical",
+          "category_ids": [
+            "8842"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для машиностроения"
+          ],
+          "sku": "223038",
+          "raw_name": "Dassault Systèmes SOLIDWORKS Corp. SOLIDWORKS Electrical 3D Service Initial (подписка для локальной лицензии), на 1 год",
+          "url": "https://store.softline.ru/dassault/scs0012-223038/"
+        },
+        {
+          "product_key": "group:100766",
+          "name": "SOLIDWORKS Electrical",
+          "category_ids": [
+            "8842"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для машиностроения"
+          ],
+          "sku": "223039",
+          "raw_name": "Dassault Systèmes SOLIDWORKS Corp. SOLIDWORKS Electrical Schematic Professional Service Initial (подписка для локальной",
+          "url": "https://store.softline.ru/dassault/scs0068-223039/"
+        },
+        {
+          "product_key": "group:100766",
+          "name": "SOLIDWORKS Electrical",
+          "category_ids": [
+            "8842"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для машиностроения"
+          ],
+          "sku": "267102",
+          "raw_name": "Dassault Systèmes SOLIDWORKS Corp. SOLIDWORKS Electrical 3D Network Service Initial (подписка для сетевой лицензии), на",
+          "url": "https://store.softline.ru/dassault/scs0021-267102/"
+        },
+        {
+          "product_key": "group:100766",
+          "name": "SOLIDWORKS Electrical",
+          "category_ids": [
+            "8842"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для машиностроения"
+          ],
+          "sku": "267103",
+          "raw_name": "Dassault Systèmes SOLIDWORKS Corp. SOLIDWORKS Electrical 3D Network Service Initial (подписка для сетевой лицензии), на",
+          "url": "https://store.softline.ru/dassault/scs0021-267103/"
+        },
+        {
+          "product_key": "group:100767",
+          "name": "SOLIDWORKS Simulation",
+          "category_ids": [
+            "8842"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для машиностроения"
+          ],
+          "sku": "267048",
+          "raw_name": "Dassault Systèmes SOLIDWORKS Corp. SolidWorks Simulation (подписка для сетевой лицензии), Professional Network на 1 год",
+          "url": "https://store.softline.ru/dassault/cws0931-267048/"
+        },
+        {
+          "product_key": "group:100768",
+          "name": "SOLIDWORKS CAM",
+          "category_ids": [
+            "8842"
+          ],
+          "category_path": [
+            "Программы САПР и ГИС",
+            "Программы для машиностроения"
+          ],
+          "sku": "222893",
+          "raw_name": "Dassault Systèmes SOLIDWORKS Corp. SOLIDWORKS CAM Standard Service Initial (подписка для локальной лицензии), на 3 года",
+          "url": "https://store.softline.ru/dassault/css0000-222893/"
+        }
+      ]
+    },
+    {
+      "diagnostic": "duplicate_raw_names",
+      "action": "Review names with licence parameters before merging anything.",
+      "count": 57302,
+      "denominator": 136040,
+      "unit": "variant_rows",
+      "definition": "Rows participating in exact nonempty raw_name groups of size >= 2; review candidates, not necessarily redundant products",
+      "examples": [
+        {
+          "product_key": "group:48068",
+          "name": "«10-Страйк: Полный набор программ администратора»",
+          "category_ids": [
+            "369"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Серверное ПО"
+          ],
+          "sku": "291391",
+          "raw_name": "10-Strike Software Полный набор программ администратора Pro (лицензии), Лицензии для установки на один компьютер и",
+          "url": "https://store.softline.ru/10-strike-software/-291391/",
+          "group_rows": 2
+        },
+        {
+          "product_key": "group:48068",
+          "name": "«10-Страйк: Полный набор программ администратора»",
+          "category_ids": [
+            "369"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "Серверное ПО"
+          ],
+          "sku": "291392",
+          "raw_name": "10-Strike Software Полный набор программ администратора Pro (лицензии), Лицензии для установки на один компьютер и",
+          "url": "https://store.softline.ru/10-strike-software/-291392/",
+          "group_rows": 2
+        },
+        {
+          "product_key": "group:299217",
+          "name": "3iTech Речевая аналитика",
+          "category_ids": [
+            "6035"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "ПО для IP-телефонии"
+          ],
+          "sku": "365942",
+          "raw_name": "3iTech Речевая аналитика (лицензия на 1 месяц),",
+          "url": "https://store.softline.ru/3itech/-365942/",
+          "group_rows": 5
+        },
+        {
+          "product_key": "group:299217",
+          "name": "3iTech Речевая аналитика",
+          "category_ids": [
+            "6035"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "ПО для IP-телефонии"
+          ],
+          "sku": "365943",
+          "raw_name": "3iTech Речевая аналитика (лицензия на 1 месяц),",
+          "url": "https://store.softline.ru/3itech/-365943/",
+          "group_rows": 5
+        },
+        {
+          "product_key": "group:299217",
+          "name": "3iTech Речевая аналитика",
+          "category_ids": [
+            "6035"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "ПО для IP-телефонии"
+          ],
+          "sku": "365944",
+          "raw_name": "3iTech Речевая аналитика (лицензия на 1 месяц),",
+          "url": "https://store.softline.ru/3itech/-365944/",
+          "group_rows": 5
+        },
+        {
+          "product_key": "group:299217",
+          "name": "3iTech Речевая аналитика",
+          "category_ids": [
+            "6035"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "ПО для IP-телефонии"
+          ],
+          "sku": "365945",
+          "raw_name": "3iTech Речевая аналитика (лицензия на 1 месяц),",
+          "url": "https://store.softline.ru/3itech/-365945/",
+          "group_rows": 5
+        },
+        {
+          "product_key": "group:299217",
+          "name": "3iTech Речевая аналитика",
+          "category_ids": [
+            "6035"
+          ],
+          "category_path": [
+            "Сеть и интернет",
+            "ПО для IP-телефонии"
+          ],
+          "sku": "365946",
+          "raw_name": "3iTech Речевая аналитика (лицензия на 1 месяц),",
+          "url": "https://store.softline.ru/3itech/-365946/",
+          "group_rows": 5
+        },
+        {
+          "product_key": "group:333984",
+          "name": "EasyCatalog",
+          "category_ids": [
+            "241"
+          ],
+          "category_path": [
+            "Программное обеспечение для графики и дизайна",
+            "Графические редакторы"
+          ],
+          "sku": "525896",
+          "raw_name": "65bit Software EasyCatalog (лицензия),",
+          "url": "https://store.softline.ru/65bitsoftware/-525896/",
+          "group_rows": 4
+        },
+        {
+          "product_key": "group:333984",
+          "name": "EasyCatalog",
+          "category_ids": [
+            "241"
+          ],
+          "category_path": [
+            "Программное обеспечение для графики и дизайна",
+            "Графические редакторы"
+          ],
+          "sku": "525897",
+          "raw_name": "65bit Software EasyCatalog (лицензия),",
+          "url": "https://store.softline.ru/65bitsoftware/-525897/",
+          "group_rows": 4
+        },
+        {
+          "product_key": "group:333984",
+          "name": "EasyCatalog",
+          "category_ids": [
+            "241"
+          ],
+          "category_path": [
+            "Программное обеспечение для графики и дизайна",
+            "Графические редакторы"
+          ],
+          "sku": "525898",
+          "raw_name": "65bit Software EasyCatalog (лицензия),",
+          "url": "https://store.softline.ru/65bitsoftware/-525898/",
+          "group_rows": 4
+        }
+      ]
+    },
+    {
+      "diagnostic": "duplicate_display_names",
+      "action": "Disambiguate with model/configuration or licence details.",
+      "count": 1352,
+      "denominator": 12538,
+      "unit": "products",
+      "definition": "Rows participating in exact nonempty name groups of size >= 2; review candidates, not necessarily redundant products",
+      "examples": [
+        {
+          "product_key": "group:274408",
+          "name": "Adobe Premiere Pro",
+          "category_ids": [
+            "495"
+          ],
+          "category_path": [
+            "Мультимедиа",
+            "Видеоредакторы"
+          ],
+          "group_rows": 2
+        },
+        {
+          "product_key": "group:580",
+          "name": "Adobe Premiere Pro",
+          "category_ids": [
+            "495"
+          ],
+          "category_path": [
+            "Мультимедиа",
+            "Видеоредакторы"
+          ],
+          "group_rows": 2
+        },
+        {
+          "product_key": "group:188210",
+          "name": "Aspose GroupDocs.Redaction",
+          "category_ids": [
+            "180"
+          ],
+          "category_path": [
+            "Управление бизнесом, CRM/ERP",
+            "Программное обеспечение для работы с документами"
+          ],
+          "group_rows": 2
+        },
+        {
+          "product_key": "group:210136",
+          "name": "Aspose GroupDocs.Redaction",
+          "category_ids": [
+            "3252"
+          ],
+          "category_path": [
+            "Программы для программирования",
+            "Другие библиотеки"
+          ],
+          "group_rows": 2
+        },
+        {
+          "product_key": "url:https://store.softline.ru/buro/bu-cca-050-334937/",
+          "name": "Buro Витая пара cat5E",
+          "category_ids": [
+            "80081"
+          ],
+          "category_path": [
+            "Комплектующие",
+            "Кабели, переходники, разъемы"
+          ],
+          "group_rows": 5
+        },
+        {
+          "product_key": "url:https://store.softline.ru/buro/bu-cop-042-339875/",
+          "name": "Buro Витая пара cat5E",
+          "category_ids": [
+            "80081"
+          ],
+          "category_path": [
+            "Комплектующие",
+            "Кабели, переходники, разъемы"
+          ],
+          "group_rows": 5
+        },
+        {
+          "product_key": "url:https://store.softline.ru/buro/bu-cop-045-339876/",
+          "name": "Buro Витая пара cat5E",
+          "category_ids": [
+            "80081"
+          ],
+          "category_path": [
+            "Комплектующие",
+            "Кабели, переходники, разъемы"
+          ],
+          "group_rows": 5
+        },
+        {
+          "product_key": "url:https://store.softline.ru/buro/bu-cop-048-339877/",
+          "name": "Buro Витая пара cat5E",
+          "category_ids": [
+            "80081"
+          ],
+          "category_path": [
+            "Комплектующие",
+            "Кабели, переходники, разъемы"
+          ],
+          "group_rows": 5
+        },
+        {
+          "product_key": "url:https://store.softline.ru/buro/bu-cop-050-342634/",
+          "name": "Buro Витая пара cat5E",
+          "category_ids": [
+            "80081"
+          ],
+          "category_path": [
+            "Комплектующие",
+            "Кабели, переходники, разъемы"
+          ],
+          "group_rows": 5
+        },
+        {
+          "product_key": "url:https://store.softline.ru/canon/2315c009-146454/",
+          "name": "Canon Pixma G3410",
+          "category_ids": [
+            "93995"
+          ],
+          "category_path": [
+            "Офисная техника",
+            "Принтеры и МФУ"
+          ],
+          "group_rows": 2
+        }
+      ]
+    },
+    {
+      "diagnostic": "category_anomalies",
+      "action": "Review placement; keep raw ancestry separate from semantic type.",
+      "count": 5,
+      "denominator": 12538,
+      "unit": "products",
+      "definition": "Explicit identity/category or typed-parameter contradictions; rule-based candidates, not exhaustive category validation",
+      "examples": [
+        {
+          "product_key": "url:https://store.softline.ru/depo/depo-race-st918-535372/",
+          "name": "Рабочая станция DEPO Race ST918",
+          "category_ids": [
+            "86563"
+          ],
+          "category_path": [
+            "Серверы и опции",
+            "Rack-серверы"
+          ],
+          "reasons": [
+            "Workstation identity in raw Rack-server category; review placement, do not treat category membership as server identity"
+          ],
+          "product_type": "электроника",
+          "raw_fields": {
+            "vendor": "DEPO",
+            "catalog_date": "2026-11-25 14:12",
+            "group_id": null,
+            "complete_server": true
+          },
+          "variants": [
+            {
+              "sku": "535372",
+              "name": "Рабочая станция DEPO Race ST918",
+              "url": "https://store.softline.ru/depo/depo-race-st918-535372/",
+              "price": 103600.0,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Высота Rackmount",
+                  "value": "2U",
+                  "unit": null
+                },
+                {
+                  "name": "LAN",
+                  "value": "другое или отсутствует",
+                  "unit": null
+                },
+                {
+                  "name": "Контроллер дисков",
+                  "value": "другое или отсутствует",
+                  "unit": null
+                },
+                {
+                  "name": "Установлено CPU",
+                  "value": "1",
+                  "unit": null
+                },
+                {
+                  "name": "Производитель процессора",
+                  "value": "другое или отсутствует",
+                  "unit": null
+                },
+                {
+                  "name": "Оптический накопитель",
+                  "value": "DVD±RW",
+                  "unit": null
+                },
+                {
+                  "name": "Мощность БП",
+                  "value": "600",
+                  "unit": "Вт"
+                },
+                {
+                  "name": "Макс. объем памяти",
+                  "value": "128",
+                  "unit": "ГБ"
+                },
+                {
+                  "name": "Тип памяти",
+                  "value": "DDR5",
+                  "unit": null
+                },
+                {
+                  "name": "Архитектура процессора",
+                  "value": "Raptor Lake",
+                  "unit": null
+                },
+                {
+                  "name": "Сокет",
+                  "value": "LGA 1700",
+                  "unit": null
+                },
+                {
+                  "name": "Серия сервера",
+                  "value": "Race",
+                  "unit": null
+                },
+                {
+                  "name": "Серия процессора",
+                  "value": "Core i5 Gen14",
+                  "unit": null
+                },
+                {
+                  "name": "Видеоинтерфейс",
+                  "value": "DVI",
+                  "unit": null
+                },
+                {
+                  "name": "Видеоинтерфейс",
+                  "value": "HDMI",
+                  "unit": null
+                },
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Тип поставки",
+                  "value": "физическая",
+                  "unit": null
+                }
+              ],
+              "picture": "https://img.softline.com/mcf/bdf61516826bee517aacfe1078205509/652336a5dcfe26524001/scale-dec-168x168.jpg",
+              "vendor_code": "DEPO Race ST918",
+              "description": "Rackmount, 2U, 16GB DDR5, SSD 2000GB, 600Вт, DVD±RW, Без ОС",
+              "raw_fields": {
+                "attributes": {
+                  "id": "535372",
+                  "available": "true"
+                },
+                "fields": {
+                  "name": [
+                    "Рабочая станция DEPO Race ST918"
+                  ],
+                  "vendor": [
+                    "DEPO"
+                  ],
+                  "vendorUrl": [
+                    "https://store.softline.ru/depo/"
+                  ],
+                  "vendorCode": [
+                    "DEPO Race ST918"
+                  ],
+                  "url": [
+                    "https://store.softline.ru/depo/depo-race-st918-535372/"
+                  ],
+                  "price": [
+                    "103600"
+                  ],
+                  "currencyId": [
+                    "RUR"
+                  ],
+                  "categoryId": [
+                    "86563"
+                  ],
+                  "picture": [
+                    "https://img.softline.com/mcf/bdf61516826bee517aacfe1078205509/652336a5dcfe26524001/scale-dec-168x168.jpg"
+                  ],
+                  "delivery": [
+                    "true"
+                  ],
+                  "pickup": [
+                    "false"
+                  ],
+                  "description": [
+                    "Rackmount, 2U, 16GB DDR5, SSD 2000GB, 600Вт, DVD±RW, Без ОС"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "product_key": "url:https://store.softline.ru/depo/depo-race-st948-535373/",
+          "name": "Рабочая станция DEPO Race ST948",
+          "category_ids": [
+            "86563"
+          ],
+          "category_path": [
+            "Серверы и опции",
+            "Rack-серверы"
+          ],
+          "reasons": [
+            "Workstation identity in raw Rack-server category; review placement, do not treat category membership as server identity"
+          ],
+          "product_type": "электроника",
+          "raw_fields": {
+            "vendor": "DEPO",
+            "catalog_date": "2026-11-25 14:12",
+            "group_id": null,
+            "complete_server": true
+          },
+          "variants": [
+            {
+              "sku": "535373",
+              "name": "Рабочая станция DEPO Race ST948",
+              "url": "https://store.softline.ru/depo/depo-race-st948-535373/",
+              "price": 781284.0,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Оптический накопитель",
+                  "value": "другое или отсутствует",
+                  "unit": null
+                },
+                {
+                  "name": "LAN",
+                  "value": "другое или отсутствует",
+                  "unit": null
+                },
+                {
+                  "name": "Контроллер дисков",
+                  "value": "другое или отсутствует",
+                  "unit": null
+                },
+                {
+                  "name": "Установлено CPU",
+                  "value": "1",
+                  "unit": null
+                },
+                {
+                  "name": "Мощность БП",
+                  "value": "800",
+                  "unit": "Вт"
+                },
+                {
+                  "name": "Производитель процессора",
+                  "value": "другое или отсутствует",
+                  "unit": null
+                },
+                {
+                  "name": "Высота Rackmount",
+                  "value": "4U",
+                  "unit": null
+                },
+                {
+                  "name": "Макс. объем памяти",
+                  "value": "128",
+                  "unit": "ГБ"
+                },
+                {
+                  "name": "Тип памяти",
+                  "value": "DDR5",
+                  "unit": null
+                },
+                {
+                  "name": "Архитектура процессора",
+                  "value": "Raptor Lake",
+                  "unit": null
+                },
+                {
+                  "name": "Сокет",
+                  "value": "LGA 1700",
+                  "unit": null
+                },
+                {
+                  "name": "Серия сервера",
+                  "value": "Race",
+                  "unit": null
+                },
+                {
+                  "name": "Серия процессора",
+                  "value": "Core i7 Gen14",
+                  "unit": null
+                },
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Тип поставки",
+                  "value": "физическая",
+                  "unit": null
+                }
+              ],
+              "picture": "https://img.softline.com/mcf/e845b697e092ef944990766204968988/5a96e6a5dd5a05a97c01/scale-dec-168x168.jpg",
+              "vendor_code": "DEPO Race ST948",
+              "description": "Rackmount, 4U, 64GB DDR5, HDD 16TB, SSD 1512GB, 800Вт, Без ОС",
+              "raw_fields": {
+                "attributes": {
+                  "id": "535373",
+                  "available": "true"
+                },
+                "fields": {
+                  "name": [
+                    "Рабочая станция DEPO Race ST948"
+                  ],
+                  "vendor": [
+                    "DEPO"
+                  ],
+                  "vendorUrl": [
+                    "https://store.softline.ru/depo/"
+                  ],
+                  "vendorCode": [
+                    "DEPO Race ST948"
+                  ],
+                  "url": [
+                    "https://store.softline.ru/depo/depo-race-st948-535373/"
+                  ],
+                  "price": [
+                    "781284"
+                  ],
+                  "currencyId": [
+                    "RUR"
+                  ],
+                  "categoryId": [
+                    "86563"
+                  ],
+                  "picture": [
+                    "https://img.softline.com/mcf/e845b697e092ef944990766204968988/5a96e6a5dd5a05a97c01/scale-dec-168x168.jpg"
+                  ],
+                  "delivery": [
+                    "true"
+                  ],
+                  "pickup": [
+                    "false"
+                  ],
+                  "description": [
+                    "Rackmount, 4U, 64GB DDR5, HDD 16TB, SSD 1512GB, 800Вт, Без ОС"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "product_key": "url:https://store.softline.ru/vention/fhob0-501641/",
+          "name": "Внешний аккумулятор Vention 10000mAh 22.5W",
+          "category_ids": [
+            "91451"
+          ],
+          "category_path": [
+            "Портативные компьютеры",
+            "Внешние аккумуляторы"
+          ],
+          "reasons": [
+            "Powerbank identity in portable-computer branch; do not interpret ancestry as laptop identity"
+          ],
+          "product_type": "электроника",
+          "raw_fields": {
+            "vendor": "Vention",
+            "catalog_date": "2026-11-25 14:12",
+            "group_id": null,
+            "complete_server": false
+          },
+          "variants": [
+            {
+              "sku": "501641",
+              "name": "Внешний аккумулятор Vention 10000mAh 22.5W",
+              "url": "https://store.softline.ru/vention/fhob0-501641/",
+              "price": 2229.0,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Особенности",
+                  "value": "Одновременная зарядка двух устройств",
+                  "unit": null
+                },
+                {
+                  "name": "Цвет корпуса",
+                  "value": "Черный",
+                  "unit": null
+                },
+                {
+                  "name": "Ёмкость",
+                  "value": "10000",
+                  "unit": "мА·ч"
+                },
+                {
+                  "name": "Ток на выходе",
+                  "value": "3",
+                  "unit": "А"
+                },
+                {
+                  "name": "Вес нетто",
+                  "value": "303",
+                  "unit": "г"
+                },
+                {
+                  "name": "РазъемыUSB 2.0",
+                  "value": "2",
+                  "unit": null
+                },
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Тип поставки",
+                  "value": "физическая",
+                  "unit": null
+                }
+              ],
+              "picture": "https://img.softline.com/mcf/317332e04aaa924083127b81b515e52d/5cdea68dfb14f5cdf102/scale-dec-168x168.png",
+              "vendor_code": "FHOB0",
+              "description": "Ёмкость 10000 мА·ч, макс. ток на выходе 3 А, выход. разъемы 2 × USB, цвет черный",
+              "raw_fields": {
+                "attributes": {
+                  "id": "501641",
+                  "available": "true"
+                },
+                "fields": {
+                  "name": [
+                    "Внешний аккумулятор Vention 10000mAh 22.5W"
+                  ],
+                  "vendor": [
+                    "Vention"
+                  ],
+                  "vendorUrl": [
+                    "https://store.softline.ru/vention/"
+                  ],
+                  "vendorCode": [
+                    "FHOB0"
+                  ],
+                  "url": [
+                    "https://store.softline.ru/vention/fhob0-501641/"
+                  ],
+                  "price": [
+                    "2229"
+                  ],
+                  "currencyId": [
+                    "RUR"
+                  ],
+                  "categoryId": [
+                    "91451"
+                  ],
+                  "picture": [
+                    "https://img.softline.com/mcf/317332e04aaa924083127b81b515e52d/5cdea68dfb14f5cdf102/scale-dec-168x168.png"
+                  ],
+                  "delivery": [
+                    "true"
+                  ],
+                  "pickup": [
+                    "false"
+                  ],
+                  "description": [
+                    "Ёмкость 10000 мА·ч, макс. ток на выходе 3 А, выход. разъемы 2 × USB, цвет черный"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "product_key": "url:https://store.softline.ru/vention/fhow0-501651/",
+          "name": "Внешний аккумулятор Vention 10000mAh 22.5W",
+          "category_ids": [
+            "91451"
+          ],
+          "category_path": [
+            "Портативные компьютеры",
+            "Внешние аккумуляторы"
+          ],
+          "reasons": [
+            "Powerbank identity in portable-computer branch; do not interpret ancestry as laptop identity"
+          ],
+          "product_type": "электроника",
+          "raw_fields": {
+            "vendor": "Vention",
+            "catalog_date": "2026-11-25 14:12",
+            "group_id": null,
+            "complete_server": false
+          },
+          "variants": [
+            {
+              "sku": "501651",
+              "name": "Внешний аккумулятор Vention 10000mAh 22.5W",
+              "url": "https://store.softline.ru/vention/fhow0-501651/",
+              "price": 2229.0,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Особенности",
+                  "value": "Одновременная зарядка двух устройств",
+                  "unit": null
+                },
+                {
+                  "name": "Цвет корпуса",
+                  "value": "Белый",
+                  "unit": null
+                },
+                {
+                  "name": "РазъемыUSB 2.0",
+                  "value": "2",
+                  "unit": null
+                },
+                {
+                  "name": "Ёмкость",
+                  "value": "10000",
+                  "unit": "мА·ч"
+                },
+                {
+                  "name": "Ток на выходе",
+                  "value": "3",
+                  "unit": "А"
+                },
+                {
+                  "name": "Вес нетто",
+                  "value": "303",
+                  "unit": "г"
+                },
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Тип поставки",
+                  "value": "физическая",
+                  "unit": null
+                }
+              ],
+              "picture": "https://img.softline.com/mcf/ac9d66de61bb5b27a994aa134e6ce2ba/406bc68dfb13d406c202/scale-dec-168x168.png",
+              "vendor_code": "FHOW0",
+              "description": "Ёмкость 10000 мА·ч, макс. ток на выходе 3 А, выход. разъемы 2 × USB, цвет белый",
+              "raw_fields": {
+                "attributes": {
+                  "id": "501651",
+                  "available": "true"
+                },
+                "fields": {
+                  "name": [
+                    "Внешний аккумулятор Vention 10000mAh 22.5W"
+                  ],
+                  "vendor": [
+                    "Vention"
+                  ],
+                  "vendorUrl": [
+                    "https://store.softline.ru/vention/"
+                  ],
+                  "vendorCode": [
+                    "FHOW0"
+                  ],
+                  "url": [
+                    "https://store.softline.ru/vention/fhow0-501651/"
+                  ],
+                  "price": [
+                    "2229"
+                  ],
+                  "currencyId": [
+                    "RUR"
+                  ],
+                  "categoryId": [
+                    "91451"
+                  ],
+                  "picture": [
+                    "https://img.softline.com/mcf/ac9d66de61bb5b27a994aa134e6ce2ba/406bc68dfb13d406c202/scale-dec-168x168.png"
+                  ],
+                  "delivery": [
+                    "true"
+                  ],
+                  "pickup": [
+                    "false"
+                  ],
+                  "description": [
+                    "Ёмкость 10000 мА·ч, макс. ток на выходе 3 А, выход. разъемы 2 × USB, цвет белый"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "product_key": "url:https://store.softline.ru/vention/fhpb0-501633/",
+          "name": "Внешний аккумулятор Vention 20000mAh 22.5W",
+          "category_ids": [
+            "91451"
+          ],
+          "category_path": [
+            "Портативные компьютеры",
+            "Внешние аккумуляторы"
+          ],
+          "reasons": [
+            "Powerbank identity in portable-computer branch; do not interpret ancestry as laptop identity"
+          ],
+          "product_type": "электроника",
+          "raw_fields": {
+            "vendor": "Vention",
+            "catalog_date": "2026-11-25 14:12",
+            "group_id": null,
+            "complete_server": false
+          },
+          "variants": [
+            {
+              "sku": "501633",
+              "name": "Внешний аккумулятор Vention 20000mAh 22.5W",
+              "url": "https://store.softline.ru/vention/fhpb0-501633/",
+              "price": 3087.0,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Ёмкость",
+                  "value": "20000",
+                  "unit": "мА·ч"
+                },
+                {
+                  "name": "Особенности",
+                  "value": "Одновременная зарядка двух устройств",
+                  "unit": null
+                },
+                {
+                  "name": "Особенности",
+                  "value": "Защита от короткого замыкания",
+                  "unit": null
+                },
+                {
+                  "name": "Особенности",
+                  "value": "Защита от перезаряда",
+                  "unit": null
+                },
+                {
+                  "name": "Цвет корпуса",
+                  "value": "Черный",
+                  "unit": null
+                },
+                {
+                  "name": "Ток на выходе",
+                  "value": "3",
+                  "unit": "А"
+                },
+                {
+                  "name": "Вес нетто",
+                  "value": "383",
+                  "unit": "г"
+                },
+                {
+                  "name": "Тип продукта",
+                  "value": "электроника",
+                  "unit": null
+                },
+                {
+                  "name": "Тип поставки",
+                  "value": "физическая",
+                  "unit": null
+                }
+              ],
+              "picture": "https://img.softline.com/mcf/2f5ddea6d92d60572e0772ee86f766ff/2c8ef68dfbfaf2c8f502/scale-dec-168x168.png",
+              "vendor_code": "FHPB0",
+              "description": "Ёмкость 20000 мА·ч, макс. ток на выходе 3 А, цвет черный",
+              "raw_fields": {
+                "attributes": {
+                  "id": "501633",
+                  "available": "true"
+                },
+                "fields": {
+                  "name": [
+                    "Внешний аккумулятор Vention 20000mAh 22.5W"
+                  ],
+                  "vendor": [
+                    "Vention"
+                  ],
+                  "vendorUrl": [
+                    "https://store.softline.ru/vention/"
+                  ],
+                  "vendorCode": [
+                    "FHPB0"
+                  ],
+                  "url": [
+                    "https://store.softline.ru/vention/fhpb0-501633/"
+                  ],
+                  "price": [
+                    "3087"
+                  ],
+                  "currencyId": [
+                    "RUR"
+                  ],
+                  "categoryId": [
+                    "91451"
+                  ],
+                  "picture": [
+                    "https://img.softline.com/mcf/2f5ddea6d92d60572e0772ee86f766ff/2c8ef68dfbfaf2c8f502/scale-dec-168x168.png"
+                  ],
+                  "delivery": [
+                    "true"
+                  ],
+                  "pickup": [
+                    "false"
+                  ],
+                  "description": [
+                    "Ёмкость 20000 мА·ч, макс. ток на выходе 3 А, цвет черный"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "diagnostic": "missing_descriptions",
+      "action": "Add sourced purpose and feature descriptions for these products.",
+      "count": 1412,
+      "denominator": 12538,
+      "unit": "products",
+      "definition": "Empty description; no claim about search discoverability",
+      "examples": [
+        {
+          "product_key": "url:https://store.softline.ru/a-data/ad4u32008g22-sgn-520659/",
+          "name": "ADATA DDR4 DIMM 8GB 3200MHz 1*8GB 22-22-22 SINGLE TRAY",
+          "category_ids": [
+            "76963"
+          ],
+          "category_path": [
+            "Комплектующие",
+            "Оперативная память"
+          ]
+        },
+        {
+          "product_key": "url:https://store.softline.ru/a4tech/2076752-512201/",
+          "name": "Клавиатура + мышь A4Tech Fstyler FB2800C Air2 White клав:белый/серый мышь:белый/серый USB беспроводная Bluetooth/Радио",
+          "category_ids": [
+            "82833"
+          ],
+          "category_path": [
+            "Компьютерная периферия",
+            "Клавиатуры, мыши, комплекты"
+          ]
+        },
+        {
+          "product_key": "url:https://store.softline.ru/a4tech/3330n-470751/",
+          "name": "Клавиатура + мышь A4Tech 3330N клав:черный мышь:черный USB беспроводная Multimedia",
+          "category_ids": [
+            "82833"
+          ],
+          "category_path": [
+            "Компьютерная периферия",
+            "Клавиатуры, мыши, комплекты"
+          ]
+        },
+        {
+          "product_key": "url:https://store.softline.ru/a4tech/9300f-526388/",
+          "name": "Клавиатура + мышь A4Tech 9300F клав:черный мышь:черный USB беспроводная Multimedia",
+          "category_ids": [
+            "82833"
+          ],
+          "category_path": [
+            "Компьютерная периферия",
+            "Клавиатуры, мыши, комплекты"
+          ]
+        },
+        {
+          "product_key": "url:https://store.softline.ru/a4tech/at87-474337/",
+          "name": "Клавиатура A4Tech Bloody AT87 Renegade механическая черный/зеленый USB for gamer LED (AT87)",
+          "category_ids": [
+            "82833"
+          ],
+          "category_path": [
+            "Компьютерная периферия",
+            "Клавиатуры, мыши, комплекты"
+          ]
+        },
+        {
+          "product_key": "url:https://store.softline.ru/a4tech/b1700-b140n-es7-bp-50m-429462/",
+          "name": "Клавиатура + мышь A4Tech Bloody B1700 клав:черный мышь:черный USB LED (B1700 (B140N + ES7 + BP-50M))",
+          "category_ids": [
+            "82833"
+          ],
+          "category_path": [
+            "Компьютерная периферия",
+            "Клавиатуры, мыши, комплекты"
+          ]
+        },
+        {
+          "product_key": "url:https://store.softline.ru/a4tech/bd-cc114-bk-527565/",
+          "name": "Корпус Bloody BD-CC114 черный без БП ATX 8x120mm 1xUSB2.0 1xUSB3.0 audio bott PSU",
+          "category_ids": [
+            "75448"
+          ],
+          "category_path": [
+            "Комплектующие",
+            "Корпуса"
+          ]
+        },
+        {
+          "product_key": "url:https://store.softline.ru/a4tech/es8-panda-white-512204/",
+          "name": "Мышь A4Tech Bloody ES8 белый оптическая 6000dpi USB 7but (ES8 PANDA WHITE)",
+          "category_ids": [
+            "82833"
+          ],
+          "category_path": [
+            "Компьютерная периферия",
+            "Клавиатуры, мыши, комплекты"
+          ]
+        },
+        {
+          "product_key": "url:https://store.softline.ru/a4tech/es8-stone-black-512203/",
+          "name": "Мышь A4Tech Bloody ES8 черный оптическая 6000dpi USB 7but (ES8 STONE BLACK)",
+          "category_ids": [
+            "82833"
+          ],
+          "category_path": [
+            "Компьютерная периферия",
+            "Клавиатуры, мыши, комплекты"
+          ]
+        },
+        {
+          "product_key": "url:https://store.softline.ru/a4tech/fb10c-ash-blue-526389/",
+          "name": "Мышь беспроводная A4Tech Fstyler FB10C черный/синий (FB10C ASH BLUE)",
+          "category_ids": [
+            "82833"
+          ],
+          "category_path": [
+            "Компьютерная периферия",
+            "Клавиатуры, мыши, комплекты"
+          ]
+        }
+      ]
+    }
+  ],
+  "not_measured": {
+    "orphan_categories": "not_measured: products.json has no complete category tree; missing paths do not prove orphan categories",
+    "missing_aliases": "not_measured: requires sourced knowledge and query evaluation",
+    "undiscoverable_products": "not_measured: requires natural-query evaluation"
+  }
+}

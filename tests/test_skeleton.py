@@ -1,4 +1,4 @@
-"""Skeleton checks use explicitly synthetic catalogue data and no external requests."""
+"""Model checks use synthetic data; demo checks use the genuine feed fixture offline."""
 
 import importlib
 import json
@@ -15,7 +15,29 @@ from fastapi.testclient import TestClient
 from search import PROJECT_ROOT, project_path
 from search.api import create_app
 from search.demo import main
+from search.feed import parse_feed
 from search.models import Category, Product, QueryUnderstanding, Variant
+
+
+@pytest.fixture(scope="module")
+def fixture_snapshot(tmp_path_factory):
+    products = parse_feed(PROJECT_ROOT / "tests/fixtures/feed_sample.xml")
+    snapshot = tmp_path_factory.mktemp("demo-catalog") / "products.json"
+    snapshot.write_text(
+        json.dumps(
+            [product.to_dict() for product in products], ensure_ascii=False, allow_nan=False
+        ),
+        encoding="utf-8",
+    )
+    return snapshot
+
+
+@pytest.fixture
+def demo_snapshot(fixture_snapshot, tmp_path, monkeypatch):
+    # main() uses the supported environment override; TestClient callers also pass index_dir.
+    monkeypatch.setenv("SEARCH_INDEX_DIR", str(fixture_snapshot))
+    monkeypatch.setenv("SEARCH_BASELINE_DIR", str(tmp_path / "baseline"))
+    return fixture_snapshot
 
 
 def test_installed_package_and_runtime_dependencies():
@@ -116,13 +138,15 @@ def test_default_paths_do_not_depend_on_cwd(tmp_path, monkeypatch):
     assert project_path(tmp_path / "catalog.json") == tmp_path / "catalog.json"
 
 
-def test_smoke_prints_real_landing_and_api_without_binding_socket(capsys, monkeypatch):
+def test_smoke_prints_real_landing_and_api_without_binding_socket(
+    capsys, monkeypatch, demo_snapshot
+):
     def forbidden_server(*args, **kwargs):
         pytest.fail("--smoke must not create a server")
 
     monkeypatch.setattr("search.demo.uvicorn.run", forbidden_server)
     monkeypatch.setattr("socket.socket.bind", forbidden_server)
-    with TestClient(create_app()) as client:
+    with TestClient(create_app(index_dir=demo_snapshot)) as client:
         response = client.get("/")
         assert response.status_code == 200
         assert response.headers["Content-Type"] == "text/html; charset=utf-8"
@@ -137,10 +161,27 @@ def test_smoke_prints_real_landing_and_api_without_binding_socket(capsys, monkey
     assert "http://127.0.0.1:8127/" in output
 
 
-def test_demo_script_forwards_smoke_from_another_directory(tmp_path):
+@pytest.mark.parametrize("ambient_default", ["checkout", "absent", "invalid"])
+def test_demo_script_forwards_smoke_from_another_directory(
+    tmp_path, demo_snapshot, ambient_default
+):
+    environment = {**os.environ}
+    if ambient_default != "checkout":
+        # Fresh-process root override keeps hostile defaults away from the user's ignored data.
+        root = tmp_path / "ambient-root"
+        for asset in ("knowledge", "web"):
+            shutil.copytree(PROJECT_ROOT / asset, root / asset)
+        environment["SEARCH_PROJECT_ROOT"] = str(root)
+        if ambient_default == "invalid":
+            default_index = root / "data/index"
+            default_index.mkdir(parents=True)
+            (default_index / "products.json").write_text("invalid ambient JSON", encoding="utf-8")
+
+    command = ["bash", str(PROJECT_ROOT / "scripts/demo.sh"), "--smoke", "--port", "8127"]
     result = subprocess.run(
-        ["bash", str(PROJECT_ROOT / "scripts/demo.sh"), "--smoke", "--port", "8127"],
+        command,
         cwd=tmp_path,
+        env=environment,
         capture_output=True,
         text=True,
         timeout=30,
@@ -151,14 +192,33 @@ def test_demo_script_forwards_smoke_from_another_directory(tmp_path):
     assert "http://127.0.0.1:8127/" in result.stdout
     assert "GET /search?q=сервер: 200" in result.stdout
     assert "GET /suggest?q=аст: 200" in result.stdout
+    assert f"Индекс: {demo_snapshot}" in result.stdout
+    payloads = [json.loads(line) for line in result.stdout.splitlines() if line.startswith("{")]
+    search, suggestions = payloads
+    fixture_keys = {row["product_key"] for row in json.loads(demo_snapshot.read_text())}
+    assert search["catalog"]["count"] == len(fixture_keys)
+    assert len({card["product_key"] for card in search["results"]}) >= 4
+    assert all(card["product_key"] in fixture_keys for card in search["results"])
+    assert suggestions["products"]
+    assert all(card["product_key"] in fixture_keys for card in suggestions["products"])
+
+    if ambient_default == "invalid":
+        # Prove the decoy is active: removing only the fixture choice must fail startup.
+        environment.pop("SEARCH_INDEX_DIR")
+        control = subprocess.run(
+            command, cwd=tmp_path, env=environment, capture_output=True, text=True, timeout=30
+        )
+        assert control.returncode != 0
+        assert "JSONDecodeError" in control.stderr
+        assert "HTTP/1.1 200 OK" not in control.stdout
 
 
 @pytest.mark.parametrize(
     ("path", "status"), [("/", 200), ("/?source=test", 200), ("/missing", 404)]
 )
-def test_landing_serves_real_asgi_request_then_closes(path, status):
+def test_landing_serves_real_asgi_request_then_closes(path, status, demo_snapshot):
     # The skeleton's stdlib HTTP transport is superseded by the real FastAPI app.
-    with TestClient(create_app()) as client:
+    with TestClient(create_app(index_dir=demo_snapshot)) as client:
         response = client.get(path)
         assert response.status_code == status
         if status == 200:

@@ -1,0 +1,1218 @@
+{
+  "checked_head": "951202be209b3f6a6472e6b3cae0e3d0510783db",
+  "population": "genuine full catalogue, not synthetic",
+  "products_sha256_before_use": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+  "products": 12538,
+  "cases": [
+    {
+      "query": "Microsoft 365 Business Standard",
+      "understanding": {
+        "normalized": "microsoft 365 business standard",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:65743",
+            "name": "Облачная платформа Microsoft 365 Business Basic",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:65824",
+            "name": "Microsoft 365 корпоративный (Enterprise)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:165034",
+            "name": "Microsoft 365 Family (для семьи)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:283494",
+            "name": "Microsoft 365 Personal (Персональный)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:255172",
+            "name": "Microsoft 365 F3",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:169704",
+            "name": "Microsoft 365 бизнес стандарт",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "https://www.microsoft.com/en-us/microsoft-365",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "microsoft 365",
+            "to": "family:Microsoft 365",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+          }
+        ]
+      }
+    },
+    {
+      "query": "microsoft 365 business standard на 9 пользователей",
+      "understanding": {
+        "normalized": "microsoft 365 business standard на 9 пользователей",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:65743",
+            "name": "Облачная платформа Microsoft 365 Business Basic",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:65824",
+            "name": "Microsoft 365 корпоративный (Enterprise)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:165034",
+            "name": "Microsoft 365 Family (для семьи)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:283494",
+            "name": "Microsoft 365 Personal (Персональный)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:255172",
+            "name": "Microsoft 365 F3",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:169704",
+            "name": "Microsoft 365 бизнес стандарт",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {
+          "users": 9
+        },
+        "mechanisms": [
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "https://www.microsoft.com/en-us/microsoft-365",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "microsoft 365",
+            "to": "family:Microsoft 365",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+          }
+        ]
+      }
+    },
+    {
+      "query": "Microsoft 365 бизнес стандарт",
+      "understanding": {
+        "normalized": "microsoft 365 бизнес стандарт",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:169704",
+            "name": "Microsoft 365 бизнес стандарт",
+            "matched": "microsoft 365 бизнес стандарт",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      }
+    },
+    {
+      "query": "Microsoft 365 Personal",
+      "understanding": {
+        "normalized": "microsoft 365 personal",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:65743",
+            "name": "Облачная платформа Microsoft 365 Business Basic",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:65824",
+            "name": "Microsoft 365 корпоративный (Enterprise)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:165034",
+            "name": "Microsoft 365 Family (для семьи)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:283494",
+            "name": "Microsoft 365 Personal (Персональный)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:255172",
+            "name": "Microsoft 365 F3",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:169704",
+            "name": "Microsoft 365 бизнес стандарт",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "https://www.microsoft.com/en-us/microsoft-365",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "microsoft 365",
+            "to": "family:Microsoft 365",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+          }
+        ]
+      }
+    },
+    {
+      "query": "Microsoft 365 Personal (Персональный)",
+      "understanding": {
+        "normalized": "microsoft 365 personal персональный",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:283494",
+            "name": "Microsoft 365 Personal (Персональный)",
+            "matched": "microsoft 365 personal персональный",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      }
+    },
+    {
+      "query": "Microsoft 365 Family (для семьи)",
+      "understanding": {
+        "normalized": "microsoft 365 family для семьи",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:165034",
+            "name": "Microsoft 365 Family (для семьи)",
+            "matched": "microsoft 365 family для семьи",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      }
+    },
+    {
+      "query": "Облачная платформа Microsoft 365 Business Basic",
+      "understanding": {
+        "normalized": "облачная платформа microsoft 365 business basic",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:65743",
+            "name": "Облачная платформа Microsoft 365 Business Basic",
+            "matched": "облачная платформа microsoft 365 business basic",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      }
+    },
+    {
+      "query": "Microsoft 365 Business Premium",
+      "understanding": {
+        "normalized": "microsoft 365 business premium",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:65743",
+            "name": "Облачная платформа Microsoft 365 Business Basic",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:65824",
+            "name": "Microsoft 365 корпоративный (Enterprise)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:165034",
+            "name": "Microsoft 365 Family (для семьи)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:283494",
+            "name": "Microsoft 365 Personal (Персональный)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:255172",
+            "name": "Microsoft 365 F3",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:169704",
+            "name": "Microsoft 365 бизнес стандарт",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "https://www.microsoft.com/en-us/microsoft-365",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "microsoft 365",
+            "to": "family:Microsoft 365",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+          }
+        ]
+      }
+    },
+    {
+      "query": "Microsoft Office 2021 для дома и бизнеса",
+      "understanding": {
+        "normalized": "microsoft office 2021 для дома и бизнеса",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162110",
+            "name": "Microsoft Office Outlook 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162269",
+            "name": "Microsoft Office Outlook for Mac 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162160",
+            "name": "Microsoft Office Publisher 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162037",
+            "name": "Microsoft Office Word 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162090",
+            "name": "Microsoft Office Excel 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162222",
+            "name": "Microsoft Office PowerPoint 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162199",
+            "name": "Microsoft Office Access 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162056",
+            "name": "Microsoft Office Standard for Mac 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:161807",
+            "name": "Microsoft Office Professional Plus 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:161788",
+            "name": "Microsoft Office Standard 2019",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:24300",
+            "name": "Microsoft Office Professional Plus (Open Value)",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:107777",
+            "name": "Microsoft Office 365 Advanced Security Management",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162725",
+            "name": "Microsoft Office Excel for Mac 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162743",
+            "name": "Microsoft Office Word for Mac 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:174247",
+            "name": "Microsoft Office Audit and Control Management",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:284105",
+            "name": "Microsoft Office Standard 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:3170",
+            "name": "Microsoft Office Профессиональный 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:391335",
+            "name": "Microsoft Office 2024 для дома и учёбы",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:391338",
+            "name": "Microsoft Office 2024 для дома и бизнеса",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {
+          "year": 2021
+        },
+        "mechanisms": [
+          "normalization",
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "https://www.microsoft.com/en-us/microsoft-365",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "microsoft office",
+            "to": "family:Microsoft Office",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+          }
+        ]
+      }
+    },
+    {
+      "query": "Microsoft Office 2024 для дома и бизнеса",
+      "understanding": {
+        "normalized": "microsoft office 2024 для дома и бизнеса",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:391338",
+            "name": "Microsoft Office 2024 для дома и бизнеса",
+            "matched": "microsoft office 2024 для дома и бизнеса",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "year": 2024
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      }
+    },
+    {
+      "query": "Microsoft Office 2024 для дома и учебы",
+      "understanding": {
+        "normalized": "microsoft office 2024 для дома и учебы",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:391335",
+            "name": "Microsoft Office 2024 для дома и учёбы",
+            "matched": "microsoft office 2024 для дома и учебы",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "year": 2024
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      }
+    },
+    {
+      "query": "Microsoft Office для дома и учебы",
+      "understanding": {
+        "normalized": "microsoft office для дома и учебы",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162110",
+            "name": "Microsoft Office Outlook 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162269",
+            "name": "Microsoft Office Outlook for Mac 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162160",
+            "name": "Microsoft Office Publisher 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162037",
+            "name": "Microsoft Office Word 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162090",
+            "name": "Microsoft Office Excel 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162222",
+            "name": "Microsoft Office PowerPoint 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162199",
+            "name": "Microsoft Office Access 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162056",
+            "name": "Microsoft Office Standard for Mac 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:161807",
+            "name": "Microsoft Office Professional Plus 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:161788",
+            "name": "Microsoft Office Standard 2019",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:24300",
+            "name": "Microsoft Office Professional Plus (Open Value)",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:107777",
+            "name": "Microsoft Office 365 Advanced Security Management",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162725",
+            "name": "Microsoft Office Excel for Mac 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162743",
+            "name": "Microsoft Office Word for Mac 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:174247",
+            "name": "Microsoft Office Audit and Control Management",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:284105",
+            "name": "Microsoft Office Standard 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:3170",
+            "name": "Microsoft Office Профессиональный 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:391335",
+            "name": "Microsoft Office 2024 для дома и учёбы",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:391338",
+            "name": "Microsoft Office 2024 для дома и бизнеса",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "https://www.microsoft.com/en-us/microsoft-365",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "microsoft office",
+            "to": "family:Microsoft Office",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+          }
+        ]
+      }
+    },
+    {
+      "query": "Microsoft Office Professional Plus 2021",
+      "understanding": {
+        "normalized": "microsoft office professional plus 2021",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:161807",
+            "name": "Microsoft Office Professional Plus 2021",
+            "matched": "microsoft office professional plus 2021",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "year": 2021
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      }
+    },
+    {
+      "query": "MDeamon Messaging Server",
+      "understanding": {
+        "normalized": "mdeamon messaging server",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:16940",
+            "name": "MDaemon Messaging Server",
+            "matched": "mdaemon messaging server",
+            "mechanism": "typo"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "typo"
+        ],
+        "sources": []
+      }
+    },
+    {
+      "query": "OPC Server Simualtor",
+      "understanding": {
+        "normalized": "opc server simualtor",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:436119",
+            "name": "OPC Server Simulator",
+            "matched": "opc server simulator",
+            "mechanism": "typo"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "typo"
+        ],
+        "sources": []
+      }
+    },
+    {
+      "query": "купить Технософт ПВ-Безопасность для Windows 3.X на 2 года",
+      "understanding": {
+        "normalized": "купить технософт пв безопасность для windows 3 x на 2 года",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:64086",
+            "name": "Технософт ПВ-Безопасность для Windows 3.X",
+            "matched": "технософт пв безопасность для windows 3 x",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "duration_months": 24,
+          "os": [
+            "Windows"
+          ]
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      }
+    },
+    {
+      "query": "ht,ec-cjd",
+      "understanding": {
+        "normalized": "ht ec cjd",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:415928",
+            "name": "РЕБУС-СОВ",
+            "matched": "ребус сов",
+            "mechanism": "layout"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "layout"
+        ],
+        "sources": []
+      }
+    },
+    {
+      "query": "РЕБУС-СОВ",
+      "understanding": {
+        "normalized": "ребус сов",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:415928",
+            "name": "РЕБУС-СОВ",
+            "matched": "ребус сов",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      }
+    },
+    {
+      "query": "ht,ec",
+      "understanding": {
+        "normalized": "ht ec",
+        "intent": "unknown",
+        "entities": [],
+        "constraints": {},
+        "mechanisms": [
+          "normalization"
+        ],
+        "sources": []
+      }
+    },
+    {
+      "query": "Ребус",
+      "understanding": {
+        "normalized": "ребус",
+        "intent": "unknown",
+        "entities": [],
+        "constraints": {},
+        "mechanisms": [
+          "normalization"
+        ],
+        "sources": []
+      }
+    }
+  ]
+}

@@ -176,7 +176,11 @@ def audit(feed, products_path, expected_hashes, *, max_diagnostics=100,
             by_sku.setdefault(sku, (product, variant))
 
     categories, groups, source_skus = {}, {}, Counter()
-    population, normalizations, source_tags = Counter(), Counter(), Counter()
+    # Check index emptiness before field diagnostics can exhaust the example limit.
+    for field, count in (("index_products", len(products)),
+                         ("index_variants", sum(indexed_skus.values()))):
+        checks.compare("population.nonempty_" + field, True, count > 0)
+    population, normalizations, source_tags = Counter(source_offers=0), Counter(), Counter()
     catalog_dates = set()
     for attrs, fields, params, date, unrepresented in direct_offers(feed, categories):
         def first(tag, default=None, fields=fields):
@@ -268,6 +272,9 @@ def audit(feed, products_path, expected_hashes, *, max_diagnostics=100,
         if prices["price"] is not None:
             entry["prices"].append(prices["price"])
 
+    for field, count in (("source_offers", population["source_offers"]),
+                         ("source_products", len(groups))):
+        checks.compare("population.nonempty_" + field, True, count > 0)
     indexed_products = {p["product_key"]: p for p in products}
     for key, entry in groups.items():
         actual = indexed_products.get(key, {})
@@ -334,6 +341,14 @@ def audit(feed, products_path, expected_hashes, *, max_diagnostics=100,
     }
 
 
+def check_output_path(output, feed, products):
+    if output is None:
+        return
+    for path in (feed, products):
+        if output.resolve() == path.resolve() or (output.exists() and output.samefile(path)):
+            raise ValueError("Output must not overwrite an audited input (path or file alias)")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("feed", type=Path)
@@ -349,9 +364,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.max_diagnostics < 1:
         parser.error("--max-diagnostics must be positive")
-    if args.output and args.output.resolve() in {args.feed.resolve(), args.products.resolve()}:
-        parser.error("Output must not overwrite an audited input")
     try:
+        check_output_path(args.output, args.feed, args.products)
         report = audit(
             args.feed, args.products,
             {"feed.xml": args.expected_feed_sha256, "products.json": args.expected_products_sha256},
@@ -360,12 +374,13 @@ def main(argv=None):
             index_build_revision=args.index_build_revision,
             source_url=args.source_url,
         )
+        text = json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+        if args.output:
+            check_output_path(args.output, args.feed, args.products)
+            args.output.write_text(text, encoding="utf-8")
     except (ValueError, OSError, KeyError, etree.XMLSyntaxError) as error:
         print(f"Audit refused: {error}", file=sys.stderr)
         return 2
-    text = json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
-    if args.output:
-        args.output.write_text(text, encoding="utf-8")
     print(text, end="")
     return 0 if report["status"] == "pass" else 1
 

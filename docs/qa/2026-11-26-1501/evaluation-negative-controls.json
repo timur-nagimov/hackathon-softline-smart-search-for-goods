@@ -1,0 +1,8 @@
+{
+  "population": "explicit synthetic empty custom CSV; genuine fixture index, not full quality",
+  "empty_queries": "empty-queries.csv",
+  "empty_exit": 1,
+  "empty_report_created": false,
+  "invalid_split_exit": 2,
+  "invalid_latency_samples_exit": 2
+}

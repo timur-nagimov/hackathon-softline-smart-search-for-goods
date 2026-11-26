@@ -1,0 +1,20 @@
+{
+  "observed_at": "2026-11-26T14:54:34.196083+00:00",
+  "checked_head": "fde8ab3",
+  "command": "bash scripts/check.sh > docs/qa/2026-11-26-1404/check-final.log 2>&1",
+  "exit_code": 0,
+  "ruff_passed": true,
+  "pytest_passed": 1679,
+  "warnings": 1,
+  "pytest_seconds": 171.22,
+  "log_sha256": "a9422252da8935cbc009d04f12fe67e2b70057602154e7ffa2531c525009873d",
+  "rank_sha256": "48deab92449fc0d84017a11071ec6b8dfaadffdd259859c8dc96e292986a45d6",
+  "all_four_post_check_hashes": {
+    "feed.xml": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+    "index/products.json": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+    "index/search.sqlite3": "7b1ba7d9b205f2eeb2eca3c8065a0a1a2aeb2ceb66bb7c05dfc4a7de2dcb2e74",
+    "index/metadata.json": "30a375240c57e87f3fdf7bc02443721728059c7af6ac9cd3c13b9df534e7a21f"
+  },
+  "full_default_index_present": true,
+  "frozen_eval_differs_from_main": false
+}

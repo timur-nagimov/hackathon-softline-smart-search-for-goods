@@ -61,6 +61,48 @@ def test_synthetic_unknown_constraints_are_not_proof():
     assert "требуют проверки" in card["explanation"]
 
 
+@pytest.mark.parametrize("evidence", ["parameter", "russian_title", "english_title"])
+@pytest.mark.parametrize("requested", ["4", "5"])
+def test_synthetic_integer_versions_select_matching_sku_before_price(evidence, requested):
+    variants = []
+    for version, price in [("4", 1), ("5", 100)]:
+        name = "Synthetic Vault на 10 устройств"
+        params = []
+        if evidence == "parameter":
+            params = [{"name": "Версия", "value": version, "unit": None}]
+        else:
+            name += f" {'версия' if evidence == 'russian_title' else 'version'} {version}"
+        variants.append(
+            variant(f"v{version}", name=name, price=price, available=True, params=params)
+        )
+    product = Product("synthetic:vault", "Synthetic Vault", variants=variants)
+    response = search(f"Synthetic Vault версия {requested}", [product])
+    assert response["understanding"]["constraints"] == {"version": requested}
+    card = response["results"][0]
+    assert card["selected_sku"] == f"v{requested}"
+    assert card["constraint_status"] == {"version": "match"}
+    assert [v["sku"] for v in card["variants"]] == [
+        f"v{requested}",
+        f"v{'4' if requested == '5' else '5'}",
+    ]
+    conflicting = Product(
+        "synthetic:vault", "Synthetic Vault", variants=[variants[0 if requested == "5" else 1]]
+    )
+    assert search(f"Synthetic Vault версия {requested}", [conflicting])["results"][0][
+        "constraint_status"
+    ] == {"version": "conflict"}
+
+
+def test_synthetic_unlabeled_integer_count_is_not_version_evidence():
+    product = Product(
+        "synthetic:vault",
+        "Synthetic Vault",
+        variants=[variant("count", name="Synthetic Vault на 5 устройств")],
+    )
+    card = search("Synthetic Vault версия 5", [product])["results"][0]
+    assert card["constraint_status"] == {"version": "unknown"}
+
+
 def test_synthetic_response_edits_do_not_change_catalogue_knowledge_or_next_call():
     product = Product(
         "group:306539",

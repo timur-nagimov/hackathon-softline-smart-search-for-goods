@@ -6,6 +6,7 @@ import pytest
 
 from search.feed import parse_feed
 from search.rank import search
+from search.understand import understand
 
 
 @pytest.fixture(scope="module")
@@ -65,6 +66,30 @@ def test_explicit_server_software(catalog, query):
     cards = search(query, catalog)["results"]
     assert cards[0]["relevant"]
     assert all(c["product_type"] == "софт" for c in cards[:4])
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "лицензия Windows Server на 2 процессора",
+        "windows server для двух процессоров",
+        "серверная лицензия на 2 процессора",
+        "ПО для сервера на 4 процессора",
+    ],
+)
+def test_processor_licensing_preserves_real_software_scope(catalog, query):
+    understood = understand(query, catalog)
+    assert understood.intent == "software_category"
+    expected_keys = {key for e in understood.entities for key in e.get("product_keys", [])}
+    response = search(query, catalog, limit=4)
+    assert response["understanding"]["intent"] == understood.intent
+    assert response["understanding"]["entities"] == understood.entities
+    assert response["relevant_count"] == len(expected_keys)
+    assert len(response["results"]) == 4
+    assert all(
+        card["relevant"] and card["product_type"] == "софт" and card["product_key"] in expected_keys
+        for card in response["results"]
+    )
 
 
 @pytest.mark.parametrize(

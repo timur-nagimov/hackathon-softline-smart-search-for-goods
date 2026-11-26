@@ -161,11 +161,20 @@ def _constraint_status(variant: Variant, constraints: dict) -> dict[str, str]:
     for key, requested in constraints.items():
         verdict = "unknown"
         if key in {"version", "year"}:
-            values = _values(variant, r"верси" if key == "version" else r"год|верси")
-            observed = re.findall(
-                r"\b\d+\.\d+(?:\.\d+)*\b" if key == "version" else r"\b20\d{2}\b",
-                values or name,
-            )
+            values = _values(variant, r"верси|version" if key == "version" else r"год|верси")
+            if key == "version":
+                # Integer versions need explicit evidence: an unrelated seat count
+                # in the title must not become a version merely because it is numeric.
+                observed = (
+                    re.findall(r"\b\d+(?:\.\d+)*\b", values)
+                    if values
+                    else (
+                        re.findall(r"\b\d+\.\d+(?:\.\d+)*\b", name)
+                        + re.findall(r"\b(?:версия|версии|version)\s+(\d+(?:\.\d+)*)\b", name)
+                    )
+                )
+            else:
+                observed = re.findall(r"\b20\d{2}\b", values or name)
             if observed:
                 verdict = "match" if str(requested) in observed else "conflict"
         elif key == "edition":
@@ -315,8 +324,15 @@ def search(
     constraints = understanding.constraints
     entities = understanding.entities
     # A novel parts query must not inherit the generic server entity from its suffix.
-    accessory = _ACCESSORY.search(normalized)
-    if accessory and not any(e["kind"] == "product" for e in entities):
+    # Software scopes and explicit products take precedence over component words
+    # such as processor counts in a server licence.
+    accessory = (
+        _ACCESSORY.search(normalized)
+        if understanding.intent in {"unknown", "hardware_category"}
+        and not any(e["kind"] == "product" for e in entities)
+        else None
+    )
+    if accessory:
         entities = []
         understanding.entities = []
         understanding.intent = "hardware_category"

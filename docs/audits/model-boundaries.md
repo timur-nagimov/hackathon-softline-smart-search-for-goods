@@ -25,7 +25,7 @@ they do not repeat the whole index or search audit.
 ## A1: field retention
 
 Run `uv run --offline --no-sync pytest -q tests/test_model_boundary_audit.py`.
-All 11 cases pass through public `to_dict()` / `from_dict()` methods. JSON encoding
+All 11 cases exercise public `to_dict()` / `from_dict()` boundaries. JSON encoding
 uses `ensure_ascii=False, allow_nan=False`. Product reconstruction is checked for
 actual Variant objects, and Variant reconstruction is also exercised directly.
 
@@ -75,3 +75,10 @@ aggregate recomputation by Product: the builder owns availability and minimum
 price aggregation. Search/recommend/suggest assembly isolation is covered by
 their separate feature tests, not established merely by model snapshot tests.
 No network requests or full-feed quality/performance measurements were used.
+
+## Final verification
+
+After merging `origin/main` at `109aa6e`, `bash scripts/check.sh` passed ruff and
+all 851 tests (25.41 seconds), including all 11 new model audit cases.
+The complete two-file task diff was reviewed against A1/A2; `git diff --check`
+passed. No shared-file wiring or production-owner follow-up is required.

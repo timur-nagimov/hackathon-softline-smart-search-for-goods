@@ -1,0 +1,237 @@
+"""Synthetic offline pages test provenance, never claim website quality evidence."""
+
+import copy
+import hashlib
+import json
+import socket
+import sys
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+from search.api import create_app
+from search.baseline import WebsiteBaseline
+from search.baseline_cache import validate_cached_record
+from search.models import Product
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scripts.capture_baseline import Capture, cache_path, source_url, write_json  # noqa: E402
+from scripts.import_baseline import import_authorized, import_saved  # noqa: E402
+
+QUERY = "синтетический архив / №1371 & сервер?"
+DATE = "2026-11-26T20:55:21.152804Z"
+# The instruction is real; all page content in these tests is synthetic.
+AUTHORIZATION = {
+    "kind": "user_instruction",
+    "reference": "person:3210",
+    "authorized_by": "person:3210",
+    "scope": "https://store.softline.ru/search/",
+}
+ROWS = [
+    {"name": "Synthetic Zeta", "url": "https://store.softline.ru/synthetic-zeta/"},
+    {"name": "Synthetic Alpha", "url": "https://store.softline.ru/synthetic-alpha/"},
+]
+HTML = ('<!doctype html>\r\n' + "\n".join(
+    f'<a class="product-name" href="{row["url"]}">{row["name"]}</a>' for row in ROWS
+)).encode()
+
+
+@pytest.fixture(autouse=True)
+def no_network(monkeypatch):
+    def forbidden(*args, **kwargs):
+        pytest.fail("Offline imports/replay must never make network requests")
+
+    monkeypatch.setattr(socket.socket, "connect", forbidden)
+
+
+def imported(tmp_path, *, suffix=".html", body=HTML, changes=None):
+    raw = tmp_path / ("synthetic" + suffix)
+    raw.write_bytes(body)
+    root = tmp_path / "cache"
+    kwargs = {
+        "query": QUERY,
+        "source_url": source_url(QUERY),
+        "fetched_at": DATE,
+        "collector": "synthetic automated test collector",
+        "robots": {"allowed": False, "source_url": "https://store.softline.ru/robots.txt"},
+        "authorization": copy.deepcopy(AUTHORIZATION),
+        "http_status": 200,
+        "root": root,
+    }
+    kwargs.update(changes or {})
+    record = import_authorized(raw, **kwargs)
+    return root, record
+
+
+def replay(root):
+    def forbidden(*args, **kwargs):
+        pytest.fail("Cache replay must never invoke transport or rate limiter")
+
+    class NoRequests:
+        run = staticmethod(forbidden)
+
+    return Capture(root, transport=forbidden, now=lambda: DATE, limiter=NoRequests()).get(QUERY)
+
+
+def pairs(rows):
+    return [(row["name"], row["url"]) for row in rows]
+
+
+@pytest.mark.parametrize("suffix", [".html", ".json"])
+def test_a1_offline_import_replays_in_cache_http_and_website(tmp_path, suffix):
+    body = HTML if suffix == ".html" else json.dumps(ROWS, indent=3).encode()
+    root, record = imported(tmp_path, suffix=suffix, body=body)
+    target = cache_path(root, QUERY, DATE[:10])
+    original_cache = target.read_bytes()
+    original_hash = hashlib.sha256(body).hexdigest()
+    validate_cached_record(record, query=QUERY, day=DATE[:10], folder=target.parent)
+    assert record["status"] == "ok"
+    assert record["provenance"] == "automated_authorized"
+    assert record["http_status"] == 200 and record["robots"]["allowed"] is False
+    assert record["authorization"] == AUTHORIZATION
+    assert record["collector"] == "synthetic automated test collector"
+    assert "saved_by" not in record
+    assert record["fetched_at"] == DATE and record["source_url"] == source_url(QUERY)
+    assert record["sha256"] == original_hash
+    assert (target.parent / record["raw_path"]).read_bytes() == body
+    assert replay(root) == record
+    response, evidence = WebsiteBaseline([root], [Product("group:1371", ROWS[1]["name"])]
+                                          ).observation(QUERY)
+    assert pairs(response["results"]) == pairs(ROWS)
+    assert response["results"][0]["product_key"].startswith("unmapped-site:")
+    assert response["results"][1]["product_key"] == "group:1371"
+    assert evidence["status"] == "ok"
+    assert evidence["provenance"] == "automated_authorized"
+    assert evidence["raw_sha256"] == original_hash
+    with TestClient(create_app(products=[], baseline_dir=root)) as client:
+        result = client.get("/search", params={"q": QUERY, "mode": "site"})
+    assert result.status_code == 200
+    assert result.json()["baseline"]["status"] == "available"
+    assert pairs(result.json()["results"]) == pairs(ROWS)
+    assert target.read_bytes() == original_cache
+
+
+@pytest.mark.parametrize("body,suffix", [
+    (b"[]", ".json"),
+    ('<div class="search-no-results">Ничего не найдено</div>'.encode(), ".html"),
+])
+def test_a1_explicit_empty_is_observed(tmp_path, body, suffix):
+    root, record = imported(tmp_path, body=body, suffix=suffix)
+    assert record["status"] == "ok" and record["results"] == []
+    assert replay(root) == record
+    assert WebsiteBaseline([root], []).observation(QUERY)[0] == {"results": []}
+
+
+BAD_AUTHORIZATIONS = [None, True, False, [], "person:3210", {}]
+for field in AUTHORIZATION:
+    for value in (None, True, False, 3210, "", " \t\n", [], {}):
+        BAD_AUTHORIZATIONS.append({**AUTHORIZATION, field: value})
+    BAD_AUTHORIZATIONS.append({k: v for k, v in AUTHORIZATION.items() if k != field})
+BAD_AUTHORIZATIONS.extend([
+    {**AUTHORIZATION, "scope": "https://store.softline.ru/search"},
+    {**AUTHORIZATION, "scope": "https://store.softline.ru/"},
+    {**AUTHORIZATION, "scope": "http://store.softline.ru/search/"},
+    {**AUTHORIZATION, "scope": "https://store.softline.ru/search/?query=x"},
+    {**AUTHORIZATION, "kind": "robots_permission"},
+])
+
+
+def assert_unavailable(root, record):
+    target = cache_path(root, QUERY, DATE[:10])
+    write_json(target, record)
+    with pytest.raises(ValueError):
+        validate_cached_record(record, query=QUERY, day=DATE[:10], folder=target.parent)
+    assert replay(root)["status"] == "unavailable_provenance"
+    assert WebsiteBaseline([root], []).observation(QUERY)[0] is None
+
+
+@pytest.mark.parametrize("authorization", BAD_AUTHORIZATIONS)
+def test_a2_malformed_authorization_rejects_import_and_all_replay(tmp_path, authorization):
+    with pytest.raises(ValueError):
+        imported(tmp_path, changes={"authorization": authorization})
+    assert not (tmp_path / "cache").exists()
+    root, record = imported(tmp_path)
+    record["authorization"] = authorization
+    assert_unavailable(root, record)
+
+
+@pytest.mark.parametrize("field,value", [
+    ("collector", None), ("collector", True), ("collector", " \t"),
+    ("http_status", None), ("http_status", 403), ("http_status", True),
+    ("http_status", 200.0), ("http_status", "200"),
+    ("robots", None), ("robots", {}), ("robots", {"allowed": None}),
+    ("robots", {"allowed": 0}), ("robots", {"allowed": "false"}),
+])
+def test_a2_new_mode_requires_http_collector_and_actual_boolean_decision(tmp_path, field, value):
+    with pytest.raises(ValueError):
+        imported(tmp_path, changes={field: value})
+    root, record = imported(tmp_path)
+    record[field] = value
+    assert_unavailable(root, record)
+
+
+@pytest.mark.parametrize("field,value", [
+    ("query", "different synthetic query"),
+    ("source_url", source_url("different synthetic query")),
+    ("source_url", "https://example.org/search/?query=x"),
+    ("fetched_at", "2026-11-25T20:55:21Z"),
+    ("fetched_at", "2026-11-26T20:55:21"),
+    ("fetched_at", "invalid"),
+    ("sha256", "0" * 64), ("sha256", None),
+    ("raw_path", "../synthetic.html"), ("raw_path", "missing.html"),
+])
+def test_a2_authorization_does_not_override_query_url_date_or_raw_identity(tmp_path, field, value):
+    root, record = imported(tmp_path)
+    record[field] = value
+    assert_unavailable(root, record)
+
+
+def test_a2_raw_tamper_and_joint_query_url_tamper_are_not_observations(tmp_path):
+    root, record = imported(tmp_path)
+    target = cache_path(root, QUERY, DATE[:10])
+    raw = target.parent / record["raw_path"]
+    raw.write_bytes(HTML + b"changed")
+    assert_unavailable(root, record)
+    raw.write_bytes(HTML)
+    changed = "different synthetic query"
+    record.update(query=changed, source_url=source_url(changed))
+    write_json(target, record)
+    assert replay(root)["status"] == "unavailable_provenance"
+    assert WebsiteBaseline([root], []).observation(changed)[0] is None
+
+
+@pytest.mark.parametrize("mode,allowed,valid", [
+    ("manual_import", None, True),
+    ("automated", True, True),
+    ("automated", False, False),
+    ("automated", None, False),
+    ("automated_authorized", True, True),
+])
+def test_a2_existing_modes_keep_their_gates(tmp_path, mode, allowed, valid):
+    root, record = imported(tmp_path)
+    record.update(provenance=mode, robots={"allowed": allowed})
+    if mode == "manual_import":
+        record.update(saved_by="synthetic manual saver", http_status=None)
+    if not valid:
+        assert_unavailable(root, record)
+        return
+    write_json(cache_path(root, QUERY, DATE[:10]), record)
+    assert replay(root) == record
+    assert WebsiteBaseline([root], []).observation(QUERY)[1]["status"] == "ok"
+
+
+def test_a2_manual_import_defaults_and_no_overwrite_remain(tmp_path):
+    raw = tmp_path / "manual.html"
+    raw.write_bytes(HTML)
+    root = tmp_path / "cache"
+    record = import_saved(raw, query=QUERY, source_url=source_url(QUERY), fetched_at=DATE,
+                          saved_by="synthetic human saver", root=root)
+    assert record["provenance"] == "manual_import"
+    assert record["http_status"] is None and record["robots"]["allowed"] is None
+    assert "authorization" not in record and "collector" not in record
+    assert replay(root) == record
+    before = {path: path.read_bytes() for path in root.rglob("*") if path.is_file()}
+    with pytest.raises(FileExistsError):
+        imported(tmp_path)
+    assert {path: path.read_bytes() for path in root.rglob("*") if path.is_file()} == before

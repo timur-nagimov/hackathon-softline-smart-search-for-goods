@@ -9,6 +9,7 @@ import pytest
 from search.build import load_products
 from search.feed import parse_feed
 from search.models import Product, QueryUnderstanding, Variant
+from search.normalize import correct_layout
 from search.suggest import suggest
 from search.understand import understand
 
@@ -194,3 +195,55 @@ def test_a3_specific_source_prefix_beats_incidental_vendor_token():
     assert result.entities[0]["product_keys"] == ["synthetic:os"]
     assert result.entities[0]["mechanism"] == "prefix"
     assert understand("SER", products).entities[0]["vendor"] == "SER"
+
+
+@pytest.mark.parametrize("edition", ["common", "education"])
+@pytest.mark.parametrize("qualifiers", ["", " for 8 devices on 2 years renewal"])
+def test_b1_layout_correction_preserves_absent_explicit_edition(catalog, edition, qualifiers):
+    query = correct_layout(f"astra linux {edition} edition{qualifiers}", "en_to_ru")
+    result = understand(query, catalog)
+    assert result.entities == []
+    expected = {"edition": f"{edition} edition", "os": ["Astra Linux"]}
+    if qualifiers:
+        expected.update(devices=8, duration_months=24, license_type="renewal")
+    assert result.constraints == expected
+    assert "layout" in result.mechanisms
+    assert "typo" not in result.mechanisms
+
+
+def test_b1_review_reproducer(catalog):
+    result = understand("фыекф дштгч сщььщт увшешщт", catalog)
+    assert result.entities == []
+    assert result.constraints == {"edition": "common edition", "os": ["Astra Linux"]}
+
+
+def test_b1_layout_correction_keeps_available_edition_and_generic_preference(catalog):
+    # Synthetic availability is explicitly separate from the genuine catalogue.
+    common = Product("synthetic:common", "Astra Linux Common Edition", "Астра")
+    result = understand("фыекф дштгч сщььщт увшешщт", [*catalog, common])
+    assert product_keys(result) == {common.product_key}
+    assert result.constraints == {"edition": "common edition", "os": ["Astra Linux"]}
+    assert result.entities[0]["mechanism"] == "layout"
+    assert product_keys(understand("фыекф дштгч", catalog)) == {"group:121231"}
+
+
+def test_b1_layout_platform_edition_is_separate_from_requested_product():
+    products = [Product("synthetic:vm", "MaxPatrol VM 2.0")]
+    query = correct_layout("max patrol vm on astra linux common edition", "en_to_ru")
+    result = understand(query, products)
+    assert product_keys(result) == {"synthetic:vm"}
+    assert result.constraints == {"os": ["Astra Linux"], "os_edition": "common edition"}
+    assert result.sources[0]["to"] == "family:MaxPatrol VM"
+    assert result.entities[0]["mechanism"] == "layout"
+
+
+def test_b1_layout_guess_cannot_override_exact_catalogue_name():
+    query = "фыекф дштгч сщььщт увшешщт"
+    products = [
+        Product("synthetic:literal", query),
+        Product("group:121231", "Astra Linux Special Edition"),
+    ]
+    result = understand(query, products)
+    assert product_keys(result) == {"synthetic:literal"}
+    assert result.constraints == {}
+    assert result.entities[0]["mechanism"] == "exact"

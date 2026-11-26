@@ -38,3 +38,11 @@ checks all snippet bytes, ordered names/links and unique exact-name mappings
 using the hash-verified read-only SQLite projection. It observed 565 rows:
 541 uniquely mapped and 24 retained with null keys. No genuine empty page was
 observed; both frozen no-answer queries returned five actual product cards.
+
+`screenshot-source.json` attributes the original live server PNG and unchanged
+verified copy under `docs/assets/`. `screenshot.py` is its one-shot browser
+collector; Playwright is an optional task-local capture tool, not an application
+dependency. It closes the browser and never replays saved HTML or changes the
+DOM. `finalize.py` and `replay.py` are offline integration commands for use only
+after reviewed T-1347/T-1349 merges. The prepared final integration tests are
+also retained in the ignored acquisition archive until those dependencies land.

@@ -3,6 +3,7 @@
 import csv
 import hashlib
 import json
+import struct
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -64,3 +65,56 @@ def test_captured_frozen_cohort_has_attributed_unchanged_source_spans():
     assert all(s["http_status"] == 302 for s in excluded)
     assert {s["query"] for s in sources}.isdisjoint(s["query"] for s in excluded)
     assert {s["query"] for s in sources + excluded} == set(frozen)
+
+
+
+
+
+
+def test_a2_actual_dated_server_screenshot():
+    root = FIXTURES.parents[2]
+    screenshot = json.loads((FIXTURES / "screenshot-source.json").read_text())
+    raw = (root / screenshot["path"]).read_bytes()
+    verified = (root / screenshot["verified_path"]).read_bytes()
+    assert raw == verified
+    assert raw[:8] == b"\x89PNG\r\n\x1a\n"
+    assert struct.unpack(">II", raw[16:24]) == (1440, 1600)
+    assert hashlib.sha256(raw).hexdigest() == screenshot["sha256"]
+    assert len(raw) == screenshot["size"]
+    assert datetime.fromisoformat(screenshot["captured_at"]).utcoffset() is not None
+    assert parse_qs(urlsplit(screenshot["source_url"]).query)["query"] == ["сервер"]
+    assert screenshot["http_status"] == 200
+    assert screenshot["visually_verified_by"] == "agent:A-1355"
+    assert screenshot["browser_closed"] is True
+    assert screenshot["visual_observation"]
+    assert screenshot["visible_result_count"] == 389
+
+
+
+
+def test_browser_routing_releases_shared_lock_before_playwright_reentry(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(FIXTURES.parents[2]))
+    import fcntl
+    import importlib.util
+    from types import SimpleNamespace
+
+    from scripts.capture_baseline import SiteLimiter
+
+    spec = importlib.util.spec_from_file_location("screenshot_helper", FIXTURES / "screenshot.py")
+    helper = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(helper)
+    requests = []
+
+    def reenter_playwright():
+        assert len(requests) == 1
+        with (tmp_path / ".site-lock").open("a+") as lock:
+            # A lock held across continue_ fails immediately here, reproducing
+            # the live callback deadlock without blocking the test process.
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+    route = SimpleNamespace(
+        request=SimpleNamespace(url="https://store.softline.ru/styles/2025/styles.css"),
+        continue_=reenter_playwright,
+    )
+    helper.reserve_and_continue(SiteLimiter(tmp_path), route, requests)
+    assert requests[0]["url"] == route.request.url

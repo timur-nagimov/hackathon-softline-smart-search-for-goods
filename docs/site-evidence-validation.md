@@ -1,0 +1,140 @@
+# Genuine website evidence, 26 November 2026 UTC
+
+Collector: **agent:A-1355**. Person #3210 explicitly authorized automated
+`https://store.softline.ru/search/` collection despite the actual robots
+disallow. No login, captcha workaround, catalogue edits or synthetic rankings
+were used. All requests shared the existing two-second limiter.
+
+## Captured source cohort
+
+All **169 frozen test queries** were requested once in corpus order, between
+`2026-11-26T20:58:14.060996+00:00` and
+`2026-11-26T21:11:08.173159+00:00`. The observed responses were:
+
+- **155 HTTP 200 rankings**, containing 1–10 retained ordered rows each;
+- **14 HTTP 302 exact-product redirects**, preserved and excluded from A1;
+- **565 observed rows**: 541 unique exact-name mappings and 24 null mappings.
+
+The original available responses total **73,249,789 bytes**. Each original,
+response headers, exact query/source URL, timezone-aware capture date,
+collector, byte size and SHA-256 remain in the ignored
+`data/baseline/authorized-A1355/cohort/` cache. The minimum observed completion
+gap across all 169 requests was 2.819793 seconds. Dispatch itself uses the
+cross-process `SiteLimiter` at the same cache root.
+
+[`cohort_sources.json`](../tests/fixtures/genuine_site/cohort_sources.json)
+attributes every retained source and excluded redirect. The
+[`rankings/`](../tests/fixtures/genuine_site/rankings/) snippets preserve exact
+original anchor byte spans, joined with newlines. They are not complete pages.
+Extraction used `.b-search__result a.b-product-item__description`, excluding
+navigation and prediction areas. Site-corrected headings remain alongside the
+original requested query; for example, the layout query
+`ящрщ ьфтфпуутпшту сдщгввты` displayed `zoho manageengine clouddns`.
+
+Frozen corpus SHA-256:
+`c8f7c5f369a0f205c0f1249d47795555e2fd85c5c251f5383abcd9296884239c`.
+No frozen query, split, label or expected identity was changed or used to infer
+website mappings.
+
+## Conservative mapping
+
+The full 12,538-product index was copied as ordinary consumer-owned files and
+verified against independently supplied hashes from lead messages #3250/#3366:
+
+- `products.json`: `f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab`;
+- `search.sqlite3`: `68f6deaae6e917a30c1e9ddffeb55a0606e08544b29d4f10b3d57925c89b04c6`.
+
+Later passes use the small read-only SQLite name/key projection. The initial
+collector's full JSON load was reported at about 1.52 GiB RSS and exited before
+the browser started. The audit considered 237 distinct normalized observed
+names. Seven names were absent and six ambiguous; all corresponding 24 rows
+retain the actual name, link and ranking position with `product_key: null`.
+Only case and whitespace folding were allowed. No URL similarity, fuzzy match,
+family-ID attribute or expected evaluation label supplied a missing mapping.
+
+## Actual server-before screenshot
+
+The actual public page was captured by one Playwright Chromium tab at
+`2026-11-26T21:20:28.397277+00:00`, HTTP 200, with a 1440×1600 viewport:
+
+`https://store.softline.ru/search/?query=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80`.
+
+The [original PNG](assets/server-before.png) and
+[verified PNG](assets/server-before-verified.png) contain identical bytes:
+**339,242 bytes**, SHA-256
+`f125af8aea6e3715756f645b40856a43e9852a07112a3018711bf90ee4b122e8`.
+Agent A-1355 inspected the actual image with `view_image` before copying it.
+
+The visible search box and heading say `сервер`; the product count is **389**,
+not the specification's earlier narrative count of 414. The first visible row
+is Альт СП 10, РЕД Виртуализация, «Альт Домен», Wondershare PDFelement. The next
+row is С-Терра Клиент, Кибер Бэкап Расширенная редакция, CryptExpert, Альт
+Сервер 11. No physical server appears among these eight visible cards. The
+cookie banner covers part of the third row; there is no visible captcha.
+
+No DOM or image edits, saved-page replay, or generated substitute was used.
+Only GET resources from `store.softline.ru` and `img.softline.com` were allowed;
+unrelated third-party resources were blocked. The browser dispatched 87
+permitted requests with minimum recorded gap **2.000467 seconds**. Its response
+trace contains 87 HTTP 200 and two HTTP 302 responses. The tab, browser and
+driver closed; the one-shot command exited 0. Compact provenance is in
+[`screenshot-source.json`](../tests/fixtures/genuine_site/screenshot-source.json);
+the complete resource trace stays ignored with the raw cache.
+
+The first launch was denied by the macOS sandbox before navigation. A later
+attempt exposed callback reentry while holding the limiter lock. Its own
+processes were terminated and verified absent before the replacement tab
+started. The helper now releases the lock before entering Playwright, with a
+nonblocking-flock regression covering the observed deadlock.
+
+## Parser and final import status
+
+The original `сервер` HTTP body has 24 actual result anchors, but the initial
+parser reported `unavailable_captcha` from global SmartCaptcha resource/privacy
+references and lacked the real product selector. Original body SHA-256 is
+`55bcefd9687d846b642508f98d9d8001e49a92540f5b5eb4fd4f7d7e26f4e8f5`,
+807,390 bytes, captured `2026-11-26T20:55:21.152804+00:00`. Exact source spans
+and reproduction were sent to **T-1347**, which owns the parser repair.
+
+No genuine empty page was observed. The frozen no-answer queries `qzxvplm123`
+and `!!!???` each returned five actual AI-assisted product cards. Their source
+pages must not be called empty; genuine empty-selector validation remains an
+explicit external-evidence gap. Existing synthetic empty regressions belong to
+the parser owner and are not genuine website evidence.
+
+Final imports and runtime replay wait for reviewed **T-1347** and **T-1349** to
+merge. Early ordered JSON and offline-import drafts remain unchanged as dated
+acquisition steps. Final records must import original HTTP HTML directly, use
+`automated_authorized`, retain `robots.allowed: false`, and reference person
+#3210. No final runtime replay, website-quality metric or AC-9 closure is claimed
+by this source acquisition report.
+
+Completed one-shot checks:
+
+```sh
+.venv/bin/python tests/fixtures/genuine_site/audit.py
+.venv/bin/pytest -q tests/test_genuine_site_evidence.py -k 'probe or widget or captured or routing or dated_server_screenshot'
+.venv/bin/ruff check tests/fixtures/genuine_site tests/test_genuine_site_evidence.py
+```
+
+The audit reported 155 available, 14 excluded and 237 observed names. Five
+focused tests and scoped ruff passed. Final focused checks, original-byte
+runtime replay and the required full project check remain pending dependency
+merges and the lead-assigned serial runner slot.
+
+The source branch has merged main through `c69a82b`. No canonical check was
+started without a runner slot. The finalization and replay helpers are prepared
+for the reviewed dependencies; they have not yet been executed successfully.
+
+## Raw-source custody
+
+The bounded, streaming archive
+`data/site-evidence-acquisition-20261126.tar.gz` contains all original HTTP
+responses and sidecars, unchanged early draft inputs/imports, the source/mapping
+manifest, complete screenshot resource trace, and prepared final integration
+tests. It excludes the full catalogue and browser binaries. Archive size is
+**12,115,822 bytes**, SHA-256
+`2d449492eb79cd871967ebd67570813c4bd0bcc96e5bc9add7ae29a993a2e90f`.
+This expected hash and size were sent separately to the lead for verification
+of an ordinary durable copy. The archive is ignored, not committed. Source
+artifacts remain available here until custody is acknowledged.

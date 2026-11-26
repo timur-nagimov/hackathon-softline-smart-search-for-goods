@@ -62,6 +62,8 @@ def _validate(report):
         for field in COHORT_FIELDS:
             if field not in dataset:
                 raise ValueError(f"Missing {name} cohort field: {field}")
+        if dataset["population"] != sum(dataset["split_counts"].values()):
+            raise ValueError(f"Dataset population mismatch: {name}")
         for split, block in dataset["splits"].items():
             if split not in {"dev", "test"}:
                 raise ValueError(f"Unknown split: {name}/{split}")
@@ -171,7 +173,11 @@ def compare_reports(before, after):
                         reasons.append(f"{name}/{split}/{system} metric definitions differ")
         result["provenance"] = {
             side: {"quality_sha256": report["quality_sha256"], "artifacts": artifact,
-                   "catalogue": copy.deepcopy(report["quality"]["catalogue"])}
+                   "catalogue": copy.deepcopy(report["quality"]["catalogue"]),
+                   "datasets": {
+                       name: {field: copy.deepcopy(dataset[field]) for field in COHORT_FIELDS}
+                       for name, dataset in report["quality"]["datasets"].items()
+                   }}
             for side, report, artifact in zip(
                 ("before", "after"), (before, after), artifacts, strict=True
             )
@@ -214,6 +220,8 @@ def _number(value, signed=False):
 def render_comparison(result):
     """Render the comparison as reviewable Markdown, including guards and sample context."""
     lines = ["# Evaluation report comparison", "", f"Status: {result['status']}.", ""]
+    for side, digest in result.get("input_sha256", {}).items():
+        lines += [f"{side} report file SHA256: `{digest}`.", ""]
     if result["status"] != "comparable":
         return "\n".join(lines + ["No quality deltas: incompatible or invalid provenance.", ""]
                          + [f"- {reason}" for reason in result["reasons"]] + [""])
@@ -240,6 +248,8 @@ def render_comparison(result):
     lines += ["## Provenance and implementation hashes", ""]
     for side, provenance in result["provenance"].items():
         lines += [f"### {side}", "", f"Quality SHA256: `{provenance['quality_sha256']}`.", ""]
+        lines += ["Query/cohort provenance:", "", "```json",
+                  json.dumps(provenance["datasets"], sort_keys=True, indent=2), "```", ""]
         for path, artifact in sorted(provenance["artifacts"].items()):
             lines.append(f"- `{path}`: `{artifact['sha256']}` ({artifact['bytes']} bytes)")
         lines.append("")
@@ -263,8 +273,13 @@ def main(argv=None):
     ) for path in inputs):
         parser.error("--output must not overwrite an input report")
     try:
-        reports = [json.loads(path.read_text(encoding="utf-8")) for path in inputs]
+        contents = [path.read_bytes() for path in inputs]
+        reports = [json.loads(content) for content in contents]
         result = compare_reports(*reports)
+        result["input_sha256"] = {
+            side: hashlib.sha256(content).hexdigest()
+            for side, content in zip(("before", "after"), contents, strict=True)
+        }
     except (OSError, ValueError) as error:
         parser.error(str(error))
     args.output.write_text(render_comparison(result), encoding="utf-8")

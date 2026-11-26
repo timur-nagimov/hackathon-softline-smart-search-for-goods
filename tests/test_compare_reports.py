@@ -51,9 +51,8 @@ def test_genuine_self_comparison_preserves_denominators_and_inputs(report):
     assert result["headline"] == "v1/test" and result["headline_available"]
     for dataset_name, dataset in result["datasets"].items():
         for split, block in dataset.items():
-            assert block["population"] == report["quality"]["datasets"][dataset_name]["splits"][split][
-                "population"
-            ]
+            original_block = report["quality"]["datasets"][dataset_name]["splits"][split]
+            assert block["population"] == original_block["population"]
             for system_name, metrics in block["systems"].items():
                 for metric in metrics.values():
                     assert metric["denominator_before"] == metric["denominator_after"]
@@ -63,8 +62,9 @@ def test_genuine_self_comparison_preserves_denominators_and_inputs(report):
                         assert metric["status"] == "unavailable"
                         assert metric["before"] is metric["after"] is None
     text = render_comparison(result)
-    assert "v1/test (169 queries)" in text
-    assert "challenge/test (70 queries)" in text
+    for dataset_name in ("v1", "challenge"):
+        n = result["datasets"][dataset_name]["test"]["population"]
+        assert f"{dataset_name}/test ({n} queries)" in text
     assert "+0.000000" in text
     assert "no website superiority is inferred" in text
     assert report == original
@@ -83,6 +83,7 @@ def test_real_cli_one_shot_preserves_file_hash(tmp_path):
     )
     assert process.returncode == 0, process.stderr
     assert "Status: comparable" in output.read_text()
+    assert f"before report file SHA256: `{before}`" in output.read_text()
     assert hashlib.sha256(path.read_bytes()).hexdigest() == before
 
 
@@ -229,3 +230,25 @@ def test_cli_incompatible_is_nonzero_with_clear_report(report, tmp_path):
     assert main([str(before), str(after), "--output", str(output)]) == 1
     assert "query/cohort provenance differs: csv_sha256" in output.read_text()
     assert "No quality deltas" in output.read_text()
+
+
+def test_challenge_only_has_no_headline(report):
+    del report["quality"]["datasets"]["v1"]
+    sign(report)
+    result = compare_reports(report, report)
+    assert result["status"] == "comparable"
+    assert result["headline_available"] is False
+    assert "Headline: v1/test unavailable" in render_comparison(result)
+
+
+@pytest.mark.parametrize("invalid", [None, [], {}, {"schema_version": 2}])
+def test_malformed_reports_are_incomparable(report, invalid):
+    result = compare_reports(report, invalid)
+    assert result["status"] == "incomparable" and result["datasets"] == {}
+
+
+def test_source_observation_dates_and_implementation_inputs_untouched(report):
+    original = copy.deepcopy(report)
+    result = compare_reports(report, report)
+    assert result["latency"]["before"]["measured_at"] == report["latency"]["measured_at"]
+    assert report == original

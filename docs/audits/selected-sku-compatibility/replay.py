@@ -49,7 +49,6 @@ INPUTS = (
     "src/search/rank.py",
     "src/search/understand.py",
     "src/search/feed.py",
-    "src/search/variant_constraints.py",
 )
 COMMAND = (
     "PYTHONHASHSEED=0 uv run --offline --no-sync python "
@@ -93,6 +92,11 @@ def assess(row, source, target, today):
             "issues": ["functional complement is not a selected-SKU certificate"],
         }
     issues, contradictions = [], []
+    supported_scope = {"sku", *AXES}
+    for key in row:
+        if key.startswith(("source_", "target_")) and key != "source_url":
+            if key.split("_", 1)[1] not in supported_scope:
+                issues.append(f"unsupported scope field {key}")
     if (
         row.get("evidence_status") != "verified_matrix"
         or row.get("compatibility_badge_eligible") is not True
@@ -134,6 +138,11 @@ def assert_supported(case, today):
     assert case["verdict"] == "verified", "saved verdict disagrees with evidence"
 
 
+def summarize(cases):
+    # An empty case set provides no compatibility observation or success rate.
+    return dict(Counter(c["verdict"] for c in cases)) if cases else None
+
+
 def assert_honest_emission(card, row, source, today):
     target = selected(card)
     assert card["provenance"] == row, "emitted relation must match local source record"
@@ -168,7 +177,12 @@ def observe():
                 if c["relation"] in {"complements", "compatible_with"}
             ]
             if not cards:
-                unavailable.append({"query": query, "status": "unavailable", "cases": None})
+                unavailable.append({
+                    "query": query,
+                    "api_observation": "observed_no_recommendations",
+                    "compatibility_observation": "unavailable",
+                    "cases": None,
+                })
             for card in cards:
                 row = rows[card["provenance"]["id"]]
                 source = selected(primary[row["source"]]) if row["source"] in primary else None
@@ -204,7 +218,7 @@ def observe():
         },
         "cases": cases,
         "unavailable_observations": unavailable,
-        "summary": dict(Counter(c["verdict"] for c in cases)) if cases else None,
+        "summary": summarize(cases),
     }
 
 

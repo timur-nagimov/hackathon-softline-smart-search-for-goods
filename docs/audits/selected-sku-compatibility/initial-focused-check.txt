@@ -1,0 +1,45 @@
+.....................F.                                                  [100%]
+=================================== FAILURES ===================================
+________ test_a2_changed_source_selection_cannot_reuse_other_sku_matrix ________
+
+synthetic = ([Product(product_key='synthetic:scope-source', name='Synthetic Scope Host', vendor='', vendor_url=None, category_ids=...tline-smart-49043f6c86/T-1246-e2-a1/.agflow/run/tmp/pytest-of-nagimov-timur/pytest-1/test_a2_changed_source_selecti0'))
+
+    def test_a2_changed_source_selection_cannot_reuse_other_sku_matrix(synthetic):
+        products, row, directory = synthetic
+        payload = api_response(products, row, directory, "Synthetic Scope Host версия 2.0")
+        source = source_selection(payload, row["source"])
+        assert source["sku"] == "synthetic:src2"
+        for card in payload["recommendations"]:
+>           audit.assert_honest_emission(card, row, source, TODAY)
+
+tests/test_selected_sku_compatibility_audit.py:196: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+card = {'product_key': 'synthetic:scope-target', 'name': 'Synthetic Scope Agent', 'section': 'Совместимо / может понадобиться...n': 'Synthetic matrix control, not real compatibility. Synthetic exact configuration only; never a vendor claim.', ...}
+row = {'id': 'synthetic:exact-matrix', 'source': 'synthetic:scope-source', 'target': 'synthetic:scope-target', 'type': 'compatible_with', ...}
+source = {'product_key': 'synthetic:scope-source', 'sku': 'synthetic:src2', 'name': 'Synthetic Scope Host версия 2.0', 'url': 'https://example.org/synthetic:src2', ...}
+today = datetime.date(2026, 11, 26)
+
+    def assert_honest_emission(card, row, source, today):
+        target = selected(card)
+        assert card["provenance"] == row, "emitted relation must match local source record"
+        assert card["relation"] == row["type"]
+        assert card["source"] == row["source_url"] and card["date"] == row["verified_on"]
+        assert card["caveat"] == row["caveat"] and row["caveat"] in card["explanation"]
+        verdict = assess(row, source, target, today)
+        badges = [b for b in card["badges"] if "совместим" in b["label"].casefold()]
+        if card["compatibility_badge_eligible"] or badges or card["relation"] == "compatible_with":
+>           assert verdict["verdict"] == "verified", verdict["issues"]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: ['source selected SKU differs from matrix', 'source version differs or is contradictory']
+
+docs/audits/selected-sku-compatibility/replay.py:155: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.15/site-packages/fastapi/testclient.py:1
+  /Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1246-e2-a1/.venv/lib/python3.15/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_selected_sku_compatibility_audit.py::test_a2_changed_source_selection_cannot_reuse_other_sku_matrix
+1 failed, 22 passed, 1 warning in 2.87s

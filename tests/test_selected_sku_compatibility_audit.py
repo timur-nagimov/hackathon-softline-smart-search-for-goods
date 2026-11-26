@@ -2,7 +2,6 @@
 
 import importlib.util
 import json
-from copy import deepcopy
 from datetime import date
 from pathlib import Path
 
@@ -139,6 +138,7 @@ def test_a2_synthetic_positive_matrix_is_checked_through_api(synthetic):
     "reverse-endpoints", "reverse-direction", "changed-version", "changed-platform",
     "missing-version", "missing-platform", "missing-edition", "missing-architecture",
     "missing-matrix", "missing-date", "empty-params", "contradictory-platform",
+    "unsupported-users-scope", "unsupported-kernel-scope",
 ])
 def test_a2_oracle_rejects_falsely_verified_mutations(synthetic, defect):
     products, row, _ = synthetic
@@ -162,6 +162,8 @@ def test_a2_oracle_rejects_falsely_verified_mutations(synthetic, defect):
         target["params"] = []
     elif defect == "contradictory-platform":
         target["params"].append({"name": "ОС", "value": "Windows", "unit": None})
+    elif defect.startswith("unsupported-"):
+        row["target_" + defect.split("-")[1]] = "50"
     else:
         row.pop("target_" + defect.removeprefix("missing-"))
     assert audit.assess(row, source, target, TODAY)["verdict"] != "verified"
@@ -202,6 +204,6 @@ def test_a2_empty_or_missing_observation_is_unavailable(synthetic):
             "verdict": "verified"}
     with pytest.raises(AssertionError, match="unavailable"):
         audit.assert_supported(case, TODAY)
-    empty = deepcopy(case)
-    empty["target_sku"] = None
     assert audit.assess(row, None, None, TODAY)["verdict"] == "unknown"
+    assert audit.summarize([]) is None
+    assert audit.summarize([{"verdict": "unknown"}]) == {"unknown": 1}

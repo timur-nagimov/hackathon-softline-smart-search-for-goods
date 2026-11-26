@@ -47,7 +47,8 @@ DEFINITIONS = {
     "mrr": "Reciprocal first judged-relevant rank over all strict retrieved candidates.",
     "deduplication": "First product_key occurrence wins before all rank cutoffs; preserve order.",
     "retrieval": (
-        "After deduplication remove explicit relevant:false cards; compress remaining ranks from 1. "
+        "After deduplication remove explicit relevant:false cards; "
+        "compress remaining ranks from 1. "
         "Hit@1 uses rank 1; Recall@4 ranks 1-4; nDCG@10 ranks 1-10; MRR all strict ranks. "
         "Unflagged cards remain eligible for label judgment; sections are ignored."
     ),

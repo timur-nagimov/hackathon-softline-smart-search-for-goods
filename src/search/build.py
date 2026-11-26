@@ -11,12 +11,14 @@ import sys
 import tempfile
 import time
 from collections import Counter
+from datetime import date
 from pathlib import Path
 
 import yaml
 
 from search import project_path
 from search.feed import parse_feed
+from search.knowledge import _load as _load_sourced_knowledge
 from search.models import Product
 
 FTS_WEIGHTS = (0.0, 10.0, 5.0, 3.0, 2.0, 1.0)
@@ -30,22 +32,70 @@ def load_products(path: str | Path) -> list[Product]:
         return [Product.from_dict(row) for row in json.load(stream)]
 
 
-def _aliases(path: Path) -> dict[str, list[str]]:
+def _aliases(path: Path) -> tuple[dict[str, list[str]], dict]:
+    """Read aliases with the legacy entries-only build contract.
+
+    Diagnostics describe this file, not other query knowledge. alias_count counts
+    eligible records; indexed_alias_count counts product associations (a vendor
+    alias can occur on many products). Exclude path from semantic determinism
+    comparisons: it records diagnostic provenance only.
+    """
+    diagnostics = {
+        "path": str(path.absolute()),
+        "status": "missing",
+        "aliases_available": False,
+        "alias_count": 0,
+        "indexed_alias_count": 0,
+    }
     if not path.exists():
-        return {}
-    document = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        return {}, diagnostics
+    with path.open(encoding="utf-8") as stream:
+        document = yaml.safe_load(stream)
+    if not isinstance(document, dict):
+        raise ValueError(f"{path}: expected a knowledge mapping")
+    if "schema_version" in document:
+        # Use the existing validator for versioned knowledge, including --aliases
+        # filenames outside the default knowledge directory.
+        stat = path.stat()
+        _load_sourced_knowledge(((str(path.absolute()), stat.st_mtime_ns, stat.st_size),))
+    if not isinstance(document.get("entries"), list):
+        raise ValueError(f"{path}: entries must be a list")
+    required = {"type", "source", "target", "direction", "source_url", "verified_on", "verified_by"}
+    relations = {
+        "alias",
+        "slang",
+        "former_name",
+        "successor",
+        "alternative",
+        "compatible_with",
+        "complements",
+    }
     aliases: dict[str, list[str]] = {}
-    for row in document.get("entries", []):
+    for row in document["entries"]:
+        if not isinstance(row, dict) or required - row.keys():
+            raise ValueError(f"{path}: incomplete sourced knowledge entry")
+        if any(not isinstance(row[field], str) or not row[field] for field in required):
+            raise ValueError(f"{path}: evidence fields must be nonempty strings")
+        if row["type"] not in relations or row["direction"] != "source_to_target":
+            raise ValueError(f"{path}: unsupported relation or direction")
+        try:
+            date.fromisoformat(row["verified_on"])
+        except ValueError as error:
+            raise ValueError(f"{path}: invalid verified_on date") from error
+        if row["target"].split(":", 1)[0] not in {"group", "vendor", "family", "category"}:
+            raise ValueError(f"{path}: untyped target")
         if (
-            row.get("type") in {"alias", "slang", "former_name"}
-            and row.get("direction") == "source_to_target"
-            and row.get("source_url")
-            and row.get("verified_on")
-            and row.get("verified_by")
+            row["type"] in {"alias", "slang", "former_name"}
             and row.get("evidence_status") != "proposed"
         ):
             aliases.setdefault(row["target"], []).append(row["source"])
-    return aliases
+    count = sum(map(len, aliases.values()))
+    diagnostics.update(
+        status="loaded" if document["entries"] else "empty",
+        aliases_available=bool(count),
+        alias_count=count,
+    )
+    return aliases, diagnostics
 
 
 def build_index(
@@ -70,13 +120,12 @@ def build_index(
         raise ValueError("Output must be a real directory")
     if output.exists() and any(output.iterdir()):
         if not managed or any(
-            not (output / name).is_symlink()
-            or os.readlink(output / name) != f".current/{name}"
+            not (output / name).is_symlink() or os.readlink(output / name) != f".current/{name}"
             for name in names
         ):
             raise ValueError("Output is nonempty and not a managed index; choose a new path")
     products = parse_feed(feed)
-    aliases = _aliases(
+    aliases, knowledge = _aliases(
         Path(aliases_path) if aliases_path else project_path("knowledge/aliases.yaml")
     )
     generation = Path(tempfile.mkdtemp(prefix=f".{output.name}-", dir=output.parent))
@@ -100,6 +149,7 @@ def build_index(
                 words = aliases.get(product.product_key, []) + aliases.get(
                     f"vendor:{product.vendor}", []
                 )
+                knowledge["indexed_alias_count"] += len(words)
                 db.execute(
                     "INSERT INTO products_fts VALUES (?,?,?,?,?,?)",
                     (
@@ -131,6 +181,7 @@ def build_index(
             "peak_rss_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
             * (1 if sys.platform == "darwin" else 1024),
             "fts_weights": FTS_WEIGHTS,
+            "knowledge": knowledge,
         }
         (generation / "metadata.json").write_text(
             json.dumps(stats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"

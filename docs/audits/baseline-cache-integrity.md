@@ -140,3 +140,26 @@ BCI-1/2/3 are resolved for this audit's provenance criteria. Reviewer-requested
 row-field schema hardening is a separate owner follow-up per lead #1520.
 Genuine website baseline acquisition and selector validation still require
 authorized saved pages; this audit supplies no website quality measurements.
+
+## Explicit CLI outcome follow-up (T-1118)
+
+The public subprocess regression now requires exit **2** and unconditionally
+parses stdout as JSON. It checks zero available / one missing observation,
+the requested query's `unavailable_provenance` status, and its exact
+missing-original diagnostic. An unrelated startup crash with exit 1 and empty
+stdout therefore fails the test; a nonzero exit alone is not cache-rejection
+evidence. The socket prohibition and all original provenance, observed-empty,
+and unmapped-result controls remain intact. No runtime code changed.
+
+After fetching and merging `origin/main` at `c8d99c4` (already up to date), ran:
+
+```sh
+uv run --offline --no-sync pytest -q tests/test_baseline_cache_integrity.py::test_a2_public_cli_rejects_missing_original_without_network
+uv run --offline --no-sync pytest -q tests/test_baseline_cache_integrity.py
+```
+
+Results: **1 passed in 0.13s**, then **16 passed in 0.13s**. The real
+subprocess returned **2** with parseable JSON matching the unavailable summary
+and query diagnostic shown above. These remain synthetic offline controls.
+`bash scripts/check.sh` passed ruff and **1053 tests in 92.22s**.
+Reviewed the complete two-file diff; no assertions were weakened or removed.

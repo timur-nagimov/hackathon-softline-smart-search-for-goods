@@ -58,13 +58,34 @@ def form_kind(name, value):
     return "context-only"
 
 
+def review_signals(parameters, title):
+    """Locate raw forms needing review, without deciding semantic eligibility."""
+    values = defaultdict(list)
+    for p in parameters:
+        values[p["name"]].append(p["value"])
+    signals = []
+    if any(re.fullmatch(r"\d+\.\d+ мес\.", v) for v in values["Срок действия"]):
+        signals.append("fractional-months")
+    if any(re.fullmatch(r"\d+ дн\.", v) for v in values["Срок действия"]):
+        signals.append("day-terms")
+    if "мес." in values["Срок действия"]:
+        signals.append("unit-only-duration")
+    if {"Полная версия", "Продление"} <= set(values["Тип лицензии"]):
+        signals.append("new-and-renewal-labels")
+    if (not values["К-во пользователей до"] and
+            re.search(r"\b[1-9]\d* пользовател\w*", title, re.I)):
+        signals.append("user-title-without-count")
+    return signals
+
+
 def inventory(path, expected_sha256):
     path = Path(path)
     source_hash = digest(path)
     if source_hash != expected_sha256:
         raise ValueError("Source SHA-256 differs from independently supplied expectation")
     fields = {}
-    population = Counter()
+    population = Counter(offers=0, software_offers=0, parameter_occurrences=0)
+    signals = {}
     title_patterns = {
         "version": r"\b\d+\.\d+(?:\.\d+)*\b",
         "year": r"\b20\d{2}\b",
@@ -81,13 +102,19 @@ def inventory(path, expected_sha256):
         raw = [{"name": p.get("name"), "unit": p.get("unit"),
                 "value": "".join(p.itertext())} for p in offer.findall("param")]
         kinds = [p["value"] for p in raw if p["name"] == "Тип продукта"]
-        population["software_offers"] += "софт" in kinds
+        software = "софт" in kinds
+        population["software_offers"] += software
         population["parameter_occurrences"] += len(raw)
         witness = {
             "sku": offer.get("id"), "group_id": offer.get("group_id"),
             "name": offer.findtext("name"), "vendor": offer.findtext("vendor"),
             "url": offer.findtext("url"),
         }
+        for signal in review_signals(raw, witness["name"] or ""):
+            record = signals.setdefault(signal, {"offers": 0, "witnesses": []})
+            record["offers"] += 1
+            if len(record["witnesses"]) < 3:
+                record["witnesses"].append({**witness, "parameters": raw})
         for axis, pattern in title_patterns.items():
             if re.search(pattern, witness["name"] or "", re.I):
                 titles[axis]["offers"] += 1
@@ -103,7 +130,7 @@ def inventory(path, expected_sha256):
                 fields[key] = {
                     "occurrences": 0, "offers": 0, "values": Counter(), "witnesses": {},
                     "repeated_name_offers": 0, "distinct_value_or_unit_offers": 0,
-                    "repeat_witnesses": [], "families": set(),
+                    "repeat_witnesses": [], "families": set(), "software_offers": 0,
                 }
             field = fields[key]
             field["occurrences"] += 1
@@ -114,6 +141,7 @@ def inventory(path, expected_sha256):
         for key in {(p["name"], p["unit"]) for p in raw}:
             field = fields[key]
             field["offers"] += 1
+            field["software_offers"] += software
             repeats = grouped[key[0]]
             if len(repeats) > 1:
                 field["repeated_name_offers"] += 1
@@ -142,7 +170,7 @@ def inventory(path, expected_sha256):
     return {"source_sha256": source_hash, "source_bytes": path.stat().st_size,
             "population": dict(population), "fields": rows,
             "axes": {axis: list(names) for axis, names in AXES.items()},
-            "title_hints": titles}
+            "title_hints": titles, "review_signals": signals}
 
 
 def literal(value):
@@ -156,11 +184,12 @@ def markdown(report):
              "Exact XML names/units follow. null means absent; empty strings remain distinct.",
              "Occurrences count elements; offers count each field once per offer; families use",
              "raw group_id, otherwise raw URL. Values and witnesses are in the JSON output.", "",
-             "| Raw name | Raw unit | Occurrences | Offers | Families | Distinct values |",
-             "| --- | --- | ---: | ---: | ---: | ---: |"]
+             "| Raw name | Raw unit | Occurrences | Offers | Software offers | Families | Values |",
+             "| --- | --- | ---: | ---: | ---: | ---: | ---: |"]
     for f in report["fields"]:
         lines.append(f"| {literal(f['name'])} | {literal(f['unit'])} | {f['occurrences']} | "
-                     f"{f['offers']} | {f['families']} | {len(f['values'])} |")
+                     f"{f['offers']} | {f['software_offers']} | "
+                     f"{f['families']} | {len(f['values'])} |")
     for axis, names in report["axes"].items():
         lines += ["", f"## Review scope: {axis}", "",
                   "Scope includes contextual/ambiguous fields; "
@@ -190,6 +219,15 @@ def markdown(report):
         lines += ["", f"Title lexical hints: {hints['offers']} offers (not certified identities)."]
         for w in hints["witnesses"]:
             lines.append(f"- SKU {w['sku']}, group {w['group_id']}: {literal(w['name'])}")
+    lines += ["", "## Raw review signals", "",
+              "Signals locate forms for manual review; counts are not extraction-failure counts."]
+    relevant = {name for names in AXES.values() for name in names}
+    for signal, record in sorted(report["review_signals"].items()):
+        lines += ["", f"### {signal}: {record['offers']} offers", ""]
+        for w in record["witnesses"]:
+            params = [p for p in w["parameters"] if p["name"] in relevant]
+            lines += [f"- SKU {w['sku']}, group {w['group_id']}: {literal(w['name'])}",
+                      f"  URL: {w['url']}", f"  Raw relevant parameters: {literal(params)}"]
     return "\n".join(lines) + "\n"
 
 

@@ -30,7 +30,8 @@ def source(tmp_path):
 <param name="Opaque" unit="месяц">raw</param><param name="Opaque" unit="месяц">raw</param>
 <param name="Opaque ">raw</param>
 </offer>
-<offer id="synthetic-b" group_id="family-b"><name>Example 8.2 2029 13 устройств</name>
+<offer id="synthetic-b" group_id="family-b">
+<name>Example 8.2 2029 13 устройств 27 пользователей</name>
 <url>https://example.invalid/b</url><vendor>Other synthetic</vendor>
 <param name="Срок действия">Не определено</param>
 <param name="Версия">7.9</param><param name="Версия">7.9</param>
@@ -61,6 +62,7 @@ def test_a1_exact_population_raw_distinctions_and_determinism(source):
     assert field(report, "Empty")["values"][0]["value"] == ""
     assert sum(f["occurrences"] for f in report["fields"]) == 19
     assert field(report, "Версия")["families"] == 2
+    assert field(report, "Версия")["software_offers"] == 1
     assert field(report, "Версия")["values"][0]["witness"]["sku"] == "synthetic-b"
 
 
@@ -77,7 +79,7 @@ def test_a1_all_six_axes_and_real_cli(source, tmp_path):
     assert all(f"Review scope: {axis}" in md.read_text() for axis in report["axes"])
     assert "synthetic-a" in md.read_text()
     assert report["title_hints"]["year"]["offers"] == 2
-    assert report["title_hints"]["users"]["offers"] == 1
+    assert report["title_hints"]["users"]["offers"] == 2
     assert report["title_hints"]["devices"]["offers"] == 1
 
 
@@ -128,3 +130,63 @@ def test_a2_identical_repeats_distinct_values_and_placeholder_are_separate(sourc
 ])
 def test_a2_review_buckets_do_not_certify_unknown_forms(name, value, kind):
     assert audit.form_kind(name, value) == kind
+
+
+def test_a2_concrete_review_signals_keep_raw_witnesses(source):
+    report = run(source)
+    # A supplied invalid count remains supplied evidence, not an absent parameter.
+    assert "user-title-without-count" not in report["review_signals"]
+    source.write_text(source.read_text().replace(
+        '<param name="К-во пользователей до">0</param>', ""
+    ))
+    signal = run(source)["review_signals"]["user-title-without-count"]
+    assert signal["offers"] == 1
+    witness = signal["witnesses"][0]
+    assert witness["sku"] == "synthetic-b"
+    assert witness["name"].endswith("27 пользователей")
+    assert not any(p["name"] == "К-во пользователей до" for p in witness["parameters"])
+
+
+def test_a2_novel_fractional_day_conflicting_status_and_absent_count():
+    params = [
+        {"name": "Срок действия", "value": "2.5000 мес.", "unit": None},
+        {"name": "Срок действия", "value": "8 дн.", "unit": None},
+        {"name": "Срок действия", "value": "мес.", "unit": None},
+        {"name": "Тип лицензии", "value": "Полная версия", "unit": None},
+        {"name": "Тип лицензии", "value": "Продление", "unit": None},
+        {"name": "Пользователь", "value": "Юрлицо", "unit": None},
+    ]
+    before = json.dumps(params)
+    assert set(audit.review_signals(params, "Synthetic на 27 пользователей")) == {
+        "fractional-months", "day-terms", "unit-only-duration", "new-and-renewal-labels",
+        "user-title-without-count",
+    }
+    assert json.dumps(params) == before
+    params.append({"name": "К-во пользователей до", "value": "27", "unit": None})
+    assert "user-title-without-count" not in audit.review_signals(params, "27 пользователей")
+
+
+def test_empty_rerun_cannot_inherit_fullsource_findings(source):
+    full = run(source)
+    assert full["population"]["offers"] == 2
+    source.write_text("<yml_catalog><shop><offers/></shop></yml_catalog>")
+    empty = run(source)
+    assert empty["population"] == {
+        "offers": 0, "software_offers": 0, "parameter_occurrences": 0,
+    }
+    assert empty["fields"] == [] and empty["review_signals"] == {}
+    rendered = audit.markdown(empty)
+    assert "synthetic-a" not in rendered and "synthetic-b" not in rendered
+    assert "Title lexical hints: 0 offers" in rendered
+
+
+def test_failing_cli_does_not_write_success_report(source, tmp_path):
+    output, md = tmp_path / "failed.json", tmp_path / "failed.md"
+    source.write_text("<broken>")
+    result = subprocess.run(
+        [sys.executable, str(SCRIPT), "--feed", str(source), "--expected-sha256",
+         audit.digest(source), "--output", str(output), "--markdown", str(md)],
+        capture_output=True, text=True,
+    )
+    assert result.returncode != 0
+    assert not output.exists() and not md.exists()

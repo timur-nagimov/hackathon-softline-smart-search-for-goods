@@ -125,7 +125,8 @@ passed within this canonical run as well as the earlier focused 61-test run.
 No input or source was written during the check. The terminal commit changes
 only this verification document; it does not change the tested runtime or tests.
 
-New ignored evidence is under `data/analytics-identity-check/`. The compact
+At the end of attempt e2-a2, new ignored evidence was under
+`data/analytics-identity-check/`. The compact
 manifest below preserves exact sizes and hashes without committing raw logs.
 
 | File | Bytes | SHA-256 |
@@ -154,8 +155,33 @@ Tested source SHA-256 values:
 The independent T-1365 oracle/report belongs to its assigned owner and was not
 edited. Its commit `9bdbed1` is unavailable in this runner's local object store;
 the unchanged oracle remains for its owner to verify after integration.
-Author unfiltered canonical success is verified above. Publication still awaits
-authoritative current-main hub recovery after T-1355; its author's successful
-check alone does not establish that gate. T-1156 owns regeneration of the final
+Author unfiltered canonical success is verified above. At the end of attempt
+e2-a2, publication awaited authoritative current-main hub recovery after T-1355;
+its author's successful check alone did not establish that gate.
+T-1156 owns regeneration of the final
 published analytics report after integration. This author run does not establish
 the independent oracle or the later integration/hub result.
+
+## Resumption and publication release
+
+Attempt e2-a3 resumed on actual `nagimov-timur-x` (R1001), cwd
+`/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1368-e2-a3`,
+with clean HEAD `f0098603ec87b63c47753924d37d9045fa5b8fa9`.
+The ignored retry logs were not carried into this attempt; the compact manifest
+and terminal record above remain committed, but the raw retry logs cannot be
+re-inspected here. No check was rerun or evidence recaptured.
+
+Lead release 4109 and the amended contract report authoritative system 4104's
+successful current-main recovery at `ab5141a` and admit this existing successful
+submission path on actual R1001. A normal `git merge --no-edit origin/main`
+created `e56cace8d93e5ebf9b95cdca54e0b1d342927534`; main added only
+`docs/runner-main-check-20261126-743d1c8.md`.
+
+`git diff --name-status c78a634..HEAD` after the merge listed only that recovery
+document and this verification document. Thus every tested runtime, test,
+configuration, frozen evaluation and published report byte remains identical to
+the successful canonical commit. The five tested SHA-256 values above also
+matched the resumed files. The complete task diff against `origin/main` was
+reviewed again and `git diff --check` passed. This final amendment changes only
+the owned verification document. Normal submission validation/review remains
+separate from the retained author check; T-1365 and T-1156 retain their owner work.

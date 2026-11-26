@@ -165,7 +165,7 @@ def _link(url, label) -> str:
         try:
             parsed = urlsplit(url)
             safe = (parsed.scheme.lower() in {"http", "https"} and parsed.hostname
-                    and not parsed.username and not parsed.password and "\\" not in url)
+                    and parsed.username is None and parsed.password is None and "\\" not in url)
         except ValueError:
             safe = False
         if safe:

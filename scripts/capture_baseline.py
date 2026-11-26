@@ -135,6 +135,9 @@ class ProductLinks(HTMLParser):
         super().__init__()
         self.results, self.current, self.words = [], None, []
         self.elements, self.empty_words = [], []
+        self.visible_words = []
+        self.challenge = False
+        self.invalid = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -143,8 +146,19 @@ class ProductLinks(HTMLParser):
             any(element[1] for element in self.elements)
             or tag in {"script", "style", "template", "noscript"}
             or "hidden" in attrs
-            or attrs.get("aria-hidden") == "true"
+            or attrs.get("aria-hidden", "").lower() == "true"
+            or bool(re.search(
+                r"(?:display\s*:\s*none|visibility\s*:\s*hidden)",
+                attrs.get("style", ""), re.I,
+            ))
         )
+        chrome = (
+            any(element[3] for element in self.elements)
+            or tag in {"nav", "footer", "header", "aside"}
+            or attrs.get("role") in {"navigation", "contentinfo", "banner", "complementary"}
+            or any("widget" in value.lower() for value in classes)
+        )
+        result_area = "b-search__result" in classes
         empty = bool(classes & {"search-results-empty", "search-no-results"})
         if tag not in {
             "area",
@@ -162,19 +176,35 @@ class ProductLinks(HTMLParser):
             "track",
             "wbr",
         }:
-            self.elements.append((tag, hidden, empty))
+            self.elements.append((tag, hidden, empty, chrome, result_area))
         if hidden:
             return
-        if tag == "a" and set(attrs.get("class", "").split()) & {
-            "product-name",
-            "product-title",
-            "catalog-item__name",
-        }:
+        marker = " ".join((attrs.get("id", ""), attrs.get("class", "")))
+        if (
+            re.search(r"(?:smart-?captcha|g-recaptcha|h-captcha|hcaptcha)", marker, re.I)
+            or (tag == "iframe" and re.search(r"captcha", attrs.get("src", ""), re.I))
+            or (tag == "form" and re.search(r"captcha", attrs.get("action", ""), re.I))
+        ):
+            self.challenge = True
+        if chrome:
+            return
+        if tag == "a" and (
+            classes & {"product-name", "product-title", "catalog-item__name"}
+            or (
+                "b-product-item__description" in classes
+                and any(element[4] for element in self.elements)
+            )
+        ):
+            if self.current is not None:
+                self.invalid = True
             self.current, self.words = attrs.get("href"), []
 
     def handle_data(self, data):
-        if any(element[1] for element in self.elements):
+        if any(element[1] or element[3] for element in self.elements):
             return
+        if re.fullmatch(r"smartcaptcha|g-recaptcha|hcaptcha", data.strip(), re.I):
+            self.challenge = True
+        self.visible_words.append(data)
         if any(element[2] for element in self.elements):
             self.empty_words.append(data)
         if self.current is not None:
@@ -184,7 +214,10 @@ class ProductLinks(HTMLParser):
         if tag == "a" and self.current is not None:
             name = " ".join(" ".join(self.words).split())
             url = urljoin(SITE, self.current)
-            if name and urlsplit(url).netloc == urlsplit(SITE).netloc:
+            if (
+                name and urlsplit(url).scheme in {"http", "https"}
+                and urlsplit(url).netloc == urlsplit(SITE).netloc
+            ):
                 self.results.append({"name": name, "url": url, "product_key": None})
             self.current = None
         for index in range(len(self.elements) - 1, -1, -1):
@@ -195,11 +228,18 @@ class ProductLinks(HTMLParser):
 
 def parse_results(raw):
     html = raw.decode("utf-8", errors="replace")
-    if re.search(r"smartcaptcha|g-recaptcha|hcaptcha|подтвердите.{0,30}не робот", html, re.I):
-        return "unavailable_captcha", []
     parser = ProductLinks()
     parser.feed(html)
-    if parser.current is not None or "\ufffd" in html:
+    parser.close()
+    visible = " ".join(" ".join(parser.visible_words).split())
+    if parser.challenge or re.search(
+        r"подтвердите.{0,30}не робот", visible, re.I
+    ):
+        return "unavailable_captcha", []
+    if (
+        parser.current is not None or "\ufffd" in html or parser.invalid
+        or any(element[4] for element in parser.elements)
+    ):
         return "unavailable_parse", []
     if parser.results:
         return "ok", parser.results[:10]

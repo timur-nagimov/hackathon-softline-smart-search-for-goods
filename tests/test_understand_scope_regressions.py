@@ -1,0 +1,106 @@
+"""Identity regressions on genuine feed rows and explicitly synthetic adversarial rows."""
+
+from copy import deepcopy
+from pathlib import Path
+
+import pytest
+
+from search.feed import parse_feed
+from search.models import Product, QueryUnderstanding
+from search.understand import understand
+
+
+@pytest.fixture(scope="module")
+def catalog():
+    return parse_feed(Path(__file__).parent / "fixtures" / "feed_sample.xml")
+
+
+def product_keys(result):
+    return {entity["product_key"] for entity in result.entities if "product_key" in entity}
+
+
+@pytest.mark.parametrize("edition", ["Common", "Education"])
+@pytest.mark.parametrize("qualifier", ["", " для 12 пользователей на 2 года продление"])
+def test_a1_absent_explicit_edition_keeps_identity(catalog, edition, qualifier):
+    result = understand(f"Astra Linux {edition} Edition{qualifier}", catalog)
+    assert result.entities == []
+    assert result.constraints["edition"] == f"{edition.lower()} edition"
+    assert result.constraints["os"] == ["Astra Linux"]
+    assert "typo" not in result.mechanisms
+    assert product_keys(understand("astra linux", catalog)) == {"group:121231"}
+    assert product_keys(understand("Astra Linux Special Edition", catalog)) == {"group:121231"}
+
+
+def test_a1_available_explicit_edition_wins(catalog):
+    # Explicitly synthetic available edition; not a claim about the feed inventory.
+    common = Product("synthetic:common", "Astra Linux Common Edition", "Астра")
+    result = understand("Astra Linux Common Edition на 2 года", [*catalog, common])
+    assert product_keys(result) == {common.product_key}
+    assert result.constraints["edition"] == "common edition"
+    assert result.constraints["duration_months"] == 24
+
+
+@pytest.mark.parametrize("query", ["офис 365", "office 365"])
+def test_a2_family_excludes_genuine_third_party_mention(catalog, query):
+    assert any(p.product_key == "group:279605" for p in catalog)
+    result = understand(query, catalog)
+    assert "group:165034" in product_keys(result)
+    assert "group:279605" not in product_keys(result)
+    assert result.sources[0]["to"] == "family:Microsoft 365"
+    third_party = next(p for p in catalog if p.product_key == "group:279605")
+    assert product_keys(understand(third_party.name, catalog)) == {third_party.product_key}
+
+
+@pytest.mark.parametrize(
+    ("query", "name", "vendor"),
+    [
+        ("офис 365", "Backup for Microsoft 365", "Other"),
+        ("office 365", "Поддержка Microsoft 365", "Microsoft"),
+        ("microsoft office", "Connector for Microsoft Office", "Other"),
+        ("maxpatrol", "Integration for MaxPatrol SIEM", "Other"),
+        ("мдаемон", "Миграция на MDaemon", "Other"),
+    ],
+)
+def test_a2_incidental_family_mentions_remain_exactly_discoverable(catalog, query, name, vendor):
+    incidental = Product("synthetic:incidental", name, vendor)
+    products = [*catalog, incidental]
+    assert incidental.product_key not in product_keys(understand(query, products))
+    assert product_keys(understand(name, products)) == {incidental.product_key}
+
+
+@pytest.mark.parametrize("query", ["windows server", "windows ser", "купить windows server"])
+def test_a3_windows_server_source_is_narrower_than_server_software(catalog, query):
+    before = deepcopy(catalog)
+    result = understand(query, catalog)
+    scope = result.entities[0]
+    assert scope["semantic_category"] == "server-software"
+    assert scope["product_keys"]
+    members = [p for p in catalog if p.product_key in scope["product_keys"]]
+    assert all("windows server" in p.name.lower() for p in members)
+    assert not any(
+        word in p.name.lower()
+        for p in members
+        for word in ("project", "sharepoint", "biztalk", "exchange", "cal")
+    )
+    generic = understand("ПО для сервера", catalog).entities[0]
+    assert set(scope["product_keys"]) < set(generic["product_keys"])
+    assert result.sources[0]["from"] == "windows server"
+    assert result.sources[0]["scope"] == "Windows Server OS; not hardware mentioning Windows."
+    assert QueryUnderstanding.from_dict(result.to_dict()) == result
+    assert catalog == before
+
+
+@pytest.mark.parametrize("family", ["VM", "SIEM"])
+def test_a3_explicit_security_family_and_constraints_survive(catalog, family):
+    # Synthetic availability isolates family resolution from the fixture's omissions.
+    product = Product(f"synthetic:{family}", f"MaxPatrol {family} 2.0", "Positive Technologies")
+    result = understand(
+        f"max patrol {family} на Linux для 7 устройств на 3 года продление",
+        [*catalog, product],
+    )
+    assert product_keys(result) == {product.product_key}
+    assert result.constraints == {
+        "os": ["Linux"], "devices": 7, "duration_months": 36, "license_type": "renewal"
+    }
+    assert result.sources[0]["to"] == f"family:MaxPatrol {family}"
+    assert result.sources[0]["date"] and result.sources[0]["source"]

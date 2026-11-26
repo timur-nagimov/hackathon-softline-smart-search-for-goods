@@ -167,6 +167,53 @@ def test_a2_existing_title_count_inflections_are_preserved(key, suffix):
     assert result["constraint_status"] == {key: "match"}
 
 
+@pytest.mark.parametrize("key,field,noun", [
+    ("devices", "Devices", "устройств"), ("users", "Users", "пользователей"),
+])
+@pytest.mark.parametrize("separator", [" ", ": ", " — ", "–", "-", "; ", " = ", "_", "\n:\t"])
+@pytest.mark.parametrize("exact,requested,status", [
+    (None, 13, "match"), (None, 19, "conflict"),
+    ("13", 13, "match"), ("19", 19, "conflict"),
+])
+def test_a2_punctuated_description_ranges_intersect_exact_parameters(
+    key, field, noun, separator, exact, requested, status,
+):
+    params = [] if exact is None else [parameter(field, exact)]
+    result = card(key, params, requested, description=f"Количество {noun}{separator}от 7 до 17")
+    assert result["constraint_status"] == {key: status}
+
+
+@pytest.mark.parametrize("key,noun", [("devices", "устройств"), ("users", "пользователей")])
+@pytest.mark.parametrize("separator", [": ", " — ", "; ", "_", " / "])
+def test_a2_punctuated_description_range_cannot_hide_a_title_contradiction(key, noun, separator):
+    result = card(key, [], 19, title=f"19 {noun}",
+                  description=f"Количество {noun}{separator}от 7 до 17")
+    assert result["constraint_status"] == {key: "conflict"}
+
+
+@pytest.mark.parametrize("key,noun", [("devices", "устройств"), ("users", "пользователей")])
+@pytest.mark.parametrize("requested", [7, 13, 19, 31])
+def test_a2_multiple_punctuated_description_ranges_remain_independent(key, noun, requested):
+    result = card(key, [], requested, description=(
+        f"Количество {noun}: от 7 до 17; количество {noun} — от 19 до 31"
+    ))
+    assert result["constraint_status"] == {key: "conflict"}
+
+
+@pytest.mark.parametrize("key,noun", [("devices", "устройств"), ("users", "пользователей")])
+@pytest.mark.parametrize("separator", [": ", " — ", "_", " / "])
+def test_a2_title_range_separator_does_not_erase_explicit_range_syntax(key, noun, separator):
+    result = card(key, [], 13, title=f"7–17{separator}{noun}")
+    assert result["constraint_status"] == {key: "match"}
+
+
+@pytest.mark.parametrize("key,noun", [("devices", "устройств"), ("users", "пользователей")])
+@pytest.mark.parametrize("low", ["-7", ".7", "0.7", "1/7"])
+def test_a2_separator_support_does_not_normalize_invalid_numeric_bounds(key, noun, low):
+    result = card(key, [], 13, description=f"Количество {noun}: от {low} до 17")
+    assert result["constraint_status"] == {key: "unknown"}
+
+
 @pytest.mark.parametrize("key,field", [("devices", "К-во узлов"), ("users", "Users")])
 @pytest.mark.parametrize(
     "values,requested,status",

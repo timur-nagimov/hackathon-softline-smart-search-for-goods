@@ -1,0 +1,39 @@
+# Family identity preflight — T-1385
+
+This review targets the unmerged T-1377 helper at commit
+`4bd408a818fe3be4157c7591b8f8bf0658c4857a`, path `src/search/families.py`.
+It is a dated helper review, not a certificate for current-main search,
+recommendations, API output, source suitability, compatibility or 466 DEV queries.
+
+## Independent expectations
+
+The amended T-1377 contract requires explicit, mutually consistent source evidence
+for a complete hardware model and vendor. A model-looking title alone is insufficient.
+The public entry point is `hardware_family_identity(Product)`, returning
+`{key: str, proven: bool, evidence: list[dict]}`. Unknown or contradictory evidence
+must keep the exact original `product_key`, `proven=False`, and empty evidence.
+Independently proved different vendors/models may have distinct proved keys;
+one unknown product must not revoke a different product's independent proof.
+
+These expectations follow SPEC §§0, F1, F3 and F4 and the shared model contract:
+original SKU identity, source fields, repeated parameters and URLs survive;
+family evidence does not establish relevance or selected-SKU suitability.
+
+The adversarial review will compare the author's original tests before selecting
+new cases. Boundaries to examine include repeated raw vendor/model/series/type
+fields, independent vendors sharing a model label, Unicode and punctuation model
+distinctions, mixed models inside one product, and independently proved versus
+unknown source evidence. Unsupported title grammar is an interface limit, not
+automatically a defect.
+
+## Source receipt
+
+On 2026-11-27 the assigned checkout on `nagimov-timur-x` had no Git object for
+`4bd408a`; `git show 4bd408a:src/search/families.py` returned invalid object name.
+The normal local origin had no published matching T-1377 branch. Lead-pinned
+lossless transfer of helper, original tests and documentation was requested in
+agflow message #3957. No helper was reconstructed or read from a live workspace.
+
+Execution and the final verdict await receipt and independent size/SHA-256
+verification of the exact source bytes. Canonical `bash scripts/check.sh` also
+requires actual-runner serial admission before eventual submission.

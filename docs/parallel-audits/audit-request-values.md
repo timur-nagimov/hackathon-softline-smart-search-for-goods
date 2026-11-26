@@ -43,8 +43,8 @@ absent evidence and does not assert that the website returned zero results.
 
 ```json
 {
-  "revision": "e34b26438f4332638a120a73b070df3d977b3173",
-  "observed_at": "2026-11-26T19:43:01.523897+00:00",
+  "revision": "5275853af083092d8a359607aae0263ec3fd4e71",
+  "observed_at": "2026-11-26T19:59:34.663546+00:00",
   "python": "3.15.0 (main, Oct  9 2026, 11:16:41) [Clang 21.0.0 (clang-2100.3.34.2)]",
   "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
   "packages": {
@@ -53,7 +53,7 @@ absent evidence and does not assert that the website returned zero results.
     "pydantic": "2.14.4",
     "httpx": "0.28.1"
   },
-  "elapsed_seconds": 1.162,
+  "elapsed_seconds": 1.611,
   "fixture_families": [
     "group:22268",
     "group:306539",

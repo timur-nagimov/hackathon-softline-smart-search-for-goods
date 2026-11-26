@@ -1,0 +1,78 @@
+- banner:
+  - link "Софтлайн Лаборатория поиска":
+    - /url: /
+- main:
+  - region "Найдите то, что нужно.":
+    - paragraph: От задачи — к решению
+    - heading "Найдите то, что нужно." [level=1]
+    - paragraph: Продукт, привычное название или задача — начните с одного слова.
+  - search:
+    - text: Что ищем?
+    - combobox "Что ищем?": SYNTHETIC product 11 <img src=x onerror="window.auditExecuted=1"><script>window.auditExecuted=2</script>
+    - button "Найти"
+  - group "Режим поиска":
+    - text: Режим поиска
+    - radio "Наш поиск" [checked]
+    - text: Наш поиск
+    - radio "Как сейчас на сайте"
+    - text: Как сейчас на сайте
+  - status: «SYNTHETIC product 11 <img src=x onerror="window.auditExecuted=1"><script>window.auditExecuted=2</script>» · 4 продуктов
+  - region "Как понят запрос":
+    - paragraph: "Поняли запрос: SYNTHETIC product 11 <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script> · Намерение: продукт"
+    - paragraph: "Ограничения: ОС: <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>"
+    - paragraph: "Механизмы: <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>"
+    - text: <img src=x onerror="window.auditExecuted=1"><script>window.auditExecuted=2</script> · <img src=x onerror="window.auditExecuted=1"><script>window.auditExecuted=2</script>
+  - heading "SYNTHETIC section <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>" [level=2]
+  - article:
+    - text: Нет фото
+    - heading "SYNTHETIC 0 <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>" [level=3]
+    - paragraph: SYNTHETIC reason <img src=x onerror="window.auditExecuted=1"><script>window.auditExecuted=2</script>
+    - text: javascript:window.auditExecuted=3 · <img src=x onerror="window.auditExecuted=1"><script>window.auditExecuted=2</script> <img src=x onerror="window.auditExecuted=1"><script>window.auditExecuted=2</script>
+    - paragraph: <img src=x onerror="window.auditExecuted=1"><script>window.auditExecuted=2</script>
+    - text: <img src=x onerror="window.auditExecuted=1"><script>window.auditExecuted=2</script> Вариант лицензии / комплектации
+    - combobox "Вариант лицензии / комплектации":
+      - option "SYNTHETIC new <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>" [selected]
+      - option "SYNTHETIC renewal"
+    - text: "version: <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script> <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script> SKU: new · В наличии"
+    - paragraph: Цена по запросу
+    - text: Ссылка на товар недоступна
+  - article:
+    - text: Нет фото
+    - heading "SYNTHETIC 1 <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>" [level=3]
+    - paragraph: SYNTHETIC reason <img src=x onerror="window.auditExecuted=1"><script>window.auditExecuted=2</script>
+    - text: javascript:window.auditExecuted=3 · <img src=x onerror="window.auditExecuted=1"><script>window.auditExecuted=2</script> <img src=x onerror="window.auditExecuted=1"><script>window.auditExecuted=2</script>
+    - paragraph: <img src=x onerror="window.auditExecuted=1"><script>window.auditExecuted=2</script>
+    - text: <img src=x onerror="window.auditExecuted=1"><script>window.auditExecuted=2</script> Вариант лицензии / комплектации
+    - combobox "Вариант лицензии / комплектации":
+      - option "SYNTHETIC new <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>" [selected]
+      - option "SYNTHETIC renewal"
+    - text: "version: <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script> <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script> SKU: new · В наличии"
+    - paragraph: Цена по запросу
+    - text: Ссылка на товар недоступна
+  - article:
+    - text: Нет фото
+    - heading "SYNTHETIC 2 <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>" [level=3]
+    - paragraph: SYNTHETIC reason <img src=x onerror="window.auditExecuted=1"><script>window.auditExecuted=2</script>
+    - text: javascript:window.auditExecuted=3 · <img src=x onerror="window.auditExecuted=1"><script>window.auditExecuted=2</script> <img src=x onerror="window.auditExecuted=1"><script>window.auditExecuted=2</script>
+    - paragraph: <img src=x onerror="window.auditExecuted=1"><script>window.auditExecuted=2</script>
+    - text: <img src=x onerror="window.auditExecuted=1"><script>window.auditExecuted=2</script> Вариант лицензии / комплектации
+    - combobox "Вариант лицензии / комплектации":
+      - option "SYNTHETIC new <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>" [selected]
+      - option "SYNTHETIC renewal"
+    - text: "version: <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script> <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script> SKU: new · В наличии"
+    - paragraph: Цена по запросу
+    - text: Ссылка на товар недоступна
+  - article:
+    - text: Нет фото
+    - heading "SYNTHETIC 3 <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>" [level=3]
+    - paragraph: SYNTHETIC reason <img src=x onerror="window.auditExecuted=1"><script>window.auditExecuted=2</script>
+    - text: javascript:window.auditExecuted=3 · <img src=x onerror="window.auditExecuted=1"><script>window.auditExecuted=2</script> <img src=x onerror="window.auditExecuted=1"><script>window.auditExecuted=2</script>
+    - paragraph: <img src=x onerror="window.auditExecuted=1"><script>window.auditExecuted=2</script>
+    - text: <img src=x onerror="window.auditExecuted=1"><script>window.auditExecuted=2</script> Вариант лицензии / комплектации
+    - combobox "Вариант лицензии / комплектации":
+      - option "SYNTHETIC new <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>" [selected]
+      - option "SYNTHETIC renewal"
+    - text: "version: <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script> <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script> SKU: new · В наличии"
+    - paragraph: Цена по запросу
+    - text: Ссылка на товар недоступна
+- contentinfo: Цены и условия относятся к выбранному варианту лицензии. Наличие и итоговую стоимость уточняйте на странице товара.

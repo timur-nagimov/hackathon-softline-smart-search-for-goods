@@ -145,7 +145,7 @@ with TestClient(create_app()) as client:
     assert result['results'][0]['product_key'] == 'group:121231'
     assert result['recommendations']
     assert not result['catalog']['fixture']
-    assert client.app.state.index == PROJECT_ROOT / 'data/index'
+    assert client.app.state.index == (PROJECT_ROOT / 'data/index/products.json').resolve().parent
     assert client.get('/suggest', params={'q': 'аст'}).json()['products']
     site = client.get('/search', params={'q': result['query'], 'mode': 'site'}).json()
     assert site['baseline']['status'] == 'unavailable_missing'

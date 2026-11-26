@@ -181,7 +181,8 @@ def _source_prefix(query: str, phrase: str) -> bool:
 def _layout_query(
     query: str, products: Sequence[Product], rows: list[dict], *, preserve_native: bool
 ) -> str | None:
-    """Validate a whole corrected identity against exact/separator vocabulary first."""
+    """Convert raw keyboard keys, then validate against exact/separator vocabulary."""
+    normalized = normalize(query)
     names = {normalize(p.name) for p in products}
     names.update(normalize(p.vendor) for p in products if p.vendor)
 
@@ -202,12 +203,18 @@ def _layout_query(
             for phrase in phrases
         )
 
-    if preserve_native and recognized(query):
+    if preserve_native and recognized(normalized):
         return None
     for direction in ("ru_to_en", "en_to_ru"):
         corrected = normalize(correct_layout(query, direction))
-        corrected_entity = normalize(correct_layout(_entity_text(query), direction))
-        if corrected != query and (recognized(corrected) or recognized(corrected_entity)):
+        if corrected != normalized and recognized(corrected):
+            return corrected
+        # A punctuation key may be decoration rather than a letter. Validate the
+        # stripped interpretation separately and return its complete query, so
+        # platform and edition guards never receive the rejected raw spelling.
+        corrected = normalize(correct_layout(normalized, direction))
+        corrected_entity = normalize(correct_layout(_entity_text(normalized), direction))
+        if corrected != normalized and (recognized(corrected) or recognized(corrected_entity)):
             return corrected
     return None
 
@@ -426,7 +433,7 @@ def _understand(
         result.mechanisms.append("normalization")
     if any(transliterate(match[0]) != match[0] for match in re.finditer(_EDITION, normalized)):
         result.mechanisms.append("translit")
-    if not normalized:
+    if not query.strip():
         return result
     rows = load_knowledge(knowledge_dir)
     definitions = {}
@@ -545,8 +552,10 @@ def _understand(
     candidates.sort(key=lambda candidate: (candidate[0], candidate[1]), reverse=True)
     if allow_layout and (not candidates or candidates[0][2] == "layout"):
         if corrected_query := _layout_query(
-            normalized, products, rows, preserve_native=not candidates
+            query, products, rows, preserve_native=not candidates
         ):
+            # Punctuation can be a Cyrillic letter key (e.g. comma -> б). Keep
+            # that evidence until conversion; the public payload stays normalized.
             # Reinterpret the complete corrected query before selecting entities, so
             # edition guards, platform clauses and specificity all see the same text.
             corrected = _understand(

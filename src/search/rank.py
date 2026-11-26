@@ -48,7 +48,7 @@ def _complete_server(product: Product) -> bool:
     )
 
 
-@lru_cache(maxsize=32768)
+@lru_cache(maxsize=131072)
 def _words(text: str) -> frozenset[str]:
     return frozenset(lemmas(text).split())
 
@@ -294,7 +294,7 @@ def search(
                 )
                 if entity.get("semantic_category") == "servers" and not _complete_server(product):
                     relevant = False
-        else:
+        elif not entities or accessory:
             # In-memory retrieval mirrors field priority, with token coverage to avoid
             # incidental single-word matches in multiword unrelated requests.
             fields = [
@@ -405,6 +405,20 @@ def search(
                 },
             )
         )
+    # Prefer the actual functional categories of retrieved products for padding.
+    # Raw ancestry informs this fallback only, never semantic server membership.
+    anchor_categories = {
+        category for relevant, _, _, card in scored if relevant for category in card["category_ids"]
+    }
+    if anchor_categories:
+        contextual = []
+        for relevant, score, key, card in scored:
+            if not relevant and anchor_categories.intersection(card["category_ids"]):
+                card["score_components"]["category_context"] = 8.0
+                card["score"] = score = sum(card["score_components"].values())
+                card["explanation"] += " Та же функциональная категория каталога."
+            contextual.append((relevant, score, key, card))
+        scored = contextual
     scored.sort(key=lambda item: (-item[0], -item[1], item[2]))
     count = max(4, limit) if query else max(0, limit)
     results = [item[3] for item in scored[:count]]

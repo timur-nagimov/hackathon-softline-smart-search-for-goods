@@ -212,3 +212,19 @@ def test_synthetic_exact_history_survives_missing_licence_metadata():
     )["results"][0]
     assert card["product_key"] == "synthetic:old"
     assert set(card["constraint_status"].values()) == {"unknown"}
+
+
+def test_synthetic_fallback_is_curated_by_actual_category_without_claiming_relation():
+    products = [
+        Product("synthetic:requested", "Requested Package", category_ids=["os"]),
+        Product("synthetic:related", "Another OS", category_ids=["os"]),
+        Product("synthetic:other", "Other Package", category_ids=["unrelated"]),
+        Product("synthetic:fourth", "Fourth Package", category_ids=["unrelated"]),
+    ]
+    response = search("Requested Package", products, limit=1)
+    related = response["results"][1]
+    assert related["product_key"] == "synthetic:related"
+    assert related["section"].startswith("Популярное") and not related["relevant"]
+    assert related["score_components"]["category_context"] == 8
+    assert response["relevant_count"] == 1
+    assert response["recommendations"] == []

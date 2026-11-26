@@ -64,6 +64,25 @@ def test_hidden_challenge_does_not_override_visible_results():
         assert parse_results(html.encode())[0] == "ok"
 
 
+def test_order_entities_and_top_ten_survive_nested_visible_names():
+    html = "".join(
+        result_html(f"<span>Product {i}</span> &quot;Edition&quot;")
+        for i in range(13)
+    )
+    status, rows = parse_results(html.encode())
+    assert status == "ok"
+    assert [row["name"] for row in rows] == [f'Product {i} "Edition"' for i in range(10)]
+
+
+def test_privacy_prose_and_script_text_do_not_signal_a_challenge():
+    html = (
+        result_html()
+        + '<div>На сайте используется SmartCaptcha для защиты форм.</div>'
+        + '<script>const prompt = "Подтвердите, что вы не робот";</script>'
+    )
+    assert parse_results(html.encode())[0] == "ok"
+
+
 def test_invalid_or_truncated_results_stay_unavailable():
     for html in (
         result_html().removesuffix('</a></div></div>'),

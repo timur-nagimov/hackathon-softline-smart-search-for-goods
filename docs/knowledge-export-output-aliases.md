@@ -37,7 +37,7 @@ and explicitly synthetic link/output sentinels:
 
 ## Validation
 
-Runtime: Python 3.15.0. Integrated code revision:
+Historical validation from the previous attempt used Python 3.15.0. Integrated code revision:
 `7af068f4f92ecb94218d5d73eb60c71b8122c956`, after merging `origin/main` at
 `4b88025`. No server or network acquisition was used.
 
@@ -52,6 +52,16 @@ Runtime: Python 3.15.0. Integrated code revision:
   **17 passed in 10.51s**, including the original hardlink source preservation
   oracle. Its tracked source/report remain untouched. Formal T-1304 resumption
   and integrated audit documentation belong to its owner.
+
+Resumed validation at `db323b601fd58fc9834224ad97010f1627f33e59` uses
+Python 3.14.7 / pytest 9.2.0. A fresh fetch and merge confirmed `origin/main`
+remains at `4b88025`. The initial check could not start ruff because this fresh
+workspace lacked dependencies; `bash scripts/install.sh` installed the committed
+lock without changing tracked files. The subsequent exporter command above
+passed **78 tests in 12.74s**, including all final diagnostic assertions.
+The resumed unfiltered canonical check is recorded separately on completion.
+The independent oracle's 17-test result above remains historical; its commit is
+not available in this resumed checkout, and no fresh independent rerun is claimed.
 
 ## One-shot real CLI observation
 

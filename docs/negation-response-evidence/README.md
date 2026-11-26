@@ -52,3 +52,10 @@ and match their independent original sizes and hashes.
 
 Validation so far: `bash scripts/check.sh tests/test_negation_response_retention.py`
 passes Ruff and all 15 tests. This targeted command is not the full canonical suite.
+The preliminary full `bash scripts/check.sh` exited zero: Ruff and 4,594 tests in
+424.66 seconds (one FastAPI deprecation warning). It collected 14 consumer tests;
+the fifteenth test and the exact query-matrix assertion were added during that run,
+so this is expressly **not** frozen final-source proof. The final 15-test module
+passed separately. Main `d8dc773` was merged after the preliminary run; its additional
+tests are not included in that result. A final frozen full check is required after
+T-1323 publishes the corpus and actual archive validation is complete.

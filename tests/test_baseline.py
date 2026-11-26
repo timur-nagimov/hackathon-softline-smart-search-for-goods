@@ -41,6 +41,8 @@ def test_literal_casefold_raw_offer_order_and_dedup(tmp_path):
     ]
     assert baseline.search(" strasse")["results"] == []
     assert baseline.search("strasse-pro")["results"] == []
+    with pytest.raises(ValueError, match="absent from source feed"):
+        LiteralBaseline(feed, [*parse_feed(feed), Product("extra", "Synthetic extra")])
 
 
 def saved(tmp_path, query="probe", rows=None, products=()):

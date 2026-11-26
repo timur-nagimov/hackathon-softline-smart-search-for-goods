@@ -32,6 +32,7 @@ class LiteralBaseline:
     def __init__(self, feed, products):
         self.offers = []
         known = {p.product_key for p in products}
+        seen = set()
         context = etree.iterparse(
             str(feed),
             events=("start", "end"),
@@ -63,11 +64,14 @@ class LiteralBaseline:
             if not name or key not in known:
                 raise ValueError(f"Feed offer is absent from evaluation catalogue: {key}")
             self.offers.append((name.casefold(), key))
+            seen.add(key)
             element.clear()
             while element.getprevious() is not None:
                 del element.getparent()[0]
         if not self.offers:
             raise ValueError("Feed contains no offers")
+        if seen != known:
+            raise ValueError("Evaluation catalogue contains products absent from source feed")
 
     def search(self, query):
         needle = query.casefold()  # Intentionally no stripping, morphology or alias expansion.

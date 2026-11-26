@@ -15,27 +15,14 @@ audit = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(audit)
 
 
-def synthetic_complete():
-    """Synthetic report-validator control, never catalogue/browser evidence."""
-    return {
-        "flows": [
-            {"layout": layout, "query": q, "cards_ok": True}
-            for layout in ("desktop", "mobile")
-            for q in audit.QUERIES
-        ],
-        **{
-            key: [{}, {}]
-            for key in ("licence", "site", "escape", "latest_query", "suggestion_selection")
-        },
-        "browser_closed": True,
-        "server_closed": True,
-        "port_refuses_connection": True,
-    }
+def archived_complete():
+    """Load unchanged historical observations; mutations below are validator controls."""
+    return json.loads((ROOT / "docs/audits/live-demo-flows/real-run/evidence.json").read_text())
 
 
 @pytest.mark.parametrize("damage", ["empty", "failed", "duplicate", "cleanup", "phase", "js"])
 def test_a2_empty_failing_rerun_cannot_reuse_success(damage):
-    data = synthetic_complete()
+    data = archived_complete()
     assert audit.summarize(data)["complete"]
     if damage == "empty":
         data["flows"] = []
@@ -93,7 +80,7 @@ def test_a1_a2_archived_real_entry_evidence():
 
 
 def test_a2_report_cli_recomputes_stale_summary(tmp_path):
-    data = synthetic_complete()
+    data = archived_complete()
     data["flows"] = []
     data["summary"] = {"complete": True, "flow_count": 30, "cards_pass": 30}
     evidence = tmp_path / "evidence.json"
@@ -110,9 +97,115 @@ def test_a2_report_cli_recomputes_stale_summary(tmp_path):
         timeout=10,
     )
     assert result.returncode == 1
-    assert json.loads(result.stdout)["summary"] == {
-        "complete": False,
-        "flow_count": 0,
-        "cards_pass": 0,
-    }
+    summary = json.loads(result.stdout)["summary"]
+    assert summary["complete"] is False
+    assert summary["flow_count"] == summary["cards_pass"] == 0
+    assert summary["invalid_observations"]
     assert "checks: 0/0" in (tmp_path / "report.md").read_text()
+
+
+@pytest.mark.parametrize(
+    "phase", ["licence", "site", "escape", "latest_query", "suggestion_selection"]
+)
+@pytest.mark.parametrize(
+    "damage",
+    ["empty_records", "duplicate_layout", "wrong_layout", "missing_layout", "missing_phase"],
+)
+def test_a1_phase_contents_and_layouts(phase, damage):
+    data = archived_complete()
+    if damage == "empty_records":
+        data[phase] = [{}, {}]
+    elif damage == "duplicate_layout":
+        data[phase][1] = copy.deepcopy(data[phase][0])
+    elif damage == "wrong_layout":
+        data[phase][0]["layout"] = "tablet"
+    elif damage == "missing_layout":
+        del data[phase][0]["layout"]
+    else:
+        del data[phase]
+    summary = audit.summarize(data)
+    assert not summary["complete"]
+    assert any(phase in e for e in summary["invalid_observations"])
+    assert "cleanup complete: False" in audit.render_report(data)
+
+
+@pytest.mark.parametrize(
+    "damage", ["empty_cards", "duplicate_key", "missing_reason", "wrong_layout", "cached_false"]
+)
+def test_a1_card_observations_override_flags(damage):
+    data = archived_complete()
+    if damage == "empty_cards":
+        for flow in data["flows"]:
+            flow["cards"] = []
+            assert flow["cards_ok"] is True
+    elif damage == "duplicate_key":
+        data["flows"][0]["cards"][1]["key"] = data["flows"][0]["cards"][0]["key"]
+    elif damage == "missing_reason":
+        del data["flows"][0]["cards"][0]["reason"]
+    elif damage == "wrong_layout":
+        data["flows"][0]["layout"] = "tablet"
+    else:
+        for flow in data["flows"]:
+            flow["cards_ok"] = False
+        assert audit.summarize(data)["complete"]
+        return
+    summary = audit.summarize(data)
+    assert not summary["complete"]
+    assert summary["invalid_observations"]
+    if damage == "empty_cards":
+        assert summary["cards_pass"] == 0
+
+
+@pytest.mark.parametrize(
+    "damage",
+    [
+        "price",
+        "url",
+        "sku",
+        "identity",
+        "before_flow",
+        "unchanged",
+        "selected_query",
+        "site_query",
+        "latest_identity",
+        "escape_false",
+    ],
+)
+def test_a1_mismatched_phase_observations(damage):
+    data = archived_complete()
+    change = data["licence"][0]
+    if damage == "price":
+        change["chosen_variant"]["price"] += 1
+    elif damage == "url":
+        change["after"]["link"] = change["before"]["link"]
+    elif damage == "sku":
+        change["chosen_variant"]["sku"] += "9"
+    elif damage == "identity":
+        change["after"]["key"] = "group:306539"
+    elif damage == "before_flow":
+        change["before"]["reason"] = "Unrecorded observation"
+    elif damage == "unchanged":
+        change["after"] = copy.deepcopy(change["before"])
+        change["chosen_variant"] = copy.deepcopy(change["initial_variant"])
+    elif damage == "selected_query":
+        data["suggestion_selection"][0]["query"] = "other"
+    elif damage == "site_query":
+        data["site"][0]["query"] = "anydesk"
+    elif damage == "latest_identity":
+        data["latest_query"][0]["first"] = "group:306539"
+    else:
+        data["escape"][0]["closed"] = False
+    summary = audit.summarize(data)
+    assert not summary["complete"]
+    assert summary["invalid_observations"]
+
+
+def test_a1_intact_history_retains_supported_conclusion():
+    data = archived_complete()
+    summary = audit.summarize(data)
+    assert summary == {
+        "flow_count": 30,
+        "cards_pass": 30,
+        "complete": True,
+        "invalid_observations": [],
+    }

@@ -9,6 +9,6 @@ temporary="$(mktemp "${destination}.download.XXXXXX")"
 trap 'rm -f "$temporary"' EXIT
 curl --fail --location --retry 3 --connect-timeout 30 --max-time 900 \
   --output "$temporary" "$source_url"
-python3 scripts/make_fixture.py --validate "$temporary"
+uv run --offline --no-sync python -m search.validate_feed "$temporary"
 mv -f "$temporary" "$destination"
 printf 'Validated feed saved to %s\n' "$destination"

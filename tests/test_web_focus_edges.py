@@ -6,8 +6,10 @@ claims; no programmatic scrolling or control value manipulation during validatio
 
 import json
 import re
+import socket
 import sys
 from unittest.mock import patch
+from urllib.parse import urlparse
 
 from test_web_overflow import WEB, synthetic_http, synthetic_response
 
@@ -28,6 +30,18 @@ def test_a2_long_heading_and_responsive_layout_preserved():
     assert all(len(card["variants"]) == 2 for card in data["results"])
 
 
+def test_a2_synthetic_server_closes_on_failure():
+    try:
+        with synthetic_http() as origin:
+            port = urlparse(origin).port
+            raise RuntimeError("SYNTHETIC validation failure")
+    except RuntimeError:
+        pass
+    with socket.socket() as client:
+        client.settimeout(1)
+        assert client.connect_ex(("127.0.0.1", port)) != 0
+
+
 def focus_response():
     data = synthetic_response()
     for card in data["results"] + data["recommendations"]:
@@ -36,7 +50,7 @@ def focus_response():
             **first, "sku": first["sku"] + "-second", "name": "SYNTHETIC второй вариант",
             "price": 2345, "url": "https://example.invalid/second",
         })
-    data["recommendations"][0]["section"] = "SYNTHETICΩдлинноезаглавие" * 90
+    data["recommendations"][0]["section"] = "SYNTHETICΩдлинноезаглавие" * 180
     return data
 
 
@@ -63,6 +77,7 @@ def browser_check():
     with patch("test_web_overflow.synthetic_response", focus_response):
         with synthetic_http() as origin, sync_playwright() as playwright:
             browser = playwright.chromium.launch(headless=True)
+            version = browser.version
             try:
                 for width, height in ((360, 900), (1280, 900), (360, 640), (1280, 640)):
                     page = browser.new_page(viewport={"width": width, "height": height})
@@ -79,6 +94,10 @@ def browser_check():
                         assert page.evaluate("document.documentElement.scrollWidth") == width
                         assert page.evaluate("""() => [...document.querySelectorAll(
                             '.result-section h2')].every(h => h.scrollWidth <= h.clientWidth)""")
+                        assert page.locator("#recommendations h2").bounding_box()["height"] > height
+                        assert page.evaluate("window.auditExecuted") is None
+                        assert page.locator(
+                            ".result-section h2 img, .result-section h2 script").count() == 0
                         cards = page.locator("#results .result-section").last.locator(".card")
                         first, second = cards.nth(0).bounding_box(), cards.nth(1).bounding_box()
                         assert (second["y"] > first["y"]) if width == 360 else (
@@ -95,25 +114,30 @@ def browser_check():
                                 if len(observed) == expected:
                                     break
                         assert len(observed) == expected
+                        reverse = []
                         for index in range(expected - 2, -1, -1):
                             page.keyboard.press("Shift+Tab")
                             expect(controls.nth(index)).to_be_focused()
-                            assert_focus_visible(page)
-                        page.keyboard.press("ArrowDown")
-                        page.keyboard.press("Enter")
+                            reverse.append(assert_focus_visible(page))
+                        # Native select type-ahead chooses the uniquely S-prefixed option.
+                        page.keyboard.press("s")
                         expect(controls.first).to_have_value("1")
                         card = page.locator(".card").first
                         expect(card.locator(".price")).to_contain_text("2 345")
                         expect(card.locator(".product-link a")).to_have_attribute(
                             "href", "https://example.invalid/second")
+                        assert_focus_visible(page)
+                        assert page.evaluate("document.documentElement.scrollWidth") == width
                         assert not errors, errors
-                        measurements.append({"viewport": [width, height], "controls": observed})
+                        measurements.append({"viewport": [width, height], "controls": observed,
+                                             "reverse": reverse})
                     finally:
                         page.close()
             finally:
                 browser.close()
                 assert not browser.is_connected()
-    print(json.dumps({"synthetic_layout_only": True, "measurements": measurements,
+    print(json.dumps({"synthetic_layout_only": True, "chromium": version,
+                      "measurements": measurements,
                       "cleanup": "browser disconnected; loopback server shut down and joined"}))
 
 

@@ -14,6 +14,11 @@ digest = hashlib.sha256()
 with source.open("rb") as stream:
     for block in iter(lambda: stream.read(1024 * 1024), b""):
         digest.update(block)
+validation = subprocess.run(
+    ["uv", "run", "--offline", "--no-sync", "python", "scripts/make_fixture.py",
+     "--validate", str(source)],
+    cwd=ROOT, capture_output=True, text=True, timeout=120,
+)
 with tempfile.TemporaryDirectory(prefix="demo-feed-replay-", dir=ROOT / "data") as work:
     output = Path(work) / "feed_sample.xml"
     manifest = Path(work) / "provenance.json"
@@ -26,10 +31,12 @@ with tempfile.TemporaryDirectory(prefix="demo-feed-replay-", dir=ROOT / "data") 
         "verified_at": datetime.now(UTC).isoformat(),
         "source_url": "https://drive.usercontent.google.com/download?"
         "id=1l0PIJWQ6u7nwymZhp-A2tVTTkg7ugg2E&export=download&confirm=t",
-        "download_command": "bash scripts/fetch_data.sh",
-        "download_exit": 0,
-        "download_validator_stdout": "(9311, 136040)\nValidated feed saved to data/feed.xml",
-        "download_note": "Initial sandbox TLS connection failed; escalated retry succeeded.",
+        "acquisition_record": "README.md#data-verification records the original manual "
+        "fetch command/result; this replay does not perform a download.",
+        "validator_command": "uv run --offline --no-sync python scripts/make_fixture.py "
+        "--validate data/feed.xml",
+        "validator_exit": validation.returncode, "validator_stdout": validation.stdout,
+        "validator_stderr": validation.stderr,
         "source_sha256": digest.hexdigest(), "source_bytes": source.stat().st_size,
         "replay_command": "uv run --offline --no-sync python scripts/make_fixture.py "
         "data/feed.xml --output <ignored-temp>/feed_sample.xml "

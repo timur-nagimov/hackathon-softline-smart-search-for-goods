@@ -41,6 +41,9 @@ def test_a1_frozen_cases_prove_coverage_and_acceptability(frozen):
     assert manifest["csv_sha256"] == (
         "9151ebeceda97c4aad0e6a09643c89ff0f8f609ade211de2c5646b2950b7ae8b"
     )
+    assert audit.digest(audit.MANIFEST) == (
+        "d86e4d834aa737cd2f98cf4c7cb839b0a677728dcbb80f8d5851d6c9ae2fe0b6"
+    )
     assert {key for c in cases for key in c["constraints"]} == {
         "version",
         "year",
@@ -90,6 +93,10 @@ def test_a1_real_fixture_provenance_matches_frozen_full_source(frozen, real_prod
                 } == {k: v["value"] for k, v in witness["fields"].items()}
                 checked += 1
     assert checked >= 140  # Genuine fixture rows, not synthetic catalogue data.
+    scope = audit.validate_inspection(real_products, manifest)
+    assert scope["group:22268"]["complete_frozen_group_verified"]
+    assert scope["group:437421"]["complete_frozen_group_verified"]
+    assert not scope["group:162090"]["complete_frozen_group_verified"]
 
 
 def test_a2_wrong_year_fails_even_when_product_relevance_passes(frozen, real_products):
@@ -153,6 +160,20 @@ def test_a2_synthetic_incidental_year_and_conflicting_counts_stay_unknown():
         "devices": "unverified",
     }
     assert audit.combined(audit.match_fields({}, {"license_type": "new"})) == "unverified"
+
+
+def test_a2_changed_real_evidence_cannot_be_certified_from_frozen_id(frozen, real_products):
+    cases, manifest = frozen
+    product = copy.deepcopy(next(p for p in real_products if p.product_key == "group:22268"))
+    case = next(c for c in cases if c["constraints"] == {"version": "5.0"})
+    variant = next(v for v in product.variants if v.sku == "410137")
+    # Synthetic alteration of a genuine witness: even a still-matching version is new evidence.
+    variant.name += " altered"
+    result = audit.audit_case(
+        case, {"results": [card(product, variant.sku)]}, [product], manifest["inspection"]
+    )
+    assert result["status"] == "unverified"
+    assert not result["frozen_source_evidence_verified"]
 
 
 def test_a1_unavailable_real_group_requires_complete_scope_and_explicit_explanation(

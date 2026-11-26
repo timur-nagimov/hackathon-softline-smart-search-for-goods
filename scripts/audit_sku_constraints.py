@@ -317,7 +317,10 @@ def run_audit(cases, products, manifest, search_fn, index_dir=None):
     return {
         "schema_version": 1,
         "case_version": manifest["version"],
+        "frozen_at": manifest["frozen_at"],
         "csv_sha256": manifest["csv_sha256"],
+        "case_source": manifest["source"],
+        "frozen_product_corpora": manifest["frozen_product_corpora"],
         "case_count": len(rows),
         "counts": counts,
         "rates": {k: v / len(rows) if rows else 0 for k, v in counts.items()},
@@ -330,11 +333,32 @@ def run_audit(cases, products, manifest, search_fn, index_dir=None):
     }
 
 
+def validate_inspection(products, manifest):
+    by_key = {p.product_key: p for p in products}
+    result = {}
+    for key, frozen in manifest["inspection"].items():
+        product = by_key.get(key)
+        actual = {v.sku: v for v in product.variants} if product else {}
+        matched = sum(
+            v["sku"] in actual and same_source(actual[v["sku"]], v) for v in frozen["variants"]
+        )
+        result[key] = {
+            "frozen_skus": frozen["variant_count"],
+            "provided_skus": len(actual),
+            "exact_source_matches": matched,
+            "complete_frozen_group_verified": matched == len(actual) == frozen["variant_count"],
+        }
+    return result
+
+
 def markdown(report):
     lines = [
         "# Selected-SKU constraint compliance (separate from product relevance)",
         "",
         f"Frozen cases: `{report['csv_sha256']}`; version {report['case_version']}.",
+        f"Manifest: `{report['manifest_sha256']}`. Frozen at {report['frozen_at']}.",
+        f"Original full source: `{report['case_source']['sha256']}` "
+        f"({report['case_source']['date']}).",
         "",
         report["policy"],
         "",
@@ -387,6 +411,8 @@ def main(argv=None):
     path = args.feed or args.index or project_path("tests/fixtures/feed_sample.xml")
     products = parse_feed(path) if not args.index else load_products(path)
     report = run_audit(cases, products, manifest, rank.search, args.index)
+    report["manifest_sha256"] = digest(MANIFEST)
+    report["frozen_evidence_validation"] = validate_inspection(products, manifest)
     report["catalogue"] = {
         "scope": "Provided source only; no claim about other catalogue snapshots",
         "path": str(path),
@@ -396,6 +422,7 @@ def main(argv=None):
     }
     report["revision"] = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     report["audit_script_sha256"] = digest(__file__)
+    report["rank_module_sha256"] = digest(rank.__file__)
     option = "--index" if args.index else "--feed"
     report["command"] = f"uv run python scripts/audit_sku_constraints.py {option} {path}"
     args.output.parent.mkdir(parents=True, exist_ok=True)

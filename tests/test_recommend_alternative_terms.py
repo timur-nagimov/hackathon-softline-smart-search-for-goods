@@ -437,3 +437,42 @@ def test_a3_retained_comparison_records_complete_fixed_input_quality_pair():
         assert metrics["entire_engine_metric_object_equal"] is True
         assert metrics["before"] == metrics["after"]
         assert metrics["before"]["counts"]["queries"] == 466
+
+
+def test_a3_review_pair_reconstructs_both_complete_artifacts():
+    import json
+    import runpy
+
+    directory = project_path("docs/alternative-purchase-terms/review-fix")
+    summary = json.loads((directory / "comparison.json").read_text())
+    verifier = runpy.run_path(str(directory / "pack.py"))["verify"]
+    before, after = verifier(directory)
+    assert before == after
+    assert summary["changed_complete_responses"] == 0
+    assert summary["selected_sku_changes"] == []
+    assert summary["retained_artifact_bytes"] == 40647725 < 50 * 1024 * 1024
+    expected = {
+        "feed.xml": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+        "index/products.json": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+        "index/search.sqlite3": "68f6deaae6e917a30c1e9ddffeb55a0606e08544b29d4f10b3d57925c89b04c6",
+        "index/metadata.json": "9802bf329bbd46a135651d55b30c69b2efd4e511e309c9312bc480614e61c7ef",
+    }
+    for label in ("before", "after"):
+        manifest = json.loads((directory / (label + ".manifest.json")).read_text())
+        assert manifest["hash_seed"] == "0"
+        assert all(manifest["tree"]["data/review-inputs/" + k] == v for k, v in expected.items())
+
+
+def test_a3_review_verifier_rejects_corrupted_retained_payload(tmp_path):
+    import json
+    import runpy
+
+    directory = project_path("docs/alternative-purchase-terms/review-fix")
+    summary = json.loads((directory / "comparison.json").read_text())
+    name = "changed-responses.json.gz"
+    summary["retained_artifacts"] = {name: summary["retained_artifacts"][name]}
+    (tmp_path / "comparison.json").write_text(json.dumps(summary))
+    (tmp_path / name).write_bytes((directory / name).read_bytes() + b"corrupt")
+    verifier = runpy.run_path(str(directory / "pack.py"))["verify"]
+    with pytest.raises(AssertionError, match=name):
+        verifier(tmp_path)

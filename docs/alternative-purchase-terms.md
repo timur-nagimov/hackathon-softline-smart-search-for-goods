@@ -6,8 +6,9 @@ uses the same three-valued SKU evidence and ordering as direct search
 (`rank._select_variants`, imported at runtime to avoid a circular module import).
 
 Only explicitly parsed `duration_months`, `users`, `devices` and `license_type`
-transfer. The existing query parser and normalization determine these values;
-this change does not add query syntax. Source version, year, edition, OS and
+transfer. Shared `understand(query, products, knowledge_dir)` interprets the
+original query, preserving raw numeric validation and recovered keyboard-layout
+terms. Filtering its constraints does not add query syntax. Source version, year, edition, OS and
 OS edition describe a different product identity and are not applied to the
 replacement. Complements and certified compatibility bindings retain their
 existing SKU selection and evidence checks.
@@ -56,6 +57,26 @@ Run `uv run --offline --no-sync pytest -q tests/test_recommend_alternative_terms
 Full-feed DEV comparison and reproducibility instructions are recorded under
 [`alternative-purchase-terms/`](alternative-purchase-terms/).
 
+Review S-1264 identified that reparsing a normalized raw query lost layout terms
+and discarded signs or malformed separators. Commit `2a69f72` replaces that
+reparse with the shared original-query interpretation. Nineteen new controls
+cover real HTTP and direct recommendation calls, the wrong-layout Windows
+two-year request, negative/signed/fractional/malformed durations, novel valid
+fractional terms in both orders, and a synthetic layout user-count/renewal query.
+Ten failed on the rejected code; all 132 recommendation tests passed after the fix.
+
+The fresh fixed-tree comparison `270ed95` → `2a69f72` retains all 466 complete
+API responses and full official reports in a lossless reversible archive under
+[`review-fix/`](alternative-purchase-terms/review-fix/). All complete responses,
+selected SKUs and official engine quality metric objects are identical in this
+DEV corpus. The new layout/malformed-input behavior is proven by the separate
+real-entry regressions, not an improvement observed in those frozen DEV queries.
+Both runs pin hash seed 0 and the same injected recommendation clock; only
+`recommend.py` changes between their fixed trees. Raw artifacts total
+40,647,725 bytes, below the authorized 50 MiB limit. Reconstruction verifies both
+full uncompressed and compressed SHA-256 values. Final integrated evaluation
+after later tasks still belongs to T-1155; no timing or held-out tuning claim is made.
+
 The scoped comparison of commits `1eb9636` and `bdd0e8c` used all 466 frozen DEV
 queries through the real full-index API. Exactly one complete response changed:
 `продление AnyDesk` gained licence-status verdicts and explanations for two
@@ -67,11 +88,14 @@ Hit@1 0.9586956521739131, Recall@4 0.9652173913043478, nDCG@10
 is covered separately by the genuine fixture API/direct-target regressions;
 this DEV corpus does not demonstrate a SKU-selection improvement for it.
 
-This comparison measures the T-1204 change on the fixed `d54396f` base. It excludes
+The older comparison above measures the T-1204 change on the fixed `d54396f` base. It excludes
 the later T-1249 shared capacity fix and is not final merged-runtime evidence.
 No held-out tuning or timing comparison was performed. Hash seed was uncontrolled;
 the official reports' latency fields are unused. The initial `before` engine-only
 run and cancelled `final-before` engine-only run are preliminary and excluded.
+Its original raw payloads are now unavailable following the previous lead's
+workspace cleanup (lead message #2666); the earlier #2475 hash verification is
+historical. The newly committed `review-fix/` pair supplies durable current evidence.
 
 Reviewed T-1249 was integrated through `origin/main` at `af453bb` in merge
 `2850cfa`. Four synthetic recommendation

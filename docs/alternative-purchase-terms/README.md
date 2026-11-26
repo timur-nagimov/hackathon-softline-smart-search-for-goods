@@ -1,5 +1,12 @@
 # Scoped 466-query purchase-term comparison
 
+The fresh review-correction comparison, complete reversible payload archive and
+verification command are under [`review-fix/`](review-fix/). They preserve both
+466-response arrays in Git. The older comparison described below is historical;
+its raw payload copy was lost during the previous lead's workspace cleanup,
+confirmed by lead #2666. Message #2475 records verification at that earlier time
+and does not establish current retention.
+
 `comparison.json` records every changed path in complete API responses, all
 selected-SKU changes, official engine aggregates, four canonical source hashes,
 raw-artifact hashes and manifest hashes. Each manifest contains the complete

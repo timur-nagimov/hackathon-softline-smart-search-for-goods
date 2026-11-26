@@ -283,9 +283,13 @@ def main(argv=None):
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     inputs = (args.before, args.after)
-    if any(args.output.resolve() == path.resolve() or (
-        args.output.exists() and path.exists() and args.output.samefile(path)
-    ) for path in inputs):
+    try:
+        overwrites_input = any(args.output.resolve() == path.resolve() or (
+            args.output.exists() and path.exists() and args.output.samefile(path)
+        ) for path in inputs)
+    except OSError as error:
+        parser.error(f"Cannot validate --output {str(args.output)!r}: {error}")
+    if overwrites_input:
         parser.error("--output must not overwrite an input report")
     try:
         contents = [path.read_bytes() for path in inputs]
@@ -297,7 +301,11 @@ def main(argv=None):
         }
     except (OSError, ValueError) as error:
         parser.error(str(error))
-    args.output.write_text(render_comparison(result), encoding="utf-8")
+    rendered = render_comparison(result)
+    try:
+        args.output.write_text(rendered, encoding="utf-8")
+    except OSError as error:
+        parser.error(f"Cannot write --output {str(args.output)!r}: {error}")
     return 0 if result["status"] == "comparable" else 1
 
 

@@ -104,8 +104,13 @@ constraints, scores, reasons, sections and first six ordered variants.
 distinct explained real products; every selected price and URL agrees with its
 listed SKU. All organiser destinations and required phenomenon examples succeed.
 Bare-server top fours contain complete servers; explicit server-software requests
-contain software. Supported CSP version and Kaspersky user/device/term constraints
-select matching variants. A novel 19-device/four-year renewal honestly reports
+contain software. **CSP version selection fails:** both `крипто про csp 5.0`
+and `КриптоПро CSP версии 5` select SKU197905, whose title explicitly says
+«КриптоПро CSP версии 4.0». Its returned `constraint_status.version="unknown"`
+misclassifies known contradictory evidence; this is a failed constraint, not merely
+unverified support. Existing **T-1123** owns the version/year product fix.
+The specific Kaspersky user/device/term examples select matching variants; they
+do not establish general numeric constraint compliance. A novel 19-device/four-year renewal reports
 duration conflict and unknown device coverage. Nonsense has zero relevant matches
 and honest popular fallback. Office2021 HomeBusiness still ranks contradictory2024
 suites and is covered by T-1105, rather than counted as a new defect.
@@ -128,11 +133,16 @@ changes separately from this task's documentation.
 
 [Final project check](check-final.log): ruff and **1,035 tests pass in 84.01
 seconds**. [Artifact verification](audit-verification.json) confirms 86 requirement
-status rows (52 working / 10 broken / 24 missing), all thirteen acceptance rows,
+status rows (49 working / 13 broken / 24 missing after the review correction), all thirteen acceptance rows,
 twelve valid PNGs, 59 HTTP probes, all 64 ranked cases with four distinct explained
 products, matching selected-SKU prices/URLs, valid document links and only owned
 authored paths. The demo process was reaped; a later connection to its printed
 listener returned macOS connection-refused errno61. No server was left running.
+Price/URL agreement verifies that the returned fields describe the selected SKU;
+it does not verify that the selected SKU satisfies the requested licence/version.
+The passing check above is historical evidence, not proof that the CSP failure passes.
+See [review correction](review-correction.md) for the exact witnesses, unchanged
+raw-evidence hash and the separate check for this resubmission.
 
 ## Defect deduplication
 
@@ -150,6 +160,8 @@ Lead message1534 explicitly assigned the perpetual-Office case to updated T-1105
 Named MDeamon/OPC typo and platform-clause controls now resolve the correct products
 after T-1084. Punctuation-layout `ht,ec` remains unknown, already T-1085.
 No additional unowned defect was confirmed.
+The independently reviewed CSP version mismatch is already assigned to T-1123.
+Its raw observations are retained; this correction changes the report and statuses.
 
 DEFECTS: none
 

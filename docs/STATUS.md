@@ -6,6 +6,9 @@ appendices are reference material. Started clean at main
 `ca84a76` at `b1ab3d7`; ranking and named-software fixes are now available.
 Previous audit: [T-1075](qa/2026-11-26-1318/README.md).
 Current evidence: [manifest](qa/2026-11-26-1337/README.md).
+[Review correction](qa/2026-11-26-1337/review-correction.md) records the retained
+CSP version failure and supersedes the original compliance claims. Measurements
+remain tied to their recorded code revisions; later integration checks are separate.
 Evidence artifacts identify actual revisions or implementation hashes, data
 populations and measurement times.
 
@@ -56,7 +59,7 @@ entry point. Browser captures use the actual demo, without synthetic responses.
 | AC-2 | working | E14 full search: three bare-server forms return four complete hardware servers; four software forms return software. Source workstation/accessory negative controls pass E8. Raw ancestry is preserved, not used as identity proof. |
 | AC-3 | working | All fourteen phenomenon queries return relevant expected products in top4 with mechanism explanations through full-catalogue public search E14; genuine fixture official tests E8. Page display remains absent. |
 | AC-4 | working | E14 public full-catalogue search returns four distinct real products for every manual case, including nonsense, whitespace and novel values; fallback cards have honest popular/no-sales-data reasons. Entire corpus/random fixture property checks pass E8. HTTP serving remains absent. |
-| AC-5 | broken | E14/E8 validate CSP5.0 ahead of4.0 and selected price/URL/term/count/new-licence evidence. Unknown constraints are stated, not inferred. Explicit Microsoft365 plans and absent perpetual Office suite identity still broaden E12/E14, assigned T-1105; independent full SKU-compliance audit T-1035 remains open. |
+| AC-5 | broken | E14 fails CSP version selection: «крипто про csp 5.0» and «КриптоПро CSP версии 5» select SKU197905 explicitly named CSP4.0. Returned version=unknown is an incorrect classification of known contradictory title evidence, not proof of missing support. T-1123 owns the version/year fix. Selected price/URL bindings and specific Kaspersky term/count cases hold; these do not establish general constraint compliance. Suite specificity remains T-1105. |
 | AC-6 | working | Final recommend() E9: Astra four products in three categories, dated sources/reasons/caveats; Office→МойОфис group:344604 and Р7 group:222227. Endpoint/category integrity tests pass E8. Task complements, not certified compatibility. Display integration remains F7/T-1014. |
 | AC-7 | working | Feed, active-expiry, freshness and selected-SKU identity gates pass E1/E8/E9. Twenty genuine fixture discounts. T-1092 now merged: explicit version/licence/edition/OS requires independent consistent SKU evidence. Commercial observations remain empty; no real competitor saving claimed. Live attachment remains F7. |
 | AC-8 | broken | Full-index suggestions E13 work for all six prefixes and first letter. Initial240calls p9513.613333ms E10; post-merge60calls p9515.903250ms E15. Cold timings separate. HTTP /suggest still404,T-1014. |
@@ -72,7 +75,7 @@ entry point. Browser captures use the actual demo, without synthetic responses.
 | --- | --- | --- |
 | F1 index | working | Streaming/grouping/JSON/FTS build implemented; resource/full-source scope stated separately at E7. |
 | F2 understanding | broken | Public interpretation E11 and E12 works for organiser cases and corrected absent Common. Named-software/platform fixes verified E12. Microsoft365/perpetual Office qualifiers still widen contradictory families T-1105; punctuation layout T-1085 and switch recall T-1107 remain open. |
-| F3 ranking | working | T-1009 now merged. Public full-catalogue cards, FTS/scoring, variants, reasons and honest fallback observed E14. Family-identity gaps remain F2/T-1105; API assembly F7. |
+| F3 ranking | broken | Public cards, FTS, explanations and fallback are observed E14, but CSP5/5.0 selects explicitly contradictory4.0 SKU197905 as version=unknown; T-1123 owns version/year selection. Family identity remains T-1105, API assembly F7. Price/URL agreement does not prove a matching licence. |
 | F4 recommendations | working | Sourced cards, five task templates, feed badges and selected-SKU comparison gates work E1/E9. Response isolation T-1082 and commercial identity T-1092 are merged. Runtime page attachment remains absent F7. |
 | F5 suggestions | broken | Public grouped suggestions and benchmark work E10; GET /suggest missing E2, T-1014. |
 | F6 analytics | missing | Catalogue diagnostics and financial model components work E9; integrated five-section HTML missing T-1013. |
@@ -101,8 +104,8 @@ does not imply runtime compliance.
 | F2 hard version/year/term/users/devices/OS/new/renewal extracted before fuzzy | working | E11 extracts CSP v5.0,36months,17devices,renewal; Office2024,13users,macOS; original constraints survive corrected absent Common. This covers numeric/OS/licence fields, not every plan identity or selected-SKU compliance. |
 | F2 optional JSON-schema LLM, pluggable provider/env, timeout/rules fallback | missing | Optional provider absent. Mandatory offline/no-key rules work E1/E5. |
 | F3 exact entities + weighted BM25 name>vendor>alias>category>description + fuzzy candidates | working | Merged public search uses exact/scoped entities and corrected fuzzy identities plus real weighted SQLite FTS. E14 uses the owned full index; in-memory/JSON-only/FTS controls pass E8. |
-| F3 explainable exact>alias>typo>FTS>optional semantic score; intent, constraints, stock and known price components | working | E14 cards retain score/components and explanations; tier ordering/constraints/stock/price regressions pass E8. Optional embeddings absent. |
-| F3 deduplicated products, variants within card, matching selected SKU and price “от”/unknown | working | E14 public cards have distinct keys and ordered SKU variants; selected price/URL agree with listed variant. Supported numeric constraints match, unknown/conflicting evidence explicitly flagged. Visual price labels/selector remain T-1014. |
+| F3 explainable exact>alias>typo>FTS>optional semantic score; intent, constraints, stock and known price components | broken | Score components and reasons are present E14, but CSP4.0 selected for5/5.0 is incorrectly scored as version=unknown despite explicit title evidence. Constraint scoring/compliance fails; T-1123. Other stock/price/tier observations and passing fixture tests do not override this full-catalogue failure. Optional embeddings absent. |
+| F3 deduplicated products, variants within card, matching selected SKU and price “от”/unknown | broken | E14 has distinct product keys and selected price/URL matching the listed SKU. That SKU is197905, explicitly CSP4.0, for both5.0 and integer5 requests: matching-version selection fails, while the response incorrectly labels the known contradiction unknown. T-1123 owns the fix. Specific Kaspersky term/count successes do not establish general numeric compliance; visual selector remains T-1014. |
 | F3 ≥4 distinct real products for every nonempty query; exact/alternative/compatible/popular sections and reason per card | working | Public search E14 supplies at least4 distinct real cards with sections/reasons; nonsense yields popular fallback with no invented match/popularity. Separate alternatives/complements work E9; combined HTTP/page assembly remains missing F7. |
 | F4 certified compatibility only from certificate/matrix; no “frequently bought” without order data | working | Static knowledge makes no unsupported claim E1; runtime matrix/version/platform/SKU gating tests pass E8. No order data received. |
 | F4 five templates with reasons: OS/office/AV/backup, CSP/token, remote access, backup/storage, scanner/endpoint | working | Source-backed YAML, real endpoints/category membership and reason/caveat tests E1. Task suggestions do not certify installation compatibility. |
@@ -173,12 +176,15 @@ T-1014, evaluation/search timing T-1012, analytics T-1013, README/pitch T-1015,
 independent SKU audit T-1035, genuine website cohort/screenshot T-1036,
 native focus edges T-1083, raw layout punctuation T-1085, Microsoft365 and
 perpetual Office qualifier specificity T-1105, vendor-prefixed switches T-1107,
-baseline row validation T-1108. Audits T-1066/T-1067/T-1088/T-1090/T-1094/T-1097/T-1098
+baseline row validation T-1108, selected-SKU version/year selection T-1123. Audits T-1066/T-1067/T-1088/T-1090/T-1094/T-1097/T-1098
 cover their published scopes; merged/completed status is in the final board. No duplicate defect is submitted.
 
 Fresh Office2021 HomeBusiness reproduction and2024 canonical control are
 retained E12. Lead message1534 explicitly assigned this case to updated T-1105.
 The existing Microsoft365 issue and switch omissions are likewise already owned.
+Review independently identified the retained CSP4.0-for5.0/5 failure; T-1123
+already owns its product fix. Raw observations are retained unchanged; an unknown
+runtime label cannot turn explicit contradictory SKU title evidence into uncertainty.
 T-1082/T-1084/T-1092/T-1093 fixes are merged and are not listed as open defects.
 
 DEFECTS: none

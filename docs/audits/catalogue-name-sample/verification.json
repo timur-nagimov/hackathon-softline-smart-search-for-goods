@@ -1,0 +1,23 @@
+{
+  "expected_message": 2454,
+  "producer": "A-1250/T-1249",
+  "producer_build_revision": "c7b4f24",
+  "feed_acquired": "2026-11-26",
+  "catalogue_date": "2026-11-25 14:12",
+  "source_url": "https://drive.usercontent.google.com/download?id=1l0PIJWQ6u7nwymZhp-A2tVTTkg7ugg2E&export=download&confirm=t",
+  "expected": {
+    "feed.xml": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+    "index/products.json": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+    "index/search.sqlite3": "68f6deaae6e917a30c1e9ddffeb55a0606e08544b29d4f10b3d57925c89b04c6",
+    "index/metadata.json": "9802bf329bbd46a135651d55b30c69b2efd4e511e309c9312bc480614e61c7ef"
+  },
+  "observed": {
+    "feed.xml": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+    "index/products.json": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+    "index/search.sqlite3": "68f6deaae6e917a30c1e9ddffeb55a0606e08544b29d4f10b3d57925c89b04c6",
+    "index/metadata.json": "9802bf329bbd46a135651d55b30c69b2efd4e511e309c9312bc480614e61c7ef"
+  },
+  "ordinary_consumer_copy": true,
+  "sqlite_integrity": "ok",
+  "fts_products": 12538
+}

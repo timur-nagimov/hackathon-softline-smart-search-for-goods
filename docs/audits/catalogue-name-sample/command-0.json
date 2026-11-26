@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "uv",
+    "run",
+    "--offline",
+    "--no-sync",
+    "python",
+    "-m",
+    "search.audit_reachability",
+    "--index",
+    "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/data/catalogue-name-sample/index",
+    "--limit",
+    "10",
+    "--offset",
+    "0",
+    "--output",
+    "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/docs/audits/catalogue-name-sample/report-0.json",
+    "--raw-output",
+    "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/docs/audits/catalogue-name-sample/raw-0.json"
+  ],
+  "PYTHONHASHSEED": "0",
+  "returncode": 0,
+  "stdout": "{\"status\": \"observed\", \"output\": \"/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/docs/audits/catalogue-name-sample/report-0.json\", \"summary\": {\"selected_rows\": 10, \"observed_rows\": 10, \"unscored_rows\": 0, \"selected_collision_rows\": 0, \"self_hit1\": {\"numerator\": 10, \"denominator\": 10, \"rate\": 1.0}, \"self_recall4\": {\"numerator\": 10, \"denominator\": 10, \"rate\": 1.0}, \"unambiguous_self_hit1\": {\"numerator\": 10, \"denominator\": 10, \"rate\": 1.0}, \"unambiguous_self_recall4\": {\"numerator\": 10, \"denominator\": 10, \"rate\": 1.0}}}\n",
+  "stderr": ""
+}

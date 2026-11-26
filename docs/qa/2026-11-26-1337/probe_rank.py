@@ -47,7 +47,14 @@ def main():
             "cards": [{
                 **{k: v for k, v in card.items() if k != "variants"},
                 "variant_count": len(card["variants"]),
-                "first_six_variants": card["variants"][:6],
+                "first_six_variants": [
+                    {k: v[k] for k in ("sku", "name", "price", "url")}
+                    for v in card["variants"][:6]
+                ],
+                "selected_variant": next((
+                    {k: v[k] for k in ("sku", "name", "price", "url", "params", "description")}
+                    for v in card["variants"] if v["sku"] == card["selected_sku"]
+                ), None),
                 "selected_price_and_url_match": any(
                     v["sku"] == card["selected_sku"] and v["price"] == card["price"]
                     and v["url"] == card["url"] for v in card["variants"]

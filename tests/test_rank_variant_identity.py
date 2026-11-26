@@ -143,6 +143,112 @@ def test_synthetic_repeated_parameters_preserve_all_numeric_identity_evidence(
     assert product.variants[0].params == params
 
 
+@pytest.mark.parametrize(
+    "requested,wrong,key,target",
+    [("7.3", "6.2", "version", "Astra Linux 1.8"), ("2027", "2025", "year", "Windows Server 2025")],
+)
+@pytest.mark.parametrize("params_known", [True, False])
+@pytest.mark.parametrize("qualifier", ["для", "for", "совместимо с", "compatible with"])
+def test_synthetic_compatibility_target_does_not_conflict_with_purchased_identity(
+    requested, wrong, key, target, params_known, qualifier
+):
+    def params(value):
+        return [parameter(value if params_known else "другое или отсутствует")]
+
+    product = Product(
+        "synthetic:vault",
+        "Synthetic Vault",
+        variants=[
+            synthetic_variant(
+                "wrong", f"Synthetic Vault {wrong}", params(wrong), available=True, price=1
+            ),
+            synthetic_variant(
+                "correct",
+                f"Synthetic Vault {requested} {qualifier} {target}",
+                params(requested),
+                available=True,
+                price=90,
+            ),
+        ],
+    )
+    card = search(f"Synthetic Vault {requested}", [product])["results"][0]
+    assert card["selected_sku"] == "correct"
+    assert card["constraint_status"] == {key: "match"}
+    assert [v["sku"] for v in card["variants"]] == ["correct", "wrong"]
+    assert card["price"] == 90
+
+
+@pytest.mark.parametrize(
+    "requested,key,target",
+    [("7.3", "version", "Astra Linux 7.3"), ("2027", "year", "Windows Server 2027")],
+)
+def test_synthetic_compatibility_target_alone_cannot_certify_purchased_identity(
+    requested, key, target
+):
+    product = Product(
+        "synthetic:vault",
+        "Synthetic Vault",
+        variants=[
+            synthetic_variant(
+                "unknown", f"Synthetic Vault для {target}", [parameter("не определено")]
+            ),
+        ],
+    )
+    card = search(f"Synthetic Vault {requested}", [product])["results"][0]
+    assert card["constraint_status"] == {key: "unknown"}
+
+
+@pytest.mark.parametrize(
+    "requested,wrong,key", [("7.3", "6.2", "version"), ("2027", "2025", "year")]
+)
+def test_synthetic_repeated_title_identity_conflicts_survive_compatibility_clause(
+    requested, wrong, key
+):
+    product = Product(
+        "synthetic:vault",
+        "Synthetic Vault",
+        variants=[
+            synthetic_variant(
+                "contradictory",
+                f"Synthetic Vault {requested} для Astra Linux 1.8; Synthetic Vault {wrong}",
+                [parameter(requested)],
+            ),
+        ],
+    )
+    card = search(f"Synthetic Vault {requested}", [product])["results"][0]
+    assert card["constraint_status"] == {key: "conflict"}
+
+
+def test_synthetic_non_platform_product_modifier_preserves_actual_year():
+    product = Product(
+        "synthetic:vault",
+        "Synthetic Vault для дома и бизнеса",
+        variants=[
+            synthetic_variant(
+                "current", "Synthetic Vault для дома и бизнеса 2027", [parameter("не определено")]
+            ),
+        ],
+    )
+    card = search("Synthetic Vault для дома и бизнеса 2027", [product])["results"][0]
+    assert card["constraint_status"] == {"year": "match"}
+
+
+def test_synthetic_arbitrary_explicit_compatibility_target_is_not_own_version():
+    product = Product(
+        "synthetic:vault",
+        "Synthetic Vault",
+        variants=[
+            synthetic_variant(
+                "current",
+                "Synthetic Vault 7.3 compatible with Data Engine 16.2",
+                [parameter("7.3")],
+            ),
+        ],
+    )
+    card = search("Synthetic Vault 7.3", [product])["results"][0]
+    assert card["constraint_status"] == {"version": "match"}
+
+
 @pytest.fixture(scope="module")
 def genuine_catalog():
     return parse_feed(Path(__file__).parent / "fixtures/feed_sample.xml")

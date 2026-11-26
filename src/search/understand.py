@@ -6,6 +6,7 @@ from collections.abc import Sequence
 from fractions import Fraction
 from functools import lru_cache
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 from rapidfuzz import fuzz, process
 from rapidfuzz.distance import DamerauLevenshtein
@@ -791,6 +792,109 @@ def _resolve(row: dict, products: Sequence[Product], definitions: dict) -> list[
     return [entity]
 
 
+def _vendor_forms(product: Product) -> set[str]:
+    """Source names and a corroborated catalogue vendor-page slug, never substrings."""
+    names = {normalize(product.vendor), normalize(product.raw_fields.get("vendor", ""))}
+    names |= {" ".join(word for word in name.split() if word not in _LEGAL)
+              for name in tuple(names)}
+    if product.vendor_url:
+        url = urlsplit(product.vendor_url)
+        slug = normalize(unquote(url.path.rstrip("/").rsplit("/", 1)[-1]))
+        # The URL alone cannot invent an alias: its complete token span must
+        # also occur in a supplied vendor name (Dell -> Dell Technologies).
+        if url.scheme in {"http", "https"} and url.netloc and any(
+            _contains(transliterate(name), transliterate(slug)) for name in names
+        ):
+            names.add(slug)
+    return names - {""}
+
+
+def _separate_mentions(query: str, category: str, vendor: str) -> bool:
+    """The category and vendor need independent token spans, including joined names."""
+    words = query.split()
+
+    def spans(phrase):
+        matches = []
+        for start in range(len(words)):
+            for end in range(start + 1, len(words) + 1):
+                if not _match(" ".join(words[start:end]), phrase):
+                    continue
+                if end > start + 1 and (
+                    _match(" ".join(words[start + 1:end]), phrase)
+                    or _match(" ".join(words[start:end - 1]), phrase)
+                ):
+                    break
+                matches.append((start, end))
+                break
+        return matches
+
+    return any(left_end <= right_start or right_end <= left_start
+               for left_start, left_end in spans(category)
+               for right_start, right_end in spans(vendor))
+
+
+def _hardware_vendor_scope(selected: list, candidates: list, query: str,
+                           products: Sequence[Product]) -> list:
+    """Combine a complete-equipment category and an independently sourced vendor."""
+    if not selected or any(
+        e["kind"] not in {"vendor", "category"}
+        or (e["kind"] == "category" and e.get("product_type") != "электроника")
+        for e in selected[0][3]
+    ):
+        return selected
+    hardware = [c for c in candidates if all(
+        e["kind"] == "category" and e.get("product_type") == "электроника" for e in c[3]
+    )]
+    if not hardware:
+        return selected
+    category = max(hardware, key=lambda c: (c[0], c[1]))
+    category_phrase = normalize(category[3][0]["matched"])
+    vendors = [c for c in candidates if all(e["kind"] == "vendor" for e in c[3])
+               and not _match(category_phrase, normalize(c[3][0]["matched"]))]
+    forms = {}
+    sources = set()
+    for product in products:
+        source = (product.vendor, product.vendor_url, product.raw_fields.get("vendor", ""))
+        if product.vendor and source not in sources:
+            sources.add(source)
+            forms.setdefault(product.vendor, set()).update(_vendor_forms(product))
+    for vendor, phrases in forms.items():
+        for phrase in sorted(phrases):
+            if not _match(category_phrase, phrase) and (match := _match(query, phrase)):
+                score, label = match
+                vendors.append((score, len(phrase), label, [{
+                    "kind": "vendor", "vendor": vendor, "name": vendor, "matched": phrase,
+                }], None))
+    vendors = [c for c in vendors if _separate_mentions(
+        query, category_phrase, normalize(c[3][0]["matched"]))]
+    if not vendors:
+        return selected
+    best = max((c[0], c[1]) for c in vendors)
+    vendors = [c for c in vendors if (c[0], c[1]) == best]
+    by_key = {p.product_key: p for p in products}
+    scoped = []
+    seen = set()
+    for candidate in vendors:
+        for vendor in candidate[3]:
+            for entity in category[3]:
+                key = (entity.get("target"), vendor["vendor"])
+                if key in seen or (entity.get("vendor") and entity["vendor"] != vendor["vendor"]):
+                    continue
+                seen.add(key)
+                members = [by_key[k] for k in entity["product_keys"]
+                           if by_key[k].vendor == vendor["vendor"]]
+                scoped.append({**entity, "vendor": vendor["vendor"],
+                               "product_keys": [p.product_key for p in members],
+                               "category_ids": list(dict.fromkeys(
+                                   c for p in members for c in p.category_ids))})
+    if not scoped:
+        return selected
+    # Retain both mechanisms and any curated alias provenance without adding a
+    # standalone vendor entity that could widen an empty category intersection.
+    return [(*category[:3], scoped, category[4]),
+            *((c[0], c[1], c[2], [], c[4]) for c in vendors)]
+
+
 def understand(
     query: str, products: Sequence[Product], knowledge_dir: str | Path = "knowledge"
 ) -> QueryUnderstanding:
@@ -940,6 +1044,7 @@ def _understand(
         for entity in entities:
             entity["matched"] = row["source"]
         candidates.append((score, len(phrase), label, entities, row))
+    scope_candidates = candidates
     # Prefer the most specific exact expression; corrections cannot override exact vocabulary.
     candidates = _prefer_specific(candidates, entity_text, recognized)
     candidates, qualified_family = _qualified_families(
@@ -973,8 +1078,10 @@ def _understand(
             return result
     if candidates:
         top = candidates[0]
-        selected = [top]
-        if not edition:
+        selected = _hardware_vendor_scope([top], scope_candidates, entity_text, products)
+        if not edition and not any(
+            e["kind"] == "category" and e.get("vendor") for e in selected[0][3]
+        ):
             selected = _named_before_generic(top, identity, products, rows, definitions) or selected
         # Keep an exact historical product first and the directed rename as separate evidence.
         selected.extend(

@@ -156,8 +156,61 @@ def _product_edition(product: Product, requested: str) -> str:
     return "unknown"
 
 
+def _user_capacity(variant: Variant) -> tuple[int, int] | None:
+    """Intersect genuine seat evidence; customer types are not numeric capacity."""
+    capacities = []
+    for p in variant.params:
+        name = normalize(p["name"])
+        if not re.search(r"пользовател|users?|человек", name):
+            continue
+        value = p["value"].casefold().strip()
+        match = re.fullmatch(
+            r"(?:(от|до)\s+)?(\d+)(?:\s*(?:[-–—]|до)\s*(\d+))?"
+            r"(?:\s*(?:users?|пользовател(?:ь|я|ей|и)|человек(?:а)?)\.?)?", value
+        )
+        if not match or int(match[2]) <= 0:
+            # A nonempty placeholder/customer type cannot suppress title proof.
+            continue
+        low = int(match[2])
+        high = int(match[3]) if match[3] else low
+        if not match[3] and (match[1] == "до" or "до" in name.split()):
+            low = 1
+        capacities.append((low, high))
+
+    # Keep each title statement separately: 7 users and 17 users are two
+    # conflicting exact counts, whereas 7-17 users is an explicit interval.
+    for match in re.finditer(
+        r"(?<![\w.,+/\-])(?:(от|до)\s+)?(\d+)"
+        r"(?:\s*(?:[-–—]|до)\s*(\d+))?\s*"
+        r"(?:пользовател\w*|users?|человек\w*)\b", variant.name.casefold()
+    ):
+        low = int(match[2])
+        high = int(match[3]) if match[3] else low
+        if low > 0:
+            capacities.append((1 if match[1] == "до" and not match[3] else low, high))
+
+    for low, high in re.findall(
+        r"(?:пользовател\w*|users?|человек\w*) от (\d+) до (\d+)",
+        normalize(variant.description),
+    ):
+        capacities.append((int(low), int(high)))
+
+    # A combined licence explicitly covers users as well as PCs/devices.
+    for number in re.findall(
+        r"(?<![\w.])(\d+) пк мобильных устройств пользователей\b", normalize(variant.name)
+    ):
+        if int(number) > 0:
+            capacities.append((int(number), int(number)))
+    if not capacities:
+        return None
+    # Disjoint evidence yields low > high and therefore conflicts for any count.
+    return max(low for low, _ in capacities), min(high for _, high in capacities)
+
+
 def _capacity(variant: Variant, key: str) -> tuple[int, int] | None:
-    pattern = r"пользовател|users?|человек" if key == "users" else r"устройств|узл|devices?|пк"
+    if key == "users":
+        return _user_capacity(variant)
+    pattern = r"устройств|узл|devices?|пк"
     parameters = [p for p in variant.params if re.search(pattern, normalize(p["name"]))]
     values = " ".join(normalize(p["value"]) for p in parameters)
     range_match = re.search(rf"(?:{pattern})\w* от (\d+) до (\d+)", normalize(variant.description))
@@ -166,10 +219,7 @@ def _capacity(variant: Variant, key: str) -> tuple[int, int] | None:
     if not values:
         # Feed SKU titles often carry coverage when the dedicated parameter is absent.
         name = normalize(variant.name)
-        if key == "users":
-            pattern = r"пользовател\w*|users?|человек\w*"
-        else:
-            pattern = r"компьютер\w*|устройств\w*|узл\w*|devices?|пк"
+        pattern = r"компьютер\w*|устройств\w*|узл\w*|devices?|пк"
         match = re.search(rf"(\d+)(?:\s+(\d+))?\s+(?:{pattern})\b", name)
         if not match:
             # A combined ПК/мобильных устройств/пользователей licence covers both.
@@ -182,6 +232,36 @@ def _capacity(variant: Variant, key: str) -> tuple[int, int] | None:
         return min(numbers), max(numbers)
     upper_bound = any("до" in normalize(p["name"]) for p in parameters)
     return (1, numbers[0]) if upper_bound or "до" in values else (numbers[0], numbers[0])
+
+
+def _duration_status(variant: Variant, requested: int) -> str:
+    # Preserve raw decimal separators: normalization can erase a leading dot or
+    # comma. Only a complete integer with a recognized term unit proves months.
+    values = [
+        p["value"] + " " + (p.get("unit") or "")
+        for p in variant.params
+        if normalize(p["name"]) == "срок действия"
+        and (p["value"] + (p.get("unit") or "")).strip()
+    ] or [variant.name]
+    observed = set()
+    fractional = False
+    perpetual = False
+    for value in values:
+        value = value.casefold()
+        perpetual |= "бессроч" in value or "perpetual" in value
+        for number, unit in re.findall(
+            r"(?<![\w.,+/\-])(\d+(?:[.,]\d+)*|[.,]\d+)\s*"
+            r"(мес(?:яц(?:а|ев|ы)?)?|months?|год(?:а|ов)?|лет|years?)\b", value
+        ):
+            if "." in number or "," in number:
+                fractional = True
+                continue
+            observed.add(int(number) * (1 if unit.startswith(("мес", "month")) else 12))
+    if perpetual or observed - {requested}:
+        return "conflict"
+    if observed and not fractional:
+        return "match"
+    return "unknown"
 
 
 def _constraint_status(variant: Variant, constraints: dict) -> dict[str, str]:
@@ -222,13 +302,7 @@ def _constraint_status(variant: Variant, constraints: dict) -> dict[str, str]:
         elif key == "edition":
             verdict = _variant_edition(variant, requested)
         elif key == "duration_months":
-            values = _values(variant, r"^срок действия$") or name
-            match = re.search(r"(\d+)\s*(мес\w*|month\w*|год\w*|лет|year\w*)", values)
-            if match:
-                months = int(match[1]) * (1 if match[2].startswith(("мес", "month")) else 12)
-                verdict = "match" if months == requested else "conflict"
-            elif "бессроч" in values or "perpetual" in values:
-                verdict = "conflict"
+            verdict = _duration_status(variant, requested)
         elif key in {"users", "devices"}:
             capacity = _capacity(variant, key)
             if capacity:

@@ -132,12 +132,13 @@ def test_a3_windows_server_source_is_narrower_than_server_software(catalog, quer
 
 
 @pytest.mark.parametrize("family", ["VM", "SIEM"])
-def test_a3_explicit_security_family_and_constraints_survive(catalog, family):
-    # Synthetic availability isolates family resolution from the fixture's omissions.
+def test_a3_explicit_security_family_and_constraints_survive(family):
+    # Isolated synthetic availability keeps this source-payload check independent of
+    # whether a supplied full catalogue has another exact name for the same family.
     product = Product(f"synthetic:{family}", f"MaxPatrol {family} 2.0", "Positive Technologies")
     result = understand(
         f"max patrol {family} на Linux для 7 устройств на 3 года продление",
-        [*catalog, product],
+        [Product("group:437421", "MaxPatrol EPP"), product],
     )
     assert product_keys(result) == {product.product_key}
     assert result.constraints == {

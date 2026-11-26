@@ -1,6 +1,7 @@
 """Commercial evidence gates; no acquisition and no trust in importer approval."""
 
 import json
+import re
 from datetime import UTC, datetime, timedelta
 from math import isfinite
 from pathlib import Path
@@ -66,7 +67,7 @@ def _known(value):
 
 
 _CONFIG_PARAMS = {
-    "duration_months": ("duration_months", "Срок действия (мес.)"),
+    "duration_months": ("duration_months", "Срок действия (мес.)", "Срок действия"),
     "devices": ("devices", "К-во узлов"),
     "users": ("users", "К-во пользователей до"),
     "version": ("version", "Версия"),
@@ -75,6 +76,55 @@ _CONFIG_PARAMS = {
     "os": ("os", "ОС", "Операционная система"),
 }
 _IDENTITY_FIELDS = ("version", "license_type", "edition", "os")
+_DURATION_UNITS = {
+    **dict.fromkeys(("мес", "мес.", "месяц", "месяца", "месяцев", "month", "months"), 1),
+    **dict.fromkeys(("г", "г.", "год", "года", "лет", "year", "years"), 12),
+}
+
+
+def _duration_months(value, unit=None, *, require_unit=False):
+    """Only a complete positive count with explicit/field-defined units is evidence."""
+    suffix = None
+    if isinstance(value, str):
+        match = re.fullmatch(r"([0-9]+)\s*([a-zа-яё]+\.?)?", value.strip().casefold())
+        if not match:
+            return None
+        count, suffix = int(match[1]), match[2]
+    elif _positive(value) and value == int(value):
+        count = int(value)
+    else:
+        return None
+    factors = []
+    for stated_unit in (suffix, unit):
+        if stated_unit is None:
+            continue
+        if not isinstance(stated_unit, str):
+            return None
+        factor = _DURATION_UNITS.get(stated_unit.strip().casefold())
+        if factor is None:
+            return None
+        factors.append(factor)
+    if count <= 0 or (require_unit and not factors) or len(set(factors)) > 1:
+        return None
+    return count * (factors[0] if factors else 1)
+
+
+def _parameter_value(field, parameter):
+    value = parameter["value"]
+    if field != "duration_months" or value == "not_applicable":
+        return value
+    return _duration_months(
+        value,
+        parameter.get("unit"),
+        require_unit=parameter["name"] == "Срок действия",
+    )
+
+
+def _same_value(field, actual, expected):
+    if field == "duration_months":
+        months = _duration_months(actual)
+        return months is not None and months == _duration_months(expected)
+    return actual == expected or str(actual) == str(expected)
 
 
 def _configuration_matches(offer, variant, row):
@@ -96,13 +146,13 @@ def _configuration_matches(offer, variant, row):
         if not _known(expected):
             return False
         names = (*_CONFIG_PARAMS.get(field, (field,)), bindings.get(field))
-        actual = [p["value"] for p in variant.params if p["name"] in names]
+        actual = [_parameter_value(field, p) for p in variant.params if p["name"] in names]
         if field in catalog:
             actual.append(catalog[field])
         # No precedence: neither a raw override nor an importer-selected parameter
         # can erase contradictory or unknown canonical SKU evidence.
         if not actual or any(
-            not _known(value) or (value != expected and str(value) != str(expected))
+            not _known(value) or not _same_value(field, value, expected)
             for value in actual
         ):
             return False
@@ -148,10 +198,15 @@ def _catalog_matches(offer, product, variant, row, now):
             value = configuration.get(field)
             if not _known(value) or not _known(bindings.get(field)):
                 return False
-            actual = [p["value"] for p in variant.params if p["name"] == bindings[field]]
-            if actual != [value]:
+            actual = [
+                _parameter_value(field, p) for p in variant.params if p["name"] == bindings[field]
+            ]
+            if len(actual) != 1 or not _same_value(field, actual[0], value):
                 return False
-            if field in {"duration_months", "devices", "users"}:
+            if field == "duration_months":
+                if not _same_value(field, offer[field], value):
+                    return False
+            elif field in {"devices", "users"}:
                 if str(offer[field]) != value:
                     return False
         return True
@@ -171,7 +226,7 @@ def _catalog_matches(offer, product, variant, row, now):
     for field, names in aliases.items():
         # Top-level offer terms need the same agreement as explicit configuration:
         # raw evidence supplements canonical parameters; it cannot override them.
-        actual = [p["value"] for p in variant.params if p["name"] in names]
+        actual = [_parameter_value(field, p) for p in variant.params if p["name"] in names]
         if field in configuration:
             actual.append(configuration[field])
         expected = offer[field]
@@ -184,7 +239,7 @@ def _catalog_matches(offer, product, variant, row, now):
                 return False
         elif not actual or any(
             (not _known(value) and not (field == "availability" and isinstance(value, bool)))
-            or (value != expected and str(value) != str(expected))
+            or not _same_value(field, value, expected)
             for value in actual
         ):
             return False

@@ -223,7 +223,10 @@ def genuine_sku_with_synthetic_observation():
     _, _, row = synthetic_comparison()
     identity = {"version": "Орел", "license_type": "Техподдержка"}
     variant.raw_fields["commercial_configuration"] = {
-        **{k: deepcopy(row["own_offer"][k]) for k in (*CAPACITY, "tax", "availability", "conditions")},
+        **{
+            k: deepcopy(row["own_offer"][k])
+            for k in (*CAPACITY, "tax", "availability", "conditions")
+        },
         **identity,
     }
     row.update(product_key=product.product_key, sku=variant.sku)

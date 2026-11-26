@@ -144,7 +144,8 @@ class ProductLinks(HTMLParser):
         classes = set(attrs.get("class", "").split())
         hidden = (
             any(element[1] for element in self.elements)
-            or tag in {"script", "style", "template", "noscript"}
+            or tag in {"head", "link", "meta", "base", "script", "style", "template", "noscript"}
+            or (tag == "input" and attrs.get("type", "").lower() == "hidden")
             or "hidden" in attrs
             or attrs.get("aria-hidden", "").lower() == "true"
             or bool(re.search(
@@ -200,11 +201,14 @@ class ProductLinks(HTMLParser):
             self.current, self.words = attrs.get("href"), []
 
     def handle_data(self, data):
-        if any(element[1] or element[3] for element in self.elements):
+        if any(element[1] for element in self.elements):
             return
         if re.fullmatch(r"smartcaptcha|g-recaptcha|hcaptcha", data.strip(), re.I):
             self.challenge = True
         self.visible_words.append(data)
+        # Chrome can contain visible challenges even though it cannot supply results.
+        if any(element[3] for element in self.elements):
+            return
         if any(element[2] for element in self.elements):
             self.empty_words.append(data)
         if self.current is not None:

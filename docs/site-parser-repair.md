@@ -55,3 +55,21 @@ warning. Runtime code, tests and fixture bytes stayed frozen throughout the chec
 this validation paragraph was added afterward as a documentation-only change.
 Execution on the retained complete original response remains an independent
 lead review step; the source fragments passing here do not establish that result.
+
+The lead subsequently verified the complete original response against submitted
+revision `7487a490bc14aa92c2a93ab1a400fc1bcf9622e7` (agflow #3543/#3544): the
+807390-byte original matched its independently supplied SHA-256 before execution,
+and `parse_results` returned `ok` with all ten expected ordered names, complete
+URLs and null product keys. This is historical evidence for that exact revision.
+
+Review S-1317 then exposed two visibility defects. Product-ineligible chrome
+also excluded visible challenge text, while hidden token inputs and resource
+elements with CAPTCHA IDs could falsely stop a capture. New synthetic tests
+reproduced 42 failures before the repair, including the real `Capture.get` path.
+Challenge text now uses all visible text regardless of product eligibility;
+non-rendered head/resource elements and hidden inputs cannot signal a challenge.
+Product exclusion from chrome stays unchanged. The offline capture regressions
+verify durable stopping after a visible challenge, and two successful requests
+without a stop marker when only invisible metadata accompanies valid results.
+The corrected parser and unchanged baseline/capture/cache regressions pass 217
+focused tests. Complete-body validation must be repeated on the corrected revision.

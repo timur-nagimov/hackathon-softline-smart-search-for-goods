@@ -190,7 +190,8 @@ def test_standalone_captcha_marker_in_visible_chrome_is_detected(wrapper):
 
 @pytest.mark.parametrize("metadata", INVISIBLE_METADATA)
 def test_nonvisible_token_and_resource_metadata_do_not_override_results(metadata):
-    assert parse_results((result_html() + metadata).encode()) == parse_results(result_html().encode())
+    expected = parse_results(result_html().encode())
+    assert parse_results((result_html() + metadata).encode()) == expected
     assert parse_results(metadata.encode()) == ("unavailable_parse", [])
 
 

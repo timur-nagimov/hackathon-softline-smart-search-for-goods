@@ -1,7 +1,9 @@
 """Offline, evidence-preserving query interpretation over the supplied catalogue."""
 
 import re
+import unicodedata
 from collections.abc import Sequence
+from fractions import Fraction
 from functools import lru_cache
 from pathlib import Path
 
@@ -16,7 +18,14 @@ _COUNT = (
     r"(\d+)\s+(пользовател\w*|человек\w*|сотрудник\w*|users?\b|компьютер\w*|"
     r"устройств\w*|пк\b|devices?\b|узл\w*)"
 )
-_TERM = r"(?:на\s+)?(\d+)\s+(год\w*|лет\b|месяц\w*|мес\b|years?\b|months?\b)"
+# Capture the complete number-like span, including malformed decimal syntax, so
+# neither version extraction nor a retry at its numeric suffix can invent a term.
+_TERM = (
+    r"(?<![\w.,/⁄+\-−])(?:на\s*)?"
+    r"((?:[+\-−/⁄]+\s*)?(?:[.,]+\s*)?\d+"
+    r"(?:\s*[.,/⁄+\-−]+\s*\d+)*[.,/⁄+\-−]*(?:e[+\-−]?\d*)?)\s*"
+    r"(год(?:а|у|ов|ом|ами|ах)?|лет|месяц(?:а|ы|ев|у|ем|ами|ах)?|мес|years?|months?)\b"
+)
 _LICENSE_NOUN = r"(?:лиценз\w*|license)"
 _NEW_LICENSE = rf"\b(?:новая|новую|новой|первичная|new)\s+{_LICENSE_NOUN}\b"
 _RENEWAL = r"(?:продлен\w*|renewal|renew)"
@@ -46,7 +55,7 @@ def _vendor_key(name: str) -> str:
     return "".join(word for word in normalize(name).split() if word not in _LEGAL)
 
 
-def _constraints(query: str) -> dict:
+def _constraints(query: str, *, term_query: str | None = None) -> dict:
     result = {}
     # An edition is an identity requirement even when it is absent from the catalogue.
     edition_text = _entity_text(query)
@@ -55,16 +64,23 @@ def _constraints(query: str) -> dict:
     for match in re.finditer(_EDITION, query):
         if not _contains(edition_text, match[0]):
             result["os_edition"] = transliterate(match[0])
-    if match := re.search(r"(?<!\w)\d+\.\d+(?:\.\d+)*(?!\w)", query):
+    # Normalization discards signs and malformed separators. Inspect raw purchase
+    # syntax first; only the remaining text can supply a product version/year.
+    numeric_text = unicodedata.normalize("NFKC", term_query if term_query is not None else query)
+    numeric_text = numeric_text.casefold()
+    version_text = normalize(re.sub(_TERM, " ", numeric_text))
+    if match := re.search(r"(?<!\w)\d+\.\d+(?:\.\d+)*(?!\w)", version_text):
         result["version"] = match[0]
-    elif match := re.search(r"\b(?:версия|версии|version)\s+(\d+)\b", query):
+    elif match := re.search(r"\b(?:версия|версии|version)\s+(\d+)\b", version_text):
         result["version"] = match[1]
-    if match := re.search(r"\b(20\d{2})\b", query):
+    if match := re.search(r"\b(20\d{2})\b", version_text):
         result["year"] = int(match[1])
-    if match := re.search(_TERM, query):
-        result["duration_months"] = int(match[1]) * (
+    if (match := re.search(_TERM, numeric_text)) and re.fullmatch(r"\d+(?:[.,]\d+)?", match[1]):
+        months = Fraction(match[1].replace(",", ".")) * (
             1 if match[2].startswith(("ме", "month")) else 12
         )
+        if months > 0 and months.denominator == 1:
+            result["duration_months"] = months.numerator
     for match in re.finditer(_COUNT, query):
         key = "users" if match[2].startswith(("польз", "человек", "сотруд", "user")) else "devices"
         result[key] = int(match[1])
@@ -797,7 +813,10 @@ def _understand(
     rows = load_knowledge(knowledge_dir) if query.strip() else []
     interpreted = _correct_edition_marker(normalized, rows, products, preserved_constraints or {})
     result = QueryUnderstanding(
-        normalized, constraints={**_constraints(interpreted), **(preserved_constraints or {})}
+        normalized,
+        constraints={
+            **_constraints(interpreted, term_query=query), **(preserved_constraints or {}),
+        },
     )
     if interpreted != normalized:
         result.mechanisms.append("typo")

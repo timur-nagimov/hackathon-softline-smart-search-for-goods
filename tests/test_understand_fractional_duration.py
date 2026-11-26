@@ -71,7 +71,10 @@ def test_a1_a2_genuine_public_search(entry, query, months, version, key):
 
 @pytest.mark.parametrize("value", [
     "0", "0.1", "1,01", "0.3333333333333333", "-1.5", "+1.5",
+    "0.99999999999999999999999999999",
     "1.2.5", "1..5", "1,,5", "1/5", ".5", "1.", "1,", "1 . 5",
+    "--1.5", "- 1.5", "−1.5", "1, 5", "/1.5",
+    "1e2", "1.5e-1", "1.5e", "½", "1⁄5",
 ])
 def test_a2_invalid_or_nonintegral_terms_are_unparsed(entry, value):
     response = entry(f"AnyDesk на {value} года")
@@ -107,6 +110,33 @@ def test_a2_corrected_identity_retains_native_constraints(genuine, term):
     }
 
 
+@pytest.mark.parametrize("order", ["before", "after"])
+def test_a2_layout_with_native_version_and_fractional_term(order):
+    product = Product("synthetic:journal", "Журнал Объект")
+    identity = correct_layout(product.name, "ru_to_en")
+    suffix = "CSP5.0 2024 для 9 пользователей на Linux продление"
+    query = f"на 1,25 года {identity} {suffix}" if order == "before" else (
+        f"{identity} {suffix} на 1,25 года"
+    )
+    result = understand(query, [product])
+    assert result.entities[0]["product_key"] == product.product_key
+    assert result.entities[0]["mechanism"] == "layout"
+    assert result.constraints == {
+        "version": "5.0", "year": 2024, "duration_months": 15,
+        "users": 9, "os": ["Linux"], "license_type": "renewal",
+    }
+
+
+def test_a2_sourced_alias_evidence_survives_fractional_term(genuine):
+    products, _ = genuine
+    original = understand("анидеск", products)
+    result = understand("анидеск на 1,25 года", products)
+    assert result.entities == original.entities
+    assert result.sources == original.sources
+    assert result.sources
+    assert result.constraints == {"duration_months": 15}
+
+
 def test_a2_unavailable_identity_keeps_fractional_term(entry):
     response = entry("Microsoft 365 Business Premium на 1,25 года")
     assert response["understanding"]["constraints"] == {
@@ -129,6 +159,28 @@ def test_a2_unavailable_identity_keeps_fractional_term(entry):
 ])
 def test_a2_native_versions_and_integer_controls(query, expected):
     assert understand(query, []).constraints == expected
+
+
+@pytest.mark.parametrize("term", [
+    "1.25 years", "  1,25   года", "for  1.25 years", "на\t1,25\tгода",
+    "НА １．２５ ГОДА", "1.2500000000000000000000000000 years",
+])
+def test_a2_spacing_case_unicode_and_exact_arithmetic(term):
+    assert understand(f"Prism Ledger {term}", []).constraints == {"duration_months": 15}
+
+
+def test_a2_long_unknown_numeric_text_does_not_stall(tmp_path):
+    # An invalid long number without a unit must not trigger ambiguous span retries.
+    import subprocess
+    import sys
+
+    script = tmp_path / "unknown_numeric.py"
+    script.write_text(
+        "from search.understand import understand\n"
+        "result = understand('1.' * 150 + 'x', [])\n"
+        "assert 'duration_months' not in result.constraints\n"
+    )
+    subprocess.run([sys.executable, str(script)], check=True, timeout=10)
 
 
 def test_a2_selected_sku_uses_existing_term_evidence(tmp_path):

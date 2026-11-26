@@ -6,7 +6,7 @@ from collections.abc import Sequence
 from search.normalize import normalize
 
 # Split the original text first: normalization deliberately removes punctuation.
-_CLAUSES = re.compile(r"[\n\r,;.!?()\[\]{}|]+|\b(?:but|however|но|однако)\b", re.I)
+_CLAUSES = re.compile(r"[\n\r;.!?|]+|\b(?:but|however|но|однако)\b", re.I)
 _NEGATIVE = re.compile(
     r"\b(?:not|no|without|except|excluding|excluded|unsupported|не|нет|без|кроме|"
     r"исключ\w*|неподдерж\w*)\b"

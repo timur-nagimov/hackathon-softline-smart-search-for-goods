@@ -20,6 +20,10 @@ positive evidence. Repeated positive/negative assertions and multiple positive
 edition labels remain unknown. Quoted mentions, `not only` / `не только`, and
 explicit upgrade/transition language also remain unknown. This is deliberately
 bounded evidence parsing, not universal natural-language understanding.
+Semicolons, sentence punctuation, newlines and contrast words bound clauses;
+commas, colons and brackets retain attached qualifiers such as
+`Special Edition (unsupported)`. A negative belonging to an independently
+separated clause without an edition label does not negate a later label.
 
 Nonempty explicit fields are authoritative: unknown fields cannot be repaired
 by a positive title. Only absent or whitespace-only fields permit title fallback.

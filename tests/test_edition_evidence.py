@@ -20,6 +20,8 @@ def test_unambiguous_generic_positive_labels(label):
     "unsupported Special Edition", "Special Edition не поддерживается",
     "исключая Special Edition", "Special Edition исключена", "without Special Edition",
     "not supported for Special Edition", "Special Edition: unsupported",
+    "Special Edition (unsupported)", "Special Edition, excluded",
+    "Special Edition [не поддерживается]", "unsupported: Special Edition",
 ])
 def test_explicit_exclusions_never_confirm_requested_edition(source):
     assert edition_status("Special Edition", [source]) in {"conflict", "unknown"}
@@ -46,13 +48,14 @@ def test_ambiguous_quotes_transitions_and_mixed_clauses_are_unknown(source):
     ["Special Edition", "не только Special Edition"],
 ])
 def test_repeated_fields_preserve_order_and_values(fields):
+    original_fields = fields.copy()
     for ordered in permutations(fields):
         values = list(ordered)
         original = values.copy()
         assert edition_status("Special Edition", values, "Product Special Edition") == "unknown"
         assert values == original
         assert edition_status("Special Edition", values, "Product Special Edition") == "unknown"
-    assert fields == list(fields)
+    assert fields == original_fields
 
 
 def test_repetitions_and_negative_other_edition_do_not_invent_conflicts():

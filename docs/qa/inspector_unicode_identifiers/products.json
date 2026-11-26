@@ -1,0 +1,765 @@
+[
+  {
+    "product_key": "group:caf\u00e9",
+    "name": "SYNTHETIC nfc-nfd left",
+    "vendor": "",
+    "vendor_url": null,
+    "category_ids": [],
+    "category_path": [],
+    "product_type": "\u0441\u043e\u0444\u0442",
+    "variants": [
+      {
+        "sku": "SKU-\u00e9",
+        "name": "SYNTHETIC nfc-nfd left variant 0",
+        "url": "https://example.test/synthetic/0/0",
+        "price": 10,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": false,
+        "params": [
+          {
+            "name": "Synthetic source position",
+            "value": "0",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {
+          "synthetic": true,
+          "source_position": 0
+        }
+      },
+      {
+        "sku": "SKU-e\u0301",
+        "name": "SYNTHETIC nfc-nfd left variant 1",
+        "url": "https://example.test/synthetic/0/1",
+        "price": 11,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Synthetic source position",
+            "value": "1",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {
+          "synthetic": true,
+          "source_position": 1
+        }
+      },
+      {
+        "sku": "SKU A",
+        "name": "SYNTHETIC nfc-nfd left variant 2",
+        "url": "https://example.test/synthetic/0/2",
+        "price": 12,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": false,
+        "params": [
+          {
+            "name": "Synthetic source position",
+            "value": "2",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {
+          "synthetic": true,
+          "source_position": 2
+        }
+      },
+      {
+        "sku": "SKU\u00a0A",
+        "name": "SYNTHETIC nfc-nfd left variant 3",
+        "url": "https://example.test/synthetic/0/3",
+        "price": 13,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Synthetic source position",
+            "value": "3",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {
+          "synthetic": true,
+          "source_position": 3
+        }
+      },
+      {
+        "sku": "SKU-A",
+        "name": "SYNTHETIC nfc-nfd left variant 4",
+        "url": "https://example.test/synthetic/0/4",
+        "price": 14,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": false,
+        "params": [
+          {
+            "name": "Synthetic source position",
+            "value": "4",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {
+          "synthetic": true,
+          "source_position": 4
+        }
+      },
+      {
+        "sku": "SKU-\u200bA",
+        "name": "SYNTHETIC nfc-nfd left variant 5",
+        "url": "https://example.test/synthetic/0/5",
+        "price": 15,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Synthetic source position",
+            "value": "5",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {
+          "synthetic": true,
+          "source_position": 5
+        }
+      },
+      {
+        "sku": "SKU-\u200dA",
+        "name": "SYNTHETIC nfc-nfd left variant 6",
+        "url": "https://example.test/synthetic/0/6",
+        "price": 16,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": false,
+        "params": [
+          {
+            "name": "Synthetic source position",
+            "value": "6",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {
+          "synthetic": true,
+          "source_position": 6
+        }
+      },
+      {
+        "sku": "SKU-\u0410",
+        "name": "SYNTHETIC nfc-nfd left variant 7",
+        "url": "https://example.test/synthetic/0/7",
+        "price": 17,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Synthetic source position",
+            "value": "7",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {
+          "synthetic": true,
+          "source_position": 7
+        }
+      }
+    ],
+    "min_price": null,
+    "available": false,
+    "picture": null,
+    "description": "",
+    "raw_fields": {
+      "synthetic": true,
+      "case": "nfc-nfd",
+      "side": "left"
+    }
+  },
+  {
+    "product_key": "group:cafe\u0301",
+    "name": "SYNTHETIC nfc-nfd right",
+    "vendor": "",
+    "vendor_url": null,
+    "category_ids": [],
+    "category_path": [],
+    "product_type": "\u0441\u043e\u0444\u0442",
+    "variants": [
+      {
+        "sku": "SKU-1",
+        "name": "SYNTHETIC nfc-nfd right variant 0",
+        "url": "https://example.test/synthetic/1/0",
+        "price": 10,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": false,
+        "params": [
+          {
+            "name": "Synthetic source position",
+            "value": "0",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {
+          "synthetic": true,
+          "source_position": 0
+        }
+      }
+    ],
+    "min_price": null,
+    "available": false,
+    "picture": null,
+    "description": "",
+    "raw_fields": {
+      "synthetic": true,
+      "case": "nfc-nfd",
+      "side": "right"
+    }
+  },
+  {
+    "product_key": "group:space A",
+    "name": "SYNTHETIC interior-nbsp left",
+    "vendor": "",
+    "vendor_url": null,
+    "category_ids": [],
+    "category_path": [],
+    "product_type": "\u0441\u043e\u0444\u0442",
+    "variants": [
+      {
+        "sku": "SKU-2",
+        "name": "SYNTHETIC interior-nbsp left variant 0",
+        "url": "https://example.test/synthetic/2/0",
+        "price": 10,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": false,
+        "params": [
+          {
+            "name": "Synthetic source position",
+            "value": "0",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {
+          "synthetic": true,
+          "source_position": 0
+        }
+      }
+    ],
+    "min_price": null,
+    "available": false,
+    "picture": null,
+    "description": "",
+    "raw_fields": {
+      "synthetic": true,
+      "case": "interior-nbsp",
+      "side": "left"
+    }
+  },
+  {
+    "product_key": "group:space\u00a0A",
+    "name": "SYNTHETIC interior-nbsp right",
+    "vendor": "",
+    "vendor_url": null,
+    "category_ids": [],
+    "category_path": [],
+    "product_type": "\u0441\u043e\u0444\u0442",
+    "variants": [
+      {
+        "sku": "SKU-3",
+        "name": "SYNTHETIC interior-nbsp right variant 0",
+        "url": "https://example.test/synthetic/3/0",
+        "price": 10,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": false,
+        "params": [
+          {
+            "name": "Synthetic source position",
+            "value": "0",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {
+          "synthetic": true,
+          "source_position": 0
+        }
+      }
+    ],
+    "min_price": null,
+    "available": false,
+    "picture": null,
+    "description": "",
+    "raw_fields": {
+      "synthetic": true,
+      "case": "interior-nbsp",
+      "side": "right"
+    }
+  },
+  {
+    "product_key": "group:tail",
+    "name": "SYNTHETIC trailing-nbsp left",
+    "vendor": "",
+    "vendor_url": null,
+    "category_ids": [],
+    "category_path": [],
+    "product_type": "\u0441\u043e\u0444\u0442",
+    "variants": [
+      {
+        "sku": "SKU-4",
+        "name": "SYNTHETIC trailing-nbsp left variant 0",
+        "url": "https://example.test/synthetic/4/0",
+        "price": 10,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": false,
+        "params": [
+          {
+            "name": "Synthetic source position",
+            "value": "0",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {
+          "synthetic": true,
+          "source_position": 0
+        }
+      }
+    ],
+    "min_price": null,
+    "available": false,
+    "picture": null,
+    "description": "",
+    "raw_fields": {
+      "synthetic": true,
+      "case": "trailing-nbsp",
+      "side": "left"
+    }
+  },
+  {
+    "product_key": "group:tail\u00a0",
+    "name": "SYNTHETIC trailing-nbsp right",
+    "vendor": "",
+    "vendor_url": null,
+    "category_ids": [],
+    "category_path": [],
+    "product_type": "\u0441\u043e\u0444\u0442",
+    "variants": [
+      {
+        "sku": "SKU-5",
+        "name": "SYNTHETIC trailing-nbsp right variant 0",
+        "url": "https://example.test/synthetic/5/0",
+        "price": 10,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": false,
+        "params": [
+          {
+            "name": "Synthetic source position",
+            "value": "0",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {
+          "synthetic": true,
+          "source_position": 0
+        }
+      }
+    ],
+    "min_price": null,
+    "available": false,
+    "picture": null,
+    "description": "",
+    "raw_fields": {
+      "synthetic": true,
+      "case": "trailing-nbsp",
+      "side": "right"
+    }
+  },
+  {
+    "product_key": "group:zeroA",
+    "name": "SYNTHETIC zero-width-space left",
+    "vendor": "",
+    "vendor_url": null,
+    "category_ids": [],
+    "category_path": [],
+    "product_type": "\u0441\u043e\u0444\u0442",
+    "variants": [
+      {
+        "sku": "SKU-6",
+        "name": "SYNTHETIC zero-width-space left variant 0",
+        "url": "https://example.test/synthetic/6/0",
+        "price": 10,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": false,
+        "params": [
+          {
+            "name": "Synthetic source position",
+            "value": "0",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {
+          "synthetic": true,
+          "source_position": 0
+        }
+      }
+    ],
+    "min_price": null,
+    "available": false,
+    "picture": null,
+    "description": "",
+    "raw_fields": {
+      "synthetic": true,
+      "case": "zero-width-space",
+      "side": "left"
+    }
+  },
+  {
+    "product_key": "group:zero\u200bA",
+    "name": "SYNTHETIC zero-width-space right",
+    "vendor": "",
+    "vendor_url": null,
+    "category_ids": [],
+    "category_path": [],
+    "product_type": "\u0441\u043e\u0444\u0442",
+    "variants": [
+      {
+        "sku": "SKU-7",
+        "name": "SYNTHETIC zero-width-space right variant 0",
+        "url": "https://example.test/synthetic/7/0",
+        "price": 10,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": false,
+        "params": [
+          {
+            "name": "Synthetic source position",
+            "value": "0",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {
+          "synthetic": true,
+          "source_position": 0
+        }
+      }
+    ],
+    "min_price": null,
+    "available": false,
+    "picture": null,
+    "description": "",
+    "raw_fields": {
+      "synthetic": true,
+      "case": "zero-width-space",
+      "side": "right"
+    }
+  },
+  {
+    "product_key": "group:joinA",
+    "name": "SYNTHETIC zero-width-joiner left",
+    "vendor": "",
+    "vendor_url": null,
+    "category_ids": [],
+    "category_path": [],
+    "product_type": "\u0441\u043e\u0444\u0442",
+    "variants": [
+      {
+        "sku": "SKU-8",
+        "name": "SYNTHETIC zero-width-joiner left variant 0",
+        "url": "https://example.test/synthetic/8/0",
+        "price": 10,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": false,
+        "params": [
+          {
+            "name": "Synthetic source position",
+            "value": "0",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {
+          "synthetic": true,
+          "source_position": 0
+        }
+      }
+    ],
+    "min_price": null,
+    "available": false,
+    "picture": null,
+    "description": "",
+    "raw_fields": {
+      "synthetic": true,
+      "case": "zero-width-joiner",
+      "side": "left"
+    }
+  },
+  {
+    "product_key": "group:join\u200dA",
+    "name": "SYNTHETIC zero-width-joiner right",
+    "vendor": "",
+    "vendor_url": null,
+    "category_ids": [],
+    "category_path": [],
+    "product_type": "\u0441\u043e\u0444\u0442",
+    "variants": [
+      {
+        "sku": "SKU-9",
+        "name": "SYNTHETIC zero-width-joiner right variant 0",
+        "url": "https://example.test/synthetic/9/0",
+        "price": 10,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": false,
+        "params": [
+          {
+            "name": "Synthetic source position",
+            "value": "0",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {
+          "synthetic": true,
+          "source_position": 0
+        }
+      }
+    ],
+    "min_price": null,
+    "available": false,
+    "picture": null,
+    "description": "",
+    "raw_fields": {
+      "synthetic": true,
+      "case": "zero-width-joiner",
+      "side": "right"
+    }
+  },
+  {
+    "product_key": "group:PAY",
+    "name": "SYNTHETIC latin-cyrillic left",
+    "vendor": "",
+    "vendor_url": null,
+    "category_ids": [],
+    "category_path": [],
+    "product_type": "\u0441\u043e\u0444\u0442",
+    "variants": [
+      {
+        "sku": "SKU-10",
+        "name": "SYNTHETIC latin-cyrillic left variant 0",
+        "url": "https://example.test/synthetic/10/0",
+        "price": 10,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": false,
+        "params": [
+          {
+            "name": "Synthetic source position",
+            "value": "0",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {
+          "synthetic": true,
+          "source_position": 0
+        }
+      }
+    ],
+    "min_price": null,
+    "available": false,
+    "picture": null,
+    "description": "",
+    "raw_fields": {
+      "synthetic": true,
+      "case": "latin-cyrillic",
+      "side": "left"
+    }
+  },
+  {
+    "product_key": "group:P\u0410Y",
+    "name": "SYNTHETIC latin-cyrillic right",
+    "vendor": "",
+    "vendor_url": null,
+    "category_ids": [],
+    "category_path": [],
+    "product_type": "\u0441\u043e\u0444\u0442",
+    "variants": [
+      {
+        "sku": "SKU-11",
+        "name": "SYNTHETIC latin-cyrillic right variant 0",
+        "url": "https://example.test/synthetic/11/0",
+        "price": 10,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": false,
+        "params": [
+          {
+            "name": "Synthetic source position",
+            "value": "0",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {
+          "synthetic": true,
+          "source_position": 0
+        }
+      }
+    ],
+    "min_price": null,
+    "available": false,
+    "picture": null,
+    "description": "",
+    "raw_fields": {
+      "synthetic": true,
+      "case": "latin-cyrillic",
+      "side": "right"
+    }
+  },
+  {
+    "product_key": "url:https://example.test/%C3%A9",
+    "name": "SYNTHETIC url-escape-case left",
+    "vendor": "",
+    "vendor_url": null,
+    "category_ids": [],
+    "category_path": [],
+    "product_type": "\u0441\u043e\u0444\u0442",
+    "variants": [
+      {
+        "sku": "SKU-12",
+        "name": "SYNTHETIC url-escape-case left variant 0",
+        "url": "https://example.test/synthetic/12/0",
+        "price": 10,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": false,
+        "params": [
+          {
+            "name": "Synthetic source position",
+            "value": "0",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {
+          "synthetic": true,
+          "source_position": 0
+        }
+      }
+    ],
+    "min_price": null,
+    "available": false,
+    "picture": null,
+    "description": "",
+    "raw_fields": {
+      "synthetic": true,
+      "case": "url-escape-case",
+      "side": "left"
+    }
+  },
+  {
+    "product_key": "url:https://example.test/%c3%a9",
+    "name": "SYNTHETIC url-escape-case right",
+    "vendor": "",
+    "vendor_url": null,
+    "category_ids": [],
+    "category_path": [],
+    "product_type": "\u0441\u043e\u0444\u0442",
+    "variants": [
+      {
+        "sku": "SKU-13",
+        "name": "SYNTHETIC url-escape-case right variant 0",
+        "url": "https://example.test/synthetic/13/0",
+        "price": 10,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": false,
+        "params": [
+          {
+            "name": "Synthetic source position",
+            "value": "0",
+            "unit": null
+          }
+        ],
+        "picture": null,
+        "vendor_code": null,
+        "description": "",
+        "raw_fields": {
+          "synthetic": true,
+          "source_position": 0
+        }
+      }
+    ],
+    "min_price": null,
+    "available": false,
+    "picture": null,
+    "description": "",
+    "raw_fields": {
+      "synthetic": true,
+      "case": "url-escape-case",
+      "side": "right"
+    }
+  }
+]

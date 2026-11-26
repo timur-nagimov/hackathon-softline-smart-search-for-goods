@@ -1,0 +1,109 @@
+{
+  "synthetic": true,
+  "lookups": [
+    {
+      "id": "nfc-nfd-left",
+      "key": "group:caf\u00e9",
+      "row": 0
+    },
+    {
+      "id": "nfc-nfd-right",
+      "key": "group:cafe\u0301",
+      "row": 1
+    },
+    {
+      "id": "interior-nbsp-left",
+      "key": "group:space A",
+      "row": 2
+    },
+    {
+      "id": "interior-nbsp-right",
+      "key": "group:space\u00a0A",
+      "row": 3
+    },
+    {
+      "id": "trailing-nbsp-left",
+      "key": "group:tail",
+      "row": 4
+    },
+    {
+      "id": "trailing-nbsp-right",
+      "key": "group:tail\u00a0",
+      "row": 5
+    },
+    {
+      "id": "zero-width-space-left",
+      "key": "group:zeroA",
+      "row": 6
+    },
+    {
+      "id": "zero-width-space-right",
+      "key": "group:zero\u200bA",
+      "row": 7
+    },
+    {
+      "id": "zero-width-joiner-left",
+      "key": "group:joinA",
+      "row": 8
+    },
+    {
+      "id": "zero-width-joiner-right",
+      "key": "group:join\u200dA",
+      "row": 9
+    },
+    {
+      "id": "latin-cyrillic-left",
+      "key": "group:PAY",
+      "row": 10
+    },
+    {
+      "id": "latin-cyrillic-right",
+      "key": "group:P\u0410Y",
+      "row": 11
+    },
+    {
+      "id": "url-escape-case-left",
+      "key": "url:https://example.test/%C3%A9",
+      "row": 12
+    },
+    {
+      "id": "url-escape-case-right",
+      "key": "url:https://example.test/%c3%a9",
+      "row": 13
+    }
+  ],
+  "missing": [
+    {
+      "id": "missing-nfd-extra-mark",
+      "key": "group:cafe\u0301\u0301"
+    },
+    {
+      "id": "missing-narrow-nbsp",
+      "key": "group:space\u202fA"
+    },
+    {
+      "id": "missing-leading-nbsp",
+      "key": "\u00a0group:tail"
+    },
+    {
+      "id": "missing-word-joiner",
+      "key": "group:zero\u2060A"
+    },
+    {
+      "id": "missing-zwnj",
+      "key": "group:join\u200cA"
+    },
+    {
+      "id": "missing-cyrillic-p",
+      "key": "group:\u0420AY"
+    },
+    {
+      "id": "missing-url-decoded",
+      "key": "url:https://example.test/\u00e9"
+    },
+    {
+      "id": "missing-fullwidth-a",
+      "key": "group:P\uff21Y"
+    }
+  ]
+}

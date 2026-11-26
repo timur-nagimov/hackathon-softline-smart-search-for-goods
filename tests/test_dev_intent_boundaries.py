@@ -17,6 +17,7 @@ import pytest
 
 from search.build import load_products
 from search.models import Product
+from search.normalize import correct_layout
 from search.understand import understand
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -80,7 +81,10 @@ def full_report(feed, index, corpus):
     products = load_products(index)
     assert len(products) == metadata["products"] == 12538
     assert sum(len(p.variants) for p in products) == metadata["variants"] == 136040
+    manifest = json.loads((ROOT / "data/eval/manifest.json").read_text())
+    assert sha256(corpus) == manifest["csv_sha256"]
     rows = read_dev(corpus)
+    assert len(rows) == manifest["split_counts"]["dev"] == 466
     dev_bytes = json.dumps(rows, ensure_ascii=False, sort_keys=True).encode()
     files = [Path("src/search") / name for name in (
         "understand.py", "normalize.py", "knowledge.py", "models.py", "build.py")]
@@ -101,7 +105,31 @@ def full_report(feed, index, corpus):
             "split": "dev",
         },
         **audit_rows(rows, products),
+        "synthetic_boundary_probes": synthetic_probes(),
     }
+
+
+def synthetic_products():
+    """Isolated invented identities, never presented as genuine catalog rows."""
+    return [
+        Product("synthetic:mail", "Acme Messaging Server"),
+        Product("synthetic:platform", "Acme Editor для Windows", vendor="Acme"),
+        Product("synthetic:layout", "Ребус"),
+        Product("synthetic:translit", "Защита"),
+        Product("synthetic:mixed", "Почта Mail"),
+    ]
+
+
+def synthetic_probes():
+    products = synthetic_products()
+    queries = [
+        "Acme Messaging Server", "Amce Messaging Server", "Amce Messaging Servre",
+        "Acme Editor для Windows", "купить Acme Editor для Windows",
+        "ht,ec", correct_layout("ht,ec", "en_to_ru"),
+        "zaschita", "zashchita", "gjxnf ьфшд", "Почта Mail",
+    ]
+    return [{"query": query, "actual": understand(query, products).to_dict()}
+            for query in queries]
 
 
 def test_a1_reader_excludes_heldout_before_interpretation(tmp_path):
@@ -146,11 +174,29 @@ def test_a2_synthetic_named_product_beats_vendor_and_category(query):
     assert result.entities[0]["product_key"] == product.product_key
 
 
+@pytest.mark.parametrize(("query", "key"), [
+    ("Acme Messaging Server", "synthetic:mail"),
+    ("Amce Messaging Servre", "synthetic:mail"),
+    ("Acme Editor для Windows", "synthetic:platform"),
+    (correct_layout("ht,ec", "en_to_ru"), "synthetic:layout"),
+    ("zashchita", "synthetic:translit"),
+    ("Почта Mail", "synthetic:mixed"),
+])
+def test_a2_synthetic_boundary_positive_controls(query, key):
+    """Passing controls for defects documented alongside, not assertions of bad behaviour."""
+    result = understand(query, synthetic_products())
+    assert result.intent == "product"
+    assert result.entities[0]["product_key"] == key
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--feed", type=Path, default=ROOT / "data/feed.xml")
     parser.add_argument("--index", type=Path, default=ROOT / "data/index")
     parser.add_argument("--corpus", type=Path, default=ROOT / "data/eval/queries.csv")
+    parser.add_argument("--synthetic-probes", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(full_report(args.feed, args.index, args.corpus),
+    report = (synthetic_probes() if args.synthetic_probes else
+              full_report(args.feed, args.index, args.corpus))
+    print(json.dumps(report,
                      ensure_ascii=False, indent=2))

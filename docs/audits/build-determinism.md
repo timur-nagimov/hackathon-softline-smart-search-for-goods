@@ -114,4 +114,5 @@ runtime; they do not establish full-feed or cross-platform determinism.
 ## Validation
 
 - Focused public-entry-point regression: 3 passed.
-- Full repository check after merging origin/main: recorded in the final task evidence.
+- After merging origin/main `374b79f`, `bash scripts/check.sh`: ruff passed;
+  942 pytest tests passed in 32.83 seconds, including all three audit tests.

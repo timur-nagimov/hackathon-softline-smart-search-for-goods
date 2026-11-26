@@ -6,12 +6,14 @@ raw-artifact hashes and manifest hashes. Each manifest contains the complete
 tracked-tree/input fingerprint and proves it stayed fixed during its run. Only
 `src/search/recommend.py` differs between the retained measured trees.
 
-The raw complete response arrays and official reports remain consumer-owned at
-`data/t1204/api-{before,after}.{responses.json.gz,metrics.json,md}`; their hashes
+The raw complete response arrays and official reports were retained consumer-owned at
+`data/t1204/api-{before,after}.{responses.json.gz,metrics.json,md}` in the original
+measurement workspace; their hashes
 are versioned here. They contain the genuine full catalogue's returned variants,
 not invented snapshots. The frozen query set contains curated/synthetic query
-variants and is not customer search history. The lead receives a durable copy
-of these ignored artifacts before workspace cleanup.
+variants and is not customer search history. Lead message #2475 acknowledged a
+durable copy under `.review/T1204`, with all six raw-artifact hashes and both
+manifest hashes verified. These ignored files are not part of a fresh checkout.
 
 `captured-script.txt` is the exact byte-preserved Python capture program used for
 both retained runs. Its SHA-256 agrees with both manifests and is checked by the
@@ -49,5 +51,8 @@ equality, and the sole runtime source difference.
 
 The separate Windows term regression is a genuine feed-fixture API test, not an
 improvement observed in these frozen DEV metrics. The comparison predates
-T-1249; final merged-runtime evaluation belongs to T-1155. Full project validation
-and task completion await reviewed T-1249 integration.
+T-1249; final merged-runtime evaluation belongs to T-1155. Reviewed T-1249 was
+subsequently integrated from `origin/main` at `af453bb` via merge `2850cfa`.
+All 113 recommendation tests passed on that merged source, including the repeated
+capacity controls that previously failed. The required project check result is
+recorded in the task submission; this scoped comparison remains unchanged.

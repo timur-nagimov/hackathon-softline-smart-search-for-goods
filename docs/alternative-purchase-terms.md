@@ -73,12 +73,18 @@ No held-out tuning or timing comparison was performed. Hash seed was uncontrolle
 the official reports' latency fields are unused. The initial `before` engine-only
 run and cancelled `final-before` engine-only run are preliminary and excluded.
 
-Integration remains blocked on reviewed T-1249. Four synthetic recommendation
+Reviewed T-1249 was integrated through `origin/main` at `af453bb` in merge
+`2850cfa`. Four synthetic recommendation
 controls distinguish repeated exact device assertions `5` and `50` from the
-explicit interval `5-50` for a request of `20`. Before that dependency, the two
-contradictory-order controls and cheaper-conflicting-SKU selection control fail;
-the explicit-range control passes. Current focused result: 23 passed, 3 failed.
+explicit interval `5-50` for a request of `20`. All four now pass: both orders
+of contradictory exact assertions remain conflicts, and an explicitly supported
+range is selected ahead of a cheaper contradictory SKU. The complete recommendation
+suite (`uv run --offline --no-sync pytest -q tests/test_recommend*.py`) passed
+all 113 tests after integration, including both genuine Windows API cases.
+Before that dependency, the focused purchase-term file had 23 passes and 3 failures.
 At `bdd0e8c`, the initial 52 purchase-term/observation-date tests passed.
-The required project check must run after integrating the reviewed dependency.
+The required project check is `bash scripts/check.sh`; its final result is
+recorded with the task submission. The earlier 466-query pair is unchanged and
+retains its original source scope.
 The separate selected-source certificate binding defect belongs to T-1253;
 this change preserves the existing compatibility gate and does not claim to fix it.

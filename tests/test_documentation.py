@@ -1,0 +1,279 @@
+"""Documentation contracts; numeric fixtures here are synthetic, never published."""
+
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import sys
+from html import unescape
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location(
+    "readme_metrics", ROOT / "scripts/update_readme_metrics.py"
+)
+generator = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(generator)
+
+
+def run(*args, **kwargs):
+    return subprocess.run(
+        args, cwd=ROOT, text=True, capture_output=True, timeout=90, check=True, **kwargs
+    )
+
+
+def synthetic_report():
+    systems = {}
+    for name, value, n in (("engine", .8125, 16), ("naive", .25, 16), ("website", None, 0)):
+        systems[name] = {"aggregate": {
+            **dict.fromkeys((key for key, _ in generator.METRICS), value),
+            "denominators": dict.fromkeys((key for key, _ in generator.METRICS), n),
+        }}
+    return {"schema_version": 1, "quality": {
+        "catalogue": {"products": 23, "variants": 41, "scope": "synthetic_test_only"},
+        "datasets": {"v1": {"splits": {"test": {"systems": systems}}}},
+    }, "latency": {"p95_ms": 999}}
+
+
+def test_readme_regenerates_from_current_evidence():
+    run(sys.executable, "scripts/update_readme_metrics.py", "--check")
+    report = ROOT / "reports/metrics.json"
+    if report.exists():
+        data = json.loads(report.read_text())
+        assert (ROOT / "reports/metrics.md").is_file()
+        assert data["quality"]["artifacts"]
+        assert generator.render(data) in (ROOT / "README.md").read_text()
+        from search.eval import render_markdown
+
+        assert render_markdown(data) == (ROOT / "reports/metrics.md").read_text()
+        assert data["quality_sha256"] == generator.quality_digest(data["quality"])
+    else:
+        assert generator.PENDING in (ROOT / "README.md").read_text()
+
+
+def test_synthetic_metrics_exact_source_and_missing_values(tmp_path):
+    report = synthetic_report()
+    rendered = generator.render(report)
+    assert "0.812500 (n=16) | 0.250000 (n=16) | недоступно (n=0)" in rendered
+    assert "23 продуктов, 41 SKU" in rendered
+    assert "synthetic_test_only" in rendered
+    report["latency"]["p95_ms"] = 123
+    assert generator.render(report) == rendered
+    report["quality"]["datasets"]["v1"]["splits"]["test"]["systems"]["engine"][
+        "aggregate"]["hit_at_1"] = .75
+    assert generator.render(report) != rendered
+    readme = tmp_path / "README.md"
+    readme.write_text("prefix\n<!-- metrics:start -->\nstale\n<!-- metrics:end -->\nsuffix\n")
+    path = tmp_path / "synthetic.json"
+    path.write_text(json.dumps(report))
+    run(sys.executable, "scripts/update_readme_metrics.py", "--report", str(path),
+        "--readme", str(readme))
+    run(sys.executable, "scripts/update_readme_metrics.py", "--report", str(path),
+        "--readme", str(readme), "--check")
+    assert readme.read_text().startswith("prefix\n")
+    assert readme.read_text().endswith("suffix\n")
+    readme.write_text(readme.read_text().replace("0.750000", "0.999999"))
+    with pytest.raises(subprocess.CalledProcessError):
+        run(sys.executable, "scripts/update_readme_metrics.py", "--report", str(path),
+            "--readme", str(readme), "--check")
+
+
+@pytest.mark.parametrize("value", [True, "0.9", -1, 1.1, float("nan"), float("inf")])
+def test_invalid_metric_never_published(value):
+    with pytest.raises(ValueError):
+        generator.number(value)
+
+
+def test_synthetic_zero_denominator_and_schema_rejected():
+    report = synthetic_report()
+    report["schema_version"] = 2
+    with pytest.raises(ValueError, match="unsupported"):
+        generator.render(report)
+    report["schema_version"] = 1
+    report["quality"]["datasets"]["v1"]["splits"]["test"]["systems"]["website"][
+        "aggregate"]["hit_at_1"] = 0
+    with pytest.raises(ValueError, match="null"):
+        generator.render(report)
+
+
+def test_quality_hash_matches_evaluator_serialization_and_rejects_tampering():
+    import hashlib
+
+    report = synthetic_report()
+    expected = hashlib.sha256(json.dumps(
+        report["quality"], sort_keys=True, ensure_ascii=False, allow_nan=False
+    ).encode()).hexdigest()
+    report["quality_sha256"] = expected
+    assert expected in generator.render(report)
+    report["quality"]["catalogue"]["products"] += 1
+    with pytest.raises(ValueError, match="quality_sha256"):
+        generator.render(report)
+
+
+def test_missing_or_failed_report_cannot_retain_prior_success(tmp_path):
+    readme = tmp_path / "README.md"
+    readme.write_text(generator.update("<!-- metrics:start --><!-- metrics:end -->",
+                                      generator.render(synthetic_report())))
+    missing = tmp_path / "missing.json"
+    run(sys.executable, "scripts/update_readme_metrics.py", "--report", str(missing),
+        "--readme", str(readme))
+    assert generator.PENDING in readme.read_text()
+    assert "0.812500" not in readme.read_text()
+    missing.write_text(json.dumps({"schema_version": 1, "quality": {}}))
+    with pytest.raises(subprocess.CalledProcessError):
+        run(sys.executable, "scripts/update_readme_metrics.py", "--report", str(missing),
+            "--readme", str(readme))
+    assert generator.PENDING in readme.read_text()
+
+
+def test_real_fixture_documented_entry_commands(tmp_path):
+    readme = (ROOT / "README.md").read_text()
+    first = re.findall(r"```bash\n(.*?)```", readme, re.S)[0].strip().splitlines()
+    assert len(first) == 3
+    assert first[0] == "bash scripts/install.sh"
+    assert first[1] == (
+        "uv run --offline --no-sync python -m search.build tests/fixtures/feed_sample.xml"
+    )
+    assert first[2] == "bash scripts/demo.sh"
+    # The same CLI, with isolated output so tests cannot replace a user's full index.
+    index = tmp_path / "index"
+    built = run(*first[1].split(), "--output", str(index))
+    assert json.loads(built.stdout)["variants"] == 2263
+    env = {**os.environ, "SEARCH_INDEX_DIR": str(index)}
+    env.pop("OPENAI_API_KEY", None)
+    env.pop("SEARCH_LLM_API_KEY", None)
+    smoke = run("bash", "scripts/demo.sh", "--smoke", env=env)
+    assert "200" in smoke.stdout
+    assert "GET /search?q=сервер: 200" in smoke.stdout
+    assert "GET /suggest?q=аст: 200" in smoke.stdout
+    assert "Умный поиск" in smoke.stdout or "Softline" in smoke.stdout
+    tracked = run("git", "ls-files", "data/feed.xml", "data/index").stdout
+    assert not tracked
+
+
+def test_pitch_queries_through_real_http(tmp_path):
+    from fastapi.testclient import TestClient
+
+    from search.api import create_app
+    from search.feed import parse_feed
+
+    products = parse_feed(ROOT / "tests/fixtures/feed_sample.xml")
+    by_key = {product.product_key: product for product in products}
+    pitch = (ROOT / "docs/pitch.md").read_text()
+    # Execute the published table itself, including all ten organiser queries.
+    table = pitch.split("| Время |", 1)[1].split("## До/после", 1)[0]
+    queries = re.findall(r"`([^`]+)`", table)
+    assert len(queries) == 15 and len(set(queries)) == 15
+    targets = {
+        "astra linux": "group:121231",
+        "Microsoft Office для дома и бизнеса": "group:391338",
+        "kaspersky small office security": "group:3761",
+        "крипто про csp 5.0": "group:22268",
+        "anydesk": "group:306539", "сканер-вс": "group:46421",
+        "max patrol": "group:437421", "365": "group:165034",
+    }
+    with TestClient(create_app(products=products, baseline_dir=tmp_path)) as client:
+        for path in ("/", "/app.js", "/style.css"):
+            assert client.get(path).status_code == 200
+        for query in [*queries, "резервное копирование на 17 устройств"]:
+            response = client.get("/search", params={"q": query})
+            assert response.status_code == 200, query
+            data = response.json()
+            cards = data["results"]
+            assert len({card["product_key"] for card in cards}) >= 4, query
+            for card in cards:
+                product = by_key[card["product_key"]]
+                assert card["selected_sku"] in {v.sku for v in product.variants}
+                assert card["explanation"] and card["section"]
+            if query in targets:
+                assert cards[0]["product_key"] == targets[query], query
+            if query == "крипто про csp 5.0":
+                card = cards[0]
+                variant = next(v for v in card["variants"] if v["sku"] == card["selected_sku"])
+                assert "5.0" in variant["name"]
+                assert card["price"] == variant["price"]
+            if query == "кибер бэкап":
+                assert all("1033" in card["category_ids"] for card in cards[:4])
+            if query == "мтс":
+                assert {card["product_key"] for card in cards[:3]} == {
+                    "group:414326", "group:447242", "group:447243",
+                }
+            if query == "сервер":
+                assert all(card["product_type"] == "электроника" for card in cards[:4])
+        assert client.get("/suggest", params={"q": "аст"}).json()["products"]
+        site = client.get("/search", params={"q": "сервер", "mode": "site"}).json()
+        assert site["baseline"]["status"] == "unavailable_missing"
+        assert site["results"] == []
+
+
+def test_fetch_entry_preserves_genuine_fixture_bytes(tmp_path):
+    # Exercise the actual downloader and validator without another external acquisition.
+    fixture = ROOT / "tests/fixtures/feed_sample.xml"
+    destination = tmp_path / "feed.xml"
+    env = {**os.environ, "FEED_URL": fixture.as_uri()}
+    run("bash", "scripts/fetch_data.sh", str(destination), env=env)
+    assert destination.read_bytes() == fixture.read_bytes()
+
+
+def test_pitch_scenario_and_evidence_links():
+    pitch = (ROOT / "docs/pitch.md").read_text()
+    queries = (
+        "astra linux", "Microsoft Office для дома и бизнеса", "kaspersky small office security",
+        "крипто про csp 5.0", "anydesk", "кибер бэкап", "сканер-вс", "мтс", "max patrol", "365",
+        "сервер", "фыекф дштгч", "мдаемон", "антивирь", "офис на 10 человек на линуксе",
+    )
+    for query in queries:
+        assert f"`{query}`" in pitch
+    assert "```mermaid" in pitch
+    assert "4:10–5:00" in pitch
+    assert "T-1036" in pitch
+    for path in (ROOT / "README.md", ROOT / "docs/pitch.md"):
+        text = path.read_text()
+        assert "STATUS.md" in text and "qa.md" in text
+        for target in re.findall(r"\]\(([^)]+)\)", text):
+            if "://" not in target:
+                assert (path.parent / target.split("#")[0]).exists(), target
+
+
+def test_published_pitch_matches_real_reports_and_analytics():
+    """Published claims use the actual pinned reports, including failed coverage."""
+    report = json.loads((ROOT / "reports/metrics.json").read_text())
+    pitch = (ROOT / "docs/pitch.md").read_text()
+    readme = (ROOT / "README.md").read_text()
+    html = unescape((ROOT / "reports/analytics.html").read_text())
+    split = report["quality"]["datasets"]["v1"]["splits"]["test"]
+    for label, key in (("Hit@1", "hit_at_1"), ("success@4", "recall_at_4"),
+                       ("Пустая выдача", "empty_rate")):
+        engine = split["systems"]["engine"]["aggregate"]
+        naive = split["systems"]["naive"]["aggregate"]
+        assert (f"| {label} (n={engine['denominators'][key]}) | "
+                f"{naive[key]:.6f} | {engine[key]:.6f} |") in pitch
+    assert report["quality_sha256"] in pitch and report["quality_sha256"] in html
+    challenge = report["quality"]["datasets"]["challenge"]["splits"]["test"]
+    intent = challenge["systems"]["engine"]["aggregate"]["intent_accuracy"]
+    assert f"{intent:.6f}" in pitch and "**провал**" in pitch
+    assert split["systems"]["website"]["aggregate"]["counts"]["observed"] == 0
+    for doc in (pitch, readme):
+        assert "0/169" in doc and "e2db485" in doc and "T-1155/1156/1157" in doc
+    for key, count, denominator, unit in (
+        ("large_families", 6, 12538, "products"),
+        ("unknown_price_variants", 80269, 136040, "variant_rows"),
+        ("all_unknown_price_products", 2656, 12538, "products"),
+        ("category_anomalies", 5, 12538, "products"),
+    ):
+        assert (f"<td>{key}</td><td>{count}</td><td>{denominator}</td>"
+                f"<td>{unit}</td>") in html
+        assert str(count) in pitch and str(denominator) in pitch
+    assert "DEPO Race ST918" in pitch and "DEPO Race ST918" in html
+    for value in ("55771", "404346.8391133385", "63100", "12130405.17",
+                  "24260810.35", "30326012.93", "60652025.87",
+                  "121304051.73"):
+        assert value in pitch and value in html
+    assert "это не средний чек" in pitch
+    assert "Модель не доказывает причинный рост" in pitch
+    # Dated ledger references must not turn old missing-module observations into current claims.
+    assert "T-1140" in readme and "fde8ab3" in readme and "N11–N15" in readme
+    assert "26.11.2026 12:03 UTC" in readme

@@ -46,6 +46,10 @@ General English `office` / `office suites` uses the existing sourced
 workplace category, while exact qualified product names keep their product
 identity and requested edition/year. The scope clarification was authorized in
 task amendment #2948/#2949; knowledge files remain unchanged.
+The same English terms work in negative clauses. Inside a near-complete longer
+catalogue name, they use the existing bounded whole-name typo precedence of
+generic hardware categories; exact products and specific software scopes retain
+priority. Neutral product-name controls cover this behavior.
 
 The parser is bounded to known identity prefixes, not universal negative grammar.
 Multiple clauses each need their own marker. Unrecognized negative text is kept
@@ -81,10 +85,17 @@ SQLite integrity and 12,538 FTS rows were verified before measurement.
 The paired baseline is reviewed main `4b88025` understanding/rank, with the same
 remaining runtime and inputs in both arms. The seed is zero. Capture uses only
 the fixed 466 DEV queries, never held-out tuning. Complete public response bodies
-are retained as separate gzip JSONL archives, alongside 20 complete source control
+are retained as separate gzip JSONL archives, alongside 24 complete source control
 pairs, the harness and comparison manifest under ignored `data/negation/`.
 The manifest identifies all runtime/frozen input hashes and all response hashes.
 These ordinary artifacts are retained for independent consumer verification.
+An initial capture rejected one regression in a longer product name containing
+`office`. Its complete pairs remain explicitly preliminary under
+`data/negation/preliminary`; they are not final evidence. The corrected capture
+uses production commit `82e54ce`, integrated with main at `7e367d5`. That merge
+added optical evidence/tests without changing the runtime inputs. T-1325 owns
+independent final archive preservation in `docs/negation-response-evidence/`;
+producer originals remain available until its verified acknowledgement.
 
 ## Reproduce the paired capture
 
@@ -143,7 +154,8 @@ assert len(products) == 12538 and sum(len(p.variants) for p in products) == 1360
 by_key = {p.product_key: p for p in products}
 queries = ['сервер, не антивирус', 'офис без Microsoft', 'office without Microsoft',
            'AnyDesk without Kaspersky', 'AnyDesk не Microsoft', 'AnyDesk не антивирус',
-           'фыекф дштгч без Microsoft', 'КриптоПро CSP5.0 без Microsoft']
+           'фыекф дштгч без Microsoft', 'КриптоПро CSP5.0 без Microsoft',
+           'AnyDesk without office', 'AnyDesk не office suites']
 witnesses = json.loads(Path('docs/audits/catalogue-name-sample/witness-source.xml.json').read_text())
 from xml.etree import ElementTree as ET
 for sku in ('451723', '453857'):
@@ -180,7 +192,7 @@ for sqlite in (False, True):
                          'before': before, 'after': after})
 with gzip.open(output / 'controls.json.gz', 'wt') as stream:
     json.dump(controls, stream, ensure_ascii=False, allow_nan=False)
-print('All20 full-source controls passed', flush=True)
+print('All24 full-source controls passed', flush=True)
 with Path('data/eval/queries.csv').open() as stream:
     rows = [r for r in csv.DictReader(stream) if r['split'] == 'dev']
 assert len(rows) == 466
@@ -215,7 +227,7 @@ report = {'expected_and_observed': expected, 'runtime_inputs': inputs,
           'baseline_revision': '4b88025', 'seed': 0, 'dev_pairs': 466,
           'baseline_understand_sha256': digest(output / 'before_understand.py'),
           'baseline_rank_sha256': digest(output / 'before_rank.py'),
-          'changes': changes, 'response_sha256': hashes, 'metrics': metrics, 'controls_count': 20,
+          'changes': changes, 'response_sha256': hashes, 'metrics': metrics, 'controls_count': 24,
           'files': {p.name: {'bytes': p.stat().st_size, 'sha256': digest(p)}
                     for p in output.iterdir() if p.suffix == '.gz'}}
 (output / 'comparison.json').write_text(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False))
@@ -269,8 +281,8 @@ assert changed == [c['query_id'] for c in report['changes']]
 assert report['metrics']['before'] == report['metrics']['after']
 with gzip.open(root / 'controls.json.gz', 'rt') as stream:
     controls = json.load(stream)
-assert len(controls) == report['controls_count'] == 20
+assert len(controls) == report['controls_count'] == 24
 assert all(c['after']['understanding']['constraints']['excluded_entities'] for c in controls)
-print(f'Verified all466 complete paired bodies, {len(changed)} changed,20 controls, all source/runtime/file SHA')
+print(f'Verified all466 complete paired bodies, {len(changed)} changed,24 controls, all source/runtime/file SHA')
 
 ```

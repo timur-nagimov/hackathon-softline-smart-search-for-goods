@@ -68,3 +68,11 @@ full check. No install, full check or publication was attempted. Submission stil
 requires actual-runner serial admission, the specified external process-tree RSS
 guard, a successful canonical run with preserved tracked inputs, and retained
 exit/test-count/timing/peak/cleanup evidence. No full-feed or benchmark claim is made.
+
+Lead message #4260 subsequently confirmed T-1232 also occupies actual R1002;
+T-1366's unused R1001 reservation is released. The next continuation must await
+explicit admission after T-1232's terminal run and publication. Do not repeat
+completed focused checks. The 156 tracked tests/frozen-evaluation files have
+aggregate SHA-256 `5e9edbc6ebe6b061cf23a88d6008b3ab9eaa801ac56be95766fd9239943f768d`
+(sorted `git ls-files -z` order; each record is path bytes, NUL, then the binary
+SHA-256 digest of file contents).

@@ -218,7 +218,7 @@ def _select_variants(product: Product, constraints: dict) -> tuple[list[Variant]
 
     def order(item: tuple) -> tuple:
         variant, status = item
-        # Version/year is identity; never trade it for availability or another condition.
+        # Version, year and edition define identity; do not trade them for stock or price.
         identity_conflicts = sum(
             {"match": 0, "conflict": 1, "unknown": 2}[status[k]]
             for k in ("version", "year", "edition")
@@ -325,7 +325,7 @@ def search(
                 "former_name": 720,
                 "typo": 600,
             }
-            # Keep identity tiers apart even with all seven constraint penalties.
+            # Keep identity tiers apart under constraint penalties.
             components["identity"] = float(100 * tier.get(mechanism, 700))
             section = _EXACT
             reason = (
@@ -417,11 +417,12 @@ def search(
         selected = variants[0] if variants else None
         if not relevant and edition:
             status["edition"] = edition
-            reason += f" Запрошенная редакция «{constraints['edition']}» " + (
-                "противоречит редакции товара."
-                if edition == "conflict"
-                else "для этого товара не подтверждена."
-            )
+            if edition != "match":
+                reason += f" Запрошенная редакция «{constraints['edition']}» " + (
+                    "противоречит редакции товара."
+                    if edition == "conflict"
+                    else "для этого товара не подтверждена."
+                )
         if relevant:
             if (
                 product.product_key in curated

@@ -340,6 +340,13 @@ def test_synthetic_unavailable_edition_is_not_a_strict_lexical_match(monkeypatch
     assert cards["synthetic:unknown"]["constraint_status"]["edition"] == "unknown"
     products.append(
         Product(
+            "synthetic:foreign",
+            "Different identity",
+            variants=[variant("foreign", name="Common Edition")],
+        )
+    )
+    products.append(
+        Product(
             "synthetic:common",
             "Astra Linux Common Edition",
             variants=[
@@ -352,6 +359,11 @@ def test_synthetic_unavailable_edition_is_not_a_strict_lexical_match(monkeypatch
     assert card["product_key"] == "synthetic:common" and card["relevant"]
     assert card["selected_sku"] == "common" and card["price"] == 300
     assert card["constraint_status"]["edition"] == "match"
+    foreign = next(
+        c for c in search(query, products)["results"] if c["product_key"] == "synthetic:foreign"
+    )
+    assert not foreign["relevant"] and foreign["constraint_status"]["edition"] == "match"
+    assert "редакция" not in foreign["explanation"]
 
 
 def test_synthetic_platform_edition_does_not_replace_requested_product(monkeypatch):

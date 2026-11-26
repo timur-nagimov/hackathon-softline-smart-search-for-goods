@@ -8,7 +8,8 @@ import yaml
 
 from search import project_path
 from search.badges import _feed_observation_date, _public_url, load_badges
-from search.understand import _entity_text, _purchase_text
+from search.normalize import normalize
+from search.understand import _constraints, _entity_text, _purchase_text, understand
 
 
 def _normalize(value):
@@ -127,9 +128,9 @@ def _compatible(row, source, target, today):
     return True
 
 
-def _catalog_observation(product, now):
+def _catalog_observation(product, now, *, variant=None):
     """Snapshot a product's feed observation, independently of the request date."""
-    variant = _variant(product)
+    variant = variant or _variant(product)
     raw_date = product.raw_fields.get("catalog_date")
     return {
         "product_key": product.product_key,
@@ -140,8 +141,22 @@ def _catalog_observation(product, now):
     }
 
 
-def _card(product, row, templates, directory, now):
-    variant = _variant(product)
+def _card(product, row, templates, directory, now, constraints):
+    status = {}
+    if row["type"] == "alternative" and constraints:
+        # Defer the shared selector import to avoid module import cycles.
+        from search.rank import _select_variants
+
+        # Preserve the replacement's own identity, never the source identity.
+        identity = {
+            key: value for key, value in _constraints(normalize(product.name)).items()
+            if key in {"version", "year", "edition", "os"}
+        }
+        variants, selected_status = _select_variants(product, {**identity, **constraints})
+        status = {key: selected_status[key] for key in constraints}
+        variant = variants[0] if variants else None
+    else:
+        variant = _variant(product)
     if variant is None:
         return None
     relation = row["type"]
@@ -149,6 +164,26 @@ def _card(product, row, templates, directory, now):
     if row.get("source_status") == "not_in_feed":
         reason = f"{row['source_name']} отсутствует в каталоге. {reason}"
     explanation = f"{reason} {row['caveat']}"
+    if status:
+        labels = {
+            "duration_months": "Срок действия",
+            "users": "Число пользователей",
+            "devices": "Число устройств",
+            "license_type": "Новая лицензия или продление",
+        }
+        verdicts = {
+            "match": "соответствует запросу",
+            "conflict": "не соответствует запросу",
+            "unknown": "нет подтверждения в данных выбранного варианта",
+        }
+        explanation += " " + " ".join(
+            f"{labels[key]}: {verdicts[value]}." for key, value in status.items()
+        )
+    provenance = deepcopy(row)
+    if row.get("evidence_status") == "catalog_category":
+        provenance["catalog_observations"]["target"] = _catalog_observation(
+            product, now, variant=variant
+        )
     badges = load_badges(product, variant, directory, now=now)
     if relation == "compatible_with":
         badges.append(
@@ -186,7 +221,8 @@ def _card(product, row, templates, directory, now):
         # Each card owns its evidence, including nested containers shared by
         # loaded relationship rows, templates or badge snapshots.
         "badges": deepcopy(badges),
-        "provenance": deepcopy(row),
+        "provenance": provenance,
+        **({"constraint_status": status} if status else {}),
         "task_templates": deepcopy(templates),
     }
 
@@ -205,6 +241,12 @@ def recommend(query, products, matched_keys, knowledge_dir="knowledge", *, now=N
     catalog = {p.product_key: p for p in products}
     matched = set(matched_keys) & catalog.keys()
     normalized = _normalize(query)
+    # Purchase terms can transfer between functional alternatives; identity and
+    # platform constraints describe the requested source, not its replacement.
+    constraints = {
+        key: value for key, value in understand(query, products, directory).constraints.items()
+        if key in {"duration_months", "users", "devices", "license_type"}
+    }
     # Only explicit leading product names establish identities here. Understanding
     # owns aliases/typos and passes those identities through matched_keys.
     if not matched and normalized:
@@ -255,7 +297,7 @@ def recommend(query, products, matched_keys, knowledge_dir="knowledge", *, now=N
             for t in data.get("task_templates", [])
             if isinstance(t, dict) and row.get("id") in t.get("entry_ids", [])
         ]
-        card = _card(catalog[target], row, templates, directory, now)
+        card = _card(catalog[target], row, templates, directory, now, constraints)
         if card:
             cards.append(card)
             seen.add(target)
@@ -300,7 +342,7 @@ def recommend(query, products, matched_keys, knowledge_dir="knowledge", *, now=N
             }
             if observed is None:
                 row["caveat"] += " Дата общего наблюдения каталога неизвестна."
-            card = _card(product, row, [], directory, now)
+            card = _card(product, row, [], directory, now, constraints)
             if card:
                 cards.append(card)
                 seen.add(product.product_key)

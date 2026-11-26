@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 import yaml
-from lxml import etree
 
+from search.feed import parse_feed
 from search.knowledge import load_knowledge
 from search.models import Product, QueryUnderstanding
 from search.understand import understand
@@ -252,34 +252,8 @@ def test_loader_validates_evidence_and_returns_independent_rows(tmp_path):
 
 @pytest.fixture(scope="module")
 def fixture_catalog():
-    """Read genuine fixture vocabulary; feed/build grouping is tested by its owner."""
-    root = etree.parse(Path(__file__).parent / "fixtures" / "feed_sample.xml")
-    categories = {node.get("id"): node for node in root.iter("category")}
-    products = {}
-    for offer in root.iter("offer"):
-        group = offer.get("group_id")
-        key = f"group:{group}" if group else f"url:{offer.findtext('url')}"
-        category_id = offer.findtext("categoryId")
-        path = []
-        current = category_id
-        while current in categories:
-            category = categories[current]
-            path.insert(0, category.text)
-            current = category.get("parentId")
-        products.setdefault(
-            key,
-            Product(
-                key,
-                categories[group].text if group else offer.findtext("name"),
-                offer.findtext("vendor") or "",
-                category_ids=[category_id],
-                category_path=path,
-                product_type=next(
-                    p.text for p in offer.findall("param") if p.get("name") == "Тип продукта"
-                ),
-            ),
-        )
-    return list(products.values())
+    """Use production feed grouping and vendor normalization on genuine fixture rows."""
+    return parse_feed(Path(__file__).parent / "fixtures" / "feed_sample.xml")
 
 
 @pytest.mark.parametrize(

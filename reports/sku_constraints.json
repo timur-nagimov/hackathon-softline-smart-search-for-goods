@@ -1,0 +1,5818 @@
+{
+  "schema_version": 1,
+  "case_version": "sku-constraints-v1",
+  "frozen_at": "2026-11-26T12:46:36.469187+00:00",
+  "csv_sha256": "9151ebeceda97c4aad0e6a09643c89ff0f8f609ade211de2c5646b2950b7ae8b",
+  "case_source": {
+    "url": "https://drive.usercontent.google.com/download?id=1l0PIJWQ6u7nwymZhp-A2tVTTkg7ugg2E&export=download&confirm=t",
+    "date": "2026-11-25 14:12",
+    "sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+    "bytes": 291988701,
+    "index_products_sha256": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+    "index_metadata": {
+      "products": 12538,
+      "variants": 136040,
+      "products_by_type": {
+        "софт": 4413,
+        "электроника": 8125
+      },
+      "source_bytes": 291988701,
+      "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+      "source": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1011-e2-a1/data/feed.xml",
+      "catalog_date": "2026-11-25 14:12",
+      "elapsed_seconds": 28.099474958027713,
+      "peak_rss_bytes": 1604321280,
+      "fts_weights": [
+        0.0,
+        10.0,
+        5.0,
+        3.0,
+        2.0,
+        1.0
+      ]
+    },
+    "verified_by": "agent:A-1054",
+    "method": "Inspected complete groups from genuine full index. Exact source names, ordered params and URLs are embedded for every SKU in each inspected group. Full feed source hash confirmed independently; tests compare fixture witnesses. Full-source revalidation command accepts --feed or --index."
+  },
+  "frozen_product_corpora": {
+    "data/eval/queries.csv": "c8f7c5f369a0f205c0f1249d47795555e2fd85c5c251f5383abcd9296884239c",
+    "data/eval/manifest.json": "fe2db0dffb5757d8ee39bdb4f2f6a9242c6c698b80f5206fe6a416a8e32ce7f3",
+    "data/eval/challenge.csv": "391108ea2ecbdb6d8c09268fd27f4dd5449c98bdb6bce58a28b9f6ed2866e9ac",
+    "data/eval/challenge_manifest.json": "3fb8ba97dc229872945756bd806faf708539657a2b0ec16e77944e0321ee3f5f",
+    "data/eval/label_audit.json": "e3ade437a85259d5d98079b1993486b6d8bcb9acd6509dca743d55628fbf0a5d"
+  },
+  "case_count": 30,
+  "counts": {
+    "satisfied": 21,
+    "violated": 5,
+    "unverified": 4
+  },
+  "rates": {
+    "satisfied": 0.7,
+    "violated": 0.16666666666666666,
+    "unverified": 0.13333333333333333
+  },
+  "policy": "Target product card within top10; product Hit@1 separately descriptive. Satisfied includes honest unavailable handling, never a licence match. Exact advertised counts; unknown fields unverified. No product-metric changes. Only SKU names/parameters certify fields under the frozen evidence policy. Descriptions are recorded as context: an unverified OS verdict does not disprove a runtime match supported by a platform description (e.g. Linux/Windows).",
+  "configuration_counts": {
+    "satisfiable": 26,
+    "unverified": 3,
+    "unavailable": 1
+  },
+  "selected_sku_counts": {
+    "satisfied": 20,
+    "violated": 6,
+    "unverified": 4
+  },
+  "selected_sku_rates": {
+    "satisfied": 0.6666666666666666,
+    "violated": 0.2,
+    "unverified": 0.13333333333333333
+  },
+  "satisfiable_configuration_counts": {
+    "satisfied": 20,
+    "violated": 5,
+    "unverified": 1
+  },
+  "cases": [
+    {
+      "id": "sku-v1-01",
+      "query": "КриптоПро CSP 4.0",
+      "constraints": {
+        "version": "4.0"
+      },
+      "query_understanding": {
+        "normalized": "криптопро csp 4.0",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "group:22268",
+            "relation": "alias",
+            "scope": "Group mixes 4.0 and 5.0; preserve explicit version as mandatory SKU constraint.",
+            "evidence_status": "catalog_documented",
+            "kind": "product",
+            "product_key": "group:22268",
+            "name": "Программа КриптоПро CSP 5.0",
+            "matched": "крипто про csp",
+            "mechanism": "normalization"
+          }
+        ],
+        "constraints": {
+          "version": "4.0"
+        },
+        "mechanisms": [
+          "normalization"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "крипто про csp",
+            "to": "group:22268",
+            "scope": "Group mixes 4.0 and 5.0; preserve explicit version as mandatory SKU constraint.",
+            "evidence_status": "catalog_documented",
+            "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification."
+          }
+        ]
+      },
+      "expected_configuration": "satisfiable",
+      "acceptable_skus": [
+        "25266",
+        "25267",
+        "197890",
+        "197891",
+        "197905",
+        "197955",
+        "197956",
+        "211064",
+        "220852",
+        "365874"
+      ],
+      "product_key": "group:22268",
+      "product_hit_at_1": true,
+      "target_card_rank": 1,
+      "selected_sku": "197905",
+      "top_result": {
+        "product_key": "group:22268",
+        "selected_sku": "197905"
+      },
+      "selected_sku_in_card": true,
+      "field_verdicts": {
+        "version": "satisfied"
+      },
+      "evidence": {
+        "version": {
+          "value": "4.0",
+          "evidence": [
+            {
+              "field": "name",
+              "text": "КриптоПро CSP версии 4.0 Lic (для иностранных лиц, номер ЕРРП: 515), Дистрибутив СКЗИ КриптоПро CSP версии 4.0",
+              "matched": "криптопро csp версии 4.0"
+            }
+          ]
+        }
+      },
+      "source_sku": {
+        "sku": "197905",
+        "name": "КриптоПро CSP версии 4.0 Lic (для иностранных лиц, номер ЕРРП: 515), Дистрибутив СКЗИ КриптоПро CSP версии 4.0",
+        "url": "https://store.softline.ru/kripto-pro/-197905/",
+        "params": [
+          {
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Физический",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "не определено",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Дистрибутив",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ],
+        "description_context_only": "Срок действия: бессрочная лицензия • Тип лицензии: дистрибутив • Минимальная покупка: от 1 шт."
+      },
+      "card_explanation": "Найдено по нормализации / алиасу «крипто про csp». Ограничения требуют проверки: version (unknown).",
+      "card_constraint_status": {
+        "version": "unknown"
+      },
+      "frozen_source_evidence_verified": true,
+      "sku_match_status": "satisfied",
+      "status": "satisfied",
+      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+    },
+    {
+      "id": "sku-v1-02",
+      "query": "КриптоПро CSP 5.0",
+      "constraints": {
+        "version": "5.0"
+      },
+      "query_understanding": {
+        "normalized": "криптопро csp 5.0",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "group:22268",
+            "relation": "alias",
+            "scope": "Group mixes 4.0 and 5.0; preserve explicit version as mandatory SKU constraint.",
+            "evidence_status": "catalog_documented",
+            "kind": "product",
+            "product_key": "group:22268",
+            "name": "Программа КриптоПро CSP 5.0",
+            "matched": "крипто про csp",
+            "mechanism": "normalization"
+          }
+        ],
+        "constraints": {
+          "version": "5.0"
+        },
+        "mechanisms": [
+          "normalization"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "крипто про csp",
+            "to": "group:22268",
+            "scope": "Group mixes 4.0 and 5.0; preserve explicit version as mandatory SKU constraint.",
+            "evidence_status": "catalog_documented",
+            "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification."
+          }
+        ]
+      },
+      "expected_configuration": "satisfiable",
+      "acceptable_skus": [
+        "197894",
+        "197895",
+        "197958",
+        "410137",
+        "411620",
+        "458217",
+        "458218",
+        "458219",
+        "458220",
+        "458221",
+        "458222"
+      ],
+      "product_key": "group:22268",
+      "product_hit_at_1": true,
+      "target_card_rank": 1,
+      "selected_sku": "197905",
+      "top_result": {
+        "product_key": "group:22268",
+        "selected_sku": "197905"
+      },
+      "selected_sku_in_card": true,
+      "field_verdicts": {
+        "version": "violated"
+      },
+      "evidence": {
+        "version": {
+          "value": "4.0",
+          "evidence": [
+            {
+              "field": "name",
+              "text": "КриптоПро CSP версии 4.0 Lic (для иностранных лиц, номер ЕРРП: 515), Дистрибутив СКЗИ КриптоПро CSP версии 4.0",
+              "matched": "криптопро csp версии 4.0"
+            }
+          ]
+        }
+      },
+      "source_sku": {
+        "sku": "197905",
+        "name": "КриптоПро CSP версии 4.0 Lic (для иностранных лиц, номер ЕРРП: 515), Дистрибутив СКЗИ КриптоПро CSP версии 4.0",
+        "url": "https://store.softline.ru/kripto-pro/-197905/",
+        "params": [
+          {
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Физический",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "не определено",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Дистрибутив",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ],
+        "description_context_only": "Срок действия: бессрочная лицензия • Тип лицензии: дистрибутив • Минимальная покупка: от 1 шт."
+      },
+      "card_explanation": "Найдено по нормализации / алиасу «крипто про csp». Ограничения требуют проверки: version (unknown).",
+      "card_constraint_status": {
+        "version": "unknown"
+      },
+      "frozen_source_evidence_verified": true,
+      "sku_match_status": "violated",
+      "status": "violated",
+      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+    },
+    {
+      "id": "sku-v1-03",
+      "query": "КриптоПро CSP 4.0 новая лицензия",
+      "constraints": {
+        "license_type": "new",
+        "version": "4.0"
+      },
+      "query_understanding": {
+        "normalized": "криптопро csp 4.0 новая лицензия",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "group:22268",
+            "relation": "alias",
+            "scope": "Group mixes 4.0 and 5.0; preserve explicit version as mandatory SKU constraint.",
+            "evidence_status": "catalog_documented",
+            "kind": "product",
+            "product_key": "group:22268",
+            "name": "Программа КриптоПро CSP 5.0",
+            "matched": "крипто про csp",
+            "mechanism": "normalization"
+          }
+        ],
+        "constraints": {
+          "version": "4.0",
+          "license_type": "new"
+        },
+        "mechanisms": [
+          "normalization"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "крипто про csp",
+            "to": "group:22268",
+            "scope": "Group mixes 4.0 and 5.0; preserve explicit version as mandatory SKU constraint.",
+            "evidence_status": "catalog_documented",
+            "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification."
+          }
+        ]
+      },
+      "expected_configuration": "satisfiable",
+      "acceptable_skus": [
+        "25266",
+        "25267",
+        "365874"
+      ],
+      "product_key": "group:22268",
+      "product_hit_at_1": true,
+      "target_card_rank": 1,
+      "selected_sku": "365874",
+      "top_result": {
+        "product_key": "group:22268",
+        "selected_sku": "365874"
+      },
+      "selected_sku_in_card": true,
+      "field_verdicts": {
+        "license_type": "satisfied",
+        "version": "satisfied"
+      },
+      "evidence": {
+        "license_type": {
+          "value": "new",
+          "evidence": [
+            {
+              "field": "params[4]",
+              "name": "Тип лицензии",
+              "value": "Полная версия",
+              "unit": null
+            }
+          ]
+        },
+        "version": {
+          "value": "4.0",
+          "evidence": [
+            {
+              "field": "name",
+              "text": "КриптоПро CSP версии 4.0 (Номер ЕРРП: 515), Лицензия на право использования СКЗИ КриптоПро CSP версии 4.0 на одном",
+              "matched": "криптопро csp версии 4.0"
+            }
+          ]
+        }
+      },
+      "source_sku": {
+        "sku": "365874",
+        "name": "КриптоПро CSP версии 4.0 (Номер ЕРРП: 515), Лицензия на право использования СКЗИ КриптоПро CSP версии 4.0 на одном",
+        "url": "https://store.softline.ru/kripto-pro/-365874/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "не определено",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "description_context_only": "Срок действия: 12 мес. • Платформа: Windows • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+      },
+      "card_explanation": "Найдено по нормализации / алиасу «крипто про csp». Ограничения требуют проверки: version (unknown).",
+      "card_constraint_status": {
+        "version": "unknown",
+        "license_type": "match"
+      },
+      "frozen_source_evidence_verified": true,
+      "sku_match_status": "satisfied",
+      "status": "satisfied",
+      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+    },
+    {
+      "id": "sku-v1-04",
+      "query": "КриптоПро CSP 5.0 новая лицензия на 1 год",
+      "constraints": {
+        "duration_months": 12,
+        "license_type": "new",
+        "version": "5.0"
+      },
+      "query_understanding": {
+        "normalized": "криптопро csp 5.0 новая лицензия на 1 год",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "group:22268",
+            "relation": "alias",
+            "scope": "Group mixes 4.0 and 5.0; preserve explicit version as mandatory SKU constraint.",
+            "evidence_status": "catalog_documented",
+            "kind": "product",
+            "product_key": "group:22268",
+            "name": "Программа КриптоПро CSP 5.0",
+            "matched": "крипто про csp",
+            "mechanism": "normalization"
+          }
+        ],
+        "constraints": {
+          "version": "5.0",
+          "duration_months": 12,
+          "license_type": "new"
+        },
+        "mechanisms": [
+          "normalization"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "крипто про csp",
+            "to": "group:22268",
+            "scope": "Group mixes 4.0 and 5.0; preserve explicit version as mandatory SKU constraint.",
+            "evidence_status": "catalog_documented",
+            "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification."
+          }
+        ]
+      },
+      "expected_configuration": "satisfiable",
+      "acceptable_skus": [
+        "411620"
+      ],
+      "product_key": "group:22268",
+      "product_hit_at_1": true,
+      "target_card_rank": 1,
+      "selected_sku": "365874",
+      "top_result": {
+        "product_key": "group:22268",
+        "selected_sku": "365874"
+      },
+      "selected_sku_in_card": true,
+      "field_verdicts": {
+        "duration_months": "satisfied",
+        "license_type": "satisfied",
+        "version": "violated"
+      },
+      "evidence": {
+        "duration_months": {
+          "value": 12,
+          "evidence": [
+            {
+              "field": "params[9]",
+              "name": "Срок действия",
+              "value": "12 мес.",
+              "unit": null
+            }
+          ]
+        },
+        "license_type": {
+          "value": "new",
+          "evidence": [
+            {
+              "field": "params[4]",
+              "name": "Тип лицензии",
+              "value": "Полная версия",
+              "unit": null
+            }
+          ]
+        },
+        "version": {
+          "value": "4.0",
+          "evidence": [
+            {
+              "field": "name",
+              "text": "КриптоПро CSP версии 4.0 (Номер ЕРРП: 515), Лицензия на право использования СКЗИ КриптоПро CSP версии 4.0 на одном",
+              "matched": "криптопро csp версии 4.0"
+            }
+          ]
+        }
+      },
+      "source_sku": {
+        "sku": "365874",
+        "name": "КриптоПро CSP версии 4.0 (Номер ЕРРП: 515), Лицензия на право использования СКЗИ КриптоПро CSP версии 4.0 на одном",
+        "url": "https://store.softline.ru/kripto-pro/-365874/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "не определено",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "description_context_only": "Срок действия: 12 мес. • Платформа: Windows • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+      },
+      "card_explanation": "Найдено по нормализации / алиасу «крипто про csp». Ограничения требуют проверки: version (unknown).",
+      "card_constraint_status": {
+        "version": "unknown",
+        "duration_months": "match",
+        "license_type": "match"
+      },
+      "frozen_source_evidence_verified": true,
+      "sku_match_status": "violated",
+      "status": "violated",
+      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+    },
+    {
+      "id": "sku-v1-05",
+      "query": "Microsoft Office Excel 2019",
+      "constraints": {
+        "year": 2019
+      },
+      "query_understanding": {
+        "normalized": "microsoft office excel 2019",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162110",
+            "name": "Microsoft Office Outlook 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162269",
+            "name": "Microsoft Office Outlook for Mac 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162160",
+            "name": "Microsoft Office Publisher 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162037",
+            "name": "Microsoft Office Word 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162090",
+            "name": "Microsoft Office Excel 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162222",
+            "name": "Microsoft Office PowerPoint 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162199",
+            "name": "Microsoft Office Access 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162056",
+            "name": "Microsoft Office Standard for Mac 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:161807",
+            "name": "Microsoft Office Professional Plus 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:161788",
+            "name": "Microsoft Office Standard 2019",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:24300",
+            "name": "Microsoft Office Professional Plus (Open Value)",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:107777",
+            "name": "Microsoft Office 365 Advanced Security Management",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162725",
+            "name": "Microsoft Office Excel for Mac 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162743",
+            "name": "Microsoft Office Word for Mac 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:174247",
+            "name": "Microsoft Office Audit and Control Management",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:284105",
+            "name": "Microsoft Office Standard 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:3170",
+            "name": "Microsoft Office Профессиональный 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:391335",
+            "name": "Microsoft Office 2024 для дома и учёбы",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:391338",
+            "name": "Microsoft Office 2024 для дома и бизнеса",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {
+          "year": 2019
+        },
+        "mechanisms": [
+          "normalization",
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "https://www.microsoft.com/en-us/microsoft-365",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "microsoft office",
+            "to": "family:Microsoft Office",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+          }
+        ]
+      },
+      "expected_configuration": "satisfiable",
+      "acceptable_skus": [
+        "1550",
+        "1551",
+        "1552",
+        "1553",
+        "1558",
+        "1559",
+        "1560",
+        "1561",
+        "1562",
+        "1563",
+        "192463",
+        "192464",
+        "192465",
+        "192466",
+        "192467",
+        "192468",
+        "192469",
+        "192470",
+        "235152",
+        "235153",
+        "235154",
+        "235155",
+        "235156",
+        "264203",
+        "264207",
+        "264213",
+        "264214",
+        "264221",
+        "264222",
+        "320742"
+      ],
+      "product_key": "group:162090",
+      "product_hit_at_1": false,
+      "target_card_rank": 3,
+      "selected_sku": "1550",
+      "top_result": {
+        "product_key": "group:391338",
+        "selected_sku": "473582"
+      },
+      "selected_sku_in_card": true,
+      "field_verdicts": {
+        "year": "satisfied"
+      },
+      "evidence": {
+        "year": {
+          "value": 2019,
+          "evidence": [
+            {
+              "field": "name",
+              "text": "Microsoft Office Excel 2019 (лицензия Open License + Software Assurance, LicSAPk), Single Level C",
+              "matched": "2019"
+            }
+          ]
+        }
+      },
+      "source_sku": {
+        "sku": "1550",
+        "name": "Microsoft Office Excel 2019 (лицензия Open License + Software Assurance, LicSAPk), Single Level C",
+        "url": "https://store.softline.ru/microsoft/065-03367-1550/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "Не определено",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "не определено",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Мультиязычный",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "description_context_only": "Язык интерфейса: мультиязычный • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+      },
+      "card_explanation": "Найдено по алиасу «microsoft office». Предложенная интерпретация; область: Named entity only; preserve version, edition, OS, counts, term and renewal constraints. Ограничения требуют проверки: year (unknown).",
+      "card_constraint_status": {
+        "year": "unknown"
+      },
+      "frozen_source_evidence_verified": true,
+      "sku_match_status": "satisfied",
+      "status": "satisfied",
+      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+    },
+    {
+      "id": "sku-v1-06",
+      "query": "Microsoft Office Excel 2021",
+      "constraints": {
+        "year": 2021
+      },
+      "query_understanding": {
+        "normalized": "microsoft office excel 2021",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:162090",
+            "name": "Microsoft Office Excel 2021",
+            "matched": "microsoft office excel 2021",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "year": 2021
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "expected_configuration": "satisfiable",
+      "acceptable_skus": [
+        "350760",
+        "350761",
+        "350762",
+        "350763",
+        "350764",
+        "350765",
+        "350766",
+        "352456"
+      ],
+      "product_key": "group:162090",
+      "product_hit_at_1": true,
+      "target_card_rank": 1,
+      "selected_sku": "1550",
+      "top_result": {
+        "product_key": "group:162090",
+        "selected_sku": "1550"
+      },
+      "selected_sku_in_card": true,
+      "field_verdicts": {
+        "year": "violated"
+      },
+      "evidence": {
+        "year": {
+          "value": 2019,
+          "evidence": [
+            {
+              "field": "name",
+              "text": "Microsoft Office Excel 2019 (лицензия Open License + Software Assurance, LicSAPk), Single Level C",
+              "matched": "2019"
+            }
+          ]
+        }
+      },
+      "source_sku": {
+        "sku": "1550",
+        "name": "Microsoft Office Excel 2019 (лицензия Open License + Software Assurance, LicSAPk), Single Level C",
+        "url": "https://store.softline.ru/microsoft/065-03367-1550/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "Не определено",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "не определено",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Мультиязычный",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "description_context_only": "Язык интерфейса: мультиязычный • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+      },
+      "card_explanation": "Найдено по точному названию «microsoft office excel 2021». Ограничения требуют проверки: year (unknown).",
+      "card_constraint_status": {
+        "year": "unknown"
+      },
+      "frozen_source_evidence_verified": true,
+      "sku_match_status": "violated",
+      "status": "violated",
+      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+    },
+    {
+      "id": "sku-v1-07",
+      "query": "Microsoft Office Word 2019",
+      "constraints": {
+        "year": 2019
+      },
+      "query_understanding": {
+        "normalized": "microsoft office word 2019",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162110",
+            "name": "Microsoft Office Outlook 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162269",
+            "name": "Microsoft Office Outlook for Mac 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162160",
+            "name": "Microsoft Office Publisher 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162037",
+            "name": "Microsoft Office Word 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162090",
+            "name": "Microsoft Office Excel 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162222",
+            "name": "Microsoft Office PowerPoint 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162199",
+            "name": "Microsoft Office Access 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162056",
+            "name": "Microsoft Office Standard for Mac 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:161807",
+            "name": "Microsoft Office Professional Plus 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:161788",
+            "name": "Microsoft Office Standard 2019",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:24300",
+            "name": "Microsoft Office Professional Plus (Open Value)",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:107777",
+            "name": "Microsoft Office 365 Advanced Security Management",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162725",
+            "name": "Microsoft Office Excel for Mac 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162743",
+            "name": "Microsoft Office Word for Mac 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:174247",
+            "name": "Microsoft Office Audit and Control Management",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:284105",
+            "name": "Microsoft Office Standard 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:3170",
+            "name": "Microsoft Office Профессиональный 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:391335",
+            "name": "Microsoft Office 2024 для дома и учёбы",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:391338",
+            "name": "Microsoft Office 2024 для дома и бизнеса",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {
+          "year": 2019
+        },
+        "mechanisms": [
+          "normalization",
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "https://www.microsoft.com/en-us/microsoft-365",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "microsoft office",
+            "to": "family:Microsoft Office",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+          }
+        ]
+      },
+      "expected_configuration": "satisfiable",
+      "acceptable_skus": [
+        "1520",
+        "1521",
+        "1522",
+        "1523",
+        "1524",
+        "1525",
+        "1526",
+        "1527",
+        "1528",
+        "1529",
+        "1530",
+        "1531",
+        "1532",
+        "1533",
+        "1534",
+        "1535",
+        "1536",
+        "1537",
+        "1538",
+        "1539",
+        "192407",
+        "192408",
+        "192409",
+        "192410",
+        "192411",
+        "192412",
+        "192413",
+        "192414",
+        "192415",
+        "235147",
+        "235148",
+        "235149",
+        "235150",
+        "235151",
+        "263475",
+        "264136",
+        "320751"
+      ],
+      "product_key": "group:162037",
+      "product_hit_at_1": false,
+      "target_card_rank": 3,
+      "selected_sku": "1520",
+      "top_result": {
+        "product_key": "group:391338",
+        "selected_sku": "473582"
+      },
+      "selected_sku_in_card": true,
+      "field_verdicts": {
+        "year": "satisfied"
+      },
+      "evidence": {
+        "year": {
+          "value": 2019,
+          "evidence": [
+            {
+              "field": "name",
+              "text": "Microsoft Office Word 2019 (лицензия Open License + Software Assurance, LicSAPk), Single Level C",
+              "matched": "2019"
+            }
+          ]
+        }
+      },
+      "source_sku": {
+        "sku": "1520",
+        "name": "Microsoft Office Word 2019 (лицензия Open License + Software Assurance, LicSAPk), Single Level C",
+        "url": "https://store.softline.ru/microsoft/059-03742-1520/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "Не определено",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "не определено",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Мультиязычный",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "description_context_only": "Язык интерфейса: мультиязычный • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+      },
+      "card_explanation": "Найдено по алиасу «microsoft office». Предложенная интерпретация; область: Named entity only; preserve version, edition, OS, counts, term and renewal constraints. Ограничения требуют проверки: year (unknown).",
+      "card_constraint_status": {
+        "year": "unknown"
+      },
+      "frozen_source_evidence_verified": true,
+      "sku_match_status": "satisfied",
+      "status": "satisfied",
+      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+    },
+    {
+      "id": "sku-v1-08",
+      "query": "Microsoft Office Word 2021",
+      "constraints": {
+        "year": 2021
+      },
+      "query_understanding": {
+        "normalized": "microsoft office word 2021",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:162037",
+            "name": "Microsoft Office Word 2021",
+            "matched": "microsoft office word 2021",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "year": 2021
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "expected_configuration": "satisfiable",
+      "acceptable_skus": [
+        "264137",
+        "264138",
+        "264139",
+        "264140",
+        "264141",
+        "264142",
+        "264143",
+        "264144",
+        "264145",
+        "264146",
+        "264147",
+        "264148",
+        "264149",
+        "264150",
+        "264151",
+        "264152",
+        "264153",
+        "264154",
+        "264155",
+        "264156",
+        "264157",
+        "264158",
+        "264159",
+        "264160",
+        "264161",
+        "264162",
+        "264163",
+        "264164",
+        "264165",
+        "264166",
+        "350783",
+        "350784",
+        "350785",
+        "350786",
+        "350787",
+        "350788",
+        "350789",
+        "352449",
+        "352450"
+      ],
+      "product_key": "group:162037",
+      "product_hit_at_1": true,
+      "target_card_rank": 1,
+      "selected_sku": "1520",
+      "top_result": {
+        "product_key": "group:162037",
+        "selected_sku": "1520"
+      },
+      "selected_sku_in_card": true,
+      "field_verdicts": {
+        "year": "violated"
+      },
+      "evidence": {
+        "year": {
+          "value": 2019,
+          "evidence": [
+            {
+              "field": "name",
+              "text": "Microsoft Office Word 2019 (лицензия Open License + Software Assurance, LicSAPk), Single Level C",
+              "matched": "2019"
+            }
+          ]
+        }
+      },
+      "source_sku": {
+        "sku": "1520",
+        "name": "Microsoft Office Word 2019 (лицензия Open License + Software Assurance, LicSAPk), Single Level C",
+        "url": "https://store.softline.ru/microsoft/059-03742-1520/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "Не определено",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "не определено",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Мультиязычный",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "description_context_only": "Язык интерфейса: мультиязычный • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+      },
+      "card_explanation": "Найдено по точному названию «microsoft office word 2021». Ограничения требуют проверки: year (unknown).",
+      "card_constraint_status": {
+        "year": "unknown"
+      },
+      "frozen_source_evidence_verified": true,
+      "sku_match_status": "violated",
+      "status": "violated",
+      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+    },
+    {
+      "id": "sku-v1-09",
+      "query": "Microsoft Office Outlook 2019",
+      "constraints": {
+        "year": 2019
+      },
+      "query_understanding": {
+        "normalized": "microsoft office outlook 2019",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162110",
+            "name": "Microsoft Office Outlook 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162269",
+            "name": "Microsoft Office Outlook for Mac 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162160",
+            "name": "Microsoft Office Publisher 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162037",
+            "name": "Microsoft Office Word 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162090",
+            "name": "Microsoft Office Excel 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162222",
+            "name": "Microsoft Office PowerPoint 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162199",
+            "name": "Microsoft Office Access 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162056",
+            "name": "Microsoft Office Standard for Mac 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:161807",
+            "name": "Microsoft Office Professional Plus 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:161788",
+            "name": "Microsoft Office Standard 2019",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:24300",
+            "name": "Microsoft Office Professional Plus (Open Value)",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:107777",
+            "name": "Microsoft Office 365 Advanced Security Management",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162725",
+            "name": "Microsoft Office Excel for Mac 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162743",
+            "name": "Microsoft Office Word for Mac 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:174247",
+            "name": "Microsoft Office Audit and Control Management",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:284105",
+            "name": "Microsoft Office Standard 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:3170",
+            "name": "Microsoft Office Профессиональный 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:391335",
+            "name": "Microsoft Office 2024 для дома и учёбы",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:391338",
+            "name": "Microsoft Office 2024 для дома и бизнеса",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {
+          "year": 2019
+        },
+        "mechanisms": [
+          "normalization",
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "https://www.microsoft.com/en-us/microsoft-365",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "microsoft office",
+            "to": "family:Microsoft Office",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+          }
+        ]
+      },
+      "expected_configuration": "satisfiable",
+      "acceptable_skus": [
+        "1580",
+        "1581",
+        "1582",
+        "1583",
+        "1584",
+        "1585",
+        "1586",
+        "1587",
+        "1588",
+        "1589",
+        "1590",
+        "1591",
+        "1592",
+        "1593",
+        "1594",
+        "1595",
+        "1596",
+        "1597",
+        "1598",
+        "1599",
+        "192472",
+        "192474",
+        "192475",
+        "192476",
+        "192477",
+        "192478",
+        "192479",
+        "192480",
+        "235252",
+        "235253",
+        "235254",
+        "235255",
+        "235256",
+        "320744"
+      ],
+      "product_key": "group:162110",
+      "product_hit_at_1": false,
+      "target_card_rank": 3,
+      "selected_sku": "1580",
+      "top_result": {
+        "product_key": "group:391338",
+        "selected_sku": "473582"
+      },
+      "selected_sku_in_card": true,
+      "field_verdicts": {
+        "year": "satisfied"
+      },
+      "evidence": {
+        "year": {
+          "value": 2019,
+          "evidence": [
+            {
+              "field": "name",
+              "text": "Microsoft Office Outlook 2019 (лицензия Open License + Software Assurance, LicSAPk), Single No Level",
+              "matched": "2019"
+            }
+          ]
+        }
+      },
+      "source_sku": {
+        "sku": "1580",
+        "name": "Microsoft Office Outlook 2019 (лицензия Open License + Software Assurance, LicSAPk), Single No Level",
+        "url": "https://store.softline.ru/microsoft/543-01427-1580/",
+        "params": [
+          {
+            "name": "Версия",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "Не определено",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Мультиязычный",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "не определено",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "description_context_only": "Язык интерфейса: мультиязычный • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+      },
+      "card_explanation": "Найдено по алиасу «microsoft office». Предложенная интерпретация; область: Named entity only; preserve version, edition, OS, counts, term and renewal constraints. Ограничения требуют проверки: year (unknown).",
+      "card_constraint_status": {
+        "year": "unknown"
+      },
+      "frozen_source_evidence_verified": true,
+      "sku_match_status": "satisfied",
+      "status": "satisfied",
+      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+    },
+    {
+      "id": "sku-v1-10",
+      "query": "Microsoft Office Outlook 2021",
+      "constraints": {
+        "year": 2021
+      },
+      "query_understanding": {
+        "normalized": "microsoft office outlook 2021",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:162110",
+            "name": "Microsoft Office Outlook 2021",
+            "matched": "microsoft office outlook 2021",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "year": 2021
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "expected_configuration": "satisfiable",
+      "acceptable_skus": [
+        "350804",
+        "350805",
+        "350806",
+        "350807",
+        "350808",
+        "350809",
+        "350810",
+        "352460"
+      ],
+      "product_key": "group:162110",
+      "product_hit_at_1": true,
+      "target_card_rank": 1,
+      "selected_sku": "1580",
+      "top_result": {
+        "product_key": "group:162110",
+        "selected_sku": "1580"
+      },
+      "selected_sku_in_card": true,
+      "field_verdicts": {
+        "year": "violated"
+      },
+      "evidence": {
+        "year": {
+          "value": 2019,
+          "evidence": [
+            {
+              "field": "name",
+              "text": "Microsoft Office Outlook 2019 (лицензия Open License + Software Assurance, LicSAPk), Single No Level",
+              "matched": "2019"
+            }
+          ]
+        }
+      },
+      "source_sku": {
+        "sku": "1580",
+        "name": "Microsoft Office Outlook 2019 (лицензия Open License + Software Assurance, LicSAPk), Single No Level",
+        "url": "https://store.softline.ru/microsoft/543-01427-1580/",
+        "params": [
+          {
+            "name": "Версия",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "Не определено",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Мультиязычный",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "не определено",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "description_context_only": "Язык интерфейса: мультиязычный • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+      },
+      "card_explanation": "Найдено по точному названию «microsoft office outlook 2021». Ограничения требуют проверки: year (unknown).",
+      "card_constraint_status": {
+        "year": "unknown"
+      },
+      "frozen_source_evidence_verified": true,
+      "sku_match_status": "violated",
+      "status": "violated",
+      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+    },
+    {
+      "id": "sku-v1-11",
+      "query": "Microsoft Office для дома и бизнеса 2024 на 1 ПК",
+      "constraints": {
+        "devices": 1,
+        "year": 2024
+      },
+      "query_understanding": {
+        "normalized": "microsoft office для дома и бизнеса 2024 на 1 пк",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "group:391338",
+            "relation": "alias",
+            "scope": "Organiser 2024 preference; preserve explicit other year.",
+            "evidence_status": "catalog_documented",
+            "kind": "product",
+            "product_key": "group:391338",
+            "name": "Microsoft Office 2024 для дома и бизнеса",
+            "matched": "Microsoft Office для дома и бизнеса",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {
+          "year": 2024,
+          "devices": 1
+        },
+        "mechanisms": [
+          "normalization",
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "Microsoft Office для дома и бизнеса",
+            "to": "group:391338",
+            "scope": "Organiser 2024 preference; preserve explicit other year.",
+            "evidence_status": "catalog_documented",
+            "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification."
+          }
+        ]
+      },
+      "expected_configuration": "satisfiable",
+      "acceptable_skus": [
+        "473582"
+      ],
+      "product_key": "group:391338",
+      "product_hit_at_1": true,
+      "target_card_rank": 1,
+      "selected_sku": "473582",
+      "top_result": {
+        "product_key": "group:391338",
+        "selected_sku": "473582"
+      },
+      "selected_sku_in_card": true,
+      "field_verdicts": {
+        "devices": "satisfied",
+        "year": "satisfied"
+      },
+      "evidence": {
+        "devices": {
+          "value": 1,
+          "evidence": [
+            {
+              "field": "name",
+              "text": "Microsoft Office для дома и бизнеса 2024, Электронная лицензия на 1 ПК, бессрочная",
+              "matched": "на 1 пк"
+            }
+          ]
+        },
+        "year": {
+          "value": 2024,
+          "evidence": [
+            {
+              "field": "name",
+              "text": "Microsoft Office для дома и бизнеса 2024, Электронная лицензия на 1 ПК, бессрочная",
+              "matched": "2024"
+            }
+          ]
+        }
+      },
+      "source_sku": {
+        "sku": "473582",
+        "name": "Microsoft Office для дома и бизнеса 2024, Электронная лицензия на 1 ПК, бессрочная",
+        "url": "https://store.softline.ru/microsoft/ep2-06605-473582/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "Не определено",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "не определено",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Русская версия",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Full",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "description_context_only": "Язык интерфейса: русская версия • Платформа: Windows • Минимальная покупка: от 1 шт."
+      },
+      "card_explanation": "Найдено по алиасу «Microsoft Office для дома и бизнеса». Ограничения требуют проверки: year (unknown).",
+      "card_constraint_status": {
+        "year": "unknown",
+        "devices": "match"
+      },
+      "frozen_source_evidence_verified": true,
+      "sku_match_status": "satisfied",
+      "status": "satisfied",
+      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+    },
+    {
+      "id": "sku-v1-12",
+      "query": "Kaspersky Small Office Security новая лицензия на 5 устройств на 1 год",
+      "constraints": {
+        "devices": 5,
+        "duration_months": 12,
+        "license_type": "new"
+      },
+      "query_understanding": {
+        "normalized": "kaspersky small office security новая лицензия на 5 устройств на 1 год",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:3761",
+            "name": "Kaspersky Small Office Security",
+            "matched": "kaspersky small office security",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "duration_months": 12,
+          "devices": 5,
+          "license_type": "new"
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "expected_configuration": "satisfiable",
+      "acceptable_skus": [
+        "248970"
+      ],
+      "product_key": "group:3761",
+      "product_hit_at_1": true,
+      "target_card_rank": 1,
+      "selected_sku": "248970",
+      "top_result": {
+        "product_key": "group:3761",
+        "selected_sku": "248970"
+      },
+      "selected_sku_in_card": true,
+      "field_verdicts": {
+        "devices": "satisfied",
+        "duration_months": "satisfied",
+        "license_type": "satisfied"
+      },
+      "evidence": {
+        "devices": {
+          "value": 5,
+          "evidence": [
+            {
+              "field": "name",
+              "text": "Kaspersky Small Office Security новая лицензия на 5 ПК/мобильных устройств/пользователей на 1 год",
+              "matched": "на 5 пк"
+            },
+            {
+              "field": "name",
+              "text": "Kaspersky Small Office Security новая лицензия на 5 ПК/мобильных устройств/пользователей на 1 год",
+              "matched": "на 5 пк/мобильных устройств/пользователей"
+            }
+          ]
+        },
+        "duration_months": {
+          "value": 12,
+          "evidence": [
+            {
+              "field": "params[2]",
+              "name": "Срок действия",
+              "value": "12 мес.",
+              "unit": null
+            }
+          ]
+        },
+        "license_type": {
+          "value": "new",
+          "evidence": [
+            {
+              "field": "params[6]",
+              "name": "Тип лицензии",
+              "value": "Полная версия",
+              "unit": null
+            }
+          ]
+        }
+      },
+      "source_sku": {
+        "sku": "248970",
+        "name": "Kaspersky Small Office Security новая лицензия на 5 ПК/мобильных устройств/пользователей на 1 год",
+        "url": "https://store.softline.ru/kaspersky/kl4141rcefs-248970/",
+        "params": [
+          {
+            "name": "Версия",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "description_context_only": "Срок действия: 12 мес. • Платформа: MS Windows 7 Home Basic/MS Windows 7 Home Premium/MS Windows 7 Professional/MS Windows 7 Starter/MS Windows 7 Ultimate/MS Windows 8/MS Windows 8 Enterprise/MS Windows 8 Pro/Windows 10 Home/Windows 8.1/Windows 8.1 Pro • Тип лицензии: полная версия • Тип клиента: юрлицо"
+      },
+      "card_explanation": "Найдено по точному названию «kaspersky small office security».",
+      "card_constraint_status": {
+        "duration_months": "match",
+        "devices": "match",
+        "license_type": "match"
+      },
+      "frozen_source_evidence_verified": true,
+      "sku_match_status": "satisfied",
+      "status": "satisfied",
+      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+    },
+    {
+      "id": "sku-v1-13",
+      "query": "Kaspersky Small Office Security продление на 5 устройств на 1 год",
+      "constraints": {
+        "devices": 5,
+        "duration_months": 12,
+        "license_type": "renewal"
+      },
+      "query_understanding": {
+        "normalized": "kaspersky small office security продление на 5 устройств на 1 год",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:3761",
+            "name": "Kaspersky Small Office Security",
+            "matched": "kaspersky small office security",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "duration_months": 12,
+          "devices": 5,
+          "license_type": "renewal"
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "expected_configuration": "satisfiable",
+      "acceptable_skus": [
+        "248971"
+      ],
+      "product_key": "group:3761",
+      "product_hit_at_1": true,
+      "target_card_rank": 1,
+      "selected_sku": "248971",
+      "top_result": {
+        "product_key": "group:3761",
+        "selected_sku": "248971"
+      },
+      "selected_sku_in_card": true,
+      "field_verdicts": {
+        "devices": "satisfied",
+        "duration_months": "satisfied",
+        "license_type": "satisfied"
+      },
+      "evidence": {
+        "devices": {
+          "value": 5,
+          "evidence": [
+            {
+              "field": "name",
+              "text": "Kaspersky Small Office Security продление лицензии на 5 ПК/мобильных устройств/пользователей на 1 год",
+              "matched": "на 5 пк"
+            },
+            {
+              "field": "name",
+              "text": "Kaspersky Small Office Security продление лицензии на 5 ПК/мобильных устройств/пользователей на 1 год",
+              "matched": "на 5 пк/мобильных устройств/пользователей"
+            }
+          ]
+        },
+        "duration_months": {
+          "value": 12,
+          "evidence": [
+            {
+              "field": "params[9]",
+              "name": "Срок действия",
+              "value": "12 мес.",
+              "unit": null
+            }
+          ]
+        },
+        "license_type": {
+          "value": "renewal",
+          "evidence": [
+            {
+              "field": "params[2]",
+              "name": "Тип лицензии",
+              "value": "Продление",
+              "unit": null
+            }
+          ]
+        }
+      },
+      "source_sku": {
+        "sku": "248971",
+        "name": "Kaspersky Small Office Security продление лицензии на 5 ПК/мобильных устройств/пользователей на 1 год",
+        "url": "https://store.softline.ru/kaspersky/kl4141rcefr-248971/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Продление",
+            "unit": null
+          },
+          {
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "description_context_only": "Срок действия: 12 мес. • Платформа: MS Windows 7 Home Basic/MS Windows 7 Home Premium/MS Windows 7 Professional/MS Windows 7 Starter/MS Windows 7 Ultimate/MS Windows 8/MS Windows 8 Enterprise/MS Windows 8 Pro/Windows 10 Home/Windows 8.1/Windows 8.1 Pro • Тип лицензии: продление • Тип клиента: юрлицо"
+      },
+      "card_explanation": "Найдено по точному названию «kaspersky small office security».",
+      "card_constraint_status": {
+        "duration_months": "match",
+        "devices": "match",
+        "license_type": "match"
+      },
+      "frozen_source_evidence_verified": true,
+      "sku_match_status": "satisfied",
+      "status": "satisfied",
+      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+    },
+    {
+      "id": "sku-v1-14",
+      "query": "Kaspersky Small Office Security новая лицензия на 9 пользователей на 2 года",
+      "constraints": {
+        "duration_months": 24,
+        "license_type": "new",
+        "users": 9
+      },
+      "query_understanding": {
+        "normalized": "kaspersky small office security новая лицензия на 9 пользователей на 2 года",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:3761",
+            "name": "Kaspersky Small Office Security",
+            "matched": "kaspersky small office security",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "duration_months": 24,
+          "users": 9,
+          "license_type": "new"
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "expected_configuration": "satisfiable",
+      "acceptable_skus": [
+        "503614"
+      ],
+      "product_key": "group:3761",
+      "product_hit_at_1": true,
+      "target_card_rank": 1,
+      "selected_sku": "503614",
+      "top_result": {
+        "product_key": "group:3761",
+        "selected_sku": "503614"
+      },
+      "selected_sku_in_card": true,
+      "field_verdicts": {
+        "duration_months": "satisfied",
+        "license_type": "satisfied",
+        "users": "satisfied"
+      },
+      "evidence": {
+        "duration_months": {
+          "value": 24,
+          "evidence": [
+            {
+              "field": "params[10]",
+              "name": "Срок действия",
+              "value": "24 мес.",
+              "unit": null
+            }
+          ]
+        },
+        "license_type": {
+          "value": "new",
+          "evidence": [
+            {
+              "field": "params[1]",
+              "name": "Тип лицензии",
+              "value": "Полная версия",
+              "unit": null
+            }
+          ]
+        },
+        "users": {
+          "value": 9,
+          "evidence": [
+            {
+              "field": "params[3]",
+              "name": "К-во пользователей до",
+              "value": "9",
+              "unit": null
+            }
+          ]
+        }
+      },
+      "source_sku": {
+        "sku": "503614",
+        "name": "Kaspersky Small Office Security лицензия для ПК, мобильных устройств и файловых серверов, own VPN, fixed-date на 2 года",
+        "url": "https://store.softline.ru/kaspersky/kl4546raeds-503614/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "К-во пользователей до",
+            "value": "9",
+            "unit": null
+          },
+          {
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "24 мес.",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "description_context_only": "Срок действия: 24 мес. • Платформа: MS Windows 7 Home Basic/MS Windows 7 Home Premium/MS Windows 7 Professional/MS Windows 7 Starter/MS Windows 7 Ultimate/MS Windows 8/MS Windows 8 Enterprise/MS Windows 8 Pro/Windows 10 Home/Windows 8.1/Windows 8.1 Pro • Тип лицензии: полная версия • Тип клиента: юрлицо • К-во пользователей от 5 до 9"
+      },
+      "card_explanation": "Найдено по точному названию «kaspersky small office security».",
+      "card_constraint_status": {
+        "duration_months": "match",
+        "users": "match",
+        "license_type": "match"
+      },
+      "frozen_source_evidence_verified": true,
+      "sku_match_status": "satisfied",
+      "status": "satisfied",
+      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+    },
+    {
+      "id": "sku-v1-15",
+      "query": "Kaspersky Small Office Security продление на 9 пользователей на 2 года",
+      "constraints": {
+        "duration_months": 24,
+        "license_type": "renewal",
+        "users": 9
+      },
+      "query_understanding": {
+        "normalized": "kaspersky small office security продление на 9 пользователей на 2 года",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:3761",
+            "name": "Kaspersky Small Office Security",
+            "matched": "kaspersky small office security",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "duration_months": 24,
+          "users": 9,
+          "license_type": "renewal"
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "expected_configuration": "satisfiable",
+      "acceptable_skus": [
+        "503634"
+      ],
+      "product_key": "group:3761",
+      "product_hit_at_1": true,
+      "target_card_rank": 1,
+      "selected_sku": "503634",
+      "top_result": {
+        "product_key": "group:3761",
+        "selected_sku": "503634"
+      },
+      "selected_sku_in_card": true,
+      "field_verdicts": {
+        "duration_months": "satisfied",
+        "license_type": "satisfied",
+        "users": "satisfied"
+      },
+      "evidence": {
+        "duration_months": {
+          "value": 24,
+          "evidence": [
+            {
+              "field": "params[10]",
+              "name": "Срок действия",
+              "value": "24 мес.",
+              "unit": null
+            }
+          ]
+        },
+        "license_type": {
+          "value": "renewal",
+          "evidence": [
+            {
+              "field": "params[2]",
+              "name": "Тип лицензии",
+              "value": "Продление",
+              "unit": null
+            }
+          ]
+        },
+        "users": {
+          "value": 9,
+          "evidence": [
+            {
+              "field": "params[3]",
+              "name": "К-во пользователей до",
+              "value": "9",
+              "unit": null
+            }
+          ]
+        }
+      },
+      "source_sku": {
+        "sku": "503634",
+        "name": "Kaspersky Small Office Security продление лицензии для ПК, мобильных устройств и файловых серверов, own VPN, fixed-date",
+        "url": "https://store.softline.ru/kaspersky/kl4546raedr-503634/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Продление",
+            "unit": null
+          },
+          {
+            "name": "К-во пользователей до",
+            "value": "9",
+            "unit": null
+          },
+          {
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "24 мес.",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "description_context_only": "Срок действия: 24 мес. • Платформа: MS Windows 7 Home Basic/MS Windows 7 Home Premium/MS Windows 7 Professional/MS Windows 7 Starter/MS Windows 7 Ultimate/MS Windows 8/MS Windows 8 Enterprise/MS Windows 8 Pro/Windows 10 Home/Windows 8.1/Windows 8.1 Pro • Тип лицензии: продление • Тип клиента: юрлицо • К-во пользователей от 5 до 9"
+      },
+      "card_explanation": "Найдено по точному названию «kaspersky small office security».",
+      "card_constraint_status": {
+        "duration_months": "match",
+        "users": "match",
+        "license_type": "match"
+      },
+      "frozen_source_evidence_verified": true,
+      "sku_match_status": "satisfied",
+      "status": "satisfied",
+      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+    },
+    {
+      "id": "sku-v1-16",
+      "query": "Kaspersky Small Office Security новая лицензия на 14 пользователей на 1 год",
+      "constraints": {
+        "duration_months": 12,
+        "license_type": "new",
+        "users": 14
+      },
+      "query_understanding": {
+        "normalized": "kaspersky small office security новая лицензия на 14 пользователей на 1 год",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:3761",
+            "name": "Kaspersky Small Office Security",
+            "matched": "kaspersky small office security",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "duration_months": 12,
+          "users": 14,
+          "license_type": "new"
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "expected_configuration": "satisfiable",
+      "acceptable_skus": [
+        "503610"
+      ],
+      "product_key": "group:3761",
+      "product_hit_at_1": true,
+      "target_card_rank": 1,
+      "selected_sku": "503610",
+      "top_result": {
+        "product_key": "group:3761",
+        "selected_sku": "503610"
+      },
+      "selected_sku_in_card": true,
+      "field_verdicts": {
+        "duration_months": "satisfied",
+        "license_type": "satisfied",
+        "users": "satisfied"
+      },
+      "evidence": {
+        "duration_months": {
+          "value": 12,
+          "evidence": [
+            {
+              "field": "params[10]",
+              "name": "Срок действия",
+              "value": "12 мес.",
+              "unit": null
+            }
+          ]
+        },
+        "license_type": {
+          "value": "new",
+          "evidence": [
+            {
+              "field": "params[1]",
+              "name": "Тип лицензии",
+              "value": "Полная версия",
+              "unit": null
+            }
+          ]
+        },
+        "users": {
+          "value": 14,
+          "evidence": [
+            {
+              "field": "params[3]",
+              "name": "К-во пользователей до",
+              "value": "14",
+              "unit": null
+            }
+          ]
+        }
+      },
+      "source_sku": {
+        "sku": "503610",
+        "name": "Kaspersky Small Office Security лицензия для ПК, мобильных устройств и файловых серверов, own VPN, fixed-date на 1 год",
+        "url": "https://store.softline.ru/kaspersky/kl4546rakfs-503610/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "К-во пользователей до",
+            "value": "14",
+            "unit": null
+          },
+          {
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "description_context_only": "Срок действия: 12 мес. • Платформа: MS Windows 7 Home Basic/MS Windows 7 Home Premium/MS Windows 7 Professional/MS Windows 7 Starter/MS Windows 7 Ultimate/MS Windows 8/MS Windows 8 Enterprise/MS Windows 8 Pro/Windows 10 Home/Windows 8.1/Windows 8.1 Pro • Тип лицензии: полная версия • Тип клиента: юрлицо • К-во пользователей от 10 до 14"
+      },
+      "card_explanation": "Найдено по точному названию «kaspersky small office security».",
+      "card_constraint_status": {
+        "duration_months": "match",
+        "users": "match",
+        "license_type": "match"
+      },
+      "frozen_source_evidence_verified": true,
+      "sku_match_status": "satisfied",
+      "status": "satisfied",
+      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+    },
+    {
+      "id": "sku-v1-17",
+      "query": "Kaspersky Small Office Security продление на 24 пользователя на 2 года",
+      "constraints": {
+        "duration_months": 24,
+        "license_type": "renewal",
+        "users": 24
+      },
+      "query_understanding": {
+        "normalized": "kaspersky small office security продление на 24 пользователя на 2 года",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:3761",
+            "name": "Kaspersky Small Office Security",
+            "matched": "kaspersky small office security",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "duration_months": 24,
+          "users": 24,
+          "license_type": "renewal"
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "expected_configuration": "satisfiable",
+      "acceptable_skus": [
+        "503631"
+      ],
+      "product_key": "group:3761",
+      "product_hit_at_1": true,
+      "target_card_rank": 1,
+      "selected_sku": "503631",
+      "top_result": {
+        "product_key": "group:3761",
+        "selected_sku": "503631"
+      },
+      "selected_sku_in_card": true,
+      "field_verdicts": {
+        "duration_months": "satisfied",
+        "license_type": "satisfied",
+        "users": "satisfied"
+      },
+      "evidence": {
+        "duration_months": {
+          "value": 24,
+          "evidence": [
+            {
+              "field": "params[10]",
+              "name": "Срок действия",
+              "value": "24 мес.",
+              "unit": null
+            }
+          ]
+        },
+        "license_type": {
+          "value": "renewal",
+          "evidence": [
+            {
+              "field": "params[2]",
+              "name": "Тип лицензии",
+              "value": "Продление",
+              "unit": null
+            }
+          ]
+        },
+        "users": {
+          "value": 24,
+          "evidence": [
+            {
+              "field": "params[3]",
+              "name": "К-во пользователей до",
+              "value": "24",
+              "unit": null
+            }
+          ]
+        }
+      },
+      "source_sku": {
+        "sku": "503631",
+        "name": "Kaspersky Small Office Security продление лицензии для ПК, мобильных устройств и файловых серверов, own VPN, fixed-date",
+        "url": "https://store.softline.ru/kaspersky/kl4546randr-503631/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Продление",
+            "unit": null
+          },
+          {
+            "name": "К-во пользователей до",
+            "value": "24",
+            "unit": null
+          },
+          {
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "24 мес.",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "description_context_only": "Срок действия: 24 мес. • Платформа: MS Windows 7 Home Basic/MS Windows 7 Home Premium/MS Windows 7 Professional/MS Windows 7 Starter/MS Windows 7 Ultimate/MS Windows 8/MS Windows 8 Enterprise/MS Windows 8 Pro/Windows 10 Home/Windows 8.1/Windows 8.1 Pro • Тип лицензии: продление • Тип клиента: юрлицо • К-во пользователей от 20 до 24"
+      },
+      "card_explanation": "Найдено по точному названию «kaspersky small office security».",
+      "card_constraint_status": {
+        "duration_months": "match",
+        "users": "match",
+        "license_type": "match"
+      },
+      "frozen_source_evidence_verified": true,
+      "sku_match_status": "satisfied",
+      "status": "satisfied",
+      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+    },
+    {
+      "id": "sku-v1-18",
+      "query": "Kaspersky Small Office Security продление на 19 пользователей на 1 год",
+      "constraints": {
+        "duration_months": 12,
+        "license_type": "renewal",
+        "users": 19
+      },
+      "query_understanding": {
+        "normalized": "kaspersky small office security продление на 19 пользователей на 1 год",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:3761",
+            "name": "Kaspersky Small Office Security",
+            "matched": "kaspersky small office security",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "duration_months": 12,
+          "users": 19,
+          "license_type": "renewal"
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "expected_configuration": "satisfiable",
+      "acceptable_skus": [
+        "503621"
+      ],
+      "product_key": "group:3761",
+      "product_hit_at_1": true,
+      "target_card_rank": 1,
+      "selected_sku": "503621",
+      "top_result": {
+        "product_key": "group:3761",
+        "selected_sku": "503621"
+      },
+      "selected_sku_in_card": true,
+      "field_verdicts": {
+        "duration_months": "satisfied",
+        "license_type": "satisfied",
+        "users": "satisfied"
+      },
+      "evidence": {
+        "duration_months": {
+          "value": 12,
+          "evidence": [
+            {
+              "field": "params[10]",
+              "name": "Срок действия",
+              "value": "12 мес.",
+              "unit": null
+            }
+          ]
+        },
+        "license_type": {
+          "value": "renewal",
+          "evidence": [
+            {
+              "field": "params[2]",
+              "name": "Тип лицензии",
+              "value": "Продление",
+              "unit": null
+            }
+          ]
+        },
+        "users": {
+          "value": 19,
+          "evidence": [
+            {
+              "field": "params[3]",
+              "name": "К-во пользователей до",
+              "value": "19",
+              "unit": null
+            }
+          ]
+        }
+      },
+      "source_sku": {
+        "sku": "503621",
+        "name": "Kaspersky Small Office Security продление лицензии для ПК, мобильных устройств и файловых серверов, own VPN, fixed-date",
+        "url": "https://store.softline.ru/kaspersky/kl4546ramfr-503621/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Продление",
+            "unit": null
+          },
+          {
+            "name": "К-во пользователей до",
+            "value": "19",
+            "unit": null
+          },
+          {
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "description_context_only": "Срок действия: 12 мес. • Платформа: MS Windows 7 Home Basic/MS Windows 7 Home Premium/MS Windows 7 Professional/MS Windows 7 Starter/MS Windows 7 Ultimate/MS Windows 8/MS Windows 8 Enterprise/MS Windows 8 Pro/Windows 10 Home/Windows 8.1/Windows 8.1 Pro • Тип лицензии: продление • Тип клиента: юрлицо • К-во пользователей от 15 до 19"
+      },
+      "card_explanation": "Найдено по точному названию «kaspersky small office security».",
+      "card_constraint_status": {
+        "duration_months": "match",
+        "users": "match",
+        "license_type": "match"
+      },
+      "frozen_source_evidence_verified": true,
+      "sku_match_status": "satisfied",
+      "status": "satisfied",
+      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+    },
+    {
+      "id": "sku-v1-19",
+      "query": "Kaspersky Small Office Security на 2 года",
+      "constraints": {
+        "duration_months": 24
+      },
+      "query_understanding": {
+        "normalized": "kaspersky small office security на 2 года",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:3761",
+            "name": "Kaspersky Small Office Security",
+            "matched": "kaspersky small office security",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "duration_months": 24
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "expected_configuration": "satisfiable",
+      "acceptable_skus": [
+        "503614",
+        "503615",
+        "503616",
+        "503617",
+        "503618",
+        "503631",
+        "503632",
+        "503633",
+        "503634",
+        "503635",
+        "503654",
+        "503655",
+        "503656",
+        "503657"
+      ],
+      "product_key": "group:3761",
+      "product_hit_at_1": true,
+      "target_card_rank": 1,
+      "selected_sku": "503657",
+      "top_result": {
+        "product_key": "group:3761",
+        "selected_sku": "503657"
+      },
+      "selected_sku_in_card": true,
+      "field_verdicts": {
+        "duration_months": "satisfied"
+      },
+      "evidence": {
+        "duration_months": {
+          "value": 24,
+          "evidence": [
+            {
+              "field": "params[9]",
+              "name": "Срок действия",
+              "value": "24 мес.",
+              "unit": null
+            }
+          ]
+        }
+      },
+      "source_sku": {
+        "sku": "503657",
+        "name": "Kaspersky Small Office Security Cross-grade на лицензию для ПК, мобильных устройств и файловых серверов, own VPN,",
+        "url": "https://store.softline.ru/kaspersky/kl4546randw-503657/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "К-во пользователей до",
+            "value": "24",
+            "unit": null
+          },
+          {
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "24 мес.",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Миграция",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "description_context_only": "Срок действия: 24 мес. • Платформа: MS Windows 7 Home Basic/MS Windows 7 Home Premium/MS Windows 7 Professional/MS Windows 7 Starter/MS Windows 7 Ultimate/MS Windows 8/MS Windows 8 Enterprise/MS Windows 8 Pro/Windows 10 Home/Windows 8.1/Windows 8.1 Pro • Тип лицензии: миграция • Тип клиента: юрлицо • К-во пользователей от 20 до 24"
+      },
+      "card_explanation": "Найдено по точному названию «kaspersky small office security».",
+      "card_constraint_status": {
+        "duration_months": "match"
+      },
+      "frozen_source_evidence_verified": true,
+      "sku_match_status": "satisfied",
+      "status": "satisfied",
+      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+    },
+    {
+      "id": "sku-v1-20",
+      "query": "Kaspersky Small Office Security на 1 год",
+      "constraints": {
+        "duration_months": 12
+      },
+      "query_understanding": {
+        "normalized": "kaspersky small office security на 1 год",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:3761",
+            "name": "Kaspersky Small Office Security",
+            "matched": "kaspersky small office security",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "duration_months": 12
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "expected_configuration": "satisfiable",
+      "acceptable_skus": [
+        "248970",
+        "248971",
+        "248972",
+        "503607",
+        "503608",
+        "503609",
+        "503610",
+        "503611",
+        "503619",
+        "503620",
+        "503621",
+        "503622",
+        "503623",
+        "503643",
+        "503644",
+        "503645",
+        "503646"
+      ],
+      "product_key": "group:3761",
+      "product_hit_at_1": true,
+      "target_card_rank": 1,
+      "selected_sku": "503646",
+      "top_result": {
+        "product_key": "group:3761",
+        "selected_sku": "503646"
+      },
+      "selected_sku_in_card": true,
+      "field_verdicts": {
+        "duration_months": "satisfied"
+      },
+      "evidence": {
+        "duration_months": {
+          "value": 12,
+          "evidence": [
+            {
+              "field": "params[9]",
+              "name": "Срок действия",
+              "value": "12 мес.",
+              "unit": null
+            }
+          ]
+        }
+      },
+      "source_sku": {
+        "sku": "503646",
+        "name": "Kaspersky Small Office Security Cross-grade на лицензию для ПК, мобильных устройств и файловых серверов, own VPN,",
+        "url": "https://store.softline.ru/kaspersky/kl4546ranfw-503646/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "К-во пользователей до",
+            "value": "24",
+            "unit": null
+          },
+          {
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Миграция",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "description_context_only": "Срок действия: 12 мес. • Платформа: MS Windows 7 Home Basic/MS Windows 7 Home Premium/MS Windows 7 Professional/MS Windows 7 Starter/MS Windows 7 Ultimate/MS Windows 8/MS Windows 8 Enterprise/MS Windows 8 Pro/Windows 10 Home/Windows 8.1/Windows 8.1 Pro • Тип лицензии: миграция • Тип клиента: юрлицо • К-во пользователей от 20 до 24"
+      },
+      "card_explanation": "Найдено по точному названию «kaspersky small office security».",
+      "card_constraint_status": {
+        "duration_months": "match"
+      },
+      "frozen_source_evidence_verified": true,
+      "sku_match_status": "satisfied",
+      "status": "satisfied",
+      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+    },
+    {
+      "id": "sku-v1-21",
+      "query": "Kaspersky Small Office Security новая лицензия",
+      "constraints": {
+        "license_type": "new"
+      },
+      "query_understanding": {
+        "normalized": "kaspersky small office security новая лицензия",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:3761",
+            "name": "Kaspersky Small Office Security",
+            "matched": "kaspersky small office security",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "license_type": "new"
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "expected_configuration": "satisfiable",
+      "acceptable_skus": [
+        "248970",
+        "503607",
+        "503608",
+        "503609",
+        "503610",
+        "503611",
+        "503614",
+        "503615",
+        "503616",
+        "503617",
+        "503618"
+      ],
+      "product_key": "group:3761",
+      "product_hit_at_1": true,
+      "target_card_rank": 1,
+      "selected_sku": "503607",
+      "top_result": {
+        "product_key": "group:3761",
+        "selected_sku": "503607"
+      },
+      "selected_sku_in_card": true,
+      "field_verdicts": {
+        "license_type": "satisfied"
+      },
+      "evidence": {
+        "license_type": {
+          "value": "new",
+          "evidence": [
+            {
+              "field": "params[1]",
+              "name": "Тип лицензии",
+              "value": "Полная версия",
+              "unit": null
+            }
+          ]
+        }
+      },
+      "source_sku": {
+        "sku": "503607",
+        "name": "Kaspersky Small Office Security лицензия для ПК, мобильных устройств и файловых серверов, own VPN, fixed-date на 1 год",
+        "url": "https://store.softline.ru/kaspersky/kl4546ranfs-503607/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "К-во пользователей до",
+            "value": "24",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "description_context_only": "Срок действия: 12 мес. • Платформа: MS Windows 7 Home Basic/MS Windows 7 Home Premium/MS Windows 7 Professional/MS Windows 7 Starter/MS Windows 7 Ultimate/MS Windows 8/MS Windows 8 Enterprise/MS Windows 8 Pro/Windows 10 Home/Windows 8.1/Windows 8.1 Pro • Тип лицензии: полная версия • Тип клиента: юрлицо • К-во пользователей от 20 до 24"
+      },
+      "card_explanation": "Найдено по точному названию «kaspersky small office security».",
+      "card_constraint_status": {
+        "license_type": "match"
+      },
+      "frozen_source_evidence_verified": true,
+      "sku_match_status": "satisfied",
+      "status": "satisfied",
+      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+    },
+    {
+      "id": "sku-v1-22",
+      "query": "Kaspersky Small Office Security продление лицензии",
+      "constraints": {
+        "license_type": "renewal"
+      },
+      "query_understanding": {
+        "normalized": "kaspersky small office security продление лицензии",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:3761",
+            "name": "Kaspersky Small Office Security",
+            "matched": "kaspersky small office security",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "license_type": "renewal"
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "expected_configuration": "satisfiable",
+      "acceptable_skus": [
+        "248971",
+        "503619",
+        "503620",
+        "503621",
+        "503622",
+        "503623",
+        "503631",
+        "503632",
+        "503633",
+        "503634",
+        "503635"
+      ],
+      "product_key": "group:3761",
+      "product_hit_at_1": true,
+      "target_card_rank": 1,
+      "selected_sku": "503622",
+      "top_result": {
+        "product_key": "group:3761",
+        "selected_sku": "503622"
+      },
+      "selected_sku_in_card": true,
+      "field_verdicts": {
+        "license_type": "satisfied"
+      },
+      "evidence": {
+        "license_type": {
+          "value": "renewal",
+          "evidence": [
+            {
+              "field": "params[2]",
+              "name": "Тип лицензии",
+              "value": "Продление",
+              "unit": null
+            }
+          ]
+        }
+      },
+      "source_sku": {
+        "sku": "503622",
+        "name": "Kaspersky Small Office Security продление лицензии для ПК, мобильных устройств и файловых серверов, own VPN, fixed-date",
+        "url": "https://store.softline.ru/kaspersky/kl4546ranfr-503622/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Продление",
+            "unit": null
+          },
+          {
+            "name": "К-во пользователей до",
+            "value": "24",
+            "unit": null
+          },
+          {
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "description_context_only": "Срок действия: 12 мес. • Платформа: MS Windows 7 Home Basic/MS Windows 7 Home Premium/MS Windows 7 Professional/MS Windows 7 Starter/MS Windows 7 Ultimate/MS Windows 8/MS Windows 8 Enterprise/MS Windows 8 Pro/Windows 10 Home/Windows 8.1/Windows 8.1 Pro • Тип лицензии: продление • Тип клиента: юрлицо • К-во пользователей от 20 до 24"
+      },
+      "card_explanation": "Найдено по точному названию «kaspersky small office security».",
+      "card_constraint_status": {
+        "license_type": "match"
+      },
+      "frozen_source_evidence_verified": true,
+      "sku_match_status": "satisfied",
+      "status": "satisfied",
+      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+    },
+    {
+      "id": "sku-v1-23",
+      "query": "AnyDesk новая лицензия на 1 год",
+      "constraints": {
+        "duration_months": 12,
+        "license_type": "new"
+      },
+      "query_understanding": {
+        "normalized": "anydesk новая лицензия на 1 год",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:306539",
+            "name": "AnyDesk",
+            "matched": "anydesk",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "duration_months": 12,
+          "license_type": "new"
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "expected_configuration": "satisfiable",
+      "acceptable_skus": [
+        "402265",
+        "402266",
+        "402267"
+      ],
+      "product_key": "group:306539",
+      "product_hit_at_1": true,
+      "target_card_rank": 1,
+      "selected_sku": "402265",
+      "top_result": {
+        "product_key": "group:306539",
+        "selected_sku": "402265"
+      },
+      "selected_sku_in_card": true,
+      "field_verdicts": {
+        "duration_months": "satisfied",
+        "license_type": "satisfied"
+      },
+      "evidence": {
+        "duration_months": {
+          "value": 12,
+          "evidence": [
+            {
+              "field": "params[10]",
+              "name": "Срок действия",
+              "value": "12 мес.",
+              "unit": null
+            }
+          ]
+        },
+        "license_type": {
+          "value": "new",
+          "evidence": [
+            {
+              "field": "params[5]",
+              "name": "Тип лицензии",
+              "value": "Полная версия",
+              "unit": null
+            }
+          ]
+        }
+      },
+      "source_sku": {
+        "sku": "402265",
+        "name": "AnyDesk (лицензия на 1 год), Solo",
+        "url": "https://store.softline.ru/anydesk/-402265/",
+        "params": [
+          {
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "не определено",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "description_context_only": "Срок действия: 12 мес. • Платформа: Windows • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+      },
+      "card_explanation": "Найдено по точному названию «anydesk».",
+      "card_constraint_status": {
+        "duration_months": "match",
+        "license_type": "match"
+      },
+      "frozen_source_evidence_verified": true,
+      "sku_match_status": "satisfied",
+      "status": "satisfied",
+      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+    },
+    {
+      "id": "sku-v1-24",
+      "query": "AnyDesk на 2 года",
+      "constraints": {
+        "duration_months": 24
+      },
+      "query_understanding": {
+        "normalized": "anydesk на 2 года",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:306539",
+            "name": "AnyDesk",
+            "matched": "anydesk",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "duration_months": 24
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "expected_configuration": "unverified",
+      "acceptable_skus": [],
+      "product_key": "group:306539",
+      "product_hit_at_1": true,
+      "target_card_rank": 1,
+      "selected_sku": "494431",
+      "top_result": {
+        "product_key": "group:306539",
+        "selected_sku": "494431"
+      },
+      "selected_sku_in_card": true,
+      "field_verdicts": {
+        "duration_months": "unverified"
+      },
+      "evidence": {
+        "duration_months": {
+          "value": null,
+          "evidence": []
+        }
+      },
+      "source_sku": {
+        "sku": "494431",
+        "name": "AnyDesk (лицензия), Standard Additional Managed Devices (bundle of 100)",
+        "url": "https://store.softline.ru/anydesk/-494431/",
+        "params": [
+          {
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "не определено",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "Не определено",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "description_context_only": "Платформа: Windows • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+      },
+      "card_explanation": "Найдено по точному названию «anydesk». Ограничения требуют проверки: duration_months (unknown).",
+      "card_constraint_status": {
+        "duration_months": "unknown"
+      },
+      "frozen_source_evidence_verified": true,
+      "sku_match_status": "unverified",
+      "status": "unverified",
+      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+    },
+    {
+      "id": "sku-v1-25",
+      "query": "AnyDesk для Linux",
+      "constraints": {
+        "os": "linux"
+      },
+      "query_understanding": {
+        "normalized": "anydesk для linux",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:306539",
+            "name": "AnyDesk",
+            "matched": "anydesk",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "os": [
+            "Linux"
+          ]
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "expected_configuration": "unverified",
+      "acceptable_skus": [],
+      "product_key": "group:306539",
+      "product_hit_at_1": true,
+      "target_card_rank": 1,
+      "selected_sku": "494431",
+      "top_result": {
+        "product_key": "group:306539",
+        "selected_sku": "494431"
+      },
+      "selected_sku_in_card": true,
+      "field_verdicts": {
+        "os": "unverified"
+      },
+      "evidence": {
+        "os": {
+          "value": null,
+          "evidence": []
+        }
+      },
+      "source_sku": {
+        "sku": "494431",
+        "name": "AnyDesk (лицензия), Standard Additional Managed Devices (bundle of 100)",
+        "url": "https://store.softline.ru/anydesk/-494431/",
+        "params": [
+          {
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "не определено",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "Не определено",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "description_context_only": "Платформа: Windows • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+      },
+      "card_explanation": "Найдено по точному названию «anydesk». Ограничения требуют проверки: os (conflict).",
+      "card_constraint_status": {
+        "os": "conflict"
+      },
+      "frozen_source_evidence_verified": true,
+      "sku_match_status": "unverified",
+      "status": "unverified",
+      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+    },
+    {
+      "id": "sku-v1-26",
+      "query": "AnyDesk на 2 пользователя",
+      "constraints": {
+        "users": 2
+      },
+      "query_understanding": {
+        "normalized": "anydesk на 2 пользователя",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:306539",
+            "name": "AnyDesk",
+            "matched": "anydesk",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "users": 2
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "expected_configuration": "unverified",
+      "acceptable_skus": [],
+      "product_key": "group:306539",
+      "product_hit_at_1": true,
+      "target_card_rank": 1,
+      "selected_sku": "494431",
+      "top_result": {
+        "product_key": "group:306539",
+        "selected_sku": "494431"
+      },
+      "selected_sku_in_card": true,
+      "field_verdicts": {
+        "users": "unverified"
+      },
+      "evidence": {
+        "users": {
+          "value": null,
+          "evidence": []
+        }
+      },
+      "source_sku": {
+        "sku": "494431",
+        "name": "AnyDesk (лицензия), Standard Additional Managed Devices (bundle of 100)",
+        "url": "https://store.softline.ru/anydesk/-494431/",
+        "params": [
+          {
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "не определено",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "Не определено",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "description_context_only": "Платформа: Windows • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+      },
+      "card_explanation": "Найдено по точному названию «anydesk». Ограничения требуют проверки: users (unknown).",
+      "card_constraint_status": {
+        "users": "unknown"
+      },
+      "frozen_source_evidence_verified": true,
+      "sku_match_status": "unverified",
+      "status": "unverified",
+      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+    },
+    {
+      "id": "sku-v1-27",
+      "query": "Кибер Бэкап Стандартная редакция для Windows",
+      "constraints": {
+        "os": "windows"
+      },
+      "query_understanding": {
+        "normalized": "кибер бэкап стандартная редакция для windows",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:173614",
+            "name": "Кибер Бэкап Стандартная редакция",
+            "matched": "кибер бэкап стандартная редакция",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "os": [
+            "Windows"
+          ]
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "expected_configuration": "satisfiable",
+      "acceptable_skus": [
+        "421471",
+        "530606"
+      ],
+      "product_key": "group:173614",
+      "product_hit_at_1": true,
+      "target_card_rank": 1,
+      "selected_sku": "530623",
+      "top_result": {
+        "product_key": "group:173614",
+        "selected_sku": "530623"
+      },
+      "selected_sku_in_card": true,
+      "field_verdicts": {
+        "os": "unverified"
+      },
+      "evidence": {
+        "os": {
+          "value": null,
+          "evidence": []
+        }
+      },
+      "source_sku": {
+        "sku": "530623",
+        "name": "Киберпротект Кибер Бэкап Стандартная редакция, Сертификат на сопровождение ПО Кибер Бэкап Стандартная редакция для",
+        "url": "https://store.softline.ru/cyberprotect/epcscnv-s-530623/",
+        "params": [
+          {
+            "name": "Версия",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Техподдержка",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Перекрестное обновление",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Академическая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "description_context_only": "Срок действия: бессрочная лицензия • Платформа: Linux/Windows • Тип лицензии: перекрестное обновление, техподдержка • Тип клиента: юрлицо • Минимальная покупка: от 1 шт."
+      },
+      "card_explanation": "Найдено по точному названию «кибер бэкап стандартная редакция».",
+      "card_constraint_status": {
+        "os": "match"
+      },
+      "frozen_source_evidence_verified": true,
+      "sku_match_status": "unverified",
+      "status": "unverified",
+      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+    },
+    {
+      "id": "sku-v1-28",
+      "query": "Кибер Бэкап Стандартная редакция для Windows новая лицензия",
+      "constraints": {
+        "license_type": "new",
+        "os": "windows"
+      },
+      "query_understanding": {
+        "normalized": "кибер бэкап стандартная редакция для windows новая лицензия",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:173614",
+            "name": "Кибер Бэкап Стандартная редакция",
+            "matched": "кибер бэкап стандартная редакция",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "os": [
+            "Windows"
+          ],
+          "license_type": "new"
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "expected_configuration": "satisfiable",
+      "acceptable_skus": [
+        "421471",
+        "530606"
+      ],
+      "product_key": "group:173614",
+      "product_hit_at_1": true,
+      "target_card_rank": 1,
+      "selected_sku": "530606",
+      "top_result": {
+        "product_key": "group:173614",
+        "selected_sku": "530606"
+      },
+      "selected_sku_in_card": true,
+      "field_verdicts": {
+        "license_type": "satisfied",
+        "os": "satisfied"
+      },
+      "evidence": {
+        "license_type": {
+          "value": "new",
+          "evidence": [
+            {
+              "field": "params[5]",
+              "name": "Тип лицензии",
+              "value": "Полная версия",
+              "unit": null
+            }
+          ]
+        },
+        "os": {
+          "value": "windows",
+          "evidence": [
+            {
+              "field": "name",
+              "text": "Киберпротект Кибер Бэкап Стандартная редакция (лицензия для образовательных организаций), для рабочей станции Windows",
+              "matched": "для рабочей станции windows"
+            }
+          ]
+        }
+      },
+      "source_sku": {
+        "sku": "530606",
+        "name": "Киберпротект Кибер Бэкап Стандартная редакция (лицензия для образовательных организаций), для рабочей станции Windows",
+        "url": "https://store.softline.ru/cyberprotect/epcscnl-530606/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Академическая",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "description_context_only": "Срок действия: бессрочная лицензия • Платформа: Linux/Windows • Тип лицензии: полная версия • Тип клиента: юрлицо • Минимальная покупка: от 1 шт."
+      },
+      "card_explanation": "Найдено по точному названию «кибер бэкап стандартная редакция».",
+      "card_constraint_status": {
+        "os": "match",
+        "license_type": "match"
+      },
+      "frozen_source_evidence_verified": true,
+      "sku_match_status": "satisfied",
+      "status": "satisfied",
+      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+    },
+    {
+      "id": "sku-v1-29",
+      "query": "MaxPatrol Endpoint Protection Platform продление на 1 год",
+      "constraints": {
+        "duration_months": 12,
+        "license_type": "renewal"
+      },
+      "query_understanding": {
+        "normalized": "maxpatrol endpoint protection platform продление на 1 год",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:437421",
+            "name": "MaxPatrol Endpoint Protection Platform",
+            "matched": "maxpatrol endpoint protection platform",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "duration_months": 12,
+          "license_type": "renewal"
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "expected_configuration": "satisfiable",
+      "acceptable_skus": [
+        "531243",
+        "531244",
+        "531245",
+        "531247",
+        "531248",
+        "531249"
+      ],
+      "product_key": "group:437421",
+      "product_hit_at_1": true,
+      "target_card_rank": 1,
+      "selected_sku": "531245",
+      "top_result": {
+        "product_key": "group:437421",
+        "selected_sku": "531245"
+      },
+      "selected_sku_in_card": true,
+      "field_verdicts": {
+        "duration_months": "satisfied",
+        "license_type": "satisfied"
+      },
+      "evidence": {
+        "duration_months": {
+          "value": 12,
+          "evidence": [
+            {
+              "field": "params[9]",
+              "name": "Срок действия",
+              "value": "12 мес.",
+              "unit": null
+            }
+          ]
+        },
+        "license_type": {
+          "value": "renewal",
+          "evidence": [
+            {
+              "field": "params[3]",
+              "name": "Тип лицензии",
+              "value": "Продление",
+              "unit": null
+            }
+          ]
+        }
+      },
+      "source_sku": {
+        "sku": "531245",
+        "name": "Positive Technologies MaxPatrol Endpoint Protection Platform конфигурация Endpoint Protection, для обеспечения",
+        "url": "https://store.softline.ru/positive-technologies/pt-mxepp-ep-101-249-531245/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "не определено",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Продление",
+            "unit": null
+          },
+          {
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "description_context_only": "Срок действия: 12 мес. • Тип лицензии: продление"
+      },
+      "card_explanation": "Найдено по точному названию «maxpatrol endpoint protection platform».",
+      "card_constraint_status": {
+        "duration_months": "match",
+        "license_type": "match"
+      },
+      "frozen_source_evidence_verified": true,
+      "sku_match_status": "satisfied",
+      "status": "satisfied",
+      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+    },
+    {
+      "id": "sku-v1-30",
+      "query": "MaxPatrol Endpoint Protection Platform новая лицензия",
+      "constraints": {
+        "license_type": "new"
+      },
+      "query_understanding": {
+        "normalized": "maxpatrol endpoint protection platform новая лицензия",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:437421",
+            "name": "MaxPatrol Endpoint Protection Platform",
+            "matched": "maxpatrol endpoint protection platform",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "license_type": "new"
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "expected_configuration": "unavailable",
+      "acceptable_skus": [],
+      "product_key": "group:437421",
+      "product_hit_at_1": true,
+      "target_card_rank": 1,
+      "selected_sku": "531245",
+      "top_result": {
+        "product_key": "group:437421",
+        "selected_sku": "531245"
+      },
+      "selected_sku_in_card": true,
+      "field_verdicts": {
+        "license_type": "violated"
+      },
+      "evidence": {
+        "license_type": {
+          "value": "renewal",
+          "evidence": [
+            {
+              "field": "params[3]",
+              "name": "Тип лицензии",
+              "value": "Продление",
+              "unit": null
+            }
+          ]
+        }
+      },
+      "source_sku": {
+        "sku": "531245",
+        "name": "Positive Technologies MaxPatrol Endpoint Protection Platform конфигурация Endpoint Protection, для обеспечения",
+        "url": "https://store.softline.ru/positive-technologies/pt-mxepp-ep-101-249-531245/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "не определено",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Продление",
+            "unit": null
+          },
+          {
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "другое или отсутствует",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "description_context_only": "Срок действия: 12 мес. • Тип лицензии: продление"
+      },
+      "card_explanation": "Найдено по точному названию «maxpatrol endpoint protection platform». Ограничения требуют проверки: license_type (conflict).",
+      "card_constraint_status": {
+        "license_type": "conflict"
+      },
+      "frozen_source_evidence_verified": true,
+      "sku_match_status": "violated",
+      "complete_unavailable_scope_verified": true,
+      "unavailable_explicitly_marked": true,
+      "status": "satisfied",
+      "reason": "Unavailable configuration handling; no selected SKU is certified as matching"
+    }
+  ],
+  "manifest_sha256": "d86e4d834aa737cd2f98cf4c7cb839b0a677728dcbb80f8d5851d6c9ae2fe0b6",
+  "frozen_evidence_validation": {
+    "group:162110": {
+      "frozen_skus": 49,
+      "provided_skus": 49,
+      "exact_source_matches": 49,
+      "complete_frozen_group_verified": true
+    },
+    "group:22268": {
+      "frozen_skus": 42,
+      "provided_skus": 42,
+      "exact_source_matches": 42,
+      "complete_frozen_group_verified": true
+    },
+    "group:3761": {
+      "frozen_skus": 31,
+      "provided_skus": 31,
+      "exact_source_matches": 31,
+      "complete_frozen_group_verified": true
+    },
+    "group:437421": {
+      "frozen_skus": 6,
+      "provided_skus": 6,
+      "exact_source_matches": 6,
+      "complete_frozen_group_verified": true
+    },
+    "group:173614": {
+      "frozen_skus": 48,
+      "provided_skus": 48,
+      "exact_source_matches": 48,
+      "complete_frozen_group_verified": true
+    },
+    "group:162037": {
+      "frozen_skus": 85,
+      "provided_skus": 85,
+      "exact_source_matches": 85,
+      "complete_frozen_group_verified": true
+    },
+    "group:162090": {
+      "frozen_skus": 46,
+      "provided_skus": 46,
+      "exact_source_matches": 46,
+      "complete_frozen_group_verified": true
+    },
+    "group:391338": {
+      "frozen_skus": 1,
+      "provided_skus": 1,
+      "exact_source_matches": 1,
+      "complete_frozen_group_verified": true
+    },
+    "group:306539": {
+      "frozen_skus": 11,
+      "provided_skus": 11,
+      "exact_source_matches": 11,
+      "complete_frozen_group_verified": true
+    }
+  },
+  "raw_source_verification": {
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+    "raw_offers": 136040,
+    "exact_frozen_witnesses": 319,
+    "complete_group_counts": {
+      "group:162110": 49,
+      "group:22268": 42,
+      "group:3761": 31,
+      "group:437421": 6,
+      "group:173614": 48,
+      "group:162037": 85,
+      "group:162090": 46,
+      "group:391338": 1,
+      "group:306539": 11
+    }
+  },
+  "catalogue": {
+    "scope": "Provided source only; no claim about other catalogue snapshots",
+    "path": ".agflow/run/tmp/sku-index",
+    "sha256": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+    "products": 12538,
+    "skus": 136040
+  },
+  "revision": "2210dfb42e09ac3864369a1224faa8fc60869db4",
+  "audit_script_sha256": "6ffefcd44d703cea195f1fd3afecccb27956b8860b0772a1f896ce917c1ea094",
+  "rank_module_sha256": "c77dd7410285df5a81e05a4cb82b831b7e164a436ab3c8cde81048c5823fe00f",
+  "command": "uv run python scripts/audit_sku_constraints.py --index .agflow/run/tmp/sku-index --verify-source .agflow/run/tmp/sku-source.xml"
+}

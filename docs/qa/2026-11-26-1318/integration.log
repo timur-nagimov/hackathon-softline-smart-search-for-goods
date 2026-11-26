@@ -1,0 +1,146 @@
+{
+  "expected_only_in_fallback": {
+    "hit_at_1": 0.0,
+    "recall_at_4": 0.0,
+    "ndcg_at_10": 0.0,
+    "mrr": 0.0,
+    "empty_rate": 0.0,
+    "four_card_rate": 1.0,
+    "intent_accuracy": 1.0,
+    "counts": {
+      "queries": 1,
+      "observed": 1,
+      "unavailable": 0,
+      "answerable": 1,
+      "no_answer": 0,
+      "answerable_observed": 1
+    },
+    "denominators": {
+      "hit_at_1": 1,
+      "recall_at_4": 1,
+      "ndcg_at_10": 1,
+      "mrr": 1,
+      "empty_rate": 1,
+      "four_card_rate": 1,
+      "intent_accuracy": 1
+    },
+    "coverage": 1.0,
+    "metric_coverage": {
+      "hit_at_1": 1.0,
+      "recall_at_4": 1.0,
+      "ndcg_at_10": 1.0,
+      "mrr": 1.0,
+      "empty_rate": 1.0,
+      "four_card_rate": 1.0,
+      "intent_accuracy": 1.0
+    }
+  },
+  "strict_expected": {
+    "hit_at_1": 1.0,
+    "recall_at_4": 1.0,
+    "ndcg_at_10": 1.0,
+    "mrr": 1.0,
+    "empty_rate": 0.0,
+    "four_card_rate": 1.0,
+    "intent_accuracy": 1.0,
+    "counts": {
+      "queries": 1,
+      "observed": 1,
+      "unavailable": 0,
+      "answerable": 1,
+      "no_answer": 0,
+      "answerable_observed": 1
+    },
+    "denominators": {
+      "hit_at_1": 1,
+      "recall_at_4": 1,
+      "ndcg_at_10": 1,
+      "mrr": 1,
+      "empty_rate": 1,
+      "four_card_rate": 1,
+      "intent_accuracy": 1
+    },
+    "coverage": 1.0,
+    "metric_coverage": {
+      "hit_at_1": 1.0,
+      "recall_at_4": 1.0,
+      "ndcg_at_10": 1.0,
+      "mrr": 1.0,
+      "empty_rate": 1.0,
+      "four_card_rate": 1.0,
+      "intent_accuracy": 1.0
+    }
+  },
+  "unflagged_baseline": {
+    "hit_at_1": 1.0,
+    "recall_at_4": 1.0,
+    "ndcg_at_10": 1.0,
+    "mrr": 1.0,
+    "empty_rate": 0.0,
+    "four_card_rate": 1.0,
+    "intent_accuracy": 1.0,
+    "counts": {
+      "queries": 1,
+      "observed": 1,
+      "unavailable": 0,
+      "answerable": 1,
+      "no_answer": 0,
+      "answerable_observed": 1
+    },
+    "denominators": {
+      "hit_at_1": 1,
+      "recall_at_4": 1,
+      "ndcg_at_10": 1,
+      "mrr": 1,
+      "empty_rate": 1,
+      "four_card_rate": 1,
+      "intent_accuracy": 1
+    },
+    "coverage": 1.0,
+    "metric_coverage": {
+      "hit_at_1": 1.0,
+      "recall_at_4": 1.0,
+      "ndcg_at_10": 1.0,
+      "mrr": 1.0,
+      "empty_rate": 1.0,
+      "four_card_rate": 1.0,
+      "intent_accuracy": 1.0
+    }
+  },
+  "website_unavailable": {
+    "hit_at_1": null,
+    "recall_at_4": null,
+    "ndcg_at_10": null,
+    "mrr": null,
+    "empty_rate": null,
+    "four_card_rate": null,
+    "intent_accuracy": null,
+    "counts": {
+      "queries": 1,
+      "observed": 0,
+      "unavailable": 1,
+      "answerable": 1,
+      "no_answer": 0,
+      "answerable_observed": 0
+    },
+    "denominators": {
+      "hit_at_1": 0,
+      "recall_at_4": 0,
+      "ndcg_at_10": 0,
+      "mrr": 0,
+      "empty_rate": 0,
+      "four_card_rate": 0,
+      "intent_accuracy": 0
+    },
+    "coverage": 0.0,
+    "metric_coverage": {
+      "hit_at_1": 0.0,
+      "recall_at_4": 0.0,
+      "ndcg_at_10": 0.0,
+      "mrr": 0.0,
+      "empty_rate": 0.0,
+      "four_card_rate": 0.0,
+      "intent_accuracy": 0.0
+    }
+  }
+}

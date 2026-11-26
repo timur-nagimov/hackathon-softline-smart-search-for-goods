@@ -26,6 +26,10 @@ TARGET_GROUPS = {
     "442025", "444870", "46421", "414326", "447242", "447243", "437421", "165034",
 }
 HARDWARE_SCOPES = {"86563", "87268", "70824", "98189"}
+RELATION_GROUPS = {
+    "344604", "399616", "286676", "165644", "407730", "61968", "360667",
+    "33846", "36", "433206", "37267", "412674",
+}
 FAMILIES = re.compile(
     r"windows|mdaemon|р7|мойофис|каспер|kaspersky|microsoft office|microsoft 365|"
     r"ред ос|альт |teamviewer|rudesktop|rms|finereader|contentreader|рутокен|rutoken|"
@@ -56,6 +60,10 @@ def records(path):
                 yield element.tag, element
                 if len(stack) > 1:
                     stack[-2].remove(element)
+                element.clear()
+            elif len(stack) == 3 and stack[-2].tag == "shop" and element.tag not in {"categories", "offers"}:
+                yield "metadata", element
+                stack[-2].remove(element)
                 element.clear()
             stack.pop()
 
@@ -105,6 +113,7 @@ def generate(source, output, provenance, source_url=SOURCE_URL, source_date=None
     hardware = Counter()
     total = 0
     catalog = {}
+    metadata = []
 
     def ancestry(identifier):
         result = []
@@ -118,6 +127,8 @@ def generate(source, output, provenance, source_url=SOURCE_URL, source_date=None
     for kind, element in records(source):
         if kind == "catalog":
             catalog = element
+        elif kind == "metadata":
+            metadata.append(compact(element))
         elif kind == "category":
             categories[element.get("id")] = (
                 element.get("parentId"), element.text or "", compact(element),
@@ -139,7 +150,7 @@ def generate(source, output, provenance, source_url=SOURCE_URL, source_date=None
             if scopes:
                 why.append("full_hardware_scope")
             name = categories.get(group, (None, "", b""))[1]
-            if FAMILIES.search(name) and group not in families_seen:
+            if (FAMILIES.search(name) or group in RELATION_GROUPS) and group not in families_seen:
                 why.append("query_or_relation_family")
                 families_seen.add(group)
             if root not in roots_seen:
@@ -157,7 +168,7 @@ def generate(source, output, provenance, source_url=SOURCE_URL, source_date=None
     root_element = ET.Element("yml_catalog", catalog)
     prefix = ET.tostring(root_element, encoding="utf-8").replace(b" />", b">")
     xml = (b'<?xml version="1.0" encoding="utf-8"?>\n' + prefix
-           + b"<shop><name>store.softline.ru</name><categories>"
+           + b"<shop>" + b"".join(metadata) + b"<categories>"
            + b"".join(value[2] for value in categories.values())
            + b"</categories><offers>" + b"".join(item[1] for item in selected)
            + b"</offers></shop></yml_catalog>\n")
@@ -178,6 +189,7 @@ def generate(source, output, provenance, source_url=SOURCE_URL, source_date=None
             "organiser_scopes_all_skus": ["vendorUrl=/webinar/", "vendorUrl=/cyberprotect/ AND category subtree 1033"],
             "hardware_subtrees_all_skus": sorted(HARDWARE_SCOPES),
             "family_first_sku_per_group_regex": FAMILIES.pattern,
+            "relation_groups_first_sku": sorted(RELATION_GROUPS),
             "stratification": "first offer per populated root, source order",
             "serialization": "source order; all categories; formatting whitespace removed only",
         },

@@ -9,3 +9,7 @@ build/
 *.egg-info/
 .env
 .DS_Store
+
+# External catalogue and generated caches; labelled evaluation data stays tracked.
+/data/*
+!/data/eval/

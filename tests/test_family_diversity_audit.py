@@ -145,10 +145,21 @@ def test_a2_vendor_and_task_uncertainty_are_separate_from_diversity(observations
 
 def test_a2_committed_evidence_has_reproducible_row_hashes():
     saved = json.loads((AUDIT / "responses.json").read_text())
+    rows = TOOL["original_rows"]()
     for response in saved["responses"]:
         for entry in response["top4"]:
+            assert entry["original"] == rows[entry["card"]["selected_sku"]]
             original = dict(entry["original"])
             digest = original.pop("extracted_row_sha256")
             assert hashlib.sha256(json.dumps(
                 original, ensure_ascii=False, sort_keys=True
             ).encode()).hexdigest() == digest
+        rebuilt = TOOL["classify_response"](
+            response["query"],
+            {"results": [e["card"] | {"variants": []} for e in response["top4"]],
+             "understanding": response["understanding"]},
+            rows,
+        )
+        assert rebuilt["pairs"] == response["pairs"]
+        assert rebuilt["family_verdict"] == response["family_verdict"]
+        assert rebuilt["hard_positive_review"] == response["hard_positive_review"]

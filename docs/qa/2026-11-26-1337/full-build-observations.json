@@ -1,0 +1,60 @@
+{
+  "checked_head": "f2f4d920303780e4ed237325fc2fa07baf88851e",
+  "captured_at": "2026-11-26T13:41:28.772587+00:00",
+  "source_sha256_before_use": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+  "source_copy": "durable owned regular file; cp -L from lead backup",
+  "command": [
+    "uv",
+    "run",
+    "--offline",
+    "--no-sync",
+    "python",
+    "-m",
+    "search.build",
+    "data/feed.xml"
+  ],
+  "exit": 0,
+  "stdout": "{\"products\": 12538, \"variants\": 136040, \"products_by_type\": {\"софт\": 4413, \"электроника\": 8125}, \"source_bytes\": 291988701, \"source_sha256\": \"27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148\", \"source\": \"/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1106-e2-a1/data/feed.xml\", \"catalog_date\": \"2026-11-25 14:12\", \"elapsed_seconds\": 31.15354279091116, \"peak_rss_bytes\": 1603616768, \"fts_weights\": [0.0, 10.0, 5.0, 3.0, 2.0, 1.0]}\n",
+  "stderr": "",
+  "build": {
+    "products": 12538,
+    "variants": 136040,
+    "products_by_type": {
+      "софт": 4413,
+      "электроника": 8125
+    },
+    "source_bytes": 291988701,
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+    "source": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1106-e2-a1/data/feed.xml",
+    "catalog_date": "2026-11-25 14:12",
+    "elapsed_seconds": 31.15354279091116,
+    "peak_rss_bytes": 1603616768,
+    "fts_weights": [
+      0.0,
+      10.0,
+      5.0,
+      3.0,
+      2.0,
+      1.0
+    ]
+  },
+  "source_sha256_independent": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+  "products_loaded": 12538,
+  "distinct_keys": 12538,
+  "variants_loaded": 136040,
+  "fts_rows": 12538,
+  "fts_anydesk": [
+    [
+      "group:306539",
+      "AnyDesk",
+      -18.689467214989126
+    ]
+  ],
+  "csp": {
+    "name": "Программа КриптоПро CSP 5.0",
+    "variants": 42,
+    "has_4_0": true,
+    "has_5_0": true,
+    "min_price": 1476.0
+  }
+}

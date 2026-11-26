@@ -1,0 +1,78 @@
+{
+  "date_utc": "2026-11-26T13:16:49Z",
+  "head": "4a35142223529e995d4262f1b44458272e6f9e7d",
+  "origin_main": "4a35142223529e995d4262f1b44458272e6f9e7d",
+  "os": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "python": "3.13.4",
+  "headless": false,
+  "interaction": "Playwright keyboard events; no physical keyboard claim",
+  "programmatic_selection": false,
+  "asset_sha256": {
+    "index.html": "3819943ced99be45ef92876909bb6ea9cb1f2892eea5db9bfa9ec95bffec8253",
+    "app.js": "f063b2db66416470e51a6bddb82abb058f6946844a71ccb5a64eb41f2e04690f",
+    "style.css": "7926c590a6989d9589643c98aff01b811a0d4306f58fbec984596510f5752e8e"
+  },
+  "fixture": {
+    "label": "SYNTHETIC only",
+    "variants": [
+      {
+        "sku": "synthetic-new",
+        "name": "Alpha SYNTHETIC new",
+        "price": null,
+        "url": "https://example.invalid/synthetic-new",
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Fixture",
+            "value": "synthetic-new",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "synthetic-renew",
+        "name": "Bravo SYNTHETIC renewal",
+        "price": 9876,
+        "url": "https://example.invalid/synthetic-renew",
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Fixture",
+            "value": "synthetic-renew",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "synthetic-team",
+        "name": "Charlie SYNTHETIC team",
+        "price": 12345,
+        "url": "https://example.invalid/synthetic-team",
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Fixture",
+            "value": "synthetic-team",
+            "unit": null
+          }
+        ]
+      }
+    ]
+  },
+  "screenreader": {
+    "validation": "unavailable",
+    "reason": "No isolated assistive-technology session or speech capture available. VoiceOver is an OS application on a shared macOS desktop; starting it would alter the user session. No global tool or setting enabled.",
+    "announcements_measured": false,
+    "dom_is_not_spoken_evidence": true
+  },
+  "attempts": [],
+  "browser_closed": null,
+  "origin": "http://127.0.0.1:63067",
+  "error": "TargetClosedError: BrowserType.launch: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /Users/nagimov-timur/Library/Caches/ms-playwright/chromium-1223/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --no-sandbox --user-data-dir=/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1059-e2-a1/.agflow/run/tmp/playwright_chromiumdev_profile-9hSpZm --remote-debugging-pipe --no-startup-window\n<launched> pid=18797\n[pid=18797][err] [1126/161655.275674:ERROR:third_party/crashpad/crashpad/util/mach/bootstrap.cc:65] bootstrap_check_in org.chromium.crashpad.child_port_handshake.18879.259452338.FRZYYVMYXTBKNFTW: Permission denied (1100)\n[pid=18797][err] [1126/161655.276096:ERROR:third_party/crashpad/crashpad/util/file/file_io.cc:103] ReadExactly: expected 4, observed 0\n[pid=18797][err] [1126/161655.276485:ERROR:third_party/crashpad/crashpad/util/mach/bootstrap.cc:65] bootstrap_check_in org.chromium.crashpad.child_port_handshake.18877.259452336.LUHLWOKXYPQQFZXG: Permission denied (1100)\n[pid=18797][err] [1126/161655.276709:ERROR:third_party/crashpad/crashpad/util/file/file_io.cc:103] ReadExactly: expected 4, observed 0\n[pid=18797][err] [1126/161655.277289:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:208] open /Users/nagimov-timur/Library/Application Support/Google/Chrome for Testing/Crashpad/settings.dat: Operation not permitted (1)\n[pid=18797][err] [1126/161655.277383:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:208] open /Users/nagimov-timur/Library/Application Support/Google/Chrome for Testing/Crashpad/settings.dat: Operation not permitted (1)\n[pid=18797][err] Received signal 6\n[pid=18797][err]  [0x00011dc9fc1c]\n[pid=18797][err]  [0x00011dca3d54]\n[pid=18797][err]  [0x000181cad744]\n[pid=18797][err]  [0x000181ca38d8]\n[pid=18797][err]  [0x000181ba9978]\n[pid=18797][err]  [0x000189378d34]\n[pid=18797][err]  [0x000181b014b0]\n[pid=18797][err]  [0x000181aea630]\n[pid=18797][err]  [0x00018934b8cc]\n[pid=18797][err]  [0x00018934b6e8]\n[pid=18797][err]  [0x00018714669c]\n[pid=18797][err]  [0x00018714733c]\n[pid=18797][err]  [0x0001871463c8]\n[pid=18797][err]  [0x00018714986c]\n[pid=18797][err]  [0x00018616523c]\n[pid=18797][err]  [0x00018616320c]\n[pid=18797][err]  [0x000186162d00]\n[pid=18797][err]  [0x0001190bc7ac]\n[pid=18797][err]  [0x000119ac7d44]\n[pid=18797][err]  [0x000119ac7b38]\n[pid=18797][err]  [0x000118cd4760]\n[pid=18797][err]  [0x000118317670]\n[pid=18797][err]  [0x00011698d81c]\n[pid=18797][err]  [0x00010446085c]\n[pid=18797][err]  [0x0001818d84e4]\n[pid=18797][err] [end of stack trace]\nCall log:\n  - <launching> /Users/nagimov-timur/Library/Caches/ms-playwright/chromium-1223/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --no-sandbox --user-data-dir=/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1059-e2-a1/.agflow/run/tmp/playwright_chromiumdev_profile-9hSpZm --remote-debugging-pipe --no-startup-window\n  - <launched> pid=18797\n  - [pid=18797][err] [1126/161655.275674:ERROR:third_party/crashpad/crashpad/util/mach/bootstrap.cc:65] bootstrap_check_in org.chromium.crashpad.child_port_handshake.18879.259452338.FRZYYVMYXTBKNFTW: Permission denied (1100)\n  - [pid=18797][err] [1126/161655.276096:ERROR:third_party/crashpad/crashpad/util/file/file_io.cc:103] ReadExactly: expected 4, observed 0\n  - [pid=18797][err] [1126/161655.276485:ERROR:third_party/crashpad/crashpad/util/mach/bootstrap.cc:65] bootstrap_check_in org.chromium.crashpad.child_port_handshake.18877.259452336.LUHLWOKXYPQQFZXG: Permission denied (1100)\n  - [pid=18797][err] [1126/161655.276709:ERROR:third_party/crashpad/crashpad/util/file/file_io.cc:103] ReadExactly: expected 4, observed 0\n  - [pid=18797][err] [1126/161655.277289:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:208] open /Users/nagimov-timur/Library/Application Support/Google/Chrome for Testing/Crashpad/settings.dat: Operation not permitted (1)\n  - [pid=18797][err] [1126/161655.277383:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:208] open /Users/nagimov-timur/Library/Application Support/Google/Chrome for Testing/Crashpad/settings.dat: Operation not permitted (1)\n  - [pid=18797][err] Received signal 6\n  - [pid=18797][err]  [0x00011dc9fc1c]\n  - [pid=18797][err]  [0x00011dca3d54]\n  - [pid=18797][err]  [0x000181cad744]\n  - [pid=18797][err]  [0x000181ca38d8]\n  - [pid=18797][err]  [0x000181ba9978]\n  - [pid=18797][err]  [0x000189378d34]\n  - [pid=18797][err]  [0x000181b014b0]\n  - [pid=18797][err]  [0x000181aea630]\n  - [pid=18797][err]  [0x00018934b8cc]\n  - [pid=18797][err]  [0x00018934b6e8]\n  - [pid=18797][err]  [0x00018714669c]\n  - [pid=18797][err]  [0x00018714733c]\n  - [pid=18797][err]  [0x0001871463c8]\n  - [pid=18797][err]  [0x00018714986c]\n  - [pid=18797][err]  [0x00018616523c]\n  - [pid=18797][err]  [0x00018616320c]\n  - [pid=18797][err]  [0x000186162d00]\n  - [pid=18797][err]  [0x0001190bc7ac]\n  - [pid=18797][err]  [0x000119ac7d44]\n  - [pid=18797][err]  [0x000119ac7b38]\n  - [pid=18797][err]  [0x000118cd4760]\n  - [pid=18797][err]  [0x000118317670]\n  - [pid=18797][err]  [0x00011698d81c]\n  - [pid=18797][err]  [0x00010446085c]\n  - [pid=18797][err]  [0x0001818d84e4]\n  - [pid=18797][err] [end of stack trace]\n  - [pid=18797] <gracefully close start>\n  - [pid=18797] <kill>\n  - [pid=18797] <will force kill>\n  - [pid=18797] exception while trying to kill process: Error: kill EPERM\n  - [pid=18797] <process did exit: exitCode=null, signal=SIGABRT>\n  - [pid=18797] starting temporary directories cleanup\n  - [pid=18797] finished temporary directories cleanup\n  - [pid=18797] <gracefully close end>\n",
+  "server_closed": true,
+  "port_refuses_connection": true,
+  "requests": []
+}

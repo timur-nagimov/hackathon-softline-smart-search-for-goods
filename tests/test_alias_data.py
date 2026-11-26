@@ -1,13 +1,12 @@
 """Offline data-contract checks; runtime interpretation is the consumer's responsibility."""
 
+import re
 from datetime import date
 from pathlib import Path
-import re
 from urllib.parse import urlsplit
 
 import pytest
 import yaml
-
 
 ROOT = Path(__file__).resolve().parents[1]
 KNOWLEDGE = ROOT / "knowledge"

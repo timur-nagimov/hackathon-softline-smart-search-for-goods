@@ -90,6 +90,21 @@ tests required no changes. The complete diff against that main revision contains
 only the three task-owned paths. A fresh canonical check requires the lead's
 serial runner admission; its result will be recorded separately.
 
+On the next resume, `git fetch origin` and `git merge origin/main` confirmed that
+main remained `c69a82b` and was already integrated. Message #3538 admitted one
+canonical run after confirming R1001 (`nagimov-timur-x`, workspace under
+`/Users/nagimov-timur`). On **2026-11-26 UTC**, unfiltered `bash scripts/check.sh`
+on frozen revision **`e8851b5c5e9b24f3ee780678652fa34dbcc93030`** passed: ruff clean,
+**4944 passed, 1 warning in 406.85s (0:06:46)**, exit **0**. All 24 dedicated
+regressions and 10 unchanged protected XML boundary tests passed. The warning
+was the Starlette/httpx dependency deprecation. The process exited and the serial
+slot was released; there was no retry. Runtime was macOS 26.6.2 arm64, CPython
+3.15.0, lxml 6.1.3 and SQLite 3.54.1. This report update is documentation only
+after that check; runtime, tests, fixture and provenance bytes stayed frozen.
+The independent oracle commit `3a09125` remains absent from this attempt's local
+objects, as on the prior resume; its unchanged read in the original attempt is
+historical evidence, and its owner still performs the independent rerun.
+
 This evidence covers parser/build correctness on committed genuine fixture data
 and labelled synthetic mutations. It is not a full-catalogue performance or
 process-crash durability measurement. Independent T-1303 retains ownership of its

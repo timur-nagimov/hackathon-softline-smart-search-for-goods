@@ -19,8 +19,9 @@ Git tree: `00d5550d3da79bc4d8e75f05197441885b5c0c61`.
 - Installed pytest 9.2.0, ruff 0.17.6. Project requires Python >=3.12.
 - Cache: `/Users/nagimov-timur/.agflow/cache/uv` (existing dependency artifacts).
 
-A separate local clone was created with `git clone --no-hardlinks --no-checkout "$ORIGINAL"
-"$SOURCE"`, then `git checkout --detach 4337f2d2587cd8e0eda86dc2f99d0c16872508f5`.
+A separate local clone was created with
+`git clone --no-hardlinks --no-checkout "$ORIGINAL" "$SOURCE"`, then
+`git checkout --detach 4337f2d2587cd8e0eda86dc2f99d0c16872508f5`.
 `SOURCE` was a new `source` directory inside a temporary directory under `.agflow/run/`.
 The clone copied committed assets and Git objects; it did not copy the caller virtual
 environment, ignored raw feed, index, baseline cache or other mutable workspace assets.
@@ -78,6 +79,30 @@ Inspection of the installed `demo = search.demo:main` confirms it serves the sta
 stdlib landing handler rather than the FastAPI search application. Therefore this successful
 smoke is not evidence for SPEC F7 / AC-11 search/suggest HTTP integration. This wiring remains
 outside this audit ownership; scripts and production code were not changed.
+
+## Verification after merging origin/main
+
+Merged `origin/main` at `66d52f8` before final verification. A **second** independent clone
+and fresh environment repeated the same offline install/check procedure at:
+
+- Commit: `813e6be4325667c995ede981eb96bdbc835e407b`.
+- Git tree: `0b8ca5cba36168cf0ad0117bd85ad6ddbbc3b14b`.
+- Lock SHA-256: unchanged from the initial run above.
+- `bash scripts/install.sh --offline`: exit 0 (0.350 seconds).
+- `bash scripts/check.sh`: exit 0; ruff clean; `collected 840 items`,
+  `840 passed in 28.20s`, no skips; total command time 30.039 seconds.
+- From outside the clone, `bash "$SOURCE/scripts/demo.sh" --smoke --host 127.0.0.1 --port 18128`: exit 0 (0.066 seconds), empty stderr. Port 18128 was held occupied
+  during the run and rebound successfully after guard cleanup.
+- Smoke stdout was byte-for-byte identical across all three runs; SHA-256 of its UTF-8
+  bytes (including scenario line and trailing newlines):
+  `52a73f7eec933aede96ebe15ffc020323be10bede1f998e06bafbb74ec58b485`.
+- `git status --porcelain` after all commands: empty. No tracked asset/evaluation mutations.
+  `data/feed.xml` and `data/index` remained absent.
+
+All subprocesses exited before cleanup. Both temporary clones, their fresh environments,
+logs and temporary test artifacts were removed after extracting this evidence. The existing
+shared dependency cache and original caller environment were retained. The final audit-only
+edit adds these observations; it changes no executable code, dependencies or frozen data.
 
 ## Acceptance and limits
 

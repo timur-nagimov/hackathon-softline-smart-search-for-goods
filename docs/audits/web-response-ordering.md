@@ -7,6 +7,8 @@ No application files, shared contracts or runtime dependencies were changed.
 
 Result: eight result-based ordering scenarios passed; no new actionable ordering
 defect was observed. This is bounded UI evidence, not proof of all possible races.
+After merging `origin/main` at `e72a99c`, the browser rerun passed all eight cases,
+and `bash scripts/check.sh` passed ruff plus **605 pytest tests** in 20.49 seconds.
 
 ## Existing coverage and scope
 
@@ -51,6 +53,12 @@ byte-identical served assets and synthetic `/search` and `/suggest` response
 contracts over actual loopback HTTP. Browser checks are opt-in because Playwright
 is not a locked project dependency. On this macOS runner Chromium required
 execution outside the filesystem sandbox for Mach port registration.
+
+`bash scripts/demo.sh --smoke` returned HTTP 200 and exited, but its landing
+response is still the skeleton page saying search/catalog integration comes next.
+Consequently this audit verifies the unchanged static UI through the loopback
+entry, not integrated demo API behavior. This existing integration gap was reported
+to the lead for T-1014; it is not a new response-order defect.
 
 ## Exact browser outcomes
 

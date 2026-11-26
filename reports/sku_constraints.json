@@ -43,13 +43,13 @@
   },
   "case_count": 30,
   "counts": {
-    "satisfied": 21,
-    "violated": 5,
+    "satisfied": 23,
+    "violated": 3,
     "unverified": 4
   },
   "rates": {
-    "satisfied": 0.7,
-    "violated": 0.16666666666666666,
+    "satisfied": 0.7666666666666667,
+    "violated": 0.1,
     "unverified": 0.13333333333333333
   },
   "policy": "Target product card within top10; product Hit@1 separately descriptive. Satisfied includes honest unavailable handling, never a licence match. Exact advertised counts; unknown fields unverified. No product-metric changes. Only SKU names/parameters certify fields under the frozen evidence policy. Descriptions are recorded as context: an unverified OS verdict does not disprove a runtime match supported by a platform description (e.g. Linux/Windows).",
@@ -59,18 +59,18 @@
     "unavailable": 1
   },
   "selected_sku_counts": {
-    "satisfied": 20,
-    "violated": 6,
+    "satisfied": 22,
+    "violated": 4,
     "unverified": 4
   },
   "selected_sku_rates": {
-    "satisfied": 0.6666666666666666,
-    "violated": 0.2,
+    "satisfied": 0.7333333333333333,
+    "violated": 0.13333333333333333,
     "unverified": 0.13333333333333333
   },
   "satisfiable_configuration_counts": {
-    "satisfied": 20,
-    "violated": 5,
+    "satisfied": 22,
+    "violated": 3,
     "unverified": 1
   },
   "cases": [
@@ -231,9 +231,9 @@
         ],
         "description_context_only": "Срок действия: бессрочная лицензия • Тип лицензии: дистрибутив • Минимальная покупка: от 1 шт."
       },
-      "card_explanation": "Найдено по нормализации / алиасу «крипто про csp». Ограничения требуют проверки: version (unknown).",
+      "card_explanation": "Найдено по нормализации / алиасу «крипто про csp».",
       "card_constraint_status": {
-        "version": "unknown"
+        "version": "match"
       },
       "frozen_source_evidence_verified": true,
       "sku_match_status": "satisfied",
@@ -299,40 +299,40 @@
       "product_key": "group:22268",
       "product_hit_at_1": true,
       "target_card_rank": 1,
-      "selected_sku": "197905",
+      "selected_sku": "197894",
       "top_result": {
         "product_key": "group:22268",
-        "selected_sku": "197905"
+        "selected_sku": "197894"
       },
       "selected_sku_in_card": true,
       "field_verdicts": {
-        "version": "violated"
+        "version": "satisfied"
       },
       "evidence": {
         "version": {
-          "value": "4.0",
+          "value": "5.0",
           "evidence": [
             {
               "field": "name",
-              "text": "КриптоПро CSP версии 4.0 Lic (для иностранных лиц, номер ЕРРП: 515), Дистрибутив СКЗИ КриптоПро CSP версии 4.0",
-              "matched": "криптопро csp версии 4.0"
+              "text": "КриптоПро CSP версии 5.0 (Номер ЕРРП: 4332), Лицензия на обновление СКЗИ КриптоПро CSP до версии 5.0 на одном рабочем",
+              "matched": "криптопро csp версии 5.0"
             }
           ]
         }
       },
       "source_sku": {
-        "sku": "197905",
-        "name": "КриптоПро CSP версии 4.0 Lic (для иностранных лиц, номер ЕРРП: 515), Дистрибутив СКЗИ КриптоПро CSP версии 4.0",
-        "url": "https://store.softline.ru/kripto-pro/-197905/",
+        "sku": "197894",
+        "name": "КриптоПро CSP версии 5.0 (Номер ЕРРП: 4332), Лицензия на обновление СКЗИ КриптоПро CSP до версии 5.0 на одном рабочем",
+        "url": "https://store.softline.ru/kripto-pro/-197894/",
         "params": [
           {
-            "name": "Компоненты пакетов",
-            "value": "другое или отсутствует",
+            "name": "Способ доставки",
+            "value": "Электронный",
             "unit": null
           },
           {
-            "name": "Способ доставки",
-            "value": "Физический",
+            "name": "Компоненты пакетов",
+            "value": "другое или отсутствует",
             "unit": null
           },
           {
@@ -362,7 +362,7 @@
           },
           {
             "name": "Тип лицензии",
-            "value": "Дистрибутив",
+            "value": "Обновление",
             "unit": null
           },
           {
@@ -392,19 +392,19 @@
           },
           {
             "name": "Тип поставки",
-            "value": "физическая",
+            "value": "электронная",
             "unit": null
           }
         ],
-        "description_context_only": "Срок действия: бессрочная лицензия • Тип лицензии: дистрибутив • Минимальная покупка: от 1 шт."
+        "description_context_only": "Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: обновление • Минимальная покупка: от 1 шт."
       },
-      "card_explanation": "Найдено по нормализации / алиасу «крипто про csp». Ограничения требуют проверки: version (unknown).",
+      "card_explanation": "Найдено по нормализации / алиасу «крипто про csp».",
       "card_constraint_status": {
-        "version": "unknown"
+        "version": "match"
       },
       "frozen_source_evidence_verified": true,
-      "sku_match_status": "violated",
-      "status": "violated",
+      "sku_match_status": "satisfied",
+      "status": "satisfied",
       "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
     },
     {
@@ -571,9 +571,9 @@
         ],
         "description_context_only": "Срок действия: 12 мес. • Платформа: Windows • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
       },
-      "card_explanation": "Найдено по нормализации / алиасу «крипто про csp». Ограничения требуют проверки: version (unknown).",
+      "card_explanation": "Найдено по нормализации / алиасу «крипто про csp».",
       "card_constraint_status": {
-        "version": "unknown",
+        "version": "match",
         "license_type": "match"
       },
       "frozen_source_evidence_verified": true,
@@ -634,16 +634,16 @@
       "product_key": "group:22268",
       "product_hit_at_1": true,
       "target_card_rank": 1,
-      "selected_sku": "365874",
+      "selected_sku": "411620",
       "top_result": {
         "product_key": "group:22268",
-        "selected_sku": "365874"
+        "selected_sku": "411620"
       },
       "selected_sku_in_card": true,
       "field_verdicts": {
         "duration_months": "satisfied",
         "license_type": "satisfied",
-        "version": "violated"
+        "version": "satisfied"
       },
       "evidence": {
         "duration_months": {
@@ -669,20 +669,20 @@
           ]
         },
         "version": {
-          "value": "4.0",
+          "value": "5.0",
           "evidence": [
             {
               "field": "name",
-              "text": "КриптоПро CSP версии 4.0 (Номер ЕРРП: 515), Лицензия на право использования СКЗИ КриптоПро CSP версии 4.0 на одном",
-              "matched": "криптопро csp версии 4.0"
+              "text": "КриптоПро CSP 5.0: годовая лицензия на 1 рабочее место",
+              "matched": "криптопро csp 5.0"
             }
           ]
         }
       },
       "source_sku": {
-        "sku": "365874",
-        "name": "КриптоПро CSP версии 4.0 (Номер ЕРРП: 515), Лицензия на право использования СКЗИ КриптоПро CSP версии 4.0 на одном",
-        "url": "https://store.softline.ru/kripto-pro/-365874/",
+        "sku": "411620",
+        "name": "КриптоПро CSP 5.0: годовая лицензия на 1 рабочее место",
+        "url": "https://store.softline.ru/kripto-pro/-411620/",
         "params": [
           {
             "name": "Способ доставки",
@@ -716,7 +716,7 @@
           },
           {
             "name": "Пользователь",
-            "value": "не определено",
+            "value": "Юрлицо",
             "unit": null
           },
           {
@@ -740,9 +740,24 @@
             "unit": null
           },
           {
+            "name": "Язык интерфейса",
+            "value": "Русский",
+            "unit": null
+          },
+          {
             "name": "Версия",
             "value": "другое или отсутствует",
             "unit": null
+          },
+          {
+            "name": "Разрядность",
+            "value": "32",
+            "unit": "bit"
+          },
+          {
+            "name": "Разрядность",
+            "value": "64",
+            "unit": "bit"
           },
           {
             "name": "Тип продукта",
@@ -755,17 +770,17 @@
             "unit": null
           }
         ],
-        "description_context_only": "Срок действия: 12 мес. • Платформа: Windows • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+        "description_context_only": "Язык интерфейса: русский • Срок действия: 12 мес. • Платформа: Android/Apple Mac OS/FreeBSD/iOS/Linux/Solaris/Windows • Тип лицензии: полная версия • Тип клиента: юрлицо • Минимальная покупка: от 1 шт."
       },
-      "card_explanation": "Найдено по нормализации / алиасу «крипто про csp». Ограничения требуют проверки: version (unknown).",
+      "card_explanation": "Найдено по нормализации / алиасу «крипто про csp».",
       "card_constraint_status": {
-        "version": "unknown",
+        "version": "match",
         "duration_months": "match",
         "license_type": "match"
       },
       "frozen_source_evidence_verified": true,
-      "sku_match_status": "violated",
-      "status": "violated",
+      "sku_match_status": "satisfied",
+      "status": "satisfied",
       "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
     },
     {
@@ -776,257 +791,16 @@
       },
       "query_understanding": {
         "normalized": "microsoft office excel 2019",
-        "intent": "product",
-        "entities": [
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:162110",
-            "name": "Microsoft Office Outlook 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:162269",
-            "name": "Microsoft Office Outlook for Mac 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:162160",
-            "name": "Microsoft Office Publisher 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:162037",
-            "name": "Microsoft Office Word 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:162090",
-            "name": "Microsoft Office Excel 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:162222",
-            "name": "Microsoft Office PowerPoint 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:162199",
-            "name": "Microsoft Office Access 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:162056",
-            "name": "Microsoft Office Standard for Mac 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:161807",
-            "name": "Microsoft Office Professional Plus 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:161788",
-            "name": "Microsoft Office Standard 2019",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:24300",
-            "name": "Microsoft Office Professional Plus (Open Value)",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:107777",
-            "name": "Microsoft Office 365 Advanced Security Management",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:162725",
-            "name": "Microsoft Office Excel for Mac 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:162743",
-            "name": "Microsoft Office Word for Mac 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:174247",
-            "name": "Microsoft Office Audit and Control Management",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:284105",
-            "name": "Microsoft Office Standard 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:3170",
-            "name": "Microsoft Office Профессиональный 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:391335",
-            "name": "Microsoft Office 2024 для дома и учёбы",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:391338",
-            "name": "Microsoft Office 2024 для дома и бизнеса",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          }
-        ],
+        "intent": "unknown",
+        "entities": [],
         "constraints": {
-          "year": 2019
+          "year": 2019,
+          "unavailable_identity": "microsoft office excel 2019"
         },
         "mechanisms": [
-          "normalization",
-          "alias"
+          "normalization"
         ],
-        "sources": [
-          {
-            "source": "https://www.microsoft.com/en-us/microsoft-365",
-            "date": "2026-11-26",
-            "verified_by": "agent:A-1010",
-            "relation": "alias",
-            "from": "microsoft office",
-            "to": "family:Microsoft Office",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "note": "Proposed interpretation; source supports entity identity, not observed query usage."
-          }
-        ]
+        "sources": []
       },
       "expected_configuration": "satisfiable",
       "acceptable_skus": [
@@ -1063,119 +837,16 @@
       ],
       "product_key": "group:162090",
       "product_hit_at_1": false,
-      "target_card_rank": 3,
-      "selected_sku": "1550",
+      "target_card_rank": null,
+      "selected_sku": null,
       "top_result": {
-        "product_key": "group:391338",
-        "selected_sku": "473582"
+        "product_key": "group:100419",
+        "selected_sku": "101157"
       },
-      "selected_sku_in_card": true,
-      "field_verdicts": {
-        "year": "satisfied"
-      },
-      "evidence": {
-        "year": {
-          "value": 2019,
-          "evidence": [
-            {
-              "field": "name",
-              "text": "Microsoft Office Excel 2019 (лицензия Open License + Software Assurance, LicSAPk), Single Level C",
-              "matched": "2019"
-            }
-          ]
-        }
-      },
-      "source_sku": {
-        "sku": "1550",
-        "name": "Microsoft Office Excel 2019 (лицензия Open License + Software Assurance, LicSAPk), Single Level C",
-        "url": "https://store.softline.ru/microsoft/065-03367-1550/",
-        "params": [
-          {
-            "name": "Способ доставки",
-            "value": "Электронный",
-            "unit": null
-          },
-          {
-            "name": "Компоненты пакетов",
-            "value": "другое или отсутствует",
-            "unit": null
-          },
-          {
-            "name": "Срок действия",
-            "value": "Не определено",
-            "unit": null
-          },
-          {
-            "name": "Лицензионная программа",
-            "value": "другое или отсутствует",
-            "unit": null
-          },
-          {
-            "name": "Модель лицензирования",
-            "value": "другое или отсутствует",
-            "unit": null
-          },
-          {
-            "name": "Тип лицензии",
-            "value": "Полная версия",
-            "unit": null
-          },
-          {
-            "name": "Тип организации",
-            "value": "Коммерческая",
-            "unit": null
-          },
-          {
-            "name": "Пользователь",
-            "value": "не определено",
-            "unit": null
-          },
-          {
-            "name": "Номер записи в реестре отечественного ПО",
-            "value": "другое или отсутствует",
-            "unit": null
-          },
-          {
-            "name": "Сертификаты и стандарты",
-            "value": "другое или отсутствует",
-            "unit": null
-          },
-          {
-            "name": "Совместимая архитектура/платформа",
-            "value": "другое или отсутствует",
-            "unit": null
-          },
-          {
-            "name": "Язык интерфейса",
-            "value": "Мультиязычный",
-            "unit": null
-          },
-          {
-            "name": "Версия",
-            "value": "другое или отсутствует",
-            "unit": null
-          },
-          {
-            "name": "Тип продукта",
-            "value": "софт",
-            "unit": null
-          },
-          {
-            "name": "Тип поставки",
-            "value": "электронная",
-            "unit": null
-          }
-        ],
-        "description_context_only": "Язык интерфейса: мультиязычный • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
-      },
-      "card_explanation": "Найдено по алиасу «microsoft office». Предложенная интерпретация; область: Named entity only; preserve version, edition, OS, counts, term and renewal constraints. Ограничения требуют проверки: year (unknown).",
-      "card_constraint_status": {
-        "year": "unknown"
-      },
-      "frozen_source_evidence_verified": true,
-      "sku_match_status": "satisfied",
-      "status": "satisfied",
-      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+      "status": "violated",
+      "reason": "Requested product card missing",
+      "field_verdicts": {},
+      "evidence": {}
     },
     {
       "id": "sku-v1-06",
@@ -1218,31 +889,31 @@
       "product_key": "group:162090",
       "product_hit_at_1": true,
       "target_card_rank": 1,
-      "selected_sku": "1550",
+      "selected_sku": "350760",
       "top_result": {
         "product_key": "group:162090",
-        "selected_sku": "1550"
+        "selected_sku": "350760"
       },
       "selected_sku_in_card": true,
       "field_verdicts": {
-        "year": "violated"
+        "year": "satisfied"
       },
       "evidence": {
         "year": {
-          "value": 2019,
+          "value": 2021,
           "evidence": [
             {
               "field": "name",
-              "text": "Microsoft Office Excel 2019 (лицензия Open License + Software Assurance, LicSAPk), Single Level C",
-              "matched": "2019"
+              "text": "Microsoft Office Excel 2021 (лицензия), SLng OLV NL Additional Product LTSC",
+              "matched": "2021"
             }
           ]
         }
       },
       "source_sku": {
-        "sku": "1550",
-        "name": "Microsoft Office Excel 2019 (лицензия Open License + Software Assurance, LicSAPk), Single Level C",
-        "url": "https://store.softline.ru/microsoft/065-03367-1550/",
+        "sku": "350760",
+        "name": "Microsoft Office Excel 2021 (лицензия), SLng OLV NL Additional Product LTSC",
+        "url": "https://store.softline.ru/microsoft/065-08770-350760/",
         "params": [
           {
             "name": "Способ доставки",
@@ -1256,12 +927,12 @@
           },
           {
             "name": "Срок действия",
-            "value": "Не определено",
+            "value": "бессрочная",
             "unit": null
           },
           {
             "name": "Лицензионная программа",
-            "value": "другое или отсутствует",
+            "value": "CSP",
             "unit": null
           },
           {
@@ -1320,15 +991,15 @@
             "unit": null
           }
         ],
-        "description_context_only": "Язык интерфейса: мультиязычный • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+        "description_context_only": "Язык интерфейса: мультиязычный • Срок действия: бессрочная лицензия • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
       },
-      "card_explanation": "Найдено по точному названию «microsoft office excel 2021». Ограничения требуют проверки: year (unknown).",
+      "card_explanation": "Найдено по точному названию «microsoft office excel 2021».",
       "card_constraint_status": {
-        "year": "unknown"
+        "year": "match"
       },
       "frozen_source_evidence_verified": true,
-      "sku_match_status": "violated",
-      "status": "violated",
+      "sku_match_status": "satisfied",
+      "status": "satisfied",
       "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
     },
     {
@@ -1339,257 +1010,16 @@
       },
       "query_understanding": {
         "normalized": "microsoft office word 2019",
-        "intent": "product",
-        "entities": [
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:162110",
-            "name": "Microsoft Office Outlook 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:162269",
-            "name": "Microsoft Office Outlook for Mac 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:162160",
-            "name": "Microsoft Office Publisher 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:162037",
-            "name": "Microsoft Office Word 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:162090",
-            "name": "Microsoft Office Excel 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:162222",
-            "name": "Microsoft Office PowerPoint 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:162199",
-            "name": "Microsoft Office Access 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:162056",
-            "name": "Microsoft Office Standard for Mac 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:161807",
-            "name": "Microsoft Office Professional Plus 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:161788",
-            "name": "Microsoft Office Standard 2019",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:24300",
-            "name": "Microsoft Office Professional Plus (Open Value)",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:107777",
-            "name": "Microsoft Office 365 Advanced Security Management",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:162725",
-            "name": "Microsoft Office Excel for Mac 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:162743",
-            "name": "Microsoft Office Word for Mac 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:174247",
-            "name": "Microsoft Office Audit and Control Management",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:284105",
-            "name": "Microsoft Office Standard 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:3170",
-            "name": "Microsoft Office Профессиональный 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:391335",
-            "name": "Microsoft Office 2024 для дома и учёбы",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:391338",
-            "name": "Microsoft Office 2024 для дома и бизнеса",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          }
-        ],
+        "intent": "unknown",
+        "entities": [],
         "constraints": {
-          "year": 2019
+          "year": 2019,
+          "unavailable_identity": "microsoft office word 2019"
         },
         "mechanisms": [
-          "normalization",
-          "alias"
+          "normalization"
         ],
-        "sources": [
-          {
-            "source": "https://www.microsoft.com/en-us/microsoft-365",
-            "date": "2026-11-26",
-            "verified_by": "agent:A-1010",
-            "relation": "alias",
-            "from": "microsoft office",
-            "to": "family:Microsoft Office",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "note": "Proposed interpretation; source supports entity identity, not observed query usage."
-          }
-        ]
+        "sources": []
       },
       "expected_configuration": "satisfiable",
       "acceptable_skus": [
@@ -1633,119 +1063,16 @@
       ],
       "product_key": "group:162037",
       "product_hit_at_1": false,
-      "target_card_rank": 3,
-      "selected_sku": "1520",
+      "target_card_rank": null,
+      "selected_sku": null,
       "top_result": {
-        "product_key": "group:391338",
-        "selected_sku": "473582"
+        "product_key": "group:100419",
+        "selected_sku": "101157"
       },
-      "selected_sku_in_card": true,
-      "field_verdicts": {
-        "year": "satisfied"
-      },
-      "evidence": {
-        "year": {
-          "value": 2019,
-          "evidence": [
-            {
-              "field": "name",
-              "text": "Microsoft Office Word 2019 (лицензия Open License + Software Assurance, LicSAPk), Single Level C",
-              "matched": "2019"
-            }
-          ]
-        }
-      },
-      "source_sku": {
-        "sku": "1520",
-        "name": "Microsoft Office Word 2019 (лицензия Open License + Software Assurance, LicSAPk), Single Level C",
-        "url": "https://store.softline.ru/microsoft/059-03742-1520/",
-        "params": [
-          {
-            "name": "Способ доставки",
-            "value": "Электронный",
-            "unit": null
-          },
-          {
-            "name": "Компоненты пакетов",
-            "value": "другое или отсутствует",
-            "unit": null
-          },
-          {
-            "name": "Срок действия",
-            "value": "Не определено",
-            "unit": null
-          },
-          {
-            "name": "Лицензионная программа",
-            "value": "другое или отсутствует",
-            "unit": null
-          },
-          {
-            "name": "Модель лицензирования",
-            "value": "другое или отсутствует",
-            "unit": null
-          },
-          {
-            "name": "Тип лицензии",
-            "value": "Полная версия",
-            "unit": null
-          },
-          {
-            "name": "Тип организации",
-            "value": "Коммерческая",
-            "unit": null
-          },
-          {
-            "name": "Пользователь",
-            "value": "не определено",
-            "unit": null
-          },
-          {
-            "name": "Номер записи в реестре отечественного ПО",
-            "value": "другое или отсутствует",
-            "unit": null
-          },
-          {
-            "name": "Сертификаты и стандарты",
-            "value": "другое или отсутствует",
-            "unit": null
-          },
-          {
-            "name": "Совместимая архитектура/платформа",
-            "value": "другое или отсутствует",
-            "unit": null
-          },
-          {
-            "name": "Язык интерфейса",
-            "value": "Мультиязычный",
-            "unit": null
-          },
-          {
-            "name": "Версия",
-            "value": "другое или отсутствует",
-            "unit": null
-          },
-          {
-            "name": "Тип продукта",
-            "value": "софт",
-            "unit": null
-          },
-          {
-            "name": "Тип поставки",
-            "value": "электронная",
-            "unit": null
-          }
-        ],
-        "description_context_only": "Язык интерфейса: мультиязычный • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
-      },
-      "card_explanation": "Найдено по алиасу «microsoft office». Предложенная интерпретация; область: Named entity only; preserve version, edition, OS, counts, term and renewal constraints. Ограничения требуют проверки: year (unknown).",
-      "card_constraint_status": {
-        "year": "unknown"
-      },
-      "frozen_source_evidence_verified": true,
-      "sku_match_status": "satisfied",
-      "status": "satisfied",
-      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+      "status": "violated",
+      "reason": "Requested product card missing",
+      "field_verdicts": {},
+      "evidence": {}
     },
     {
       "id": "sku-v1-08",
@@ -1819,31 +1146,31 @@
       "product_key": "group:162037",
       "product_hit_at_1": true,
       "target_card_rank": 1,
-      "selected_sku": "1520",
+      "selected_sku": "264137",
       "top_result": {
         "product_key": "group:162037",
-        "selected_sku": "1520"
+        "selected_sku": "264137"
       },
       "selected_sku_in_card": true,
       "field_verdicts": {
-        "year": "violated"
+        "year": "satisfied"
       },
       "evidence": {
         "year": {
-          "value": 2019,
+          "value": 2021,
           "evidence": [
             {
               "field": "name",
-              "text": "Microsoft Office Word 2019 (лицензия Open License + Software Assurance, LicSAPk), Single Level C",
-              "matched": "2019"
+              "text": "Microsoft Office Word 2021 (лицензия + Software Assurance, LicSAPk), Russian OLV D 1Y AqY1 Additional Product",
+              "matched": "2021"
             }
           ]
         }
       },
       "source_sku": {
-        "sku": "1520",
-        "name": "Microsoft Office Word 2019 (лицензия Open License + Software Assurance, LicSAPk), Single Level C",
-        "url": "https://store.softline.ru/microsoft/059-03742-1520/",
+        "sku": "264137",
+        "name": "Microsoft Office Word 2021 (лицензия + Software Assurance, LicSAPk), Russian OLV D 1Y AqY1 Additional Product",
+        "url": "https://store.softline.ru/microsoft/059-09221-264137/",
         "params": [
           {
             "name": "Способ доставки",
@@ -1886,6 +1213,11 @@
             "unit": null
           },
           {
+            "name": "Язык интерфейса",
+            "value": "Русская версия",
+            "unit": null
+          },
+          {
             "name": "Номер записи в реестре отечественного ПО",
             "value": "другое или отсутствует",
             "unit": null
@@ -1898,11 +1230,6 @@
           {
             "name": "Совместимая архитектура/платформа",
             "value": "другое или отсутствует",
-            "unit": null
-          },
-          {
-            "name": "Язык интерфейса",
-            "value": "Мультиязычный",
             "unit": null
           },
           {
@@ -1921,15 +1248,15 @@
             "unit": null
           }
         ],
-        "description_context_only": "Язык интерфейса: мультиязычный • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+        "description_context_only": "Язык интерфейса: русская версия • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
       },
-      "card_explanation": "Найдено по точному названию «microsoft office word 2021». Ограничения требуют проверки: year (unknown).",
+      "card_explanation": "Найдено по точному названию «microsoft office word 2021».",
       "card_constraint_status": {
-        "year": "unknown"
+        "year": "match"
       },
       "frozen_source_evidence_verified": true,
-      "sku_match_status": "violated",
-      "status": "violated",
+      "sku_match_status": "satisfied",
+      "status": "satisfied",
       "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
     },
     {
@@ -1940,257 +1267,16 @@
       },
       "query_understanding": {
         "normalized": "microsoft office outlook 2019",
-        "intent": "product",
-        "entities": [
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:162110",
-            "name": "Microsoft Office Outlook 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:162269",
-            "name": "Microsoft Office Outlook for Mac 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:162160",
-            "name": "Microsoft Office Publisher 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:162037",
-            "name": "Microsoft Office Word 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:162090",
-            "name": "Microsoft Office Excel 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:162222",
-            "name": "Microsoft Office PowerPoint 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:162199",
-            "name": "Microsoft Office Access 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:162056",
-            "name": "Microsoft Office Standard for Mac 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:161807",
-            "name": "Microsoft Office Professional Plus 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:161788",
-            "name": "Microsoft Office Standard 2019",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:24300",
-            "name": "Microsoft Office Professional Plus (Open Value)",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:107777",
-            "name": "Microsoft Office 365 Advanced Security Management",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:162725",
-            "name": "Microsoft Office Excel for Mac 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:162743",
-            "name": "Microsoft Office Word for Mac 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:174247",
-            "name": "Microsoft Office Audit and Control Management",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:284105",
-            "name": "Microsoft Office Standard 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:3170",
-            "name": "Microsoft Office Профессиональный 2021",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:391335",
-            "name": "Microsoft Office 2024 для дома и учёбы",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          },
-          {
-            "target": "family:Microsoft Office",
-            "relation": "alias",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "kind": "product",
-            "product_key": "group:391338",
-            "name": "Microsoft Office 2024 для дома и бизнеса",
-            "family": "Microsoft Office",
-            "matched": "microsoft office",
-            "mechanism": "alias"
-          }
-        ],
+        "intent": "unknown",
+        "entities": [],
         "constraints": {
-          "year": 2019
+          "year": 2019,
+          "unavailable_identity": "microsoft office outlook 2019"
         },
         "mechanisms": [
-          "normalization",
-          "alias"
+          "normalization"
         ],
-        "sources": [
-          {
-            "source": "https://www.microsoft.com/en-us/microsoft-365",
-            "date": "2026-11-26",
-            "verified_by": "agent:A-1010",
-            "relation": "alias",
-            "from": "microsoft office",
-            "to": "family:Microsoft Office",
-            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
-            "evidence_status": "proposed",
-            "note": "Proposed interpretation; source supports entity identity, not observed query usage."
-          }
-        ]
+        "sources": []
       },
       "expected_configuration": "satisfiable",
       "acceptable_skus": [
@@ -2231,119 +1317,16 @@
       ],
       "product_key": "group:162110",
       "product_hit_at_1": false,
-      "target_card_rank": 3,
-      "selected_sku": "1580",
+      "target_card_rank": null,
+      "selected_sku": null,
       "top_result": {
-        "product_key": "group:391338",
-        "selected_sku": "473582"
+        "product_key": "group:100419",
+        "selected_sku": "101157"
       },
-      "selected_sku_in_card": true,
-      "field_verdicts": {
-        "year": "satisfied"
-      },
-      "evidence": {
-        "year": {
-          "value": 2019,
-          "evidence": [
-            {
-              "field": "name",
-              "text": "Microsoft Office Outlook 2019 (лицензия Open License + Software Assurance, LicSAPk), Single No Level",
-              "matched": "2019"
-            }
-          ]
-        }
-      },
-      "source_sku": {
-        "sku": "1580",
-        "name": "Microsoft Office Outlook 2019 (лицензия Open License + Software Assurance, LicSAPk), Single No Level",
-        "url": "https://store.softline.ru/microsoft/543-01427-1580/",
-        "params": [
-          {
-            "name": "Версия",
-            "value": "другое или отсутствует",
-            "unit": null
-          },
-          {
-            "name": "Совместимая архитектура/платформа",
-            "value": "другое или отсутствует",
-            "unit": null
-          },
-          {
-            "name": "Срок действия",
-            "value": "Не определено",
-            "unit": null
-          },
-          {
-            "name": "Способ доставки",
-            "value": "Электронный",
-            "unit": null
-          },
-          {
-            "name": "Номер записи в реестре отечественного ПО",
-            "value": "другое или отсутствует",
-            "unit": null
-          },
-          {
-            "name": "Компоненты пакетов",
-            "value": "другое или отсутствует",
-            "unit": null
-          },
-          {
-            "name": "Тип лицензии",
-            "value": "Полная версия",
-            "unit": null
-          },
-          {
-            "name": "Лицензионная программа",
-            "value": "другое или отсутствует",
-            "unit": null
-          },
-          {
-            "name": "Модель лицензирования",
-            "value": "другое или отсутствует",
-            "unit": null
-          },
-          {
-            "name": "Тип организации",
-            "value": "Коммерческая",
-            "unit": null
-          },
-          {
-            "name": "Язык интерфейса",
-            "value": "Мультиязычный",
-            "unit": null
-          },
-          {
-            "name": "Пользователь",
-            "value": "не определено",
-            "unit": null
-          },
-          {
-            "name": "Сертификаты и стандарты",
-            "value": "другое или отсутствует",
-            "unit": null
-          },
-          {
-            "name": "Тип продукта",
-            "value": "софт",
-            "unit": null
-          },
-          {
-            "name": "Тип поставки",
-            "value": "электронная",
-            "unit": null
-          }
-        ],
-        "description_context_only": "Язык интерфейса: мультиязычный • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
-      },
-      "card_explanation": "Найдено по алиасу «microsoft office». Предложенная интерпретация; область: Named entity only; preserve version, edition, OS, counts, term and renewal constraints. Ограничения требуют проверки: year (unknown).",
-      "card_constraint_status": {
-        "year": "unknown"
-      },
-      "frozen_source_evidence_verified": true,
-      "sku_match_status": "satisfied",
-      "status": "satisfied",
-      "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
+      "status": "violated",
+      "reason": "Requested product card missing",
+      "field_verdicts": {},
+      "evidence": {}
     },
     {
       "id": "sku-v1-10",
@@ -2386,31 +1369,31 @@
       "product_key": "group:162110",
       "product_hit_at_1": true,
       "target_card_rank": 1,
-      "selected_sku": "1580",
+      "selected_sku": "350804",
       "top_result": {
         "product_key": "group:162110",
-        "selected_sku": "1580"
+        "selected_sku": "350804"
       },
       "selected_sku_in_card": true,
       "field_verdicts": {
-        "year": "violated"
+        "year": "satisfied"
       },
       "evidence": {
         "year": {
-          "value": 2019,
+          "value": 2021,
           "evidence": [
             {
               "field": "name",
-              "text": "Microsoft Office Outlook 2019 (лицензия Open License + Software Assurance, LicSAPk), Single No Level",
-              "matched": "2019"
+              "text": "Microsoft Office Outlook 2021 (лицензия), Alng OLVS NL Each Additional Product LTSC",
+              "matched": "2021"
             }
           ]
         }
       },
       "source_sku": {
-        "sku": "1580",
-        "name": "Microsoft Office Outlook 2019 (лицензия Open License + Software Assurance, LicSAPk), Single No Level",
-        "url": "https://store.softline.ru/microsoft/543-01427-1580/",
+        "sku": "350804",
+        "name": "Microsoft Office Outlook 2021 (лицензия), Alng OLVS NL Each Additional Product LTSC",
+        "url": "https://store.softline.ru/microsoft/543-06688-350804/",
         "params": [
           {
             "name": "Версия",
@@ -2424,7 +1407,7 @@
           },
           {
             "name": "Срок действия",
-            "value": "Не определено",
+            "value": "бессрочная",
             "unit": null
           },
           {
@@ -2449,7 +1432,7 @@
           },
           {
             "name": "Лицензионная программа",
-            "value": "другое или отсутствует",
+            "value": "CSP",
             "unit": null
           },
           {
@@ -2488,15 +1471,15 @@
             "unit": null
           }
         ],
-        "description_context_only": "Язык интерфейса: мультиязычный • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+        "description_context_only": "Язык интерфейса: мультиязычный • Срок действия: бессрочная лицензия • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
       },
-      "card_explanation": "Найдено по точному названию «microsoft office outlook 2021». Ограничения требуют проверки: year (unknown).",
+      "card_explanation": "Найдено по точному названию «microsoft office outlook 2021».",
       "card_constraint_status": {
-        "year": "unknown"
+        "year": "match"
       },
       "frozen_source_evidence_verified": true,
-      "sku_match_status": "violated",
-      "status": "violated",
+      "sku_match_status": "satisfied",
+      "status": "satisfied",
       "reason": "Exact SKU field comparison; unknown evidence cannot certify a match"
     },
     {
@@ -2661,9 +1644,9 @@
         ],
         "description_context_only": "Язык интерфейса: русская версия • Платформа: Windows • Минимальная покупка: от 1 шт."
       },
-      "card_explanation": "Найдено по алиасу «Microsoft Office для дома и бизнеса». Ограничения требуют проверки: year (unknown).",
+      "card_explanation": "Найдено по алиасу «Microsoft Office для дома и бизнеса».",
       "card_constraint_status": {
-        "year": "unknown",
+        "year": "match",
         "devices": "match"
       },
       "frozen_source_evidence_verified": true,
@@ -5806,13 +4789,1487 @@
   },
   "catalogue": {
     "scope": "Provided source only; no claim about other catalogue snapshots",
-    "path": ".agflow/run/tmp/sku-index",
+    "path": "data/refresh",
     "sha256": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
     "products": 12538,
     "skus": 136040
   },
-  "revision": "2210dfb42e09ac3864369a1224faa8fc60869db4",
+  "revision": "bbca828521ce096c62828fe1f3c44a779cf98f7a",
   "audit_script_sha256": "6ffefcd44d703cea195f1fd3afecccb27956b8860b0772a1f896ce917c1ea094",
-  "rank_module_sha256": "c77dd7410285df5a81e05a4cb82b831b7e164a436ab3c8cde81048c5823fe00f",
-  "command": "uv run python scripts/audit_sku_constraints.py --index .agflow/run/tmp/sku-index --verify-source .agflow/run/tmp/sku-source.xml"
+  "rank_module_sha256": "3ec731b1cfaad79207f5762854b7a97f22ab63d2829ceff12f176ccfc30dfa1a",
+  "command": "uv run python scripts/audit_sku_constraints.py --index data/refresh --verify-source data/refresh/feed.xml",
+  "refresh": {
+    "measured_at_utc": "2026-11-26T18:19:37.953863+00:00",
+    "pythonhashseed": "0",
+    "command": "PYTHONHASHSEED=0 uv run --offline --no-sync python tests/test_sku_constraint_refresh.py data/refresh data/refresh/feed.xml data/refresh/verification.json",
+    "handoff": {
+      "authority": "lead handoff message2579 / R1001 expected.json",
+      "source": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/lead-e2-a1010/.review/full-data",
+      "files": {
+        "feed.xml": {
+          "expected": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+          "observed": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+          "bytes": 291988701
+        },
+        "products.json": {
+          "expected": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+          "observed": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+          "bytes": 417135612
+        },
+        "search.sqlite3": {
+          "expected": "7b1ba7d9b205f2eeb2eca3c8065a0a1a2aeb2ceb66bb7c05dfc4a7de2dcb2e74",
+          "observed": "7b1ba7d9b205f2eeb2eca3c8065a0a1a2aeb2ceb66bb7c05dfc4a7de2dcb2e74",
+          "bytes": 7483392
+        },
+        "metadata.json": {
+          "expected": "b40d49c937f07c22336ff9ad55ba286a04481d3dcbf35cbc61c8c75668c6b62a",
+          "observed": "b40d49c937f07c22336ff9ad55ba286a04481d3dcbf35cbc61c8c75668c6b62a",
+          "bytes": 799
+        }
+      },
+      "integrity": "ok",
+      "fts_rows": 12538
+    },
+    "module_sha256": {
+      "rank": "3ec731b1cfaad79207f5762854b7a97f22ab63d2829ceff12f176ccfc30dfa1a",
+      "understand": "c4a9bba30171e04b656880b89f0b18212a157c550bcd5fb2fa7eff2d6fa9e27b",
+      "normalize": "158ff1fe255339bbc3e517c82f772dc1cb66d99b15110d2efb1522f6041a224c",
+      "build": "d4f0c3b44f76dd7c6c7c3301b0c5dd624936a34e811cd71c584ccb9c8e08c771"
+    },
+    "baseline": {
+      "revision": "21230252e48c244516f7e4f596dd70c371b35096",
+      "date": "2026-11-26T16:52:21+03:00",
+      "measured_code_revision": "2210dfb42e09ac3864369a1224faa8fc60869db4",
+      "json_sha256": "1790198bdc28bbd9f75c8757fb293e112ae9a48e5829826f4d1f3e7a2a06cadc",
+      "markdown_sha256": "5aa8013d5c513948e5a90f7769d5bb75d640fe34a750fc839ca2ce075e9c5fdc",
+      "selected_sku_counts": {
+        "satisfied": 20,
+        "violated": 6,
+        "unverified": 4
+      },
+      "counts": {
+        "satisfied": 21,
+        "violated": 5,
+        "unverified": 4
+      }
+    },
+    "transitions": [
+      {
+        "id": "sku-v1-01",
+        "before_sku": "197905",
+        "after_sku": "197905",
+        "before_sku_status": "satisfied",
+        "after_sku_status": "satisfied",
+        "before_handling": "satisfied",
+        "after_handling": "satisfied"
+      },
+      {
+        "id": "sku-v1-02",
+        "before_sku": "197905",
+        "after_sku": "197894",
+        "before_sku_status": "violated",
+        "after_sku_status": "satisfied",
+        "before_handling": "violated",
+        "after_handling": "satisfied"
+      },
+      {
+        "id": "sku-v1-03",
+        "before_sku": "365874",
+        "after_sku": "365874",
+        "before_sku_status": "satisfied",
+        "after_sku_status": "satisfied",
+        "before_handling": "satisfied",
+        "after_handling": "satisfied"
+      },
+      {
+        "id": "sku-v1-04",
+        "before_sku": "365874",
+        "after_sku": "411620",
+        "before_sku_status": "violated",
+        "after_sku_status": "satisfied",
+        "before_handling": "violated",
+        "after_handling": "satisfied"
+      },
+      {
+        "id": "sku-v1-05",
+        "before_sku": "1550",
+        "after_sku": null,
+        "before_sku_status": "satisfied",
+        "after_sku_status": "violated",
+        "before_handling": "satisfied",
+        "after_handling": "violated"
+      },
+      {
+        "id": "sku-v1-06",
+        "before_sku": "1550",
+        "after_sku": "350760",
+        "before_sku_status": "violated",
+        "after_sku_status": "satisfied",
+        "before_handling": "violated",
+        "after_handling": "satisfied"
+      },
+      {
+        "id": "sku-v1-07",
+        "before_sku": "1520",
+        "after_sku": null,
+        "before_sku_status": "satisfied",
+        "after_sku_status": "violated",
+        "before_handling": "satisfied",
+        "after_handling": "violated"
+      },
+      {
+        "id": "sku-v1-08",
+        "before_sku": "1520",
+        "after_sku": "264137",
+        "before_sku_status": "violated",
+        "after_sku_status": "satisfied",
+        "before_handling": "violated",
+        "after_handling": "satisfied"
+      },
+      {
+        "id": "sku-v1-09",
+        "before_sku": "1580",
+        "after_sku": null,
+        "before_sku_status": "satisfied",
+        "after_sku_status": "violated",
+        "before_handling": "satisfied",
+        "after_handling": "violated"
+      },
+      {
+        "id": "sku-v1-10",
+        "before_sku": "1580",
+        "after_sku": "350804",
+        "before_sku_status": "violated",
+        "after_sku_status": "satisfied",
+        "before_handling": "violated",
+        "after_handling": "satisfied"
+      },
+      {
+        "id": "sku-v1-11",
+        "before_sku": "473582",
+        "after_sku": "473582",
+        "before_sku_status": "satisfied",
+        "after_sku_status": "satisfied",
+        "before_handling": "satisfied",
+        "after_handling": "satisfied"
+      },
+      {
+        "id": "sku-v1-12",
+        "before_sku": "248970",
+        "after_sku": "248970",
+        "before_sku_status": "satisfied",
+        "after_sku_status": "satisfied",
+        "before_handling": "satisfied",
+        "after_handling": "satisfied"
+      },
+      {
+        "id": "sku-v1-13",
+        "before_sku": "248971",
+        "after_sku": "248971",
+        "before_sku_status": "satisfied",
+        "after_sku_status": "satisfied",
+        "before_handling": "satisfied",
+        "after_handling": "satisfied"
+      },
+      {
+        "id": "sku-v1-14",
+        "before_sku": "503614",
+        "after_sku": "503614",
+        "before_sku_status": "satisfied",
+        "after_sku_status": "satisfied",
+        "before_handling": "satisfied",
+        "after_handling": "satisfied"
+      },
+      {
+        "id": "sku-v1-15",
+        "before_sku": "503634",
+        "after_sku": "503634",
+        "before_sku_status": "satisfied",
+        "after_sku_status": "satisfied",
+        "before_handling": "satisfied",
+        "after_handling": "satisfied"
+      },
+      {
+        "id": "sku-v1-16",
+        "before_sku": "503610",
+        "after_sku": "503610",
+        "before_sku_status": "satisfied",
+        "after_sku_status": "satisfied",
+        "before_handling": "satisfied",
+        "after_handling": "satisfied"
+      },
+      {
+        "id": "sku-v1-17",
+        "before_sku": "503631",
+        "after_sku": "503631",
+        "before_sku_status": "satisfied",
+        "after_sku_status": "satisfied",
+        "before_handling": "satisfied",
+        "after_handling": "satisfied"
+      },
+      {
+        "id": "sku-v1-18",
+        "before_sku": "503621",
+        "after_sku": "503621",
+        "before_sku_status": "satisfied",
+        "after_sku_status": "satisfied",
+        "before_handling": "satisfied",
+        "after_handling": "satisfied"
+      },
+      {
+        "id": "sku-v1-19",
+        "before_sku": "503657",
+        "after_sku": "503657",
+        "before_sku_status": "satisfied",
+        "after_sku_status": "satisfied",
+        "before_handling": "satisfied",
+        "after_handling": "satisfied"
+      },
+      {
+        "id": "sku-v1-20",
+        "before_sku": "503646",
+        "after_sku": "503646",
+        "before_sku_status": "satisfied",
+        "after_sku_status": "satisfied",
+        "before_handling": "satisfied",
+        "after_handling": "satisfied"
+      },
+      {
+        "id": "sku-v1-21",
+        "before_sku": "503607",
+        "after_sku": "503607",
+        "before_sku_status": "satisfied",
+        "after_sku_status": "satisfied",
+        "before_handling": "satisfied",
+        "after_handling": "satisfied"
+      },
+      {
+        "id": "sku-v1-22",
+        "before_sku": "503622",
+        "after_sku": "503622",
+        "before_sku_status": "satisfied",
+        "after_sku_status": "satisfied",
+        "before_handling": "satisfied",
+        "after_handling": "satisfied"
+      },
+      {
+        "id": "sku-v1-23",
+        "before_sku": "402265",
+        "after_sku": "402265",
+        "before_sku_status": "satisfied",
+        "after_sku_status": "satisfied",
+        "before_handling": "satisfied",
+        "after_handling": "satisfied"
+      },
+      {
+        "id": "sku-v1-24",
+        "before_sku": "494431",
+        "after_sku": "494431",
+        "before_sku_status": "unverified",
+        "after_sku_status": "unverified",
+        "before_handling": "unverified",
+        "after_handling": "unverified"
+      },
+      {
+        "id": "sku-v1-25",
+        "before_sku": "494431",
+        "after_sku": "494431",
+        "before_sku_status": "unverified",
+        "after_sku_status": "unverified",
+        "before_handling": "unverified",
+        "after_handling": "unverified"
+      },
+      {
+        "id": "sku-v1-26",
+        "before_sku": "494431",
+        "after_sku": "494431",
+        "before_sku_status": "unverified",
+        "after_sku_status": "unverified",
+        "before_handling": "unverified",
+        "after_handling": "unverified"
+      },
+      {
+        "id": "sku-v1-27",
+        "before_sku": "530623",
+        "after_sku": "530623",
+        "before_sku_status": "unverified",
+        "after_sku_status": "unverified",
+        "before_handling": "unverified",
+        "after_handling": "unverified"
+      },
+      {
+        "id": "sku-v1-28",
+        "before_sku": "530606",
+        "after_sku": "530606",
+        "before_sku_status": "satisfied",
+        "after_sku_status": "satisfied",
+        "before_handling": "satisfied",
+        "after_handling": "satisfied"
+      },
+      {
+        "id": "sku-v1-29",
+        "before_sku": "531245",
+        "after_sku": "531245",
+        "before_sku_status": "satisfied",
+        "after_sku_status": "satisfied",
+        "before_handling": "satisfied",
+        "after_handling": "satisfied"
+      },
+      {
+        "id": "sku-v1-30",
+        "before_sku": "531245",
+        "after_sku": "531245",
+        "before_sku_status": "violated",
+        "after_sku_status": "violated",
+        "before_handling": "satisfied",
+        "after_handling": "satisfied"
+      }
+    ],
+    "supplemental": {
+      "query": "c360 Solutions Incorporated Лицензия C360 Multi-Forms for Microsoft Dynamics CRM , версия 2011-2016",
+      "query_sha256": "297eeffdc0d0b09d54cf5fafa65d7b789986004f9c7261f770dc0389019f6721",
+      "source_product": {
+        "product_key": "group:12018",
+        "name": "C360 Multi-Forms for Microsoft Dynamics CRM 4.0",
+        "vendor": "c360 Solutions Incorporated",
+        "vendor_url": "https://store.softline.ru/c360-solutions-incorporated/",
+        "category_ids": [
+          "3101"
+        ],
+        "category_path": [
+          "Управление бизнесом, CRM/ERP",
+          "CRM/ERP-системы"
+        ],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "14532",
+            "name": "c360 Solutions Incorporated Лицензия C360 Multi-Forms for Microsoft Dynamics CRM , версия 2011-2016",
+            "url": "https://store.softline.ru/c360-solutions-incorporated/-14532/",
+            "price": null,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": false,
+            "params": [
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "Не определено",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "не определено",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "picture": "https://img.softline.com/mcf/ca5eee71313f14b36aa918b8f63ad3e2/511155d3287ec5111a02/scale-dec-168x168.png",
+            "vendor_code": null,
+            "description": "Минимальная покупка: от 1 шт.",
+            "raw_fields": {
+              "attributes": {
+                "id": "14532",
+                "group_id": "12018",
+                "available": "false"
+              },
+              "fields": {
+                "name": [
+                  "c360 Solutions Incorporated Лицензия C360 Multi-Forms for Microsoft Dynamics CRM , версия 2011-2016"
+                ],
+                "vendor": [
+                  "c360 Solutions Incorporated"
+                ],
+                "vendorUrl": [
+                  "https://store.softline.ru/c360-solutions-incorporated/"
+                ],
+                "vendorCode": [
+                  ""
+                ],
+                "url": [
+                  "https://store.softline.ru/c360-solutions-incorporated/-14532/"
+                ],
+                "price": [
+                  "0.00"
+                ],
+                "oldprice": [
+                  "0.00"
+                ],
+                "currencyId": [
+                  "RUR"
+                ],
+                "categoryId": [
+                  "3101"
+                ],
+                "picture": [
+                  "https://img.softline.com/mcf/ca5eee71313f14b36aa918b8f63ad3e2/511155d3287ec5111a02/scale-dec-168x168.png"
+                ],
+                "delivery": [
+                  "false"
+                ],
+                "pickup": [
+                  "false"
+                ],
+                "description": [
+                  "Минимальная покупка: от 1 шт."
+                ],
+                "group_id": [
+                  "12018"
+                ]
+              }
+            }
+          }
+        ],
+        "min_price": null,
+        "available": false,
+        "picture": "https://img.softline.com/mcf/ca5eee71313f14b36aa918b8f63ad3e2/511155d3287ec5111a02/scale-dec-168x168.png",
+        "description": "Минимальная покупка: от 1 шт.",
+        "raw_fields": {
+          "vendor": "c360 Solutions Incorporated",
+          "catalog_date": "2026-11-25 14:12",
+          "group_id": "12018",
+          "complete_server": false
+        }
+      },
+      "raw_xml_verified": true,
+      "understanding": {
+        "normalized": "c360 solutions incorporated лицензия c360 multi forms for microsoft dynamics crm версия 2011 2016",
+        "intent": "vendor",
+        "entities": [
+          {
+            "kind": "vendor",
+            "vendor": "c360 Solutions Incorporated",
+            "name": "c360 Solutions Incorporated",
+            "matched": "c360 Solutions Incorporated",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "version": "2011",
+          "year": 2011
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "card": {
+        "product_key": "group:12018",
+        "name": "C360 Multi-Forms for Microsoft Dynamics CRM 4.0",
+        "vendor": "c360 Solutions Incorporated",
+        "product_type": "софт",
+        "category_ids": [
+          "3101"
+        ],
+        "section": "Требует проверки ограничений",
+        "explanation": "Найдено по точному названию «c360 Solutions Incorporated». Версия SKU соответствует запрошенной основной версии «2011». Ограничения требуют проверки: year (conflict).",
+        "score": 99879.83049839915,
+        "score_components": {
+          "identity": 100000.0,
+          "full_text": 19.830498399149057,
+          "intent": 0.0,
+          "constraints": -140,
+          "availability": 0.0,
+          "known_price": 0.0
+        },
+        "relevant": true,
+        "constraint_status": {
+          "version": "match",
+          "year": "conflict"
+        },
+        "variants": [
+          {
+            "sku": "14532",
+            "name": "c360 Solutions Incorporated Лицензия C360 Multi-Forms for Microsoft Dynamics CRM , версия 2011-2016",
+            "url": "https://store.softline.ru/c360-solutions-incorporated/-14532/",
+            "price": null,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": false,
+            "params": [
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "Не определено",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "не определено",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "picture": "https://img.softline.com/mcf/ca5eee71313f14b36aa918b8f63ad3e2/511155d3287ec5111a02/scale-dec-168x168.png",
+            "vendor_code": null,
+            "description": "Минимальная покупка: от 1 шт.",
+            "raw_fields": {
+              "attributes": {
+                "id": "14532",
+                "group_id": "12018",
+                "available": "false"
+              },
+              "fields": {
+                "name": [
+                  "c360 Solutions Incorporated Лицензия C360 Multi-Forms for Microsoft Dynamics CRM , версия 2011-2016"
+                ],
+                "vendor": [
+                  "c360 Solutions Incorporated"
+                ],
+                "vendorUrl": [
+                  "https://store.softline.ru/c360-solutions-incorporated/"
+                ],
+                "vendorCode": [
+                  ""
+                ],
+                "url": [
+                  "https://store.softline.ru/c360-solutions-incorporated/-14532/"
+                ],
+                "price": [
+                  "0.00"
+                ],
+                "oldprice": [
+                  "0.00"
+                ],
+                "currencyId": [
+                  "RUR"
+                ],
+                "categoryId": [
+                  "3101"
+                ],
+                "picture": [
+                  "https://img.softline.com/mcf/ca5eee71313f14b36aa918b8f63ad3e2/511155d3287ec5111a02/scale-dec-168x168.png"
+                ],
+                "delivery": [
+                  "false"
+                ],
+                "pickup": [
+                  "false"
+                ],
+                "description": [
+                  "Минимальная покупка: от 1 шт."
+                ],
+                "group_id": [
+                  "12018"
+                ]
+              }
+            }
+          }
+        ],
+        "selected_sku": "14532",
+        "price": null,
+        "url": "https://store.softline.ru/c360-solutions-incorporated/-14532/",
+        "picture": "https://img.softline.com/mcf/ca5eee71313f14b36aa918b8f63ad3e2/511155d3287ec5111a02/scale-dec-168x168.png",
+        "badges": [],
+        "sources": []
+      },
+      "product_hit_at_1": false,
+      "target_card_rank": 2,
+      "diagnosis": "unsupported mixed/range source; no proven wrong SKU",
+      "controls": [
+        {
+          "query": "C360 Multi-Forms for Microsoft Dynamics CRM версия 2016",
+          "understanding": {
+            "normalized": "c360 multi forms for microsoft dynamics crm версия 2016",
+            "intent": "product",
+            "entities": [
+              {
+                "kind": "product",
+                "product_key": "group:12018",
+                "name": "C360 Multi-Forms for Microsoft Dynamics CRM 4.0",
+                "matched": "c360 multi forms for microsoft dynamics crm 4.0",
+                "mechanism": "typo"
+              }
+            ],
+            "constraints": {
+              "version": "2016",
+              "year": 2016
+            },
+            "mechanisms": [
+              "normalization",
+              "typo"
+            ],
+            "sources": []
+          },
+          "target_card": {
+            "product_key": "group:12018",
+            "name": "C360 Multi-Forms for Microsoft Dynamics CRM 4.0",
+            "vendor": "c360 Solutions Incorporated",
+            "product_type": "софт",
+            "category_ids": [
+              "3101"
+            ],
+            "section": "Требует проверки ограничений",
+            "explanation": "Найдено по исправлению опечатки «c360 multi forms for microsoft dynamics crm 4.0». Ограничения требуют проверки: version (conflict), year (conflict).",
+            "score": 59719.74598037757,
+            "score_components": {
+              "identity": 60000.0,
+              "full_text": 19.745980377568372,
+              "intent": 0.0,
+              "constraints": -300,
+              "availability": 0.0,
+              "known_price": 0.0
+            },
+            "relevant": true,
+            "constraint_status": {
+              "version": "conflict",
+              "year": "conflict"
+            },
+            "variants": [
+              {
+                "sku": "14532",
+                "name": "c360 Solutions Incorporated Лицензия C360 Multi-Forms for Microsoft Dynamics CRM , версия 2011-2016",
+                "url": "https://store.softline.ru/c360-solutions-incorporated/-14532/",
+                "price": null,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": false,
+                "params": [
+                  {
+                    "name": "Способ доставки",
+                    "value": "Электронный",
+                    "unit": null
+                  },
+                  {
+                    "name": "Компоненты пакетов",
+                    "value": "другое или отсутствует",
+                    "unit": null
+                  },
+                  {
+                    "name": "Срок действия",
+                    "value": "Не определено",
+                    "unit": null
+                  },
+                  {
+                    "name": "Лицензионная программа",
+                    "value": "другое или отсутствует",
+                    "unit": null
+                  },
+                  {
+                    "name": "Модель лицензирования",
+                    "value": "другое или отсутствует",
+                    "unit": null
+                  },
+                  {
+                    "name": "Пользователь",
+                    "value": "не определено",
+                    "unit": null
+                  },
+                  {
+                    "name": "Номер записи в реестре отечественного ПО",
+                    "value": "другое или отсутствует",
+                    "unit": null
+                  },
+                  {
+                    "name": "Сертификаты и стандарты",
+                    "value": "другое или отсутствует",
+                    "unit": null
+                  },
+                  {
+                    "name": "Совместимая архитектура/платформа",
+                    "value": "другое или отсутствует",
+                    "unit": null
+                  },
+                  {
+                    "name": "Версия",
+                    "value": "другое или отсутствует",
+                    "unit": null
+                  },
+                  {
+                    "name": "Тип продукта",
+                    "value": "софт",
+                    "unit": null
+                  },
+                  {
+                    "name": "Тип поставки",
+                    "value": "электронная",
+                    "unit": null
+                  }
+                ],
+                "picture": "https://img.softline.com/mcf/ca5eee71313f14b36aa918b8f63ad3e2/511155d3287ec5111a02/scale-dec-168x168.png",
+                "vendor_code": null,
+                "description": "Минимальная покупка: от 1 шт.",
+                "raw_fields": {
+                  "attributes": {
+                    "id": "14532",
+                    "group_id": "12018",
+                    "available": "false"
+                  },
+                  "fields": {
+                    "name": [
+                      "c360 Solutions Incorporated Лицензия C360 Multi-Forms for Microsoft Dynamics CRM , версия 2011-2016"
+                    ],
+                    "vendor": [
+                      "c360 Solutions Incorporated"
+                    ],
+                    "vendorUrl": [
+                      "https://store.softline.ru/c360-solutions-incorporated/"
+                    ],
+                    "vendorCode": [
+                      ""
+                    ],
+                    "url": [
+                      "https://store.softline.ru/c360-solutions-incorporated/-14532/"
+                    ],
+                    "price": [
+                      "0.00"
+                    ],
+                    "oldprice": [
+                      "0.00"
+                    ],
+                    "currencyId": [
+                      "RUR"
+                    ],
+                    "categoryId": [
+                      "3101"
+                    ],
+                    "picture": [
+                      "https://img.softline.com/mcf/ca5eee71313f14b36aa918b8f63ad3e2/511155d3287ec5111a02/scale-dec-168x168.png"
+                    ],
+                    "delivery": [
+                      "false"
+                    ],
+                    "pickup": [
+                      "false"
+                    ],
+                    "description": [
+                      "Минимальная покупка: от 1 шт."
+                    ],
+                    "group_id": [
+                      "12018"
+                    ]
+                  }
+                }
+              }
+            ],
+            "selected_sku": "14532",
+            "price": null,
+            "url": "https://store.softline.ru/c360-solutions-incorporated/-14532/",
+            "picture": "https://img.softline.com/mcf/ca5eee71313f14b36aa918b8f63ad3e2/511155d3287ec5111a02/scale-dec-168x168.png",
+            "badges": [],
+            "sources": []
+          }
+        },
+        {
+          "query": "C360 Multi-Forms for Microsoft Dynamics CRM",
+          "understanding": {
+            "normalized": "c360 multi forms for microsoft dynamics crm",
+            "intent": "product",
+            "entities": [
+              {
+                "kind": "product",
+                "product_key": "group:12018",
+                "name": "C360 Multi-Forms for Microsoft Dynamics CRM 4.0",
+                "matched": "c360 multi forms for microsoft dynamics crm 4.0",
+                "mechanism": "typo"
+              }
+            ],
+            "constraints": {},
+            "mechanisms": [
+              "normalization",
+              "typo"
+            ],
+            "sources": []
+          },
+          "target_card": {
+            "product_key": "group:12018",
+            "name": "C360 Multi-Forms for Microsoft Dynamics CRM 4.0",
+            "vendor": "c360 Solutions Incorporated",
+            "product_type": "софт",
+            "category_ids": [
+              "3101"
+            ],
+            "section": "Точное совпадение",
+            "explanation": "Найдено по исправлению опечатки «c360 multi forms for microsoft dynamics crm 4.0».",
+            "score": 60019.74598037757,
+            "score_components": {
+              "identity": 60000.0,
+              "full_text": 19.745980377568372,
+              "intent": 0.0,
+              "constraints": 0,
+              "availability": 0.0,
+              "known_price": 0.0
+            },
+            "relevant": true,
+            "constraint_status": {},
+            "variants": [
+              {
+                "sku": "14532",
+                "name": "c360 Solutions Incorporated Лицензия C360 Multi-Forms for Microsoft Dynamics CRM , версия 2011-2016",
+                "url": "https://store.softline.ru/c360-solutions-incorporated/-14532/",
+                "price": null,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": false,
+                "params": [
+                  {
+                    "name": "Способ доставки",
+                    "value": "Электронный",
+                    "unit": null
+                  },
+                  {
+                    "name": "Компоненты пакетов",
+                    "value": "другое или отсутствует",
+                    "unit": null
+                  },
+                  {
+                    "name": "Срок действия",
+                    "value": "Не определено",
+                    "unit": null
+                  },
+                  {
+                    "name": "Лицензионная программа",
+                    "value": "другое или отсутствует",
+                    "unit": null
+                  },
+                  {
+                    "name": "Модель лицензирования",
+                    "value": "другое или отсутствует",
+                    "unit": null
+                  },
+                  {
+                    "name": "Пользователь",
+                    "value": "не определено",
+                    "unit": null
+                  },
+                  {
+                    "name": "Номер записи в реестре отечественного ПО",
+                    "value": "другое или отсутствует",
+                    "unit": null
+                  },
+                  {
+                    "name": "Сертификаты и стандарты",
+                    "value": "другое или отсутствует",
+                    "unit": null
+                  },
+                  {
+                    "name": "Совместимая архитектура/платформа",
+                    "value": "другое или отсутствует",
+                    "unit": null
+                  },
+                  {
+                    "name": "Версия",
+                    "value": "другое или отсутствует",
+                    "unit": null
+                  },
+                  {
+                    "name": "Тип продукта",
+                    "value": "софт",
+                    "unit": null
+                  },
+                  {
+                    "name": "Тип поставки",
+                    "value": "электронная",
+                    "unit": null
+                  }
+                ],
+                "picture": "https://img.softline.com/mcf/ca5eee71313f14b36aa918b8f63ad3e2/511155d3287ec5111a02/scale-dec-168x168.png",
+                "vendor_code": null,
+                "description": "Минимальная покупка: от 1 шт.",
+                "raw_fields": {
+                  "attributes": {
+                    "id": "14532",
+                    "group_id": "12018",
+                    "available": "false"
+                  },
+                  "fields": {
+                    "name": [
+                      "c360 Solutions Incorporated Лицензия C360 Multi-Forms for Microsoft Dynamics CRM , версия 2011-2016"
+                    ],
+                    "vendor": [
+                      "c360 Solutions Incorporated"
+                    ],
+                    "vendorUrl": [
+                      "https://store.softline.ru/c360-solutions-incorporated/"
+                    ],
+                    "vendorCode": [
+                      ""
+                    ],
+                    "url": [
+                      "https://store.softline.ru/c360-solutions-incorporated/-14532/"
+                    ],
+                    "price": [
+                      "0.00"
+                    ],
+                    "oldprice": [
+                      "0.00"
+                    ],
+                    "currencyId": [
+                      "RUR"
+                    ],
+                    "categoryId": [
+                      "3101"
+                    ],
+                    "picture": [
+                      "https://img.softline.com/mcf/ca5eee71313f14b36aa918b8f63ad3e2/511155d3287ec5111a02/scale-dec-168x168.png"
+                    ],
+                    "delivery": [
+                      "false"
+                    ],
+                    "pickup": [
+                      "false"
+                    ],
+                    "description": [
+                      "Минимальная покупка: от 1 шт."
+                    ],
+                    "group_id": [
+                      "12018"
+                    ]
+                  }
+                }
+              }
+            ],
+            "selected_sku": "14532",
+            "price": null,
+            "url": "https://store.softline.ru/c360-solutions-incorporated/-14532/",
+            "picture": "https://img.softline.com/mcf/ca5eee71313f14b36aa918b8f63ad3e2/511155d3287ec5111a02/scale-dec-168x168.png",
+            "badges": [],
+            "sources": []
+          }
+        }
+      ]
+    },
+    "regressions": [
+      {
+        "case_id": "sku-v1-05",
+        "product_key": "group:162090",
+        "baseline_source_witness": {
+          "sku": "1550",
+          "name": "Microsoft Office Excel 2019 (лицензия Open License + Software Assurance, LicSAPk), Single Level C",
+          "url": "https://store.softline.ru/microsoft/065-03367-1550/",
+          "price": null,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": false,
+          "params": [
+            {
+              "name": "Способ доставки",
+              "value": "Электронный",
+              "unit": null
+            },
+            {
+              "name": "Компоненты пакетов",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "Не определено",
+              "unit": null
+            },
+            {
+              "name": "Лицензионная программа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Модель лицензирования",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип лицензии",
+              "value": "Полная версия",
+              "unit": null
+            },
+            {
+              "name": "Тип организации",
+              "value": "Коммерческая",
+              "unit": null
+            },
+            {
+              "name": "Пользователь",
+              "value": "не определено",
+              "unit": null
+            },
+            {
+              "name": "Номер записи в реестре отечественного ПО",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Сертификаты и стандарты",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Совместимая архитектура/платформа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Язык интерфейса",
+              "value": "Мультиязычный",
+              "unit": null
+            },
+            {
+              "name": "Версия",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Тип поставки",
+              "value": "электронная",
+              "unit": null
+            }
+          ],
+          "picture": "https://img.softline.com/mcf/5c9320008ef9a00b0010b81d3eaef198/e62b761800c7ee62bd02/scale-dec-168x168.png",
+          "vendor_code": null,
+          "description": "Язык интерфейса: мультиязычный • Тип лицензии: полная версия • Минимальная покупка: от 1 шт.",
+          "raw_fields": {
+            "attributes": {
+              "id": "1550",
+              "group_id": "162090",
+              "available": "false"
+            },
+            "fields": {
+              "name": [
+                "Microsoft Office Excel 2019 (лицензия Open License + Software Assurance, LicSAPk), Single Level C"
+              ],
+              "vendor": [
+                "Программы и лицензии Microsoft Corporation"
+              ],
+              "vendorUrl": [
+                "https://store.softline.ru/microsoft/"
+              ],
+              "vendorCode": [
+                ""
+              ],
+              "url": [
+                "https://store.softline.ru/microsoft/065-03367-1550/"
+              ],
+              "price": [
+                "0.00"
+              ],
+              "oldprice": [
+                "0.00"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "categoryId": [
+                "1145"
+              ],
+              "picture": [
+                "https://img.softline.com/mcf/5c9320008ef9a00b0010b81d3eaef198/e62b761800c7ee62bd02/scale-dec-168x168.png"
+              ],
+              "delivery": [
+                "false"
+              ],
+              "pickup": [
+                "false"
+              ],
+              "description": [
+                "Язык интерфейса: мультиязычный • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+              ],
+              "group_id": [
+                "162090"
+              ]
+            }
+          }
+        },
+        "diagnosis": "false unavailable_identity before rank suppression",
+        "production_task": "T-1270"
+      },
+      {
+        "case_id": "sku-v1-07",
+        "product_key": "group:162037",
+        "baseline_source_witness": {
+          "sku": "1520",
+          "name": "Microsoft Office Word 2019 (лицензия Open License + Software Assurance, LicSAPk), Single Level C",
+          "url": "https://store.softline.ru/microsoft/059-03742-1520/",
+          "price": null,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": false,
+          "params": [
+            {
+              "name": "Способ доставки",
+              "value": "Электронный",
+              "unit": null
+            },
+            {
+              "name": "Компоненты пакетов",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "Не определено",
+              "unit": null
+            },
+            {
+              "name": "Лицензионная программа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Модель лицензирования",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип лицензии",
+              "value": "Полная версия",
+              "unit": null
+            },
+            {
+              "name": "Тип организации",
+              "value": "Коммерческая",
+              "unit": null
+            },
+            {
+              "name": "Пользователь",
+              "value": "не определено",
+              "unit": null
+            },
+            {
+              "name": "Номер записи в реестре отечественного ПО",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Сертификаты и стандарты",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Совместимая архитектура/платформа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Язык интерфейса",
+              "value": "Мультиязычный",
+              "unit": null
+            },
+            {
+              "name": "Версия",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Тип поставки",
+              "value": "электронная",
+              "unit": null
+            }
+          ],
+          "picture": "https://img.softline.com/mcf/8682dbad252d34c6c1f2e2bc0035c934/d8a1d61801320d8a2202/scale-dec-168x168.png",
+          "vendor_code": null,
+          "description": "Язык интерфейса: мультиязычный • Тип лицензии: полная версия • Минимальная покупка: от 1 шт.",
+          "raw_fields": {
+            "attributes": {
+              "id": "1520",
+              "group_id": "162037",
+              "available": "false"
+            },
+            "fields": {
+              "name": [
+                "Microsoft Office Word 2019 (лицензия Open License + Software Assurance, LicSAPk), Single Level C"
+              ],
+              "vendor": [
+                "Программы и лицензии Microsoft Corporation"
+              ],
+              "vendorUrl": [
+                "https://store.softline.ru/microsoft/"
+              ],
+              "vendorCode": [
+                ""
+              ],
+              "url": [
+                "https://store.softline.ru/microsoft/059-03742-1520/"
+              ],
+              "price": [
+                "0.00"
+              ],
+              "oldprice": [
+                "0.00"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "categoryId": [
+                "1145"
+              ],
+              "picture": [
+                "https://img.softline.com/mcf/8682dbad252d34c6c1f2e2bc0035c934/d8a1d61801320d8a2202/scale-dec-168x168.png"
+              ],
+              "delivery": [
+                "false"
+              ],
+              "pickup": [
+                "false"
+              ],
+              "description": [
+                "Язык интерфейса: мультиязычный • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+              ],
+              "group_id": [
+                "162037"
+              ]
+            }
+          }
+        },
+        "diagnosis": "false unavailable_identity before rank suppression",
+        "production_task": "T-1270"
+      },
+      {
+        "case_id": "sku-v1-09",
+        "product_key": "group:162110",
+        "baseline_source_witness": {
+          "sku": "1580",
+          "name": "Microsoft Office Outlook 2019 (лицензия Open License + Software Assurance, LicSAPk), Single No Level",
+          "url": "https://store.softline.ru/microsoft/543-01427-1580/",
+          "price": null,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": false,
+          "params": [
+            {
+              "name": "Версия",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Совместимая архитектура/платформа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "Не определено",
+              "unit": null
+            },
+            {
+              "name": "Способ доставки",
+              "value": "Электронный",
+              "unit": null
+            },
+            {
+              "name": "Номер записи в реестре отечественного ПО",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Компоненты пакетов",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип лицензии",
+              "value": "Полная версия",
+              "unit": null
+            },
+            {
+              "name": "Лицензионная программа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Модель лицензирования",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип организации",
+              "value": "Коммерческая",
+              "unit": null
+            },
+            {
+              "name": "Язык интерфейса",
+              "value": "Мультиязычный",
+              "unit": null
+            },
+            {
+              "name": "Пользователь",
+              "value": "не определено",
+              "unit": null
+            },
+            {
+              "name": "Сертификаты и стандарты",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Тип поставки",
+              "value": "электронная",
+              "unit": null
+            }
+          ],
+          "picture": "https://img.softline.com/mcf/de56002c0f378a56ac858e00665e83bc/0c1fa618016cf0c20101/scale-dec-168x168.jpg",
+          "vendor_code": null,
+          "description": "Язык интерфейса: мультиязычный • Тип лицензии: полная версия • Минимальная покупка: от 1 шт.",
+          "raw_fields": {
+            "attributes": {
+              "id": "1580",
+              "group_id": "162110",
+              "available": "false"
+            },
+            "fields": {
+              "name": [
+                "Microsoft Office Outlook 2019 (лицензия Open License + Software Assurance, LicSAPk), Single No Level"
+              ],
+              "vendor": [
+                "Программы и лицензии Microsoft Corporation"
+              ],
+              "vendorUrl": [
+                "https://store.softline.ru/microsoft/"
+              ],
+              "vendorCode": [
+                ""
+              ],
+              "url": [
+                "https://store.softline.ru/microsoft/543-01427-1580/"
+              ],
+              "price": [
+                "0.00"
+              ],
+              "oldprice": [
+                "0.00"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "categoryId": [
+                "1267"
+              ],
+              "picture": [
+                "https://img.softline.com/mcf/de56002c0f378a56ac858e00665e83bc/0c1fa618016cf0c20101/scale-dec-168x168.jpg"
+              ],
+              "delivery": [
+                "false"
+              ],
+              "pickup": [
+                "false"
+              ],
+              "description": [
+                "Язык интерфейса: мультиязычный • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+              ],
+              "group_id": [
+                "162110"
+              ]
+            }
+          }
+        },
+        "diagnosis": "false unavailable_identity before rank suppression",
+        "production_task": "T-1270"
+      }
+    ],
+    "reporting_trail": {
+      "2581": "Initial defect notification had wrong Word/Outlook group IDs",
+      "2584": "Correction: Word162037, Outlook162110; Excel162090 unchanged",
+      "2586": "Corrected source witness and parser/rank diagnosis sent to T-1270"
+    }
+  }
 }

@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-11-26T12:36:07.719985+00:00",
+  "checked_head": "bd9607ee8b1eca62189afab1fb874144976b384c",
+  "paths": {
+    "README.md": false,
+    "docs/pitch.md": false,
+    "src/search/rank.py": false,
+    "src/search/recommend.py": false,
+    "src/search/suggest.py": false,
+    "src/search/api.py": false,
+    "src/search/eval.py": false,
+    "src/search/analytics.py": false,
+    "src/search/bench.py": false,
+    "reports/analytics.html": false,
+    "reports/metrics.md": false,
+    "web/index.html": true,
+    "web/app.js": true,
+    "web/style.css": true
+  },
+  "promos": [],
+  "prices": []
+}

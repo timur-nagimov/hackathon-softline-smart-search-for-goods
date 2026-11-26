@@ -1,0 +1,87 @@
+fde8ab3 Merge remote-tracking branch 'origin/main' into agflow/T-1140-e2-demo-check-after-57-tasks
+5b4e774 Merge T-1135: Verify real browser search and licence flows after API integration
+3858813 docs: add dated demo follow-up for SKU version selection
+41e8a2f Merge T-1146: Audit unambiguous identity independence from catalog order
+cbc0e02 docs: verify restored full catalogue for final QA
+5080ca6 Merge remote-tracking branch 'origin/main' into agflow/T-1140-e2-demo-check-after-57-tasks
+4182f89 Merge T-1158: Make audit prose assertions independent of timestamp digits
+e543a1d Merge T-1151: Isolate demo smoke tests from ambient full-catalog data
+ec2c22c Record complete real desktop and mobile API browser audit
+7da1376 test: allow assigned CSP recall fix without freezing missing suggestion
+3b9dbe0 docs: record demo smoke isolation controls and full checks
+7661a52 test: complete edition counterfactuals and document order audit
+f822fad Wait for observer completion after actual UI render
+5e9fc28 test: add seeded identity permutation audit controls
+945835e test: make audit prose checks independent of timestamp digits
+df37e4c Observe original large responses through a dedicated CDP session
+fff1b1c Merge remote-tracking branch 'origin/main' into agflow/T-1135-e2-verify-real-browser-search-and-licence-f
+3202dda Document genuine audit provenance and assert sourced browser outcomes
+d52c285 Keep large genuine SKU responses available to browser observer
+21ceac6 Merge remote-tracking branch 'origin/main' into agflow/T-1151-e2-isolate-demo-smoke-tests-from-ambient-fu
+d6d91a7 Capture sourced UI recommendations and derive fresh audit reports
+4f0f5c2 Validate audit rerun completeness and capture cleanup failures
+697ba31 Merge T-1123: Select SKU versions and years from variant evidence
+a067f93 test: isolate demo smoke checks with genuine fixture snapshot
+31b7922 Add bounded real API browser audit harness
+56d3be7 docs: finalize QA ledger and record smoke isolation dependency
+055b6f9 Merge main into agflow/T-1123-e2-select-sku-versions-and-years-from-varia
+efbdcff Merge T-1133: Inventory genuine licence parameter names and units
+ef134eb Merge remote-tracking branch 'origin/main' into agflow/T-1140-e2-demo-check-after-57-tasks
+6cf4279 Merge T-1142: Derive suggestion audit conclusions from current observations
+2006c06 Merge remote-tracking branch 'origin/main' into agflow/T-1140-e2-demo-check-after-57-tasks
+6962d67 docs: verify integrated live demo and full-catalogue QA flows
+0d12705 Merge T-1134: Audit XML text and external-entity boundaries
+db9ab1a fix: scope qualified targets beyond known platform names
+a53770c Merge main into agflow/T-1142-e2-derive-suggestion-audit-conclusions-from
+8278a5d Merge remote-tracking branch 'origin/main' into agflow/T-1140-e2-demo-check-after-57-tasks
+e6e2f71 Merge main into agflow/T-1133-e2-inventory-genuine-licence-parameter-name
+bfc3a1d Merge T-1112: Make invalid index CLI errors concise and consistent
+39a571a Record dated independent public-runtime validation from lead
+1eb9e8b fix: exclude compatibility clauses from SKU identity numbers
+c76e0bd Merge T-1014: FastAPI and single-page live search demo
+9a59338 Tighten term hints and preserve raw zero-like count in audit review
+080b4f8 test: reproduce compatibility numbers contaminating SKU identity
+144fa93 Merge remote-tracking branch 'origin/main' into agflow/T-1142-e2-derive-suggestion-audit-conclusions-from
+3a60b36 Derive suggestion audit conclusions from current observations
+a409c47 Merge main into agflow/T-1112-e2-make-invalid-index-cli-errors-concise-an
+1995ce6 Record genuine full-feed vocabulary and deduplicated extraction review
+951202b Merge remote-tracking branch 'origin/main' into agflow/T-1140-e2-demo-check-after-57-tasks
+567ffea Merge remote-tracking branch 'origin/main' into agflow/T-1123-e2-select-sku-versions-and-years-from-varia
+b097159 Merge T-1120: Audit full-feed indexed variant fidelity independently
+fbbe8d7 docs: capture initial T-1140 demo and CLI evidence
+94049e8 Merge remote-tracking branch 'origin/main' into agflow/T-1133-e2-inventory-genuine-licence-parameter-name
+b8b5b6e Merge remote-tracking branch 'origin/main' into agflow/T-1112-e2-make-invalid-index-cli-errors-concise-an
+263dfad Validate nested index field shapes before CLI execution
+fb94ac1 Merge main into agflow/T-1134-e2-audit-xml-text-and-external-entity-bound
+0b8a62a Merge remote-tracking branch 'origin/main' into agflow/T-1014-e2-fastapi-and-single-page-live-search-demo
+7f0f153 Validate HTTP baseline evidence with shared capture provenance checks
+0bc6ade Add independent raw licence vocabulary census and regression controls
+901ebfa docs: record XML boundary audit evidence and reproduction
+a5590f4 Merge remote-tracking branch 'origin/main' into agflow/T-1134-e2-audit-xml-text-and-external-entity-bound
+7885486 test: audit synthetic XML text and external entity boundaries
+4d1fb8d Own injected catalog snapshot independently of caller mutations
+f730e5a Merge main into agflow/T-1123-e2-select-sku-versions-and-years-from-varia
+4f4ce47 Merge main into agflow/T-1120-e2-audit-full-feed-indexed-variant-fidelity
+b67091c Record complete genuine-feed fidelity audit and provenance
+9c79c2d Merge main into agflow/T-1112-e2-make-invalid-index-cli-errors-concise-an
+0fd0dcd Keep synthetic audit provenance separate from supplied feed source
+6a70109 Merge remote-tracking branch 'origin/main' into agflow/T-1112-e2-make-invalid-index-cli-errors-concise-an
+874ed20 Handle invalid index input at diagnostic CLI boundaries
+4d24ced Merge remote-tracking branch 'origin/main' into agflow/T-1120-e2-audit-full-feed-indexed-variant-fidelity
+f10bf4e Add independent full-population XML to JSON fidelity auditor
+ff8c610 Merge remote-tracking branch 'origin/main' into agflow/T-1123-e2-select-sku-versions-and-years-from-varia
+071439c fix: retain explicit SKU version and year evidence
+508e38d test: reproduce SKU version and year evidence masking
+5cdbae5 Merge main into agflow/T-1014-e2-fastapi-and-single-page-live-search-demo
+f3e725f Merge remote-tracking branch 'origin/main' into agflow/T-1014-e2-fastapi-and-single-page-live-search-demo
+fd2e4ad Migrate historical path smoke audit to real FastAPI demo
+c3cf146 Verify deployed API and assets from unrelated working directory
+da04d37 Merge remote-tracking branch 'origin/main' into agflow/T-1014-e2-fastapi-and-single-page-live-search-demo
+0eb69f6 Support JSON-only catalogue exports and verify actual rank integration
+bccaf88 Merge remote-tracking branch 'origin/main' into agflow/T-1014-e2-fastapi-and-single-page-live-search-demo
+22d1d3e Merge remote-tracking branch 'origin/main' into agflow/T-1014-e2-fastapi-and-single-page-live-search-demo
+7c9e8cf Verify genuine dated robots-denial evidence through site mode
+b7f86eb Validate cache query provenance and strengthen offline demo guards
+352ccd3 Cover real API, site evidence, safe assets and migrated demo behavior
+30e7c72 Merge remote-tracking branch 'origin/main' into agflow/T-1014-e2-fastapi-and-single-page-live-search-demo
+1100069 Integrate offline FastAPI catalogue, cache-only site mode and real demo runner

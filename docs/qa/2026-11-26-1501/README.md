@@ -10,7 +10,11 @@ Started clean at main `39daff6`; fetched/advanced to reviewed `e6be4dc` before
 product replay (T-1148 term/seat evidence). Locked install succeeded. The ordinary
 project check passed ruff + 2,076 tests in 162.20 seconds. A subsequent merge of
 T-1165 changes audit tooling only; current final check and later main integration
-are recorded separately rather than relabelling the earlier run.
+are recorded separately rather than relabelling the earlier run. Final integration
+merged origin/main `5dd931f` (T-1012 evaluator) as `fac1e4c` before the final check.
+[Final check](check-final.log) passed ruff + 2,153 tests in 193.71 seconds,
+with one existing upstream warning; [pre-evaluator check](check-before-eval-merge.log)
+passed 2,119 tests in 166.97 seconds.
 
 The [previous ledger](STATUS-before-T1169.txt) is historical. Current conclusions
 come from current observations; [summary](observation-summary.json) includes
@@ -88,17 +92,66 @@ recorded separately from evidence that the actual purchase meets the request.
 deduplication. T-1105 narrows plan/suite scopes within the existing interpreter;
 T-1148 extends the existing variant evidence scorer, preserving decimals and
 explicit seats. Knowledge/cache/isolation/empty-audit fixes extend their existing
-boundaries. T-1165 changes audit validation/capture only. No duplicate product
+boundaries. T-1165 changes audit validation/capture only. T-1012 adds a single
+integrated evaluator over existing ranking and metrics interfaces. No duplicate product
 route, competing search widget or new licence-selection path was found.
 
-Omitted as already owned: evaluator/final metrics T-1012/T-1155/T-1167, analytics
+Omitted as already owned: final metrics T-1155/T-1167 (T-1012 now merged), analytics
 T-1013/T-1156, README/pitch T-1015/T-1157, genuine website T-1036, switches T-1107,
 qualified identity T-1153/T-1144, translated suggestions T-1149, independent SKU
 audit T-1125, search latency T-1132, major-version precision T-1168. Genuine site
 observations/screenshot remain unavailable; no denied `/search/` acquisition was
 automated and missing website evidence is never scored as zero quality.
 
-DEFECT: Minor — promotion badge conditions render raw JSON. Run bash scripts/demo.sh from a clean checkout, search “astra linux”, inspect the first Astra card: “Акция” contains {"sku":"517991","price":3100,"oldprice":4200}. The same happens with the full index. Render understandable commercial conditions. [Clean screenshot](clean/live-02-official-01.png), [full screenshot](live-02-official-01.png); no open task covers this presentation defect.
+Known minor defect, assigned to **T-1177** by lead1901 during this audit:
+promotion badge conditions render raw JSON. Run bash scripts/demo.sh from a clean
+checkout, search “astra linux”, inspect the first Astra card: “Акция” contains
+`{"sku":"517991","price":3100,"oldprice":4200}`. The same happens with the full
+index. [Clean screenshot](clean/live-02-official-01.png),
+[full screenshot](live-02-official-01.png). Exact reproduction supplied to lead1900;
+the now-open fix is excluded from new-defect submission lines. After final
+list_tasks deduplication, no additional unowned defect remains.
+
+## Final evaluator follow-up
+
+After T-1012 merged, ran its real entry point on the independently verified full
+feed/index, preserving all frozen queries/splits/labels and directing outputs
+only into owned QA paths:
+
+```sh
+uv run --offline --no-sync python -m search.eval --split test --index data/index --feed data/feed.xml --latency-samples 10 --output docs/qa/2026-11-26-1501/current-metrics.md --json-output docs/qa/2026-11-26-1501/current-metrics.json
+```
+
+Exit0; [report](current-metrics.md), [original JSON](current-metrics.json) and
+[log](eval-current.log). Exact source/input hashes travel with the report;
+quality SHA256 `32acf9b1f348c013f0d3188d8f14454d022cf9ab7df9ca71214bf5fce00490c3`.
+This new observation supersedes the initial missing-evaluator conclusion only;
+the old missing-module log stays explicitly historical. Analytics/README/pitch
+remain absent at this checked revision; shared reports were not modified.
+
+| Current measured population | Hit@1 | Recall@4 | Intent | Empty | ≥4 |
+| --- | --- | --- | --- | --- | --- |
+| v1 frozen test,169rows (167answerable) | .964072 | .964072 | .946746 | 0 | 1 |
+| Same rows,naive raw-offer substring | .119760 | .143713 | unavailable | .852071 | .029586 |
+| Supplemental frozen challenge,70rows (62answerable) | .903226 | .903226 | .871429 | 0 | 1 |
+| Genuine website test observations | unavailable | unavailable | unavailable | unavailable | unavailable |
+
+All five numerical v1 engine thresholds pass with full metric coverage. Website
+coverage remains0/169; superiority is explicitly blocked. No claim of beating
+the website or complete AC-9/README consistency follows. Supplemental challenge
+intent is .871429, below the primary .90 target; it is reported separately rather
+than hidden. Strict fallback exclusion and missing-site nulls remain in effect.
+
+Ten timing samples per endpoint: TestClient search p95=2479.57325ms and suggest
+p95=10.100084ms. This includes route/JSON handling but no actual network; small
+sample count/shared-runner scope limits precision. Independent 60/70-call
+component benchmark above remains separate.
+
+[Negative controls](evaluation-negative-controls.json): invalid split/sample
+count each exit2. Explicit synthetic header-only custom corpus on the genuine
+fixture rejects exit1 before creating any report. No inherited prior success or
+empty-population quality claim. The empty CSV is audit input, not an evaluation
+label/split change or a new project test.
 
 ## Reproduce the evidence
 

@@ -1421,13 +1421,15 @@
       "sha256": "ea4b7f98840afc9ea790cc4f90997540d895819e64c0b45ab892531ee596880a"
     }
   ],
-  "checked_head": "6f6c6574cbe76c5ef76e29eab87f0b16709a0d6b",
+  "checked_head": "f03b48b79be912e3a9a5b295d8c0c177bacc65f4",
+  "source_hash_scope": "Summarizer head; capture-time heads are separately recorded in each browser JSON.",
   "source_hashes": {
     "src/search/build.py": "d4f0c3b44f76dd7c6c7c3301b0c5dd624936a34e811cd71c584ccb9c8e08c771",
     "src/search/metrics.py": "ab6b0ff3a6dd7df1f8c1084e3beb87137a4ca6c07db598ae1e5dec6d5eb63fcb",
     "src/search/baseline_cache.py": "20cf839d11d7ec0366bc3147a1b556b650b2b54d7db5875c9a606bccc364ffc4",
     "src/search/models.py": "c3723d587994b8188c6610137556f6d9ca17d0dfd57b8bd32f418af487d962db",
     "src/search/suggest.py": "a59866f92cadfd3a8347c49c06f8ff1246666648e9b139dd7275a286a7e33a29",
+    "src/search/baseline.py": "4d373b9472e8fb8f6ccc1abe25866606f0812af4dcdefbb46dd38e835972b749",
     "src/search/catalog_audit.py": "76fb08ab95ef251ce9ba72d0cdf450b43e8d8ab645be6277b0c32f5466c420ab",
     "src/search/normalize.py": "158ff1fe255339bbc3e517c82f772dc1cb66d99b15110d2efb1522f6041a224c",
     "src/search/__init__.py": "792c044530a91f1c245b21a64e2ca7dc0426507a91bd6ec0f7002e55d4a55be4",
@@ -1437,6 +1439,7 @@
     "src/search/recommend.py": "a91cd75d2876edcde0e53d6a0ee5a718ec12e0fdeedef03ac03164261cb5ec53",
     "src/search/understand.py": "6a43434c0c8ddfa5bd1f98977a3e878a267797c9339b66b3700a032418481eb3",
     "src/search/badges.py": "d6bcf97199537eefe2ef58171063b528a4f9d512cbb7da98169dd937d1d80739",
+    "src/search/eval.py": "d0336af9497f6ebd5e0bcd1b535a0ef6e08fb3334da1159cb06c7fac5afb5524",
     "src/search/demo.py": "547cfcbac893c09c7056967eaeb4969108a81a7e1076c134460e6e31ed1bffca",
     "src/search/rank.py": "13c70df1ac86b1c720f2c4c2e69297245447a2ef0703912b0101c603e7a2ceaf",
     "src/search/knowledge.py": "98182b1e838fd39218adf0818aebf86159af259fae8686f33d859be1c0ba04f7",

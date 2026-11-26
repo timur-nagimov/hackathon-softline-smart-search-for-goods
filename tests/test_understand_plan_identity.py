@@ -172,12 +172,18 @@ def test_qualifier_rule_uses_supplied_family_vocabulary(tmp_path):
         "    source_url: catalog\n    verified_on: '2026-11-26'\n"
         "    verified_by: synthetic-test\n    evidence_status: proposed\n"
         "    scope: Synthetic family only\n    note: Synthetic regression vocabulary\n"
+        "  - id: synthetic-abbreviation\n    type: alias\n    source: Example Suite AB\n"
+        "    target: group:synthetic-ab\n    direction: source_to_target\n"
+        "    source_url: catalog\n    verified_on: '2026-11-26'\n"
+        "    verified_by: synthetic-test\n    evidence_status: proposed\n"
+        "    scope: Synthetic abbreviation only\n    note: Synthetic regression vocabulary\n"
     )
     products = [
         Product("synthetic:basic", "Облачная платформа Example Suite Basic"),
         Product("synthetic:team", "Example Suite Team (для команды)"),
         Product("synthetic:home", "Example Suite 2024 для дома и бизнеса"),
         Product("synthetic:apps", "Example Suite Apps for business"),
+        Product("group:synthetic-ab", "Example Suite Advanced Bundle 2024"),
     ]
     for query, expected in [
         ("Example Suite Basic", {"synthetic:basic"}),
@@ -188,6 +194,11 @@ def test_qualifier_rule_uses_supplied_family_vocabulary(tmp_path):
         ("Example Suite 2024 для дома и бизнеса", {"synthetic:home"}),
         ("Example Suite Apps for business", {"synthetic:apps"}),
         ("Example Suite Apps for enterprise", set()),
+        ("Example Suite AB", {"group:synthetic-ab"}),
+        ("Example Suite AB new license for 6 users", {"group:synthetic-ab"}),
+        ("Example Suite AB новая лицензия для 6 пользователей", {"group:synthetic-ab"}),
+        ("Example Suite AB Extra", set()),
+        ("Example Suite AB 2021 new license", set()),
     ]:
         assert keys(understand(query, products, tmp_path)) == expected
     # No available home edition is needed to preserve an unavailable home request.
@@ -261,10 +272,20 @@ def test_a3_purchase_clause_is_not_an_edition(catalog, name, expected, qualifier
 
 
 @pytest.mark.parametrize(
-    "name", ["Microsoft 365 Business Premium", "Microsoft Office 2021 для дома и бизнеса"]
+    "name",
+    [
+        "Microsoft 365 Business Premium",
+        "Microsoft Office 2021 для дома и бизнеса",
+        "Microsoft Office для дома и бизнеса 2021",
+    ],
 )
 @pytest.mark.parametrize("qualifier", [" new license", " новая лицензия", " renewal license"])
 def test_a3_purchase_clause_does_not_hide_unavailable_identity(catalog, name, qualifier):
     result = understand(name + qualifier, catalog)
     assert result.entities == []
     assert result.constraints["license_type"] == ("renewal" if "renewal" in qualifier else "new")
+
+
+@pytest.mark.parametrize("name", ["MaxPatrol EPP Extra", "Microsoft 365 Personal license"])
+def test_a3_unrecognized_suffix_is_not_a_purchase_clause(catalog, name):
+    assert understand(name, catalog).entities == []

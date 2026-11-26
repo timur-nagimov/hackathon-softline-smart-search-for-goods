@@ -16,6 +16,9 @@ _COUNT = (
     r"устройств\w*|пк\b|devices?\b|узл\w*)"
 )
 _TERM = r"(?:на\s+)?(\d+)\s+(год\w*|лет\b|месяц\w*|мес\b|years?\b|months?\b)"
+_LICENSE_NOUN = r"(?:лиценз\w*|license)"
+_NEW_LICENSE = rf"\b(?:новая|новую|новой|первичная|new)\s+{_LICENSE_NOUN}\b"
+_RENEWAL = r"(?:продлен\w*|renewal|renew)"
 # Both Cyrillic е and э transliterate to e; neither spelling aliases an edition label.
 _EDITION_MARKER = r"(?:edition|[еэ]дитион)"
 _EDITION = rf"\b\w+ {_EDITION_MARKER}\b"
@@ -77,9 +80,9 @@ def _constraints(query: str) -> dict:
         operating_systems.remove("Linux")
     if operating_systems:
         result["os"] = operating_systems
-    if re.search(r"\b(?:продлен\w*|renewal|renew)\b", query):
+    if re.search(rf"\b{_RENEWAL}\b", query):
         result["license_type"] = "renewal"
-    elif re.search(r"\b(?:новая|новую|новой|первичная|new)\s+(?:лиценз\w*|license)\b", query):
+    elif re.search(_NEW_LICENSE, query):
         result["license_type"] = "new"
     return result
 
@@ -88,7 +91,15 @@ def _identity(query: str) -> str:
     """Remove purchase qualifiers, retaining unknown edition/plan identifiers."""
     text = re.sub(_COUNT, " ", query)
     text = re.sub(_TERM, " ", text)
-    text = re.sub(r"\b(?:продлен\w*|renewal|renew|новая|новую|новой|первичная|new)\b", " ", text)
+    # Remove the complete clauses recognized by _constraints, including the noun;
+    # a leftover 'license'/'лицензии' is not an additional requested edition.
+    text = re.sub(_NEW_LICENSE, " ", text)
+    text = re.sub(
+        rf"\b(?:{_LICENSE_NOUN}\s+{_RENEWAL}|{_RENEWAL}(?:\s+{_LICENSE_NOUN})?)\b",
+        " ",
+        text,
+    )
+    text = re.sub(r"\b(?:новая|новую|новой|первичная|new)\b", " ", text)
     text = re.sub(r"\b(?:версия|версии|version)\s+\d+\b", " ", text)
     text = re.sub(r"\b(?:20\d{2}|\d+\.\d+(?:\.\d+)*)\b", " ", text)
     return " ".join(word for word in text.split() if word not in _STOP)
@@ -294,6 +305,23 @@ def _qualified_families(
         )
         for _, _, label, entities, row in candidates
         if entities[0]["kind"] == "product"
+    ):
+        return candidates, False
+    # A fully matched sourced group alias proves the identity even when its
+    # abbreviation differs from the catalogue display label. Purchase spans may
+    # be removed, but extra unknown labels and contradictory named years may not.
+    if any(
+        row
+        and row["type"] in {"alias", "slang"}
+        and row["target"].startswith("group:")
+        and compact(transliterate(_family_label(query)))
+        == compact(transliterate(_family_label(normalize(row["source"]))))
+        and (
+            not constraints.get("year")
+            or not re.search(r"\b20\d{2}\b", normalize(entities[0]["name"]))
+            or str(constraints["year"]) in normalize(entities[0]["name"]).split()
+        )
+        for _, _, _, entities, row in candidates
     ):
         return candidates, False
     if any(

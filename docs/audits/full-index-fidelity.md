@@ -328,3 +328,57 @@ reinterpret the saved source/index evidence.
   the complete JSON report hash and the historical builder hash to their artifacts.
 - Only the three assigned audit/script/test paths changed relative to merged main.
   No shared wiring or production changes were needed.
+
+## T-1147 CLI hardening observation — 2026-11-26
+
+The T-1120 report above is archived evidence of the run at
+`2026-11-26T14:00:17.517526+00:00`, using its recorded auditor revision, input
+hashes, counters and JSON hash. Its text and recorded results are unchanged.
+This followup does not rerun the full population or apply that historical pass
+to new inputs. Every new run derives its status from its current observations.
+
+The public flags remain unchanged. Output paths resolving to an input, including
+through a symlinked parent, are refused; existing hardlinks to either input are
+also refused with `Path.samefile()`. Checks run before measurement and again
+before writing. Such refusals exit **2**, print an explicit diagnosis on stderr,
+and publish no report. A separate report path can still be created or overwritten.
+
+Four mandatory `population.nonempty_*` checks require positive source offer,
+source product, indexed product and indexed variant counts. Empty populations
+produce **status=fail**, exit **1**, and population diagnostics even when neither
+optional population guard is supplied. The source offer counter explicitly
+records zero. Valid nonempty synthetic catalogs remain usable without the
+136,040/12,538 production guards; passing them does not establish full-feed
+coverage. Field discrepancies and empty populations never inherit a prior pass.
+
+The focused command below passed **31 tests** through the actual CLI, including
+the original 18 sensitivity tests and 13 new controls. Eight new controls cover
+direct paths, hardlinks, symlinks and symlinked parents for both audited inputs.
+Four controls cover both populations empty, only the feed empty, only the index
+empty, and nonempty product rows with no variants. The remaining control replaces
+a separate report successfully for a nonempty synthetic catalog without population
+guards. Every new control verifies byte-identical input SHA-256 values afterwards.
+All alias experiments use disposable synthetic files; no genuine data was linked
+or changed.
+
+Final T-1147 validation after fetching and merging `origin/main` (already current):
+`bash scripts/check.sh` passed ruff and **1,654 tests in 210.57 seconds**, with one
+dependency deprecation warning. The complete diff contains only the three owned
+audit paths, and `git diff --check` passed. No shared wiring was needed.
+
+```bash
+uv run --offline --no-sync pytest -q tests/test_full_index_fidelity_audit.py
+```
+
+### Resubmission validation — 2026-11-26
+
+The first submission's runner check failed on an unrelated timestamp-sensitive
+assertion in the suggestion audit tests (1,653 passed, one failed). The reviewed
+T-1158 fix was merged from `origin/main` (`4182f89`) in merge `a77147e` before
+this validation; no competing changes to that shared test were made here.
+
+`bash scripts/check.sh` then passed ruff and **1,662 tests in 233.98 seconds**, with
+one dependency deprecation warning. This includes all **31** fidelity auditor
+CLI tests and **18** suggestion audit tests. The original report's **18,038-byte**
+prefix was compared against `origin/main` and remains byte-identical. This is a
+synthetic-control and project-check observation, not a new full-feed measurement.

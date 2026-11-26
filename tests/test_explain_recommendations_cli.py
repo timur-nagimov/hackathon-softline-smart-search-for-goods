@@ -56,6 +56,8 @@ def test_a1_actual_cli_matches_runtime_and_table(genuine, query):
     assert table.returncode == 0, table.stderr
     for actual, original in zip(report["recommendations"], expected, strict=True):
         currency = actual.pop("currency")
+        if "constraint_status" not in original:
+            assert actual.pop("constraint_status") is None
         assert actual == original
         variant = next(v for v in original["variants"] if v["sku"] == original["selected_sku"])
         assert currency == variant["currency"]
@@ -115,7 +117,7 @@ def test_a2_no_recommendations(tmp_path):
 
 
 @pytest.mark.parametrize("case", ["missing", "products", "metadata", "sqlite", "population",
-                                  "shape", "empty-query"])
+                                  "shape", "empty-query", "object-catalog"])
 def test_a2_bad_input_is_concise_and_read_only(tmp_path, case):
     index = synthetic_index(tmp_path / "bad", [])
     query = "новый диагностический запрос"
@@ -125,6 +127,8 @@ def test_a2_bad_input_is_concise_and_read_only(tmp_path, case):
         (index / f"{case}.json").write_text("{")
     elif case == "shape":
         (index / "products.json").write_text('[{"name": null}]')
+    elif case == "object-catalog":
+        (index / "products.json").write_text('{}')
     elif case == "sqlite":
         (index / "search.sqlite3").write_text("invalid sqlite")
     elif case == "population":

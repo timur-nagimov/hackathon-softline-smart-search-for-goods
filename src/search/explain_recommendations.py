@@ -1,6 +1,7 @@
 """Inspect runtime recommendation evidence once, without writing to the index."""
 
 import argparse
+import hashlib
 import json
 import sqlite3
 import sys
@@ -14,6 +15,11 @@ from search.rank import search
 from search.recommend import recommend
 
 
+def _digest(path: Path) -> str:
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
 def _pin_index(path: Path) -> Path:
     directory = path.resolve(strict=True)
     if not directory.is_dir():
@@ -25,6 +31,9 @@ def _pin_index(path: Path) -> Path:
         file = directory / name
         if not file.is_file() or file.resolve().parent != directory:
             raise ValueError(f"нет файла завершённого поколения: {name}")
+    metadata = directory / "metadata.json"
+    if metadata.exists() and metadata.resolve().parent != directory:
+        raise ValueError("metadata.json должен принадлежать тому же поколению")
     return directory
 
 
@@ -36,11 +45,15 @@ def explain(query: str, index: Path, knowledge: Path | None = None) -> dict:
     directory = _pin_index(index)
     files = [directory / name for name in ("products.json", "search.sqlite3", "metadata.json")
              if (directory / name).exists()]
-    before = {p: p.read_bytes() for p in files}
-    metadata = json.loads(before[directory / "metadata.json"]) if (
+    before = {p: _digest(p) for p in files}
+    metadata = json.loads((directory / "metadata.json").read_bytes()) if (
         directory / "metadata.json" in before) else {}
     if not isinstance(metadata, dict):
         raise ValueError("metadata.json должен содержать объект")
+    document = json.loads((directory / "products.json").read_bytes())
+    if not isinstance(document, list) or any(not isinstance(row, dict) for row in document):
+        raise ValueError("products.json должен содержать массив продуктов")
+    del document
     products = load_products(directory)
     for product in products:
         _validate(product)
@@ -61,8 +74,9 @@ def explain(query: str, index: Path, knowledge: Path | None = None) -> dict:
     for card in cards:
         selected = next((v for v in card.get("variants", [])
                          if v.get("sku") == card.get("selected_sku")), {})
-        rows.append({**card, "currency": selected.get("currency")})
-    if any(p.read_bytes() != payload for p, payload in before.items()):
+        rows.append({**card, "currency": selected.get("currency"),
+                     "constraint_status": card.get("constraint_status")})
+    if any(_digest(p) != digest for p, digest in before.items()):
         raise ValueError("входной индекс изменился во время чтения")
     return {
         "query": query,

@@ -105,6 +105,28 @@ def test_success_cache_dated_replay_and_new_day(tmp_path):
     assert cache_path(tmp_path, "synthetic", DATE[:10]).exists()
 
 
+@pytest.mark.parametrize("response", [(429, b"slow", {}), (200, b"SmartCaptcha", {})])
+def test_access_control_stops_subsequent_queries_across_instances(tmp_path, response):
+    client, calls, _ = capture(tmp_path, response)
+    first = client.get("first")
+    assert first["status"] in {"unavailable_captcha", "unavailable_http_429"}
+    second = Capture(tmp_path, lambda url: pytest.fail("No further requests permitted"), lambda: DATE)
+    record = second.get("second")
+    assert record["status"] == "unavailable_stopped" and record["results"] == []
+    assert record["stopped_by"]["source_url"] == source_url("first")
+    assert len(calls) == 2
+
+
+def test_import_maps_catalog_names_but_discards_external_keys(tmp_path):
+    path = tmp_path / "synthetic.json"
+    path.write_text(json.dumps([{"name": "Synthetic Product", "url": "https://store.softline.ru/synthetic/",
+                                 "product_key": "untrusted-key"}]))
+    result = import_saved(path, query="q", source_url=source_url("q"), fetched_at=DATE,
+                          saved_by="synthetic-test", root=tmp_path / "cache",
+                          products=[{"name": "Synthetic Product", "product_key": "software:42"}])
+    assert result["results"][0]["product_key"] == "software:42"
+
+
 def test_limiter_shared_across_instances_and_enforces_minimum(tmp_path):
     clock = FakeClock()
     SiteLimiter(tmp_path, clock.now, clock.sleep).run(lambda: None, 0)

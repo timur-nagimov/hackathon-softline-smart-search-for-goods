@@ -172,9 +172,10 @@ def map_names(results, products):
 
 
 class Capture:
-    def __init__(self, root=CACHE, transport=fetch, now=utcnow, limiter=None):
+    def __init__(self, root=CACHE, transport=fetch, now=utcnow, limiter=None, products=()):
         self.root, self.transport, self.now = Path(root), transport, now
         self.limiter = limiter or SiteLimiter(root)
+        self.products = products
 
     def get(self, query):
         day = self.now()[:10]
@@ -202,7 +203,11 @@ class Capture:
                   "status": "unavailable_robots", "results": [], "http_status": None,
                   "robots": dict(robots, allowed=allowed, user_agent=AGENT, interval_seconds=delay),
                   "provenance": "automated"}
-        if allowed:
+        stop_path = folder / "site-stopped.json"
+        if allowed and stop_path.exists():
+            record["status"] = "unavailable_stopped"
+            record["stopped_by"] = json.loads(stop_path.read_text())
+        elif allowed:
             code, body, headers = self.limiter.run(lambda: self.transport(url), delay)
             raw_name = target.stem + ".html"
             (folder / raw_name).write_bytes(body)
@@ -212,6 +217,10 @@ class Capture:
                 record["status"], record["results"] = parse_results(body)
             else:
                 record["status"] = f"unavailable_http_{code}" if code else "unavailable_network"
+            if record["status"].startswith(("unavailable_captcha", "unavailable_http_", "unavailable_network")):
+                write_json(stop_path, {"source_url": url, "fetched_at": record["fetched_at"],
+                                       "status": record["status"]})
+        map_names(record["results"], self.products)
         write_json(target, record)
         return record
 
@@ -231,14 +240,17 @@ def main():
     group.add_argument("--query")
     group.add_argument("--queries", type=Path, help="frozen CSV; only split=test rows")
     parser.add_argument("--cache", type=Path, default=CACHE)
+    parser.add_argument("--catalog", type=Path, help="products.json for unique exact-name mapping")
     args = parser.parse_args()
     queries = [args.query] if args.query else read_queries(args.queries)
     capture = Capture(args.cache)
+    if args.catalog:
+        capture.products = json.loads(args.catalog.read_text())
     records = []
     for query in queries:
         record = capture.get(query)
         records.append(record)
-        if record["status"].startswith(("unavailable_captcha", "unavailable_http_", "unavailable_network")):
+        if record["status"].startswith(("unavailable_captcha", "unavailable_http_", "unavailable_network", "unavailable_stopped")):
             break
     ok = sum(r["status"] == "ok" for r in records)
     print(json.dumps({"planned": len(queries), "recorded": len(records), "available": ok,

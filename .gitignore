@@ -9,5 +9,3 @@ build/
 *.egg-info/
 .env
 .DS_Store
-
-/data/baseline/

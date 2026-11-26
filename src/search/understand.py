@@ -1031,10 +1031,10 @@ def _scoped_negations(query: str, products: Sequence[Product], knowledge_dir: st
         if re.match(r"(?:только|only)\b", tail, re.IGNORECASE):
             continue
         best = None
-        # Match complete token prefixes only, longest first. Stop at punctuation
-        # clause boundaries; decimal points and identity hyphens stay available.
-        boundary = re.search(r"[,;!?\n]", tail)
-        clause = tail[:boundary.start()] if boundary else tail
+        # Catalogue punctuation belongs to the identity too. Resolve complete
+        # known prefixes before treating commas/semicolons as clause separators;
+        # unknown suffixes cannot extend a match merely by sharing some words.
+        clause = tail.split("\n", 1)[0]
         for end in re.finditer(r"\S+(?=\s|$)", clause):
             phrase = normalize(clause[:end.end()])
             if phrase in vocabulary:

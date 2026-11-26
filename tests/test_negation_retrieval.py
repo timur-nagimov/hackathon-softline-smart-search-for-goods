@@ -287,7 +287,8 @@ def punctuated(neutral, tmp_path_factory):
                                        for c in p.category_path]) for p in products]
     products.append(Product(product_key="group:punctuated", vendor="Eastwind Labs",
                             name="Violet Editor, Series B; Revision C", variants=[
-                                Variant(sku="punctuated", name="Violet Editor, Series B; Revision C",
+                                Variant(sku="punctuated",
+                                        name="Violet Editor, Series B; Revision C",
                                         url="https://example.org/punctuated", price=200),
                             ]))
     index = tmp_path_factory.mktemp("negation-punctuated")

@@ -1,0 +1,8 @@
+{
+  "commit": "d92737da85ec1dc23e27ed0763e8b9362a78d5df",
+  "path": "src/search/exact_sku.py",
+  "size_bytes": 2092,
+  "sha256": "d4c0460493641c3d56b46ab204c60230ad51d5cde8b3226be6219d26cc54b277",
+  "expected_pin_source": "agflow lead A-1398 message #3986, relaying A-1190",
+  "scope": "T-1384 dated independent preflight; no current-main integration certification"
+}

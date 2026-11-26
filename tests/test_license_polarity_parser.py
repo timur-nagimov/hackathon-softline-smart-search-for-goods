@@ -31,6 +31,11 @@ from search.license_polarity import parse_license_polarity
      ["продление", "новая лицензия"]),
     ("either a new licence or renewal", None, [], True, ["new licence", "renewal"]),
     ("продление или новая лицензия", None, [], True, ["продление", "новая лицензия"]),
+    ("new or renewal licence", None, [], True, ["new", "renewal licence"]),
+    ("renewal or new", None, [], True, ["renewal", "new"]),
+    ("новая или продлённая лицензия", None, [], True, ["новая", "продлённая лицензия"]),
+    ("new / renewal", None, [], True, ["new", "renewal"]),
+    ("new and renewal licences", None, [], True, ["new", "renewal licences"]),
     ("нужны новая лицензия и продление", None, [], True, ["новая лицензия", "продление"]),
     ("new license; no new license", None, ["new"], True, ["new license", "new license"]),
     ("без продления и новой лицензии", None, ["new", "renewal"], True,
@@ -49,6 +54,7 @@ from search.license_polarity import parse_license_polarity
     ('Продукт «Продление Архив»: новая лицензия', "new", [], False, ["новая лицензия"]),
     ('Buy "Renewal Studio" without new licences', None, ["new"], False, ["new licences"]),
     ('product “New License Manager”; renewal', "renewal", [], False, ["renewal"]),
+    ('product "Do not" renewal', "renewal", [], False, ["renewal"]),
     ('нужна «новая лицензия», без «продления»', "new", ["renewal"], False,
      ["новая лицензия", "продления"]),
     ("renewal history; new license", "new", [], False, ["new license"]),
@@ -82,7 +88,7 @@ def test_a1_offsets_are_original_unicode_indices_and_cover_only_type_evidence():
     result = parse_license_polarity(text)
     assert result == {
         "license_type": "new", "excluded_license_types": ["renewal"], "ambiguous": False,
-        "spans": [[24, 43], [45, 59]],
+        "spans": [[25, 44], [46, 60]],
     }
     assert [text[start:end] for start, end in result["spans"]] == [
         "продлённой лицензии", "НОВАЯ ЛИЦЕНЗИЯ",

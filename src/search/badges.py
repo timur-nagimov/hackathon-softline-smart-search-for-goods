@@ -65,8 +65,54 @@ def _known(value):
     return isinstance(value, (int, float)) and isfinite(value) and value > 0
 
 
+_CONFIG_PARAMS = {
+    "duration_months": ("duration_months", "Срок действия (мес.)"),
+    "devices": ("devices", "К-во узлов"),
+    "users": ("users", "К-во пользователей до"),
+    "version": ("version", "Версия"),
+    "license_type": ("license_type", "Тип лицензии"),
+    "edition": ("edition", "Редакция"),
+    "os": ("os", "ОС", "Операционная система"),
+}
+_IDENTITY_FIELDS = ("version", "license_type", "edition", "os")
+
+
+def _configuration_matches(offer, variant, row):
+    """Every explicit configuration claim needs independent, consistent SKU evidence."""
+    catalog = variant.raw_fields.get("commercial_configuration", {})
+    bindings = row.get("catalog_bindings", {})
+    configuration = offer.get("configuration", {})
+    if not all(isinstance(value, dict) for value in (catalog, bindings, configuration)):
+        return False
+    fields = set(configuration)
+    # Omitting identity from both offers must not bypass identity recorded on the SKU.
+    fields.update(
+        field
+        for field in _IDENTITY_FIELDS
+        if field in catalog or any(p["name"] in _CONFIG_PARAMS[field] for p in variant.params)
+    )
+    for field in fields:
+        expected = configuration.get(field)
+        if not _known(expected):
+            return False
+        names = (*_CONFIG_PARAMS.get(field, (field,)), bindings.get(field))
+        actual = [p["value"] for p in variant.params if p["name"] in names]
+        if field in catalog:
+            actual.append(catalog[field])
+        # No precedence: neither a raw override nor an importer-selected parameter
+        # can erase contradictory or unknown canonical SKU evidence.
+        if not actual or any(
+            not _known(value) or (value != expected and str(value) != str(expected))
+            for value in actual
+        ):
+            return False
+    return True
+
+
 def _catalog_matches(offer, product, variant, row, now):
     # Snapshots must bind to this SKU, not merely agree with each other.
+    if not _configuration_matches(offer, variant, row):
+        return False
     if "catalog_bindings" in row:
         bindings = row["catalog_bindings"]
         configuration = offer.get("configuration")
@@ -156,7 +202,8 @@ def badges_for_variant(product, variant, *, promos=(), prices=(), now=None):
 
     Comparisons consume importer catalog_bindings and dated own_offer capture,
     or raw_fields.commercial_configuration/exact named SKU parameters binding
-    duration_months/devices/users/tax/availability/conditions.
+    duration_months/devices/users/tax/availability/conditions. Explicit configuration
+    fields also require consistent SKU parameters/raw evidence in either path.
     Unknown configuration suppresses a badge even when both snapshots agree.
     """
     now = now or datetime.now(UTC)

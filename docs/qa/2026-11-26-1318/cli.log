@@ -1,0 +1,23 @@
+bash scripts/install.sh -> 0
+bash scripts/demo.sh --smoke -> 0
+bash scripts/demo.sh --port not-a-port -> 2
+uv run --offline --no-sync python -m search.build tests/fixtures/feed_sample.xml -> 0
+uv run --offline --no-sync python -m search.eval --split test -> 1
+uv run --offline --no-sync python -m search.bench -> 0
+uv run --offline --no-sync python -m search.analytics -> 1
+uv run --offline --no-sync python scripts/make_fixture.py --validate tests/fixtures/feed_sample.xml -> 0
+uv run --offline --no-sync python scripts/import_baseline.py --help -> 0
+uv run --offline --no-sync python scripts/capture_baseline.py --help -> 0
+{
+  "fixture_sha256": "33f98a92f94d4fa871f8dc2ee99bbfda8f709eef32926c0d96cf9b1c2c99f678",
+  "fixture_bytes": 4213999,
+  "fixture_offers": 2263,
+  "fixture_categories": 337,
+  "manifest_fixture_sha256": "33f98a92f94d4fa871f8dc2ee99bbfda8f709eef32926c0d96cf9b1c2c99f678",
+  "corpus_rows": 635,
+  "corpus_splits": {
+    "dev": 466,
+    "test": 169
+  },
+  "corpus_sha256": "c8f7c5f369a0f205c0f1249d47795555e2fd85c5c251f5383abcd9296884239c"
+}

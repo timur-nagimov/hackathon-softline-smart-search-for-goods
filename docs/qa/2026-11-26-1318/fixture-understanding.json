@@ -1,0 +1,3014 @@
+{
+  "checked_head": "0cb6dac26c1b87658023be96be8ab96ce15ee37a",
+  "captured_at": "2026-11-26T13:23:44.607900+00:00",
+  "catalog": "data/index",
+  "products": 348,
+  "scope": "Interpreter observations only; no ranking, HTTP quality or latency benchmark",
+  "queries": [
+    {
+      "query": "astra linux",
+      "seconds": 0.07366762508172542,
+      "understanding": {
+        "normalized": "astra linux",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "group:121231",
+            "relation": "alias",
+            "scope": "Organiser preference for Special Edition; explicit editions remain distinct.",
+            "evidence_status": "catalog_documented",
+            "kind": "product",
+            "product_key": "group:121231",
+            "name": "Astra Linux Special Edition",
+            "matched": "astra linux",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {
+          "os": [
+            "Astra Linux"
+          ]
+        },
+        "mechanisms": [
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "astra linux",
+            "to": "group:121231",
+            "scope": "Organiser preference for Special Edition; explicit editions remain distinct.",
+            "evidence_status": "catalog_documented",
+            "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification."
+          }
+        ]
+      }
+    },
+    {
+      "query": "Microsoft Office для дома и бизнеса",
+      "seconds": 0.00811137503478676,
+      "understanding": {
+        "normalized": "microsoft office для дома и бизнеса",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "group:391338",
+            "relation": "alias",
+            "scope": "Organiser 2024 preference; preserve explicit other year.",
+            "evidence_status": "catalog_documented",
+            "kind": "product",
+            "product_key": "group:391338",
+            "name": "Microsoft Office 2024 для дома и бизнеса",
+            "matched": "Microsoft Office для дома и бизнеса",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "Microsoft Office для дома и бизнеса",
+            "to": "group:391338",
+            "scope": "Organiser 2024 preference; preserve explicit other year.",
+            "evidence_status": "catalog_documented",
+            "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification."
+          }
+        ]
+      }
+    },
+    {
+      "query": "kaspersky small office security",
+      "seconds": 0.004333207965828478,
+      "understanding": {
+        "normalized": "kaspersky small office security",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:3761",
+            "name": "Kaspersky Small Office Security",
+            "matched": "kaspersky small office security",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "exact"
+        ],
+        "sources": []
+      }
+    },
+    {
+      "query": "крипто про csp 5.0",
+      "seconds": 0.004879374988377094,
+      "understanding": {
+        "normalized": "крипто про csp 5.0",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "group:22268",
+            "relation": "alias",
+            "scope": "Group mixes 4.0 and 5.0; preserve explicit version as mandatory SKU constraint.",
+            "evidence_status": "catalog_documented",
+            "kind": "product",
+            "product_key": "group:22268",
+            "name": "Программа КриптоПро CSP 5.0",
+            "matched": "крипто про csp",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {
+          "version": "5.0"
+        },
+        "mechanisms": [
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "крипто про csp",
+            "to": "group:22268",
+            "scope": "Group mixes 4.0 and 5.0; preserve explicit version as mandatory SKU constraint.",
+            "evidence_status": "catalog_documented",
+            "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification."
+          }
+        ]
+      }
+    },
+    {
+      "query": "anydesk",
+      "seconds": 0.004150541964918375,
+      "understanding": {
+        "normalized": "anydesk",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:306539",
+            "name": "AnyDesk",
+            "matched": "anydesk",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "exact"
+        ],
+        "sources": []
+      }
+    },
+    {
+      "query": "кибер бэкап",
+      "seconds": 0.005992708029225469,
+      "understanding": {
+        "normalized": "кибер бэкап",
+        "intent": "software_category",
+        "entities": [
+          {
+            "target": "category:cyber-backup",
+            "relation": "alias",
+            "scope": "Киберпротект and category 1033 only; groups 173614, 173615, 442025, 444870.",
+            "evidence_status": "catalog_documented",
+            "kind": "category",
+            "name": "cyber-backup",
+            "semantic_category": "cyber-backup",
+            "product_type": "софт",
+            "product_keys": [
+              "group:173614",
+              "group:173615",
+              "group:442025",
+              "group:444870"
+            ],
+            "category_ids": [
+              "1033"
+            ],
+            "category_id": "1033",
+            "vendor": "Киберпротект",
+            "matched": "кибер бэкап",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "кибер бэкап",
+            "to": "category:cyber-backup",
+            "scope": "Киберпротект and category 1033 only; groups 173614, 173615, 442025, 444870.",
+            "evidence_status": "catalog_documented",
+            "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification."
+          }
+        ]
+      }
+    },
+    {
+      "query": "сканер-вс",
+      "seconds": 0.004475750029087067,
+      "understanding": {
+        "normalized": "сканер вс",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "group:46421",
+            "relation": "alias",
+            "scope": "Эшелон СКАНЕР-ВС; preserve version and certification.",
+            "evidence_status": "catalog_documented",
+            "kind": "product",
+            "product_key": "group:46421",
+            "name": "Эшелон «СКАНЕР-ВС»",
+            "matched": "сканер-вс",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "сканер-вс",
+            "to": "group:46421",
+            "scope": "Эшелон СКАНЕР-ВС; preserve version and certification.",
+            "evidence_status": "catalog_documented",
+            "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification."
+          }
+        ]
+      }
+    },
+    {
+      "query": "мтс",
+      "seconds": 0.005018500029109418,
+      "understanding": {
+        "normalized": "мтс",
+        "intent": "vendor",
+        "entities": [
+          {
+            "target": "vendor:МТС Линк",
+            "relation": "alias",
+            "scope": "Organiser conferencing context; groups 414326, 447242, 447243, not all MTS services.",
+            "evidence_status": "catalog_documented",
+            "kind": "vendor",
+            "vendor": "МТС Линк",
+            "name": "МТС Линк",
+            "matched": "мтс",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "мтс",
+            "to": "vendor:МТС Линк",
+            "scope": "Organiser conferencing context; groups 414326, 447242, 447243, not all MTS services.",
+            "evidence_status": "catalog_documented",
+            "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification."
+          }
+        ]
+      }
+    },
+    {
+      "query": "max patrol",
+      "seconds": 0.0077072500716894865,
+      "understanding": {
+        "normalized": "max patrol",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "group:437421",
+            "relation": "alias",
+            "scope": "Organiser EPP preference; EPP, SIEM and VM are distinct.",
+            "evidence_status": "catalog_documented",
+            "kind": "product",
+            "product_key": "group:437421",
+            "name": "MaxPatrol Endpoint Protection Platform",
+            "matched": "max patrol",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "max patrol",
+            "to": "group:437421",
+            "scope": "Organiser EPP preference; EPP, SIEM and VM are distinct.",
+            "evidence_status": "catalog_documented",
+            "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification."
+          }
+        ]
+      }
+    },
+    {
+      "query": "365",
+      "seconds": 0.004332832992076874,
+      "understanding": {
+        "normalized": "365",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "group:165034",
+            "relation": "alias",
+            "scope": "Organiser Family preference; business and Dynamics 365 remain distinct.",
+            "evidence_status": "catalog_documented",
+            "kind": "product",
+            "product_key": "group:165034",
+            "name": "Microsoft 365 Family (для семьи)",
+            "matched": "365",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "365",
+            "to": "group:165034",
+            "scope": "Organiser Family preference; business and Dynamics 365 remain distinct.",
+            "evidence_status": "catalog_documented",
+            "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification."
+          }
+        ]
+      }
+    },
+    {
+      "query": "антивирь",
+      "seconds": 0.00537858298048377,
+      "understanding": {
+        "normalized": "антивирь",
+        "intent": "software_category",
+        "entities": [
+          {
+            "target": "category:antivirus",
+            "relation": "slang",
+            "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "antivirus",
+            "semantic_category": "antivirus",
+            "product_type": "софт",
+            "product_keys": [
+              "group:3667",
+              "group:3707",
+              "group:3723",
+              "group:3804",
+              "group:3935",
+              "group:3953",
+              "group:3971",
+              "group:4033",
+              "group:4062",
+              "group:4069",
+              "group:34031",
+              "group:65615",
+              "group:124091",
+              "group:4052",
+              "group:4115",
+              "group:4143",
+              "group:193420",
+              "group:3761",
+              "group:420044",
+              "group:379232",
+              "group:196438",
+              "group:4092",
+              "group:286521",
+              "group:341252",
+              "group:341263",
+              "group:341274",
+              "group:192868",
+              "group:378860",
+              "group:367165",
+              "group:409060",
+              "group:419620",
+              "group:437421",
+              "group:271197"
+            ],
+            "category_ids": [
+              "3656",
+              "650",
+              "233731",
+              "3775",
+              "687"
+            ],
+            "matched": "антивирь",
+            "mechanism": "slang"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "slang"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "slang",
+            "from": "антивирь",
+            "to": "category:antivirus",
+            "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+            "evidence_status": "brief_supplied",
+            "note": "SPEC F2/AC-3; community observation only reported in supplied research S01."
+          }
+        ]
+      }
+    },
+    {
+      "query": "винда",
+      "seconds": 0.005494292010553181,
+      "understanding": {
+        "normalized": "винда",
+        "intent": "software_category",
+        "entities": [
+          {
+            "target": "category:windows-os",
+            "relation": "slang",
+            "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "windows-os",
+            "semantic_category": "windows-os",
+            "product_type": "софт",
+            "product_keys": [
+              "group:2749",
+              "group:161826",
+              "group:3564",
+              "group:24361",
+              "group:65851",
+              "group:161664",
+              "group:281974",
+              "group:295882",
+              "group:294539",
+              "group:286676",
+              "group:310176"
+            ],
+            "category_ids": [
+              "2050",
+              "445047"
+            ],
+            "matched": "винда",
+            "mechanism": "slang"
+          }
+        ],
+        "constraints": {
+          "os": [
+            "Windows"
+          ]
+        },
+        "mechanisms": [
+          "slang"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "slang",
+            "from": "винда",
+            "to": "category:windows-os",
+            "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+            "evidence_status": "brief_supplied",
+            "note": "SPEC F2; no observed usage frequency or edition preference claimed."
+          }
+        ]
+      }
+    },
+    {
+      "query": "офис",
+      "seconds": 0.005464166984893382,
+      "understanding": {
+        "normalized": "офис",
+        "intent": "software_category",
+        "entities": [
+          {
+            "target": "category:office-suites",
+            "relation": "slang",
+            "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "office-suites",
+            "semantic_category": "office-suites",
+            "product_type": "софт",
+            "product_keys": [
+              "group:162056",
+              "group:161807",
+              "group:161788",
+              "group:24300",
+              "group:65743",
+              "group:65824",
+              "group:165034",
+              "group:283494",
+              "group:222227",
+              "group:222293",
+              "group:255172",
+              "group:169704",
+              "group:284105",
+              "group:3170",
+              "group:330399",
+              "group:344604",
+              "group:391335",
+              "group:391338",
+              "group:414853"
+            ],
+            "category_ids": [
+              "1145",
+              "222323"
+            ],
+            "matched": "офис",
+            "mechanism": "slang"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "slang"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "slang",
+            "from": "офис",
+            "to": "category:office-suites",
+            "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+            "evidence_status": "brief_supplied",
+            "note": "Office suites/workplace task; do not force Microsoft or a home/family licence."
+          }
+        ]
+      }
+    },
+    {
+      "query": "мдаемон",
+      "seconds": 0.007554624928161502,
+      "understanding": {
+        "normalized": "мдаемон",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "family:MDaemon",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:16940",
+            "name": "MDaemon Messaging Server",
+            "family": "MDaemon",
+            "matched": "мдаемон",
+            "mechanism": "translit"
+          },
+          {
+            "target": "family:MDaemon",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:17067",
+            "name": "MDaemon Connector for Outlook",
+            "family": "MDaemon",
+            "matched": "мдаемон",
+            "mechanism": "translit"
+          },
+          {
+            "target": "family:MDaemon",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:17104",
+            "name": "MDaemon ActiveSync",
+            "family": "MDaemon",
+            "matched": "мдаемон",
+            "mechanism": "translit"
+          },
+          {
+            "target": "family:MDaemon",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:394683",
+            "name": "MDaemon",
+            "family": "MDaemon",
+            "matched": "мдаемон",
+            "mechanism": "translit"
+          },
+          {
+            "target": "family:MDaemon",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:367165",
+            "name": "Mdaemon Antivirus",
+            "family": "MDaemon",
+            "matched": "мдаемон",
+            "mechanism": "translit"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "translit"
+        ],
+        "sources": [
+          {
+            "source": "https://mdaemon.com/pages/about-us",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "мдаемон",
+            "to": "family:MDaemon",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+          }
+        ]
+      }
+    },
+    {
+      "query": "астра линукс",
+      "seconds": 0.007554042036645114,
+      "understanding": {
+        "normalized": "астра линукс",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "family:Astra Linux",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:121231",
+            "name": "Astra Linux Special Edition",
+            "family": "Astra Linux",
+            "matched": "астра линукс",
+            "mechanism": "translit"
+          }
+        ],
+        "constraints": {
+          "os": [
+            "Astra Linux"
+          ]
+        },
+        "mechanisms": [
+          "translit"
+        ],
+        "sources": [
+          {
+            "source": "https://astralinux.ru/os/astra-linux-desktop/",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "астра линукс",
+            "to": "family:Astra Linux",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+          }
+        ]
+      }
+    },
+    {
+      "query": "фыекф дштгч",
+      "seconds": 0.004340416053310037,
+      "understanding": {
+        "normalized": "фыекф дштгч",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "group:121231",
+            "relation": "alias",
+            "scope": "Organiser preference for Special Edition; explicit editions remain distinct.",
+            "evidence_status": "catalog_documented",
+            "kind": "product",
+            "product_key": "group:121231",
+            "name": "Astra Linux Special Edition",
+            "matched": "astra linux",
+            "mechanism": "layout"
+          }
+        ],
+        "constraints": {
+          "os": [
+            "Astra Linux"
+          ]
+        },
+        "mechanisms": [
+          "layout"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "astra linux",
+            "to": "group:121231",
+            "scope": "Organiser preference for Special Edition; explicit editions remain distinct.",
+            "evidence_status": "catalog_documented",
+            "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification."
+          }
+        ]
+      }
+    },
+    {
+      "query": "каспер",
+      "seconds": 0.004937875084578991,
+      "understanding": {
+        "normalized": "каспер",
+        "intent": "vendor",
+        "entities": [
+          {
+            "target": "vendor:Лаборатория Касперского",
+            "relation": "slang",
+            "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+            "evidence_status": "proposed",
+            "kind": "vendor",
+            "vendor": "Лаборатория Касперского",
+            "name": "Лаборатория Касперского",
+            "matched": "каспер",
+            "mechanism": "slang"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "slang"
+        ],
+        "sources": [
+          {
+            "source": "https://www.kaspersky.ru/small-business-security/small-office-security",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "slang",
+            "from": "каспер",
+            "to": "vendor:Лаборатория Касперского",
+            "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+            "evidence_status": "proposed",
+            "note": "Proposed vendor slang; identity page does not prove observed usage."
+          }
+        ]
+      }
+    },
+    {
+      "query": "крипто про",
+      "seconds": 0.00501633295789361,
+      "understanding": {
+        "normalized": "крипто про",
+        "intent": "vendor",
+        "entities": [
+          {
+            "target": "vendor:КриптоПро",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "vendor",
+            "vendor": "КриптоПро",
+            "name": "КриптоПро",
+            "matched": "крипто про",
+            "mechanism": "normalization"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization"
+        ],
+        "sources": [
+          {
+            "source": "https://cryptopro.ru/products/csp",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "крипто про",
+            "to": "vendor:КриптоПро",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+          }
+        ]
+      }
+    },
+    {
+      "query": "макс патрол",
+      "seconds": 0.008021209039725363,
+      "understanding": {
+        "normalized": "макс патрол",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "family:MaxPatrol",
+            "relation": "alias",
+            "scope": "Family only; EPP, SIEM and VM coexist and are not equivalent.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:437421",
+            "name": "MaxPatrol Endpoint Protection Platform",
+            "family": "MaxPatrol",
+            "matched": "макс патрол",
+            "mechanism": "translit"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "translit"
+        ],
+        "sources": [
+          {
+            "source": "https://help.ptsecurity.com/",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "макс патрол",
+            "to": "family:MaxPatrol",
+            "scope": "Family only; EPP, SIEM and VM coexist and are not equivalent.",
+            "evidence_status": "proposed",
+            "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+          }
+        ]
+      }
+    },
+    {
+      "query": "кибербэкап",
+      "seconds": 0.005695958039723337,
+      "understanding": {
+        "normalized": "кибербэкап",
+        "intent": "software_category",
+        "entities": [
+          {
+            "target": "category:cyber-backup",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "category",
+            "name": "cyber-backup",
+            "semantic_category": "cyber-backup",
+            "product_type": "софт",
+            "product_keys": [
+              "group:173614",
+              "group:173615",
+              "group:442025",
+              "group:444870"
+            ],
+            "category_ids": [
+              "1033"
+            ],
+            "category_id": "1033",
+            "vendor": "Киберпротект",
+            "matched": "кибербэкап",
+            "mechanism": "normalization"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization"
+        ],
+        "sources": [
+          {
+            "source": "https://cyberprotect.ru/products/",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "кибербэкап",
+            "to": "category:cyber-backup",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+          }
+        ]
+      }
+    },
+    {
+      "query": "анидеск",
+      "seconds": 0.004297000006772578,
+      "understanding": {
+        "normalized": "анидеск",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "group:306539",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:306539",
+            "name": "AnyDesk",
+            "matched": "анидеск",
+            "mechanism": "translit"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "translit"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "анидеск",
+            "to": "group:306539",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+          }
+        ]
+      }
+    },
+    {
+      "query": "офис 365",
+      "seconds": 0.009013624978251755,
+      "understanding": {
+        "normalized": "офис 365",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Ambiguous family candidate; keep remaining Office 365 enterprise/education plans distinct. No blanket rename.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:279605",
+            "name": "F-Secure Elements for Microsoft 365",
+            "family": "Microsoft 365",
+            "matched": "офис 365",
+            "mechanism": "translit"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Ambiguous family candidate; keep remaining Office 365 enterprise/education plans distinct. No blanket rename.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:65743",
+            "name": "Облачная платформа Microsoft 365 Business Basic",
+            "family": "Microsoft 365",
+            "matched": "офис 365",
+            "mechanism": "translit"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Ambiguous family candidate; keep remaining Office 365 enterprise/education plans distinct. No blanket rename.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:65824",
+            "name": "Microsoft 365 корпоративный (Enterprise)",
+            "family": "Microsoft 365",
+            "matched": "офис 365",
+            "mechanism": "translit"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Ambiguous family candidate; keep remaining Office 365 enterprise/education plans distinct. No blanket rename.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:165034",
+            "name": "Microsoft 365 Family (для семьи)",
+            "family": "Microsoft 365",
+            "matched": "офис 365",
+            "mechanism": "translit"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Ambiguous family candidate; keep remaining Office 365 enterprise/education plans distinct. No blanket rename.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:283494",
+            "name": "Microsoft 365 Personal (Персональный)",
+            "family": "Microsoft 365",
+            "matched": "офис 365",
+            "mechanism": "translit"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Ambiguous family candidate; keep remaining Office 365 enterprise/education plans distinct. No blanket rename.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:255172",
+            "name": "Microsoft 365 F3",
+            "family": "Microsoft 365",
+            "matched": "офис 365",
+            "mechanism": "translit"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Ambiguous family candidate; keep remaining Office 365 enterprise/education plans distinct. No blanket rename.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:169704",
+            "name": "Microsoft 365 бизнес стандарт",
+            "family": "Microsoft 365",
+            "matched": "офис 365",
+            "mechanism": "translit"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "translit"
+        ],
+        "sources": [
+          {
+            "source": "https://www.microsoft.com/en-us/microsoft-365",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "офис 365",
+            "to": "family:Microsoft 365",
+            "scope": "Ambiguous family candidate; keep remaining Office 365 enterprise/education plans distinct. No blanket rename.",
+            "evidence_status": "proposed",
+            "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+          }
+        ]
+      }
+    },
+    {
+      "query": "р7 офис",
+      "seconds": 0.009479625034146011,
+      "understanding": {
+        "normalized": "р7 офис",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "family:Р7-Офис",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:222227",
+            "name": "«Р7-Офис» для юридических лиц",
+            "family": "Р7-Офис",
+            "matched": "р7 офис",
+            "mechanism": "normalization"
+          },
+          {
+            "target": "family:Р7-Офис",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:222293",
+            "name": "«Р7-Офис» для высших образовательных учреждений",
+            "family": "Р7-Офис",
+            "matched": "р7 офис",
+            "mechanism": "normalization"
+          },
+          {
+            "target": "family:Р7-Офис",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:330399",
+            "name": "Р7-Офис. Для бизнеса",
+            "family": "Р7-Офис",
+            "matched": "р7 офис",
+            "mechanism": "normalization"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization"
+        ],
+        "sources": [
+          {
+            "source": "https://r7-office.ru/",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "р7 офис",
+            "to": "family:Р7-Офис",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+          }
+        ]
+      }
+    },
+    {
+      "query": "мой офис",
+      "seconds": 0.008767917053774,
+      "understanding": {
+        "normalized": "мой офис",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "family:МойОфис",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:344604",
+            "name": "МойОфис Стандартный 3",
+            "family": "МойОфис",
+            "matched": "мой офис",
+            "mechanism": "normalization"
+          },
+          {
+            "target": "family:МойОфис",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:414853",
+            "name": "МойОфис Стандартный. Сертифицированный",
+            "family": "МойОфис",
+            "matched": "мой офис",
+            "mechanism": "normalization"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization"
+        ],
+        "sources": [
+          {
+            "source": "https://myoffice.ru/",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "мой офис",
+            "to": "family:МойОфис",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+          }
+        ]
+      }
+    },
+    {
+      "query": "сервер",
+      "seconds": 0.00615733303129673,
+      "understanding": {
+        "normalized": "сервер",
+        "intent": "hardware_category",
+        "entities": [
+          {
+            "target": "category:servers",
+            "relation": "alias",
+            "scope": "Complete rack/micro servers only; exclude chassis, options, parts and software.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "servers",
+            "semantic_category": "servers",
+            "product_type": "электроника",
+            "product_keys": [
+              "url:https://store.softline.ru/depo/3470s2a-1-438239/",
+              "url:https://store.softline.ru/depo/3470s2a-2-438240/",
+              "url:https://store.softline.ru/depo/3470s2a-3-438241/",
+              "url:https://store.softline.ru/depo/3470e2a-6-467607/",
+              "url:https://store.softline.ru/depo/3470e2a-7-467608/",
+              "url:https://store.softline.ru/depo/3470e2a-8-467609/",
+              "url:https://store.softline.ru/depo/3470z1a-4-467610/",
+              "url:https://store.softline.ru/supermicro/sys-621p-trt-482054/",
+              "url:https://store.softline.ru/supermicro/sys-621p-tr-482071/",
+              "url:https://store.softline.ru/depo/depo-storm-3470u1a-528223/",
+              "url:https://store.softline.ru/depo/depo-storm-3470g2a-528224/",
+              "url:https://store.softline.ru/depo/depo-storm-3470z1a-528225/",
+              "url:https://store.softline.ru/depo/1040c2x-op-n3060-4gb3sl1-1dt240-cc-4glan-bkt-car1s-531625/",
+              "url:https://store.softline.ru/inferit/ifs-00909-542026/",
+              "url:https://store.softline.ru/inferit/ifs-00908-542027/",
+              "url:https://store.softline.ru/inferit/ifs-00911-542028/",
+              "url:https://store.softline.ru/inferit/ifs-00912-542029/",
+              "url:https://store.softline.ru/inferit/ifs-00910-542030/",
+              "url:https://store.softline.ru/inferit/ifs-00886-542031/",
+              "url:https://store.softline.ru/inferit/ifs-00888-542032/"
+            ],
+            "category_ids": [
+              "86563",
+              "87268"
+            ],
+            "matched": "сервер",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "сервер",
+            "to": "category:servers",
+            "scope": "Complete rack/micro servers only; exclude chassis, options, parts and software.",
+            "evidence_status": "brief_supplied",
+            "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+          }
+        ]
+      }
+    },
+    {
+      "query": "серверы",
+      "seconds": 0.005979791982099414,
+      "understanding": {
+        "normalized": "серверы",
+        "intent": "hardware_category",
+        "entities": [
+          {
+            "target": "category:servers",
+            "relation": "alias",
+            "scope": "Complete servers only; same scope as сервер.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "servers",
+            "semantic_category": "servers",
+            "product_type": "электроника",
+            "product_keys": [
+              "url:https://store.softline.ru/depo/3470s2a-1-438239/",
+              "url:https://store.softline.ru/depo/3470s2a-2-438240/",
+              "url:https://store.softline.ru/depo/3470s2a-3-438241/",
+              "url:https://store.softline.ru/depo/3470e2a-6-467607/",
+              "url:https://store.softline.ru/depo/3470e2a-7-467608/",
+              "url:https://store.softline.ru/depo/3470e2a-8-467609/",
+              "url:https://store.softline.ru/depo/3470z1a-4-467610/",
+              "url:https://store.softline.ru/supermicro/sys-621p-trt-482054/",
+              "url:https://store.softline.ru/supermicro/sys-621p-tr-482071/",
+              "url:https://store.softline.ru/depo/depo-storm-3470u1a-528223/",
+              "url:https://store.softline.ru/depo/depo-storm-3470g2a-528224/",
+              "url:https://store.softline.ru/depo/depo-storm-3470z1a-528225/",
+              "url:https://store.softline.ru/depo/1040c2x-op-n3060-4gb3sl1-1dt240-cc-4glan-bkt-car1s-531625/",
+              "url:https://store.softline.ru/inferit/ifs-00909-542026/",
+              "url:https://store.softline.ru/inferit/ifs-00908-542027/",
+              "url:https://store.softline.ru/inferit/ifs-00911-542028/",
+              "url:https://store.softline.ru/inferit/ifs-00912-542029/",
+              "url:https://store.softline.ru/inferit/ifs-00910-542030/",
+              "url:https://store.softline.ru/inferit/ifs-00886-542031/",
+              "url:https://store.softline.ru/inferit/ifs-00888-542032/"
+            ],
+            "category_ids": [
+              "86563",
+              "87268"
+            ],
+            "matched": "серверы",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "серверы",
+            "to": "category:servers",
+            "scope": "Complete servers only; same scope as сервер.",
+            "evidence_status": "brief_supplied",
+            "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+          }
+        ]
+      }
+    },
+    {
+      "query": "купить сервер",
+      "seconds": 0.007180458051152527,
+      "understanding": {
+        "normalized": "купить сервер",
+        "intent": "hardware_category",
+        "entities": [
+          {
+            "target": "category:servers",
+            "relation": "alias",
+            "scope": "Complete rack/micro servers only; exclude chassis, options, parts and software.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "servers",
+            "semantic_category": "servers",
+            "product_type": "электроника",
+            "product_keys": [
+              "url:https://store.softline.ru/depo/3470s2a-1-438239/",
+              "url:https://store.softline.ru/depo/3470s2a-2-438240/",
+              "url:https://store.softline.ru/depo/3470s2a-3-438241/",
+              "url:https://store.softline.ru/depo/3470e2a-6-467607/",
+              "url:https://store.softline.ru/depo/3470e2a-7-467608/",
+              "url:https://store.softline.ru/depo/3470e2a-8-467609/",
+              "url:https://store.softline.ru/depo/3470z1a-4-467610/",
+              "url:https://store.softline.ru/supermicro/sys-621p-trt-482054/",
+              "url:https://store.softline.ru/supermicro/sys-621p-tr-482071/",
+              "url:https://store.softline.ru/depo/depo-storm-3470u1a-528223/",
+              "url:https://store.softline.ru/depo/depo-storm-3470g2a-528224/",
+              "url:https://store.softline.ru/depo/depo-storm-3470z1a-528225/",
+              "url:https://store.softline.ru/depo/1040c2x-op-n3060-4gb3sl1-1dt240-cc-4glan-bkt-car1s-531625/",
+              "url:https://store.softline.ru/inferit/ifs-00909-542026/",
+              "url:https://store.softline.ru/inferit/ifs-00908-542027/",
+              "url:https://store.softline.ru/inferit/ifs-00911-542028/",
+              "url:https://store.softline.ru/inferit/ifs-00912-542029/",
+              "url:https://store.softline.ru/inferit/ifs-00910-542030/",
+              "url:https://store.softline.ru/inferit/ifs-00886-542031/",
+              "url:https://store.softline.ru/inferit/ifs-00888-542032/"
+            ],
+            "category_ids": [
+              "86563",
+              "87268"
+            ],
+            "matched": "сервер",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "сервер",
+            "to": "category:servers",
+            "scope": "Complete rack/micro servers only; exclude chassis, options, parts and software.",
+            "evidence_status": "brief_supplied",
+            "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+          }
+        ]
+      }
+    },
+    {
+      "query": "ПО для сервера",
+      "seconds": 0.00706087495200336,
+      "understanding": {
+        "normalized": "по для сервера",
+        "intent": "software_category",
+        "entities": [
+          {
+            "target": "category:server-software",
+            "relation": "alias",
+            "scope": "Explicit software intent takes precedence over сервер substring.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "server-software",
+            "semantic_category": "server-software",
+            "product_type": "софт",
+            "product_keys": [
+              "group:16940",
+              "group:3707",
+              "group:4092",
+              "group:378860",
+              "group:409060",
+              "group:161851",
+              "group:2749",
+              "group:161826",
+              "group:24309",
+              "group:161664",
+              "group:228208",
+              "group:228218",
+              "group:281954",
+              "group:281974",
+              "group:294539",
+              "group:408335"
+            ],
+            "category_ids": [
+              "1267",
+              "650",
+              "2050",
+              "222320"
+            ],
+            "matched": "по для сервера",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "по для сервера",
+            "to": "category:server-software",
+            "scope": "Explicit software intent takes precedence over сервер substring.",
+            "evidence_status": "brief_supplied",
+            "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+          }
+        ]
+      }
+    },
+    {
+      "query": "windows server",
+      "seconds": 0.007073416956700385,
+      "understanding": {
+        "normalized": "windows server",
+        "intent": "software_category",
+        "entities": [
+          {
+            "target": "category:server-software",
+            "relation": "alias",
+            "scope": "Windows Server OS; not hardware mentioning Windows.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "server-software",
+            "semantic_category": "server-software",
+            "product_type": "софт",
+            "product_keys": [
+              "group:161851",
+              "group:2749",
+              "group:161826",
+              "group:24309",
+              "group:161664",
+              "group:228208",
+              "group:228218",
+              "group:281954",
+              "group:281974",
+              "group:294539"
+            ],
+            "category_ids": [
+              "2050"
+            ],
+            "vendor": "Microsoft",
+            "matched": "windows server",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {
+          "os": [
+            "Windows"
+          ]
+        },
+        "mechanisms": [
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "windows server",
+            "to": "category:server-software",
+            "scope": "Windows Server OS; not hardware mentioning Windows.",
+            "evidence_status": "brief_supplied",
+            "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+          }
+        ]
+      }
+    },
+    {
+      "query": "серверная лицензия",
+      "seconds": 0.005799833917990327,
+      "understanding": {
+        "normalized": "серверная лицензия",
+        "intent": "software_category",
+        "entities": [
+          {
+            "target": "category:server-software",
+            "relation": "alias",
+            "scope": "Server software licence; preserve licence type and coverage.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "server-software",
+            "semantic_category": "server-software",
+            "product_type": "софт",
+            "product_keys": [
+              "group:16940",
+              "group:3707",
+              "group:4092",
+              "group:378860",
+              "group:409060",
+              "group:161851",
+              "group:2749",
+              "group:161826",
+              "group:24309",
+              "group:161664",
+              "group:228208",
+              "group:228218",
+              "group:281954",
+              "group:281974",
+              "group:294539",
+              "group:408335"
+            ],
+            "category_ids": [
+              "1267",
+              "650",
+              "2050",
+              "222320"
+            ],
+            "matched": "серверная лицензия",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "серверная лицензия",
+            "to": "category:server-software",
+            "scope": "Server software licence; preserve licence type and coverage.",
+            "evidence_status": "brief_supplied",
+            "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+          }
+        ]
+      }
+    },
+    {
+      "query": "альт сервер",
+      "seconds": 0.007493000011891127,
+      "understanding": {
+        "normalized": "альт сервер",
+        "intent": "software_category",
+        "entities": [
+          {
+            "target": "category:server-software",
+            "relation": "alias",
+            "scope": "Альт server OS; preserve exact edition.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "server-software",
+            "semantic_category": "server-software",
+            "product_type": "софт",
+            "product_keys": [
+              "group:408335"
+            ],
+            "category_ids": [
+              "222320"
+            ],
+            "vendor": "BaseALT",
+            "matched": "альт сервер",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "альт сервер",
+            "to": "category:server-software",
+            "scope": "Альт server OS; preserve exact edition.",
+            "evidence_status": "brief_supplied",
+            "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+          }
+        ]
+      }
+    },
+    {
+      "query": "ноутбук",
+      "seconds": 0.004890665994025767,
+      "understanding": {
+        "normalized": "ноутбук",
+        "intent": "hardware_category",
+        "entities": [
+          {
+            "target": "category:notebooks",
+            "relation": "alias",
+            "scope": "Компьютеры > Ноутбуки; excludes power banks in Портативные компьютеры.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "notebooks",
+            "semantic_category": "notebooks",
+            "product_type": "электроника",
+            "product_keys": [
+              "url:https://store.softline.ru/iru/491028-125344/",
+              "url:https://store.softline.ru/hp/3xy57ea-acb-170339/",
+              "url:https://store.softline.ru/hp/7dd99ea-acb-254677/",
+              "url:https://store.softline.ru/hp/6hm04ea-acb-257778/",
+              "url:https://store.softline.ru/aquarius/specbuild-142937-432851/",
+              "url:https://store.softline.ru/lenovo/82x7004bps-436655/",
+              "url:https://store.softline.ru/lenovo/82rk013nrk-460304/",
+              "url:https://store.softline.ru/lenovo/83a100bvru-475627/",
+              "url:https://store.softline.ru/lenovo/21kh00smev-476180/",
+              "url:https://store.softline.ru/hp/8z4m8av-489135/",
+              "url:https://store.softline.ru/lenovo/21kh001eru-32g-491771/",
+              "url:https://store.softline.ru/asus/90nx0801-m00eu0-495888/",
+              "url:https://store.softline.ru/asus/90nb10n3-m02kz0-496397/",
+              "url:https://store.softline.ru/acer/nx-kdeer-00m-496935/",
+              "url:https://store.softline.ru/acer/nx-egyer-00r-496936/",
+              "url:https://store.softline.ru/asus/90nr0nj7-m001j0-498152/",
+              "url:https://store.softline.ru/asus/90nr0nn1-m00310-498943/",
+              "url:https://store.softline.ru/lenovo/21sg0033gq-501525/",
+              "url:https://store.softline.ru/lenovo/21sg003dgq-501526/",
+              "url:https://store.softline.ru/lenovo/21sg00h9gq-501527/",
+              "url:https://store.softline.ru/lenovo/21sh002vgq-501535/",
+              "url:https://store.softline.ru/lenovo/21sh0049gq-501536/",
+              "url:https://store.softline.ru/lenovo/21sh00jpgq-501537/",
+              "url:https://store.softline.ru/lenovo/21sh00jdfw-501538/",
+              "url:https://store.softline.ru/hp/a38bcet-bh5-501702/",
+              "url:https://store.softline.ru/lenovo/21sg00hagq-501743/",
+              "url:https://store.softline.ru/lenovo/21sh00jngq-501745/",
+              "url:https://store.softline.ru/lenovo/21sh0037gq-501747/",
+              "url:https://store.softline.ru/lenovo/21sg0034gq-501826/",
+              "url:https://store.softline.ru/lenovo/21sk0030gq-501853/",
+              "url:https://store.softline.ru/lenovo/21sk0027gq-503322/",
+              "url:https://store.softline.ru/msi/9s7-1587c1-617-504202/",
+              "url:https://store.softline.ru/gigabyte/3thk3kz893sd-504258/",
+              "url:https://store.softline.ru/gigabyte/3vhk3kz893sd-504261/",
+              "url:https://store.softline.ru/gigabyte/dxhg4kzcc4sd-509909/",
+              "url:https://store.softline.ru/lenovo/21sj0010gq-529712/",
+              "url:https://store.softline.ru/lenovo/21sj002agq-529720/",
+              "url:https://store.softline.ru/lenovo/21m5s09e00-529722/",
+              "url:https://store.softline.ru/asus/90nb14w1-m01z50-530901/",
+              "url:https://store.softline.ru/hp/a38bget-530949/",
+              "url:https://store.softline.ru/lenovo/21sk0030gq-531179/",
+              "url:https://store.softline.ru/dell/pro14-5653-532884/",
+              "url:https://store.softline.ru/lenovo/21mas04600-533072/",
+              "url:https://store.softline.ru/asus/90nx0801-m00eu0-538620/",
+              "url:https://store.softline.ru/graviton/149700-539400/",
+              "url:https://store.softline.ru/asus/90nb13y2-m02ft0-539692/",
+              "url:https://store.softline.ru/tecno/71005000824-541348/",
+              "url:https://store.softline.ru/acer/nx-jjjaa-004-541868/"
+            ],
+            "category_ids": [
+              "70824"
+            ],
+            "matched": "ноутбук",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "ноутбук",
+            "to": "category:notebooks",
+            "scope": "Компьютеры > Ноутбуки; excludes power banks in Портативные компьютеры.",
+            "evidence_status": "brief_supplied",
+            "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+          }
+        ]
+      }
+    },
+    {
+      "query": "коммутатор",
+      "seconds": 0.005444832961075008,
+      "understanding": {
+        "normalized": "коммутатор",
+        "intent": "hardware_category",
+        "entities": [
+          {
+            "target": "category:network-switches",
+            "relation": "alias",
+            "scope": "Network switches, not arbitrary networking software.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "network-switches",
+            "semantic_category": "network-switches",
+            "product_type": "электроника",
+            "product_keys": [],
+            "category_ids": [],
+            "matched": "коммутатор",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "коммутатор",
+            "to": "category:network-switches",
+            "scope": "Network switches, not arbitrary networking software.",
+            "evidence_status": "brief_supplied",
+            "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+          }
+        ]
+      }
+    },
+    {
+      "query": "офис на 10 человек на линуксе",
+      "seconds": 0.005394167033955455,
+      "understanding": {
+        "normalized": "офис на 10 человек на линуксе",
+        "intent": "task",
+        "entities": [
+          {
+            "target": "category:office-suites",
+            "relation": "slang",
+            "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "office-suites",
+            "semantic_category": "office-suites",
+            "product_type": "софт",
+            "product_keys": [
+              "group:162056",
+              "group:161807",
+              "group:161788",
+              "group:24300",
+              "group:65743",
+              "group:65824",
+              "group:165034",
+              "group:283494",
+              "group:222227",
+              "group:222293",
+              "group:255172",
+              "group:169704",
+              "group:284105",
+              "group:3170",
+              "group:330399",
+              "group:344604",
+              "group:391335",
+              "group:391338",
+              "group:414853"
+            ],
+            "category_ids": [
+              "1145",
+              "222323"
+            ],
+            "matched": "офис",
+            "mechanism": "slang"
+          }
+        ],
+        "constraints": {
+          "users": 10,
+          "os": [
+            "Linux"
+          ]
+        },
+        "mechanisms": [
+          "slang"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "slang",
+            "from": "офис",
+            "to": "category:office-suites",
+            "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+            "evidence_status": "brief_supplied",
+            "note": "Office suites/workplace task; do not force Microsoft or a home/family licence."
+          }
+        ]
+      }
+    },
+    {
+      "query": "антивирус для 12 устройств на Альт Линукс",
+      "seconds": 0.005260374979116023,
+      "understanding": {
+        "normalized": "антивирус для 12 устройств на альт линукс",
+        "intent": "task",
+        "entities": [
+          {
+            "target": "category:antivirus",
+            "relation": "alias",
+            "scope": "Antivirus software; retain OS and device count.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "antivirus",
+            "semantic_category": "antivirus",
+            "product_type": "софт",
+            "product_keys": [
+              "group:3667",
+              "group:3707",
+              "group:3723",
+              "group:3804",
+              "group:3935",
+              "group:3953",
+              "group:3971",
+              "group:4033",
+              "group:4062",
+              "group:4069",
+              "group:34031",
+              "group:65615",
+              "group:124091",
+              "group:4052",
+              "group:4115",
+              "group:4143",
+              "group:193420",
+              "group:3761",
+              "group:420044",
+              "group:379232",
+              "group:196438",
+              "group:4092",
+              "group:286521",
+              "group:341252",
+              "group:341263",
+              "group:341274",
+              "group:192868",
+              "group:378860",
+              "group:367165",
+              "group:409060",
+              "group:419620",
+              "group:437421",
+              "group:271197"
+            ],
+            "category_ids": [
+              "3656",
+              "650",
+              "233731",
+              "3775",
+              "687"
+            ],
+            "matched": "антивирус",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {
+          "devices": 12,
+          "os": [
+            "Linux"
+          ]
+        },
+        "mechanisms": [
+          "normalization",
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "антивирус",
+            "to": "category:antivirus",
+            "scope": "Antivirus software; retain OS and device count.",
+            "evidence_status": "brief_supplied",
+            "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+          }
+        ]
+      }
+    },
+    {
+      "query": "офис на 7 человек под macOS на 18 месяцев новая лицензия",
+      "seconds": 0.005249249981716275,
+      "understanding": {
+        "normalized": "офис на 7 человек под macos на 18 месяцев новая лицензия",
+        "intent": "task",
+        "entities": [
+          {
+            "target": "category:office-suites",
+            "relation": "slang",
+            "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "office-suites",
+            "semantic_category": "office-suites",
+            "product_type": "софт",
+            "product_keys": [
+              "group:162056",
+              "group:161807",
+              "group:161788",
+              "group:24300",
+              "group:65743",
+              "group:65824",
+              "group:165034",
+              "group:283494",
+              "group:222227",
+              "group:222293",
+              "group:255172",
+              "group:169704",
+              "group:284105",
+              "group:3170",
+              "group:330399",
+              "group:344604",
+              "group:391335",
+              "group:391338",
+              "group:414853"
+            ],
+            "category_ids": [
+              "1145",
+              "222323"
+            ],
+            "matched": "офис",
+            "mechanism": "slang"
+          }
+        ],
+        "constraints": {
+          "duration_months": 18,
+          "users": 7,
+          "os": [
+            "macOS"
+          ],
+          "license_type": "new"
+        },
+        "mechanisms": [
+          "normalization",
+          "slang"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "slang",
+            "from": "офис",
+            "to": "category:office-suites",
+            "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+            "evidence_status": "brief_supplied",
+            "note": "Office suites/workplace task; do not force Microsoft or a home/family licence."
+          }
+        ]
+      }
+    },
+    {
+      "query": "КриптоПро CSP 4.0 продление на 3 года для 21 устройства",
+      "seconds": 0.005132582969963551,
+      "understanding": {
+        "normalized": "криптопро csp 4.0 продление на 3 года для 21 устройства",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "group:22268",
+            "relation": "alias",
+            "scope": "Group mixes 4.0 and 5.0; preserve explicit version as mandatory SKU constraint.",
+            "evidence_status": "catalog_documented",
+            "kind": "product",
+            "product_key": "group:22268",
+            "name": "Программа КриптоПро CSP 5.0",
+            "matched": "крипто про csp",
+            "mechanism": "normalization"
+          }
+        ],
+        "constraints": {
+          "version": "4.0",
+          "duration_months": 36,
+          "devices": 21,
+          "license_type": "renewal"
+        },
+        "mechanisms": [
+          "normalization"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "крипто про csp",
+            "to": "group:22268",
+            "scope": "Group mixes 4.0 and 5.0; preserve explicit version as mandatory SKU constraint.",
+            "evidence_status": "catalog_documented",
+            "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification."
+          }
+        ]
+      }
+    },
+    {
+      "query": "Microsoft Office 2021 для дома и бизнеса",
+      "seconds": 0.008320500026457012,
+      "understanding": {
+        "normalized": "microsoft office 2021 для дома и бизнеса",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162110",
+            "name": "Microsoft Office Outlook 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162269",
+            "name": "Microsoft Office Outlook for Mac 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:124091",
+            "name": "Kaspersky Security для Microsoft Office 365",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162160",
+            "name": "Microsoft Office Publisher 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162037",
+            "name": "Microsoft Office Word 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162090",
+            "name": "Microsoft Office Excel 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162222",
+            "name": "Microsoft Office PowerPoint 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162199",
+            "name": "Microsoft Office Access 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162056",
+            "name": "Microsoft Office Standard for Mac 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:161807",
+            "name": "Microsoft Office Professional Plus 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:161788",
+            "name": "Microsoft Office Standard 2019",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:24300",
+            "name": "Microsoft Office Professional Plus (Open Value)",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:107777",
+            "name": "Microsoft Office 365 Advanced Security Management",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162725",
+            "name": "Microsoft Office Excel for Mac 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:162743",
+            "name": "Microsoft Office Word for Mac 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:174247",
+            "name": "Microsoft Office Audit and Control Management",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:284105",
+            "name": "Microsoft Office Standard 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:3170",
+            "name": "Microsoft Office Профессиональный 2021",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:391335",
+            "name": "Microsoft Office 2024 для дома и учёбы",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft Office",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:391338",
+            "name": "Microsoft Office 2024 для дома и бизнеса",
+            "family": "Microsoft Office",
+            "matched": "microsoft office",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {
+          "year": 2021
+        },
+        "mechanisms": [
+          "normalization",
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "https://www.microsoft.com/en-us/microsoft-365",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "microsoft office",
+            "to": "family:Microsoft Office",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+          }
+        ]
+      }
+    },
+    {
+      "query": "max patrol vm на линуксе",
+      "seconds": 0.011607541935518384,
+      "understanding": {
+        "normalized": "max patrol vm на линуксе",
+        "intent": "unknown",
+        "entities": [],
+        "constraints": {
+          "os": [
+            "Linux"
+          ]
+        },
+        "mechanisms": [],
+        "sources": []
+      }
+    },
+    {
+      "query": "microsoft 365 business standard на 9 пользователей",
+      "seconds": 0.008102583931759,
+      "understanding": {
+        "normalized": "microsoft 365 business standard на 9 пользователей",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:279605",
+            "name": "F-Secure Elements for Microsoft 365",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:65743",
+            "name": "Облачная платформа Microsoft 365 Business Basic",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:65824",
+            "name": "Microsoft 365 корпоративный (Enterprise)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:165034",
+            "name": "Microsoft 365 Family (для семьи)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:283494",
+            "name": "Microsoft 365 Personal (Персональный)",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:255172",
+            "name": "Microsoft 365 F3",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          },
+          {
+            "target": "family:Microsoft 365",
+            "relation": "alias",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "kind": "product",
+            "product_key": "group:169704",
+            "name": "Microsoft 365 бизнес стандарт",
+            "family": "Microsoft 365",
+            "matched": "microsoft 365",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {
+          "users": 9
+        },
+        "mechanisms": [
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "https://www.microsoft.com/en-us/microsoft-365",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "microsoft 365",
+            "to": "family:Microsoft 365",
+            "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+            "evidence_status": "proposed",
+            "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+          }
+        ]
+      }
+    },
+    {
+      "query": "ПО для серверов",
+      "seconds": 0.006646999972872436,
+      "understanding": {
+        "normalized": "по для серверов",
+        "intent": "software_category",
+        "entities": [
+          {
+            "target": "category:server-software",
+            "relation": "alias",
+            "scope": "Explicit software intent takes precedence over сервер substring.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "server-software",
+            "semantic_category": "server-software",
+            "product_type": "софт",
+            "product_keys": [
+              "group:16940",
+              "group:3707",
+              "group:4092",
+              "group:378860",
+              "group:409060",
+              "group:161851",
+              "group:2749",
+              "group:161826",
+              "group:24309",
+              "group:161664",
+              "group:228208",
+              "group:228218",
+              "group:281954",
+              "group:281974",
+              "group:294539",
+              "group:408335"
+            ],
+            "category_ids": [
+              "1267",
+              "650",
+              "2050",
+              "222320"
+            ],
+            "matched": "по для сервера",
+            "mechanism": "morphology"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "morphology"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "по для сервера",
+            "to": "category:server-software",
+            "scope": "Explicit software intent takes precedence over сервер substring.",
+            "evidence_status": "brief_supplied",
+            "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+          }
+        ]
+      }
+    },
+    {
+      "query": "сервера",
+      "seconds": 0.005935333087109029,
+      "understanding": {
+        "normalized": "сервера",
+        "intent": "hardware_category",
+        "entities": [
+          {
+            "target": "category:servers",
+            "relation": "alias",
+            "scope": "Complete servers only; same scope as сервер.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "servers",
+            "semantic_category": "servers",
+            "product_type": "электроника",
+            "product_keys": [
+              "url:https://store.softline.ru/depo/3470s2a-1-438239/",
+              "url:https://store.softline.ru/depo/3470s2a-2-438240/",
+              "url:https://store.softline.ru/depo/3470s2a-3-438241/",
+              "url:https://store.softline.ru/depo/3470e2a-6-467607/",
+              "url:https://store.softline.ru/depo/3470e2a-7-467608/",
+              "url:https://store.softline.ru/depo/3470e2a-8-467609/",
+              "url:https://store.softline.ru/depo/3470z1a-4-467610/",
+              "url:https://store.softline.ru/supermicro/sys-621p-trt-482054/",
+              "url:https://store.softline.ru/supermicro/sys-621p-tr-482071/",
+              "url:https://store.softline.ru/depo/depo-storm-3470u1a-528223/",
+              "url:https://store.softline.ru/depo/depo-storm-3470g2a-528224/",
+              "url:https://store.softline.ru/depo/depo-storm-3470z1a-528225/",
+              "url:https://store.softline.ru/depo/1040c2x-op-n3060-4gb3sl1-1dt240-cc-4glan-bkt-car1s-531625/",
+              "url:https://store.softline.ru/inferit/ifs-00909-542026/",
+              "url:https://store.softline.ru/inferit/ifs-00908-542027/",
+              "url:https://store.softline.ru/inferit/ifs-00911-542028/",
+              "url:https://store.softline.ru/inferit/ifs-00912-542029/",
+              "url:https://store.softline.ru/inferit/ifs-00910-542030/",
+              "url:https://store.softline.ru/inferit/ifs-00886-542031/",
+              "url:https://store.softline.ru/inferit/ifs-00888-542032/"
+            ],
+            "category_ids": [
+              "86563",
+              "87268"
+            ],
+            "matched": "серверы",
+            "mechanism": "morphology"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "morphology"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "серверы",
+            "to": "category:servers",
+            "scope": "Complete servers only; same scope as сервер.",
+            "evidence_status": "brief_supplied",
+            "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+          }
+        ]
+      }
+    },
+    {
+      "query": "коммутаторы",
+      "seconds": 0.005476708058267832,
+      "understanding": {
+        "normalized": "коммутаторы",
+        "intent": "hardware_category",
+        "entities": [
+          {
+            "target": "category:network-switches",
+            "relation": "alias",
+            "scope": "Network switches, not arbitrary networking software.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "network-switches",
+            "semantic_category": "network-switches",
+            "product_type": "электроника",
+            "product_keys": [],
+            "category_ids": [],
+            "matched": "коммутатор",
+            "mechanism": "morphology"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "morphology"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "коммутатор",
+            "to": "category:network-switches",
+            "scope": "Network switches, not arbitrary networking software.",
+            "evidence_status": "brief_supplied",
+            "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+          }
+        ]
+      }
+    },
+    {
+      "query": "ноутбуки",
+      "seconds": 0.005092375096864998,
+      "understanding": {
+        "normalized": "ноутбуки",
+        "intent": "hardware_category",
+        "entities": [
+          {
+            "target": "category:notebooks",
+            "relation": "alias",
+            "scope": "Компьютеры > Ноутбуки; excludes power banks in Портативные компьютеры.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "notebooks",
+            "semantic_category": "notebooks",
+            "product_type": "электроника",
+            "product_keys": [
+              "url:https://store.softline.ru/iru/491028-125344/",
+              "url:https://store.softline.ru/hp/3xy57ea-acb-170339/",
+              "url:https://store.softline.ru/hp/7dd99ea-acb-254677/",
+              "url:https://store.softline.ru/hp/6hm04ea-acb-257778/",
+              "url:https://store.softline.ru/aquarius/specbuild-142937-432851/",
+              "url:https://store.softline.ru/lenovo/82x7004bps-436655/",
+              "url:https://store.softline.ru/lenovo/82rk013nrk-460304/",
+              "url:https://store.softline.ru/lenovo/83a100bvru-475627/",
+              "url:https://store.softline.ru/lenovo/21kh00smev-476180/",
+              "url:https://store.softline.ru/hp/8z4m8av-489135/",
+              "url:https://store.softline.ru/lenovo/21kh001eru-32g-491771/",
+              "url:https://store.softline.ru/asus/90nx0801-m00eu0-495888/",
+              "url:https://store.softline.ru/asus/90nb10n3-m02kz0-496397/",
+              "url:https://store.softline.ru/acer/nx-kdeer-00m-496935/",
+              "url:https://store.softline.ru/acer/nx-egyer-00r-496936/",
+              "url:https://store.softline.ru/asus/90nr0nj7-m001j0-498152/",
+              "url:https://store.softline.ru/asus/90nr0nn1-m00310-498943/",
+              "url:https://store.softline.ru/lenovo/21sg0033gq-501525/",
+              "url:https://store.softline.ru/lenovo/21sg003dgq-501526/",
+              "url:https://store.softline.ru/lenovo/21sg00h9gq-501527/",
+              "url:https://store.softline.ru/lenovo/21sh002vgq-501535/",
+              "url:https://store.softline.ru/lenovo/21sh0049gq-501536/",
+              "url:https://store.softline.ru/lenovo/21sh00jpgq-501537/",
+              "url:https://store.softline.ru/lenovo/21sh00jdfw-501538/",
+              "url:https://store.softline.ru/hp/a38bcet-bh5-501702/",
+              "url:https://store.softline.ru/lenovo/21sg00hagq-501743/",
+              "url:https://store.softline.ru/lenovo/21sh00jngq-501745/",
+              "url:https://store.softline.ru/lenovo/21sh0037gq-501747/",
+              "url:https://store.softline.ru/lenovo/21sg0034gq-501826/",
+              "url:https://store.softline.ru/lenovo/21sk0030gq-501853/",
+              "url:https://store.softline.ru/lenovo/21sk0027gq-503322/",
+              "url:https://store.softline.ru/msi/9s7-1587c1-617-504202/",
+              "url:https://store.softline.ru/gigabyte/3thk3kz893sd-504258/",
+              "url:https://store.softline.ru/gigabyte/3vhk3kz893sd-504261/",
+              "url:https://store.softline.ru/gigabyte/dxhg4kzcc4sd-509909/",
+              "url:https://store.softline.ru/lenovo/21sj0010gq-529712/",
+              "url:https://store.softline.ru/lenovo/21sj002agq-529720/",
+              "url:https://store.softline.ru/lenovo/21m5s09e00-529722/",
+              "url:https://store.softline.ru/asus/90nb14w1-m01z50-530901/",
+              "url:https://store.softline.ru/hp/a38bget-530949/",
+              "url:https://store.softline.ru/lenovo/21sk0030gq-531179/",
+              "url:https://store.softline.ru/dell/pro14-5653-532884/",
+              "url:https://store.softline.ru/lenovo/21mas04600-533072/",
+              "url:https://store.softline.ru/asus/90nx0801-m00eu0-538620/",
+              "url:https://store.softline.ru/graviton/149700-539400/",
+              "url:https://store.softline.ru/asus/90nb13y2-m02ft0-539692/",
+              "url:https://store.softline.ru/tecno/71005000824-541348/",
+              "url:https://store.softline.ru/acer/nx-jjjaa-004-541868/"
+            ],
+            "category_ids": [
+              "70824"
+            ],
+            "matched": "ноутбук",
+            "mechanism": "morphology"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "morphology"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "ноутбук",
+            "to": "category:notebooks",
+            "scope": "Компьютеры > Ноутбуки; excludes power banks in Портативные компьютеры.",
+            "evidence_status": "brief_supplied",
+            "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+          }
+        ]
+      }
+    },
+    {
+      "query": "",
+      "seconds": 1.3833981938660145e-05,
+      "understanding": {
+        "normalized": "",
+        "intent": "unknown",
+        "entities": [],
+        "constraints": {},
+        "mechanisms": [],
+        "sources": []
+      }
+    },
+    {
+      "query": "   ",
+      "seconds": 8.999952115118504e-06,
+      "understanding": {
+        "normalized": "",
+        "intent": "unknown",
+        "entities": [],
+        "constraints": {},
+        "mechanisms": [
+          "normalization"
+        ],
+        "sources": []
+      }
+    },
+    {
+      "query": "💡???",
+      "seconds": 1.3042008504271507e-05,
+      "understanding": {
+        "normalized": "",
+        "intent": "unknown",
+        "entities": [],
+        "constraints": {},
+        "mechanisms": [
+          "normalization"
+        ],
+        "sources": []
+      }
+    },
+    {
+      "query": "рецепт торта",
+      "seconds": 0.006456917035393417,
+      "understanding": {
+        "normalized": "рецепт торта",
+        "intent": "unknown",
+        "entities": [],
+        "constraints": {},
+        "mechanisms": [],
+        "sources": []
+      }
+    },
+    {
+      "query": "Astra Linux Common Edition",
+      "seconds": 0.0077523329528048635,
+      "understanding": {
+        "normalized": "astra linux common edition",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "group:121231",
+            "relation": "alias",
+            "scope": "Organiser preference for Special Edition; explicit editions remain distinct.",
+            "evidence_status": "catalog_documented",
+            "kind": "product",
+            "product_key": "group:121231",
+            "name": "Astra Linux Special Edition",
+            "matched": "astra linux",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {
+          "os": [
+            "Astra Linux"
+          ]
+        },
+        "mechanisms": [
+          "normalization",
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "astra linux",
+            "to": "group:121231",
+            "scope": "Organiser preference for Special Edition; explicit editions remain distinct.",
+            "evidence_status": "catalog_documented",
+            "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification."
+          }
+        ]
+      }
+    },
+    {
+      "query": "новая лицензия AnyDesk на 4 года для 22 пользователей",
+      "seconds": 0.004505792050622404,
+      "understanding": {
+        "normalized": "новая лицензия anydesk на 4 года для 22 пользователей",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:306539",
+            "name": "AnyDesk",
+            "matched": "anydesk",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {
+          "duration_months": 48,
+          "users": 22,
+          "license_type": "new"
+        },
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      }
+    },
+    {
+      "query": "КриптоПро CSP версии 5",
+      "seconds": 0.005272749927826226,
+      "understanding": {
+        "normalized": "криптопро csp версии 5",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "group:22268",
+            "relation": "alias",
+            "scope": "Group mixes 4.0 and 5.0; preserve explicit version as mandatory SKU constraint.",
+            "evidence_status": "catalog_documented",
+            "kind": "product",
+            "product_key": "group:22268",
+            "name": "Программа КриптоПро CSP 5.0",
+            "matched": "крипто про csp",
+            "mechanism": "normalization"
+          }
+        ],
+        "constraints": {
+          "version": "5"
+        },
+        "mechanisms": [
+          "normalization"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "крипто про csp",
+            "to": "group:22268",
+            "scope": "Group mixes 4.0 and 5.0; preserve explicit version as mandatory SKU constraint.",
+            "evidence_status": "catalog_documented",
+            "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification."
+          }
+        ]
+      }
+    },
+    {
+      "query": "zzqx-72819?!",
+      "seconds": 0.006137208081781864,
+      "understanding": {
+        "normalized": "zzqx 72819",
+        "intent": "unknown",
+        "entities": [],
+        "constraints": {},
+        "mechanisms": [
+          "normalization"
+        ],
+        "sources": []
+      }
+    },
+    {
+      "query": "AnyDsek",
+      "seconds": 0.005431041005067527,
+      "understanding": {
+        "normalized": "anydsek",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:306539",
+            "name": "AnyDesk",
+            "matched": "anydesk",
+            "mechanism": "typo"
+          },
+          {
+            "kind": "vendor",
+            "vendor": "AnyDesk",
+            "name": "AnyDesk",
+            "matched": "anydesk",
+            "mechanism": "typo"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "typo"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "anydesk",
+            "to": "group:306539",
+            "scope": "Product family; retain commercial licence conditions.",
+            "evidence_status": "catalog_documented",
+            "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification."
+          }
+        ]
+      }
+    },
+    {
+      "query": "CSP v5.0 для 17 устройств на 3 года продление",
+      "seconds": 0.005308208987116814,
+      "understanding": {
+        "normalized": "csp v5 0 для 17 устройств на 3 года продление",
+        "intent": "unknown",
+        "entities": [],
+        "constraints": {
+          "duration_months": 36,
+          "devices": 17,
+          "license_type": "renewal"
+        },
+        "mechanisms": [
+          "normalization"
+        ],
+        "sources": []
+      }
+    },
+    {
+      "query": "фыекф дштгч common edition на 17 устройств",
+      "seconds": 0.0043112499406561255,
+      "understanding": {
+        "normalized": "фыекф дштгч common edition на 17 устройств",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "group:121231",
+            "relation": "alias",
+            "scope": "Organiser preference for Special Edition; explicit editions remain distinct.",
+            "evidence_status": "catalog_documented",
+            "kind": "product",
+            "product_key": "group:121231",
+            "name": "Astra Linux Special Edition",
+            "matched": "astra linux",
+            "mechanism": "layout"
+          }
+        ],
+        "constraints": {
+          "devices": 17,
+          "os": [
+            "Astra Linux"
+          ]
+        },
+        "mechanisms": [
+          "layout"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "astra linux",
+            "to": "group:121231",
+            "scope": "Organiser preference for Special Edition; explicit editions remain distinct.",
+            "evidence_status": "catalog_documented",
+            "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification."
+          }
+        ]
+      }
+    },
+    {
+      "query": "коммутатор на 24 порта",
+      "seconds": 0.005095917033031583,
+      "understanding": {
+        "normalized": "коммутатор на 24 порта",
+        "intent": "hardware_category",
+        "entities": [
+          {
+            "target": "category:network-switches",
+            "relation": "alias",
+            "scope": "Network switches, not arbitrary networking software.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "network-switches",
+            "semantic_category": "network-switches",
+            "product_type": "электроника",
+            "product_keys": [],
+            "category_ids": [],
+            "matched": "коммутатор",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "коммутатор",
+            "to": "category:network-switches",
+            "scope": "Network switches, not arbitrary networking software.",
+            "evidence_status": "brief_supplied",
+            "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+          }
+        ]
+      }
+    },
+    {
+      "query": "office 2024 на 11 пользователей под macOS",
+      "seconds": 0.005583958001807332,
+      "understanding": {
+        "normalized": "office 2024 на 11 пользователей под macos",
+        "intent": "unknown",
+        "entities": [],
+        "constraints": {
+          "year": 2024,
+          "users": 11,
+          "os": [
+            "macOS"
+          ]
+        },
+        "mechanisms": [
+          "normalization"
+        ],
+        "sources": []
+      }
+    }
+  ]
+}

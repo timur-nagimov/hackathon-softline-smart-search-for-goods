@@ -35,10 +35,13 @@ _TERM = (
 # last endpoint. This view is only for constraints; identity/display text is kept.
 _OPTICAL_NUMBER = r"\d+(?:[.,]\d+)?"
 _OPTICAL_UNIT = r"(?:mm|мм|nm|нм)\b"
+# NFKC maps the nonbreaking hyphen to U+2010, not ASCII '-'. Keep
+# Unicode hyphens/dashes and tilde range notation inside the unit-bound span.
+_OPTICAL_RANGE = r"[-‐‑‒–—―−~∼〜]"
 _OPTICAL_MEASUREMENT = (
     rf"(?<![\d.,]){_OPTICAL_NUMBER}\s*"
     rf"(?:{_OPTICAL_UNIT}\s*)?"
-    rf"(?:[-–—−]\s*{_OPTICAL_NUMBER}\s*)?{_OPTICAL_UNIT}"
+    rf"(?:{_OPTICAL_RANGE}\s*{_OPTICAL_NUMBER}\s*)?{_OPTICAL_UNIT}"
 )
 _VERSION_MARKER = r"\b(?:версия|версии|version)\s*"
 _LICENSE_NOUN = r"(?:лиценз\w*|license)"

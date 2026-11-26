@@ -78,3 +78,41 @@ The archived full `bash scripts/check.sh` run passed ruff and all 1,463 tests in
 136.67 seconds after fetching and merging `origin/main` (already up to date).
 The empty-selection control exited 5 with 94 deselections; the missing-file error
 control exited 4 with no tests run. These controls are failures, not audit passes.
+
+## Review follow-up (2026-11-26, S-1142 rejection)
+
+The initial audit missed two validation boundaries. Its passing counts above are
+historical observations, not proof that all malformed inputs were covered.
+
+First, an unquoted YAML scalar `verified_on: 2026-02-30` fails inside PyYAML's
+timestamp constructor, before the record date validator can attach the filename.
+The new `raw-invalid-date` regression writes literal YAML, avoiding `safe_dump`'s
+automatic quoting of date strings. Both files and all three public entry points
+must now reject this input with a filename-specific `ValueError`. Raw syntax and
+unknown-tag controls also exercise parser/construction errors, preserving their
+original exceptions as causes. A subsequent valid quoted date restores loading
+and public responses without clearing caches.
+
+Second, optional fields consumed by runtime were not type checked. The new
+`nonstring-mechanism`, `nonstring-vendor` and `nonlist-product-keys` controls cover
+the review's list/list/integer examples. Additional empty/blank mechanism and
+empty/blank/nonstring list member controls check these same boundaries. Present
+`mechanism` values must be nonblank strings, `vendor` values must be strings, and
+`product_keys` values must be lists of nonblank strings. Missing optional fields
+remain optional; valid empty vendor strings and empty product-key lists remain
+accepted. Named vendor, transliteration and custom string mechanism acceptance
+controls also pass through public understanding/suggestions.
+
+Before these fixes, the first expanded run had 54 failures and 94 passes. After
+the fixes and acceptance controls, the audit plus existing understanding tests
+passed all 239 cases (168 loader audit cases and 71 existing understanding cases).
+The loader audit contains 156 malformed/recovery combinations, 8 valid optional
+controls, the 3 existing A1 cases and 1 build compatibility case. No assertions
+were weakened or skipped. Minimal fixes remain in `src/search/knowledge.py`;
+public signatures, valid data, provenance copies and cache keys are unchanged.
+
+The first merged full check after this follow-up passed 1,757 tests but failed
+one unrelated current-audit prose control: its global ban on substring `497`
+matched timestamp `2026-11-26T14:29:08.154977+00:00`. All loader cases passed;
+the affected full-suggestion module also passed all 12 tests in isolation.
+This failed full run is not recorded as a successful project check.

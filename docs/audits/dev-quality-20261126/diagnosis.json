@@ -1,0 +1,169 @@
+{
+  "policy": "Primary dated diagnostic grouping, not production rules or additive fix-impact estimates",
+  "rows": [
+    {
+      "query_id": "q-181088b4b1b68a8b",
+      "group": "M"
+    },
+    {
+      "query_id": "q-1e5ef27f8a3d7b82",
+      "group": "A"
+    },
+    {
+      "query_id": "q-2196f88ccc48120b",
+      "group": "T"
+    },
+    {
+      "query_id": "q-225c81f4a7d20a79",
+      "group": "A"
+    },
+    {
+      "query_id": "q-22e3b83d772f5d9c",
+      "group": "F"
+    },
+    {
+      "query_id": "q-2a682801fc6698ab",
+      "group": "G"
+    },
+    {
+      "query_id": "q-2d2e273047f1a917",
+      "group": "P"
+    },
+    {
+      "query_id": "q-31381925da0b6ea0",
+      "group": "L"
+    },
+    {
+      "query_id": "q-3f21779ea9907ddf",
+      "group": "root-ID"
+    },
+    {
+      "query_id": "q-4338e0419ce90e66",
+      "group": "A"
+    },
+    {
+      "query_id": "q-4c14e4b78da4a019",
+      "group": "F"
+    },
+    {
+      "query_id": "q-5cb3df0276b4e412",
+      "group": "L"
+    },
+    {
+      "query_id": "q-620ad521df123d52",
+      "group": "T"
+    },
+    {
+      "query_id": "q-637b72b69243a23a",
+      "group": "F"
+    },
+    {
+      "query_id": "q-6608167fd131ae77",
+      "group": "F"
+    },
+    {
+      "query_id": "q-6db2ad34fbb190fd",
+      "group": "A"
+    },
+    {
+      "query_id": "q-7433aa089b89b238",
+      "group": "F"
+    },
+    {
+      "query_id": "q-7c2a02d1abb9074e",
+      "group": "A"
+    },
+    {
+      "query_id": "q-817b396c0580149b",
+      "group": "F"
+    },
+    {
+      "query_id": "q-820cc58495be201b",
+      "group": "L"
+    },
+    {
+      "query_id": "q-846413694275c41a",
+      "group": "M"
+    },
+    {
+      "query_id": "q-883c0915e7c7ed07",
+      "group": "A"
+    },
+    {
+      "query_id": "q-9ef4488faf05b706",
+      "group": "A"
+    },
+    {
+      "query_id": "q-a3077dec46e50b12",
+      "group": "G"
+    },
+    {
+      "query_id": "q-a383671ece87ac59",
+      "group": "F"
+    },
+    {
+      "query_id": "q-b075d6e40ccc96f2",
+      "group": "M"
+    },
+    {
+      "query_id": "q-b7cda69caea34876",
+      "group": "L"
+    },
+    {
+      "query_id": "q-b9a3452e548299ad",
+      "group": "M"
+    },
+    {
+      "query_id": "q-cb4ba6e61bda9610",
+      "group": "F"
+    },
+    {
+      "query_id": "q-cfa9f4cd56c6acf1",
+      "group": "A"
+    },
+    {
+      "query_id": "q-d33c8ed4d25c5434",
+      "group": "A"
+    },
+    {
+      "query_id": "q-d7fa585e1441cec2",
+      "group": "M"
+    },
+    {
+      "query_id": "q-da0ef5dcf6c62181",
+      "group": "A"
+    },
+    {
+      "query_id": "q-e30908c39edd6815",
+      "group": "M"
+    },
+    {
+      "query_id": "q-e3bd8671e05c4366",
+      "group": "root-ID"
+    },
+    {
+      "query_id": "q-e69fac8c12800259",
+      "group": "root-ID"
+    },
+    {
+      "query_id": "q-e7a57e6fee3aedb1",
+      "group": "S"
+    },
+    {
+      "query_id": "q-e7bd6113b0f9bc1e",
+      "group": "A"
+    },
+    {
+      "query_id": "q-f1bb4d5f4c275a8f",
+      "group": "A"
+    },
+    {
+      "query_id": "q-fbea65d031a5f243",
+      "group": "M"
+    },
+    {
+      "query_id": "q-fd894732cb323d00",
+      "group": "A"
+    }
+  ]
+}

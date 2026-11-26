@@ -1,0 +1,243 @@
+{
+  "entry": "search.rank.search, exact genuine four-product subset; full12538 FTS controls also observed separately",
+  "records": [
+    {
+      "query": "scad kristall",
+      "understanding": {
+        "normalized": "scad kristall",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:254115",
+            "name": "SCAD",
+            "matched": "scad",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "exact"
+        ],
+        "sources": []
+      },
+      "results": [
+        {
+          "product_key": "group:254115",
+          "name": "SCAD",
+          "relevant": true,
+          "section": "Точное совпадение"
+        },
+        {
+          "product_key": "group:33800",
+          "name": "SCAD Кристалл",
+          "relevant": false,
+          "section": "Популярное в категории"
+        },
+        {
+          "product_key": "group:33803",
+          "name": "SCAD Арбат",
+          "relevant": false,
+          "section": "Популярное в категории"
+        },
+        {
+          "product_key": "group:33818",
+          "name": "SCAD Декор",
+          "relevant": false,
+          "section": "Популярное в категории"
+        }
+      ]
+    },
+    {
+      "query": "scad dekor",
+      "understanding": {
+        "normalized": "scad dekor",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:254115",
+            "name": "SCAD",
+            "matched": "scad",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "exact"
+        ],
+        "sources": []
+      },
+      "results": [
+        {
+          "product_key": "group:254115",
+          "name": "SCAD",
+          "relevant": true,
+          "section": "Точное совпадение"
+        },
+        {
+          "product_key": "group:33800",
+          "name": "SCAD Кристалл",
+          "relevant": false,
+          "section": "Популярное в категории"
+        },
+        {
+          "product_key": "group:33803",
+          "name": "SCAD Арбат",
+          "relevant": false,
+          "section": "Популярное в категории"
+        },
+        {
+          "product_key": "group:33818",
+          "name": "SCAD Декор",
+          "relevant": false,
+          "section": "Популярное в категории"
+        }
+      ]
+    },
+    {
+      "query": "SCAD Кристалл",
+      "understanding": {
+        "normalized": "scad кристалл",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:33800",
+            "name": "SCAD Кристалл",
+            "matched": "scad кристалл",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "results": [
+        {
+          "product_key": "group:33800",
+          "name": "SCAD Кристалл",
+          "relevant": true,
+          "section": "Точное совпадение"
+        },
+        {
+          "product_key": "group:33803",
+          "name": "SCAD Арбат",
+          "relevant": false,
+          "section": "Популярное в категории"
+        },
+        {
+          "product_key": "group:33818",
+          "name": "SCAD Декор",
+          "relevant": false,
+          "section": "Популярное в категории"
+        },
+        {
+          "product_key": "group:254115",
+          "name": "SCAD",
+          "relevant": false,
+          "section": "Популярное в категории"
+        }
+      ]
+    },
+    {
+      "query": "SCAD Декор",
+      "understanding": {
+        "normalized": "scad декор",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:33818",
+            "name": "SCAD Декор",
+            "matched": "scad декор",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "results": [
+        {
+          "product_key": "group:33818",
+          "name": "SCAD Декор",
+          "relevant": true,
+          "section": "Точное совпадение"
+        },
+        {
+          "product_key": "group:33800",
+          "name": "SCAD Кристалл",
+          "relevant": false,
+          "section": "Популярное в категории"
+        },
+        {
+          "product_key": "group:33803",
+          "name": "SCAD Арбат",
+          "relevant": false,
+          "section": "Популярное в категории"
+        },
+        {
+          "product_key": "group:254115",
+          "name": "SCAD",
+          "relevant": false,
+          "section": "Популярное в категории"
+        }
+      ]
+    },
+    {
+      "query": "SCAD",
+      "understanding": {
+        "normalized": "scad",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:254115",
+            "name": "SCAD",
+            "matched": "scad",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "results": [
+        {
+          "product_key": "group:254115",
+          "name": "SCAD",
+          "relevant": true,
+          "section": "Точное совпадение"
+        },
+        {
+          "product_key": "group:33800",
+          "name": "SCAD Кристалл",
+          "relevant": false,
+          "section": "Популярное в категории"
+        },
+        {
+          "product_key": "group:33803",
+          "name": "SCAD Арбат",
+          "relevant": false,
+          "section": "Популярное в категории"
+        },
+        {
+          "product_key": "group:33818",
+          "name": "SCAD Декор",
+          "relevant": false,
+          "section": "Популярное в категории"
+        }
+      ]
+    }
+  ]
+}

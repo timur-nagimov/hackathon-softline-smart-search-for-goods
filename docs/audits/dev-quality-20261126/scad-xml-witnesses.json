@@ -1,0 +1,82 @@
+[
+  {
+    "product_key": "group:254115",
+    "name": "SCAD",
+    "vendor": "SCAD Soft",
+    "product_type": "софт",
+    "raw_offer": {
+      "sku": "310629",
+      "group_id": "254115",
+      "name": "SCAD Soft SCAD (дополнительные функции комплекса), Вычисление спектров ответа",
+      "url": "https://store.softline.ru/scad-soft/-310629/",
+      "category_id": "5768"
+    },
+    "category_ids": [
+      "5768"
+    ],
+    "category_path": [
+      "Программы САПР и ГИС",
+      "Базовые программы"
+    ]
+  },
+  {
+    "product_key": "group:33800",
+    "name": "SCAD Кристалл",
+    "vendor": "SCAD Soft",
+    "product_type": "софт",
+    "raw_offer": {
+      "sku": "525221",
+      "group_id": "33800",
+      "name": "SCAD Soft SCAD Кристалл (коробочная версия),",
+      "url": "https://store.softline.ru/scad-soft/-525221/",
+      "category_id": "6718"
+    },
+    "category_ids": [
+      "6718"
+    ],
+    "category_path": [
+      "Программы САПР и ГИС",
+      "Строительное программное обеспечение"
+    ]
+  },
+  {
+    "product_key": "group:33818",
+    "name": "SCAD Декор",
+    "vendor": "SCAD Soft",
+    "product_type": "софт",
+    "raw_offer": {
+      "sku": "525217",
+      "group_id": "33818",
+      "name": "SCAD Soft SCAD Декор (коробочная версия),",
+      "url": "https://store.softline.ru/scad-soft/-525217/",
+      "category_id": "6718"
+    },
+    "category_ids": [
+      "6718"
+    ],
+    "category_path": [
+      "Программы САПР и ГИС",
+      "Строительное программное обеспечение"
+    ]
+  },
+  {
+    "product_key": "group:33803",
+    "name": "SCAD Арбат",
+    "vendor": "SCAD Soft",
+    "product_type": "софт",
+    "raw_offer": {
+      "sku": "525215",
+      "group_id": "33803",
+      "name": "SCAD Soft SCAD Арбат (коробочная версия),",
+      "url": "https://store.softline.ru/scad-soft/-525215/",
+      "category_id": "6718"
+    },
+    "category_ids": [
+      "6718"
+    ],
+    "category_path": [
+      "Программы САПР и ГИС",
+      "Строительное программное обеспечение"
+    ]
+  }
+]

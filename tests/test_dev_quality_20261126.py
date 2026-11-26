@@ -3,6 +3,7 @@
 import hashlib
 import importlib.util
 import json
+from math import fsum
 from pathlib import Path
 
 import pytest
@@ -10,7 +11,7 @@ from fastapi.testclient import TestClient
 
 from search.api import create_app
 from search.feed import parse_feed
-from search.metrics import evaluate
+from search.metrics import METRICS, evaluate
 from search.models import Product
 from search.rank import search
 
@@ -171,3 +172,46 @@ def test_a2_complete_transliterated_product_beats_short_exact_product(
     assert result["understanding"]["intent"] == "product"
     assert result["results"][0]["product_key"] == key
     assert result["results"][0]["relevant"] is True
+
+
+def test_a1_published_ledger_accounts_for_every_dev_observation():
+    report = json.loads((HARNESS.parent / "report.json").read_text())
+    rows = audit.read_dev(HARNESS.parents[3] / "data/eval/queries.csv")
+    audit.validate_rows(rows, 466)
+    assert len(report["outcomes"]) == 466
+    assert [o["query_id"] for o in report["outcomes"]] == [r["query_id"] for r in rows]
+    assert hashlib.sha256(audit.encoded(rows)).hexdigest() == (
+        report["provenance"]["dev_rows_sha256"]
+    )
+    commitment = []
+    for row, outcome in zip(rows, report["outcomes"], strict=True):
+        assert all(outcome[field] == value for field, value in row.items())
+        assert outcome["metrics"] == report["metrics"]["per_query"][row["query_id"]]
+        assert outcome["metrics"]["observed"] is True
+        assert outcome["metrics"]["intent_accuracy"] == float(
+            outcome["intent"] == outcome["predicted_intent"]
+        )
+        commitment.append([outcome["query_id"], outcome["response_sha256"]])
+    assert hashlib.sha256(audit.encoded(commitment)).hexdigest() == (
+        report["provenance"]["response_digests_sha256"]
+    )
+    for metric in METRICS:
+        values = [o["metrics"][metric] for o in report["outcomes"]
+                  if o["metrics"][metric] is not None]
+        assert report["metrics"]["aggregate"]["denominators"][metric] == len(values)
+        assert report["metrics"]["aggregate"][metric] == fsum(values) / len(values)
+
+
+def test_a2_root_id_and_ancestry_name_have_distinct_official_semantics(genuine_products):
+    """Synthetic metric rows on a genuine product; no frozen-label correction."""
+    product = next(p for p in genuine_products if p.product_key == "group:391338")
+    assert "Офисные программы" in product.category_path
+    assert "872" not in product.category_ids
+    row = {**synthetic_row(), "expected_product_keys": "", "expected_category": "872"}
+    response = {"results": [{"product_key": product.product_key, "relevant": True}]}
+    catalog = {product.product_key: product.to_dict()}
+    literal = evaluate([row], {row["query_id"]: response}, products=catalog)["aggregate"]
+    assert literal["hit_at_1"] == 0 and literal["denominators"]["ndcg_at_10"] == 0
+    named = {**row, "expected_category": "Офисные программы"}
+    ancestry = evaluate([named], {row["query_id"]: response}, products=catalog)["aggregate"]
+    assert ancestry["hit_at_1"] == 1 and ancestry["denominators"]["ndcg_at_10"] == 1

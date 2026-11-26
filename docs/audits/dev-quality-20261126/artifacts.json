@@ -1,0 +1,18 @@
+{
+  "policy": "Dated evidence commitments; raw complete responses remain ignored, expected source handoff messages1862/2257",
+  "files": {
+    "source-verification.json": "d91fe5d347d014d2a93cb2041e4ce26d394b774c500c4671557ad8da0c1a5230",
+    "scad-source-products.json": "eb141708edd8a0c694cb6c577ed4a9438102bfd6564eb9aefeddbcd1d80d935b",
+    "report.json": "3a20d379adc4a0e00d780a2f3470241749892f54f996bcd254d91cb328541a5e",
+    "scad-xml-witnesses.json": "2b0afb35f2f80afa7bfc2321782b812603628b215b69ff5cc919a98e38968691",
+    "README.md": "81b77007da4d1a77c82598324d2940866a637c00c5b7e50d9375ccdaaf26daf7",
+    "replay.py": "580e017eca5d9bdd7c8a6b659d9c86146dca2e5120ec9fb634e770d76cc0354d",
+    "novel-probes.json": "72725b043815d215655a85d33731f21979f76af7b32ccec28f1938f0fdcf5ab3",
+    "verify.py": "63eb1db0c820c8bb60cb1dcdaf923841100aa7513ac0743f4266bc4f0d1b07b3",
+    "diagnosis.json": "9ace03cbc8bdcd32be0a35efbfaf3f8d04b0ee600876b602ac8e3de618c3d492"
+  },
+  "raw_response_path": "data/dev-quality-20261126/run-196a81c/responses.jsonl.gz",
+  "raw_response_sha256": "6a301f7b3b5b21209d657cfc89868dd4f89e31e77cc049e6ec85ce8e0a480006",
+  "source_snapshot_exactly_matches_full_catalog": true,
+  "xml_witness_identity_and_first_sku_equal": true
+}

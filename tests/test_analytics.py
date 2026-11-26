@@ -75,6 +75,22 @@ def test_a1_unobserved_and_no_answer_do_not_become_failure_analyses(products, me
     assert not html.fromstring(report).xpath("//article[@class='failure']")
 
 
+def test_empty_rerun_does_not_inherit_populated_report_conclusions(products, metrics):
+    populated = html.fromstring(render_report(products, metrics))
+    assert len(populated.xpath("//article[@class='failure']")) == 12
+    empty = html.fromstring(render_report([], None, source_population="full_catalog"))
+    assert "Продуктов: 0; вариантов: 0" in empty.xpath("//header")[0].text_content()
+    assert not empty.xpath("//article[@class='failure']")
+    queries = empty.get_element_by_id("queries").text_content()
+    assert "метрики и состав корпуса не переданы" in queries
+    assert "минимум 10" in empty.get_element_by_id("failures").text_content()
+    financial = empty.get_element_by_id("financial").text_content()
+    assert "Недоступно" in financial
+    assert '"known_count": 0' in financial
+    assert '"mean": null' in financial
+    assert "200.00 … 400.00" not in financial
+
+
 def test_a1_no_answer_observations_are_not_judged_failures(products, metrics):
     for system in ("engine", "naive", "website"):
         for record in metrics["quality"]["datasets"]["v1"]["splits"]["test"][

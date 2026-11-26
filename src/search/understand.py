@@ -108,7 +108,7 @@ def _purchase_text(query: str) -> str:
 def _identity(query: str) -> str:
     """Remove purchase qualifiers, retaining unknown edition/plan identifiers."""
     text = _purchase_text(query)
-    text = re.sub(r"\b(?:версия|версии|version)\s+\d+\b", " ", text)
+    text = re.sub(r"\b(?:версия|версии|version)\s+\d+(?:\.\d+)*\b", " ", text)
     text = re.sub(r"\b(?:20\d{2}|\d+\.\d+(?:\.\d+)*)\b", " ", text)
     return " ".join(word for word in text.split() if word not in _STOP)
 
@@ -300,13 +300,30 @@ def _family_label(text: str) -> str:
     return " ".join(word for word in words if word not in stop)
 
 
-def _correct_edition_marker(query: str, rows: list[dict], products: Sequence[Product]) -> str:
+def _edition_context_tail(text: str, preserved_constraints: dict) -> str:
+    """Remove parsed number spans for syntax matching, never from the request.
+
+    A year or purchased release before the edition label does not invalidate the
+    known family. Unparsed numbers and unrelated words still block correction.
+    """
+    constraints = {**preserved_constraints, **_constraints(text)}
+    text = _without_version_marker(text)
+    for key in ("version", "year"):
+        if (value := constraints.get(key)) is not None:
+            text = re.sub(rf"(?<![\w.]){re.escape(str(value))}(?![\w.])", " ", text)
+    return normalize(text)
+
+
+def _correct_edition_marker(
+    query: str, rows: list[dict], products: Sequence[Product], preserved_constraints: dict,
+) -> str:
     """Repair one marker edit only after a sourced prefix and a separate label.
 
     This corrects syntax, never the requested edition label. Ordinary words and
     unrecognized product prefixes cannot acquire an edition constraint this way.
     """
     words = query.split()
+    constraints = {**_constraints(query), **preserved_constraints}
     for index in range(2, len(words)):
         word = words[index]
         if re.fullmatch(_EDITION_MARKER, word):
@@ -320,7 +337,7 @@ def _correct_edition_marker(query: str, rows: list[dict], products: Sequence[Pro
             continue
         # Literal catalogue evidence wins even when its spelling resembles a
         # marker typo. Repair syntax only when it does not replace a real name.
-        year = _constraints(query).get("year")
+        year = constraints.get("year")
         if any(
             _identity(_display_identity(product.name)) == _identity(_display_identity(query))
             and (not year or str(year) in normalize(product.name).split())
@@ -329,14 +346,18 @@ def _correct_edition_marker(query: str, rows: list[dict], products: Sequence[Pro
             return query
         prefix = " ".join(words[: index - 1])
         prefixes = [prefix]
-        if platform := re.search(r"\b(?:на|под|для|on|under)\s+(.+)$", prefix):
-            if _constraints(platform[1]).get("os"):
-                prefixes.append(platform[1])
+        # Product labels can themselves contain prepositions. Inspect every
+        # later clause; a sourced OS prefix must validate the selected context.
+        for platform in re.finditer(r"\b(?:на|под|для|on|under)\s+", prefix):
+            context = prefix[platform.end() :]
+            if _constraints(context).get("os"):
+                prefixes.append(context)
         if any(
             row["type"] in {"alias", "slang"}
             and row["target"].startswith(("family:", "group:"))
             and any(
-                (match := _family_suffix(context, normalize(row["source"]))) and not match[0]
+                (match := _family_suffix(context, normalize(row["source"])))
+                and not _edition_context_tail(match[0], constraints)
                 for context in prefixes
             )
             for row in rows
@@ -416,7 +437,7 @@ def _qualified_families(
         tail = re.split(
             r"\b(?:для (?:отдел\w*|задач\w*)|for (?:department|task)\b)", tail, maxsplit=1
         )[0]
-        qualifier = _family_label(tail)
+        qualifier = _family_label(_edition_context_tail(tail, constraints))
         year = constraints.get("year")
         if not qualifier and not year:
             # A complete specific sourced family (e.g. a named plan) may itself
@@ -738,7 +759,7 @@ def _understand(
 ) -> QueryUnderstanding:
     normalized = normalize(query)
     rows = load_knowledge(knowledge_dir) if query.strip() else []
-    interpreted = _correct_edition_marker(normalized, rows, products)
+    interpreted = _correct_edition_marker(normalized, rows, products, preserved_constraints or {})
     result = QueryUnderstanding(
         normalized, constraints={**_constraints(interpreted), **(preserved_constraints or {})}
     )

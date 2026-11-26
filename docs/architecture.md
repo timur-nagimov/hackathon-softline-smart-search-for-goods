@@ -119,6 +119,10 @@ whose specific sourced family/edition/plan or year is absent from the supplied c
 It retains the interpreted spelling after layout or bounded edition-marker repair and omits
 recognized purchase/platform clauses. It does not assert a correction of unknown plan labels.
 The parsed version syntax word is omitted while its identity number remains.
+Edition syntax matching may cross complete parsed version/year spans, including constraints
+preserved through layout correction, without changing their values in the interpreted request.
+Platform context is checked across all clauses: a preposition inside a product name cannot
+hide a later sourced OS clause, whose edition remains separate as `os_edition`.
 Unknown text, broad families/categories and valid or exact historical identities omit it.
 Version, year, edition, OS, term and capacity constraints remain independently available.
 This key is identity metadata, not a SKU constraint: rank checks it before lexical/FTS

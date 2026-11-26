@@ -339,7 +339,9 @@ def test_a4_neutral_multiple_clauses_preserve_product(neutral, fts, label, prepo
         "year": 2024, "license_type": "new", "users": 7, "duration_months": 24,
         "os": ["Astra Linux"], "os_edition": "common edition",
     }
-    assert {e["product_key"] for e in response["understanding"]["entities"]} == {product.product_key}
+    assert {e["product_key"] for e in response["understanding"]["entities"]} == {
+        product.product_key,
+    }
     assert response["results"][0]["product_key"] == product.product_key
     assert response["results"][0]["relevant"]
 

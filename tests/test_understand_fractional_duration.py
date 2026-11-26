@@ -107,6 +107,15 @@ def test_b1_malformed_exponents_cannot_supply_version_or_suffix_term(entry, valu
         assert response["results"][0]["constraint_status"]["version"] == "match"
 
 
+def test_b1_exponent_lexical_boundaries_preserve_unrelated_native_version():
+    for marker in ["e", " e ", "ee"]:
+        for exponent in ["", "- 1", "--1", "-1 5", "1e - 2", "−1 5.25"]:
+            term = f"for 2.75{marker}{exponent} years"
+            product = "Prism Ledger v03.009.07"
+            for query in [f"{term} {product}", f"{product} {term}"]:
+                assert understand(query, []).constraints == {"version": "03.009.07"}
+
+
 @pytest.mark.parametrize("version", ["5.0", "03.009.07"])
 @pytest.mark.parametrize("term", ["на 0.25 года", "for 1,25 years", "на 2.75 года"])
 @pytest.mark.parametrize("order", ["before", "after"])

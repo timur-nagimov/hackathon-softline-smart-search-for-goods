@@ -135,17 +135,20 @@ def create_app(
 
     app = FastAPI(title="Умный поиск Softline", lifespan=lifespan)
 
+    def asset_path(name: str) -> Path:
+        target = (web / name).resolve()
+        if not target.is_relative_to(web) or not target.is_file():
+            raise HTTPException(404)
+        return target
+
     @app.get("/", response_class=HTMLResponse)
     def landing():
-        page = (web / "index.html").read_text(encoding="utf-8")
+        page = asset_path("index.html").read_text(encoding="utf-8")
         label = html.escape(app.state.catalog["label"])
         return page.replace("<main>", f'<main><p role="note" class="catalog-note">{label}</p>', 1)
 
     def asset(name: str):
-        target = (web / name).resolve()
-        if not target.is_relative_to(web) or not target.is_file():
-            raise HTTPException(404)
-        return FileResponse(target)
+        return FileResponse(asset_path(name))
 
     @app.get("/app.js")
     def javascript():

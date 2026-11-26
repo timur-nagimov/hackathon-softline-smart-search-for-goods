@@ -7,15 +7,14 @@ import shutil
 import sqlite3
 import subprocess
 import sys
-from concurrent.futures import ThreadPoolExecutor
-from http.client import HTTPConnection
-from http.server import HTTPServer
 from pathlib import Path
 
 import pytest
+from fastapi.testclient import TestClient
 
 from search import PROJECT_ROOT, project_path
-from search.demo import LandingHandler, landing_response, main
+from search.api import create_app
+from search.demo import main
 from search.models import Category, Product, QueryUnderstanding, Variant
 
 
@@ -117,20 +116,24 @@ def test_default_paths_do_not_depend_on_cwd(tmp_path, monkeypatch):
     assert project_path(tmp_path / "catalog.json") == tmp_path / "catalog.json"
 
 
-def test_smoke_prints_shared_landing_response_without_binding_socket(capsys, monkeypatch):
+def test_smoke_prints_real_landing_and_api_without_binding_socket(capsys, monkeypatch):
     def forbidden_server(*args, **kwargs):
         pytest.fail("--smoke must not create a server")
 
-    monkeypatch.setattr("search.demo.HTTPServer", forbidden_server)
-    status, headers, body = landing_response()
-    assert status == 200
-    assert headers["Content-Type"] == "text/html; charset=utf-8"
-    assert int(headers["Content-Length"]) == len(body)
+    monkeypatch.setattr("search.demo.uvicorn.run", forbidden_server)
+    with TestClient(create_app()) as client:
+        response = client.get("/")
+        assert response.status_code == 200
+        assert response.headers["Content-Type"] == "text/html; charset=utf-8"
+        assert int(response.headers["Content-Length"]) == len(response.content)
     main(["--smoke", "--port", "8127"])
     output = capsys.readouterr().out
-    assert "HTTP/1.0 200 OK" in output
-    assert body.decode("utf-8") in output
-    assert "<title>Умный поиск Softline</title>" in output
+    assert "HTTP/1.1 200 OK" in output
+    assert response.text in output
+    assert "<title>Софтлайн · Умный поиск</title>" in output
+    assert "GET /search?q=сервер: 200" in output
+    assert "GET /suggest?q=аст: 200" in output
+    assert "http://127.0.0.1:8127/" in output
 
 
 def test_demo_script_forwards_smoke_from_another_directory(tmp_path):
@@ -142,31 +145,25 @@ def test_demo_script_forwards_smoke_from_another_directory(tmp_path):
         timeout=30,
     )
     assert result.returncode == 0, result.stderr
-    assert "HTTP/1.0 200 OK" in result.stdout
+    assert "HTTP/1.1 200 OK" in result.stdout
     assert "Сценарий:" in result.stdout
+    assert "http://127.0.0.1:8127/" in result.stdout
+    assert "GET /search?q=сервер: 200" in result.stdout
+    assert "GET /suggest?q=аст: 200" in result.stdout
 
 
 @pytest.mark.parametrize(
     ("path", "status"), [("/", 200), ("/?source=test", 200), ("/missing", 404)]
 )
-def test_landing_serves_one_real_http_request_then_closes(path, status):
-    # One request per server; both thread and listening socket close before the test returns.
-    with HTTPServer(("127.0.0.1", 0), LandingHandler) as server:
-        server.timeout = 3
-        with ThreadPoolExecutor(max_workers=1) as executor:
-            handled = executor.submit(server.handle_request)
-            connection = HTTPConnection("127.0.0.1", server.server_port, timeout=3)
-            try:
-                connection.request("GET", path)
-                response = connection.getresponse()
-                body = response.read()
-                assert response.status == status
-                if status == 200:
-                    assert body == landing_response()[2]
-                    assert response.getheader("Content-Type") == "text/html; charset=utf-8"
-            finally:
-                connection.close()
-            handled.result(timeout=5)
+def test_landing_serves_real_asgi_request_then_closes(path, status):
+    # The skeleton's stdlib HTTP transport is superseded by the real FastAPI app.
+    with TestClient(create_app()) as client:
+        response = client.get(path)
+        assert response.status_code == status
+        if status == 200:
+            assert "<title>Софтлайн · Умный поиск</title>" in response.text
+            assert response.headers["Content-Type"] == "text/html; charset=utf-8"
+    assert client.portal is None
 
 
 def test_asset_root_override_in_fresh_process(tmp_path):

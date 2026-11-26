@@ -72,6 +72,7 @@ def test_transforms_preserve_version_components():
     ],
 )
 def test_public_understanding_retains_version_before_entity_selection(query, name, expected):
+    assert understand(query, []).constraints == expected
     product = Product("synthetic:version-boundary", name)
     result = understand(query, [product])
     assert result.constraints == expected

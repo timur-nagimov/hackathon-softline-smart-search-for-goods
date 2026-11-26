@@ -20,9 +20,42 @@ This later documentation/transport commit changes no source or tests. T-1345
 owns independent reconstruction and receipt; producer originals remain until
 that ACK. Historical S-1304 evidence below remains separate and immutable.
 
-The corrected final `scripts/check.sh` has **not run yet**. Resource scheduling
-3400/3402 holds it for explicit re-admission after the unchanged archive-test
-memory diagnostic; the historical check below is not a corrected-tree pass.
+The corrected final `scripts/check.sh` has **not run yet**. The latest task
+amendment and lead messages 4245/4259 supersede scheduling hold 3400/3402 and
+admit one unfiltered canonical on actual R1002 after idle/process preflight.
+The historical check below is not a corrected-tree pass.
+
+Attempt e2-a2 integrated current main `dad92d3` at
+`d47b33d109ce8d0bc246b2b71c19c03cefc805ba`, including the reviewed archive memory
+repair, runner recovery, analytics and feed fixes. The two owned production files
+and `tests/test_negation_retrieval.py` remain byte-identical to closed capture
+`b63759f`; the capture is reused without a new DEV measurement. The merged
+T-1356 transport directory exactly matches origin/main (Git tree
+`163834167cff426d1b02821c91cf0d426e5db33f`); it is no longer owned by this task.
+All nine payload sizes/full hashes match the independently recorded producer
+pins, and the retained comparison still reports 466 equal pairs and 32 controls.
+Lead standing message 4268 reports T-1345's actual consumer receipt ACK 4247,
+closing corrected-source custody. The previous attempt's ignored producer path
+is absent in this checkout; the merged exact transport and verified stable
+custody preserve the closed evidence. No recapture or recompression was done.
+
+The actual hostname is `10.211.59.139-vpn.dhcp.yndx.net`; cwd is
+`/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1232-e2-a2`.
+The preflight at 2026-11-26 23:53:11 UTC identified runner ancestor PID 27403,
+no heavy check/capture process, and 650,428,416 idle runner RSS bytes, below the
+2,000,000,000-byte admission ceiling. The existing locked virtual environment
+is usable; no installation or dependency change is needed.
+
+The external guard in ignored `data/negation-check/guard.py` samples PID/parent/RSS
+and process-group membership every 0.5 seconds. It counts each PID once for the
+check tree and once for the union of runner/check trees, including surviving
+check-group members. Exact decimal limits are 7,000,000,000 check bytes and
+8,000,000,000 union bytes; timeout is 900 seconds. A threshold stop or timeout
+is incomplete and will not trigger a retry. The guard records all tracked input
+SHA-256 values before/after the run. The source/test tree stays frozen during
+the check; only this owned document will subsequently record its terminal result.
+RSS summation may count shared mappings in multiple processes, and sampling
+cannot observe peaks between samples.
 
 `search.understand.understand` preserves the normalized original query and adds
 `constraints.excluded_entities` only when an explicit RU `не` / `без` or EN

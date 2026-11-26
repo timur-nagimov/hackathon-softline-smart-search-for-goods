@@ -97,7 +97,13 @@ def _variant(product):
     )
 
 
-def _compatible(row, source, target, today):
+def _selected_variant(product, sku):
+    """Resolve an explicit selection against this catalogue, never a family default."""
+    variants = [v for v in product.variants if isinstance(sku, str) and v.sku == sku]
+    return variants[0] if len(variants) == 1 else None
+
+
+def _compatible(row, source_variant, target_variant, today):
     # Generic platform mentions cannot certify an entire product family. Require
     # selected-SKU bindings and explicit version/platform values on both sides.
     if (
@@ -111,8 +117,7 @@ def _compatible(row, source, target, today):
             return False
     except (ValueError, TypeError):
         return False
-    for prefix, product in (("source", source), ("target", target)):
-        variant = _variant(product)
+    for prefix, variant in (("source", source_variant), ("target", target_variant)):
         if variant is None or row.get(f"{prefix}_sku") != variant.sku:
             return False
         for field, parameter in (
@@ -141,7 +146,7 @@ def _catalog_observation(product, now, *, variant=None):
     }
 
 
-def _card(product, row, templates, directory, now, constraints):
+def _card(product, row, templates, directory, now, constraints, *, source_variant=None):
     status = {}
     if row["type"] == "alternative" and constraints:
         # Defer the shared selector import to avoid module import cycles.
@@ -160,6 +165,10 @@ def _card(product, row, templates, directory, now, constraints):
     if variant is None:
         return None
     relation = row["type"]
+    if relation == "compatible_with" and not _compatible(
+        row, source_variant, _selected_variant(product, variant.sku), now.date(),
+    ):
+        return None
     reason = row["reason"]
     if row.get("source_status") == "not_in_feed":
         reason = f"{row['source_name']} отсутствует в каталоге. {reason}"
@@ -227,11 +236,15 @@ def _card(product, row, templates, directory, now, constraints):
     }
 
 
-def recommend(query, products, matched_keys, knowledge_dir="knowledge", *, now=None):
+def recommend(
+    query, products, matched_keys, knowledge_dir="knowledge", *, now=None, selected_sources=None,
+):
     """Return deduplicated related cards, never inventing unavailable source products.
 
     matched_keys are semantic identities selected by the caller, not its unrelated
     fallback result keys. Templates describe planning workflows, not certification.
+    selected_sources optionally maps those product keys to actual selected SKU
+    strings. Missing/unknown selections cannot establish SKU-scoped certification.
     """
     now = now or datetime.now(UTC)
     if now.tzinfo is None:
@@ -240,6 +253,7 @@ def recommend(query, products, matched_keys, knowledge_dir="knowledge", *, now=N
     data = _load(directory)
     catalog = {p.product_key: p for p in products}
     matched = set(matched_keys) & catalog.keys()
+    selections = dict(selected_sources or {})
     normalized = _normalize(query)
     # Purchase terms can transfer between functional alternatives; identity and
     # platform constraints describe the requested source, not its replacement.
@@ -287,17 +301,21 @@ def recommend(query, products, matched_keys, knowledge_dir="knowledge", *, now=N
             expected = {"alternative": "functional_alternative", "complements": "task_template"}
             if row.get("evidence_status") != expected[relation]:
                 continue
-        elif relation == "compatible_with":
-            if not _compatible(row, catalog[row["source"]], catalog[target], now.date()):
-                continue
-        else:
+        elif relation != "compatible_with":
             continue
         templates = [
             dict(t)
             for t in data.get("task_templates", [])
             if isinstance(t, dict) and row.get("id") in t.get("entry_ids", [])
         ]
-        card = _card(catalog[target], row, templates, directory, now, constraints)
+        source_variant = (
+            _selected_variant(catalog[row["source"]], selections.get(row["source"]))
+            if relation == "compatible_with" else None
+        )
+        card = _card(
+            catalog[target], row, templates, directory, now, constraints,
+            source_variant=source_variant,
+        )
         if card:
             cards.append(card)
             seen.add(target)

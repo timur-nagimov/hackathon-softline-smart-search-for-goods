@@ -90,7 +90,8 @@ search(query, products, index_dir=None, knowledge_dir="knowledge", limit=10) -> 
 suggest(query, products, knowledge_dir="knowledge", limit=8) -> dict
 
 # search.recommend
-recommend(query, products, matched_keys, knowledge_dir="knowledge") -> list[dict]
+recommend(query, products, matched_keys, knowledge_dir="knowledge", *,
+          now=None, selected_sources=None) -> list[dict]
 ```
 
 `query` is a string; `products` is a sequence of Product objects; paths accept str or Path.
@@ -165,6 +166,18 @@ and honest fallback «Популярное в категории». The latter i
 not a claim of measured sales popularity. Do not invent order frequencies or compatibility.
 Recommendation cards add `relation`, `source`, `date` and a reason explaining the relationship;
 compatibility requires a certificate/matrix, alternatives require caveats about suitability.
+For SKU-scoped certificates, callers pass `selected_sources`, a request-local mapping of
+source `product_key` to the actual `selected_sku` string from assembled relevant rank cards.
+The API supplies this mapping after ranking. It is optional for existing callers; omitted,
+missing, cross-product, ambiguous or unknown selections cannot establish certification, even
+for a single-variant family. Variant metadata comes exclusively from the supplied catalogue;
+callers cannot override it through the binding. The recommendation validator checks both
+the actual source and the emitted target selection against the matrix's explicit SKU,
+version, platform, edition and architecture, together with its evidence and validity dates.
+It never substitutes a cheaper source or a matrix-named target. Existing task-template
+complements and functional alternatives retain their sourced family relationship and caveats;
+their evidence does not certify a selected pair. The mapping and nested returned evidence
+are not retained between requests. No new family-wide certificate scope is inferred.
 Every relation resolves to catalogue keys. Promo badges require oldprice > price > 0 or an
 active dated snapshot. Competitor comparisons require matching article/term/device count,
 comparable conditions and observations no older than 24 hours; otherwise hide the badge.

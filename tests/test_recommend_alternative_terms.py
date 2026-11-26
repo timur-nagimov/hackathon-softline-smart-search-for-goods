@@ -321,7 +321,8 @@ def test_a2_complements_and_certified_sku_bindings_stay_independent(tmp_path, re
     synthetic[0].variants[0].params = [{"name": k, "value": v, "unit": None} for k, v in identity]
     curated(tmp_path, relation)
     (card,) = recommend(
-        "Synthetic Source на 18 месяцев", synthetic, [synthetic[0].product_key], tmp_path, now=NOW
+        "Synthetic Source на 18 месяцев", synthetic, [synthetic[0].product_key], tmp_path, now=NOW,
+        selected_sources={synthetic[0].product_key: synthetic[0].variants[0].sku},
     )
     assert card["selected_sku"] == "cheap"
     assert "constraint_status" not in card

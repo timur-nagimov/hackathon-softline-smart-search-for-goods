@@ -297,12 +297,18 @@ def test_curated_compatibility_keeps_its_independent_active_interval(synthetic_c
         # Avoid a duplicate OS parameter in the explicitly scoped synthetic SKU.
         product.variants[0].params.pop(0)
     (tmp_path / "relations.yaml").write_text(yaml.safe_dump({"entries": [row]}))
-    (card,) = recommend("synthetic", synthetic_catalog, [source.product_key], tmp_path, now=NOW)
+    (card,) = recommend(
+        "synthetic", synthetic_catalog, [source.product_key], tmp_path, now=NOW,
+        selected_sources={source.product_key: source.variants[0].sku},
+    )
     assert card["date"] == "2026-11-26"
     assert card["provenance"] == row
     assert card["badges"][0]["date"] == row["verified_on"]
     for clock in (datetime(2026, 11, 25, tzinfo=UTC), datetime(2026, 11, 28, tzinfo=UTC)):
         assert (
-            recommend("synthetic", synthetic_catalog, [source.product_key], tmp_path, now=clock)
+            recommend(
+                "synthetic", synthetic_catalog, [source.product_key], tmp_path, now=clock,
+                selected_sources={source.product_key: source.variants[0].sku},
+            )
             == []
         )

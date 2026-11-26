@@ -136,17 +136,29 @@ def test_synthetic_valid_directed_matrix_does_not_create_inverse(synthetic_matri
     path = directory / "relations.yaml"
     path.write_text(yaml.safe_dump({"entries": [row]}))
     before = deepcopy(products)
-    forward = recommend("audit", products, [products[0].product_key], directory, now=NOW)
+    forward = recommend(
+        "audit", products, [products[0].product_key], directory, now=NOW,
+        selected_sources={products[0].product_key: "source"},
+    )
     assert len(forward) == 1
     assert_real_cards(forward, products, [products[0].product_key])
     assert forward[0]["compatibility_badge_eligible"] is True
     assert forward[0]["badges"][0]["source"] == row["matrix_url"]
-    assert recommend("audit", products, [products[1].product_key], directory, now=NOW) == []
-    assert recommend("audit", products, [products[0].product_key], directory, now=NOW) == forward
+    assert recommend(
+        "audit", products, [products[1].product_key], directory, now=NOW,
+        selected_sources={products[1].product_key: "target"},
+    ) == []
+    assert recommend(
+        "audit", products, [products[0].product_key], directory, now=NOW,
+        selected_sources={products[0].product_key: "source"},
+    ) == forward
     # Swapping identities alone cannot transfer a certificate's SKU bindings.
     reversed_row = {**row, "source": row["target"], "target": row["source"]}
     path.write_text(yaml.safe_dump({"entries": [reversed_row]}))
-    assert recommend("audit", products, [products[1].product_key], directory, now=NOW) == []
+    assert recommend(
+        "audit", products, [products[1].product_key], directory, now=NOW,
+        selected_sources={products[1].product_key: "target"},
+    ) == []
     assert products == before
 
 

@@ -191,7 +191,10 @@ def test_compatibility_requires_eligible_matrix_and_exact_scoped_skus(synthetic)
             {"name": "ОС", "value": "Linux", "unit": None},
         ]
     write_rows(path, [row])
-    assert recommend("source", products, [products[0].product_key], path, now=NOW) == []
+    assert recommend(
+        "source", products, [products[0].product_key], path, now=NOW,
+        selected_sources={products[0].product_key: "src"},
+    ) == []
     row["compatibility_badge_eligible"] = True
     row.update(
         valid_until="2026-11-30",
@@ -208,15 +211,24 @@ def test_compatibility_requires_eligible_matrix_and_exact_scoped_skus(synthetic)
             ]
         )
     write_rows(path, [row])
-    cards = recommend("source", products, [products[0].product_key], path, now=NOW)
+    cards = recommend(
+        "source", products, [products[0].product_key], path, now=NOW,
+        selected_sources={products[0].product_key: "src"},
+    )
     assert cards[0]["badges"][0]["source"] == row["matrix_url"]
     row["valid_until"] = "2026-11-25"
     write_rows(path, [row])
-    assert recommend("source", products, [products[0].product_key], path, now=NOW) == []
+    assert recommend(
+        "source", products, [products[0].product_key], path, now=NOW,
+        selected_sources={products[0].product_key: "src"},
+    ) == []
     row["valid_until"] = "2026-11-30"
     write_rows(path, [row])
     products[1].variants[0].params[0]["value"] = "3"
-    assert recommend("source", products, [products[0].product_key], path, now=NOW) == []
+    assert recommend(
+        "source", products, [products[0].product_key], path, now=NOW,
+        selected_sources={products[0].product_key: "src"},
+    ) == []
 
 
 def test_real_unavailable_product_has_honest_same_category_alternative(synthetic):

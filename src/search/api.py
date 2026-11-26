@@ -171,7 +171,13 @@ def create_app(
                 del recent[next(iter(recent))]
         matched = [card["product_key"] for card in response["results"] if card.get("relevant")]
         if not response.get("recommendations"):
-            response["recommendations"] = recommend(q, app.state.products, matched, knowledge)
+            response["recommendations"] = recommend(
+                q, app.state.products, matched, knowledge,
+                selected_sources={
+                    card["product_key"]: card.get("selected_sku")
+                    for card in response["results"] if card.get("relevant")
+                },
+            )
         for card in response["results"]:
             product = app.state.by_key.get(card["product_key"])
             variant = (

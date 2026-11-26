@@ -7,13 +7,20 @@ import pytest
 import yaml
 from fastapi.testclient import TestClient
 
+from search import project_path
 from search.api import create_app
+from search.feed import parse_feed
 from search.models import Product, Variant
 from search.recommend import recommend
 
 NOW = datetime(2026, 11, 26, tzinfo=UTC)
 AXES = {"version": "Версия", "platform": "ОС", "edition": "Редакция",
         "architecture": "Архитектура"}
+
+
+@pytest.fixture(scope="module")
+def products():
+    return parse_feed(project_path("tests/fixtures/feed_sample.xml"))
 
 
 @pytest.fixture
@@ -97,7 +104,8 @@ def test_a2_omitted_binding_cannot_certify_even_single_source_sku(synthetic):
 
 @pytest.mark.parametrize("binding", [None, {}, {"synthetic:host": None},
                                     {"synthetic:host": "unknown"}, {"synthetic:host": "dst"},
-                                    {"synthetic:other": "src1"}, {"synthetic:host": "src2"}])
+                                    {"synthetic:other": "src1"}, {"synthetic:host": "src2"},
+                                    {"synthetic:host": {"sku": "src1", "version": "1.0"}}])
 def test_a2_missing_cross_product_or_wrong_selection_cannot_certify(synthetic, binding):
     assert related(synthetic, binding) == []
 
@@ -135,6 +143,49 @@ def test_a1_matrix_cannot_replace_actual_target_selection(synthetic):
     other.sku, other.price = "other-target", 1
     products[1].variants.append(other)
     assert related(synthetic, {row["source"]: "src1"}) == []
+
+
+def test_a1_expensive_selected_source_can_satisfy_its_own_matrix(synthetic):
+    products, row, directory = synthetic
+    row.update(source_sku="src2", source_version="2.0")
+    assert related(synthetic, {row["source"]: "src1"}) == []
+    (card,) = related(synthetic, {row["source"]: "src2"})
+    assert card["badges"][0]["conditions"]["source_sku"] == "src2"
+    with TestClient(create_app(products=products, knowledge_dir=directory)) as client:
+        payload = client.get("/search", params={"q": "Neutral Quill Host версия 2.0"}).json()
+        assert payload["recommendations"] == [card]
+
+
+@pytest.mark.parametrize("side", ["source", "target"])
+def test_a2_ambiguous_catalogue_sku_cannot_establish_binding(synthetic, side):
+    products, row, _ = synthetic
+    product = products[side == "target"]
+    product.variants.append(deepcopy(product.variants[0]))
+    assert related(synthetic, {row["source"]: "src1"}) == []
+
+
+@pytest.mark.parametrize("field,value", [
+    ("matrix_url", None), ("verified_on", None), ("verified_on", "2099-01-01"),
+    ("valid_until", "2020-01-01"), ("compatibility_badge_eligible", False),
+    ("evidence_status", "task_template"), ("source_sku", None), ("target_sku", None),
+    ("direction", "target_to_source"),
+])
+def test_a2_correct_selection_does_not_replace_missing_matrix_evidence(synthetic, field, value):
+    _, row, _ = synthetic
+    row[field] = value
+    assert related(synthetic, {row["source"]: "src1"}) == []
+
+
+@pytest.mark.parametrize("field", ["matrix_url", "verified_on", "valid_until", "source_sku",
+                                  "target_sku", "source_version", "target_platform"])
+def test_a2_absent_evidence_key_suppresses_instead_of_failing_request(synthetic, field):
+    products, row, directory = synthetic
+    row.pop(field)
+    assert related(synthetic, {row["source"]: "src1"}) == []
+    with TestClient(create_app(products=products, knowledge_dir=directory)) as client:
+        response = client.get("/search", params={"q": "Neutral Quill Host версия 1.0"})
+        assert response.status_code == 200
+        assert response.json()["recommendations"] == []
 
 
 def test_a2_bindings_and_certificate_containers_are_request_local(synthetic):

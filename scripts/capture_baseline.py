@@ -44,6 +44,28 @@ def cache_path(root, query, day):
     return Path(root) / day / (digest(query.encode()) + ".json")
 
 
+def validate_cached_result(row, index):
+    """Require the observed name/URL and an explicit nullable mapping identity."""
+    label = f"Cached result {index}"
+    if not isinstance(row.get("name"), str) or not row["name"].strip():
+        raise ValueError(f"{label} requires a nonempty name string")
+    source = row.get("url")
+    if not isinstance(source, str) or not source.strip():
+        raise ValueError(f"{label} requires an absolute Softline HTTPS URL string")
+    try:
+        url = urlsplit(source)
+    except ValueError as error:
+        raise ValueError(f"{label} has an invalid URL") from error
+    if url.scheme != "https" or url.netloc != urlsplit(SITE).netloc:
+        raise ValueError(f"{label} requires an absolute Softline HTTPS URL")
+    # Unknown catalogue matches are valid observations, represented explicitly as null.
+    if "product_key" not in row or (
+        row["product_key"] is not None
+        and (not isinstance(row["product_key"], str) or not row["product_key"].strip())
+    ):
+        raise ValueError(f"{label} requires product_key to be null or a nonempty string")
+
+
 def validate_cached_record(record, *, query, day, folder):
     """Check identity and the dated original before replaying stored evidence."""
     if not isinstance(record, dict):
@@ -74,6 +96,8 @@ def validate_cached_record(record, *, query, day, folder):
         raise ValueError("Cached results must be an ordered array of result objects")
     if status != "ok" and results:
         raise ValueError("Unavailable cached evidence cannot contain observed results")
+    for index, row in enumerate(results):
+        validate_cached_result(row, index)
     if status == "ok":
         provenance = record.get("provenance")
         if provenance == "manual_import":

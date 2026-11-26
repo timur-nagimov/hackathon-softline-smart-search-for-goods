@@ -123,7 +123,10 @@ def test_a2_public_cli_rejects_missing_original_without_network(tmp_path):
         capture_output=True, text=True, check=False,
     )
     assert "network forbidden" not in result.stderr
-    assert result.returncode != 0, result.stdout
-    if result.stdout.strip():
-        report = json.loads(result.stdout)
-        assert report["available"] == 0 and report["missing"] == 1
+    assert result.returncode == 2, (result.stdout, result.stderr)
+    report = json.loads(result.stdout)
+    assert report["available"] == 0 and report["missing"] == 1
+    assert report["statuses"] == {QUERY: "unavailable_provenance"}
+    assert report["diagnostics"] == {
+        QUERY: "Cached raw original is missing or is not a regular file",
+    }

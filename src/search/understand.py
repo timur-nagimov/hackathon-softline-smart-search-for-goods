@@ -207,6 +207,12 @@ def _layout_query(
         return None
     for direction in ("ru_to_en", "en_to_ru"):
         corrected = normalize(correct_layout(query, direction))
+        if corrected != normalized and recognized(corrected):
+            return corrected
+        # A punctuation key may be decoration rather than a letter. Validate the
+        # stripped interpretation separately and return its complete query, so
+        # platform and edition guards never receive the rejected raw spelling.
+        corrected = normalize(correct_layout(normalized, direction))
         corrected_entity = normalize(correct_layout(_entity_text(normalized), direction))
         if corrected != normalized and (recognized(corrected) or recognized(corrected_entity)):
             return corrected

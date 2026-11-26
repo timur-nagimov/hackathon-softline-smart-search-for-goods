@@ -171,6 +171,19 @@ def test_b1_product_punctuation_with_native_platform(genuine_catalog, punctuatio
     assert search(query, genuine_catalog)["results"][0]["product_key"] == "group:121231"
 
 
+@pytest.mark.parametrize("edition", ["Common", "Special"])
+def test_b1_stripped_fallback_retains_explicit_edition(genuine_catalog, edition):
+    query = f"fcnhf kbyerc. {edition} Edition для 8 пользователей на Linux"
+    result = understand(query, genuine_catalog)
+    assert keys(result) == ({"group:121231"} if edition == "Special" else set())
+    assert result.constraints == {
+        "edition": f"{edition.lower()} edition", "users": 8, "os": ["Linux"],
+    }
+    assert result.normalized == normalize(query)
+    assert "layout" in result.mechanisms
+    assert "typo" not in result.mechanisms
+
+
 @pytest.mark.parametrize("query", ["fcnhf,kbyerc", "fcnhf.kbyerc", "(fcnhf kbyerc)"])
 def test_b1_novel_separator_punctuation_keeps_product(genuine_catalog, query):
     result = understand(query, genuine_catalog)

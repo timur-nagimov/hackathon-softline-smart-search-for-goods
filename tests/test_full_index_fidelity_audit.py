@@ -218,3 +218,84 @@ def test_a1_full_population_guard_rejects_sample_claim(synthetic_audit_inputs):
     report = json.loads(result.stdout)
     assert report["field_counts"]["population.expected_offers"]["mismatching"] == 1
     assert report["field_counts"]["population.expected_products"]["mismatching"] == 1
+
+
+@pytest.mark.parametrize("target", ["feed", "products"])
+@pytest.mark.parametrize("alias", ["direct", "hardlink", "symlink", "parent_symlink"])
+def test_t1147_a1_output_aliases_preserve_inputs(synthetic_audit_inputs, tmp_path, target, alias):
+    feed, products, hashes = synthetic_audit_inputs
+    original = feed if target == "feed" else products
+    output = tmp_path / "report.json"
+    if alias == "direct":
+        output = original
+    elif alias == "hardlink":
+        output.hardlink_to(original)
+    elif alias == "symlink":
+        output.symlink_to(original)
+    else:
+        directory = tmp_path / "linked directory"
+        directory.symlink_to(original.parent, target_is_directory=True)
+        output = directory / original.name
+    result = run_audit(feed, products, hashes, "--output", str(output))
+    assert result.returncode == 2, result.stderr + result.stdout
+    assert "must not overwrite an audited input" in result.stderr
+    assert not result.stdout
+    assert digest(feed) == hashes["feed.xml"]
+    assert digest(products) == hashes["products.json"]
+    assert digest(output) == hashes["feed.xml" if target == "feed" else "products.json"]
+
+
+@pytest.mark.parametrize("empty", ["both", "feed", "products", "variants"])
+def test_t1147_a2_empty_population_fails_without_count_guards(
+    synthetic_audit_inputs, tmp_path, empty,
+):
+    original_feed, original_products, original_hashes = synthetic_audit_inputs
+    feed, products = tmp_path / "population.xml", tmp_path / "population.json"
+    tree = ET.parse(original_feed)
+    if empty in {"both", "feed"}:
+        tree.getroot().find("shop/offers").clear()
+    tree.write(feed, encoding="utf-8", xml_declaration=True)
+    rows = json.loads(original_products.read_text())
+    if empty in {"both", "products"}:
+        rows = []
+    elif empty == "variants":
+        for row in rows:
+            row["variants"] = []
+    products.write_text(json.dumps(rows))
+    hashes = {"feed.xml": digest(feed), "products.json": digest(products)}
+    output = tmp_path / "failed-report.json"
+    result = run_audit(feed, products, hashes, "--output", str(output))
+    assert result.returncode == 1, result.stderr + result.stdout
+    report = json.loads(result.stdout)
+    assert report == json.loads(output.read_text())
+    assert report["status"] == "fail"
+    failed = {d["field"] for d in report["diagnostics"]}
+    field = "source_offers" if empty in {"both", "feed"} else (
+        "index_products" if empty == "products" else "index_variants"
+    )
+    assert report["population"][field] == 0
+    assert report["field_counts"]["population.nonempty_" + field]["mismatching"] == 1
+    assert "population.nonempty_" + field in failed
+    assert digest(feed) == hashes["feed.xml"]
+    assert digest(products) == hashes["products.json"]
+    assert digest(original_feed) == original_hashes["feed.xml"]
+    assert digest(original_products) == original_hashes["products.json"]
+
+
+def test_t1147_a1_a2_nonempty_separate_output_without_count_guards(
+    synthetic_audit_inputs, tmp_path,
+):
+    feed, products, hashes = synthetic_audit_inputs
+    output = tmp_path / "separate-report.json"
+    output.write_text("previous report must be replaced")
+    result = run_audit(feed, products, hashes, "--output", str(output))
+    assert result.returncode == 0, result.stderr + result.stdout
+    report = json.loads(result.stdout)
+    assert report == json.loads(output.read_text())
+    assert report["status"] == "pass"
+    assert report["diagnostics"] == []
+    for field in ("source_offers", "source_products", "index_products", "index_variants"):
+        assert report["population"][field] > 0
+        assert report["field_counts"]["population.nonempty_" + field]["matching"] == 1
+    assert digest(feed) == hashes["feed.xml"]
+    assert digest(products) == hashes["products.json"]

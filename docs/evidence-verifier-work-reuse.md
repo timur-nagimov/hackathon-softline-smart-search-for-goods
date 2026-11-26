@@ -66,6 +66,8 @@ The first four different responses in source order produced 7,993,485 canonical 
 
 The streamed digests for these four responses matched an independent whole-array `json.dumps` and single-write `gzip.GzipFile` reference. Raw SHA-256 was `ae64945c451e2426a9bd06969afede4bdc966217769d469db83f138f977f9b56`. The 195,739 compressed bytes had SHA-256 `e219be1febe3ecef1ae2acd956212b6941b718bb48bfd66ee29584327d5efaeb`.
 
+At `cb7e802` the original isolated historical test passed in 159.93 seconds with exit code 0. All 466 responses had been decoded at 37.26 seconds, with process peak RSS of 2,656,108,544 bytes. Verification against both manifests finished at 77.64 seconds. The test then independently encoded, compressed and hashed each reconstructed arm and reproduced both historical digests. Peak sampled process-tree RSS across the test was 5,310,529,536 bytes, below the 5,500,000,000-byte stop threshold.
+
 ## Reproduce the initial work counts
 
 Run from the repository root. The baseline is the verifier at `955b45e63fa8896894d4091d3faa5596225176c8` (script SHA-256 `2910c0abfae2c9c271cddbda1ba536a71628cb0a08d6a7c3cb4b61afa614ae90`). The measured verifier with reuse had script SHA-256 `aa7b7588bc4b8dd442bcabcbc5a9a3c34e21b849ee923a0bf3827a93bc2c7bf3`. This compact probe counts the full JSON and gzip operations and times the same verification path.

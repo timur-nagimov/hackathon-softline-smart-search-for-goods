@@ -3,8 +3,10 @@
 import importlib
 import importlib.util
 import json
+import re
 import sys
 from copy import deepcopy
+from datetime import datetime
 from pathlib import Path
 
 import pytest
@@ -180,11 +182,42 @@ def test_a1_a2_committed_plan_integrity_and_real_strata():
     assert any(e["unknown_price"] for row in observations for e in row["sku_evidence"])
 
 
+def assert_current_prose(current, summary):
+    """Check evidence claims without treating timestamp/hash digits as card counts."""
+    assert not re.search(r"\b497 cards\b|\b133 null prices\b", current)
+    assert "No new actionable defect" not in current
+    cards = summary["product_cards"]
+    nulls = summary["unknown_prices"]
+    probe_issues = sum(len(row["issues"]) for row in summary["probe_issues"])
+    card_issues = sum(len(row["issues"]) for row in summary["card_issues"])
+    assert f"{cards} displayed cards, {nulls} null prices" in current
+    assert f"{probe_issues} probe issues, {card_issues} card issues" in current
+    if probe_issues or card_issues:
+        assert "Current checks found issues" in current
+        assert "No automated audit issues" not in current
+    elif not cards:
+        assert "cannot establish card correctness" in current
+        assert "No automated audit issues" not in current
+    else:
+        assert "No automated audit issues" in current
+        assert "Manual specificity review has not been performed" in current
+
+
+@pytest.mark.parametrize(
+    "observed_at",
+    ["2026-11-26T14:29:08.154977+00:00", "2026-11-26T14:29:08.497133+00:00"],
+)
 @pytest.mark.parametrize("case", ["empty", "wrong", "valid", "mixed", "null", "no_probes"])
 def test_a1_a2_main_reports_current_evidence_and_preserves_archive(
-    case, tmp_path, monkeypatch, capsys
+    case, observed_at, tmp_path, monkeypatch, capsys
 ):
     """Synthetic CLI controls; the full-source verifier remains tested separately."""
+    class FixedDatetime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return datetime.fromisoformat(observed_at).astimezone(tz)
+
+    monkeypatch.setattr(audit_module, "datetime", FixedDatetime)
     products = synthetic_products()
     plan = audit_module.freeze(products)
     if case == "no_probes":
@@ -240,21 +273,20 @@ def test_a1_a2_main_reports_current_evidence_and_preserves_archive(
         summary = json.loads(capsys.readouterr().out)
         text = report.read_text()
         assert text.split("\n## Current run", 1)[0] == archive
+        assert report.read_bytes().split(b"\n## Current run", 1)[0] == archive.encode()
         assert text.count("\n## Current run") == 1
         current = text.split("\n## Current run", 1)[1]
         blocks = current.split("```json\n")
         assert json.loads(blocks[1].split("```", 1)[0]) == summary
         observations = json.loads(blocks[2].split("```", 1)[0])
         assert summary == audit_module.summarize(plan, observations)
-        assert "497" not in current and "133" not in current
-        assert "No new actionable defect" not in current
+        assert f"Observed at: `{observed_at}`" in current
+        assert_current_prose(current, summary)
         assert "synthetic-revision" in current and "synthetic-source" in current
         cards = summary["product_cards"]
         nulls = summary["unknown_prices"]
         probe_issues = sum(len(row["issues"]) for row in summary["probe_issues"])
         card_issues = sum(len(row["issues"]) for row in summary["card_issues"])
-        assert f"{cards} displayed cards, {nulls} null prices" in current
-        assert f"{probe_issues} probe issues, {card_issues} card issues" in current
         if case == "empty":
             assert (cards, nulls, probe_issues, card_issues) == (0, 0, 24, 0)
         elif case == "wrong":
@@ -268,11 +300,14 @@ def test_a1_a2_main_reports_current_evidence_and_preserves_archive(
             assert probe_issues == card_issues == 0
         else:
             assert (cards, nulls, probe_issues, card_issues) == (0, 0, 0, 0)
-        if probe_issues or card_issues:
-            assert "Current checks found issues" in current
-            assert "No automated audit issues" not in current
-        elif not cards:
-            assert "cannot establish card correctness" in current
-        else:
-            assert "No automated audit issues" in current
-            assert "Manual specificity review has not been performed" in current
+        # Negative controls exercise the same oracle used above on genuine CLI output.
+        for stale in (
+            "All 497 cards have distinct identity within their response.",
+            "Including the 133 null prices.",
+            "No new actionable defect was identified in this sample.",
+        ):
+            with pytest.raises(AssertionError):
+                assert_current_prose(current + "\n" + stale, summary)
+        if probe_issues or card_issues or not cards:
+            with pytest.raises(AssertionError):
+                assert_current_prose(current + "\nNo automated audit issues.", summary)

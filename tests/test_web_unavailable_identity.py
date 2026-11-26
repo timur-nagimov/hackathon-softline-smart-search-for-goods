@@ -11,7 +11,6 @@ from pathlib import Path
 from unittest.mock import patch
 
 import pytest
-
 from test_web_overflow import synthetic_http
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -117,10 +116,12 @@ def browser_check():
                                 expect(cards).to_have_count(len(data["results"]))
                                 box = page.locator("#understanding")
                                 expect(box).to_be_visible()
-                                assert "unavailable_identity" not in page.locator("body").inner_text()
+                                body = page.locator("body").inner_text()
+                                assert "unavailable_identity" not in body
                                 constraints = data["understanding"]["constraints"]
                                 lines = box.locator("p").all_text_contents()
-                                summary = [line for line in lines if line.startswith("Ограничения:")]
+                                summary = [line for line in lines
+                                           if line.startswith("Ограничения:")]
                                 expected = []
                                 for key, value in constraints.items():
                                     if key == "unavailable_identity":

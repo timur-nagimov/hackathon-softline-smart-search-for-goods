@@ -32,7 +32,8 @@ def _write(root, document, filename="aliases.yaml"):
     root.mkdir(exist_ok=True)
     path = root / filename
     before = (path.stat().st_mtime_ns, path.stat().st_size) if path.exists() else None
-    path.write_text(yaml.safe_dump(document, allow_unicode=True), encoding="utf-8")
+    text = document if isinstance(document, str) else yaml.safe_dump(document, allow_unicode=True)
+    path.write_text(text, encoding="utf-8")
     assert (path.stat().st_mtime_ns, path.stat().st_size) != before
     return path
 
@@ -128,12 +129,35 @@ def _invalid_documents():
         ("missing-target-separator", "target", "group"),
         ("empty-target-identity", "target", "group:"),
         ("blank-target-identity", "target", "group:  "),
+        ("nonstring-mechanism", "mechanism", ["alias"]),
+        ("empty-mechanism", "mechanism", ""),
+        ("nonstring-vendor", "vendor", ["Synthetic Vendor"]),
+        ("nonlist-product-keys", "product_keys", 42),
+        ("nonstring-product-key", "product_keys", ["group:alpha", {"key": "group:beta"}]),
+        ("empty-product-key", "product_keys", [""]),
     ]:
         yield name, _document({**base, field: value})
+    yield "raw-invalid-date", """schema_version: 1
+entries:
+- type: alias
+  source: quartzbridge
+  target: category:audit-alpha
+  direction: source_to_target
+  source_url: https://alpha.invalid/synthetic-audit
+  verified_on: 2026-02-30
+  verified_by: synthetic-alpha
+  evidence_status: synthetic-test-only
+  scope: synthetic
+  note: synthetic data
+  product_type: софт
+  product_keys: [group:alpha]
+"""
+    yield "raw-invalid-syntax", "schema_version: 1\nentries: [\n"
+    yield "raw-unsupported-tag", "schema_version: 1\nentries: !synthetic-invalid []\n"
 
 
 @pytest.mark.parametrize(
-    "case,document", list(_invalid_documents()), ids=lambda x: x if isinstance(x, str) else None
+    "case,document", [pytest.param(case, doc, id=case) for case, doc in _invalid_documents()]
 )
 @pytest.mark.parametrize("entry_point", ["load", "understand", "suggest"])
 @pytest.mark.parametrize("filename", ["aliases.yaml", "intents.yaml"])

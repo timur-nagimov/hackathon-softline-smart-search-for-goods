@@ -3,6 +3,7 @@
 import argparse
 import json
 from collections import Counter
+from decimal import Decimal, InvalidOperation
 from html import escape
 from math import ceil
 from pathlib import Path
@@ -19,6 +20,19 @@ def _unique_object(pairs):
     return result
 
 
+def _comparison_payload(line):
+    # JSON arrays decode to lists, so a tuple tags numbers distinctly from booleans.
+    # Decimal also preserves source differences that round to the same binary float.
+    def number(token):
+        try:
+            return (Decimal(token),)
+        except InvalidOperation:
+            # An exponent can exceed Decimal's limits even when float() underflows to zero.
+            return (token,)
+
+    return json.loads(line, parse_int=number, parse_float=number)
+
+
 def load_events(path):
     """Return validated unique observations and explicit input diagnostics."""
     diagnostics = {
@@ -26,6 +40,9 @@ def load_events(path):
         "lines": 0,
         "malformed_lines": 0,
         "duplicate_events": 0,
+        "conflicting_event_ids": 0,
+        "conflicting_event_lines": 0,
+        "conflicts": [],
         "issues": [],
     }
     try:
@@ -33,8 +50,9 @@ def load_events(path):
     except OSError as exc:
         diagnostics.update(input_status="unavailable", error=type(exc).__name__)
         return [], diagnostics
-    events, seen = [], set()
-    for number, line in enumerate(raw.splitlines(keepends=True), 1):
+    lines = raw.splitlines(keepends=True)
+    observations, repeated = {}, {}
+    for number, line in enumerate(lines, 1):
         diagnostics["lines"] += 1
         try:
             if not line.endswith(b"\n"):
@@ -45,13 +63,29 @@ def load_events(path):
             diagnostics["malformed_lines"] += 1
             diagnostics["issues"].append({"line": number, "kind": "malformed"})
             continue
-        if event["event_id"] in seen:
-            diagnostics["duplicate_events"] += 1
-            diagnostics["issues"].append({"line": number, "kind": "duplicate_event_id"})
-            continue
-        seen.add(event["event_id"])
-        events.append(event)
-    return events, diagnostics
+        event_id = event["event_id"]
+        if event_id in observations:
+            repeated.setdefault(event_id, []).append(number)
+        else:
+            observations[event_id] = (number, event)
+
+    for event_id, retries in sorted(repeated.items()):
+        first, _ = observations[event_id]
+        original = _comparison_payload(lines[first - 1])
+        if any(_comparison_payload(lines[n - 1]) != original for n in retries):
+            del observations[event_id]
+            affected = [first, *retries]
+            diagnostics["conflicts"].append({"event_id": event_id, "lines": affected})
+            diagnostics["conflicting_event_ids"] += 1
+            diagnostics["conflicting_event_lines"] += len(affected)
+            kind = "conflicting_event_id"
+        else:
+            affected = retries
+            diagnostics["duplicate_events"] += len(retries)
+            kind = "duplicate_event_id"
+        diagnostics["issues"].extend({"line": n, "kind": kind} for n in affected)
+    diagnostics["issues"].sort(key=lambda issue: issue["line"])
+    return [event for _, event in observations.values()], diagnostics
 
 
 def _counts(values):
@@ -133,6 +167,7 @@ def build_report(path):
         diagnostics["input_status"] != "available"
         or diagnostics["malformed_lines"]
         or diagnostics["duplicate_events"]
+        or diagnostics["conflicting_event_ids"]
     )
     return {
         "schema_version": 1,
@@ -251,7 +286,8 @@ def main(argv=None):
         )
     print(
         f"{report['status']}: {report['valid_event_count']} valid events; "
-        f"{report['diagnostics']['malformed_lines']} malformed lines"
+        f"{report['diagnostics']['malformed_lines']} malformed lines; "
+        f"{report['diagnostics']['conflicting_event_ids']} conflicting event IDs"
     )
     return 0 if report["status"] == "available" else 1
 

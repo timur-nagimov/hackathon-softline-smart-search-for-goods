@@ -1,0 +1,108 @@
+{
+  "synthetic": true,
+  "query": "Synthetic Nimbus 5.0",
+  "product_key": "group:synthetic-nimbus",
+  "cases": [
+    {
+      "id": "sku",
+      "kind": "conflict",
+      "field": "sku",
+      "scope": "variant",
+      "source_values_in_order": [
+        "SYN-FIRST",
+        "SYN-LAST"
+      ],
+      "sha256": "dc47da31ff6f4e355aba1ed8ef531a4b8cf91760da51812f37338852fe5218ca"
+    },
+    {
+      "id": "name",
+      "kind": "conflict",
+      "field": "name",
+      "scope": "variant",
+      "source_values_in_order": [
+        "Synthetic Nimbus 4.0",
+        "Synthetic Nimbus 5.0"
+      ],
+      "sha256": "5d605cac1b61ba29da50f867227eea54a13ab659131625c98adf67fbb0f2f2fe"
+    },
+    {
+      "id": "vendor_code",
+      "kind": "conflict",
+      "field": "vendor_code",
+      "scope": "variant",
+      "source_values_in_order": [
+        "ARTICLE-FIRST",
+        "ARTICLE-LAST"
+      ],
+      "sha256": "c44bbeea8909d9b5e61aed2e12660b1901cca81526c0e978d3bbe7172c1990ec"
+    },
+    {
+      "id": "available",
+      "kind": "conflict",
+      "field": "available",
+      "scope": "variant",
+      "source_values_in_order": [
+        false,
+        true
+      ],
+      "sha256": "643317bb372642126653a0f38828cf8b00e0872a59c66dda797c7bf5e73bab24"
+    },
+    {
+      "id": "url",
+      "kind": "conflict",
+      "field": "url",
+      "scope": "variant",
+      "source_values_in_order": [
+        "https://example.invalid/nimbus/first",
+        "https://example.invalid/nimbus/last?x=1&x=2#sku"
+      ],
+      "sha256": "b8726c477da53159aa70815e244812bf5d2a12e85750210ebf92c290dbd3c07a"
+    },
+    {
+      "id": "product_key",
+      "kind": "conflict",
+      "field": "product_key",
+      "scope": "product",
+      "source_values_in_order": [
+        "group:synthetic-original",
+        "group:synthetic-nimbus"
+      ],
+      "sha256": "69e5e58009b8483c6ba2c36dc31cdfc5da297629eaf8beee428e8e268966c694"
+    },
+    {
+      "id": "escaped_sku",
+      "kind": "conflict",
+      "field": "sku",
+      "scope": "variant",
+      "source_values_in_order": [
+        "SYN-FIRST",
+        "SYN-LAST"
+      ],
+      "sha256": "a743fa38e067b15904fdd8627bc1875bbc2d4c795675ea1ec5d2c21d8636ff6d"
+    },
+    {
+      "id": "unique",
+      "kind": "control",
+      "duplicate_members": false,
+      "sha256": "c75fe59c12210332ce4d0d5268b73e68fa063dadd045604b1b0d2687478bc40a"
+    },
+    {
+      "id": "same_values",
+      "kind": "control",
+      "duplicate_members": true,
+      "sha256": "8bb2d7022cd307bf1183763fa608c9cd8839fb48d996728f1bbd4217ea920fa0"
+    },
+    {
+      "id": "metadata_unique",
+      "kind": "control",
+      "duplicate_members": false,
+      "sha256": "0f90ffb3872ebc54c5fa27a8a43f7181de7f58a5887840b33b1fc8f540c3030a"
+    },
+    {
+      "id": "metadata_duplicate",
+      "kind": "control",
+      "duplicate_members": true,
+      "sha256": "eaec69a4489b8f79be172a9f1923020e092da6fd5e4359474e5e95a6280ace2d"
+    }
+  ]
+}

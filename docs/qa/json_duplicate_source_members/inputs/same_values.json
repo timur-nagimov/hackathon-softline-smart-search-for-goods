@@ -1,0 +1,24 @@
+[
+  {
+    "product_key": "group:synthetic-nimbus",
+    "name": "Synthetic Nimbus",
+    "vendor": "Synthetic Vendor",
+    "product_type": "софт",
+    "available": true, "available": true,
+    "min_price": 123,
+    "raw_fields": {"synthetic": true, "catalog_date": "2026-11-25 14:12"},
+    "variants": [
+      {
+        "sku": "SYN-LAST", "sku": "SYN-LAST",
+        "name": "Synthetic Nimbus 5.0", "name": "Synthetic Nimbus 5.0",
+        "vendor_code": "ARTICLE-LAST", "vendor_code": "ARTICLE-LAST",
+        "available": true, "available": true,
+        "url": "https://example.invalid/nimbus/last?x=1&x=2#sku", "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+        "price": 123,
+        "currency": "RUR",
+        "params": [],
+        "raw_fields": {"synthetic": true}
+      }
+    ]
+  }
+]

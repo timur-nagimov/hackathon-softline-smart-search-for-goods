@@ -96,8 +96,8 @@ def test_a1_offline_import_replays_in_cache_http_and_website(tmp_path, suffix):
     assert record["sha256"] == original_hash
     assert (target.parent / record["raw_path"]).read_bytes() == body
     assert replay(root) == record
-    response, evidence = WebsiteBaseline([root], [Product("group:1371", ROWS[1]["name"])]
-                                          ).observation(QUERY)
+    baseline = WebsiteBaseline([root], [Product("group:1371", ROWS[1]["name"])])
+    response, evidence = baseline.observation(QUERY)
     assert pairs(response["results"]) == pairs(ROWS)
     assert response["results"][0]["product_key"].startswith("unmapped-site:")
     assert response["results"][1]["product_key"] == "group:1371"
@@ -154,6 +154,31 @@ def test_a2_malformed_authorization_rejects_import_and_all_replay(tmp_path, auth
     root, record = imported(tmp_path)
     record["authorization"] = authorization
     assert_unavailable(root, record)
+
+
+@pytest.mark.parametrize("field", ["authorization", "collector", "robots", "http_status"])
+def test_a2_missing_new_mode_metadata_is_unavailable(tmp_path, field):
+    root, record = imported(tmp_path)
+    del record[field]
+    assert_unavailable(root, record)
+
+
+def test_a2_http_replay_rejects_damaged_authorized_records(tmp_path):
+    root, original = imported(tmp_path)
+    target = cache_path(root, QUERY, DATE[:10])
+    with TestClient(create_app(products=[], baseline_dir=root)) as client:
+        for changes in (
+            {"authorization": {**AUTHORIZATION, "reference": True}},
+            {"provenance": "automated"},  # Authorization cannot grant another mode.
+            {"sha256": "0" * 64},
+            {"source_url": source_url("different query")},
+            {"fetched_at": "2026-11-25T20:55:21Z"},
+        ):
+            write_json(target, {**original, **changes})
+            result = client.get("/search", params={"q": QUERY, "mode": "site"})
+            assert result.status_code == 200
+            assert result.json()["baseline"]["status"] == "unavailable_provenance"
+            assert result.json()["results"] == []
 
 
 @pytest.mark.parametrize("field,value", [

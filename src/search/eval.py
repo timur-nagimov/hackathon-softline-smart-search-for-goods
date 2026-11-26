@@ -329,6 +329,21 @@ def artifact(path):
     return {"sha256": sha256(path), "bytes": path.stat().st_size}
 
 
+def validate_engine_response(response):
+    """Reject an engine that dropped the agreed retrieval/fallback evidence."""
+    cards = response.get("results", [])
+    count = response.get("relevant_count")
+    if (
+        isinstance(count, bool)
+        or not isinstance(count, int)
+        or count < 0
+        or any(type(card.get("relevant")) is not bool for card in cards)
+    ):
+        raise ValueError("Engine requires relevant_count and boolean card.relevant evidence")
+    if count < sum(card["relevant"] for card in cards):
+        raise ValueError("Engine relevant_count contradicts displayed retrieval cards")
+
+
 def _number(value):
     return "unavailable" if value is None else f"{value:.6f}"
 
@@ -502,6 +517,7 @@ def main(argv=None):
                 responses[row["query_id"]] = search(
                     row["query"], products, index_dir=args.index, knowledge_dir=args.knowledge
                 )
+                validate_engine_response(responses[row["query_id"]])
                 if number % 50 == 0:
                     print(f"  {number}/{len(population)}", file=sys.stderr, flush=True)
             info["splits"][split] = evaluate_split(population, responses, naive, website, metadata)

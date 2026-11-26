@@ -17,6 +17,7 @@ from search.eval import (
     render_markdown,
     sample_latency,
     thresholds,
+    validate_engine_response,
 )
 from search.metrics import METRICS
 
@@ -253,3 +254,18 @@ def test_a2_partial_metric_coverage_cannot_pass_threshold(tmp_path):
     summary["metric_coverage"]["recall_at_4"] = 0.5
     assert summary["recall_at_4"] == 1
     assert thresholds(summary)["recall_at_4"]["passed"] is None
+
+
+def test_engine_fallback_integration_evidence_is_required():
+    valid = {
+        "relevant_count": 1,
+        "results": [
+            {"product_key": "a", "relevant": True},
+            {"product_key": "b", "relevant": False},
+        ],
+    }
+    validate_engine_response(valid)
+    with pytest.raises(ValueError, match="evidence"):
+        validate_engine_response(response(["a"]))
+    with pytest.raises(ValueError, match="contradicts"):
+        validate_engine_response({**valid, "relevant_count": 0})

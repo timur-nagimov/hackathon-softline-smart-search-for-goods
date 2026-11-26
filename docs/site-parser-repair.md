@@ -43,3 +43,15 @@ explicitly labelled and are not website evidence.
 
 This repair makes no requests and changes no acquisition authorization, robots
 policy, cache provenance validation, importer, frozen labels or evaluation metrics.
+
+Validation on 2026-11-27 at frozen revision
+`09fae348294188a3bb85e170628ed4358bba7118`, after merging `origin/main` at
+`78b4dbb`, used `/usr/bin/time -p bash scripts/check.sh` on R1001
+(`nagimov-timur-x`, `/Users/nagimov-timur`). Ruff passed and all 4911 tests
+passed, including the new genuine-fragment regressions and unchanged baseline,
+capture, provenance and rate-control tests. Pytest took 440.69 seconds;
+the whole command exited 0 in 455.53 seconds with one dependency deprecation
+warning. Runtime code, tests and fixture bytes stayed frozen throughout the check;
+this validation paragraph was added afterward as a documentation-only change.
+Execution on the retained complete original response remains an independent
+lead review step; the source fragments passing here do not establish that result.

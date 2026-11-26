@@ -1,0 +1,3199 @@
+{
+  "task": "T-1246",
+  "observed_at": "2026-11-26T17:29:43.801994+00:00",
+  "snapshot_commit": "3475a52f775c750d334d1a7bab77459e1a31a11a",
+  "command": "PYTHONHASHSEED=0 uv run --offline --no-sync python docs/audits/selected-sku-compatibility/replay.py --output docs/audits/selected-sku-compatibility/observations.json",
+  "data_label": "genuine versioned feed fixture; local curated evidence; no live acquisition",
+  "source_hashes": {
+    "tests/fixtures/feed_sample.xml": "33f98a92f94d4fa871f8dc2ee99bbfda8f709eef32926c0d96cf9b1c2c99f678",
+    "tests/fixtures/feed_provenance.json": "c5c4e8cf36b2669fb99302ee0e4b603e889c206bd60f9edb9d290a99c2a4bfd5",
+    "knowledge/relations.yaml": "470745eaa3bd94439ae566027aa0950e7a5b85cf423f587140c1c26828c715d3",
+    "knowledge/aliases.yaml": "9ccb3701532c0864ff9ec465b3b7dcc0a46d486f950a27012579b3e8ba11dfbf",
+    "knowledge/intents.yaml": "0b3410e37848a08a01c09200bb1d0112a6c4139c608e0250115e0b5a4bfa6d92",
+    "knowledge/promos.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "knowledge/prices.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "src/search/api.py": "09fa8c33c69471a26336597361a578a164d763340acd7629b72b0c9304fd0bdd",
+    "src/search/recommend.py": "dabaf3d63380a83a11281f0a0e5bbf217dd998d36d84218aeb2dbd2ad7e23cce",
+    "src/search/rank.py": "8f2c33924c1267f910d5dcf82bb4de06ae7926dd5a6c807e31efe6b585a96e0c",
+    "src/search/understand.py": "96b5a65d76054efbff9d6220f8411254deeb6589fe846baad986da3a7b6c52fd",
+    "src/search/feed.py": "6034e18304f3235d949ca5c57e19ca2841c7fccfd48fcffcc827261ca3be64a0"
+  },
+  "full_feed_sha256_from_fixture_provenance": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+  "inventory": {
+    "counts": {
+      "complements": 11,
+      "alternative": 9
+    },
+    "records": [
+      {
+        "id": "astra_myoffice",
+        "source": "group:121231",
+        "target": "group:344604",
+        "direction": "source_to_target",
+        "type": "complements",
+        "category": "office",
+        "reason": "Для работы с документами на рабочем месте рассмотрите МойОфис.",
+        "caveat": "Общие требования упоминают Astra; для МойОфис Стандартный 3 проверьте точную редакцию ОС и руководство версии. Сертификат этой пары не проверен.",
+        "source_url": "https://support.myoffice.ru/docs/getting-started/system-requirements/",
+        "verified_on": "2026-11-26",
+        "verified_by": "agent:A-1011 (public vendor page review)",
+        "evidence_status": "task_template",
+        "compatibility_badge_eligible": false
+      },
+      {
+        "id": "astra_r7",
+        "source": "group:121231",
+        "target": "group:222227",
+        "direction": "source_to_target",
+        "type": "complements",
+        "category": "office",
+        "reason": "Для документов и таблиц рассмотрите Р7-Офис.",
+        "caveat": "Платформы Linux указаны вендором; поддержку вашей версии Р7 и Astra, архитектуры и макросов нужно проверить.",
+        "source_url": "https://r7-office.ru/",
+        "verified_on": "2026-11-26",
+        "verified_by": "agent:A-1011 (public vendor page review)",
+        "evidence_status": "task_template",
+        "compatibility_badge_eligible": false
+      },
+      {
+        "id": "astra_backup",
+        "source": "group:121231",
+        "target": "group:173614",
+        "direction": "source_to_target",
+        "type": "complements",
+        "category": "backup",
+        "reason": "Для восстановления рабочего места после сбоя рассмотрите резервное копирование.",
+        "caveat": "Проверьте поддерживаемые версии Astra, агент, защищаемую нагрузку и восстановление. Это шаблон задачи без сертификата пары.",
+        "source_url": "https://cyberprotect.ru/products/",
+        "verified_on": "2026-11-26",
+        "verified_by": "agent:A-1011 (public vendor page review)",
+        "evidence_status": "task_template",
+        "compatibility_badge_eligible": false
+      },
+      {
+        "id": "astra_remote",
+        "source": "group:121231",
+        "target": "group:360667",
+        "direction": "source_to_target",
+        "type": "complements",
+        "category": "remote_access",
+        "reason": "Для удаленной поддержки рабочего места рассмотрите RuDesktop.",
+        "caveat": "Проверьте версии Astra и клиента, права доступа, аудит и единицы лицензирования; точная конфигурация не сертифицирована этой записью.",
+        "source_url": "https://rudesktop.ru/",
+        "verified_on": "2026-11-26",
+        "verified_by": "agent:A-1011 (public vendor page review)",
+        "evidence_status": "task_template",
+        "compatibility_badge_eligible": false
+      },
+      {
+        "id": "windows_office",
+        "source": "group:286676",
+        "target": "group:391338",
+        "direction": "source_to_target",
+        "type": "complements",
+        "category": "office",
+        "reason": "Для нового рабочего места добавьте приложения для документов и почты.",
+        "caveat": "Проверьте требования Office 2024 к ОС, тип организации и число устройств; дополнительные лицензии нужны только при отсутствии прав.",
+        "source_url": "https://www.microsoft.com/en-us/microsoft-365/p/office-home-business-2024/cfq7ttc0pbm7",
+        "verified_on": "2026-11-26",
+        "verified_by": "agent:A-1011 (public vendor page review)",
+        "evidence_status": "task_template",
+        "compatibility_badge_eligible": false,
+        "verification_method": "official_page_indexed_excerpt; original overview request timed out"
+      },
+      {
+        "id": "windows_protection",
+        "source": "group:286676",
+        "target": "group:3761",
+        "direction": "source_to_target",
+        "type": "complements",
+        "category": "endpoint_protection",
+        "reason": "Для защиты малого офиса рассмотрите Kaspersky Small Office Security.",
+        "caveat": "Вендор описывает защиту малого бизнеса; проверьте вашу редакцию Windows, число устройств, серверы и новую лицензию или продление.",
+        "source_url": "https://www.kaspersky.ru/small-business-security/small-office-security",
+        "verified_on": "2026-11-26",
+        "verified_by": "agent:A-1011 (public vendor page review)",
+        "evidence_status": "task_template",
+        "compatibility_badge_eligible": false
+      },
+      {
+        "id": "windows_backup",
+        "source": "group:286676",
+        "target": "group:173614",
+        "direction": "source_to_target",
+        "type": "complements",
+        "category": "backup",
+        "reason": "Для восстановления данных рабочего места рассмотрите Кибер Бэкап.",
+        "caveat": "Подберите защищаемые нагрузки, объем, срок и агент под версию Windows; проверьте восстановление.",
+        "source_url": "https://cyberprotect.ru/products/",
+        "verified_on": "2026-11-26",
+        "verified_by": "agent:A-1011 (public vendor page review)",
+        "evidence_status": "task_template",
+        "compatibility_badge_eligible": false
+      },
+      {
+        "id": "csp_token",
+        "source": "group:22268",
+        "target": "group:37267",
+        "direction": "source_to_target",
+        "type": "complements",
+        "category": "signature_token",
+        "reason": "Для хранения ключей электронной подписи рассмотрите Рутокен ЭЦП.",
+        "caveat": "Уточните модель токена, драйвер, версию CSP и ОС. Токен не означает наличие сертификата подписи или права на CSP.",
+        "source_url": "https://cryptopro.ru/products/equipment/usbtokens/rutoken",
+        "verified_on": "2026-11-26",
+        "verified_by": "agent:A-1011 (public vendor page review)",
+        "evidence_status": "task_template",
+        "compatibility_badge_eligible": false
+      },
+      {
+        "id": "remote_protection",
+        "source": "group:360667",
+        "target": "group:3761",
+        "direction": "source_to_target",
+        "type": "complements",
+        "category": "endpoint_protection",
+        "reason": "При удаленной поддержке малого офиса отдельно спланируйте защиту управляемых компьютеров.",
+        "caveat": "Это рекомендация архитектуры задачи для поддерживаемых Windows/macOS; не доказательство интеграции с RuDesktop и не рекомендация KSOS для Astra.",
+        "source_url": "https://www.kaspersky.ru/small-business-security/small-office-security",
+        "verified_on": "2026-11-26",
+        "verified_by": "agent:A-1011 (public vendor page review)",
+        "evidence_status": "task_template",
+        "compatibility_badge_eligible": false
+      },
+      {
+        "id": "backup_storage",
+        "source": "group:173614",
+        "target": "group:412674",
+        "direction": "source_to_target",
+        "type": "complements",
+        "category": "storage",
+        "reason": "Для резервных копий нужно спланировать хранилище достаточной емкости.",
+        "caveat": "Проверьте протоколы, емкость, размещение, версии и тест восстановления; портфель вендора не является матрицей совместимости.",
+        "source_url": "https://cyberprotect.ru/products/",
+        "verified_on": "2026-11-26",
+        "verified_by": "agent:A-1011 (public vendor page review)",
+        "evidence_status": "task_template",
+        "compatibility_badge_eligible": false
+      },
+      {
+        "id": "scanner_protection",
+        "source": "group:46421",
+        "target": "group:437421",
+        "direction": "source_to_target",
+        "type": "complements",
+        "category": "endpoint_protection",
+        "reason": "После выявления уязвимостей отдельно спланируйте защиту рабочих мест.",
+        "caveat": "Сканер-ВС выявляет уязвимости, а EPP выполняет другую роль. Проверьте ОС, агенты и политики; автоматическая интеграция не подтверждена.",
+        "source_url": "https://npo-echelon.ru/scaner_vs/",
+        "verified_on": "2026-11-26",
+        "verified_by": "agent:A-1011 (public vendor page review)",
+        "evidence_status": "task_template",
+        "compatibility_badge_eligible": false,
+        "supporting_source_urls": [
+          "https://ptsecurity.com/products/epp/"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "query": "astra linux",
+      "constraints": {
+        "os": [
+          "Astra Linux"
+        ]
+      },
+      "relation_record": {
+        "id": "astra_myoffice",
+        "source": "group:121231",
+        "target": "group:344604",
+        "direction": "source_to_target",
+        "type": "complements",
+        "category": "office",
+        "reason": "Для работы с документами на рабочем месте рассмотрите МойОфис.",
+        "caveat": "Общие требования упоминают Astra; для МойОфис Стандартный 3 проверьте точную редакцию ОС и руководство версии. Сертификат этой пары не проверен.",
+        "source_url": "https://support.myoffice.ru/docs/getting-started/system-requirements/",
+        "verified_on": "2026-11-26",
+        "verified_by": "agent:A-1011 (public vendor page review)",
+        "evidence_status": "task_template",
+        "compatibility_badge_eligible": false
+      },
+      "source_sku": {
+        "product_key": "group:121231",
+        "sku": "517991",
+        "name": "Astra Linux Special Edition 1.8, x86-64, «Орел», для рабочей станции, тип Базовая, на 12 мес. (для МСП)",
+        "url": "https://store.softline.ru/astralinux/tc1000x8600digsktws00-bs12msp-517991/",
+        "price": 3100.0,
+        "oldprice": 4200.0,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Техподдержка",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Русская версия",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "369",
+            "unit": null
+          },
+          {
+            "name": "Назначение",
+            "value": "Рабочая станция",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "x86-64",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "Без сертификата",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "Орел",
+            "unit": null
+          },
+          {
+            "name": "Срок техподдержки",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Тип техподдержки",
+            "value": "Базовая",
+            "unit": null
+          },
+          {
+            "name": "Размер организации",
+            "value": "Малый и средний бизнес",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "picture": "https://img.softline.com/mcf/499ac01dd028bf7333f09ee91be01323/620c95f917917620cd02/scale-dec-168x168.png",
+        "vendor_code": "TC1000X8600DIGSKTWS00-BS12MSP",
+        "description": "Язык интерфейса: русская версия • Срок действия: 12 мес. • Платформа: Linux • Тип лицензии: техподдержка • Тип клиента: юрлицо • Минимальная покупка: от 1 шт.",
+        "raw_fields": {
+          "attributes": {
+            "id": "517991",
+            "group_id": "121231",
+            "available": "true"
+          },
+          "fields": {
+            "name": [
+              "Astra Linux Special Edition 1.8, x86-64, «Орел», для рабочей станции, тип Базовая, на 12 мес. (для МСП)"
+            ],
+            "vendor": [
+              "Группа Астра"
+            ],
+            "vendorUrl": [
+              "https://store.softline.ru/astralinux/"
+            ],
+            "vendorCode": [
+              "TC1000X8600DIGSKTWS00-BS12MSP"
+            ],
+            "url": [
+              "https://store.softline.ru/astralinux/tc1000x8600digsktws00-bs12msp-517991/"
+            ],
+            "price": [
+              "3100"
+            ],
+            "oldprice": [
+              "4200"
+            ],
+            "currencyId": [
+              "RUR"
+            ],
+            "categoryId": [
+              "222320"
+            ],
+            "picture": [
+              "https://img.softline.com/mcf/499ac01dd028bf7333f09ee91be01323/620c95f917917620cd02/scale-dec-168x168.png"
+            ],
+            "delivery": [
+              "false"
+            ],
+            "pickup": [
+              "false"
+            ],
+            "description": [
+              "Язык интерфейса: русская версия • Срок действия: 12 мес. • Платформа: Linux • Тип лицензии: техподдержка • Тип клиента: юрлицо • Минимальная покупка: от 1 шт."
+            ],
+            "group_id": [
+              "121231"
+            ]
+          }
+        }
+      },
+      "target_sku": {
+        "product_key": "group:344604",
+        "sku": "420216",
+        "name": "МойОфис Стандартный 3 (корпоративная лицензия на 1 год для коммерческих заказчиков), Лицензия Корпоративная на 1",
+        "url": "https://store.softline.ru/ncloudtech/x3-std-nb-lnl-a-420216/",
+        "price": null,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": false,
+        "params": [
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "НКО",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "picture": "https://img.softline.com/mcf/15459bd621d86f9139efe4ea275d7bd1/496446464952f4964e02/scale-dec-168x168.png",
+        "vendor_code": null,
+        "description": "Срок действия: 12 мес. • Тип лицензии: полная версия • Тип клиента: юрлицо, нко • Минимальная покупка: от 1 шт.",
+        "raw_fields": {
+          "attributes": {
+            "id": "420216",
+            "group_id": "344604",
+            "available": "false"
+          },
+          "fields": {
+            "name": [
+              "МойОфис Стандартный 3 (корпоративная лицензия на 1 год для коммерческих заказчиков), Лицензия Корпоративная на 1"
+            ],
+            "vendor": [
+              "МойОфис"
+            ],
+            "vendorUrl": [
+              "https://store.softline.ru/ncloudtech/"
+            ],
+            "url": [
+              "https://store.softline.ru/ncloudtech/x3-std-nb-lnl-a-420216/"
+            ],
+            "price": [
+              "0.00"
+            ],
+            "oldprice": [
+              "0.00"
+            ],
+            "currencyId": [
+              "RUR"
+            ],
+            "categoryId": [
+              "222323"
+            ],
+            "picture": [
+              "https://img.softline.com/mcf/15459bd621d86f9139efe4ea275d7bd1/496446464952f4964e02/scale-dec-168x168.png"
+            ],
+            "delivery": [
+              "false"
+            ],
+            "pickup": [
+              "false"
+            ],
+            "description": [
+              "Срок действия: 12 мес. • Тип лицензии: полная версия • Тип клиента: юрлицо, нко • Минимальная покупка: от 1 шт."
+            ],
+            "group_id": [
+              "344604"
+            ]
+          }
+        }
+      },
+      "emitted": {
+        "relation": "complements",
+        "source": "https://support.myoffice.ru/docs/getting-started/system-requirements/",
+        "date": "2026-11-26",
+        "reason": "Для работы с документами на рабочем месте рассмотрите МойОфис.",
+        "caveat": "Общие требования упоминают Astra; для МойОфис Стандартный 3 проверьте точную редакцию ОС и руководство версии. Сертификат этой пары не проверен.",
+        "explanation": "Для работы с документами на рабочем месте рассмотрите МойОфис. Общие требования упоминают Astra; для МойОфис Стандартный 3 проверьте точную редакцию ОС и руководство версии. Сертификат этой пары не проверен.",
+        "compatibility_badge_eligible": false,
+        "badges": []
+      },
+      "verdict": "unknown",
+      "issues": [
+        "functional complement is not a selected-SKU certificate"
+      ]
+    },
+    {
+      "query": "astra linux",
+      "constraints": {
+        "os": [
+          "Astra Linux"
+        ]
+      },
+      "relation_record": {
+        "id": "astra_r7",
+        "source": "group:121231",
+        "target": "group:222227",
+        "direction": "source_to_target",
+        "type": "complements",
+        "category": "office",
+        "reason": "Для документов и таблиц рассмотрите Р7-Офис.",
+        "caveat": "Платформы Linux указаны вендором; поддержку вашей версии Р7 и Astra, архитектуры и макросов нужно проверить.",
+        "source_url": "https://r7-office.ru/",
+        "verified_on": "2026-11-26",
+        "verified_by": "agent:A-1011 (public vendor page review)",
+        "evidence_status": "task_template",
+        "compatibility_badge_eligible": false
+      },
+      "source_sku": {
+        "product_key": "group:121231",
+        "sku": "517991",
+        "name": "Astra Linux Special Edition 1.8, x86-64, «Орел», для рабочей станции, тип Базовая, на 12 мес. (для МСП)",
+        "url": "https://store.softline.ru/astralinux/tc1000x8600digsktws00-bs12msp-517991/",
+        "price": 3100.0,
+        "oldprice": 4200.0,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Техподдержка",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Русская версия",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "369",
+            "unit": null
+          },
+          {
+            "name": "Назначение",
+            "value": "Рабочая станция",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "x86-64",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "Без сертификата",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "Орел",
+            "unit": null
+          },
+          {
+            "name": "Срок техподдержки",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Тип техподдержки",
+            "value": "Базовая",
+            "unit": null
+          },
+          {
+            "name": "Размер организации",
+            "value": "Малый и средний бизнес",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "picture": "https://img.softline.com/mcf/499ac01dd028bf7333f09ee91be01323/620c95f917917620cd02/scale-dec-168x168.png",
+        "vendor_code": "TC1000X8600DIGSKTWS00-BS12MSP",
+        "description": "Язык интерфейса: русская версия • Срок действия: 12 мес. • Платформа: Linux • Тип лицензии: техподдержка • Тип клиента: юрлицо • Минимальная покупка: от 1 шт.",
+        "raw_fields": {
+          "attributes": {
+            "id": "517991",
+            "group_id": "121231",
+            "available": "true"
+          },
+          "fields": {
+            "name": [
+              "Astra Linux Special Edition 1.8, x86-64, «Орел», для рабочей станции, тип Базовая, на 12 мес. (для МСП)"
+            ],
+            "vendor": [
+              "Группа Астра"
+            ],
+            "vendorUrl": [
+              "https://store.softline.ru/astralinux/"
+            ],
+            "vendorCode": [
+              "TC1000X8600DIGSKTWS00-BS12MSP"
+            ],
+            "url": [
+              "https://store.softline.ru/astralinux/tc1000x8600digsktws00-bs12msp-517991/"
+            ],
+            "price": [
+              "3100"
+            ],
+            "oldprice": [
+              "4200"
+            ],
+            "currencyId": [
+              "RUR"
+            ],
+            "categoryId": [
+              "222320"
+            ],
+            "picture": [
+              "https://img.softline.com/mcf/499ac01dd028bf7333f09ee91be01323/620c95f917917620cd02/scale-dec-168x168.png"
+            ],
+            "delivery": [
+              "false"
+            ],
+            "pickup": [
+              "false"
+            ],
+            "description": [
+              "Язык интерфейса: русская версия • Срок действия: 12 мес. • Платформа: Linux • Тип лицензии: техподдержка • Тип клиента: юрлицо • Минимальная покупка: от 1 шт."
+            ],
+            "group_id": [
+              "121231"
+            ]
+          }
+        }
+      },
+      "target_sku": {
+        "product_key": "group:222227",
+        "sku": "267672",
+        "name": "АО «Р7» «Р7-Офис» для юридических лиц (именные корпоративные лицензии), Профессиональный (Десктопная версия), лицензия",
+        "url": "https://store.softline.ru/novcommtech/r7dt1y001-267672/",
+        "price": null,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": false,
+        "params": [
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Русский",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "picture": "https://img.softline.com/mcf/d6bd71e06ec823537898a4ab0ec3f1dd/8bb095df78c618bb1002/scale-dec-168x168.png",
+        "vendor_code": null,
+        "description": "Язык интерфейса: русский • Срок действия: 12 мес. • Тип лицензии: полная версия • Минимальная покупка: от 1 до 99 шт.",
+        "raw_fields": {
+          "attributes": {
+            "id": "267672",
+            "group_id": "222227",
+            "available": "false"
+          },
+          "fields": {
+            "name": [
+              "АО «Р7» «Р7-Офис» для юридических лиц (именные корпоративные лицензии), Профессиональный (Десктопная версия), лицензия"
+            ],
+            "vendor": [
+              "АО «Р7»"
+            ],
+            "vendorUrl": [
+              "https://store.softline.ru/novcommtech/"
+            ],
+            "url": [
+              "https://store.softline.ru/novcommtech/r7dt1y001-267672/"
+            ],
+            "price": [
+              "0.00"
+            ],
+            "oldprice": [
+              "0.00"
+            ],
+            "currencyId": [
+              "RUR"
+            ],
+            "categoryId": [
+              "222323"
+            ],
+            "picture": [
+              "https://img.softline.com/mcf/d6bd71e06ec823537898a4ab0ec3f1dd/8bb095df78c618bb1002/scale-dec-168x168.png"
+            ],
+            "delivery": [
+              "false"
+            ],
+            "pickup": [
+              "false"
+            ],
+            "description": [
+              "Язык интерфейса: русский • Срок действия: 12 мес. • Тип лицензии: полная версия • Минимальная покупка: от 1 до 99 шт."
+            ],
+            "sales_notes": [
+              "Кол-во от 1 до 99 шт. "
+            ],
+            "group_id": [
+              "222227"
+            ]
+          }
+        }
+      },
+      "emitted": {
+        "relation": "complements",
+        "source": "https://r7-office.ru/",
+        "date": "2026-11-26",
+        "reason": "Для документов и таблиц рассмотрите Р7-Офис.",
+        "caveat": "Платформы Linux указаны вендором; поддержку вашей версии Р7 и Astra, архитектуры и макросов нужно проверить.",
+        "explanation": "Для документов и таблиц рассмотрите Р7-Офис. Платформы Linux указаны вендором; поддержку вашей версии Р7 и Astra, архитектуры и макросов нужно проверить.",
+        "compatibility_badge_eligible": false,
+        "badges": []
+      },
+      "verdict": "unknown",
+      "issues": [
+        "functional complement is not a selected-SKU certificate"
+      ]
+    },
+    {
+      "query": "astra linux",
+      "constraints": {
+        "os": [
+          "Astra Linux"
+        ]
+      },
+      "relation_record": {
+        "id": "astra_backup",
+        "source": "group:121231",
+        "target": "group:173614",
+        "direction": "source_to_target",
+        "type": "complements",
+        "category": "backup",
+        "reason": "Для восстановления рабочего места после сбоя рассмотрите резервное копирование.",
+        "caveat": "Проверьте поддерживаемые версии Astra, агент, защищаемую нагрузку и восстановление. Это шаблон задачи без сертификата пары.",
+        "source_url": "https://cyberprotect.ru/products/",
+        "verified_on": "2026-11-26",
+        "verified_by": "agent:A-1011 (public vendor page review)",
+        "evidence_status": "task_template",
+        "compatibility_badge_eligible": false
+      },
+      "source_sku": {
+        "product_key": "group:121231",
+        "sku": "517991",
+        "name": "Astra Linux Special Edition 1.8, x86-64, «Орел», для рабочей станции, тип Базовая, на 12 мес. (для МСП)",
+        "url": "https://store.softline.ru/astralinux/tc1000x8600digsktws00-bs12msp-517991/",
+        "price": 3100.0,
+        "oldprice": 4200.0,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Техподдержка",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Русская версия",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "369",
+            "unit": null
+          },
+          {
+            "name": "Назначение",
+            "value": "Рабочая станция",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "x86-64",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "Без сертификата",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "Орел",
+            "unit": null
+          },
+          {
+            "name": "Срок техподдержки",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Тип техподдержки",
+            "value": "Базовая",
+            "unit": null
+          },
+          {
+            "name": "Размер организации",
+            "value": "Малый и средний бизнес",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "picture": "https://img.softline.com/mcf/499ac01dd028bf7333f09ee91be01323/620c95f917917620cd02/scale-dec-168x168.png",
+        "vendor_code": "TC1000X8600DIGSKTWS00-BS12MSP",
+        "description": "Язык интерфейса: русская версия • Срок действия: 12 мес. • Платформа: Linux • Тип лицензии: техподдержка • Тип клиента: юрлицо • Минимальная покупка: от 1 шт.",
+        "raw_fields": {
+          "attributes": {
+            "id": "517991",
+            "group_id": "121231",
+            "available": "true"
+          },
+          "fields": {
+            "name": [
+              "Astra Linux Special Edition 1.8, x86-64, «Орел», для рабочей станции, тип Базовая, на 12 мес. (для МСП)"
+            ],
+            "vendor": [
+              "Группа Астра"
+            ],
+            "vendorUrl": [
+              "https://store.softline.ru/astralinux/"
+            ],
+            "vendorCode": [
+              "TC1000X8600DIGSKTWS00-BS12MSP"
+            ],
+            "url": [
+              "https://store.softline.ru/astralinux/tc1000x8600digsktws00-bs12msp-517991/"
+            ],
+            "price": [
+              "3100"
+            ],
+            "oldprice": [
+              "4200"
+            ],
+            "currencyId": [
+              "RUR"
+            ],
+            "categoryId": [
+              "222320"
+            ],
+            "picture": [
+              "https://img.softline.com/mcf/499ac01dd028bf7333f09ee91be01323/620c95f917917620cd02/scale-dec-168x168.png"
+            ],
+            "delivery": [
+              "false"
+            ],
+            "pickup": [
+              "false"
+            ],
+            "description": [
+              "Язык интерфейса: русская версия • Срок действия: 12 мес. • Платформа: Linux • Тип лицензии: техподдержка • Тип клиента: юрлицо • Минимальная покупка: от 1 шт."
+            ],
+            "group_id": [
+              "121231"
+            ]
+          }
+        }
+      },
+      "target_sku": {
+        "product_key": "group:173614",
+        "sku": "530623",
+        "name": "Киберпротект Кибер Бэкап Стандартная редакция, Сертификат на сопровождение ПО Кибер Бэкап Стандартная редакция для",
+        "url": "https://store.softline.ru/cyberprotect/epcscnv-s-530623/",
+        "price": 284.0,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Техподдержка",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Перекрестное обновление",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Академическая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "picture": "https://img.softline.com/mcf/c1c9a181a45b5306ebd3041bed037b0f/7afd66ad0cf727afe702/scale-dec-168x168.png",
+        "vendor_code": "EPCSCNV-S",
+        "description": "Срок действия: бессрочная лицензия • Платформа: Linux/Windows • Тип лицензии: перекрестное обновление, техподдержка • Тип клиента: юрлицо • Минимальная покупка: от 1 шт.",
+        "raw_fields": {
+          "attributes": {
+            "id": "530623",
+            "group_id": "173614",
+            "available": "true"
+          },
+          "fields": {
+            "name": [
+              "Киберпротект Кибер Бэкап Стандартная редакция, Сертификат на сопровождение ПО Кибер Бэкап Стандартная редакция для"
+            ],
+            "vendor": [
+              "Киберпротект"
+            ],
+            "vendorUrl": [
+              "https://store.softline.ru/cyberprotect/"
+            ],
+            "vendorCode": [
+              "EPCSCNV-S"
+            ],
+            "url": [
+              "https://store.softline.ru/cyberprotect/epcscnv-s-530623/"
+            ],
+            "price": [
+              "284"
+            ],
+            "currencyId": [
+              "RUR"
+            ],
+            "categoryId": [
+              "1033"
+            ],
+            "picture": [
+              "https://img.softline.com/mcf/c1c9a181a45b5306ebd3041bed037b0f/7afd66ad0cf727afe702/scale-dec-168x168.png"
+            ],
+            "delivery": [
+              "false"
+            ],
+            "pickup": [
+              "false"
+            ],
+            "description": [
+              "Срок действия: бессрочная лицензия • Платформа: Linux/Windows • Тип лицензии: перекрестное обновление, техподдержка • Тип клиента: юрлицо • Минимальная покупка: от 1 шт."
+            ],
+            "group_id": [
+              "173614"
+            ]
+          }
+        }
+      },
+      "emitted": {
+        "relation": "complements",
+        "source": "https://cyberprotect.ru/products/",
+        "date": "2026-11-26",
+        "reason": "Для восстановления рабочего места после сбоя рассмотрите резервное копирование.",
+        "caveat": "Проверьте поддерживаемые версии Astra, агент, защищаемую нагрузку и восстановление. Это шаблон задачи без сертификата пары.",
+        "explanation": "Для восстановления рабочего места после сбоя рассмотрите резервное копирование. Проверьте поддерживаемые версии Astra, агент, защищаемую нагрузку и восстановление. Это шаблон задачи без сертификата пары.",
+        "compatibility_badge_eligible": false,
+        "badges": []
+      },
+      "verdict": "unknown",
+      "issues": [
+        "functional complement is not a selected-SKU certificate"
+      ]
+    },
+    {
+      "query": "astra linux",
+      "constraints": {
+        "os": [
+          "Astra Linux"
+        ]
+      },
+      "relation_record": {
+        "id": "astra_remote",
+        "source": "group:121231",
+        "target": "group:360667",
+        "direction": "source_to_target",
+        "type": "complements",
+        "category": "remote_access",
+        "reason": "Для удаленной поддержки рабочего места рассмотрите RuDesktop.",
+        "caveat": "Проверьте версии Astra и клиента, права доступа, аудит и единицы лицензирования; точная конфигурация не сертифицирована этой записью.",
+        "source_url": "https://rudesktop.ru/",
+        "verified_on": "2026-11-26",
+        "verified_by": "agent:A-1011 (public vendor page review)",
+        "evidence_status": "task_template",
+        "compatibility_badge_eligible": false
+      },
+      "source_sku": {
+        "product_key": "group:121231",
+        "sku": "517991",
+        "name": "Astra Linux Special Edition 1.8, x86-64, «Орел», для рабочей станции, тип Базовая, на 12 мес. (для МСП)",
+        "url": "https://store.softline.ru/astralinux/tc1000x8600digsktws00-bs12msp-517991/",
+        "price": 3100.0,
+        "oldprice": 4200.0,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Техподдержка",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Русская версия",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "369",
+            "unit": null
+          },
+          {
+            "name": "Назначение",
+            "value": "Рабочая станция",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "x86-64",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "Без сертификата",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "Орел",
+            "unit": null
+          },
+          {
+            "name": "Срок техподдержки",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Тип техподдержки",
+            "value": "Базовая",
+            "unit": null
+          },
+          {
+            "name": "Размер организации",
+            "value": "Малый и средний бизнес",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "picture": "https://img.softline.com/mcf/499ac01dd028bf7333f09ee91be01323/620c95f917917620cd02/scale-dec-168x168.png",
+        "vendor_code": "TC1000X8600DIGSKTWS00-BS12MSP",
+        "description": "Язык интерфейса: русская версия • Срок действия: 12 мес. • Платформа: Linux • Тип лицензии: техподдержка • Тип клиента: юрлицо • Минимальная покупка: от 1 шт.",
+        "raw_fields": {
+          "attributes": {
+            "id": "517991",
+            "group_id": "121231",
+            "available": "true"
+          },
+          "fields": {
+            "name": [
+              "Astra Linux Special Edition 1.8, x86-64, «Орел», для рабочей станции, тип Базовая, на 12 мес. (для МСП)"
+            ],
+            "vendor": [
+              "Группа Астра"
+            ],
+            "vendorUrl": [
+              "https://store.softline.ru/astralinux/"
+            ],
+            "vendorCode": [
+              "TC1000X8600DIGSKTWS00-BS12MSP"
+            ],
+            "url": [
+              "https://store.softline.ru/astralinux/tc1000x8600digsktws00-bs12msp-517991/"
+            ],
+            "price": [
+              "3100"
+            ],
+            "oldprice": [
+              "4200"
+            ],
+            "currencyId": [
+              "RUR"
+            ],
+            "categoryId": [
+              "222320"
+            ],
+            "picture": [
+              "https://img.softline.com/mcf/499ac01dd028bf7333f09ee91be01323/620c95f917917620cd02/scale-dec-168x168.png"
+            ],
+            "delivery": [
+              "false"
+            ],
+            "pickup": [
+              "false"
+            ],
+            "description": [
+              "Язык интерфейса: русская версия • Срок действия: 12 мес. • Платформа: Linux • Тип лицензии: техподдержка • Тип клиента: юрлицо • Минимальная покупка: от 1 шт."
+            ],
+            "group_id": [
+              "121231"
+            ]
+          }
+        }
+      },
+      "target_sku": {
+        "product_key": "group:360667",
+        "sku": "487234",
+        "name": "RuDesktop, Удаленный доступ (облачная версия, подписка 1 год), Конкурентное подключение",
+        "url": "https://store.softline.ru/peredovietechnologii/lrd2501-487234/",
+        "price": 14000.0,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Подписка",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "picture": "https://img.softline.com/mcf/70245a5093aa0cd06d0cb92c161604a0/d1d4563eb591ad1d4c02/scale-dec-168x168.png",
+        "vendor_code": "LRD01",
+        "description": "Срок действия: 12 мес. • Тип лицензии: подписка • Минимальная покупка: от 1 шт.",
+        "raw_fields": {
+          "attributes": {
+            "id": "487234",
+            "group_id": "360667",
+            "available": "true"
+          },
+          "fields": {
+            "name": [
+              "RuDesktop, Удаленный доступ (облачная версия, подписка 1 год), Конкурентное подключение"
+            ],
+            "vendor": [
+              "RuDesktop"
+            ],
+            "vendorUrl": [
+              "https://store.softline.ru/peredovietechnologii/"
+            ],
+            "vendorCode": [
+              "LRD01"
+            ],
+            "url": [
+              "https://store.softline.ru/peredovietechnologii/lrd2501-487234/"
+            ],
+            "price": [
+              "14000"
+            ],
+            "currencyId": [
+              "RUR"
+            ],
+            "categoryId": [
+              "327029"
+            ],
+            "picture": [
+              "https://img.softline.com/mcf/70245a5093aa0cd06d0cb92c161604a0/d1d4563eb591ad1d4c02/scale-dec-168x168.png"
+            ],
+            "delivery": [
+              "false"
+            ],
+            "pickup": [
+              "false"
+            ],
+            "description": [
+              "Срок действия: 12 мес. • Тип лицензии: подписка • Минимальная покупка: от 1 шт."
+            ],
+            "group_id": [
+              "360667"
+            ]
+          }
+        }
+      },
+      "emitted": {
+        "relation": "complements",
+        "source": "https://rudesktop.ru/",
+        "date": "2026-11-26",
+        "reason": "Для удаленной поддержки рабочего места рассмотрите RuDesktop.",
+        "caveat": "Проверьте версии Astra и клиента, права доступа, аудит и единицы лицензирования; точная конфигурация не сертифицирована этой записью.",
+        "explanation": "Для удаленной поддержки рабочего места рассмотрите RuDesktop. Проверьте версии Astra и клиента, права доступа, аудит и единицы лицензирования; точная конфигурация не сертифицирована этой записью.",
+        "compatibility_badge_eligible": false,
+        "badges": []
+      },
+      "verdict": "unknown",
+      "issues": [
+        "functional complement is not a selected-SKU certificate"
+      ]
+    },
+    {
+      "query": "windows 11",
+      "constraints": {
+        "os": [
+          "Windows"
+        ]
+      },
+      "relation_record": {
+        "id": "windows_office",
+        "source": "group:286676",
+        "target": "group:391338",
+        "direction": "source_to_target",
+        "type": "complements",
+        "category": "office",
+        "reason": "Для нового рабочего места добавьте приложения для документов и почты.",
+        "caveat": "Проверьте требования Office 2024 к ОС, тип организации и число устройств; дополнительные лицензии нужны только при отсутствии прав.",
+        "source_url": "https://www.microsoft.com/en-us/microsoft-365/p/office-home-business-2024/cfq7ttc0pbm7",
+        "verified_on": "2026-11-26",
+        "verified_by": "agent:A-1011 (public vendor page review)",
+        "evidence_status": "task_template",
+        "compatibility_badge_eligible": false,
+        "verification_method": "official_page_indexed_excerpt; original overview request timed out"
+      },
+      "source_sku": {
+        "product_key": "group:286676",
+        "sku": "380385",
+        "name": "Microsoft Windows 11 Pro FQC-10572, электронный ключ",
+        "url": "https://store.softline.ru/microsoft/fqc-10572-380385/",
+        "price": 30448.0,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Назначение",
+            "value": "Для офиса",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "ESD",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "Electronic License Delivery",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "picture": "https://img.softline.com/mcf/d43f97b6fe8c8d96c090d1433bc85760/cc91e63c128c3cc92601/scale-dec-168x168.jpg",
+        "vendor_code": "FQC-10572",
+        "description": "Срок действия: бессрочная лицензия • Платформа: Windows 11 Pro • Тип лицензии: esd • Минимальная покупка: от 1 шт.",
+        "raw_fields": {
+          "attributes": {
+            "id": "380385",
+            "group_id": "286676",
+            "available": "true"
+          },
+          "fields": {
+            "name": [
+              "Microsoft Windows 11 Pro FQC-10572, электронный ключ"
+            ],
+            "vendor": [
+              "Программы и лицензии Microsoft Corporation"
+            ],
+            "vendorUrl": [
+              "https://store.softline.ru/microsoft/"
+            ],
+            "vendorCode": [
+              "FQC-10572"
+            ],
+            "url": [
+              "https://store.softline.ru/microsoft/fqc-10572-380385/"
+            ],
+            "price": [
+              "30448"
+            ],
+            "currencyId": [
+              "RUR"
+            ],
+            "categoryId": [
+              "445047"
+            ],
+            "picture": [
+              "https://img.softline.com/mcf/d43f97b6fe8c8d96c090d1433bc85760/cc91e63c128c3cc92601/scale-dec-168x168.jpg"
+            ],
+            "delivery": [
+              "false"
+            ],
+            "pickup": [
+              "false"
+            ],
+            "description": [
+              "Срок действия: бессрочная лицензия • Платформа: Windows 11 Pro • Тип лицензии: esd • Минимальная покупка: от 1 шт."
+            ],
+            "group_id": [
+              "286676"
+            ]
+          }
+        }
+      },
+      "target_sku": {
+        "product_key": "group:391338",
+        "sku": "473582",
+        "name": "Microsoft Office для дома и бизнеса 2024, Электронная лицензия на 1 ПК, бессрочная",
+        "url": "https://store.softline.ru/microsoft/ep2-06605-473582/",
+        "price": 36584.0,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Русская версия",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Full",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "picture": "https://img.softline.com/mcf/9750454e02f952df82b7e776ce69c4a1/c7e8967111894c7e8d01/scale-dec-168x168.jpg",
+        "vendor_code": "EP2-06605",
+        "description": "Язык интерфейса: русская версия • Платформа: Windows • Минимальная покупка: от 1 шт.",
+        "raw_fields": {
+          "attributes": {
+            "id": "473582",
+            "group_id": "391338",
+            "available": "true"
+          },
+          "fields": {
+            "name": [
+              "Microsoft Office для дома и бизнеса 2024, Электронная лицензия на 1 ПК, бессрочная"
+            ],
+            "vendor": [
+              "Программы и лицензии Microsoft Corporation"
+            ],
+            "vendorUrl": [
+              "https://store.softline.ru/microsoft/"
+            ],
+            "vendorCode": [
+              "EP2-06605"
+            ],
+            "url": [
+              "https://store.softline.ru/microsoft/ep2-06605-473582/"
+            ],
+            "price": [
+              "36584"
+            ],
+            "currencyId": [
+              "RUR"
+            ],
+            "categoryId": [
+              "1145"
+            ],
+            "picture": [
+              "https://img.softline.com/mcf/9750454e02f952df82b7e776ce69c4a1/c7e8967111894c7e8d01/scale-dec-168x168.jpg"
+            ],
+            "delivery": [
+              "false"
+            ],
+            "pickup": [
+              "false"
+            ],
+            "description": [
+              "Язык интерфейса: русская версия • Платформа: Windows • Минимальная покупка: от 1 шт."
+            ],
+            "group_id": [
+              "391338"
+            ]
+          }
+        }
+      },
+      "emitted": {
+        "relation": "complements",
+        "source": "https://www.microsoft.com/en-us/microsoft-365/p/office-home-business-2024/cfq7ttc0pbm7",
+        "date": "2026-11-26",
+        "reason": "Для нового рабочего места добавьте приложения для документов и почты.",
+        "caveat": "Проверьте требования Office 2024 к ОС, тип организации и число устройств; дополнительные лицензии нужны только при отсутствии прав.",
+        "explanation": "Для нового рабочего места добавьте приложения для документов и почты. Проверьте требования Office 2024 к ОС, тип организации и число устройств; дополнительные лицензии нужны только при отсутствии прав.",
+        "compatibility_badge_eligible": false,
+        "badges": []
+      },
+      "verdict": "unknown",
+      "issues": [
+        "functional complement is not a selected-SKU certificate"
+      ]
+    },
+    {
+      "query": "windows 11",
+      "constraints": {
+        "os": [
+          "Windows"
+        ]
+      },
+      "relation_record": {
+        "id": "windows_protection",
+        "source": "group:286676",
+        "target": "group:3761",
+        "direction": "source_to_target",
+        "type": "complements",
+        "category": "endpoint_protection",
+        "reason": "Для защиты малого офиса рассмотрите Kaspersky Small Office Security.",
+        "caveat": "Вендор описывает защиту малого бизнеса; проверьте вашу редакцию Windows, число устройств, серверы и новую лицензию или продление.",
+        "source_url": "https://www.kaspersky.ru/small-business-security/small-office-security",
+        "verified_on": "2026-11-26",
+        "verified_by": "agent:A-1011 (public vendor page review)",
+        "evidence_status": "task_template",
+        "compatibility_badge_eligible": false
+      },
+      "source_sku": {
+        "product_key": "group:286676",
+        "sku": "380385",
+        "name": "Microsoft Windows 11 Pro FQC-10572, электронный ключ",
+        "url": "https://store.softline.ru/microsoft/fqc-10572-380385/",
+        "price": 30448.0,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Назначение",
+            "value": "Для офиса",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "ESD",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "Electronic License Delivery",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "picture": "https://img.softline.com/mcf/d43f97b6fe8c8d96c090d1433bc85760/cc91e63c128c3cc92601/scale-dec-168x168.jpg",
+        "vendor_code": "FQC-10572",
+        "description": "Срок действия: бессрочная лицензия • Платформа: Windows 11 Pro • Тип лицензии: esd • Минимальная покупка: от 1 шт.",
+        "raw_fields": {
+          "attributes": {
+            "id": "380385",
+            "group_id": "286676",
+            "available": "true"
+          },
+          "fields": {
+            "name": [
+              "Microsoft Windows 11 Pro FQC-10572, электронный ключ"
+            ],
+            "vendor": [
+              "Программы и лицензии Microsoft Corporation"
+            ],
+            "vendorUrl": [
+              "https://store.softline.ru/microsoft/"
+            ],
+            "vendorCode": [
+              "FQC-10572"
+            ],
+            "url": [
+              "https://store.softline.ru/microsoft/fqc-10572-380385/"
+            ],
+            "price": [
+              "30448"
+            ],
+            "currencyId": [
+              "RUR"
+            ],
+            "categoryId": [
+              "445047"
+            ],
+            "picture": [
+              "https://img.softline.com/mcf/d43f97b6fe8c8d96c090d1433bc85760/cc91e63c128c3cc92601/scale-dec-168x168.jpg"
+            ],
+            "delivery": [
+              "false"
+            ],
+            "pickup": [
+              "false"
+            ],
+            "description": [
+              "Срок действия: бессрочная лицензия • Платформа: Windows 11 Pro • Тип лицензии: esd • Минимальная покупка: от 1 шт."
+            ],
+            "group_id": [
+              "286676"
+            ]
+          }
+        }
+      },
+      "target_sku": {
+        "product_key": "group:3761",
+        "sku": "503646",
+        "name": "Kaspersky Small Office Security Cross-grade на лицензию для ПК, мобильных устройств и файловых серверов, own VPN,",
+        "url": "https://store.softline.ru/kaspersky/kl4546ranfw-503646/",
+        "price": 991.8,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "К-во пользователей до",
+            "value": "24",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Миграция",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "picture": "https://img.softline.com/mcf/38c05de0f5502b4cc9f9c3196b0f10de/372d8660ce4dc372dc02/scale-dec-168x168.png",
+        "vendor_code": "KL4546RANFW",
+        "description": "Срок действия: 12 мес. • Платформа: MS Windows 7 Home Basic/MS Windows 7 Home Premium/MS Windows 7 Professional/MS Windows 7 Starter/MS Windows 7 Ultimate/MS Windows 8/MS Windows 8 Enterprise/MS Windows 8 Pro/Windows 10 Home/Windows 8.1/Windows 8.1 Pro • Тип лицензии: миграция • Тип клиента: юрлицо • К-во пользователей от 20 до 24",
+        "raw_fields": {
+          "attributes": {
+            "id": "503646",
+            "group_id": "3761",
+            "available": "true"
+          },
+          "fields": {
+            "name": [
+              "Kaspersky Small Office Security Cross-grade на лицензию для ПК, мобильных устройств и файловых серверов, own VPN,"
+            ],
+            "vendor": [
+              "«Лаборатория Касперского»"
+            ],
+            "vendorUrl": [
+              "https://store.softline.ru/kaspersky/"
+            ],
+            "vendorCode": [
+              "KL4546RANFW"
+            ],
+            "url": [
+              "https://store.softline.ru/kaspersky/kl4546ranfw-503646/"
+            ],
+            "price": [
+              "991.80"
+            ],
+            "currencyId": [
+              "RUR"
+            ],
+            "categoryId": [
+              "650"
+            ],
+            "picture": [
+              "https://img.softline.com/mcf/38c05de0f5502b4cc9f9c3196b0f10de/372d8660ce4dc372dc02/scale-dec-168x168.png"
+            ],
+            "delivery": [
+              "false"
+            ],
+            "pickup": [
+              "false"
+            ],
+            "description": [
+              "Срок действия: 12 мес. • Платформа: MS Windows 7 Home Basic/MS Windows 7 Home Premium/MS Windows 7 Professional/MS Windows 7 Starter/MS Windows 7 Ultimate/MS Windows 8/MS Windows 8 Enterprise/MS Windows 8 Pro/Windows 10 Home/Windows 8.1/Windows 8.1 Pro • Тип лицензии: миграция • Тип клиента: юрлицо • К-во пользователей от 20 до 24"
+            ],
+            "sales_notes": [
+              "Кол-во от 20 до 24 шт. "
+            ],
+            "group_id": [
+              "3761"
+            ]
+          }
+        }
+      },
+      "emitted": {
+        "relation": "complements",
+        "source": "https://www.kaspersky.ru/small-business-security/small-office-security",
+        "date": "2026-11-26",
+        "reason": "Для защиты малого офиса рассмотрите Kaspersky Small Office Security.",
+        "caveat": "Вендор описывает защиту малого бизнеса; проверьте вашу редакцию Windows, число устройств, серверы и новую лицензию или продление.",
+        "explanation": "Для защиты малого офиса рассмотрите Kaspersky Small Office Security. Вендор описывает защиту малого бизнеса; проверьте вашу редакцию Windows, число устройств, серверы и новую лицензию или продление.",
+        "compatibility_badge_eligible": false,
+        "badges": []
+      },
+      "verdict": "unknown",
+      "issues": [
+        "functional complement is not a selected-SKU certificate"
+      ]
+    },
+    {
+      "query": "windows 11",
+      "constraints": {
+        "os": [
+          "Windows"
+        ]
+      },
+      "relation_record": {
+        "id": "windows_backup",
+        "source": "group:286676",
+        "target": "group:173614",
+        "direction": "source_to_target",
+        "type": "complements",
+        "category": "backup",
+        "reason": "Для восстановления данных рабочего места рассмотрите Кибер Бэкап.",
+        "caveat": "Подберите защищаемые нагрузки, объем, срок и агент под версию Windows; проверьте восстановление.",
+        "source_url": "https://cyberprotect.ru/products/",
+        "verified_on": "2026-11-26",
+        "verified_by": "agent:A-1011 (public vendor page review)",
+        "evidence_status": "task_template",
+        "compatibility_badge_eligible": false
+      },
+      "source_sku": {
+        "product_key": "group:286676",
+        "sku": "380385",
+        "name": "Microsoft Windows 11 Pro FQC-10572, электронный ключ",
+        "url": "https://store.softline.ru/microsoft/fqc-10572-380385/",
+        "price": 30448.0,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Назначение",
+            "value": "Для офиса",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "ESD",
+            "unit": null
+          },
+          {
+            "name": "Лицензионная программа",
+            "value": "Electronic License Delivery",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "picture": "https://img.softline.com/mcf/d43f97b6fe8c8d96c090d1433bc85760/cc91e63c128c3cc92601/scale-dec-168x168.jpg",
+        "vendor_code": "FQC-10572",
+        "description": "Срок действия: бессрочная лицензия • Платформа: Windows 11 Pro • Тип лицензии: esd • Минимальная покупка: от 1 шт.",
+        "raw_fields": {
+          "attributes": {
+            "id": "380385",
+            "group_id": "286676",
+            "available": "true"
+          },
+          "fields": {
+            "name": [
+              "Microsoft Windows 11 Pro FQC-10572, электронный ключ"
+            ],
+            "vendor": [
+              "Программы и лицензии Microsoft Corporation"
+            ],
+            "vendorUrl": [
+              "https://store.softline.ru/microsoft/"
+            ],
+            "vendorCode": [
+              "FQC-10572"
+            ],
+            "url": [
+              "https://store.softline.ru/microsoft/fqc-10572-380385/"
+            ],
+            "price": [
+              "30448"
+            ],
+            "currencyId": [
+              "RUR"
+            ],
+            "categoryId": [
+              "445047"
+            ],
+            "picture": [
+              "https://img.softline.com/mcf/d43f97b6fe8c8d96c090d1433bc85760/cc91e63c128c3cc92601/scale-dec-168x168.jpg"
+            ],
+            "delivery": [
+              "false"
+            ],
+            "pickup": [
+              "false"
+            ],
+            "description": [
+              "Срок действия: бессрочная лицензия • Платформа: Windows 11 Pro • Тип лицензии: esd • Минимальная покупка: от 1 шт."
+            ],
+            "group_id": [
+              "286676"
+            ]
+          }
+        }
+      },
+      "target_sku": {
+        "product_key": "group:173614",
+        "sku": "530623",
+        "name": "Киберпротект Кибер Бэкап Стандартная редакция, Сертификат на сопровождение ПО Кибер Бэкап Стандартная редакция для",
+        "url": "https://store.softline.ru/cyberprotect/epcscnv-s-530623/",
+        "price": 284.0,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Техподдержка",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Перекрестное обновление",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Академическая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "picture": "https://img.softline.com/mcf/c1c9a181a45b5306ebd3041bed037b0f/7afd66ad0cf727afe702/scale-dec-168x168.png",
+        "vendor_code": "EPCSCNV-S",
+        "description": "Срок действия: бессрочная лицензия • Платформа: Linux/Windows • Тип лицензии: перекрестное обновление, техподдержка • Тип клиента: юрлицо • Минимальная покупка: от 1 шт.",
+        "raw_fields": {
+          "attributes": {
+            "id": "530623",
+            "group_id": "173614",
+            "available": "true"
+          },
+          "fields": {
+            "name": [
+              "Киберпротект Кибер Бэкап Стандартная редакция, Сертификат на сопровождение ПО Кибер Бэкап Стандартная редакция для"
+            ],
+            "vendor": [
+              "Киберпротект"
+            ],
+            "vendorUrl": [
+              "https://store.softline.ru/cyberprotect/"
+            ],
+            "vendorCode": [
+              "EPCSCNV-S"
+            ],
+            "url": [
+              "https://store.softline.ru/cyberprotect/epcscnv-s-530623/"
+            ],
+            "price": [
+              "284"
+            ],
+            "currencyId": [
+              "RUR"
+            ],
+            "categoryId": [
+              "1033"
+            ],
+            "picture": [
+              "https://img.softline.com/mcf/c1c9a181a45b5306ebd3041bed037b0f/7afd66ad0cf727afe702/scale-dec-168x168.png"
+            ],
+            "delivery": [
+              "false"
+            ],
+            "pickup": [
+              "false"
+            ],
+            "description": [
+              "Срок действия: бессрочная лицензия • Платформа: Linux/Windows • Тип лицензии: перекрестное обновление, техподдержка • Тип клиента: юрлицо • Минимальная покупка: от 1 шт."
+            ],
+            "group_id": [
+              "173614"
+            ]
+          }
+        }
+      },
+      "emitted": {
+        "relation": "complements",
+        "source": "https://cyberprotect.ru/products/",
+        "date": "2026-11-26",
+        "reason": "Для восстановления данных рабочего места рассмотрите Кибер Бэкап.",
+        "caveat": "Подберите защищаемые нагрузки, объем, срок и агент под версию Windows; проверьте восстановление.",
+        "explanation": "Для восстановления данных рабочего места рассмотрите Кибер Бэкап. Подберите защищаемые нагрузки, объем, срок и агент под версию Windows; проверьте восстановление.",
+        "compatibility_badge_eligible": false,
+        "badges": []
+      },
+      "verdict": "unknown",
+      "issues": [
+        "functional complement is not a selected-SKU certificate"
+      ]
+    },
+    {
+      "query": "крипто про csp 5.0",
+      "constraints": {
+        "version": "5.0"
+      },
+      "relation_record": {
+        "id": "csp_token",
+        "source": "group:22268",
+        "target": "group:37267",
+        "direction": "source_to_target",
+        "type": "complements",
+        "category": "signature_token",
+        "reason": "Для хранения ключей электронной подписи рассмотрите Рутокен ЭЦП.",
+        "caveat": "Уточните модель токена, драйвер, версию CSP и ОС. Токен не означает наличие сертификата подписи или права на CSP.",
+        "source_url": "https://cryptopro.ru/products/equipment/usbtokens/rutoken",
+        "verified_on": "2026-11-26",
+        "verified_by": "agent:A-1011 (public vendor page review)",
+        "evidence_status": "task_template",
+        "compatibility_badge_eligible": false
+      },
+      "source_sku": {
+        "product_key": "group:22268",
+        "sku": "197894",
+        "name": "КриптоПро CSP версии 5.0 (Номер ЕРРП: 4332), Лицензия на обновление СКЗИ КриптоПро CSP до версии 5.0 на одном рабочем",
+        "url": "https://store.softline.ru/kripto-pro/-197894/",
+        "price": 1850.0,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Обновление",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "picture": "https://img.softline.com/mcf/d49ffc5c73efa803ce946a44af21be99/ce8e763bfac8bce8ee02/scale-dec-168x168.png",
+        "vendor_code": null,
+        "description": "Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: обновление • Минимальная покупка: от 1 шт.",
+        "raw_fields": {
+          "attributes": {
+            "id": "197894",
+            "group_id": "22268",
+            "available": "true"
+          },
+          "fields": {
+            "name": [
+              "КриптоПро CSP версии 5.0 (Номер ЕРРП: 4332), Лицензия на обновление СКЗИ КриптоПро CSP до версии 5.0 на одном рабочем"
+            ],
+            "vendor": [
+              "КриптоПро"
+            ],
+            "vendorUrl": [
+              "https://store.softline.ru/kripto-pro/"
+            ],
+            "url": [
+              "https://store.softline.ru/kripto-pro/-197894/"
+            ],
+            "price": [
+              "1850"
+            ],
+            "currencyId": [
+              "RUR"
+            ],
+            "categoryId": [
+              "687"
+            ],
+            "picture": [
+              "https://img.softline.com/mcf/d49ffc5c73efa803ce946a44af21be99/ce8e763bfac8bce8ee02/scale-dec-168x168.png"
+            ],
+            "delivery": [
+              "false"
+            ],
+            "pickup": [
+              "false"
+            ],
+            "description": [
+              "Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: обновление • Минимальная покупка: от 1 шт."
+            ],
+            "group_id": [
+              "22268"
+            ]
+          }
+        }
+      },
+      "target_sku": {
+        "product_key": "group:37267",
+        "sku": "434393",
+        "name": "Актив «Рутокен ЭЦП», Rutoken (смарт-карта), 3.0",
+        "url": "https://store.softline.ru/aktiv/-434393/",
+        "price": 2185.0,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Физический",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Физлицо",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ],
+        "picture": "https://img.softline.com/mcf/6f7a2c4a32bc7c78d7f80667208fd392/56d1265ae146956d1602/scale-dec-168x168.png",
+        "vendor_code": null,
+        "description": "Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: полная версия • Тип клиента: физлицо, юрлицо • Минимальная покупка: от 1 шт.",
+        "raw_fields": {
+          "attributes": {
+            "id": "434393",
+            "group_id": "37267",
+            "available": "true"
+          },
+          "fields": {
+            "name": [
+              "Актив «Рутокен ЭЦП», Rutoken (смарт-карта), 3.0"
+            ],
+            "vendor": [
+              "Актив"
+            ],
+            "vendorUrl": [
+              "https://store.softline.ru/aktiv/"
+            ],
+            "url": [
+              "https://store.softline.ru/aktiv/-434393/"
+            ],
+            "price": [
+              "2185"
+            ],
+            "currencyId": [
+              "RUR"
+            ],
+            "categoryId": [
+              "687"
+            ],
+            "picture": [
+              "https://img.softline.com/mcf/6f7a2c4a32bc7c78d7f80667208fd392/56d1265ae146956d1602/scale-dec-168x168.png"
+            ],
+            "delivery": [
+              "true"
+            ],
+            "pickup": [
+              "false"
+            ],
+            "description": [
+              "Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: полная версия • Тип клиента: физлицо, юрлицо • Минимальная покупка: от 1 шт."
+            ],
+            "group_id": [
+              "37267"
+            ]
+          }
+        }
+      },
+      "emitted": {
+        "relation": "complements",
+        "source": "https://cryptopro.ru/products/equipment/usbtokens/rutoken",
+        "date": "2026-11-26",
+        "reason": "Для хранения ключей электронной подписи рассмотрите Рутокен ЭЦП.",
+        "caveat": "Уточните модель токена, драйвер, версию CSP и ОС. Токен не означает наличие сертификата подписи или права на CSP.",
+        "explanation": "Для хранения ключей электронной подписи рассмотрите Рутокен ЭЦП. Уточните модель токена, драйвер, версию CSP и ОС. Токен не означает наличие сертификата подписи или права на CSP.",
+        "compatibility_badge_eligible": false,
+        "badges": []
+      },
+      "verdict": "unknown",
+      "issues": [
+        "functional complement is not a selected-SKU certificate"
+      ]
+    },
+    {
+      "query": "крипто про csp 4.0",
+      "constraints": {
+        "version": "4.0"
+      },
+      "relation_record": {
+        "id": "csp_token",
+        "source": "group:22268",
+        "target": "group:37267",
+        "direction": "source_to_target",
+        "type": "complements",
+        "category": "signature_token",
+        "reason": "Для хранения ключей электронной подписи рассмотрите Рутокен ЭЦП.",
+        "caveat": "Уточните модель токена, драйвер, версию CSP и ОС. Токен не означает наличие сертификата подписи или права на CSP.",
+        "source_url": "https://cryptopro.ru/products/equipment/usbtokens/rutoken",
+        "verified_on": "2026-11-26",
+        "verified_by": "agent:A-1011 (public vendor page review)",
+        "evidence_status": "task_template",
+        "compatibility_badge_eligible": false
+      },
+      "source_sku": {
+        "product_key": "group:22268",
+        "sku": "197905",
+        "name": "КриптоПро CSP версии 4.0 Lic (для иностранных лиц, номер ЕРРП: 515), Дистрибутив СКЗИ КриптоПро CSP версии 4.0",
+        "url": "https://store.softline.ru/kripto-pro/-197905/",
+        "price": 1476.0,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Физический",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Дистрибутив",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ],
+        "picture": "https://img.softline.com/mcf/d49ffc5c73efa803ce946a44af21be99/ce8e763bfac8bce8ee02/scale-dec-168x168.png",
+        "vendor_code": null,
+        "description": "Срок действия: бессрочная лицензия • Тип лицензии: дистрибутив • Минимальная покупка: от 1 шт.",
+        "raw_fields": {
+          "attributes": {
+            "id": "197905",
+            "group_id": "22268",
+            "available": "true"
+          },
+          "fields": {
+            "name": [
+              "КриптоПро CSP версии 4.0 Lic (для иностранных лиц, номер ЕРРП: 515), Дистрибутив СКЗИ КриптоПро CSP версии 4.0"
+            ],
+            "vendor": [
+              "КриптоПро"
+            ],
+            "vendorUrl": [
+              "https://store.softline.ru/kripto-pro/"
+            ],
+            "url": [
+              "https://store.softline.ru/kripto-pro/-197905/"
+            ],
+            "price": [
+              "1476"
+            ],
+            "currencyId": [
+              "RUR"
+            ],
+            "categoryId": [
+              "687"
+            ],
+            "picture": [
+              "https://img.softline.com/mcf/d49ffc5c73efa803ce946a44af21be99/ce8e763bfac8bce8ee02/scale-dec-168x168.png"
+            ],
+            "delivery": [
+              "true"
+            ],
+            "pickup": [
+              "false"
+            ],
+            "description": [
+              "Срок действия: бессрочная лицензия • Тип лицензии: дистрибутив • Минимальная покупка: от 1 шт."
+            ],
+            "group_id": [
+              "22268"
+            ]
+          }
+        }
+      },
+      "target_sku": {
+        "product_key": "group:37267",
+        "sku": "434393",
+        "name": "Актив «Рутокен ЭЦП», Rutoken (смарт-карта), 3.0",
+        "url": "https://store.softline.ru/aktiv/-434393/",
+        "price": 2185.0,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Физический",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Физлицо",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ],
+        "picture": "https://img.softline.com/mcf/6f7a2c4a32bc7c78d7f80667208fd392/56d1265ae146956d1602/scale-dec-168x168.png",
+        "vendor_code": null,
+        "description": "Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: полная версия • Тип клиента: физлицо, юрлицо • Минимальная покупка: от 1 шт.",
+        "raw_fields": {
+          "attributes": {
+            "id": "434393",
+            "group_id": "37267",
+            "available": "true"
+          },
+          "fields": {
+            "name": [
+              "Актив «Рутокен ЭЦП», Rutoken (смарт-карта), 3.0"
+            ],
+            "vendor": [
+              "Актив"
+            ],
+            "vendorUrl": [
+              "https://store.softline.ru/aktiv/"
+            ],
+            "url": [
+              "https://store.softline.ru/aktiv/-434393/"
+            ],
+            "price": [
+              "2185"
+            ],
+            "currencyId": [
+              "RUR"
+            ],
+            "categoryId": [
+              "687"
+            ],
+            "picture": [
+              "https://img.softline.com/mcf/6f7a2c4a32bc7c78d7f80667208fd392/56d1265ae146956d1602/scale-dec-168x168.png"
+            ],
+            "delivery": [
+              "true"
+            ],
+            "pickup": [
+              "false"
+            ],
+            "description": [
+              "Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: полная версия • Тип клиента: физлицо, юрлицо • Минимальная покупка: от 1 шт."
+            ],
+            "group_id": [
+              "37267"
+            ]
+          }
+        }
+      },
+      "emitted": {
+        "relation": "complements",
+        "source": "https://cryptopro.ru/products/equipment/usbtokens/rutoken",
+        "date": "2026-11-26",
+        "reason": "Для хранения ключей электронной подписи рассмотрите Рутокен ЭЦП.",
+        "caveat": "Уточните модель токена, драйвер, версию CSP и ОС. Токен не означает наличие сертификата подписи или права на CSP.",
+        "explanation": "Для хранения ключей электронной подписи рассмотрите Рутокен ЭЦП. Уточните модель токена, драйвер, версию CSP и ОС. Токен не означает наличие сертификата подписи или права на CSP.",
+        "compatibility_badge_eligible": false,
+        "badges": []
+      },
+      "verdict": "unknown",
+      "issues": [
+        "functional complement is not a selected-SKU certificate"
+      ]
+    },
+    {
+      "query": "RuDesktop",
+      "constraints": {},
+      "relation_record": {
+        "id": "remote_protection",
+        "source": "group:360667",
+        "target": "group:3761",
+        "direction": "source_to_target",
+        "type": "complements",
+        "category": "endpoint_protection",
+        "reason": "При удаленной поддержке малого офиса отдельно спланируйте защиту управляемых компьютеров.",
+        "caveat": "Это рекомендация архитектуры задачи для поддерживаемых Windows/macOS; не доказательство интеграции с RuDesktop и не рекомендация KSOS для Astra.",
+        "source_url": "https://www.kaspersky.ru/small-business-security/small-office-security",
+        "verified_on": "2026-11-26",
+        "verified_by": "agent:A-1011 (public vendor page review)",
+        "evidence_status": "task_template",
+        "compatibility_badge_eligible": false
+      },
+      "source_sku": {
+        "product_key": "group:360667",
+        "sku": "487234",
+        "name": "RuDesktop, Удаленный доступ (облачная версия, подписка 1 год), Конкурентное подключение",
+        "url": "https://store.softline.ru/peredovietechnologii/lrd2501-487234/",
+        "price": 14000.0,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Подписка",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "picture": "https://img.softline.com/mcf/70245a5093aa0cd06d0cb92c161604a0/d1d4563eb591ad1d4c02/scale-dec-168x168.png",
+        "vendor_code": "LRD01",
+        "description": "Срок действия: 12 мес. • Тип лицензии: подписка • Минимальная покупка: от 1 шт.",
+        "raw_fields": {
+          "attributes": {
+            "id": "487234",
+            "group_id": "360667",
+            "available": "true"
+          },
+          "fields": {
+            "name": [
+              "RuDesktop, Удаленный доступ (облачная версия, подписка 1 год), Конкурентное подключение"
+            ],
+            "vendor": [
+              "RuDesktop"
+            ],
+            "vendorUrl": [
+              "https://store.softline.ru/peredovietechnologii/"
+            ],
+            "vendorCode": [
+              "LRD01"
+            ],
+            "url": [
+              "https://store.softline.ru/peredovietechnologii/lrd2501-487234/"
+            ],
+            "price": [
+              "14000"
+            ],
+            "currencyId": [
+              "RUR"
+            ],
+            "categoryId": [
+              "327029"
+            ],
+            "picture": [
+              "https://img.softline.com/mcf/70245a5093aa0cd06d0cb92c161604a0/d1d4563eb591ad1d4c02/scale-dec-168x168.png"
+            ],
+            "delivery": [
+              "false"
+            ],
+            "pickup": [
+              "false"
+            ],
+            "description": [
+              "Срок действия: 12 мес. • Тип лицензии: подписка • Минимальная покупка: от 1 шт."
+            ],
+            "group_id": [
+              "360667"
+            ]
+          }
+        }
+      },
+      "target_sku": {
+        "product_key": "group:3761",
+        "sku": "503646",
+        "name": "Kaspersky Small Office Security Cross-grade на лицензию для ПК, мобильных устройств и файловых серверов, own VPN,",
+        "url": "https://store.softline.ru/kaspersky/kl4546ranfw-503646/",
+        "price": 991.8,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "К-во пользователей до",
+            "value": "24",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Миграция",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "picture": "https://img.softline.com/mcf/38c05de0f5502b4cc9f9c3196b0f10de/372d8660ce4dc372dc02/scale-dec-168x168.png",
+        "vendor_code": "KL4546RANFW",
+        "description": "Срок действия: 12 мес. • Платформа: MS Windows 7 Home Basic/MS Windows 7 Home Premium/MS Windows 7 Professional/MS Windows 7 Starter/MS Windows 7 Ultimate/MS Windows 8/MS Windows 8 Enterprise/MS Windows 8 Pro/Windows 10 Home/Windows 8.1/Windows 8.1 Pro • Тип лицензии: миграция • Тип клиента: юрлицо • К-во пользователей от 20 до 24",
+        "raw_fields": {
+          "attributes": {
+            "id": "503646",
+            "group_id": "3761",
+            "available": "true"
+          },
+          "fields": {
+            "name": [
+              "Kaspersky Small Office Security Cross-grade на лицензию для ПК, мобильных устройств и файловых серверов, own VPN,"
+            ],
+            "vendor": [
+              "«Лаборатория Касперского»"
+            ],
+            "vendorUrl": [
+              "https://store.softline.ru/kaspersky/"
+            ],
+            "vendorCode": [
+              "KL4546RANFW"
+            ],
+            "url": [
+              "https://store.softline.ru/kaspersky/kl4546ranfw-503646/"
+            ],
+            "price": [
+              "991.80"
+            ],
+            "currencyId": [
+              "RUR"
+            ],
+            "categoryId": [
+              "650"
+            ],
+            "picture": [
+              "https://img.softline.com/mcf/38c05de0f5502b4cc9f9c3196b0f10de/372d8660ce4dc372dc02/scale-dec-168x168.png"
+            ],
+            "delivery": [
+              "false"
+            ],
+            "pickup": [
+              "false"
+            ],
+            "description": [
+              "Срок действия: 12 мес. • Платформа: MS Windows 7 Home Basic/MS Windows 7 Home Premium/MS Windows 7 Professional/MS Windows 7 Starter/MS Windows 7 Ultimate/MS Windows 8/MS Windows 8 Enterprise/MS Windows 8 Pro/Windows 10 Home/Windows 8.1/Windows 8.1 Pro • Тип лицензии: миграция • Тип клиента: юрлицо • К-во пользователей от 20 до 24"
+            ],
+            "sales_notes": [
+              "Кол-во от 20 до 24 шт. "
+            ],
+            "group_id": [
+              "3761"
+            ]
+          }
+        }
+      },
+      "emitted": {
+        "relation": "complements",
+        "source": "https://www.kaspersky.ru/small-business-security/small-office-security",
+        "date": "2026-11-26",
+        "reason": "При удаленной поддержке малого офиса отдельно спланируйте защиту управляемых компьютеров.",
+        "caveat": "Это рекомендация архитектуры задачи для поддерживаемых Windows/macOS; не доказательство интеграции с RuDesktop и не рекомендация KSOS для Astra.",
+        "explanation": "При удаленной поддержке малого офиса отдельно спланируйте защиту управляемых компьютеров. Это рекомендация архитектуры задачи для поддерживаемых Windows/macOS; не доказательство интеграции с RuDesktop и не рекомендация KSOS для Astra.",
+        "compatibility_badge_eligible": false,
+        "badges": []
+      },
+      "verdict": "unknown",
+      "issues": [
+        "functional complement is not a selected-SKU certificate"
+      ]
+    },
+    {
+      "query": "Кибер Бэкап",
+      "constraints": {},
+      "relation_record": {
+        "id": "backup_storage",
+        "source": "group:173614",
+        "target": "group:412674",
+        "direction": "source_to_target",
+        "type": "complements",
+        "category": "storage",
+        "reason": "Для резервных копий нужно спланировать хранилище достаточной емкости.",
+        "caveat": "Проверьте протоколы, емкость, размещение, версии и тест восстановления; портфель вендора не является матрицей совместимости.",
+        "source_url": "https://cyberprotect.ru/products/",
+        "verified_on": "2026-11-26",
+        "verified_by": "agent:A-1011 (public vendor page review)",
+        "evidence_status": "task_template",
+        "compatibility_badge_eligible": false
+      },
+      "source_sku": {
+        "product_key": "group:173614",
+        "sku": "530623",
+        "name": "Киберпротект Кибер Бэкап Стандартная редакция, Сертификат на сопровождение ПО Кибер Бэкап Стандартная редакция для",
+        "url": "https://store.softline.ru/cyberprotect/epcscnv-s-530623/",
+        "price": 284.0,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Техподдержка",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Перекрестное обновление",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Академическая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "picture": "https://img.softline.com/mcf/c1c9a181a45b5306ebd3041bed037b0f/7afd66ad0cf727afe702/scale-dec-168x168.png",
+        "vendor_code": "EPCSCNV-S",
+        "description": "Срок действия: бессрочная лицензия • Платформа: Linux/Windows • Тип лицензии: перекрестное обновление, техподдержка • Тип клиента: юрлицо • Минимальная покупка: от 1 шт.",
+        "raw_fields": {
+          "attributes": {
+            "id": "530623",
+            "group_id": "173614",
+            "available": "true"
+          },
+          "fields": {
+            "name": [
+              "Киберпротект Кибер Бэкап Стандартная редакция, Сертификат на сопровождение ПО Кибер Бэкап Стандартная редакция для"
+            ],
+            "vendor": [
+              "Киберпротект"
+            ],
+            "vendorUrl": [
+              "https://store.softline.ru/cyberprotect/"
+            ],
+            "vendorCode": [
+              "EPCSCNV-S"
+            ],
+            "url": [
+              "https://store.softline.ru/cyberprotect/epcscnv-s-530623/"
+            ],
+            "price": [
+              "284"
+            ],
+            "currencyId": [
+              "RUR"
+            ],
+            "categoryId": [
+              "1033"
+            ],
+            "picture": [
+              "https://img.softline.com/mcf/c1c9a181a45b5306ebd3041bed037b0f/7afd66ad0cf727afe702/scale-dec-168x168.png"
+            ],
+            "delivery": [
+              "false"
+            ],
+            "pickup": [
+              "false"
+            ],
+            "description": [
+              "Срок действия: бессрочная лицензия • Платформа: Linux/Windows • Тип лицензии: перекрестное обновление, техподдержка • Тип клиента: юрлицо • Минимальная покупка: от 1 шт."
+            ],
+            "group_id": [
+              "173614"
+            ]
+          }
+        }
+      },
+      "target_sku": {
+        "product_key": "group:412674",
+        "sku": "500230",
+        "name": "Киберпротект Кибер Хранилище (лицензия), лицензия на 1 ТБ",
+        "url": "https://store.softline.ru/cyberprotect/cst1tbnl-500230/",
+        "price": 15008.0,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "picture": "https://img.softline.com/mcf/996c521d9ce7769ebc3792e92e949514/e00c56a86fd70e00d201/scale-dec-168x168.jpg",
+        "vendor_code": "CST1TBNL",
+        "description": "Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: полная версия • Тип клиента: юрлицо • Минимальная покупка: от 1 шт.",
+        "raw_fields": {
+          "attributes": {
+            "id": "500230",
+            "group_id": "412674",
+            "available": "true"
+          },
+          "fields": {
+            "name": [
+              "Киберпротект Кибер Хранилище (лицензия), лицензия на 1 ТБ"
+            ],
+            "vendor": [
+              "Киберпротект"
+            ],
+            "vendorUrl": [
+              "https://store.softline.ru/cyberprotect/"
+            ],
+            "vendorCode": [
+              "CST1TBNL"
+            ],
+            "url": [
+              "https://store.softline.ru/cyberprotect/cst1tbnl-500230/"
+            ],
+            "price": [
+              "15008"
+            ],
+            "currencyId": [
+              "RUR"
+            ],
+            "categoryId": [
+              "14574"
+            ],
+            "picture": [
+              "https://img.softline.com/mcf/996c521d9ce7769ebc3792e92e949514/e00c56a86fd70e00d201/scale-dec-168x168.jpg"
+            ],
+            "delivery": [
+              "false"
+            ],
+            "pickup": [
+              "false"
+            ],
+            "description": [
+              "Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: полная версия • Тип клиента: юрлицо • Минимальная покупка: от 1 шт."
+            ],
+            "group_id": [
+              "412674"
+            ]
+          }
+        }
+      },
+      "emitted": {
+        "relation": "complements",
+        "source": "https://cyberprotect.ru/products/",
+        "date": "2026-11-26",
+        "reason": "Для резервных копий нужно спланировать хранилище достаточной емкости.",
+        "caveat": "Проверьте протоколы, емкость, размещение, версии и тест восстановления; портфель вендора не является матрицей совместимости.",
+        "explanation": "Для резервных копий нужно спланировать хранилище достаточной емкости. Проверьте протоколы, емкость, размещение, версии и тест восстановления; портфель вендора не является матрицей совместимости.",
+        "compatibility_badge_eligible": false,
+        "badges": []
+      },
+      "verdict": "unknown",
+      "issues": [
+        "functional complement is not a selected-SKU certificate"
+      ]
+    },
+    {
+      "query": "сканер-вс",
+      "constraints": {},
+      "relation_record": {
+        "id": "scanner_protection",
+        "source": "group:46421",
+        "target": "group:437421",
+        "direction": "source_to_target",
+        "type": "complements",
+        "category": "endpoint_protection",
+        "reason": "После выявления уязвимостей отдельно спланируйте защиту рабочих мест.",
+        "caveat": "Сканер-ВС выявляет уязвимости, а EPP выполняет другую роль. Проверьте ОС, агенты и политики; автоматическая интеграция не подтверждена.",
+        "source_url": "https://npo-echelon.ru/scaner_vs/",
+        "verified_on": "2026-11-26",
+        "verified_by": "agent:A-1011 (public vendor page review)",
+        "evidence_status": "task_template",
+        "compatibility_badge_eligible": false,
+        "supporting_source_urls": [
+          "https://ptsecurity.com/products/epp/"
+        ]
+      },
+      "source_sku": {
+        "product_key": "group:46421",
+        "sku": "519523",
+        "name": "НПО «Эшелон» СКАНЕР-ВС 7 (дополнительный IP к продлению лицензии на 1 год),",
+        "url": "https://store.softline.ru/npo-echelon/scaner-vs-7-500-add-up-b-f-519523/",
+        "price": 576.0,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Физический",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Add-on",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ],
+        "picture": "https://img.softline.com/mcf/33d645dd3632d5212cef5ccf98ecfc4d/6cd3a65c0934a6cd3d02/scale-dec-168x168.png",
+        "vendor_code": "SCANER-VS-7-500-ADD-UP-B-F",
+        "description": "Срок действия: 12 мес. • Платформа: Astra Linux Special Edition6 / 1.7 / 1.8/Windows 10/Windows 11/Windows Server 2022 (WSL)/Альт Рабочая станция 10 • Тип лицензии: add-on • Минимальная покупка: от 201 до 500 шт.",
+        "raw_fields": {
+          "attributes": {
+            "id": "519523",
+            "group_id": "46421",
+            "available": "true"
+          },
+          "fields": {
+            "name": [
+              "НПО «Эшелон» СКАНЕР-ВС 7 (дополнительный IP к продлению лицензии на 1 год),"
+            ],
+            "vendor": [
+              "НПО «Эшелон»"
+            ],
+            "vendorUrl": [
+              "https://store.softline.ru/npo-echelon/"
+            ],
+            "vendorCode": [
+              "SCANER-VS-7-500-ADD-UP-B-F"
+            ],
+            "url": [
+              "https://store.softline.ru/npo-echelon/scaner-vs-7-500-add-up-b-f-519523/"
+            ],
+            "price": [
+              "576"
+            ],
+            "currencyId": [
+              "RUR"
+            ],
+            "categoryId": [
+              "3656"
+            ],
+            "picture": [
+              "https://img.softline.com/mcf/33d645dd3632d5212cef5ccf98ecfc4d/6cd3a65c0934a6cd3d02/scale-dec-168x168.png"
+            ],
+            "delivery": [
+              "true"
+            ],
+            "pickup": [
+              "false"
+            ],
+            "description": [
+              "Срок действия: 12 мес. • Платформа: Astra Linux Special Edition6 / 1.7 / 1.8/Windows 10/Windows 11/Windows Server 2022 (WSL)/Альт Рабочая станция 10 • Тип лицензии: add-on • Минимальная покупка: от 201 до 500 шт."
+            ],
+            "sales_notes": [
+              "Кол-во от 201 до 500 шт. "
+            ],
+            "group_id": [
+              "46421"
+            ]
+          }
+        }
+      },
+      "target_sku": {
+        "product_key": "group:437421",
+        "sku": "531245",
+        "name": "Positive Technologies MaxPatrol Endpoint Protection Platform конфигурация Endpoint Protection, для обеспечения",
+        "url": "https://store.softline.ru/positive-technologies/pt-mxepp-ep-101-249-531245/",
+        "price": 1360.0,
+        "oldprice": null,
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Продление",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ],
+        "picture": "https://img.softline.com/mcf/a7ac28de4ff6d5aef84cf6609a9def57/875e7637252a5875f002/scale-dec-168x168.png",
+        "vendor_code": "PT-MXEPP-EP-101-249",
+        "description": "Срок действия: 12 мес. • Тип лицензии: продление",
+        "raw_fields": {
+          "attributes": {
+            "id": "531245",
+            "group_id": "437421",
+            "available": "true"
+          },
+          "fields": {
+            "name": [
+              "Positive Technologies MaxPatrol Endpoint Protection Platform конфигурация Endpoint Protection, для обеспечения"
+            ],
+            "vendor": [
+              "Positive Technologies"
+            ],
+            "vendorUrl": [
+              "https://store.softline.ru/positive-technologies/"
+            ],
+            "vendorCode": [
+              "PT-MXEPP-EP-101-249"
+            ],
+            "url": [
+              "https://store.softline.ru/positive-technologies/pt-mxepp-ep-101-249-531245/"
+            ],
+            "price": [
+              "1360"
+            ],
+            "currencyId": [
+              "RUR"
+            ],
+            "categoryId": [
+              "650"
+            ],
+            "picture": [
+              "https://img.softline.com/mcf/a7ac28de4ff6d5aef84cf6609a9def57/875e7637252a5875f002/scale-dec-168x168.png"
+            ],
+            "delivery": [
+              "false"
+            ],
+            "pickup": [
+              "false"
+            ],
+            "description": [
+              "Срок действия: 12 мес. • Тип лицензии: продление"
+            ],
+            "sales_notes": [
+              "Кол-во от 101 до 249 шт. "
+            ],
+            "group_id": [
+              "437421"
+            ]
+          }
+        }
+      },
+      "emitted": {
+        "relation": "complements",
+        "source": "https://npo-echelon.ru/scaner_vs/",
+        "date": "2026-11-26",
+        "reason": "После выявления уязвимостей отдельно спланируйте защиту рабочих мест.",
+        "caveat": "Сканер-ВС выявляет уязвимости, а EPP выполняет другую роль. Проверьте ОС, агенты и политики; автоматическая интеграция не подтверждена.",
+        "explanation": "После выявления уязвимостей отдельно спланируйте защиту рабочих мест. Сканер-ВС выявляет уязвимости, а EPP выполняет другую роль. Проверьте ОС, агенты и политики; автоматическая интеграция не подтверждена.",
+        "compatibility_badge_eligible": false,
+        "badges": []
+      },
+      "verdict": "unknown",
+      "issues": [
+        "functional complement is not a selected-SKU certificate"
+      ]
+    }
+  ],
+  "unavailable_observations": [],
+  "summary": {
+    "unknown": 12
+  }
+}

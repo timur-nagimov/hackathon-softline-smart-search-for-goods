@@ -106,6 +106,7 @@ def test_a1_a2_unicode_positive_controls_and_original_inputs(genuine, tmp_path):
     assert card["product_key"] == KEY
     expected = next(p for p in products if p["product_key"] == KEY)
     variant = next(v for v in expected["variants"] if v["sku"] == card["selected_sku"])
+    assert next(v for v in card["variants"] if v["sku"] == card["selected_sku"]) == variant
     assert (card["url"], card["price"]) == (variant["url"], variant["price"])
     assert all(sha(Path(p)) == digest for p, digest in session["source"]["file_sha256"].items())
 

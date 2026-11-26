@@ -247,3 +247,61 @@ def test_b1_layout_guess_cannot_override_exact_catalogue_name():
     assert product_keys(result) == {"synthetic:literal"}
     assert result.constraints == {}
     assert result.entities[0]["mechanism"] == "exact"
+
+
+def test_b1_layout_correction_cannot_discard_an_original_edition_constraint(catalog):
+    query = correct_layout("astra linux", "en_to_ru") + " common edition"
+    result = understand(query, catalog)
+    assert result.entities == []
+    assert result.constraints == {"edition": "common edition", "os": ["Astra Linux"]}
+
+
+def test_b1_layout_correction_does_not_request_a_platform_as_the_product(catalog):
+    query = correct_layout("nonexistentworkflow on astra linux common edition", "en_to_ru")
+    result = understand(query, catalog)
+    assert result.entities == []
+    assert result.constraints == {"os_edition": "common edition", "os": ["Astra Linux"]}
+
+
+def test_b1_transliterated_edition_cannot_admit_a_different_edition(catalog):
+    result = understand("астра линукс коммон едитион", catalog)
+    assert result.entities == []
+    # This is mechanical transliteration, not evidence that two plan names are aliases.
+    assert result.constraints == {"edition": "kommon edition", "os": ["Astra Linux"]}
+    assert "translit" in result.mechanisms
+
+
+def test_b1_transliterated_platform_edition_does_not_replace_requested_product():
+    result = understand(
+        "max patrol vm на Astra Linux коммон едитион",
+        [Product("synthetic:vm", "MaxPatrol VM 2.0")],
+    )
+    assert product_keys(result) == {"synthetic:vm"}
+    assert result.constraints == {"os_edition": "kommon edition", "os": ["Astra Linux"]}
+
+
+@pytest.mark.parametrize("query", ["asrta linux common edition", "астра линукс common edition"])
+def test_b1_corrected_family_cannot_discard_explicit_edition(catalog, query):
+    result = understand(query, catalog)
+    assert result.entities == []
+    assert result.constraints["edition"] == "common edition"
+
+
+def test_b1_layout_identity_guard_survives_an_inline_native_platform_clause(catalog):
+    query = (
+        correct_layout("astra", "en_to_ru")
+        + " на Linux "
+        + correct_layout("linux common edition", "en_to_ru")
+    )
+    result = understand(query, catalog)
+    assert result.entities == []
+    assert result.constraints == {"edition": "common edition", "os": ["Linux"]}
+
+
+def test_b1_exact_cyrillic_edition_identity_remains_discoverable():
+    # Synthetic canonical title checks the same mechanical transform on both sides.
+    product = Product("synthetic:cyrillic", "Программа Система коммон едитион")
+    result = understand(product.name, [product])
+    assert product_keys(result) == {product.product_key}
+    assert result.constraints == {"edition": "kommon edition"}
+    assert result.entities[0]["mechanism"] == "exact"

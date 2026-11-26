@@ -16,6 +16,9 @@ _COUNT = (
     r"устройств\w*|пк\b|devices?\b|узл\w*)"
 )
 _TERM = r"(?:на\s+)?(\d+)\s+(год\w*|лет\b|месяц\w*|мес\b|years?\b|months?\b)"
+# Both Cyrillic е and э transliterate to e; neither spelling aliases an edition label.
+_EDITION_MARKER = r"(?:edition|[еэ]дитион)"
+_EDITION = rf"\b\w+ {_EDITION_MARKER}\b"
 _STOP = {"купить", "нужен", "нужна", "нужны", "для", "на", "в", "с", "и", "лицензия"}
 _LEGAL = {
     "ооо",
@@ -43,11 +46,11 @@ def _constraints(query: str) -> dict:
     result = {}
     # An edition is an identity requirement even when it is absent from the catalogue.
     edition_text = _entity_text(query)
-    if match := re.search(r"\b\w+ edition\b", edition_text):
-        result["edition"] = match[0]
-    for match in re.finditer(r"\b\w+ edition\b", query):
+    if match := re.search(_EDITION, edition_text):
+        result["edition"] = transliterate(match[0])
+    for match in re.finditer(_EDITION, query):
         if not _contains(edition_text, match[0]):
-            result["os_edition"] = match[0]
+            result["os_edition"] = transliterate(match[0])
     if match := re.search(r"(?<!\w)\d+\.\d+(?:\.\d+)*(?!\w)", query):
         result["version"] = match[0]
     elif match := re.search(r"\b(?:версия|версии|version)\s+(\d+)\b", query):
@@ -98,7 +101,11 @@ def _entity_text(query: str) -> str:
         r"macos|mac os|android|андроид\w*|ред ос)"
     )
     return normalize(
-        re.sub(rf"\b(?:на|под|для|on|under)\s+{platform}\b(?: \w+ edition\b)?", " ", query)
+        re.sub(
+            rf"\b(?:на|под|для|on|under)\s+{platform}\b(?: \w+ {_EDITION_MARKER}\b)?",
+            " ",
+            query,
+        )
     )
 
 
@@ -168,6 +175,40 @@ def _source_prefix(query: str, phrase: str) -> bool:
         and len(words[-1]) >= 3
         and source_words[-1].startswith(words[-1])
     )
+
+
+def _layout_query(
+    query: str, products: Sequence[Product], rows: list[dict], *, preserve_native: bool
+) -> str | None:
+    """Validate a whole corrected identity against exact/separator vocabulary first."""
+    names = {normalize(p.name) for p in products}
+    names.update(normalize(p.vendor) for p in products if p.vendor)
+
+    def recognized(text: str) -> bool:
+        entity_text = _entity_text(text)
+        identity = _identity(entity_text)
+        phrases = names | {
+            normalize(row["source"])
+            for row in rows
+            if (
+                row["type"] not in {"former_name", "successor"}
+                or identity == normalize(row["source"])
+            )
+            and (not row["source"].isdigit() or identity == row["source"])
+        }
+        return any(
+            text == phrase or ((match := _match(text, phrase)) and match[0] >= 95)
+            for phrase in phrases
+        )
+
+    if preserve_native and recognized(query):
+        return None
+    for direction in ("ru_to_en", "en_to_ru"):
+        corrected = normalize(correct_layout(query, direction))
+        corrected_entity = normalize(correct_layout(_entity_text(query), direction))
+        if corrected != query and (recognized(corrected) or recognized(corrected_entity)):
+            return corrected
+    return None
 
 
 @lru_cache(maxsize=256)
@@ -363,11 +404,27 @@ def understand(
     constraints.edition retains a normalized '<label> edition' identity. An absent
     explicit edition yields no substituted product entity and never triggers fuzzy repair.
     An edition inside a platform clause is retained separately as constraints.os_edition.
+    Cyrillic edition spellings retain mechanical transliteration, without equating plans.
     """
+    return _understand(query, products, knowledge_dir)
+
+
+def _understand(
+    query: str,
+    products: Sequence[Product],
+    knowledge_dir: str | Path,
+    *,
+    allow_layout: bool = True,
+    preserved_constraints: dict | None = None,
+) -> QueryUnderstanding:
     normalized = normalize(query)
-    result = QueryUnderstanding(normalized, constraints=_constraints(normalized))
+    result = QueryUnderstanding(
+        normalized, constraints={**_constraints(normalized), **(preserved_constraints or {})}
+    )
     if query != normalized:
         result.mechanisms.append("normalization")
+    if any(transliterate(match[0]) != match[0] for match in re.finditer(_EDITION, normalized)):
+        result.mechanisms.append("translit")
     if not normalized:
         return result
     rows = load_knowledge(knowledge_dir)
@@ -381,16 +438,18 @@ def understand(
                 definitions[row["target"]] = row
     entity_text = _entity_text(normalized)
     identity = _identity(entity_text)
-    edition = _constraints(entity_text).get("edition")
+    edition = result.constraints.get("edition")
     # A candidate stores priority, phrase length, mechanism, entities and optional provenance.
     candidates = []
     for product in products:
         phrase = normalize(product.name)
-        if edition and not _contains(phrase, edition):
+        if edition and not _contains(transliterate(phrase), edition):
             continue
         # A full exact catalogue name remains exact even if it contains a platform phrase.
         if match := ((100, "exact") if normalized == phrase else _match(entity_text, phrase)):
             score, label = match
+            if label == "layout" and not allow_layout:
+                continue
             candidates.append(
                 (
                     score
@@ -412,6 +471,8 @@ def understand(
     for vendor in dict.fromkeys(p.vendor for p in products if p.vendor):
         if match := _match(entity_text, normalize(vendor)):
             score, label = match
+            if label == "layout" and not allow_layout:
+                continue
             candidates.append(
                 (
                     score,
@@ -443,6 +504,8 @@ def understand(
         if not match:
             continue
         score, label = match
+        if label == "layout" and not allow_layout:
+            continue
         # Company/plan history only applies to its full name, not longer conflicting plans.
         if row["type"] in {"former_name", "successor"} and identity != phrase:
             continue
@@ -455,7 +518,7 @@ def understand(
             entities = [
                 entity
                 for entity in entities
-                if entity["kind"] != "product" or _contains(normalize(entity["name"]), edition)
+                if entity["kind"] != "product" or _contains(transliterate(entity["name"]), edition)
             ]
             # Unknown explicit editions also suppress shorter aliases and vendor matches.
             if not entities:
@@ -476,6 +539,28 @@ def understand(
     # Prefer the most specific exact expression; corrections cannot override exact vocabulary.
     candidates = _prefer_specific(candidates, entity_text, recognized)
     candidates.sort(key=lambda candidate: (candidate[0], candidate[1]), reverse=True)
+    if allow_layout and (not candidates or candidates[0][2] == "layout"):
+        if corrected_query := _layout_query(
+            normalized, products, rows, preserve_native=not candidates
+        ):
+            # Reinterpret the complete corrected query before selecting entities, so
+            # edition guards, platform clauses and specificity all see the same text.
+            corrected = _understand(
+                corrected_query,
+                products,
+                knowledge_dir,
+                allow_layout=False,
+                preserved_constraints=result.constraints,
+            )
+            result.intent = corrected.intent
+            result.entities = corrected.entities
+            result.sources = corrected.sources
+            for entity in result.entities:
+                entity["mechanism"] = "layout"
+            for key, value in corrected.constraints.items():
+                result.constraints.setdefault(key, value)
+            result.mechanisms.append("layout")
+            return result
     if candidates:
         top = candidates[0]
         selected = [top]
@@ -512,12 +597,6 @@ def understand(
         if label not in result.mechanisms:
             result.mechanisms.append(label)
     primary = next((e for e in result.entities if e["kind"] != "successor"), None)
-    if "layout" in result.mechanisms:
-        for direction in ("ru_to_en", "en_to_ru"):
-            for key, value in _constraints(
-                normalize(correct_layout(normalized, direction))
-            ).items():
-                result.constraints.setdefault(key, value)
     if primary:
         if primary["kind"] == "category":
             result.intent = (

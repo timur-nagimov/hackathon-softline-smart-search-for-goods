@@ -1,0 +1,4153 @@
+{
+  "version": 1,
+  "frozen_at": "2026-11-26",
+  "csv_sha256": "391108ea2ecbdb6d8c09268fd27f4dd5449c98bdb6bce58a28b9f6ed2866e9ac",
+  "label_audit_sha256": "e3ade437a85259d5d98079b1993486b6d8bcb9acd6509dca743d55628fbf0a5d",
+  "row_count": 70,
+  "source_sha256": {
+    "data/eval/queries.csv": "c8f7c5f369a0f205c0f1249d47795555e2fd85c5c251f5383abcd9296884239c",
+    "data/eval/manifest.json": "fe2db0dffb5757d8ee39bdb4f2f6a9242c6c698b80f5206fe6a416a8e32ce7f3",
+    "tests/fixtures/feed_sample.xml": "33f98a92f94d4fa871f8dc2ee99bbfda8f709eef32926c0d96cf9b1c2c99f678",
+    "tests/fixtures/feed_provenance.json": "c5c4e8cf36b2669fb99302ee0e4b603e889c206bd60f9edb9d290a99c2a4bfd5",
+    "knowledge/aliases.yaml": "9ccb3701532c0864ff9ec465b3b7dcc0a46d486f950a27012579b3e8ba11dfbf",
+    "scripts/generate_challenge_queries.py": "137962a3ed04f227f2b123b448095c917677969f425614f1aaa41fa14f236a23"
+  },
+  "catalog_full_feed_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+  "catalog_scope": "Genuine source-derived fixture; positive SKU witnesses only. Not a full-feed absence audit. Ambiguous/no-answer means no justified single target or contradictory request, not global catalogue absence.",
+  "split": "All test, manual phenomenon stratification. Family IDs preserve vendor scope.",
+  "limitations": "Novel query strings, overlapping entities with v1 dev and knowledge; not unseen-entity generalization. Curated requests, not user logs. Product labels do not prove constraint-aware SKU selection.",
+  "measurement_policy": "Supplemental challenge only. Keep original v1 test headline; report challenge separately. No rank output used for selection or labeling. Notify lead of freeze hashes before measurement/tuning. Once measured, this version is no longer unseen for later tuning.",
+  "change_policy": "No silent corrections. New version with old/new hashes and explicit audit.",
+  "evidence": {
+    "ch-6e95d208478c1629": [
+      {
+        "sku": "482091",
+        "group_id": "121231",
+        "product_name": "Astra Linux Special Edition",
+        "name": "Сертификат техподдержки на ОС «Astra Linux Special Edition» для 64-х разрядной платформы на базе п/а x86-64, вариант",
+        "vendor": "Группа Астра",
+        "url": "https://store.softline.ru/astralinux/tc1000x8600digsktws00-pr12-482091/",
+        "params": [
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Техподдержка",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Номер записи в реестре отечественного ПО",
+            "value": "369",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Совместимая архитектура/платформа",
+            "value": "x86-64",
+            "unit": null
+          },
+          {
+            "name": "Сертификаты и стандарты",
+            "value": "Без сертификата",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Версия",
+            "value": "Орел",
+            "unit": null
+          },
+          {
+            "name": "Назначение",
+            "value": "Рабочая станция",
+            "unit": null
+          },
+          {
+            "name": "Тип техподдержки",
+            "value": "Привилегированная",
+            "unit": null
+          },
+          {
+            "name": "Срок техподдержки",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Размер организации",
+            "value": "Крупный бизнес",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Русская версия",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-817a8ce52656d3d6": [
+      {
+        "sku": "197890",
+        "group_id": "22268",
+        "product_name": "Программа КриптоПро CSP 5.0",
+        "name": "КриптоПро CSP версии 4.0 Lic (для иностранных лиц, номер ЕРРП: 515), Лицензия на обновление СКЗИ КриптоПро CSP до",
+        "vendor": "КриптоПро",
+        "url": "https://store.softline.ru/kripto-pro/-197890/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Обновление",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-af85e478391be890": [
+      {
+        "sku": "402265",
+        "group_id": "306539",
+        "product_name": "AnyDesk",
+        "name": "AnyDesk (лицензия на 1 год), Solo",
+        "vendor": "AnyDesk",
+        "url": "https://store.softline.ru/anydesk/-402265/",
+        "params": [
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-14636cde92895795": [
+      {
+        "sku": "19574",
+        "group_id": "16940",
+        "product_name": "MDaemon Messaging Server",
+        "name": "MDaemon Technologies, Ltd. MDaemon Messaging Server (лицензия с подпиской на обновления на 1 год), 5 пользователей",
+        "vendor": "MDaemon Technologies, Ltd.",
+        "url": "https://store.softline.ru/alt-n-technologies-ltd/-19574/",
+        "params": [
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "К-во пользователей до",
+            "value": "5",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-fac765e94dcd2096": [
+      {
+        "sku": "486957",
+        "group_id": "46421",
+        "product_name": "Эшелон «СКАНЕР-ВС»",
+        "name": "НПО «Эшелон» СКАНЕР-ВС 7, Основная лицензия Enterprise на 1 год, рег (№ 231), на 256 IP активов",
+        "vendor": "НПО «Эшелон»",
+        "url": "https://store.softline.ru/npo-echelon/scaner-vs-7-256-e-f-486957/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Физический",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-6def60054b579fc4": [
+      {
+        "sku": "531243",
+        "group_id": "437421",
+        "product_name": "MaxPatrol Endpoint Protection Platform",
+        "name": "Positive Technologies MaxPatrol Endpoint Protection Platform конфигурация Endpoint Protection, для обеспечения",
+        "vendor": "Positive Technologies",
+        "url": "https://store.softline.ru/positive-technologies/pt-mxepp-ep-1-50-531243/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Продление",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-0fecaf0ba0a0f461": [
+      {
+        "sku": "418697",
+        "group_id": "173614",
+        "product_name": "Кибер Бэкап Стандартная редакция",
+        "name": "Киберпротект Кибер Бэкап Стандартная редакция (лицензия для коммерческих организаций), для физического сервера",
+        "vendor": "Киберпротект",
+        "url": "https://store.softline.ru/cyberprotect/ps16nl-418697/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Техподдержка",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-988a88bf8b2e6a42": [
+      {
+        "sku": "418698",
+        "group_id": "173615",
+        "product_name": "Кибер Бэкап Расширенная редакция",
+        "name": "Киберпротект Кибер Бэкап Расширенная редакция (бессрочная лицензия для коммерческих организаций), для физического",
+        "vendor": "Киберпротект",
+        "url": "https://store.softline.ru/cyberprotect/pa16nl-418698/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-18ae5d014557fc59": [
+      {
+        "sku": "535950",
+        "group_id": "414326",
+        "product_name": "МТС Линк Optimum 30",
+        "name": "МТС Линк (Webinar Group) МТС Линк Optimum 30 (лицензия в месяц при покупке на год, до 30 участников вебинара), цена за",
+        "vendor": "МТС Линк",
+        "url": "https://store.softline.ru/webinar/-535950/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "541589",
+        "group_id": "447242",
+        "product_name": "МТС Линк Стандарт",
+        "name": "МТС Линк (Webinar Group) МТС Линк Стандарт (лицензия), на 1 год",
+        "vendor": "МТС Линк",
+        "url": "https://store.softline.ru/webinar/-541589/",
+        "params": [
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "541591",
+        "group_id": "447243",
+        "product_name": "МТС Линк Про",
+        "name": "МТС Линк (Webinar Group) МТС Линк Про (лицензия), на 1 год",
+        "vendor": "МТС Линк",
+        "url": "https://store.softline.ru/webinar/-541591/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-9f621572e81eacb4": [
+      {
+        "sku": "535950",
+        "group_id": "414326",
+        "product_name": "МТС Линк Optimum 30",
+        "name": "МТС Линк (Webinar Group) МТС Линк Optimum 30 (лицензия в месяц при покупке на год, до 30 участников вебинара), цена за",
+        "vendor": "МТС Линк",
+        "url": "https://store.softline.ru/webinar/-535950/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "541589",
+        "group_id": "447242",
+        "product_name": "МТС Линк Стандарт",
+        "name": "МТС Линк (Webinar Group) МТС Линк Стандарт (лицензия), на 1 год",
+        "vendor": "МТС Линк",
+        "url": "https://store.softline.ru/webinar/-541589/",
+        "params": [
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "541591",
+        "group_id": "447243",
+        "product_name": "МТС Линк Про",
+        "name": "МТС Линк (Webinar Group) МТС Линк Про (лицензия), на 1 год",
+        "vendor": "МТС Линк",
+        "url": "https://store.softline.ru/webinar/-541591/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-11c8ad685fc0202a": [
+      {
+        "sku": "535950",
+        "group_id": "414326",
+        "product_name": "МТС Линк Optimum 30",
+        "name": "МТС Линк (Webinar Group) МТС Линк Optimum 30 (лицензия в месяц при покупке на год, до 30 участников вебинара), цена за",
+        "vendor": "МТС Линк",
+        "url": "https://store.softline.ru/webinar/-535950/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "541589",
+        "group_id": "447242",
+        "product_name": "МТС Линк Стандарт",
+        "name": "МТС Линк (Webinar Group) МТС Линк Стандарт (лицензия), на 1 год",
+        "vendor": "МТС Линк",
+        "url": "https://store.softline.ru/webinar/-541589/",
+        "params": [
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "541591",
+        "group_id": "447243",
+        "product_name": "МТС Линк Про",
+        "name": "МТС Линк (Webinar Group) МТС Линк Про (лицензия), на 1 год",
+        "vendor": "МТС Линк",
+        "url": "https://store.softline.ru/webinar/-541591/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-dedd35b526a7da53": [
+      {
+        "sku": "535950",
+        "group_id": "414326",
+        "product_name": "МТС Линк Optimum 30",
+        "name": "МТС Линк (Webinar Group) МТС Линк Optimum 30 (лицензия в месяц при покупке на год, до 30 участников вебинара), цена за",
+        "vendor": "МТС Линк",
+        "url": "https://store.softline.ru/webinar/-535950/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "541589",
+        "group_id": "447242",
+        "product_name": "МТС Линк Стандарт",
+        "name": "МТС Линк (Webinar Group) МТС Линк Стандарт (лицензия), на 1 год",
+        "vendor": "МТС Линк",
+        "url": "https://store.softline.ru/webinar/-541589/",
+        "params": [
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "541591",
+        "group_id": "447243",
+        "product_name": "МТС Линк Про",
+        "name": "МТС Линк (Webinar Group) МТС Линк Про (лицензия), на 1 год",
+        "vendor": "МТС Линк",
+        "url": "https://store.softline.ru/webinar/-541591/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-e38d83263d9cfafe": [
+      {
+        "sku": "535950",
+        "group_id": "414326",
+        "product_name": "МТС Линк Optimum 30",
+        "name": "МТС Линк (Webinar Group) МТС Линк Optimum 30 (лицензия в месяц при покупке на год, до 30 участников вебинара), цена за",
+        "vendor": "МТС Линк",
+        "url": "https://store.softline.ru/webinar/-535950/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "541589",
+        "group_id": "447242",
+        "product_name": "МТС Линк Стандарт",
+        "name": "МТС Линк (Webinar Group) МТС Линк Стандарт (лицензия), на 1 год",
+        "vendor": "МТС Линк",
+        "url": "https://store.softline.ru/webinar/-541589/",
+        "params": [
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "541591",
+        "group_id": "447243",
+        "product_name": "МТС Линк Про",
+        "name": "МТС Линк (Webinar Group) МТС Линк Про (лицензия), на 1 год",
+        "vendor": "МТС Линк",
+        "url": "https://store.softline.ru/webinar/-541591/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-a07accf8c30ce20a": [
+      {
+        "sku": "535950",
+        "group_id": "414326",
+        "product_name": "МТС Линк Optimum 30",
+        "name": "МТС Линк (Webinar Group) МТС Линк Optimum 30 (лицензия в месяц при покупке на год, до 30 участников вебинара), цена за",
+        "vendor": "МТС Линк",
+        "url": "https://store.softline.ru/webinar/-535950/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "541589",
+        "group_id": "447242",
+        "product_name": "МТС Линк Стандарт",
+        "name": "МТС Линк (Webinar Group) МТС Линк Стандарт (лицензия), на 1 год",
+        "vendor": "МТС Линк",
+        "url": "https://store.softline.ru/webinar/-541589/",
+        "params": [
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "541591",
+        "group_id": "447243",
+        "product_name": "МТС Линк Про",
+        "name": "МТС Линк (Webinar Group) МТС Линк Про (лицензия), на 1 год",
+        "vendor": "МТС Линк",
+        "url": "https://store.softline.ru/webinar/-541591/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-fc465572e6faaa25": [
+      {
+        "sku": "535950",
+        "group_id": "414326",
+        "product_name": "МТС Линк Optimum 30",
+        "name": "МТС Линк (Webinar Group) МТС Линк Optimum 30 (лицензия в месяц при покупке на год, до 30 участников вебинара), цена за",
+        "vendor": "МТС Линк",
+        "url": "https://store.softline.ru/webinar/-535950/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "541589",
+        "group_id": "447242",
+        "product_name": "МТС Линк Стандарт",
+        "name": "МТС Линк (Webinar Group) МТС Линк Стандарт (лицензия), на 1 год",
+        "vendor": "МТС Линк",
+        "url": "https://store.softline.ru/webinar/-541589/",
+        "params": [
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "541591",
+        "group_id": "447243",
+        "product_name": "МТС Линк Про",
+        "name": "МТС Линк (Webinar Group) МТС Линк Про (лицензия), на 1 год",
+        "vendor": "МТС Линк",
+        "url": "https://store.softline.ru/webinar/-541591/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-dd3dd11e40db2a45": [
+      {
+        "sku": "535950",
+        "group_id": "414326",
+        "product_name": "МТС Линк Optimum 30",
+        "name": "МТС Линк (Webinar Group) МТС Линк Optimum 30 (лицензия в месяц при покупке на год, до 30 участников вебинара), цена за",
+        "vendor": "МТС Линк",
+        "url": "https://store.softline.ru/webinar/-535950/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "541589",
+        "group_id": "447242",
+        "product_name": "МТС Линк Стандарт",
+        "name": "МТС Линк (Webinar Group) МТС Линк Стандарт (лицензия), на 1 год",
+        "vendor": "МТС Линк",
+        "url": "https://store.softline.ru/webinar/-541589/",
+        "params": [
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "541591",
+        "group_id": "447243",
+        "product_name": "МТС Линк Про",
+        "name": "МТС Линк (Webinar Group) МТС Линк Про (лицензия), на 1 год",
+        "vendor": "МТС Линк",
+        "url": "https://store.softline.ru/webinar/-541591/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-6c7632dcc2951b05": [
+      {
+        "sku": "197890",
+        "group_id": "22268",
+        "product_name": "Программа КриптоПро CSP 5.0",
+        "name": "КриптоПро CSP версии 4.0 Lic (для иностранных лиц, номер ЕРРП: 515), Лицензия на обновление СКЗИ КриптоПро CSP до",
+        "vendor": "КриптоПро",
+        "url": "https://store.softline.ru/kripto-pro/-197890/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Обновление",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-58791b9483eeef13": [
+      {
+        "sku": "197894",
+        "group_id": "22268",
+        "product_name": "Программа КриптоПро CSP 5.0",
+        "name": "КриптоПро CSP версии 5.0 (Номер ЕРРП: 4332), Лицензия на обновление СКЗИ КриптоПро CSP до версии 5.0 на одном рабочем",
+        "vendor": "КриптоПро",
+        "url": "https://store.softline.ru/kripto-pro/-197894/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Обновление",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-a0b01a4dfcb0724c": [
+      {
+        "sku": "197895",
+        "group_id": "22268",
+        "product_name": "Программа КриптоПро CSP 5.0",
+        "name": "КриптоПро CSP версии 5.0 (Номер ЕРРП: 4332), Лицензия на обновление СКЗИ КриптоПро CSP до версии 5.0 на сервере",
+        "vendor": "КриптоПро",
+        "url": "https://store.softline.ru/kripto-pro/-197895/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Обновление",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-37ed41872bd90ba6": [
+      {
+        "sku": "197905",
+        "group_id": "22268",
+        "product_name": "Программа КриптоПро CSP 5.0",
+        "name": "КриптоПро CSP версии 4.0 Lic (для иностранных лиц, номер ЕРРП: 515), Дистрибутив СКЗИ КриптоПро CSP версии 4.0",
+        "vendor": "КриптоПро",
+        "url": "https://store.softline.ru/kripto-pro/-197905/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Физический",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Дистрибутив",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-7fda4e6bdcdb9c26": [
+      {
+        "sku": "25267",
+        "group_id": "22268",
+        "product_name": "Программа КриптоПро CSP 5.0",
+        "name": "КриптоПро CSP версии 4.0 (Номер ЕРРП: 515), Лицензия на право использования СКЗИ КриптоПро CSP версии 4.0 на сервере",
+        "vendor": "КриптоПро",
+        "url": "https://store.softline.ru/kripto-pro/-25267/",
+        "params": [
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-192512267d7f90bd": [
+      {
+        "sku": "458203",
+        "group_id": "22268",
+        "product_name": "Программа КриптоПро CSP 5.0",
+        "name": "Дистрибутив СКЗИ КриптоПро CSP версии 5.0 R3 (Исполнения - Base), на DVD. Формуляры",
+        "vendor": "КриптоПро",
+        "url": "https://store.softline.ru/kripto-pro/-458203/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Физический",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Дистрибутив",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Английский",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Русский",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "физическая",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-ce87ab8b88f99de9": [
+      {
+        "sku": "458204",
+        "group_id": "22268",
+        "product_name": "Программа КриптоПро CSP 5.0",
+        "name": "КриптоПро CSP для Astra Linux SE, Сертификат на базовую техническую поддержку СКЗИ КриптоПро CSP версии 5.0 класс КС3",
+        "vendor": "КриптоПро",
+        "url": "https://store.softline.ru/kripto-pro/-458204/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Техподдержка",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-2043412c19027afe": [
+      {
+        "sku": "458218",
+        "group_id": "22268",
+        "product_name": "Программа КриптоПро CSP 5.0",
+        "name": "КриптоПро CSP для Astra Linux SE, Лицензия на право использования СКЗИ КриптоПро CSP версии 5.0 класс КС3 на сервере",
+        "vendor": "КриптоПро",
+        "url": "https://store.softline.ru/kripto-pro/-458218/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-fcf4011f07d25c75": [
+      {
+        "sku": "1490",
+        "group_id": "162160",
+        "product_name": "Microsoft Office Publisher 2021",
+        "name": "Microsoft Office Publisher 2019 (лицензия Open License + Software Assurance, LicSAPk), Single No Level",
+        "vendor": "Программы и лицензии Microsoft Corporation",
+        "url": "https://store.softline.ru/microsoft/164-02300-1490/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Мультиязычный",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-8a1ed2aa60976bf0": [
+      {
+        "sku": "1520",
+        "group_id": "162037",
+        "product_name": "Microsoft Office Word 2021",
+        "name": "Microsoft Office Word 2019 (лицензия Open License + Software Assurance, LicSAPk), Single Level C",
+        "vendor": "Программы и лицензии Microsoft Corporation",
+        "url": "https://store.softline.ru/microsoft/059-03742-1520/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Мультиязычный",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-938414111b95f3ec": [
+      {
+        "sku": "1550",
+        "group_id": "162090",
+        "product_name": "Microsoft Office Excel 2021",
+        "name": "Microsoft Office Excel 2019 (лицензия Open License + Software Assurance, LicSAPk), Single Level C",
+        "vendor": "Программы и лицензии Microsoft Corporation",
+        "url": "https://store.softline.ru/microsoft/065-03367-1550/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Мультиязычный",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-8bab35d68702e14c": [
+      {
+        "sku": "1580",
+        "group_id": "162110",
+        "product_name": "Microsoft Office Outlook 2021",
+        "name": "Microsoft Office Outlook 2019 (лицензия Open License + Software Assurance, LicSAPk), Single No Level",
+        "vendor": "Программы и лицензии Microsoft Corporation",
+        "url": "https://store.softline.ru/microsoft/543-01427-1580/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Мультиязычный",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-c3d47e1d34b472fd": [
+      {
+        "sku": "1610",
+        "group_id": "162222",
+        "product_name": "Microsoft Office PowerPoint 2021",
+        "name": "Microsoft Office PowerPoint 2019 (для академических организаций: Продление Software Assurance), Single NoLevel",
+        "vendor": "Программы и лицензии Microsoft Corporation",
+        "url": "https://store.softline.ru/microsoft/079-01650-1610/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Продление",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Академическая",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Мультиязычный",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-cc1f4aaf70bab99b": [
+      {
+        "sku": "1640",
+        "group_id": "162199",
+        "product_name": "Microsoft Office Access 2021",
+        "name": "Microsoft Office Access 2019 (для академических организаций: Лицензия Open License + Software Assurance, LicSAPk),",
+        "vendor": "Программы и лицензии Microsoft Corporation",
+        "url": "https://store.softline.ru/microsoft/077-02443-1640/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Академическая",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Русский",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-f79d7c8b616e4371": [
+      {
+        "sku": "1894",
+        "group_id": "162056",
+        "product_name": "Microsoft Office Standard for Mac 2021",
+        "name": "Microsoft Office Standard for Mac (для академических организаций: Продление Software Assurance), Single No Level",
+        "vendor": "Программы и лицензии Microsoft Corporation",
+        "url": "https://store.softline.ru/microsoft/3yf-00264-1894/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Продление",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Академическая",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Английский",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-1d4fbac52a35babb": [
+      {
+        "sku": "193155",
+        "group_id": "162725",
+        "product_name": "Microsoft Office Excel for Mac 2021",
+        "name": "Microsoft Office Excel for Mac 2019 (для государственных организаций: Лицензия Open License), English OLP B",
+        "vendor": "Программы и лицензии Microsoft Corporation",
+        "url": "https://store.softline.ru/microsoft/d46-01104-193155/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Русская версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Государственная",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-3baed679f068eb3d": [
+      {
+        "sku": "193177",
+        "group_id": "162743",
+        "product_name": "Microsoft Office Word for Mac 2021",
+        "name": "Microsoft Office Word for Mac 2019 (лицензия ),  Single OLP NL",
+        "vendor": "Программы и лицензии Microsoft Corporation",
+        "url": "https://store.softline.ru/microsoft/d48-01257-193177/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Русская версия",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-a90416227b665bee": [
+      {
+        "sku": "2167",
+        "group_id": "162383",
+        "product_name": "Microsoft Windows Rights Management Services External Connector 2019",
+        "name": "Microsoft Windows Rights Management Services  External Connector (для государственных организаций: Лицензия Open",
+        "vendor": "Программы и лицензии Microsoft Corporation",
+        "url": "https://store.softline.ru/microsoft/t99-00248-2167/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Государственная",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Английский",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-3a70d6ad7344f82e": [
+      {
+        "sku": "109380",
+        "group_id": "107777",
+        "product_name": "Microsoft Office 365 Advanced Security Management",
+        "name": "Microsoft Office 365 Advanced Security Management (Subscription license, 1 month), hosted - GOV - Open Value - level D",
+        "vendor": "Программы и лицензии Microsoft Corporation",
+        "url": "https://store.softline.ru/microsoft/2ur-00009-12mo-109380/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Русская версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Государственная",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "1 мес.",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-5afbecd05b747d37": [
+      {
+        "sku": "130063",
+        "group_id": "124091",
+        "product_name": "Kaspersky Security для Microsoft Office 365",
+        "name": "Kaspersky Security для Microsoft Office 365 лицензия на 1 год. Количество почтовых ящиков",
+        "vendor": "«Лаборатория Касперского»",
+        "url": "https://store.softline.ru/kaspersky/kl4312rakfs-130063/",
+        "params": [
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Физлицо",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-597ea5e605a686da": [
+      {
+        "sku": "16276",
+        "group_id": "14417",
+        "product_name": "Infragistics Android 16.1",
+        "name": "Infragistics Ultimate UI for Android (лицензии на 1 год), Лицензия",
+        "vendor": "Infragistics",
+        "url": "https://store.softline.ru/infragistics/03d1c-16276/",
+        "params": [
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-cf55da2495b78cbc": [
+      {
+        "sku": "19574",
+        "group_id": "16940",
+        "product_name": "MDaemon Messaging Server",
+        "name": "MDaemon Technologies, Ltd. MDaemon Messaging Server (лицензия с подпиской на обновления на 1 год), 5 пользователей",
+        "vendor": "MDaemon Technologies, Ltd.",
+        "url": "https://store.softline.ru/alt-n-technologies-ltd/-19574/",
+        "params": [
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "К-во пользователей до",
+            "value": "5",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-33dd4f6a64fdf4fc": [
+      {
+        "sku": "195981",
+        "group_id": "165034",
+        "product_name": "Microsoft 365 Family (для семьи)",
+        "name": "Microsoft 365 для семьи (Family) 6GQ-00084: подписка на 6 пользователей, 1 год",
+        "vendor": "Программы и лицензии Microsoft Corporation",
+        "url": "https://store.softline.ru/microsoft/6gq-00084-195981/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Модель лицензирования",
+            "value": "ПК",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Русская версия",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "ESD",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Физлицо",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Назначение",
+            "value": "Для дома",
+            "unit": null
+          },
+          {
+            "name": "Разрядность",
+            "value": "32",
+            "unit": "bit"
+          },
+          {
+            "name": "Разрядность",
+            "value": "64",
+            "unit": "bit"
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-04a95c7bb8d475db": [
+      {
+        "sku": "195982",
+        "group_id": "283494",
+        "product_name": "Microsoft 365 Personal (Персональный)",
+        "name": "Microsoft 365 Персональный, Электронная подписка для 1 пользователя, на 1 год",
+        "vendor": "Программы и лицензии Microsoft Corporation",
+        "url": "https://store.softline.ru/microsoft/qq2-00004-195982/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "ESD",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Русская версия",
+            "unit": null
+          },
+          {
+            "name": "Назначение",
+            "value": "Для дома",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Физлицо",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-24855fecb2d85b14": [
+      {
+        "sku": "205735",
+        "group_id": "173707",
+        "product_name": "Kaspersky Threat Intelligence Аналитические отчеты об АРТ-угрозах",
+        "name": "Аналитические отчеты об APT-Угрозах, Основные результаты расследований + 3 полных отчета продление лицензии на 1 год",
+        "vendor": "«Лаборатория Касперского»",
+        "url": "https://store.softline.ru/kaspersky/kl7280razfr-205735/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Продление",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-48933294a4139412": [
+      {
+        "sku": "205829",
+        "group_id": "173847",
+        "product_name": "Kaspersky Threat Intelligence Потоки данных об угрозах",
+        "name": "Потоки данных об угрозах продление лицензии APT IOC на 1 год",
+        "vendor": "«Лаборатория Касперского»",
+        "url": "https://store.softline.ru/kaspersky/kl7914razfr-205829/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Продление",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-381c525f568c4db1": [
+      {
+        "sku": "222172",
+        "group_id": "4052",
+        "product_name": "Kaspersky Endpoint Security Cloud",
+        "name": "Kaspersky Endpoint Security Cloud лицензия на 1 год по количеству рабочих станций/файловых серверов",
+        "vendor": "«Лаборатория Касперского»",
+        "url": "https://store.softline.ru/kaspersky/kl4742ramfs-222172/",
+        "params": [
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Редакция",
+            "value": "Standard",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-a28e4e5bb3e7e3d0": [
+      {
+        "sku": "222425",
+        "group_id": "186417",
+        "product_name": "Kaspersky Automated Security Awareness Platform",
+        "name": "Kaspersky Automated Security Awareness Platform (лицензия), Электронная лицензия на 1 год по количеству пользователей",
+        "vendor": "«Лаборатория Касперского»",
+        "url": "https://store.softline.ru/kaspersky/kl8558raefs-222425/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "К-во пользователей до",
+            "value": "9",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-5e475aea5628c6e2": [
+      {
+        "sku": "19574",
+        "group_id": "16940",
+        "product_name": "MDaemon Messaging Server",
+        "name": "MDaemon Technologies, Ltd. MDaemon Messaging Server (лицензия с подпиской на обновления на 1 год), 5 пользователей",
+        "vendor": "MDaemon Technologies, Ltd.",
+        "url": "https://store.softline.ru/alt-n-technologies-ltd/-19574/",
+        "params": [
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "К-во пользователей до",
+            "value": "5",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-b4c29e76e50b629f": [
+      {
+        "sku": "222425",
+        "group_id": "186417",
+        "product_name": "Kaspersky Automated Security Awareness Platform",
+        "name": "Kaspersky Automated Security Awareness Platform (лицензия), Электронная лицензия на 1 год по количеству пользователей",
+        "vendor": "«Лаборатория Касперского»",
+        "url": "https://store.softline.ru/kaspersky/kl8558raefs-222425/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "К-во пользователей до",
+            "value": "9",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-9c29f89c2b70b15e": [
+      {
+        "sku": "228712",
+        "group_id": "4115",
+        "product_name": "Dr.Web Mail Security Suite",
+        "name": "Доктор Веб Антивирус + Центр Управления лицензия на 1 год на 1 год на 17 ПК",
+        "vendor": "Доктор Веб",
+        "url": "https://store.softline.ru/drweb/lbp-ac-12m-17-a3-228712/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "К-во пользователей до",
+            "value": "17",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Базовая",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-f3a12eb423e6fd6e": [
+      {
+        "sku": "228760",
+        "group_id": "4143",
+        "product_name": "Dr.Web Gateway Security Suite",
+        "name": "Доктор Веб Dr.Web Gateway Security Suite, Антивирус + Центр Управления лицензия на 1 год на 1 год на 20 ПК",
+        "vendor": "Доктор Веб",
+        "url": "https://store.softline.ru/drweb/lbg-ac-12m-20-a3-228760/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "К-во пользователей до",
+            "value": "20",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Базовая",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-e15ff152055d11e5": [
+      {
+        "sku": "242889",
+        "group_id": "199325",
+        "product_name": "Программное обеспечение MSDN Platforms",
+        "name": "Microsoft MSDN Platforms GOV (License &amp; software assurance, Open Value), 1 user  level D additional product 1 Year",
+        "vendor": "Программы и лицензии Microsoft Corporation",
+        "url": "https://store.softline.ru/microsoft/3vu-00017-anniv-242889/",
+        "params": [
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "К-во пользователей до",
+            "value": "1",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Государственная",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-4c107c8acd1450d3": [
+      {
+        "sku": "274923",
+        "group_id": "228208",
+        "product_name": "Microsoft Windows Server CAL",
+        "name": "Microsoft Windows Server CAL (лицензия), 1 User 3 year",
+        "vendor": "Программы и лицензии Microsoft Corporation",
+        "url": "https://store.softline.ru/microsoft/1-subscription-274923/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "К-во пользователей до",
+            "value": "1",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Русская версия",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Мультиязычный",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "36 мес.",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-488dacb843fd31e9": [
+      {
+        "sku": "311065",
+        "group_id": "379232",
+        "product_name": "Kaspersky Small Office Security по подписке",
+        "name": "Kaspersky Small Office Security for Desktops, Mobiles and File Servers, fixed-date Russian Edition подписка Successive",
+        "vendor": "«Лаборатория Касперского»",
+        "url": "https://store.softline.ru/kaspersky/kl4542raefg-311065/",
+        "params": [
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Подписка",
+            "unit": null
+          },
+          {
+            "name": "К-во пользователей до",
+            "value": "9",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-552b11cd4746085b": [
+      {
+        "sku": "312310",
+        "group_id": "255172",
+        "product_name": "Microsoft 365 F3",
+        "name": "Microsoft 365 F3 (подписка для коммерческих организаций на 1 месяц), User A 1 Non-Specific F3",
+        "vendor": "Программы и лицензии Microsoft Corporation",
+        "url": "https://store.softline.ru/microsoft/aaa-73063-312310/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Язык интерфейса",
+            "value": "Русская версия",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "1 мес.",
+            "unit": null
+          },
+          {
+            "name": "К-во пользователей до",
+            "value": "3",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-a84189f0e81a9239": [
+      {
+        "sku": "352907",
+        "group_id": "287638",
+        "product_name": "KWizCom Forms Org. Chart App (SPFx)",
+        "name": "KWizCom Corporation KWizCom Forms Org, Chart App, SPFx (подписка на 1 год, до 100 пользователей), Версия Professional",
+        "vendor": "KWizCom Corporation",
+        "url": "https://store.softline.ru/kwizcom-corporation/aporgp-100-352907/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "К-во пользователей до",
+            "value": "100",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Подписка",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-09a07eef897b0702": [
+      {
+        "sku": "356798",
+        "group_id": "4092",
+        "product_name": "Dr.Web Server Security Suite",
+        "name": "Доктор Веб Dr.Web Server Security Suite, Антивирус + Центр Управления лицензия на 1 год на 1 год на 21 устройство",
+        "vendor": "Доктор Веб",
+        "url": "https://store.softline.ru/drweb/lbs-ac-12m-21-a3-356798/",
+        "params": [
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Базовая",
+            "unit": null
+          },
+          {
+            "name": "К-во пользователей до",
+            "value": "21",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-cde13fa077378e2e": [
+      {
+        "sku": "292183",
+        "group_id": "420044",
+        "product_name": "Kaspersky EDR для бизнеса Оптимальный",
+        "name": "Kaspersky EDR для бизнеса Оптимальный лицензия на 1 год по количеству узлов",
+        "vendor": "«Лаборатория Касперского»",
+        "url": "https://store.softline.ru/kaspersky/kl4708ratfs-292183/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "250",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "499",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-9238b17dfdf9019a": [
+      {
+        "sku": "373084",
+        "group_id": "305682",
+        "product_name": "Kaspersky Symphony Security",
+        "name": "Kaspersky Symphony Security лицензия на 1 год по количеству узлов",
+        "vendor": "«Лаборатория Касперского»",
+        "url": "https://store.softline.ru/kaspersky/kl4500rarfs-373084/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "100",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "101",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "102",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "103",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "104",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "105",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "106",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "107",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "108",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "109",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "110",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "111",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "112",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "113",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "114",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "115",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "116",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "117",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "118",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "119",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "120",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "121",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "122",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "123",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "124",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "125",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "126",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "127",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "128",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "129",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "130",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "131",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "132",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "133",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "134",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "135",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "136",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "137",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "138",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "139",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "140",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "141",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "142",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "143",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "144",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "145",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "146",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "147",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "148",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "149",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-f8754c25dc7ca479": [
+      {
+        "sku": "373229",
+        "group_id": "305787",
+        "product_name": "Kaspersky Symphony MDR",
+        "name": "Kaspersky Symphony MDR лицензия на 1 год по количеству узлов",
+        "vendor": "«Лаборатория Касперского»",
+        "url": "https://store.softline.ru/kaspersky/kl4502ratfs-373229/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "250",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "499",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-113501a1c1e8c9e8": [
+      {
+        "sku": "3878",
+        "group_id": "3723",
+        "product_name": "Kaspersky Security для интернет-шлюзов",
+        "name": "Kaspersky Security для интернет-шлюзов лицензия для академических учреждений на 2 года. Количество узлов",
+        "vendor": "«Лаборатория Касперского»",
+        "url": "https://store.softline.ru/kaspersky/kl4413rakde-3878/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Академическая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "24 мес.",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "10",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "11",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "12",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "13",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "14",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-3bde13644bfb2cb5": [
+      {
+        "sku": "5006",
+        "group_id": "3971",
+        "product_name": "Kaspersky Total Security для бизнеса",
+        "name": "Kaspersky Total Security для бизнеса Cross-grade на лицензию на 2 года по количеству узлов",
+        "vendor": "«Лаборатория Касперского»",
+        "url": "https://store.softline.ru/kaspersky/kl4869rakdw-5006/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "24 мес.",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "10",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "11",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "12",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "13",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "14",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Миграция",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-a819b39e8c7e14ab": [
+      {
+        "sku": "503504",
+        "group_id": "419620",
+        "product_name": "Kaspersky Endpoint Security для бизнеса Расширенный Плюс",
+        "name": "Kaspersky Endpoint Security для бизнеса Расширенный Плюс лицензия Base на 2 года по количеству узлов",
+        "vendor": "«Лаборатория Касперского»",
+        "url": "https://store.softline.ru/kaspersky/kl4210rakds-503504/",
+        "params": [
+          {
+            "name": "Срок действия",
+            "value": "24 мес.",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "10",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "11",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "12",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "13",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "14",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-695ed34efd21d9c4": [
+      {
+        "sku": "5196",
+        "group_id": "4033",
+        "product_name": "Kaspersky Embedded Systems Security",
+        "name": "Kaspersky Embedded Systems Security лицензия на 2 года. Количество узлов",
+        "vendor": "«Лаборатория Касперского»",
+        "url": "https://store.softline.ru/kaspersky/kl4891rakds-5196/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "24 мес.",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "10",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "11",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "12",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "13",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "14",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-98c8424f259c3c3f": [
+      {
+        "sku": "538347",
+        "group_id": "443394",
+        "product_name": "Kaspersky Secure Mobility Management",
+        "name": "Kaspersky Secure Mobility Management (лицензия), Электронная лицензия на 1 год по количеству узлов",
+        "vendor": "«Лаборатория Касперского»",
+        "url": "https://store.softline.ru/kaspersky/kl4050ratfs-538347/",
+        "params": [
+          {
+            "name": "Срок действия",
+            "value": "12 мес.",
+            "unit": null
+          },
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Полная версия",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "499",
+            "unit": null
+          },
+          {
+            "name": "К-во узлов",
+            "value": "250",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Пользователь",
+            "value": "Юрлицо",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-9d40c349724d0a10": [
+      {
+        "sku": "197890",
+        "group_id": "22268",
+        "product_name": "Программа КриптоПро CSP 5.0",
+        "name": "КриптоПро CSP версии 4.0 Lic (для иностранных лиц, номер ЕРРП: 515), Лицензия на обновление СКЗИ КриптоПро CSP до",
+        "vendor": "КриптоПро",
+        "url": "https://store.softline.ru/kripto-pro/-197890/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Обновление",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-5f50485ceaf5ef50": [
+      {
+        "sku": "197890",
+        "group_id": "22268",
+        "product_name": "Программа КриптоПро CSP 5.0",
+        "name": "КриптоПро CSP версии 4.0 Lic (для иностранных лиц, номер ЕРРП: 515), Лицензия на обновление СКЗИ КриптоПро CSP до",
+        "vendor": "КриптоПро",
+        "url": "https://store.softline.ru/kripto-pro/-197890/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Обновление",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-0556bd6ee8c8b1d4": [
+      {
+        "sku": "197890",
+        "group_id": "22268",
+        "product_name": "Программа КриптоПро CSP 5.0",
+        "name": "КриптоПро CSP версии 4.0 Lic (для иностранных лиц, номер ЕРРП: 515), Лицензия на обновление СКЗИ КриптоПро CSP до",
+        "vendor": "КриптоПро",
+        "url": "https://store.softline.ru/kripto-pro/-197890/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Обновление",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-62233be563455df7": [
+      {
+        "sku": "197890",
+        "group_id": "22268",
+        "product_name": "Программа КриптоПро CSP 5.0",
+        "name": "КриптоПро CSP версии 4.0 Lic (для иностранных лиц, номер ЕРРП: 515), Лицензия на обновление СКЗИ КриптоПро CSP до",
+        "vendor": "КриптоПро",
+        "url": "https://store.softline.ru/kripto-pro/-197890/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Обновление",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-88abddfefd0f8310": [
+      {
+        "sku": "197890",
+        "group_id": "22268",
+        "product_name": "Программа КриптоПро CSP 5.0",
+        "name": "КриптоПро CSP версии 4.0 Lic (для иностранных лиц, номер ЕРРП: 515), Лицензия на обновление СКЗИ КриптоПро CSP до",
+        "vendor": "КриптоПро",
+        "url": "https://store.softline.ru/kripto-pro/-197890/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Обновление",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-094e4b78f534eb09": [
+      {
+        "sku": "197890",
+        "group_id": "22268",
+        "product_name": "Программа КриптоПро CSP 5.0",
+        "name": "КриптоПро CSP версии 4.0 Lic (для иностранных лиц, номер ЕРРП: 515), Лицензия на обновление СКЗИ КриптоПро CSP до",
+        "vendor": "КриптоПро",
+        "url": "https://store.softline.ru/kripto-pro/-197890/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Обновление",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-921b76148ed72f19": [
+      {
+        "sku": "197890",
+        "group_id": "22268",
+        "product_name": "Программа КриптоПро CSP 5.0",
+        "name": "КриптоПро CSP версии 4.0 Lic (для иностранных лиц, номер ЕРРП: 515), Лицензия на обновление СКЗИ КриптоПро CSP до",
+        "vendor": "КриптоПро",
+        "url": "https://store.softline.ru/kripto-pro/-197890/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Обновление",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ],
+    "ch-00d1b7a65173cdf6": [
+      {
+        "sku": "197890",
+        "group_id": "22268",
+        "product_name": "Программа КриптоПро CSP 5.0",
+        "name": "КриптоПро CSP версии 4.0 Lic (для иностранных лиц, номер ЕРРП: 515), Лицензия на обновление СКЗИ КриптоПро CSP до",
+        "vendor": "КриптоПро",
+        "url": "https://store.softline.ru/kripto-pro/-197890/",
+        "params": [
+          {
+            "name": "Способ доставки",
+            "value": "Электронный",
+            "unit": null
+          },
+          {
+            "name": "Срок действия",
+            "value": "бессрочная",
+            "unit": null
+          },
+          {
+            "name": "Тип организации",
+            "value": "Коммерческая",
+            "unit": null
+          },
+          {
+            "name": "Тип лицензии",
+            "value": "Обновление",
+            "unit": null
+          },
+          {
+            "name": "Тип продукта",
+            "value": "софт",
+            "unit": null
+          },
+          {
+            "name": "Тип поставки",
+            "value": "электронная",
+            "unit": null
+          }
+        ]
+      }
+    ]
+  }
+}

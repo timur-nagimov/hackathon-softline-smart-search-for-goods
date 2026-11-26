@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "date": "2026-11-26",
+  "original_csv_sha256": "c8f7c5f369a0f205c0f1249d47795555e2fd85c5c251f5383abcd9296884239c",
+  "policy": "Keep raw v1 scores. Optional audited intent accuracy must be separately labelled; these are proposed corrections, never original truth.",
+  "decision": "Bare brand/vendor names and their former names denote vendor unless an exact catalogue product exists. МТС Линк is vendor; named editions remain product. Webinar history inherits vendor scope.",
+  "sources": [
+    "SPEC §1.2 мтс",
+    "knowledge/aliases.yaml webinar-history-1/2/3",
+    "https://help.mts-link.ru/article/19379"
+  ],
+  "corrections": {
+    "q-cfa9f4cd56c6acf1": {
+      "query": "МТС Линк",
+      "original": {
+        "query_id": "q-cfa9f4cd56c6acf1",
+        "query": "МТС Линк",
+        "expected_product_keys": "group:414326|group:447242|group:447243",
+        "expected_category": "",
+        "intent": "product",
+        "phenomenon": "brand",
+        "split": "dev",
+        "rationale": "Curated product-family relevance, not SKU eligibility; catalog name and docs/spec/external-knowledge.md sections 1-6 support vocabulary/intent. Broad brands accept a representative family; historical names do not relabel SKUs.",
+        "answerable": "true",
+        "family": "vendor:мтс линк"
+      },
+      "proposed": {
+        "query_id": "q-cfa9f4cd56c6acf1",
+        "query": "МТС Линк",
+        "expected_product_keys": "group:414326|group:447242|group:447243",
+        "expected_category": "",
+        "intent": "vendor",
+        "phenomenon": "brand",
+        "split": "dev",
+        "rationale": "Curated product-family relevance, not SKU eligibility; catalog name and docs/spec/external-knowledge.md sections 1-6 support vocabulary/intent. Broad brands accept a representative family; historical names do not relabel SKUs.",
+        "answerable": "true",
+        "family": "vendor:мтс линк"
+      },
+      "rationale": "No exact catalog product with this bare brand name; same three vendor products as мтс. Historical brand preserves vendor scope."
+    },
+    "q-da0ef5dcf6c62181": {
+      "query": "Webinar",
+      "original": {
+        "query_id": "q-da0ef5dcf6c62181",
+        "query": "Webinar",
+        "expected_product_keys": "group:414326|group:447242|group:447243",
+        "expected_category": "",
+        "intent": "product",
+        "phenomenon": "brand|former_name",
+        "split": "dev",
+        "rationale": "Curated product-family relevance, not SKU eligibility; catalog name and docs/spec/external-knowledge.md sections 1-6 support vocabulary/intent. Broad brands accept a representative family; historical names do not relabel SKUs.",
+        "answerable": "true",
+        "family": "vendor:мтс линк"
+      },
+      "proposed": {
+        "query_id": "q-da0ef5dcf6c62181",
+        "query": "Webinar",
+        "expected_product_keys": "group:414326|group:447242|group:447243",
+        "expected_category": "",
+        "intent": "vendor",
+        "phenomenon": "brand|former_name",
+        "split": "dev",
+        "rationale": "Curated product-family relevance, not SKU eligibility; catalog name and docs/spec/external-knowledge.md sections 1-6 support vocabulary/intent. Broad brands accept a representative family; historical names do not relabel SKUs.",
+        "answerable": "true",
+        "family": "vendor:мтс линк"
+      },
+      "rationale": "No exact catalog product with this bare brand name; same three vendor products as мтс. Historical brand preserves vendor scope."
+    },
+    "q-fd894732cb323d00": {
+      "query": "Webinar.ru",
+      "original": {
+        "query_id": "q-fd894732cb323d00",
+        "query": "Webinar.ru",
+        "expected_product_keys": "group:414326|group:447242|group:447243",
+        "expected_category": "",
+        "intent": "product",
+        "phenomenon": "brand|former_name",
+        "split": "dev",
+        "rationale": "Curated product-family relevance, not SKU eligibility; catalog name and docs/spec/external-knowledge.md sections 1-6 support vocabulary/intent. Broad brands accept a representative family; historical names do not relabel SKUs.",
+        "answerable": "true",
+        "family": "vendor:мтс линк"
+      },
+      "proposed": {
+        "query_id": "q-fd894732cb323d00",
+        "query": "Webinar.ru",
+        "expected_product_keys": "group:414326|group:447242|group:447243",
+        "expected_category": "",
+        "intent": "vendor",
+        "phenomenon": "brand|former_name",
+        "split": "dev",
+        "rationale": "Curated product-family relevance, not SKU eligibility; catalog name and docs/spec/external-knowledge.md sections 1-6 support vocabulary/intent. Broad brands accept a representative family; historical names do not relabel SKUs.",
+        "answerable": "true",
+        "family": "vendor:мтс линк"
+      },
+      "rationale": "No exact catalog product with this bare brand name; same three vendor products as мтс. Historical brand preserves vendor scope."
+    }
+  }
+}

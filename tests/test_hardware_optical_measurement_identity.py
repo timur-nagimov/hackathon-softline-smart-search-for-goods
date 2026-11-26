@@ -13,6 +13,7 @@ from fastapi.testclient import TestClient
 
 from search.api import create_app
 from search.build import build_index, load_products
+from search.normalize import normalize
 from search.rank import search
 from search.understand import understand
 
@@ -50,24 +51,26 @@ def catalogue(tmp_path_factory):
     return load_products(index), index
 
 
-def assert_camera(response, camera):
-    query = camera.findtext("name")
+def assert_camera(response, camera, *, query=None):
+    original_name = camera.findtext("name")
+    query = original_name if query is None else query
     assert response["query"] == query
     understanding = response["understanding"]
+    assert understanding["normalized"] == normalize(query)
     assert "version" not in understanding["constraints"]
     assert understanding["intent"] == "product"
     key = "url:" + camera.findtext("url")
     assert understanding["entities"][0]["product_key"] == key
     card = response["results"][0]
     assert card["product_key"] == key and card["relevant"]
-    assert card["name"] == query
+    assert card["name"] == original_name
     assert card["product_type"] == "электроника"
     assert card["vendor"] == camera.findtext("vendor")
     assert card["selected_sku"] == camera.get("id")
     assert card["price"] == float(camera.findtext("price"))
     assert card["url"] == camera.findtext("url")
     variant = next(v for v in card["variants"] if v["sku"] == card["selected_sku"])
-    assert variant["name"] == query
+    assert variant["name"] == original_name
     assert variant["currency"] == camera.findtext("currencyId")
     assert "version" not in card.get("constraint_status", {})
     assert "верси" not in card["explanation"].casefold()
@@ -92,10 +95,28 @@ def test_a1_original_camera_http(catalogue, sqlite):
             assert_camera(response.json(), camera)
 
 
+@pytest.mark.parametrize("separator", ["‑", "~", "‐", "‒", "―", "∼", "〜"])
+@pytest.mark.parametrize("sqlite", [False, True], ids=["memory", "sqlite"])
+def test_a2_novel_camera_ranges_public_entries(catalogue, separator, sqlite):
+    """Only query punctuation changes; catalogue source rows remain unchanged."""
+    products, index = catalogue
+    camera = CAMERAS[0]
+    query = camera.findtext("name").replace("2.8-12мм", f"2.8{separator}12мм")
+    selected_index = index if sqlite else None
+    assert_camera(search(query, products, selected_index), camera, query=query)
+    app = create_app(index_dir=index) if sqlite else create_app(products=products)
+    with TestClient(app) as client:
+        response = client.get("/search", params={"q": query})
+        assert response.status_code == 200
+        assert_camera(response.json(), camera, query=query)
+
+
 @pytest.mark.parametrize("measurement", [
     "2.8-12мм", "2,8–12 мм", "3.5 — 13.5 MM", "2.8мм-12мм",
     "(2.8mm)", "4,5 mm", "850.5nm", "850,5 нм", "850.5–950.5 nm",
     "2.8 − 8.5 мм", "2.8 - 12 mm", "F2.8mm", "２.８ｍｍ",
+    "2.8‑12mm", "2.8~12mm", "2,8 ‑ 12 мм", "2,8 ～ 12 mm",
+    "2.8mm~12mm", "850.5∼950.5nm", "850,5〜950,5 нм",
 ])
 def test_a2_novel_unit_spans_do_not_supply_version(catalogue, measurement):
     products, _ = catalogue
@@ -110,6 +131,10 @@ def test_a2_novel_unit_spans_do_not_supply_version(catalogue, measurement):
     ("version 2.8 mm", "2.8"), ("версия 2.8 850.5nm", "2.8"),
     ("КриптоПро CSP5.0 объектив 2.8-12мм", "5.0"),
     ("Камера 2.8-12мм version 3", "3"),
+    ("Камера 2.8‑12мм version 5.0", "5.0"),
+    ("Камера 2.8~12мм version2.8", "2.8"),
+    ("КриптоПро CSP5.0 объектив 2.8~12мм", "5.0"),
+    ("version2.8 ~ 12mm", "2.8"),
 ])
 def test_a2_explicit_and_bound_software_versions_survive(catalogue, query, version):
     products, _ = catalogue

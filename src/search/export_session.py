@@ -11,6 +11,7 @@ from collections import Counter
 from collections.abc import Sequence
 from copy import deepcopy
 from datetime import UTC, datetime
+from decimal import Decimal
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -180,7 +181,14 @@ def _card(card) -> str:
                     if v.get("sku") == card.get("selected_sku")), {})
     price = card.get("price")
     currency = variant.get("currency", "RUR")
-    price_text = "Цена по запросу" if price is None else f"{price:g} {currency}"
+    if price is None:
+        price_text = "Цена по запросу"
+    else:
+        # Expand the response's decimal value without significant-digit rounding.
+        amount = format(Decimal(str(price)), "f")
+        if "." in amount:
+            amount = amount.rstrip("0").rstrip(".")
+        price_text = f"{amount} {currency}"
     parts = [f'<article class="card"><p class="section">{_text(card.get("section", ""))}</p>',
              f'<h4>{_text(card.get("name", ""))}</h4>',
              f'<p>{_text(card.get("explanation") or card.get("reason") or "")}</p>',

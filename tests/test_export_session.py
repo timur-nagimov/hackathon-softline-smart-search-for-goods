@@ -6,6 +6,7 @@ import sqlite3
 import subprocess
 import sys
 from copy import deepcopy
+from decimal import Decimal
 from pathlib import Path
 
 import pytest
@@ -94,6 +95,52 @@ def test_a1_absent_identity_unknown_price_and_small_catalogue(genuine):
     empty = build_session(["novel-absent-product"], [])
     assert empty["queries"][0]["response"]["results"] == []
     assert "результатов нет" in render_session(empty)
+
+
+@pytest.mark.parametrize(("sku", "expected_amount"), [
+    ("542027", "1100488"),
+    ("542029", "1057007"),
+    ("3574", "1054.17"),
+    ("205735", "8315970.3"),
+])
+def test_a1_genuine_selected_prices_render_exact_plain_amounts(genuine, sku, expected_amount):
+    _, products = genuine
+    product = next(p for p in products if any(v.sku == sku for v in p.variants))
+    session = build_session([product.name], [product])
+    card = session["queries"][0]["response"]["results"][0]
+    assert card["selected_sku"] == sku
+    assert Decimal(str(card["price"])) == Decimal(expected_amount)
+    document = html.fromstring(render_session(session))
+    assert document.xpath('//p[@class="price"]/text()') == [expected_amount + " RUR"]
+
+
+def test_a1_cli_server_and_fractional_prices_match_snapshot(genuine, tmp_path):
+    index, _ = genuine
+    output, snapshot = tmp_path / "prices.html", tmp_path / "prices.json"
+    result = cli(index, "--query", "купить сервер", "--query", "Kaspersky Security for xSP",
+                 "--query", "Kaspersky Threat Intelligence Аналитические отчеты об АРТ-угрозах",
+                 "--output", output, "--json-output", snapshot)
+    assert result.returncode == 0, result.stderr
+    session = json.loads(snapshot.read_text())
+    document = html.fromstring(output.read_text())
+    observations = document.xpath("//main/section")
+    selected_prices = {}
+    for entry, section in zip(session["queries"], observations, strict=True):
+        cards = entry["response"]["results"] + entry["response"]["recommendations"]
+        articles = section.xpath('.//article')
+        for card, article in zip(cards, articles, strict=True):
+            text = article.xpath('.//p[@class="price"]/text()')[0]
+            if card["price"] is None:
+                assert text == "Цена по запросу"
+                continue
+            amount, _ = text.rsplit(" ", 1)
+            assert "e" not in amount.lower()
+            assert Decimal(amount) == Decimal(str(card["price"]))
+            selected_prices[card["selected_sku"]] = amount
+    assert selected_prices["542027"] == "1100488"
+    assert selected_prices["542029"] == "1057007"
+    assert selected_prices["3574"] == "1054.17"
+    assert selected_prices["205735"] == "8315970.3"
 
 
 def test_a1_pure_helpers_isolate_inputs_and_later_calls():

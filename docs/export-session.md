@@ -72,3 +72,13 @@ Run `uv run --offline --no-sync pytest tests/test_export_session.py -q` for CLI
 equivalence against the actual fixture `/search`, hashes, unknown/absent/small
 catalogues, isolated response containers, hostile content/URL controls, input
 mutation rejection, and invalid-input output preservation.
+
+Monetary amounts render as plain decimals without rounding the selected response
+price or using scientific notation. For example, genuine server SKU `542027`
+shows `1100488 RUR`, and genuine SKU `205735` retains `8315970.3 RUR`.
+The regression suite checks these large amounts and fractional SKU `3574`
+(`1054.17 RUR`) through the public helpers and a multi-query CLI export:
+
+```bash
+uv run --offline --no-sync python -m search.export_session --index data/export-fixture --query 'купить сервер' --query 'Kaspersky Security for xSP' --query 'Kaspersky Threat Intelligence Аналитические отчеты об АРТ-угрозах' --output data/prices.html --json-output data/prices.json
+```

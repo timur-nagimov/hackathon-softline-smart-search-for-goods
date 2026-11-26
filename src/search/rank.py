@@ -1,0 +1,402 @@
+"""Explainable offline product ranking, with honest catalogue fallback cards.
+
+Entity identity dominates retrieval; SKU constraints are evaluated independently of
+identity. Fallback never contributes to ``relevant_count`` or claims a relation.
+"""
+
+import re
+import sqlite3
+from collections.abc import Sequence
+from functools import lru_cache
+from pathlib import Path
+
+from search.models import Product, Variant
+from search.normalize import lemmas, normalize
+from search.understand import understand
+
+_POPULAR = "Популярное в категории"
+_EXACT = "Точное совпадение"
+_ACCESSORY = re.compile(
+    r"шасси|chassis|рейк|направляющ|блок питания|сетевая карта|"
+    r"комплект|модуль памяти|оперативная память|процессор|кабель|адаптер|кулер"
+)
+_SERVER = re.compile(
+    r"^(?:(?:rack|tower|стоечный|напольный) )?"
+    r"(?:сервер|микросервер|server|microserver|superserver)\b"
+)
+_MECHANISMS = {
+    "exact": "точному названию",
+    "alias": "алиасу",
+    "slang": "алиасу (жаргон)",
+    "normalization": "нормализации / алиасу",
+    "morphology": "морфологии",
+    "layout": "исправлению раскладки",
+    "translit": "транслитерации (транслит)",
+    "typo": "исправлению опечатки",
+    "former_name": "бывшему названию",
+}
+
+
+def _complete_server(product: Product) -> bool:
+    name = normalize(product.name)
+    return bool(
+        product.product_type == "электроника"
+        and _SERVER.search(name)
+        and not _ACCESSORY.search(name)
+        and not re.search(r"рабочая станция|workstation|опци\w*|\boptions?\b", name)
+    )
+
+
+@lru_cache(maxsize=32768)
+def _words(text: str) -> frozenset[str]:
+    return frozenset(lemmas(text).split())
+
+
+def _fts(query: str, index_dir: str | Path | None) -> dict[str, float]:
+    """Read built weighted BM25, quoting tokens so input is never FTS syntax."""
+    if index_dir is None or not normalize(query):
+        return {}
+    path = Path(index_dir) / "search.sqlite3"
+    expression = " OR ".join('"' + token + '"' for token in normalize(query).split())
+    with sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True) as db:
+        rows = db.execute(
+            "SELECT product_key, bm25(products_fts,0,10,5,3,2,1) "
+            "FROM products_fts WHERE products_fts MATCH ? ORDER BY 2 LIMIT 300",
+            (expression,),
+        ).fetchall()
+    # Bounded BM25 contribution cannot overtake a higher identity tier.
+    return {key: 20 * (-score / (1 + abs(score))) for key, score in rows}
+
+
+def _values(variant: Variant, pattern: str) -> str:
+    return " ".join(
+        normalize(p["value"] + " " + (p.get("unit") or ""))
+        for p in variant.params
+        if re.search(pattern, normalize(p["name"]))
+    )
+
+
+def _number_values(text: str) -> list[int]:
+    return [int(n) for n in re.findall(r"(?<![\d.])\d+(?![\d.])", text)]
+
+
+def _capacity(variant: Variant, key: str) -> tuple[int, int] | None:
+    pattern = r"пользовател|users?|человек" if key == "users" else r"устройств|узл|devices?|пк"
+    parameters = [p for p in variant.params if re.search(pattern, normalize(p["name"]))]
+    values = " ".join(normalize(p["value"]) for p in parameters)
+    range_match = re.search(rf"(?:{pattern})\w* от (\d+) до (\d+)", normalize(variant.description))
+    if range_match:
+        return int(range_match[1]), int(range_match[2])
+    if not values:
+        # Feed SKU titles often carry coverage when the dedicated parameter is absent.
+        name = normalize(variant.name)
+        if key == "users":
+            pattern = r"пользовател\w*|users?|человек\w*"
+        else:
+            pattern = r"компьютер\w*|устройств\w*|узл\w*|devices?|пк"
+        match = re.search(rf"(\d+)(?:\s+(\d+))?\s+(?:{pattern})\b", name)
+        if not match:
+            # A combined ПК/мобильных устройств/пользователей licence covers both.
+            match = re.search(r"(\d+) пк мобильных устройств пользователей", name)
+        values = match[0] if match else ""
+    numbers = _number_values(values)
+    if not numbers:
+        return None
+    if len(numbers) > 1:
+        return min(numbers), max(numbers)
+    upper_bound = any("до" in normalize(p["name"]) for p in parameters)
+    return (1, numbers[0]) if upper_bound or "до" in values else (numbers[0], numbers[0])
+
+
+def _constraint_status(variant: Variant, constraints: dict) -> dict[str, str]:
+    """Three-valued evidence: missing metadata never proves suitability."""
+    status = {}
+    name = normalize(variant.name)
+    text = normalize(" ".join([variant.name, variant.description]))
+    for key, requested in constraints.items():
+        verdict = "unknown"
+        if key in {"version", "year"}:
+            values = _values(variant, r"верси" if key == "version" else r"год|верси")
+            observed = re.findall(
+                r"\b\d+\.\d+(?:\.\d+)*\b" if key == "version" else r"\b20\d{2}\b",
+                values or name,
+            )
+            if observed:
+                verdict = "match" if str(requested) in observed else "conflict"
+        elif key == "duration_months":
+            values = _values(variant, r"^срок действия$") or name
+            match = re.search(r"(\d+)\s*(мес\w*|month\w*|год\w*|лет|year\w*)", values)
+            if match:
+                months = int(match[1]) * (1 if match[2].startswith(("мес", "month")) else 12)
+                verdict = "match" if months == requested else "conflict"
+            elif "бессроч" in values or "perpetual" in values:
+                verdict = "conflict"
+        elif key in {"users", "devices"}:
+            capacity = _capacity(variant, key)
+            if capacity:
+                verdict = "match" if capacity[0] <= requested <= capacity[1] else "conflict"
+        elif key == "license_type":
+            values = _values(variant, r"тип лиценз") or name
+            renewal = bool(re.search(r"продлен|renew", values))
+            new = bool(re.search(r"полная|full|новая|new", values))
+            other = bool(re.search(r"миграц|обновлен|поддержк|upgrade|cross grade", values))
+            if renewal or new or other:
+                verdict = (
+                    "match"
+                    if (
+                        (requested == "renewal" and renewal)
+                        or (requested == "new" and new and not renewal)
+                    )
+                    else "conflict"
+                )
+        elif key == "os":
+            values = _values(variant, r"операцион|совместим.*(?:ос|систем)|платформ") or text
+            platforms = {
+                "Astra Linux": r"astra|астра",
+                "Linux": r"linux|линукс|astra|астра",
+                "Windows": r"windows|винд",
+                "macOS": r"macos|mac os",
+                "Android": r"android|андроид",
+                "РЕД ОС": r"ред ос",
+            }
+            known = [os for os, pattern in platforms.items() if re.search(pattern, values)]
+            if known:
+                verdict = "match" if all(os in known for os in requested) else "conflict"
+        status[key] = verdict
+    return status
+
+
+def _select_variants(product: Product, constraints: dict) -> tuple[list[Variant], dict]:
+    evaluated = [(v, _constraint_status(v, constraints)) for v in product.variants]
+
+    def order(item: tuple) -> tuple:
+        variant, status = item
+        # Version/year is identity; never trade it for availability or another condition.
+        identity_conflicts = sum(
+            {"match": 0, "conflict": 1, "unknown": 2}[status[k]]
+            for k in ("version", "year")
+            if k in status
+        )
+        conflicts = list(status.values()).count("conflict")
+        unknown = list(status.values()).count("unknown")
+        return (
+            identity_conflicts,
+            conflicts,
+            unknown,
+            not variant.available,
+            variant.price is None,
+            variant.price or float("inf"),
+            variant.sku,
+        )
+
+    evaluated.sort(key=order)
+    return [v for v, _ in evaluated], evaluated[0][1] if evaluated else {
+        k: "unknown" for k in constraints
+    }
+
+
+def _entity_match(product: Product, entity: dict) -> bool:
+    if entity.get("product_key"):
+        return product.product_key == entity["product_key"]
+    if entity["kind"] == "vendor":
+        return product.vendor == entity.get("vendor")
+    if entity["kind"] == "category":
+        # An explicitly resolved empty scope stays empty; ancestry cannot widen it.
+        return product.product_key in entity.get("product_keys", [])
+    return False
+
+
+def search(
+    query: str,
+    products: Sequence[Product],
+    index_dir: str | Path | None = None,
+    knowledge_dir: str | Path = "knowledge",
+    limit: int = 10,
+) -> dict:
+    """Return unique real cards; relevance is established before fallback padding."""
+    products = list({p.product_key: p for p in products}.values())
+    understanding = understand(query, products, knowledge_dir)
+    normalized = understanding.normalized
+    constraints = understanding.constraints
+    entities = understanding.entities
+    # A novel parts query must not inherit the generic server entity from its suffix.
+    accessory = _ACCESSORY.search(normalized)
+    if accessory and not any(e["kind"] == "product" for e in entities):
+        entities = []
+        understanding.entities = []
+        understanding.intent = "hardware_category"
+    fts = _fts(query, index_dir)
+    tokens = _words(normalized) - {"купить", "для", "на", "нужный", "по", "лицензия"}
+    scored = []
+    for product in products:
+        entity = next((e for e in entities if _entity_match(product, e)), None)
+        mechanism = entity.get("mechanism", "exact") if entity else None
+        components = {
+            "identity": 0.0,
+            "full_text": 0.0,
+            "intent": 0.0,
+            "constraints": 0.0,
+            "availability": 0.0,
+            "known_price": 0.0,
+        }
+        section = _POPULAR
+        reason = "Подборка реального каталога; совпадение с запросом не подтверждено. "
+        reason += "«Популярное» — резервная подборка, без данных о продажах."
+        relevant = False
+        if entity:
+            relevant = True
+            tier = {
+                "exact": 1000,
+                "alias": 800,
+                "slang": 800,
+                "normalization": 800,
+                "morphology": 780,
+                "layout": 780,
+                "translit": 760,
+                "former_name": 720,
+                "typo": 600,
+            }
+            components["identity"] = float(tier.get(mechanism, 700))
+            section = _EXACT
+            reason = (
+                f"Найдено по {_MECHANISMS.get(mechanism, mechanism)} "
+                f"«{entity.get('matched', query)}»."
+            )
+            if entity.get("evidence_status") == "proposed":
+                section = "Поиск по смыслу"
+                reason += " Предложенная интерпретация; область: " + entity.get("scope", "название")
+            if entity["kind"] == "successor":
+                section = "Альтернатива"
+                components["identity"] = 400.0
+                reason = "Преемник продукта; проверьте редакцию и условия перехода."
+            elif entity["kind"] == "category":
+                section = "По намерению"
+                components["intent"] = 50.0
+                reason += (
+                    " Серверное оборудование по намерению."
+                    if (entity.get("semantic_category") == "servers")
+                    else " Соответствует области категории."
+                )
+                if entity.get("semantic_category") == "servers" and not _complete_server(product):
+                    relevant = False
+        else:
+            # In-memory retrieval mirrors field priority, with token coverage to avoid
+            # incidental single-word matches in multiword unrelated requests.
+            fields = [
+                product.name,
+                product.vendor,
+                " ".join(product.category_path),
+                product.description,
+            ]
+            coverage = [
+                len(tokens & _words(field)) / len(tokens) if tokens else 0 for field in fields
+            ]
+            lexical = max(
+                (weight * value for weight, value in zip((40, 20, 8, 4), coverage, strict=True)),
+                default=0,
+            )
+            if tokens and (max(coverage) >= 0.6 or (product.product_key in fts and not entities)):
+                # Scoped entity results take precedence; other lexical results are candidates.
+                relevant = not entities
+                if relevant:
+                    components["full_text"] = lexical + fts.get(product.product_key, 0)
+                    section = "По тексту"
+                    reason = (
+                        "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+                    )
+            if accessory:
+                relevant = bool(
+                    product.product_type == "электроника"
+                    and accessory[0] in normalize(product.name)
+                )
+                if relevant:
+                    components["intent"] = 80.0
+                    section = "По намерению"
+                    reason = (
+                        f"Аксессуар / компонент «{accessory[0]}» по запросу; не готовый сервер."
+                    )
+        if not relevant:
+            components["identity"] = 0.0
+            components["intent"] = 0.0
+            section = _POPULAR
+            reason = (
+                "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+            )
+        variants, status = (
+            _select_variants(product, constraints)
+            if relevant
+            else (
+                sorted(
+                    product.variants,
+                    key=lambda v: (
+                        not v.available,
+                        v.price is None,
+                        v.price or float("inf"),
+                        v.sku,
+                    ),
+                ),
+                {k: "unknown" for k in constraints},
+            )
+        )
+        selected = variants[0] if variants else None
+        if relevant:
+            components["full_text"] += fts.get(product.product_key, 0) if entity else 0
+            components["constraints"] = sum(
+                {"match": 10, "unknown": -20, "conflict": -150}[value] for value in status.values()
+            )
+            if any(value != "match" for value in status.values()):
+                reason += (
+                    " Ограничения требуют проверки: "
+                    + ", ".join(
+                        f"{key} ({value})" for key, value in status.items() if value != "match"
+                    )
+                    + "."
+                )
+                if "conflict" in status.values():
+                    section = "Требует проверки ограничений"
+            components["availability"] = 2.0 if selected and selected.available else 0.0
+            components["known_price"] = 1.0 if selected and selected.price else 0.0
+        if re.search(r"рабочая станция|workstation", normalize(product.name)) and any(
+            "сервер" in normalize(c) for c in product.category_path
+        ):
+            reason += " Конфликт категории фида: название указывает рабочую станцию; это не сервер."
+        score = sum(components.values())
+        scored.append(
+            (
+                relevant,
+                score,
+                product.product_key,
+                {
+                    "product_key": product.product_key,
+                    "name": product.name,
+                    "vendor": product.vendor,
+                    "product_type": product.product_type,
+                    "category_ids": list(product.category_ids),
+                    "section": section,
+                    "explanation": reason,
+                    "score": score,
+                    "score_components": components,
+                    "relevant": relevant,
+                    "constraint_status": status,
+                    "variants": variants,
+                    "selected_sku": selected.sku if selected else None,
+                    "price": selected.price if selected else None,
+                    "url": selected.url if selected else None,
+                    "picture": (selected.picture if selected else None) or product.picture,
+                    "badges": [],
+                    "sources": understanding.sources if entity else [],
+                },
+            )
+        )
+    scored.sort(key=lambda item: (-item[0], -item[1], item[2]))
+    count = max(4, limit) if query.strip() else max(0, limit)
+    results = [item[3] for item in scored[:count]]
+    for card in results:
+        card["variants"] = [v.to_dict() for v in card["variants"]]
+    return {
+        "query": query,
+        "understanding": understanding.to_dict(),
+        "results": results,
+        "recommendations": [],
+        "relevant_count": sum(item[0] for item in scored),
+    }

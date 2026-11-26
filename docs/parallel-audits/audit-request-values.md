@@ -39,6 +39,25 @@ Synthetic inputs are test controls, never catalogue or website observations.
 The site-mode cases use an empty disposable cache: `unavailable_missing` describes
 absent evidence and does not assert that the website returned zero results.
 
+## Verification after runner restart
+
+On 2026-11-26, the resumed audit checked clean revision
+`26286f56840d84d858d96241e4048a024e4d827d`. Fetching and merging `origin/main`
+(`4b8802592142202ccbb9726b068a3e3806ba2522`) reported already up to date.
+The earlier observation revision below remains unchanged historical provenance.
+
+`uv run --offline --no-sync pytest -q tests/test_audit_request_values.py`
+exited 0: **152 passed in 9.40 seconds**, with one dependency deprecation warning.
+A separate one-shot Python/TestClient replay parsed all 16 report JSON blocks,
+verified every recorded source SHA-256 and both complete SKU witnesses, and
+reissued all 15 observations with their original ordered parameters. Every status
+and complete JSON body matched, including the full smart-search response.
+No new failing input was found in this bounded audit.
+
+The unfiltered `bash scripts/check.sh` was started separately; its final result
+will be recorded before submission. Interrupted runs from the prior attempt do
+not count as successful checks.
+
 ## Pinned runtime and source witnesses
 
 ```json

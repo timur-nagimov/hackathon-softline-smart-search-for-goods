@@ -35,6 +35,24 @@
     block.append(el('strong', 'Условия продажи'), list);
     return block;
   }
+  function addVariantOptions(select, variants) {
+    const labelCounts = new Map();
+    const options = variants.map((variant, index) => {
+      const option = el('option', variant.name || variant.sku);
+      // The native label collapses whitespace in the source name.
+      if (!option.label) option.textContent = variant.sku;
+      const label = option.label;
+      labelCounts.set(label, (labelCounts.get(label) || 0) + 1);
+      option.value = String(index);
+      return option;
+    });
+    options.forEach((option, index) => {
+      if (labelCounts.get(option.label) > 1) {
+        option.prepend(document.createTextNode(`SKU ${variants[index].sku} · `));
+      }
+      select.append(option);
+    });
+  }
   function picture(value, name, small = false) {
     const missing = el('span', 'Нет фото', 'picture missing-picture');
     const url = safeURL(value);
@@ -262,7 +280,7 @@
     if (variants.length) {
       const label = el('label', 'Вариант лицензии / комплектации', 'variant-label'), select = el('select');
       select.setAttribute('aria-label', `${label.textContent}: ${product.name}`);
-      variants.forEach((variant, index) => { const option = el('option', variant.name || variant.sku); option.value = String(index); select.append(option); });
+      addVariantOptions(select, variants);
       const selectedIndex = Math.max(0, variants.findIndex(v => v.sku === product.selected_sku));
       select.value = String(selectedIndex); select.addEventListener('change', () => selectVariant(variants[Number(select.value)], true));
       label.append(select); node.append(label); selectVariant(variants[selectedIndex]);

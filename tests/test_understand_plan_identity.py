@@ -289,3 +289,37 @@ def test_a3_purchase_clause_does_not_hide_unavailable_identity(catalog, name, qu
 @pytest.mark.parametrize("name", ["MaxPatrol EPP Extra", "Microsoft 365 Personal license"])
 def test_a3_unrecognized_suffix_is_not_a_purchase_clause(catalog, name):
     assert understand(name, catalog).entities == []
+
+
+@pytest.mark.parametrize(
+    ("query", "expected", "constraints"),
+    [
+        ("new license Microsoft 365 Business Standard", {"group:169704"}, {"license_type": "new"}),
+        ("Microsoft 365 new license Business Standard", {"group:169704"}, {"license_type": "new"}),
+        (
+            "for 6 users Microsoft 365 Business Standard new license",
+            {"group:169704"},
+            {"users": 6, "license_type": "new"},
+        ),
+        (
+            "on 2 years Microsoft 365 Personal new license",
+            {"group:283494"},
+            {"duration_months": 24, "license_type": "new"},
+        ),
+        (
+            "новая лицензия Microsoft Office 2024 для дома и бизнеса",
+            {"group:391338"},
+            {"year": 2024, "license_type": "new"},
+        ),
+        (
+            "Microsoft Office 2024 new license для дома и бизнеса",
+            {"group:391338"},
+            {"year": 2024, "license_type": "new"},
+        ),
+        ("new license Microsoft 365 Business Premium", set(), {"license_type": "new"}),
+    ],
+)
+def test_a3_purchase_spans_can_precede_or_interrupt_identity(catalog, query, expected, constraints):
+    result = understand(query, catalog)
+    assert keys(result) == expected
+    assert result.constraints == constraints

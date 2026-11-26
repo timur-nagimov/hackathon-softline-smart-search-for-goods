@@ -87,10 +87,11 @@ def _constraints(query: str) -> dict:
     return result
 
 
-def _identity(query: str) -> str:
-    """Remove purchase qualifiers, retaining unknown edition/plan identifiers."""
-    text = re.sub(_COUNT, " ", query)
-    text = re.sub(_TERM, " ", text)
+def _purchase_text(query: str) -> str:
+    """Remove recognized purchase spans before locating a family or its labels."""
+    preposition = r"(?:(?:for|on|under|для|на)\s+)?"
+    text = re.sub(rf"\b{preposition}{_COUNT}", " ", query)
+    text = re.sub(rf"\b{preposition}{_TERM}", " ", text)
     # Remove the complete clauses recognized by _constraints, including the noun;
     # a leftover 'license'/'лицензии' is not an additional requested edition.
     text = re.sub(_NEW_LICENSE, " ", text)
@@ -100,6 +101,12 @@ def _identity(query: str) -> str:
         text,
     )
     text = re.sub(r"\b(?:новая|новую|новой|первичная|new)\b", " ", text)
+    return text
+
+
+def _identity(query: str) -> str:
+    """Remove purchase qualifiers, retaining unknown edition/plan identifiers."""
+    text = _purchase_text(query)
     text = re.sub(r"\b(?:версия|версии|version)\s+\d+\b", " ", text)
     text = re.sub(r"\b(?:20\d{2}|\d+\.\d+(?:\.\d+)*)\b", " ", text)
     return " ".join(word for word in text.split() if word not in _STOP)
@@ -198,7 +205,7 @@ def _display_identity(text: str) -> str:
 
 def _family_suffix(text: str, source: str) -> tuple[str, str] | None:
     """Locate a whole family prefix, including separator/transliteration/typo repair."""
-    words = _display_identity(text).split()
+    words = _display_identity(_purchase_text(text)).split()
     while words and words[0] in _STOP:
         words.pop(0)
     for end in range(1, len(words) + 1):

@@ -54,9 +54,15 @@ reissued all 15 observations with their original ordered parameters. Every statu
 and complete JSON body matched, including the full smart-search response.
 No new failing input was found in this bounded audit.
 
-The unfiltered `bash scripts/check.sh` was started separately; its final result
-will be recorded before submission. Interrupted runs from the prior attempt do
-not count as successful checks.
+The unfiltered `bash scripts/check.sh` exited **0**: ruff passed and **4,712 tests
+passed in 458.78 seconds**, with the same dependency deprecation warning. This
+includes the complete historical gzip evidence reconstruction test. Interrupted
+runs from the prior attempt do not count as successful checks.
+
+A final pre-submission fetch found `origin/main` at
+`955b45e` (optical evidence documentation and tests). It was merged as
+`807f7a40ca5bc49003d7d66efea5f8d507eba92a`, without changing application code.
+The unfiltered canonical check is being rerun to verify the added evidence tests.
 
 ## Pinned runtime and source witnesses
 

@@ -3,9 +3,12 @@
 from pathlib import Path
 
 import pytest
+import yaml
 
 from search.build import build_index, load_products
+from search.models import Product, Variant
 from search.rank import search
+from search.understand import understand
 
 
 @pytest.fixture(scope="module")
@@ -75,3 +78,240 @@ def test_a2_genuine_vendor_category_intersection(entry, category, vendor, source
         assert card["relevant"] == (card["product_key"] in expected)
         if not card["relevant"]:
             assert card["section"] == "Популярное в категории"
+
+
+@pytest.fixture
+def synthetic(tmp_path):
+    """Synthetic vendor spellings/aliases, unrelated inventory and misleading mentions."""
+    from search import project_path
+
+    category = yaml.safe_load(project_path("knowledge/intents.yaml").read_text())["entries"][3]
+    alias = {**category, "id": "synthetic-alias", "source": "North Star",
+             "target": "vendor:Acme", "scope": "Synthetic vendor alias test only",
+             "verified_by": "synthetic-test"}
+    alias.pop("product_type")
+    (tmp_path / "intents.yaml").write_text(yaml.safe_dump({
+        "schema_version": 1, "entries": [category, alias],
+    }))
+    products = []
+    for key, name, vendor, vendor_url, kind in [
+        ("server", "Сервер Acme R1", "ООО Acme Corporation", "https://example.test/acme/",
+         "электроника"),
+        ("other", "Сервер AcmePlus R2", "AcmePlus", "https://example.test/acme/", "электроника"),
+        ("incidental", "Сервер Unrelated R3 для Acme", "Unrelated", None, "электроника"),
+        ("parts", "Шасси для сервера Acme", "ООО Acme Corporation", None, "электроника"),
+        ("support", "Поддержка сервера Acme", "ООО Acme Corporation", None, "услуга"),
+        ("software", "Сервер Acme Software", "ООО Acme Corporation", None, "софт"),
+        ("notebook", "Ноутбук Acme", "ООО Acme Corporation", None, "электроника"),
+    ]:
+        products.append(Product(
+            f"synthetic:{key}", name, vendor=vendor, vendor_url=vendor_url, product_type=kind,
+            category_path=["Серверы и опции", "Rack-серверы"],
+            description="Synthetic compatibility mention Acme",
+            variants=[Variant(f"synthetic:{key}", name, f"https://example.test/{key}")],
+        ))
+    return products, tmp_path
+
+
+@pytest.mark.parametrize("vendor", ["Acme", "ООО Acme Corporation", "North Star", "AcmePlus"])
+@pytest.mark.parametrize("order", ["сервер {vendor}", "{vendor} сервер"])
+def test_a2_synthetic_alias_legal_form_boundary_and_incidental_controls(synthetic, vendor, order):
+    products, knowledge = synthetic
+    response = search(order.format(vendor=vendor), products, knowledge_dir=knowledge)
+    expected = "synthetic:other" if vendor == "AcmePlus" else "synthetic:server"
+    assert {c["product_key"] for c in response["results"] if c["relevant"]} == {expected}
+    assert response["relevant_count"] == 1
+    assert response["understanding"]["intent"] == "hardware_category"
+    assert len(response["results"]) >= 4
+    assert all(c["section"] == "Популярное в категории"
+               for c in response["results"] if not c["relevant"])
+    if vendor == "North Star":
+        assert any(s["from"] == "North Star" for s in response["understanding"]["sources"])
+
+
+def test_a2_synthetic_exact_model_wins_and_responses_remain_isolated(synthetic):
+    products, knowledge = synthetic
+    before = [p.to_dict() for p in products]
+    exact = search("Сервер Acme R1", products, knowledge_dir=knowledge)
+    assert exact["understanding"]["intent"] == "product"
+    assert exact["results"][0]["product_key"] == "synthetic:server"
+    expected = understand("сервер Acme", products, knowledge).to_dict()
+    changed = understand("сервер Acme", products, knowledge)
+    changed.entities[0]["product_keys"].append("synthetic:other")
+    assert understand("сервер Acme", products, knowledge).to_dict() == expected
+    assert [p.to_dict() for p in products] == before
+
+
+def test_a2_rank_validates_vendor_binding_before_fts_relevance(synthetic, monkeypatch, tmp_path):
+    import sqlite3
+
+    import search.rank as rank
+    from search.models import QueryUnderstanding
+
+    products, knowledge = synthetic
+    monkeypatch.setattr(rank, "understand", lambda *args: QueryUnderstanding(
+        "сервер acme", "hardware_category", entities=[{
+            "kind": "category", "semantic_category": "servers", "product_type": "электроника",
+            "vendor": "ООО Acme Corporation", "matched": "сервер",
+            "product_keys": ["synthetic:server", "synthetic:other", "synthetic:software"],
+        }],
+    ))
+    with sqlite3.connect(tmp_path / "search.sqlite3") as db:
+        db.execute("CREATE VIRTUAL TABLE products_fts USING fts5("
+                   "product_key UNINDEXED,name,vendor,aliases,category,description)")
+        for product in products:
+            db.execute("INSERT INTO products_fts VALUES (?,?,?,?,?,?)",
+                       (product.product_key, "сервер acme", product.vendor, "", "", ""))
+    for index in (None, tmp_path):
+        response = rank.search("сервер Acme", products, index, knowledge)
+        assert {c["product_key"] for c in response["results"] if c["relevant"]} == {
+            "synthetic:server"}
+
+
+def full_catalog_audit(root):
+    """Opt-in genuine-source oracle and lossless paired DEV capture, never rewrites labels."""
+    import csv
+    import gzip
+    import hashlib
+    import importlib.util
+    import json
+    import os
+    import subprocess
+
+    from lxml import etree
+
+    from search.metrics import evaluate
+
+    assert os.environ.get("PYTHONHASHSEED") == "0"
+
+    def digest(path):
+        with Path(path).open("rb") as stream:
+            return hashlib.file_digest(stream, "sha256").hexdigest()
+
+    expected = json.loads((root / "expected.json").read_text())
+    assert expected["feed.xml"] == (
+        "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148")
+    assert {name: digest(root / name) for name in expected} == expected
+    assert all(not (root / name).is_symlink() for name in expected)
+    inputs = subprocess.check_output([
+        "git", "ls-files", "src/search", "knowledge", "data/eval", "uv.lock", __file__,
+    ], text=True).splitlines()
+    inputs_before = {name: digest(name) for name in inputs}
+    products = load_products(root / "index")
+    assert len(products) == 12538 and sum(len(p.variants) for p in products) == 136040
+    by_sku = {v.sku: (p, v) for p in products for v in p.variants}
+    raw = {"offers": 0, "dell": [], "rack_micro": []}
+    for _, node in etree.iterparse(root / "feed.xml", events=("end",), tag="offer"):
+        raw["offers"] += 1
+        vendor = node.findtext("vendor") or ""
+        category_id = node.findtext("categoryId")
+        if vendor == "Dell Technologies" or category_id in {"86563", "87268"}:
+            row = {"sku": node.get("id"), "name": node.findtext("name"), "vendor": vendor,
+                   "url": node.findtext("url"), "category_id": category_id,
+                   "params": [{"name": p.get("name"), "value": p.text, "unit": p.get("unit")}
+                              for p in node.findall("param")]}
+            product, variant = by_sku[row["sku"]]
+            assert (variant.name, product.raw_fields["vendor"], variant.url) == (
+                row["name"], row["vendor"], row["url"])
+            if vendor == "Dell Technologies":
+                raw["dell"].append(row)
+            if category_id in {"86563", "87268"}:
+                raw["rack_micro"].append(row)
+        node.clear()
+        while node.getprevious() is not None:
+            del node.getparent()[0]
+    assert raw["offers"] == 136040
+    assert len(raw["dell"]) == 33 and len(raw["rack_micro"]) == 22
+    assert not any(row["vendor"] == "Dell Technologies" for row in raw["rack_micro"])
+    (root / "source-witness.json").write_text(json.dumps(raw, ensure_ascii=False, indent=2))
+
+    def module(name):
+        spec = importlib.util.spec_from_file_location(name, root / f"{name}.py")
+        result = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(result)
+        return result
+
+    baseline = module("before_rank")
+    baseline.understand = module("before_understand").understand
+    controls = []
+    for category, vendor, source_vendor, prefix in [
+        ("сервер", "Dell", "Dell Technologies", ("Rack-сервер", "Микросервер", "Сервер INFERIT")),
+        ("сервер", "DEPO", "DEPO", ("Rack-сервер", "Микросервер")),
+        ("сервер", "INFERIT", "Инферит", ("Сервер INFERIT",)),
+        ("сервер", "Инферит", "Инферит", ("Сервер INFERIT",)),
+        ("ноутбук", "Lenovo", "LENOVO", ("Ноутбук",)),
+        ("ноутбук", "ASUS", "ASUS", ("Ноутбук",)),
+        ("коммутатор", "D-Link", "D-LINK", ("Коммутатор",)),
+        ("коммутатор", "DLink", "D-LINK", ("Коммутатор",)),
+    ]:
+        wanted = {p.product_key for p in products if p.vendor == source_vendor
+                  and p.product_type == "электроника" and p.name.startswith(prefix)}
+        queries = (f"{category} {vendor}", f"{vendor} {category}", f"купить {category} {vendor}")
+        for query in queries:
+            for index in (None, root / "index"):
+                response = search(query, products, index, limit=max(4, len(wanted)))
+                assert response["understanding"]["intent"] == "hardware_category", query
+                actual = {c["product_key"] for c in response["results"] if c["relevant"]}
+                assert actual == wanted, query
+                assert response["relevant_count"] == len(wanted)
+                assert len({c["product_key"] for c in response["results"]}) >= 4
+                assert all(c["section"] == "Популярное в категории" for c in response["results"]
+                           if not c["relevant"])
+                controls.append({"query": query, "backend": "sqlite" if index else "memory",
+                                 "expected_keys": sorted(wanted), "response": response})
+        print(f"source control {category} {vendor}: {len(wanted)} matching products", flush=True)
+    (root / "controls.json").write_text(json.dumps(controls, ensure_ascii=False))
+    with Path("data/eval/queries.csv").open() as stream:
+        rows = [row for row in csv.DictReader(stream) if row["split"] == "dev"]
+    assert len(rows) == 466
+    paths = {arm: root / f"{arm}-dev.jsonl.gz" for arm in ("before", "after")}
+    rankings = {arm: {} for arm in paths}
+    changes = []
+    with (gzip.open(paths["before"], "wt") as before_file,
+          gzip.open(paths["after"], "wt") as after_file):
+        for number, row in enumerate(rows, 1):
+            responses = {"before": baseline.search(row["query"], products, root / "index"),
+                         "after": search(row["query"], products, root / "index")}
+            for arm, stream in (("before", before_file), ("after", after_file)):
+                stream.write(json.dumps({"query_id": row["query_id"], "response": responses[arm]},
+                                        ensure_ascii=False, allow_nan=False) + "\n")
+                rankings[arm][row["query_id"]] = {
+                    "understanding": responses[arm]["understanding"],
+                    "results": [{k: c[k] for k in ("product_key", "relevant", "category_ids",
+                                                  "category_path")}
+                                for c in responses[arm]["results"]],
+                }
+            if responses["before"] != responses["after"]:
+                fields = [k for k in responses["before"]
+                          if responses["before"][k] != responses["after"][k]]
+                changes.append({"query_id": row["query_id"], "query": row["query"],
+                                "changed_fields": fields})
+            if number % 25 == 0:
+                print(f"paired complete DEV responses {number}/466", flush=True)
+    # Independently read the durable bodies back; compare every field, not a card projection.
+    with gzip.open(paths["before"], "rt") as left, gzip.open(paths["after"], "rt") as right:
+        pairs = list(zip(left, right, strict=True))
+    assert len(pairs) == 466
+    assert sum(json.loads(a) != json.loads(b) for a, b in pairs) == len(changes)
+    catalogue = {p.product_key: {"category_ids": p.category_ids, "category_path": p.category_path}
+                 for p in products}
+    metrics = {arm: evaluate(rows, ranking, products=catalogue)["aggregate"]
+               for arm, ranking in rankings.items()}
+    assert {name: digest(name) for name in inputs} == inputs_before
+    assert {name: digest(root / name) for name in expected} == expected
+    report = {"status": "complete", "seed": 0, "dev_count": len(rows), "changes": changes,
+              "metrics": metrics, "source": expected, "inputs": inputs_before,
+              "baseline": {name: digest(root / f"before_{name}.py")
+                           for name in ("understand", "rank")},
+              "artifacts": {path.name: digest(path) for path in [
+                  *paths.values(), root / "source-witness.json", root / "controls.json"]}}
+    (root / "comparison.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
+    print(json.dumps({"changed": changes, "metrics": metrics}, ensure_ascii=False), flush=True)
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description=full_catalog_audit.__doc__)
+    parser.add_argument("--full-catalog-root", type=Path, required=True)
+    full_catalog_audit(parser.parse_args().full_catalog_root)

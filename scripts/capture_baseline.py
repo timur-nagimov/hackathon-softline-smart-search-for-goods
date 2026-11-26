@@ -83,6 +83,7 @@ def fetch(url):
 
 def robots_policy(text, url):
     """Applicable agent group, wildcard/$ matching, longest rule wins."""
+    text = text.removeprefix("\ufeff")
     groups, agents, rules = [], [], []
     for line in text.splitlines() + ["User-agent: __end__"]:
         key, sep, value = line.split("#", 1)[0].partition(":")
@@ -132,9 +133,37 @@ class ProductLinks(HTMLParser):
     def __init__(self):
         super().__init__()
         self.results, self.current, self.words = [], None, []
+        self.elements, self.empty_words = [], []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        classes = set(attrs.get("class", "").split())
+        hidden = (
+            any(element[1] for element in self.elements)
+            or tag in {"script", "style", "template", "noscript"}
+            or "hidden" in attrs
+            or attrs.get("aria-hidden") == "true"
+        )
+        empty = bool(classes & {"search-results-empty", "search-no-results"})
+        if tag not in {
+            "area",
+            "base",
+            "br",
+            "col",
+            "embed",
+            "hr",
+            "img",
+            "input",
+            "link",
+            "meta",
+            "param",
+            "source",
+            "track",
+            "wbr",
+        }:
+            self.elements.append((tag, hidden, empty))
+        if hidden:
+            return
         if tag == "a" and set(attrs.get("class", "").split()) & {
             "product-name",
             "product-title",
@@ -143,6 +172,10 @@ class ProductLinks(HTMLParser):
             self.current, self.words = attrs.get("href"), []
 
     def handle_data(self, data):
+        if any(element[1] for element in self.elements):
+            return
+        if any(element[2] for element in self.elements):
+            self.empty_words.append(data)
         if self.current is not None:
             self.words.append(data)
 
@@ -153,6 +186,10 @@ class ProductLinks(HTMLParser):
             if name and urlsplit(url).netloc == urlsplit(SITE).netloc:
                 self.results.append({"name": name, "url": url, "product_key": None})
             self.current = None
+        for index in range(len(self.elements) - 1, -1, -1):
+            if self.elements[index][0] == tag:
+                del self.elements[index:]
+                break
 
 
 def parse_results(raw):
@@ -165,7 +202,8 @@ def parse_results(raw):
         return "unavailable_parse", []
     if parser.results:
         return "ok", parser.results[:10]
-    if re.search(r"ничего не найдено|по вашему запросу.{0,50}не найдено", html, re.I):
+    empty_text = " ".join(parser.empty_words)
+    if re.search(r"ничего не найдено|по вашему запросу.{0,50}не найдено", empty_text, re.I):
         return "ok", []
     return "unavailable_parse", []
 
@@ -228,11 +266,15 @@ class Capture:
             "provenance": "automated",
         }
         stop_path = folder / "site-stopped.json"
-        if allowed and stop_path.exists():
-            record["status"] = "unavailable_stopped"
-            record["stopped_by"] = json.loads(stop_path.read_text())
-        elif allowed:
-            code, body, headers = self.limiter.run(lambda: self.transport(url), delay)
+
+        def dispatch():
+            # Runs under the shared limiter lock, including classification and persistence.
+            # A caller queued before a challenge must observe it before transporting.
+            if stop_path.exists():
+                record["status"] = "unavailable_stopped"
+                record["stopped_by"] = json.loads(stop_path.read_text())
+                return
+            code, body, headers = self.transport(url)
             raw_name = target.stem + ".html"
             (folder / raw_name).write_bytes(body)
             record.update(
@@ -257,6 +299,9 @@ class Capture:
                         "status": record["status"],
                     },
                 )
+
+        if allowed:
+            self.limiter.run(dispatch, delay)
         map_names(record["results"], self.products)
         write_json(target, record)
         return record

@@ -5,6 +5,8 @@ import json
 import os
 import subprocess
 import sys
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -13,6 +15,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.capture_baseline import (  # noqa: E402
+    SITE,
     Capture,
     SiteLimiter,
     cache_path,
@@ -193,8 +196,105 @@ def test_parser_is_conservative_and_distinguishes_genuine_empty():
         "unavailable_parse",
         [],
     )
-    assert parse_results("Ничего не найдено".encode()) == ("ok", [])
+    assert parse_results("Ничего не найдено".encode()) == ("unavailable_parse", [])
+    empty = '<div class="search-results-empty">Ничего не найдено</div>'
+    assert parse_results(empty.encode()) == ("ok", [])
     assert parse_results(HTML + b"SmartCaptcha") == ("unavailable_captcha", [])
+
+
+@pytest.mark.parametrize(
+    "html",
+    [
+        '<html><script>var empty = "Ничего не найдено";</script><div>upstream error</div></html>',
+        '<div class="search-results-empty"><script>"Ничего не найдено"</script></div>',
+        '<div class="search-results-empty" hidden>Ничего не найдено</div>',
+        '<div aria-hidden="true"><div class="search-no-results">Ничего не найдено</div></div>',
+        '<template><div class="search-no-results">Ничего не найдено</div></template>',
+        "<style>/* Ничего не найдено */</style>",
+    ],
+)
+def test_hidden_or_unstructured_empty_text_is_not_evidence(html):
+    assert parse_results(html.encode()) == ("unavailable_parse", [])
+
+
+def test_robots_bom_preserves_search_denial():
+    policy = "\ufeffUser-agent: *\nDisallow: /search/\n"
+    assert robots_policy(policy, source_url("новый запрос")) == (False, 2.0)
+
+
+@pytest.mark.parametrize(
+    "response,first_status",
+    [
+        ((200, b"SmartCaptcha", {}), "unavailable_captcha"),
+        ((429, b"slow down", {}), "unavailable_http_429"),
+    ],
+)
+def test_queued_dispatch_observes_stop_written_by_first_capture(tmp_path, response, first_status):
+    day = tmp_path / DATE[:10]
+    day.mkdir()
+    policy = b"User-agent: *\nAllow: /\n"
+    (day / "robots.txt").write_bytes(policy)
+    (day / "robots.json").write_text(
+        json.dumps(
+            {
+                "http_status": 200,
+                "sha256": digest(policy),
+                "source_url": SITE + "/robots.txt",
+                "fetched_at": DATE,
+            }
+        )
+    )
+    barrier, first_done = threading.Barrier(2), threading.Event()
+    calls = []
+
+    class QueuedLimiter(SiteLimiter):
+        def run(self, action, interval=2):
+            barrier.wait(timeout=5)
+            if self.queued:
+                assert first_done.wait(timeout=5)
+            return super().run(action, interval)
+
+    def transport(url):
+        calls.append(url)
+        assert not (day / "site-stopped.json").exists()
+        return response
+
+    def worker(query):
+        limiter = QueuedLimiter(tmp_path, lambda: 100, lambda seconds: None)
+        limiter.queued = query == "synthetic-second"
+        try:
+            return Capture(tmp_path, transport, lambda: DATE, limiter).get(query)
+        finally:
+            if not limiter.queued:
+                first_done.set()
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        records = list(pool.map(worker, ["synthetic-first", "synthetic-second"]))
+    assert [r["status"] for r in records] == [first_status, "unavailable_stopped"]
+    assert calls == [source_url("synthetic-first")]
+    assert records[1]["results"] == [] and records[1]["http_status"] is None
+    assert records[1]["stopped_by"]["source_url"] == calls[0]
+
+
+def test_blocking_response_is_persisted_before_limiter_action_returns(tmp_path):
+    client, _, _ = capture(tmp_path, (200, b"SmartCaptcha", {}))
+    original_run = client.limiter.run
+    actions = 0
+
+    def checked_run(action, interval=2):
+        def checked_action():
+            nonlocal actions
+            result = action()
+            actions += 1
+            if actions == 2:  # First action fetched robots; second dispatched search.
+                stop = json.loads((tmp_path / DATE[:10] / "site-stopped.json").read_text())
+                assert stop["status"] == "unavailable_captcha"
+            return result
+
+        return original_run(checked_action, interval)
+
+    client.limiter.run = checked_run
+    assert client.get("synthetic")["status"] == "unavailable_captcha"
 
 
 def test_mapping_exact_unique_only():

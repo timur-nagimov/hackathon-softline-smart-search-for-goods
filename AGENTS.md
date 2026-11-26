@@ -17,8 +17,9 @@ Python 3, managed with uv (pyproject.toml); tests with pytest; ruff when configu
 - `search.project_path()` resolves default data, knowledge and web assets from the checkout,
   independently of cwd. `SEARCH_PROJECT_ROOT` can override that root for a deployed wheel.
 - Raw files and generated caches under `data/` are ignored; `data/eval/` remains versioned.
-- Only the assigned owner changes shared settings/scripts/contracts; feature owners stay in
-  their assigned paths, apart from a reported one-line wiring change.
+- Workers change only their task's `ownedPaths`. Before modifying any shared file, including
+  one-line wiring, the lead must assign ownership of that path via a task update or a separate
+  curation task. Reporting a change does not authorize it.
 
 ## Commands
 

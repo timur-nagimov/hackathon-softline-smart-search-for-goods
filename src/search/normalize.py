@@ -7,6 +7,7 @@ from functools import lru_cache
 from pymorphy3 import MorphAnalyzer
 
 _TOKENS = re.compile(r"\d+(?:[.,]\d+)+|[^\W_]+", re.UNICODE)
+_VERSION_BOUNDARY = re.compile(r"(?<=[^\W\d_])(?=\d+[.,]\d)")
 _EN = "qwertyuiop[]asdfghjkl;'zxcvbnm,.`"
 _RU = "йцукенгшщзхъфывапролджэячсмитьбюё"
 _RU_LATIN = {
@@ -48,6 +49,8 @@ _RU_LATIN = {
 def normalize(text: str) -> str:
     """Split separators while preserving dotted numeric versions and years."""
     text = unicodedata.normalize("NFKC", text).casefold().replace("ё", "е")
+    # Keep the word alternative from consuming the first component of CSP5.0.
+    text = _VERSION_BOUNDARY.sub(" ", text)
     return " ".join(token.replace(",", ".") for token in _TOKENS.findall(text))
 
 

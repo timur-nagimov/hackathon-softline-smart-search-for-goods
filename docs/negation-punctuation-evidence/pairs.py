@@ -43,8 +43,11 @@ def _read_pairs(directory, comparison, consume_pair):
                 index = len(changed_ids)
                 require(index < len(changes), f"unreported change at {qid}")
                 change = changes[index]
-                require(change["query_id"] == qid and body_digest(change["before"]) == lh
-                        and body_digest(change["after"]) == rh, f"inconsistent change at {qid}")
+                def change_hash(value):
+                    return value if isinstance(value, str) else body_digest(value)
+
+                require(change["query_id"] == qid and change_hash(change["before"]) == lh
+                        and change_hash(change["after"]) == rh, f"inconsistent change at {qid}")
                 changed_ids.append(qid)
             if consume_pair is not None:
                 consume_pair(qid, left, right)

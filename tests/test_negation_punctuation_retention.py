@@ -13,6 +13,7 @@ import pytest
 
 READER = Path(__file__).resolve().parents[1] / "docs/negation-punctuation-evidence/pairs.py"
 RECEIPT = READER.with_name("receipt.py")
+VERIFIER = READER.with_name("verify.py")
 
 
 def encode(value):
@@ -61,6 +62,59 @@ def test_a2_changed_miniature_preserves_complete_both_arms(miniature):
         3, ["novel-0", "novel-2"])
     assert pairs == [(left["query_id"], left["response"], right["response"])
                      for left, right in zip(before, after, strict=True)]
+
+
+def test_a2_changed_miniature_accepts_original_hash_change_schema(miniature):
+    directory, report, _, _ = miniature
+    for change in report["changes"]:
+        for arm in ("before", "after"):
+            change[arm] = digest(change[arm])
+    assert runpy.run_path(str(READER))["read_pairs"](directory, report) == (
+        3, ["novel-0", "novel-2"])
+
+
+@pytest.fixture(scope="module")
+def retained_result(tmp_path_factory):
+    # An ordinary detached package copy exercises the public standalone entry point.
+    import shutil
+
+    root = tmp_path_factory.mktemp("punctuation-detached")
+    exported = root / "bundle"
+    shutil.copytree(READER.parent, exported, ignore=shutil.ignore_patterns("__pycache__"))
+    unrelated = root / "unrelated"
+    unrelated.mkdir()
+    done = subprocess.run([sys.executable, "-B", "-E", "-S", str(exported / "verify.py")],
+                          cwd=unrelated, capture_output=True, text=True, timeout=180)
+    assert done.returncode == 0, done.stderr
+    return json.loads(done.stdout)
+
+
+def test_a1_complete_retained_official_evaluations_and_source_controls(retained_result):
+    assert retained_result["pairs"] == 466
+    assert retained_result["controls"] == 32
+    assert retained_result["changed_ids"] == []
+    assert retained_result["capture_revision"] == "b63759f52a5dcf0e739c11dd7df49e20fe2ec1fc"
+    assert retained_result["baseline"] == "2405300"
+    assert retained_result["production_revision"] == "a7d2510"
+    assert retained_result["heldout_claim"] is False
+
+
+def test_a2_retained_size_receipt_and_historical_originals():
+    root = READER.parent
+    assert sum(p.stat().st_size for p in root.rglob("*") if p.is_file()) < 50 * 2**20
+    manifest = json.loads((root / "manifest.json").read_bytes())
+    receipt = json.loads((root / "receipt.json").read_bytes())
+    assert receipt["bytes"] == 35770752
+    assert len(receipt["files"]) == 9
+    assert manifest["historical_originals"] == json.loads(
+        (root / "historical-readback.json").read_bytes())
+    transport = root.parent / "negation-transfer"
+    inventory = json.loads((transport / "manifest.json").read_bytes())
+    for record in inventory["files"]:
+        path = transport / record["blob_path"]
+        assert {"bytes": path.stat().st_size,
+                "sha256": hashlib.sha256(path.read_bytes()).hexdigest()} == (
+                    manifest["historical_originals"][record["original_path"]])
 
 
 @pytest.mark.parametrize("arm", ["before", "after"])

@@ -44,6 +44,11 @@ for supported exact Git blob transport (#3051/#3052). The consumer has not ACKed
 receipt of the nine originals, has not executed the final corpus verifier, and makes
 no A1/A2 archive completion claim. The independent expectations and miniature tests
 are committed so the next attempt can continue without reconstructing history.
+Lead #3094 formally assigned T-1323 the `docs/negation-transfer/` Git transport and
+made this task depend on it. Its original nine blobs and manifest must arrive via
+normal publication before this consumer can verify and acknowledge receipt. The
+two original producer programs have already arrived by exact small-message transport
+and match their independent original sizes and hashes.
 
 Validation so far: `bash scripts/check.sh tests/test_negation_response_retention.py`
 passes Ruff and all 15 tests. This targeted command is not the full canonical suite.

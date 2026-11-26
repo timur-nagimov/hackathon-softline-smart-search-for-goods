@@ -327,6 +327,7 @@ def refresh(index, feed, verification):
         "",
         f"Parsed constraints: `{json.dumps(response['understanding']['constraints'])}`. "
         f"Selected SKU14532 status: `{json.dumps(card.get('constraint_status'))}`; "
+        f"target card rank: {supplemental['target_card_rank']}; "
         f"product Hit@1: {supplemental['product_hit_at_1']}. "
         "The parser takes the first year2011 and the explicit integer version2011. "
         "Rank reads both title years2011 and2016 and conservatively flags year conflict; "
@@ -347,6 +348,18 @@ def refresh(index, feed, verification):
         f"Complete reproduction: `{current['refresh']['command']}`",
         "",
     ]
+    lines += [
+        "| Supplemental control | Parsed constraints | Target SKU / status |",
+        "|---|---|---|",
+    ]
+    for control in supplemental["controls"]:
+        selected = control["target_card"]
+        lines.append(
+            f"| {control['query']} | "
+            f"{json.dumps(control['understanding']['constraints'])} | "
+            f"{selected['selected_sku'] if selected else None} / "
+            f"{json.dumps(selected.get('constraint_status')) if selected else None} |"
+        )
     project_path("reports/sku_constraints.md").write_text("\n".join(lines))
 
 

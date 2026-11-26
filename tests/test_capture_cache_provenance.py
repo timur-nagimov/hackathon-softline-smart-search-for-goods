@@ -140,7 +140,9 @@ def test_a2_unsafe_raw_original_is_unavailable(tmp_path, location):
 
 
 @pytest.mark.parametrize("mapped", [False, True])
-def test_a2_observed_rows_keep_acquisition_and_mapping_status(tmp_path, monkeypatch, capsys, mapped):
+def test_a2_observed_rows_keep_acquisition_and_mapping_status(
+    tmp_path, monkeypatch, capsys, mapped
+):
     name = "Synthetic unmapped / импорт"
     body = json.dumps([{"name": name, "url": capture.SITE + "/synthetic/93/"}]).encode()
     products = [{"name": name, "product_key": "group:93"}] if mapped else ()

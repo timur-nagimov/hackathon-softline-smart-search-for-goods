@@ -51,6 +51,7 @@ def assert_unavailable(response):
     data = response.json()
     assert data["baseline"]["status"] == "unavailable_provenance"
     assert data["baseline"]["reason"] == GENERIC
+    assert all(data["baseline"][key] is None for key in ("source", "date", "original_status"))
     assert data["results"] == data["recommendations"] == []
     for private in (SECRET, PRIVATE, "customer-token.txt", "Traceback", "PermissionError"):
         assert private not in response.text
@@ -98,6 +99,58 @@ def test_actual_malformed_metadata_is_unavailable_and_unchanged(cache, body):
     with TestClient(create_app(products=[], baseline_dir=root)) as client:
         assert_unavailable(client.get("/search", params={"q": QUERY, "mode": "site"}))
     assert (metadata.read_bytes(), raw.read_bytes()) == before
+
+
+@pytest.mark.parametrize("location", ["metadata_hash", "raw_hash"])
+def test_website_baseline_read_failure_is_unavailable_and_recovers(cache, monkeypatch, location):
+    root, metadata, raw, _ = cache
+    before = metadata.read_bytes(), raw.read_bytes()
+    baseline = WebsiteBaseline([root], [Product("group:synthetic", "Known synthetic")])
+    valid = baseline.observation(QUERY)
+    original = Path.open
+    target = metadata if location == "metadata_hash" else raw
+
+    def denied(path, *args, **kwargs):
+        if path == target:
+            raise PermissionError(13, SECRET, PRIVATE)
+        return original(path, *args, **kwargs)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, "open", denied)
+        response, evidence = baseline.observation(QUERY)
+        assert response is None
+        assert evidence["status"] == "unavailable_provenance"
+        assert evidence["reason"] == GENERIC
+        assert SECRET not in json.dumps(evidence)
+        assert PRIVATE not in json.dumps(evidence)
+    assert baseline.observation(QUERY) == valid
+    assert (metadata.read_bytes(), raw.read_bytes()) == before
+
+
+@pytest.mark.parametrize("field", ["fetched_at", "source_url", "status"])
+def test_validation_exception_content_is_not_public(cache, field):
+    root, metadata, raw, record = cache
+    record[field] = SECRET + PRIVATE
+    metadata.write_text(json.dumps(record), encoding="utf-8")
+    before = metadata.read_bytes(), raw.read_bytes()
+    with pytest.raises(ValueError):
+        validate_cached_record(record, query=QUERY, day=DAY, folder=metadata.parent)
+    with TestClient(create_app(products=[], baseline_dir=root)) as client:
+        assert_unavailable(client.get("/search", params={"q": QUERY, "mode": "site"}))
+    assert (metadata.read_bytes(), raw.read_bytes()) == before
+
+
+def test_corrupted_raw_original_is_not_empty_observation_and_recovers(cache):
+    root, metadata, raw, _ = cache
+    original = raw.read_bytes()
+    raw.write_bytes(b"\xff{" + SECRET.encode())
+    before = metadata.read_bytes(), raw.read_bytes()
+    with TestClient(create_app(products=[], baseline_dir=root)) as client:
+        params = {"q": QUERY, "mode": "site"}
+        assert_unavailable(client.get("/search", params=params))
+        assert (metadata.read_bytes(), raw.read_bytes()) == before
+        raw.write_bytes(original)
+        assert client.get("/search", params=params).json()["baseline"]["status"] == "available"
 
 
 @pytest.mark.parametrize("provenance", ["manual_import", "automated"])

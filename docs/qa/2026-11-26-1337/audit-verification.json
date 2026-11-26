@@ -1,10 +1,10 @@
 {
-  "captured_at": "2026-11-26T13:52:39.911619+00:00",
-  "checked_head": "4151644271902fb9e1e08c66e3149e1928899380",
+  "captured_at": "2026-11-26T14:00:17.614557+00:00",
+  "checked_head": "2de463d63a27f95cb3039a1a5d148f4644d915e2",
   "requirement_rows": 86,
   "status_counts": {
-    "working": 52,
-    "broken": 10,
+    "working": 49,
+    "broken": 13,
     "missing": 24
   },
   "all_thirteen_acceptance_rows": true,
@@ -121,6 +121,7 @@
     "docs/qa/2026-11-26-1337/check-after-integration.log",
     "docs/qa/2026-11-26-1337/check-final.log",
     "docs/qa/2026-11-26-1337/check-initial.log",
+    "docs/qa/2026-11-26-1337/check-resubmission.log",
     "docs/qa/2026-11-26-1337/cli-observations.json",
     "docs/qa/2026-11-26-1337/cli.log",
     "docs/qa/2026-11-26-1337/components.json",
@@ -156,10 +157,12 @@
     "docs/qa/2026-11-26-1337/probe_understanding.py",
     "docs/qa/2026-11-26-1337/ranked-observations.json",
     "docs/qa/2026-11-26-1337/ranked.log",
+    "docs/qa/2026-11-26-1337/review-correction.md",
     "docs/qa/2026-11-26-1337/source-sha256.txt",
     "docs/qa/2026-11-26-1337/suggestion-observations.json",
     "docs/qa/2026-11-26-1337/suggestions.log",
     "docs/qa/2026-11-26-1337/task-board-final.txt",
+    "docs/qa/2026-11-26-1337/task-board-resubmission.txt",
     "docs/qa/2026-11-26-1337/task-board.txt",
     "docs/qa/2026-11-26-1337/verify_artifacts.py"
   ],

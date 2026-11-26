@@ -23,7 +23,10 @@ No product code, test or duplicate product task is added here. This documentatio
 correction does not claim to verify T-1123's implementation or its unmerged work.
 
 All raw observations, including screenshots, interpreter/ranking responses and
-benchmarks, are retained unchanged. SHA-256 of `ranked-observations.json` before
+benchmarks, are retained unchanged. All 41 prior raw JSON, PNG and log files were
+compared byte-for-byte against submitted revision `2f18de4`; all are identical.
+Documentary artifact-verification metadata is refreshed separately.
+SHA-256 of `ranked-observations.json` before
 and after the correction:
 
 `19ba1ca5912433af06c7f07e799e5bf289f8da12ffc17ff84135c1bf4a7e8ea7`
@@ -34,5 +37,9 @@ Status counts are now 49 working / 13 broken / 24 missing across the same 86 row
 The original measurements remain historical evidence at their recorded revisions.
 Main was merged again for this resubmission; [resubmission check](check-resubmission.log)
 records the required current repository check separately from the older logs.
+`bash scripts/check.sh` passes ruff and all **1,123 tests in 100.43 seconds**.
+Passing the current suite does not negate the retained full-catalogue CSP failure.
+The [resubmission task board](task-board-resubmission.txt) confirms T-1123 already
+owns this defect; no duplicate defect is listed for task creation.
 
 DEFECTS: none

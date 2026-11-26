@@ -1,0 +1,236 @@
+{
+  "checked_head": "eecdec26930b50f01599bcf3b14b5475f46fc0cf",
+  "merged_origin_main": "1817512a370db4d8eb5c01778615613b86682d11",
+  "requirement_status_rows": 86,
+  "status_counts": {
+    "missing": 36,
+    "working": 36,
+    "broken": 14
+  },
+  "acceptance_ids": [
+    "AC-1",
+    "AC-10",
+    "AC-11",
+    "AC-12",
+    "AC-13",
+    "AC-2",
+    "AC-3",
+    "AC-4",
+    "AC-5",
+    "AC-6",
+    "AC-7",
+    "AC-8",
+    "AC-9"
+  ],
+  "screenshots": [
+    {
+      "file": "01-landing-desktop.png",
+      "dimensions": [
+        1280,
+        900
+      ],
+      "sha256": "96bdb598671267a973745b9fa3df11c57b896269f5de35d337418b679d3beb28",
+      "status": 200
+    },
+    {
+      "file": "02-root-query-ignored.png",
+      "dimensions": [
+        1280,
+        900
+      ],
+      "sha256": "96bdb598671267a973745b9fa3df11c57b896269f5de35d337418b679d3beb28",
+      "status": 200
+    },
+    {
+      "file": "03-search-server-404.png",
+      "dimensions": [
+        1280,
+        900
+      ],
+      "sha256": "08691e6d087d8b81e000b1661a03b33537af467dd2d8421bf5d2b5371883d373",
+      "status": 404
+    },
+    {
+      "file": "04-suggest-prefix-404.png",
+      "dimensions": [
+        1280,
+        900
+      ],
+      "sha256": "08691e6d087d8b81e000b1661a03b33537af467dd2d8421bf5d2b5371883d373",
+      "status": 404
+    },
+    {
+      "file": "05-search-empty-404.png",
+      "dimensions": [
+        1280,
+        900
+      ],
+      "sha256": "08691e6d087d8b81e000b1661a03b33537af467dd2d8421bf5d2b5371883d373",
+      "status": 404
+    },
+    {
+      "file": "06-search-invalid-404.png",
+      "dimensions": [
+        1280,
+        900
+      ],
+      "sha256": "08691e6d087d8b81e000b1661a03b33537af467dd2d8421bf5d2b5371883d373",
+      "status": 404
+    },
+    {
+      "file": "07-unknown-route-404.png",
+      "dimensions": [
+        1280,
+        900
+      ],
+      "sha256": "08691e6d087d8b81e000b1661a03b33537af467dd2d8421bf5d2b5371883d373",
+      "status": 404
+    },
+    {
+      "file": "08-landing-mobile.png",
+      "dimensions": [
+        390,
+        1128
+      ],
+      "sha256": "5379080532862d44c868979fe419bcc476ad09ca138bbe86d347dfea824ad1ba",
+      "status": 200
+    },
+    {
+      "file": "09-analytics-route-404.png",
+      "dimensions": [
+        1280,
+        900
+      ],
+      "sha256": "8ed5a3494a526b0cb062031c16f94f008412bc41686d225c7400dfbd683b75b9",
+      "status": 404
+    },
+    {
+      "file": "10-static-ui-route-404.png",
+      "dimensions": [
+        1280,
+        900
+      ],
+      "sha256": "8ed5a3494a526b0cb062031c16f94f008412bc41686d225c7400dfbd683b75b9",
+      "status": 404
+    },
+    {
+      "file": "11-suggest-empty-404.png",
+      "dimensions": [
+        1280,
+        900
+      ],
+      "sha256": "8ed5a3494a526b0cb062031c16f94f008412bc41686d225c7400dfbd683b75b9",
+      "status": 404
+    },
+    {
+      "file": "12-search-licence-404.png",
+      "dimensions": [
+        1280,
+        900
+      ],
+      "sha256": "8ed5a3494a526b0cb062031c16f94f008412bc41686d225c7400dfbd683b75b9",
+      "status": 404
+    }
+  ],
+  "visual_equivalence_groups": [
+    [
+      "01-landing-desktop.png",
+      "02-root-query-ignored.png"
+    ],
+    [
+      "03-search-server-404.png",
+      "04-suggest-prefix-404.png",
+      "05-search-empty-404.png",
+      "06-search-invalid-404.png",
+      "07-unknown-route-404.png"
+    ],
+    [
+      "08-landing-mobile.png"
+    ],
+    [
+      "09-analytics-route-404.png",
+      "10-static-ui-route-404.png",
+      "11-suggest-empty-404.png",
+      "12-search-licence-404.png"
+    ]
+  ],
+  "visually_inspected_representatives": [
+    "01-landing-desktop.png",
+    "08-landing-mobile.png",
+    "03-search-server-404.png",
+    "09-analytics-route-404.png"
+  ],
+  "http_probes": 59,
+  "server_reaped": true,
+  "valid_json_files": 13,
+  "missing_document_links": [],
+  "recomputed_full_suggest_p95_ms": 13.173458,
+  "full_products_sha256_verified": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+  "full_source_owned": true,
+  "authored_paths": [
+    "docs/STATUS.md",
+    "docs/qa/2026-11-26-1318/01-landing-desktop.png",
+    "docs/qa/2026-11-26-1318/02-root-query-ignored.png",
+    "docs/qa/2026-11-26-1318/03-search-server-404.png",
+    "docs/qa/2026-11-26-1318/04-suggest-prefix-404.png",
+    "docs/qa/2026-11-26-1318/05-search-empty-404.png",
+    "docs/qa/2026-11-26-1318/06-search-invalid-404.png",
+    "docs/qa/2026-11-26-1318/07-unknown-route-404.png",
+    "docs/qa/2026-11-26-1318/08-landing-mobile.png",
+    "docs/qa/2026-11-26-1318/09-analytics-route-404.png",
+    "docs/qa/2026-11-26-1318/10-static-ui-route-404.png",
+    "docs/qa/2026-11-26-1318/11-suggest-empty-404.png",
+    "docs/qa/2026-11-26-1318/12-search-licence-404.png",
+    "docs/qa/2026-11-26-1318/README.md",
+    "docs/qa/2026-11-26-1318/capture_demo.py",
+    "docs/qa/2026-11-26-1318/check-after-integration.log",
+    "docs/qa/2026-11-26-1318/check-initial.log",
+    "docs/qa/2026-11-26-1318/cli-observations.json",
+    "docs/qa/2026-11-26-1318/cli.log",
+    "docs/qa/2026-11-26-1318/components.json",
+    "docs/qa/2026-11-26-1318/components.log",
+    "docs/qa/2026-11-26-1318/demo-observations.json",
+    "docs/qa/2026-11-26-1318/final-full-bench.json",
+    "docs/qa/2026-11-26-1318/final-full-bench.log",
+    "docs/qa/2026-11-26-1318/final-full-understanding.json",
+    "docs/qa/2026-11-26-1318/final-full-understanding.log",
+    "docs/qa/2026-11-26-1318/final-plan-identity.json",
+    "docs/qa/2026-11-26-1318/final-plan-identity.log",
+    "docs/qa/2026-11-26-1318/fixture-understanding.json",
+    "docs/qa/2026-11-26-1318/full-bench.json",
+    "docs/qa/2026-11-26-1318/full-bench.log",
+    "docs/qa/2026-11-26-1318/full-build-observations.json",
+    "docs/qa/2026-11-26-1318/full-build.log",
+    "docs/qa/2026-11-26-1318/full-understanding.json",
+    "docs/qa/2026-11-26-1318/full-understanding.log",
+    "docs/qa/2026-11-26-1318/index-sha256.txt",
+    "docs/qa/2026-11-26-1318/install.log",
+    "docs/qa/2026-11-26-1318/integration-audit.json",
+    "docs/qa/2026-11-26-1318/integration.log",
+    "docs/qa/2026-11-26-1318/merged-history.txt",
+    "docs/qa/2026-11-26-1318/microsoft-plan-identity.json",
+    "docs/qa/2026-11-26-1318/probe_cli.py",
+    "docs/qa/2026-11-26-1318/probe_components.py",
+    "docs/qa/2026-11-26-1318/probe_full_build.py",
+    "docs/qa/2026-11-26-1318/probe_integration.py",
+    "docs/qa/2026-11-26-1318/probe_plan_identity.py",
+    "docs/qa/2026-11-26-1318/probe_suggestions.py",
+    "docs/qa/2026-11-26-1318/probe_understanding.py",
+    "docs/qa/2026-11-26-1318/revision.txt",
+    "docs/qa/2026-11-26-1318/source-sha256.txt",
+    "docs/qa/2026-11-26-1318/suggestion-observations.json",
+    "docs/qa/2026-11-26-1318/suggestions.log",
+    "docs/qa/2026-11-26-1318/task-board.txt",
+    "docs/qa/2026-11-26-1318/understanding.log"
+  ],
+  "only_owned_paths": true,
+  "defects_without_open_owner": 1,
+  "final_main_demo_unchanged": true,
+  "final_check": {
+    "command": "bash scripts/check.sh",
+    "ruff": "passed",
+    "pytest_passed": 715,
+    "seconds": 23.01,
+    "main": "1817512a370db4d8eb5c01778615613b86682d11"
+  }
+}

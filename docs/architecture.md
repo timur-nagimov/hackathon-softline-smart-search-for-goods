@@ -177,6 +177,26 @@ one character and preserve meaningful groups rather than mixing unrelated string
 
 ## API, evidence and ownership
 
+`GET /variant-badges?product_key=<exact key>&sku=<exact SKU>` returns
+`{product_key: str, sku: str, badges: list[dict]}` for one existing variant (404 for
+unknown/cross-product SKU, 422 for absent/invalid query parameters). It reads the
+application's catalogue snapshot and validates at most one feed discount through
+`badges_for_variant`; it does not search, read external observations or compute
+evidence for other variants. Unavailable SKUs, invalid prices, missing/invalid/future
+catalogue dates or non-HTTP source URLs yield an empty badges list. Feed badges
+include additive `sku`, original SKU URL, catalogue observation date and
+`conditions: {sku, price, oldprice}`. No request date is substituted for provenance.
+Existing search/variant payloads remain unchanged; future selection-specific
+fields may be added to this response without changing those contracts.
+
+The browser uses this endpoint only on an explicit change away from the search
+card's initially selected SKU, with at most one request per change and no variant
+fan-out. It removes prior selection evidence immediately, aborts the preceding
+request, and guards responses with both selection and search serials plus product
+and SKU identity. Failed/missing evidence stays hidden. Returning to the original
+SKU restores only its original verified badges. Other badge types retain their
+independent SKU binding and are never inferred from a feed discount.
+
 The API owner supplies FastAPI `search.api`, GET `/`, `/search?q=`, `/suggest?q=` and unbuilt
 web assets. Search/suggest HTTP responses use the contracts above. Tests inject fixture
 products and local evidence, never fetch the network or start a lasting server. Runtime works

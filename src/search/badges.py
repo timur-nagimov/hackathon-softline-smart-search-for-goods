@@ -441,6 +441,21 @@ def badges_for_variant(product, variant, *, promos=(), prices=(), now=None):
     return badges
 
 
+def selected_feed_badges(product, variant, *, now=None):
+    """At most one dated, available-SKU feed discount; no external evidence work.
+
+    Legacy search badges can preserve a feed price observation with date=None.
+    Selection evidence requires usable provenance before making a new display claim.
+    """
+    if not variant.available or not _public_url(variant.url):
+        return []
+    return [
+        {**badge, "sku": variant.sku}
+        for badge in badges_for_variant(product, variant, now=now)
+        if badge["evidence_status"] == "feed" and badge["date"] is not None
+    ]
+
+
 def load_badges(product, variant, knowledge_dir="knowledge", *, now=None):
     """File-backed adapter for ranking/UI; pure validation stays above."""
     directory = project_path(knowledge_dir)

@@ -132,6 +132,34 @@ that requirement explicitly. This was not a product failure or a relaxed check.
 The installed Starlette emits an existing httpx TestClient deprecation warning.
 The tests use the project's committed dependencies and do not suppress it.
 
+## Resumed integration validation — 2026-11-26 21:17 UTC
+
+- Preserved the historical transcript below and its original observed revision.
+  Merged current origin/main `78b4dbbea4f8a46827e9648e2aed73da3770defb`
+  as `c6c9528959c9026d4c4a61fb57b9323fd6bf9d11`; the audit test bytes are unchanged.
+- Actual runner: `10.211.59.139-vpn.dhcp.yndx.net` (R1002), checkout
+  `/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1301-e2-a4`.
+  The first focused check exited 2 before tests because the resumed checkout lacked
+  installed ruff. Standard `bash scripts/install.sh` then exited 0 using the lock.
+- On `c6c9528`, `bash scripts/check.sh -q tests/test_audit_http_cache.py`
+  exited 0: ruff passed; all 12 tests passed, one existing warning, in 3.17s.
+  This was a focused run, not an unfiltered canonical check.
+- Independently rechecked all 41 historical observations, both test/feed hashes,
+  all 20 complete search variant rows against committed source models or the
+  stated synthetic-B edits, and all recorded asset body hashes and byte lengths.
+  Counts remain 31 HTTP 200, two 206, three 404, four 422 and one injected 500.
+- Earlier submission S-1294 was refused after its runner check timed out at 600s;
+  that timeout is not a pass. The successful 648s local run above remains historical
+  evidence for its stated revision. Current main has a separate confirmed check
+  pass on R1001, which does not validate this merged task branch on R1002.
+- Current-branch unfiltered validation is pending explicit admission from the lead
+  for this actual runner, under the serial heavy-check scheduling restriction.
+  Lead message #3502 confirms no R1002 full check is admitted while T-1323 repairs
+  the measured archive-parse memory blocker; local install success does not
+  establish operator remediation. The task is ready for that validation slot.
+  No production defect was observed, no oracle was changed, and no server was left
+  running. Only the two owned audit paths differ from current main.
+
 <!-- generated transcript -->
 
 ```json

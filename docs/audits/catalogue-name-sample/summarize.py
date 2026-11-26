@@ -57,6 +57,8 @@ def main():
             })
     write(ROOT / "observations.json", observations)
     states = Counter(v for r in observations for v in (r["self_constraint_status"] or {}).values())
+    all_states = Counter(v for r in observations for c in r["all_top4_constraint_status"]
+                         for v in c["constraint_status"].values())
     summary = {
         "population": 12538, "selected": 70,
         "observed": sum(r["status"] == "observed" for r in observations),
@@ -70,6 +72,7 @@ def main():
                                                         for r in observations)),
         "unknown_intent": sum(r["intent"] == "unknown" for r in observations),
         "self_requirement_status_counts": dict(states),
+        "all_top4_requirement_status_counts": dict(all_states),
         "self_no_parsed_requirements": sum(r["self_constraint_status"] == {}
                                            for r in observations),
     }

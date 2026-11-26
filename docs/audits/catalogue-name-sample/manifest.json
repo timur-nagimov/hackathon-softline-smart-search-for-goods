@@ -1,5 +1,5 @@
 {
-  "README.md": "d919575e90eacc52fda5eaef8ef995c94a8473973c28328c2b7db02e5293e79c",
+  "README.md": "b8660702671938553fd435b471f3afdd43764a0fcdad29c0d71d2296a4527222",
   "command-0.json": "04cd6a1eb11864639a5a87d89492441d5996ce0799b0262beffcbec4bda1a2a1",
   "command-10000.json": "1180c31383bd1f2a2b5f550ae16d59c48884ae73456ceb3b4875cca37c7cd905",
   "command-12000.json": "74367bb5c40cb89670a3af53eaf7be997a23c6a50864b6d30b68fd7870560278",
@@ -27,8 +27,8 @@
   "report-6000.json": "40c5d0f8d093f894c6ded4b65f49dbb9cda8c14a6f0f14563dea77918c1f3259",
   "report-8000.json": "36a98279b7483a42b89ef5b934643ab3072f2d2f829ceb7fe1bfdda5d542b53a",
   "selected-source.json.gz": "ee16dd2929846524fe48735d89e011128d3bcc1ed39c23314a97a13e6fed058f",
-  "summarize.py": "8aa1b69779f3b605aa0654508953327cd76d623036ce62ddcd780f35b56a285d",
-  "summary.json": "1458abd78dbdffc6f3a1ef9f3c7232d1d65572eb584b0752bb9dca275a5d2aff",
+  "summarize.py": "dd86b6d018131e8cda3eba206be71228b90e303702d28b569215fab01ed2d158",
+  "summary.json": "1f8dc81bb57943971a84c60d814a9baa7818df55bffde333b9049ad7f1aa736f",
   "verification.json": "4befe30ecd3ba75562afe3f07b3b0b0ccad4fc8e8c4c6160ead88930b2b7ab47",
   "witness-source.xml.json": "71b570096e6f08fe2be68fb9035c016ff4cf072c7b07e51b7da5410d55271c3e"
 }

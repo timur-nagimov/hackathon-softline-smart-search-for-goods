@@ -121,8 +121,18 @@ def test_a1_original_xml_names_and_separate_selected_sku_observations():
     source = {p["product_key"]: p for p in read("selected-source.json.gz")}
     originals = read("original-names.json")
     observations = read("observations.json")
+    raw_by_key = {r["product_key"]: r for offset in OFFSETS
+                  for r in read(f"raw-{offset}.json.gz")["records"]}
     requirement_states, relevant_cards = [], 0
+    all_states = []
     for observation in observations:
+        response = raw_by_key[observation["product_key"]]["response"]
+        assert observation["constraints"] == response["understanding"]["constraints"]
+        assert observation["all_top4_constraint_status"] == [
+            {k: c[k] for k in ("product_key", "selected_sku", "relevant", "constraint_status")}
+            for c in response["results"][:4]]
+        all_states.extend(v for c in response["results"][:4]
+                          for v in c["constraint_status"].values())
         product = source[observation["product_key"]]
         if product["product_key"].startswith("group:"):
             group = product["product_key"].split(":", 1)[1]
@@ -140,6 +150,9 @@ def test_a1_original_xml_names_and_separate_selected_sku_observations():
         relevant_cards += observation["relevant_top4_count"]
     # These are engine assertions, not a manual suitability certification.
     assert requirement_states == ["match", "match"]
+    assert all_states.count("unknown") == 6 and all_states.count("conflict") == 0
+    assert read("summary.json")["all_top4_requirement_status_counts"] == {
+        "unknown": 6, "match": 2}
     assert sum(r["self_constraint_status"] == {} for r in observations) == 67
     assert relevant_cards == 70
     assert sum(r["intent"] == "unknown" for r in observations) == 0

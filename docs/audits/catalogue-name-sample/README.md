@@ -26,6 +26,7 @@ measurement; these observations retain the original measurement revision.
 | Engine unknown intents | 0 / 70 |
 | Own cards with no parsed requirements | 67 / 69 own cards |
 | Own-card requirement assertions | 2 match, 0 unknown, 0 conflict |
+| All top-four requirement assertions, including fallbacks | 2 match, 6 unknown, 0 conflict |
 | No own card available for SKU inspection | 1 / 70 |
 
 All responses contain four distinct cards. Relevance here means the engine's
@@ -41,6 +42,10 @@ An exact-name self-hit does not certify SKU suitability. Empty constraint maps
 mean no requirements were parsed; they do not establish that capacity, platform,
 edition or compatibility was checked. The two reported `version: match`
 assertions concern camera lens measurements, and require parser review:
+
+The six unknown requirement assertions belong to fallback cards from the two
+camera-name queries. They remain unconfirmed. Of 280 returned cards, 272 have
+empty constraint-status maps; none establishes general SKU suitability.
 
 * SKU 451723, original name `Камера видеонаблюдения IP Hikvision iDS-TCM203-A/R/2812(850nm)(C) 2.8-12мм цв. корп.:белый`,
   key `url:https://store.softline.ru/hikvision/ids-tcm203-a-r-2812-850nm-c-451723/`.

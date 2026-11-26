@@ -15,5 +15,9 @@
   "self_requirement_status_counts": {
     "match": 2
   },
+  "all_top4_requirement_status_counts": {
+    "match": 2,
+    "unknown": 6
+  },
   "self_no_parsed_requirements": 67
 }

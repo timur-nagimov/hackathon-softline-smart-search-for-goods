@@ -1,11 +1,17 @@
 # Portable replay of the fixed catalogue-name sample
 
-The [historical archive](audits/catalogue-name-sample/README.md) and its measured README are retained byte-for-byte. Its original measure.py uses an absolute author workspace path from the frozen plan; use the command here for a portable replay.
+The [historical archive](audits/catalogue-name-sample/README.md) and its measured
+README are retained byte-for-byte. Its original measure.py uses an absolute author
+workspace path from the frozen plan; use the command here for a portable replay.
 
-This remains a 70/12538 partial diagnostic, not a representative sample, held-out quality result, customer demand or popularity claim.
+This remains a 70/12538 partial diagnostic, not a representative sample, held-out
+quality result, customer demand or popularity claim.
 
 After installing this checkout, replay with your own durable copy of the feed and
-the exact completed generation above (see [data handoff](data-handoff.md)).
+the exact completed generation identified by the archive's
+[independent hashes](audits/catalogue-name-sample/expected.json) and
+[source provenance](audits/catalogue-name-sample/verification.json)
+(see [data handoff](data-handoff.md)).
 Use absolute paths; the installed Python command works from an unrelated cwd:
 
 ```bash

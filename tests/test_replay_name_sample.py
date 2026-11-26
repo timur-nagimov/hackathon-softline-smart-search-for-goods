@@ -10,7 +10,7 @@ import pytest
 
 from search import project_path
 from search.build import build_index
-from search.replay_name_sample import ARCHIVE, CANONICAL, digest, read, write
+from search.replay_name_sample import ARCHIVE, CANONICAL, digest, read, replay, write
 
 
 @pytest.fixture(scope="module")
@@ -163,3 +163,35 @@ def test_a2_default_archive_integrity_and_documented_interface():
     doc = project_path("docs/replay-name-sample.md").read_text()
     assert "search.replay_name_sample" in doc
     assert all(option in doc for option in ("--index", "--feed", "--output", "--expected"))
+
+
+def test_a1_one_generation_pinned_across_fresh_cli_processes(local, tmp_path, monkeypatch):
+    old = local / "generation-old"
+    (local / "index").rename(old)
+    publication = local / "index"
+    publication.mkdir()
+    (publication / ".current").symlink_to(old, target_is_directory=True)
+    new = local / "generation-new"
+    shutil.copytree(old, new)
+    # Synthetic concurrent publication must never be paired with retained old JSON/FTS.
+    (new / "products.json").write_text("[]")
+    actual_run = subprocess.run
+    commands = []
+
+    def publish_after_first(command, **kwargs):
+        result = actual_run(command, **kwargs)
+        commands.append(command)
+        if len(commands) == 1:
+            (publication / ".current").unlink()
+            (publication / ".current").symlink_to(new, target_is_directory=True)
+        return result
+
+    monkeypatch.setattr(subprocess, "run", publish_after_first)
+    provenance = replay(index=publication, feed=local / "feed.xml", output=tmp_path / "replay",
+                        plan_path=tmp_path / "plan.json", expected_path=tmp_path / "expected.json")
+    assert len(commands) == 2
+    assert all(command[command.index("--index") + 1] == str(old) for command in commands)
+    assert provenance["local_verification"]["index_generation"] == str(old)
+    assert (publication / ".current").resolve() == new
+    for offset in (0, 10):
+        assert read(tmp_path / f"replay/report-{offset}.json")["catalogue"]["path"] == str(old)

@@ -75,6 +75,21 @@ Locked dependencies installed with `bash scripts/install.sh` (exit 0).
   deprecation. All 24 dedicated rejection/preservation/positive regressions and
   the unchanged protected XML boundary suite passed in this run.
 
+### Resumed integration
+
+The first submission, S-1291, was refused because the runner's canonical check
+timed out after ten minutes around `test_recommend.py`; it reported no failing
+assertion. Work was parked pending the main-check repair. The earlier local pass
+above remains historical evidence, not a pass for a newer merged revision.
+
+On resume, current `origin/main` revision `c69a82b` was merged without conflicts
+as `fefb987`. On R1001 (`nagimov-timur-x`, workspace under
+`/Users/nagimov-timur`), the same four-file focused pytest command above passed
+**51 tests in 9.11s**, exit 0. The parser, dedicated regressions and protected XML
+tests required no changes. The complete diff against that main revision contains
+only the three task-owned paths. A fresh canonical check requires the lead's
+serial runner admission; its result will be recorded separately.
+
 This evidence covers parser/build correctness on committed genuine fixture data
 and labelled synthetic mutations. It is not a full-catalogue performance or
 process-crash durability measurement. Independent T-1303 retains ownership of its

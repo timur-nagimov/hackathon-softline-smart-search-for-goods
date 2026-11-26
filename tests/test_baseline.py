@@ -6,8 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from search.baseline import LiteralBaseline, WebsiteBaseline
+from search.baseline import LiteralBaseline, WebsiteBaseline, sha256
 from search.feed import parse_feed
+from search.metrics import evaluate
 from search.models import Product
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -164,3 +165,160 @@ def test_genuine_denied_capture_never_becomes_empty_ranking():
     assert observed is None
     assert evidence["status"] == "unavailable_robots"
     assert evidence["fetched_at"] == "2026-11-26T11:56:54.317258+00:00"
+
+
+def edit_saved_record(root, **changes):
+    path = next(p for p in root.rglob("*.json") if ".saved." not in p.name)
+    data = json.loads(path.read_text())
+    data.update(changes)
+    path.write_text(json.dumps(data))
+    # Collector controls must reach provenance validation with intact raw evidence.
+    assert sha256(path.parent / data["raw_path"]) == data["sha256"]
+    return path
+
+
+@pytest.mark.parametrize(
+    "collector",
+    [
+        None,
+        42,
+        0,
+        3.5,
+        False,
+        True,
+        [],
+        ["synthetic test"],
+        {},
+        {"name": "tester"},
+        "",
+        " \t\n",
+        "\u2003",
+    ],
+)
+def test_manual_collector_requires_nonblank_string(tmp_path, collector):
+    root = saved(tmp_path)
+    edit_saved_record(root, saved_by=collector)
+    baseline = WebsiteBaseline([root], [Product("group:1", "Unique Product")])
+    response, evidence = baseline.observation("probe")
+    assert response is None
+    assert evidence["status"] == "unavailable_provenance"
+    rows = [
+        {
+            "query_id": "synthetic",
+            "query": "probe",
+            "expected_product_keys": "group:1",
+            "answerable": True,
+        }
+    ]
+    rankings, provenance = baseline.evaluate_queries(rows)
+    assert rankings == {"synthetic": None}
+    assert provenance["statuses"] == {"unavailable_provenance": 1}
+    assert provenance["raw_results"] == provenance["mapped_results"] == 0
+    summary = evaluate(rows, rankings)["aggregate"]
+    assert summary["counts"]["observed"] == 0
+    assert summary["coverage"] == 0
+    assert summary["hit_at_1"] is None
+
+
+def test_missing_manual_collector_is_unavailable(tmp_path):
+    root = saved(tmp_path)
+    path = edit_saved_record(root)
+    data = json.loads(path.read_text())
+    del data["saved_by"]
+    path.write_text(json.dumps(data))
+    baseline = WebsiteBaseline([root], [])
+    assert baseline.observation("probe")[0] is None
+    rankings, provenance = baseline.evaluate_queries([{"query_id": "missing", "query": "probe"}])
+    assert rankings == {"missing": None}
+    assert provenance["statuses"] == {"unavailable_provenance": 1}
+    assert provenance["raw_results"] == provenance["mapped_results"] == 0
+
+    summary = evaluate([{"query_id": "missing", "answerable": True}], rankings)["aggregate"]
+    assert summary["coverage"] == 0
+
+
+@pytest.mark.parametrize("collector", ["synthetic collector", "  Тестовый сборщик \t"])
+@pytest.mark.parametrize("empty", [False, True])
+def test_valid_manual_collector_preserves_observation_and_coverage(tmp_path, collector, empty):
+    root = saved(tmp_path, rows=[] if empty else None)
+    edit_saved_record(root, saved_by=collector)
+    baseline = WebsiteBaseline([root], [Product("group:1", "Unique Product")])
+    response, evidence = baseline.observation("probe")
+    assert response is not None
+    assert len(response["results"]) == (0 if empty else 1)
+    assert evidence["status"] == "ok"
+    rows = [
+        {
+            "query_id": "valid",
+            "query": "probe",
+            "expected_product_keys": "group:1",
+            "answerable": True,
+        }
+    ]
+    rankings, provenance = baseline.evaluate_queries(rows)
+    assert rankings == {"valid": response}
+    assert provenance["statuses"] == {"ok": 1}
+    assert provenance["raw_results"] == provenance["mapped_results"] == (0 if empty else 1)
+    summary = evaluate(rows, rankings)["aggregate"]
+    assert summary["coverage"] == 1
+    assert summary["empty_rate"] == float(empty)
+
+
+@pytest.mark.parametrize("collector", [False, ["synthetic collector"], {"collector": "test"}])
+@pytest.mark.parametrize("reverse_roots", [False, True])
+def test_newest_valid_manual_observation_survives_mixed_cache(tmp_path, collector, reverse_roots):
+    products = [Product("group:1", "Unique Product")]
+    roots = []
+    for name, date, rows, changes in [
+        ("old", "2026-11-25", [], {}),
+        (
+            "valid",
+            "2026-11-26",
+            [
+                {"name": "Unknown Synthetic Product", "url": "https://store.softline.ru/unknown/"},
+                {"name": "Unique Product", "url": "https://store.softline.ru/unique/"},
+            ],
+            {},
+        ),
+        ("invalid", "2026-11-27", [], {"saved_by": collector}),
+        ("denied", "2026-11-28", [], {"status": "unavailable_robots"}),
+        ("tampered", "2026-11-29", [], {}),
+    ]:
+        folder = tmp_path / name
+        folder.mkdir()
+        root = saved(folder, rows=rows)
+        edit_saved_record(root, fetched_at=f"{date}T12:00:00+00:00", **changes)
+        if name == "tampered":
+            next(root.rglob("*.saved.json")).write_text("synthetic tamper")
+        roots.append(root)
+    baseline = WebsiteBaseline(list(reversed(roots)) if reverse_roots else roots, products)
+    response, evidence = baseline.observation("probe")
+    assert evidence["status"] == "ok"
+    assert evidence["fetched_at"] == "2026-11-26T12:00:00+00:00"
+    assert response["results"][0]["product_key"].startswith("unmapped-site:")
+    assert response["results"][1]["product_key"] == "group:1"
+    rows = [
+        {
+            "query_id": "mixed",
+            "query": "probe",
+            "expected_product_keys": "group:1",
+            "answerable": True,
+        }
+    ]
+    rankings, provenance = baseline.evaluate_queries(rows)
+    assert rankings == {"mixed": response}
+    assert provenance["raw_results"] == 2
+    assert provenance["mapped_results"] == 1
+    summary = evaluate(rows, rankings)["aggregate"]
+    assert summary["hit_at_1"] == 0
+    assert summary["mrr"] == 0.5
+    assert (
+        WebsiteBaseline([roots[3]], products).observation("probe")[1]["status"]
+        == "unavailable_robots"
+    )
+    assert (
+        WebsiteBaseline([roots[4]], products).observation("probe")[1]["status"]
+        == "unavailable_raw_hash"
+    )
+    assert baseline.observation("missing")[0] is None
+    assert baseline.observation("missing")[1]["status"] == "unavailable_missing"

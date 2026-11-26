@@ -167,7 +167,12 @@ def summarize(data):
         cards_pass += not invalid
         errors.extend(f"flow {f.get('layout')}/{f.get('query')}: {e}" for e in invalid)
     for phase in ("licence", "site", "escape", "latest_query", "suggestion_selection"):
-        rows = data.get(phase, [])
+        rows = []
+        for index, row in enumerate(data.get(phase, [])):
+            if not isinstance(row, dict):
+                errors.append(f"{phase}[{index}]: expected object, recorded {type(row).__name__}")
+                continue
+            rows.append(row)
         layouts = Counter(r.get("layout") for r in rows)
         for layout in ("desktop", "mobile"):
             if layouts[layout] != 1:

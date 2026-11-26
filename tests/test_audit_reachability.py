@@ -6,6 +6,8 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock
 
 import pytest
 
@@ -305,3 +307,21 @@ def test_a1_top_four_positions_and_hard_upper_bound(tmp_path, monkeypatch):
     assert row["self_recall4"] is False  # Fifth position is never promoted into top four.
     assert row["relevant_top4_keys"] == [f"group:{i:03}" for i in [1, 2, 3, 4]]
     assert len(raw["records"][0]["response"]["results"]) == 5
+
+
+@pytest.mark.parametrize("content_change", [False, True])
+def test_a2_read_access_time_is_ignored_but_content_change_is_detected(tmp_path, content_change):
+    path = tmp_path / "synthetic-input"
+    path.write_text("synthetic bytes")
+    stat = path.stat()
+    fields = {name: getattr(stat, name) for name in (
+        "st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns", "st_atime_ns",
+    )}
+    before = SimpleNamespace(**fields)
+    after = SimpleNamespace(**{**fields, "st_atime_ns": stat.st_atime_ns + 1_000_000,
+                               "st_mtime_ns": stat.st_mtime_ns + int(content_change)})
+    wrapped = Mock(wraps=path)
+    wrapped.stat.side_effect = [before, after]
+    record = audit._file_record(wrapped)
+    assert record["stable_read"] is (not content_change)
+    assert record["sha256"] == digest(path)

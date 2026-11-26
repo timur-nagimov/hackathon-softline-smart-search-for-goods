@@ -43,10 +43,15 @@ def _file_record(path: Path) -> dict:
         with path.open("rb") as stream:
             digest = hashlib.file_digest(stream, "sha256").hexdigest()
         after = path.stat()
+        # Hashing can update atime. Only identity/content change signals matter.
+        stable = all(
+            getattr(before, name) == getattr(after, name)
+            for name in ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns")
+        )
         return {
             "path": str(path.resolve()), "sha256": digest, "bytes": after.st_size,
             "mtime_ns": after.st_mtime_ns, "ctime_ns": after.st_ctime_ns,
-            "stable_read": before == after,
+            "stable_read": stable,
         }
     except FileNotFoundError:
         return {"path": str(path.resolve()), "sha256": None, "status": "absent"}

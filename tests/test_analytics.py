@@ -94,6 +94,22 @@ def test_a1_observed_missing_quality_does_not_claim_success(products, metrics):
                in failure.text_content() for failure in failures)
 
 
+def test_a1_missing_top_four_measurement_does_not_imply_target_found(products, metrics):
+    records = metrics["quality"]["datasets"]["v1"]["splits"]["test"][
+        "systems"]["naive"]["per_query"]
+    for record in records.values():
+        record.update(hit_at_1=0, recall_at_4=None)
+    metrics["command"] = "actual measurement command <unsafe>"
+    metrics["quality_sha256"] = "measured-quality-hash"
+    report = render_report(products, metrics)
+    failures = html.fromstring(report).xpath("//article[@class='failure']")
+    assert len(failures) == 12
+    assert all("Наличие цели в top-4 не измерено." in f.text_content() for f in failures)
+    assert all("Цель найдена в пределах top-4." not in f.text_content() for f in failures)
+    assert "measured-quality-hash" in report
+    assert "actual measurement command &lt;unsafe&gt;" in report
+
+
 def test_a3_missing_phenomena_and_intent_are_not_customer_statistics(products, metrics):
     split = metrics["quality"]["datasets"]["v1"]["splits"]["test"]
     for case in split["cases"]:

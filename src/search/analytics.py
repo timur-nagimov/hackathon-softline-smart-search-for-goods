@@ -176,7 +176,11 @@ def _failure_section(metrics, splits, failures):
             elif record.get("recall_at_4") == 0:
                 outcome = "Цель отсутствует в первых четырёх кандидатах без явных дополнений."
             elif record.get("hit_at_1") == 0:
-                outcome = "Первая позиция ошибочна; цель найдена в пределах top-4."
+                outcome = "Первая позиция ошибочна. "
+                if record.get("recall_at_4") is not None:
+                    outcome += "Цель найдена в пределах top-4."
+                else:
+                    outcome += "Наличие цели в top-4 не измерено."
             elif record.get("hit_at_1") == 1:
                 outcome = "Цель найдена на первой позиции."
             else:
@@ -193,6 +197,9 @@ def _failure_section(metrics, splits, failures):
         body += _details("Происхождение метрик и ограничения", {
             k: v for k, v in metrics["quality"].items() if k != "datasets"})
         body += _details("Задержки: движок и HTTP отдельно", metrics.get("latency"))
+        body += _details("Команда измерения и контрольная сумма качества", {
+            "command": metrics.get("command"),
+            "quality_sha256": metrics.get("quality_sha256")})
     return body
 
 

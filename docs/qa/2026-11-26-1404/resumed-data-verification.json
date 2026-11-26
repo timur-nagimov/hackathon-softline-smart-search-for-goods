@@ -1,0 +1,56 @@
+{
+  "utc": "2026-11-26T14:45:59.831778+00:00",
+  "head": "5080ca64e517d37c3d7927bf5bc453e2823d5617",
+  "source": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/lead-e2-a1007/.review/full-data",
+  "expected_authority": "lead messages #1799 and #1631; canonical 2026-11-25 feed/index",
+  "files": {
+    "feed.xml": {
+      "expected": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+      "observed": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+      "bytes": 291988701,
+      "ordinary_file": true
+    },
+    "index/products.json": {
+      "expected": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+      "observed": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+      "bytes": 417135612,
+      "ordinary_file": true
+    },
+    "index/search.sqlite3": {
+      "expected": "7b1ba7d9b205f2eeb2eca3c8065a0a1a2aeb2ceb66bb7c05dfc4a7de2dcb2e74",
+      "observed": "7b1ba7d9b205f2eeb2eca3c8065a0a1a2aeb2ceb66bb7c05dfc4a7de2dcb2e74",
+      "bytes": 7483392,
+      "ordinary_file": true
+    },
+    "index/metadata.json": {
+      "expected": "30a375240c57e87f3fdf7bc02443721728059c7af6ac9cd3c13b9df534e7a21f",
+      "observed": "30a375240c57e87f3fdf7bc02443721728059c7af6ac9cd3c13b9df534e7a21f",
+      "bytes": 565,
+      "ordinary_file": true
+    }
+  },
+  "sqlite_integrity": "ok",
+  "products_fts": 12538,
+  "metadata": {
+    "products": 12538,
+    "variants": 136040,
+    "products_by_type": {
+      "\u0441\u043e\u0444\u0442": 4413,
+      "\u044d\u043b\u0435\u043a\u0442\u0440\u043e\u043d\u0438\u043a\u0430": 8125
+    },
+    "source_bytes": 291988701,
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+    "source": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1035-e2-a2/.agflow/run/tmp/sku-source.xml",
+    "catalog_date": "2026-11-25 14:12",
+    "elapsed_seconds": 54.42390083405189,
+    "peak_rss_bytes": 1592885248,
+    "fts_weights": [
+      0.0,
+      10.0,
+      5.0,
+      3.0,
+      2.0,
+      1.0
+    ]
+  }
+}

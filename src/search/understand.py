@@ -16,6 +16,9 @@ _COUNT = (
     r"устройств\w*|пк\b|devices?\b|узл\w*)"
 )
 _TERM = r"(?:на\s+)?(\d+)\s+(год\w*|лет\b|месяц\w*|мес\b|years?\b|months?\b)"
+_LICENSE_NOUN = r"(?:лиценз\w*|license)"
+_NEW_LICENSE = rf"\b(?:новая|новую|новой|первичная|new)\s+{_LICENSE_NOUN}\b"
+_RENEWAL = r"(?:продлен\w*|renewal|renew)"
 # Both Cyrillic е and э transliterate to e; neither spelling aliases an edition label.
 _EDITION_MARKER = r"(?:edition|[еэ]дитион)"
 _EDITION = rf"\b\w+ {_EDITION_MARKER}\b"
@@ -77,18 +80,33 @@ def _constraints(query: str) -> dict:
         operating_systems.remove("Linux")
     if operating_systems:
         result["os"] = operating_systems
-    if re.search(r"\b(?:продлен\w*|renewal|renew)\b", query):
+    if re.search(rf"\b{_RENEWAL}\b", query):
         result["license_type"] = "renewal"
-    elif re.search(r"\b(?:новая|новую|новой|первичная|new)\s+(?:лиценз\w*|license)\b", query):
+    elif re.search(_NEW_LICENSE, query):
         result["license_type"] = "new"
     return result
 
 
+def _purchase_text(query: str) -> str:
+    """Remove recognized purchase spans before locating a family or its labels."""
+    preposition = r"(?:(?:for|on|under|для|на)\s+)?"
+    text = re.sub(rf"\b{preposition}{_COUNT}", " ", query)
+    text = re.sub(rf"\b{preposition}{_TERM}", " ", text)
+    # Remove the complete clauses recognized by _constraints, including the noun;
+    # a leftover 'license'/'лицензии' is not an additional requested edition.
+    text = re.sub(_NEW_LICENSE, " ", text)
+    text = re.sub(
+        rf"\b(?:{_LICENSE_NOUN}\s+{_RENEWAL}|{_RENEWAL}(?:\s+{_LICENSE_NOUN})?)\b",
+        " ",
+        text,
+    )
+    text = re.sub(r"\b(?:новая|новую|новой|первичная|new)\b", " ", text)
+    return text
+
+
 def _identity(query: str) -> str:
     """Remove purchase qualifiers, retaining unknown edition/plan identifiers."""
-    text = re.sub(_COUNT, " ", query)
-    text = re.sub(_TERM, " ", text)
-    text = re.sub(r"\b(?:продлен\w*|renewal|renew|новая|новую|новой|первичная|new)\b", " ", text)
+    text = _purchase_text(query)
     text = re.sub(r"\b(?:версия|версии|version)\s+\d+\b", " ", text)
     text = re.sub(r"\b(?:20\d{2}|\d+\.\d+(?:\.\d+)*)\b", " ", text)
     return " ".join(word for word in text.split() if word not in _STOP)
@@ -176,6 +194,215 @@ def _source_prefix(query: str, phrase: str) -> bool:
         and len(words[-1]) >= 3
         and source_words[-1].startswith(words[-1])
     )
+
+
+def _display_identity(text: str) -> str:
+    """Ignore catalogue presentation words, retaining the product's own labels."""
+    return re.sub(
+        r"^(?:операционная система|облачная платформа|программа|по) ", "", normalize(text)
+    )
+
+
+def _family_suffix(text: str, source: str) -> tuple[str, str] | None:
+    """Locate a whole family prefix, including separator/transliteration/typo repair."""
+    words = _display_identity(_purchase_text(text)).split()
+    while words and words[0] in _STOP:
+        words.pop(0)
+    for end in range(1, len(words) + 1):
+        prefix = " ".join(words[:end])
+        if compact(prefix) == compact(source):
+            return " ".join(words[end:]), "normalization"
+        if compact(transliterate(prefix)) == compact(transliterate(source)):
+            return " ".join(words[end:]), "translit"
+        # Repair the family spelling only. Unknown plan labels never enter fuzzy
+        # whole-query expansion, where the longer family name could hide a conflict.
+        if (
+            len(compact(source)) >= 8
+            and len(prefix.split()) == len(source.split())
+            and re.findall(r"\d+", prefix) == re.findall(r"\d+", source)
+            and fuzz.ratio(prefix, source) >= 84
+        ):
+            return " ".join(words[end:]), "typo"
+    return None
+
+
+def _qualifier_match(requested: str, observed: str) -> bool:
+    """A complete requested label may omit a trailing catalogue display translation."""
+    if not requested:
+        return True
+    if _contains(observed, requested):
+        return True
+    left, right = requested.split(), observed.split()
+    # Only cross-script mechanical spelling repair is allowed here. Require every
+    # label token and its digits; a shared family prefix cannot inflate the score.
+    if (
+        len(left) <= len(right)
+        and all(
+            a == b
+            or (
+                bool(re.search("[а-я]", a)) != bool(re.search("[а-я]", b))
+                and re.findall(r"\d+", a) == re.findall(r"\d+", b)
+                and fuzz.ratio(transliterate(a), transliterate(b)) >= 70
+            )
+            for a, b in zip(left, right, strict=False)
+        )
+        and fuzz.ratio(transliterate(requested), transliterate(" ".join(right[: len(left)]))) >= 80
+    ):
+        return True
+    # A mixed-layout display label can survive a corrected family prefix (e.g.
+    # an English plan name followed by Russian words typed on Latin keys). Each
+    # remaining token must validate against the actual label; dropping a keyboard
+    # stop word alone cannot turn an unknown suffix into an existing plan.
+    stop = _STOP | {transliterate(word) for word in _STOP}
+    repaired = []
+    for word in left:
+        forms = [
+            normalize(correct_layout(word, direction)) for direction in ("ru_to_en", "en_to_ru")
+        ]
+        if any(form in stop for form in forms):
+            continue
+        repaired.append((word, forms))
+    if not repaired or len(repaired) > len(right):
+        return False
+    used_layout = False
+    for (word, forms), expected in zip(repaired, right, strict=False):
+        if transliterate(word) == transliterate(expected):
+            continue
+        if not any(
+            re.findall(r"\d+", form) == re.findall(r"\d+", expected)
+            and fuzz.ratio(transliterate(form), transliterate(expected)) >= 84
+            for form in forms
+        ):
+            return False
+        used_layout = True
+    return used_layout
+
+
+def _family_label(text: str) -> str:
+    words = _identity(text).split()
+    stop = {"for", "on", "under"}
+    translit_stop = {transliterate(word) for word in _STOP}
+    if any(word in translit_stop and len(word) > 1 for word in words):
+        stop |= translit_stop
+    return " ".join(word for word in words if word not in stop)
+
+
+def _qualified_families(
+    candidates: list,
+    query: str,
+    products: Sequence[Product],
+    rows: list[dict],
+    definitions: dict,
+    constraints: dict,
+) -> tuple[list, bool]:
+    """Keep explicit family labels/year before selecting any shorter identity.
+
+    Family vocabulary comes from sourced aliases; labels come from the request and
+    real catalogue names. No plan translation or new equivalence is asserted.
+    """
+    # A complete literal catalogue identity keeps priority, including support
+    # products and historical plans which intentionally are not family members.
+    if any(
+        row is None
+        and label in {"exact", "normalization"}
+        and _identity(_display_identity(entities[0]["name"])) == _identity(_display_identity(query))
+        and (
+            not constraints.get("year")
+            or str(constraints["year"]) in normalize(entities[0]["name"]).split()
+        )
+        for _, _, label, entities, row in candidates
+        if entities[0]["kind"] == "product"
+    ):
+        return candidates, False
+    # A fully matched sourced group alias proves the identity even when its
+    # abbreviation differs from the catalogue display label. Purchase spans may
+    # be removed, but extra unknown labels and contradictory named years may not.
+    if any(
+        row
+        and row["type"] in {"alias", "slang"}
+        and row["target"].startswith("group:")
+        and compact(transliterate(_family_label(query)))
+        == compact(transliterate(_family_label(normalize(row["source"]))))
+        and (
+            not constraints.get("year")
+            or not re.search(r"\b20\d{2}\b", normalize(entities[0]["name"]))
+            or str(constraints["year"]) in normalize(entities[0]["name"]).split()
+        )
+        for _, _, _, entities, row in candidates
+    ):
+        return candidates, False
+    if any(
+        row["type"] in {"former_name", "successor"} and _identity(query) == normalize(row["source"])
+        for row in rows
+    ):
+        # A directed historical plan name is already a more specific sourced
+        # interpretation than the current family's shared prefix.
+        return candidates, False
+    requests = []
+    longest_source = 0
+    for row in rows:
+        if row["type"] not in {"alias", "slang"} or not row["target"].startswith("family:"):
+            continue
+        source = normalize(row["source"])
+        if not (request := _family_suffix(query, source)):
+            continue
+        tail, correction = request
+        family = row["target"].split(":", 1)[1]
+        # OS editions/platform clauses already have their own explicit guard.
+        if _constraints(normalize(family)).get("os"):
+            continue
+        longest_source = max(longest_source, len(compact(source)))
+        # Purchase/platform clauses are already extracted independently. A task
+        # clause is not an edition. Retain other 'для/for' phrases even when no
+        # catalogue member has their words: the requested edition may be absent.
+        tail = re.split(
+            r"\b(?:для (?:отдел\w*|задач\w*)|for (?:department|task)\b)", tail, maxsplit=1
+        )[0]
+        qualifier = _family_label(tail)
+        year = constraints.get("year")
+        if not qualifier:
+            continue
+        entities = []
+        qualifier_correction = False
+        for entity in _resolve(row, products, definitions):
+            if constraints.get("edition") and not _contains(
+                transliterate(normalize(entity["name"])), constraints["edition"]
+            ):
+                continue
+            suffix = _family_suffix(entity["name"], normalize(family))
+            if not suffix:
+                continue
+            observed = _family_label(suffix[0])
+            if not _qualifier_match(qualifier, observed):
+                continue
+            if year and str(year) not in normalize(entity["name"]).split():
+                continue
+            qualifier_correction |= not _contains(observed, qualifier)
+            entity["matched"] = row["source"]
+            entity["requested_identity"] = query
+            entities.append(entity)
+        if qualifier_correction and correction == "normalization":
+            correction = "translit"
+        requests.append((len(compact(source)), correction, entities, row))
+    if not requests:
+        return candidates, False
+    # A longer sourced family retains its specificity over a generic family alias.
+    requests = [request for request in requests if request[0] == longest_source]
+    if not requests:
+        return candidates, False
+    allowed = {entity["product_key"] for _, _, entities, _ in requests for entity in entities}
+    narrowed = []
+    for score, length, label, entities, row in candidates:
+        if row and row["target"].startswith("family:"):
+            continue  # Reassemble narrowed family evidence, including label correction.
+        entities = [entity for entity in entities if entity.get("product_key") in allowed]
+        if entities:
+            narrowed.append((score, length, label, entities, row))
+    for length, correction, entities, row in requests:
+        if entities:
+            label = mechanism(row) if correction == "normalization" else correction
+            narrowed.append((100, length, label, entities, row))
+    return narrowed, True
 
 
 def _layout_query(
@@ -549,6 +776,9 @@ def _understand(
         candidates.append((score, len(phrase), label, entities, row))
     # Prefer the most specific exact expression; corrections cannot override exact vocabulary.
     candidates = _prefer_specific(candidates, entity_text, recognized)
+    candidates, qualified_family = _qualified_families(
+        candidates, entity_text, products, rows, definitions, result.constraints
+    )
     candidates.sort(key=lambda candidate: (candidate[0], candidate[1]), reverse=True)
     if allow_layout and (not candidates or candidates[0][2] == "layout"):
         if corrected_query := _layout_query(
@@ -589,7 +819,11 @@ def _understand(
         )
     else:
         # An explicit known family missing from the catalogue is not a spelling error.
-        selected = [] if recognized or edition else _fuzzy(identity, products, rows, definitions)
+        selected = (
+            []
+            if recognized or edition or qualified_family
+            else _fuzzy(identity, products, rows, definitions)
+        )
     seen = set()
     for _, _, label, entities, row in selected:
         if row:

@@ -1,0 +1,332 @@
+{
+  "checked_head": "8278a5d2341b1a42b3aec265dc30458afb91cb5b",
+  "captured_at": "2026-11-26T14:14:33.519217+00:00",
+  "synthetic_metric_observations": {
+    "expected_only_in_fallback": {
+      "per_query": {
+        "synthetic": {
+          "query_id": "synthetic",
+          "answerable": true,
+          "observed": true,
+          "expected_intent": "product",
+          "phenomena": [],
+          "relevance_status": "available",
+          "target": "product_keys",
+          "relevant_set_size": 1,
+          "result_count": 4,
+          "raw_result_count": 4,
+          "duplicate_count": 0,
+          "hit_at_1": 0.0,
+          "recall_at_4": 0.0,
+          "ndcg_at_10": 0.0,
+          "mrr": 0.0,
+          "empty_rate": 0.0,
+          "four_card_rate": 1.0,
+          "intent_accuracy": 1.0
+        }
+      },
+      "aggregate": {
+        "hit_at_1": 0.0,
+        "recall_at_4": 0.0,
+        "ndcg_at_10": 0.0,
+        "mrr": 0.0,
+        "empty_rate": 0.0,
+        "four_card_rate": 1.0,
+        "intent_accuracy": 1.0,
+        "counts": {
+          "queries": 1,
+          "observed": 1,
+          "unavailable": 0,
+          "answerable": 1,
+          "no_answer": 0,
+          "answerable_observed": 1
+        },
+        "denominators": {
+          "hit_at_1": 1,
+          "recall_at_4": 1,
+          "ndcg_at_10": 1,
+          "mrr": 1,
+          "empty_rate": 1,
+          "four_card_rate": 1,
+          "intent_accuracy": 1
+        },
+        "coverage": 1.0,
+        "metric_coverage": {
+          "hit_at_1": 1.0,
+          "recall_at_4": 1.0,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_rate": 1.0,
+          "four_card_rate": 1.0,
+          "intent_accuracy": 1.0
+        }
+      },
+      "per_phenomenon": {},
+      "definitions": {
+        "recall_at_4": "Binary success@4: any acceptable relevant product in top 4; not set recall.",
+        "relevance": "Explicit acceptable keys take precedence; otherwise exact category membership.",
+        "ndcg_at_10": "Binary gain / log2(rank+1); IDCG from labels or complete category catalogue.",
+        "mrr": "Reciprocal first judged-relevant rank over all strict retrieved candidates.",
+        "deduplication": "First product_key occurrence wins before all rank cutoffs; preserve order.",
+        "retrieval": "After deduplication remove explicit relevant:false cards; compress remaining ranks from 1. Hit@1 uses rank 1; Recall@4 ranks 1-4; nDCG@10 ranks 1-10; MRR all strict ranks. Unflagged cards remain eligible for label judgment; sections are ignored.",
+        "cardinality": "Empty/four-card rates and result counts use all deduplicated displayed cards.",
+        "aggregation": "Macro means; exclude None; overlapping tags do not duplicate aggregate rows.",
+        "no_answer": "Excluded from relevance; included in observed cardinality and intent.",
+        "unavailable": "Missing/None observation is excluded from every metric denominator.",
+        "intent_accuracy": "Exact expected intent match; missing prediction is unavailable.",
+        "percentile95": "Nearest rank: sorted values[ceil(0.95*n)-1]; empty -> None."
+      }
+    },
+    "strict_expected": {
+      "per_query": {
+        "synthetic": {
+          "query_id": "synthetic",
+          "answerable": true,
+          "observed": true,
+          "expected_intent": "product",
+          "phenomena": [],
+          "relevance_status": "available",
+          "target": "product_keys",
+          "relevant_set_size": 1,
+          "result_count": 4,
+          "raw_result_count": 4,
+          "duplicate_count": 0,
+          "hit_at_1": 1.0,
+          "recall_at_4": 1.0,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_rate": 0.0,
+          "four_card_rate": 1.0,
+          "intent_accuracy": 1.0
+        }
+      },
+      "aggregate": {
+        "hit_at_1": 1.0,
+        "recall_at_4": 1.0,
+        "ndcg_at_10": 1.0,
+        "mrr": 1.0,
+        "empty_rate": 0.0,
+        "four_card_rate": 1.0,
+        "intent_accuracy": 1.0,
+        "counts": {
+          "queries": 1,
+          "observed": 1,
+          "unavailable": 0,
+          "answerable": 1,
+          "no_answer": 0,
+          "answerable_observed": 1
+        },
+        "denominators": {
+          "hit_at_1": 1,
+          "recall_at_4": 1,
+          "ndcg_at_10": 1,
+          "mrr": 1,
+          "empty_rate": 1,
+          "four_card_rate": 1,
+          "intent_accuracy": 1
+        },
+        "coverage": 1.0,
+        "metric_coverage": {
+          "hit_at_1": 1.0,
+          "recall_at_4": 1.0,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_rate": 1.0,
+          "four_card_rate": 1.0,
+          "intent_accuracy": 1.0
+        }
+      },
+      "per_phenomenon": {},
+      "definitions": {
+        "recall_at_4": "Binary success@4: any acceptable relevant product in top 4; not set recall.",
+        "relevance": "Explicit acceptable keys take precedence; otherwise exact category membership.",
+        "ndcg_at_10": "Binary gain / log2(rank+1); IDCG from labels or complete category catalogue.",
+        "mrr": "Reciprocal first judged-relevant rank over all strict retrieved candidates.",
+        "deduplication": "First product_key occurrence wins before all rank cutoffs; preserve order.",
+        "retrieval": "After deduplication remove explicit relevant:false cards; compress remaining ranks from 1. Hit@1 uses rank 1; Recall@4 ranks 1-4; nDCG@10 ranks 1-10; MRR all strict ranks. Unflagged cards remain eligible for label judgment; sections are ignored.",
+        "cardinality": "Empty/four-card rates and result counts use all deduplicated displayed cards.",
+        "aggregation": "Macro means; exclude None; overlapping tags do not duplicate aggregate rows.",
+        "no_answer": "Excluded from relevance; included in observed cardinality and intent.",
+        "unavailable": "Missing/None observation is excluded from every metric denominator.",
+        "intent_accuracy": "Exact expected intent match; missing prediction is unavailable.",
+        "percentile95": "Nearest rank: sorted values[ceil(0.95*n)-1]; empty -> None."
+      }
+    },
+    "unflagged_baseline": {
+      "per_query": {
+        "synthetic": {
+          "query_id": "synthetic",
+          "answerable": true,
+          "observed": true,
+          "expected_intent": "product",
+          "phenomena": [],
+          "relevance_status": "available",
+          "target": "product_keys",
+          "relevant_set_size": 1,
+          "result_count": 4,
+          "raw_result_count": 4,
+          "duplicate_count": 0,
+          "hit_at_1": 1.0,
+          "recall_at_4": 1.0,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_rate": 0.0,
+          "four_card_rate": 1.0,
+          "intent_accuracy": 1.0
+        }
+      },
+      "aggregate": {
+        "hit_at_1": 1.0,
+        "recall_at_4": 1.0,
+        "ndcg_at_10": 1.0,
+        "mrr": 1.0,
+        "empty_rate": 0.0,
+        "four_card_rate": 1.0,
+        "intent_accuracy": 1.0,
+        "counts": {
+          "queries": 1,
+          "observed": 1,
+          "unavailable": 0,
+          "answerable": 1,
+          "no_answer": 0,
+          "answerable_observed": 1
+        },
+        "denominators": {
+          "hit_at_1": 1,
+          "recall_at_4": 1,
+          "ndcg_at_10": 1,
+          "mrr": 1,
+          "empty_rate": 1,
+          "four_card_rate": 1,
+          "intent_accuracy": 1
+        },
+        "coverage": 1.0,
+        "metric_coverage": {
+          "hit_at_1": 1.0,
+          "recall_at_4": 1.0,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_rate": 1.0,
+          "four_card_rate": 1.0,
+          "intent_accuracy": 1.0
+        }
+      },
+      "per_phenomenon": {},
+      "definitions": {
+        "recall_at_4": "Binary success@4: any acceptable relevant product in top 4; not set recall.",
+        "relevance": "Explicit acceptable keys take precedence; otherwise exact category membership.",
+        "ndcg_at_10": "Binary gain / log2(rank+1); IDCG from labels or complete category catalogue.",
+        "mrr": "Reciprocal first judged-relevant rank over all strict retrieved candidates.",
+        "deduplication": "First product_key occurrence wins before all rank cutoffs; preserve order.",
+        "retrieval": "After deduplication remove explicit relevant:false cards; compress remaining ranks from 1. Hit@1 uses rank 1; Recall@4 ranks 1-4; nDCG@10 ranks 1-10; MRR all strict ranks. Unflagged cards remain eligible for label judgment; sections are ignored.",
+        "cardinality": "Empty/four-card rates and result counts use all deduplicated displayed cards.",
+        "aggregation": "Macro means; exclude None; overlapping tags do not duplicate aggregate rows.",
+        "no_answer": "Excluded from relevance; included in observed cardinality and intent.",
+        "unavailable": "Missing/None observation is excluded from every metric denominator.",
+        "intent_accuracy": "Exact expected intent match; missing prediction is unavailable.",
+        "percentile95": "Nearest rank: sorted values[ceil(0.95*n)-1]; empty -> None."
+      }
+    },
+    "website_unavailable": {
+      "per_query": {
+        "synthetic": {
+          "query_id": "synthetic",
+          "answerable": true,
+          "observed": false,
+          "expected_intent": "product",
+          "phenomena": [],
+          "relevance_status": "unavailable",
+          "target": null,
+          "relevant_set_size": null,
+          "result_count": null,
+          "raw_result_count": null,
+          "duplicate_count": null,
+          "hit_at_1": null,
+          "recall_at_4": null,
+          "ndcg_at_10": null,
+          "mrr": null,
+          "empty_rate": null,
+          "four_card_rate": null,
+          "intent_accuracy": null
+        }
+      },
+      "aggregate": {
+        "hit_at_1": null,
+        "recall_at_4": null,
+        "ndcg_at_10": null,
+        "mrr": null,
+        "empty_rate": null,
+        "four_card_rate": null,
+        "intent_accuracy": null,
+        "counts": {
+          "queries": 1,
+          "observed": 0,
+          "unavailable": 1,
+          "answerable": 1,
+          "no_answer": 0,
+          "answerable_observed": 0
+        },
+        "denominators": {
+          "hit_at_1": 0,
+          "recall_at_4": 0,
+          "ndcg_at_10": 0,
+          "mrr": 0,
+          "empty_rate": 0,
+          "four_card_rate": 0,
+          "intent_accuracy": 0
+        },
+        "coverage": 0.0,
+        "metric_coverage": {
+          "hit_at_1": 0.0,
+          "recall_at_4": 0.0,
+          "ndcg_at_10": 0.0,
+          "mrr": 0.0,
+          "empty_rate": 0.0,
+          "four_card_rate": 0.0,
+          "intent_accuracy": 0.0
+        }
+      },
+      "per_phenomenon": {},
+      "definitions": {
+        "recall_at_4": "Binary success@4: any acceptable relevant product in top 4; not set recall.",
+        "relevance": "Explicit acceptable keys take precedence; otherwise exact category membership.",
+        "ndcg_at_10": "Binary gain / log2(rank+1); IDCG from labels or complete category catalogue.",
+        "mrr": "Reciprocal first judged-relevant rank over all strict retrieved candidates.",
+        "deduplication": "First product_key occurrence wins before all rank cutoffs; preserve order.",
+        "retrieval": "After deduplication remove explicit relevant:false cards; compress remaining ranks from 1. Hit@1 uses rank 1; Recall@4 ranks 1-4; nDCG@10 ranks 1-10; MRR all strict ranks. Unflagged cards remain eligible for label judgment; sections are ignored.",
+        "cardinality": "Empty/four-card rates and result counts use all deduplicated displayed cards.",
+        "aggregation": "Macro means; exclude None; overlapping tags do not duplicate aggregate rows.",
+        "no_answer": "Excluded from relevance; included in observed cardinality and intent.",
+        "unavailable": "Missing/None observation is excluded from every metric denominator.",
+        "intent_accuracy": "Exact expected intent match; missing prediction is unavailable.",
+        "percentile95": "Nearest rank: sorted values[ceil(0.95*n)-1]; empty -> None."
+      }
+    }
+  },
+  "module_files": {
+    "rank": true,
+    "suggest": true,
+    "api": true,
+    "eval": false,
+    "analytics": false,
+    "bench": true,
+    "recommend": true,
+    "badges": true,
+    "catalog_audit": true,
+    "effect": true
+  },
+  "artifact_files": {
+    "README.md": false,
+    "docs/pitch.md": false,
+    "reports/metrics.md": false,
+    "reports/analytics.html": false,
+    "web/index.html": true,
+    "web/app.js": true,
+    "web/style.css": true
+  },
+  "commercial_observations": {
+    "promos": 0,
+    "prices": 0
+  },
+  "first_parent_since_last_demo": "bfc3a1d Merge T-1112: Make invalid index CLI errors concise and consistent\nc76e0bd Merge T-1014: FastAPI and single-page live search demo\nb097159 Merge T-1120: Audit full-feed indexed variant fidelity independently\n0bdaa86 Merge T-1083: Keep native Tab focus outlines within viewport\nf9dcace Merge T-1106: Demo check after 38 tasks\nd9e2c32 Merge T-1121: Audit full-catalog suggestion identities and displayed SKU evidence\nbaeb164 Merge T-1085: Recover punctuation keys before destructive layout normalization\ned14c00 Merge T-1117: Reject seat and term overrides of canonical SKU parameters\nc1efcf5 Merge T-1035: Audit selected-SKU licence compliance separately from product relevance\nc876a23 Merge T-1111: Expose missing query knowledge during index build\nf9cc31e Merge T-1118: Require explicit cache-rejection CLI outcome in audit\n7ace9f8 Merge T-1108: Reject malformed cached baseline result rows\nd29e3d5 Merge T-1098: Audit repeated index builds for semantic determinism\n4e90992 Merge T-1090: Audit hardware scope identities beyond server examples\nc8d99c4 Merge T-1067: Audit baseline cache integrity and unavailable states\n5bdcc85 Merge T-1088: Audit literal rendering and catalog link schemes\n"
+}

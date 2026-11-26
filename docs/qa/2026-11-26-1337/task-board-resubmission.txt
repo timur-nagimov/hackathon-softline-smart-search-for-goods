@@ -1,0 +1,23 @@
+T-1012 [blocked] p2 Baseline adapters and reproducible evaluation metrics · All independent baseline/evaluator work is committed (HEAD cd560f7), clean, and passes ruff +622 tests including28focused cases. Genuine full source/…
+T-1013 [blocked] p2 Five-section analyst report and financial model · Implementation committed and independently verified (ruff+612tests,18analytics tests; genuine12538product/136040SKU source/index/model rendering veri…
+T-1014 [submitted] p0 FastAPI and single-page live search demo · A-1125
+T-1015 [blocked] p2 Final pitch and reproducible README · Independent documentation/generator work complete and committed502f928/43d9927 (origin/main4a35142 merged); ruff+606tests pass. Contract explicitly p…
+T-1035 [submitted] p7 Audit selected-SKU licence compliance separately from product relevance · A-1122
+T-1036 [blocked] p8 Import genuine site test responses and inspect server screenshot · External-data blocker: no genuine saved website responses, dated сервер screenshot, or genuine product/empty HTML examples are accessible in supplied…
+T-1083 [working] p9 Keep native Tab focus outlines within viewport · A-1135
+T-1085 [working] p7 Recover punctuation keys before destructive layout normalization · A-1113
+T-1105 [blocked] p7 Preserve explicit Microsoft suite editions and 365 plans · waiting on T-1085
+T-1106 [working] p1 Demo check after 38 tasks · A-1109
+T-1107 [blocked] p7 Include vendor-prefixed switch hardware in semantic scope · waiting on T-1105
+T-1112 [working] p9 Make invalid index CLI errors concise and consistent · A-1136
+T-1117 [working] p7 Reject seat and term overrides of canonical SKU parameters · A-1120
+T-1120 [working] p8 Audit full-feed indexed variant fidelity independently · A-1129
+T-1121 [working] p8 Audit full-catalog suggestion identities and displayed SKU evidence · A-1130
+T-1123 [working] p7 Select SKU versions and years from variant evidence · A-1128
+T-1125 [blocked] p8 Refresh independent SKU audit after variant fixes · waiting on T-1035, T-1123
+T-1130 [ready] p1 Review of T-1035 (S-1117): Audit selected-SKU licence compliance separately from product relevance · no runner can take it: R-1001 full
+T-1131 [ready] p1 Review of T-1014 (S-1116): FastAPI and single-page live search demo · no runner can take it: R-1001 full
+T-1132 [blocked] p8 Reduce full-catalog search latency with measured parity · waiting on T-1123
+T-1133 [ready] p8 Inventory genuine licence parameter names and units · it waits up to 4 s for its preferred vendor claude: R-1001 full
+T-1134 [ready] p8 Audit XML text and external-entity boundaries · it waits up to 4 s for its preferred vendor codex: R-1001 full
+T-1135 [blocked] p7 Verify real browser search and licence flows after API integration · waiting on T-1014

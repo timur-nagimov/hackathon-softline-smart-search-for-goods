@@ -148,6 +148,8 @@ def test_a2_thresholds_and_report_labels(tmp_path):
         "command": "synthetic only",
     }
     rendered = render_markdown(report)
+    assert render_markdown(json.loads(json.dumps(report, sort_keys=True))) == rendered
+    assert rendered.index("## v1") < rendered.index("## challenge")
     assert "## v1" in rendered and "## challenge" in rendered
     assert "need >=100 actual test snapshots" in rendered
     assert "unavailable" in rendered

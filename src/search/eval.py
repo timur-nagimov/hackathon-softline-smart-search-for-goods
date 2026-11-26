@@ -363,7 +363,9 @@ def render_markdown(report):
             f"scope: {catalogue['scope']}.",
             "",
         ]
-    for name, dataset in report["quality"]["datasets"].items():
+    datasets = report["quality"]["datasets"]
+    for name in sorted(datasets, key=lambda name: (name != "v1", name)):
+        dataset = datasets[name]
         lines += [
             f"## {name}",
             "",
@@ -372,14 +374,16 @@ def render_markdown(report):
             f"population: {dataset['population']}; freeze: {dataset['freeze']}.",
             "",
         ]
-        for split, result in dataset["splits"].items():
+        for split in sorted(dataset["splits"]):
+            result = dataset["splits"][split]
             lines += [
                 f"### {split} ({result['population']} queries)",
                 "",
                 "| System | Observed | Hit@1 | Recall@4 | nDCG@10 | MRR | Empty | ≥4 | Intent |",
                 "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
             ]
-            for system, metrics in result["systems"].items():
+            for system in ("engine", "naive", "website"):
+                metrics = result["systems"][system]
                 a = metrics["aggregate"]
                 lines += [
                     f"| {system} | {a['counts']['observed']}/{a['counts']['queries']} | "
@@ -387,20 +391,23 @@ def render_markdown(report):
                     + " |"
                 ]
             lines += ["", "Per-metric denominators (metric order follows the table):", ""]
-            for system, metrics in result["systems"].items():
+            for system in ("engine", "naive", "website"):
+                metrics = result["systems"][system]
                 lines += [
                     f"- {system}: "
                     + ", ".join(f"{m}={metrics['aggregate']['denominators'][m]}" for m in METRICS)
                 ]
             lines += ["", "Thresholds (engine, with eligible coverage):", ""]
-            for metric, check in result["thresholds"].items():
+            for metric in THRESHOLDS:
+                check = result["thresholds"][metric]
                 lines += [
                     f"- {metric}: {_number(check['value'])}; target {check['target']}; "
                     f"passed={check['passed']}; n={check['denominator']}; "
                     f"coverage={_number(check['coverage'])}"
                 ]
             lines += ["", "Paired comparisons (engine minus baseline):", ""]
-            for system, comparison in result["comparisons"].items():
+            for system in ("naive", "website"):
+                comparison = result["comparisons"][system]
                 lines += [
                     f"- {system}: {comparison['status']}; "
                     f"n={comparison['paired_queries']}; "
@@ -431,7 +438,7 @@ def render_markdown(report):
             lines.append("")
     lines += ["## Latency", "", report["latency"]["policy"], ""]
     if "machine" in report["latency"]:
-        lines += [json.dumps(report["latency"]["machine"], ensure_ascii=False), ""]
+        lines += [json.dumps(report["latency"]["machine"], ensure_ascii=False, sort_keys=True), ""]
     for name in ("engine_search", "engine_suggest", "route_search", "route_suggest"):
         block = report["latency"][name]
         lines += [
@@ -441,7 +448,7 @@ def render_markdown(report):
         ]
     lines += ["", "## Limitations", ""] + ["- " + s for s in report["quality"]["limitations"]]
     lines += ["", "## Artifacts", ""]
-    for name, data in report["quality"]["artifacts"].items():
+    for name, data in sorted(report["quality"]["artifacts"].items()):
         lines += [f"- `{name}`: SHA256 `{data['sha256']}`, {data['bytes']} bytes"]
     lines += [
         "",

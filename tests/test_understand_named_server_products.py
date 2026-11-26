@@ -60,15 +60,19 @@ def test_a1_novel_synthetic_names_beat_short_generic_category(name, query):
     assert "typo" in result.mechanisms
 
 
-def test_a1_genuine_opc_when_full_catalog_supplied(catalog):
+def test_a1_opc_software_identity(catalog):
     # The small genuine fixture lacks OPC. The synthetic OPC control above runs
     # unconditionally; a full-catalog run checks the actual feed identity too.
     if os.environ.get("SEARCH_NAMED_PRODUCTS"):
-        assert any(p.product_key == "group:436119" for p in catalog)
-        result = understand("OPC Server Simualtor", catalog)
-        assert result.intent == "product"
-        assert keys(result) == {"group:436119"}
-        assert "typo" in result.mechanisms
+        product = next(p for p in catalog if p.product_key == "group:436119")
+        products = catalog
+    else:
+        product = Product("synthetic:opc", "OPC Server Simulator")
+        products = [*catalog, product]
+    result = understand("OPC Server Simualtor", products)
+    assert result.intent == "product"
+    assert keys(result) == {product.product_key}
+    assert "typo" in result.mechanisms
 
 
 @pytest.mark.parametrize("query", ["сервер", "купить сервер", "серверы", "server"])

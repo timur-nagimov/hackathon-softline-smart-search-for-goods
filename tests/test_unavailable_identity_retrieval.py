@@ -231,3 +231,123 @@ def test_a2_a3_platform_marker_typo_does_not_make_a_valid_product_unavailable(
     }
     assert result["results"][0]["relevant"]
     assert result["results"][0]["product_key"] == "synthetic:vm"
+
+
+@pytest.mark.parametrize(("span", "numbers", "expected"), [
+    ("1.7", "1.7", {"version": "1.7"}),
+    ("version 1.7", "1.7", {"version": "1.7"}),
+    ("версии 1.7", "1.7", {"version": "1.7"}),
+    ("2024", "2024", {"year": 2024}),
+    ("version 3", "3", {"version": "3"}),
+    ("версии 3", "3", {"version": "3"}),
+    ("version 1.7 2024", "1.7 2024", {"version": "1.7", "year": 2024}),
+])
+@pytest.mark.parametrize("marker", ["edition", "edtion", "editoin", "editiom"])
+@pytest.mark.parametrize("layout", [False, True])
+def test_a5_numbers_before_genuine_edition_label(entry, span, numbers, expected, marker, layout):
+    products, index = entry
+    query = f"astra linux {span} common {marker}"
+    if layout:
+        query = correct_layout(query, "en_to_ru")
+    response = search(query, products, index)
+    assert_unavailable(response, f"astra linux {numbers} common edition")
+    assert response["understanding"]["constraints"] == {
+        **expected, "os": ["Astra Linux"], "edition": "common edition",
+        "unavailable_identity": f"astra linux {numbers} common edition",
+    }
+    assert suggest(query, products)["products"] == []
+
+
+@pytest.mark.parametrize("marker", ["edition", "edtion", "editoin", "editiom"])
+@pytest.mark.parametrize("preposition", ["на", "on", "под", "under"])
+@pytest.mark.parametrize("layout", [False, True])
+def test_a4_genuine_product_preposition_before_platform(entry, marker, preposition, layout):
+    products, index = entry
+    query = (
+        "Microsoft Office 2024 для дома и бизнеса "
+        f"{preposition} Astra Linux common {marker}"
+    )
+    if layout:
+        query = correct_layout(query, "en_to_ru")
+    response = search(query, products, index)
+    assert response["understanding"]["constraints"] == {
+        "year": 2024, "os": ["Astra Linux"], "os_edition": "common edition",
+    }
+    assert {e["product_key"] for e in response["understanding"]["entities"]} == {"group:391338"}
+    assert response["results"][0]["product_key"] == "group:391338"
+    assert response["results"][0]["relevant"]
+
+
+@pytest.mark.parametrize("fts", [False, True], ids=["memory", "sqlite"])
+@pytest.mark.parametrize(("span", "numbers", "expected"), [
+    ("7.2", "7.2", {"version": "7.2"}),
+    ("version 7.2", "7.2", {"version": "7.2"}),
+    ("версии 9", "9", {"version": "9"}),
+    ("2028", "2028", {"year": 2028}),
+])
+@pytest.mark.parametrize("edition", ["common", "basic"])
+@pytest.mark.parametrize("layout", [False, True])
+def test_a5_neutral_numbers_before_edition(neutral, fts, span, numbers, expected, edition, layout):
+    products, index, knowledge = neutral
+    family = products[0].name.removesuffix(" Basic Edition")
+    query = f"{family} {span} {edition} edtion"
+    if layout:
+        query = correct_layout(query, "en_to_ru")
+    response = search(query, products, index if fts else None, knowledge)
+    constraints = response["understanding"]["constraints"]
+    assert constraints.items() >= expected.items()
+    assert constraints["edition"] == f"{edition} edition"
+    if edition == "common" or "year" in expected:
+        assert_unavailable(response, f"{family} {numbers} {edition} edition")
+    else:
+        assert "unavailable_identity" not in constraints
+        assert response["results"][0]["product_key"] == products[0].product_key
+        assert response["results"][0]["relevant"]
+
+
+def add_synthetic_os_source(knowledge):
+    path = knowledge / "aliases.yaml"
+    path.write_text(path.read_text() + (
+        "  - id: synthetic-platform\n    type: alias\n"
+        "    source: astra linux\n    target: family:Astra Linux\n"
+        "    direction: source_to_target\n    source_url: catalog\n"
+        "    verified_on: '2026-11-26'\n    verified_by: synthetic-test\n"
+        "    evidence_status: proposed\n    scope: Synthetic context test only\n"
+        "    note: Synthetic regression vocabulary\n"
+    ))
+
+
+@pytest.mark.parametrize("fts", [False, True], ids=["memory", "sqlite"])
+@pytest.mark.parametrize("label", ["for Home and for Business", "для дома и для бизнеса"])
+@pytest.mark.parametrize("preposition", ["на", "on"])
+@pytest.mark.parametrize("layout", [False, True])
+def test_a4_neutral_multiple_clauses_preserve_product(neutral, fts, label, preposition, layout):
+    products, index, knowledge = neutral
+    add_synthetic_os_source(knowledge)
+    family = products[0].name.removesuffix(" Basic Edition")
+    product = products[1]
+    product.name = f"{family} 2024 {label}"
+    with sqlite3.connect(index / "search.sqlite3") as db:
+        db.execute("UPDATE products_fts SET name=? WHERE product_key=?",
+                   (product.name, product.product_key))
+    query = (f"{product.name} new license for 7 users on 2 years "
+             f"{preposition} Astra Linux common edtion")
+    if layout:
+        query = correct_layout(query, "en_to_ru")
+    response = search(query, products, index if fts else None, knowledge)
+    assert response["understanding"]["constraints"] == {
+        "year": 2024, "license_type": "new", "users": 7, "duration_months": 24,
+        "os": ["Astra Linux"], "os_edition": "common edition",
+    }
+    assert {e["product_key"] for e in response["understanding"]["entities"]} == {product.product_key}
+    assert response["results"][0]["product_key"] == product.product_key
+    assert response["results"][0]["relevant"]
+
+
+@pytest.mark.parametrize("tail", ["7", "7.2 unrelated", "2028 unknown", "version 9 noisy"])
+def test_a5_unrecognized_context_is_not_a_marker_correction(neutral, tail):
+    products, _, knowledge = neutral
+    family = products[0].name.removesuffix(" Basic Edition")
+    result = understand(f"{family} {tail} common edtion", products, knowledge)
+    assert "edition" not in result.constraints
+    assert "os_edition" not in result.constraints

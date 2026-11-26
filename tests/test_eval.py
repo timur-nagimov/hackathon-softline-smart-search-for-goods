@@ -395,7 +395,7 @@ def test_route_latency_uses_real_index_lifespan_not_injected_memory_mode(tmp_pat
     monkeypatch.setattr("search.api.create_app", observe_factory)
     products = load_products(index)
     timing = measure_latency(products, index, project_path("knowledge"), ["AnyDesk"], 1)
-    assert apps[0].state.index == index
+    assert apps[0].state.index == (index / "products.json").resolve(strict=True).parent
     assert apps[0].state.catalog["fixture"] is False
     assert apps[0].state.catalog["count"] == len(products)
     assert timing["route_search"]["status"] == "measured"

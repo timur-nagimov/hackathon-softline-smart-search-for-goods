@@ -1,4 +1,4 @@
-/* Runtime data comes only from /search and /suggest. */
+/* Product, suggestion and selected-SKU evidence comes from the API. */
 'use strict';
 (() => {
   const $ = id => document.getElementById(id);
@@ -22,6 +22,19 @@
   const price = (value, currency = 'RUR') => typeof value === 'number' && Number.isFinite(value) && value > 0
     ? `${new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 2}).format(value)} ${['RUR', 'RUB'].includes(currency) ? '₽' : currency}`
     : 'Цена по запросу';
+  const absentNotes = new Set(['', '-', '–', '—', 'n/a', 'другое или отсутствует',
+    'не определено', 'не определен', 'не определена', 'не указано']);
+  function salesNotes(variant) {
+    const source = variant?.raw_fields?.fields?.sales_notes;
+    if (!Array.isArray(source)) return null;
+    const notes = source.filter(note => typeof note === 'string' && !absentNotes.has(note.trim().toLowerCase()));
+    if (!notes.length) return null;
+    const block = el('div', undefined, 'sales-notes');
+    const list = el('ul');
+    for (const note of notes) list.append(el('li', note));
+    block.append(el('strong', 'Условия продажи'), list);
+    return block;
+  }
   function picture(value, name, small = false) {
     const missing = el('span', 'Нет фото', 'picture missing-picture');
     const url = safeURL(value);
@@ -122,12 +135,46 @@
       }
     }
   }
-  function card(product) {
+  function productMatchReason(product, search, originalReason) {
+    // The fallback explains the product's identity, including absent names and
+    // conflicting editions. It carries no selected-SKU suitability claim.
+    if (product.relevant === false) return originalReason;
+    const scores = product.score_components || {};
+    if (scores.identity > 0) {
+      const entity = (search.entities || []).find(row => row.product_key === product.product_key
+        || (row.kind === 'category' && row.product_keys?.includes(product.product_key))
+        || (row.kind === 'vendor' && row.vendor === product.vendor));
+      if (entity?.kind === 'successor') return `«${product.name}» — преемник продукта «${entity.matched}». Проверьте редакцию и условия перехода.`;
+      if (entity?.evidence_status === 'proposed') {
+        const interpretation = `«${product.name}» — предложенная интерпретация запроса «${entity.matched}».`;
+        return entity.scope ? `${interpretation} ${entity.scope}` : interpretation;
+      }
+      if (entity?.mechanism === 'former_name') return `Поиск учёл прежнее название «${entity.matched}» для товара «${product.name}».`;
+      const source = (product.sources || []).find(row => row.to === product.product_key && row.from);
+      if (source) return `В словаре «${source.from}» указывает на товар «${product.name}».`;
+      if (scores.intent > 0) return `Товар «${product.name}» найден по запрошенной категории.`;
+      return `Поиск связал запрос с товаром «${product.name}».`;
+    }
+    if (scores.full_text > 0) return `Товар «${product.name}» найден по тексту каталога.`;
+    return `Товар «${product.name}» в результатах поиска.`;
+  }
+  function card(product, search) {
     const node = el('article', undefined, 'card'); node.dataset.productKey = product.product_key;
     const top = el('div', undefined, 'product-top'), imageSlot = el('div');
     top.append(imageSlot, el('h3', product.name)); node.append(top);
-    node.append(el('p', product.explanation || product.reason || '', 'reason'));
-    if (product.reason && product.explanation && product.reason !== product.explanation) node.append(el('p', product.reason, 'reason'));
+    const originalReason = product.explanation || product.reason || '';
+    const reason = el('p', originalReason, 'reason');
+    node.append(reason);
+    const additionalReason = product.reason && product.reason !== originalReason
+      ? el('p', product.reason, 'reason') : null;
+    if (additionalReason) node.append(additionalReason);
+    const requested = Object.entries(search?.constraints || {}).filter(([key]) => Object.hasOwn(constraintLabels, key));
+    const checkConstraints = Boolean(search && (requested.length || Object.keys(product.constraint_status || {}).length));
+    const selectionClaims = el('div');
+    if (checkConstraints) {
+      selectionClaims.setAttribute('aria-live', 'polite');
+      node.append(selectionClaims);
+    }
     if (product.caveats) node.append(el('p', Array.isArray(product.caveats) ? product.caveats.join('; ') : product.caveats, 'reason'));
     if (product.caveat) node.append(el('p', product.caveat, 'reason'));
     evidence(node, product);
@@ -148,18 +195,32 @@
         (product.variants || []).find(v => v.sku === product.selected_sku)?.currency), badge]);
     }
     const variants = product.variants || [];
-    const details = el('div', undefined, 'parameters'), amount = el('p', undefined, 'price');
+    const details = el('div', undefined, 'parameters'), priceBlock = el('div');
     const linkSlot = el('div', undefined, 'product-link');
     const cardSearchSerial = searchSerial;
+    const canHaveDiscount = variant => variant.available === true && Number.isFinite(variant.price) && variant.price > 0;
     let selectionSerial = 0, selectionController;
-    async function refreshDiscount(variant, serial) {
+    async function refreshSelection(variant, serial) {
       selectionController = new AbortController();
       try {
-        const response = await fetch(`/variant-badges?${new URLSearchParams({product_key: product.product_key, sku: variant.sku})}`, {signal: selectionController.signal});
+        const params = new URLSearchParams({product_key: product.product_key, sku: variant.sku});
+        if (checkConstraints) params.set('q', search.query);
+        const response = await fetch(`/variant-badges?${params}`, {signal: selectionController.signal});
         if (!response.ok) return;
         const data = await response.json();
         if (serial !== selectionSerial || cardSearchSerial !== searchSerial || !node.isConnected
-            || data.product_key !== product.product_key || data.sku !== variant.sku) return;
+            || data.product_key !== product.product_key || data.sku !== variant.sku
+            || (checkConstraints && data.query !== undefined && data.query !== search.query)) return;
+        if (checkConstraints && data.query === search.query) {
+          for (const [key, value] of requested) {
+            const verdict = data.constraint_status?.[key];
+            if (typeof verdict !== 'string' || !Object.hasOwn(selectionLabels, verdict)) continue;
+            const claim = el('p', `${constraintLabels[key]} «${constraintValue(value)}» — ${selectionLabels[verdict]}.`, 'reason sku-constraint');
+            claim.dataset.constraint = key; claim.dataset.status = verdict;
+            selectionClaims.append(claim);
+          }
+        }
+        if (!canHaveDiscount(variant)) return;
         for (const badge of data.badges || []) {
           const c = badge.conditions;
           if (badge.evidence_status !== 'feed' || badge.sku !== variant.sku
@@ -168,12 +229,17 @@
               || c.oldprice !== variant.oldprice || !(c.oldprice > c.price && c.price > 0)) continue;
           renderBadge(badge, selectionBadges, variant.currency);
         }
-      } catch { /* Missing selection evidence leaves the badge absent. */ }
+      } catch { /* Unverified claims stay absent. */ }
     }
-    function selectVariant(variant) {
+    function selectVariant(variant, explicit = false) {
       const selected = variant || product;
       const serial = ++selectionSerial;
-      selectionController?.abort(); selectionBadges.replaceChildren();
+      selectionController?.abort(); selectionBadges.replaceChildren(); selectionClaims.replaceChildren();
+      const changed = Boolean(variant && variant.sku !== product.selected_sku);
+      if (checkConstraints) {
+        reason.textContent = changed ? productMatchReason(product, search, originalReason) : originalReason;
+        if (additionalReason) additionalReason.hidden = changed;
+      }
       // The API verified badges for its selected SKU. Do not carry those claims
       // onto a different licence without matching SKU evidence.
       badgeNodes.forEach(([badgeNode, badge]) => {
@@ -181,10 +247,11 @@
         badgeNode.hidden = Boolean(variant && boundSku !== variant.sku)
           || (badge.evidence_status === 'feed' && (!badge.date || variant?.available === false));
       });
-      if (variant && variant.sku !== product.selected_sku && variant.available
-          && Number.isFinite(variant.price) && variant.price > 0) refreshDiscount(variant, serial);
+      if (explicit && changed && (checkConstraints || canHaveDiscount(variant))) refreshSelection(variant, serial);
       imageSlot.replaceChildren(picture(selected.picture || product.picture, product.name));
-      amount.textContent = price(selected.price, selected.currency);
+      priceBlock.replaceChildren(el('p', price(selected.price, selected.currency), 'price'));
+      const notes = salesNotes(variant);
+      if (notes) priceBlock.append(notes);
       details.textContent = (selected.params || []).map(p => `${p.name}: ${p.value}${p.unit ? ` ${p.unit}` : ''}`).join('\n');
       if (variant) details.append(document.createTextNode(`${details.textContent ? '\n' : ''}SKU: ${variant.sku} · ${variant.available ? 'В наличии' : 'Наличие уточняется'}`));
       const url = safeURL(selected.url);
@@ -197,10 +264,10 @@
       select.setAttribute('aria-label', `${label.textContent}: ${product.name}`);
       variants.forEach((variant, index) => { const option = el('option', variant.name || variant.sku); option.value = String(index); select.append(option); });
       const selectedIndex = Math.max(0, variants.findIndex(v => v.sku === product.selected_sku));
-      select.value = String(selectedIndex); select.addEventListener('change', () => selectVariant(variants[Number(select.value)]));
+      select.value = String(selectedIndex); select.addEventListener('change', () => selectVariant(variants[Number(select.value)], true));
       label.append(select); node.append(label); selectVariant(variants[selectedIndex]);
     } else selectVariant(null);
-    node.append(details, amount, linkSlot); return node;
+    node.append(details, priceBlock, linkSlot); return node;
   }
   function siteObservation(row) {
     const node = el('article', undefined, 'card site-observation');
@@ -214,7 +281,7 @@
     }
     return node;
   }
-  function renderCards(target, products, seen, site = false) {
+  function renderCards(target, products, seen, site = false, search = null) {
     const groups = new Map();
     const observations = new Set();
     for (const product of products || []) {
@@ -234,12 +301,14 @@
     for (const [section, items] of groups) {
       const group = el('section', undefined, 'result-section'), cards = el('div', undefined, 'cards');
       group.append(el('h2', section), cards);
-      items.forEach(product => cards.append(product.product_key ? card(product) : siteObservation(product)));
+      items.forEach(product => cards.append(product.product_key ? card(product, search) : siteObservation(product)));
       target.append(group);
     }
   }
   const intents = {product: 'продукт', vendor: 'вендор', hardware_category: 'оборудование', software_category: 'категория ПО', task: 'задача', unknown: 'не определено'};
   const constraintLabels = {version: 'Версия', year: 'Год', edition: 'Редакция', os_edition: 'Редакция ОС', duration_months: 'Срок, мес.', users: 'Пользователи', devices: 'Устройства', os: 'ОС', license_type: 'Тип лицензии'};
+  const selectionLabels = {match: 'выбранный вариант соответствует запросу', conflict: 'выбранный вариант не соответствует запросу', unknown: 'соответствие выбранного варианта не подтверждено'};
+  const constraintValue = value => Array.isArray(value) ? value.join(', ') : value === 'renewal' ? 'продление' : value === 'new' ? 'новая' : value;
   const mechanismLabels = {normalization: 'нормализация', alias: 'алиас', slang: 'жаргон', former_name: 'бывшее название', layout: 'раскладка', translit: 'транслитерация', morphology: 'морфология', typo: 'опечатка', exact: 'точное совпадение'};
   async function runSearch() {
     if (composing) return;
@@ -261,7 +330,9 @@
         status.textContent = `Выдача сайта недоступна: ${baseline?.reason || 'нет подтверждённого сохранённого снимка для этого запроса'}.`;
         evidence(status, baseline); return;
       }
-      const seen = new Set(); renderCards($('results'), data.results, seen, mode === 'site');
+      const seen = new Set();
+      const cardSearch = mode === 'smart' ? {...data.understanding, query: q} : null;
+      renderCards($('results'), data.results, seen, mode === 'site', cardSearch);
       const count = $('results').querySelectorAll('.card').length;
       renderCards($('recommendations'), data.recommendations, seen);
       $('recommendations').hidden = !$('recommendations').childElementCount;
@@ -274,7 +345,7 @@
         box.append(el('p', `Поняли запрос: ${u.normalized || q} · Намерение: ${intents[u.intent] || u.intent || 'не определено'}`));
         // Retrieval identity metadata is not a licence/SKU requirement.
         const constraints = Object.entries(u.constraints || {}).filter(([key]) => key !== 'unavailable_identity');
-        if (constraints.length) box.append(el('p', `Ограничения: ${constraints.map(([k,v]) => `${constraintLabels[k] || k}: ${Array.isArray(v) ? v.join(', ') : v === 'renewal' ? 'продление' : v === 'new' ? 'новая' : v}`).join('; ')}`));
+        if (constraints.length) box.append(el('p', `Ограничения: ${constraints.map(([k,v]) => `${constraintLabels[k] || k}: ${constraintValue(v)}`).join('; ')}`));
         if (u.mechanisms?.length) box.append(el('p', `Механизмы: ${u.mechanisms.map(value => mechanismLabels[value] || value).join(', ')}`));
         (u.sources || []).forEach(source => evidence(box, source));
       }

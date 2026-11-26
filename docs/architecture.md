@@ -186,16 +186,31 @@ evidence for other variants. Unavailable SKUs, invalid prices, missing/invalid/f
 catalogue dates or non-HTTP source URLs yield an empty badges list. Feed badges
 include additive `sku`, original SKU URL, catalogue observation date and
 `conditions: {sku, price, oldprice}`. No request date is substituted for provenance.
-Existing search/variant payloads remain unchanged; future selection-specific
-fields may be added to this response without changing those contracts.
 
-The browser uses this endpoint only on an explicit change away from the search
-card's initially selected SKU, with at most one request per change and no variant
-fan-out. It removes prior selection evidence immediately, aborts the preceding
-request, and guards responses with both selection and search serials plus product
-and SKU identity. Failed/missing evidence stays hidden. Returning to the original
-SKU restores only its original verified badges. Other badge types retain their
-independent SKU binding and are never inferred from a feed discount.
+An optional `q` asks how this SKU fits the original search. The response then
+includes `query` (the exact submitted string) and `constraint_status`, keyed by
+the interpreted requirements. Each value is `match`, `conflict` or `unknown`,
+using the same per-SKU evaluator as ranking. Missing metadata yields `unknown`.
+The internal `unavailable_identity` flag controls retrieval and is omitted.
+These verdicts describe the selected licence, independently of its price, stock,
+discount eligibility and the relevance of the product to the search.
+
+Each application instance keeps the constraints from its 128 most recent distinct
+smart search strings. An explicit selection reuses that interpretation when
+available. A direct request or an evicted query uses the query interpreter for
+the current catalogue snapshot. Only the requested SKU is evaluated. Neither
+path runs product ranking. Omitting `q` returns the original three-field badge
+response.
+
+The browser requests selection evidence when a shopper picks another variant.
+For a ranked card with licence requirements it sends the query that produced the
+displayed results. Editing the search box clears the earlier cards. While waiting,
+the card shows the product-level reason and clears claims tied to the previous
+SKU. It makes at most one request per change. The response must still refer to
+the current search, card and selection. A failed request leaves unverified claims
+hidden. Reselecting the originally ranked SKU restores its original explanation
+and badges. Recommendation reasons and their source dates refer to the product
+relationship. Discount badges have their own SKU, price, source and date checks.
 
 The API owner supplies FastAPI `search.api`, GET `/`, `/search?q=`, `/suggest?q=` and unbuilt
 web assets. Search/suggest HTTP responses use the contracts above. Tests inject fixture

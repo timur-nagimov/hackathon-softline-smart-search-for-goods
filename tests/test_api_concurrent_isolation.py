@@ -62,7 +62,7 @@ def fixture_index(tmp_path_factory):
 def client(fixture_index, tmp_path):
     index, original, _, _ = fixture_index
     with TestClient(create_app(index_dir=index, baseline_dir=tmp_path / "baseline")) as client:
-        assert client.app.state.index == index
+        assert client.app.state.index == (index / "products.json").resolve(strict=True).parent
         assert client.app.state.products == original
         yield client
 

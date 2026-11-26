@@ -7,13 +7,14 @@ import argparse
 import hashlib
 import json
 from collections import Counter, defaultdict
+from decimal import Decimal
 from html import escape
 from pathlib import Path
 
 from search import project_path
 from search.build import load_products
 from search.catalog_audit import POPULATIONS, audit_catalog
-from search.effect import effect_scenarios
+from search.effect import catalogue_effect_scenarios
 from search.metrics import METRICS
 
 SYSTEMS = ("naive", "website", "engine")
@@ -303,24 +304,36 @@ def _financial_section(model):
     assumptions, prices = model["assumptions"], model["prices"]
     body = (
         "<p>Сценарная модель, не измерение и не обещание роста выручки. "
-        "Среднее положительных цен вариантов каталога — прокси корзины, "
+        "Среднее положительных непротиворечивых цен уникальных SKU — прокси корзины, "
         "не фактический средний чек. Нулевые и неизвестные цены исключены; "
-        "восстановление и конверсия являются допущениями.</p>")
+        "каждый SKU учитывается один раз во всех продуктах. SKU с противоречивой "
+        "ценой или валютой исключены. RUB и RUR считаются обозначениями рубля, "
+        "конвертации валют нет; восстановление и конверсия являются допущениями.</p>")
+    population = model["catalogue_price_population"]
     body += _table(["Допущение / показатель", "Значение"], [
         ("Поисков в день (SPEC)", assumptions["searches_per_day"]),
         ("Доля неудачных (SPEC)", f"{assumptions['failure_rate']:.0%}"),
         ("Конверсия восстановленных (SPEC)",
          " … ".join(f"{value:.0%}" for value in assumptions["conversion_range"])),
         ("Горизонт, дней", assumptions["days"]),
-        ("Всего цен вариантов", prices["total_count"]),
-        ("Положительных цен", prices["known_count"]),
-        ("Исключено неизвестных/нулевых", prices["excluded_unknown_count"]),
+        ("Исходных строк вариантов", population["raw_row_count"]),
+        ("Повторных строк SKU (сверх первой)", population["duplicate_row_count"]),
+        ("Уникальных SKU (знаменатель)", prices["total_count"]),
+        ("SKU с положительной непротиворечивой ценой", prices["known_count"]),
+        ("SKU только с неизвестной/нулевой ценой", prices["excluded_unknown_count"]),
+        ("SKU исключено из-за конфликтов", prices["excluded_conflict_count"]),
         ("Средняя цена / прокси корзины, RUB", prices["mean"]),
         ("Медианная цена, RUB", prices["median"]),
         ("Неудачных запросов в день (модель)", model["daily_failed_queries"])])
 
     def bounds(value):
-        return "Недоступно" if value is None else f"{value['low']:.2f} … {value['high']:.2f}"
+        def money(amount):
+            text = format(Decimal(str(amount)), "f")
+            whole, _, fraction = text.partition(".")
+            return whole + "." + fraction.ljust(2, "0")
+
+        return ("Недоступно" if value is None
+                else f"{money(value['low'])} … {money(value['high'])}")
 
     body += _table([
         "Допущение восстановления", "Восстановлено/день", "Заказы/день", "Заказы/период",
@@ -337,10 +350,7 @@ def render_report(products, metrics=None, *, source_population="unspecified", so
     """Render escaped HTML; missing evidence remains visibly unavailable."""
     audit = audit_catalog(products, source_population=source_population,
                           source_metadata=source_metadata)
-    variants = [v for p in products for v in p.variants]
-    if {v.currency for v in variants if v.price is not None} - {"RUB", "RUR"}:
-        raise ValueError("Report requires RUB/RUR prices; conversion is not modeled")
-    model = effect_scenarios(v.price for v in variants)
+    model = catalogue_effect_scenarios(products)
     splits = _splits(metrics)
     failures = _failures(splits)
     sections = [

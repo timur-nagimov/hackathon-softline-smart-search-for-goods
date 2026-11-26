@@ -7,6 +7,7 @@ import os
 from contextlib import asynccontextmanager
 from copy import deepcopy
 from pathlib import Path
+from threading import Lock
 from typing import Annotated, Literal
 
 from fastapi import FastAPI, HTTPException, Query
@@ -21,6 +22,8 @@ from search.models import Product
 from search.recommend import recommend
 
 QueryText = Annotated[str, Query(max_length=1000, pattern=r"^[^\x00-\x08\x0b\x0c\x0e-\x1f]*$")]
+
+_RECENT_QUERY_LIMIT = 128
 
 
 def _site_response(query: str, root: Path) -> dict:
@@ -103,8 +106,11 @@ def create_app(
             label, fixture = "Переданный снимок каталога", False
         elif chosen is not None or (default / "products.json").exists():
             path = project_path(chosen) if chosen is not None else default
-            snapshot = load_products(path)
-            index = path if path.is_dir() else path.parent
+            # Pin before loading JSON: the public directory's .current pointer
+            # can move during startup or between subsequent FTS reads.
+            product_file = (path / "products.json" if path.is_dir() else path).resolve(strict=True)
+            snapshot = load_products(product_file)
+            index = product_file.parent
             # A JSON export is a supported snapshot; FTS is optional for in-memory rank.
             if not (index / "search.sqlite3").is_file():
                 index = None
@@ -116,6 +122,9 @@ def create_app(
         app.state.products = snapshot
         app.state.catalog = {"label": label, "fixture": fixture, "count": len(snapshot)}
         app.state.by_key = {p.product_key: p for p in snapshot}
+        # Reuse the original interpretation when a shopper chooses another licence.
+        app.state.query_constraints = {}
+        app.state.constraints_lock = Lock()
         app.state.search = search
         app.state.suggest = suggest
         app.state.index = index
@@ -154,6 +163,12 @@ def create_app(
         response = app.state.search(
             q, app.state.products, index_dir=app.state.index, knowledge_dir=knowledge
         )
+        recent = app.state.query_constraints
+        with app.state.constraints_lock:
+            recent.pop(q, None)
+            recent[q] = deepcopy(response["understanding"]["constraints"])
+            if len(recent) > _RECENT_QUERY_LIMIT:
+                del recent[next(iter(recent))]
         matched = [card["product_key"] for card in response["results"] if card.get("relevant")]
         if not response.get("recommendations"):
             response["recommendations"] = recommend(q, app.state.products, matched, knowledge)
@@ -174,16 +189,30 @@ def create_app(
         return app.state.suggest(q, app.state.products, knowledge_dir=knowledge)
 
     @app.get("/variant-badges")
-    def variant_badges_endpoint(product_key: QueryText, sku: QueryText):
+    def variant_badges_endpoint(product_key: QueryText, sku: QueryText, q: QueryText | None = None):
         product = app.state.by_key.get(product_key)
         variant = next((v for v in product.variants if v.sku == sku), None) if product else None
         if variant is None:
             raise HTTPException(404, "Product or SKU not found")
-        return {
+        result = {
             "product_key": product_key,
             "sku": sku,
             "badges": selected_feed_badges(product, variant),
         }
+        if q is not None:
+            from search.rank import _constraint_status
+            from search.understand import understand
+
+            with app.state.constraints_lock:
+                constraints = app.state.query_constraints.get(q)
+            if constraints is None:
+                # Direct links and evicted queries use the same interpreter as search.
+                constraints = understand(q, app.state.products, knowledge).constraints
+            sku_constraints = {
+                key: value for key, value in constraints.items() if key != "unavailable_identity"
+            }
+            result.update(query=q, constraint_status=_constraint_status(variant, sku_constraints))
+        return result
 
     return app
 

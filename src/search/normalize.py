@@ -46,16 +46,39 @@ _RU_LATIN = {
 }
 
 
-def normalize(text: str) -> str:
-    """Split separators while preserving dotted numeric versions and years."""
+# Keep reusable source strings, never catalogue identities or mutable results.
+# Both dimensions are bounded: unusually long inputs are computed without retention.
+_MAX_CACHE_TEXT_LENGTH = 512
+_NORMALIZE_CACHE_SIZE = 32768
+_COMPACT_CACHE_SIZE = 16384
+
+
+def _normalize(text: str) -> str:
     text = unicodedata.normalize("NFKC", text).casefold().replace("ё", "е")
     # Keep the word alternative from consuming the first component of CSP5.0.
     text = _VERSION_BOUNDARY.sub(" ", text)
     return " ".join(token.replace(",", ".") for token in _TOKENS.findall(text))
 
 
+_normalize_cached = lru_cache(maxsize=_NORMALIZE_CACHE_SIZE)(_normalize)
+
+
+def normalize(text: str) -> str:
+    """Split separators while preserving dotted numeric versions and years."""
+    if type(text) is str and len(text) <= _MAX_CACHE_TEXT_LENGTH:
+        return _normalize_cached(text)
+    return _normalize(text)
+
+
+@lru_cache(maxsize=_COMPACT_CACHE_SIZE)
+def _compact_cached(text: str) -> str:
+    return normalize(text).replace(" ", "")
+
+
 def compact(text: str) -> str:
     """Comparison key for joined/split names, never a replacement display name."""
+    if type(text) is str and len(text) <= _MAX_CACHE_TEXT_LENGTH:
+        return _compact_cached(text)
     return normalize(text).replace(" ", "")
 
 

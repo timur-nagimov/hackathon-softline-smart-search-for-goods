@@ -159,12 +159,22 @@ def browser_check():
                     results=[],
                     recommendations=[],
                     baseline={
-                        "status": "unavailable",
+                        "status": "unavailable_no_snapshot",
                         "reason": "robots: нет ручного снимка",
                         "date": "2026-11-26",
                         "source": "https://example.invalid/robots.txt",
                     },
                 )
+                if q in ("cached", "cached-empty"):
+                    data["baseline"].update(status="available", original_status="ok")
+                    if q == "cached":
+                        data["results"] = [
+                            {
+                                "product_key": None,
+                                "name": "Synthetic страница <script>window.pwned=1</script>",
+                                "url": "https://example.invalid/original",
+                            }
+                        ]
         else:
             route.abort()
             return
@@ -229,6 +239,22 @@ def browser_check():
             expect(page.locator("#status")).to_contain_text("Выдача сайта недоступна")
             expect(page.locator("#status")).to_contain_text("2026-11-26")
             assert calls[-1] == ("Synthetic запрос", "site")
+            query.fill("cached")
+            query.press("Enter")
+            expect(page.locator("#results .site-observation")).to_have_count(1)
+            observation = page.locator(".site-observation")
+            expect(observation).to_contain_text("не сопоставлено с каталогом")
+            expect(observation.locator("a")).to_have_attribute(
+                "href", "https://example.invalid/original"
+            )
+            assert observation.locator("select, .price").count() == 0
+            assert observation.get_attribute("data-product-key") is None
+            assert page.evaluate("window.pwned") is None
+            expect(page.locator("#status")).to_contain_text("2026-11-26")
+            query.fill("cached-empty")
+            query.press("Enter")
+            expect(page.locator("#status")).to_contain_text("0 наблюдений")
+            assert "недоступна" not in page.locator("#status").inner_text()
             page.locator('input[value="smart"]').check()
             expect(page.locator("#results .card")).to_have_count(4)
             query.fill("escape")

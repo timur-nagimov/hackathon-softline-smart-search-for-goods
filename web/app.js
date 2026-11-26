@@ -33,7 +33,7 @@
   function evidence(parent, record) {
     if (!record) return;
     const line = el('span', undefined, 'evidence');
-    const source = record.source || record.url;
+    const source = record.source;
     if (source) {
       const url = safeURL(source);
       const label = url ? el('a', source) : el('span', source);
@@ -144,21 +144,45 @@
     } else selectVariant(null);
     node.append(details, amount, linkSlot); return node;
   }
-  function renderCards(target, products, seen) {
+  function siteObservation(row) {
+    const node = el('article', undefined, 'card site-observation');
+    node.append(el('h3', row.name), el('p', 'Наблюдение сайта · не сопоставлено с каталогом', 'reason'));
+    if (row.explanation) node.append(el('p', row.explanation, 'reason'));
+    evidence(node, row);
+    const url = safeURL(row.url);
+    if (url) {
+      const link = el('a', 'Открыть исходную страницу ↗', 'product-link');
+      link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer'; node.append(link);
+    }
+    return node;
+  }
+  function renderCards(target, products, seen, site = false) {
     const groups = new Map();
+    const observations = new Set();
     for (const product of products || []) {
-      if (!product.product_key || seen.has(product.product_key)) continue;
-      seen.add(product.product_key);
-      const section = product.section || 'Связанные решения';
+      if (!product.product_key) {
+        if (!site || !product.name) continue;
+        const identity = JSON.stringify([product.name, product.url]);
+        if (observations.has(identity)) continue;
+        observations.add(identity);
+      } else {
+        if (seen.has(product.product_key)) continue;
+        seen.add(product.product_key);
+      }
+      const section = product.section || (site ? 'Сохранённая выдача сайта' : 'Связанные решения');
       if (!groups.has(section)) groups.set(section, []);
       groups.get(section).push(product);
     }
     for (const [section, items] of groups) {
       const group = el('section', undefined, 'result-section'), cards = el('div', undefined, 'cards');
-      group.append(el('h2', section), cards); items.forEach(product => cards.append(card(product))); target.append(group);
+      group.append(el('h2', section), cards);
+      items.forEach(product => cards.append(product.product_key ? card(product) : siteObservation(product)));
+      target.append(group);
     }
   }
   const intents = {product: 'продукт', vendor: 'вендор', hardware_category: 'оборудование', software_category: 'категория ПО', task: 'задача', unknown: 'не определено'};
+  const constraintLabels = {version: 'Версия', year: 'Год', duration_months: 'Срок, мес.', users: 'Пользователи', devices: 'Устройства', os: 'ОС', license_type: 'Тип лицензии'};
+  const mechanismLabels = {normalization: 'нормализация', alias: 'алиас', slang: 'жаргон', former_name: 'бывшее название', layout: 'раскладка', translit: 'транслитерация', morphology: 'морфология', typo: 'опечатка', exact: 'точное совпадение'};
   async function runSearch() {
     cancelSuggestions();
     const serial = ++searchSerial, q = input.value.trim();
@@ -174,20 +198,23 @@
       const data = await response.json();
       if (serial !== searchSerial) return;
       const baseline = data.baseline;
-      if (mode === 'site' && baseline && baseline.status !== 'available') {
-        status.textContent = `Выдача сайта недоступна: ${baseline.reason || 'нет сохранённого снимка для этого запроса'}.`;
+      if (mode === 'site' && (!baseline || baseline.status !== 'available')) {
+        status.textContent = `Выдача сайта недоступна: ${baseline?.reason || 'нет подтверждённого сохранённого снимка для этого запроса'}.`;
         evidence(status, baseline); return;
       }
-      const seen = new Set(); renderCards($('results'), data.results, seen); const count = seen.size;
+      const seen = new Set(); renderCards($('results'), data.results, seen, mode === 'site');
+      const count = $('results').querySelectorAll('.card').length;
       renderCards($('recommendations'), data.recommendations, seen);
       $('recommendations').hidden = !$('recommendations').childElementCount;
-      status.textContent = count ? `«${data.query || q}» · ${count} продуктов${mode === 'site' ? ' · сохранённая выдача сайта' : ''}` : 'Продукты не найдены. Попробуйте другое название или задачу.';
+      status.textContent = mode === 'site'
+        ? `«${data.query || q}» · Сохранённая выдача сайта: ${count} наблюдений`
+        : count ? `«${data.query || q}» · ${count} продуктов` : 'Продукты не найдены. Попробуйте другое название или задачу.';
       if (baseline) evidence(status, baseline);
       if (data.understanding && mode === 'smart') {
         const u = data.understanding, box = $('understanding'); box.hidden = false;
         box.append(el('p', `Поняли запрос: ${u.normalized || q} · Намерение: ${intents[u.intent] || u.intent || 'не определено'}`));
-        if (Object.keys(u.constraints || {}).length) box.append(el('p', `Ограничения: ${Object.entries(u.constraints).map(([k,v]) => `${k}: ${Array.isArray(v) ? v.join(', ') : v}`).join('; ')}`));
-        if (u.mechanisms?.length) box.append(el('p', `Механизмы: ${u.mechanisms.join(', ')}`));
+        if (Object.keys(u.constraints || {}).length) box.append(el('p', `Ограничения: ${Object.entries(u.constraints).map(([k,v]) => `${constraintLabels[k] || k}: ${Array.isArray(v) ? v.join(', ') : v === 'renewal' ? 'продление' : v === 'new' ? 'новая' : v}`).join('; ')}`));
+        if (u.mechanisms?.length) box.append(el('p', `Механизмы: ${u.mechanisms.map(value => mechanismLabels[value] || value).join(', ')}`));
         (u.sources || []).forEach(source => evidence(box, source));
       }
     } catch (error) {
@@ -210,7 +237,7 @@
         : (active + (event.key === 'ArrowDown' ? 1 : choices.length - 1)) % choices.length);
     } else if (event.key === 'Enter' && active >= 0) { event.preventDefault(); choose(active); }
   });
-  input.addEventListener('blur', closeSuggestions);
+  input.addEventListener('blur', cancelSuggestions);
   $('search-form').addEventListener('submit', event => { event.preventDefault(); runSearch(); });
   document.querySelectorAll('input[name="mode"]').forEach(radio => radio.addEventListener('change', runSearch));
 })();

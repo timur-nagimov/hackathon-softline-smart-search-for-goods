@@ -7,18 +7,24 @@ submission, suggestion selection or mode changes. It sends the same input in bot
 Runtime assets contain no fixture products, cached results or fallback search implementation.
 
 Search, suggestion, variant and evidence fields follow `docs/architecture.md`.
-The proposed site evidence wrapper for API integration is:
+The agreed site evidence wrapper for API integration is:
 
 ```json
 {"query":"…","results":[],"recommendations":[],"baseline":{
   "status":"unavailable_no_snapshot","reason":"Нет ручного снимка",
-  "source":"https://store.softline.ru/robots.txt","date":"2026-11-26"
+  "source":"https://store.softline.ru/robots.txt","date":"2026-11-26",
+  "original_status":"unavailable_no_snapshot"
 }}
 ```
 
 `baseline.status == "available"` means a genuine saved result; all other supplied
 statuses display an explicit unavailable message with the supplied reason/source/date.
 The API must provide this wrapper for site mode. The UI never synthesizes evidence dates.
+The API normalizes a genuine cache's `ok` to `available`, retaining `original_status`,
+and derives source/date from the original source_url/fetched_at. Unmapped site rows
+with product_key:null appear as labelled observations with their original name and URL;
+they receive no fabricated catalogue identity, price or licence selector. An available
+empty cache remains a saved empty result rather than an unavailable result.
 The example describes a transport contract, not a claim that a snapshot was acquired.
 
 Product sections and explanations come from the API; results and recommendations are
@@ -63,7 +69,9 @@ Verified on 2026-11-26 with Chromium headless:
   the final suggestion.
 - A2: delayed older response cannot replace a newer query, even with AbortSignal ignored;
   a delayed suggestion cannot reopen after Escape; site unavailability includes its
-  evidence date; HTTP errors and empty input have readable messages; at 360px cards and
+  evidence date; an available unmapped cached row retains its original safe text and URL
+  without an invented product key, price or variants; an available empty cache is not
+  labelled unavailable; HTTP errors and empty input have readable messages; at 360px cards and
   search controls remain usable without horizontal page overflow. No page errors occur.
 
 Real API/demo/index integration remains T-1014's responsibility. The browser fixture

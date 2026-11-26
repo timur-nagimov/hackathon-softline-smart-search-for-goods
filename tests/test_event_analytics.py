@@ -181,3 +181,19 @@ def test_cli_refuses_to_overwrite_its_evidence(tmp_path):
         main(["--events", str(path), "--output", str(path)])
     assert error.value.code == 2
     assert path.read_bytes() == b"original evidence"
+
+
+def test_semantic_corruption_is_diagnosed_and_valid_evidence_preserved(products, tmp_path):
+    path = tmp_path / "events.jsonl"
+    event = record(path, "Qzxv 9812?!", products)
+    huge_latency = {**event, "latency_ms": 10**1000}
+    non_utf8_query = {**event, "query": "\ud800"}
+    duplicate_key = json.dumps(event)[:-1] + ', "actual_relevant_count": 999}'
+    with path.open("ab") as stream:
+        for line in (json.dumps(huge_latency), json.dumps(non_utf8_query), duplicate_key):
+            stream.write((line + "\n").encode("utf-8"))
+    report = build_report(path)
+    assert report["status"] == "partial"
+    assert report["valid_event_count"] == 1
+    assert report["diagnostics"]["malformed_lines"] == 3
+    assert report["sources"]["fixture"]["zero_relevant_rate"] == 1

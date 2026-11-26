@@ -51,11 +51,12 @@ def _json_copy(value):
         else:
             _require(item is None or type(item) in (str, int, float, bool), "Non-JSON value")
 
-    check(value)
     try:
-        return json.loads(json.dumps(value, ensure_ascii=False, allow_nan=False))
-    except (TypeError, ValueError) as exc:
-        raise ValueError("Expected finite JSON data") from exc
+        check(value)
+        encoded = json.dumps(value, ensure_ascii=False, allow_nan=False).encode("utf-8")
+        return json.loads(encoded)
+    except (TypeError, ValueError, RecursionError) as exc:
+        raise ValueError("Expected finite UTF-8 JSON data") from exc
 
 
 def _context(value):
@@ -112,7 +113,7 @@ def validate_event(event):
         "Unsupported schema version",
     )
     try:
-        UUID(event["event_id"])
+        _require(str(UUID(event["event_id"])) == event["event_id"], "Expected canonical UUID")
         stamp = datetime.fromisoformat(event["observed_at"].replace("Z", "+00:00"))
         _require(
             event["observed_at"].endswith("Z") and stamp.utcoffset().total_seconds() == 0,
@@ -149,10 +150,11 @@ def validate_event(event):
     _require(event["missing_targets"] == missing, "Inconsistent missing targets")
     _require(not missing or count == 0, "Missing target cannot claim relevant results")
     elapsed = event["latency_ms"]
-    _require(
-        type(elapsed) in (int, float) and isfinite(elapsed) and elapsed >= 0,
-        "latency_ms must be finite and nonnegative",
-    )
+    try:
+        valid_elapsed = type(elapsed) in (int, float) and isfinite(elapsed) and elapsed >= 0
+    except OverflowError:
+        valid_elapsed = False
+    _require(valid_elapsed, "latency_ms must be finite and nonnegative")
     _context(event["context"])
 
 

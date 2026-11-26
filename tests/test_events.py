@@ -113,6 +113,7 @@ def test_concurrent_writers_and_interleaved_snapshots(products, tmp_path):
         {"actual_relevant_count": True},
         {"actual_relevant_count": -1},
         {"latency_ms": float("nan")},
+        {"latency_ms": 10**1000},
         {"latency_ms": -1},
         {"latency_ms": True},
         {"context": {"source": "invented"}},
@@ -170,3 +171,16 @@ def test_missing_constraint_status_is_explicitly_unknown(products):
     response["results"][0]["constraint_status"] = {}
     event = build_event(response["query"], response, 1, context={"source": "fixture"})
     assert event["result_observations"][0]["constraint_status"] == {"version": "unknown"}
+
+
+def test_non_utf8_and_recursive_values_rejected_before_write(products, tmp_path):
+    event = fixture_event("Qzxv 9812?!", products)
+    event["query"] = "\ud800"
+    path = tmp_path / "events.jsonl"
+    with pytest.raises(ValueError, match="UTF-8"):
+        append_event(path, event)
+    assert not path.exists()
+    event["explicit_constraints"]["recursive"] = event
+    with pytest.raises(ValueError):
+        append_event(path, event)
+    assert not path.exists()

@@ -10,6 +10,15 @@ from pathlib import Path
 from search.events import SOURCES, read_event_bytes, validate_event
 
 
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Duplicate JSON object key")
+        result[key] = value
+    return result
+
+
 def load_events(path):
     """Return validated unique observations and explicit input diagnostics."""
     diagnostics = {
@@ -30,7 +39,7 @@ def load_events(path):
         try:
             if not line.endswith(b"\n"):
                 raise ValueError("Incomplete line")
-            event = json.loads(line.decode("utf-8"))
+            event = json.loads(line.decode("utf-8"), object_pairs_hook=_unique_object)
             validate_event(event)
         except (ValueError, TypeError, UnicodeError, RecursionError):
             diagnostics["malformed_lines"] += 1

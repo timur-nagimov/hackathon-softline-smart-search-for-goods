@@ -32,6 +32,9 @@ QUERIES = [
     "BotMek на 9856 месяцев",
     "EB Strada FormReturn на 1 пользователя",
     "PRO32 на 21 пользователя",
+    "КриптоПро CSP 5.0 на Linux на 23 устройства на 3 года",
+    "Microsoft 365 Business Standard на 7 пользователей",
+    "Microsoft 365 Персональный на 2 года",
     "zzqx-62837?!",
 ]
 
@@ -90,6 +93,8 @@ def main():
                             page.locator("#search-form button").click()
                         response = pending.value
                         payload = response.json()
+                        assert response.status == 200
+                        assert len({c['product_key'] for c in payload['results']}) >= 4
                         page.wait_for_function(
                             "!document.querySelector('#status').textContent.startsWith('Ищем')"
                         )
@@ -111,6 +116,7 @@ def main():
                                 "selected_price_and_url_match": selected["price"] == card["price"]
                                 and selected["url"] == card["url"],
                             })
+                            assert cards[-1]['selected_price_and_url_match']
                         report["flows"].append({
                             "query": query, "status": response.status,
                             "understanding": payload["understanding"], "cards": cards,

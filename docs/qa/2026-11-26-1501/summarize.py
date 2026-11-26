@@ -1,0 +1,78 @@
+"""Summarize only recorded current observations; empty/damaged controls cannot pass."""
+import copy
+import hashlib
+import json
+import struct
+import subprocess
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+
+
+def summarize(data):
+    flows = data.get("flows", [])
+    screens = data.get("screenshots", [])
+    counts = [len({c.get("product_key") for c in f.get("results", f.get("cards", []))
+                   if c.get("product_key")}) for f in flows]
+    valid = sum(n >= 4 for n in counts)
+    return {"flows": len(flows), "screens": len(screens), "four_cards": valid,
+            "shape_complete": bool(flows and screens) and valid == len(flows)
+            and data.get("server_reaped") is True and not data.get("page_errors"),
+            "page_errors": data.get("page_errors", []),
+            "listener_connect_errno": data.get("listener_connect_errno")}
+
+
+def main():
+    results = {}
+    rows = []
+    for relative in ["clean/live-observations.json", "live-observations.json",
+                     "version-refresh.json"]:
+        path = HERE / relative
+        data = json.loads(path.read_text())
+        observed = summarize(data)
+        damaged = copy.deepcopy(data)
+        for flow in damaged.get("flows", []):
+            flow["results"] = []
+            flow["cards"] = []
+        controls = {"empty": summarize({}), "emptied_cards": summarize(damaged)}
+        assert not any(c["shape_complete"] for c in controls.values())
+        results[relative] = {"observed": observed, "controls": controls}
+        assert observed["shape_complete"], relative
+        assert observed["listener_connect_errno"] != 0
+        for screen in data["screenshots"]:
+            file = path.parent / screen["file"]
+            content = file.read_bytes()
+            assert content.startswith(b"\x89PNG\r\n\x1a\n")
+            width, height = struct.unpack(">II", content[16:24])
+            rows.append({"file": str(file.relative_to(HERE)), "query": screen["query"],
+                         "mode": screen.get("mode", "smart"), "width": width,
+                         "height": height, "sha256": hashlib.sha256(content).hexdigest()})
+    results["screens"] = rows
+    results["checked_head"] = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    results["source_hashes"] = {
+        str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
+        for pattern in ["src/search/*.py", "web/*", "knowledge/*.yaml", "knowledge/*.json"]
+        for p in ROOT.glob(pattern) if p.is_file()
+    }
+    results["unchanged_data"] = {}
+    for name, entry in json.loads((HERE / "data-verification.json").read_text())["files"].items():
+        with (ROOT / "data" / name).open("rb") as stream:
+            observed = hashlib.file_digest(stream, "sha256").hexdigest()
+        assert observed == entry["expected"], name
+        results["unchanged_data"][name] = observed
+    (HERE / "observation-summary.json").write_text(
+        json.dumps(results, ensure_ascii=False, indent=2) + "\n")
+    table = "| Screen | Query | Mode | Pixels |\n| --- | --- | --- | --- |\n"
+    for row in rows:
+        query = row["query"].replace("|", "\\|").replace("<", "&lt;").replace(">", "&gt;")
+        table += (f"| [{row['file']}]({row['file']}) | {query or '(empty)'} | "
+                  f"{row['mode']} | {row['width']}×{row['height']} |\n")
+    (HERE / "screens.md").write_text("# Current screen manifest\n\n" + table)
+    print(json.dumps({k: v for k, v in results.items() if k.endswith(".json")}, indent=2))
+    print(f"Verified {len(rows)} PNG screens and all four unchanged data hashes")
+
+
+if __name__ == "__main__":
+    main()

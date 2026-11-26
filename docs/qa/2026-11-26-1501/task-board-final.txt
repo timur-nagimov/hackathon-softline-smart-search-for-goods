@@ -1,0 +1,16 @@
+T-1013 [working] p2 Five-section analyst report and financial model · A-1181
+T-1015 [blocked] p2 Final pitch and reproducible README · A1 integrated real demo verification and A3 scope/provenance documentation completed and committed836cbee/0251071/94fe793; current fullcheck ruff+160…
+T-1036 [blocked] p8 Import genuine site test responses and inspect server screenshot · External-data blocker persists after resumed attempt: no authorized genuine frozen-test website captures, dated actual сервер screenshot, or genuine …
+T-1107 [blocked] p7 Include vendor-prefixed switch hardware in semantic scope · waiting on T-1153
+T-1125 [blocked] p8 Refresh independent SKU audit after variant fixes · waiting on T-1153
+T-1132 [blocked] p8 Reduce full-catalog search latency with measured parity · waiting on T-1153
+T-1144 [blocked] p8 Audit SQLite retrieval syntax and hard identity boundaries · Independent tests/docs complete and committed eb8081d/67fda37, but A1/full required check cannot pass: 'astra linux common edtion' incorrectly strict…
+T-1149 [blocked] p8 Suggest valid translated plan identities without losing specificity · waiting on T-1153
+T-1153 [blocked] p7 Preserve unresolved qualified identity through retrieval · waiting on T-1168
+T-1155 [blocked] p8 Refresh final evaluation after reviewed search fixes · waiting on T-1132, T-1107, T-1149, T-1153, T-1167
+T-1156 [blocked] p8 Regenerate analytics from final measured search · waiting on T-1155, T-1013
+T-1157 [blocked] p8 Synchronize final pitch and README with measured reports · waiting on T-1155, T-1156, T-1015
+T-1167 [working] p8 Reject invalid manual collector identities in evaluation cache · A-1182
+T-1168 [working] p7 Preserve requested major-version precision in SKU selection · A-1177
+T-1169 [working] p1 Demo check after 72 tasks · A-1176
+T-1172 [working] p8 Report malformed browser audit rows as incomplete · A-1180

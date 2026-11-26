@@ -856,7 +856,9 @@ Plan SHA-256: `d2dd133bf8ac7e656f86d49d1201d6695bbbca39e1cffbaff984e9ef66dfe2a6`
 }
 ```
 
-## Observations
+## Historical observations — 2026-11-26
+
+Archived original run and manual review. The counts and conclusions in this section apply only to the recorded 2026-11-26 observations, not to reruns. The frozen plan and original observation JSON are preserved. Reruns append or replace a separate `Current run` section.
 
 Code revision: `36b86dcd47fe083f27f2c5fcd9c1ff06efd1a804`. Full source: 12,538 products / 136,040 SKUs.
 
@@ -875,7 +877,7 @@ Command: `uv run --offline --no-sync python scripts/audit_full_suggestion_eviden
 
 Short and half-name prefixes and vendor queries are ambiguous: absence of the selected identity is descriptive, not a failure. Full names require the first product to have the exact normalized catalogue name. Missing-edition controls require manual review of every returned identity. SKU checks join by product key AND URL, then compare price and image together; product-level image fallback is explicitly recorded. Null prices stay unknown. No price is imputed.
 
-Manual specificity review: Power2Go 13 and Лира-САПФИР 2026 selected SKU names confirm those versions. Exchange Server 2019 returns its correct product group, but selected SKU 1704 has a truncated name with no year and a placeholder version parameter: SKU-year specificity is unverified, not a proven contradiction. Prices/images here are feed evidence, not live commercial validation; image URLs were compared without fetching images. The six missing Common Edition/MaxPatrol VM controls all returned empty groups. The four correction controls record actual suggestions below. No new actionable defect was identified in this sample; this does not resolve or retest T1105 Microsoft suite/plan or T1107 switch-scope defects. All 497 cards have distinct identity within their response and a matching own-product SKU tuple, including the 133 null prices. These bounded correctness observations make no general catalogue quality or latency claim.
+Historical manual specificity review (2026-11-26): Power2Go 13 and Лира-САПФИР 2026 selected SKU names confirm those versions. Exchange Server 2019 returns its correct product group, but selected SKU 1704 has a truncated name with no year and a placeholder version parameter: SKU-year specificity is unverified, not a proven contradiction. Prices/images here are feed evidence, not live commercial validation; image URLs were compared without fetching images. The six missing Common Edition/MaxPatrol VM controls all returned empty groups. The four correction controls record actual suggestions below. No new actionable defect was identified in this sample; this does not resolve or retest T1105 Microsoft suite/plan or T1107 switch-scope defects. All 497 cards have distinct identity within their response and a matching own-product SKU tuple, including the 133 null prices. These bounded correctness observations make no general catalogue quality or latency claim.
 
 ```json
 {

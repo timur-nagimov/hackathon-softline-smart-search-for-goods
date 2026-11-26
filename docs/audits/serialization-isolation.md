@@ -34,9 +34,10 @@ from the original catalogue. The stricter reconstruction-input ownership oracle
 was derived from task A1's “independent object ownership”; architecture explicitly
 documents mutable dataclasses and independent default factories, but does not
 explicitly require `from_dict()` to deep-copy caller-supplied nested collections.
-Consequently the failures below are an unresolved contract interpretation,
-not an established SPEC production defect. Lead decision was requested in
-agflow message #3260; strict checks remain unmodified pending that decision.
+Consequently the failures below are not a retroactive SPEC production defect.
+Lead decision #3272 confirms task A1 requires the stronger ownership boundary:
+formal dependency T-1346 owns the model repair and contract clarification.
+All five strict regressions remain unchanged; resume only after its reviewed merge.
 
 ## Actual public invocations and results
 
@@ -85,8 +86,16 @@ No production repair, xfail, skip or weakened assertion was introduced.
 ## Completion limits
 
 A1 is partial: source roundtrip and public response isolation pass; stronger
-input/sibling ownership checks fail pending a contract decision or separately
-owned repair. A2 is evidenced by the pinned revision, reproducible inputs and
+input/sibling ownership checks await separately owned repair T-1346.
+A2 is evidenced by the pinned revision, reproducible inputs and
 honest results above. A full canonical check has not been run: explicit lead
 admission is required by runner scheduling rules, and focused failures remain.
 No full-feed measurement or broader product-quality conclusion is claimed.
+
+Handoff: integrate reviewed T-1346 via origin/main, rerun this unchanged test
+file and record the new revision separately from the historical observation.
+Report actual hostname/cwd and obtain a new serial runner admission before
+`bash scripts/check.sh`. Read the complete final diff, commit report updates,
+and submit only after the canonical check passes. The two initial audit commits
+are `dde7aad` (tests) and `7342ed8` (report); this later report-only attribution
+does not change the production or test bytes used by the focused run.

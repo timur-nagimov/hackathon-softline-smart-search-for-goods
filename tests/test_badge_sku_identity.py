@@ -173,6 +173,49 @@ def test_additional_explicit_configuration_requires_catalog_evidence(configured_
     assert badges(product, variant, row) == []
 
 
+@pytest.mark.parametrize("evidence", ["params", "raw"])
+def test_raw_path_can_use_either_independent_identity_source(evidence):
+    variant = Variant(
+        "synthetic",
+        "Synthetic",
+        "https://example.org/own",
+        price=320,
+        available=True,
+        vendor_code="SYNTHETIC",
+        params=[{"name": PARAMETERS[k], "value": v, "unit": None} for k, v in IDENTITY.items()],
+    )
+    product = Product("group:synthetic", "Synthetic", variants=[variant])
+    row = synthetic_comparison(product, variant, IDENTITY)
+    if evidence == "params":
+        for field in IDENTITY:
+            del variant.raw_fields["commercial_configuration"][field]
+    else:
+        variant.params.clear()
+    assert len(badges(product, variant, row)) == 1
+
+
+def test_binding_cannot_redirect_away_from_conflicting_canonical_parameter(configured_sku):
+    product, variant, row = configured_sku
+    if "catalog_bindings" in row:
+        row["catalog_bindings"]["version"] = "Snapshot version"
+    variant.params.append({"name": "Snapshot version", "value": "Орел", "unit": None})
+    next(p for p in variant.params if p["name"] == "Версия")["value"] = "5.0"
+    assert badges(product, variant, row) == []
+
+
+@pytest.mark.parametrize("configuration", [None, {}, "Орел"])
+def test_missing_or_malformed_offer_configuration_cannot_bypass_identity(
+    configured_sku, configuration
+):
+    product, variant, row = configured_sku
+    for offer in (row["own_offer"], row["competitor_offer"]):
+        if configuration is None:
+            del offer["configuration"]
+        else:
+            offer["configuration"] = configuration
+    assert badges(product, variant, row) == []
+
+
 @pytest.mark.parametrize("oldprice,expected", [(None, []), (210, []), (211, ["Акция"])])
 def test_rejected_identity_keeps_feed_promotion_rules(configured_sku, oldprice, expected):
     product, variant, row = configured_sku

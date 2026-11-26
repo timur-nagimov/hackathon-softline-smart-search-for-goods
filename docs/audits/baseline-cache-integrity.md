@@ -98,7 +98,7 @@ No missing genuine evidence was supplied by these controls. HTML selectors
 remain unverified against a genuine saved search page, and this audit does not
 close the website baseline cohort or screenshot acquisition gaps.
 
-## Handoff validation
+## Initial handoff validation
 
 Merged `origin/main` at `4924966`, reviewed the complete two-file diff, and ran
 `bash scripts/check.sh`: ruff passed; pytest reported **717 passed, 8 failed**
@@ -108,3 +108,35 @@ fix to **T-1093**, which owns the capture script. After that reviewed fix merges
 merge main again, rerun this audit suite and the full check, and record the
 verified result here before submission. A1 remains blocked on that owner fix;
 A2 has concrete public-entry reproductions and explicitly synthetic controls.
+
+## Verification after owner fix
+
+Resumed T-1067 after lead message #1520 confirmed T-1093 was reviewed and
+merged. Merged `origin/main` at `25f82a5` into this branch as `b4c58ba`;
+the capture fix is `0e53da2`. Reviewed the complete two-file audit diff and
+the capture implementation change. The 16 original strict audit cases remain
+unchanged; no assertions were weakened or suppressed.
+
+- **A1:** `uv run --offline --no-sync pytest -q
+  tests/test_baseline_cache_integrity.py` reports **16 passed in 0.12s**.
+  Missing/changed originals, contradictory query/source/date, and malformed
+  cache documents are rejected or unavailable. The explicitly empty control
+  stays observed, while unknown mapping retains its literal row and fails
+  product-quality evaluation rather than becoming a false zero.
+- **A2:** The same run includes the real capture-script subprocess with
+  sockets forbidden. A separate one-shot call through the capture CLI's
+  `main()` with the imported original deleted and socket connections forbidden
+  produced the output below and returned **2**. The public-entry reproductions
+  for BCI-1/2/3 above now pass. All inputs remain temporary synthetic controls;
+  the genuine robots-denial fixture remains distinct from observed results.
+- **Project check:** `bash scripts/check.sh` passes ruff and all **919 tests
+  in 30.32s**. No server was started and no live requests were made.
+
+```json
+{"planned": 1, "recorded": 1, "available": 0, "missing": 1, "statuses": {"synthetic cache audit / сервер №17": "unavailable_provenance"}, "diagnostics": {"synthetic cache audit / сервер №17": "Cached raw original is missing or is not a regular file"}}
+```
+
+BCI-1/2/3 are resolved for this audit's provenance criteria. Reviewer-requested
+row-field schema hardening is a separate owner follow-up per lead #1520.
+Genuine website baseline acquisition and selector validation still require
+authorized saved pages; this audit supplies no website quality measurements.

@@ -35,9 +35,11 @@ def main():
     browser = json.loads((HERE / "demo-observations.json").read_text())
     live = json.loads((HERE / "live-observations.json").read_text())
     commercial = json.loads((HERE / "commercial-browser-observations.json").read_text())
+    refresh = json.loads((HERE / "version-refresh.json").read_text())
     ranked = json.loads((HERE / "ranked-observations.json").read_text())
     images = []
-    for screen in browser["screenshots"] + live["screenshots"] + commercial:
+    for screen in (browser["screenshots"] + live["screenshots"] + commercial
+                   + refresh["screenshots"]):
         data = (HERE / screen["file"]).read_bytes()
         images.append({
             "file": screen["file"], "valid_png": data[:8] == b"\x89PNG\r\n\x1a\n",
@@ -67,6 +69,10 @@ def main():
     with socket.socket() as connection:
         connection.settimeout(1)
         live_listener = connection.connect_ex((live_address.hostname, live_address.port))
+    refresh_address = urlsplit(refresh["base"])
+    with socket.socket() as connection:
+        connection.settimeout(1)
+        refresh_listener = connection.connect_ex((refresh_address.hostname, refresh_address.port))
     live_card_counts = [len({c["product_key"] for c in flow["results"]}) for flow in live["flows"]]
     check_file = HERE / "check-final.log"
     check_text = check_file.read_text() if check_file.exists() else ""
@@ -75,6 +81,7 @@ def main():
         project_check and "FAILED " not in check_text and "All checks passed!" in check_text
     )
     summary = ranked_summary(ranked["queries"])
+    refresh_summary = ranked_summary(refresh["flows"])
     empty = ranked_summary([])
     failing = ranked_summary([{"cards": []}])
     evidence = {
@@ -92,6 +99,12 @@ def main():
         "live_http_edges": len(live["http_edges"]), "live_page_errors": live["page_errors"],
         "live_overflow_screens": [s["file"] for s in live["screenshots"]
                                   if s["horizontal_overflow"]],
+        "refresh_card_structure": refresh_summary,
+        "refresh_server_reaped": refresh["server_reaped"],
+        "refresh_listener_connect_errno": refresh_listener,
+        "refresh_page_errors": refresh["page_errors"],
+        "refresh_overflow_screens": [s["file"] for s in refresh["screenshots"]
+                                     if s["horizontal_overflow"]],
         "project_check_latest_passed": project_check,
         "ranked_card_structure": summary,
         "empty_observation_control": empty, "failing_observation_control": failing,
@@ -106,6 +119,9 @@ def main():
         and live_listener != 0 and live["server_reaped"]
         and bool(live_card_counts) and min(live_card_counts) >= 4
         and not live["page_errors"] and not evidence["live_overflow_screens"]
+        and refresh_summary["all_card_structure_checks_pass"]
+        and refresh["server_reaped"] and refresh_listener != 0
+        and not refresh["page_errors"] and not evidence["refresh_overflow_screens"]
         and summary["all_card_structure_checks_pass"]
         and not empty["all_card_structure_checks_pass"]
         and not failing["all_card_structure_checks_pass"]

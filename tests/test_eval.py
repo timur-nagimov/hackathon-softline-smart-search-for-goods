@@ -21,7 +21,7 @@ from search.eval import (
     thresholds,
     validate_engine_response,
 )
-from search.metrics import METRICS
+from search.metrics import METRICS, percentile95
 
 
 def row(qid, **changes):
@@ -400,6 +400,36 @@ def test_route_latency_uses_real_index_lifespan_not_injected_memory_mode(tmp_pat
     assert apps[0].state.catalog["count"] == len(products)
     assert timing["route_search"]["status"] == "measured"
     assert timing["route_suggest"]["status"] == "measured"
+
+
+def test_committed_report_prose_digest_populations_and_timings_are_consistent():
+    """Check generated evidence, without requiring every measured threshold to pass."""
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads((root / "reports/metrics.json").read_text())
+    assert (root / "reports/metrics.md").read_text() == render_markdown(report)
+    canonical = json.dumps(
+        report["quality"], sort_keys=True, ensure_ascii=False, allow_nan=False
+    ).encode()
+    assert hashlib.sha256(canonical).hexdigest() == report["quality_sha256"]
+    for name, filename in (("v1", "queries.csv"), ("challenge", "challenge.csv")):
+        rows, expected = corpus(root / "data/eval" / filename)
+        dataset = report["quality"]["datasets"][name]
+        assert dataset["csv_sha256"] == expected["csv_sha256"]
+        assert dataset["manifest_sha256"] == expected["manifest_sha256"]
+        assert dataset["population"] == len(rows)
+        for split, result in dataset["splits"].items():
+            ids = {row["query_id"] for row in rows if row["split"] == split}
+            assert result["population"] == len(ids)
+            assert {case["query_id"] for case in result["cases"]} == ids
+            for system in result["systems"].values():
+                assert set(system["per_query"]) == ids
+                assert system["aggregate"]["counts"]["queries"] == len(ids)
+            assert result["thresholds"] == thresholds(result["systems"]["engine"]["aggregate"])
+    for name in ("engine_search", "engine_suggest", "route_search", "route_suggest"):
+        timing = report["latency"][name]
+        assert timing["status"] == "measured"
+        assert timing["sample_count"] == len(timing["samples_ms"]) >= 100
+        assert timing["p95_ms"] == percentile95(timing["samples_ms"])
 
 
 @pytest.mark.parametrize(

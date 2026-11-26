@@ -91,6 +91,13 @@ The IDs below were checked against actual offer `group_id` values in the supplie
 2026-11-25 feed, not inferred from website slugs or dormant category leaves.
 The fixture integrity test checks every directed endpoint against genuine offers.
 
+Independent full-source validation on 2026-11-26 parsed all 136,040 offers,
+confirmed all 19 distinct endpoints used here, and confirmed no offer in historical
+FineReader group 36. Feed SHA-256:
+`27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148`.
+The full feed stays outside git. Static tests exercise the same membership rule
+on the committed genuine fixture via `uv run pytest tests/test_relation_data.py`.
+
 | Product key | Leaf product name |
 | --- | --- |
 | group:121231 | Astra Linux Special Edition |

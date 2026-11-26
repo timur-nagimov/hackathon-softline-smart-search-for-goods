@@ -66,10 +66,26 @@ def test_astra_and_office_acceptance_coverage():
     astra = [r for r in rows if r["source"] == "group:121231"]
     assert len({r["target"] for r in astra}) >= 3
     assert len({r["category"] for r in astra}) >= 2
+    tree = ElementTree.parse(ROOT / "tests/fixtures/feed_sample.xml")
+    target_keys = {r["target"] for r in astra}
+    actual_categories = {
+        offer.findtext("categoryId")
+        for offer in tree.findall(".//offer")
+        if f"group:{offer.get('group_id')}" in target_keys
+    }
+    assert None not in actual_categories
+    assert len(actual_categories) >= 2
     assert all(r["type"] == "complements" for r in astra)
     office = [r for r in rows if r["source"] == "group:391338"]
     assert {"group:344604", "group:222227"} <= {r["target"] for r in office}
     assert all(r["type"] == "alternative" and r["caveat"] for r in office)
+
+
+def test_office_targets_are_office_products_in_genuine_category_tree():
+    tree = ElementTree.parse(ROOT / "tests/fixtures/feed_sample.xml")
+    names = {node.get("id"): node.text for node in tree.findall(".//category")}
+    assert "МойОфис" in names["344604"]
+    assert "Р7-Офис" in names["222227"]
 
 
 def test_alternatives_and_five_task_templates():

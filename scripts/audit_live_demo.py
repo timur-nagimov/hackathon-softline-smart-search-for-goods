@@ -88,12 +88,64 @@ def observe_cards(page):
         price:n.querySelector('.price').textContent,
         link:n.querySelector('.product-link a')?.href,
         parameters:n.querySelector('.parameters').textContent,
+        evidence:[...n.querySelectorAll('.evidence')].map(e=>e.textContent),
         badges:[...n.querySelectorAll('.badge')].map(b=>({text:b.textContent,hidden:b.hidden}))
     }))""")
 
 
+def render_report(data):
+    """Current observations only; editorial defect review lives in a dated separate note."""
+    summary = summarize(data)
+    lines = [
+        "# Real demo browser observations",
+        "",
+        f"Run UTC: {data.get('date_utc', 'unavailable')}. "
+        f"Code: `{data.get('head', 'unavailable')}`.",
+        "",
+        f"Completed flow/card checks: {summary['cards_pass']}/{summary['flow_count']}. "
+        f"All required phases and cleanup complete: {summary['complete']}.",
+        "",
+        f"Error: {data.get('error', 'none recorded')}.",
+        "",
+        "These counts concern browser integration, "
+        "not overall search relevance or SKU suitability.",
+        "",
+        "| View | Query | Cards | First product | Section | Constraints |",
+        "|---|---|---:|---|---|---|",
+    ]
+    for flow in data.get("flows", []):
+        cards = flow.get("cards", [])
+        first = cards[0] if cards else {}
+        constraints = (flow.get("understanding") or {}).get("constraints", {})
+        cells = [
+            flow.get("layout"),
+            flow.get("query"),
+            len(cards),
+            first.get("key"),
+            first.get("section"),
+            json.dumps(constraints, ensure_ascii=False),
+        ]
+        lines.append(
+            "| " + " | ".join(str(c).replace("|", "\\|").replace("\n", " ") for c in cells) + " |"
+        )
+    lines += [
+        "",
+        f"External requests aborted: {len(data.get('external_aborted', []))}. "
+        "External images were not loaded; missing-image placeholders are expected.",
+        "",
+        f"JavaScript page errors: {len(data.get('page_errors', []))}.",
+        "",
+        "Raw DOM observations, response hashes, source hashes, catalogue hashes, licence "
+        "transitions and cleanup observations: [evidence.json](evidence.json).",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def run(index, out):
     from playwright.sync_api import expect, sync_playwright
+
+    expect.set_options(timeout=30000)
 
     out.mkdir(parents=True, exist_ok=True)
     data = {
@@ -226,9 +278,10 @@ def run(index, out):
 
                         def search(q, query=query, page=page, payloads=payloads):
                             query.fill(q)
+                            started = time.monotonic()
                             query.press("Enter")
                             expect(page.locator("#status")).to_contain_text(f"«{q}» ·")
-                            return payloads[("/search", q, "smart")]
+                            return payloads[("/search", q, "smart")], time.monotonic() - started
 
                         query.fill("а")
                         expect(page.locator("#suggestions")).to_be_visible()
@@ -256,11 +309,12 @@ def run(index, out):
                         expect(page.locator("#suggestions")).to_be_hidden()
                         data.setdefault("escape", []).append({"layout": layout, "closed": True})
                         for number, q in enumerate(QUERIES):
-                            payload = search(q)
+                            payload, elapsed = search(q)
                             cards = observe_cards(page)
                             flow = {
                                 "layout": layout,
                                 "query": q,
+                                "elapsed_seconds": round(elapsed, 3),
                                 "cards": cards,
                                 "understanding": payload.get("understanding"),
                                 "catalog": payload.get("catalog"),
@@ -281,6 +335,9 @@ def run(index, out):
                                 "recommendations_visible": page.locator(
                                     "#recommendations"
                                 ).is_visible(),
+                                "recommendations_dom": page.locator(
+                                    "#recommendations"
+                                ).inner_text(),
                                 "understanding_visible": page.locator(
                                     "#understanding"
                                 ).inner_text(),
@@ -293,8 +350,11 @@ def run(index, out):
                                 flow["expected_first"] = target
                                 flow["target_first"] = cards[0]["key"] == target if target else None
                             data["flows"].append(flow)
-                            if number in (0, 3, 14):
-                                page.screenshot(path=str(out / f"{layout}-query-{number:02}.png"))
+                            if number in (0, 3, 9, 14):
+                                page.screenshot(
+                                    path=str(out / f"{layout}-query-{number:02}.png"),
+                                    full_page=True,
+                                )
                             if number == 3:
                                 product = payload["results"][0]
                                 variants = product["variants"]
@@ -382,15 +442,23 @@ def run(index, out):
                 data["port_refuses_connection"] = probe.connect_ex(("127.0.0.1", port)) != 0
         data["summary"] = summarize(data)
         (out / "evidence.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+        (out / "report.md").write_text(render_report(data))
     return data
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--index", type=Path, default=ROOT / "data/live-demo-full/products.json")
-    parser.add_argument("--out", type=Path, default=ROOT / "docs/audits/live-demo-flows")
+    parser.add_argument("--out", type=Path, default=ROOT / "docs/audits/live-demo-flows/real-run")
+    parser.add_argument(
+        "--render-evidence", type=Path, help="Render observations without rerunning the browser"
+    )
     args = parser.parse_args()
-    data = run(args.index, args.out)
+    if args.render_evidence:
+        data = json.loads(args.render_evidence.read_text())
+        args.render_evidence.with_name("report.md").write_text(render_report(data))
+    else:
+        data = run(args.index, args.out)
     print(json.dumps({"summary": data["summary"], "error": data.get("error")}))
     return 0 if data["summary"]["complete"] else 1
 

@@ -49,10 +49,11 @@ def test_a2_empty_failing_rerun_cannot_reuse_success(damage):
         data["page_errors"] = ["Synthetic JavaScript failure"]
     data["summary"] = {"complete": True}  # stale conclusion must be ignored
     assert not audit.summarize(data)["complete"]
+    assert "cleanup complete: False" in audit.render_report(data)
 
 
 def test_a1_a2_archived_real_entry_evidence():
-    data = json.loads((ROOT / "docs/audits/live-demo-flows/evidence.json").read_text())
+    data = json.loads((ROOT / "docs/audits/live-demo-flows/real-run/evidence.json").read_text())
     assert audit.summarize(data)["complete"], data.get("error")
     assert data["mocked_api_responses"] is False
     assert data["population"]["products"] > 12000

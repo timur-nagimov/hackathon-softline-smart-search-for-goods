@@ -19,6 +19,7 @@ from time import perf_counter_ns
 
 from search import project_path
 from search.build import load_products
+from search.catalog_audit import _load_cli_index
 from search.suggest import clear_cache, suggest
 
 SUGGEST_QUERIES = (
@@ -176,6 +177,10 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
     if args.iterations < 1 or args.warmup < 1:
         parser.error("--iterations and --warmup must be positive")
+    products, _ = _load_cli_index(parser, args.index)
+    if not products:
+        parser.error(f"invalid index {str(args.index)!r}: benchmark requires a nonempty catalogue")
+    del products
     report = benchmark(
         args.index, iterations=args.iterations, warmup=args.warmup, knowledge_dir=args.knowledge_dir
     )

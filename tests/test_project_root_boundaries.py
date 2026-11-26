@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import shutil
+import socket
 import sqlite3
 import subprocess
 import sys
@@ -227,11 +228,32 @@ def test_a2_build_missing_knowledge_currently_publishes_without_aliases(assets):
     assert (root / "data/index/products.json").is_file()
 
 
-def test_a2_demo_smoke_is_one_shot_with_unavailable_assets(assets):
-    _, caller, _ = assets
-    result = run_python(
-        caller, "-m", "search.demo", "--smoke", "--port", "0", root=caller / "missing web root",
-    )
-    assert "HTTP/1.0 200 OK" in result.stdout
+def test_a2_demo_smoke_is_one_shot_with_actual_assets_and_occupied_port(assets):
+    root, caller, _ = assets
+    # Smoke must use ASGI in-process even when its requested service port is occupied.
+    with socket.socket() as occupied:
+        occupied.bind(("127.0.0.1", 0))
+        occupied.listen()
+        result = run_python(
+            caller, "-m", "search.demo", "--smoke", "--port",
+            str(occupied.getsockname()[1]), root=root,
+        )
     assert "<html" in result.stdout
-    # Success only verifies the smoke page, not loading web/ or an API.
+    assert "Софтлайн · Умный поиск" in result.stdout
+    assert "GET /search?q=сервер: 200" in result.stdout
+    assert "GET /suggest?q=аст: 200" in result.stdout
+    assert '"fixture": false' in result.stdout
+
+
+def test_a2_demo_smoke_fails_when_actual_web_assets_are_missing(assets):
+    root, caller, _ = assets
+    missing = caller / "missing web root"
+    # Retain valid startup dependencies so failure specifically exercises GET /.
+    for directory in ("knowledge", "data/index"):
+        shutil.copytree(root / directory, missing / directory)
+    result = run_python(
+        caller, "-m", "search.demo", "--smoke", root=missing, success=False,
+    )
+    assert "404 Not Found" in result.stderr
+    assert "http://testserver/" in result.stderr
+    assert "GET /search" not in result.stdout

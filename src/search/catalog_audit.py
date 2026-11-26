@@ -9,7 +9,6 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from search import project_path
-from search.build import load_products
 from search.models import Product
 
 POPULATIONS = {
@@ -274,25 +273,114 @@ def audit_catalog(
     }
 
 
+def _validate_cli_record(row, location, *, variant=False):
+    """Check serialized field shapes that dataclass constructors do not enforce."""
+    if not isinstance(row, dict):
+        raise ValueError(f"{location} must be a JSON object")
+
+    def field(name, expected, *, required=False, nullable=False):
+        if name not in row and not required:
+            return
+        value = row.get(name)
+        if nullable and value is None:
+            return
+        if not isinstance(value, expected):
+            suffix = " or null" if nullable else ""
+            raise ValueError(f"{location}.{name} must be {expected.__name__}{suffix}")
+
+    for name in (("sku", "name", "url") if variant else ("product_key", "name")):
+        field(name, str, required=True)
+    text_fields = (
+        ("currency", "description") if variant else ("vendor", "product_type", "description")
+    )
+    for name in text_fields:
+        field(name, str)
+    for name in (("picture", "vendor_code") if variant else ("picture", "vendor_url")):
+        field(name, str, nullable=True)
+    field("available", bool)
+    field("raw_fields", dict)
+    if variant:
+        field("params", list)
+        for i, param in enumerate(row.get("params", [])):
+            label = f"{location}.params[{i}]"
+            if not isinstance(param, dict):
+                raise ValueError(f"{label} must be a JSON object")
+            for name in ("name", "value"):
+                if not isinstance(param.get(name), str):
+                    raise ValueError(f"{label}.{name} must be str")
+            if param.get("unit") is not None and not isinstance(param["unit"], str):
+                raise ValueError(f"{label}.unit must be str or null")
+        # These retained feed containers are read by the raw-price diagnostic.
+        raw = row.get("raw_fields", {})
+        if "fields" in raw:
+            if not isinstance(raw["fields"], dict):
+                raise ValueError(f"{location}.raw_fields.fields must be a JSON object")
+            if "price" in raw["fields"] and not isinstance(raw["fields"]["price"], list):
+                raise ValueError(f"{location}.raw_fields.fields.price must be a list")
+    else:
+        for name in ("category_ids", "category_path"):
+            field(name, list)
+            if any(not isinstance(value, str) for value in row.get(name, [])):
+                raise ValueError(f"{location}.{name} must contain only strings")
+        field("variants", list)
+        for i, value in enumerate(row.get("variants", [])):
+            _validate_cli_record(value, f"{location}.variants[{i}]", variant=True)
+
+
+def _load_cli_index(parser, index):
+    """Decode external input only; leave audit and measurement failures visible."""
+    products_path = index / "products.json" if index.is_dir() else index
+    try:
+        rows = json.loads(products_path.read_text(encoding="utf-8"))
+        if not isinstance(rows, list):
+            raise ValueError("expected a JSON array of product objects")
+        for i, row in enumerate(rows):
+            _validate_cli_record(row, f"products[{i}]")
+        products = []
+        for i, row in enumerate(rows):
+            try:
+                products.append(Product.from_dict(row))
+            except OverflowError as exc:
+                raise ValueError(
+                    f"products[{i}] has an out-of-range min_price or variant price/oldprice"
+                ) from exc
+    except (OSError, UnicodeError, ValueError, TypeError) as exc:
+        parser.error(
+            f"invalid index {str(index)!r} (products: {products_path}): {exc}; "
+            "use an index directory containing products.json or a Product JSON array file"
+        )
+    metadata_path = products_path.parent / "metadata.json"
+    try:
+        metadata = (
+            json.loads(metadata_path.read_text(encoding="utf-8"))
+            if metadata_path.exists()
+            else {}
+        )
+        if not isinstance(metadata, dict):
+            raise ValueError("expected a JSON object")
+    except (OSError, UnicodeError, ValueError) as exc:
+        parser.error(f"invalid index metadata {str(metadata_path)!r}: {exc}; repair metadata.json")
+    return products, metadata
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--index", type=Path, default=project_path("data/index"))
     parser.add_argument("--source-population", choices=POPULATIONS)
     args = parser.parse_args()
-    directory = args.index if args.index.is_dir() else args.index.parent
-    metadata_path = directory / "metadata.json"
-    metadata = (
-        json.loads(metadata_path.read_text(encoding="utf-8")) if metadata_path.exists() else {}
-    )
+    products, metadata = _load_cli_index(parser, args.index)
     population = args.source_population or metadata.get("source_population", "unspecified")
+    if not isinstance(population, str) or population not in POPULATIONS:
+        parser.error(
+            f"invalid source_population in index {str(args.index)!r}: {population!r}; "
+            "repair metadata.json or specify --source-population"
+        )
     provenance_path = project_path("tests/fixtures/feed_provenance.json")
     if not args.source_population and population == "unspecified" and provenance_path.exists():
         provenance = json.loads(provenance_path.read_text(encoding="utf-8"))
         if metadata.get("source_sha256") == provenance.get("fixture_sha256"):
             population = "stratified_fixture"
-    report = audit_catalog(
-        load_products(args.index), source_population=population, source_metadata=metadata
-    )
+    report = audit_catalog(products, source_population=population, source_metadata=metadata)
     print(json.dumps(report, ensure_ascii=False, allow_nan=False, indent=2))
 
 

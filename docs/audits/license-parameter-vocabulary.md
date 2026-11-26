@@ -135,6 +135,14 @@ Two concrete source forms warrant owner review beyond those fixes:
 
 The minimal genuine witnesses and exact raw fields above were sent to the lead;
 no runtime, model, knowledge, feed, source-data or evaluation changes are made.
+Subsequent independent validation on 2026-11-26: lead A-1145 reported in message
+#1641 that public `rank.search` on independently SHA-verified full products selected
+Targetprocess SKU159142 as a 329-month match and BotMek SKU369662 as a 9,856-month
+match. FormReturn SKU59983 remained unknown for one user despite its title;
+PRO32's 21-user query selected SKU509942 as unknown despite an available explicitly
+21-user variant. These are the lead's runtime observations, separate from this
+script's source-only census. The lead assigned the general duration/capacity fix
+to T-1148 after T-1123; this report does not claim that fix is complete.
 The following generated snapshot is the observation record for this review.
 
 ---

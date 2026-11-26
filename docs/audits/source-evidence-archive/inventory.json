@@ -1,0 +1,208 @@
+{
+  "manifest_sha256": "26b0b2cb2d75f38f6804d7630e000a61c17c500e9c815342f17050b36e47861f",
+  "archive_sha256": "17c438463b8af912d2741483173a4f8d115af9a12858ca3a3a956ee7406e69e9",
+  "conclusions": {
+    "supported": 10,
+    "partial": 7
+  },
+  "sources": {
+    "S01": {
+      "observation": {
+        "url": "https://free.drweb.ru/feedback/view/?page=37",
+        "final_url": "https://free.drweb.ru/feedback/view/?page=37",
+        "retrieved_at": "2026-11-26T16:57:37+00:00",
+        "http_status": 200,
+        "capture": "software/antivirus-usage.html",
+        "sha256": "0acf65375f10a6747bf1e550ab682c46015da5b1e8c3223cd8a64291f4935167"
+      },
+      "bytes": 127649
+    },
+    "S02": {
+      "observation": {
+        "url": "https://download.drweb.ru/doc?lng=ru",
+        "final_url": "https://download.drweb.ru/doc?lng=ru",
+        "retrieved_at": "2026-11-26T16:57:41+00:00",
+        "http_status": 200,
+        "capture": "software/antivirus.html",
+        "sha256": "05bba9909681190e6aea15d77c928a9d83ee5616ea0a977b2eb1a3fc201bcb26"
+      },
+      "bytes": 819730
+    },
+    "S03": {
+      "observation": {
+        "url": "https://support.myoffice.ru/docs/for-admin/documents-desktop/installation/general_information/",
+        "final_url": "https://support.myoffice.ru/docs/for-admin/documents-desktop/installation/general_information/",
+        "retrieved_at": "2026-11-26T16:57:36+00:00",
+        "http_status": 200,
+        "capture": "software/office.html",
+        "sha256": "44511937fadbef3c178fe36d5c72e4d934830cc3f1509c6081509e0f67e65291"
+      },
+      "bytes": 31597
+    },
+    "S04": {
+      "observation": {
+        "url": "https://learn.microsoft.com/ru-ru/answers/questions/5699448/windows-10",
+        "final_url": "https://learn.microsoft.com/ru-ru/answers/questions/5699448/windows-10",
+        "retrieved_at": "2026-11-26T16:57:14+00:00",
+        "http_status": 200,
+        "sha256": "d316a3c5b00bf3ad99e84b8626c76b0b405c9eb1deda96041f602027c731028d",
+        "capture": "windows/community.html"
+      },
+      "bytes": 104164
+    },
+    "S05": {
+      "observation": {
+        "url": "https://learn.microsoft.com/en-us/windows/whats-new/windows-11-overview",
+        "final_url": "https://learn.microsoft.com/en-us/windows/whats-new/windows-11-overview",
+        "retrieved_at": "2026-11-26T16:57:13+00:00",
+        "http_status": 200,
+        "sha256": "79b72bd028e57244579d2c873cc77f583bc8d2a189c9a05f9e9e44f452068752",
+        "capture": "windows/client.html"
+      },
+      "bytes": 72660
+    },
+    "S06": {
+      "observation": {
+        "url": "https://www.basealt.ru/alt-server-10",
+        "final_url": "https://www.basealt.ru/alt-server-10",
+        "retrieved_at": "2026-11-26T16:57:36+00:00",
+        "http_status": 200,
+        "capture": "software/alt.html",
+        "sha256": "d523d8bd633c06c2ef2b64ed045641d229b2992c762da9cd799c567d653165d2"
+      },
+      "bytes": 92648
+    },
+    "S07": {
+      "observation": {
+        "url": "https://docs.cyberprotect.ru/ru-RU/CyberBackup/18.6/user/welcome.html",
+        "final_url": "https://docs.cyberprotect.ru/ru-RU/CyberBackup/18.6/user/welcome.html",
+        "retrieved_at": "2026-11-26T16:58:02+00:00",
+        "http_status": 200,
+        "capture": "software/backup-intro.html",
+        "sha256": "202e14d9bace5f035c45dd463f42426a94e59cb00349502c23e8465187d91777"
+      },
+      "bytes": 124554
+    },
+    "S08": {
+      "observation": {
+        "url": "https://docs.cyberprotect.ru/ru-RU/CyberBackup/18.6/user/about-cyber-infrastructure-and-cyber-storage.html",
+        "final_url": "https://docs.cyberprotect.ru/ru-RU/CyberBackup/18.6/user/about-cyber-infrastructure-and-cyber-storage.html",
+        "retrieved_at": "2026-11-26T16:57:37+00:00",
+        "http_status": 200,
+        "capture": "software/backup-storage.html",
+        "sha256": "44995d2fcbd6a2eef71b6d66254cc92655287ca232723e63c2e8d386fb2e8d1d"
+      },
+      "bytes": 122500
+    },
+    "S09": {
+      "observation": {
+        "url": "https://www.aq.ru/catalog/collection/notebooks-reestr/",
+        "final_url": "https://www.aq.ru/catalog/collection/notebooks-reestr/",
+        "retrieved_at": "2026-11-26T16:57:20+00:00",
+        "http_status": 200,
+        "sha256": "7070fa1c0b1b099cc527699cabfed0aa4cce05da7b942c110cbd91929dcffd65",
+        "capture": "hardware/aquarius-notebooks.html"
+      },
+      "bytes": 668983
+    },
+    "S10": {
+      "observation": {
+        "url": "https://rudesktop.ru/solutions/udalennyj-dostup-i-podderzhka/",
+        "final_url": "https://rudesktop.ru/solutions/udalennyj-dostup-i-podderzhka/",
+        "retrieved_at": "2026-11-26T16:57:36+00:00",
+        "http_status": 200,
+        "capture": "software/remote.html",
+        "sha256": "ca3117d4cda4ed1859cc6e0e94e41fb69a64a4f977409594f4be9947783186a9"
+      },
+      "bytes": 84983
+    },
+    "S11": {
+      "observation": {
+        "url": "https://www.aq.ru/upload/pdfBrochures/tech/t57-d35.pdf",
+        "final_url": "https://www.aq.ru/upload/pdfBrochures/tech/t57-d35.pdf",
+        "retrieved_at": "2026-11-26T16:57:54+00:00",
+        "http_status": 200,
+        "sha256": "596ba4c48323f58c411c40503d8cc9f81ee528980dfac41f6989404e462257d1",
+        "capture": "hardware/aquarius-rack.pdf"
+      },
+      "bytes": 924746
+    },
+    "S12": {
+      "observation": {
+        "url": "https://yadro.com/ru/vegman/r220g3/",
+        "final_url": "https://yadro.com/ru/vegman/r220g3/",
+        "retrieved_at": "2026-11-26T16:57:19+00:00",
+        "http_status": 200,
+        "sha256": "0cd4c3531bc8aacc5af8f1c8134ca09984652df8955f58cf2d56c99bca10dadc",
+        "capture": "hardware/yadro-server.html"
+      },
+      "bytes": 180954
+    },
+    "S13": {
+      "observation": {
+        "url": "https://asilan.ru/servery/",
+        "final_url": "https://asilan.ru/servery/",
+        "retrieved_at": "2026-11-26T16:57:20+00:00",
+        "http_status": 200,
+        "sha256": "a403f6d06e73319779370a2ce8090ff7d3a6bdb3b1b6ed5f53997f87cc700919",
+        "capture": "hardware/asilan-servers.html"
+      },
+      "bytes": 318917
+    },
+    "S14": {
+      "observation": {
+        "url": "https://yadro.com/ru/products/servers/",
+        "final_url": "https://yadro.com/ru/products/servers/",
+        "retrieved_at": "2026-11-26T16:57:19+00:00",
+        "http_status": 200,
+        "sha256": "efdf3933a9ab5b63a98e41e54cfa96cc7032c4d06071d8bcf688eed308d39256",
+        "capture": "hardware/yadro-family.html"
+      },
+      "bytes": 194774
+    },
+    "S15": {
+      "observation": {
+        "url": "https://www.microsoft.com/licensing/guidance/Base-and-Additive-CALs",
+        "final_url": "https://www.microsoft.com/licensing/guidance/Base-and-Additive-CALs",
+        "retrieved_at": "2026-11-26T16:57:14+00:00",
+        "http_status": 200,
+        "sha256": "60ecbb00d4e940ce9aed0ff682757b7f5fe5c8b313cf6dc516388467a907a85a",
+        "capture": "windows/models.html"
+      },
+      "bytes": 146207
+    },
+    "S16": {
+      "observation": {
+        "url": "https://learn.microsoft.com/en-us/windows-server/get-started/server-application-compatibility",
+        "final_url": "https://learn.microsoft.com/en-us/windows-server/get-started/application-compatibility?pivots=windows-server-2016",
+        "retrieved_at": "2026-11-26T16:57:13+00:00",
+        "http_status": 200,
+        "sha256": "99f8a552517818d9d80fe6d1b79e679f6cae56f5d1da75d6406e8258b14be7f1",
+        "capture": "windows/apps.html"
+      },
+      "bytes": 69127
+    },
+    "S17": {
+      "observation": {
+        "url": "https://eltex.ru/product/mes2324/",
+        "final_url": "https://eltex.ru/product/mes2324/",
+        "retrieved_at": "2026-11-26T16:57:21+00:00",
+        "http_status": 200,
+        "sha256": "3b44ad8dd179ba4ea16a4af872e9fcd0f3619dbc9ff37f15a678aefc51d94733",
+        "capture": "hardware/eltex-switch.html"
+      },
+      "bytes": 956556
+    },
+    "S18": {
+      "observation": {
+        "url": "https://learn.microsoft.com/en-us/windows-server/get-started/overview",
+        "final_url": "https://learn.microsoft.com/en-us/windows-server/get-started/overview",
+        "retrieved_at": "2026-11-26T16:57:13+00:00",
+        "http_status": 200,
+        "sha256": "21ad919f8bacd139e671d10a382369cf3c25c057393be97b1bdf1ec618ca5c7c",
+        "capture": "windows/server.html"
+      },
+      "bytes": 60511
+    }
+  }
+}

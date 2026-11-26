@@ -1,0 +1,71 @@
+{
+  "synthetic": true,
+  "fetched_at": "2026-11-25T17:23:41+03:00",
+  "query": "synthetic Nimbus / edition-year №1391",
+  "products": [
+    {
+      "product_key": "group:synthetic-pro-2024",
+      "name": "Synthetic Nimbus Pro 2024",
+      "available": true,
+      "min_price": 2100,
+      "category_ids": ["synthetic-office"],
+      "variants": [{
+        "sku": "SYN-PRO-24",
+        "name": "Synthetic Nimbus Pro 2024 new licence",
+        "url": "https://store.softline.ru/synthetic-nimbus/-139124/",
+        "price": 2100,
+        "currency": "RUR",
+        "available": true,
+        "vendor_code": "SYN-ARTICLE-PRO24"
+      }]
+    },
+    {"product_key": "group:synthetic-pro-2021", "name": "Synthetic Nimbus Pro 2021"},
+    {"product_key": "group:synthetic-home-2024", "name": "Synthetic Nimbus Home 2024"},
+    {
+      "product_key": "group:synthetic-duplicate-a",
+      "name": "Synthetic Nimbus Archive"
+    },
+    {
+      "product_key": "group:synthetic-duplicate-b",
+      "name": "  SYNTHETIC  NIMBUS\tARCHIVE "
+    },
+    {
+      "product_key": "group:synthetic-tool-family",
+      "name": "Synthetic Tool Family",
+      "variants": [{
+        "sku": "SYN-TOOL-24",
+        "name": "Synthetic Tool Enterprise 2024",
+        "url": "https://store.softline.ru/synthetic-tool/-139125/"
+      }]
+    }
+  ],
+  "collision_rows": [
+    {
+      "name": "Synthetic Nimbus Archive",
+      "url": "https://store.softline.ru/synthetic-archive/-139126/"
+    }
+  ],
+  "ordered_rows": [
+    {
+      "name": "Synthetic Nimbus Pro 2023",
+      "url": "https://store.softline.ru/synthetic-nimbus/-139124/"
+    },
+    {
+      "name": "Synthetic Nimbus Home 2021",
+      "url": "https://store.softline.ru/synthetic-nimbus/-139124/"
+    },
+    {
+      "name": "Synthetic Tool Enterprise 2024",
+      "url": "https://store.softline.ru/synthetic-tool/-139125/"
+    },
+    {
+      "name": "Synthetic Nimbus Pro",
+      "url": "https://store.softline.ru/synthetic-nimbus/-139124/"
+    },
+    {
+      "name": "  SYNTHETIC   NIMBUS Pro 2024 ",
+      "url": "https://store.softline.ru/synthetic-unlinked-observation/"
+    }
+  ],
+  "expected_ordered_keys": [null, null, null, null, "group:synthetic-pro-2024"]
+}

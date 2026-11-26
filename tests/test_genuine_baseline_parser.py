@@ -4,8 +4,10 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts.capture_baseline import parse_results  # noqa: E402
+from scripts.capture_baseline import Capture, SiteLimiter, parse_results  # noqa: E402
 
 
 def test_attributed_genuine_anchor_and_global_privacy_fragments():
@@ -148,3 +150,85 @@ def test_invalid_or_truncated_results_stay_unavailable():
         '<main>Ничего не найдено</main>',
     ):
         assert parse_results(html.encode()) == ("unavailable_parse", [])
+
+
+# Synthetic contexts exercise challenge visibility independently of product eligibility.
+CHROME_CONTEXTS = (
+    '<aside>{}</aside>',
+    '<div role="banner">{}</div>',
+    '<header>{}</header>',
+    '<nav>{}</nav>',
+    '<footer>{}</footer>',
+    '<div role="navigation">{}</div>',
+    '<div role="complementary">{}</div>',
+    '<section class="account-widget">{}</section>',
+)
+INVISIBLE_METADATA = (
+    '<input type="hidden" id="smartcaptcha-token" name="smart-token" value="">',
+    '<input type="HIDDEN" class="g-recaptcha-response" value="synthetic">',
+    '<link rel="preload" id="smartcaptcha-resource" '
+    'href="https://smartcaptcha.yandexcloud.net/captcha.js" as="script">',
+    '<meta id="hcaptcha-config" name="captcha" content="synthetic">',
+    '<head><title>SmartCaptcha</title></head>',
+)
+
+
+@pytest.mark.parametrize("wrapper", CHROME_CONTEXTS)
+@pytest.mark.parametrize("with_results", [False, True])
+def test_visible_challenge_in_chrome_is_detected(wrapper, with_results):
+    challenge = wrapper.format('<h1>Подтвердите, что вы <span>не робот</span></h1>')
+    html = (result_html() if with_results else "") + challenge
+    assert parse_results(html.encode()) == ("unavailable_captcha", [])
+
+
+@pytest.mark.parametrize("wrapper", CHROME_CONTEXTS)
+def test_standalone_captcha_marker_in_visible_chrome_is_detected(wrapper):
+    assert parse_results((result_html() + wrapper.format("SmartCaptcha")).encode()) == (
+        "unavailable_captcha", []
+    )
+
+
+@pytest.mark.parametrize("metadata", INVISIBLE_METADATA)
+def test_nonvisible_token_and_resource_metadata_do_not_override_results(metadata):
+    assert parse_results((result_html() + metadata).encode()) == parse_results(result_html().encode())
+    assert parse_results(metadata.encode()) == ("unavailable_parse", [])
+
+
+def synthetic_capture(root, html):
+    """Use the real capture/cache/stop path with an entirely offline transport."""
+    calls = []
+
+    def transport(url):
+        calls.append(url)
+        body = b"User-agent: *\nAllow: /\n" if url.endswith("robots.txt") else html.encode()
+        return 200, body, {}
+
+    limiter = SiteLimiter(root, clock=lambda: 100.0, sleep=lambda duration: None)
+    return Capture(root, transport, lambda: "2026-11-27T12:00:00+00:00", limiter), calls
+
+
+@pytest.mark.parametrize("wrapper", CHROME_CONTEXTS)
+def test_visible_chrome_challenge_persists_capture_stop(tmp_path, wrapper):
+    html = result_html() + wrapper.format('<h1>Подтвердите, что вы не робот</h1>')
+    client, calls = synthetic_capture(tmp_path, html)
+    first = client.get("probe-one")
+    assert first["status"] == "unavailable_captcha" and first["results"] == []
+    stop = tmp_path / "2026-11-27/site-stopped.json"
+    assert json.loads(stop.read_text())["status"] == "unavailable_captcha"
+    # A new Capture instance must observe the durable stop before transporting.
+    second = Capture(
+        tmp_path, lambda url: pytest.fail("Challenge must stop further requests"), client.now
+    ).get("probe-two")
+    assert second["status"] == "unavailable_stopped"
+    assert second["stopped_by"]["source_url"] == first["source_url"]
+    assert len([url for url in calls if "/search/" in url]) == 1
+
+
+@pytest.mark.parametrize("metadata", INVISIBLE_METADATA)
+def test_invisible_metadata_does_not_stop_capture_batch(tmp_path, metadata):
+    client, calls = synthetic_capture(tmp_path, result_html() + metadata)
+    first, second = client.get("probe-one"), client.get("probe-two")
+    assert first["status"] == second["status"] == "ok"
+    assert first["results"] == second["results"] == parse_results(result_html().encode())[1]
+    assert len([url for url in calls if "/search/" in url]) == 2
+    assert not (tmp_path / "2026-11-27/site-stopped.json").exists()

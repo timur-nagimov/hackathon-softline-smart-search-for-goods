@@ -31,10 +31,11 @@ def digest(path):
 
 def tree_state(path):
     """Include names, permissions and bytes, catching added SQLite sidecars too."""
-    return {
+    files = {
         str(p.relative_to(path)): (stat.S_IMODE(p.stat().st_mode), digest(p))
         for p in path.rglob("*") if p.is_file()
     }
+    return {".": (stat.S_IMODE(path.stat().st_mode), None), **files}
 
 
 def make_catalog(root):

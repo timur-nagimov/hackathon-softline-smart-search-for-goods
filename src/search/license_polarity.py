@@ -34,7 +34,11 @@ _NEGATIVE_SUFFIX = re.compile(
     r"^\s*(?:(?:is|are)\s+)?(?:not\s+(?:needed|required|wanted|allowed)|"
     r"не\s+(?:нуж[а-яё]*|требу[а-яё]*|подход[а-яё]*))\b", re.IGNORECASE,
 )
-_COORDINATION = re.compile(r"\s*(?:и|или|ни|and|or|nor|/)\s*(?:a\s+)?", re.IGNORECASE)
+# Prefixes are stripped before scope inheritance; allow the last filler to end
+# at the mention boundary. Share the bounded vocabulary with direct negation.
+_COORDINATION = re.compile(
+    rf"\s*(?:и|или|ни|and|or|nor|/)(?:\s+{_FILLER}){{0,4}}\s*", re.IGNORECASE,
+)
 _BARE_NEW = re.compile(rf"\b(?P<new>{_NEW})\b", re.IGNORECASE)
 _QUOTES = re.compile(r'"[^"\n]*"|«[^»\n]*»|“[^”\n]*”|(?<!\w)\x27[^\x27\n]*\x27')
 _CONTEXT_BEFORE = re.compile(

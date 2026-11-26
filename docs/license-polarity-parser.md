@@ -57,8 +57,15 @@ on the original text, including `ё`; no casefold/normalization changes its offs
 Local RU `не`, `без`, `нет`, `кроме`, `исключая` and EN `not`, `no`, `without`,
 `except`, `excluding`, `neither` support bounded auxiliary words. Immediate
 `не нужна`/`is not required` suffixes also negate a type. Direct coordinated type
-lists inherit a negation; punctuation, contrast words and unrelated words stop
-that inheritance. `не только`/`not only` do not supply an exclusion.
+lists inherit a negation through up to four of the same auxiliary/filler words
+used after a direct negator: English articles `a`, `an`, `the`, `any`, forms of
+`is`, `are`, `need`, `want`, `require`, and Russian forms of `нуж…`, `требу…`,
+`покупать`, `покупки`, `автоматическ…`. This also applies to shared-noun lists.
+For example, both `without new licences and any renewals` and
+`without the new licence or the renewal` exclude both types and return
+`license_type=None`, `ambiguous=True`. Punctuation, contrast words, unrelated
+words and opaque quoted identities stop that inheritance. `не только`/`not only`
+do not supply an exclusion.
 
 Quoted multiword identities/context are opaque when their entire content is not
 a recognized type phrase. Thus `"Renewal Studio" new license` does not demand

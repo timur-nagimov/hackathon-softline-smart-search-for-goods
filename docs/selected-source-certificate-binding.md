@@ -96,3 +96,26 @@ All **82 tests passed in 7.74 seconds** (59 owned controls and 23 unchanged inde
 controls), including the original actual-source regression and its exact-selection positive.
 The existing Starlette/httpx deprecation warning remains. The complete owned diff was
 reviewed against A1/A2 and the scoped shared-test amendment; `git diff --check` passed.
+
+## Attempt A5 runner migration
+
+Attempt A5 resumed at `c33c017` on
+`10.211.59.139-vpn.dhcp.yndx.net` (`/Users/mikemoiseev`, R-1002).
+`git fetch origin main` confirmed reviewed main remains `c69a82b`, already integrated;
+`git merge origin/main` reported “Already up to date.” The complete nine-path task diff
+was reviewed against A1/A2 and the shared-test amendment, and `git diff --check` passed.
+There are no new runtime or test changes.
+
+Migration invalidated the R-1001 full-check admission. Lead messages #3537/#3539
+released that reservation and explicitly withheld R-1002 canonical admission while
+T-1323's guarded isolated diagnostic and memory repair remain unverified. No dependency
+installation, test suite or demo was run in A5. A version probe found uv 0.9.27 and
+Python 3.14.7 and created an otherwise empty ignored `.venv`; runner configuration,
+lockfile and check script were unchanged. The original independent audit Git object
+`0ef0612` and ignored A4 validation artifacts are absent on this runner.
+
+The A4 focused results above remain historical evidence from R-1001, not fresh A5
+results. Completion still requires explicit admission for the actual runner, restoration
+and hash verification of the original independent audit artifacts, and one retained
+unfiltered `bash scripts/check.sh` on frozen current inputs. No fresh full-check result
+is claimed, and the task remains blocked on runner admission.

@@ -964,6 +964,16 @@ def positive_query(query: str, excluded_entities: list[dict]) -> str:
     return query
 
 
+def _english_category_terms(rows: list[dict], definitions: dict) -> list[dict]:
+    # Share general terminology between positive and negative scope resolution.
+    # A generic token inside a longer identity still admits whole-name typo repair.
+    office = definitions.get("category:office-suites")
+    if not office:
+        return rows
+    return [*rows, *({**office, "source": name, "generic_category": True}
+                    for name in ("office", "office suites"))]
+
+
 def _scoped_negations(query: str, products: Sequence[Product], knowledge_dir: str | Path):
     markers = list(_NEGATION.finditer(query))
     if not markers:
@@ -977,6 +987,7 @@ def _scoped_negations(query: str, products: Sequence[Product], knowledge_dir: st
             previous = definitions.get(row["target"])
             if previous is None or (previous.get("vendor") and not row.get("vendor")):
                 definitions[row["target"]] = row
+    rows = _english_category_terms(rows, definitions)
     vocabulary = {}
     category_keys = {}
     for product in products:
@@ -1077,11 +1088,7 @@ def _understand(
             # A vendor-specific expression must not narrow every expression for the category.
             if previous is None or (previous.get("vendor") and not row.get("vendor")):
                 definitions[row["target"]] = row
-    # English category terminology is also present in catalogue suite identities.
-    # Keep the generic workplace category separate from Microsoft Office families.
-    office = definitions.get("category:office-suites")
-    if office:
-        rows = [*rows, {**office, "source": "office"}, {**office, "source": "office suites"}]
+    rows = _english_category_terms(rows, definitions)
     entity_text = _entity_text(interpreted)
     identity = _identity(entity_text)
     edition = result.constraints.get("edition")
@@ -1294,8 +1301,8 @@ def _named_before_generic(
 ) -> list:
     """A category token inside a near-complete product name is weaker evidence.
 
-    Only generic hardware sources admit this repair. Exact products, vendors and
-    specific software scopes keep priority, as do whole-query category requests.
+    Generic hardware and English workplace terms admit this repair. Exact products,
+    vendors and specific software scopes keep priority, as do whole-query categories.
     Use the existing whole-name typo threshold, never fuzzy substring matching.
     """
     row = candidate[4]
@@ -1303,7 +1310,8 @@ def _named_before_generic(
         not row
         or row.get("vendor")
         or not all(
-            entity["kind"] == "category" and entity.get("product_type") == "электроника"
+            entity["kind"] == "category"
+            and (entity.get("product_type") == "электроника" or row.get("generic_category"))
             for entity in candidate[3]
         )
     ):

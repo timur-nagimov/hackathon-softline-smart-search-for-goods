@@ -208,6 +208,16 @@ def test_a2_english_workplace_category_can_itself_be_excluded(genuine, query):
     assert response["results"][0]["product_key"] == "group:306539"
 
 
+@pytest.mark.parametrize("name", ["Violet Office Toolkit", "Quartz Office Toolkit"])
+@pytest.mark.parametrize("suffix", ["", " without Southwind Labs"])
+def test_a2_generic_english_category_does_not_swallow_longer_product_typo(neutral, name, suffix):
+    products, _ = neutral
+    product = Product(product_key="group:neutral-office", name=name, vendor="Eastwind Labs")
+    result = understand(name.replace("t", "", 1) + suffix, [*products, product])
+    assert result.intent == "product"
+    assert result.entities[0]["product_key"] == product.product_key
+
+
 @pytest.fixture(scope="module")
 def optical(tmp_path_factory):
     root = Path(__file__).resolve().parents[1]

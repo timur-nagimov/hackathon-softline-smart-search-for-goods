@@ -3,6 +3,7 @@
 import hashlib
 import importlib.util
 import json
+import os
 import subprocess
 import sys
 from collections import Counter
@@ -15,6 +16,7 @@ from lxml import etree
 from search import project_path
 from search.build import load_products
 from search.feed import parse_feed
+from search.models import Variant
 from search.rank import search
 
 spec = importlib.util.spec_from_file_location(
@@ -59,6 +61,13 @@ def test_a2_original_version_year_failures_through_real_rank(case_id):
     cases, manifest = audit.load_cases()
     case = cases[case_id - 1]
     products = parse_feed(project_path("tests/fixtures/feed_sample.xml"))
+    # The small feed omits the Office 2021 SKUs. Restore the complete genuine,
+    # frozen source projection for this group; never invent a variant or year.
+    product = next(p for p in products if p.product_key == case["product_key"])
+    product.variants = [
+        Variant(**{key: witness[key] for key in ("sku", "name", "url", "params")})
+        for witness in manifest["inspection"][product.product_key]["variants"]
+    ]
     response = search(case["query"], products)
     result = audit.audit_case(case, response, products, manifest["inspection"])
     assert result["status"] == "satisfied"
@@ -108,6 +117,7 @@ def test_a2_supplemental_source_is_outside_frozen_counts():
 
 def refresh(index, feed, verification):
     """One-shot report refresh using a previously verified consumer-owned handoff."""
+    assert os.environ.get("PYTHONHASHSEED") == "0", "Run with PYTHONHASHSEED=0"
     handoff = json.loads(Path(verification).read_text())
     for name, evidence in handoff["files"].items():
         path = Path(feed) if name == "feed.xml" else Path(index) / Path(name).name
@@ -158,6 +168,11 @@ def refresh(index, feed, verification):
         "understanding": response["understanding"],
         "card": card,
         "product_hit_at_1": response["results"][0]["product_key"] == product.product_key,
+        "target_card_rank": next(
+            i
+            for i, c in enumerate(response["results"], 1)
+            if c["product_key"] == product.product_key
+        ),
         "diagnosis": "unsupported mixed/range source; no proven wrong SKU",
         "controls": [],
     }
@@ -210,6 +225,27 @@ def refresh(index, feed, verification):
         },
         "transitions": transitions,
         "supplemental": supplemental,
+        "regressions": [
+            {
+                "case_id": current["cases"][number - 1]["id"],
+                "product_key": current["cases"][number - 1]["product_key"],
+                "baseline_source_witness": next(
+                    v.to_dict()
+                    for p in products
+                    if p.product_key == current["cases"][number - 1]["product_key"]
+                    for v in p.variants
+                    if v.sku == sku
+                ),
+                "diagnosis": "false unavailable_identity before rank suppression",
+                "production_task": "T-1270",
+            }
+            for number, sku in ((5, "1550"), (7, "1520"), (9, "1580"))
+        ],
+        "reporting_trail": {
+            "2581": "Initial defect notification had wrong Word/Outlook group IDs",
+            "2584": "Correction: Word162037, Outlook162110; Excel162090 unchanged",
+            "2586": "Corrected source witness and parser/rank diagnosis sent to T-1270",
+        },
     }
     project_path("reports/sku_constraints.json").write_text(
         json.dumps(current, ensure_ascii=False, indent=2) + "\n"
@@ -272,7 +308,9 @@ def refresh(index, feed, verification):
         "Reproduce each original query through `search.rank.search(query, "
         "load_products(index), index_dir=index, limit=10)`; actual understanding and "
         "fallback top SKU are recorded in each JSON case. Reported to lead for production "
-        "ownership; no source or runtime edits in this audit.",
+        "ownership as T-1270; no source or runtime edits in this audit. Initial message2581 "
+        "had incorrect Word/Outlook group IDs; message2584 corrected them and2586 sent the "
+        "corrected source witnesses to T-1270. The JSON retains this correction trail.",
         "",
         "CyberBackup SKU530623 explicitly says `Платформа: Linux/Windows` in its "
         "description. Runtime reports OS match. The frozen name/params-only policy "

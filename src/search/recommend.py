@@ -1,6 +1,7 @@
 """Directed, sourced recommendations resolved exclusively against the catalogue."""
 
 import re
+from copy import deepcopy
 from datetime import UTC, date, datetime
 
 import yaml
@@ -156,8 +157,8 @@ def _card(product, row, templates, directory, now):
         "verified_by": row["verified_by"],
         "evidence_status": row["evidence_status"],
         "compatibility_badge_eligible": relation == "compatible_with",
-        "category": row.get("category"),
-        "category_ids": product.category_ids,
+        "category": deepcopy(row.get("category")),
+        "category_ids": list(product.category_ids),
         "score": 1.0,
         "score_components": {"sourced_relation": 1.0},
         "variants": [v.to_dict() for v in product.variants],
@@ -165,9 +166,11 @@ def _card(product, row, templates, directory, now):
         "price": variant.price,
         "url": variant.url,
         "picture": variant.picture or product.picture,
-        "badges": badges,
-        "provenance": dict(row),
-        "task_templates": templates,
+        # Each card owns its evidence, including nested containers shared by
+        # loaded relationship rows, templates or badge snapshots.
+        "badges": deepcopy(badges),
+        "provenance": deepcopy(row),
+        "task_templates": deepcopy(templates),
     }
 
 

@@ -15,6 +15,7 @@ from urllib.parse import urlencode, urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from search import project_path
+from search.baseline_cache import validate_cached_record, validate_cached_result  # noqa: F401
 
 SITE = "https://store.softline.ru"
 AGENT = "SoftlineResearchBaseline/1.0"
@@ -226,11 +227,32 @@ class Capture:
         self.limiter = limiter or SiteLimiter(root)
         self.products = products
 
+    def cached(self, target, query, day):
+        try:
+            folder = self.root.resolve() / day
+            if not target.resolve().is_relative_to(folder):
+                raise ValueError("Cached record must stay within its dated cache folder")
+            record = json.loads(target.read_text(encoding="utf-8"))
+            validate_cached_record(record, query=query, day=day, folder=folder)
+            return record
+        except (OSError, UnicodeError, ValueError, RuntimeError) as error:
+            # Preserve the original cache for inspection; never fetch a replacement.
+            return {
+                "query": query,
+                "source_url": source_url(query),
+                "fetched_at": self.now(),
+                "status": "unavailable_provenance",
+                "results": [],
+                "http_status": None,
+                "provenance": "cache_validation",
+                "provenance_error": str(error),
+            }
+
     def get(self, query):
         day = self.now()[:10]
         target = cache_path(self.root, query, day)
-        if target.exists():
-            return json.loads(target.read_text())
+        if target.exists() or target.is_symlink():
+            return self.cached(target, query, day)
         folder = self.root / day
         folder.mkdir(parents=True, exist_ok=True)
         robots_path = folder / "robots.json"
@@ -355,6 +377,9 @@ def main():
                 "available": ok,
                 "missing": len(queries) - ok,
                 "statuses": {r["query"]: r["status"] for r in records},
+                "diagnostics": {
+                    r["query"]: r["provenance_error"] for r in records if "provenance_error" in r
+                },
             },
             ensure_ascii=False,
         )

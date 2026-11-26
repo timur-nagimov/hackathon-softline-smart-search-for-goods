@@ -1,0 +1,121 @@
+commit f2f4d920303780e4ed237325fc2fa07baf88851e
+Merge: 109aa6e 9fa6d5c
+Author: timur-nagimov <45994444+timur-nagimov@users.noreply.github.com>
+Date:   Thu Nov 26 13:38:42 2026 +0000
+
+    Merge T-1093: Validate cached baseline provenance before replay
+
+ scripts/capture_baseline.py            |  98 ++++++++++++++++++++-
+ tests/test_capture_cache_provenance.py | 154 +++++++++++++++++++++++++++++++++
+ 2 files changed, 249 insertions(+), 3 deletions(-)
+
+commit 109aa6e80d78e0da94d90d42b5fa8cdecabaa1d6
+Merge: 66d52f8 4a045ed
+Author: timur-nagimov <45994444+timur-nagimov@users.noreply.github.com>
+Date:   Thu Nov 26 13:37:11 2026 +0000
+
+    Merge T-1075: Demo check after 25 tasks
+
+ docs/STATUS.md                                     |  154 +-
+ docs/qa/2026-11-26-1318/01-landing-desktop.png     |  Bin 0 -> 69612 bytes
+ docs/qa/2026-11-26-1318/02-root-query-ignored.png  |  Bin 0 -> 69612 bytes
+ docs/qa/2026-11-26-1318/03-search-server-404.png   |  Bin 0 -> 19666 bytes
+ docs/qa/2026-11-26-1318/04-suggest-prefix-404.png  |  Bin 0 -> 19666 bytes
+ docs/qa/2026-11-26-1318/05-search-empty-404.png    |  Bin 0 -> 19666 bytes
+ docs/qa/2026-11-26-1318/06-search-invalid-404.png  |  Bin 0 -> 19666 bytes
+ docs/qa/2026-11-26-1318/07-unknown-route-404.png   |  Bin 0 -> 19666 bytes
+ docs/qa/2026-11-26-1318/08-landing-mobile.png      |  Bin 0 -> 71204 bytes
+ docs/qa/2026-11-26-1318/09-analytics-route-404.png |  Bin 0 -> 19484 bytes
+ docs/qa/2026-11-26-1318/10-static-ui-route-404.png |  Bin 0 -> 19484 bytes
+ docs/qa/2026-11-26-1318/11-suggest-empty-404.png   |  Bin 0 -> 19484 bytes
+ docs/qa/2026-11-26-1318/12-search-licence-404.png  |  Bin 0 -> 19484 bytes
+ docs/qa/2026-11-26-1318/README.md                  |  160 +
+ docs/qa/2026-11-26-1318/audit-verification.json    |  236 +
+ docs/qa/2026-11-26-1318/capture_demo.py            |  137 +
+ .../qa/2026-11-26-1318/check-after-integration.log |   43 +
+ docs/qa/2026-11-26-1318/check-final.log            |   47 +
+ docs/qa/2026-11-26-1318/check-initial.log          |   39 +
+ docs/qa/2026-11-26-1318/cli-observations.json      |  150 +
+ docs/qa/2026-11-26-1318/cli.log                    |   23 +
+ docs/qa/2026-11-26-1318/components.json            | 4359 ++++++++++++++++++
+ docs/qa/2026-11-26-1318/components.log             |    4 +
+ docs/qa/2026-11-26-1318/demo-observations.json     |  519 +++
+ docs/qa/2026-11-26-1318/final-full-bench.json      |  446 ++
+ docs/qa/2026-11-26-1318/final-full-bench.log       |  446 ++
+ .../2026-11-26-1318/final-full-understanding.json  | 4769 ++++++++++++++++++++
+ .../2026-11-26-1318/final-full-understanding.log   |   57 +
+ docs/qa/2026-11-26-1318/final-plan-identity.json   |  493 ++
+ docs/qa/2026-11-26-1318/final-plan-identity.log    |    8 +
+ docs/qa/2026-11-26-1318/fixture-understanding.json | 3014 +++++++++++++
+ docs/qa/2026-11-26-1318/full-bench.json            |  446 ++
+ docs/qa/2026-11-26-1318/full-bench.log             |  446 ++
+ .../2026-11-26-1318/full-build-observations.json   |   60 +
+ docs/qa/2026-11-26-1318/full-build.log             |   60 +
+ docs/qa/2026-11-26-1318/full-understanding.json    | 4768 +++++++++++++++++++
+ docs/qa/2026-11-26-1318/full-understanding.log     |   57 +
+ docs/qa/2026-11-26-1318/index-sha256.txt           |    2 +
+ docs/qa/2026-11-26-1318/install.log                |    2 +
+ docs/qa/2026-11-26-1318/integration-audit.json     |  332 ++
+ docs/qa/2026-11-26-1318/integration.log            |  146 +
+ docs/qa/2026-11-26-1318/merged-history-final.txt   |   14 +
+ docs/qa/2026-11-26-1318/merged-history.txt         |    5 +
+ .../2026-11-26-1318/microsoft-plan-identity.json   |  696 +++
+ docs/qa/2026-11-26-1318/probe_cli.py               |   53 +
+ docs/qa/2026-11-26-1318/probe_components.py        |   90 +
+ docs/qa/2026-11-26-1318/probe_full_build.py        |   66 +
+ docs/qa/2026-11-26-1318/probe_integration.py       |   62 +
+ docs/qa/2026-11-26-1318/probe_plan_identity.py     |   54 +
+ docs/qa/2026-11-26-1318/probe_suggestions.py       |   65 +
+ docs/qa/2026-11-26-1318/probe_understanding.py     |   69 +
+ docs/qa/2026-11-26-1318/revision.txt               |    1 +
+ docs/qa/2026-11-26-1318/source-sha256.txt          |    1 +
+ .../2026-11-26-1318/suggestion-observations.json   | 1947 ++++++++
+ docs/qa/2026-11-26-1318/suggestions.log            |   50 +
+ docs/qa/2026-11-26-1318/task-board-final.txt       |   96 +
+ docs/qa/2026-11-26-1318/task-board.txt             |   88 +
+ docs/qa/2026-11-26-1318/understanding.log          |   57 +
+ 58 files changed, 24763 insertions(+), 74 deletions(-)
+
+commit 66d52f83ac024a9493c5eec1aca7f78f036042a8
+Merge: bc6995b 739bf55
+Author: timur-nagimov <45994444+timur-nagimov@users.noreply.github.com>
+Date:   Thu Nov 26 13:37:02 2026 +0000
+
+    Merge T-1076: Audit financial model units and scenario boundaries
+
+ docs/audits/effect-units.md      |  78 ++++++++++++++++++
+ tests/test_effect_units_audit.py | 168 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 246 insertions(+)
+
+commit bc6995be78313a633fb868b23d8e20dd8939e64b
+Merge: 4337f2d b911a6b
+Author: timur-nagimov <45994444+timur-nagimov@users.noreply.github.com>
+Date:   Thu Nov 26 13:36:31 2026 +0000
+
+    Merge T-1092: Reject price savings that contradict selected-SKU license identity
+
+ src/search/badges.py             |  49 ++++++++-
+ tests/test_badge_sku_identity.py | 225 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 273 insertions(+), 1 deletion(-)
+
+commit 4337f2d2587cd8e0eda86dc2f99d0c16872508f5
+Merge: c40e127 b3ff166
+Author: timur-nagimov <45994444+timur-nagimov@users.noreply.github.com>
+Date:   Thu Nov 26 13:35:35 2026 +0000
+
+    Merge T-1073: Audit dev intent errors without heldout tuning
+
+ docs/audits/dev-intent-errors.md    | 309 ++++++++++++++++++++++++++++++++++++
+ tests/test_dev_intent_boundaries.py | 202 +++++++++++++++++++++++
+ 2 files changed, 511 insertions(+)
+
+commit c40e127932211f9867ec3f3bba19ee286dff4cf6
+Merge: 1817512 a57c925
+Author: timur-nagimov <45994444+timur-nagimov@users.noreply.github.com>
+Date:   Thu Nov 26 13:34:19 2026 +0000
+
+    Merge T-1072: Document durable raw data handoff conventions
+
+ AGENTS.md            |   6 ++
+ docs/data-handoff.md | 165 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 171 insertions(+)

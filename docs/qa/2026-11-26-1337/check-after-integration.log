@@ -1,0 +1,61 @@
+All checks passed!
+============================= test session starts ==============================
+platform darwin -- Python 3.15.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1106-e2-a1
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 1035 items
+
+tests/fixtures/baseline_imported/test_acquisition_audit.py ...           [  0%]
+tests/test_alias_data.py ..............................................  [  4%]
+tests/test_badge_sku_identity.py ....................................... [  8%]
+......................................................                   [ 13%]
+tests/test_badges.py ................................................... [ 18%]
+........................................................                 [ 24%]
+tests/test_baseline_capture.py .......................................   [ 27%]
+tests/test_bench.py ........                                             [ 28%]
+tests/test_build.py .......                                              [ 29%]
+tests/test_capture_cache_provenance.py ...............................   [ 32%]
+tests/test_catalog_audit.py ....                                         [ 32%]
+tests/test_challenge_corpus.py ..........                                [ 33%]
+tests/test_commercial_boundary_audit.py ................                 [ 35%]
+tests/test_commercial_evidence.py .............................          [ 37%]
+tests/test_dev_intent_boundaries.py ..........                           [ 38%]
+tests/test_effect.py ..........................................          [ 42%]
+tests/test_effect_units_audit.py ......................                  [ 45%]
+tests/test_eval_corpus.py ........................                       [ 47%]
+tests/test_feed.py ..........                                            [ 48%]
+tests/test_fixture_integrity.py ...........                              [ 49%]
+tests/test_fixture_tools.py .........                                    [ 50%]
+tests/test_index_failure_isolation.py .....                              [ 50%]
+tests/test_index_fidelity.py ........                                    [ 51%]
+tests/test_metric_boundary_oracle.py ...                                 [ 51%]
+tests/test_metrics.py .................................................. [ 56%]
+..........................                                               [ 59%]
+tests/test_model_boundary_audit.py ...........                           [ 60%]
+tests/test_normalize.py ........                                         [ 61%]
+tests/test_normalize_invariants.py ...................................   [ 64%]
+tests/test_normalize_version_boundaries.py ..................            [ 66%]
+tests/test_official_queries.py ......................................... [ 70%]
+.                                                                        [ 70%]
+tests/test_project_root_boundaries.py .........................          [ 72%]
+tests/test_rank.py ...............................                       [ 75%]
+tests/test_ranking_properties.py .......                                 [ 76%]
+tests/test_recommend.py ..............................                   [ 79%]
+tests/test_recommend_noninterference.py ........                         [ 80%]
+tests/test_recommend_response_isolation.py ......                        [ 80%]
+tests/test_relation_data.py ......                                       [ 81%]
+tests/test_skeleton.py .........................                         [ 83%]
+tests/test_suggest.py ...................                                [ 85%]
+tests/test_suggest_snapshot_isolation.py ..........                      [ 86%]
+tests/test_understand.py ............................................... [ 90%]
+........................                                                 [ 93%]
+tests/test_understand_named_server_products.py ........................  [ 95%]
+tests/test_understand_scope_regressions.py ............................. [ 98%]
+............                                                             [ 99%]
+tests/test_web_overflow.py ..                                            [ 99%]
+tests/test_web_response_ordering.py .                                    [ 99%]
+tests/test_web_ui.py ..                                                  [100%]
+
+======================= 1035 passed in 117.59s (0:01:57) =======================

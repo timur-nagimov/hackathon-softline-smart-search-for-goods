@@ -9,7 +9,44 @@ T-1217 owns the future API/UI integration; its absence is not a defect here.
 The pure function accepts caller-defined nonempty profile IDs. An ID string alone
 is invalid input; resolving an unknown HTTP profile ID belongs to T-1217.
 
-## Revision and reproduction
+## Restart verification and current submission gate
+
+Attempt T-1306-e2-a2 rechecked the clean branch at
+`8cfae7b71e5b2b5e24e7e314f95ec7169647dbb7` (the runner's merge of
+`4b8802592142202ccbb9726b068a3e3806ba2522` into the original audit).
+Python is `3.14.7`, uv is `0.9.27`; the fixture hash remains the value below.
+
+- `bash scripts/install.sh --offline` exited 0 and installed the 31 locked dependencies.
+  An initial focused invocation before installation exited 2 because pytest was absent;
+  that invocation was not a passing check.
+- `env PYTHONHASHSEED=0 uv run --offline --no-sync pytest tests/test_audit_context_purity.py tests/test_context.py -q`
+  exited 0: **83 passed in 2.89s** (25 dedicated audit and 58 existing context cases).
+- `uv run --offline --no-sync ruff check .` exited 0, all checks passed.
+- A seed-0 one-shot replay through `python tests/test_audit_context_purity.py` exited 0.
+  All seven complete relevant output records, including full-response hashes, exactly
+  equal the original recorded observations. All three recorded source variant dictionaries
+  also equal their unchanged fixture records. The comparison ran in memory with `python -c`;
+  the initial shell heredoc could not create its temporary file and did not execute Python.
+
+The original evidence below remains historical. Submission S-1288 was refused after
+the runner's merged-main check timed out at 10 minutes and dependency preparation
+exited 101; the earlier local 4529-test success does not establish a passing current
+integrated check. At this restart, T-1316 remains blocked on operator-owned executor
+remediation. Lead rule #3165 and the T-1337 contract identify the latest main gate at
+`d8dc7733d24b7b4d45601cdfde0d28ab91d967f9`, also failing with uv's Darwin NULL-object
+panic/exit 101. T-1337 now owns the latest main-check investigation.
+
+Current A1: the seven recorded passing observations reproduce on the pinned branch;
+the 25 dedicated regressions still pass, with no new production failure observed.
+Current A2: focused regressions and ruff pass, but a successful unfiltered canonical
+check on the latest integrated tree remains **unverified**. No new heavy suite was
+started under the lead's runner-contention restriction. After the external gate is
+resolved, merge origin/main, coordinate the full run with the lead, run
+`env PYTHONHASHSEED=0 bash scripts/check.sh`, record its actual exit, and review the
+whole two-file diff before resubmission. No production, fixture, existing test,
+shared script or runner configuration changed; no server was started.
+
+## Historical revision and reproduction
 
 Observed application revision: `e34b26438f4332638a120a73b070df3d977b3173`; audit test revision: `c69224360afa35e2c77ab04abb43dc831d404ee3`.
 Python `3.14.7`, uv `0.9.27`, `PYTHONHASHSEED=0`.

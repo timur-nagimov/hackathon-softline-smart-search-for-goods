@@ -1,7 +1,9 @@
 """Scoped exclusions: unchanged source fixture and explicitly synthetic identities."""
 
+import json
 import sqlite3
 from pathlib import Path
+from xml.etree import ElementTree as ET
 
 import pytest
 
@@ -193,3 +195,40 @@ def test_a2_english_category_never_overrides_exact_qualified_identity(genuine, s
     response = search(name + suffix, products, index)
     assert response["understanding"]["intent"] == "product"
     assert response["results"][0]["product_key"] == "group:391338"
+
+
+@pytest.fixture(scope="module")
+def optical(tmp_path_factory):
+    root = Path(__file__).resolve().parents[1]
+    witnesses = json.loads((root / "docs/audits/catalogue-name-sample/witness-source.xml.json")
+                           .read_text())
+    cameras = [ET.fromstring(witnesses[sku]) for sku in ("451723", "453857")]
+    tree = ET.parse(root / "tests/fixtures/feed_sample.xml")
+    for camera in cameras:
+        tree.find("shop/offers").append(camera)
+    categories = tree.find("shop/categories")
+    for key, name in [("98672", "Системы безопасности"), ("98673", "IP-видеокамеры"),
+                      ("98826", "Аналоговые видеокамеры")]:
+        if not any(c.get("id") == key for c in categories):
+            ET.SubElement(categories, "category", {"id": key}).text = name
+    directory = tmp_path_factory.mktemp("negation-optical-source")
+    feed = directory / "feed.xml"
+    tree.write(feed, encoding="utf-8", xml_declaration=True)
+    index = directory / "index"
+    build_index(feed, index)
+    return load_products(index), index, cameras
+
+
+@pytest.mark.parametrize("sqlite", [False, True])
+@pytest.mark.parametrize("camera_number", [0, 1])
+def test_a2_original_optical_units_survive_negative_context(optical, sqlite, camera_number):
+    products, index, cameras = optical
+    camera = cameras[camera_number]
+    query = camera.findtext("name") + " без Microsoft"
+    response = search(query, products, index if sqlite else None)
+    assert "version" not in response["understanding"]["constraints"]
+    card = response["results"][0]
+    assert card["relevant"] and card["selected_sku"] == camera.get("id")
+    assert card["url"] == camera.findtext("url")
+    assert card["price"] == float(camera.findtext("price"))
+    assert "version" not in card["constraint_status"]

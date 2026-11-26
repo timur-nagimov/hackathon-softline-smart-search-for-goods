@@ -85,3 +85,192 @@ are retained as separate gzip JSONL archives, alongside 20 complete source contr
 pairs, the harness and comparison manifest under ignored `data/negation/`.
 The manifest identifies all runtime/frozen input hashes and all response hashes.
 These ordinary artifacts are retained for independent consumer verification.
+
+## Reproduce the paired capture
+
+After the verified data handoff, retain reviewed baseline modules with
+`git show 4b88025:src/search/understand.py > data/negation/before_understand.py`
+and the corresponding rank command. Save the block below as
+`data/negation/capture.py` and run
+`PYTHONHASHSEED=0 uv run --offline --no-sync python data/negation/capture.py`.
+The four independently supplied expectations belong in
+`data/negation/verified/expected.json`. Production modules and frozen inputs
+must remain fixed during capture.
+
+```python
+"""Source-pinned complete public responses; fixed DEV only, no held-out tuning."""
+import csv
+import gzip
+import hashlib
+import importlib.util
+import json
+import os
+import subprocess
+from pathlib import Path
+
+from search.build import load_products
+from search.metrics import evaluate
+from search.rank import search
+from search.understand import is_excluded
+
+
+def digest(path):
+    with Path(path).open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def module(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    result = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(result)
+    return result
+
+
+assert os.environ['PYTHONHASHSEED'] == '0'
+root = Path('data/negation/verified')
+output = Path('data/negation')
+expected = json.loads((root / 'expected.json').read_text())
+assert {name: digest(root / name) for name in expected} == expected
+inputs = {str(p): digest(p) for p in sorted([
+    *Path('src/search').glob('*.py'), *Path('knowledge').glob('*.*'),
+    *Path('data/eval').glob('*.*'),
+]) if p.is_file()}
+baseline = module('negation_original_rank', output / 'before_rank.py')
+original = module('negation_original_understand', output / 'before_understand.py')
+baseline.understand = original.understand
+products = load_products(root / 'index')
+assert len(products) == 12538 and sum(len(p.variants) for p in products) == 136040
+by_key = {p.product_key: p for p in products}
+queries = ['сервер, не антивирус', 'офис без Microsoft', 'office without Microsoft',
+           'AnyDesk without Kaspersky', 'AnyDesk не Microsoft', 'AnyDesk не антивирус',
+           'фыекф дштгч без Microsoft', 'КриптоПро CSP5.0 без Microsoft']
+witnesses = json.loads(Path('docs/audits/catalogue-name-sample/witness-source.xml.json').read_text())
+from xml.etree import ElementTree as ET
+for sku in ('451723', '453857'):
+    queries.append(ET.fromstring(witnesses[sku]).findtext('name') + ' без Microsoft')
+controls = []
+for sqlite in (False, True):
+    index = root / 'index' if sqlite else None
+    for query in queries:
+        before, after = baseline.search(query, products, index), search(query, products, index)
+        exclusions = after['understanding']['constraints']['excluded_entities']
+        assert len(after['results']) >= 4
+        assert all(not is_excluded(by_key[c['product_key']], exclusions) for c in after['results'])
+        assert all('excluded_entities' not in c['constraint_status'] for c in after['results'])
+        if query.startswith('сервер'):
+            assert after['understanding']['intent'] == 'hardware_category'
+            assert all(c['relevant'] and c['product_type'] == 'электроника'
+                       for c in after['results'][:4])
+        if query.startswith(('офис', 'office')):
+            assert after['understanding']['intent'] == 'software_category'
+            assert any(c['relevant'] for c in after['results'])
+        if query.startswith('AnyDesk'):
+            assert after['results'][0]['product_key'] == 'group:306539'
+        if 'CSP5.0' in query:
+            assert after['understanding']['constraints']['version'] == '5.0'
+            assert after['results'][0]['constraint_status']['version'] == 'match'
+        if query in queries[-2:]:
+            assert 'version' not in after['understanding']['constraints']
+            camera = ET.fromstring(witnesses['451723' if query == queries[-2] else '453857'])
+            card = after['results'][0]
+            assert card['selected_sku'] == camera.get('id')
+            assert card['url'] == camera.findtext('url')
+            assert card['price'] == float(camera.findtext('price'))
+        controls.append({'backend': 'sqlite' if sqlite else 'memory', 'query': query,
+                         'before': before, 'after': after})
+with gzip.open(output / 'controls.json.gz', 'wt') as stream:
+    json.dump(controls, stream, ensure_ascii=False, allow_nan=False)
+print('All20 full-source controls passed', flush=True)
+with Path('data/eval/queries.csv').open() as stream:
+    rows = [r for r in csv.DictReader(stream) if r['split'] == 'dev']
+assert len(rows) == 466
+responses = {'before': {}, 'after': {}}
+changes, hashes = [], []
+with gzip.open(output / 'before-dev.jsonl.gz', 'wt') as left, \
+        gzip.open(output / 'after-dev.jsonl.gz', 'wt') as right:
+    for i, row in enumerate(rows):
+        pair = {'before': baseline.search(row['query'], products, root / 'index'),
+                'after': search(row['query'], products, root / 'index')}
+        record = {'query_id': row['query_id']}
+        for arm, stream in (('before', left), ('after', right)):
+            body = pair[arm]
+            responses[arm][row['query_id']] = body
+            encoded = json.dumps(body, ensure_ascii=False, sort_keys=True, allow_nan=False)
+            record[arm] = hashlib.sha256(encoded.encode()).hexdigest()
+            stream.write(json.dumps({'query_id': row['query_id'], 'response': body},
+                                    ensure_ascii=False, allow_nan=False) + '\n')
+        hashes.append(record)
+        if pair['before'] != pair['after']:
+            changes.append({'query_id': row['query_id'], 'query': row['query'],
+                            'before': record['before'], 'after': record['after']})
+        if (i + 1) % 25 == 0:
+            print(f'Captured {i + 1}/466 complete pairs', flush=True)
+metadata = {p.product_key: p.to_dict() for p in products}
+metrics = {arm: evaluate(rows, bodies, products=metadata)['aggregate']
+           for arm, bodies in responses.items()}
+assert {name: digest(root / name) for name in expected} == expected
+assert {name: digest(name) for name in inputs} == inputs
+report = {'expected_and_observed': expected, 'runtime_inputs': inputs,
+          'application_revision': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+          'baseline_revision': '4b88025', 'seed': 0, 'dev_pairs': 466,
+          'baseline_understand_sha256': digest(output / 'before_understand.py'),
+          'baseline_rank_sha256': digest(output / 'before_rank.py'),
+          'changes': changes, 'response_sha256': hashes, 'metrics': metrics, 'controls_count': 20,
+          'files': {p.name: {'bytes': p.stat().st_size, 'sha256': digest(p)}
+                    for p in output.iterdir() if p.suffix == '.gz'}}
+(output / 'comparison.json').write_text(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False))
+print(json.dumps({'changes': changes, 'metrics': metrics}, ensure_ascii=False), flush=True)
+assert metrics['before'] == metrics['after']
+
+```
+
+Reopen completed archives using the separate reader below, saved as `data/negation/verify.py`, with `uv run --offline --no-sync python data/negation/verify.py`.
+
+```python
+"""Reopen closed complete artifacts and verify their independent manifest."""
+import gzip
+import hashlib
+import json
+from pathlib import Path
+
+root = Path('data/negation')
+report = json.loads((root / 'comparison.json').read_text())
+
+
+def digest(path):
+    with path.open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+for name, expected in report['files'].items():
+    path = root / name
+    assert path.stat().st_size == expected['bytes'] and digest(path) == expected['sha256']
+for name, expected in report['expected_and_observed'].items():
+    assert digest(root / 'verified' / name) == expected
+for name, expected in report['runtime_inputs'].items():
+    assert digest(Path(name)) == expected
+records = {r['query_id']: r for r in report['response_sha256']}
+changed = []
+with gzip.open(root / 'before-dev.jsonl.gz', 'rt') as left, \
+        gzip.open(root / 'after-dev.jsonl.gz', 'rt') as right:
+    count = 0
+    for a, b in zip(left, right, strict=True):
+        pair = {'before': json.loads(a), 'after': json.loads(b)}
+        assert pair['before']['query_id'] == pair['after']['query_id']
+        key = pair['before']['query_id']
+        for arm, value in pair.items():
+            raw = json.dumps(value['response'], ensure_ascii=False, sort_keys=True, allow_nan=False)
+            assert hashlib.sha256(raw.encode()).hexdigest() == records[key][arm]
+        if pair['before']['response'] != pair['after']['response']:
+            changed.append(key)
+        count += 1
+assert count == len(records) == report['dev_pairs'] == 466
+assert changed == [c['query_id'] for c in report['changes']]
+assert report['metrics']['before'] == report['metrics']['after']
+with gzip.open(root / 'controls.json.gz', 'rt') as stream:
+    controls = json.load(stream)
+assert len(controls) == report['controls_count'] == 20
+assert all(c['after']['understanding']['constraints']['excluded_entities'] for c in controls)
+print(f'Verified all466 complete paired bodies, {len(changed)} changed,20 controls, all source/runtime/file SHA')
+
+```

@@ -22,6 +22,19 @@
   const price = (value, currency = 'RUR') => typeof value === 'number' && Number.isFinite(value) && value > 0
     ? `${new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 2}).format(value)} ${['RUR', 'RUB'].includes(currency) ? '₽' : currency}`
     : 'Цена по запросу';
+  const absentNotes = new Set(['', '-', '–', '—', 'n/a', 'другое или отсутствует',
+    'не определено', 'не определен', 'не определена', 'не указано']);
+  function salesNotes(variant) {
+    const source = variant?.raw_fields?.fields?.sales_notes;
+    if (!Array.isArray(source)) return null;
+    const notes = source.filter(note => typeof note === 'string' && !absentNotes.has(note.trim().toLowerCase()));
+    if (!notes.length) return null;
+    const block = el('div', undefined, 'sales-notes');
+    const list = el('ul');
+    for (const note of notes) list.append(el('li', note));
+    block.append(el('strong', 'Условия продажи'), list);
+    return block;
+  }
   function picture(value, name, small = false) {
     const missing = el('span', 'Нет фото', 'picture missing-picture');
     const url = safeURL(value);
@@ -182,7 +195,7 @@
         (product.variants || []).find(v => v.sku === product.selected_sku)?.currency), badge]);
     }
     const variants = product.variants || [];
-    const details = el('div', undefined, 'parameters'), amount = el('p', undefined, 'price');
+    const details = el('div', undefined, 'parameters'), priceBlock = el('div');
     const linkSlot = el('div', undefined, 'product-link');
     const cardSearchSerial = searchSerial;
     const canHaveDiscount = variant => variant.available === true && Number.isFinite(variant.price) && variant.price > 0;
@@ -236,7 +249,9 @@
       });
       if (explicit && changed && (checkConstraints || canHaveDiscount(variant))) refreshSelection(variant, serial);
       imageSlot.replaceChildren(picture(selected.picture || product.picture, product.name));
-      amount.textContent = price(selected.price, selected.currency);
+      priceBlock.replaceChildren(el('p', price(selected.price, selected.currency), 'price'));
+      const notes = salesNotes(variant);
+      if (notes) priceBlock.append(notes);
       details.textContent = (selected.params || []).map(p => `${p.name}: ${p.value}${p.unit ? ` ${p.unit}` : ''}`).join('\n');
       if (variant) details.append(document.createTextNode(`${details.textContent ? '\n' : ''}SKU: ${variant.sku} · ${variant.available ? 'В наличии' : 'Наличие уточняется'}`));
       const url = safeURL(selected.url);
@@ -252,7 +267,7 @@
       select.value = String(selectedIndex); select.addEventListener('change', () => selectVariant(variants[Number(select.value)], true));
       label.append(select); node.append(label); selectVariant(variants[selectedIndex]);
     } else selectVariant(null);
-    node.append(details, amount, linkSlot); return node;
+    node.append(details, priceBlock, linkSlot); return node;
   }
   function siteObservation(row) {
     const node = el('article', undefined, 'card site-observation');

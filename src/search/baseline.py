@@ -132,7 +132,8 @@ class WebsiteBaseline:
             if not raw.is_relative_to(path.parent.resolve()) or sha256(raw) != record["sha256"]:
                 return "unavailable_raw_hash"
             if record.get("provenance") == "manual_import":
-                if not str(record.get("saved_by", "")).strip():
+                saved_by = record.get("saved_by")
+                if not isinstance(saved_by, str) or not saved_by.strip():
                     return "unavailable_provenance"
             elif record.get("provenance") != "automated" or not (
                 record.get("http_status") == 200 and record.get("robots", {}).get("allowed") is True

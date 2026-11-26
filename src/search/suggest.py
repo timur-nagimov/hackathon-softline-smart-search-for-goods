@@ -1,0 +1,246 @@
+"""Scoped, cached catalogue prefix suggestions. Treat input sequences as snapshots."""
+
+import re
+from bisect import bisect_left
+from collections import OrderedDict
+from collections.abc import Sequence
+from copy import deepcopy
+from pathlib import Path
+
+from rapidfuzz.distance import OSA
+
+from search import project_path
+from search.knowledge import load_knowledge
+from search.models import Product
+from search.normalize import compact, correct_layout, transliterate
+from search.understand import understand
+
+_CACHE: OrderedDict = OrderedDict()
+_LABELS = {
+    "exact": "Совпадение префикса",
+    "layout": "Исправлена раскладка",
+    "translit": "Транслитерация",
+    "typo": "Исправлена опечатка",
+    "alias": "Алиас",
+    "slang": "Разговорное название",
+    "former_name": "Бывшее название в указанной области",
+    "successor": "Преемник продукта",
+    "normalization": "Нормализация названия",
+    "morphology": "Форма слова",
+}
+
+
+def clear_cache() -> None:
+    """Invalidate after in-place edits; new catalogue sequences invalidate automatically."""
+    _CACHE.clear()
+
+
+class _Vocabulary:
+    def __init__(self, products, directory):
+        self.products = products  # Retain identity for the lifetime of the cache key.
+        self.by_key = {p.product_key: p for p in products}
+        self.entries: dict[str, list[dict]] = {}
+        vendors: dict[str, list[str]] = {}
+        for p in products:
+            self.add(p.name, [p.product_key], "exact", 0)
+            if p.vendor:
+                vendors.setdefault(p.vendor, []).append(p.product_key)
+        for vendor, keys in vendors.items():
+            self.add(vendor, keys, "exact", 2)
+        for row in load_knowledge(directory):
+            if row["type"] not in {"alias", "slang", "former_name", "successor"}:
+                continue
+            resolved = understand(row["source"], products, directory)
+            added = False
+            for entity in resolved.entities:
+                if entity.get("target") != row["target"]:
+                    continue
+                keys = entity.get("product_keys", [])
+                if entity.get("product_key"):
+                    keys = [entity["product_key"]]
+                    if family := entity.get("family"):
+                        # Family references identify products, not incidental mentions
+                        # in add-on/compatibility names such as «Backup for MDaemon».
+                        name = re.sub(
+                            r"^(?:программа|облачная платформа)\s+",
+                            "",
+                            self.by_key[keys[0]].name.casefold(),
+                        )
+                        if not compact(name).startswith(compact(family)):
+                            continue
+                elif entity["kind"] == "vendor":
+                    keys = vendors.get(entity["vendor"], [])
+                if keys:
+                    added = True
+                    self.add(
+                        row["source"],
+                        keys,
+                        entity["mechanism"],
+                        3 if row["type"] == "successor" else 1,
+                        resolved.sources,
+                        entity if entity["kind"] == "category" else None,
+                    )
+            if not added:
+                # Recognition survives a missing catalogue target. Otherwise an
+                # explicit different edition (e.g. MaxPatrol VM) could fall through
+                # to fuzzy EPP candidates and be misrepresented as a spelling error.
+                self.entries.setdefault(compact(row["source"]), [])
+        self.terms = sorted(self.entries)
+
+    def add(self, phrase, keys, mechanism, priority, sources=None, category=None):
+        if term := compact(phrase):
+            self.entries.setdefault(term, []).append(
+                {
+                    "query": phrase,
+                    "keys": keys,
+                    "mechanism": mechanism,
+                    "priority": priority,
+                    "sources": sources or [],
+                    "category": category,
+                }
+            )
+
+    def prefix(self, text):
+        return self.terms[
+            bisect_left(self.terms, text) : bisect_left(self.terms, text + chr(0x10FFFF))
+        ]
+
+    def fuzzy(self, text):
+        if len(text) < 4 or not text.isalpha():
+            return []
+        threshold = 1 if len(text) < 9 else 2
+        matches = []
+        for term in self.terms:
+            if len(term) < len(text):
+                continue
+            distance = min(
+                OSA.distance(text, term[:length], score_cutoff=threshold)
+                for length in range(max(1, len(text) - threshold), len(text) + threshold + 1)
+            )
+            if distance <= threshold:
+                matches.append((distance, term))
+        return [term for _, term in sorted(matches)[:24]]
+
+
+def _vocabulary(products, knowledge_dir):
+    directory = project_path(knowledge_dir)
+    stamp = tuple(
+        (str(p), p.stat().st_mtime_ns, p.stat().st_size)
+        for p in (directory / "aliases.yaml", directory / "intents.yaml")
+        if p.is_file()
+    )
+    key = (id(products), len(products), str(directory), stamp)
+    if key not in _CACHE:
+        _CACHE[key] = _Vocabulary(products, directory)
+        if len(_CACHE) > 4:
+            _CACHE.popitem(last=False)
+    _CACHE.move_to_end(key)
+    return _CACHE[key]
+
+
+def suggest(
+    query: str, products: Sequence[Product], knowledge_dir: str | Path = "knowledge", limit: int = 8
+) -> dict:
+    """Return query/category/product groups, each bounded by limit, from one character."""
+    output = {"queries": [], "categories": [], "products": []}
+    text = compact(query)
+    if not text or limit <= 0:
+        return output
+    vocab = _vocabulary(products, knowledge_dir)
+    terms = vocab.prefix(text)
+    correction = None
+    if not terms:
+        for direction in ("ru_to_en", "en_to_ru"):
+            terms = vocab.prefix(compact(correct_layout(query, direction)))
+            if terms:
+                correction = "layout"
+                break
+    if not terms:
+        transformed = compact(transliterate(query))
+        terms = vocab.prefix(transformed) if transformed != text else []
+        correction = "translit" if terms else None
+    if not terms:
+        terms = vocab.fuzzy(text)
+        correction = "typo" if terms else None
+    entries = [entry for term in terms for entry in vocab.entries[term]]
+    # A short category prefix proposes its nearest expression first: «серв»
+    # means «сервер», while explicit «серверное п» retains its software scope.
+    scoped = [entry for entry in entries if entry["category"]]
+    if scoped and len(text) >= 3:
+        shortest = min(len(compact(entry["query"])) for entry in scoped)
+        targets = {
+            entry["category"]["target"]
+            for entry in scoped
+            if len(compact(entry["query"])) == shortest
+        }
+        entries = [
+            entry
+            for entry in entries
+            if not entry["category"] or entry["category"]["target"] in targets
+        ]
+        members = {key for entry in entries if entry["category"] for key in entry["keys"]}
+        # «серв» also prefixes «Сервис-Склад» and «Серверная платформа».
+        # Resolved category identity governs ambiguous partial product names;
+        # a full exact catalogue identity and a longer explicit prefix survive.
+        entries = [
+            dict(entry, keys=keys)
+            for entry in entries
+            if (
+                keys := (
+                    entry["keys"]
+                    if compact(entry["query"]) == text and entry["priority"] == 0
+                    else [key for key in entry["keys"] if key in members]
+                )
+            )
+        ]
+    entries.sort(key=lambda e: (e["priority"], len(compact(e["query"])), e["query"]))
+    seen_queries, seen_categories, seen_products = set(), set(), set()
+    for entry in entries:
+        mechanism = correction or entry["mechanism"]
+        explanation = _LABELS.get(mechanism, mechanism)
+        if entry["query"] not in seen_queries and len(output["queries"]) < limit:
+            output["queries"].append(
+                {
+                    "query": entry["query"],
+                    "explanation": explanation,
+                    "mechanism": mechanism,
+                    "sources": entry["sources"],
+                }
+            )
+            seen_queries.add(entry["query"])
+        category = entry["category"]
+        for key in entry["keys"]:
+            p = vocab.by_key[key]
+            categories = []
+            if category:
+                categories = [(category.get("category_id") or category["target"], entry["query"])]
+            elif p.category_ids and p.category_path:
+                categories = [(p.category_ids[-1], p.category_path[-1])]
+            for category_id, name in categories:
+                if category_id not in seen_categories and len(output["categories"]) < limit:
+                    output["categories"].append({"category_id": category_id, "name": name})
+                    seen_categories.add(category_id)
+            if key in seen_products or len(output["products"]) >= limit or not p.variants:
+                continue
+            variant = min(
+                p.variants,
+                key=lambda v: (not v.available, v.price is None, v.price or float("inf"), v.sku),
+            )
+            currency = "₽" if variant.currency in {"RUR", "RUB"} else variant.currency
+            output["products"].append(
+                {
+                    "product_key": key,
+                    "name": p.name,
+                    "price": variant.price,
+                    "price_label": "Цена по запросу"
+                    if variant.price is None
+                    else f"{variant.price:g} {currency}",
+                    "url": variant.url,
+                    "picture": variant.picture or p.picture,
+                    "explanation": explanation,
+                    "mechanism": mechanism,
+                    "sources": entry["sources"],
+                }
+            )
+            seen_products.add(key)
+    return deepcopy(output)

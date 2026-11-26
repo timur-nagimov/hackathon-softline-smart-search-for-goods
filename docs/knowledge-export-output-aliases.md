@@ -45,7 +45,8 @@ Historical validation from the previous attempt used Python 3.15.0. Integrated c
   78 passed in 17.88s (the first run preceded the final diagnostic assertions).
 - `uv run --offline --no-sync pytest -q tests/test_knowledge_export_output_aliases.py`:
   **52 passed in 12.02s**, with the final diagnostic assertions included.
-- Canonical check: running; its completed result will be recorded before submission.
+- Earlier canonical runs were interrupted by runner restarts; no successful
+  completion is attributed to those attempts.
 - The independent `e01cf9e:tests/test_audit_cli_failure.py` was copied
   byte-for-byte to ignored `.agflow/run/tmp/test_audit_cli_failure_original.py`.
   `uv run --offline --no-sync pytest -q .agflow/run/tmp/test_audit_cli_failure_original.py`:
@@ -59,13 +60,18 @@ remains at `4b88025`. The initial check could not start ruff because this fresh
 workspace lacked dependencies; `bash scripts/install.sh` installed the committed
 lock without changing tracked files. The subsequent exporter command above
 passed **78 tests in 12.74s**, including all final diagnostic assertions.
-The resumed unfiltered canonical check is recorded separately on completion.
+At `4cb1048`, the resumed unfiltered `bash scripts/check.sh` completed with
+**exit 0: ruff passed; 4,612 tests passed in 578.54s (0:09:38)**. Its one warning
+was the dependency's Starlette/httpx TestClient deprecation. The final change
+after that check only records this result in this document. The complete diff
+was reviewed against the contract and changes only the three owned paths;
+`git diff --check` passed. No server was left running.
 The independent oracle's 17-test result above remains historical; its commit is
 not available in this resumed checkout, and no fresh independent rerun is claimed.
 
 ## One-shot real CLI observation
 
-A fresh one-shot control copied committed knowledge into a temporary Unicode
+During the previous attempt, a fresh one-shot control copied committed knowledge into a temporary Unicode
 path, used `os.link(knowledge / "aliases.yaml", output)`, created an existing
 synthetic peer, and ran the real module. It independently hashed every consumed
 YAML before/after. Only the disposable temporary prefix is replaced with

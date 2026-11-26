@@ -182,3 +182,8 @@ scoring is optional and absent. Recomputed ledger totals are **59 working,
 7 broken, 20 missing** across the same 86 requirement names. This correction
 changes classification and derived totals only; dated observations, screenshots,
 quality reports and the distinction from later analytics availability are retained.
+
+Correction validation: the ordinary [project check](check-review-correction.log)
+passes ruff and 2,440 tests in 187.17 seconds (one existing upstream warning).
+This check validates the correction tree; it does not replace the dated `5dd931f`
+browser or full-catalogue evaluation observations.

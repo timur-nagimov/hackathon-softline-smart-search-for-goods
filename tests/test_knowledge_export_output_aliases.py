@@ -65,8 +65,10 @@ def test_a1_source_alias_rejected_before_either_write(
     result = cli(knowledge, output, json_output)
 
     assert result.returncode == 2, (result.stdout, result.stderr)
+    assert result.stdout == ""
     assert "Knowledge export failed:" in result.stderr
     assert "output" in result.stderr and "knowledge input" in result.stderr
+    assert str(source) in result.stderr and str(alias) in result.stderr
     assert hashes(knowledge) == before
     assert alias.read_bytes() == source.read_bytes()
     if peer_exists:
@@ -122,6 +124,7 @@ def test_a2_output_aliases_rejected_without_mutation(tmp_path, knowledge, link, 
     result = cli(knowledge, output, alias)
 
     assert result.returncode == 2, (result.stdout, result.stderr)
+    assert result.stdout == ""
     assert "output paths must be distinct" in result.stderr
     assert hashes(knowledge) == before
     if exists:

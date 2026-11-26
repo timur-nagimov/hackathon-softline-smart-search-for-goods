@@ -171,6 +171,17 @@ metadata and are not filtered or counted as directed entries.</aside>
 """
 
 
+def _paths_alias(left, right):
+    """Compare normalized destinations and existing file identity, following links."""
+    if left.resolve() == right.resolve():
+        return True
+    try:
+        return left.samefile(right)
+    except FileNotFoundError:
+        # A new output (including a dangling symlink) has no inode to compare.
+        return False
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--knowledge-dir", type=Path, default=project_path("knowledge"))
@@ -180,11 +191,16 @@ def main(argv=None):
     parser.add_argument("--json-output", type=Path)
     args = parser.parse_args(argv)
     try:
-        # Prevent accidentally overwriting inputs, including through a symlink.
-        inputs = {(project_path(args.knowledge_dir) / name).resolve() for name in FILES}
-        outputs = [p.resolve() for p in (args.output, args.json_output) if p is not None]
-        if len(set(outputs)) != len(outputs) or inputs.intersection(outputs):
-            raise ValueError("output paths must be distinct and cannot overwrite knowledge inputs")
+        # Validate every destination before writing either output. Resolved paths
+        # cover new files/symlinks; file identity also catches existing hard links.
+        inputs = [project_path(args.knowledge_dir) / name for name in FILES]
+        outputs = [p for p in (args.output, args.json_output) if p is not None]
+        for index, output in enumerate(outputs):
+            if any(_paths_alias(output, other) for other in outputs[:index]):
+                raise ValueError(f"output paths must be distinct: {output} aliases another output")
+            for source in inputs:
+                if _paths_alias(output, source):
+                    raise ValueError(f"output {output} cannot overwrite knowledge input {source}")
         report = explore(args.knowledge_dir, query=args.query, relation_type=args.relation_type)
         page, snapshot = render_html(report), _json(report) + "\n"
         args.output.write_text(page, encoding="utf-8")

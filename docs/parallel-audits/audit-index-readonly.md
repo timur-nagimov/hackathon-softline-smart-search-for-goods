@@ -1861,3 +1861,35 @@ not a cross-run reproducible SQLite byte hash.
   "original_sources_unchanged": true
 }
 ```
+
+## Final validation
+
+Recorded UTC: 2026-11-26T19:55:14.580002+00:00.
+
+- `bash scripts/install.sh`: exit 0; installed the committed lock and dev tools.
+- `uv run --offline --no-sync pytest -q tests/test_audit_index_readonly.py`:
+  exit 0, 12 passed, 1 deprecation warning in 1.96 seconds (initial committed regressions).
+- `git fetch origin main`, then `git merge origin/main`: exit 0;
+  `Already up to date.` Main was
+  `e34b26438f4332638a120a73b070df3d977b3173`.
+- `bash scripts/check.sh` (unfiltered): exit 0; Ruff
+  `All checks passed!`; `4516 passed, 1 warning in 633.14s (0:10:33)`.
+  This includes all 12 audit cases and the strengthened root-directory mode assertion.
+  Product code remained fixed at the main revision above throughout the run; code/test
+  contents match audit commit `a2c15cf` and the exact test SHA-256 recorded above.
+- The warning is the existing Starlette/httpx TestClient deprecation, not a skipped test.
+- The entire added test/report diff was reviewed. Evidence JSON parses, all 12
+  `files_unchanged` results are true, and its test-file SHA-256 matches the checked file.
+- `git diff --check`: exit 0. Only the two assigned paths changed.
+  TestClient used no listening server; no server remains running.
+
+A1 evidence: twelve explicit novel combinations observed through public loading/application
+entry points; full source products, HTTP payloads and complete rejection diagnostics
+are retained above. The invalid-present-FTS diagnostic gap is formally owned by T-1315.
+A2 evidence: dedicated regressions preserve source bytes/modes, reject altered controls,
+exclude ambient fallback and exercise retained/fresh reader aftermath; the unfiltered
+canonical check passed.
+
+gap: T-1315 must reject present corrupt/missing-schema FTS at startup and update only the
+invalid-present-FTS timing assertions after this task merges. It must preserve the dated
+report and all other isolation/read-only/source assertions (lead #2902).

@@ -40,3 +40,31 @@ Tests cover literal conflicting source tokens in both orders, exponent spellings
 large fractions, overflow/underflow, all three monetary fields, ordinary decimals,
 large integers, nulls, invalid prices, metadata boundaries, RUB/RUR and the actual
 inspector, effect and analytics CLIs. No full catalogue or external network is used.
+
+## Validation and continuation
+
+Implementation commits: `568d10b` (regressions) and `3bd2b38` (decoder/readers).
+The preceding attempt recorded these completed checks:
+
+- A1/A2: `.venv/bin/python -m pytest -q tests/test_monetary_json_precision.py`
+  passed all 56 tests, including actual inspector, effect and analytics CLI calls.
+- Existing readers: `.venv/bin/python -m pytest -q tests/test_inspect_product.py
+  tests/test_effect.py tests/test_analytics.py` passed all 89 tests.
+- Owned-file ruff and `git diff --check` passed.
+- The unchanged independent T-1363 oracle reproduced the original defect before
+  the fix (4 failed / 5 passed). Its post-fix run remains unverified: the external
+  workspace file disappeared. The independent oracle/report was not modified.
+
+Continuation A-1458 merged `origin/main` at `dad92d310701e2f470d4b8c4b6784f3b88ca4bbc`
+normally, producing `788659fbc0e2219b0de0e03e24799e2e271c1715`, and reviewed the whole
+task diff against the contract. `git diff --check` remained clean. Upstream changed
+analytics failure-display identities, with no monetary loading change, so completed
+focused checks were not repeated.
+
+The required unfiltered `bash scripts/check.sh` has **not run** for this task.
+This continuation is on R1002 (`10.211.59.139-vpn.dhcp.yndx.net`), while the formal
+task objective admits only R1001 and explicitly requires R1002 to stop before the
+full check. No install, full check or publication was attempted. Submission still
+requires actual-runner serial admission, the specified external process-tree RSS
+guard, a successful canonical run with preserved tracked inputs, and retained
+exit/test-count/timing/peak/cleanup evidence. No full-feed or benchmark claim is made.

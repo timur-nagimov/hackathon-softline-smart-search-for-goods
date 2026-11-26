@@ -35,6 +35,13 @@ or inconsistent catalogue/listed-SKU binding yields unknown. A matching paramete
 describes catalogue evidence, not certified compatibility. Missing metadata cannot
 prove a match, and conflicts remain conflicts.
 
+Capacity evidence follows the shared rank validator: independent exact device
+counts are separate assertions, not the endpoints of an inferred range. For
+example, repeated `К-во узлов` values 5 and 50 cannot confirm a preference for 20
+devices. An explicit 5–50 interval can confirm 20; exact 5 conflicts; missing
+capacity remains unknown. Conflicting assertions cannot earn a positive context
+explanation or outrank an otherwise equivalent card with supported capacity.
+
 Only adjacent cards with identical query relevance signatures can swap positions.
 The signature includes section, relevant flag, relation, explicit constraint status,
 and all score components except stock/known-price contributions. Thus query identity,

@@ -1,4 +1,13 @@
-# Exact SKU preflight: source receipt pending
+# Exact SKU preflight: verified source received
+
+Update 2026-11-27 UTC: exact helper and author tests received through lossless
+numbered relay #4281–#4283 and verified before execution. Helper: 2,092 bytes,
+SHA-256 `d4c0460493641c3d56b46ab204c60230ad51d5cde8b3226be6219d26cc54b277`.
+Author tests: 7,668 bytes, SHA-256 recorded in `author_manifest.json`.
+The exact files are inert `reviewed_source.py.txt` and `author_tests.py.txt`.
+The original doc remains pending; no behavioral result is claimed yet.
+The previous preparation status below is historical and will be replaced by
+the completed bounded review report.
 
 Review date: 2026-11-26 UTC. Target: T-1376 commit
 `d92737da85ec1dc23e27ed0763e8b9362a78d5df`, `src/search/exact_sku.py`.

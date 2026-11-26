@@ -118,11 +118,14 @@ def _fts(path: Path, keys: set[str]) -> str:
         schema = db.execute(
             "SELECT sql FROM sqlite_master WHERE type='table' AND name='products_fts'"
         ).fetchone()
-        if not schema or not re.search(r"\bUSING\s+fts5\s*\(", schema[0], re.I):
+        # Comments are not declarations. Restrict matches to their argument
+        # positions so unrelated schema text cannot stand in for these options.
+        sql = re.sub(r"/\*.*?\*/|--[^\r\n]*", "", schema[0], flags=re.S) if schema else ""
+        if not re.search(r"\bUSING\s+fts5\s*\(", sql, re.I):
             raise ValueError("Expected FTS5 table")
-        if not re.search(r"\bproduct_key\s+UNINDEXED\b", schema[0], re.I):
+        if not re.search(r"\(\s*product_key\s+UNINDEXED\s*,", sql, re.I):
             raise ValueError("Expected unindexed identity")
-        if not re.search(r"\btokenize\s*=\s*['\"]unicode61['\"]", schema[0], re.I):
+        if not re.search(r",\s*tokenize\s*=\s*['\"]unicode61['\"]\s*[,)]", sql, re.I):
             raise ValueError("Expected unicode61 tokenizer")
         columns = tuple(row[1] for row in db.execute("PRAGMA table_info(products_fts)"))
         if columns != _COLUMNS:

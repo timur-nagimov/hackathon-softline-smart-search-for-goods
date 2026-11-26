@@ -207,6 +207,7 @@ def test_a1_invalid_products_are_safe_and_readonly(local, kind):
         "wrong-columns",
         "wrong-tokenizer",
         "indexed-key",
+        "comment-tokenizer",
         "missing-key",
         "duplicate-key",
         "foreign-key",
@@ -227,6 +228,7 @@ def test_a2_present_invalid_fts_never_json_fallback(local, kind):
         "outside-generation",
         "wrong-tokenizer",
         "indexed-key",
+        "comment-tokenizer",
     }:
         path.unlink()
         if kind == "garbage":
@@ -245,15 +247,16 @@ def test_a2_present_invalid_fts_never_json_fallback(local, kind):
                 )
                 if kind == "wrong-columns":
                     sql = "CREATE VIRTUAL TABLE products_fts USING fts5(product_key,name)"
-                elif kind in {"wrong-tokenizer", "indexed-key"}:
+                elif kind in {"wrong-tokenizer", "indexed-key", "comment-tokenizer"}:
                     key = "product_key" if kind == "indexed-key" else "product_key UNINDEXED"
-                    tokenizer = "porter" if kind == "wrong-tokenizer" else "unicode61"
+                    tokenizer = "porter" if kind != "indexed-key" else "unicode61"
+                    comment = " /* tokenize='unicode61' */" if kind == "comment-tokenizer" else ""
                     sql = (
                         f"CREATE VIRTUAL TABLE products_fts USING fts5({key},"
-                        f"name,vendor,aliases,category,description,tokenize='{tokenizer}')"
+                        f"name,vendor,aliases,category,description,tokenize='{tokenizer}'{comment})"
                     )
                 db.execute(sql)
-                if kind in {"wrong-tokenizer", "indexed-key"}:
+                if kind in {"wrong-tokenizer", "indexed-key", "comment-tokenizer"}:
                     rows = json.loads((flat / "products.json").read_text())
                     for row in rows:
                         db.execute(

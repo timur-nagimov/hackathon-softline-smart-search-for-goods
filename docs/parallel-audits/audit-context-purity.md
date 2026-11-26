@@ -9,7 +9,49 @@ T-1217 owns the future API/UI integration; its absence is not a defect here.
 The pure function accepts caller-defined nonempty profile IDs. An ID string alone
 is invalid input; resolving an unknown HTTP profile ID belongs to T-1217.
 
-## Restart verification and current submission gate
+## Current restart: focused verification and serial-run gate
+
+Attempt T-1306-e2-a3 resumed from clean `db13474` and merged origin/main
+`c69a82bb36291627a11607fd590e5d3335612dc5` into exact tested revision
+`d32cd2e5bb1b91bdc0ef45e96d263208899ba0a6`. The merge completed without conflicts.
+The actual runner is R1001: hostname `nagimov-timur-x`, checkout
+`/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1306-e2-a3`.
+Runtime is Python `3.15.0`, uv `0.13.8`, with `PYTHONHASHSEED=0` for tests/replays.
+
+- `bash scripts/install.sh --offline` exited 0; all 31 locked dependencies were present.
+- `env PYTHONHASHSEED=0 uv run --offline --no-sync pytest tests/test_audit_context_purity.py tests/test_context.py -q`
+  exited 0: **83 passed in 5.03s**, comprising the unchanged 25 audit and 58 context tests.
+- `uv run --offline --no-sync ruff check .` exited 0, all checks passed.
+- An in-memory `python -c` wrapper invoked the real one-shot
+  `python tests/test_audit_context_purity.py` with the same interpreter and seed.
+  It exited 0. All seven complete relevant records and full-response hashes exactly
+  matched the retained positive-output JSON below. All three retained source variants
+  matched their complete fixture dictionaries, and the fixture SHA-256 remained
+  `33f98a92f94d4fa871f8dc2ee99bbfda8f709eef32926c0d96cf9b1c2c99f678`.
+- A second seed-0 in-memory `python -c` replay called public `search` and
+  `apply_context` for the retained 13 rejected profiles and eight isolation/stale
+  records. It exited 0: exact exception types/messages, complete relevant outputs
+  and all eight full-response hashes matched. Deep snapshots confirmed unchanged
+  caller/source inputs. The focused suite separately verified mutable same-ID
+  dictionaries, A/B/A interleaving and three concurrent calls.
+
+Current A1 passes on the exact integrated revision above; no new defect was observed.
+Current A2 remains **unverified for the required unfiltered canonical check**.
+Lead message #3466 confirms main `78b4dbb` passed on R1001, clearing the previous
+global main gate. This does not establish R1002 operator remediation, nor a full
+check on this newer integrated tree. Lead #3506 explicitly withheld R1001 admission:
+T-1346, T-1253 and production T-1314 precede this audit in the serial queue. The lead
+directed a committed handoff and blocking on that slot once bounded work was done.
+No full suite was started and no submission was retried.
+
+Next: obtain explicit admission for the actual runner, integrate main again if
+needed, run `env PYTHONHASHSEED=0 bash scripts/check.sh` unfiltered, record exact
+revision/count/exit, review the whole owned diff, commit and submit. Only this
+report changes after the tested revision; the test, runtime and source bytes were
+preserved during verification. Historical observations below remain unchanged.
+No production/shared configuration/fixture edits or servers were involved.
+
+## Previous restart verification and historical submission gate
 
 Attempt T-1306-e2-a2 rechecked the clean branch at
 `8cfae7b71e5b2b5e24e7e314f95ec7169647dbb7` (the runner's merge of

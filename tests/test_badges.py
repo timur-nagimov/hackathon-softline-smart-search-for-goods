@@ -180,6 +180,7 @@ def test_importer_catalog_bindings_and_own_capture_are_revalidated(commercial):
     variant.params = [{"name": k, "value": v, "unit": None} for k, v in configuration.items()]
     for offer in (price["own_offer"], price["competitor_offer"]):
         offer["configuration"] = deepcopy(configuration)
+        offer["availability"] = True
         offer["name"] = variant.name
         offer["conditions"]["tax"] = offer["tax"]
         offer["conditions"].update(

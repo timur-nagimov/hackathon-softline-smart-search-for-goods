@@ -49,13 +49,14 @@ def _known(value):
     if isinstance(value, bool) or value is None:
         return False
     if isinstance(value, str):
-        return bool(value.strip()) and value.casefold() not in {
+        return bool(value.strip()) and value.strip().casefold() not in {
             "unknown",
             "null",
             "none",
             "n/a",
             "неизвестно",
             "not_applicable",
+            "?",
         }
     if isinstance(value, dict):
         return bool(value) and all(_known(v) for v in value.values())
@@ -83,6 +84,10 @@ def _catalog_matches(offer, product, variant, row, now):
             or source.get("authorized") is not True
             or offer.get("name") != variant.name
             or not variant.available
+            or (
+                isinstance(offer["availability"], bool)
+                and offer["availability"] != variant.available
+            )
         ):
             return False
         for field in (
@@ -124,6 +129,8 @@ def _catalog_matches(offer, product, variant, row, now):
         return False
     if offer["availability"] == "in_stock" and not variant.available:
         return False
+    if isinstance(offer["availability"], bool) and offer["availability"] != variant.available:
+        return False
     aliases = {
         "duration_months": ("duration_months", "Срок действия (мес.)"),
         "devices": ("devices", "К-во узлов"),
@@ -149,8 +156,9 @@ def _catalog_matches(offer, product, variant, row, now):
 def badges_for_variant(product, variant, *, promos=(), prices=(), now=None):
     """Validate selected-SKU badges using a timezone-aware injectable clock.
 
-    Comparisons require raw_fields.commercial_configuration or exact named SKU
-    parameters binding duration_months/devices/users/tax/availability/conditions.
+    Comparisons consume importer catalog_bindings and dated own_offer capture,
+    or raw_fields.commercial_configuration/exact named SKU parameters binding
+    duration_months/devices/users/tax/availability/conditions.
     Unknown configuration suppresses a badge even when both snapshots agree.
     """
     now = now or datetime.now(UTC)
@@ -233,6 +241,11 @@ def badges_for_variant(product, variant, *, promos=(), prices=(), now=None):
             own.get(f) != competitor.get(f)
             or not (
                 _known(own.get(f))
+                or (
+                    f == "availability"
+                    and isinstance(own.get(f), bool)
+                    and type(own.get(f)) is type(competitor.get(f))
+                )
                 or (
                     f == "duration_months"
                     and own.get(f) == "not_applicable"

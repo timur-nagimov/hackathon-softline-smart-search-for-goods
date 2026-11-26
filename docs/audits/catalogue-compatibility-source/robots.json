@@ -1,0 +1,48 @@
+[
+  {
+    "id": "robots-1",
+    "url": "https://cryptopro.ru/robots.txt",
+    "final_url": "https://cryptopro.ru/robots.txt",
+    "observed_at": "2026-11-26T17:57:10.613533+00:00",
+    "http_status": 200,
+    "capture": "observations/robots-1.txt",
+    "sha256": "964954951a6a4ef06194fa4d0e2f90c763bce30649b067b8f0f8a66f2af344df"
+  },
+  {
+    "id": "robots-2",
+    "url": "https://support.myoffice.ru/robots.txt",
+    "final_url": "https://support.myoffice.ru/robots.txt",
+    "observed_at": "2026-11-26T17:57:10.741583+00:00",
+    "http_status": 200,
+    "capture": "observations/robots-2.txt",
+    "sha256": "fb7142b5f16c69c603d475df410548a4eabe831be64f212cf6fef3f0da63dfd6"
+  },
+  {
+    "id": "robots-3",
+    "url": "https://support.r7-office.ru/robots.txt",
+    "final_url": "https://support.r7-office.ru/robots.txt",
+    "observed_at": "2026-11-26T17:57:10.914166+00:00",
+    "http_status": 200,
+    "capture": "observations/robots-3.txt",
+    "sha256": "ef8b9ff5babf6e3ace31b9232bf51770121308e59c1f3ec26a91ff6379de2287"
+  },
+  {
+    "id": "robots-4",
+    "url": "https://docs.astralinux.ru/robots.txt",
+    "final_url": "https://docs.astralinux.ru/robots.txt",
+    "observed_at": "2026-11-26T17:57:11.038680+00:00",
+    "http_status": 404,
+    "capture": "observations/robots-4.txt",
+    "sha256": "367e9675c3ca59fee4d8fae53422319b324d6e6238748d7424837568f0f23d5e"
+  },
+  {
+    "id": "robots-astra",
+    "url": "https://astra.ru/robots.txt",
+    "final_url": "https://astra.ru/robots.txt",
+    "observed_at": "2026-11-26T18:03:04.853513+00:00",
+    "http_status": 200,
+    "capture": "observations/robots-astra.txt",
+    "sha256": "7a468cbb0ff4a963779e552d120b2a84f4d3a8e1450a2a69e0a82c3942d5b09f",
+    "note": "Re-fetched for complete metadata; initial preflight occurred before source requests, original captured policy unchanged."
+  }
+]

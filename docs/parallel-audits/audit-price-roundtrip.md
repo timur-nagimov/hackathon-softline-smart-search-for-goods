@@ -622,7 +622,8 @@ Evidence availability controls use fully bound synthetic commercial conditions. 
 - `uv run --offline --no-sync ruff check tests/test_audit_price_roundtrip.py`: all checks passed.
 - `git fetch origin main` then `git merge origin/main --no-edit`: already up to date at baseline e34b264.
 - Evidence capture: `uv run --offline --no-sync python -c` using runpy on the dedicated test module and its exercise helper to capture each full relevant selected variant, selection response and rendered amount, as printed above. All boundary assertions passed again at the observed revision.
-- Canonical unfiltered `bash scripts/check.sh`: running; final result recorded below before submission.
+- Initial canonical unfiltered `bash scripts/check.sh` reached approximately 30% (including all 15 new tests) without a reported failure; the runner restarted before an exit status was observed. This interrupted run is not counted as a pass.
+- Restarted canonical `bash scripts/check.sh` at report commit 02624cf with log and exit marker saved under ignored `.pytest_cache/price-audit-check.{log,exit}`; final result is recorded before submission.
 
 No new production defect observed in the asserted cases. No shared wiring, production repair, frozen label change, evidence overwrite, network fetch or listening server was used.
 

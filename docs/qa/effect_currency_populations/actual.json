@@ -1,0 +1,60 @@
+{
+  "record_type": "Selected actual fields from passing public-function and real-CLI assertions; not raw stdout",
+  "runner": "nagimov-timur-x",
+  "production_base": "ab5141a4559901e5c89a83eb837e9988637c30d8",
+  "command": ".venv/bin/python -m pytest -q -s tests/test_effect_currency_populations.py",
+  "result": "4 passed in 4.80s",
+  "source_currency_ledger": "All independently counted positive/zero/missing currency-row counts matched expected.json",
+  "cases": {
+    "sparse": {
+      "cli_exit": 0,
+      "cli_currency": "RUB",
+      "public_equals_cli": true,
+      "raw_rows": 12,
+      "raw_known_rows": 6,
+      "raw_unknown_rows": 6,
+      "unique_skus": 7,
+      "duplicates": 5,
+      "known_skus": 1,
+      "unknown_skus": 4,
+      "excluded_conflicts": 2,
+      "mean_median_basket_proxy": 37.5,
+      "modeled_period_orders": [{"low": 30, "high": 60}, {"low": 75, "high": 150}, {"low": 150, "high": 300}],
+      "modeled_period_revenue_RUB": [{"low": 1125, "high": 2250}, {"low": 2812.5, "high": 5625}, {"low": 5625, "high": 11250}]
+    },
+    "no_eligible": {
+      "cli_exit": 0,
+      "cli_currency": null,
+      "public_equals_cli": true,
+      "raw_rows": 12,
+      "raw_known_rows": 4,
+      "raw_unknown_rows": 8,
+      "unique_skus": 7,
+      "duplicates": 5,
+      "known_skus": 0,
+      "unknown_skus": 5,
+      "excluded_conflicts": 2,
+      "mean_median_basket_proxy": null,
+      "modeled_period_orders": [{"low": 30, "high": 60}, {"low": 75, "high": 150}, {"low": 150, "high": 300}],
+      "all_daily_and_period_revenues": null,
+      "unavailable_reason": "No positive nonconflicting catalogue SKU prices; basket proxy unavailable"
+    },
+    "independent_foreign": {
+      "cli_exit": 2,
+      "stdout": "",
+      "stderr": "usage: python -m search.effect [-h] [--index INDEX]\npython -m search.effect: error: Catalogue model requires RUB/RUR prices; currency conversion is not modeled\n",
+      "both_public_functions": "ValueError: Catalogue model requires RUB/RUR prices; currency conversion is not modeled"
+    }
+  },
+  "all_cases_preserve": ["parsed Product/Variant dictionaries", "temporary XML bytes", "temporary products.json bytes", "committed XML fixture bytes"],
+  "successful_models": {
+    "strict_finite_JSON_serialization": true,
+    "conversion_range": [0.05, 0.1],
+    "conversion_source": "SPEC §0 / F6 defaults; assumed for recovered searches",
+    "recovery_is_assumed": true,
+    "measured_order_data_available": false,
+    "causal_uplift_claimed": false
+  },
+  "ruff": {"command": ".venv/bin/ruff check tests/test_effect_currency_populations.py", "result": "All checks passed!"},
+  "canonical_check": "Not run: actual-runner serial admission pending current-main hub check on merged T1355; no publication authorized"
+}

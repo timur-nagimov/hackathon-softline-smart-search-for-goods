@@ -108,22 +108,7 @@ def _catalog_matches(offer, product, variant, row, now):
             if field in {"duration_months", "devices", "users"}:
                 if str(offer[field]) != value:
                     return False
-        return (
-            isinstance(offer["conditions"], dict)
-            and all(
-                _known(offer["conditions"].get(field))
-                for field in (
-                    "tax",
-                    "delivery",
-                    "region",
-                    "customer",
-                    "membership",
-                    "quantity",
-                    "combinability",
-                )
-            )
-            and offer["conditions"].get("tax") == offer["tax"]
-        )
+        return True
     configuration = variant.raw_fields.get("commercial_configuration", {})
     if not isinstance(configuration, dict):
         return False
@@ -151,6 +136,19 @@ def _catalog_matches(offer, product, variant, row, now):
         elif actual is None or actual != expected and str(actual) != str(expected):
             return False
     return True
+
+
+def _complete_conditions(offer):
+    """Both evidence paths require the same explicit purchase terms and tax."""
+    conditions = offer.get("conditions")
+    fields = ("tax", "delivery", "region", "customer", "membership", "quantity", "combinability")
+    return (
+        isinstance(conditions, dict)
+        and all(
+            isinstance(conditions.get(field), str) and _known(conditions[field]) for field in fields
+        )
+        and conditions["tax"] == offer.get("tax")
+    )
 
 
 def badges_for_variant(product, variant, *, promos=(), prices=(), now=None):
@@ -236,6 +234,8 @@ def badges_for_variant(product, variant, *, promos=(), prices=(), now=None):
             or not isinstance(own, dict)
             or not isinstance(competitor, dict)
         ):
+            continue
+        if not _complete_conditions(own) or not _complete_conditions(competitor):
             continue
         if any(
             own.get(f) != competitor.get(f)

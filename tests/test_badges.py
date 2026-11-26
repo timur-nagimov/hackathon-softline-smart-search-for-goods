@@ -19,7 +19,16 @@ def commercial():
         "users": 10,
         "tax": "VAT included",
         "availability": "in_stock",
-        "conditions": {"license_type": "new", "customer": "business"},
+        "conditions": {
+            "license_type": "new",
+            "customer": "business",
+            "tax": "VAT included",
+            "delivery": "digital",
+            "region": "RU",
+            "membership": "public",
+            "quantity": "one",
+            "combinability": "standalone",
+        },
     }
     variant = Variant(
         "test-sku",
@@ -61,6 +70,76 @@ def test_valid_truthful_dated_badges(commercial):
     assert badges[1]["label"] == "На 26.11.2026 дешевле предложения Test store на 50 ₽"
     assert badges[1]["conditions"]["own_offer"]["article"] == variant.vendor_code
     assert all(b["date"] for b in badges)
+
+
+@pytest.fixture(params=["raw", "bindings"])
+def comparison_path(commercial, request):
+    product, variant, price, _ = commercial
+    if request.param == "bindings":
+        configuration = {
+            "duration_months": "12",
+            "devices": "10",
+            "users": "10",
+            "edition": "Business",
+            "version": "2026",
+            "license_type": "new",
+            "os": "Linux",
+        }
+        price["catalog_bindings"] = {field: field for field in configuration}
+        variant.params = [{"name": k, "value": v, "unit": None} for k, v in configuration.items()]
+        for offer, url in (
+            (price["own_offer"], variant.url),
+            (price["competitor_offer"], price["source_url"]),
+        ):
+            offer.update(configuration=deepcopy(configuration), name=variant.name)
+            offer["source"] = {
+                "source_url": url,
+                "checked_at": NOW.isoformat(),
+                "authorized": True,
+                "status": "ok",
+            }
+    assert len(badges_for_variant(product, variant, prices=[price], now=NOW)) == 1
+    return product, variant, price
+
+
+@pytest.mark.parametrize(
+    "field", ["tax", "delivery", "region", "customer", "membership", "quantity", "combinability"]
+)
+@pytest.mark.parametrize("mutation", ["missing", "null", "unknown", "mapping"])
+def test_purchase_conditions_complete_even_when_catalog_and_offers_agree(
+    comparison_path, field, mutation
+):
+    product, variant, price = comparison_path
+    conditions = deepcopy(price["own_offer"]["conditions"])
+    if mutation == "missing":
+        conditions.pop(field)
+    else:
+        conditions[field] = {
+            "null": None,
+            "unknown": "unknown",
+            "mapping": {"unverified": "value"},
+        }[mutation]
+    variant.raw_fields["commercial_configuration"]["conditions"] = deepcopy(conditions)
+    for offer in (price["own_offer"], price["competitor_offer"]):
+        offer["conditions"] = deepcopy(conditions)
+    assert badges_for_variant(product, variant, prices=[price], now=NOW) == []
+
+
+def test_contradictory_nested_tax_is_suppressed_in_both_paths(comparison_path):
+    product, variant, price = comparison_path
+    variant.raw_fields["commercial_configuration"]["conditions"]["tax"] = "VAT excluded"
+    for offer in (price["own_offer"], price["competitor_offer"]):
+        offer["conditions"]["tax"] = "VAT excluded"
+    assert badges_for_variant(product, variant, prices=[price], now=NOW) == []
+
+
+def test_review_partial_customer_only_reproduction(commercial):
+    product, variant, price, _ = commercial
+    conditions = {"customer": "business"}
+    variant.raw_fields["commercial_configuration"]["conditions"] = conditions
+    for offer in (price["own_offer"], price["competitor_offer"]):
+        offer["conditions"] = conditions
+    assert badges_for_variant(product, variant, prices=[price], now=NOW) == []
 
 
 @pytest.mark.parametrize(

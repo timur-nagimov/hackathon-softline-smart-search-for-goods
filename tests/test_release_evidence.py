@@ -166,3 +166,23 @@ def test_a2_tuple_evidence_and_uncertain_or_invalid_titles():
                               identity_title=title) == "unknown"
     assert release_status(2024, kind="year", fields=["2024"],
                           identity_title="Synthetic Orbit 2023") == "conflict"
+
+
+@pytest.mark.parametrize("kind,requested,fields", [
+    ("version", "5", ["5.0", "5.2"]),
+    ("version", "5.0", ["5.0", "4.0"]),
+    ("year", 2024, ["2024", "2023"]),
+])
+def test_a2_distinct_positive_fields_alone_are_contradictory(kind, requested, fields):
+    for ordered in (fields, list(reversed(fields))):
+        before = deepcopy(ordered)
+        assert release_status(requested, kind=kind, fields=ordered) == "conflict"
+        assert ordered == before
+
+
+def test_a2_large_numeric_input_does_not_raise_or_forge_a_major_match():
+    oversized = "9" * 5000
+    assert release_status("5", kind="version", fields=[oversized]) == "conflict"
+    assert release_status(oversized, kind="version", fields=["5.0"]) == "conflict"
+    assert release_status(10 ** 5000, kind="year", fields=["2024"]) == "unknown"
+    assert release_status("005", kind="version", fields=["5.0"]) == "match"

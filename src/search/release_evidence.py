@@ -30,6 +30,8 @@ def _text(value: str) -> str:
 
 def _wanted(requested: object, kind: str) -> str | None:
     if kind == "year" and type(requested) is int:
+        if not 2000 <= requested <= 2099:
+            return None
         requested = str(requested)
     if not isinstance(requested, str):
         return None
@@ -124,7 +126,9 @@ def release_status(
 
     def matches(number: str) -> bool:
         if kind == "version" and expected.isdecimal():
-            return int(number.split(".")[0]) == int(expected)
+            # Numeric major equality without Python's integer-string size limit.
+            major = number.split(".")[0].lstrip("0") or "0"
+            return major == (expected.lstrip("0") or "0")
         return number == expected
 
     if any(matches(number) for number in negative) or positive & negative:

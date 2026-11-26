@@ -136,6 +136,7 @@ def record(output):
     """Record actual HTTP responses independently of strict pass/fail assertions."""
     product = catalogue()
     observations = []
+    searches = {}
     for query in dict.fromkeys(row["query"] for row in CASES):
         rows = [row for row in CASES if row["query"] == query]
         with TestClient(create_app(products=[product])) as client:
@@ -143,6 +144,7 @@ def record(output):
             search_response = client.get("/search", params={"q": query})
             assert search_response.status_code == 200
             result = search_response.json()
+            searches[query] = result
             assert result["understanding"]["constraints"]["edition"] == rows[0]["requested_edition"]
             for row in rows:
                 warm = select(client, row)
@@ -150,21 +152,27 @@ def record(output):
                     "input": row,
                     "direct_selection": direct[row["id"]],
                     "after_search_selection": warm,
-                    "search_response": result,
                     "source_preserved": snapshot(client.app.state.by_key[KEY]) == snapshot(product),
                     "direct_pass": direct[row["id"]]["constraint_status"]["edition"]
                     in row["allowed_statuses"],
                     "after_search_pass": warm["constraint_status"]["edition"]
                     in row["allowed_statuses"],
                 })
-    files = ["src/search/rank.py", "src/search/understand.py", "src/search/api.py",
-             "src/search/models.py", "src/search/normalize.py", str(Path(__file__).relative_to(ROOT))]
+    files = [
+        "src/search/rank.py", "src/search/understand.py", "src/search/api.py",
+        "src/search/models.py", "src/search/normalize.py", str(Path(__file__).relative_to(ROOT)),
+    ]
     report = {
         "scope": "Explicitly synthetic catalogue; no original-feed or live-store claim",
         "recorded_at_utc": datetime.now(UTC).isoformat(),
-        "revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
-        "file_sha256": {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in files},
+        "revision": subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True,
+        ).strip(),
+        "file_sha256": {
+            name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in files
+        },
         "catalogue": product.to_dict(),
+        "search_responses": searches,
         "observations": observations,
     }
     Path(output).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")

@@ -12,7 +12,8 @@ application and one offline index; no database service or frontend build is need
 From the checkout, run `bash scripts/install.sh` to install the locked runtime and development
 dependencies, then `bash scripts/check.sh` for offline ruff and pytest. Empty test collection
 is a failure. `bash scripts/demo.sh` runs the installed `demo = search.demo:main` entry point;
-arguments such as `--host`, `--port` and `--smoke` are forwarded. [Smoke](../src/search/demo.py) uses TestClient to print the landing response and exercise
+arguments such as `--host`, `--port` and `--smoke` are forwarded.
+[Smoke](../src/search/demo.py) uses TestClient to print the landing response and exercise
 `/search?q=сервер` and `/suggest?q=аст`, then exits without opening a listening socket.
 Normal mode runs uvicorn with the FastAPI application and the unbuilt assets in `web/`.
 The page includes smart/site comparison, grouped suggestions and licence selection.
@@ -241,7 +242,7 @@ one character and preserve meaningful groups rather than mixing unrelated string
 `{product_key: str, sku: str, badges: list[dict]}` for one existing variant (404 for
 unknown/cross-product SKU, 422 for absent/invalid query parameters). It reads the
 application's catalogue snapshot and validates at most one feed discount through
-`badges_for_variant`; it does not search, read external observations or compute
+`selected_feed_badges` (which delegates validation to `badges_for_variant`); it does not search, read external observations or compute
 evidence for other variants. Unavailable SKUs, invalid prices, missing/invalid/future
 catalogue dates or non-HTTP source URLs yield an empty badges list. Feed badges
 include additive `sku`, original SKU URL, catalogue observation date and
@@ -313,6 +314,8 @@ T-1253 certificate-source validation and T-1314 nested-XML-scalar rejection are 
 none is reviewed and merged into the pinned main. Their proposed behavior is pending,
 not a guarantee of this snapshot. In particular the compatibility requirements in SPEC
 remain requirements; this document does not certify every current knowledge relation.
+The [independent certificate-source audit](audits/catalogue-compatibility-source/README.md)
+documents the observed gap in the pinned implementation.
 Current source is linked above; detailed context/event policies stay in their owned docs.
 Full-feed measurements and final quality claims belong to the separately owned reports.
 
@@ -324,7 +327,9 @@ interpreter: `/absolute/checkout/.venv/bin/python /tmp/architecture-example.py`.
 The [regression](../tests/test_architecture_example.py) executes this exact block from a
 temporary unrelated cwd, denies network connections/listening sockets and independently
 checks identities against the original XML. No feed download, index build or lasting server
-is needed. This demonstrates a genuine committed subset, not full-feed performance.
+is needed. [Fixture provenance](../tests/fixtures/feed_provenance.json) records its feed
+source, selection rules and SHA-256. This demonstrates a committed subset, not full-feed
+performance.
 
 <!-- architecture-example -->
 ```python

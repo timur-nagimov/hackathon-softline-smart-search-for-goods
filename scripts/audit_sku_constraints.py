@@ -244,6 +244,7 @@ def audit_case(case, response, products, inspection=None):
                 "name": variant.name,
                 "url": variant.url,
                 "params": variant.params,
+                "description_context_only": variant.description,
             },
             "card_explanation": card.get("explanation"),
             "card_constraint_status": card.get("constraint_status"),
@@ -335,7 +336,10 @@ def run_audit(cases, products, manifest, search_fn, index_dir=None):
         "rates": {k: v / len(rows) if rows else 0 for k, v in counts.items()},
         "policy": "Target product card within top10; product Hit@1 separately descriptive. "
         "Satisfied includes honest unavailable handling, never a licence match. "
-        "Exact advertised counts; unknown fields unverified. No product-metric changes.",
+        "Exact advertised counts; unknown fields unverified. No product-metric changes. "
+        "Only SKU names/parameters certify fields under the frozen evidence policy. "
+        "Descriptions are recorded as context: an unverified OS verdict does not disprove "
+        "a runtime match supported by a platform description (e.g. Linux/Windows).",
         "configuration_counts": dict(Counter(c["expectation"] for c in cases)),
         "selected_sku_counts": sku_counts,
         "selected_sku_rates": {k: v / len(rows) if rows else 0 for k, v in sku_counts.items()},

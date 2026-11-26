@@ -319,10 +319,14 @@ def test_a1_real_rank_cli_audits_all_frozen_cases_on_genuine_fixture(
         assert row["status"] in {"satisfied", "violated", "unverified"}
         if row.get("selected_sku_in_card", False):
             assert row["selected_sku"] in actual[row["product_key"]]
+            product = next(p for p in real_products if p.product_key == row["product_key"])
+            variant = next(v for v in product.variants if v.sku == row["selected_sku"])
+            assert row["source_sku"]["description_context_only"] == variant.description
         else:
             assert row["status"] == "violated"
     rendered = output.with_suffix(".md").read_text()
     assert "Selected-SKU field matching" in rendered
+    assert "does not disprove" in rendered
     assert all(case["id"] in rendered for case in cases)
 
 

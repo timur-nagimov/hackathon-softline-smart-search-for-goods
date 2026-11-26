@@ -67,6 +67,7 @@ def test_a1_independent_arithmetic_oracle(years, months, reverse):
     "between 1 year and 6 months", "между 1 годом и 6 месяцами",
     "1 year through 6 months", "1 год по 6 месяцев",
     "1~2 years and 6 months", "½ года и 6 месяцев", "e1 years and 6 months",
+    "1 year and or 6 months", "1 год и+месяцев", "1 год и и 6 месяцев",
 ])
 def test_a2_rejected_regions_are_complete_bounded_and_unchanged(term):
     text = f"Quartz CSP5.0 2024 12 users {term} для 17 устройств"

@@ -6,28 +6,30 @@ from fractions import Fraction
 
 # Unit boundaries admit compact forms such as 1год6месяцев, but never word
 # suffixes such as yearbook. No normalization/casefolded copy changes offsets.
+_NUMERALS = r"\d¼½¾⅐-⅟"
 _UNIT = re.compile(
-    r"(?<![^\W\d])(?P<unit>год(?:а|у|ов|ом|ами|ах)?|лет|"
-    r"месяц(?:а|ы|ев|у|ем|ами|ах)?|мес\.?|years?|months?)(?![^\W\d])",
+    rf"(?<![^\W{_NUMERALS}])(?P<unit>год(?:а|у|ов|ом|ами|ах)?|лет|"
+    rf"месяц(?:а|ы|ев|у|ем|ами|ах)?|мес\.?|years?|months?)(?![^\W{_NUMERALS}])",
     re.IGNORECASE,
 )
 _DASH = r"\-−‐‑‒–—―"
-_SIGNS = rf"+{_DASH}/⁄"
-_INTRO = r"на|for|on|от|from|до|to|и|and|или|or|либо"
+_SIGNS = rf"+{_DASH}/⁄~∼〜"
+_RANGE_WORD = r"от|from|до|to|between|между|through|until|по"
+_INTRO = rf"на|for|on|{_RANGE_WORD}|и|and|или|or|либо"
 # As in T1183, consume complete malformed number-like regions BEFORE validating
 # ordinary decimals. Only exponent-bearing regions may contain bare digit chunks
 # separated by whitespace, preserving a preceding native version like CSP5.0.
 _NUMBER = re.compile(
     rf"(?<![\w.,{_SIGNS}])(?:(?:{_INTRO})\s*)?"
-    rf"(?P<number>(?:[{_SIGNS}]+\s*)?(?:[.,]+\s*)?\d+"
-    rf"(?:\s*[.,{_SIGNS}](?:\s*\d+)?)*"
-    rf"(?:\s*e[\d.,{_SIGNS}e]*(?:\s+[\d.,{_SIGNS}e]+)*)?)\s*",
+    rf"(?P<number>(?:[{_SIGNS}]+\s*)?(?:[.,e]+\s*)?[{_NUMERALS}]+"
+    rf"(?:\s*[.,{_SIGNS}](?:\s*[{_NUMERALS}]+)?)*"
+    rf"(?:\s*e[{_NUMERALS}.,{_SIGNS}e]*(?:\s+[{_NUMERALS}.,{_SIGNS}e]+)*)?)\s*",
     re.IGNORECASE,
 )
 _BARE_INTRO = re.compile(rf"\b(?:{_INTRO})\s*$", re.IGNORECASE)
 _DECIMAL = re.compile(r"[0-9]+(?:[.,][0-9]+)?")
 _LINK = re.compile(
-    rf"\s*(?:(?:и|and|или|or|либо|до|to|на|for|on)\s*|[&+/{_DASH}]\s*)?",
+    rf"\s*(?:(?:и|and|или|or|либо|{_RANGE_WORD}|на|for|on)\s*|[&{_SIGNS}]\s*)*",
     re.IGNORECASE,
 )
 _ADDITIVE = re.compile(r"\s*(?:(?:и|and)\s*|[&+]\s*)?", re.IGNORECASE)
@@ -75,7 +77,12 @@ def _value(part: _Part, *, additive_plus: bool) -> Fraction | None:
         number = number[1:].lstrip()
     if not _DECIMAL.fullmatch(number):
         return None
-    months = Fraction(number.replace(",", ".")) * part.multiplier
+    try:
+        months = Fraction(number.replace(",", ".")) * part.multiplier
+    except ValueError:
+        # Respect Python's integer-string conversion bound without throwing or
+        # retrying a suffix of an otherwise recognized oversized term region.
+        return None
     # Each component must itself express whole months; cancellation of two
     # unsupported fractional-month components cannot make a supported term.
     return months if months >= 0 and months.denominator == 1 else None

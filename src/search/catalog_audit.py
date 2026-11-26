@@ -9,7 +9,6 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from search import project_path
-from search.build import load_products
 from search.models import Product
 
 POPULATIONS = {
@@ -274,25 +273,57 @@ def audit_catalog(
     }
 
 
+def _load_cli_index(parser, index):
+    """Decode external input only; leave audit and measurement failures visible."""
+    products_path = index / "products.json" if index.is_dir() else index
+    try:
+        rows = json.loads(products_path.read_text(encoding="utf-8"))
+        if not isinstance(rows, list):
+            raise ValueError("expected a JSON array of product objects")
+        for row in rows:
+            if not isinstance(row, dict):
+                raise ValueError("each product must be a JSON object")
+            variants = row.get("variants", [])
+            if not isinstance(variants, list) or any(not isinstance(v, dict) for v in variants):
+                raise ValueError("product variants must be an array of objects")
+        products = [Product.from_dict(row) for row in rows]
+    except (OSError, UnicodeError, ValueError, TypeError) as exc:
+        parser.error(
+            f"invalid index {str(index)!r} (products: {products_path}): {exc}; "
+            "use an index directory containing products.json or a Product JSON array file"
+        )
+    metadata_path = products_path.parent / "metadata.json"
+    try:
+        metadata = (
+            json.loads(metadata_path.read_text(encoding="utf-8"))
+            if metadata_path.exists()
+            else {}
+        )
+        if not isinstance(metadata, dict):
+            raise ValueError("expected a JSON object")
+    except (OSError, UnicodeError, ValueError) as exc:
+        parser.error(f"invalid index metadata {str(metadata_path)!r}: {exc}; repair metadata.json")
+    return products, metadata
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--index", type=Path, default=project_path("data/index"))
     parser.add_argument("--source-population", choices=POPULATIONS)
     args = parser.parse_args()
-    directory = args.index if args.index.is_dir() else args.index.parent
-    metadata_path = directory / "metadata.json"
-    metadata = (
-        json.loads(metadata_path.read_text(encoding="utf-8")) if metadata_path.exists() else {}
-    )
+    products, metadata = _load_cli_index(parser, args.index)
     population = args.source_population or metadata.get("source_population", "unspecified")
+    if not isinstance(population, str) or population not in POPULATIONS:
+        parser.error(
+            f"invalid source_population in index {str(args.index)!r}: {population!r}; "
+            "repair metadata.json or specify --source-population"
+        )
     provenance_path = project_path("tests/fixtures/feed_provenance.json")
     if not args.source_population and population == "unspecified" and provenance_path.exists():
         provenance = json.loads(provenance_path.read_text(encoding="utf-8"))
         if metadata.get("source_sha256") == provenance.get("fixture_sha256"):
             population = "stratified_fixture"
-    report = audit_catalog(
-        load_products(args.index), source_population=population, source_metadata=metadata
-    )
+    report = audit_catalog(products, source_population=population, source_metadata=metadata)
     print(json.dumps(report, ensure_ascii=False, allow_nan=False, indent=2))
 
 

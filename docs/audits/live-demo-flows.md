@@ -1,6 +1,7 @@
 # Actual demo browser audit
 
-This is the T-1135 integration audit of the unchanged product UI served by actual
+This page preserves the T-1135 integration audit and adds the dated T-1165 follow-up below.
+The original audit used the unchanged product UI served by actual
 `bash scripts/demo.sh`, after the reviewed T-1014 API merge. It is separate from
 the synthetic component audits in `native-keyboard/` and `ui-accessibility/`.
 
@@ -74,11 +75,12 @@ For reporting only, without another browser execution:
 uv run --offline --no-sync python scripts/audit_live_demo.py --render-evidence docs/audits/live-demo-flows/real-run/evidence.json
 ```
 
-The six synthetic report-validator controls exercise empty, failed, duplicated, unclean,
-missing-phase and JavaScript-error observations. They are labelled synthetic and make no
-catalogue or browser claim. The separate archived-evidence regression verifies the real
-recorded product entry-point run. A seventh control exercises stale-summary rejection
-through the actual report CLI.
+The report-validator regressions mutate in-memory copies of the archived observations;
+they never modify the original evidence or act as new browser/catalogue observations.
+They cover empty/failing runs, cached flags, missing/duplicate/wrong layouts, missing
+phase contents, inconsistent licence price/link/SKU/identity, suggestion selection and
+site/latest-query mismatches. The CLI control rejects a stale successful summary.
+The intact archived-evidence regression still supports its 30/30 conclusion.
 
 ## Archived manual review, 2026-11-26 14:37 UTC
 
@@ -130,3 +132,75 @@ All PNGs are unedited product captures. Their hashes are in
 [the artifact manifest](live-demo-flows/real-run/artifact-hashes.json).
 Missing-image placeholders are intentional: every external image attempt was blocked.
 Browser closed, server exited, and listener refused a fresh connection in final evidence.
+
+
+## T-1165 follow-up, 2026-11-26 14:52:45 UTC
+
+The [fresh generated report](live-demo-flows/20261126T1453Z-follow-up/report.md)
+and [raw observations](live-demo-flows/20261126T1453Z-follow-up/evidence.json)
+record a separate complete 30-flow run at code
+`d591bb9578c95e9d85fb3720180cc724bea0123d`, with production files unchanged from
+the reviewed T-1135 snapshot. Origin/main was fetched and merged before the run
+(already up to date), and checked again before submission. The audit script SHA-256 is
+`8511eead291342cedd274e777340a4c36ddad253aaa239f7724510d5c4feb4f2`.
+The evidence records every production source/asset/knowledge hash.
+
+Lead message #1824 independently supplied the expected feed/products hashes shown
+above. Before measuring, ordinary dereferenced files were copied from the lead's
+durable backup into this worker's `data/live-demo-full/`, and both SHA-256 values
+matched independently. The population was exactly 12,538 products / 136,040 variants.
+This run again used the supported full genuine JSON export, with optional FTS absent.
+
+| Layout | Before card | After card | Observed SKU/price transition |
+|---|---|---|---|
+| Desktop | [before](live-demo-flows/20261126T1453Z-follow-up/desktop-licence-before.png) | [after](live-demo-flows/20261126T1453Z-follow-up/desktop-licence-after.png) | 197894 / 1,850 ₽ → 458203 / 2,037 ₽ |
+| Mobile | [before](live-demo-flows/20261126T1453Z-follow-up/mobile-licence-before.png) | [after](live-demo-flows/20261126T1453Z-follow-up/mobile-licence-after.png) | 197894 / 1,850 ₽ → 458203 / 2,037 ₽ |
+
+These four unedited card captures were visually inspected: the full selected card,
+SKU, price and “Открыть товар” link are visible, including below the long parameter
+list on mobile. The observed href changes from
+`https://store.softline.ru/kripto-pro/-197894/` to
+`https://store.softline.ru/kripto-pro/-458203/`.
+The complete original browser response bytes are preserved for
+[desktop](live-demo-flows/20261126T1453Z-follow-up/desktop-licence-response.json) and
+[mobile](live-demo-flows/20261126T1453Z-follow-up/mobile-licence-response.json).
+Their hashes match the response observations, and both variant dictionaries, selected
+SKU and displayed numeric prices/link targets are checked by the regression test.
+This demonstrates a real selector transition, without asserting that a distribution
+SKU is equivalent to an update licence or suitable for a particular purchase.
+
+The strengthened summary ignores cached `cards_ok` and `summary` values. It derives
+card counts from actual distinct explained card observations, requires each expected
+query/layout exactly once, checks each phase's recorded contents and layout, and
+cross-checks licence observations against the same-layout initial flow and variant
+SKU, price and URL. Missing/invalid observations appear explicitly in generated prose.
+Intact T-1135 evidence still produces 30/30 and complete; emptied historical cards or
+placeholder phase rows produce incomplete with concrete diagnostics.
+
+The fresh run recorded 42 original API response observations, including two large
+bodies read from the dedicated DevTools observation buffer. No supplementary replay,
+replacement, mock or injected response supported this run. All 269 attempted external
+requests were images and were aborted. Browser Chromium 156.0.8078.4 closed; the demo
+process group exited; a new connection to its port was refused. Desktop was 1440×1000,
+mobile was 390×844 viewport emulation. The [artifact manifest](live-demo-flows/20261126T1453Z-follow-up/artifact-hashes.json)
+covers screenshots, original response bytes, raw evidence, generated report and server log.
+
+A preceding [sandboxed attempt](live-demo-flows/20261126T1452Z-failed-sandbox/evidence.json)
+recorded zero flows and explicit failure because macOS denied Chromium MachPort
+registration. Its demo server exited and its listener refused connections. It is
+retained as incomplete evidence; the subsequent run used approved execution outside
+the sandbox. No historical screenshot or evidence file was overwritten or relabelled.
+
+Reproduce into a fresh directory (the harness refuses to overwrite existing evidence):
+
+```bash
+AUDIT_CHROMIUM_EXECUTABLE=/path/to/cached/chrome-headless-shell uv run --offline --no-sync --with playwright python scripts/audit_live_demo.py --out docs/audits/live-demo-flows/new-dated-run
+uv run --offline --no-sync pytest tests/test_live_demo_audit.py -q
+```
+
+The default output is a new UTC timestamp directory. Historical reports can be
+recomputed on a temporary copy with `--render-evidence`; the original archived files
+remain preserved. This follow-up is browser integration evidence only. It does not
+remeasure final ranking quality, performance, purchase suitability, physical-phone
+behavior, external images or genuine website results; their existing owners and
+unavailable-evidence limits remain as described in the dated T-1135 review.

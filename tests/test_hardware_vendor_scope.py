@@ -80,6 +80,18 @@ def test_a2_genuine_vendor_category_intersection(entry, category, vendor, source
             assert card["section"] == "Популярное в категории"
 
 
+def test_a2_genuine_canonical_software_vendor_scope_remains_valid(entry):
+    products, index = entry
+    response = search("Windows Server", products, index)
+    assert response["understanding"]["intent"] == "software_category"
+    assert response["relevant_count"] == 4
+    by_key = {p.product_key: p for p in products}
+    for card in response["results"][:4]:
+        assert card["relevant"]
+        assert by_key[card["product_key"]].vendor == "Microsoft Corporation"
+        assert by_key[card["product_key"]].product_type == "софт"
+
+
 @pytest.fixture
 def synthetic(tmp_path):
     """Synthetic vendor spellings/aliases, unrelated inventory and misleading mentions."""

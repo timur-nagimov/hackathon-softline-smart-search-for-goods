@@ -7,7 +7,7 @@ from datetime import UTC, date, datetime
 import yaml
 
 from search import project_path
-from search.badges import _public_url, load_badges
+from search.badges import _feed_observation_date, _public_url, load_badges
 from search.understand import _entity_text, _purchase_text
 
 
@@ -125,6 +125,19 @@ def _compatible(row, source, target, today):
             if not value or actual != [value]:
                 return False
     return True
+
+
+def _catalog_observation(product, now):
+    """Snapshot a product's feed observation, independently of the request date."""
+    variant = _variant(product)
+    raw_date = product.raw_fields.get("catalog_date")
+    return {
+        "product_key": product.product_key,
+        "sku": variant.sku,
+        "url": variant.url,
+        "catalog_date": deepcopy(raw_date),
+        "date": _feed_observation_date(raw_date, now),
+    }
 
 
 def _card(product, row, templates, directory, now):
@@ -258,14 +271,25 @@ def recommend(query, products, matched_keys, knowledge_dir="knowledge", *, now=N
                 or not product.available
                 or product.product_type != source.product_type
                 or not set(product.category_ids) & set(source.category_ids)
+                or _variant(product) is None
             ):
                 continue
+            observations = {
+                "source": _catalog_observation(source, now),
+                "target": _catalog_observation(product, now),
+            }
+            observed = observations["source"]["date"]
+            # A shared calendar date is supported only when both observations
+            # agree. Keep partial/differing evidence without inventing a date.
+            if observed != observations["target"]["date"]:
+                observed = None
             row = {
                 "type": "alternative",
                 "source": key,
                 "target": product.product_key,
-                "source_url": _variant(source).url if _variant(source) else "",
-                "verified_on": now.date().isoformat(),
+                "source_url": observations["source"]["url"],
+                "verified_on": observed,
+                "catalog_observations": observations,
                 "verified_by": "catalog",
                 "evidence_status": "catalog_category",
                 "category": source.category_ids,
@@ -274,6 +298,8 @@ def recommend(query, products, matched_keys, knowledge_dir="knowledge", *, now=N
                     "Проверьте функции, платформу и лицензию; эквивалентность не подтверждена."
                 ),
             }
+            if observed is None:
+                row["caveat"] += " Дата общего наблюдения каталога неизвестна."
             card = _card(product, row, [], directory, now)
             if card:
                 cards.append(card)

@@ -63,6 +63,12 @@ knowledge or frozen evaluation files are changed here.
 
 ## Verification
 
+Final `bash scripts/check.sh` passed Ruff and **4,634 tests in 801.86 seconds**,
+including all **54** new scoped-negation tests and the existing official-query,
+optical, version and licence suites. It ran after the required main merge
+`7e367d5` on the final production code. The whole owned diff was reviewed;
+only the two owned production files, this document and the new test file change.
+
 `tests/test_negation_retrieval.py` exercises unchanged source fixture products and
 an explicitly synthetic neutral catalogue through public search, in memory and
 SQLite. It covers all three selector kinds, positive requirements, corrected

@@ -61,6 +61,35 @@ def test_synthetic_unknown_constraints_are_not_proof():
     assert "требуют проверки" in card["explanation"]
 
 
+def test_synthetic_response_edits_do_not_change_catalogue_knowledge_or_next_call():
+    product = Product(
+        "group:306539",
+        "AnyDesk",
+        category_ids=["remote"],
+        variants=[
+            variant(
+                "synthetic:mutable",
+                params=[{"name": "Тип лицензии", "value": "Полная версия", "unit": None}],
+                raw_fields={"nested": [{"tags": ["original"]}]},
+            )
+        ],
+    )
+    original = deepcopy(product)
+    knowledge = load_knowledge()
+    expected = search("анидеск", [product])
+    response = search("анидеск", [product])
+    card = response["results"][0]
+    card["category_ids"].append("mutated")
+    card["variants"][0]["params"][0]["value"] = "mutated"
+    card["variants"][0]["raw_fields"]["nested"][0]["tags"].append("mutated")
+    card["sources"][0]["scope"] = "mutated"
+    response["understanding"]["entities"][0]["name"] = "mutated"
+    response["understanding"]["sources"][0]["scope"] = "mutated"
+    assert product == original
+    assert load_knowledge() == knowledge
+    assert search("анидеск", [product]) == expected
+
+
 def test_synthetic_architecture_metadata_does_not_mask_explicit_sku_os():
     architecture = [{"name": "Совместимая архитектура/платформа", "value": "x86-64", "unit": None}]
     product = Product(

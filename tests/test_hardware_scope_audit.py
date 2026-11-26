@@ -81,6 +81,13 @@ def audit(feed, index):
         assert product.product_type == row["product_type"][0]
         assert row["sku"] in {v.sku for v in product.variants}
     results = {query: understand(query, products).to_dict() for query in QUERIES}
+    minimal = {}
+    for sku in ("141729", "405345", "406512"):
+        product = next(p for p in products if any(v.sku == sku for v in p.variants))
+        minimal[sku] = {
+            "category": understand("коммутаторы", [product]).to_dict(),
+            "exact": understand(product.name, [product]).to_dict(),
+        }
     keys = {key for result in results.values() for entity in result["entities"]
             for key in entity.get("product_keys", [])}
     return {"feed_sha256": FEED_SHA,
@@ -93,7 +100,7 @@ def audit(feed, index):
             "index_hashes": {name: sha256(index / name)
                              for name in ("products.json", "search.sqlite3", "metadata.json")},
             "products": len(products), "variants": sum(len(p.variants) for p in products),
-            "source": raw, "queries": results,
+            "source": raw, "queries": results, "minimal_switch_reproductions": minimal,
             "matched": [{"product_key": p.product_key, "name": p.name,
                          "category_ids": p.category_ids, "category_path": p.category_path,
                          "skus": [v.sku for v in p.variants]}
@@ -248,6 +255,20 @@ def markdown(report):
 @pytest.fixture(scope="module")
 def catalog():
     return parse_feed(Path(__file__).parent / "fixtures/feed_sample.xml")
+
+
+def test_a1_independent_source_evidence_matches_genuine_fixture(catalog):
+    source = source_rows(Path(__file__).parent / "fixtures/feed_sample.xml")
+    assert source["offers"] == sum(len(p.variants) for p in catalog) == 2263
+    assert sum(source["types"].values()) == 2263
+    by_key = {p.product_key: p for p in catalog}
+    assert source["rows"]
+    for row in source["rows"]:
+        product = by_key["url:" + row["url"]]
+        assert product.name == row["name"]
+        assert product.category_ids == [row["category_id"]]
+        assert product.category_path == row["category_path"]
+        assert row["product_type"] == [product.product_type] == ["электроника"]
 
 
 @pytest.mark.parametrize("query", ["ноутбук", "ноутбуки", "купить ноутбуки",

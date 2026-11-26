@@ -266,6 +266,8 @@ def _duration_status(variant: Variant, requested: int) -> str:
 
 def _constraint_status(variant: Variant, constraints: dict) -> dict[str, str]:
     """Three-valued evidence: missing metadata never proves suitability."""
+    if not constraints:
+        return {}
     status = {}
     name = normalize(variant.name)
     identity_title = (

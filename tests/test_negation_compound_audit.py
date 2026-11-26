@@ -25,6 +25,8 @@ MICROSOFT = "Microsoft Corporation"
 KASPERSKY = "Лаборатория Касперского"
 CARD_FIELDS = ("product_key", "name", "selected_sku", "relevant", "section",
                "constraint_status", "explanation")
+RECOMMENDATION_FIELDS = ("product_key", "name", "selected_sku", "section", "explanation",
+                         "relation", "source", "date")
 
 
 def projected_cards(cards):
@@ -120,6 +122,10 @@ def violations(spec, response, products):
                 {"86563", "87268"} & set(p.category_ids)
             ):
                 errors.append(f"non-server in top4: {card.get('product_key')}")
+    if spec["query"] in {"office without Microsoft", "офис без Microsoft"} and cards:
+        first = by_key.get(cards[0].get("product_key"))
+        if first is None or "Офисные программы" not in first.category_path:
+            errors.append("positive office category lost")
     for card in [*cards, *response.get("recommendations", [])]:
         key = card.get("product_key")
         product = by_key.get(key)
@@ -255,11 +261,11 @@ def capture():
                 "understanding": public["understanding"],
                 "results": projected_cards(public["results"]),
                 "public_recommendations": [
-                    {k: c[k] for k in (*CARD_FIELDS, "relation", "source", "date")}
+                    {k: c[k] for k in RECOMMENDATION_FIELDS}
                     for c in public["recommendations"]
                 ],
                 "api_recommendations": [
-                    {k: c[k] for k in (*CARD_FIELDS, "relation", "source", "date")}
+                    {k: c[k] for k in RECOMMENDATION_FIELDS}
                     for c in api["recommendations"]
                 ],
                 "relevant_count": public["relevant_count"],

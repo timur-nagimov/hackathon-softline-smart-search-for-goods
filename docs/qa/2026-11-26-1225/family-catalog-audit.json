@@ -1,0 +1,34 @@
+{
+  "scope": "Genuine full catalog identity audit, not ranked results",
+  "products": 12538,
+  "common_edition": [],
+  "examples": [
+    {
+      "product_key": "group:279605",
+      "name": "F-Secure Elements for Microsoft 365",
+      "vendor": "F-Secure",
+      "category_path": [
+        "Антивирусы и безопасность",
+        "Программы для защиты информации"
+      ]
+    },
+    {
+      "product_key": "group:169704",
+      "name": "Microsoft 365 бизнес стандарт",
+      "vendor": "Microsoft Corporation",
+      "category_path": [
+        "Офисные программы",
+        "Офисные пакеты программ Microsoft Office"
+      ]
+    },
+    {
+      "product_key": "group:121231",
+      "name": "Astra Linux Special Edition",
+      "vendor": "Группа Астра",
+      "category_path": [
+        "Операционные системы",
+        "Российские операционные системы (Импортозамещение)"
+      ]
+    }
+  ]
+}

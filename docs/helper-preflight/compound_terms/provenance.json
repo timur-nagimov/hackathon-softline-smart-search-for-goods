@@ -1,0 +1,12 @@
+{
+  "review_date": "2026-11-27",
+  "task": "T-1382",
+  "implementation_task": "T-1374",
+  "commit": "12ac292b6f09ea1c8ac66486e836350b5b8e509c",
+  "git_path": "src/search/compound_terms.py",
+  "archive": "reviewed_source.py.txt",
+  "size_bytes": 5668,
+  "sha256": "16fe91dbd2a8b5d5ad3133eef410110acbc617274007797f26ffd1bf0b55bdd7",
+  "acquisition": "git show 12ac292:src/search/compound_terms.py; no author workspace dependency",
+  "scope": "Dated isolated public-helper preflight, not current-main integration certification"
+}

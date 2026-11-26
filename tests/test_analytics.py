@@ -75,6 +75,37 @@ def test_a1_unobserved_and_no_answer_do_not_become_failure_analyses(products, me
     assert not html.fromstring(report).xpath("//article[@class='failure']")
 
 
+def test_a1_no_answer_observations_are_not_judged_failures(products, metrics):
+    for system in ("engine", "naive", "website"):
+        for record in metrics["quality"]["datasets"]["v1"]["splits"]["test"][
+                "systems"][system]["per_query"].values():
+            record.update(observed=True, answerable=False, hit_at_1=None, recall_at_4=None)
+    report = render_report(products, metrics)
+    assert not html.fromstring(report).xpath("//article[@class='failure']")
+
+
+def test_a1_observed_missing_quality_does_not_claim_success(products, metrics):
+    for record in metrics["quality"]["datasets"]["v1"]["splits"]["test"][
+            "systems"]["website"]["per_query"].values():
+        record.update(observed=True, hit_at_1=None, recall_at_4=None)
+    report = render_report(products, metrics)
+    failures = html.fromstring(report).xpath("//article[@class='failure']")
+    assert all("Сайт: кэш: Выдача наблюдалась, но метрика релевантности недоступна."
+               in failure.text_content() for failure in failures)
+
+
+def test_a3_missing_phenomena_and_intent_are_not_customer_statistics(products, metrics):
+    split = metrics["quality"]["datasets"]["v1"]["splits"]["test"]
+    for case in split["cases"]:
+        case["phenomenon"] = "slang|typo"
+        case["intent"] = "task"
+    report = render_report(products, metrics)
+    query_section = html.fromstring(report).get_element_by_id("queries")
+    rows = [row.text_content() for row in query_section.xpath(".//tbody/tr")]
+    assert "slang12" in rows and "typo12" in rows and "task12" in rows
+    assert "Теги пересекаются" in query_section.text_content()
+
+
 def test_a2_independent_financial_ranges_and_zero_exclusion(products):
     doc = html.fromstring(render_report(products))
     financial = doc.get_element_by_id("financial").text_content()
@@ -132,6 +163,21 @@ def test_natural_product_discovery_is_bounded_and_multi_target_not_attributed(pr
     assert "novel synthetic query 0" not in recs
 
 
+@pytest.mark.parametrize("reason", ["generated", "outside_index"])
+def test_natural_discovery_excludes_generated_and_outside_index_targets(products, metrics, reason):
+    data = metrics["quality"]["datasets"]["v1"]["splits"]["test"]
+    for case in data["cases"]:
+        if reason == "generated":
+            case["phenomenon"] = "natural|generated|typo"
+        else:
+            case["expected_product_keys"] = "group:absent"
+    for record in data["systems"]["engine"]["per_query"].values():
+        record["recall_at_4"] = 0
+    recs = html.fromstring(render_report(products, metrics)).get_element_by_id("recommendations")
+    assert "novel synthetic query 0" not in recs.text_content()
+    assert "Цели вне индекса" in recs.text_content()
+
+
 def test_fixture_population_depo_conflict_and_no_mutation(metrics):
     products = parse_feed(ROOT / "tests/fixtures/feed_sample.xml")
     before = [p.to_dict() for p in products]
@@ -157,7 +203,9 @@ def test_unknown_metrics_schema_rejected(products, metrics):
         render_report(products, metrics)
 
 
-def test_cli_real_entrypoint_with_synthetic_metrics_and_index_hash(tmp_path, products, metrics):
+@pytest.mark.parametrize("index_kind", ["directory", "json_file"])
+def test_cli_real_entrypoint_with_synthetic_metrics_and_index_hash(
+        tmp_path, products, metrics, index_kind):
     index = tmp_path / "products.json"
     index.write_text(json.dumps([p.to_dict() for p in products]))
     metrics["quality"]["artifacts"][str(index)] = {
@@ -165,7 +213,8 @@ def test_cli_real_entrypoint_with_synthetic_metrics_and_index_hash(tmp_path, pro
     measurements = tmp_path / "metrics.json"
     measurements.write_text(json.dumps(metrics))
     output = tmp_path / "report.html"
-    command = [sys.executable, "-m", "search.analytics", "--index", str(index),
+    input_path = tmp_path if index_kind == "directory" else index
+    command = [sys.executable, "-m", "search.analytics", "--index", str(input_path),
                "--metrics", str(measurements), "--output", str(output),
                "--source-population", "synthetic"]
     result = subprocess.run(command, capture_output=True, text=True, cwd=tmp_path)

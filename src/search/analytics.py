@@ -55,7 +55,7 @@ def _splits(metrics):
 
 def _failures(splits):
     failures, seen = [], set()
-    for dataset, split, data in splits:
+    for dataset, split, data in sorted(splits, key=lambda s: (s[1] != "test", s[0] != "v1")):
         for case in data.get("cases", []):
             qid = case["query_id"]
             records = {s: data["systems"].get(s, {}).get("per_query", {}).get(qid, {})
@@ -189,7 +189,7 @@ def _failure_section(metrics, splits, failures):
     return body
 
 
-def _recommendation_section(audit, splits):
+def _recommendation_section(audit, splits, known_keys):
     body = _table(["Основание", "Действие", "Число / знаменатель"], [
         (r["diagnostic"], r["action"], f"{r['count']} / {r['denominator']} {r['unit']}")
         for r in audit["recommendations"]])
@@ -207,21 +207,26 @@ def _recommendation_section(audit, splits):
     rows = []
     for dataset, split, data in splits:
         attempts = defaultdict(list)
+        outside_index = set()
         for case in data.get("cases", []):
-            if "natural" not in case.get("phenomenon", "").split("|"):
+            tags = case.get("phenomenon", "").split("|")
+            if "natural" not in tags or "generated" in tags:
                 continue
             record = data["systems"].get("engine", {}).get("per_query", {}).get(case["query_id"])
             if not record or not record.get("observed"):
                 continue
             keys = [key for key in case.get("expected_product_keys", "").split("|") if key]
             if len(keys) == 1 and record.get("recall_at_4") is not None:
-                attempts[keys[0]].append((case["query"], record["recall_at_4"]))
+                if keys[0] in known_keys:
+                    attempts[keys[0]].append((case["query"], record["recall_at_4"]))
+                else:
+                    outside_index.add(keys[0])
         missed = {key: values for key, values in attempts.items() if not any(v for _, v in values)}
         rows.append((dataset, split, len(attempts), len(missed),
-                     max(0, audit["counts"]["products"] - len(attempts))))
+                     len(known_keys) - len(attempts), len(outside_index)))
         body += _details(f"{dataset}/{split}: без успеха на проверенных natural-запросах", missed)
-    body += _table(["Набор", "Сплит", "Проверено продуктов", "Без успеха top-4", "Не проверено"],
-                   rows)
+    body += _table(["Набор", "Сплит", "Проверено продуктов", "Без успеха top-4",
+                    "Не проверено", "Цели вне индекса"], rows)
     return body + _details("Не измерено каталоговым аудитом", audit["not_measured"])
 
 
@@ -272,7 +277,8 @@ def render_report(products, metrics=None, *, source_population="unspecified", so
         ("catalog", "1. Каталог", _catalog_section(audit)),
         ("queries", "2. Запросы", _query_section(splits)),
         ("failures", "3. Поломки: до и после", _failure_section(metrics, splits, failures)),
-        ("recommendations", "4. Рекомендации каталогу", _recommendation_section(audit, splits)),
+        ("recommendations", "4. Рекомендации каталогу",
+         _recommendation_section(audit, splits, {p.product_key for p in products})),
         ("financial", "5. Модель эффекта в деньгах", _financial_section(model))]
     return (
         "<!doctype html><html lang='ru'><meta charset='utf-8'>"
@@ -318,7 +324,7 @@ def main():
             elif metadata.get("source_sha256") == provenance["source_sha256"]:
                 population = "full_catalog"
         metrics = json.loads(args.metrics.read_text(encoding="utf-8"))
-        product_path = directory / "products.json"
+        product_path = args.index if args.index.is_file() else directory / "products.json"
         with product_path.open("rb") as stream:
             product_hash = hashlib.file_digest(stream, "sha256").hexdigest()
         artifacts = metrics.get("quality", {}).get("artifacts", {})

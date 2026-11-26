@@ -1,0 +1,39 @@
+[
+  {
+    "product_key": "group:synthetic-stockprobe",
+    "name": "Synthetic Stockprobe",
+    "vendor": "Synthetic",
+    "vendor_url": null,
+    "category_ids": [],
+    "category_path": [],
+    "product_type": "софт",
+    "variants": [
+      {
+        "sku": "a-source",
+        "name": "Synthetic Stockprobe",
+        "url": "https://example.test/synthetic/a-source",
+        "price": 40,
+        "oldprice": 60,
+        "currency": "RUR",
+        "available": 0,
+        "params": [],
+        "picture": null,
+        "vendor_code": "a-source",
+        "description": "",
+        "raw_fields": {
+          "synthetic": true,
+          "source_stock": 0
+        }
+      }
+    ],
+    "min_price": 40,
+    "available": true,
+    "picture": null,
+    "description": "",
+    "raw_fields": {
+      "synthetic": true,
+      "catalog_date": "2026-11-25",
+      "note": "Invented raw JSON; not a supplied-feed observation"
+    }
+  }
+]

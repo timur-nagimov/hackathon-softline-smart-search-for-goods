@@ -48,7 +48,7 @@ def main():
             for name in ["promos", "prices"]
         },
         "first_parent_since_last_demo": subprocess.check_output(
-            ["git", "log", "--first-parent", "--oneline", "1817512..HEAD"],
+            ["git", "log", "--first-parent", "--oneline", "1817512..origin/main"],
             cwd=ROOT, text=True,
         ),
     }

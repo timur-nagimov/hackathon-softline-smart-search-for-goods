@@ -1,0 +1,167 @@
+{
+  "captured_at": "2026-11-26T13:52:01.181723+00:00",
+  "checked_head": "b1ab3d7902d876599660d3aa4efa6b0593eec8be",
+  "requirement_rows": 86,
+  "status_counts": {
+    "working": 52,
+    "broken": 10,
+    "missing": 24
+  },
+  "all_thirteen_acceptance_rows": true,
+  "missing_local_links": [],
+  "screenshots": [
+    {
+      "name": "01-landing-desktop.png",
+      "size": [
+        1280,
+        900
+      ]
+    },
+    {
+      "name": "02-root-query-ignored.png",
+      "size": [
+        1280,
+        900
+      ]
+    },
+    {
+      "name": "03-search-server-404.png",
+      "size": [
+        1280,
+        900
+      ]
+    },
+    {
+      "name": "04-suggest-prefix-404.png",
+      "size": [
+        1280,
+        900
+      ]
+    },
+    {
+      "name": "05-search-empty-404.png",
+      "size": [
+        1280,
+        900
+      ]
+    },
+    {
+      "name": "06-search-invalid-404.png",
+      "size": [
+        1280,
+        900
+      ]
+    },
+    {
+      "name": "07-unknown-route-404.png",
+      "size": [
+        1280,
+        900
+      ]
+    },
+    {
+      "name": "08-landing-mobile.png",
+      "size": [
+        390,
+        1128
+      ]
+    },
+    {
+      "name": "09-analytics-route-404.png",
+      "size": [
+        1280,
+        900
+      ]
+    },
+    {
+      "name": "10-static-ui-route-404.png",
+      "size": [
+        1280,
+        900
+      ]
+    },
+    {
+      "name": "11-suggest-empty-404.png",
+      "size": [
+        1280,
+        900
+      ]
+    },
+    {
+      "name": "12-search-licence-404.png",
+      "size": [
+        1280,
+        900
+      ]
+    }
+  ],
+  "http_requests": 59,
+  "server_exit": 143,
+  "manual_ranked_cases": 64,
+  "all_four_distinct_and_explained": true,
+  "all_selected_price_url_bindings_match": true,
+  "authored_paths_relative_to_main": [
+    "docs/STATUS.md",
+    "docs/qa/2026-11-26-1337/01-landing-desktop.png",
+    "docs/qa/2026-11-26-1337/02-root-query-ignored.png",
+    "docs/qa/2026-11-26-1337/03-search-server-404.png",
+    "docs/qa/2026-11-26-1337/04-suggest-prefix-404.png",
+    "docs/qa/2026-11-26-1337/05-search-empty-404.png",
+    "docs/qa/2026-11-26-1337/06-search-invalid-404.png",
+    "docs/qa/2026-11-26-1337/07-unknown-route-404.png",
+    "docs/qa/2026-11-26-1337/08-landing-mobile.png",
+    "docs/qa/2026-11-26-1337/09-analytics-route-404.png",
+    "docs/qa/2026-11-26-1337/10-static-ui-route-404.png",
+    "docs/qa/2026-11-26-1337/11-suggest-empty-404.png",
+    "docs/qa/2026-11-26-1337/12-search-licence-404.png",
+    "docs/qa/2026-11-26-1337/README.md",
+    "docs/qa/2026-11-26-1337/audit-verification.json",
+    "docs/qa/2026-11-26-1337/audit-verification.log",
+    "docs/qa/2026-11-26-1337/capture_demo.py",
+    "docs/qa/2026-11-26-1337/check-after-integration.log",
+    "docs/qa/2026-11-26-1337/check-final.log",
+    "docs/qa/2026-11-26-1337/check-initial.log",
+    "docs/qa/2026-11-26-1337/cli-observations.json",
+    "docs/qa/2026-11-26-1337/cli.log",
+    "docs/qa/2026-11-26-1337/components.json",
+    "docs/qa/2026-11-26-1337/components.log",
+    "docs/qa/2026-11-26-1337/demo-observations.json",
+    "docs/qa/2026-11-26-1337/final-full-bench.json",
+    "docs/qa/2026-11-26-1337/final-full-bench.log",
+    "docs/qa/2026-11-26-1337/final-full-understanding.json",
+    "docs/qa/2026-11-26-1337/final-full-understanding.log",
+    "docs/qa/2026-11-26-1337/final-plan-identity.json",
+    "docs/qa/2026-11-26-1337/fixture-understanding.json",
+    "docs/qa/2026-11-26-1337/fixture-understanding.log",
+    "docs/qa/2026-11-26-1337/full-bench.json",
+    "docs/qa/2026-11-26-1337/full-bench.log",
+    "docs/qa/2026-11-26-1337/full-build-observations.json",
+    "docs/qa/2026-11-26-1337/full-build.log",
+    "docs/qa/2026-11-26-1337/full-understanding.json",
+    "docs/qa/2026-11-26-1337/full-understanding.log",
+    "docs/qa/2026-11-26-1337/index-sha256.txt",
+    "docs/qa/2026-11-26-1337/install.log",
+    "docs/qa/2026-11-26-1337/integration-audit.json",
+    "docs/qa/2026-11-26-1337/integration.log",
+    "docs/qa/2026-11-26-1337/merged-history-final.txt",
+    "docs/qa/2026-11-26-1337/merged-history.txt",
+    "docs/qa/2026-11-26-1337/plan-identity.log",
+    "docs/qa/2026-11-26-1337/probe_cli.py",
+    "docs/qa/2026-11-26-1337/probe_components.py",
+    "docs/qa/2026-11-26-1337/probe_full_build.py",
+    "docs/qa/2026-11-26-1337/probe_integration.py",
+    "docs/qa/2026-11-26-1337/probe_plan_identity.py",
+    "docs/qa/2026-11-26-1337/probe_rank.py",
+    "docs/qa/2026-11-26-1337/probe_suggestions.py",
+    "docs/qa/2026-11-26-1337/probe_understanding.py",
+    "docs/qa/2026-11-26-1337/ranked-observations.json",
+    "docs/qa/2026-11-26-1337/ranked.log",
+    "docs/qa/2026-11-26-1337/source-sha256.txt",
+    "docs/qa/2026-11-26-1337/suggestion-observations.json",
+    "docs/qa/2026-11-26-1337/suggestions.log",
+    "docs/qa/2026-11-26-1337/task-board-final.txt",
+    "docs/qa/2026-11-26-1337/task-board.txt",
+    "docs/qa/2026-11-26-1337/verify_artifacts.py"
+  ],
+  "only_owned_authored_paths": true
+}

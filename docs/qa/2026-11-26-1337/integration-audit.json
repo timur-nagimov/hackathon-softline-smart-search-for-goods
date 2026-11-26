@@ -1,6 +1,6 @@
 {
-  "checked_head": "f2f4d920303780e4ed237325fc2fa07baf88851e",
-  "captured_at": "2026-11-26T13:40:37.786995+00:00",
+  "checked_head": "b1ab3d7902d876599660d3aa4efa6b0593eec8be",
+  "captured_at": "2026-11-26T13:50:46.538986+00:00",
   "synthetic_metric_observations": {
     "expected_only_in_fallback": {
       "per_query": {
@@ -304,7 +304,7 @@
     }
   },
   "module_files": {
-    "rank": false,
+    "rank": true,
     "suggest": true,
     "api": false,
     "eval": false,
@@ -328,5 +328,5 @@
     "promos": 0,
     "prices": 0
   },
-  "first_parent_since_last_demo": "f2f4d92 Merge T-1093: Validate cached baseline provenance before replay\n109aa6e Merge T-1075: Demo check after 25 tasks\n66d52f8 Merge T-1076: Audit financial model units and scenario boundaries\nbc6995b Merge T-1092: Reject price savings that contradict selected-SKU license identity\n4337f2d Merge T-1073: Audit dev intent errors without heldout tuning\nc40e127 Merge T-1072: Document durable raw data handoff conventions\n"
+  "first_parent_since_last_demo": "ca84a76 Merge T-1066: Audit commercial evidence configuration boundaries\n097c88a Merge T-1009: Explainable product ranking and four honest cards\nfc7fb5f Merge T-1094: Audit clean offline Python setup and demo smoke\n374b79f Merge T-1097: Audit model serialization fidelity at public boundaries\n495977e Merge T-1087: Audit checkout-independent path resolution\n25f82a5 Merge T-1084: Preserve named software identities before generic server intent\n9ba365a Merge T-1064: Audit recommendation noninterference and provenance\nf2f4d92 Merge T-1093: Validate cached baseline provenance before replay\n109aa6e Merge T-1075: Demo check after 25 tasks\n66d52f8 Merge T-1076: Audit financial model units and scenario boundaries\nbc6995b Merge T-1092: Reject price savings that contradict selected-SKU license identity\n4337f2d Merge T-1073: Audit dev intent errors without heldout tuning\nc40e127 Merge T-1072: Document durable raw data handoff conventions\n"
 }

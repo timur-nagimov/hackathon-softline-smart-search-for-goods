@@ -68,6 +68,91 @@ README/pitch/report files, existing static UI assets and empty external commerci
 observation arrays. Synthetic metric controls verify fallback exclusion and null
 website quality without claiming measured search relevance.
 
+## Verified full source and integration
+
+Lead message1523 independently confirmed the active durable source at
+`lead-e2-a1006/.review/full-data/feed.xml` and its expected SHA. Copied with
+`cp -L` into this workspace's ignored regular `data/feed.xml`; verified
+`27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148`
+before use. [Full build](full-build-observations.json) invokes the actual
+`python -m search.build data/feed.xml`: **31.153543 seconds**, **1,603,616,768
+peak RSS bytes**, **12,538 products / 136,040 variants / 12,538 FTS rows**.
+The canonical index links resolve to complete generations owned here.
+
+[Index hashes](index-sha256.txt), independently expected in the lead handoff:
+products `f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab`,
+SQLite `7b1ba7d9b205f2eeb2eca3c8065a0a1a2aeb2ceb66bb7c05dfc4a7de2dcb2e74`.
+These were checked before measurement. [Initial full benchmark](full-bench.json):
+240 warmed calls / 12 queries, suggestion p95 **13.613333 ms**, cold first call
+**20,161.525125 ms**. Search was absent at that revision.
+[Full interpreter](full-understanding.json) and
+[suggestions](suggestion-observations.json) retain genuine full-catalogue output,
+including novel values and empty/wrong/absent-product controls.
+
+Origin/main through `ca84a76` was merged at `b1ab3d7` during this audit, bringing
+T-1009 ranking, T-1084 named software/platform fixes, T-1064 recommendation
+noninterference and commercial/model/path/offline audit regressions. The earlier
+snapshots retain their original revisions; they are not rewritten as final proof.
+The live demo files are unchanged, so all twelve actual screenshots remain current.
+[Ranked flow helper](probe_rank.py) exercises real public `search()` with full data
+and FTS: organiser cases, all AC-3 phenomena, server intents, SKU constraints,
+nonsense/empty input, explicit editions and novel values. It uses manual queries,
+not a replay/tuning of frozen heldout labels. Summaries retain selected SKU/price/URL,
+constraints, scores, reasons, sections and first six ordered variants.
+
+[Ranked observations](ranked-observations.json): **64 queries**, each with four
+distinct explained real products; every selected price and URL agrees with its
+listed SKU. All organiser destinations and required phenomenon examples succeed.
+Bare-server top fours contain complete servers; explicit server-software requests
+contain software. Supported CSP version and Kaspersky user/device/term constraints
+select matching variants. A novel 19-device/four-year renewal honestly reports
+duration conflict and unknown device coverage. Nonsense has zero relevant matches
+and honest popular fallback. Office2021 HomeBusiness still ranks contradictory2024
+suites and is covered by T-1105, rather than counted as a new defect.
+
+[Post-merge check](check-after-integration.log): **ruff and 1,035 tests pass in
+117.59 seconds**. [Final benchmark](final-full-bench.json), same verified full
+catalogue: 60 warmed suggestion calls, p95 **15.903250 ms**, cold **34,849.140916
+ms**; 70 warmed search calls, p95 **1,999.921042 ms**, first search call
+**819.780459 ms** after suggestion initialization. These are component timings on
+a shared runner during concurrent local checks, with five iterations and one
+warmup round; no HTTP timing or frozen-test quality result is claimed.
+The earlier 240-call suggestion measurement is preserved separately.
+
+[Final interpreter](final-full-understanding.json) records post-merge understanding.
+[Final identity follow-ups](final-plan-identity.json) now show the accepted
+named-software/platform fix; the original full-understanding artifact retains its
+earlier revision. [Final board](task-board-final.txt) captures deduplication after
+ranking/audit merges. [Final history](merged-history-final.txt) identifies upstream
+changes separately from this task's documentation.
+
+[Final project check](check-final.log): ruff and **1,035 tests pass in 84.01
+seconds**. [Artifact verification](audit-verification.json) confirms 86 requirement
+status rows (52 working / 10 broken / 24 missing), all thirteen acceptance rows,
+twelve valid PNGs, 59 HTTP probes, all 64 ranked cases with four distinct explained
+products, matching selected-SKU prices/URLs, valid document links and only owned
+authored paths. The demo process was reaped; a later connection to its printed
+listener returned macOS connection-refused errno61. No server was left running.
+
+## Defect deduplication
+
+Called `list_tasks`; [board](task-board.txt) records open ownership. Rank/API,
+evaluation, analytics, README/pitch and genuine website evidence gaps already have
+owners T-1009/T-1014/T-1012/T-1013/T-1015/T-1036. Known focus/layout/plan/switch/cache
+boundaries are T-1083/T-1085/T-1105/T-1107/T-1108, respectively. The accepted
+T-1092 selected-SKU commercial and T-1093 cache-original provenance fixes close
+prior findings; their public regressions are included in the project check.
+
+[Identity helper](probe_plan_identity.py) verifies the full catalogue SHA before
+reproducing explicit Microsoft365 plan broadening and absent Office2021
+HomeBusiness broadening, alongside positive canonical2024/Professional controls.
+Lead message1534 explicitly assigned the perpetual-Office case to updated T-1105.
+Named MDeamon/OPC typo and platform-clause controls now resolve the correct products
+after T-1084. Punctuation-layout `ht,ec` remains unknown, already T-1085.
+No additional unowned defect was confirmed.
+
+DEFECTS: none
+
 ## Reproduction
 
 ```sh
@@ -76,6 +161,13 @@ PLAYWRIGHT_BROWSERS_PATH=/Users/nagimov-timur/Library/Caches/ms-playwright /User
 uv run --offline --no-sync python docs/qa/2026-11-26-1337/probe_cli.py
 uv run --offline --no-sync python docs/qa/2026-11-26-1337/probe_components.py
 uv run --offline --no-sync python docs/qa/2026-11-26-1337/probe_integration.py
+# Requires a genuine complete feed whose expected SHA has been independently verified:
+uv run --offline --no-sync python docs/qa/2026-11-26-1337/probe_full_build.py
+uv run --offline --no-sync python docs/qa/2026-11-26-1337/probe_understanding.py data/index --output final-full-understanding.json
+uv run --offline --no-sync python docs/qa/2026-11-26-1337/probe_plan_identity.py
+uv run --offline --no-sync python docs/qa/2026-11-26-1337/probe_suggestions.py
+uv run --offline --no-sync python docs/qa/2026-11-26-1337/probe_rank.py
+uv run --offline --no-sync python -m search.bench --iterations 5 --warmup 1 --output docs/qa/2026-11-26-1337/final-full-bench.json
 bash scripts/check.sh
 ```
 

@@ -1,0 +1,43 @@
+# Saved session URLs with empty userinfo
+
+The shared session link helper now requires both parsed username and password to
+be `None`. An empty string is still a present credential component. This keeps
+`https://@example.invalid/sku` and `https://:@example.invalid/sku` inert in product,
+understanding, badge, card evidence and recommendation links. Existing scheme,
+host, whitespace, control-character and backslash checks remain in place.
+Eligible links retain their original URL, including query strings and fragments;
+source labels and other text retain the existing HTML escaping.
+
+## Evidence
+
+- Baseline observed at `019ad17`: a one-shot public `build_session`/`render_session`
+  comparison using the original `_link` function loaded from that Git object
+  emitted one anchor for each empty-userinfo example. The fixed helper emitted
+  zero for each, with the same built session. The original file was not modified.
+- `uv run --offline --no-sync pytest tests/test_export_empty_userinfo.py
+  tests/test_export_session.py -q`: **174 passed** in 12.37 seconds, with one
+  existing Starlette deprecation warning. The new file contributes 145 cases.
+- `uv run --offline --no-sync ruff check src/search/export_session.py
+  tests/test_export_empty_userinfo.py`: passed.
+- The independent oracle `tests/test_independent_session_render.py` was inspected
+  through `git show` at both `11832c2` and `b53bf6a`; it was not edited or copied
+  into the working tree. Its owning task is T-1319.
+
+The new controls cover seven renderer locations, empty and nonempty credentials,
+percent-encoded credentials, repeated userinfo markers, IPv6 authority, literal
+controls, and preserved encoded path/query/fragment text. Structural checks parse
+every active anchor and require absent userinfo. Hostile markup remains visible
+text. SKU, exact price and quantity notes are checked in public rendering and
+real CLI exports. For literal CR, serialized text is checked before the HTML
+parser's standard CR-to-LF normalization.
+
+CLI coverage uses explicitly synthetic XML for adversarial URLs and a separate
+byte-for-byte copy of the genuine committed feed fixture for ordinary exports.
+These are fixture checks, not full-feed or live-website measurements. Feed,
+index and copied knowledge bytes remain unchanged during exports, and recorded
+SHA-256 values are independently recomputed in the tests.
+
+The production fix and regression tests were committed as `159b7b8`, then
+`origin/main` at `4dc5c05` was merged before the required canonical check.
+The full check is queued on R1001 under standing rule #3014; its result must be
+recorded before submission.

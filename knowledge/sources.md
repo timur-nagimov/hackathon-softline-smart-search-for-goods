@@ -1,0 +1,111 @@
+# Query vocabulary and source register
+
+Schema version: **1**. Curated on **2026-11-26** by **agent:A-1010**.
+The checker is an automated agent, not a human approval or a claim about query logs.
+These files provide query interpretation data for F2, not recommendation edges or licence entitlements.
+
+## Consumer contract
+
+Both YAML files have `schema_version: 1` and an `entries` list. Each row requires:
+
+| Field | Meaning |
+| --- | --- |
+| `id` | Stable unique row identifier within the file. |
+| `type` | `alias`, `slang`, `former_name`, or `successor`. |
+| `source` | Query expression, or historical name for a directed historical edge. |
+| `target` | Typed entity reference below. |
+| `direction` | Always `source_to_target`; do not automatically reverse edges. |
+| `source_url` | Public evidence URL or literal `catalog`. |
+| `verified_on` | ISO date of the agent's evidence/design review, not publication date. |
+| `verified_by` | Checker identity, with agent checks explicitly labelled. |
+| `evidence_status` | One of the statuses below; never infer observed slang from a vendor identity page. |
+| `scope` | Required boundary on interpretation; preserve it when consuming the row. |
+| `note` | Explanation, source limitation, or ambiguity to expose to the user. |
+
+Optional `mechanism` is `alias`, `transliteration`, or `normalization` for display explanations.
+Consumers translate data `transliteration` to the architecture's runtime mechanism `translit`;
+`slang`, `former_name`, and `successor` semantics come from `type`, not a generic alias label.
+Optional `effective_on` is the documented transition date, independent of check date.
+Intents may additionally specify `product_type`, `vendor`, `category_id`, and `product_keys` as
+catalogue selection hints. Product keys are a list, not four fabricated equivalent products.
+
+References approved for downstream consumers:
+
+* `group:<id>` is a software product key from SPEC §1.2 / feed-profile §7. A group may mix versions;
+  a match never removes explicit version, year, OS, count, term, edition or renewal constraints.
+* `vendor:<canonical>` selects a vendor, never a single arbitrary SKU.
+* `family:<canonical>` is a named product family. Resolve against catalogue product names and
+  normalised vendor/category data; lack of a verified group ID is deliberate. A family reference
+  does not assert catalogue stock or that every family member is equivalent.
+* `category:<semantic-slug>` is an intent label, **not** a feed category ID. `intents.yaml`
+  defines its selection hints. Only `category_id` is an actual feed ID (1033 here).
+
+`aliases.yaml` holds names, variants, slang and history. `intents.yaml` defines category expressions
+and the catalogue scopes used by generic slang. Match source expressions after casefold, ё→е,
+separator and whitespace normalization. Match meaningful phrases rather than arbitrary substrings;
+prefer longer exact names and retain original queries. Split/merged forms are proposed design
+aliases grounded in named entities, not observed traffic. Keyboard conversion and fuzzy spelling
+are algorithms, not knowledge rows. Their synthetic examples live only in tests.
+
+`alias` expresses query interpretation within its scope, not universal legal/product equivalence.
+`slang` can select a category or vendor. `former_name` follows an exact historical name within
+the stated company/plan scope; prefer a surviving exact historical catalogue match and show the
+rename separately. Do not rewrite historical SKU names. `successor` provides a labelled migration
+candidate, never an alias expansion or automatic upgrade. Alternatives and compatibility belong
+to `relations.yaml`, owned by the recommendation task. In particular FineReader/ContentReader,
+Windows/Astra, and MaxPatrol EPP/SIEM/VM are not synonym pairs.
+
+## Evidence statuses
+
+| Status | What was checked |
+| --- | --- |
+| `official_observed` | Public official page read in this task supports the exact identity/transition. |
+| `secondary_observed` | Public distributor page read in this task supports the exact company transition. |
+| `catalog_documented` | Group/scope documented in supplied SPEC §1.2 and docs/spec/feed-profile.md §7; no independent full-feed verification claimed. |
+| `brief_supplied` | Meaning explicitly requested by organiser/spec; no independent community observation claimed. |
+| `proposed` | Agent-designed query interpretation; URL supports entity identity or supplied research, not observed spelling/usage. |
+
+Proposed rows may be used in this prototype with their explanation; they must not be advertised as
+verified customer vocabulary or measured frequency. No LLM-generated enrichment was promoted to
+human-verified knowledge. `verified_on` on a proposed row means design review only.
+
+## Sources consulted
+
+Every URL used in a row is listed here. Dates below are consultation/review dates, **2026-11-26**
+unless a publication/effective date is explicitly stated. Only short facts are retained; no bulk
+copies of forum posts or vendor documentation are redistributed.
+
+| Source | Evidence and limitation |
+| --- | --- |
+| `catalog` — [SPEC](../SPEC.md) §1.2; [feed profile](../docs/spec/feed-profile.md) §7 | Supplied group IDs for ten organiser cases. `365`→Family and `max patrol`→EPP are scoped organiser preferences, not universal meanings. `/webinar/` is a legacy vendor route, not a product key. |
+| [External knowledge](../docs/spec/external-knowledge.md) §1 | Supplied research distinguishes brief slang, observed community words and proposed spellings. Used to review design provenance, not as proof this agent read the original community posts. |
+| https://help.mts-link.ru/article/19379 | Official page read: Webinar brand transitioned to МТС Линк effective 2023-10-19. Applies to Webinar Group products, not all MTS services. |
+| https://mdaemon.com/pages/about-us | Official page read: MDaemon Technologies formerly Alt-N Technologies. Product pronunciation supports identity, not observed Russian spelling. |
+| https://www.mont.ru/ru-ru/news/4657 | Distributor announcement read, published 2021-11-01: Russian company Акронис Инфозащита renamed 2021-10-18. Secondary evidence, not global Acronis rename. |
+| https://www.microsoft.com/en-us/copilot/blog/2020/03/30/new-microsoft-365-offerings-small-and-medium-sized-businesses/ | Official announcement read, published 2020-03-30, changes effective 2020-04-21. Specific business/ProPlus plans changed names; many enterprise/education Office 365 plans did not. |
+| https://learn.microsoft.com/en-us/entra/fundamentals/new-name | Official page read: Azure AD became Microsoft Entra ID; on-premises Active Directory and Azure AD B2C excluded. Service-plan display names changed 2023-10-01. |
+| https://www.kaspersky.ru/downloads/standard | Official migration page read: Internet Security → Standard transition with mobile-platform limitations. Successor edge, not identity or universal licence entitlement. |
+| https://cyberprotect.ru/blog/cyber-backup-start | Official article read, published 2026-10-02: Personal and Small Business capabilities consolidated into Start. Publication date is not asserted to be launch/effective date. |
+| https://r7-office.ru/ | Official page read: Р7 office product portfolio. Proposed spacing alias does not select an edition or assert compatibility. |
+| https://myoffice.ru/ | Official page read: МойОфис product portfolio. Proposed split form does not equate every product with a desktop suite. |
+| https://cryptopro.ru/products/csp | Official product page read: CSP distinct from JCP/NGate; split brand spellings remain proposed normalization. |
+| https://astralinux.ru/os/astra-linux-desktop/ | Entity identity supported by supplied external research S03; spelling variants are proposed. No fresh official-page verification claimed. |
+| https://www.kaspersky.ru/small-business-security/small-office-security | Entity identity supported by supplied research S08; «каспер» is proposed vendor slang, not proof of a KSOS edition. |
+| https://help.ptsecurity.com/ | Supplied research S21 documents distinct MaxPatrol products; fresh read timed out. No independent verification claimed. |
+| https://npo-echelon.ru/scaner_vs/ | Supplied research S20 plus catalog group 46421 establish target; no fresh page verification claimed. |
+| https://cyberprotect.ru/products/ | Supplied research S17 establishes current family identity; merged/spaced forms are proposed. |
+| https://www.microsoft.com/en-us/microsoft-365 | Supplied research S07 establishes family identity. Generic Office 365 is ambiguous and is not a blanket rename. |
+
+## Scope examples for consumers
+
+* `антивирь` → antivirus category; `каспер` → Kaspersky vendor, edition unresolved.
+* `офис на 12 человек` → office-suite task plus count=12; do not force a home/family plan.
+* `УДАЛЁННЫЙ—ДОСТУП!` normalizes to the remote-access category expression; punctuation/ё
+  normalization does not prove compatibility with any particular OS.
+* `Webinar.ru` → МТС Линк with historical explanation; keep a historical product exact match.
+* `офис 365` → Microsoft 365 family candidate, retain Office 365 plans and explicit constraints.
+* `фыекф дштгч` → `astra linux` through keyboard conversion; no generated error in YAML.
+
+Validation entry point: `uv run pytest tests/test_alias_data.py` (offline, no app imports).
+Tests validate this data interface, not runtime ranking or full-feed membership. Consumers must
+verify family resolution, constraint extraction and explanatory ranking through their own entry points.

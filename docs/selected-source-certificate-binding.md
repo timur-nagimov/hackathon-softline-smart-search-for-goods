@@ -44,7 +44,7 @@ All example.org matrices are synthetic behavior controls, not vendor certificati
 The independent genuine ledger remains 12 unknown compatibility observations; no certificate
 was invented or added to knowledge.
 
-## Final integrated validation
+## Earlier author validation
 
 Reviewed main `e34b264`, including the merged T-1292 gzip portability fix, was integrated
 without conflicts in `6e8597e`. The merge did not change `api.py` or `recommend.py` from
@@ -69,3 +69,30 @@ the committed lock; no dependency manifest or lockfile changed.
 
 These are author verification results. T-1246 still needs its own post-merge audit run
 and independent signoff after this change is reviewed and merged.
+
+## Current integrated validation
+
+Attempt A4 merged reviewed main `c69a82b` without conflicts in `0c67730` on
+`nagimov-timur-x` (`/Users/nagimov-timur`, R-1001). The selected-source implementation
+remains unchanged. The earlier submission was refused after its executor installation
+failed and its full check timed out; the earlier passing author check above is historical.
+The lead subsequently reported an actual current-main passing check and authorized
+integration and focused verification. A full check still requires a serial runner slot.
+
+The original independent `0ef0612` test, replay and observations were restored from Git
+into ignored `data/t1253-validation/audit`, with the same independently supplied lengths
+and SHA-256 values recorded above. Fixture, knowledge and source links point to this
+checkout; the three restored audit artifacts are unchanged.
+
+On `0c67730`, Python 3.15.0 and uv 0.13.8:
+
+```sh
+PYTHONHASHSEED=0 uv run --offline --no-sync pytest -q \
+  tests/test_selected_source_certificate_binding.py \
+  data/t1253-validation/audit/tests/test_selected_sku_compatibility_audit.py
+```
+
+All **82 tests passed in 7.74 seconds** (59 owned controls and 23 unchanged independent
+controls), including the original actual-source regression and its exact-selection positive.
+The existing Starlette/httpx deprecation warning remains. The complete owned diff was
+reviewed against A1/A2 and the scoped shared-test amendment; `git diff --check` passed.

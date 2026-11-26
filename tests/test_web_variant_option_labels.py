@@ -113,8 +113,8 @@ def browser_check():
             target_index = next(i for i, v in enumerate(variants) if v["sku"] == "487942")
             select.select_option(str(target_index - 1))
             select.focus()
-            select.press("ArrowDown")
-            select.press("Enter")
+            # Native select type-ahead moves to the next visible label starting with S.
+            select.press("s")
             check_sku("487942")
 
             # Explicit synthetic controls reuse the real HTTP response shape. SKU fallback

@@ -95,10 +95,6 @@ def _values(variant: Variant, pattern: str) -> str:
     )
 
 
-def _number_values(text: str) -> list[int]:
-    return [int(n) for n in re.findall(r"(?<![\d.])\d+(?![\d.])", text)]
-
-
 def _sku_identity_title(name: str) -> str:
     """Exclude qualified compatibility targets, retaining other identity clauses."""
     platform = (
@@ -156,82 +152,77 @@ def _product_edition(product: Product, requested: str) -> str:
     return "unknown"
 
 
-def _user_capacity(variant: Variant) -> tuple[int, int] | None:
-    """Intersect genuine seat evidence; customer types are not numeric capacity."""
+def _capacity(variant: Variant, key: str) -> tuple[int, int] | None:
+    """Intersect independent assertions; only explicit syntax proves a range.
+
+    Preserve raw values until parsing: normalization erases range separators and
+    decimal punctuation. Disjoint evidence returns low > high, so the shared
+    constraint validator reports conflict for every requested count.
+    """
+    units = (
+        r"пользовател(?:ь|я|ей|и)|users?|человек(?:а)?"
+        if key == "users"
+        else r"устройств(?:о|а)?|уз(?:ел|ла|лов|лы)|devices?|пк|компьютер(?:а|ов|ы)?|pcs?"
+    )
+    title_units = (
+        r"пользовател\w*|users?|человек\w*"
+        if key == "users"
+        else r"компьютер\w*|устройств\w*|узл\w*|узел|devices?|пк|pcs?"
+    )
+    fields = r"пользовател|users?|человек" if key == "users" else (
+        r"устройств|узл|devices?|пк|компьютер|\bpcs?\b"
+    )
+    count = r"(?:(от|до)\s+)?(\d+)(?:\s*(?:[-–—]|до)\s*(\d+))?"
     capacities = []
-    for p in variant.params:
-        name = normalize(p["name"])
-        if not re.search(r"пользовател|users?|человек", name):
-            continue
-        value = p["value"].casefold().strip()
-        match = re.fullmatch(
-            r"(?:(от|до)\s+)?(\d+)(?:\s*(?:[-–—]|до)\s*(\d+))?"
-            r"(?:\s*(?:users?|пользовател(?:ь|я|ей|и)|человек(?:а)?)\.?)?", value
-        )
-        if not match or int(match[2]) <= 0:
-            # A nonempty placeholder/customer type cannot suppress title proof.
-            continue
+
+    def remember(match, upper_bound=False):
         low = int(match[2])
         high = int(match[3]) if match[3] else low
-        if not match[3] and (match[1] == "до" or "до" in name.split()):
+        if low <= 0:
+            return
+        if not match[3] and (match[1] == "до" or upper_bound):
             low = 1
         capacities.append((low, high))
 
-    # Keep each title statement separately: 7 users and 17 users are two
-    # conflicting exact counts, whereas 7-17 users is an explicit interval.
+    for p in variant.params:
+        name = normalize(p["name"])
+        if not re.search(fields, name):
+            continue
+        # A mismatched physical unit cannot establish a seat/device count.
+        unit = (p.get("unit") or "").casefold().strip()
+        if unit and not re.fullmatch(rf"(?:{units}|шт)\.?", unit):
+            continue
+        match = re.fullmatch(
+            rf"{count}(?:\s*(?:{units}|шт)\.?)?", p["value"].casefold().strip()
+        )
+        if match:
+            remember(match, "до" in name.split())
+
+    # Each title statement is independent, including title-versus-param proof.
     for match in re.finditer(
-        r"(?<![\w.,+/\-])(?:(от|до)\s+)?(\d+)"
-        r"(?:\s*(?:[-–—]|до)\s*(\d+))?\s*"
-        r"(?:пользовател\w*|users?|человек\w*)\b", variant.name.casefold()
+        rf"(?<![\w.,+/\-–—]){count}[\W_]*(?:{title_units})\b", variant.name.casefold()
     ):
-        low = int(match[2])
-        high = int(match[3]) if match[3] else low
-        if low > 0:
-            capacities.append((1 if match[1] == "до" and not match[3] else low, high))
+        remember(match)
 
+    # Field punctuation separates the characteristic from its explicit range.
+    # Keep numeric boundaries raw: normalizing the whole description can erase
+    # a negative sign or a leading decimal separator and manufacture a count.
     for low, high in re.findall(
-        r"(?:пользовател\w*|users?|человек\w*) от (\d+) до (\d+)",
-        normalize(variant.description),
+        rf"(?:{title_units})[\W_]+от\s+(\d+)\s+до\s+(\d+)", variant.description.casefold()
     ):
-        capacities.append((int(low), int(high)))
+        if int(low) > 0:
+            capacities.append((int(low), int(high)))
 
-    # A combined licence explicitly covers users as well as PCs/devices.
-    for number in re.findall(
-        r"(?<![\w.])(\d+) пк мобильных устройств пользователей\b", normalize(variant.name)
-    ):
-        if int(number) > 0:
-            capacities.append((int(number), int(number)))
+    if key == "users":
+        # A combined licence explicitly covers both users and PCs/devices.
+        for number in re.findall(
+            r"(?<![\w.])(\d+) пк мобильных устройств пользователей\b", normalize(variant.name)
+        ):
+            if int(number) > 0:
+                capacities.append((int(number), int(number)))
     if not capacities:
         return None
-    # Disjoint evidence yields low > high and therefore conflicts for any count.
     return max(low for low, _ in capacities), min(high for _, high in capacities)
-
-
-def _capacity(variant: Variant, key: str) -> tuple[int, int] | None:
-    if key == "users":
-        return _user_capacity(variant)
-    pattern = r"устройств|узл|devices?|пк"
-    parameters = [p for p in variant.params if re.search(pattern, normalize(p["name"]))]
-    values = " ".join(normalize(p["value"]) for p in parameters)
-    range_match = re.search(rf"(?:{pattern})\w* от (\d+) до (\d+)", normalize(variant.description))
-    if range_match:
-        return int(range_match[1]), int(range_match[2])
-    if not values:
-        # Feed SKU titles often carry coverage when the dedicated parameter is absent.
-        name = normalize(variant.name)
-        pattern = r"компьютер\w*|устройств\w*|узл\w*|devices?|пк"
-        match = re.search(rf"(\d+)(?:\s+(\d+))?\s+(?:{pattern})\b", name)
-        if not match:
-            # A combined ПК/мобильных устройств/пользователей licence covers both.
-            match = re.search(r"(\d+) пк мобильных устройств пользователей", name)
-        values = match[0] if match else ""
-    numbers = _number_values(values)
-    if not numbers:
-        return None
-    if len(numbers) > 1:
-        return min(numbers), max(numbers)
-    upper_bound = any("до" in normalize(p["name"]) for p in parameters)
-    return (1, numbers[0]) if upper_bound or "до" in values else (numbers[0], numbers[0])
 
 
 def _duration_status(variant: Variant, requested: int) -> str:
@@ -266,6 +257,8 @@ def _duration_status(variant: Variant, requested: int) -> str:
 
 def _constraint_status(variant: Variant, constraints: dict) -> dict[str, str]:
     """Three-valued evidence: missing metadata never proves suitability."""
+    if not constraints:
+        return {}
     status = {}
     name = normalize(variant.name)
     identity_title = (

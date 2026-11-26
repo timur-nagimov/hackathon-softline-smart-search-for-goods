@@ -1,0 +1,110 @@
+[
+  {
+    "id": "opaque-identities",
+    "text": "Product \"Renewal Vault\" and “New License Console”; not a renewal",
+    "positive": null,
+    "excluded": ["renewal"],
+    "ambiguous": false,
+    "phrases": ["renewal"],
+    "reason": "Both multiword quoted identities are opaque; only the final negative purchase clause contributes."
+  },
+  {
+    "id": "nested-opaque-success-limited",
+    "text": "Product «Archive “Renewal Studio”»: new licence; no renewal",
+    "positive": "new",
+    "excluded": ["renewal"],
+    "ambiguous": false,
+    "phrases": ["new licence", "renewal"],
+    "reason": "Outer opaque title encloses a differently quoted identity. This specific nesting is safely masked; nested grammar in general is explicitly outside the documented interface."
+  },
+  {
+    "id": "repeated-mentions",
+    "text": "новая лицензия и новая лицензия; без продления и без продления",
+    "positive": "new",
+    "excluded": ["renewal"],
+    "ambiguous": false,
+    "phrases": ["новая лицензия", "новая лицензия", "продления", "продления"],
+    "reason": "Repeated positive and repeated explicitly negative mentions must deduplicate types while retaining all original spans."
+  },
+  {
+    "id": "distant-negation-clause-boundary",
+    "text": "не требуется поддержка. Нужна новая лицензия; продление не нужно",
+    "positive": "new",
+    "excluded": ["renewal"],
+    "ambiguous": false,
+    "phrases": ["новая лицензия", "продление"],
+    "reason": "An unrelated support negation ends at the period; the new licence is positive and the renewal has its own local negative suffix."
+  },
+  {
+    "id": "distant-unrelated-english",
+    "text": "no support with installation and maintenance; renewal",
+    "positive": "renewal",
+    "excluded": [],
+    "ambiguous": false,
+    "phrases": ["renewal"],
+    "reason": "The semicolon prevents distant support negation from governing the positive renewal clause."
+  },
+  {
+    "id": "repeated-conflict-after-negative-list",
+    "text": "без новой лицензии и продления; нужна новая лицензия",
+    "positive": null,
+    "excluded": ["new", "renewal"],
+    "ambiguous": true,
+    "phrases": ["новой лицензии", "продления", "новая лицензия"],
+    "reason": "A directly coordinated negative list excludes both types; the later positive new requirement conflicts and cannot be fulfilled."
+  },
+  {
+    "id": "or-plus-explicit-conflict",
+    "text": "new license or renewal and not new license",
+    "positive": null,
+    "excluded": ["new"],
+    "ambiguous": true,
+    "phrases": ["new license", "renewal", "new license"],
+    "reason": "Both types are positive in the union and new is also excluded. The documented interface collapses union/conflict to ambiguity, never renewal-only."
+  },
+  {
+    "id": "unknown-entitlement-negative-only",
+    "text": "not a renewal; product \"Unknown entitlement\"",
+    "positive": null,
+    "excluded": ["renewal"],
+    "ambiguous": false,
+    "phrases": ["renewal"],
+    "reason": "Unknown source context supplies no entitlement: a negative-only renewal clause must not infer a positive new requirement."
+  },
+  {
+    "id": "unicode-reordered-clauses",
+    "text": "🧪 Café v09.004: not a renewal! Full licence for 19 seats",
+    "positive": "new",
+    "excluded": ["renewal"],
+    "ambiguous": false,
+    "phrases": ["renewal", "Full licence"],
+    "reason": "Emoji/accent/version remain intact; a negative renewal followed by positive full licence must report original character offsets."
+  },
+  {
+    "id": "coordinated-negative-bare-control",
+    "text": "without new licences and renewals",
+    "positive": null,
+    "excluded": ["new", "renewal"],
+    "ambiguous": true,
+    "phrases": ["new licences", "renewals"],
+    "reason": "Bare coordinated negative list is the helper-sensitive control for the same boundary as the any/the regressions."
+  },
+  {
+    "id": "defect-any-in-coordinated-negative-list",
+    "text": "without new licences and any renewals",
+    "positive": null,
+    "excluded": ["new", "renewal"],
+    "ambiguous": true,
+    "phrases": ["new licences", "renewals"],
+    "reason": "Without governs the directly coordinated list. Any is already a supported bounded auxiliary word, not a new clause or positive requirement."
+  },
+  {
+    "id": "defect-the-in-coordinated-negative-list",
+    "text": "without the new licence or the renewal",
+    "positive": null,
+    "excluded": ["new", "renewal"],
+    "ambiguous": true,
+    "phrases": ["new licence", "renewal"],
+    "reason": "Without governs either listed type; repeating the definite article cannot assert a positive renewal requirement. The is already a supported prefix auxiliary."
+  }
+]

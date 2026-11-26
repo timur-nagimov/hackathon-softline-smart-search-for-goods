@@ -6,7 +6,9 @@ from copy import deepcopy
 from pathlib import Path
 
 import pytest
+from fastapi.testclient import TestClient
 
+from search.api import create_app
 from search.build import load_products
 from search.feed import parse_feed
 from search.models import Product, Variant
@@ -118,11 +120,38 @@ def test_a2_genuine_telephone_accessory_mentions_keep_their_identity(catalog, sk
     "Northstar Networks коммутатор NX-57",
     "Коммутатор Орбита NX-57",
     "Switch NX-57",
+    "Northstar Networks NX-57 Switch rack-mountable fanless",
+    "Northstar Networks NX-57 Switch with 4 SFP ports",
 ])
 def test_a1_novel_complete_switch_identities(name):
     product = synthetic(name)
     result = understand("коммутаторы", [product])
     assert scope_keys(result) == {product.product_key}
+
+
+REVIEW_NEGATIVE_TITLES = (
+    "NX-57 Switch Rack Mount Kit",
+    "NX-57 Switch Replacement Fan",
+    "NX-57 Switch-compatible access point",
+    "NX-57 Switch Rack Mount Kits",
+    "NX-57 Switch replacement fans",
+    "NX-57 Switch rack brackets",
+    "NX-57 Switch cooling assembly",
+    "NX-57 Switch spare parts",
+    "NX-57 Switch chassis",
+    "NX-57 Switch accessories",
+    "NX-57 Switch-compatible wireless bridge",
+    "NX-57 Switch compatibility card",
+    "NX-57 Switch совместимый медиаконвертер",
+    "NX-57 комплект монтажа Switch",
+    "NX-57 вентилятор для Switch",
+    "NX-57 Switch запасные части",
+    "NX-57 Switch монтажный набор",
+    "NX-57 Switch cooling fans",
+    "Switch Rack Mount Kit",
+    "Switch Replacement Fan",
+    "Switch-compatible access point",
+)
 
 
 NEGATIVE_NAMES = (
@@ -147,7 +176,7 @@ NEGATIVE_NAMES = (
     "Northstar Networks Switchless NX-57",
     "Northstar Networks AVhub (коммутатор аудио и видеопериферии для терминалов)",
     "Northstar Networks RCH40 (коммутатор для подключения телефонной периферии)",
-)
+) + tuple("Northstar Networks " + title for title in REVIEW_NEGATIVE_TITLES)
 
 
 @pytest.mark.parametrize("name", NEGATIVE_NAMES)
@@ -165,6 +194,34 @@ def test_a2_exact_named_negative_identity_remains_retrievable(name):
     assert result.intent == "product"
     assert named_keys(result) == {product.product_key}
     assert result.entities[0]["mechanism"] == "exact"
+
+
+@pytest.mark.parametrize("leaf", ["Коммутаторы", "Сопутствующее оборудование", "Аксессуары"])
+@pytest.mark.parametrize("titles", [REVIEW_NEGATIVE_TITLES[:3], REVIEW_NEGATIVE_TITLES[9:12]])
+def test_b1_http_relevance_and_exact_retrieval(leaf, titles):
+    # Synthetic complete switch plus three unrelated accessory/compatibility
+    # identities: HTTP must keep four honest cards without four relevant switches.
+    products = [synthetic("Northstar Networks NX-57 Switch")]
+    for title in titles:
+        product = synthetic("Northstar Networks " + title)
+        product.category_path[-1] = leaf
+        products.append(product)
+    before = deepcopy(products)
+    with TestClient(create_app(products=products)) as client:
+        response = client.get("/search", params={"q": "коммутаторы"})
+        assert response.status_code == 200
+        cards = response.json()["results"]
+        assert len(cards) == len({card["product_key"] for card in cards}) == 4
+        assert {card["product_key"] for card in cards if card["relevant"]} == {
+            products[0].product_key
+        }
+        for product in products[1:]:
+            response = client.get("/search", params={"q": product.name})
+            assert response.status_code == 200
+            card = response.json()["results"][0]
+            assert card["product_key"] == product.product_key
+            assert card["relevant"] is True
+    assert products == before
 
 
 def test_a2_type_description_and_raw_ancestry_are_preserved(catalog):

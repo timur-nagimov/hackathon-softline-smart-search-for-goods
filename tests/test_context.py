@@ -364,3 +364,102 @@ def test_review_contradictory_device_evidence_cannot_promote_context_peer():
     assert keys(contextual)[0] == "synthetic:b-supported"
     assert contextual["results"][1]["context_status"]["devices"] == "conflict"
     assert_original_cards_preserved(response, contextual)
+
+
+@pytest.mark.parametrize(
+    ("dimension", "field", "noun"),
+    [("users", "К-во пользователей", "Пользователи"), ("devices", "К-во узлов", "Устройства")],
+)
+@pytest.mark.parametrize("separator", [": ", " — "])
+@pytest.mark.parametrize("contradictory", [False, True])
+def test_context_preserves_punctuated_source_range_evidence(
+    dimension, field, noun, separator, contradictory
+):
+    product = Product(
+        "synthetic:punctuated-range",
+        "Антивирус Synthetic",
+        category_path=["Антивирусы"],
+        variants=[
+            Variant(
+                "synthetic-range-sku",
+                "Synthetic licence",
+                "https://example.test/range",
+                description=f"{noun}{separator}от 7 до 17",
+                params=[parameter(field, "19")] if contradictory else [],
+            )
+        ],
+    )
+    response = search("антивирус", [product])
+    response["recommendations"] = deepcopy(response["results"])
+    before = deepcopy(response)
+    contextual = apply_context(
+        response, [product], profile(**{dimension: 19 if contradictory else 12})
+    )
+    for section in ("results", "recommendations"):
+        card = contextual[section][0]
+        assert card["context_status"] == {dimension: "conflict" if contradictory else "match"}
+        assert card["context_evidence"]["description"] == product.variants[0].description
+        if contradictory:
+            assert "подтверждено данными выбранного SKU" not in card["context_explanation"]
+    assert_original_cards_preserved(response, contextual)
+    assert response == before
+
+
+@pytest.mark.parametrize("selected_has_evidence", [False, True])
+def test_context_cannot_borrow_support_from_unselected_sibling(selected_has_evidence):
+    selected = Variant(
+        "synthetic-selected",
+        "Synthetic licence",
+        "https://example.test/selected",
+        price=12.34567,
+        params=(
+            [parameter("К-во узлов", "5"), parameter("Операционная система", "Windows")]
+            if selected_has_evidence
+            else []
+        ),
+    )
+    sibling = Variant(
+        "synthetic-sibling",
+        "Synthetic licence",
+        "https://example.test/sibling",
+        price=98765.4321,
+        params=[parameter("К-во узлов", "20"), parameter("Операционная система", "Linux")],
+    )
+    product = Product(
+        "synthetic:sibling-proof",
+        "Антивирус Synthetic",
+        category_path=["Антивирусы"],
+        variants=[selected, sibling],
+    )
+    response = search("антивирус", [product])
+    assert response["results"][0]["selected_sku"] == selected.sku
+    contextual = apply_context(response, [product], profile(preferred_os=["Linux"], devices=20))
+    card = contextual["results"][0]
+    expected = "conflict" if selected_has_evidence else "unknown"
+    assert card["context_status"] == {"os": expected, "devices": expected}
+    assert card["context_evidence"]["sku"] == selected.sku
+    assert card["context_evidence"]["params"] == selected.params
+    assert card["price"] == 12.34567
+    assert card["url"] == selected.url
+    assert "подтверждено данными выбранного SKU" not in card["context_explanation"]
+    assert_original_cards_preserved(response, contextual)
+
+
+@pytest.mark.parametrize(
+    "query", ["офис для 13 пользователей на Windows", "фыекф дштгч", "инструмент qzvxyz"]
+)
+def test_novel_genuine_queries_preserve_payload_under_interleaved_context(genuine_products, query):
+    response = search(query, genuine_products)
+    before = deepcopy(response)
+    assert apply_context(response, genuine_products) == before
+    first_profile = profile(preferred_os=["Linux"], users=25)
+    first = apply_context(response, genuine_products, first_profile)
+    second = apply_context(
+        response, genuine_products, profile(preferred_os=["Windows"], devices=50)
+    )
+    assert_original_cards_preserved(response, first)
+    assert_original_cards_preserved(response, second)
+    first["results"][0]["context_evidence"].clear()
+    assert response == before
+    repeated = apply_context(response, genuine_products, first_profile)
+    assert_original_cards_preserved(before, repeated)

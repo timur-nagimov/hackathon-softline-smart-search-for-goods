@@ -56,5 +56,9 @@ leave order unchanged when SKU evidence is missing, all cards agree, or query
 relevance groups differ. HTTP error handling and profile selection belong to the
 integration task; invalid profiles raise ValueError before modifying anything.
 
-Validation: `uv run --offline --no-sync pytest tests/test_context.py` exercises
-real feed/knowledge-backed search plus explicitly synthetic controlled catalogues.
+Validation: `PYTHONHASHSEED=0 uv run --offline --no-sync pytest tests/test_context.py`
+exercises real feed/knowledge-backed search plus explicitly synthetic controlled
+catalogues. Controls cover independent repeated counts, punctuated source ranges
+contradicted by exact counts, and unselected sibling SKUs whose evidence cannot
+prove suitability of the selected SKU. Both result and recommendation annotations
+use the same shared validator; no alternate capacity parser is maintained here.

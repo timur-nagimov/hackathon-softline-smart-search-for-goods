@@ -53,6 +53,34 @@ SEARCH_QUERIES = (
     "неизвестный товар zzqx",
 )
 
+# Stable local dependency inventory; scope and maintenance rules are documented in
+# docs/audits/benchmark-provenance.md. Includes API enrichment dependencies without
+# changing the component calls timed below.
+IMPLEMENTATION_FILES = (
+    "__init__.py",
+    "bench.py",
+    "build.py",
+    "catalog_audit.py",
+    "feed.py",
+    "knowledge.py",
+    "models.py",
+    "normalize.py",
+    "rank.py",
+    "suggest.py",
+    "understand.py",
+    "recommend.py",
+    "badges.py",
+)
+KNOWLEDGE_FILES = ("aliases.yaml", "intents.yaml", "relations.yaml", "promos.json", "prices.json")
+
+
+def _sha256(path: Path) -> str | None:
+    """Hash actual bytes; optional missing inputs have no digest."""
+    if not path.is_file():
+        return None
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
 
 def _stats(samples: list[float]) -> dict:
     ordered = sorted(samples)
@@ -102,14 +130,11 @@ def benchmark(
     products = load_products(path)
     if not products:
         raise ValueError("benchmark requires a nonempty catalogue")
-    with products_file.open("rb") as stream:
-        digest = hashlib.file_digest(stream, "sha256").hexdigest()
+    digest = _sha256(products_file)
     knowledge = project_path(knowledge_dir)
-    knowledge_hashes = {
-        name: hashlib.sha256((knowledge / name).read_bytes()).hexdigest()
-        for name in ("aliases.yaml", "intents.yaml")
-        if (knowledge / name).is_file()
-    }
+    knowledge_hashes = {name: _sha256(knowledge / name) for name in KNOWLEDGE_FILES}
+    sqlite_path = products_file.parent / "search.sqlite3"
+    sqlite_digest = _sha256(sqlite_path)
     metadata_path = products_file.parent / "metadata.json"
     metadata = json.loads(metadata_path.read_text()) if metadata_path.is_file() else None
     clear_cache()
@@ -129,12 +154,15 @@ def benchmark(
             "products": len(products),
             "variants": sum(len(p.variants) for p in products),
             "build_metadata": metadata,
+            "sqlite": {
+                "path": str(sqlite_path.resolve()),
+                "status": "present" if sqlite_digest is not None else "absent",
+                "sha256": sqlite_digest,
+            },
         },
         "knowledge_sha256": knowledge_hashes,
         "implementation_sha256": {
-            name: hashlib.sha256(path.read_bytes()).hexdigest()
-            for name in ("suggest.py", "bench.py", "rank.py")
-            if (path := Path(__file__).with_name(name)).is_file()
+            name: _sha256(Path(__file__).with_name(name)) for name in IMPLEMENTATION_FILES
         },
         "config": {
             "iterations": iterations,

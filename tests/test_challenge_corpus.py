@@ -149,8 +149,8 @@ def test_a2_every_label_has_real_source_witness_and_scoped_constraints():
 
         # Repeated source parameters can describe licence ranges. Preserve every
         # value; collapsing to a dict would discard the witnessed first value.
-        def values(field):
-            return [e["value"] for e in p["params"] if e["name"] == field]
+        def values(field, proof=p):
+            return [e["value"] for e in proof["params"] if e["name"] == field]
 
         tags = row["phenomenon"].split("|")
         if "version" in tags:

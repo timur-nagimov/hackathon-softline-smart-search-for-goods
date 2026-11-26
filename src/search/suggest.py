@@ -151,9 +151,18 @@ def _resolved_entries(query, resolved, vocab):
             compact(transliterate(_identity(normalize(phrase))))
             for phrase in (product.name, entity.get("matched", ""))
         }
-        if not entity.get("requested_identity") and not any(
-            identity in phrase for identity in identities for phrase in observed
-        ):
+        covered = any(identity in phrase for identity in identities for phrase in observed)
+        # The parser may have repaired edition syntax across a version span.
+        # Permit that one edit in the complete identity, never a dropped label.
+        repaired = (
+            resolved.constraints.get("edition")
+            and entity["mechanism"] == "typo"
+            and any(
+                OSA.distance(identity, phrase, score_cutoff=1) <= 1
+                for identity in identities for phrase in observed
+            )
+        )
+        if not entity.get("requested_identity") and not covered and not repaired:
             continue
         entries.append(
             {
@@ -182,6 +191,20 @@ def _vocabulary(products, knowledge_dir):
             _CACHE.popitem(last=False)
     _CACHE.move_to_end(key)
     return _CACHE[key]
+
+
+def _variant(product, constraints):
+    if not product.variants:
+        return None
+    if constraints:
+        variants, status = _select_variants(product, constraints)
+        if any(status.get(key) == "conflict" for key in ("version", "year", "edition")):
+            return None
+        return variants[0]
+    return min(
+        product.variants,
+        key=lambda v: (not v.available, v.price is None, v.price or float("inf"), v.sku),
+    )
 
 
 def suggest(
@@ -251,7 +274,18 @@ def suggest(
         ]
     entries.sort(key=lambda e: (e["priority"], len(compact(e["query"])), e["query"]))
     seen_queries, seen_categories, seen_products = set(), set(), set()
+    selected = {}
     for entry in entries:
+        keys = entry["keys"]
+        if any(key in constraints for key in ("version", "year", "edition")):
+            # Filter before emitting query/category completions too: an unavailable
+            # release must not advertise a contradictory canonical display title.
+            for key in keys:
+                if key not in selected:
+                    selected[key] = _variant(vocab.by_key[key], constraints)
+            keys = [key for key in keys if selected[key] is not None]
+            if not keys:
+                continue
         mechanism = correction or entry["mechanism"]
         explanation = _LABELS.get(mechanism, mechanism)
         if entry["query"] not in seen_queries and len(output["queries"]) < limit:
@@ -265,7 +299,7 @@ def suggest(
             )
             seen_queries.add(entry["query"])
         category = entry["category"]
-        for key in entry["keys"]:
+        for key in keys:
             p = vocab.by_key[key]
             categories = []
             if category:
@@ -278,10 +312,9 @@ def suggest(
                     seen_categories.add(category_id)
             if key in seen_products or len(output["products"]) >= limit or not p.variants:
                 continue
-            variants, status = _select_variants(p, constraints)
-            if any(status.get(key) == "conflict" for key in ("version", "year", "edition")):
+            variant = selected[key] if key in selected else _variant(p, constraints)
+            if variant is None:
                 continue
-            variant = variants[0]
             currency = "₽" if variant.currency in {"RUR", "RUB"} else variant.currency
             output["products"].append(
                 {

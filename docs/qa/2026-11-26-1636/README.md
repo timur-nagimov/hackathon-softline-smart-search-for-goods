@@ -21,9 +21,10 @@ forward the previous audit's success text.
 | [Composition](ime-observations.json) | 2 | Synthetic DOM composition events;not physical keyboard coverage |
 | [Standalone analytics](report-observations.json) | 14 | Published/current five sections,expanded evidence,mobile |
 | [Measured identity regression](identity-regression/version-refresh.json) | 5 | Recovered/no-edition/exact/unavailable controls and fresh brand typo |
+| [Late-main frontend refresh](late-main/version-refresh.json) | 5 | Actual rendered understanding and all three defect controls after T1184 |
 
-All215screens have query/mode/dimensions in [the screen manifest](screens.md)
-and SHA256 in [the structural summary](observation-summary.json). The157recorded
+All220screens have query/mode/dimensions in [the screen manifest](screens.md)
+and SHA256 in [the structural summary](observation-summary.json). The162recorded
 nonempty smart-search responses each contain at least four distinct real cards
 with sections and explanations. This proves cardinality, not relevance or SKU
 suitability. [Semantic controls](semantic-observations.json) independently check
@@ -137,8 +138,8 @@ remain,with reproduction/source witnesses:
 
 [The final open board](task-board-final.txt) excludes already owned gaps:
 T1036 genuine site/screenshot;T1107 vendor-prefixed switch identities;T1125
-independent SKU suitability;T1132 latency;T1144 SQLite/identity audit;T1149
-translated suggestions;T1183 fractional years;T1184 internal metadata display;
+independent SKU suitability;T1132 latency;T1149
+translated suggestions;T1183 fractional years;
 T1189 absent hardware vendor;T1190 selected-variant own-discount;T1155–57 final
 evaluation,analytics and pitch/README;T1199 benchmark provenance;T1202
 catalogue-relation observation dates;T1204 transferable recommendation purchase
@@ -146,6 +147,35 @@ terms;T1205 selected suggestion currency;T1206 refreshed selected-SKU reasons.
 New feature tools,encoding/concurrent HTTP and development-set audit tasks do
 not own the three new production findings. The submission
 lists only findings not already covered by an open task at submission.
+
+## Late-main integration, separately dated
+
+After the completed snapshot,T1144 and T1184 merged as main969bf86. The task
+branch merged that revision;[integration hashes](late-integration.json) prove
+that only `web/app.js` changed among the original frozen runtime/input files.
+The rest of the upstream diff is tests/docs. Backend,knowledge,full source,
+frozen labels and reports are identical. Lead2166 explicitly requested keeping
+the completed dated audit and measurements scoped,without a full QA rerun solely
+for these merges. Original screenshots/hashes are preserved unchanged.
+
+[Five fresh actual-demo screens](late-main/version-refresh.json) record the
+rendered understanding text after integration. The T1184 metadata presentation
+issue is now fixed. Existing-edition typo recovery,router-module relevance and
+absent-Office-edition alternatives remain broken in this integrated UI.
+All five calls have >=4 genuine cards,no JS errors/overflow and a reaped server.
+The [integrated full check](check-late-main.log) passes Ruff+2944tests/337.16s
+with one existing upstream warning. [Final validation](final-validation.json)
+checks all86status rows,220PNG files,local links,JSON parsing,source hashes and
+the owned-path delta against merged main.
+The [earlier open board](task-board-before-late-main.txt) is preserved separately;
+T1184/T1144 are now merged,not open defects. Quantitative outputs remain the
+earlier fixed backend measurement,not a remeasured quality artifact under a new
+head or an assertion of full frontend screenshot equality.
+
+The late organizer clarification in standing2172 prioritizes functional search,
+honest alternatives and source fidelity. Its broader family-level wording remains for the
+lead's formal spec/contract curation;this ledger covers the named SPEC0–7
+snapshot and preserves its existing tests/labels.
 
 ## Validation and reproduction
 
@@ -167,9 +197,13 @@ uv run --offline --no-sync python docs/qa/2026-11-26-1636/run_cli.py
 PLAYWRIGHT_BROWSERS_PATH=/Users/nagimov-timur/Library/Caches/ms-playwright /Users/nagimov-timur/micromamba/bin/python3 docs/qa/2026-11-26-1636/capture_version_refresh.py
 PLAYWRIGHT_BROWSERS_PATH=/Users/nagimov-timur/Library/Caches/ms-playwright /Users/nagimov-timur/micromamba/bin/python3 docs/qa/2026-11-26-1636/capture_ime.py
 PLAYWRIGHT_BROWSERS_PATH=/Users/nagimov-timur/Library/Caches/ms-playwright /Users/nagimov-timur/micromamba/bin/python3 docs/qa/2026-11-26-1636/capture_reports.py
+PLAYWRIGHT_BROWSERS_PATH=/Users/nagimov-timur/Library/Caches/ms-playwright /Users/nagimov-timur/micromamba/bin/python3 docs/qa/2026-11-26-1636/capture_identity_regression.py
+PLAYWRIGHT_BROWSERS_PATH=/Users/nagimov-timur/Library/Caches/ms-playwright /Users/nagimov-timur/micromamba/bin/python3 docs/qa/2026-11-26-1636/capture_late_main.py
+uv run --offline --no-sync python docs/qa/2026-11-26-1636/inspect_known_gaps.py
+uv run --offline --no-sync python docs/qa/2026-11-26-1636/inspect_alternative_interaction.py
 uv run --offline --no-sync python docs/qa/2026-11-26-1636/inspect_observations.py
 uv run --offline --no-sync python docs/qa/2026-11-26-1636/summarize.py
-bash scripts/check.sh
+bash scripts/check.sh > docs/qa/2026-11-26-1636/check-late-main.log 2>&1
 uv run --offline --no-sync python docs/qa/2026-11-26-1636/write_status.py
 ```
 

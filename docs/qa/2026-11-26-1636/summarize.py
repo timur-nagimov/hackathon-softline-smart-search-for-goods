@@ -30,7 +30,8 @@ def main():
     rows = []
     populations = {"clean/live-observations.json": (60, 81),
                    "live-observations.json": (72, 93), "version-refresh.json": (20, 20),
-                   "identity-regression/version-refresh.json": (5, 5)}
+                   "identity-regression/version-refresh.json": (5, 5),
+                   "late-main/version-refresh.json": (5, 5)}
     for relative, expected in populations.items():
         path = HERE / relative
         data = json.loads(path.read_text())

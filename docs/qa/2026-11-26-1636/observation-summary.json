@@ -143,6 +143,42 @@
       }
     }
   },
+  "late-main/version-refresh.json": {
+    "observed": {
+      "flows": 5,
+      "screens": 5,
+      "four_cards": 5,
+      "shape_complete": true,
+      "page_errors": [],
+      "listener_connect_errno": 61
+    },
+    "controls": {
+      "empty": {
+        "flows": 0,
+        "screens": 0,
+        "four_cards": 0,
+        "shape_complete": false,
+        "page_errors": [],
+        "listener_connect_errno": null
+      },
+      "emptied_cards": {
+        "flows": 5,
+        "screens": 5,
+        "four_cards": 0,
+        "shape_complete": false,
+        "page_errors": [],
+        "listener_connect_errno": 61
+      },
+      "truncated": {
+        "flows": 1,
+        "screens": 1,
+        "four_cards": 1,
+        "shape_complete": false,
+        "page_errors": [],
+        "listener_connect_errno": 61
+      }
+    }
+  },
   "reports": {
     "screens": 14,
     "page_errors": [],
@@ -1748,6 +1784,46 @@
       "sha256": "8f122222c4818bb904408d2c47a01c35886c1ff6d00bcbcec1f85b8e3daf0bed"
     },
     {
+      "file": "late-main/refresh-01.png",
+      "query": "astra linux",
+      "mode": "smart",
+      "width": 1280,
+      "height": 6945,
+      "sha256": "34e0ee94d5d2b8adb12d5a16c89e0d405253e5d28257ec833a4d97a5e6f986f4"
+    },
+    {
+      "file": "late-main/refresh-02.png",
+      "query": "astra linux common edtion",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4397,
+      "sha256": "3a65a313d5b58603021856ebecbc7f156d9d879a25e6f639c0ebf3ba535b100f"
+    },
+    {
+      "file": "late-main/refresh-03.png",
+      "query": "atsra linux special edition",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4372,
+      "sha256": "f5cfd4de5b9b3f36fdc5864b439ef8ac2a89f692910358ccee0f69e083019c06"
+    },
+    {
+      "file": "late-main/refresh-04.png",
+      "query": "Microsoft Office 2021 для дома и бизнеса",
+      "mode": "smart",
+      "width": 1280,
+      "height": 4292,
+      "sha256": "604e910b37804141d22801dca0d2074de2140d6b423ec3eaf39ed8627c283da1"
+    },
+    {
+      "file": "late-main/refresh-05.png",
+      "query": "маршрутизатор",
+      "mode": "smart",
+      "width": 1280,
+      "height": 27381,
+      "sha256": "1f6ca95c21916ae3684ffa468c2058f1bfc364610bc8607dc647cfa383e74860"
+    },
+    {
       "file": "analytics-published-catalog.png",
       "query": "analytics/published/catalog",
       "mode": "standalone report",
@@ -1878,7 +1954,7 @@
   ],
   "preliminary": {},
   "preliminary_screens": [],
-  "checked_head": "aea6eadd4b462aee9a6c58caa1e3e90746e20030",
+  "checked_head": "fd710278a0afce6bc0e65205821e139b014d9922",
   "source_hash_scope": "Summarizer head; capture-time heads are separately recorded in each browser JSON.",
   "source_hashes": {
     "src/search/build.py": "d4f0c3b44f76dd7c6c7c3301b0c5dd624936a34e811cd71c584ccb9c8e08c771",
@@ -1904,7 +1980,7 @@
     "src/search/effect.py": "d2f6e95db9cf317d03d78f69da7e1ed382485df78f49ea917a877ee604b26543",
     "web/index.html": "3819943ced99be45ef92876909bb6ea9cb1f2892eea5db9bfa9ec95bffec8253",
     "web/style.css": "bfec80e143800b9cbeb1640fb4fb2ea01d807fd65200af00fc274e4f8cb7cb4d",
-    "web/app.js": "df2c2a57a0ce55e61c5af51c3b6d0ebd6d7e0181dcc0a406c610de298e390557",
+    "web/app.js": "919dae04bafcef729775279f012fbeaf8908f66ec9d3b811bfaf098082c36faf",
     "knowledge/aliases.yaml": "9ccb3701532c0864ff9ec465b3b7dcc0a46d486f950a27012579b3e8ba11dfbf",
     "knowledge/relations.yaml": "470745eaa3bd94439ae566027aa0950e7a5b85cf423f587140c1c26828c715d3",
     "knowledge/intents.yaml": "0b3410e37848a08a01c09200bb1d0112a6c4139c608e0250115e0b5a4bfa6d92",

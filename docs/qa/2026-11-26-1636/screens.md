@@ -201,6 +201,11 @@
 | [identity-regression/refresh-03.png](identity-regression/refresh-03.png) | satra linux | smart | 1280×6822 |
 | [identity-regression/refresh-04.png](identity-regression/refresh-04.png) | astra linux special edition | smart | 1280×7029 |
 | [identity-regression/refresh-05.png](identity-regression/refresh-05.png) | astra linux common edtion | smart | 1280×4397 |
+| [late-main/refresh-01.png](late-main/refresh-01.png) | astra linux | smart | 1280×6945 |
+| [late-main/refresh-02.png](late-main/refresh-02.png) | astra linux common edtion | smart | 1280×4397 |
+| [late-main/refresh-03.png](late-main/refresh-03.png) | atsra linux special edition | smart | 1280×4372 |
+| [late-main/refresh-04.png](late-main/refresh-04.png) | Microsoft Office 2021 для дома и бизнеса | smart | 1280×4292 |
+| [late-main/refresh-05.png](late-main/refresh-05.png) | маршрутизатор | smart | 1280×27381 |
 | [analytics-published-catalog.png](analytics-published-catalog.png) | analytics/published/catalog | standalone report | 1150×1327 |
 | [analytics-published-queries.png](analytics-published-queries.png) | analytics/published/queries | standalone report | 1150×3361 |
 | [analytics-published-failures.png](analytics-published-failures.png) | analytics/published/failures | standalone report | 1150×28343 |

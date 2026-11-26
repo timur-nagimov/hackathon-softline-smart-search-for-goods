@@ -17,20 +17,25 @@ def read(name):
 
 
 def main():
-    check = (HERE / "check-final.log").read_text()
+    check = (HERE / "check-late-main.log").read_text()
     passed = re.search(r"(\d+) passed.*? in ([0-9.]+)s", check.splitlines()[-1])
     assert passed and "All checks passed!" in check
     assert not re.search(r"\b(failed|errors?)\b", check.splitlines()[-1])
     summary = read("observation-summary.json")
-    for name in ("clean/live-observations.json", "live-observations.json", "version-refresh.json", "identity-regression/version-refresh.json"):
+    for name in ("clean/live-observations.json", "live-observations.json", "version-refresh.json", "identity-regression/version-refresh.json", "late-main/version-refresh.json"):
         assert summary[name]["observed"]["shape_complete"], name
         assert not any(c["shape_complete"] for c in summary[name]["controls"].values())
     semantic = read("semantic-observations.json")
     assert semantic["clean/live-observations.json"]["all_ten_pass"]
     assert semantic["live-observations.json"]["all_ten_pass"]
     assert not semantic["empty_control"]["all_ten_pass"]
-    for name, digest in read("frozen-inputs.json").items():
+    integration = read("late-integration.json")
+    assert integration["changed_frozen_inputs"] == ["web/app.js"]
+    for name, digest in integration["current_hashes"].items():
         assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest, name
+    late = read("late-main/version-refresh.json")
+    assert all("unavailable_identity" not in f["rendered_understanding"] for f in late["flows"])
+    assert all("edition:" not in f["rendered_understanding"] for f in late["flows"])
     cli = read("cli-observations.json")
     assert set(cli["commands"]) == {
         "bad-port", "smoke", "fixture-build", "full-build", "eval", "analytics",
@@ -72,7 +77,7 @@ def main():
     commercial = "N1/N5/N11: feed discount source date is now 2026-11-25, with readable conditions. Active interval/runtime freshness and SKU/price/comparison gates pass local tests. Genuine external promo/price captures remain absent; positive external controls are synthetic. T1190 still owns changing to another variant's own discount."
     prefix = f"N1/N2/N5/N7: six AC-8 prefixes, one character, empty/wrong inputs, groups and keyboard/mobile flows. Full-index warmed suggest p95={bench['suggest']['p95_ms']:.3f}ms; cold separately recorded. Translated-plan coverage T1149 remains open. Composition sends zero interim/one committed request."
     demo = "N2/N5/N11: actual scripts/demo.sh, landing/search/suggest, same-query site-unavailable/smart restore, licence selection, keyboard/mobile, empty/wrong input, transport error/recovery. Zero JS errors/overflow; all bounded servers reaped and ports closed. Physical IME/device and external image availability unverified."
-    cards = "N2/N5/N6/N10/N12:157 recorded nonempty smart-search responses each show >=4 distinct genuine explained catalogue cards; empty clears; nonsense uses honest fallback. Structural success is separate from relevance and SKU suitability."
+    cards = "N2/N5/N6/N10/N12/N13:162 recorded nonempty smart-search responses each show >=4 distinct genuine explained catalogue cards; empty clears; nonsense uses honest fallback. Structural success is separate from relevance and SKU suitability."
     quality = f"N4 current169test: Hit@1={engine['hit_at_1']:.6f}, Recall@4={engine['recall_at_4']:.6f}, intent={engine['intent_accuracy']:.6f}; naive Hit/Recall={naive['hit_at_1']:.6f}/{naive['recall_at_4']:.6f}. Website observed={site['observed']}; >=100 genuine captures and superiority remain unavailable T1036. See JSON for all denominators, challenge and timing."
     analytics = "N4/N8: real current analytics CLI and published/current standalone HTML each render all five sections, navigation/detail/mobile. Current generator includes T1191 intent accuracy/coverage and intent-only failures; published HTML is explicitly pinned older output pending T1156. Missing website stays unavailable."
     corpus = "N1/N4: 635 frozen corpus rows, deterministic generators/hash-family splits and metric tests; frozen query/challenge/fixture hashes unchanged. Fallback excluded from relevance, unavailable observations have null metrics."
@@ -92,7 +97,7 @@ def main():
     set_rows([49], "working" if bench["suggest"]["p95_ms"] < 50 else "broken", prefix)
     set_rows([8,20,65], "missing", quality)
     set_rows([9,51,53,55], "working", analytics)
-    set_rows([10,19,56,57,58], "working", demo + " Unavailable identity summary exposes internal metadata; existing T1184 owns presentation.")
+    set_rows([10,19,56,57,58], "working", demo + " N13 late T1184 merge fixes identity metadata presentation; earlier dated captures retain original rendering.")
     set_rows([11], "missing", "N4/N9: pitch has solution diagram, five-minute ten-official/five-hard scenario, metrics, three insights, money assumptions and next steps. Genuine original server screenshot remains absent T1036; final synchronization T1157.")
     set_rows([12], "working", "N1/N4: locked install, README <=3 commands and generated metrics --check0; source/date/robots checks. Published numbers match their pinned report, not automatically the latest runtime.")
     set_rows([13,21], "working", build)
@@ -111,13 +116,14 @@ def main():
     set_rows([71,72,85], "working", robots)
     set_rows([74,75], "working", f"N1: locked Python3.15/uv/src/search/pytest/ruff with required dependencies and SQLite. Offline final check passes{passed.group(1)}tests; no DB service/Docker/frontend build.")
     set_rows([80], "working", "SPEC/docs retain freeze2026-12-01 18:00UTC/21:00MSK and pitch2026-12-02; no early completion claim.")
-    set_rows([81], "working", "docs/qa.md retains all seven Q&A questions, explicitly unanswered. No logs/orders/permissions/answers or outbound communications fabricated.")
-    set_rows([83], "broken", "N5/N11: corrected missing-identity fallback explanations are honest, feed dates fixed. Internal metadata still appears in shopper summary (T1184); selected discount/reason transitions T1190/T1206 and catalogue-relation observation dates T1202 remain owned gaps.")
+    set_rows([81], "working", "docs/qa.md retains all seven Q&A questions. Late organizer clarification2172 is separately dated in the audit, pending formal source curation. No real customer logs/orders or outbound communications supplied or fabricated by this audit.")
+    set_rows([83], "broken", "N5/N11/N13: corrected missing-identity explanations are honest, feed dates fixed, late T1184 removes internal shopper-summary metadata. Selected discount/reason transitions T1190/T1206 and catalogue-relation observation dates T1202 remain owned gaps.")
     assert set(rows) == set(range(86))
     counts = Counter(state for state, _ in rows.values())
     header = f"""# Requirement evidence ledger
 
 Demo check **T-1193**,2026-11-26, starting clean main **8803f7f**; normative [SPEC §§0–7](../SPEC.md). The appended source material is reference, not additional requirements.
+Late main **969bf86** merged after the fixed audit run: only frontend/tests/docs changed. N13 separately verifies the frontend update; measured backend/data/knowledge/evaluation inputs are unchanged. Earlier captures and original hashes remain dated.
 Current counts: **{counts['working']} working, {counts['broken']} broken, {counts['missing']} missing**,86 rows.
 “working” means observed within the evidence scope; “broken” means observed contrary behavior; “missing” means absent capability/evidence, including explicitly optional features.
 Previous ledger is [archived](qa/2026-11-26-1636/STATUS-before-T1193.txt). Full narrative, reproduction and limitations: [dated audit](qa/2026-11-26-1636/README.md).
@@ -125,18 +131,19 @@ No complete SPEC delivery, website superiority, guaranteed unknown SKU suitabili
 
 | ID | Current evidence |
 | --- | --- |
-| N1 | [Install](qa/2026-11-26-1636/install.log), [final fixed-tree check](qa/2026-11-26-1636/check-final.log): ruff+{passed.group(1)}passed/{passed.group(2)}s. No application/test code authored. Initial check is preliminary because ignored data was installed during it. |
+| N1 | [Install](qa/2026-11-26-1636/install.log), [original fixed-tree check](qa/2026-11-26-1636/check-final.log):2919passed/287.73s; [late-main integrated check](qa/2026-11-26-1636/check-late-main.log):ruff+{passed.group(1)}passed/{passed.group(2)}s. No application/test code authored. Initial check is preliminary because ignored data was installed during it. |
 | N2 | [Clean actual demo](qa/2026-11-26-1636/clean/live-observations.json):81screens/60nonempty searches,genuine348-product fixture. |
 | N3 | [Lead2095 independent handoff](qa/2026-11-26-1636/data-verification.json):four ordinary owned files, all expected=observed SHA,SQLite integrityok/12538rows; original feed2026-11-25. |
 | N4 | [CLI commands/exits](qa/2026-11-26-1636/cli-observations.json), [current metrics](qa/2026-11-26-1636/current-metrics.md), [JSON](qa/2026-11-26-1636/current-metrics.json), [frozen inputs](qa/2026-11-26-1636/frozen-inputs.json). All success and failing controls verified; shared reports unchanged. |
 | N5 | [Full actual demo](qa/2026-11-26-1636/live-observations.json):93screens/72nonempty searches,12538products/136040SKUs;12new interaction queries. Transparent JSON observer returns original response unchanged. |
 | N6 | [SKU/vendor follow-up](qa/2026-11-26-1636/version-refresh.json):20screens,version/year/term/seats/OS/renewal/vendor controls; selected price/link match actual selected SKU. |
 | N7 | [Full benchmark](qa/2026-11-26-1636/full-bench.json):suggest warmedp95={bench['suggest']['p95_ms']:.3f}ms,cold={bench['suggest']['cold_first_call_ms']:.3f}ms;searchp95={bench['search']['p95_ms']:.3f}ms. Shared runner,not physical network. |
-| N8 | [Analytics browser observations](qa/2026-11-26-1636/report-observations.json):14screens,5sections each published/current HTML,expanded detail/mobile. [All215screens](qa/2026-11-26-1636/screens.md). |
+| N8 | [Analytics browser observations](qa/2026-11-26-1636/report-observations.json):14screens,5sections each published/current HTML,expanded detail/mobile. [All220screens](qa/2026-11-26-1636/screens.md). |
 | N9 | [Open board](qa/2026-11-26-1636/task-board-final.txt), [new merges](qa/2026-11-26-1636/merged-history.txt), [deduplication](qa/2026-11-26-1636/README.md). |
 | N10 | [Semantic checks](qa/2026-11-26-1636/semantic-observations.json), [structural summary and empty/damaged/truncated controls](qa/2026-11-26-1636/observation-summary.json). Incomplete/empty runs cannot inherit success. All four data hashes remain unchanged. |
 | N11 | [Public fixture API controls](qa/2026-11-26-1636/known-owned-gaps.json), [Office alternative interaction](qa/2026-11-26-1636/alternative-interaction.json), [composition](qa/2026-11-26-1636/ime-observations.json):two screens,zero interim/one committed suggestion; synthetic DOM events,not physical keyboard. |
 | N12 | [Measured typo regression follow-up](qa/2026-11-26-1636/identity-regression/version-refresh.json):five actual-demo screens,including independently chosen typo,exact identity and unavailable-edition controls. [Reproduction](qa/2026-11-26-1636/identity-finding.md). |
+| N13 | [Late-main UI update](qa/2026-11-26-1636/late-main/version-refresh.json):five actual-demo screens with rendered understanding text; T1184 metadata fix passes and the three unowned production defects remain. [Exact integration/input hashes](qa/2026-11-26-1636/late-integration.json). |
 
 | Requirement | Status | Current evidence / limit |
 | --- | --- | --- |

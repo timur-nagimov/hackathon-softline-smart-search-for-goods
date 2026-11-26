@@ -1,0 +1,33 @@
+T-1036 [blocked] p8 Import genuine site test responses and inspect server screenshot · External-data blocker persists after resumed attempt: no authorized genuine frozen-test website captures, dated actual сервер screenshot, or genuine …
+T-1107 [submitted] p7 Include vendor-prefixed switch hardware in semantic scope · A-1202
+T-1125 [blocked] p8 Refresh independent SKU audit after variant fixes · waiting on T-1183
+T-1132 [working] p8 Reduce full-catalog search latency with measured parity · A-1200
+T-1144 [submitted] p8 Audit SQLite retrieval syntax and hard identity boundaries · A-1204
+T-1149 [working] p8 Suggest valid translated plan identities without losing specificity · A-1201
+T-1155 [blocked] p8 Refresh final evaluation after reviewed search fixes · waiting on T-1132, T-1107, T-1149, T-1183, T-1189, T-1190, T-1202, T-1204, T-1206
+T-1156 [blocked] p8 Regenerate analytics from final measured search · waiting on T-1155
+T-1157 [blocked] p8 Synchronize final pitch and README with measured reports · waiting on T-1155, T-1156
+T-1183 [blocked] p7 Extract fractional-year query terms without losing versions · waiting on T-1107
+T-1184 [submitted] p7 Keep unavailable identity metadata out of shopper constraints · A-1203
+T-1189 [blocked] p7 Respect explicit vendor within hardware intent · waiting on T-1183, T-1132
+T-1190 [blocked] p7 Show selected variant's own verified discount · waiting on T-1184
+T-1193 [working] p1 Demo check after 86 tasks · A-1199
+T-1194 [working] p8 Audit concurrent HTTP search request isolation · A-1206
+T-1195 [working] p8 Export a source-backed search session for offline demo review · A-1208
+T-1196 [working] p8 Compare two measured evaluation reports with provenance guards · A-1212
+T-1197 [working] p8 Inspect product licence variants with original source evidence · A-1209
+T-1198 [working] p8 Browse directed knowledge evidence without flattening relations · A-1213
+T-1199 [working] p7 Record complete semantic provenance in component benchmarks · A-1207
+T-1200 [working] p8 Audit query encoding through HTTP transport · A-1215
+T-1201 [working] p8 Preserve strict cache-audit failure oracle with negative controls · A-1210
+T-1202 [working] p7 Preserve observation dates for catalogue-derived alternatives · A-1211
+T-1203 [working] p7 Reject semantically invalid raw-feed refresh before publication · A-1214
+T-1204 [blocked] p7 Preserve transferable purchase terms in alternative SKU selection · waiting on T-1202
+T-1205 [blocked] p7 Preserve selected currency in suggestion prices · waiting on T-1190, T-1206
+T-1206 [blocked] p7 Refresh SKU-specific explanations after licence selection · waiting on T-1190
+T-1207 [working] p1 Review of T-1144 (S-1192): Audit SQLite retrieval syntax and hard identity boundaries · A-1216
+T-1208 [claimed] p8 Verify high-impact dictionary evidence against primary sources · A-1190
+T-1209 [ready] p8 Audit remaining development-set intent and relevance errors · no runner can take it: R-1001 full; R-1002 full
+T-1210 [ready] p1 Review of T-1184 (S-1193): Keep unavailable identity metadata out of shopper constraints · no runner can take it: R-1001 full; R-1002 full
+T-1211 [ready] p1 Review of T-1107 (S-1194): Include vendor-prefixed switch hardware in semantic scope · it waits up to 10 s for its preferred vendor claude: R-1001 full; R-1002 full
+

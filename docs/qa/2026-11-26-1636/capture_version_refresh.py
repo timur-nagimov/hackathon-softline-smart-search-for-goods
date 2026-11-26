@@ -126,6 +126,10 @@ def main():
                             "query": query, "status": response.status,
                             "understanding": payload["understanding"], "cards": cards,
                             "relevant_count": payload["relevant_count"],
+                            "rendered_understanding": page.locator("#understanding").inner_text(),
+                            "recommendations": [{k: c.get(k) for k in (
+                                "product_key", "name", "section", "relation", "source", "date")}
+                                for c in payload.get("recommendations", [])],
                         })
                         print(query, cards[0]["selected_sku"],
                               cards[0]["constraint_status"], flush=True)

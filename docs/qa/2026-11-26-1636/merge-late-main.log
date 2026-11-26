@@ -1,0 +1,9 @@
+Merge made by the 'ort' strategy.
+ docs/audits/fts-identity-boundaries.md | 179 ++++++++++++++++++++++++++++++
+ tests/test_fts_identity_boundaries.py  | 193 +++++++++++++++++++++++++++++++++
+ tests/test_web_unavailable_identity.py | 160 +++++++++++++++++++++++++++
+ web/app.js                             |   6 +-
+ 4 files changed, 536 insertions(+), 2 deletions(-)
+ create mode 100644 docs/audits/fts-identity-boundaries.md
+ create mode 100644 tests/test_fts_identity_boundaries.py
+ create mode 100644 tests/test_web_unavailable_identity.py

@@ -2,8 +2,8 @@
   "requirements": 86,
   "statuses": {
     "working": 59,
-    "broken": 6,
-    "missing": 21
+    "broken": 7,
+    "missing": 20
   },
   "status_links": "all exist",
   "screens": 167,

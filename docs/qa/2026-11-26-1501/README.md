@@ -171,3 +171,14 @@ Use a new evidence directory for reruns; preserve these dated artifacts. Clean
 run preceded the full-data copy; reproducing it requires a fresh clean checkout.
 `copy_data.py` documents this handoff's independently supplied expectations and
 source paths; it is not a promise that another workspace remains available.
+
+## A1 review correction
+
+The explainable-scoring row is **broken**, rather than missing: required matching,
+intent, constraint, availability and known-price components are implemented and
+recorded in N6. At the audited `5dd931f` revision, the remaining T-1168/T-1153
+constraint-order/identity defects prevent full compliance. Only embedding/semantic
+scoring is optional and absent. Recomputed ledger totals are **59 working,
+7 broken, 20 missing** across the same 86 requirement names. This correction
+changes classification and derived totals only; dated observations, screenshots,
+quality reports and the distinction from later analytics availability are retained.

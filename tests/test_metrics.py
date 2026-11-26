@@ -42,8 +42,12 @@ def test_padding_a1_expected_product_only_in_fallback_has_zero_quality(strict_co
 
 @pytest.mark.parametrize(
     "strict_rank,hit,recall,ndcg,mrr",
-    [(1, 1, 1, 1, 1), (4, 0, 1, 0.43067655807339306, 0.25),
-     (10, 0, 0, 0.2890648263178879, 0.1), (11, 0, 0, 0, 1 / 11)],
+    [
+        (1, 1, 1, 1, 1),
+        (4, 0, 1, 0.43067655807339306, 0.25),
+        (10, 0, 0, 0.2890648263178879, 0.1),
+        (11, 0, 0, 0, 1 / 11),
+    ],
 )
 def test_padding_a1_cutoffs_use_positions_after_fallback_removal(
     strict_rank, hit, recall, ndcg, mrr
@@ -64,9 +68,9 @@ def test_padding_a1_category_fallback_does_not_require_retrieved_metadata():
     for card in ranking["results"]:
         card["relevant"] = False
     products = {"a": {"category_ids": ["cat"]}}
-    per = evaluate([row(keys="", category="cat")], {"q": ranking}, products=products)[
-        "per_query"
-    ]["q"]
+    per = evaluate([row(keys="", category="cat")], {"q": ranking}, products=products)["per_query"][
+        "q"
+    ]
     assert all(per[metric] == 0 for metric in QUALITY)
     assert per["relevant_set_size"] == 1
     assert per["empty_rate"] == 0

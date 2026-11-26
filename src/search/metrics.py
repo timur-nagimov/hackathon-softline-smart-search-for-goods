@@ -15,9 +15,15 @@ Definitions:
 * nDCG@10 uses binary gain, log2(rank+1) discount and an ideal ranking containing
   min(10, relevant-set size) relevant products. Explicit labels define that set;
   a complete catalogue defines it for category-only labels. Truncated rankings
-  are not padded with invented hits. MRR uses the entire supplied ranking.
+  are not padded with invented hits. MRR uses the entire strict retrieved ranking.
 * Results are deduplicated by product_key, first occurrence wins, BEFORE cutoffs.
   Input order is authoritative, including score ties; scores are not inspected.
+* After deduplication, explicit relevant:false cards are display-only fallback.
+  Remove them before quality scoring and number remaining candidates from 1:
+  Hit@1 uses rank 1, Recall@4 ranks 1–4, nDCG@10 ranks 1–10, MRR all ranks.
+  Missing relevant flags retain judged-label behavior for baseline observations;
+  relevant:true permits judgment, but does not itself establish a label match.
+  Section strings never determine relevance. Cardinality uses all displayed cards.
 * No-answer rows have no relevance metrics, but count for cardinality and intent.
   Missing/None responses have no metrics, unlike observed empty results.
   Missing intent/category evidence and zero denominators produce None, not 1.
@@ -38,8 +44,14 @@ DEFINITIONS = {
     "recall_at_4": "Binary success@4: any acceptable relevant product in top 4; not set recall.",
     "relevance": "Explicit acceptable keys take precedence; otherwise exact category membership.",
     "ndcg_at_10": "Binary gain / log2(rank+1); IDCG from labels or complete category catalogue.",
-    "mrr": "Reciprocal first relevant rank over the entire supplied deduplicated list.",
+    "mrr": "Reciprocal first judged-relevant rank over all strict retrieved candidates.",
     "deduplication": "First product_key occurrence wins before all rank cutoffs; preserve order.",
+    "retrieval": (
+        "After deduplication remove explicit relevant:false cards; compress remaining ranks from 1. "
+        "Hit@1 uses rank 1; Recall@4 ranks 1-4; nDCG@10 ranks 1-10; MRR all strict ranks. "
+        "Unflagged cards remain eligible for label judgment; sections are ignored."
+    ),
+    "cardinality": "Empty/four-card rates and result counts use all deduplicated displayed cards.",
     "aggregation": "Macro means; exclude None; overlapping tags do not duplicate aggregate rows.",
     "no_answer": "Excluded from relevance; included in observed cardinality and intent.",
     "unavailable": "Missing/None observation is excluded from every metric denominator.",
@@ -250,7 +262,8 @@ def evaluate(
             if predicted is not None and record["expected_intent"]:
                 record["intent_accuracy"] = float(predicted == record["expected_intent"])
             if answerable:
-                record.update(_quality(row, cards, products))
+                retrieved = [card for card in cards if card.get("relevant") is not False]
+                record.update(_quality(row, retrieved, products))
         per_query[query_id] = record
 
     groups: dict[str, list[dict]] = {}

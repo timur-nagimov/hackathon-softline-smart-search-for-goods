@@ -1,0 +1,300 @@
+"""Deterministic diagnostics of inspected products, independent of query evaluation."""
+
+import argparse
+import json
+from collections import defaultdict
+from collections.abc import Sequence
+from copy import deepcopy
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+
+from search import project_path
+from search.build import load_products
+from search.models import Product
+
+POPULATIONS = {
+    "unspecified": "Inspected products; source coverage unspecified",
+    "stratified_fixture": "Stratified fixture; not full-catalogue prevalence",
+    "full_catalog": "Full catalogue as declared by source metadata or caller",
+    "synthetic": "Synthetic test population; not catalogue observations",
+}
+
+
+def _identity(product):
+    return {
+        "product_key": product.product_key,
+        "name": product.name,
+        "category_ids": list(product.category_ids),
+        "category_path": list(product.category_path),
+    }
+
+
+def _zero_in_source(variant):
+    for value in variant.raw_fields.get("fields", {}).get("price", []):
+        try:
+            if Decimal(str(value).strip()) == 0:
+                return True
+        except InvalidOperation:
+            pass
+    return False
+
+
+def _anomaly(product):
+    reasons = []
+    path = [part.casefold() for part in product.category_path]
+    names = [product.name.casefold()] + [v.name.casefold() for v in product.variants]
+    if product.product_type == "электроника":
+        if "rack-серверы" in path and any(
+            n.startswith(("рабочая станция", "workstation")) for n in names
+        ):
+            reasons.append(
+                "Workstation identity in raw Rack-server category; review placement, "
+                "do not treat category membership as server identity"
+            )
+        if "портативные компьютеры" in path and any(
+            n.startswith(("повербанк", "внешний аккумулятор", "powerbank", "power bank"))
+            for n in names
+        ):
+            reasons.append(
+                "Powerbank identity in portable-computer branch; "
+                "do not interpret ancestry as laptop identity"
+            )
+    types = {
+        param["value"]
+        for v in product.variants
+        for param in v.params
+        if param["name"] == "Тип продукта"
+    }
+    if types and types != {product.product_type}:
+        reasons.append("Raw product-type parameters contradict grouped product type")
+    if reasons:
+        return {
+            **_identity(product),
+            "reasons": reasons,
+            "product_type": product.product_type,
+            "raw_fields": deepcopy(product.raw_fields),
+            "variants": [v.to_dict() for v in product.variants],
+        }
+    return None
+
+
+def audit_catalog(
+    products: Sequence[Product],
+    *,
+    source_population: str = "unspecified",
+    source_metadata: dict | None = None,
+) -> dict:
+    """JSON schema v1; no mutation, I/O, clock or search-quality inference.
+
+    Duplicate counts are rows participating in exact nonempty groups of size >=2,
+    not excess rows or group counts. Examples are capped at ten; counts are not.
+    Raw variant names are used for the 119-character truncation proxy.
+    """
+    if source_population not in POPULATIONS:
+        raise ValueError(f"Unknown source population: {source_population}")
+    products = sorted(products, key=lambda p: p.product_key)
+    rows = [
+        (p, v) for p in products for v in sorted(p.variants, key=lambda v: (v.sku, v.name, v.url))
+    ]
+    nproducts, nrows = len(products), len(rows)
+    diagnostics = {}
+
+    def metric(key, examples, denominator, unit, definition):
+        diagnostics[key] = {
+            "count": len(examples),
+            "denominator": denominator,
+            "unit": unit,
+            "definition": definition,
+            "examples": examples[:10],
+        }
+
+    def variant_example(p, v):
+        return {**_identity(p), "sku": v.sku, "raw_name": v.name, "url": v.url}
+
+    metric(
+        "large_families",
+        [
+            {**_identity(p), "variant_rows": len(p.variants)}
+            for p in products
+            if len(p.variants) >= 1000
+        ],
+        nproducts,
+        "products",
+        "Products with at least 1000 variant rows",
+    )
+    metric(
+        "unknown_price_variants",
+        [variant_example(p, v) for p, v in rows if v.price is None],
+        nrows,
+        "variant_rows",
+        "Normalized price is null; includes raw zero and absent prices",
+    )
+    metric(
+        "raw_zero_price_variants",
+        [
+            {**variant_example(p, v), "raw_price": deepcopy(v.raw_fields["fields"]["price"])}
+            for p, v in rows
+            if _zero_in_source(v)
+        ],
+        nrows,
+        "variant_rows",
+        "Explicit raw price equals zero; absent raw price is not zero",
+    )
+    metric(
+        "all_unknown_price_products",
+        [_identity(p) for p in products if p.variants and all(v.price is None for v in p.variants)],
+        nproducts,
+        "products",
+        "Nonempty families with no known positive variant price",
+    )
+    metric(
+        "truncated_name_proxy",
+        [variant_example(p, v) for p, v in rows if len(v.name) == 119],
+        nrows,
+        "variant_rows",
+        "Raw name length exactly 119; proxy, not proven truncation",
+    )
+    for key, entries, field, denominator, unit in (
+        (
+            "duplicate_raw_names",
+            [(v.name, variant_example(p, v)) for p, v in rows],
+            "raw_name",
+            nrows,
+            "variant_rows",
+        ),
+        (
+            "duplicate_display_names",
+            [(p.name, _identity(p)) for p in products],
+            "name",
+            nproducts,
+            "products",
+        ),
+        (
+            "repeated_skus",
+            [(v.sku, variant_example(p, v)) for p, v in rows],
+            "sku",
+            nrows,
+            "variant_rows",
+        ),
+    ):
+        groups = defaultdict(list)
+        for value, example in entries:
+            if value:
+                groups[value].append(example)
+        duplicates = [
+            {**example, "group_rows": len(group)}
+            for value, group in sorted(groups.items())
+            if len(group) > 1
+            for example in group
+        ]
+        metric(
+            key,
+            duplicates,
+            denominator,
+            unit,
+            f"Rows participating in exact nonempty {field} groups of size >= 2; "
+            "review candidates, not necessarily redundant products",
+        )
+    metric(
+        "category_anomalies",
+        [example for p in products if (example := _anomaly(p))],
+        nproducts,
+        "products",
+        "Explicit identity/category or typed-parameter contradictions; "
+        "rule-based candidates, not exhaustive category validation",
+    )
+    metric(
+        "missing_descriptions",
+        [_identity(p) for p in products if not p.description.strip()],
+        nproducts,
+        "products",
+        "Empty description; no claim about search discoverability",
+    )
+
+    def breakdown(attribute):
+        groups = defaultdict(lambda: {"products": 0, "variant_rows": 0})
+        for p in products:
+            name = (
+                (p.category_path[0] if p.category_path else "(missing)")
+                if attribute == "root"
+                else p.product_type
+            )
+            groups[name]["products"] += 1
+            groups[name]["variant_rows"] += len(p.variants)
+        return [{"name": name, **counts} for name, counts in sorted(groups.items())]
+
+    actions = {
+        "large_families": "Expose licence/version filters; retain original SKUs.",
+        "unknown_price_variants": "Show price on request; review completeness with supplier.",
+        "raw_zero_price_variants": "Keep raw zero evidence; display price on request, never free.",
+        "all_unknown_price_products": "Provide a quote-request route for these families.",
+        "truncated_name_proxy": "Review source names; use full family names and parameters.",
+        "duplicate_raw_names": "Review names with licence parameters before merging anything.",
+        "duplicate_display_names": "Disambiguate with model/configuration or licence details.",
+        "repeated_skus": "Review repeated SKU identities and import grouping before deduplication.",
+        "category_anomalies": "Review placement; keep raw ancestry separate from semantic type.",
+        "missing_descriptions": "Add sourced purpose and feature descriptions for these products.",
+    }
+    unique_skus = len({v.sku for _, v in rows})
+    return {
+        "schema_version": 1,
+        "population": {
+            "kind": source_population,
+            "label": POPULATIONS[source_population],
+            "products": nproducts,
+            "variant_rows": nrows,
+            "unique_skus": unique_skus,
+            "source_metadata": deepcopy(source_metadata or {}),
+            "limitations": [
+                "Denominators refer only to supplied products; no population extrapolation.",
+                "No customer frequency, traffic, orders, revenue or search-quality measurements.",
+                "Examples capped at 10 per diagnostic; raw paths are not semantic classifications.",
+                "Root counts use retained paths; alternate variant ancestry is not reconstructed.",
+            ],
+        },
+        "counts": {
+            "products": nproducts,
+            "variant_rows": nrows,
+            "unique_skus": unique_skus,
+            "by_type": breakdown("type"),
+            "by_root": breakdown("root"),
+        },
+        "diagnostics": diagnostics,
+        "recommendations": [
+            {"diagnostic": key, "action": actions[key], **value}
+            for key, value in diagnostics.items()
+            if value["count"]
+        ],
+        "not_measured": {
+            "orphan_categories": "not_measured: products.json has no complete category tree; "
+            "missing paths do not prove orphan categories",
+            "missing_aliases": "not_measured: requires sourced knowledge and query evaluation",
+            "undiscoverable_products": "not_measured: requires natural-query evaluation",
+        },
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--index", type=Path, default=project_path("data/index"))
+    parser.add_argument("--source-population", choices=POPULATIONS)
+    args = parser.parse_args()
+    directory = args.index if args.index.is_dir() else args.index.parent
+    metadata_path = directory / "metadata.json"
+    metadata = (
+        json.loads(metadata_path.read_text(encoding="utf-8")) if metadata_path.exists() else {}
+    )
+    population = args.source_population or metadata.get("source_population", "unspecified")
+    provenance_path = project_path("tests/fixtures/feed_provenance.json")
+    if not args.source_population and population == "unspecified" and provenance_path.exists():
+        provenance = json.loads(provenance_path.read_text(encoding="utf-8"))
+        if metadata.get("source_sha256") == provenance.get("fixture_sha256"):
+            population = "stratified_fixture"
+    report = audit_catalog(
+        load_products(args.index), source_population=population, source_metadata=metadata
+    )
+    print(json.dumps(report, ensure_ascii=False, allow_nan=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

@@ -13,7 +13,7 @@ from time import perf_counter_ns
 
 import pytest
 
-from search.bench import SUGGEST_QUERIES, measure
+from search.bench import SUGGEST_QUERIES, _stats, measure
 from search.build import load_products
 from search.feed import parse_feed
 from search.models import Product, Variant
@@ -206,6 +206,67 @@ def test_a2_resolved_plan_disappears_between_snapshots(tmp_path):
         assert_cards(suggest("Nebula Suite Командный", products, tmp_path), products, expected)
 
 
+def test_a2_resolved_identity_catalog_mutation_with_explicit_invalidation(tmp_path):
+    synthetic_knowledge(tmp_path)
+    products = [synthetic_product("synthetic:team", "Nebula Suite Team (Командный)")]
+    query = "Nebula Suite Командный"
+    previous = suggest(query, products, tmp_path)
+    product = products[0]
+    product.variants[0].price = 72
+    product.variants[0].url = "https://example.test/changed"
+    product.variants[0].picture = None
+    # clear_cache is the documented protocol after in-place catalogue changes.
+    clear_cache()
+    current = suggest(query, products, tmp_path)
+    assert_cards(current, products, [product.product_key])
+    assert current["products"][0]["price"] == 72
+    assert current["products"][0]["picture"] is None
+    assert previous["products"][0]["price"] is None
+    assert previous["products"][0]["url"] != current["products"][0]["url"]
+    product.name = "Nebula Suite Basic"
+    clear_cache()
+    assert suggest(query, products, tmp_path) == {"queries": [], "categories": [], "products": []}
+
+
+def test_a2_resolved_identity_refreshes_changed_knowledge_at_same_path(tmp_path):
+    synthetic_knowledge(tmp_path)
+    products = [synthetic_product("synthetic:team", "Nebula Suite Team (Командный)")]
+    query = "Nebula Suite Командный"
+    previous = suggest(query, products, tmp_path)
+    aliases = tmp_path / "aliases.yaml"
+    original = aliases.read_text()
+    aliases.write_text(
+        original.replace("Synthetic family only", "Revised synthetic family evidence")
+    )
+    current = suggest(query, products, tmp_path)
+    assert_cards(current, products, [products[0].product_key])
+    assert current["products"][0]["sources"][0]["scope"] == "Revised synthetic family evidence"
+    assert previous["products"][0]["sources"][0]["scope"] == "Synthetic family only"
+
+
+def test_a2_cached_raw_requests_keep_release_and_capacity_separate():
+    # Synthetic source-backed group with distinguishable release/capacity SKUs.
+    product = Product("group:22268", "Программа КриптоПро CSP 5.0")
+    for release, users, price in [("5.0", 2, 12), ("5.0", 9, 19), ("4.0", 2, 3)]:
+        product.variants.append(
+            Variant(
+                f"{release}-{users}", f"КриптоПро CSP {release}",
+                f"https://example.test/{release}/{users}", price=price, available=True,
+                params=[{"name": "К-во пользователей до", "value": str(users), "unit": None}],
+            )
+        )
+    products = [product]
+    for release, users, expected_price in [
+        ("5.0", 2, 12), ("5.0", 9, 19), ("4.0", 2, 3), ("5.0", 9, 19), ("5.0", 2, 12)
+    ]:
+        query = f"КриптоПро CSP {release} на {users} пользователей"
+        response = suggest(query, products)
+        assert_cards(response, products, [product.product_key])
+        card = response["products"][0]
+        assert card["url"] == f"https://example.test/{release}/{users}"
+        assert card["price"] == expected_price
+
+
 def test_a1_prefix_ambiguity_limits_and_selected_nullable_fields(tmp_path):
     synthetic_knowledge(tmp_path)
     products = [
@@ -251,7 +312,8 @@ def _measure_full_catalog(index, expected_file, output):
     products = load_products(index)
     load_ms = (perf_counter_ns() - start) / 1_000_000
     assert len(products) == 12538
-    assert sum(len(p.variants) for p in products) == 136040
+    variants = sum(len(p.variants) for p in products)
+    assert variants == 136040
     clear_cache()
     start = perf_counter_ns()
     suggest("аст", products)
@@ -289,6 +351,16 @@ def _measure_full_catalog(index, expected_file, output):
                 assert not any(responses[query].values())
     measurements = measure(lambda query: suggest(query, products), queries, 30, 2)
     measurements["initial_measured_call_ms"] = measurements.pop("cold_first_call_ms")
+    direct_controls = {
+        "Microsoft 365 Personal", "Microsoft Office 2024 для дома и бизнеса",
+        "365", "Программа КриптоПро CSP 5.0",
+    }
+    fallback_queries = [query for query in identities if query not in direct_controls]
+    first_fallback = {query: first_use[query] for query in fallback_queries}
+    repeated_fallback = [
+        sample for query in fallback_queries
+        for sample in measurements["per_query"][query]["samples_ms"]
+    ]
     assert before == {str(path): digest(path) for path in source_paths}
     assert observed == {name: digest(index.parent / name) for name in expected}
     report = {
@@ -300,7 +372,10 @@ def _measure_full_catalog(index, expected_file, output):
         "scope": "component timing, no HTTP latency claim; startup and first-use excluded",
         "machine": platform.platform(),
         "python": platform.python_version(),
-        "catalogue": {"products": len(products), "variants": 136040, "index": str(index)},
+        "catalogue": {
+            "products": len(products), "variants": variants, "index": str(index),
+            "build_metadata": json.loads((index / "metadata.json").read_text()),
+        },
         "expected_sha256": expected,
         "observed_sha256": observed,
         "source_sha256": before,
@@ -308,10 +383,18 @@ def _measure_full_catalog(index, expected_file, output):
         "load_ms": load_ms,
         "vocabulary_startup_ms": startup_ms,
         "first_use_after_vocabulary_ms": first_use,
+        "unique_identity_fallback_first_use": {
+            "queries": fallback_queries, "samples_ms": first_fallback,
+            **_stats(list(first_fallback.values())),
+        },
+        "existing_prefix_and_typo_population": list(SUGGEST_QUERIES),
+        "repeated_identity_fallback": _stats(repeated_fallback),
         "queries": list(queries),
         "observations": responses,
         "suggest": measurements,
-        "latency_requirement_passed": measurements["p95_ms"] < 50,
+        "latency_requirement_passed": (
+            measurements["p95_ms"] < 50 and _stats(repeated_fallback)["p95_ms"] < 50
+        ),
     }
     Path(output).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     assert report["latency_requirement_passed"]

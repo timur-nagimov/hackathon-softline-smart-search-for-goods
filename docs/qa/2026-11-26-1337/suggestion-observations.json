@@ -1,0 +1,2024 @@
+{
+  "checked_head": "bf92bc35217bf34eb3917a0ba74bf28195961c08",
+  "captured_at": "2026-11-26T13:43:45.652094+00:00",
+  "population": "genuine full catalogue, not synthetic",
+  "products": 12538,
+  "products_sha256_before_use": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+  "scope": "Public component responses, not HTTP behavior or timing measurements",
+  "queries": [
+    {
+      "query": "аст",
+      "response": {
+        "queries": [
+          {
+            "query": "астра линукс",
+            "explanation": "Транслитерация",
+            "mechanism": "translit",
+            "sources": [
+              {
+                "source": "https://astralinux.ru/os/astra-linux-desktop/",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "alias",
+                "from": "астра линукс",
+                "to": "family:Astra Linux",
+                "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+                "evidence_status": "proposed",
+                "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+              }
+            ]
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "222320",
+            "name": "Российские операционные системы (Импортозамещение)"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "group:121231",
+            "name": "Astra Linux Special Edition",
+            "price": 294.0,
+            "price_label": "294 ₽",
+            "url": "https://store.softline.ru/astralinux/tc1000x8600digsktws00-st12sc-531861/",
+            "picture": "https://img.softline.com/mcf/499ac01dd028bf7333f09ee91be01323/620c95f917917620cd02/scale-dec-168x168.png",
+            "explanation": "Транслитерация",
+            "mechanism": "translit",
+            "sources": [
+              {
+                "source": "https://astralinux.ru/os/astra-linux-desktop/",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "alias",
+                "from": "астра линукс",
+                "to": "family:Astra Linux",
+                "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+                "evidence_status": "proposed",
+                "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "query": "фыек",
+      "response": {
+        "queries": [
+          {
+            "query": "Astra Pro",
+            "explanation": "Исправлена раскладка",
+            "mechanism": "layout",
+            "sources": []
+          },
+          {
+            "query": "Astra.Disk",
+            "explanation": "Исправлена раскладка",
+            "mechanism": "layout",
+            "sources": []
+          },
+          {
+            "query": "Astra Automation",
+            "explanation": "Исправлена раскладка",
+            "mechanism": "layout",
+            "sources": []
+          },
+          {
+            "query": "Astra Monitoring",
+            "explanation": "Исправлена раскладка",
+            "mechanism": "layout",
+            "sources": []
+          },
+          {
+            "query": "Astra Cloud Platform",
+            "explanation": "Исправлена раскладка",
+            "mechanism": "layout",
+            "sources": []
+          },
+          {
+            "query": "Astra Linux Special Edition",
+            "explanation": "Исправлена раскладка",
+            "mechanism": "layout",
+            "sources": []
+          },
+          {
+            "query": "Astra Configuration Manager",
+            "explanation": "Исправлена раскладка",
+            "mechanism": "layout",
+            "sources": []
+          },
+          {
+            "query": "astra linux",
+            "explanation": "Исправлена раскладка",
+            "mechanism": "layout",
+            "sources": [
+              {
+                "source": "каталог",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "alias",
+                "from": "astra linux",
+                "to": "group:121231",
+                "scope": "Organiser preference for Special Edition; explicit editions remain distinct.",
+                "evidence_status": "catalog_documented",
+                "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification."
+              }
+            ]
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "2942",
+            "name": "Системы автоматизации"
+          },
+          {
+            "category_id": "233020",
+            "name": "Российские базы данных (Импортозамещение)"
+          },
+          {
+            "category_id": "222321",
+            "name": "Российская виртуализация (Импортозамещение)"
+          },
+          {
+            "category_id": "222320",
+            "name": "Российские операционные системы (Импортозамещение)"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "group:63105",
+            "name": "Astra Pro",
+            "price": null,
+            "price_label": "Цена по запросу",
+            "url": "https://store.softline.ru/ipslogistic/-61878/",
+            "picture": "https://img.softline.com/mcf/8a60c1d114f2a374bf8cb1cc4a679ede/ea0dc5d31db52ea0e202/scale-dec-168x168.png",
+            "explanation": "Исправлена раскладка",
+            "mechanism": "layout",
+            "sources": []
+          },
+          {
+            "product_key": "group:397818",
+            "name": "Astra.Disk",
+            "price": 2040.0,
+            "price_label": "2040 ₽",
+            "url": "https://store.softline.ru/astralinux/tcad0000000dig000us00-st12-482322/",
+            "picture": "https://img.softline.com/mcf/e1af39357471d3accfd327006d33d580/d197e65719fa4d198202/scale-dec-168x168.png",
+            "explanation": "Исправлена раскладка",
+            "mechanism": "layout",
+            "sources": []
+          },
+          {
+            "product_key": "group:397827",
+            "name": "Astra Automation",
+            "price": 1147500.0,
+            "price_label": "1.1475e+06 ₽",
+            "url": "https://store.softline.ru/astralinux/tcaa0000000digpk10000-st12-502575/",
+            "picture": "https://img.softline.com/mcf/5b57d2df991bcaa6bf34ddb7047c44a7/482c467934bbc482c902/scale-dec-168x168.png",
+            "explanation": "Исправлена раскладка",
+            "mechanism": "layout",
+            "sources": []
+          },
+          {
+            "product_key": "group:384577",
+            "name": "Astra Monitoring",
+            "price": 1200.0,
+            "price_label": "1200 ₽",
+            "url": "https://store.softline.ru/astralinux/acam0000000dig000od02-so12-539872/",
+            "picture": "https://img.softline.com/mcf/5a3ba59d9a6574e4063ca900150a27a1/2d9d066b1c8282d9d402/scale-dec-168x168.png",
+            "explanation": "Исправлена раскладка",
+            "mechanism": "layout",
+            "sources": []
+          },
+          {
+            "product_key": "group:393657",
+            "name": "Astra Cloud Platform",
+            "price": 328000.0,
+            "price_label": "328000 ₽",
+            "url": "https://store.softline.ru/astralinux/tcai00000bsdigexpsr00-st12-476472/",
+            "picture": "https://img.softline.com/mcf/e1af39357471d3accfd327006d33d580/d197e65719fa4d198202/scale-dec-168x168.png",
+            "explanation": "Исправлена раскладка",
+            "mechanism": "layout",
+            "sources": []
+          },
+          {
+            "product_key": "group:121231",
+            "name": "Astra Linux Special Edition",
+            "price": 294.0,
+            "price_label": "294 ₽",
+            "url": "https://store.softline.ru/astralinux/tc1000x8600digsktws00-st12sc-531861/",
+            "picture": "https://img.softline.com/mcf/499ac01dd028bf7333f09ee91be01323/620c95f917917620cd02/scale-dec-168x168.png",
+            "explanation": "Исправлена раскладка",
+            "mechanism": "layout",
+            "sources": []
+          },
+          {
+            "product_key": "group:377090",
+            "name": "Astra Configuration Manager",
+            "price": 340.0,
+            "price_label": "340 ₽",
+            "url": "https://store.softline.ru/astralinux/tccm00000stdig000md00-st12-463224/",
+            "picture": "https://img.softline.com/mcf/b908c8353ef090223b2e2f54cd2548ac/2ad2e664705bb2ad3202/scale-dec-168x168.png",
+            "explanation": "Исправлена раскладка",
+            "mechanism": "layout",
+            "sources": []
+          }
+        ]
+      }
+    },
+    {
+      "query": "каспер",
+      "response": {
+        "queries": [
+          {
+            "query": "каспер",
+            "explanation": "Разговорное название",
+            "mechanism": "slang",
+            "sources": [
+              {
+                "source": "https://www.kaspersky.ru/small-business-security/small-office-security",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "slang",
+                "from": "каспер",
+                "to": "vendor:Лаборатория Касперского",
+                "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+                "evidence_status": "proposed",
+                "note": "Proposed vendor slang; identity page does not prove observed usage."
+              }
+            ]
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "3656",
+            "name": "Интернет и Сеть"
+          },
+          {
+            "category_id": "650",
+            "name": "Антивирусы для организаций"
+          },
+          {
+            "category_id": "3775",
+            "name": "Антивирусы для дома"
+          },
+          {
+            "category_id": "687",
+            "name": "Программы для защиты информации"
+          },
+          {
+            "category_id": "121467",
+            "name": "Защита информации для смартфонов"
+          },
+          {
+            "category_id": "62564",
+            "name": "Обучающие программы"
+          },
+          {
+            "category_id": "171505",
+            "name": "Курсы по информационной безопасности"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "group:3655",
+            "name": "Kaspersky Security for xSP",
+            "price": 405.54,
+            "price_label": "405.54 ₽",
+            "url": "https://store.softline.ru/kaspersky/kl5811rqpfw-3617/",
+            "picture": "https://img.softline.com/mcf/30dc4b53642f2baaf69a783f5a184227/36a6a63ce3ed136a7102/scale-dec-168x168.png",
+            "explanation": "Разговорное название",
+            "mechanism": "slang",
+            "sources": [
+              {
+                "source": "https://www.kaspersky.ru/small-business-security/small-office-security",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "slang",
+                "from": "каспер",
+                "to": "vendor:Лаборатория Касперского",
+                "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+                "evidence_status": "proposed",
+                "note": "Proposed vendor slang; identity page does not prove observed usage."
+              }
+            ]
+          },
+          {
+            "product_key": "group:3667",
+            "name": "Kaspersky Anti-Virus for xSP",
+            "price": 216.0,
+            "price_label": "216 ₽",
+            "url": "https://store.softline.ru/kaspersky/kl5111rqpfw-3658/",
+            "picture": "https://img.softline.com/mcf/ef12062f8b1d12b7989bcaf848d7ea79/7288663c916d17288d02/scale-dec-168x168.png",
+            "explanation": "Разговорное название",
+            "mechanism": "slang",
+            "sources": [
+              {
+                "source": "https://www.kaspersky.ru/small-business-security/small-office-security",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "slang",
+                "from": "каспер",
+                "to": "vendor:Лаборатория Касперского",
+                "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+                "evidence_status": "proposed",
+                "note": "Proposed vendor slang; identity page does not prove observed usage."
+              }
+            ]
+          },
+          {
+            "product_key": "group:3707",
+            "name": "Kaspersky Security для почтовых серверов",
+            "price": 308.97,
+            "price_label": "308.97 ₽",
+            "url": "https://store.softline.ru/kaspersky/kl4313ratfq-3829/",
+            "picture": "https://img.softline.com/mcf/0faf32b0ebea3d91567313e06c25b68e/1a658660ce3dd1a65c02/scale-dec-168x168.png",
+            "explanation": "Разговорное название",
+            "mechanism": "slang",
+            "sources": [
+              {
+                "source": "https://www.kaspersky.ru/small-business-security/small-office-security",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "slang",
+                "from": "каспер",
+                "to": "vendor:Лаборатория Касперского",
+                "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+                "evidence_status": "proposed",
+                "note": "Proposed vendor slang; identity page does not prove observed usage."
+              }
+            ]
+          },
+          {
+            "product_key": "group:3723",
+            "name": "Kaspersky Security для интернет-шлюзов",
+            "price": 236.25,
+            "price_label": "236.25 ₽",
+            "url": "https://store.softline.ru/kaspersky/kl4413ratfq-3909/",
+            "picture": "https://img.softline.com/mcf/c6a033477065460fca15abf6bc90ff3f/54a325d31d8ee54a3802/scale-dec-168x168.png",
+            "explanation": "Разговорное название",
+            "mechanism": "slang",
+            "sources": [
+              {
+                "source": "https://www.kaspersky.ru/small-business-security/small-office-security",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "slang",
+                "from": "каспер",
+                "to": "vendor:Лаборатория Касперского",
+                "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+                "evidence_status": "proposed",
+                "note": "Proposed vendor slang; identity page does not prove observed usage."
+              }
+            ]
+          },
+          {
+            "product_key": "group:3804",
+            "name": "Kaspersky Security для систем хранения данных",
+            "price": 333.9,
+            "price_label": "333.9 ₽",
+            "url": "https://store.softline.ru/kaspersky/kl4221ratfq-4103/",
+            "picture": "https://img.softline.com/mcf/c982300aa85dd5e62cb695bb80c9c7a7/319d05d31d8f0319d402/scale-dec-168x168.png",
+            "explanation": "Разговорное название",
+            "mechanism": "slang",
+            "sources": [
+              {
+                "source": "https://www.kaspersky.ru/small-business-security/small-office-security",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "slang",
+                "from": "каспер",
+                "to": "vendor:Лаборатория Касперского",
+                "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+                "evidence_status": "proposed",
+                "note": "Proposed vendor slang; identity page does not prove observed usage."
+              }
+            ]
+          },
+          {
+            "product_key": "group:420525",
+            "name": "Kaspersky DDoS Prevention Certified media Pack Russian Edition",
+            "price": 841.41,
+            "price_label": "841.41 ₽",
+            "url": "https://store.softline.ru/kaspersky/kl8073rmzzz-4327/",
+            "picture": "https://img.softline.com/mcf/dab65fa5a7f14e51f92760d1bf730aba/3d7b369296f913d7b801/scale-dec-168x168.jpg",
+            "explanation": "Разговорное название",
+            "mechanism": "slang",
+            "sources": [
+              {
+                "source": "https://www.kaspersky.ru/small-business-security/small-office-security",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "slang",
+                "from": "каспер",
+                "to": "vendor:Лаборатория Касперского",
+                "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+                "evidence_status": "proposed",
+                "note": "Proposed vendor slang; identity page does not prove observed usage."
+              }
+            ]
+          },
+          {
+            "product_key": "group:3935",
+            "name": "Kaspersky Endpoint Security для бизнеса Расширенный",
+            "price": 827.1,
+            "price_label": "827.1 ₽",
+            "url": "https://store.softline.ru/kaspersky/kl4867ratfq-413687/",
+            "picture": "https://img.softline.com/mcf/9e2c9f96fe43047bc84b583a3b036897/0760763986cd10760d01/scale-dec-168x168.jpg",
+            "explanation": "Разговорное название",
+            "mechanism": "slang",
+            "sources": [
+              {
+                "source": "https://www.kaspersky.ru/small-business-security/small-office-security",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "slang",
+                "from": "каспер",
+                "to": "vendor:Лаборатория Касперского",
+                "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+                "evidence_status": "proposed",
+                "note": "Proposed vendor slang; identity page does not prove observed usage."
+              }
+            ]
+          },
+          {
+            "product_key": "group:3953",
+            "name": "Kaspersky Endpoint Security для бизнеса Стандартный",
+            "price": 570.6,
+            "price_label": "570.6 ₽",
+            "url": "https://store.softline.ru/kaspersky/kl4863ratfq-4941/",
+            "picture": "https://img.softline.com/mcf/0113346e4a20f06d867ef95107c665bc/c30df63986bf4c30e601/scale-dec-168x168.jpg",
+            "explanation": "Разговорное название",
+            "mechanism": "slang",
+            "sources": [
+              {
+                "source": "https://www.kaspersky.ru/small-business-security/small-office-security",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "slang",
+                "from": "каспер",
+                "to": "vendor:Лаборатория Касперского",
+                "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+                "evidence_status": "proposed",
+                "note": "Proposed vendor slang; identity page does not prove observed usage."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "query": "криптоп",
+      "response": {
+        "queries": [
+          {
+            "query": "КриптоПро Ключ",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "query": "КриптоПро CSP TLS",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "query": "КриптоПро JCP 2.0",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "query": "КриптоПро JavaCSP",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "query": "КриптоПро PKI-Кластер",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "query": "крипто про",
+            "explanation": "Нормализация названия",
+            "mechanism": "normalization",
+            "sources": [
+              {
+                "source": "https://cryptopro.ru/products/csp",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "alias",
+                "from": "крипто про",
+                "to": "vendor:КриптоПро",
+                "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+                "evidence_status": "proposed",
+                "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+              }
+            ]
+          },
+          {
+            "query": "крипто про csp",
+            "explanation": "Алиас",
+            "mechanism": "alias",
+            "sources": [
+              {
+                "source": "каталог",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "alias",
+                "from": "крипто про csp",
+                "to": "group:22268",
+                "scope": "Group mixes 4.0 and 5.0; preserve explicit version as mandatory SKU constraint.",
+                "evidence_status": "catalog_documented",
+                "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification."
+              }
+            ]
+          },
+          {
+            "query": "КриптоПро",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "687",
+            "name": "Программы для защиты информации"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "group:375232",
+            "name": "КриптоПро Ключ",
+            "price": 11000.0,
+            "price_label": "11000 ₽",
+            "url": "https://store.softline.ru/kripto-pro/-508706/",
+            "picture": "https://img.softline.com/mcf/addabdc3d0c32d9988fdf03a676b4e13/27e7a66224ba127e7d02/scale-dec-168x168.png",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "product_key": "group:385280",
+            "name": "КриптоПро CSP TLS",
+            "price": 20337.0,
+            "price_label": "20337 ₽",
+            "url": "https://store.softline.ru/kripto-pro/-411895/",
+            "picture": "https://img.softline.com/mcf/6cbe0343ab6c72ebb154d9bf88fc8010/e44795d328809e447d02/scale-dec-168x168.png",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "product_key": "group:22211",
+            "name": "КриптоПро JCP 2.0",
+            "price": 525.0,
+            "price_label": "525 ₽",
+            "url": "https://store.softline.ru/kripto-pro/-198103/",
+            "picture": "https://img.softline.com/mcf/e1558796464ae1ca3494a10a7b47cd4a/933615d32721a9336f01/scale-dec-168x168.jpg",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "product_key": "group:385279",
+            "name": "КриптоПро JavaCSP",
+            "price": 12615.0,
+            "price_label": "12615 ₽",
+            "url": "https://store.softline.ru/kripto-pro/-198363/",
+            "picture": "https://img.softline.com/mcf/6cbe0343ab6c72ebb154d9bf88fc8010/e44795d328809e447d02/scale-dec-168x168.png",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "product_key": "group:418900",
+            "name": "КриптоПро PKI-Кластер",
+            "price": 1800000.0,
+            "price_label": "1.8e+06 ₽",
+            "url": "https://store.softline.ru/kripto-pro/-509659/",
+            "picture": "https://img.softline.com/mcf/6cbe0343ab6c72ebb154d9bf88fc8010/e44795d328809e447d02/scale-dec-168x168.png",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "product_key": "group:22181",
+            "name": "Программа КриптоПро TSP",
+            "price": 450.0,
+            "price_label": "450 ₽",
+            "url": "https://store.softline.ru/kripto-pro/-458213/",
+            "picture": "https://img.softline.com/mcf/8a2d02ddf71940aedca3bf86b856229c/111a85d3280ff111ae02/scale-dec-168x168.png",
+            "explanation": "Нормализация названия",
+            "mechanism": "normalization",
+            "sources": [
+              {
+                "source": "https://cryptopro.ru/products/csp",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "alias",
+                "from": "крипто про",
+                "to": "vendor:КриптоПро",
+                "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+                "evidence_status": "proposed",
+                "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+              }
+            ]
+          },
+          {
+            "product_key": "group:22268",
+            "name": "Программа КриптоПро CSP 5.0",
+            "price": 1476.0,
+            "price_label": "1476 ₽",
+            "url": "https://store.softline.ru/kripto-pro/-197905/",
+            "picture": "https://img.softline.com/mcf/d49ffc5c73efa803ce946a44af21be99/ce8e763bfac8bce8ee02/scale-dec-168x168.png",
+            "explanation": "Нормализация названия",
+            "mechanism": "normalization",
+            "sources": [
+              {
+                "source": "https://cryptopro.ru/products/csp",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "alias",
+                "from": "крипто про",
+                "to": "vendor:КриптоПро",
+                "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+                "evidence_status": "proposed",
+                "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+              }
+            ]
+          },
+          {
+            "product_key": "group:167189",
+            "name": "Программа КриптоПро NGate",
+            "price": 2037.0,
+            "price_label": "2037 ₽",
+            "url": "https://store.softline.ru/kripto-pro/-411876/",
+            "picture": "https://img.softline.com/mcf/b7d9299f658240111871ad224d1e0e8b/0980c5d3273b30981101/scale-dec-168x168.jpg",
+            "explanation": "Нормализация названия",
+            "mechanism": "normalization",
+            "sources": [
+              {
+                "source": "https://cryptopro.ru/products/csp",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "alias",
+                "from": "крипто про",
+                "to": "vendor:КриптоПро",
+                "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+                "evidence_status": "proposed",
+                "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "query": "мдае",
+      "response": {
+        "queries": [
+          {
+            "query": "мдаемон",
+            "explanation": "Транслитерация",
+            "mechanism": "translit",
+            "sources": [
+              {
+                "source": "https://mdaemon.com/pages/about-us",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "alias",
+                "from": "мдаемон",
+                "to": "family:MDaemon",
+                "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+                "evidence_status": "proposed",
+                "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+              }
+            ]
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "1267",
+            "name": "Почтовые клиенты"
+          },
+          {
+            "category_id": "7413",
+            "name": "Почтовые утилиты"
+          },
+          {
+            "category_id": "687",
+            "name": "Программы для защиты информации"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "group:16940",
+            "name": "MDaemon Messaging Server",
+            "price": 23903.0,
+            "price_label": "23903 ₽",
+            "url": "https://store.softline.ru/alt-n-technologies-ltd/-19585/",
+            "picture": "https://img.softline.com/mcf/f79250979126662e5a257baddaf2650a/138f95d31d983138fe01/scale-dec-168x168.jpg",
+            "explanation": "Транслитерация",
+            "mechanism": "translit",
+            "sources": [
+              {
+                "source": "https://mdaemon.com/pages/about-us",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "alias",
+                "from": "мдаемон",
+                "to": "family:MDaemon",
+                "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+                "evidence_status": "proposed",
+                "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+              }
+            ]
+          },
+          {
+            "product_key": "group:17104",
+            "name": "MDaemon ActiveSync",
+            "price": 15465.0,
+            "price_label": "15465 ₽",
+            "url": "https://store.softline.ru/alt-n-technologies-ltd/-359907/",
+            "picture": "https://img.softline.com/mcf/c9eecc0c8ef37e11f1145962d5e63fdd/293955d31d9842939a02/scale-dec-168x168.png",
+            "explanation": "Транслитерация",
+            "mechanism": "translit",
+            "sources": [
+              {
+                "source": "https://mdaemon.com/pages/about-us",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "alias",
+                "from": "мдаемон",
+                "to": "family:MDaemon",
+                "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+                "evidence_status": "proposed",
+                "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+              }
+            ]
+          },
+          {
+            "product_key": "group:394683",
+            "name": "MDaemon",
+            "price": 47808.0,
+            "price_label": "47808 ₽",
+            "url": "https://store.softline.ru/alt-n-technologies-ltd/-477682/",
+            "picture": "https://img.softline.com/mcf/1a5801b6a255a897dbeffa1665d7720f/cad13659fe2bbcad1902/scale-dec-168x168.png",
+            "explanation": "Транслитерация",
+            "mechanism": "translit",
+            "sources": [
+              {
+                "source": "https://mdaemon.com/pages/about-us",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "alias",
+                "from": "мдаемон",
+                "to": "family:MDaemon",
+                "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+                "evidence_status": "proposed",
+                "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+              }
+            ]
+          },
+          {
+            "product_key": "group:367165",
+            "name": "Mdaemon Antivirus",
+            "price": 30560.0,
+            "price_label": "30560 ₽",
+            "url": "https://store.softline.ru/alt-n-technologies-ltd/-477892/",
+            "picture": "https://img.softline.com/mcf/1a5801b6a255a897dbeffa1665d7720f/cad13659fe2bbcad1902/scale-dec-168x168.png",
+            "explanation": "Транслитерация",
+            "mechanism": "translit",
+            "sources": [
+              {
+                "source": "https://mdaemon.com/pages/about-us",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "alias",
+                "from": "мдаемон",
+                "to": "family:MDaemon",
+                "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+                "evidence_status": "proposed",
+                "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "query": "серв",
+      "response": {
+        "queries": [
+          {
+            "query": "Сервер INFERIT RS108 R1G2D24/1x4216/2x16GB/4x240GB/9361-8i/2x800W",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "query": "Сервер INFERIT RS108 R1G2D24/2x4216/2x16GB/2x240GB/9361-8i/2x800W",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "query": "Сервер INFERIT RS108 R1G3D32/4314/1x16GB/2x1TB/9361-8i/4x1GbE/2x1200W",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "query": "Сервер INFERIT RS212 R1G3D32/2x6346/32x64GB/12x900GB/9361-8i/2х1600W",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "query": "Сервер INFERIT RS108 R1G3D32/2x4314/2x16GB/2x1TB/9361-8i/4x1GbE/2x1200W",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "query": "Сервер INFERIT RS110 R1G2D24/2x4216/4x32GB/2x960GB/6x1.8ТB/9361-8i/2x800W",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "query": "Сервер INFERIT RS212 R1G2D24R1/2x4216/8x32GB/2x960GB/6x2.4ТB/9361-8i/2x1200W",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "query": "сервер",
+            "explanation": "Алиас",
+            "mechanism": "alias",
+            "sources": [
+              {
+                "source": "каталог",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "alias",
+                "from": "сервер",
+                "to": "category:servers",
+                "scope": "Complete rack/micro servers only; exclude chassis, options, parts and software.",
+                "evidence_status": "brief_supplied",
+                "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+              }
+            ]
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "86563",
+            "name": "Rack-серверы"
+          },
+          {
+            "category_id": "category:servers",
+            "name": "сервер"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "url:https://store.softline.ru/inferit/ifs-00912-542029/",
+            "name": "Сервер INFERIT RS108 R1G2D24/1x4216/2x16GB/4x240GB/9361-8i/2x800W",
+            "price": 1057007.0,
+            "price_label": "1.05701e+06 ₽",
+            "url": "https://store.softline.ru/inferit/ifs-00912-542029/",
+            "picture": "https://img.softline.com/mcf/ebce864eff0da7cfd2ce18be2e8cc26b/1829d666a803f182a302/scale-dec-168x168.png",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "product_key": "url:https://store.softline.ru/inferit/ifs-00908-542027/",
+            "name": "Сервер INFERIT RS108 R1G2D24/2x4216/2x16GB/2x240GB/9361-8i/2x800W",
+            "price": 1100488.0,
+            "price_label": "1.10049e+06 ₽",
+            "url": "https://store.softline.ru/inferit/ifs-00908-542027/",
+            "picture": "https://img.softline.com/mcf/ebce864eff0da7cfd2ce18be2e8cc26b/1829d666a803f182a302/scale-dec-168x168.png",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "product_key": "url:https://store.softline.ru/inferit/ifs-00888-542032/",
+            "name": "Сервер INFERIT RS108 R1G3D32/4314/1x16GB/2x1TB/9361-8i/4x1GbE/2x1200W",
+            "price": 1088000.0,
+            "price_label": "1.088e+06 ₽",
+            "url": "https://store.softline.ru/inferit/ifs-00888-542032/",
+            "picture": "https://img.softline.com/mcf/ebce864eff0da7cfd2ce18be2e8cc26b/1829d666a803f182a302/scale-dec-168x168.png",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "product_key": "url:https://store.softline.ru/inferit/ifs-00909-542026/",
+            "name": "Сервер INFERIT RS212 R1G3D32/2x6346/32x64GB/12x900GB/9361-8i/2х1600W",
+            "price": 4460000.0,
+            "price_label": "4.46e+06 ₽",
+            "url": "https://store.softline.ru/inferit/ifs-00909-542026/",
+            "picture": "https://img.softline.com/mcf/35583e3008f4990d29255684cc7a2308/a1f38634fe233a1f3d02/scale-dec-168x168.png",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "product_key": "url:https://store.softline.ru/inferit/ifs-00886-542031/",
+            "name": "Сервер INFERIT RS108 R1G3D32/2x4314/2x16GB/2x1TB/9361-8i/4x1GbE/2x1200W",
+            "price": 1408450.0,
+            "price_label": "1.40845e+06 ₽",
+            "url": "https://store.softline.ru/inferit/ifs-00886-542031/",
+            "picture": "https://img.softline.com/mcf/ebce864eff0da7cfd2ce18be2e8cc26b/1829d666a803f182a302/scale-dec-168x168.png",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "product_key": "url:https://store.softline.ru/inferit/ifs-00911-542028/",
+            "name": "Сервер INFERIT RS110 R1G2D24/2x4216/4x32GB/2x960GB/6x1.8ТB/9361-8i/2x800W",
+            "price": 1642757.0,
+            "price_label": "1.64276e+06 ₽",
+            "url": "https://store.softline.ru/inferit/ifs-00911-542028/",
+            "picture": "https://img.softline.com/mcf/ebce864eff0da7cfd2ce18be2e8cc26b/1829d666a803f182a302/scale-dec-168x168.png",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "product_key": "url:https://store.softline.ru/inferit/ifs-00910-542030/",
+            "name": "Сервер INFERIT RS212 R1G2D24R1/2x4216/8x32GB/2x960GB/6x2.4ТB/9361-8i/2x1200W",
+            "price": 6510508.0,
+            "price_label": "6.51051e+06 ₽",
+            "url": "https://store.softline.ru/inferit/ifs-00910-542030/",
+            "picture": "https://img.softline.com/mcf/35583e3008f4990d29255684cc7a2308/a1f38634fe233a1f3d02/scale-dec-168x168.png",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "product_key": "url:https://store.softline.ru/depo/3470s2a-1-438239/",
+            "name": "Rack-сервер DEPO Storm 3470S2A",
+            "price": 1698756.0,
+            "price_label": "1.69876e+06 ₽",
+            "url": "https://store.softline.ru/depo/3470s2a-1-438239/",
+            "picture": "https://img.softline.com/mcf/fd651a19074b58cb09faf2df2e98e170/9d02f6565987f9d03301/scale-dec-168x168.jpg",
+            "explanation": "Алиас",
+            "mechanism": "alias",
+            "sources": [
+              {
+                "source": "каталог",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "alias",
+                "from": "сервер",
+                "to": "category:servers",
+                "scope": "Complete rack/micro servers only; exclude chassis, options, parts and software.",
+                "evidence_status": "brief_supplied",
+                "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "query": "а",
+      "response": {
+        "queries": [
+          {
+            "query": "«АХОВ»",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "query": "«Атлант»",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "query": "АЛЬФА СА",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "query": "АЛЬФА СЭ",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "query": "АСОНИКА",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "query": "АЛЬФА НКУ",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "query": "АСКОМ-ДОК",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "query": "АСУ МС Web",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "2942",
+            "name": "Системы автоматизации"
+          },
+          {
+            "category_id": "5184",
+            "name": "Операционные системы Linux & Unix"
+          },
+          {
+            "category_id": "5768",
+            "name": "Базовые программы"
+          },
+          {
+            "category_id": "241",
+            "name": "Графические редакторы"
+          },
+          {
+            "category_id": "222320",
+            "name": "Российские операционные системы (Импортозамещение)"
+          },
+          {
+            "category_id": "222323",
+            "name": "Российское офисное ПО (Импортозамещение)"
+          },
+          {
+            "category_id": "8983",
+            "name": "Программы для документооборота"
+          },
+          {
+            "category_id": "4742",
+            "name": "Программное обеспечение для контроля доступа"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "group:227752",
+            "name": "«АХОВ»",
+            "price": 54900.0,
+            "price_label": "54900 ₽",
+            "url": "https://store.softline.ru/titanoptima/-274524/",
+            "picture": "https://img.softline.com/mcf/a94c017d88b2213830df69712dae96a6/f031a5e43a6e0f032103/scale-dec-168x168.gif",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "product_key": "group:257153",
+            "name": "«Атлант»",
+            "price": 375.0,
+            "price_label": "375 ₽",
+            "url": "https://store.softline.ru/ituniverse/a03-003-473247/",
+            "picture": "https://img.softline.com/mcf/142a27942f77bfdb289683cf5ccf24ea/0e5325fca422e0e53701/scale-dec-168x168.jpg",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "product_key": "group:46290",
+            "name": "АЛЬФА СА",
+            "price": null,
+            "price_label": "Цена по запросу",
+            "url": "https://store.softline.ru/sapralfa/-47450/",
+            "picture": "https://img.softline.com/mcf/1530a1be37abc5fd300a06d436475fa5/97ad45d32886997ad901/scale-dec-168x168.jpg",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "product_key": "group:46315",
+            "name": "АЛЬФА СЭ",
+            "price": null,
+            "price_label": "Цена по запросу",
+            "url": "https://store.softline.ru/sapralfa/-47468/",
+            "picture": "https://img.softline.com/mcf/1530a1be37abc5fd300a06d436475fa5/97ad45d32886997ad901/scale-dec-168x168.jpg",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "product_key": "group:403084",
+            "name": "АСОНИКА",
+            "price": 180000.0,
+            "price_label": "180000 ₽",
+            "url": "https://store.softline.ru/asonika/-488481/",
+            "picture": "https://img.softline.com/mcf/de0a415e8f275dae227fee925171ffd6/d446e67f60a84d447302/scale-dec-168x168.png",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "product_key": "group:46307",
+            "name": "АЛЬФА НКУ",
+            "price": null,
+            "price_label": "Цена по запросу",
+            "url": "https://store.softline.ru/sapralfa/-47462/",
+            "picture": "https://img.softline.com/mcf/1530a1be37abc5fd300a06d436475fa5/97ad45d32886997ad901/scale-dec-168x168.jpg",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "product_key": "group:180562",
+            "name": "АСКОМ-ДОК",
+            "price": null,
+            "price_label": "Цена по запросу",
+            "url": "https://store.softline.ru/ackom/-214179/",
+            "picture": "https://img.softline.com/mcf/a9547f37f8af178926815b2ce98f8ac7/ad7785d3289e1ad77d02/scale-dec-168x168.png",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "product_key": "group:407393",
+            "name": "АСУ МС Web",
+            "price": 390.0,
+            "price_label": "390 ₽",
+            "url": "https://store.softline.ru/ooo-firma-palitra-system/-493933/",
+            "picture": "https://img.softline.com/mcf/8d7ea8d80b3d80e827aa73a18a2ed60a/84fbf683fdfe984fc502/scale-dec-168x168.png",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      }
+    },
+    {
+      "query": "асрта",
+      "response": {
+        "queries": [
+          {
+            "query": "астра линукс",
+            "explanation": "Исправлена опечатка",
+            "mechanism": "typo",
+            "sources": [
+              {
+                "source": "https://astralinux.ru/os/astra-linux-desktop/",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "alias",
+                "from": "астра линукс",
+                "to": "family:Astra Linux",
+                "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+                "evidence_status": "proposed",
+                "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+              }
+            ]
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "222320",
+            "name": "Российские операционные системы (Импортозамещение)"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "group:121231",
+            "name": "Astra Linux Special Edition",
+            "price": 294.0,
+            "price_label": "294 ₽",
+            "url": "https://store.softline.ru/astralinux/tc1000x8600digsktws00-st12sc-531861/",
+            "picture": "https://img.softline.com/mcf/499ac01dd028bf7333f09ee91be01323/620c95f917917620cd02/scale-dec-168x168.png",
+            "explanation": "Исправлена опечатка",
+            "mechanism": "typo",
+            "sources": [
+              {
+                "source": "https://astralinux.ru/os/astra-linux-desktop/",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "alias",
+                "from": "астра линукс",
+                "to": "family:Astra Linux",
+                "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+                "evidence_status": "proposed",
+                "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "query": "anydsek",
+      "response": {
+        "queries": [
+          {
+            "query": "AnyDesk",
+            "explanation": "Исправлена опечатка",
+            "mechanism": "typo",
+            "sources": []
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "327030",
+            "name": "Другие решения удаленного доступа"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "group:306539",
+            "name": "AnyDesk",
+            "price": 24586.0,
+            "price_label": "24586 ₽",
+            "url": "https://store.softline.ru/anydesk/-494431/",
+            "picture": "https://img.softline.com/mcf/75a5d1ac864b50385bddd2b472392dfe/8d63d64ad59e78d64302/scale-dec-168x168.png",
+            "explanation": "Исправлена опечатка",
+            "mechanism": "typo",
+            "sources": []
+          }
+        ]
+      }
+    },
+    {
+      "query": "вин",
+      "response": {
+        "queries": [
+          {
+            "query": "винда",
+            "explanation": "Разговорное название",
+            "mechanism": "slang",
+            "sources": [
+              {
+                "source": "каталог",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "slang",
+                "from": "винда",
+                "to": "category:windows-os",
+                "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+                "evidence_status": "brief_supplied",
+                "note": "SPEC F2; no observed usage frequency or edition preference claimed."
+              }
+            ]
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "category:windows-os",
+            "name": "винда"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "group:2749",
+            "name": "Операционная система Microsoft Windows MultiPoint Server Premium",
+            "price": null,
+            "price_label": "Цена по запросу",
+            "url": "https://store.softline.ru/microsoft/v7j-01087-235594/",
+            "picture": "https://img.softline.com/mcf/e547bcd25c7f166ac2827ef465dc3086/49c6b5f758e9d49c7001/scale-dec-168x168.jpg",
+            "explanation": "Разговорное название",
+            "mechanism": "slang",
+            "sources": [
+              {
+                "source": "каталог",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "slang",
+                "from": "винда",
+                "to": "category:windows-os",
+                "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+                "evidence_status": "brief_supplied",
+                "note": "SPEC F2; no observed usage frequency or edition preference claimed."
+              }
+            ]
+          },
+          {
+            "product_key": "group:161826",
+            "name": "Операционная система Microsoft Windows Server Essentials 2019",
+            "price": null,
+            "price_label": "Цена по запросу",
+            "url": "https://store.softline.ru/microsoft/g3s-01259-192198/",
+            "picture": "https://img.softline.com/mcf/6ebcc30e769a1c992b6048de7dcb21ae/5281e5d326f6c5282302/scale-dec-168x168.png",
+            "explanation": "Разговорное название",
+            "mechanism": "slang",
+            "sources": [
+              {
+                "source": "каталог",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "slang",
+                "from": "винда",
+                "to": "category:windows-os",
+                "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+                "evidence_status": "brief_supplied",
+                "note": "SPEC F2; no observed usage frequency or edition preference claimed."
+              }
+            ]
+          },
+          {
+            "product_key": "group:3564",
+            "name": "Microsoft Windows 10 Enterprise",
+            "price": null,
+            "price_label": "Цена по запросу",
+            "url": "https://store.softline.ru/microsoft/kv3-00254-buyout-109099/",
+            "picture": "https://img.softline.com/mcf/4288ae094cff38dc2fe5cd309d68f4e1/e18fd5d327ea1e190101/scale-dec-168x168.jpg",
+            "explanation": "Разговорное название",
+            "mechanism": "slang",
+            "sources": [
+              {
+                "source": "каталог",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "slang",
+                "from": "винда",
+                "to": "category:windows-os",
+                "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+                "evidence_status": "brief_supplied",
+                "note": "SPEC F2; no observed usage frequency or edition preference claimed."
+              }
+            ]
+          },
+          {
+            "product_key": "group:24361",
+            "name": "Microsoft Windows E3 (Open Value)",
+            "price": null,
+            "price_label": "Цена по запросу",
+            "url": "https://store.softline.ru/microsoft/kv3-00294-28274/",
+            "picture": "https://img.softline.com/mcf/f1131c76d03ef6bc38bef9a82b5b8f47/47a2c5d327ea247a3102/scale-dec-168x168.png",
+            "explanation": "Разговорное название",
+            "mechanism": "slang",
+            "sources": [
+              {
+                "source": "каталог",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "slang",
+                "from": "винда",
+                "to": "category:windows-os",
+                "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+                "evidence_status": "brief_supplied",
+                "note": "SPEC F2; no observed usage frequency or edition preference claimed."
+              }
+            ]
+          },
+          {
+            "product_key": "group:65851",
+            "name": "Операционная система Microsoft Windows 10 Enterprise (CSP)",
+            "price": null,
+            "price_label": "Цена по запросу",
+            "url": "https://store.softline.ru/microsoft/aaa-68732-234978/",
+            "picture": "https://img.softline.com/mcf/1bf00c4cb39d46cb1ee1b7e45ab11da6/438a3605a2008438a802/scale-dec-168x168.png",
+            "explanation": "Разговорное название",
+            "mechanism": "slang",
+            "sources": [
+              {
+                "source": "каталог",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "slang",
+                "from": "винда",
+                "to": "category:windows-os",
+                "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+                "evidence_status": "brief_supplied",
+                "note": "SPEC F2; no observed usage frequency or edition preference claimed."
+              }
+            ]
+          },
+          {
+            "product_key": "group:161664",
+            "name": "Операционная система Microsoft Windows Server Standard",
+            "price": null,
+            "price_label": "Цена по запросу",
+            "url": "https://store.softline.ru/microsoft/9em-00628-235429/",
+            "picture": "https://img.softline.com/mcf/234c1fdef3581e893353a5d6823f8715/33ff564a3d7d133ffc01/scale-dec-168x168.jpg",
+            "explanation": "Разговорное название",
+            "mechanism": "slang",
+            "sources": [
+              {
+                "source": "каталог",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "slang",
+                "from": "винда",
+                "to": "category:windows-os",
+                "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+                "evidence_status": "brief_supplied",
+                "note": "SPEC F2; no observed usage frequency or edition preference claimed."
+              }
+            ]
+          },
+          {
+            "product_key": "group:281974",
+            "name": "Microsoft Windows Server Datacenter 2022",
+            "price": null,
+            "price_label": "Цена по запросу",
+            "url": "https://store.softline.ru/microsoft/9ea-01285-345105/",
+            "picture": "https://img.softline.com/mcf/a88f908313e5eca6828368dd4a557120/72e9761f0eb0d72e9d01/scale-dec-168x168.jpg",
+            "explanation": "Разговорное название",
+            "mechanism": "slang",
+            "sources": [
+              {
+                "source": "каталог",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "slang",
+                "from": "винда",
+                "to": "category:windows-os",
+                "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+                "evidence_status": "brief_supplied",
+                "note": "SPEC F2; no observed usage frequency or edition preference claimed."
+              }
+            ]
+          },
+          {
+            "product_key": "group:295882",
+            "name": "Microsoft Windows 10 Pro (GGWA)",
+            "price": null,
+            "price_label": "Цена по запросу",
+            "url": "https://store.softline.ru/microsoft/dg7gmgf0cgsh-0005-353874/",
+            "picture": "https://img.softline.com/mcf/64d32d2c73652bf6f1b7e3c81d656c24/86db86206229886dc101/scale-dec-168x168.jpg",
+            "explanation": "Разговорное название",
+            "mechanism": "slang",
+            "sources": [
+              {
+                "source": "каталог",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "slang",
+                "from": "винда",
+                "to": "category:windows-os",
+                "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+                "evidence_status": "brief_supplied",
+                "note": "SPEC F2; no observed usage frequency or edition preference claimed."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "query": "офис",
+      "response": {
+        "queries": [
+          {
+            "query": "офис",
+            "explanation": "Разговорное название",
+            "mechanism": "slang",
+            "sources": [
+              {
+                "source": "каталог",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "slang",
+                "from": "офис",
+                "to": "category:office-suites",
+                "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+                "evidence_status": "brief_supplied",
+                "note": "Office suites/workplace task; do not force Microsoft or a home/family licence."
+              }
+            ]
+          },
+          {
+            "query": "офис 365",
+            "explanation": "Транслитерация",
+            "mechanism": "translit",
+            "sources": [
+              {
+                "source": "https://www.microsoft.com/en-us/microsoft-365",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "alias",
+                "from": "офис 365",
+                "to": "family:Microsoft 365",
+                "scope": "Ambiguous family candidate; keep remaining Office 365 enterprise/education plans distinct. No blanket rename.",
+                "evidence_status": "proposed",
+                "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+              }
+            ]
+          },
+          {
+            "query": "офисные программы",
+            "explanation": "Алиас",
+            "mechanism": "alias",
+            "sources": [
+              {
+                "source": "каталог",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "alias",
+                "from": "офисные программы",
+                "to": "category:office-suites",
+                "scope": "Office suites/workplace task; no specific vendor or Family licence.",
+                "evidence_status": "brief_supplied",
+                "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+              }
+            ]
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "category:office-suites",
+            "name": "офис"
+          },
+          {
+            "category_id": "1145",
+            "name": "Офисные пакеты программ Microsoft Office"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "group:162056",
+            "name": "Microsoft Office Standard for Mac 2021",
+            "price": null,
+            "price_label": "Цена по запросу",
+            "url": "https://store.softline.ru/microsoft/3yf-00264-1894/",
+            "picture": "https://img.softline.com/mcf/1dc8931367b8252df8aaee9d4c3461c5/05ca86182216c05cb101/scale-dec-168x168.jpg",
+            "explanation": "Разговорное название",
+            "mechanism": "slang",
+            "sources": [
+              {
+                "source": "каталог",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "slang",
+                "from": "офис",
+                "to": "category:office-suites",
+                "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+                "evidence_status": "brief_supplied",
+                "note": "Office suites/workplace task; do not force Microsoft or a home/family licence."
+              }
+            ]
+          },
+          {
+            "product_key": "group:161807",
+            "name": "Microsoft Office Professional Plus 2021",
+            "price": null,
+            "price_label": "Цена по запросу",
+            "url": "https://store.softline.ru/microsoft/79p-05729-192189/",
+            "picture": "https://img.softline.com/mcf/cfcc14929aa0ec8df3f41a1b3eb89a7b/17aef6181899c17af601/scale-dec-168x168.jpg",
+            "explanation": "Разговорное название",
+            "mechanism": "slang",
+            "sources": [
+              {
+                "source": "каталог",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "slang",
+                "from": "офис",
+                "to": "category:office-suites",
+                "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+                "evidence_status": "brief_supplied",
+                "note": "Office suites/workplace task; do not force Microsoft or a home/family licence."
+              }
+            ]
+          },
+          {
+            "product_key": "group:161788",
+            "name": "Microsoft Office Standard 2019",
+            "price": null,
+            "price_label": "Цена по запросу",
+            "url": "https://store.softline.ru/microsoft/021-10609-192180/",
+            "picture": "https://img.softline.com/mcf/c1498807dc493d3980a67f2c4e6f88d4/f06be5d326f67f06c401/scale-dec-168x168.jpg",
+            "explanation": "Разговорное название",
+            "mechanism": "slang",
+            "sources": [
+              {
+                "source": "каталог",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "slang",
+                "from": "офис",
+                "to": "category:office-suites",
+                "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+                "evidence_status": "brief_supplied",
+                "note": "Office suites/workplace task; do not force Microsoft or a home/family licence."
+              }
+            ]
+          },
+          {
+            "product_key": "group:24300",
+            "name": "Microsoft Office Professional Plus (Open Value)",
+            "price": null,
+            "price_label": "Цена по запросу",
+            "url": "https://store.softline.ru/microsoft/79p-01699-anniv-225357/",
+            "picture": "https://img.softline.com/mcf/10fdc485784d2cea8f9efe0ec06961dc/13d365d31d9cc13d3c02/scale-dec-168x168.png",
+            "explanation": "Разговорное название",
+            "mechanism": "slang",
+            "sources": [
+              {
+                "source": "каталог",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "slang",
+                "from": "офис",
+                "to": "category:office-suites",
+                "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+                "evidence_status": "brief_supplied",
+                "note": "Office suites/workplace task; do not force Microsoft or a home/family licence."
+              }
+            ]
+          },
+          {
+            "product_key": "group:65743",
+            "name": "Облачная платформа Microsoft 365 Business Basic",
+            "price": null,
+            "price_label": "Цена по запросу",
+            "url": "https://store.softline.ru/microsoft/aaa-10635-115058/",
+            "picture": "https://img.softline.com/mcf/786872a614beba8cfba9d92b8ef385bf/d9fc85ea18918d9fcc02/scale-dec-168x168.png",
+            "explanation": "Разговорное название",
+            "mechanism": "slang",
+            "sources": [
+              {
+                "source": "каталог",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "slang",
+                "from": "офис",
+                "to": "category:office-suites",
+                "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+                "evidence_status": "brief_supplied",
+                "note": "Office suites/workplace task; do not force Microsoft or a home/family licence."
+              }
+            ]
+          },
+          {
+            "product_key": "group:65824",
+            "name": "Microsoft 365 корпоративный (Enterprise)",
+            "price": null,
+            "price_label": "Цена по запросу",
+            "url": "https://store.softline.ru/microsoft/aaa-55233-234976/",
+            "picture": "https://img.softline.com/mcf/5c11722a300a25263e5f36ec46c9a5f7/2b59d641416a32b5a302/scale-dec-168x168.png",
+            "explanation": "Разговорное название",
+            "mechanism": "slang",
+            "sources": [
+              {
+                "source": "каталог",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "slang",
+                "from": "офис",
+                "to": "category:office-suites",
+                "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+                "evidence_status": "brief_supplied",
+                "note": "Office suites/workplace task; do not force Microsoft or a home/family licence."
+              }
+            ]
+          },
+          {
+            "product_key": "group:165034",
+            "name": "Microsoft 365 Family (для семьи)",
+            "price": 11250.0,
+            "price_label": "11250 ₽",
+            "url": "https://store.softline.ru/microsoft/6gq-00084-195981/",
+            "picture": "https://img.softline.com/mcf/2b73533f40f005935df3c5c44f42dbfc/870d6649ac8cc870df02/scale-dec-168x168.png",
+            "explanation": "Разговорное название",
+            "mechanism": "slang",
+            "sources": [
+              {
+                "source": "каталог",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "slang",
+                "from": "офис",
+                "to": "category:office-suites",
+                "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+                "evidence_status": "brief_supplied",
+                "note": "Office suites/workplace task; do not force Microsoft or a home/family licence."
+              }
+            ]
+          },
+          {
+            "product_key": "group:283494",
+            "name": "Microsoft 365 Personal (Персональный)",
+            "price": 9105.0,
+            "price_label": "9105 ₽",
+            "url": "https://store.softline.ru/microsoft/qq2-00004-195982/",
+            "picture": "https://img.softline.com/mcf/b108fac1efe61634b072c0ca94c65ec1/c37e2649ac8f0c37ea02/scale-dec-168x168.png",
+            "explanation": "Разговорное название",
+            "mechanism": "slang",
+            "sources": [
+              {
+                "source": "каталог",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "slang",
+                "from": "офис",
+                "to": "category:office-suites",
+                "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+                "evidence_status": "brief_supplied",
+                "note": "Office suites/workplace task; do not force Microsoft or a home/family licence."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "query": "р7",
+      "response": {
+        "queries": [
+          {
+            "query": "Р7-Офис. Для бизнеса",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "query": "«Р7-Офис» для юридических лиц",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "query": "«Р7-Офис» для высших образовательных учреждений",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "query": "р7 офис",
+            "explanation": "Нормализация названия",
+            "mechanism": "normalization",
+            "sources": [
+              {
+                "source": "https://r7-office.ru/",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "alias",
+                "from": "р7 офис",
+                "to": "family:Р7-Офис",
+                "scope": "Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+                "evidence_status": "proposed",
+                "note": "Proposed interpretation; source supports entity identity, not observed query usage."
+              }
+            ]
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "222323",
+            "name": "Российское офисное ПО (Импортозамещение)"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "group:330399",
+            "name": "Р7-Офис. Для бизнеса",
+            "price": null,
+            "price_label": "Цена по запросу",
+            "url": "https://store.softline.ru/novcommtech/r7dt-rtl-15-1y-be-405988/",
+            "picture": "https://img.softline.com/mcf/1e0bc5ff6208995cf0f9ff6897fe7844/65b48672dad5565b4d01/scale-dec-168x168.jpg",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "product_key": "group:222227",
+            "name": "«Р7-Офис» для юридических лиц",
+            "price": null,
+            "price_label": "Цена по запросу",
+            "url": "https://store.softline.ru/novcommtech/r7dt1y001-267672/",
+            "picture": "https://img.softline.com/mcf/d6bd71e06ec823537898a4ab0ec3f1dd/8bb095df78c618bb1002/scale-dec-168x168.png",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          },
+          {
+            "product_key": "group:222293",
+            "name": "«Р7-Офис» для высших образовательных учреждений",
+            "price": null,
+            "price_label": "Цена по запросу",
+            "url": "https://store.softline.ru/novcommtech/r7ds1y001e-267744/",
+            "picture": "https://img.softline.com/mcf/d6bd71e06ec823537898a4ab0ec3f1dd/8bb095df78c618bb1002/scale-dec-168x168.png",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      }
+    },
+    {
+      "query": "windows ser",
+      "response": {
+        "queries": [
+          {
+            "query": "windows server",
+            "explanation": "Алиас",
+            "mechanism": "alias",
+            "sources": [
+              {
+                "source": "каталог",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "alias",
+                "from": "windows server",
+                "to": "category:server-software",
+                "scope": "Windows Server OS; not hardware mentioning Windows.",
+                "evidence_status": "brief_supplied",
+                "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+              }
+            ]
+          }
+        ],
+        "categories": [
+          {
+            "category_id": "category:server-software",
+            "name": "windows server"
+          }
+        ],
+        "products": [
+          {
+            "product_key": "group:161826",
+            "name": "Операционная система Microsoft Windows Server Essentials 2019",
+            "price": null,
+            "price_label": "Цена по запросу",
+            "url": "https://store.softline.ru/microsoft/g3s-01259-192198/",
+            "picture": "https://img.softline.com/mcf/6ebcc30e769a1c992b6048de7dcb21ae/5281e5d326f6c5282302/scale-dec-168x168.png",
+            "explanation": "Алиас",
+            "mechanism": "alias",
+            "sources": [
+              {
+                "source": "каталог",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "alias",
+                "from": "windows server",
+                "to": "category:server-software",
+                "scope": "Windows Server OS; not hardware mentioning Windows.",
+                "evidence_status": "brief_supplied",
+                "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+              }
+            ]
+          },
+          {
+            "product_key": "group:161664",
+            "name": "Операционная система Microsoft Windows Server Standard",
+            "price": null,
+            "price_label": "Цена по запросу",
+            "url": "https://store.softline.ru/microsoft/9em-00628-235429/",
+            "picture": "https://img.softline.com/mcf/234c1fdef3581e893353a5d6823f8715/33ff564a3d7d133ffc01/scale-dec-168x168.jpg",
+            "explanation": "Алиас",
+            "mechanism": "alias",
+            "sources": [
+              {
+                "source": "каталог",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "alias",
+                "from": "windows server",
+                "to": "category:server-software",
+                "scope": "Windows Server OS; not hardware mentioning Windows.",
+                "evidence_status": "brief_supplied",
+                "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+              }
+            ]
+          },
+          {
+            "product_key": "group:281974",
+            "name": "Microsoft Windows Server Datacenter 2022",
+            "price": null,
+            "price_label": "Цена по запросу",
+            "url": "https://store.softline.ru/microsoft/9ea-01285-345105/",
+            "picture": "https://img.softline.com/mcf/a88f908313e5eca6828368dd4a557120/72e9761f0eb0d72e9d01/scale-dec-168x168.jpg",
+            "explanation": "Алиас",
+            "mechanism": "alias",
+            "sources": [
+              {
+                "source": "каталог",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "alias",
+                "from": "windows server",
+                "to": "category:server-software",
+                "scope": "Windows Server OS; not hardware mentioning Windows.",
+                "evidence_status": "brief_supplied",
+                "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+              }
+            ]
+          },
+          {
+            "product_key": "group:294539",
+            "name": "Microsoft Windows Server Essentials 2022",
+            "price": null,
+            "price_label": "Цена по запросу",
+            "url": "https://store.softline.ru/microsoft/g3s-01361-360283/",
+            "picture": "https://img.softline.com/mcf/2a369c6bd12361dd9d795ebe0f466f85/24e0261effcd324e0a01/scale-dec-168x168.jpg",
+            "explanation": "Алиас",
+            "mechanism": "alias",
+            "sources": [
+              {
+                "source": "каталог",
+                "date": "2026-11-26",
+                "verified_by": "agent:A-1010",
+                "relation": "alias",
+                "from": "windows server",
+                "to": "category:server-software",
+                "scope": "Windows Server OS; not hardware mentioning Windows.",
+                "evidence_status": "brief_supplied",
+                "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "query": "max patrol vm",
+      "response": {
+        "queries": [],
+        "categories": [],
+        "products": []
+      }
+    },
+    {
+      "query": "maxpatrol vm",
+      "response": {
+        "queries": [],
+        "categories": [],
+        "products": []
+      }
+    },
+    {
+      "query": "Astra Linux Common Edition",
+      "response": {
+        "queries": [],
+        "categories": [],
+        "products": []
+      }
+    },
+    {
+      "query": "",
+      "response": {
+        "queries": [],
+        "categories": [],
+        "products": []
+      }
+    },
+    {
+      "query": "   ",
+      "response": {
+        "queries": [],
+        "categories": [],
+        "products": []
+      }
+    },
+    {
+      "query": "☃??",
+      "response": {
+        "queries": [],
+        "categories": [],
+        "products": []
+      }
+    },
+    {
+      "query": "рецепт торта",
+      "response": {
+        "queries": [],
+        "categories": [],
+        "products": []
+      }
+    },
+    {
+      "query": "<script>alert(1)</script>",
+      "response": {
+        "queries": [],
+        "categories": [],
+        "products": []
+      }
+    },
+    {
+      "query": "коммутатор на 48 портов",
+      "response": {
+        "queries": [],
+        "categories": [],
+        "products": []
+      }
+    },
+    {
+      "query": "microsoft 365 business premium",
+      "response": {
+        "queries": [],
+        "categories": [],
+        "products": []
+      }
+    }
+  ]
+}

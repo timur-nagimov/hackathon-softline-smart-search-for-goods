@@ -6,6 +6,7 @@ import os
 import re
 import subprocess
 import sys
+from html import unescape
 from pathlib import Path
 
 import pytest
@@ -235,3 +236,44 @@ def test_pitch_scenario_and_evidence_links():
         for target in re.findall(r"\]\(([^)]+)\)", text):
             if "://" not in target:
                 assert (path.parent / target.split("#")[0]).exists(), target
+
+
+def test_published_pitch_matches_real_reports_and_analytics():
+    """Published claims use the actual pinned reports, including failed coverage."""
+    report = json.loads((ROOT / "reports/metrics.json").read_text())
+    pitch = (ROOT / "docs/pitch.md").read_text()
+    readme = (ROOT / "README.md").read_text()
+    html = unescape((ROOT / "reports/analytics.html").read_text())
+    split = report["quality"]["datasets"]["v1"]["splits"]["test"]
+    for label, key in (("Hit@1", "hit_at_1"), ("success@4", "recall_at_4"),
+                       ("Пустая выдача", "empty_rate")):
+        engine = split["systems"]["engine"]["aggregate"]
+        naive = split["systems"]["naive"]["aggregate"]
+        assert (f"| {label} (n={engine['denominators'][key]}) | "
+                f"{naive[key]:.6f} | {engine[key]:.6f} |") in pitch
+    assert report["quality_sha256"] in pitch and report["quality_sha256"] in html
+    challenge = report["quality"]["datasets"]["challenge"]["splits"]["test"]
+    intent = challenge["systems"]["engine"]["aggregate"]["intent_accuracy"]
+    assert f"{intent:.6f}" in pitch and "**провал**" in pitch
+    assert split["systems"]["website"]["aggregate"]["counts"]["observed"] == 0
+    for doc in (pitch, readme):
+        assert "0/169" in doc and "e2db485" in doc and "T-1155/1156/1157" in doc
+    for key, count, denominator, unit in (
+        ("large_families", 6, 12538, "products"),
+        ("unknown_price_variants", 80269, 136040, "variant_rows"),
+        ("all_unknown_price_products", 2656, 12538, "products"),
+        ("category_anomalies", 5, 12538, "products"),
+    ):
+        assert (f"<td>{key}</td><td>{count}</td><td>{denominator}</td>"
+                f"<td>{unit}</td>") in html
+        assert str(count) in pitch and str(denominator) in pitch
+    assert "DEPO Race ST918" in pitch and "DEPO Race ST918" in html
+    for value in ("55771", "404346.8391133385", "63100", "12130405.17",
+                  "24260810.35", "30326012.93", "60652025.87",
+                  "121304051.73"):
+        assert value in pitch and value in html
+    assert "это не средний чек" in pitch
+    assert "Модель не доказывает причинный рост" in pitch
+    # Dated ledger references must not turn old missing-module observations into current claims.
+    assert "T-1140" in readme and "fde8ab3" in readme and "N11–N15" in readme
+    assert "26.11.2026 12:03 UTC" in readme

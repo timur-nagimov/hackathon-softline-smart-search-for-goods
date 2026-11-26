@@ -1,174 +1,214 @@
 # Requirement evidence ledger
 
-Initial snapshot: **2026-11-26 12:03 UTC**, refreshed after the required main merge
-on the same date. Requirement authority: [SPEC §§0–7](../SPEC.md).
-Initial checked main: `0a07f1b3aac31db1bc9db4884454aa8c0f5f54c4` (T-1001 skeleton).
-Latest checked main: `9bad5ea` (T-1003 vocabulary and T-1017 ownership curation merged).
-This is a dated snapshot, not a live board. T-1019 owns updates to this ledger and
-[organiser Q&A](qa.md); later changes require this owner or a follow-up task.
-T-1015 owns final README, pitch and their documentation consistency test.
+Demo check T-1027, **2026-11-26**. Authority: [SPEC §§0–7](../SPEC.md);
+the reference appendices after §7 add no requirements.
+Initial clean checkout:
+`f4e5df38fe84da95470e3c95e1cf1777084bf7a2` (main, 12:11 UTC).
+Final checked HEAD after required main merge:
+`06a3546d7d7425a99b5719aea6a99ca29fec4327`, incorporating main
+`2a4955c0392727b27a6c226552f69116c77e8800`, **2026-11-26 12:19 UTC**.
+Browser recapture: **12:19 UTC**, exact timestamps and HEAD in
+[demo observations](qa/2026-11-26-1207/demo-observations.json).
+T-1027 is explicitly authorized to refresh T-1019's ledger; Q&A remains owned
+by its assigned task and is unchanged. This document is a dated snapshot.
 
-## Reading the evidence
+**working** means the stated scope was observed here; **broken** means an
+available entry point failed required behavior; **missing** means implementation
+or required evidence is absent. A partial foundation does not complete its feature
+or acceptance criterion. Task state and independent behavior verification are
+separate: merged means present in this checkout, not independently proven complete.
+No full product AC is working yet. No search-quality or full-index latency score
+has been measured. Optional features marked missing do not block mandatory ACs.
 
-- **Verified** means observed locally on the checked revision, with the command and
-  result below. It does not mean an entire acceptance criterion is complete.
-- **Pending** means required behavior has no verified implementation in this revision.
-  A task assigned, submitted or reported passing elsewhere is not working evidence here.
-- **Blocked** identifies a dependency or unavailable external evidence. Task board
-  dependency status is distinct from an impossible requirement.
+## Revision and evidence history
 
-Sources for ownership/status: agflow `get_goal`, `list_tasks`, `get_task T-1002` and
-`get_task T-1016`, read on the snapshot date, fetched `origin/main`, and lead update
-#1095 received during drafting. That update reports T-1002/T-1004 submitted and
-T-1003/T-1005 under review; these reports do not change locally verified evidence.
-No full product AC is verified yet. Foundation and vocabulary data checks are verified;
-query interpretation and ranking remain unbuilt.
-
-## Observed foundation
-
-| Evidence | Command run from repository root | Observed result and limit |
+| Evidence | Revision / command | Observation and limit |
 | --- | --- | --- |
-| E1 | `bash scripts/check.sh` | Ruff passed; **25 passed in 9.19s**, Python 3.15.0, offline/no-sync. These are skeleton tests, using explicitly synthetic catalogue objects. They cover model round trips, repeated parameters, price validation, paths, scripts, FTS5 availability and one-shot landing HTTP. No real-feed search quality or latency measured. |
-| E2 | `bash scripts/demo.sh --smoke` | Exit 0; `HTTP/1.0 200 OK`, Russian landing page and scenario printed once, no server left running. Page explicitly says search/catalogue come next. This is not the F7 search UI or AC-11 endpoint evidence. |
-| E3 | `git rev-parse HEAD origin/main` | Both equal the checked main revision above before these documentation changes. Only T-1001 is merged on the board at this snapshot. |
-| E4 | After `git fetch origin main` and `git merge origin/main`: `bash scripts/check.sh` | Ruff passed; **71 passed in 0.96s** (25 skeleton + 46 vocabulary data-contract cases). T-1003 files and T-1017 curation now merged. Offline checks validate typed/directed provenance, evidence-status distinctions and vocabulary integrity; they do not reverify live sources or prove query/ranking behavior. |
+| E1, historical | Initial T-1019 check at `0a07f1b3aac31db1bc9db4884454aa8c0f5f54c4`: `bash scripts/check.sh` | 25 passed in 9.19s; skeleton models, prices, paths, FTS5 and landing only. Synthetic catalogue objects, no search quality. |
+| E2, historical | Same initial skeleton: `bash scripts/demo.sh --smoke` | HTTP/1.0 200 OK; planned scenario, no search controls. |
+| E3, historical | Initial `git rev-parse HEAD origin/main` | Both were `0a07f1b3aac31db1bc9db4884454aa8c0f5f54c4`; only T-1001 was merged **at that initial snapshot**. E3 is not evidence about later main `9bad5ea` or this demo's HEAD. |
+| E4, historical | T-1019 refresh at `9bad5ea`: `bash scripts/check.sh` | 71 passed in 0.96s, including 46 vocabulary checks. T-1003 and T-1017 merged; no runtime query behavior established. |
+| E5, this demo | At `f4e5df3`: `bash scripts/install.sh`, `bash scripts/check.sh`, `bash scripts/demo.sh --smoke` | Locked install exit 0; ruff passed; **149 passed in 9.32s**, Python 3.15.0; smoke exit 0. Tests cover foundation, fixture tooling, vocabulary, frozen corpus, baseline safety and recommendation data. They do not implement search. |
+| E6, this demo | [One-shot Playwright capture](qa/2026-11-26-1207/capture_demo.py), launches real `bash scripts/demo.sh --host 127.0.0.1 --port 0` | Eight screenshots, 55 endpoint probes, all search/suggest probes 404. `/` is a landing page with zero inputs/buttons; `/?q=сервер` ignores the query. Server stopped and reaped. |
+| E7, this demo | [CLI observations](qa/2026-11-26-1207/cli-observations.json), generated by [probe](qa/2026-11-26-1207/probe_cli.py) | `search.build`, `search.eval`, `search.bench`, `search.analytics` each exit 1: module absent. Invalid port exits 2 with argparse explanation. Fixture validator and baseline CLI help exit 0; help is not proof of genuine imported responses. |
+| E8, this demo | Parse committed XML/CSV and independently hash bytes (E7) | Fixture: 2,263 offers, 337 categories, 4,213,999 bytes, SHA256 `33f98a92f94d4fa871f8dc2ee99bbfda8f709eef32926c0d96cf9b1c2c99f678`, matching provenance. Corpus: 635 rows, dev 466/test 169, SHA256 `c8f7c5f369a0f205c0f1249d47795555e2fd85c5c251f5383abcd9296884239c`. No production index inferred from these counts. |
+| E9, this demo | At 12:18 UTC: `bash scripts/fetch_data.sh`; fixture CLI replay on full downloaded feed; `uv run --offline --no-sync python scripts/generate_queries.py --check --catalog data/feed.xml` | Real fetch exit 0: 291,988,701 bytes, 136,040 offers / 9,311 categories; independently hashed source `27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148`. Generated fixture bytes and entire provenance equal committed versions, including omission counts. Corpus check exit 0 with frozen SHA unchanged. [Full-feed evidence](qa/2026-11-26-1207/full-feed-observations.json). Initial sandbox TLS failure resolved on authorized retry. No production index built. |
+| E10, final merge verification | At `06a3546`: `git fetch origin main`, `git merge origin/main`, `bash scripts/check.sh`; `scripts/generate_challenge_queries.py --check`; E6/E7 repeated | Ruff and **173 tests passed in 4.96s**; 70-row supplemental challenge verified. T-1026 actual-XML integrity/corruption tests, T-1016 unavailable-evidence audit and T-1024 challenge/audit are now merged and verified. Browser still eight screenshots / 55 404 probes; build/eval/bench/analytics modules still absent. No server left running. |
 
-The installed dependency/model contracts and planned interfaces are in
-[architecture.md](architecture.md). `products.json` and SQLite FTS5 are contracts,
-not an index already built. Runtime needs no LLM credentials; this is a design
-requirement, not evidence of an implemented query engine.
+The previous ledger was checked at `9bad5ea`. First-parent history since then
+contains T-1002 (`e6645a1`), T-1004 (`69a79eb`), T-1005 (`db2f0fd`),
+T-1019 (`1151a64`) and T-1006 (`f4e5df3`). Reviewed their changes and interfaces:
+fixture/provenance, evaluation labels, baseline acquisition, ledger and recommendation
+data. They add no runtime engine or second search UI. No conflicting or duplicated
+user-facing implementation was observed. Baseline tooling includes the queued-request
+atomic stop regression from `fcb09a7`; recommendation tests resolve real fixture IDs
+and distinguish task complements from certified compatibility.
+The final required main merge additionally brings T-1026 (`f1d416a`),
+T-1016 (`2b7f92e`) and T-1024 (`2a4955c`). Their new tests pass E10;
+they add data/audits, not a runtime search implementation. The challenge preserves
+raw v1 labels and reports separately; product/year relevance does not establish
+selected-SKU compliance (follow-up T-1035).
 
-## Acceptance criteria: observable contract and ownership
+## SPEC §3 acceptance criteria
 
-Owners below are **task IDs**, stable even if the assigned worker changes. Test names
-from SPEC are required/planned checks, not claims those files currently exist.
-
-| Criterion | Planned owner tasks | Required observable input → output | Current evidence / next verification |
+| Criterion | Status | Required observable behavior | Evidence / already assigned work |
 | --- | --- | --- | --- |
-| AC-1 | T-1009; T-1004 labels, T-1007/T-1008 dependencies | All ten §1.2 organiser queries → specified product first, keyed by product identity rather than canonical URL. `кибер бэкап` → first four from category 1033, vendor Киберпротект; `мтс` → МТС Линк products first. | **Pending**, ranking dependency-blocked. Run planned `tests/test_official_queries.py` after implementation; no search outputs observed. |
-| AC-2 | T-1008 + T-1009 | `сервер`, `серверы`, `купить сервер` → top four complete servers, excluding chassis/software. `ПО для сервера`, `windows server`, `серверная лицензия`, `альт сервер` → software. | **Pending**, query/rank dependencies blocked. Future intent/rank tests must inspect product types and full-server categories, not word matches alone. |
-| AC-3 | T-1003 + T-1008 + T-1009; T-1004 labels | `антивирь`, `винда`, `офис`, `мдаемон`, `астра линукс`, `фыекф дштгч`, `каспер`, `крипто про`, `макс патрол`, `кибербэкап`, `анидеск`, `офис 365`, `р7 офис`, `мой офис` → expected product in top four and an explanation naming alias/layout/transliteration/typo mechanism. | **Pending** runtime behavior. T-1003 vocabulary merged and data-contract tests verified (E4); this does not prove top-four retrieval. Future acceptance-tagged corpus tests must check both identity and mechanism. |
-| AC-4 | T-1009 | Every nonempty corpus query and random string → ≥4 distinct real product keys, every card with section and explanation; gibberish → honest «Популярное» section, no exact-match claim. | **Pending**, rank blocked. Future property tests also try novel `жжж-91827?!` and verify deduplication. A catalogue with fewer than four products cannot justify invented rows (shared contract). |
-| AC-5 | T-1008 + T-1009 | `крипто про csp 5.0` → 5.0 variants above 4.0; requested term/device count → matching SKU selected in card, with its price. | **Pending**. Future tests include novel `антивирус на 17 устройств на 2 года` and verify preserved constraints before ranking. Model serialization of constraints alone (E1) does not prove extraction or SKU selection. |
-| AC-6 | T-1006 + T-1010 | `astra linux` → ≥3 related products from ≥2 categories, each source/date; `microsoft office` → МойОфис and Р7-Офис alternatives with reason. All knowledge links resolve to real catalogue products. | **Pending**, recommendation dependencies blocked. Future integrity and recommendation tests must distinguish certified compatibility from task complements. |
-| AC-7 | T-1006 + T-1010 | Valid oldprice > price > 0 or active dated promo → «Акция»; expired/unsupported → hidden. Competitor badge only with equal article/term/device conditions, comparable terms and ≤24h age at demo. | **Pending**. Future gating tests include expired dates, unknown/zero prices and mismatched licence terms; at most six sourced competitor observations. |
-| AC-8 | T-1011 | `аст`, `фыек`, `каспер`, `криптоп`, `мдае`, `серв` → meaningful grouped product/category suggestions with price (unknown price represented honestly); full-index p95 <50ms. | **Pending**, suggestion dependencies blocked. Planned tests plus `uv run python -m search.bench`; fixture timings cannot establish full-index latency. |
-| AC-9 | T-1004 + T-1005 + T-1012; T-1016 acquisition; T-1015 README | Frozen test split → Hit@1 ≥0.80, Recall@4 ≥0.90, empty 0%, ≥4 compliance 100%, intent accuracy ≥0.90; better Hit@1/Recall@4 than both naive and website baselines. README numbers equal generated metrics. | **Blocked** by unbuilt evaluation and missing genuine website evidence. No metrics measured. Planned eval command below; ≥100 genuine test-query website captures are still required, not synthetic/empty responses. |
-| AC-10 | T-1013 | `uv run python -m search.analytics` → `reports/analytics.html` with all five F6 sections, backed by data and explicit financial assumptions. | **Pending**, analytics dependencies blocked. Future section test plus human inspection; no report generated here. |
-| AC-11 | T-1014 | Demo entry point → API/page; `/`, `/search`, `/suggest` respond; page provides site/our-search toggle for same query. | **Pending**, API dependencies blocked. E2 verifies only landing smoke. Future TestClient checks must exercise real endpoints and missing-baseline state. |
-| AC-12 | T-1015; T-1005/T-1016 screenshot | `docs/pitch.md` → genuine «сервер» before screenshot, one solution diagram, five-minute scenario (ten official + five hard queries), before/after metrics, three analytics insights, financial model and next steps. | **Blocked** for screenshot/metrics; pitch pending. Human review required; SPEC's narrative failure example is not a screenshot capture. |
-| AC-13 | T-1001 + T-1002 + T-1003 + T-1005 + T-1006 + T-1015; T-1016 evidence | README → launch in ≤3 commands; fetch script downloads real ignored feed; external snapshots/promos/prices/knowledge carry source/date; robots honored. | **Pending**, foundation partially verified E1/E2. Fetch/provenance tools and final README not merged here. Future source-presence tests and human reproduction/robots review required. |
+| AC-1 | missing | Ten §1.2 queries first by product identity; Кибер Бэкап first four category 1033 / Киберпротект; МТС Линк first. | E6: all ten `/search` calls 404. T-1007/T-1008/T-1009 implement data, understanding and ranking; T-1004 labels are merged. |
+| AC-2 | missing | сервер / серверы / купить сервер → four complete servers; ПО для сервера / windows server / серверная лицензия / альт сервер → software. | E6 probes all seven, no search response. T-1008/T-1009 own behavior; T-1007 supplies type/category fidelity. |
+| AC-3 | missing | Fourteen listed slang/layout/translit/alias cases → expected product top four and mechanism explanation. | E6 probes all fourteen; vocabulary data is working, retrieval is absent. T-1008/T-1009; T-1024 supplements held-out phenomenon evidence. |
+| AC-4 | missing | Every nonempty query → ≥4 distinct real products, section/reason per card; gibberish honestly labelled popular fallback. | E6 includes novel `жжж-91827?!`, recipe, mixed script and HTML-like text: 404, no cards. T-1009. No fabricated fallback or zero-quality metric. |
+| AC-5 | missing | CSP 5.0 ahead of 4.0; term/device requirements choose matching SKU and its price. | E6 includes 17 devices / two years / renewal and Office 2024 / three users. No query engine or cards. T-1008/T-1009; T-1024 challenge merged, T-1035 separately audits selected-SKU licence compliance. |
+| AC-6 | missing | Astra ≥3 related products across ≥2 categories with source/date; Office → МойОфис and Р7 alternatives/reasons; all knowledge endpoints real. | Data portion working: six recommendation integrity tests pass (E5), including genuine category membership. Runtime recommendations missing; T-1010. T-1006 merged. |
+| AC-7 | missing | Promo only for positive feed discount or active evidence; comparison only matching complete fresh conditions, otherwise hidden. | T-1006 data working: external promo/price arrays deliberately empty. No badge renderer/gating yet (T-1010). No live promotion or competitor saving is claimed. |
+| AC-8 | missing | Six listed suggestion prefixes → meaningful product/category groups, prices; full-index p95 <50ms. | All six plus first character, empty and novel symbol prefix return 404 (E6); bench module absent (E7). T-1011. |
+| AC-9 | missing | Frozen test Hit@1 ≥0.80, Recall@4 ≥0.90, empty 0%, ≥4 compliance 100%, intent ≥0.90; beat both baselines; README matches metrics. | Corpus working, evaluator/metrics/README missing (T-1012/T-1038/T-1015); genuine website baseline unavailable (T-1016 audit merged, acquisition T-1036). No scores or full-index timings reported. |
+| AC-10 | missing | `python -m search.analytics` generates HTML with all five F6 sections, visually reviewed. | Module absent, exit 1 (E7); no report screen exists. T-1013. |
+| AC-11 | broken | Demo starts API/page; `/`, `/search`, `/suggest` respond with working UI and same-query site/ours toggle. | Launch and `/` work, but both API routes 404 and page has no controls (E6). Eight screen captures linked below. T-1014 already covers replacement/integration. |
+| AC-12 | missing | Pitch: genuine server-before screenshot, diagram, five-minute ten-official/five-hard-query demo, metrics, three insights, effect model, next steps. | `docs/pitch.md` absent. T-1015 owns pitch, T-1036 genuine screenshot acquisition; current screenshots show our landing/errors only. |
+| AC-13 | missing | README launch ≤3 commands, scripted data download, source/date for all external evidence, robots honored. | Install/demo, real fixture/fetch tooling and provenance are merged (T-1001/T-1002) and independently rerun E9. Source/date data and robots safety checks pass E5/E10. README missing (T-1015); genuine website evidence pending T-1036. |
 
-## Feature coverage and task state
+## SPEC §2 feature requirements
 
-| Feature | Planned owners / board state at snapshot | Required observable behavior and pending evidence |
+Each row groups related clauses; status applies to every clause in that row.
+Working data-only subrequirements are listed separately from missing runtime behavior.
+
+| Feature | Overall status | Owners / scope |
 | --- | --- | --- |
-| F1 index | T-1002 submitted; T-1007 blocked on T-1002 | Streaming full feed → software grouped by group_id, hardware by URL; product/variant fidelity, normalized vendors, category paths, known minimum price/availability. `search.build` writes products.json + search.sqlite3; full-feed build <10min, memory <2GB. Fixture coverage/size and full-feed measurements pending. |
-| F2 understanding | T-1003 merged, data checks verified E4; T-1008 pending implementation | Normalization (case, ё, punctuation, spacing, split/join), morphology, layout/translit, sourced typed relations, thresholded typos with exact-match priority; intent and version/year/term/users/devices/OS/licence constraints. Rules work without optional LLM keys; optional LLM uses schema/timeout/fallback. AC-2/3/5 pending. |
-| F3 ranking | T-1009 blocked on T-1002/1003/1007/1008/1004 | Entity + weighted FTS5 BM25 + fuzzy candidates, explainable exact > alias > typo > FTS > optional semantic scores; products rather than SKUs, honest sections and explanations, ≥4 distinct cards, licence-aware selection. AC-1–5 pending. Embeddings optional and only after measured improvement. |
-| F4 recommendations | T-1006 working; T-1010 blocked on T-1002/1006/1007 | Sourced compatibility; reasoned OS/office/AV/backup, CSP/token, remote-access, backup/storage and scanner/endpoint task bundles; caveated domestic alternatives, safe promos/comparisons. No order-frequency claims without orders. AC-6/7 pending. |
-| F5 suggestions | T-1011 blocked on T-1003/1007/1008 | `/suggest?q=` from first character, corrected layout/typos; separate queries/categories/products, prices/images; full-index p95 <50ms. AC-8 pending. |
-| F6 analytics | T-1013 blocked on T-1007/1012 | Five sections: catalogue defects; query phenomenon/intent distribution; before/after failures with ten case studies; catalogue improvements/unfindable products; financial model using explicit ranges (500 searches/day, 40% failures, 5–10% conversion, feed-based basket assumptions). A model is not measured revenue uplift. AC-10 pending. |
-| F7 demo | T-1014 blocked on T-1007/1009/1010/1011/1005 | FastAPI + unbuilt single page, live suggestions, ≥4 cards, badges/reasons/upsell, genuine cached site toggle; script prints address/scenario. Only landing entry point works (E2); AC-11 pending. |
-| F8 evaluation | T-1004 submitted; T-1005 under review; T-1012 blocked on T-1004/1005/1007/1009/1011; T-1016 blocked | ≥400 labeled queries, ten official + stress/catalogue/generated/slang/category/task/no-answer cases; deterministic generators and frozen hash split before tuning. Hit@1, Recall@4, nDCG@10, MRR, empty/≥4/intent, search/suggest p95 and phenomenon breakdown vs naive + ≥100-test-query site baseline. No generated report or score yet; AC-9 blocked. |
+| F1 index | missing | T-1002 merged fixture/fetch; T-1007 implementing production streaming, product grouping, persistence and build measurements. |
+| F2 understanding | missing | T-1003 merged vocabulary; T-1008 implementing normalization, intent, fuzzy interpretation and constraints. |
+| F3 ranking | missing | T-1009 pending on T-1007/T-1008; no rank entry point. |
+| F4 recommendations | missing | T-1006 merged sourced data; T-1010 pending runtime recommendations and badge gating. |
+| F5 suggestions | missing | T-1011 pending prefix retrieval, groups and full-index benchmark. |
+| F6 analytics | missing | T-1013 pending data/evaluation; no HTML report. |
+| F7 demo | broken | T-1014 API integration / T-1037 UI pending; only T-1001 landing works. |
+| F8 evaluation | missing | T-1004/T-1005/T-1024 merged corpus/tools/challenge; T-1012/T-1038 evaluator/metrics pending; T-1016 missing-evidence audit merged, T-1036 acquisition pending. |
 
-## Data decisions and external evidence gaps
+| Requirement detail | Status | Evidence / owner |
+| --- | --- | --- |
+| F1 lxml.iterparse full-feed processing, memory <2GB and build <10 minutes | missing | No production parser/build module; no resource measurements. T-1007. The fixture tool's XML validation is not production indexing. |
+| F1 software group_id grouping, hardware URL grouping, optional model families | missing | No products built, E7. T-1007; hardware families optional. |
+| F1 product names from category leaf, normalized vendor preserving source, category path and software/hardware/service type | missing | Models exist; transformation not implemented. T-1007. |
+| F1 variants preserve SKU, licence params, version, price, availability, URL; aggregates min price/stock/promo | missing | Model serialization and positive-price tests work E5; no feed-to-product transformation. T-1007. |
+| F1 build CLI → ignored products.json + SQLite FTS5 index | missing | E7 module absent. FTS5 capability tested; capability does not mean an index exists. T-1007. |
+| F2 case/ё/punctuation/hyphen/spacing, join/split, RU↔EN layout/translit, morphology | missing | Vocabulary is data; no normalize/understand modules. T-1008. |
+| F2 typed directed alias/slang/former_name/successor/alternative/compatible_with/complements with source/date/checker; synthetic typos separate | working | T-1003/T-1006 YAML plus provenance/evidence distinctions verified by E5. Schema permits types; no current certified compatible_with claim is invented. Historical names retain scope. |
+| F2 thresholded dictionary fuzzy candidates, exact match priority, historical SKU identity and longer explicit edition/version/OS specificity | missing | No runtime mechanism; T-1008/T-1009. Data provenance cannot prove ranking priority or identity handling. Short organiser aliases must not redirect explicit different identities; raw ancestry remains distinct from inferred semantic scope (standing rule #1162). |
+| F2 product/vendor/hardware/software/task intents using source type/tree | missing | E6 includes hardware/software/task cases; no interpretation. T-1008. |
+| F2 hard version/year/term/users/devices/OS/new-or-renewal before fuzzy/ranking | missing | E6 constraint cases 404. T-1008/T-1009. Serialization is not extraction. |
+| F2 optional JSON-schema LLM with pluggable env provider, timeout, rules fallback and no-key operation | missing | Optional provider absent. Mandatory no-key query runtime also missing, T-1008; installed skeleton itself needs no key. |
+| F3 exact entities, weighted FTS5 BM25 name > vendor > alias > category > description, fuzzy candidates | missing | No candidate retrieval/ranker. T-1009. |
+| F3 explainable exact > alias > typo > FTS > semantic score plus intent, constraints, stock/price components | missing | No scored results. T-1009. Optional embeddings absent and not claimed to improve quality. |
+| F3 product deduplication, nested licence variants, matching SKU/price or price on request | missing | No cards; E6. T-1009/T-1014. |
+| F3 ≥4 distinct products and honest exact/alternative/compatible/popular sections, reason per card | missing | E6 includes novel nonempty/gibberish probes; no results. T-1009. |
+| F4 certified compatibility only from matrix/certificate; no unsupported order-frequency claims | working | Curated data makes no certified-compatibility or frequently-bought claim; integrity tests E5. Runtime enforcement remains missing (T-1010). |
+| F4 five reasoned templates: OS/office/AV/backup, CSP/token, remote access, backup/storage, scanner/endpoint | working | T-1006 YAML has all five task templates, genuine product endpoints and reason/caveat checks E5. These are task suggestions, not certified installations. |
+| F4 Office→МойОфис/Р7; Windows→Astra/РЕД/Альт; TeamViewer/AnyDesk→RuDesktop/RMS; FineReader→ContentReader with caveats | working | T-1006 data checks E5; unavailable FineReader family has no fabricated source product key. Product substitutions are not equivalence guarantees. |
+| F4 runtime alternative for unavailable query, Astra ≥3/≥2 categories and relation source/date/reason display | missing | Recommendation module and UI absent. T-1010/T-1014. |
+| F4 positive oldprice discount or active dated /specials snapshot; expired promos hidden | missing | Arrays empty; data honesty working, runtime eligibility absent. T-1010; T-1029 refreshes defensible evidence. No live promotions independently verified. |
+| F4 ≤6 dated comparisons, equal article/term/devices/comparable conditions, ≤24h age; dated named-store saving, no market-wide cheapest claim | missing | No comparison observations, renderer or gating. T-1010/T-1029; empty prices array is an honest unavailable state. |
+| F5 first-character prefix, layout/typo correction, query/category/product groups, price/image | missing | E6 prefixes all 404; no controls. T-1011. |
+| F5 full-index in-process p95 <50ms | missing | Bench module/index absent. No fixture timing promoted to full-feed measurement. T-1011. |
+| F6.1 catalogue SKU explosion, unknown prices, truncated names, duplicates, misleading branches | missing | Analytics module absent E7; source SPEC statistics are not a generated report. T-1013. |
+| F6.2 phenomena and intent distribution | missing | Corpus exists but no analytical section. T-1013; synthetic corpus distribution must not be called actual demand. |
+| F6.3 naive/site/ours before-after by phenomenon and ten failure case studies | missing | Evaluator/report absent and genuine site baseline unavailable. T-1012/T-1013/T-1036. |
+| F6.4 catalogue alias/description/category improvements and products unfindable by natural query | missing | No report. T-1013. |
+| F6.5 financial ranges: 500 searches/day, 40% failures, 5–10% conversion, feed basket assumptions; model not measured uplift | missing | No generated model. T-1013. Assumptions in SPEC do not establish revenue. |
+| F7 one unbuilt page, live suggestions, ≥4 labelled cards, badges/reasons and upsell | missing | E6 landing has no inputs or buttons. T-1014. |
+| F7 same-query cached-site/our-search toggle | missing | No toggle or genuine cache. T-1014/T-1037/T-1036. Unavailable baseline must remain unavailable, never scored as zero relevance. |
+| F7 demo script launches, prints actual address and scenario, forwards custom host/port and smoke exits | working | E5/E6; ephemeral port startup and one-shot smoke observed; invalid port exits 2. No server left running. |
+| F8 ≥400 labelled queries: expected keys/category, intent, phenomenon, split, rationale | working | E8, 635 rows; corpus tests E5 verify schema/labels. These are curated/generated cases, not customer logs. |
+| F8 all organiser/stress/name/brand/typo/layout/translit/slang/former/category/task/no-answer coverage with deterministic generators | working | Frozen v1 and 24 corpus tests E5; supplemental 70-case challenge merged/verified E10. Manifest documents ambiguous “18 stress” reference as ten organiser plus eight feed-profile cases. |
+| F8 hash/family split, test frozen before tuning; sourced general aliases, no query patches | working | E8 pinned corpus; E5/E10 generator/freeze tests. No rank module exists or tuning performed here. T-1024 challenge/audit merged; preserve raw v1 and report supplements separately. |
+| F8 Hit@1/Recall@4/nDCG@10/MRR/empty/≥4/intent/search+suggest p95 and phenomenon breakdown | missing | Eval and bench absent E7. T-1012. |
+| F8 naive substring baseline and ≥100 frozen-test site responses mapped conservatively by name | missing | Website acquisition/import/audit tools merged and safety tested; no genuine responses or runtime adapter. T-1012/T-1036. |
+| F8 eval CLI prints table/reports/metrics.md; README generated numbers match by test | missing | E7 eval absent; README/report absent. T-1012/T-1015. |
 
-**Fixture projection (T-1002, goal interpretation note, 2026-11-26).** Required
-1,930 organiser SKUs plus 122 hardware SKU XML fragments alone measured 5,079,397
-bytes after formatting compaction, exceeding the 5,000,000-byte cap before metadata.
-The amended task documents a projection: retain every required SKU and meaningful
-original value/attribute, repeated parameter order/units, licence/version/term/seats/OS,
-type/category/price/stock/URL/image/description. Omit only empty leaves and parameter
-values whose stripped casefold is empty or exactly `другое или отсутствует`,
-`не определено`, `не определен`, `не определена`, `не указано`. Record precise
-omission counts, source URL/date/SHA and selection policy in provenance. No DTD/entity
-compression; keep complete original feed unchanged and ignored for production indexing.
+## SPEC §§0–1 and §§4–7 requirements and evidence limits
 
-Owner progress and lead update #1095 report 2,263 projected offers / 4,213,999 bytes, all required scopes,
-and nine tool tests passing. **Reported, not verified/merged in this ledger**; repeat
-generation and provenance review remain pending. Lead reports 204 empty leaves
-and 12,589 placeholder parameters omitted, fixture SHA256
-`33f98a92f94d4fa871f8dc2ee99bbfda8f709eef32926c0d96cf9b1c2c99f678`.
-These reported counts/hash were not independently recomputed here. This decision does not permit
-dropping required SKUs or meaningful data to meet the size cap.
+| Scope | Status | Evidence / assigned next work |
+| --- | --- | --- |
+| §0 semantic search, supported slang/typos, upsell/alternatives/promos and ≥4 products | missing | Covered individually by F2–F4/AC-1–7 above; no runtime search. T-1008/T-1009/T-1010. |
+| §0 live suggestions, cards, reasons, before/after metrics and analyst evidence for pitch | missing | F5–F8/AC-8–12; landing only. T-1011–T-1015. |
+| §1.1 genuine dated feed, ignored raw/index/cache, scripted download; committed ≤5MB fixture | working | T-1002 merged at e6645a1; E8 validates fixture bytes/hash/count; E9 downloads original full feed and reproduces fixture/provenance exactly. No fabricated catalogue rows. |
+| §1.2 ten organiser identities; product-key correctness and real selected SKU URL rather than guessed canonical URL | missing | Corpus labels/data exist; retrieval and URL selection unbuilt. T-1009. |
+| §1.3 robots, ≥2s shared request limit, dated cache, captcha/429 stop, no login/captcha bypass | working | T-1005 tool tests E5 include atomic queued stop and shared limiter. No denied `/search/` request made by this demo. Existing saved robots is not a new live-policy check. |
+| §1.3 genuine website responses/manual fallback, source/date public vendor and compatibility/register evidence | missing | Vocabulary/relation provenance working, genuine site-response cohort absent. No compatibility certificate or register status inferred from generic marketing. T-1036/T-1010. |
+| §4 Python 3.12+/uv/ruff/pytest, required lxml/FastAPI/uvicorn/rapidfuzz/pymorphy3/PyYAML, SQLite FTS5, no external DB/Docker | working | pyproject/lock, E5; tested Python 3.15.0. Runtime skeleton uses stdlib HTTP; actual FastAPI routes are missing (T-1014). No frontend build needed. |
+| §4 source/scripts/data/knowledge/tests layout and offline network-free check | working | Existing owners follow src/search contracts; E5 check offline/no-sync, no test network. Planned modules/reports are explicitly missing above, not hidden by layout compliance. |
+| §4 deterministic fixture includes all target SKU, complete server/laptop/storage scopes, AC-3 and root strata | working | Nine tool tests E5, independent totals/hash E8, full-source generator replay E9; T-1026 independent XML scope/ancestry/membership/corruption audit now merged and passing E10. |
+| §4 optional LLM enrichment cached with llm/date/human verification; runtime rules without key | missing | Optional enrichment absent. No-key runtime rules missing T-1008; no LLM claims made. |
+| §4 optional downloaded-at-build embeddings, no model/network in tests; use only measured improvements | missing | Optional feature absent; no semantic improvement claimed. T-1009 may add only with dev/test evidence. |
+| §5 staged plan, 01.12 18:00 UTC freeze and 02.12 pitch | missing | Future milestones, not completion evidence; implementation pending owners listed above. Deadline recorded, no claim of delivery ahead of checks. |
+| §6 all seven organiser questions retained; unanswered evidence distinguished from received data | working | [qa.md](qa.md) retains all seven, explicitly open. No answers, logs, orders, keys or permissions fabricated or messages sent by this demo. |
+| §7 evaluation/baselines before tuning, every improvement measured, README only generated metrics | missing | Frozen corpus and acquisition precede ranking, but evaluation/metrics/README absent. T-1012/T-1015. |
+| §7 explanation/source/date at every result/relation/badge and honest section labels | missing | Knowledge provenance working; runtime result/badge/section behavior missing. T-1009/T-1010/T-1014. |
+| §7 readable Python, per-rule tests, YAML knowledge, no fabricated popularity/stock/promotions | working | E5 code/data checks; only synthetic tests labelled as such. No product output or commercial claim invented. Future runtime honesty still needs acceptance checks. |
+| §7 obey robots, no captcha/login bypass, minimal dated snapshots | working | Baseline tooling/safety checks E5; E6 only local HTTP. Missing genuine responses remain a visible evidence gap. |
 
-**Evaluation corpus (T-1004).** Lead update #1095 reports a submitted frozen corpus
-of 635 rows, dev 466 / test 169. It is not merged or independently checked here;
-there are no ranking metrics. Corpus size alone does not establish AC-9 quality.
+## Data projection, merged state and remaining external evidence
 
-**Website baseline (T-1005, follow-up T-1016).** Standing rule #1025 and shared
-architecture record live robots checked 2026-11-26 disallowing `/search/` automation.
-This ledger did not independently refetch robots. Do not automate that path or bypass
-captcha/login. Only genuine authorized manually saved responses may be imported with
-source/date/query provenance and conservative product mapping; unmatched names stay
-unmatched. Missing captures are **unavailable**, never zero-quality website results.
-Need ≥100 distinct frozen test-query captures plus genuine dated server-before
-screenshot inspected for content. None are verified in this revision. A screenshot
-and a prose failure example cannot replace the test-query baseline. T-1016 owns the
-acquisition audit; T-1005 owns importer/original screenshot; T-1012 owns evaluation.
+**T-1002 is merged**, not merely submitted: `e6645a1` is in checked HEAD.
+Its documented projection addresses 1,930 organiser plus 122 hardware fragments
+measuring **5,079,397 bytes** before metadata under the 5,000,000-byte cap.
+It retains mandatory SKU and meaningful values/attributes/order/units, licence,
+version, term, seats, OS, type, category, price, stock, URL, image and description;
+omits only empty leaves and exact documented placeholder params. The complete
+production feed is not projected. Committed provenance records 204 empty leaves
+and 12,589 placeholder parameters removed. E8 independently recomputes final
+fixture SHA/size/count; E9 downloads and hashes the full source, reproduces fixture
+bytes exactly and confirms parsed full provenance equality, including omission counts.
+This is a generator replay, not a separate implementation of scope validation.
+T-1026's independent actual-XML scope/membership/corruption audit is now merged and
+passes E10. Storage scope is honestly 43 equipment plus eight options, not 51
+complete storage systems.
 
-Other external data: only ten example queries are supplied in SPEC; no search logs,
-orders/carts or LLM credentials are confirmed received. Questions remain open in
-[qa.md](qa.md). Catalogue statistics and research dates quoted from SPEC/reference
-documents are source claims, not new measurements. Promo/price snapshots must be dated;
-competitor observations >24h old at demo cannot support badges. No live comparison,
-compatibility or commercial uplift is established by this ledger.
+T-1004 corpus and T-1005 baseline tools are also **merged**. E8 independently
+checks corpus totals/hash; E5 checks freeze/generator behavior; E9 validates frozen
+labels against the actual full feed. T-1024's merged 70-case supplemental challenge
+and intent audit pass E10, separate from v1, not a replacement headline. Bare МТС
+Линк/Webinar/Webinar.ru product→vendor corrections are versioned proposed labels;
+keep raw v1 scores and label any audited intent score separately. Product relevance
+and year labels do not certify selected-SKU entitlement; T-1035 owns that follow-up.
 
-## Reviewer commands when modules land — planned, NOT executed evidence
+T-1006 sourced recommendations are **merged**. Static tests resolve real product
+endpoints; all present Astra links are task complements, not certified compatibility.
+`knowledge/promos.json` and `knowledge/prices.json` are empty by design: no verified
+active external promotion or complete synchronized competitor comparison. Data
+availability and runtime safe-badge gating remain separate.
 
-Run from repository root after the corresponding owner's merge. These are SPEC's
-entry points, not available commands promised by the current skeleton:
+**Genuine website baseline is unavailable.** No saved genuine test-query response
+or original server-before screenshot exists in checked HEAD. T-1016's now-merged
+[audit](baseline-acquisition.md) and its tests pass E10: 0/169 responses and no screenshot.
+Need ≥100 frozen-test responses plus an inspected original
+screenshot with date/source/collector. No `/search/` automation or bypass is allowed;
+manual authorized acquisition/import only. Missing captures are not empty website
+results and cannot support a “better than website” score. T-1005 owns importer,
+T-1016 acquisition inventory, T-1036 actual acquisition/inspection, T-1012 conservative
+name mapping/evaluation. Genuine HTML-selector validation is pending T-1036;
+synthetic parser tests do not prove it.
 
-```bash
-bash scripts/fetch_data.sh
-uv run python -m search.build data/feed.xml
-uv run python -m search.eval --split test
-uv run python -m search.bench
-uv run python -m search.analytics
-```
+Q&A remains open in [qa.md](qa.md): no search logs, orders/carts, confirmed competitor
+permission, LLM credentials, judging clarification or catalogue-completeness answer
+has been received in this checkout. Research/SPEC statistics are attributed source
+claims, not independently measured business effects. Commercial records older than
+24 hours cannot justify a competitor badge at demo time.
 
-Then `bash scripts/check.sh` must include the feature owners' acceptance tests, not
-just the 25 foundation tests or 46 vocabulary data cases. Inspect `reports/metrics.md`,
-`reports/analytics.html`, provenance and the pitch. Once API integration lands, use
-TestClient tests for `/`, `/search?q=сервер`, `/suggest?q=аст` and the site toggle;
-`bash scripts/demo.sh --smoke` must remain a one-shot entry check. A launch of a
-persistent server is not completion evidence. Full-feed build/latency and human
-pitch review remain separate from fixture tests.
+## Demo flows, screenshots and task deduplication
 
-## Documentation acceptance self-check (T-1019 A1/A2)
+See [QA capture manifest and reproduction](qa/2026-11-26-1207/README.md).
+The browser reaches only a desktop/mobile landing and the shared 404 error screen;
+captures cover `/`, ignored root query, valid/empty/invalid search, suggestions and
+unknown path. Search, licence selection, upsell, badges and site toggle cannot be
+completed because their controls/routes are absent. Analytics/metrics/pitch have
+no screen to capture. These are explicit missing flows, not successful walkthroughs.
 
-This executable test stays within the two owned documentation paths. It checks
-coverage/owners/states and compares Q&A text directly with SPEC rather than inventing
-another copy of the questions. It cannot prove future product behavior or organiser
-answers. Run from repository root:
-
-```bash
-uv run --offline --no-sync python - <<'PY'
-import re
-from pathlib import Path
-
-status = Path('docs/STATUS.md').read_text()
-qa = Path('docs/qa.md').read_text()
-spec = Path('SPEC.md').read_text()
-for prefix, count in [('AC-', 13), ('F', 8)]:
-    for number in range(1, count + 1):
-        label = rf'{prefix}{number}' + (r' [^|]+' if prefix == 'F' else '')
-        rows = re.findall(rf'^\| {label} \|.*$', status, re.M)
-        assert len(rows) == 1, (prefix, number, rows)
-        assert re.search(r'T-10\d{2}', rows[0]), rows[0]
-        assert re.search(r'Pending|Blocked|pending|blocked', rows[0]), rows[0]
-assert '25 passed in 9.19s' in status and 'HTTP/1.0 200 OK' in status
-assert '71 passed in 0.96s' in status and '9bad5ea' in status
-assert 'T-1016' in status and '5,079,397' in status and '4,213,999' in status
-questions = spec.split('## 6. Вопросы организаторам', 1)[1].split('## 7.', 1)[0]
-questions = re.findall(r'^\d+\. (.+)$', questions, re.M)
-assert len(questions) == 7
-for number, question in enumerate(questions, 1):
-    assert f'{number}. {question}' in qa, question
-assert qa.count('**Ответ: открыт; ответ организаторов не получен.**') == 7
-assert 'не подтверждено' in qa and 'T-1016' in qa
-print('A1: 13 AC + 8 features have owners/states; foundation and gaps recorded')
-print('A2: all 7 SPEC questions preserved verbatim and explicitly unanswered')
-PY
-```
+`list_tasks` rechecked 2026-11-26 after final main merge: implementation gaps assigned
+T-1007–T-1015; commercial evidence refresh T-1029; selected-SKU audit T-1035; genuine
+website acquisition/HTML/screenshot T-1036 (externally blocked); UI T-1037; pure
+metric calculations T-1038. T-1024/T-1026/T-1016 merged while this check ran and are
+verified at E10. T-1007/T-1008 are merging/submitted on the board but not present
+in checked main `2a4955c`; board state does not replace local behavior.
+No additional uncovered defect was
+found; submission excludes those existing tasks. **DEFECTS: none** means no new
+unassigned defect, not a complete or working product. No tests or product fixes
+were added by T-1027; only the authorized ledger and QA artifacts changed.

@@ -1,0 +1,42 @@
+{
+  "verified_at": "2026-11-26T12:18:33.160819+00:00",
+  "source_url": "https://drive.usercontent.google.com/download?id=1l0PIJWQ6u7nwymZhp-A2tVTTkg7ugg2E&export=download&confirm=t",
+  "download_command": "bash scripts/fetch_data.sh",
+  "download_exit": 0,
+  "download_validator_stdout": "(9311, 136040)\nValidated feed saved to data/feed.xml",
+  "download_note": "Initial sandbox TLS connection failed; escalated retry succeeded.",
+  "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+  "source_bytes": 291988701,
+  "replay_command": "uv run --offline --no-sync python scripts/make_fixture.py data/feed.xml --output <ignored-temp>/feed_sample.xml --provenance <ignored-temp>/provenance.json",
+  "replay_exit": 0,
+  "replay_stdout": "Selected 2263 offers; 4213999 bytes\n",
+  "replay_stderr": "",
+  "fixture_bytes_identical": true,
+  "provenance_identical": true,
+  "replayed_counts": {
+    "source_offers": 136040,
+    "source_categories": 9311,
+    "fixture_offers": 2263,
+    "fixture_categories": 337,
+    "fixture_bytes": 4213999,
+    "fixture_sha256": "33f98a92f94d4fa871f8dc2ee99bbfda8f709eef32926c0d96cf9b1c2c99f678",
+    "projection_counts": {
+      "dropped_empty_leaves": 204,
+      "dropped_empty_by_tag": {
+        "description": 19,
+        "vendorCode": 185
+      },
+      "dropped_placeholder_params": 12589,
+      "dropped_placeholder_by_value": {
+        "другое или отсутствует": 11772,
+        "не определено": 817
+      }
+    },
+    "hardware_scope_counts": {
+      "70824": 49,
+      "86563": 21,
+      "87268": 1,
+      "98189": 51
+    }
+  }
+}

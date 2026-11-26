@@ -1,69 +1,54 @@
 # Corrected punctuation evidence transfer
 
-Status: preparation only. **The nine original payloads have not been received on
-this R1001 attempt. There is no published capture manifest or receipt ACK here.**
-The independent inventory totals 35,770,752 bytes; this document does not claim
-that the bytes were inspected. Current main's T1355 gate also prevents a new
-canonical check until explicit admission. Normal green submission remains required.
+`payload/` contains the nine original files from the corrected T-1232 punctuation
+comparison, totaling **35,770,752 bytes**. The SHA-256 of `payload/manifest.json`
+is `3d0d713c4035a76e916505f8de178f09c2411b0b140ba5ed7546999669ea2543`.
 
-`producer-pins.json` transcribes the producer's nine rows in T1232 message #3397
-(the inventory independently sent to the lead as #3396/#3410), before any local
-copy. Custodian #3458 verified and retained those originals on R1002. Producer
-original relative paths are resolved against `data/negation/punctuation-review/`;
-the custodian's ordinary-file root is:
+The producer recorded names, byte counts and SHA-256 digests in AgFlow messages
+#3396/#3397 before transfer. Message #3410 relayed that inventory independently.
+R-1002 checked `producer-pins.json` against the nine producer rows, verified its
+ordinary source files, copied them into inert `.blob` files and materialized a
+fresh ordinary-file receipt. Both copies matched all nine original sizes and
+digests. The stable source on R-1002 is
+`data/catalogue-source-handoff/punctuation-staging/` under the project checkout.
 
-```
-/Users/mikemoiseev/Documents/Codex/2026-11-26/new-chat/outputs/hackathon-softline-smart-search-for-goods/data/catalogue-source-handoff/punctuation-staging/
-```
+Capture revision `b63759f52a5dcf0e739c11dd7df49e20fe2ec1fc` includes the
+production correction `a7d2510`. For the baseline the producer substituted
+`understand.py` from `24053006f93e169c7db944cd1a83aae23cd98f6e` into the
+same runtime. The producer reported equal results on 466 paired queries and
+checked 32 source controls. T-1345 independently verifies the complete response
+bodies after taking its own receipt. R-1002 retains the source until that receipt.
 
-Capture revision is `b63759f52a5dcf0e739c11dd7df49e20fe2ec1fc`, corrected production
-revision `a7d2510`; the baseline substitutes `24053006f93e169c7db944cd1a83aae23cd98f6e`
-understand.py into that same merged runtime. A later transport commit is not a new
-capture revision. Reported producer results (466 equal pairs, 32 source controls)
-belong to that capture; T1345 owns independent complete-body reconstruction proof.
+## Recover the original files
 
-## Ordinary-file transfer
-
-The standalone Python tool accepts a separately supplied pin inventory, checks
-every pathname/size/SHA and revision, stages exact copies, checks destination
-readback, then renames the new directory into place. It rejects missing, extra,
-duplicate, unsafe or nonordinary inputs. It does not decompress, recompress,
-import or execute the capture's `.py` files. Run with a NEW output directory whose
-parent exists and contains no symlink components:
+Run from the repository root using a fresh destination whose parent exists and
+has no symlink components.
 
 ```bash
-.venv/bin/python docs/negation-punctuation-transfer/transport.py publish SOURCE NEW_BLOBS --pins docs/negation-punctuation-transfer/producer-pins.json
-.venv/bin/python docs/negation-punctuation-transfer/transport.py materialize NEW_BLOBS NEW_RECEIPT --pins docs/negation-punctuation-transfer/producer-pins.json
+bundle=docs/negation-punctuation-transfer
+.venv/bin/python "$bundle/transport.py" materialize "$bundle/payload" NEW_RECEIPT --pins "$bundle/producer-pins.json"
 ```
 
-`SOURCE` must contain exactly the nine pinned originals. `NEW_BLOBS` contains only
-`manifest.json` and the `.blob` files; the manifest records
-`original_path/blob_path/bytes/sha256` plus capture/corrected/baseline revisions.
-Keep this payload directory separate from the guide, pins and validator so its
-exact-set check can detect extra blobs. Once accessible, commit the verified new
-payload directory under this owned directory. Never update the independent pins
-to accommodate a mismatching source or derive them from the new manifest.
+The tool checks the file set, revisions, relative paths, sizes and digests,
+writes into a temporary directory, verifies the copied bytes, and renames the
+directory into place. The producer's Python files are handled as bytes.
 
-Historical rejected S1304 evidence belongs under `docs/negation-transfer/` and has
-a different nine-file inventory (34,958,359 bytes). Do not mix inventories, replace
-historical bytes, recapture evidence or copy the raw feed/index. This attempt's
-base main does not contain that historical transport directory; no historical
-file has been modified.
+To recreate the bundle from the nine verified ordinary files, use the same independent pins.
 
-Retain R1002 custodian originals until T1345 ACKs its own ordinary-file receipt
-against the independent producer pins after normal publication. A producer result,
-local synthetic test or custody ACK does not replace that consumer receipt.
+```bash
+.venv/bin/python "$bundle/transport.py" publish SOURCE NEW_BLOBS --pins "$bundle/producer-pins.json"
+```
 
-## Bounded validation
+The earlier rejected S-1304 capture has its own inventory of 34,958,359 bytes
+under [the historical transfer directory](../negation-transfer/).
+
+## Validate the transfer tool
 
 ```bash
 .venv/bin/ruff check docs/negation-punctuation-transfer/transport.py tests/test_corrected_negation_transport.py
 .venv/bin/python -m pytest -q tests/test_corrected_negation_transport.py
 ```
 
-Synthetic tests cover a novel binary and punctuation-containing nested pathname,
-CLI publication/readback, altered bodies, producer-pin/revision mismatches,
-missing/extra/duplicate entries and traversal/symlink rejection before output.
-These checks do not establish A1: exact source receipt, historical comparison,
-merge of current origin/main, admitted canonical green and normal submission
-remain pending.
+The 28 synthetic tests cover exact CLI readback, changed bytes, mismatched
+producer pins and revisions, missing, extra or duplicate entries, unsafe paths
+and preservation of an existing output when validation fails.

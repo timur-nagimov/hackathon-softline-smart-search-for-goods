@@ -1,0 +1,282 @@
+"""Genuine fixture regressions and explicitly synthetic purchase-term controls."""
+
+from copy import deepcopy
+from datetime import UTC, datetime
+
+import pytest
+import yaml
+from fastapi.testclient import TestClient
+
+from search import project_path
+from search.api import create_app
+from search.feed import parse_feed
+from search.models import Product, Variant
+from search.rank import search
+from search.recommend import recommend
+
+NOW = datetime(2026, 11, 26, 12, tzinfo=UTC)
+
+
+@pytest.fixture(scope="module")
+def products():
+    return parse_feed(project_path("tests/fixtures/feed_sample.xml"))
+
+
+@pytest.mark.parametrize("query", ["Windows 10 на 2 года", "Windows 10 Pro на 2 года"])
+def test_a1_genuine_api_and_recommend_select_own_two_year_variant(products, query):
+    with TestClient(create_app(products=products)) as client:
+        response = client.get("/search", params={"q": query})
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["understanding"]["constraints"]["duration_months"] == 24
+    cards = [c for c in payload["recommendations"] if c["product_key"] == "group:121231"]
+    source_keys = [c["product_key"] for c in payload["results"] if c.get("relevant")]
+    cards += [
+        c
+        for c in recommend(query, products, source_keys, now=NOW)
+        if c["product_key"] == "group:121231"
+    ]
+    assert len(cards) == 2
+    for card in cards:
+        assert card["selected_sku"] == "482095"
+        selected = next(v for v in card["variants"] if v["sku"] == "482095")
+        assert selected["available"]
+        assert (card["price"], card["url"]) == (selected["price"], selected["url"])
+        assert card["constraint_status"] == {"duration_months": "match"}
+        assert card["caveat"] in card["explanation"]
+        assert not card["compatibility_badge_eligible"]
+        if card["evidence_status"] == "catalog_category":
+            observed = card["provenance"]["catalog_observations"]["target"]
+            assert (observed["sku"], observed["url"]) == ("482095", selected["url"])
+            assert card["date"] == observed["date"] == "2026-11-25"
+    target = search("Astra Linux Special Edition на 2 года", products)["results"][0]
+    assert target["product_key"] == "group:121231"
+    assert target["selected_sku"] == "482095"
+    assert target["constraint_status"]["duration_months"] == "match"
+
+
+def variant(sku, price, params=(), *, available=True):
+    return Variant(
+        sku,
+        "Synthetic replacement",
+        "https://example.org/" + sku,
+        price=price,
+        available=available,
+        params=[{"name": k, "value": v, "unit": None} for k, v in params],
+    )
+
+
+def catalog(variants):
+    """Synthetic source and replacement, never real product/source evidence."""
+    source = Product(
+        "synthetic:source",
+        "Synthetic Source",
+        category_ids=["synthetic:os"],
+        variants=[variant("source", 1, available=False)],
+        available=False,
+        raw_fields={"catalog_date": "2024-02-29 13:37"},
+    )
+    target = Product(
+        "synthetic:target",
+        "Synthetic Target",
+        category_ids=["synthetic:os"],
+        variants=variants,
+        available=True,
+        raw_fields={"catalog_date": "2024-02-29 15:00"},
+    )
+    return [source, target]
+
+
+def curated(tmp_path, relation="alternative", *, absent=False):
+    row = {
+        "id": "synthetic:relation",
+        "type": relation,
+        "source": "synthetic:source",
+        "target": "synthetic:target",
+        "source_url": "https://example.org/relation",
+        "verified_on": "2024-02-29",
+        "verified_by": "synthetic-test",
+        "direction": "source_to_target",
+        "reason": "Synthetic functional relation.",
+        "caveat": "Проверьте функции и платформу; эквивалентность не подтверждена.",
+        "evidence_status": {
+            "alternative": "functional_alternative",
+            "complements": "task_template",
+            "compatible_with": "verified_matrix",
+        }[relation],
+    }
+    if absent:
+        row.pop("source")
+        row.update(source_name="ABBYY FineReader", source_status="not_in_feed")
+    if relation == "compatible_with":
+        row.update(
+            compatibility_badge_eligible=True,
+            valid_until="2027-01-01",
+            matrix_url="https://example.org/matrix",
+        )
+        for prefix, sku in (("source", "source"), ("target", "cheap")):
+            row[prefix + "_sku"] = sku
+            for key, value in (
+                ("version", "1"),
+                ("platform", "Linux"),
+                ("edition", "Standard"),
+                ("architecture", "x64"),
+            ):
+                row[prefix + "_" + key] = value
+    key = "unavailable_source_alternatives" if absent else "entries"
+    (tmp_path / "relations.yaml").write_text(yaml.safe_dump({key: [row]}))
+    return row
+
+
+@pytest.mark.parametrize(
+    "query,key,wrong,right",
+    [
+        (
+            "Synthetic Source на 18 месяцев",
+            "duration_months",
+            ("Срок действия", "12 мес."),
+            ("Срок действия", "18 мес."),
+        ),
+        (
+            "Synthetic Source for 17 users",
+            "users",
+            ("К-во пользователей до", "7"),
+            ("К-во пользователей до", "20"),
+        ),
+        ("Synthetic Source для 9 устройств", "devices", ("К-во узлов", "3"), ("К-во узлов", "9")),
+        (
+            "Synthetic Source новая лицензия",
+            "license_type",
+            ("Тип лицензии", "Продление"),
+            ("Тип лицензии", "Полная"),
+        ),
+        (
+            "Synthetic Source продление",
+            "license_type",
+            ("Тип лицензии", "Полная"),
+            ("Тип лицензии", "Продление"),
+        ),
+    ],
+)
+@pytest.mark.parametrize("curated_relation", [False, True])
+def test_a2_novel_terms_precede_price(
+    products, tmp_path, query, key, wrong, right, curated_relation
+):
+    synthetic = catalog([variant("cheap", 10, [wrong]), variant("matching", 90, [right])])
+    if curated_relation:
+        curated(tmp_path)
+    before = deepcopy(synthetic)
+    (card,) = recommend(query, synthetic, [synthetic[0].product_key], tmp_path, now=NOW)
+    assert card["selected_sku"] == "matching"
+    assert (card["price"], card["url"]) == (90, "https://example.org/matching")
+    assert card["constraint_status"] == {key: "match"}
+    if not curated_relation:
+        assert card["provenance"]["catalog_observations"]["target"]["sku"] == "matching"
+    assert synthetic == before
+
+
+@pytest.mark.parametrize(
+    "params,status",
+    [
+        ([], "unknown"),
+        ([("Срок действия", "12 мес.")], "conflict"),
+        ([("Срок действия", "18 мес."), ("Срок действия", "12 мес.")], "conflict"),
+        ([("К-во пользователей до", "7"), ("К-во пользователей до", "17")], "unknown"),
+    ],
+)
+def test_a2_no_matching_evidence_is_explicit(tmp_path, params, status):
+    synthetic = catalog([variant("only", 10, params)])
+    synthetic[1].raw_fields.clear()
+    (card,) = recommend(
+        "Synthetic Source на 18 месяцев", synthetic, [synthetic[0].product_key], tmp_path, now=NOW
+    )
+    assert card["constraint_status"] == {"duration_months": status}
+    expected = "не соответствует запросу" if status == "conflict" else "нет подтверждения"
+    assert expected in card["explanation"]
+    assert card["date"] is None
+    assert "Дата общего наблюдения каталога неизвестна" in card["caveat"]
+    assert card["provenance"]["catalog_observations"]["target"]["sku"] == "only"
+
+
+def test_a2_identity_platform_independent_and_all_terms_jointly_checked(tmp_path):
+    good = [
+        ("Срок действия", "18 мес."),
+        ("К-во пользователей до", "17"),
+        ("К-во узлов", "9"),
+        ("Тип лицензии", "Полная"),
+        ("Версия", "1.0"),
+        ("ОС", "Linux"),
+        ("Редакция", "Other Edition"),
+    ]
+    synthetic = catalog([variant("cheap", 10, good[:-4]), variant("matching", 90, good)])
+    (card,) = recommend(
+        "Synthetic Source version 5.0 2024 Special Edition on Windows "
+        "на 18 месяцев для 17 пользователей и 9 устройств новая лицензия",
+        synthetic,
+        [synthetic[0].product_key],
+        tmp_path,
+        now=NOW,
+    )
+    assert card["selected_sku"] == "matching"
+    assert card["constraint_status"] == dict.fromkeys(
+        ["duration_months", "users", "devices", "license_type"], "match"
+    )
+    assert not card["compatibility_badge_eligible"]
+
+
+@pytest.mark.parametrize("relation", ["complements", "compatible_with"])
+def test_a2_complements_and_certified_sku_bindings_stay_independent(tmp_path, relation):
+    identity = [("Версия", "1"), ("ОС", "Linux"), ("Редакция", "Standard"), ("Архитектура", "x64")]
+    synthetic = catalog(
+        [
+            variant("cheap", 10, identity + [("Срок действия", "12 мес.")]),
+            variant("matching", 90, [("Срок действия", "18 мес.")]),
+        ]
+    )
+    synthetic[0].available = True
+    synthetic[0].variants[0].params = [{"name": k, "value": v, "unit": None} for k, v in identity]
+    curated(tmp_path, relation)
+    (card,) = recommend(
+        "Synthetic Source на 18 месяцев", synthetic, [synthetic[0].product_key], tmp_path, now=NOW
+    )
+    assert card["selected_sku"] == "cheap"
+    assert "constraint_status" not in card
+    assert card["compatibility_badge_eligible"] == (relation == "compatible_with")
+
+
+def test_a2_absent_source_alternative_preserves_curated_evidence_and_own_badges(tmp_path):
+    synthetic = catalog(
+        [
+            variant("cheap", 10, [("Срок действия", "12 мес.")]),
+            variant("matching", 90, [("Срок действия", "18 мес.")]),
+        ]
+    )
+    synthetic[1].variants[0].oldprice = 100
+    original = curated(tmp_path, absent=True)
+    (card,) = recommend("FineReader PDF 16 на 18 месяцев", synthetic[1:], [], tmp_path, now=NOW)
+    assert card["selected_sku"] == "matching"
+    assert card["date"] == "2024-02-29"
+    assert card["provenance"] == original
+    assert "отсутствует в каталоге" in card["explanation"]
+    assert card["badges"] == []
+    assert card["constraint_status"] == {"duration_months": "match"}
+
+
+def test_a2_unconstrained_selection_and_empty_variant_controls(tmp_path):
+    synthetic = catalog([variant("cheap", 10), variant("expensive", 90)])
+    (card,) = recommend(
+        "Synthetic Source", synthetic, [synthetic[0].product_key], tmp_path, now=NOW
+    )
+    assert card["selected_sku"] == "cheap"
+    assert "constraint_status" not in card
+    synthetic[1].variants.clear()
+    assert (
+        recommend(
+            "Synthetic Source на 18 месяцев",
+            synthetic,
+            [synthetic[0].product_key],
+            tmp_path,
+            now=NOW,
+        )
+        == []
+    )

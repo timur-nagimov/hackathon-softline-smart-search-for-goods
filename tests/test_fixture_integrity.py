@@ -210,3 +210,45 @@ def test_a2_corrupted_copies_fail_with_specific_error(tmp_path, corruption):
         tree.write(corrupted, encoding="utf-8", xml_declaration=True)
     with pytest.raises(AssertionError, match=error):
         audit_fixture(corrupted, provenance)
+
+
+@pytest.mark.parametrize(
+    "corruption",
+    ["removed_hardware", "category_cycle", "accessory", "wrong_type", "counter", "membership"],
+)
+def test_audit_rejects_novel_structural_and_provenance_corruptions(tmp_path, corruption):
+    provenance = json.loads(PROVENANCE.read_text())
+    tree = ET.parse(XML)
+    offers = tree.find("shop/offers")
+    rack = next(node for node in offers if node.findtext("categoryId") == "86563")
+    if corruption == "removed_hardware":
+        offers.remove(rack)
+        error = "required hardware scope 86563"
+    elif corruption == "category_cycle":
+        tree.find("shop/categories/category[@id='86562']").set("parentId", "86563")
+        error = "broken category ancestry: cycle"
+    elif corruption == "accessory":
+        rack.find("name").text = "Шасси для сервера, без процессора"
+        error = f"server scope contains accessory SKU {rack.get('id')}"
+    elif corruption == "wrong_type":
+        rack.find("param[@name='Тип продукта']").text = "софт"
+        error = f"hardware SKU {rack.get('id')} has wrong type"
+    elif corruption == "counter":
+        provenance["selected_group_counts"]["121231"] -= 1
+        error = "XML/provenance group counts differ"
+    else:
+        # Preserve the claimed count while falsely assigning an organiser reason.
+        source = next(item for item in provenance["offers"] if "organiser_group" in item["reasons"])
+        target = next(
+            item for item in provenance["offers"] if "organiser_group" not in item["reasons"]
+        )
+        source["reasons"].remove("organiser_group")
+        target["reasons"].append("organiser_group")
+        error = "XML/provenance organiser_group membership differs"
+    corrupted = tmp_path / "synthetically_corrupted.xml"
+    if corruption in {"counter", "membership"}:
+        corrupted.write_bytes(XML.read_bytes())
+    else:
+        tree.write(corrupted, encoding="utf-8", xml_declaration=True)
+    with pytest.raises(AssertionError, match=error):
+        audit_fixture(corrupted, provenance)

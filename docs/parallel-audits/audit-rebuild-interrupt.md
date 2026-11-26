@@ -1,13 +1,69 @@
 # T-1303: failed rebuild cleanup with a completed index
 
-Initial observation: **three nested scalar shapes silently publish lossy data**.
-The other twelve independent regression cases pass. These are fixture-bound
+Current observation: **all fifteen unchanged independent cases pass after the
+reviewed T-1314 repair**. The original three nested-scalar failures and their
+complete outputs below remain historical evidence. These are fixture-bound
 observations, not full-population quality/performance or crash-durability claims.
-Production repair formally assigned to **T-1314**, added as this task's dependency
-(agflow #2893/#2894), after the finding in #2883. This audit owns only this report
-and `tests/test_audit_rebuild_interrupt.py`.
+This audit owns only this report and `tests/test_audit_rebuild_interrupt.py`.
 
-## Revision, runtime and reproducibility
+## Post-repair replay, 2026-11-27
+
+- Integrated reviewed `origin/main`:
+  `b90c404f9b9f756b3f0a9c90e27d14eb5cc9887f`, through task merge
+  `2f4dbb289e0abc5e748878d1a7d1669e7e3bb9b0`.
+- Actual hostname: `10.211.59.139-vpn.dhcp.yndx.net`; checkout:
+  `/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1303-e2-a2`.
+  This hostname is identified as R1002 in the current T-1355 recovery record.
+- Observed runtime: macOS 26.3.1 arm64, CPython 3.14.7, SQLite 3.53.4,
+  lxml 6.1.3, pytest 9.2.0.
+- Command: `uv run --offline --no-sync pytest -q -s tests/test_audit_rebuild_interrupt.py`.
+  Complete pytest result: **15 passed in 1.86s**, exit 0.
+- `uv run --offline --no-sync ruff check tests/test_audit_rebuild_interrupt.py`:
+  `All checks passed!`, exit 0.
+- `git diff 958dbb1 -- tests/test_audit_rebuild_interrupt.py`: empty. All original
+  assertions, including the three previously failing rejection controls, are unchanged.
+
+All eleven rejection/fault records printed `status="rejected"`, `preserved=true`,
+`cleanup=true`, `recovery=true`, and prior source SHA-256
+`e65b8ea587c3fe636c3ac20db8eac7285e09c756081e3e13a366760e61a65659`.
+Their prior products SHA-256 was
+`7ac59521a0ae044b2937c696daea4dc32e3827eb08a3ac44d3b0bb53100cff45`,
+and prior SQLite SHA-256 was
+`3a2e92d4508f5289f2c4cafe6a6c20c6de7fd7b60bc4ae5ee531d4f71a956428`.
+The remaining complete per-record fields are transcribed here; metadata hashes
+are trial-specific because metadata includes temporary paths and resource readings.
+
+| Case | Exception | Complete message | Prior metadata SHA-256 |
+| --- | --- | --- | --- |
+| negative-fraction | ValueError | `Invalid catalogue price: '-0.01'` | `981e5a6d74705ffb5bcd85e7ac9ede0acb435d8171e5f3a0004be91ec174a4ea` |
+| overflow-oldprice | ValueError | `Invalid catalogue price: '1e9999'` | `0eb0ead073697e47588037d1b939b3d63126ef25bd9b48c518f230989dcaa7a5` |
+| comma-amount | ValueError | `could not convert string to float: '12,34'` | `226ff033f39fb7332ba642cb5a0a7827845091304bb4a69b57762d9602b9a943` |
+| nested-price | ValueError | `Nested XML markup in scalar <price> in offer id='57805'; expected literal or CDATA text` | `952cdae126781148f06aab1bca19f7e856192dfc5453cbd3ad0b7ae97e9c9f45` |
+| nested-currency | ValueError | `Nested XML markup in scalar <currencyId> in offer id='57805'; expected literal or CDATA text` | `1e11edee022c34e361166ab93bea792c45f928fb7c3343f6eb0447f751dfd856` |
+| nested-param | ValueError | `Nested XML markup in scalar <param> name='Разрядность' in offer id='57805'; expected literal or CDATA text` | `df7df57df045ef8f6cb5f41e479ad413a601d0df5bfdfcee12bc58076906ea45` |
+| late-control-character | XMLSyntaxError | `PCDATA invalid Char value 1, line 2, column 108914 (synthetic-late-control.xml, line 2)` | `83aec82e8f6c3e625182424618959bc96fa6f9cfa2ff36066118a5adba5ceebf` |
+| json | OSError | `synthetic JSON partial write failure` | `29140f8bc1bca51357a66dc7017110839d17d905eeb99acdbbc42ae5f88f38eb` |
+| metadata | OSError | `synthetic metadata partial write failure` | `7a38ed46eb562f568f56382e3ab562c4b71c5a4482435eded55f03d3c26e9906` |
+| sqlite-commit | OperationalError | `synthetic SQLite transaction exit failure` | `e3e70dd2ab3411c906e92a10a27e11a5da084ab3c9f1143d0838f74e1109a868` |
+| sqlite-close | OperationalError | `synthetic SQLite close boundary failure` | `7d14cc4ed0ec27c4d1da46bd4bb1476b92d6bf1967cd1b0957514871db4e6ac8` |
+
+The genuine positive case passed exact names, URLs, currency, ordered/repeated
+parameters and zero-price handling for all three original SKUs, followed by a
+successful second build. Each of the three companion corruption controls also
+passed by detecting its altered file. The public builder/load entry points,
+SQLite integrity/identity, unchanged source hashes, prior generation retention
+and staging cleanup assertions all completed before each printed observation.
+
+A1 is verified for these bounded inputs. A2's dedicated regression boundary is
+verified; **its unfiltered canonical requirement remains unverified**. No full
+check was launched in this continuation: contract #3731 and lead #3740 require
+separate actual-runner admission after the T-1355 recovery/current-main gate.
+Lead #3776 confirmed the bounded continuation is complete, queued the canonical
+slot after authoritative current-main green, and directed a scheduling block.
+The recovered executor and this focused pass do not establish canonical success.
+No install, server, full-feed run, production change or test change was made.
+
+## Historical initial revision, runtime and reproducibility
 
 - Observed production revision: `e34b26438f4332638a120a73b070df3d977b3173`.
 - Runtime: macOS 26.3.1 arm64, CPython 3.14.7, SQLite 3.53.4,
@@ -86,14 +142,15 @@ malformed rows in the original feed.
 The expected rejection follows the scalar Product/Variant/Parameter contract and
 the requirement to preserve source SKU parameters/amounts/currency. The public
 builder must not silently flatten child content or replace a nonempty nested
-currency with an unrelated default. `src/search/feed.py` `_variant` currently
-reads only `.text`/`findtext`; none of these three controls raises. This is source
-value loss, not a request for a new currency whitelist or price-locale policy.
+currency with an unrelated default. At the initial revision, `src/search/feed.py`
+`_variant` read only `.text`/`findtext`; none of these three controls raised. This
+was source value loss, not a request for a new currency whitelist or price-locale policy.
 
-The dedicated test keeps the rejection assertion enabled. T-1314 must repair the
-parser before these three regressions and the canonical check can pass. The lead
-requested blocking this audit to free capacity for that repair, then merging the
-repair and rerunning both the dedicated suite and unfiltered canonical command.
+The dedicated test kept the rejection assertion enabled. T-1314 was formally
+assigned the parser repair (agflow #2893/#2894), following the finding in #2883.
+The lead initially requested blocking this audit to free capacity for that repair,
+then integrating it and rerunning the dedicated suite and canonical command.
+The post-repair section above supersedes this historical failure status.
 No production file, existing test, shared configuration or wiring line was edited.
 
 ### Initial complete relevant outputs for shape controls

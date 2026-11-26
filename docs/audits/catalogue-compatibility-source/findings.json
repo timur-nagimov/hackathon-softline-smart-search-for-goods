@@ -1,0 +1,77 @@
+{
+  "task": "T-1263",
+  "recommended_for_certification": [],
+  "pairs": [
+    {
+      "id": "astra-csp",
+      "source_sku": "488094",
+      "target_sku": "410137",
+      "status": "unverified",
+      "evidence_kind": "vendor_test_protocol",
+      "observations": ["csp-r3-protocol"],
+      "document_date": "2026-01-27",
+      "document_id": "31720/2026",
+      "supported_scope": {
+        "source": "Astra Linux Special Edition RUSB.10015-01 update 1.8, enhanced protection; actual test environment 1.8.4 with bulletin 2025-1113SE18.",
+        "target": "CryptoPro CSP 5.0 R3 build 5.0.13003, linux-amd64_deb.tgz; protocol records package MD5 6180d54f0981b8ecd86a581a856f7b67.",
+        "platform": "x86-64 frozen 1.8.4 main and extended repositories; kernel 6.12.47-1-generic.",
+        "boundaries": "Installation, operation and removal passed with ZPS active and mandatory integrity/access controls active. Confidentiality levels 1–3 were not tested because the application lacks that functionality. Appendix 2 requires installing the legacy signing key, updating initramfs and rebooting before installing the GUI package. This is a bounded test result, not a statement about all CSP 5.0 releases."
+      },
+      "conditions": [
+        {"dimension": "source_identity_edition_architecture", "catalogue_fields": ["source.product_name", "source.name", "source.param:Совместимая архитектура/платформа"], "status": "match", "finding": "SE, 1.8, enhanced Voronezh and x86-64 are explicit in the frozen SKU."},
+        {"dimension": "source_update_kernel_configuration", "catalogue_fields": ["source.name", "source.params", "source.description"], "status": "missing", "finding": "SKU says 1.8; no 1.8.4 bulletin, kernel or deployed security configuration is supplied."},
+        {"dimension": "target_release_build", "catalogue_fields": ["target.name", "target.params", "target.vendorCode"], "status": "missing", "finding": "SKU specifies 5.0; no R3 or 5.0.13003 build, package hash or vendor article is supplied."},
+        {"dimension": "target_platform", "catalogue_fields": ["target.description", "target.params"], "status": "missing", "finding": "Apple Mac OS/Unix/Windows is a broad catalogue platform statement; it does not identify the tested Linux amd64 deb distribution."},
+        {"dimension": "selected_licence_to_tested_distribution", "catalogue_fields": ["target.name", "target.param:Тип лицензии", "target.param:Срок действия"], "status": "missing", "finding": "Perpetual full workstation licence is explicit. The protocol does not map merchant SKU410137 to its tested distribution or establish entitlement to R3."}
+      ]
+    },
+    {
+      "id": "astra-myoffice",
+      "source_sku": "488094",
+      "target_sku": "420216",
+      "status": "unverified",
+      "evidence_kind": "vendor_matrix_and_test_protocol",
+      "observations": ["myoffice-3.2", "myoffice-protocol"],
+      "document_date": "2025-02-04",
+      "document_id": "26881/2025",
+      "supported_scope": {
+        "source": "Matrix entry lists ALSE 1.7.6 and 1.8 separately; protocol26881 covers RUSB.10015-01 update1.8 with a frozen1.8.1 x86-64 repository.",
+        "target": "MyOffice Standard3.2; documents package3.2-165 amd64, presentation package3.2-1889 amd64, plus Mail PSN Linux2.8 ALSE1.7_only package. These component versions must not be silently homogenized.",
+        "platform": "Linux amd64; tested kernels6.1.90-1-generic and6.6.28-1-generic.",
+        "boundaries": "Install, run, remove and mandatory integrity checks passed. Closed software environment (ZPS) checks failed with DIGSIG errors. Nonzero confidentiality mandatory access checks were not performed because unsupported. Minor PNG icon checksum changes were noted. The conclusion is conditional on sections3–4 and Appendix2; a plain compatibility badge would omit material restrictions."
+      },
+      "conditions": [
+        {"dimension": "source_identity_architecture", "catalogue_fields": ["source.product_name", "source.name", "source.param:Совместимая архитектура/платформа"], "status": "match", "finding": "SE1.8 x86-64 family is explicit."},
+        {"dimension": "source_update_kernel_configuration", "catalogue_fields": ["source.name", "source.params", "source.description"], "status": "missing", "finding": "No frozen1.8.1 repository, either tested kernel, or deployed ZPS setting is recorded. Enhanced edition alone cannot establish a safe configuration."},
+        {"dimension": "target_release_components", "catalogue_fields": ["target.name", "target.params", "target.vendorCode"], "status": "missing", "finding": "Standard3 is explicit; SKU does not name3.2, documents3.2-165, presentation3.2-1889 or the tested mail package. VendorCode element is absent; URL slug is not promoted to a vendor assertion."},
+        {"dimension": "target_platform", "catalogue_fields": ["target.description", "target.params"], "status": "missing", "finding": "No platform or architecture is present for the selected MyOffice SKU."},
+        {"dimension": "selected_licence_to_tested_distribution", "catalogue_fields": ["target.name", "target.param:Тип лицензии", "target.param:Срок действия", "target.param:Пользователь"], "status": "missing", "finding": "One-year full corporate commercial licence and repeated legal-entity/NKO values are preserved; the matrix/protocol does not bind SKU420216 to tested components."},
+        {"dimension": "security_mode_limits", "catalogue_fields": ["source.params", "target.params"], "status": "missing", "finding": "Active ZPS is a failed control in this protocol; nonzero confidentiality is untested. Do not claim compatibility for those modes or infer their settings from the catalogue."}
+      ]
+    },
+    {
+      "id": "astra-r7",
+      "source_sku": "488094",
+      "target_sku": "267672",
+      "status": "unverified",
+      "evidence_kind": "vendor_matrix_plus_versioned_support_statement",
+      "observations": ["r7-matrix", "r7-7.3", "r7-support"],
+      "document_date": "2026-11-19",
+      "document_id": "R7 support requirements updated19.11.26; older Astra entry links protocol11729",
+      "supported_scope": {
+        "source": "Older Astra desktop7.3 entry lists SE1.7.0/1.7.3, not the frozen1.8. This omission is not proof of incompatibility. Current R7 support lists Astra1.8.5/1.7.10 maximum-protection Smolensk and explicitly permits lower Orel/Voronezh levels.",
+        "target": "Current support list is explicitly for desktop editors2026.3.1.3993. Older Astra family page offers distinct desktop revisions including7.3,5.5.2.19,6.1.0.68,7.1,7.3.3-220 and7.4.0; none is inferred from the SKU.",
+        "platform": "Support statement says Linux operation was checked with X11; it does not establish this merchant SKU platform or architecture.",
+        "boundaries": "R7 support text references compatibility certificates but contains no PDF links in the captured response. Actual current certificate/protocol and kernel/package boundaries were not retrieved. Older7.3 matrix certifies different OS revisions. A current versioned support statement is not an exact selectedSKU certificate; server/organizer certificates cannot substitute for desktop evidence."
+      },
+      "conditions": [
+        {"dimension": "source_identity_edition", "catalogue_fields": ["source.product_name", "source.name"], "status": "match", "finding": "Astra SE Voronezh family is explicit; current support text permits that protection level."},
+        {"dimension": "source_update_kernel_configuration", "catalogue_fields": ["source.name", "source.params", "source.description"], "status": "missing", "finding": "SKU1.8 lacks1.8.5 update, kernel and X11 deployment configuration."},
+        {"dimension": "target_release_build", "catalogue_fields": ["target.name", "target.params", "target.vendorCode"], "status": "missing", "finding": "Professional desktop corporate edition is explicit, but SKU has no version/build/platform/vendorCode. Neither desktop7.3 nor2026.3.1.3993 may be assigned to it."},
+        {"dimension": "target_platform", "catalogue_fields": ["target.description", "target.params"], "status": "missing", "finding": "No selected-SKU OS, architecture or X11 configuration is supplied."},
+        {"dimension": "selected_licence_to_tested_distribution", "catalogue_fields": ["target.name", "target.param:Тип лицензии", "target.param:Срок действия"], "status": "missing", "finding": "Full12-month corporate licence is explicit, with availability=false; no tested build entitlement or merchant SKU binding. Availability does not prove compatibility."},
+        {"dimension": "current_certificate_scope", "catalogue_fields": ["source.name", "target.name"], "status": "missing", "finding": "Current support is a versioned general statement; linked older matrix covers1.7, and current actual certificate/package/kernel scope remains unobserved."}
+      ]
+    }
+  ]
+}

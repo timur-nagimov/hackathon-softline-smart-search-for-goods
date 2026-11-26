@@ -1,0 +1,98 @@
+[
+  {
+    "id": "myoffice-3.2",
+    "url": "https://astra.ru/ready-for-astra/compatible-software/versions/41247/",
+    "final_url": "https://astra.ru/ready-for-astra/compatible-software/versions/41247/",
+    "observed_at": "2026-11-26T17:57:59.514605+00:00",
+    "http_status": 200,
+    "raw_capture": "data/catalogue-compatibility-source/myoffice-3.2.html",
+    "response_sha256": "bc917496e5f5791b56e6e6c791f7a6c28c752887a884eb72a6735a5ca22b8c34",
+    "excerpt_capture": "observations/myoffice-3.2-excerpt.txt",
+    "excerpt_sha256": "75a1cb8d4115939ab73e58cb5dca7a49069bd4a4c73fd20c9e9fe1f63e7315ba",
+    "excerpt_spans": [
+      "МойОфис Стандартный - 3.2 Совместимо с: Astra Linux Special Edition 1.7.6 Astra Linux Special Edition 1.8"
+    ]
+  },
+  {
+    "id": "csp-r3-protocol",
+    "url": "https://astra.ru/upload/parser_jira/certs/Prot_se18_rdy-31720.pdf",
+    "final_url": "https://astra.ru/upload/parser_jira/certs/Prot_se18_rdy-31720.pdf",
+    "observed_at": "2026-11-26T17:57:59.620723+00:00",
+    "http_status": 200,
+    "raw_capture": "data/catalogue-compatibility-source/csp-r3-protocol.pdf",
+    "response_sha256": "9d5e7fd494c342585f6007c31d04d174e5585d108c5005b0dae681dccaae2db6",
+    "excerpt_capture": "observations/csp-r3-protocol-excerpt.txt",
+    "excerpt_sha256": "11f9c92b4e8346c363e56787649ad7e7696857c0cd55caeed41498ea7bb8f852",
+    "excerpt_spans": [
+      "5.0.13003",
+      "1.8.4",
+      "6.12.47-1-generic",
+      "Проверка корректности функционирования ПО с уровнем конфиденциальности 1-3",
+      "не проводилась по причине отсутствия поддержки ПО соответствующей функциональности ОС."
+    ]
+  },
+  {
+    "id": "myoffice-protocol",
+    "url": "https://astra.ru/upload/parser_jira/certs/914469/Prot_se18_rdy-26881.pdf",
+    "final_url": "https://astra.ru/upload/parser_jira/certs/914469/Prot_se18_rdy-26881.pdf",
+    "observed_at": "2026-11-26T17:58:26.309537+00:00",
+    "http_status": 200,
+    "raw_capture": "data/catalogue-compatibility-source/myoffice-protocol.pdf",
+    "response_sha256": "a5cb55a29e144a98617cf5420d8dfc8d7cc52eb1cf71ff36c3195d93867294b3",
+    "excerpt_capture": "observations/myoffice-protocol-excerpt.txt",
+    "excerpt_sha256": "bf29916a251cc905025b275e692ed0f553f58e619a0a500a78094801a6a7bd2e",
+    "excerpt_spans": [
+      "myoffice-standard-documents_3.2-",
+      "6.1.90-1-generic",
+      "6.6.28-1-generic",
+      "При функционировании ПО выявлены ошибки DIGSIG",
+      "Механизм безопасности ЗПС Неуспешно Неуспешно"
+    ]
+  },
+  {
+    "id": "r7-support",
+    "url": "https://support.r7-office.ru/desktop_editors/general_de/requirements_os_de/",
+    "final_url": "https://support.r7-office.ru/desktop_editors/general_de/requirements_os_de/",
+    "observed_at": "2026-11-26T17:58:26.814350+00:00",
+    "http_status": 200,
+    "raw_capture": "data/catalogue-compatibility-source/r7-support.html",
+    "response_sha256": "41b90a248fc1c623ac0f5b867ea9218bdb844653be1cb23f9cb077d6f2628634",
+    "excerpt_capture": "observations/r7-support-excerpt.txt",
+    "excerpt_sha256": "b1fc481f697f21397850c0c0f338b749ceaf38f616b11065fa600fd1dd9aa691",
+    "excerpt_spans": [
+      "2026.3.1.3993",
+      "Обновлено: 19.11.26",
+      "Astra Linux 1.8.5",
+      "Орел и Воронеж.",
+      "со стандартным графическим сервером X11."
+    ]
+  },
+  {
+    "id": "r7-matrix",
+    "url": "https://astra.ru/ready-for-astra/compatible-software/36307/",
+    "final_url": "https://astra.ru/ready-for-astra/compatible-software/36307/",
+    "observed_at": "2026-11-26T17:58:27.275558+00:00",
+    "http_status": 200,
+    "raw_capture": "data/catalogue-compatibility-source/r7-matrix.html",
+    "response_sha256": "727a9549af9b78e03bb9b945a8201205509347a614c362b7660ca3de7b16af1e",
+    "excerpt_capture": "observations/r7-matrix-excerpt.txt",
+    "excerpt_sha256": "ac7645820ae42c892fe49a7c324cd72b3831f124230a817358177d82c64ff553",
+    "excerpt_spans": [
+      "Р7-Офис. Профессиональный (десктопная версия) - 7.3"
+    ]
+  },
+  {
+    "id": "r7-7.3",
+    "url": "https://astra.ru/ready-for-astra/compatible-software/versions/36309/",
+    "final_url": "https://astra.ru/ready-for-astra/compatible-software/versions/36309/",
+    "observed_at": "2026-11-26T17:58:47.372527+00:00",
+    "http_status": 200,
+    "raw_capture": "data/catalogue-compatibility-source/r7-7.3.html",
+    "response_sha256": "b989cda8be523a788c7b75e8324208e5a2fad95f53cc32d6409309580cf81390",
+    "excerpt_capture": "observations/r7-7.3-excerpt.txt",
+    "excerpt_sha256": "49192cc6cd53325bcea687320b55a3fa3017a63986dc3185f52829ad3fdaac69",
+    "excerpt_spans": [
+      "Совместимо с: Astra Linux Special Edition 1.7.0 1.7.3"
+    ]
+  }
+]

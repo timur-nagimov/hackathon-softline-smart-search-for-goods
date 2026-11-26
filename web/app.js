@@ -44,6 +44,25 @@
     if (record.verified_by) line.append(document.createTextNode(` · ${record.verified_by}`));
     if (line.textContent) parent.append(line);
   }
+  function badgeExplanation(badge) {
+    const conditions = badge.conditions;
+    if (typeof conditions === 'string' && conditions.trim()) return conditions;
+    // Eligibility is verified by the API. Only interpret known evidence shapes;
+    // never turn arbitrary commercial metadata into customer-facing claims.
+    if (conditions && typeof conditions === 'object' && !Array.isArray(conditions)) {
+      if (badge.evidence_status === 'feed'
+          && typeof conditions.price === 'number' && Number.isFinite(conditions.price)
+          && typeof conditions.oldprice === 'number' && Number.isFinite(conditions.oldprice)
+          && conditions.oldprice > conditions.price && conditions.price > 0) {
+        return 'Цена снижена относительно прежней цены в каталоге.';
+      }
+      if (badge.evidence_status === 'dated_comparison') {
+        return 'Сравнение относится к выбранному варианту товара. Подробные условия — в источнике.';
+      }
+      if (badge.evidence_status === 'dated_snapshot') return 'Условия акции — в источнике.';
+    }
+    return 'Подробные условия не представлены. Уточните их в источнике.';
+  }
   function closeSuggestions() {
     suggestions.hidden = true; choices = []; active = -1;
     input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant');
@@ -113,7 +132,7 @@
     const badgeNodes = [];
     for (const badge of product.badges || []) {
       const badgeNode = el('div', badge.label, 'badge');
-      if (badge.conditions) badgeNode.append(el('p', typeof badge.conditions === 'string' ? badge.conditions : JSON.stringify(badge.conditions)));
+      badgeNode.append(el('p', badgeExplanation(badge)));
       evidence(badgeNode, badge); node.append(badgeNode); badgeNodes.push([badgeNode, badge]);
     }
     const variants = product.variants || [];

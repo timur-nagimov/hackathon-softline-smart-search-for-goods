@@ -84,6 +84,10 @@ def exported(directory, rows, *args):
     assert report["total_entries"] == sum(
         len(yaml.safe_load((directory / name).read_text())["entries"]) for name in FILES
     )
+    status = "No matches; " if not rows else ""
+    assert result.stdout == (
+        f"{status}matched {len(rows)} of {report['total_entries']}: {directory / 'out.html'}\n"
+    )
     assert report["inputs"] == [
         {"path": name, "sha256": hashlib.sha256((directory / name).read_bytes()).hexdigest()}
         for name in FILES

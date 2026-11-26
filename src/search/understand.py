@@ -6,6 +6,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from rapidfuzz import fuzz, process
+from rapidfuzz.distance import DamerauLevenshtein
 
 from search.knowledge import evidence, load_knowledge, mechanism
 from search.models import Product, QueryUnderstanding
@@ -112,20 +113,23 @@ def _identity(query: str) -> str:
     return " ".join(word for word in text.split() if word not in _STOP)
 
 
-@lru_cache(maxsize=65536)
-def _entity_text(query: str) -> str:
-    """An explicit platform requirement is not another requested product identity."""
+def _without_platform(query: str) -> str:
+    """Remove platform clauses without discarding punctuation keyboard keys."""
     platform = (
         r"(?:astra linux|астра линукс|astra|астр[аеу]|linux|линукс\w*|windows|винд\w*|"
         r"macos|mac os|android|андроид\w*|ред ос)"
     )
-    return normalize(
-        re.sub(
-            rf"\b(?:на|под|для|on|under)\s+{platform}\b(?: \w+ {_EDITION_MARKER}\b)?",
-            " ",
-            query,
-        )
+    return re.sub(
+        rf"\b(?:на|под|для|on|under)\s+{platform}\b(?: \w+ {_EDITION_MARKER}\b)?",
+        " ",
+        query,
     )
+
+
+@lru_cache(maxsize=65536)
+def _entity_text(query: str) -> str:
+    """An explicit platform requirement is not another requested product identity."""
+    return normalize(_without_platform(query))
 
 
 def _prefer_specific(candidates: list, query: str, recognized: list[str]) -> list:
@@ -287,6 +291,36 @@ def _family_label(text: str) -> str:
     return " ".join(word for word in words if word not in stop)
 
 
+def _correct_edition_marker(query: str, rows: list[dict]) -> str:
+    """Repair one marker edit only after a sourced prefix and a separate label.
+
+    This corrects syntax, never the requested edition label. Ordinary words and
+    unrecognized product prefixes cannot acquire an edition constraint this way.
+    """
+    words = query.split()
+    for index in range(2, len(words)):
+        word = words[index]
+        if re.fullmatch(_EDITION_MARKER, word):
+            continue
+        markers = [
+            marker
+            for marker in ("edition", "едитион", "эдитион")
+            if len(word) >= 6 and DamerauLevenshtein.distance(word, marker) == 1
+        ]
+        if not markers or not words[index - 1].isalpha():
+            continue
+        prefix = " ".join(words[: index - 1])
+        if any(
+            row["type"] in {"alias", "slang"}
+            and row["target"].startswith(("family:", "group:"))
+            and (match := _family_suffix(prefix, normalize(row["source"])))
+            and not match[0]
+            for row in rows
+        ):
+            words[index] = markers[0]
+    return " ".join(words)
+
+
 def _qualified_families(
     candidates: list,
     query: str,
@@ -351,7 +385,6 @@ def _qualified_families(
         # OS editions/platform clauses already have their own explicit guard.
         if _constraints(normalize(family)).get("os"):
             continue
-        longest_source = max(longest_source, len(compact(source)))
         # Purchase/platform clauses are already extracted independently. A task
         # clause is not an edition. Retain other 'для/for' phrases even when no
         # catalogue member has their words: the requested edition may be absent.
@@ -360,8 +393,9 @@ def _qualified_families(
         )[0]
         qualifier = _family_label(tail)
         year = constraints.get("year")
-        if not qualifier:
+        if not qualifier and not year:
             continue
+        longest_source = max(longest_source, len(compact(source)))
         entities = []
         qualifier_correction = False
         for entity in _resolve(row, products, definitions):
@@ -391,6 +425,8 @@ def _qualified_families(
     if not requests:
         return candidates, False
     allowed = {entity["product_key"] for _, _, entities, _ in requests for entity in entities}
+    if not allowed:
+        constraints["unavailable_identity"] = normalize(_purchase_text(query))
     narrowed = []
     for score, length, label, entities, row in candidates:
         if row and row["target"].startswith("family:"):
@@ -653,16 +689,19 @@ def _understand(
     preserved_constraints: dict | None = None,
 ) -> QueryUnderstanding:
     normalized = normalize(query)
+    rows = load_knowledge(knowledge_dir)
+    interpreted = _correct_edition_marker(normalized, rows)
     result = QueryUnderstanding(
-        normalized, constraints={**_constraints(normalized), **(preserved_constraints or {})}
+        normalized, constraints={**_constraints(interpreted), **(preserved_constraints or {})}
     )
+    if interpreted != normalized:
+        result.mechanisms.append("typo")
     if query != normalized:
         result.mechanisms.append("normalization")
     if any(transliterate(match[0]) != match[0] for match in re.finditer(_EDITION, normalized)):
         result.mechanisms.append("translit")
     if not query.strip():
         return result
-    rows = load_knowledge(knowledge_dir)
     definitions = {}
     recognized = []
     for row in rows:
@@ -671,7 +710,7 @@ def _understand(
             # A vendor-specific expression must not narrow every expression for the category.
             if previous is None or (previous.get("vendor") and not row.get("vendor")):
                 definitions[row["target"]] = row
-    entity_text = _entity_text(normalized)
+    entity_text = _entity_text(interpreted)
     identity = _identity(entity_text)
     edition = result.constraints.get("edition")
     # A candidate stores priority, phrase length, mechanism, entities and optional provenance.
@@ -782,7 +821,8 @@ def _understand(
     candidates.sort(key=lambda candidate: (candidate[0], candidate[1]), reverse=True)
     if allow_layout and (not candidates or candidates[0][2] == "layout"):
         if corrected_query := _layout_query(
-            query, products, rows, preserve_native=not candidates
+            _without_platform(_purchase_text(query.casefold())),
+            products, rows, preserve_native=not candidates
         ):
             # Punctuation can be a Cyrillic letter key (e.g. comma -> б). Keep
             # that evidence until conversion; the public payload stays normalized.
@@ -824,6 +864,14 @@ def _understand(
             if recognized or edition or qualified_family
             else _fuzzy(identity, products, rows, definitions)
         )
+    if edition and not selected and any(
+        row["type"] in {"alias", "slang"}
+        and row["target"].startswith(("family:", "group:"))
+        and (request := _family_suffix(entity_text, normalize(row["source"])))
+        and re.search(_EDITION, request[0])
+        for row in rows
+    ):
+        result.constraints["unavailable_identity"] = normalize(_purchase_text(entity_text))
     seen = set()
     for _, _, label, entities, row in selected:
         if row:

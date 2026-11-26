@@ -445,7 +445,12 @@ def search(
         and row["evidence_status"] == "catalog_documented"
     }
     normalized = understanding.normalized
-    constraints = understanding.constraints
+    unavailable_identity = understanding.constraints.get("unavailable_identity")
+    # Identity metadata gates retrieval; it is not unknown purchased-SKU evidence.
+    constraints = {
+        key: value for key, value in understanding.constraints.items()
+        if key != "unavailable_identity"
+    }
     entities = understanding.entities
     # A novel parts query must not inherit the generic server entity from its suffix.
     # Software scopes and explicit products take precedence over component words
@@ -460,7 +465,7 @@ def search(
         entities = []
         understanding.entities = []
         understanding.intent = "hardware_category"
-    fts, fts_complete = _fts(query, index_dir)
+    fts, fts_complete = ({}, set()) if unavailable_identity else _fts(query, index_dir)
     resolved = _resolved_entities(products, entities)
     tokens = _words(normalized) - _STOP
     scored = []
@@ -479,7 +484,7 @@ def search(
         reason = "Подборка реального каталога; совпадение с запросом не подтверждено. "
         reason += "«Популярное» — резервная подборка, без данных о продажах."
         relevant = False
-        if entity:
+        if entity and not unavailable_identity:
             relevant = True
             tier = {
                 "exact": 1000,
@@ -516,7 +521,7 @@ def search(
                 )
                 if entity.get("semantic_category") == "servers" and not _complete_server(product):
                     relevant = False
-        elif not entities or accessory:
+        elif not unavailable_identity and (not entities or accessory):
             # In-memory retrieval mirrors field priority, with token coverage to avoid
             # incidental single-word matches in multiword unrelated requests.
             fields = [
@@ -565,6 +570,8 @@ def search(
             reason = (
                 "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
             )
+            if unavailable_identity:
+                reason += f" Запрошенный продукт «{unavailable_identity}» в каталоге не найден."
         variants, status = (
             _select_variants(product, constraints)
             if relevant

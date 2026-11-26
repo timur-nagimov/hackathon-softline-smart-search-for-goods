@@ -107,7 +107,7 @@ def neutral(tmp_path):
     knowledge = tmp_path / "knowledge"
     knowledge.mkdir()
     (knowledge / "aliases.yaml").write_text(
-        "relations:\n  - id: synthetic-nebula\n    type: alias\n"
+        "schema_version: 1\nentries:\n  - id: synthetic-nebula\n    type: alias\n"
         "    source: Nebula Workshop\n    target: family:Nebula Workshop\n"
         "    direction: source_to_target\n    source_url: catalog\n"
         "    verified_on: '2026-11-26'\n    verified_by: synthetic-test\n"

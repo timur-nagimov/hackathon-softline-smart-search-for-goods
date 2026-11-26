@@ -167,3 +167,52 @@ Final post-merge check: ruff passed, **364 tests passed in 9.24s** at
 revision still has eight captures / 55 HTTP probes returning 404 and confirms the
 server was reaped. CLI fixture observations deliberately retain their original
 revision; subsequent full build and final module inventory have their own revision.
+
+## Final merge refresh (authoritative snapshot)
+
+After the first verification above, main additionally merged catalogue diagnostics
+T-1042 (`f91227a`), recommendations/badges T-1010 (`56ba7d5`) and financial
+model T-1043 (`dce2fc2`). They were incorporated at
+**`beac4c3761018bf2b318aea2fe07a2ecbf9604d9`**, main
+**`dce2fc272138192e55799c13d368742616c78723`**.
+This is the final checked product snapshot. Earlier observations retain their
+actual revision and do not claim re-execution; feed/build/interpreter/metrics
+implementation is unchanged by these merges.
+
+Final check at this snapshot: **ruff passed; 547 tests passed in 11.92s**.
+Final Playwright capture again records eight real screens and 55 search/suggest
+404 probes, followed by server termination/reaping. Static assets still are not
+served through the demo; existing API integration T-1014 covers this.
+
+[New component one-shot probe](probe_new_components.py) and
+[results](new-components.json) verify the merged public entry points:
+
+- Genuine fixture recommendations: Astra returns four distinct products spanning
+  categories 327029, 222323 and 1033, each with dated source/reason/caveat; Office
+  returns required МойОфис and Р7 alternatives. CSP returns Рутокен.
+- Novel unavailable `купить ABBYY FineReader PDF 17` returns ContentReader with
+  absence/caveat explanation. Incidental plugin text, empty and gibberish return no
+  fabricated relationship.
+- Twenty genuine fixture variants with positive oldprice discounts receive feed
+  provenance badges. New runtime tests cover invalid, stale, expired and complete
+  external observations using explicitly synthetic data; no current external
+  promo or competitor saving is claimed.
+- `python -m search.effect` succeeds against the full index: 136,040 variant rows,
+  55,771 positive known prices and 80,269 unknown/excluded. Arithmetic mean
+  404,346.84 RUB and median 63,100 RUB are catalogue proxies, not actual baskets.
+  Assumed recovery/conversion, formulas and model limitations remain explicit.
+  Empty/all-unknown price inputs produce unavailable monetary estimates; a
+  negative synthetic price is rejected.
+- `python -m search.catalog_audit --source-population full_catalog` succeeds
+  against the verified full index with denominators, source metadata, capped
+  examples and category/name/price/SKU diagnostics. No search demand or quality is
+  inferred. The probe initially supplied an unsupported population label; using
+  the documented `full_catalog` choice succeeded. That input mistake is not a
+  product defect.
+
+These make AC-6/AC-7 and the catalogue/financial computations working. The
+five-section analytics HTML, evaluator/bench and real search API remain missing.
+The interpreter scope defect reproduced above remains unchanged and unassigned;
+known relevant:false metric work remains T-1047. Task-board state alone does not
+add code to this fixed snapshot. All final changed paths and local artifact links
+are checked in [artifact-audit.json](artifact-audit.json).

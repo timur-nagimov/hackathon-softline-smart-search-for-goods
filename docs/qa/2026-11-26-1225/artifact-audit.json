@@ -1,5 +1,6 @@
 {
-  "status_rows": 84,
+  "checked_head": "beac4c3761018bf2b318aea2fe07a2ecbf9604d9",
+  "status_rows": 85,
   "acceptance_ids": [
     1,
     2,
@@ -26,9 +27,11 @@
   "json_artifacts_parsed": [
     "module-inventory.json",
     "demo-observations.json",
+    "artifact-audit.json",
     "metrics-integration.json",
     "full-build-observations.json",
     "fixture-understanding.json",
+    "new-components.json",
     "cli-observations.json",
     "full-understanding.json",
     "family-catalog-audit.json"

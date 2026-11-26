@@ -5,25 +5,30 @@ rootdir: /Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T
 configfile: pyproject.toml
 testpaths: tests
 plugins: anyio-4.16.0
-collected 364 items
+collected 547 items
 
 tests/fixtures/baseline_imported/test_acquisition_audit.py ...           [  0%]
-tests/test_alias_data.py ..............................................  [ 13%]
-tests/test_baseline_capture.py .......................................   [ 24%]
-tests/test_build.py .......                                              [ 26%]
-tests/test_challenge_corpus.py ..........                                [ 28%]
-tests/test_commercial_evidence.py .............................          [ 36%]
-tests/test_eval_corpus.py ........................                       [ 43%]
-tests/test_feed.py ..........                                            [ 46%]
-tests/test_fixture_integrity.py ...........                              [ 49%]
-tests/test_fixture_tools.py .........                                    [ 51%]
-tests/test_metrics.py .................................................. [ 65%]
-..............                                                           [ 69%]
-tests/test_normalize.py ........                                         [ 71%]
-tests/test_relation_data.py ......                                       [ 73%]
-tests/test_skeleton.py .........................                         [ 79%]
-tests/test_understand.py ............................................... [ 92%]
+tests/test_alias_data.py ..............................................  [  8%]
+tests/test_badges.py ................................................... [ 18%]
+........................................................                 [ 28%]
+tests/test_baseline_capture.py .......................................   [ 35%]
+tests/test_build.py .......                                              [ 36%]
+tests/test_catalog_audit.py ....                                         [ 37%]
+tests/test_challenge_corpus.py ..........                                [ 39%]
+tests/test_commercial_evidence.py .............................          [ 44%]
+tests/test_effect.py ..........................................          [ 52%]
+tests/test_eval_corpus.py ........................                       [ 56%]
+tests/test_feed.py ..........                                            [ 58%]
+tests/test_fixture_integrity.py ...........                              [ 60%]
+tests/test_fixture_tools.py .........                                    [ 62%]
+tests/test_metrics.py .................................................. [ 71%]
+..............                                                           [ 74%]
+tests/test_normalize.py ........                                         [ 75%]
+tests/test_recommend.py ..............................                   [ 80%]
+tests/test_relation_data.py ......                                       [ 82%]
+tests/test_skeleton.py .........................                         [ 86%]
+tests/test_understand.py ............................................... [ 95%]
 ........................                                                 [ 99%]
 tests/test_web_ui.py ..                                                  [100%]
 
-============================= 364 passed in 9.24s ==============================
+============================= 547 passed in 11.92s =============================

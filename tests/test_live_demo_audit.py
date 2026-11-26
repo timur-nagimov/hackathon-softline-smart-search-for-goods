@@ -62,6 +62,20 @@ def test_a1_a2_archived_real_entry_evidence():
         assert len(flow["cards"]) >= 4
         assert len({c["key"] for c in flow["cards"]}) == len(flow["cards"])
         assert all(c["reason"] and c["section"] for c in flow["cards"])
+        if flow["query"] == "astra linux":
+            assert flow["cards"][0]["key"] == "group:121231"
+            assert len(flow["recommendations"]) >= 3
+            assert flow["recommendations_visible"]
+            for relation in flow["recommendations"]:
+                assert relation["source"] in flow["recommendations_dom"]
+                assert relation["date"] in flow["recommendations_dom"]
+        if flow["query"] == audit.QUERIES[-1]:
+            assert all("Популярное" in card["section"] for card in flow["cards"])
+        if flow["query"] == "365":
+            assert any(
+                not badge["hidden"] and "Акция" in badge["text"]
+                for badge in flow["cards"][0]["badges"]
+            )
     for change in data["licence"]:
         assert change["before"]["price"] != change["after"]["price"]
         assert change["before"]["link"] != change["after"]["link"]
@@ -70,3 +84,7 @@ def test_a1_a2_archived_real_entry_evidence():
         assert site["query"] == "astra linux"
         assert site["baseline"]["status"].startswith("unavailable")
     assert all(row.get("status", 200) == 200 for row in data["responses"])
+    assert not data["page_errors"]
+    assert not data["network_images_loaded"]
+    assert data["external_aborted"]
+    assert all(row["type"] == "image" for row in data["external_aborted"])

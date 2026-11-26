@@ -107,6 +107,13 @@ These documentation-contained pytest tests use the real builder/loader and a **s
 handoff scenario using the committed fixture**, never full-feed measurement evidence.
 Run both Python blocks together as a temporary pytest module (with `__name__` set by pytest).
 They cover owner cleanup, incomplete expected hashes, corrupted transfer, and retained rules.
+From the checkout root:
+
+```bash
+mkdir -p data/handoff-validation
+uv run --offline --no-sync python -c 'from pathlib import Path; doc = Path("docs/data-handoff.md").read_text(); Path("data/handoff-validation/test_documented_handoff.py").write_text("\n".join(part.split("```", 1)[0] for part in doc.split("```python\n")[1:]))'
+uv run --offline --no-sync pytest -q data/handoff-validation/test_documented_handoff.py
+```
 
 ```python
 import pytest
@@ -124,6 +131,9 @@ def test_a1_durable_copy_and_hash_rejection(tmp_path):
     # Producer records expectations before the consumer copies anything.
     expected = {"feed.xml": sha256(feed)}
     expected.update({name: sha256(generation / Path(name).name) for name in NAMES[1:]})
+    # A later publication must not change the pinned handoff generation.
+    build_index(feed, owner / "index")
+    assert generation != (owner / "index/.current").resolve(strict=True)
     local = tmp_path / "consumer with spaces"
     copy_verified(feed, generation, local, expected)
     with pytest.raises(ValueError, match="all four"):

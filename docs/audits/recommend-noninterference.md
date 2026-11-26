@@ -28,14 +28,14 @@ the supplied catalog. Synthetic controls use `synthetic:` IDs and `example.org` 
 they establish behavior only, never real compatibility or measured catalog quality.
 No network acquisition, full-feed measurement or website-quality claim is involved.
 
-## Actionable findings
+## Findings resolved by T-1082
 
-1. Returned `category_ids` aliases the caller's Product list. Changing a recommendation
-   card mutates the genuine catalog and contaminates later responses. Initial regression:
+1. Returned `category_ids` aliased the caller's Product list. Changing a recommendation
+   card mutated the genuine catalog and contaminated later responses. Initial regression:
    `test_genuine_returned_card_edits_do_not_change_catalog_or_later_calls[categories]`.
    Reported to lead in message #1434; production owner fix assigned T-1082.
-2. Workplace sibling cards share nested `task_templates[*].entry_ids`. Editing one card
-   changes the other cards' evidence within that response. Initial regression:
+2. Workplace sibling cards shared nested `task_templates[*].entry_ids`. Editing one card
+   changed the other cards' evidence within that response. Initial regression:
    `test_genuine_sibling_cards_have_independent_template_evidence`.
    Reported in message #1438 for inclusion in T-1082. Separate later calls already reload
    knowledge independently; this finding concerns siblings in one call.
@@ -51,7 +51,8 @@ Minimal public-entry reproduction for both findings (run from repository root):
 uv run --offline --no-sync python -c 'from copy import deepcopy; from datetime import UTC, datetime; from search.feed import parse_feed; from search.recommend import recommend; p=parse_feed("tests/fixtures/feed_sample.xml"); before=deepcopy(p); c=[card for card in recommend("audit",p,["group:286676"],now=datetime(2026,11,26,12,tzinfo=UTC)) if card["task_templates"]]; siblings=deepcopy(c[1:]); c[0]["category_ids"].append("synthetic:caller-edit"); print("catalog preserved:",p==before); c[0]["task_templates"][0]["entry_ids"].append("synthetic:caller-edit"); print("siblings preserved:",c[1:]==siblings)'
 ```
 
-Before the fix, both printed values are `False`. Expected fixed result is two `True` values.
+Before the fix, both printed values were `False`. After merging T-1082, the command prints
+`catalog preserved: True` and `siblings preserved: True`.
 To replay all audit assertions:
 
 ```bash
@@ -61,5 +62,17 @@ uv run --offline --no-sync pytest -q tests/test_recommend_noninterference.py
 ## Validation
 
 Initial focused run: six passing cases, category isolation failure; the additional sibling
-isolation case also failed independently. Full-project validation and the owner-fix replay
-are pending integration. Tests remain strict; no skips, expected failures or product edits.
+isolation case also failed independently.
+
+Final replay after merging `origin/main` at `1817512` (reviewed T-1082):
+
+- `uv run --offline --no-sync pytest -q tests/test_recommend_noninterference.py`:
+  **8 passed**, including both previously failing isolation regressions.
+- The exact public-entry command above printed **True / True** for catalog and sibling
+  preservation.
+- `bash scripts/check.sh`: **ruff passed; 723 tests passed** in 26.48 seconds.
+
+A1 is covered by the repeated/interleaved, mutation, real-target/provenance, duplicate-source
+and directed-matrix assertions. A2 is covered by the case inventory, explicit data labels
+and public reproduction above. Both findings are resolved; no remaining audit defect was
+observed. Tests remain strict; no skips, expected failures or product edits by this task.

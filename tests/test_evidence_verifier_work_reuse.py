@@ -2,6 +2,7 @@
 
 import gzip
 import hashlib
+import io
 import json
 import shutil
 import subprocess
@@ -45,26 +46,59 @@ def test_complete_arm_encoding_and_compression_are_paid_once_per_distinct_arm(
     raw_arms = {reference_encoding(arm) for arm in (before, after)}
     assert len(raw_arms) == (2 if changed else 1)
     expected = Counter({hashlib.sha256(raw).hexdigest(): 1 for raw in raw_arms})
-    encodes, compressions = Counter(), Counter()
+    encodes = Counter()
+    gzip_inputs = {}
     verify = portability.PACK["verify"]
-    original_encode, write = portability.PACK["encode"], gzip.GzipFile.write
+    original_chunks, write = portability.PACK["canonical_chunks"], gzip.GzipFile.write
 
     def count_encoding(value):
-        result = original_encode(value)
-        if isinstance(value, list) and len(value) == 466:
-            encodes[hashlib.sha256(result).hexdigest()] += 1
-        return result
+        if not isinstance(value, list) or len(value) != 466:
+            yield from original_chunks(value)
+            return
+        raw = bytearray()
+        for chunk in original_chunks(value):
+            raw.extend(chunk)
+            yield chunk
+        encodes[hashlib.sha256(raw).hexdigest()] += 1
 
     def count_compression(stream, data):
-        if bytes(data) in raw_arms:
-            compressions[hashlib.sha256(data).hexdigest()] += 1
+        # Keep one complete input per gzip writer, irrespective of chunk boundaries.
+        gzip_inputs.setdefault(stream, bytearray()).extend(data)
         return write(stream, data)
 
-    monkeypatch.setitem(verify.__globals__, "encode", count_encoding)
+    monkeypatch.setitem(verify.__globals__, "canonical_chunks", count_encoding)
     monkeypatch.setattr(gzip.GzipFile, "write", count_compression)
     assert verify(directory) == (before, after)
     assert encodes == expected
+    compressions = Counter(hashlib.sha256(raw).hexdigest() for raw in gzip_inputs.values())
     assert compressions == expected
+
+
+def test_response_hashes_stream_multiple_canonical_chunks_without_materializing(monkeypatch):
+    responses = [{"query": "оптика🙂", "scores": [1, -0.0], "note": "ab🚀" * 2048}] * 144
+    raw = reference_encoding(responses)
+    archive = io.BytesIO()
+    with gzip.GzipFile(filename="", mode="wb", fileobj=archive, compresslevel=9, mtime=0) as writer:
+        writer.write(raw)
+    expected = hashlib.sha256(raw).hexdigest(), hashlib.sha256(archive.getvalue()).hexdigest()
+
+    def forbid_materializing(*args, **kwargs):
+        pytest.fail("response_hashes called a materializing encode/compress helper")
+
+    sizes = []
+    write = gzip.GzipFile.write
+
+    def observe_write(stream, data):
+        sizes.append(len(data))
+        return write(stream, data)
+
+    calculate = portability.PACK["response_hashes"]
+    monkeypatch.setitem(calculate.__globals__, "encode", forbid_materializing)
+    monkeypatch.setitem(calculate.__globals__, "compress", forbid_materializing)
+    monkeypatch.setattr(gzip.GzipFile, "write", observe_write)
+    assert calculate(responses) == expected
+    assert sum(sizes) == len(raw)
+    assert 0 < max(sizes) < len(raw)
 
 
 def rewrite_retained(directory, name, data):
@@ -198,6 +232,35 @@ def test_read_responses_accepts_empty_array_with_json_whitespace(tmp_path):
     path = tmp_path / "empty.gz"
     path.write_bytes(gzip.compress(b"\t\n[\r ]\n"))
     assert portability.PACK["read_responses"](path, chunk_size=1) == []
+
+
+def test_equal_response_values_have_independent_containers_within_and_across_reads(tmp_path):
+    types = ["цена🙂", "цена🙂", None, True, 1, 1.0, -0.0, "1"]
+    offer = {"values": types, "доступность": []}
+    row = {"offers": [offer, offer], "same": types}
+    raw = reference_encoding([row, row, [types, types]])
+    path = tmp_path / "duplicates.gz"
+    path.write_bytes(gzip.compress(raw))
+    read = portability.PACK["read_responses"]
+    first = read(path, chunk_size=7)
+    second = read(path, chunk_size=32)
+    assert reference_encoding(first) == reference_encoding(second) == raw
+
+    def container_ids(value):
+        if isinstance(value, (dict, list)):
+            yield id(value)
+            for item in value.values() if isinstance(value, dict) else value:
+                yield from container_ids(item)
+
+    # Every container in a fresh JSON decode is individually mutable. Repeated
+    # immutable strings are allowed to share identities.
+    ids = list(container_ids(first)) + list(container_ids(second))
+    assert len(ids) == len(set(ids))
+    first[0]["offers"][0]["values"].append("new")
+    first[0]["offers"][0]["доступность"].append(False)
+    assert first[0]["offers"][1] == offer
+    assert first[1] == row
+    assert reference_encoding(second) == raw
 
 
 @pytest.mark.parametrize("chunk_size", [-1, 0])

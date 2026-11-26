@@ -158,3 +158,80 @@ def test_a2_invalid_requests_do_not_claim_suitability(requested):
 def test_a2_dimension_is_explicit():
     with pytest.raises(ValueError, match="kind"):
         capacity_status(13, kind="seats", title="13 users")
+
+
+@pytest.mark.parametrize("negative", ["not 13 users", "не13пользователей"])
+@pytest.mark.parametrize("separator", [", ", "; ", "\n", ". ", " but ", " но "])
+@pytest.mark.parametrize("reverse", [False, True])
+def test_a2_exclusions_stay_with_their_source_clause(negative, separator, reverse):
+    clauses = [negative, "19 users"]
+    if reverse:
+        clauses.reverse()
+    fields = {"title": separator.join(clauses)}
+    assert capacity_status(13, kind="users", **fields) == "conflict"
+    assert capacity_status(19, kind="users", **fields) == "match"
+
+
+@pytest.mark.parametrize("value", [
+    "not necessarily 13 users", "не обязательно 13 пользователей", "not known 13 users",
+    "не менее 13 пользователей", "not more than 13 users", "не исключены 13 пользователей",
+])
+def test_a2_ambiguous_negation_is_unknown_rather_than_an_explicit_exclusion(value):
+    assert capacity_status(13, kind="users", title=value, params=[param("13")]) == "unknown"
+
+
+@pytest.mark.parametrize("source", ["params", "title", "description"])
+@pytest.mark.parametrize("value", ["notonly13users", "нетолько13пользователей"])
+def test_a2_compact_not_only_keeps_positive_assertion(source, value):
+    fields = {"params": [param(value)]} if source == "params" else {source: value}
+    assert capacity_status(13, kind="users", **fields) == "match"
+
+
+@pytest.mark.parametrize("kind,field,unit", [
+    ("users", "Количество пользователей", "пользователей"),
+    ("users", "Users", "users"), ("users", "Человек", "человека"),
+    ("devices", "К-во узлов", "узлов"), ("devices", "Devices", "devices"),
+    ("devices", "Количество компьютеров", "компьютеров"),
+])
+@pytest.mark.parametrize("source", ["name", "value"])
+@pytest.mark.parametrize("reverse", [False, True])
+def test_a2_negative_parameter_names_values_and_units_remain_independent(kind, field, unit,
+                                                                      source, reverse):
+    negative = param("13", kind=kind, name=field, unit=unit)
+    negative[source] = "not " + negative[source]
+    params = [negative, param("7–31", kind=kind)]
+    if reverse:
+        params.reverse()
+    assert capacity_status(13, kind=kind, params=params) == "conflict"
+    assert capacity_status(19, kind=kind, params=params) == "match"
+
+
+@pytest.mark.parametrize("kind", ["users", "devices"])
+@pytest.mark.parametrize("source", ["params", "title", "description"])
+@pytest.mark.parametrize("value", ["from 7 to 17", "7 through 17", "от7до17"])
+def test_a1_explicit_english_and_compact_ranges_exclude_only_named_points(kind, source, value):
+    fields = {"params": [param("not " + value, kind=kind)]} if source == "params" else {
+        source: (f"Unsupported {kind}: {value}" if source == "description"
+                 else f"not {value} {kind}"),
+    }
+    assert capacity_status(13, kind=kind, **fields) == "conflict"
+    assert capacity_status(19, kind=kind, **fields) == "unknown"
+
+
+@pytest.mark.parametrize("value", [
+    "without 13 users", "doesn't support 13 users", "cannot support 13 users", "без13users",
+])
+def test_a2_other_explicit_source_exclusions_cannot_become_positive_counts(value):
+    assert capacity_status(13, kind="users", title=value, params=[param("13")]) == "conflict"
+
+
+@pytest.mark.parametrize("value", ["unconfirmed 13 users", "unverified13users", "cannot13users"])
+def test_a2_unrecognized_negative_forms_stay_unknown(value):
+    assert capacity_status(13, kind="users", title=value, params=[param("13")]) == "unknown"
+
+
+@pytest.mark.parametrize("separator", ["; ", "\n:\t", ", ", " — ", ": "])
+def test_a2_punctuation_inside_negative_range_does_not_invent_unknown_evidence(separator):
+    fields = {"description": f"Unsupported users{separator}от 7 до 17", "params": [param("19")]}
+    assert capacity_status(13, kind="users", **fields) == "conflict"
+    assert capacity_status(19, kind="users", **fields) == "match"

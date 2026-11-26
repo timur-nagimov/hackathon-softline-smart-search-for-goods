@@ -16,22 +16,27 @@ _FIELDS = {
     "users": r"пользовател|users?|человек",
     "devices": r"устройств|узл|devices?|пк|компьютер|\bpcs?\b",
 }
-_COUNT = r"(?:(?P<bound>от|до)\s*)?(?P<low>\d+)(?:\s*(?:[-–—]|до)\s*(?P<high>\d+))?"
+_COUNT = (
+    r"(?:(?P<bound>от|до|from|up\s+to)\s*)?(?P<low>\d+)"
+    r"(?:\s*(?:[-–—]|до|to|through)\s*(?P<high>\d+))?"
+)
 _START = r"(?<![\w.,+/\-–—])"
 _END = r"(?![\d.,+/\-–—])"
-_NOT_ONLY = re.compile(r"(?<!\w)(?:не\s*только|not\s+only)(?=\W|\d|$)")
+_NOT_ONLY = re.compile(r"(?<!\w)(?:не\s*только|not\s*only)(?=\W|\d|$)")
 _EXCLUSION = re.compile(
     r"(?<!\w)(?:не\s*(?:поддерж\w*|предназнач\w*|допуска\w*|для\b)|"
     r"not\s+(?:supported|available|allowed|for)\b|unsupported\b|excluded\b|"
-    r"excludes?\b|исключ\w*|кроме\b|except\b|без\b|"
+    r"excludes?\b|исключ\w*|кроме\b|except\b|without\b|без(?=\W|\d|$)|"
+    r"(?:doesn['’]t|cannot|can['’]t)\s+(?:support|allow|cover)\w*|"
     r"не(?=\s|\d|$)|not(?=\s|\d|$)|no(?=\s|\d|$))"
 )
 _UNCERTAIN = re.compile(
     r"(?<!\w)(?:не\w*|not\w*|unknown\w*|uncertain\w*|неизвест\w*|"
-    r"возможно|maybe|perhaps|unsupported\w*|except\w*|исключ\w*)"
+    r"возможно|maybe|perhaps|unsupported\w*|except\w*|исключ\w*|без\w*|"
+    r"cannot\w*|can['’]t|doesn['’]t|unconfirmed\w*|unverified\w*|unclear\w*|unavailable\w*)"
 )
 # Punctuation inside an assertion (e.g. 'users; от 7 до 17') is retained.
-_BREAK = re.compile(r"[;\n!?•|()]|\.(?!\d)|(?<!\w)(?:но|однако|but|however)\b")
+_BREAK = re.compile(r"[;\n!?•|()]|[.,](?!\d)|(?<!\w)(?:но|однако|but|however)\b")
 
 
 @dataclass(frozen=True)
@@ -47,7 +52,7 @@ def _assertion(match: re.Match, *, upper: bool = False) -> _Assertion | None:
     high = int(match["high"]) if match["high"] else low
     if low <= 0:
         return None
-    if not match["high"] and (match["bound"] == "до" or upper):
+    if not match["high"] and (re.fullmatch(r"до|up\s+to", match["bound"] or "") or upper):
         low = 1
     return _Assertion(match.start(), match.end(), low, high)
 
@@ -58,7 +63,12 @@ def _polarity(text: str) -> str:
     # an entitlement or its exclusion. Keep them out of positive intersection.
     if "?" in text or re.search(r"\b(?:не\s+не|not\s+not)\b", text):
         return "unknown"
-    if re.search(r"\b(?:maybe|perhaps|unknown|возможно|неизвест\w*)\b", text):
+    if re.search(
+        r"\b(?:maybe|perhaps|unknown|возможно|неизвест\w*|"
+        r"not\s+(?:necessarily|sure|known|more|less)|"
+        r"не\s+(?:обязательно|известно|менее|более|исключ\w*)|"
+        r"no\s+(?:more|less))\b", text
+    ):
         return "unknown"
     if _EXCLUSION.search(text):
         return "excluded"
@@ -80,7 +90,7 @@ def _text_assertions(text: str, kind: str) -> list[_Assertion]:
     text = _NOT_ONLY.sub(lambda match: " " * len(match[0]), text)
     units = _TITLE_UNITS[kind]
     patterns = [
-        rf"{_START}(?:(?:не|not)\s*)?{_COUNT}{_END}[\W_]*(?:{units})\b",
+        rf"{_START}(?:(?:не|not|без)\s*)?{_COUNT}{_END}[\W_]*(?:{units})\b",
         rf"\b(?:{units})[\W_]+{_COUNT}{_END}",
     ]
     assertions = []
@@ -96,7 +106,7 @@ def _text_assertions(text: str, kind: str) -> list[_Assertion]:
     if kind == "users":
         # The catalogue also explicitly names a shared users/PC/device licence.
         for match in re.finditer(
-            rf"{_START}(?:(?:не|not)\s*)?{_COUNT}{_END}\s+"
+            rf"{_START}(?:(?:не|not|без)\s*)?{_COUNT}{_END}\s+"
             r"пк[\W_]+мобильных\s+устройств[\W_]+пользователей\b", text
         ):
             item = _assertion(match)
@@ -147,7 +157,8 @@ def capacity_status(
         unit = (param.get("unit") or "").casefold().strip()
         if unit and not re.fullmatch(rf"(?:{units}|шт)\.?", unit):
             continue
-        match = re.fullmatch(value_pattern, value)
+        parse_value = _NOT_ONLY.sub(" ", value).strip()
+        match = re.fullmatch(value_pattern, parse_value)
         polarity = _polarity(name + ": " + value)
         if match:
             item = _assertion(match, upper="до" in name.split())
@@ -171,10 +182,12 @@ def capacity_status(
             remember(item, _polarity(_context(text, item)))
         # Unrecognized compact/negative syntax must not silently fall through
         # to another positive source. Dimension guards still apply.
-        for clause in _BREAK.split(text):
+        boundaries = [0, *(match.end() for match in _BREAK.finditer(text)), len(text)]
+        for start, end in zip(boundaries, boundaries[1:], strict=False):
+            clause = text[start:end]
             if (re.search(_TITLE_UNITS[kind], clause)
                     and _polarity(clause) != "positive"
-                    and not _text_assertions(clause, kind)):
+                    and not any(item.start < end and start < item.end for item in assertions)):
                 uncertain = True
 
     if any(low <= requested <= high for low, high in excluded):

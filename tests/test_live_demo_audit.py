@@ -20,6 +20,59 @@ def archived_complete():
     return json.loads((ROOT / "docs/audits/live-demo-flows/real-run/evidence.json").read_text())
 
 
+@pytest.mark.parametrize("recording", ["real-run", "20261126T1453Z-follow-up"])
+@pytest.mark.parametrize(
+    "phase", ["licence", "site", "escape", "latest_query", "suggestion_selection"]
+)
+@pytest.mark.parametrize("row_index", [0, 1])
+@pytest.mark.parametrize("malformed", [None, 73, 2.5, "unrecorded", [], ["desktop"], False])
+def test_a1_malformed_phase_rows_are_incomplete(recording, phase, row_index, malformed):
+    """Synthetic row damage must not inherit either recorded run's success."""
+    path = ROOT / "docs/audits/live-demo-flows" / recording / "evidence.json"
+    data = json.loads(path.read_text())
+    data[phase][row_index] = malformed
+    data["summary"] = {"complete": True, "flow_count": 30, "cards_pass": 30}
+    original = copy.deepcopy(data)
+
+    summary = audit.summarize(data)
+
+    assert summary["complete"] is False
+    assert summary["flow_count"] == summary["cards_pass"] == 30
+    assert any(
+        f"{phase}[{row_index}]" in error and "expected object" in error
+        for error in summary["invalid_observations"]
+    )
+    assert "cleanup complete: False" in audit.render_report(data)
+    assert data == original
+
+
+@pytest.mark.parametrize("recording", ["real-run", "20261126T1453Z-follow-up"])
+def test_a2_recorded_complete_summaries_are_unchanged(recording):
+    path = ROOT / "docs/audits/live-demo-flows" / recording / "evidence.json"
+    data = json.loads(path.read_text())
+    original = copy.deepcopy(data)
+    assert audit.summarize(data) == {
+        "flow_count": 30,
+        "cards_pass": 30,
+        "complete": True,
+        "invalid_observations": [],
+    }
+    assert data == original
+
+
+def test_a2_recorded_empty_failed_run_remains_incomplete():
+    path = (
+        ROOT / "docs/audits/live-demo-flows/20261126T1452Z-failed-sandbox/evidence.json"
+    )
+    data = json.loads(path.read_text())
+    data["summary"] = {"complete": True, "flow_count": 30, "cards_pass": 30}
+    summary = audit.summarize(data)
+    assert summary["complete"] is False
+    assert summary["flow_count"] == summary["cards_pass"] == 0
+    assert any("run error:" in error for error in summary["invalid_observations"])
+    assert "checks: 0/0" in audit.render_report(data)
+
+
 @pytest.mark.parametrize("damage", ["empty", "failed", "duplicate", "cleanup", "phase", "js"])
 def test_a2_empty_failing_rerun_cannot_reuse_success(damage):
     data = archived_complete()

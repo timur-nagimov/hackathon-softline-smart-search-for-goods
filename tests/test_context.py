@@ -299,3 +299,68 @@ def test_empty_response_and_profile_without_preferences():
     contextual = apply_context(response, [], profile())
     assert contextual["context"]["applied_preferences"] == {}
     assert contextual["results"] == contextual["recommendations"] == []
+
+
+@pytest.mark.parametrize(
+    ("counts", "expected"),
+    [
+        (["5", "50"], "conflict"),
+        (["50", "5"], "conflict"),
+        (["5"], "conflict"),
+        ([], "unknown"),
+        (["5-50"], "match"),
+        (["от 5 до 50"], "match"),
+        (["20", "20"], "match"),
+        (["5-50", "5"], "conflict"),
+    ],
+)
+def test_review_independent_device_counts_do_not_invent_capacity_ranges(counts, expected):
+    """S-1224/T-1242: independent repeated counts must not become a range."""
+    product = Product(
+        "synthetic:review",
+        "Антивирус Synthetic",
+        category_path=["Антивирусы"],
+        variants=[
+            Variant(
+                "synthetic-review-sku",
+                "Synthetic licence",
+                "https://example.test/review",
+                params=[parameter("К-во узлов", value) for value in counts],
+            )
+        ],
+    )
+    response = search("антивирус", [product])
+    contextual = apply_context(response, [product], profile(devices=20))
+    card = contextual["results"][0]
+    assert card["context_status"] == {"devices": expected}
+    if expected != "match":
+        assert "подтверждено данными выбранного SKU" not in card["context_explanation"]
+    else:
+        assert "устройства: 20 — подтверждено данными выбранного SKU" in card["context_explanation"]
+    assert_original_cards_preserved(response, contextual)
+    assert card["context_evidence"]["params"] == product.variants[0].params
+
+
+def test_review_contradictory_device_evidence_cannot_promote_context_peer():
+    products = [
+        Product(
+            f"synthetic:{key}",
+            f"Антивирус Synthetic {key}",
+            category_path=["Антивирусы"],
+            variants=[
+                Variant(
+                    f"synthetic-{key}-sku",
+                    "Synthetic licence",
+                    f"https://example.test/{key}",
+                    params=[parameter("К-во узлов", value) for value in counts],
+                )
+            ],
+        )
+        for key, counts in (("a-contradictory", ["5", "50"]), ("b-supported", ["5-50"]))
+    ]
+    response = search("антивирус", products)
+    assert keys(response)[0] == "synthetic:a-contradictory"
+    contextual = apply_context(response, products, profile(devices=20))
+    assert keys(contextual)[0] == "synthetic:b-supported"
+    assert contextual["results"][1]["context_status"]["devices"] == "conflict"
+    assert_original_cards_preserved(response, contextual)

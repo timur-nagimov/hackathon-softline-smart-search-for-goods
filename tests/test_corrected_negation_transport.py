@@ -119,3 +119,42 @@ def test_independent_inventory_total():
     assert len(transport.inventory(pins["files"])) == 9
     assert sum(row["bytes"] for row in pins["files"]) == 35_770_752
     assert pins["revisions"]["capture"] == "b63759f52a5dcf0e739c11dd7df49e20fe2ec1fc"
+
+
+@pytest.mark.parametrize("change", ["missing_blob", "extra_blob", "symlink_blob"])
+def test_transport_file_set_rejected(sample, tmp_path, change):
+    source, pins, _ = sample
+    published = tmp_path / "transport"
+    transport.transfer(source, published, pins, publish=True)
+    blob = published / (pins["files"][0]["original_path"] + ".blob")
+    if change == "extra_blob":
+        (published / "unexpected.blob").write_bytes(b"extra")
+    else:
+        blob.unlink()
+        if change == "symlink_blob":
+            blob.symlink_to(source / pins["files"][0]["original_path"])
+    with pytest.raises(ValueError, match="missing or extra|nonordinary"):
+        transport.transfer(published, tmp_path / "receipt", pins)
+    assert not (tmp_path / "receipt").exists()
+
+
+def test_output_symlink_parent_cannot_escape(sample, tmp_path):
+    source, pins, _ = sample
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    alias = tmp_path / "alias"
+    alias.symlink_to(outside, target_is_directory=True)
+    with pytest.raises(ValueError, match="symlink"):
+        transport.transfer(source, alias / "escape", pins, publish=True)
+    assert list(outside.iterdir()) == []
+
+
+def test_existing_output_preserved(sample, tmp_path):
+    source, pins, _ = sample
+    output = tmp_path / "published"
+    output.mkdir()
+    sentinel = output / "sentinel"
+    sentinel.write_bytes(b"keep")
+    with pytest.raises(ValueError, match="must not exist"):
+        transport.transfer(source, output, pins, publish=True)
+    assert sentinel.read_bytes() == b"keep"

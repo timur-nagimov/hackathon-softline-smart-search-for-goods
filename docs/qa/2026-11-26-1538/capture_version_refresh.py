@@ -36,6 +36,11 @@ QUERIES = [
     "Microsoft 365 Business Standard на 7 пользователей",
     "Microsoft 365 Персональный на 2 года",
     "zzqx-62837?!",
+    "сервер Dell",
+    "сервер DEPO",
+    "сервер INFERIT",
+    "ноутбук Lenovo",
+    "коммутатор D-Link",
 ]
 
 

@@ -50,6 +50,21 @@ def main():
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(headless=True)
             page = browser.new_page(viewport={"width": 1280, "height": 900})
+            # Observe the actual JSON parsed by the UI; Chromium evicts large bodies from
+            # its inspector cache. Return the original object unchanged to the product.
+            page.add_init_script("""(() => {
+              const original = Response.prototype.json;
+              Response.prototype.json = async function(...args) {
+                const data = await original.apply(this, args);
+                if (new URL(this.url, location.href).pathname === '/search') {
+                  const slim = c => ({...c, variant_count: (c.variants || []).length,
+                    variants: (c.variants || []).filter(v => v.sku === c.selected_sku)});
+                  window.__qaSearch = {...data, results: (data.results || []).map(slim),
+                    recommendations: (data.recommendations || []).map(slim)};
+                }
+                return data;
+              };
+            })();""")
             page.set_default_timeout(60000)
             page.on("pageerror", lambda error: report["page_errors"].append(str(error)))
             page.route("**/*", lambda route: route.continue_()
@@ -89,12 +104,14 @@ def main():
             def search(query, label):
                 page.locator("#query").fill(query)
                 if query.strip():
+                    page.evaluate("window.__qaSearch = null")
                     with page.expect_response(
                         lambda response: urlsplit(response.url).path == "/search"
                     ) as pending:
                         page.locator('#search-form button').click()
                     response = pending.value
-                    data = response.json()
+                    page.wait_for_function("window.__qaSearch !== null")
+                    data = page.evaluate("window.__qaSearch")
                     page.wait_for_function(
                         "!document.querySelector('#status').textContent.startsWith('Ищем')"
                     )

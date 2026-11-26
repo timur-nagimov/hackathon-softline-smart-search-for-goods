@@ -1,0 +1,4 @@
+usage: python -m search.analytics [-h] [--index INDEX] [--metrics METRICS]
+                                  [--output OUTPUT]
+                                  [--source-population {unspecified,stratified_fixture,full_catalog,synthetic}]
+python -m search.analytics: error: Evaluator products.json SHA256 differs from report index

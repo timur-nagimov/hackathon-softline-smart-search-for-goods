@@ -1,0 +1,4430 @@
+{
+  "clean/live-observations.json": {
+    "checks": {
+      "astra linux": true,
+      "Microsoft Office для дома и бизнеса": true,
+      "kaspersky small office security": true,
+      "крипто про csp 5.0": true,
+      "anydesk": true,
+      "сканер-вс": true,
+      "max patrol": true,
+      "365": true,
+      "кибер бэкап": true,
+      "мтс": true
+    },
+    "all_ten_pass": true
+  },
+  "live-observations.json": {
+    "checks": {
+      "astra linux": true,
+      "Microsoft Office для дома и бизнеса": true,
+      "kaspersky small office security": true,
+      "крипто про csp 5.0": true,
+      "anydesk": true,
+      "сканер-вс": true,
+      "max patrol": true,
+      "365": true,
+      "кибер бэкап": true,
+      "мтс": true
+    },
+    "all_ten_pass": true
+  },
+  "empty_control": {
+    "checks": {
+      "astra linux": false,
+      "Microsoft Office для дома и бизнеса": false,
+      "kaspersky small office security": false,
+      "крипто про csp 5.0": false,
+      "anydesk": false,
+      "сканер-вс": false,
+      "max patrol": false,
+      "365": false,
+      "кибер бэкап": false,
+      "мтс": false
+    },
+    "all_ten_pass": false
+  },
+  "dell_source_control": {
+    "matching_vendor_rows": 33,
+    "examples": [
+      [
+        "Ноутбук Dell Technologies Pro 14 Intel Core Ultra 5 235U (неизвестно)",
+        "Dell Technologies"
+      ],
+      [
+        "Внутренний твердотельный накопитель Dell Technologies Read Intensive 480GB",
+        "Dell Technologies"
+      ],
+      [
+        "Процессор/ Intel Xeon Gold 6430 2. 1G, 32C/64T,  16GT/s, 60M Cache, Turbo, HT (270W) DDR5-4400",
+        "Dell Technologies"
+      ],
+      [
+        "DELL BOSS-N1 controller card + with 2 M.2 960GB NVMe",
+        "Dell Technologies"
+      ],
+      [
+        "Жесткий диск  Dell Technologies Server HDD 3.5  12TB 7.2K SAS 12Gb/s",
+        "Dell Technologies"
+      ]
+    ]
+  },
+  "hardware_vendor_queries": [
+    {
+      "query": "сервер Dell",
+      "understanding": {
+        "normalized": "сервер dell",
+        "intent": "hardware_category",
+        "entities": [
+          {
+            "target": "category:servers",
+            "relation": "alias",
+            "scope": "Complete rack/micro servers only; exclude chassis, options, parts and software.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "servers",
+            "semantic_category": "servers",
+            "product_type": "электроника",
+            "product_keys": [
+              "url:https://store.softline.ru/depo/3470s2a-1-438239/",
+              "url:https://store.softline.ru/depo/3470s2a-2-438240/",
+              "url:https://store.softline.ru/depo/3470s2a-3-438241/",
+              "url:https://store.softline.ru/depo/3470e2a-6-467607/",
+              "url:https://store.softline.ru/depo/3470e2a-7-467608/",
+              "url:https://store.softline.ru/depo/3470e2a-8-467609/",
+              "url:https://store.softline.ru/depo/3470z1a-4-467610/",
+              "url:https://store.softline.ru/supermicro/sys-621p-trt-482054/",
+              "url:https://store.softline.ru/supermicro/sys-621p-tr-482071/",
+              "url:https://store.softline.ru/depo/depo-storm-3470u1a-528223/",
+              "url:https://store.softline.ru/depo/depo-storm-3470g2a-528224/",
+              "url:https://store.softline.ru/depo/depo-storm-3470z1a-528225/",
+              "url:https://store.softline.ru/depo/1040c2x-op-n3060-4gb3sl1-1dt240-cc-4glan-bkt-car1s-531625/",
+              "url:https://store.softline.ru/inferit/ifs-00909-542026/",
+              "url:https://store.softline.ru/inferit/ifs-00908-542027/",
+              "url:https://store.softline.ru/inferit/ifs-00911-542028/",
+              "url:https://store.softline.ru/inferit/ifs-00912-542029/",
+              "url:https://store.softline.ru/inferit/ifs-00910-542030/",
+              "url:https://store.softline.ru/inferit/ifs-00886-542031/",
+              "url:https://store.softline.ru/inferit/ifs-00888-542032/"
+            ],
+            "category_ids": [
+              "86563",
+              "87268"
+            ],
+            "matched": "сервер",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "сервер",
+            "to": "category:servers",
+            "scope": "Complete rack/micro servers only; exclude chassis, options, parts and software.",
+            "evidence_status": "brief_supplied",
+            "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+          }
+        ]
+      },
+      "relevant_count": 20,
+      "top4": [
+        {
+          "product_key": "url:https://store.softline.ru/inferit/ifs-00908-542027/",
+          "name": "Сервер INFERIT RS108 R1G2D24/2x4216/2x16GB/2x240GB/9361-8i/2x800W",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "Инферит"
+        },
+        {
+          "product_key": "url:https://store.softline.ru/inferit/ifs-00912-542029/",
+          "name": "Сервер INFERIT RS108 R1G2D24/1x4216/2x16GB/4x240GB/9361-8i/2x800W",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "Инферит"
+        },
+        {
+          "product_key": "url:https://store.softline.ru/inferit/ifs-00886-542031/",
+          "name": "Сервер INFERIT RS108 R1G3D32/2x4314/2x16GB/2x1TB/9361-8i/4x1GbE/2x1200W",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "Инферит"
+        },
+        {
+          "product_key": "url:https://store.softline.ru/inferit/ifs-00888-542032/",
+          "name": "Сервер INFERIT RS108 R1G3D32/4314/1x16GB/2x1TB/9361-8i/4x1GbE/2x1200W",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "Инферит"
+        }
+      ]
+    },
+    {
+      "query": "сервер DEPO",
+      "understanding": {
+        "normalized": "сервер depo",
+        "intent": "hardware_category",
+        "entities": [
+          {
+            "target": "category:servers",
+            "relation": "alias",
+            "scope": "Complete rack/micro servers only; exclude chassis, options, parts and software.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "servers",
+            "semantic_category": "servers",
+            "product_type": "электроника",
+            "product_keys": [
+              "url:https://store.softline.ru/depo/3470s2a-1-438239/",
+              "url:https://store.softline.ru/depo/3470s2a-2-438240/",
+              "url:https://store.softline.ru/depo/3470s2a-3-438241/",
+              "url:https://store.softline.ru/depo/3470e2a-6-467607/",
+              "url:https://store.softline.ru/depo/3470e2a-7-467608/",
+              "url:https://store.softline.ru/depo/3470e2a-8-467609/",
+              "url:https://store.softline.ru/depo/3470z1a-4-467610/",
+              "url:https://store.softline.ru/supermicro/sys-621p-trt-482054/",
+              "url:https://store.softline.ru/supermicro/sys-621p-tr-482071/",
+              "url:https://store.softline.ru/depo/depo-storm-3470u1a-528223/",
+              "url:https://store.softline.ru/depo/depo-storm-3470g2a-528224/",
+              "url:https://store.softline.ru/depo/depo-storm-3470z1a-528225/",
+              "url:https://store.softline.ru/depo/1040c2x-op-n3060-4gb3sl1-1dt240-cc-4glan-bkt-car1s-531625/",
+              "url:https://store.softline.ru/inferit/ifs-00909-542026/",
+              "url:https://store.softline.ru/inferit/ifs-00908-542027/",
+              "url:https://store.softline.ru/inferit/ifs-00911-542028/",
+              "url:https://store.softline.ru/inferit/ifs-00912-542029/",
+              "url:https://store.softline.ru/inferit/ifs-00910-542030/",
+              "url:https://store.softline.ru/inferit/ifs-00886-542031/",
+              "url:https://store.softline.ru/inferit/ifs-00888-542032/"
+            ],
+            "category_ids": [
+              "86563",
+              "87268"
+            ],
+            "matched": "сервер",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "сервер",
+            "to": "category:servers",
+            "scope": "Complete rack/micro servers only; exclude chassis, options, parts and software.",
+            "evidence_status": "brief_supplied",
+            "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+          }
+        ]
+      },
+      "relevant_count": 20,
+      "top4": [
+        {
+          "product_key": "url:https://store.softline.ru/depo/depo-storm-3470u1a-528223/",
+          "name": "Rack-сервер DEPO Storm 3470U1A",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "DEPO"
+        },
+        {
+          "product_key": "url:https://store.softline.ru/depo/depo-storm-3470z1a-528225/",
+          "name": "Rack-сервер DEPO Storm 3470Z1A",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "DEPO"
+        },
+        {
+          "product_key": "url:https://store.softline.ru/depo/3470e2a-6-467607/",
+          "name": "Rack-сервер DEPO Storm 3470E2A",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "DEPO"
+        },
+        {
+          "product_key": "url:https://store.softline.ru/depo/3470e2a-7-467608/",
+          "name": "Rack-сервер DEPO Storm 3470E2A",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "DEPO"
+        }
+      ]
+    },
+    {
+      "query": "сервер INFERIT",
+      "understanding": {
+        "normalized": "сервер inferit",
+        "intent": "hardware_category",
+        "entities": [
+          {
+            "target": "category:servers",
+            "relation": "alias",
+            "scope": "Complete rack/micro servers only; exclude chassis, options, parts and software.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "servers",
+            "semantic_category": "servers",
+            "product_type": "электроника",
+            "product_keys": [
+              "url:https://store.softline.ru/depo/3470s2a-1-438239/",
+              "url:https://store.softline.ru/depo/3470s2a-2-438240/",
+              "url:https://store.softline.ru/depo/3470s2a-3-438241/",
+              "url:https://store.softline.ru/depo/3470e2a-6-467607/",
+              "url:https://store.softline.ru/depo/3470e2a-7-467608/",
+              "url:https://store.softline.ru/depo/3470e2a-8-467609/",
+              "url:https://store.softline.ru/depo/3470z1a-4-467610/",
+              "url:https://store.softline.ru/supermicro/sys-621p-trt-482054/",
+              "url:https://store.softline.ru/supermicro/sys-621p-tr-482071/",
+              "url:https://store.softline.ru/depo/depo-storm-3470u1a-528223/",
+              "url:https://store.softline.ru/depo/depo-storm-3470g2a-528224/",
+              "url:https://store.softline.ru/depo/depo-storm-3470z1a-528225/",
+              "url:https://store.softline.ru/depo/1040c2x-op-n3060-4gb3sl1-1dt240-cc-4glan-bkt-car1s-531625/",
+              "url:https://store.softline.ru/inferit/ifs-00909-542026/",
+              "url:https://store.softline.ru/inferit/ifs-00908-542027/",
+              "url:https://store.softline.ru/inferit/ifs-00911-542028/",
+              "url:https://store.softline.ru/inferit/ifs-00912-542029/",
+              "url:https://store.softline.ru/inferit/ifs-00910-542030/",
+              "url:https://store.softline.ru/inferit/ifs-00886-542031/",
+              "url:https://store.softline.ru/inferit/ifs-00888-542032/"
+            ],
+            "category_ids": [
+              "86563",
+              "87268"
+            ],
+            "matched": "сервер",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "сервер",
+            "to": "category:servers",
+            "scope": "Complete rack/micro servers only; exclude chassis, options, parts and software.",
+            "evidence_status": "brief_supplied",
+            "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+          }
+        ]
+      },
+      "relevant_count": 20,
+      "top4": [
+        {
+          "product_key": "url:https://store.softline.ru/inferit/ifs-00908-542027/",
+          "name": "Сервер INFERIT RS108 R1G2D24/2x4216/2x16GB/2x240GB/9361-8i/2x800W",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "Инферит"
+        },
+        {
+          "product_key": "url:https://store.softline.ru/inferit/ifs-00912-542029/",
+          "name": "Сервер INFERIT RS108 R1G2D24/1x4216/2x16GB/4x240GB/9361-8i/2x800W",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "Инферит"
+        },
+        {
+          "product_key": "url:https://store.softline.ru/inferit/ifs-00886-542031/",
+          "name": "Сервер INFERIT RS108 R1G3D32/2x4314/2x16GB/2x1TB/9361-8i/4x1GbE/2x1200W",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "Инферит"
+        },
+        {
+          "product_key": "url:https://store.softline.ru/inferit/ifs-00888-542032/",
+          "name": "Сервер INFERIT RS108 R1G3D32/4314/1x16GB/2x1TB/9361-8i/4x1GbE/2x1200W",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "Инферит"
+        }
+      ]
+    },
+    {
+      "query": "ноутбук Lenovo",
+      "understanding": {
+        "normalized": "ноутбук lenovo",
+        "intent": "hardware_category",
+        "entities": [
+          {
+            "target": "category:notebooks",
+            "relation": "alias",
+            "scope": "Компьютеры > Ноутбуки; excludes power banks in Портативные компьютеры.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "notebooks",
+            "semantic_category": "notebooks",
+            "product_type": "электроника",
+            "product_keys": [
+              "url:https://store.softline.ru/iru/491028-125344/",
+              "url:https://store.softline.ru/hp/3xy57ea-acb-170339/",
+              "url:https://store.softline.ru/hp/7dd99ea-acb-254677/",
+              "url:https://store.softline.ru/hp/6hm04ea-acb-257778/",
+              "url:https://store.softline.ru/aquarius/specbuild-142937-432851/",
+              "url:https://store.softline.ru/lenovo/82x7004bps-436655/",
+              "url:https://store.softline.ru/lenovo/82rk013nrk-460304/",
+              "url:https://store.softline.ru/lenovo/83a100bvru-475627/",
+              "url:https://store.softline.ru/lenovo/21kh00smev-476180/",
+              "url:https://store.softline.ru/hp/8z4m8av-489135/",
+              "url:https://store.softline.ru/lenovo/21kh001eru-32g-491771/",
+              "url:https://store.softline.ru/asus/90nx0801-m00eu0-495888/",
+              "url:https://store.softline.ru/asus/90nb10n3-m02kz0-496397/",
+              "url:https://store.softline.ru/acer/nx-kdeer-00m-496935/",
+              "url:https://store.softline.ru/acer/nx-egyer-00r-496936/",
+              "url:https://store.softline.ru/asus/90nr0nj7-m001j0-498152/",
+              "url:https://store.softline.ru/asus/90nr0nn1-m00310-498943/",
+              "url:https://store.softline.ru/lenovo/21sg0033gq-501525/",
+              "url:https://store.softline.ru/lenovo/21sg003dgq-501526/",
+              "url:https://store.softline.ru/lenovo/21sg00h9gq-501527/",
+              "url:https://store.softline.ru/lenovo/21sh002vgq-501535/",
+              "url:https://store.softline.ru/lenovo/21sh0049gq-501536/",
+              "url:https://store.softline.ru/lenovo/21sh00jpgq-501537/",
+              "url:https://store.softline.ru/lenovo/21sh00jdfw-501538/",
+              "url:https://store.softline.ru/hp/a38bcet-bh5-501702/",
+              "url:https://store.softline.ru/lenovo/21sg00hagq-501743/",
+              "url:https://store.softline.ru/lenovo/21sh00jngq-501745/",
+              "url:https://store.softline.ru/lenovo/21sh0037gq-501747/",
+              "url:https://store.softline.ru/lenovo/21sg0034gq-501826/",
+              "url:https://store.softline.ru/lenovo/21sk0030gq-501853/",
+              "url:https://store.softline.ru/lenovo/21sk0027gq-503322/",
+              "url:https://store.softline.ru/msi/9s7-1587c1-617-504202/",
+              "url:https://store.softline.ru/gigabyte/3thk3kz893sd-504258/",
+              "url:https://store.softline.ru/gigabyte/3vhk3kz893sd-504261/",
+              "url:https://store.softline.ru/gigabyte/dxhg4kzcc4sd-509909/",
+              "url:https://store.softline.ru/lenovo/21sj0010gq-529712/",
+              "url:https://store.softline.ru/lenovo/21sj002agq-529720/",
+              "url:https://store.softline.ru/lenovo/21m5s09e00-529722/",
+              "url:https://store.softline.ru/asus/90nb14w1-m01z50-530901/",
+              "url:https://store.softline.ru/hp/a38bget-530949/",
+              "url:https://store.softline.ru/lenovo/21sk0030gq-531179/",
+              "url:https://store.softline.ru/dell/pro14-5653-532884/",
+              "url:https://store.softline.ru/lenovo/21mas04600-533072/",
+              "url:https://store.softline.ru/asus/90nx0801-m00eu0-538620/",
+              "url:https://store.softline.ru/graviton/149700-539400/",
+              "url:https://store.softline.ru/asus/90nb13y2-m02ft0-539692/",
+              "url:https://store.softline.ru/tecno/71005000824-541348/",
+              "url:https://store.softline.ru/acer/nx-jjjaa-004-541868/"
+            ],
+            "category_ids": [
+              "70824"
+            ],
+            "matched": "ноутбук",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "ноутбук",
+            "to": "category:notebooks",
+            "scope": "Компьютеры > Ноутбуки; excludes power banks in Портативные компьютеры.",
+            "evidence_status": "brief_supplied",
+            "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+          }
+        ]
+      },
+      "relevant_count": 48,
+      "top4": [
+        {
+          "product_key": "url:https://store.softline.ru/lenovo/21sg0033gq-501525/",
+          "name": "Ноутбук LENOVO Thinkbook 14 G8 IRL Intel Core 5 210H (серый)",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "LENOVO"
+        },
+        {
+          "product_key": "url:https://store.softline.ru/lenovo/21sg0034gq-501826/",
+          "name": "Ноутбук LENOVO Thinkbook 14 G8 IRL Intel Core 7 240H (серый)",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "LENOVO"
+        },
+        {
+          "product_key": "url:https://store.softline.ru/lenovo/21sg003dgq-501526/",
+          "name": "Ноутбук LENOVO Thinkbook 14 G8 IRL Intel Core 7 240H (серый)",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "LENOVO"
+        },
+        {
+          "product_key": "url:https://store.softline.ru/lenovo/21sg00h9gq-501527/",
+          "name": "Ноутбук LENOVO Thinkbook 14 G8 IRL Intel Core 5 210H (серый)",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "LENOVO"
+        }
+      ]
+    },
+    {
+      "query": "коммутатор D-Link",
+      "understanding": {
+        "normalized": "коммутатор d link",
+        "intent": "hardware_category",
+        "entities": [
+          {
+            "target": "category:network-switches",
+            "relation": "alias",
+            "scope": "Network switches, not arbitrary networking software.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "network-switches",
+            "semantic_category": "network-switches",
+            "product_type": "электроника",
+            "product_keys": [
+              "url:https://store.softline.ru/d-link/des-1008d-l2b-85372/",
+              "url:https://store.softline.ru/tp-link/tl-sf1005d-85465/",
+              "url:https://store.softline.ru/tp-link/tl-sf1008p-85467/",
+              "url:https://store.softline.ru/tp-link/tl-sf1016-85468/",
+              "url:https://store.softline.ru/tp-link/tl-sf1016d-85469/",
+              "url:https://store.softline.ru/tp-link/tl-sf1016ds-85470/",
+              "url:https://store.softline.ru/tp-link/tl-sf1024-85471/",
+              "url:https://store.softline.ru/tp-link/tl-sf1024d-85472/",
+              "url:https://store.softline.ru/tp-link/tl-sg1005d-85474/",
+              "url:https://store.softline.ru/tp-link/tl-sg1008d-85476/",
+              "url:https://store.softline.ru/tp-link/tl-sg1016-85479/",
+              "url:https://store.softline.ru/tp-link/tl-sg1016d-85480/",
+              "url:https://store.softline.ru/tp-link/tl-sg1016de-85481/",
+              "url:https://store.softline.ru/tp-link/tl-sg1024-85482/",
+              "url:https://store.softline.ru/tp-link/tl-sg1024d-85483/",
+              "url:https://store.softline.ru/tp-link/tl-sg1024de-85484/",
+              "url:https://store.softline.ru/tp-link/tl-sg1048-85485/",
+              "url:https://store.softline.ru/tp-link/tl-sg105-85486/",
+              "url:https://store.softline.ru/tp-link/tl-sg108-85487/",
+              "url:https://store.softline.ru/tp-link/tl-sg105e-85508/",
+              "url:https://store.softline.ru/tp-link/tl-sg108e-85514/",
+              "url:https://store.softline.ru/tp-link/tl-sf1024m-85515/",
+              "url:https://store.softline.ru/tp-link/tl-sg1008p-100938/",
+              "url:https://store.softline.ru/d-link/dgs-3000-28sc-a1a-124285/",
+              "url:https://store.softline.ru/d-link/dgs-1510-28x-a1a-124290/",
+              "url:https://store.softline.ru/d-link/dgs-1510-28p-a1a-124291/",
+              "url:https://store.softline.ru/d-link/dgs-1210-10-f1a-124301/",
+              "url:https://store.softline.ru/qtech/qsw-4610-52t-ac-129183/",
+              "url:https://store.softline.ru/qtech/qsw-4610-28t-poe-ac-129184/",
+              "url:https://store.softline.ru/d-link/dgs-1210-10p-me-a1a-148617/",
+              "url:https://store.softline.ru/qtech/qsw-2310-28t-ac-168050/",
+              "url:https://store.softline.ru/qtech/qsw-8330-56t-176151/",
+              "url:https://store.softline.ru/d-link/dgs-1210-10p-me-b1a-233235/",
+              "url:https://store.softline.ru/d-link/dgs-1210-52p-me-b1a-233239/",
+              "url:https://store.softline.ru/mikrotik/css106-5g-1s-233408/",
+              "url:https://store.softline.ru/mikrotik/crs326-24g-2s-rm-233412/",
+              "url:https://store.softline.ru/mikrotik/crs328-4c-20s-4s-rm-233414/",
+              "url:https://store.softline.ru/mikrotik/crs328-24p-4s-rm-233415/",
+              "url:https://store.softline.ru/mikrotik/crs317-1g-16s-rm-233416/",
+              "url:https://store.softline.ru/mikrotik/crs354-48p-4s-2q-rm-307149/",
+              "url:https://store.softline.ru/tp-link/oc300-366844/",
+              "url:https://store.softline.ru/tp-link/tl-sg1005lp-367464/",
+              "url:https://store.softline.ru/tp-link/tl-sf1008lp-367465/",
+              "url:https://store.softline.ru/tp-link/ls1005g-367468/",
+              "url:https://store.softline.ru/tp-link/tl-sf1006p-368330/",
+              "url:https://store.softline.ru/tp-link/tl-sg105pe-368331/",
+              "url:https://store.softline.ru/tp-link/tl-sg1210p-368334/",
+              "url:https://store.softline.ru/tp-link/tl-sg3428xmp-368335/",
+              "url:https://store.softline.ru/tp-link/tl-sf1009p-368336/",
+              "url:https://store.softline.ru/tp-link/tl-sg1218mpe-368338/",
+              "url:https://store.softline.ru/tp-link/tl-sg1210mpe-368344/",
+              "url:https://store.softline.ru/tp-link/tl-sg116e-368345/",
+              "url:https://store.softline.ru/tp-link/tl-sl1218mp-368346/",
+              "url:https://store.softline.ru/tp-link/oc200-368347/",
+              "url:https://store.softline.ru/tp-link/tl-sg1016pe-368348/",
+              "url:https://store.softline.ru/tp-link/tl-sl1218p-368350/",
+              "url:https://store.softline.ru/tp-link/ls105g-368354/",
+              "url:https://store.softline.ru/tp-link/tl-sg1428pe-368360/",
+              "url:https://store.softline.ru/tp-link/tl-sl1226p-368361/",
+              "url:https://store.softline.ru/tp-link/tl-sg1008mp-368364/",
+              "url:https://store.softline.ru/planet/igs-20160hpt-368644/",
+              "url:https://store.softline.ru/planet/igs-5225-4up1t2s-368647/",
+              "url:https://store.softline.ru/hikvision/ds-3e0109p-e-c-370389/",
+              "url:https://store.softline.ru/tp-link/ls108g-372534/",
+              "url:https://store.softline.ru/tp-link/tl-sf1005p-375806/",
+              "url:https://store.softline.ru/d-link/dgs-1100-05pdv2-a1a-376282/",
+              "url:https://store.softline.ru/d-link/dgs-3130-30s-b1a-376292/",
+              "url:https://store.softline.ru/osnovo/sw-64822-700w-376538/",
+              "url:https://store.softline.ru/osnovo/sw-8244-l-400w-376543/",
+              "url:https://store.softline.ru/osnovo/sw-61621-300w-377005/",
+              "url:https://store.softline.ru/d-link/dgs-1210-52mpp-me-b3a-377007/",
+              "url:https://store.softline.ru/osnovo/sw-80802-l-150w-377028/",
+              "url:https://store.softline.ru/osnovo/sw-20600-a-80w-377030/",
+              "url:https://store.softline.ru/tp-link/tl-sx105-384416/",
+              "url:https://store.softline.ru/tp-link/tl-sg1218mp-384420/",
+              "url:https://store.softline.ru/d-link/dgs-1210-28-me-a2b-386236/",
+              "url:https://store.softline.ru/qtech/qsw-4000-12f-389042/",
+              "url:https://store.softline.ru/tp-link/ls1005-390359/",
+              "url:https://store.softline.ru/tp-link/tl-sf1005lp-390820/",
+              "url:https://store.softline.ru/osnovo/sw-72402-l2-406509/",
+              "url:https://store.softline.ru/planet/igs-5225-8p2s2x-407058/",
+              "url:https://store.softline.ru/mikrotik/crs354-48g-4s-2q-rm-407059/",
+              "url:https://store.softline.ru/d-link/dgs-1100-24v2-a2a-407489/",
+              "url:https://store.softline.ru/d-link/dgs-1008a-f1a-409126/",
+              "url:https://store.softline.ru/d-link/dgs-1100-10-me-a2a-409128/",
+              "url:https://store.softline.ru/d-link/dgs-1250-28x-a1a-409131/",
+              "url:https://store.softline.ru/d-link/dwc-2000-a2a-409405/",
+              "url:https://store.softline.ru/d-link/dgs-1210-52mp-me-b2a-416786/",
+              "url:https://store.softline.ru/d-link/dgs-1520-28-a1a-416790/",
+              "url:https://store.softline.ru/d-link/dgs-1520-52-a1a-416791/",
+              "url:https://store.softline.ru/d-link/dgs-1100-05v2-a1a-416795/",
+              "url:https://store.softline.ru/d-link/dgs-1210-52mp-fl1a-419325/",
+              "url:https://store.softline.ru/d-link/dgs-1100-10mppv2-a3a-421513/",
+              "url:https://store.softline.ru/d-link/dgs-1210-52-f3a-421766/",
+              "url:https://store.softline.ru/d-link/dxs-1210-12sc-b1a-421999/",
+              "url:https://store.softline.ru/d-link/dxs-1210-28s-a1a-424442/",
+              "url:https://store.softline.ru/qtech/qsw-3310-28tx-poe-ac-426941/",
+              "url:https://store.softline.ru/qtech/qsw-3310-28tx-ac-ac-426942/",
+              "url:https://store.softline.ru/qtech/qsw-3310-28f-ac-ac-426943/",
+              "url:https://store.softline.ru/qtech/qsw-4700-52tx-426944/",
+              "url:https://store.softline.ru/d-link/dgs-1250-28xmp-a1a-427406/",
+              "url:https://store.softline.ru/d-link/dgs-1210-52mpp-e2a-427626/",
+              "url:https://store.softline.ru/d-link/dis-100e-8w-a1a-427894/",
+              "url:https://store.softline.ru/d-link/dgs-1520-28mp-a1a-427898/",
+              "url:https://store.softline.ru/d-link/des-1016a-e2a-427899/",
+              "url:https://store.softline.ru/tp-link/sg3428x-m2-431962/",
+              "url:https://store.softline.ru/qtech/qsw-3310-28tx-poe-ac-433907/",
+              "url:https://store.softline.ru/qtech/qsw-4700-52tx-poe-433909/",
+              "url:https://store.softline.ru/qtech/qsw-4700-28tx-poe-433911/",
+              "url:https://store.softline.ru/d-link/dss-200g-10mpp-a1a-434344/",
+              "url:https://store.softline.ru/d-link/dgs-1100-18pv2-a3a-434345/",
+              "url:https://store.softline.ru/d-link/dgs-1210-28mp-f4a-434347/",
+              "url:https://store.softline.ru/d-link/dgs-1052-a3a-434904/",
+              "url:https://store.softline.ru/d-link/dxs-1210-28t-a1a-434905/",
+              "url:https://store.softline.ru/d-link/dgs-1210-10mp-f3a-434906/",
+              "url:https://store.softline.ru/d-link/dss-200g-10mp-a1a-435313/",
+              "url:https://store.softline.ru/zyxel/xmg1930-30-zz0101f-435315/",
+              "url:https://store.softline.ru/qtech/qsw-3310-12t-i-poe-dc-437802/",
+              "url:https://store.softline.ru/osnovo/sw-70800-438785/",
+              "url:https://store.softline.ru/osnovo/sw-10800-438786/",
+              "url:https://store.softline.ru/d-link/dgs-1210-52mp-f4a-440017/",
+              "url:https://store.softline.ru/d-link/dgs-1210-28xs-me-b2a-440024/",
+              "url:https://store.softline.ru/qtech/qsw-4610-10t-ac-442031/",
+              "url:https://store.softline.ru/tp-link/sg3210x-m2-445118/",
+              "url:https://store.softline.ru/tp-link/tl-sg1006pp-445119/",
+              "url:https://store.softline.ru/tp-link/sg3210xhp-m2-445120/",
+              "url:https://store.softline.ru/tp-link/sg2005p-pd-445121/",
+              "url:https://store.softline.ru/tp-link/ls109p-445844/",
+              "url:https://store.softline.ru/tp-link/ls105lp-445882/",
+              "url:https://store.softline.ru/tp-link/ls105gp-445883/",
+              "url:https://store.softline.ru/tp-link/ls106lp-445884/",
+              "url:https://store.softline.ru/tp-link/sg3218xp-m2-445982/",
+              "url:https://store.softline.ru/tp-link/tl-sg1005p-pd-446435/",
+              "url:https://store.softline.ru/d-link/dms-3130-30ts-a1a-446791/",
+              "url:https://store.softline.ru/tp-link/tl-sg116p-447935/",
+              "url:https://store.softline.ru/qtech/qsw-3310-12ti-poe-dc-448358/",
+              "url:https://store.softline.ru/d-link/dgs-1210-28-fl2a-456724/",
+              "url:https://store.softline.ru/d-link/dgs-1026mp-b2a-456725/",
+              "url:https://store.softline.ru/tp-link/tl-sl1311p-457013/",
+              "url:https://store.softline.ru/tp-link/sg6428x-457015/",
+              "url:https://store.softline.ru/tp-link/sg6654xhp-457016/",
+              "url:https://store.softline.ru/ubiquiti/usw-enterprise-24-poe-457663/",
+              "url:https://store.softline.ru/qtech/qsw-3310-28tx-ac-459154/",
+              "url:https://store.softline.ru/qtech/qsw-3750-28t-ac-r-459155/",
+              "url:https://store.softline.ru/qtech/qsw-3750-52t-ac-r-459156/",
+              "url:https://store.softline.ru/qtech/qsw-4610-10t-poe-ac-459310/",
+              "url:https://store.softline.ru/qtech/qsw-6300-32f-459313/",
+              "url:https://store.softline.ru/snr/snr-s2989g-48tx-poe-459852/",
+              "url:https://store.softline.ru/tp-link/sg6428xhp-461598/",
+              "url:https://store.softline.ru/ubiquiti/usw-enterprisexg-24-461600/",
+              "url:https://store.softline.ru/ubiquiti/usw-pro-48-poe-461601/",
+              "url:https://store.softline.ru/snr/snr-s2989g-24tx-461621/",
+              "url:https://store.softline.ru/mikrotik/crs312-4c-8xg-rm-461993/",
+              "url:https://store.softline.ru/mikrotik/crs510-8xs-2xq-in-462605/",
+              "url:https://store.softline.ru/sofinet/sfn2200-24t4x-472917/",
+              "url:https://store.softline.ru/sofinet/sfn2200-24p4x-472918/",
+              "url:https://store.softline.ru/sofinet/sfn3300-48t4x-2ac-472919/",
+              "url:https://store.softline.ru/sofinet/sfn3300-48p4x-2ac-h-472921/",
+              "url:https://store.softline.ru/sofinet/sfn3300-48p4x-2ac-472924/",
+              "url:https://store.softline.ru/sofinet/sfn3300-48t4x-472925/",
+              "url:https://store.softline.ru/sofinet/sfn3300-48p4x-472929/",
+              "url:https://store.softline.ru/sofinet/sfn3300-24t4x-2ac-472930/",
+              "url:https://store.softline.ru/sofinet/sfn3300-24t4x-472931/",
+              "url:https://store.softline.ru/sofinet/sfn3300-24p4x-2ac-472932/",
+              "url:https://store.softline.ru/sofinet/sfn3300-24p4x-472933/",
+              "url:https://store.softline.ru/sofinet/sfn3600-24p6x-2ac-472934/",
+              "url:https://store.softline.ru/sofinet/sfn3600-48t6x-2ac-472935/",
+              "url:https://store.softline.ru/sofinet/sfn3600-48t6x-472936/",
+              "url:https://store.softline.ru/sofinet/sfn3600-48p6x-2ac-472937/",
+              "url:https://store.softline.ru/sofinet/sfn3600-48p6x-472938/",
+              "url:https://store.softline.ru/sofinet/sfn3600-24t6x-2ac-472939/",
+              "url:https://store.softline.ru/sofinet/sfn3600-24t6x-472940/",
+              "url:https://store.softline.ru/sofinet/sfn3600-24s4x-2ac-472941/",
+              "url:https://store.softline.ru/sofinet/sfn3600-24s4x-472942/",
+              "url:https://store.softline.ru/sofinet/sfn8500-32c-473120/",
+              "url:https://store.softline.ru/sofinet/sfn7300-24x2q-473121/",
+              "url:https://store.softline.ru/sofinet/sfn3600-24p6x-473123/",
+              "url:https://store.softline.ru/sofinet/sfn7400-48x8c-473124/",
+              "url:https://store.softline.ru/sofinet/sfn7400-24x8c-473125/",
+              "url:https://store.softline.ru/sofinet/sfn8500-48y8c-473126/",
+              "url:https://store.softline.ru/sofinet/sfn5500-wlc-256-473257/",
+              "url:https://store.softline.ru/sofinet/sfn5500-wlc-1024-473258/",
+              "url:https://store.softline.ru/snr/snr-s2989g-48tx-473453/",
+              "url:https://store.softline.ru/snr/snr-s5210g-24tx-poe-473454/",
+              "url:https://store.softline.ru/snr/snr-s5310g-48tx-473456/",
+              "url:https://store.softline.ru/snr/snr-s5210x-8f-ups-473529/",
+              "url:https://store.softline.ru/snr/snr-s5110g-24tx-473531/",
+              "url:https://store.softline.ru/snr/snr-s5210g-24fx-473535/",
+              "url:https://store.softline.ru/snr/snr-s5210g-24tx-ups-473537/",
+              "url:https://store.softline.ru/origo/os6112f-a1a-478660/",
+              "url:https://store.softline.ru/origo/os3254-a1a-478662/",
+              "url:https://store.softline.ru/planet/gs-4210-24t4s-484057/",
+              "url:https://store.softline.ru/planet/igs-4215-4t2s-484065/",
+              "url:https://store.softline.ru/d-link/dgs-3130-30ps-b2a-484153/",
+              "url:https://store.softline.ru/d-link/dgs-1210-28mp-f3a-484316/",
+              "url:https://store.softline.ru/d-link/os2328-a1a-484321/",
+              "url:https://store.softline.ru/origo/os2228-a1a-485296/",
+              "url:https://store.softline.ru/origo/os2105-a2a-485507/",
+              "url:https://store.softline.ru/origo/os2205-a2a-485508/",
+              "url:https://store.softline.ru/origo/os2216-a1a-485509/",
+              "url:https://store.softline.ru/d-link/dgs-1210-10p-fl2a-485645/",
+              "url:https://store.softline.ru/d-link/des-1016d-i1a-486527/",
+              "url:https://store.softline.ru/tenda/tef1126p-24-250w-486919/",
+              "url:https://store.softline.ru/ubiquiti/usw-pro-max-48-poe-487284/",
+              "url:https://store.softline.ru/ubiquiti/usw-pro-48-487372/",
+              "url:https://store.softline.ru/ubiquiti/usw-pro-max-24-487373/",
+              "url:https://store.softline.ru/ubiquiti/usw-pro-max-24-poe-487374/",
+              "url:https://store.softline.ru/ubiquiti/usw-pro-max-48-487404/",
+              "url:https://store.softline.ru/ubiquiti/usw-ultra-60w-487477/",
+              "url:https://store.softline.ru/ubiquiti/usw-flex-487478/",
+              "url:https://store.softline.ru/ubiquiti/usw-lite-16-poe-487480/",
+              "url:https://store.softline.ru/ubiquiti/usw-pro-max-16-487486/",
+              "url:https://store.softline.ru/ubiquiti/ep-s16-487495/",
+              "url:https://store.softline.ru/ubiquiti/usw-enterprise-8-poe-487505/",
+              "url:https://store.softline.ru/ubiquiti/usw-48-487506/",
+              "url:https://store.softline.ru/ubiquiti/usw-ultra-210w-487510/",
+              "url:https://store.softline.ru/ubiquiti/usw-aggregation-487511/",
+              "url:https://store.softline.ru/d-link/dgs-1210-08p-g3a-488902/",
+              "url:https://store.softline.ru/origo/os2228p-370w-b1a-488924/",
+              "url:https://store.softline.ru/mikrotik/crs320-8p-8b-4s-rm-488984/",
+              "url:https://store.softline.ru/tenda/teg1016d-489093/",
+              "url:https://store.softline.ru/ubiquiti/n-sw-489643/",
+              "url:https://store.softline.ru/asus/ebp15-490418/",
+              "url:https://store.softline.ru/d-link/dgs-1024d-j1a-491045/",
+              "url:https://store.softline.ru/d-link/des-1024d-h2a-496223/",
+              "url:https://store.softline.ru/ubiquiti/usw-flex-3-496624/",
+              "url:https://store.softline.ru/ubiquiti/usw-24-496626/",
+              "url:https://store.softline.ru/ubiquiti/es-48-500w-496627/",
+              "url:https://store.softline.ru/d-link/des-1008c-f6-e-496787/",
+              "url:https://store.softline.ru/d-link/dgs-1510-52xmp-a2a-500831/",
+              "url:https://store.softline.ru/d-link/dgs-1210-28p-fl2a-500881/",
+              "url:https://store.softline.ru/qtech/qsw-4700-28tx-501240/",
+              "url:https://store.softline.ru/qtech/qsw-3750-10t-ac-r-501242/",
+              "url:https://store.softline.ru/tenda/sg110pc-501243/",
+              "url:https://store.softline.ru/osnovo/sw-5f-501244/",
+              "url:https://store.softline.ru/tenda/teg1050f-501409/",
+              "url:https://store.softline.ru/qtech/qsw-6300-32t-501411/",
+              "url:https://store.softline.ru/qtech/qsw-6900-56lf-501414/",
+              "url:https://store.softline.ru/tenda/g1105pd-501528/",
+              "url:https://store.softline.ru/tp-link/ls1016g-501917/",
+              "url:https://store.softline.ru/mikrotik/crs326-24g-2s-in-502147/",
+              "url:https://store.softline.ru/d-link/dxs-3410-32sy-a1a-502148/",
+              "url:https://store.softline.ru/d-link/dgs-1024c-f6-e-502150/",
+              "url:https://store.softline.ru/osnovo/sw-80802-wlu-502462/",
+              "url:https://store.softline.ru/tp-link/ls1024g-502612/",
+              "url:https://store.softline.ru/tp-link/sg3210-502620/",
+              "url:https://store.softline.ru/tp-link/sg2210mp-502682/",
+              "url:https://store.softline.ru/tp-link/sg3428x-502683/",
+              "url:https://store.softline.ru/tp-link/sg3452-502685/",
+              "url:https://store.softline.ru/tp-link/sg3428-502710/",
+              "url:https://store.softline.ru/tp-link/sg3428mp-502711/",
+              "url:https://store.softline.ru/tp-link/sg2218-502713/",
+              "url:https://store.softline.ru/tp-link/sg3428xmp-502714/",
+              "url:https://store.softline.ru/tp-link/sg2016p-502853/",
+              "url:https://store.softline.ru/tp-link/sg2428p-502856/",
+              "url:https://store.softline.ru/tp-link/sg2210xmp-m2-503110/",
+              "url:https://store.softline.ru/tp-link/sg3428xpp-m2-503184/",
+              "url:https://store.softline.ru/tp-link/sg3452x-503185/",
+              "url:https://store.softline.ru/tp-link/tl-sg105mpe-503297/",
+              "url:https://store.softline.ru/mikrotik/crs310-1g-5s-4s-out-503486/",
+              "url:https://store.softline.ru/dahua/dh-as5500-24gt4xf-503761/",
+              "url:https://store.softline.ru/origo/os1116-a1a-515278/",
+              "url:https://store.softline.ru/origo/os1205-a1a-515279/",
+              "url:https://store.softline.ru/origo/os3110p-135w-a1a-515281/",
+              "url:https://store.softline.ru/origo/os1105-a1a-515464/",
+              "url:https://store.softline.ru/origo/os2108-a1a-515465/",
+              "url:https://store.softline.ru/origo/os1108-a1a-515468/",
+              "url:https://store.softline.ru/origo/os1208-a1a-515471/",
+              "url:https://store.softline.ru/origo/os1226p-285w-a1a-517007/",
+              "url:https://store.softline.ru/origo/os1225-a1a-517008/",
+              "url:https://store.softline.ru/origo/os1209p-80w-a1a-517009/",
+              "url:https://store.softline.ru/origo/os2218fp-200w-a1a-517010/",
+              "url:https://store.softline.ru/origo/os2210fp-120w-a1a-517149/",
+              "url:https://store.softline.ru/origo/os1216-a1a-517151/",
+              "url:https://store.softline.ru/d-link/dms-105-a2a-518843/",
+              "url:https://store.softline.ru/d-link/dgs-1210-10xs-me-c1a-518869/",
+              "url:https://store.softline.ru/d-link/dgs-1210-10xp-me-c1a-518870/",
+              "url:https://store.softline.ru/cudy/gs5024s4-520204/",
+              "url:https://store.softline.ru/cudy/gs2024s2-520205/",
+              "url:https://store.softline.ru/cudy/gs105p-520206/",
+              "url:https://store.softline.ru/cudy/fs106p-520221/",
+              "url:https://store.softline.ru/cudy/gs1016-520232/",
+              "url:https://store.softline.ru/cudy/hs105-520233/",
+              "url:https://store.softline.ru/cudy/gs108d-520234/",
+              "url:https://store.softline.ru/cudy/gs105d-520235/",
+              "url:https://store.softline.ru/cudy/fs105d-520236/",
+              "url:https://store.softline.ru/ubiquiti/usw-flex-2-5g-5-520333/",
+              "url:https://store.softline.ru/ubiquiti/usw-mission-critical-520335/",
+              "url:https://store.softline.ru/ubiquiti/usw-ultra-520340/",
+              "url:https://store.softline.ru/ubiquiti/es-24-250w-520352/",
+              "url:https://store.softline.ru/ubiquiti/usw-pro-hd-24-poe-520354/",
+              "url:https://store.softline.ru/ubiquiti/ecs-24-poe-520438/",
+              "url:https://store.softline.ru/ubiquiti/ecs-aggregation-520440/",
+              "url:https://store.softline.ru/dahua/dh-cs4220-16gt-240-520850/",
+              "url:https://store.softline.ru/cudy/gs1024-520985/",
+              "url:https://store.softline.ru/mikrotik/crs328-24p-4s-rm-521072/",
+              "url:https://store.softline.ru/mikrotik/crs354-48p-4s-2q-rm-521074/",
+              "url:https://store.softline.ru/mikrotik/crs305-1g-4s-out-521078/",
+              "url:https://store.softline.ru/mikrotik/crs520-4xs-16xq-rm-521080/",
+              "url:https://store.softline.ru/snr/snr-s5010g-8tm-524800/",
+              "url:https://store.softline.ru/cudy/fs108d-525526/",
+              "url:https://store.softline.ru/cudy/fs1016-525527/",
+              "url:https://store.softline.ru/cudy/gs105-525528/",
+              "url:https://store.softline.ru/cudy/gs2018ps2-200w-525651/",
+              "url:https://store.softline.ru/cudy/gs2008ps2-525755/",
+              "url:https://store.softline.ru/cudy/gs5048s4-525759/",
+              "url:https://store.softline.ru/origo/os1209p-a1a-525760/",
+              "url:https://store.softline.ru/d-link/des-1005c-c2a-525808/",
+              "url:https://store.softline.ru/origo/os1218p-190w-a1a-528204/",
+              "url:https://store.softline.ru/origo/os2410p-120w-a1a-528278/",
+              "url:https://store.softline.ru/dahua/dh-cs4220-16gt-190-530112/",
+              "url:https://store.softline.ru/dahua/dh-s4220-16gt-240-530113/",
+              "url:https://store.softline.ru/tp-link/sx3008f-530398/",
+              "url:https://store.softline.ru/dahua/dh-cs4218-16et-135-530859/",
+              "url:https://store.softline.ru/dahua/dh-cs4228-24gt-240-530952/",
+              "url:https://store.softline.ru/dahua/dh-cs4226-24et-375-530954/",
+              "url:https://store.softline.ru/cudy/gs1020ps2-531168/",
+              "url:https://store.softline.ru/dahua/dh-cs4226-24et-240-531352/",
+              "url:https://store.softline.ru/tp-link/sg3452xp-531428/",
+              "url:https://store.softline.ru/depo/2082mx-op-l2-8x100mrj-2x1gbc-ons1sw-531622/",
+              "url:https://store.softline.ru/depo/2244rk-op-l2-24x1rj-2xc-2x1s-kit-ons1sw-531623/",
+              "url:https://store.softline.ru/depo/2244rk-l2-24x1rj-2xc-2x1s-kit-ons1sw-531624/",
+              "url:https://store.softline.ru/ruijie/rg-s2910-24gt4xs-e-531750/",
+              "url:https://store.softline.ru/ruijie/rg-s6120-20xs4vs2qxs-531752/",
+              "url:https://store.softline.ru/cudy/if1008p-533262/",
+              "url:https://store.softline.ru/cudy/if1005p-533263/",
+              "url:https://store.softline.ru/snr/snr-s1100g-8t-536151/",
+              "url:https://store.softline.ru/mikrotik/crs326-24s-2q-rm-536696/",
+              "url:https://store.softline.ru/snr/snr-s1100g-5t-536724/",
+              "url:https://store.softline.ru/wi-tek/wi-pces306g-v2-537977/",
+              "url:https://store.softline.ru/wi-tek/wi-pces326gf-v2-537978/",
+              "url:https://store.softline.ru/wi-tek/wi-pces318gf-v2-537979/",
+              "url:https://store.softline.ru/wi-tek/wi-pces310gf-v2-537980/",
+              "url:https://store.softline.ru/cudy/ig1008-538286/",
+              "url:https://store.softline.ru/cudy/ig1005-538287/",
+              "url:https://store.softline.ru/cudy/if1005-538289/",
+              "url:https://store.softline.ru/cudy/ig1008p-538290/",
+              "url:https://store.softline.ru/cudy/ig1005p-538291/",
+              "url:https://store.softline.ru/cudy/gs108u-538479/",
+              "url:https://store.softline.ru/cudy/gs1016es2-538480/",
+              "url:https://store.softline.ru/cudy/gs1028eps2-538481/",
+              "url:https://store.softline.ru/cudy/gs1016eps2-538482/",
+              "url:https://store.softline.ru/dahua/dh-cs4006-4gt-60-538508/",
+              "url:https://store.softline.ru/dahua/dh-s3218-16et-135-538509/",
+              "url:https://store.softline.ru/tenda/g1016g-538575/",
+              "url:https://store.softline.ru/d-link/dms-1250-12tp-a1a-6kv-538578/",
+              "url:https://store.softline.ru/tp-link/sg2452lp-538590/",
+              "url:https://store.softline.ru/tp-link/sg2206mp-538592/",
+              "url:https://store.softline.ru/mikrotik/css610-8p-2s-in-538593/",
+              "url:https://store.softline.ru/dahua/dh-hs4412-8et-120-538817/",
+              "url:https://store.softline.ru/dahua/dh-s3228-24gt-240-538818/",
+              "url:https://store.softline.ru/digma/dsw708g-2s-t-538973/",
+              "url:https://store.softline.ru/digma/dsw724g-4c-r-538978/",
+              "url:https://store.softline.ru/digma/dsw-108gev2-538983/",
+              "url:https://store.softline.ru/digma/dsp708g-2s-t135-538988/",
+              "url:https://store.softline.ru/digma/dsp408f-2g1s-300-538989/",
+              "url:https://store.softline.ru/mikrotik/css610-8g-2s-in-539118/",
+              "url:https://store.softline.ru/tenda/g1008m-539119/",
+              "url:https://store.softline.ru/tp-link/sg3452p-539120/",
+              "url:https://store.softline.ru/planet/isw-501t-539134/",
+              "url:https://store.softline.ru/d-link/dxs-1210-10ts-b2a-539135/",
+              "url:https://store.softline.ru/tiandy/tc-p3s019-h-1621-at-180-539264/",
+              "url:https://store.softline.ru/tiandy/tc-p3s027-h-2421-at-260-539265/",
+              "url:https://store.softline.ru/ubiquiti/usw-flex-mini-5-539266/",
+              "url:https://store.softline.ru/mikrotik/crs310-1g-5s-4s-in-539268/",
+              "url:https://store.softline.ru/d-link/dgs-1010p-b1a-539269/",
+              "url:https://store.softline.ru/ubiquiti/us-xg-6poe-539280/",
+              "url:https://store.softline.ru/ubiquiti/usw-pro-xg-24-poe-539285/",
+              "url:https://store.softline.ru/hikvision/ds-3e0520hp-e-539288/",
+              "url:https://store.softline.ru/tenda/sg108-539334/",
+              "url:https://store.softline.ru/planet/ifb-244-ssc-539336/",
+              "url:https://store.softline.ru/planet/igs-1820tf-539337/",
+              "url:https://store.softline.ru/tenda/teg1016g-539338/",
+              "url:https://store.softline.ru/tp-link/sx3016f-539339/",
+              "url:https://store.softline.ru/osnovo/sw-80802-i-port-90w-300w-539340/",
+              "url:https://store.softline.ru/tenda/teg2226f-539341/",
+              "url:https://store.softline.ru/mellanox/mqm9790-ns2f-539399/",
+              "url:https://store.softline.ru/d-link/dgs-1210-28x-me-c1a-539462/",
+              "url:https://store.softline.ru/d-link/dgs-1210-28xs-me-c1a-539463/",
+              "url:https://store.softline.ru/d-link/dgs-1026p-a1a-539464/",
+              "url:https://store.softline.ru/tp-link/sg2428lp-539465/",
+              "url:https://store.softline.ru/tp-link/sl2428p-539466/",
+              "url:https://store.softline.ru/tp-link/sg2008p-539468/",
+              "url:https://store.softline.ru/tp-link/sg2210p-539469/",
+              "url:https://store.softline.ru/tp-link/sx3032f-539597/",
+              "url:https://store.softline.ru/tp-link/sg2008-539601/",
+              "url:https://store.softline.ru/tenda/s105-539606/",
+              "url:https://store.softline.ru/tenda/sm108-539639/",
+              "url:https://store.softline.ru/tenda/g5310p-8-150w-539640/",
+              "url:https://store.softline.ru/mikrotik/crs318-16p-2s-out-539643/",
+              "url:https://store.softline.ru/tenda/s110pc-539739/",
+              "url:https://store.softline.ru/tenda/teg1105pd-539829/",
+              "url:https://store.softline.ru/dahua/dh-cs4010-8gt-110-539830/",
+              "url:https://store.softline.ru/tenda/s106pc-539888/",
+              "url:https://store.softline.ru/tenda/teg1016m-539931/",
+              "url:https://store.softline.ru/tenda/f1118p-16-150w-539933/",
+              "url:https://store.softline.ru/mikrotik/crs518-16xs-2xq-rm-540061/",
+              "url:https://store.softline.ru/tenda/tef1109p-8-63w-540100/",
+              "url:https://store.softline.ru/huawei/98012554-540590/",
+              "url:https://store.softline.ru/huawei/98012556-540591/",
+              "url:https://store.softline.ru/huawei/02356eqh-001-540595/",
+              "url:https://store.softline.ru/huawei/02355nch-540596/",
+              "url:https://store.softline.ru/huawei/98012532-540613/",
+              "url:https://store.softline.ru/tenda/tef1118p-16-150w-540830/",
+              "url:https://store.softline.ru/huawei/98012384-540932/",
+              "url:https://store.softline.ru/d-link/dms-106xt-a2a-541166/",
+              "url:https://store.softline.ru/d-link/dgs-1005a-g1a-541192/",
+              "url:https://store.softline.ru/tenda/tem2010f-541414/",
+              "url:https://store.softline.ru/osnovo/sw-20600-d-541418/",
+              "url:https://store.softline.ru/tenda/g2206p-4-63w-541606/",
+              "url:https://store.softline.ru/tenda/g2224d-541607/",
+              "url:https://store.softline.ru/dahua/dh-cs4218-16et-240-542063/"
+            ],
+            "category_ids": [
+              "85741"
+            ],
+            "matched": "коммутатор",
+            "mechanism": "alias"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "alias"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "коммутатор",
+            "to": "category:network-switches",
+            "scope": "Network switches, not arbitrary networking software.",
+            "evidence_status": "brief_supplied",
+            "note": "Semantic intent from SPEC F2/AC-2 and supplied feed profile; no arbitrary exact SKU selection."
+          }
+        ]
+      },
+      "relevant_count": 412,
+      "top4": [
+        {
+          "product_key": "url:https://store.softline.ru/d-link/dms-105-a2a-518843/",
+          "name": "Коммутатор D-LINK DMS-105",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "D-LINK"
+        },
+        {
+          "product_key": "url:https://store.softline.ru/d-link/dgs-1005a-g1a-541192/",
+          "name": "Коммутатор D-LINK DGS-1005A",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "D-LINK"
+        },
+        {
+          "product_key": "url:https://store.softline.ru/d-link/dgs-1008a-f1a-409126/",
+          "name": "Коммутатор D-LINK DGS-1008A",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "D-LINK"
+        },
+        {
+          "product_key": "url:https://store.softline.ru/d-link/dgs-1010p-b1a-539269/",
+          "name": "Коммутатор D-LINK DGS-1010P",
+          "relevant": true,
+          "section": "По намерению",
+          "catalog_vendor": "D-LINK"
+        }
+      ]
+    }
+  ],
+  "major_version": [
+    {
+      "query": "КриптоПро CSP версии 5",
+      "status": 200,
+      "understanding": {
+        "normalized": "криптопро csp версии 5",
+        "intent": "product",
+        "entities": [
+          {
+            "target": "group:22268",
+            "relation": "alias",
+            "scope": "Group mixes 4.0 and 5.0; preserve explicit version as mandatory SKU constraint.",
+            "evidence_status": "catalog_documented",
+            "kind": "product",
+            "product_key": "group:22268",
+            "name": "Программа КриптоПро CSP 5.0",
+            "matched": "крипто про csp",
+            "mechanism": "normalization"
+          }
+        ],
+        "constraints": {
+          "version": "5"
+        },
+        "mechanisms": [
+          "normalization"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "alias",
+            "from": "крипто про csp",
+            "to": "group:22268",
+            "scope": "Group mixes 4.0 and 5.0; preserve explicit version as mandatory SKU constraint.",
+            "evidence_status": "catalog_documented",
+            "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification."
+          }
+        ]
+      },
+      "cards": [
+        {
+          "product_key": "group:22268",
+          "name": "Программа КриптоПро CSP 5.0",
+          "vendor": "КриптоПро",
+          "product_type": "софт",
+          "category_ids": [
+            "687"
+          ],
+          "section": "Точное совпадение",
+          "explanation": "Найдено по нормализации / алиасу «крипто про csp». Версия SKU соответствует запрошенной основной версии «5».",
+          "score": 80032.3428753779,
+          "score_components": {
+            "identity": 80000.0,
+            "full_text": 19.34287537789906,
+            "intent": 0.0,
+            "constraints": 10,
+            "availability": 2.0,
+            "known_price": 1.0
+          },
+          "relevant": true,
+          "constraint_status": {
+            "version": "match"
+          },
+          "selected_sku": "197894",
+          "price": 1850.0,
+          "url": "https://store.softline.ru/kripto-pro/-197894/",
+          "picture": "https://img.softline.com/mcf/d49ffc5c73efa803ce946a44af21be99/ce8e763bfac8bce8ee02/scale-dec-168x168.png",
+          "badges": [],
+          "sources": [
+            {
+              "source": "каталог",
+              "date": "2026-11-26",
+              "verified_by": "agent:A-1010",
+              "relation": "alias",
+              "from": "крипто про csp",
+              "to": "group:22268",
+              "scope": "Group mixes 4.0 and 5.0; preserve explicit version as mandatory SKU constraint.",
+              "evidence_status": "catalog_documented",
+              "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification."
+            }
+          ],
+          "selected_variant": {
+            "sku": "197894",
+            "name": "КриптоПро CSP версии 5.0 (Номер ЕРРП: 4332), Лицензия на обновление СКЗИ КриптоПро CSP до версии 5.0 на одном рабочем",
+            "url": "https://store.softline.ru/kripto-pro/-197894/",
+            "price": 1850.0,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "бессрочная",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип организации",
+                "value": "Коммерческая",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "не определено",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Обновление",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "picture": "https://img.softline.com/mcf/d49ffc5c73efa803ce946a44af21be99/ce8e763bfac8bce8ee02/scale-dec-168x168.png",
+            "vendor_code": null,
+            "description": "Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: обновление • Минимальная покупка: от 1 шт.",
+            "raw_fields": {
+              "attributes": {
+                "id": "197894",
+                "group_id": "22268",
+                "available": "true"
+              },
+              "fields": {
+                "name": [
+                  "КриптоПро CSP версии 5.0 (Номер ЕРРП: 4332), Лицензия на обновление СКЗИ КриптоПро CSP до версии 5.0 на одном рабочем"
+                ],
+                "vendor": [
+                  "КриптоПро"
+                ],
+                "vendorUrl": [
+                  "https://store.softline.ru/kripto-pro/"
+                ],
+                "vendorCode": [
+                  ""
+                ],
+                "url": [
+                  "https://store.softline.ru/kripto-pro/-197894/"
+                ],
+                "price": [
+                  "1850"
+                ],
+                "currencyId": [
+                  "RUR"
+                ],
+                "categoryId": [
+                  "687"
+                ],
+                "picture": [
+                  "https://img.softline.com/mcf/d49ffc5c73efa803ce946a44af21be99/ce8e763bfac8bce8ee02/scale-dec-168x168.png"
+                ],
+                "delivery": [
+                  "false"
+                ],
+                "pickup": [
+                  "false"
+                ],
+                "description": [
+                  "Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: обновление • Минимальная покупка: от 1 шт."
+                ],
+                "group_id": [
+                  "22268"
+                ]
+              }
+            }
+          },
+          "selected_price_and_url_match": true
+        },
+        {
+          "product_key": "group:167189",
+          "name": "Программа КриптоПро NGate",
+          "vendor": "КриптоПро",
+          "product_type": "софт",
+          "category_ids": [
+            "687"
+          ],
+          "section": "Популярное в категории",
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога.",
+          "score": 11.0,
+          "score_components": {
+            "identity": 0.0,
+            "full_text": 0.0,
+            "intent": 0.0,
+            "constraints": 0.0,
+            "availability": 2.0,
+            "known_price": 1.0,
+            "category_context": 8.0
+          },
+          "relevant": false,
+          "constraint_status": {
+            "version": "unknown"
+          },
+          "selected_sku": "411876",
+          "price": 2037.0,
+          "url": "https://store.softline.ru/kripto-pro/-411876/",
+          "picture": "https://img.softline.com/mcf/b7d9299f658240111871ad224d1e0e8b/0980c5d3273b30981101/scale-dec-168x168.jpg",
+          "badges": [],
+          "sources": [],
+          "selected_variant": {
+            "sku": "411876",
+            "name": "Дистрибутив СКЗИ КСПК КриптоПро NGate 1.0 R2, Формуляр",
+            "url": "https://store.softline.ru/kripto-pro/-411876/",
+            "price": 2037.0,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Способ доставки",
+                "value": "Физический",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "бессрочная",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип организации",
+                "value": "Коммерческая",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Дистрибутив",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "Юрлицо",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Язык интерфейса",
+                "value": "Английский",
+                "unit": null
+              },
+              {
+                "name": "Язык интерфейса",
+                "value": "Русский",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "физическая",
+                "unit": null
+              }
+            ],
+            "picture": "https://img.softline.com/mcf/b7d9299f658240111871ad224d1e0e8b/0980c5d3273b30981101/scale-dec-168x168.jpg",
+            "vendor_code": null,
+            "description": "Язык интерфейса: английский, русский • Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: дистрибутив • Тип клиента: юрлицо • Минимальная покупка: от 1 шт.",
+            "raw_fields": {
+              "attributes": {
+                "id": "411876",
+                "group_id": "167189",
+                "available": "true"
+              },
+              "fields": {
+                "name": [
+                  "Дистрибутив СКЗИ КСПК КриптоПро NGate 1.0 R2, Формуляр"
+                ],
+                "vendor": [
+                  "КриптоПро"
+                ],
+                "vendorUrl": [
+                  "https://store.softline.ru/kripto-pro/"
+                ],
+                "vendorCode": [
+                  ""
+                ],
+                "url": [
+                  "https://store.softline.ru/kripto-pro/-411876/"
+                ],
+                "price": [
+                  "2037"
+                ],
+                "currencyId": [
+                  "RUR"
+                ],
+                "categoryId": [
+                  "687"
+                ],
+                "picture": [
+                  "https://img.softline.com/mcf/b7d9299f658240111871ad224d1e0e8b/0980c5d3273b30981101/scale-dec-168x168.jpg"
+                ],
+                "delivery": [
+                  "true"
+                ],
+                "pickup": [
+                  "false"
+                ],
+                "description": [
+                  "Язык интерфейса: английский, русский • Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: дистрибутив • Тип клиента: юрлицо • Минимальная покупка: от 1 шт."
+                ],
+                "group_id": [
+                  "167189"
+                ]
+              }
+            }
+          },
+          "selected_price_and_url_match": true
+        },
+        {
+          "product_key": "group:173707",
+          "name": "Kaspersky Threat Intelligence Аналитические отчеты об АРТ-угрозах",
+          "vendor": "Лаборатория Касперского",
+          "product_type": "софт",
+          "category_ids": [
+            "687"
+          ],
+          "section": "Популярное в категории",
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога.",
+          "score": 11.0,
+          "score_components": {
+            "identity": 0.0,
+            "full_text": 0.0,
+            "intent": 0.0,
+            "constraints": 0.0,
+            "availability": 2.0,
+            "known_price": 1.0,
+            "category_context": 8.0
+          },
+          "relevant": false,
+          "constraint_status": {
+            "version": "unknown"
+          },
+          "selected_sku": "205740",
+          "price": 4157986.5,
+          "url": "https://store.softline.ru/kaspersky/kl7283razfr-205740/",
+          "picture": "https://img.softline.com/mcf/5f392673ad7753147e769b6702a99f61/0e6206398b63e0e62601/scale-dec-168x168.jpg",
+          "badges": [],
+          "sources": [],
+          "selected_variant": {
+            "sku": "205740",
+            "name": "Аналитические отчеты об APT-Угрозах, Основные результаты расследований продление лицензии на 1 год",
+            "url": "https://store.softline.ru/kaspersky/kl7283razfr-205740/",
+            "price": 4157986.5,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип организации",
+                "value": "Коммерческая",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Продление",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "Юрлицо",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "12 мес.",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "picture": "https://img.softline.com/mcf/5f392673ad7753147e769b6702a99f61/0e6206398b63e0e62601/scale-dec-168x168.jpg",
+            "vendor_code": "KL7283RAZFR",
+            "description": "Срок действия: 12 мес. • Платформа: Windows • Тип лицензии: продление • Тип клиента: юрлицо • Минимальная покупка: от 1 шт.",
+            "raw_fields": {
+              "attributes": {
+                "id": "205740",
+                "group_id": "173707",
+                "available": "true"
+              },
+              "fields": {
+                "name": [
+                  "Аналитические отчеты об APT-Угрозах, Основные результаты расследований продление лицензии на 1 год"
+                ],
+                "vendor": [
+                  "«Лаборатория Касперского»"
+                ],
+                "vendorUrl": [
+                  "https://store.softline.ru/kaspersky/"
+                ],
+                "vendorCode": [
+                  "KL7283RAZFR"
+                ],
+                "url": [
+                  "https://store.softline.ru/kaspersky/kl7283razfr-205740/"
+                ],
+                "price": [
+                  "4157986.50"
+                ],
+                "currencyId": [
+                  "RUR"
+                ],
+                "categoryId": [
+                  "687"
+                ],
+                "picture": [
+                  "https://img.softline.com/mcf/5f392673ad7753147e769b6702a99f61/0e6206398b63e0e62601/scale-dec-168x168.jpg"
+                ],
+                "delivery": [
+                  "false"
+                ],
+                "pickup": [
+                  "false"
+                ],
+                "description": [
+                  "Срок действия: 12 мес. • Платформа: Windows • Тип лицензии: продление • Тип клиента: юрлицо • Минимальная покупка: от 1 шт."
+                ],
+                "group_id": [
+                  "173707"
+                ]
+              }
+            }
+          },
+          "selected_price_and_url_match": true
+        },
+        {
+          "product_key": "group:173847",
+          "name": "Kaspersky Threat Intelligence Потоки данных об угрозах",
+          "vendor": "Лаборатория Касперского",
+          "product_type": "софт",
+          "category_ids": [
+            "687"
+          ],
+          "section": "Популярное в категории",
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога.",
+          "score": 11.0,
+          "score_components": {
+            "identity": 0.0,
+            "full_text": 0.0,
+            "intent": 0.0,
+            "constraints": 0.0,
+            "availability": 2.0,
+            "known_price": 1.0,
+            "category_context": 8.0
+          },
+          "relevant": false,
+          "constraint_status": {
+            "version": "unknown"
+          },
+          "selected_sku": "457551",
+          "price": 1611301.5,
+          "url": "https://store.softline.ru/kaspersky/kl7349razfr-457551/",
+          "picture": "https://img.softline.com/mcf/e8671744acf59e2733ec539366dbbcf1/af4476398b5fbaf44c01/scale-dec-168x168.jpg",
+          "badges": [],
+          "sources": [],
+          "selected_variant": {
+            "sku": "457551",
+            "name": "Потоки данных об угрозах продление лицензии Sigma Rules Russian Edition на 1 год",
+            "url": "https://store.softline.ru/kaspersky/kl7349razfr-457551/",
+            "price": 1611301.5,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип организации",
+                "value": "Коммерческая",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Продление",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "Юрлицо",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "12 мес.",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "picture": "https://img.softline.com/mcf/e8671744acf59e2733ec539366dbbcf1/af4476398b5fbaf44c01/scale-dec-168x168.jpg",
+            "vendor_code": "KL7349RAZFR",
+            "description": "Срок действия: 12 мес. • Платформа: Windows • Тип лицензии: продление • Тип клиента: юрлицо • Минимальная покупка: от 1 шт.",
+            "raw_fields": {
+              "attributes": {
+                "id": "457551",
+                "group_id": "173847",
+                "available": "true"
+              },
+              "fields": {
+                "name": [
+                  "Потоки данных об угрозах продление лицензии Sigma Rules Russian Edition на 1 год"
+                ],
+                "vendor": [
+                  "«Лаборатория Касперского»"
+                ],
+                "vendorUrl": [
+                  "https://store.softline.ru/kaspersky/"
+                ],
+                "vendorCode": [
+                  "KL7349RAZFR"
+                ],
+                "url": [
+                  "https://store.softline.ru/kaspersky/kl7349razfr-457551/"
+                ],
+                "price": [
+                  "1611301.50"
+                ],
+                "currencyId": [
+                  "RUR"
+                ],
+                "categoryId": [
+                  "687"
+                ],
+                "picture": [
+                  "https://img.softline.com/mcf/e8671744acf59e2733ec539366dbbcf1/af4476398b5fbaf44c01/scale-dec-168x168.jpg"
+                ],
+                "delivery": [
+                  "false"
+                ],
+                "pickup": [
+                  "false"
+                ],
+                "description": [
+                  "Срок действия: 12 мес. • Платформа: Windows • Тип лицензии: продление • Тип клиента: юрлицо • Минимальная покупка: от 1 шт."
+                ],
+                "group_id": [
+                  "173847"
+                ]
+              }
+            }
+          },
+          "selected_price_and_url_match": true
+        },
+        {
+          "product_key": "group:188229",
+          "name": "Рутокен ОТР",
+          "vendor": "Актив",
+          "product_type": "софт",
+          "category_ids": [
+            "687"
+          ],
+          "section": "Популярное в категории",
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога.",
+          "score": 11.0,
+          "score_components": {
+            "identity": 0.0,
+            "full_text": 0.0,
+            "intent": 0.0,
+            "constraints": 0.0,
+            "availability": 2.0,
+            "known_price": 1.0,
+            "category_context": 8.0
+          },
+          "relevant": false,
+          "constraint_status": {
+            "version": "unknown"
+          },
+          "selected_sku": "224311",
+          "price": 2270.0,
+          "url": "https://store.softline.ru/aktiv/-224311/",
+          "picture": "https://img.softline.com/mcf/72d8936ee6d73960f5eedcb10e6a1afd/87d5365ae15c287d5802/scale-dec-168x168.png",
+          "badges": [],
+          "sources": [],
+          "selected_variant": {
+            "sku": "224311",
+            "name": "Актив Рутокен ОТР (лицензия), цена за 1 лицензию",
+            "url": "https://store.softline.ru/aktiv/-224311/",
+            "price": 2270.0,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Способ доставки",
+                "value": "Физический",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "бессрочная",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Полная версия",
+                "unit": null
+              },
+              {
+                "name": "Тип организации",
+                "value": "Коммерческая",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "не определено",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "физическая",
+                "unit": null
+              }
+            ],
+            "picture": "https://img.softline.com/mcf/72d8936ee6d73960f5eedcb10e6a1afd/87d5365ae15c287d5802/scale-dec-168x168.png",
+            "vendor_code": null,
+            "description": "Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: полная версия • Минимальная покупка: от 1 шт.",
+            "raw_fields": {
+              "attributes": {
+                "id": "224311",
+                "group_id": "188229",
+                "available": "true"
+              },
+              "fields": {
+                "name": [
+                  "Актив Рутокен ОТР (лицензия), цена за 1 лицензию"
+                ],
+                "vendor": [
+                  "Актив"
+                ],
+                "vendorUrl": [
+                  "https://store.softline.ru/aktiv/"
+                ],
+                "vendorCode": [
+                  ""
+                ],
+                "url": [
+                  "https://store.softline.ru/aktiv/-224311/"
+                ],
+                "price": [
+                  "2270"
+                ],
+                "currencyId": [
+                  "RUR"
+                ],
+                "categoryId": [
+                  "687"
+                ],
+                "picture": [
+                  "https://img.softline.com/mcf/72d8936ee6d73960f5eedcb10e6a1afd/87d5365ae15c287d5802/scale-dec-168x168.png"
+                ],
+                "delivery": [
+                  "true"
+                ],
+                "pickup": [
+                  "false"
+                ],
+                "description": [
+                  "Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+                ],
+                "group_id": [
+                  "188229"
+                ]
+              }
+            }
+          },
+          "selected_price_and_url_match": true
+        },
+        {
+          "product_key": "group:217420",
+          "name": "Kaspersky Password Manager",
+          "vendor": "Лаборатория Касперского",
+          "product_type": "софт",
+          "category_ids": [
+            "687"
+          ],
+          "section": "Популярное в категории",
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога.",
+          "score": 11.0,
+          "score_components": {
+            "identity": 0.0,
+            "full_text": 0.0,
+            "intent": 0.0,
+            "constraints": 0.0,
+            "availability": 2.0,
+            "known_price": 1.0,
+            "category_context": 8.0
+          },
+          "relevant": false,
+          "constraint_status": {
+            "version": "unknown"
+          },
+          "selected_sku": "263179",
+          "price": 1499.0,
+          "url": "https://store.softline.ru/kaspersky/kl1956rdafs-263179/",
+          "picture": "https://img.softline.com/mcf/85660cc563f7145e08eca3b568ab1cd1/d5d165dd78d02d5d1e02/scale-dec-168x168.png",
+          "badges": [],
+          "sources": [],
+          "selected_variant": {
+            "sku": "263179",
+            "name": "Kaspersky Cloud Password Manager лицензия русской версии Base Download Pack на 1 пользователя на 1 год",
+            "url": "https://store.softline.ru/kaspersky/kl1956rdafs-263179/",
+            "price": 1499.0,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "12 мес.",
+                "unit": null
+              },
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Полная версия",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип организации",
+                "value": "Коммерческая",
+                "unit": null
+              },
+              {
+                "name": "Тип организации",
+                "value": "Государственная",
+                "unit": null
+              },
+              {
+                "name": "Тип организации",
+                "value": "Академическая",
+                "unit": null
+              },
+              {
+                "name": "Тип организации",
+                "value": "Для дома",
+                "unit": null
+              },
+              {
+                "name": "Тип организации",
+                "value": "Некоммерческая",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "Физлицо",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "picture": "https://img.softline.com/mcf/85660cc563f7145e08eca3b568ab1cd1/d5d165dd78d02d5d1e02/scale-dec-168x168.png",
+            "vendor_code": "KL1956RDAFS",
+            "description": "Срок действия: 12 мес. • Платформа: MS Windows 7 Home Premium/MS Windows 7 Professional/MS Windows 7 Ultimate/MS Windows 8 32/64-bit/MS Windows 8 Enterprise/MS Windows 8 Pro/MS Windows Vista Business/MS Windows Vista Enterprise/MS Windows Vista Home Basic/MS Windows Vista Home Premium/MS Windows Vista Ultimate/MS Windows XP Home/MS Windows XP Professional • Тип лицензии: полная версия • Тип клиента: физлицо • Минимальная покупка: от 1 шт.",
+            "raw_fields": {
+              "attributes": {
+                "id": "263179",
+                "group_id": "217420",
+                "available": "true"
+              },
+              "fields": {
+                "name": [
+                  "Kaspersky Cloud Password Manager лицензия русской версии Base Download Pack на 1 пользователя на 1 год"
+                ],
+                "vendor": [
+                  "«Лаборатория Касперского»"
+                ],
+                "vendorUrl": [
+                  "https://store.softline.ru/kaspersky/"
+                ],
+                "vendorCode": [
+                  "KL1956RDAFS"
+                ],
+                "url": [
+                  "https://store.softline.ru/kaspersky/kl1956rdafs-263179/"
+                ],
+                "price": [
+                  "1499"
+                ],
+                "currencyId": [
+                  "RUR"
+                ],
+                "categoryId": [
+                  "687"
+                ],
+                "picture": [
+                  "https://img.softline.com/mcf/85660cc563f7145e08eca3b568ab1cd1/d5d165dd78d02d5d1e02/scale-dec-168x168.png"
+                ],
+                "delivery": [
+                  "false"
+                ],
+                "pickup": [
+                  "false"
+                ],
+                "description": [
+                  "Срок действия: 12 мес. • Платформа: MS Windows 7 Home Premium/MS Windows 7 Professional/MS Windows 7 Ultimate/MS Windows 8 32/64-bit/MS Windows 8 Enterprise/MS Windows 8 Pro/MS Windows Vista Business/MS Windows Vista Enterprise/MS Windows Vista Home Basic/MS Windows Vista Home Premium/MS Windows Vista Ultimate/MS Windows XP Home/MS Windows XP Professional • Тип лицензии: полная версия • Тип клиента: физлицо • Минимальная покупка: от 1 шт."
+                ],
+                "group_id": [
+                  "217420"
+                ]
+              }
+            }
+          },
+          "selected_price_and_url_match": true
+        },
+        {
+          "product_key": "group:21915",
+          "name": "ElcomSoft Advanced Archive Password Recovery",
+          "vendor": "ElcomSoft Co.Ltd",
+          "product_type": "софт",
+          "category_ids": [
+            "687"
+          ],
+          "section": "Популярное в категории",
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога.",
+          "score": 11.0,
+          "score_components": {
+            "identity": 0.0,
+            "full_text": 0.0,
+            "intent": 0.0,
+            "constraints": 0.0,
+            "availability": 2.0,
+            "known_price": 1.0,
+            "category_context": 8.0
+          },
+          "relevant": false,
+          "constraint_status": {
+            "version": "unknown"
+          },
+          "selected_sku": "535406",
+          "price": 2440.0,
+          "url": "https://store.softline.ru/elcomsoft-coltd/archprn159-535406/",
+          "picture": "https://img.softline.com/mcf/69ede21ae916b9c4e4ac1577c417a295/7c00a6a5e2add7c01303/scale-dec-168x168.gif",
+          "badges": [],
+          "sources": [],
+          "selected_variant": {
+            "sku": "535406",
+            "name": "ElcomSoft Co.Ltd Advanced Archive Password Recovery (продление лицензии), Standard Edition Продление лицензии на 12",
+            "url": "https://store.softline.ru/elcomsoft-coltd/archprn159-535406/",
+            "price": 2440.0,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип организации",
+                "value": "Коммерческая",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "не определено",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Продление",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "12 мес.",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "picture": "https://img.softline.com/mcf/69ede21ae916b9c4e4ac1577c417a295/7c00a6a5e2add7c01303/scale-dec-168x168.gif",
+            "vendor_code": "ARCHPRN159",
+            "description": "Срок действия: 12 мес. • Тип лицензии: продление • Минимальная покупка: от 1 шт.",
+            "raw_fields": {
+              "attributes": {
+                "id": "535406",
+                "group_id": "21915",
+                "available": "true"
+              },
+              "fields": {
+                "name": [
+                  "ElcomSoft Co.Ltd Advanced Archive Password Recovery (продление лицензии), Standard Edition Продление лицензии на 12"
+                ],
+                "vendor": [
+                  "ElcomSoft Co.Ltd"
+                ],
+                "vendorUrl": [
+                  "https://store.softline.ru/elcomsoft-coltd/"
+                ],
+                "vendorCode": [
+                  "ARCHPRN159"
+                ],
+                "url": [
+                  "https://store.softline.ru/elcomsoft-coltd/archprn159-535406/"
+                ],
+                "price": [
+                  "2440"
+                ],
+                "currencyId": [
+                  "RUR"
+                ],
+                "categoryId": [
+                  "687"
+                ],
+                "picture": [
+                  "https://img.softline.com/mcf/69ede21ae916b9c4e4ac1577c417a295/7c00a6a5e2add7c01303/scale-dec-168x168.gif"
+                ],
+                "delivery": [
+                  "false"
+                ],
+                "pickup": [
+                  "false"
+                ],
+                "description": [
+                  "Срок действия: 12 мес. • Тип лицензии: продление • Минимальная покупка: от 1 шт."
+                ],
+                "group_id": [
+                  "21915"
+                ]
+              }
+            }
+          },
+          "selected_price_and_url_match": true
+        },
+        {
+          "product_key": "group:21922",
+          "name": "ElcomSoft Advanced Office Password Recovery",
+          "vendor": "ElcomSoft Co.Ltd",
+          "product_type": "софт",
+          "category_ids": [
+            "687"
+          ],
+          "section": "Популярное в категории",
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога.",
+          "score": 11.0,
+          "score_components": {
+            "identity": 0.0,
+            "full_text": 0.0,
+            "intent": 0.0,
+            "constraints": 0.0,
+            "availability": 2.0,
+            "known_price": 1.0,
+            "category_context": 8.0
+          },
+          "relevant": false,
+          "constraint_status": {
+            "version": "unknown"
+          },
+          "selected_sku": "535383",
+          "price": 2440.0,
+          "url": "https://store.softline.ru/elcomsoft-coltd/aopr4153-535383/",
+          "picture": "https://img.softline.com/mcf/c060df9f20e49b2b3b9c8c64b6741fbb/bb9cc6a5ddbc6bb9d403/scale-dec-168x168.gif",
+          "badges": [],
+          "sources": [],
+          "selected_variant": {
+            "sku": "535383",
+            "name": "ElcomSoft Co.Ltd ElcomSoft Advanced Office Password Recovery (продление лицензии), Home Edition, продление на 12 мес.",
+            "url": "https://store.softline.ru/elcomsoft-coltd/aopr4153-535383/",
+            "price": 2440.0,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип организации",
+                "value": "Коммерческая",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "не определено",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Продление",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "12 мес.",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "picture": "https://img.softline.com/mcf/c060df9f20e49b2b3b9c8c64b6741fbb/bb9cc6a5ddbc6bb9d403/scale-dec-168x168.gif",
+            "vendor_code": "AOPR4153",
+            "description": "Срок действия: 12 мес. • Тип лицензии: продление • Минимальная покупка: от 1 шт.",
+            "raw_fields": {
+              "attributes": {
+                "id": "535383",
+                "group_id": "21922",
+                "available": "true"
+              },
+              "fields": {
+                "name": [
+                  "ElcomSoft Co.Ltd ElcomSoft Advanced Office Password Recovery (продление лицензии), Home Edition, продление на 12 мес."
+                ],
+                "vendor": [
+                  "ElcomSoft Co.Ltd"
+                ],
+                "vendorUrl": [
+                  "https://store.softline.ru/elcomsoft-coltd/"
+                ],
+                "vendorCode": [
+                  "AOPR4153"
+                ],
+                "url": [
+                  "https://store.softline.ru/elcomsoft-coltd/aopr4153-535383/"
+                ],
+                "price": [
+                  "2440"
+                ],
+                "currencyId": [
+                  "RUR"
+                ],
+                "categoryId": [
+                  "687"
+                ],
+                "picture": [
+                  "https://img.softline.com/mcf/c060df9f20e49b2b3b9c8c64b6741fbb/bb9cc6a5ddbc6bb9d403/scale-dec-168x168.gif"
+                ],
+                "delivery": [
+                  "false"
+                ],
+                "pickup": [
+                  "false"
+                ],
+                "description": [
+                  "Срок действия: 12 мес. • Тип лицензии: продление • Минимальная покупка: от 1 шт."
+                ],
+                "group_id": [
+                  "21922"
+                ]
+              }
+            }
+          },
+          "selected_price_and_url_match": true
+        },
+        {
+          "product_key": "group:21927",
+          "name": "ElcomSoft Advanced EFS Data Recovery",
+          "vendor": "ElcomSoft Co.Ltd",
+          "product_type": "софт",
+          "category_ids": [
+            "687"
+          ],
+          "section": "Популярное в категории",
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога.",
+          "score": 11.0,
+          "score_components": {
+            "identity": 0.0,
+            "full_text": 0.0,
+            "intent": 0.0,
+            "constraints": 0.0,
+            "availability": 2.0,
+            "known_price": 1.0,
+            "category_context": 8.0
+          },
+          "relevant": false,
+          "constraint_status": {
+            "version": "unknown"
+          },
+          "selected_sku": "535420",
+          "price": 7320.0,
+          "url": "https://store.softline.ru/elcomsoft-coltd/aefsdrn161-535420/",
+          "picture": "https://img.softline.com/mcf/dcd383203314593c530a658e1c7fe9e9/2472a6a5de5642473403/scale-dec-168x168.gif",
+          "badges": [],
+          "sources": [],
+          "selected_variant": {
+            "sku": "535420",
+            "name": "ElcomSoft Co.Ltd Advanced EFS Data Recovery (продление лицензии), Standard Edition Продление лицензии на 12 мес.",
+            "url": "https://store.softline.ru/elcomsoft-coltd/aefsdrn161-535420/",
+            "price": 7320.0,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип организации",
+                "value": "Коммерческая",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "не определено",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Продление",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "12 мес.",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "picture": "https://img.softline.com/mcf/dcd383203314593c530a658e1c7fe9e9/2472a6a5de5642473403/scale-dec-168x168.gif",
+            "vendor_code": "AEFSDRN161",
+            "description": "Срок действия: 12 мес. • Тип лицензии: продление • Минимальная покупка: от 1 шт.",
+            "raw_fields": {
+              "attributes": {
+                "id": "535420",
+                "group_id": "21927",
+                "available": "true"
+              },
+              "fields": {
+                "name": [
+                  "ElcomSoft Co.Ltd Advanced EFS Data Recovery (продление лицензии), Standard Edition Продление лицензии на 12 мес."
+                ],
+                "vendor": [
+                  "ElcomSoft Co.Ltd"
+                ],
+                "vendorUrl": [
+                  "https://store.softline.ru/elcomsoft-coltd/"
+                ],
+                "vendorCode": [
+                  "AEFSDRN161"
+                ],
+                "url": [
+                  "https://store.softline.ru/elcomsoft-coltd/aefsdrn161-535420/"
+                ],
+                "price": [
+                  "7320"
+                ],
+                "currencyId": [
+                  "RUR"
+                ],
+                "categoryId": [
+                  "687"
+                ],
+                "picture": [
+                  "https://img.softline.com/mcf/dcd383203314593c530a658e1c7fe9e9/2472a6a5de5642473403/scale-dec-168x168.gif"
+                ],
+                "delivery": [
+                  "false"
+                ],
+                "pickup": [
+                  "false"
+                ],
+                "description": [
+                  "Срок действия: 12 мес. • Тип лицензии: продление • Минимальная покупка: от 1 шт."
+                ],
+                "group_id": [
+                  "21927"
+                ]
+              }
+            }
+          },
+          "selected_price_and_url_match": true
+        },
+        {
+          "product_key": "group:21931",
+          "name": "ElcomSoft Advanced PDF Password Recovery",
+          "vendor": "ElcomSoft Co.Ltd",
+          "product_type": "софт",
+          "category_ids": [
+            "687"
+          ],
+          "section": "Популярное в категории",
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога.",
+          "score": 11.0,
+          "score_components": {
+            "identity": 0.0,
+            "full_text": 0.0,
+            "intent": 0.0,
+            "constraints": 0.0,
+            "availability": 2.0,
+            "known_price": 1.0,
+            "category_context": 8.0
+          },
+          "relevant": false,
+          "constraint_status": {
+            "version": "unknown"
+          },
+          "selected_sku": "535392",
+          "price": 2745.0,
+          "url": "https://store.softline.ru/elcomsoft-coltd/apdfprn143-535392/",
+          "picture": "https://img.softline.com/mcf/a9220d166496318948d7abc021e89c4c/1a7626a5dde2b1a76e03/scale-dec-168x168.gif",
+          "badges": [],
+          "sources": [],
+          "selected_variant": {
+            "sku": "535392",
+            "name": "ElcomSoft Co.Ltd ElcomSoft Advanced PDF Password Recovery (продление лицензии), Standard Edition Продление лицензии на",
+            "url": "https://store.softline.ru/elcomsoft-coltd/apdfprn143-535392/",
+            "price": 2745.0,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип организации",
+                "value": "Коммерческая",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "не определено",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Продление",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "12 мес.",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "picture": "https://img.softline.com/mcf/a9220d166496318948d7abc021e89c4c/1a7626a5dde2b1a76e03/scale-dec-168x168.gif",
+            "vendor_code": "APDFPRN143",
+            "description": "Срок действия: 12 мес. • Тип лицензии: продление • Минимальная покупка: от 1 шт.",
+            "raw_fields": {
+              "attributes": {
+                "id": "535392",
+                "group_id": "21931",
+                "available": "true"
+              },
+              "fields": {
+                "name": [
+                  "ElcomSoft Co.Ltd ElcomSoft Advanced PDF Password Recovery (продление лицензии), Standard Edition Продление лицензии на"
+                ],
+                "vendor": [
+                  "ElcomSoft Co.Ltd"
+                ],
+                "vendorUrl": [
+                  "https://store.softline.ru/elcomsoft-coltd/"
+                ],
+                "vendorCode": [
+                  "APDFPRN143"
+                ],
+                "url": [
+                  "https://store.softline.ru/elcomsoft-coltd/apdfprn143-535392/"
+                ],
+                "price": [
+                  "2745"
+                ],
+                "currencyId": [
+                  "RUR"
+                ],
+                "categoryId": [
+                  "687"
+                ],
+                "picture": [
+                  "https://img.softline.com/mcf/a9220d166496318948d7abc021e89c4c/1a7626a5dde2b1a76e03/scale-dec-168x168.gif"
+                ],
+                "delivery": [
+                  "false"
+                ],
+                "pickup": [
+                  "false"
+                ],
+                "description": [
+                  "Срок действия: 12 мес. • Тип лицензии: продление • Минимальная покупка: от 1 шт."
+                ],
+                "group_id": [
+                  "21931"
+                ]
+              }
+            }
+          },
+          "selected_price_and_url_match": true
+        }
+      ],
+      "relevant_count": 1
+    }
+  ],
+  "novel_absent_edition": [
+    {
+      "query": "Microsoft Office 2021 для дома и бизнеса",
+      "status": 200,
+      "understanding": {
+        "normalized": "microsoft office 2021 для дома и бизнеса",
+        "intent": "unknown",
+        "entities": [],
+        "constraints": {
+          "year": 2021
+        },
+        "mechanisms": [
+          "normalization"
+        ],
+        "sources": []
+      },
+      "cards": [
+        {
+          "product_key": "group:391338",
+          "name": "Microsoft Office 2024 для дома и бизнеса",
+          "vendor": "Microsoft Corporation",
+          "product_type": "софт",
+          "category_ids": [
+            "1145"
+          ],
+          "section": "Требует проверки ограничений",
+          "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания. Ограничения требуют проверки: year (conflict).",
+          "score": -94.11305843065895,
+          "score_components": {
+            "identity": 0.0,
+            "full_text": 52.88694156934105,
+            "intent": 0.0,
+            "constraints": -150,
+            "availability": 2.0,
+            "known_price": 1.0
+          },
+          "relevant": true,
+          "constraint_status": {
+            "year": "conflict"
+          },
+          "selected_sku": "473582",
+          "price": 36584.0,
+          "url": "https://store.softline.ru/microsoft/ep2-06605-473582/",
+          "picture": "https://img.softline.com/mcf/9750454e02f952df82b7e776ce69c4a1/c7e8967111894c7e8d01/scale-dec-168x168.jpg",
+          "badges": [],
+          "sources": [],
+          "selected_variant": {
+            "sku": "473582",
+            "name": "Microsoft Office для дома и бизнеса 2024, Электронная лицензия на 1 ПК, бессрочная",
+            "url": "https://store.softline.ru/microsoft/ep2-06605-473582/",
+            "price": 36584.0,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "Не определено",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "не определено",
+                "unit": null
+              },
+              {
+                "name": "Язык интерфейса",
+                "value": "Русская версия",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Full",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "picture": "https://img.softline.com/mcf/9750454e02f952df82b7e776ce69c4a1/c7e8967111894c7e8d01/scale-dec-168x168.jpg",
+            "vendor_code": "EP2-06605",
+            "description": "Язык интерфейса: русская версия • Платформа: Windows • Минимальная покупка: от 1 шт.",
+            "raw_fields": {
+              "attributes": {
+                "id": "473582",
+                "group_id": "391338",
+                "available": "true"
+              },
+              "fields": {
+                "name": [
+                  "Microsoft Office для дома и бизнеса 2024, Электронная лицензия на 1 ПК, бессрочная"
+                ],
+                "vendor": [
+                  "Программы и лицензии Microsoft Corporation"
+                ],
+                "vendorUrl": [
+                  "https://store.softline.ru/microsoft/"
+                ],
+                "vendorCode": [
+                  "EP2-06605"
+                ],
+                "url": [
+                  "https://store.softline.ru/microsoft/ep2-06605-473582/"
+                ],
+                "price": [
+                  "36584"
+                ],
+                "currencyId": [
+                  "RUR"
+                ],
+                "categoryId": [
+                  "1145"
+                ],
+                "picture": [
+                  "https://img.softline.com/mcf/9750454e02f952df82b7e776ce69c4a1/c7e8967111894c7e8d01/scale-dec-168x168.jpg"
+                ],
+                "delivery": [
+                  "false"
+                ],
+                "pickup": [
+                  "false"
+                ],
+                "description": [
+                  "Язык интерфейса: русская версия • Платформа: Windows • Минимальная покупка: от 1 шт."
+                ],
+                "group_id": [
+                  "391338"
+                ]
+              }
+            }
+          },
+          "selected_price_and_url_match": true
+        },
+        {
+          "product_key": "group:391335",
+          "name": "Microsoft Office 2024 для дома и учёбы",
+          "vendor": "Microsoft Corporation",
+          "product_type": "софт",
+          "category_ids": [
+            "1145"
+          ],
+          "section": "Требует проверки ограничений",
+          "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания. Ограничения требуют проверки: year (conflict).",
+          "score": -100.94418849011956,
+          "score_components": {
+            "identity": 0.0,
+            "full_text": 46.055811509880435,
+            "intent": 0.0,
+            "constraints": -150,
+            "availability": 2.0,
+            "known_price": 1.0
+          },
+          "relevant": true,
+          "constraint_status": {
+            "year": "conflict"
+          },
+          "selected_sku": "473568",
+          "price": 16547.0,
+          "url": "https://store.softline.ru/microsoft/ep2-06797-473568/",
+          "picture": "https://img.softline.com/mcf/c88780e73afec8722ec0621fe4d83a94/18d1d671117ae18d2301/scale-dec-168x168.jpg",
+          "badges": [],
+          "sources": [],
+          "selected_variant": {
+            "sku": "473568",
+            "name": "Microsoft Office для дома 2024, Электронная лицензия на 1 ПК, бессрочная",
+            "url": "https://store.softline.ru/microsoft/ep2-06797-473568/",
+            "price": 16547.0,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "Не определено",
+                "unit": null
+              },
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Full",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Язык интерфейса",
+                "value": "Русская версия",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "не определено",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "picture": "https://img.softline.com/mcf/c88780e73afec8722ec0621fe4d83a94/18d1d671117ae18d2301/scale-dec-168x168.jpg",
+            "vendor_code": "EP2-06797",
+            "description": "Язык интерфейса: русская версия • Платформа: Windows • Минимальная покупка: от 1 шт.",
+            "raw_fields": {
+              "attributes": {
+                "id": "473568",
+                "group_id": "391335",
+                "available": "true"
+              },
+              "fields": {
+                "name": [
+                  "Microsoft Office для дома 2024, Электронная лицензия на 1 ПК, бессрочная"
+                ],
+                "vendor": [
+                  "Программы и лицензии Microsoft Corporation"
+                ],
+                "vendorUrl": [
+                  "https://store.softline.ru/microsoft/"
+                ],
+                "vendorCode": [
+                  "EP2-06797"
+                ],
+                "url": [
+                  "https://store.softline.ru/microsoft/ep2-06797-473568/"
+                ],
+                "price": [
+                  "16547"
+                ],
+                "currencyId": [
+                  "RUR"
+                ],
+                "categoryId": [
+                  "1145"
+                ],
+                "picture": [
+                  "https://img.softline.com/mcf/c88780e73afec8722ec0621fe4d83a94/18d1d671117ae18d2301/scale-dec-168x168.jpg"
+                ],
+                "delivery": [
+                  "false"
+                ],
+                "pickup": [
+                  "false"
+                ],
+                "description": [
+                  "Язык интерфейса: русская версия • Платформа: Windows • Минимальная покупка: от 1 шт."
+                ],
+                "group_id": [
+                  "391335"
+                ]
+              }
+            }
+          },
+          "selected_price_and_url_match": true
+        },
+        {
+          "product_key": "group:165034",
+          "name": "Microsoft 365 Family (для семьи)",
+          "vendor": "Microsoft Corporation",
+          "product_type": "софт",
+          "category_ids": [
+            "1145"
+          ],
+          "section": "Популярное в категории",
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога.",
+          "score": 11.0,
+          "score_components": {
+            "identity": 0.0,
+            "full_text": 0.0,
+            "intent": 0.0,
+            "constraints": 0.0,
+            "availability": 2.0,
+            "known_price": 1.0,
+            "category_context": 8.0
+          },
+          "relevant": false,
+          "constraint_status": {
+            "year": "unknown"
+          },
+          "selected_sku": "195981",
+          "price": 11250.0,
+          "url": "https://store.softline.ru/microsoft/6gq-00084-195981/",
+          "picture": "https://img.softline.com/mcf/2b73533f40f005935df3c5c44f42dbfc/870d6649ac8cc870df02/scale-dec-168x168.png",
+          "badges": [
+            {
+              "label": "Акция",
+              "source": "https://store.softline.ru/microsoft/6gq-00084-195981/",
+              "date": "2026-11-26",
+              "conditions": {
+                "sku": "195981",
+                "price": 11250.0,
+                "oldprice": 12362.0
+              },
+              "evidence_status": "feed"
+            }
+          ],
+          "sources": [],
+          "selected_variant": {
+            "sku": "195981",
+            "name": "Microsoft 365 для семьи (Family) 6GQ-00084: подписка на 6 пользователей, 1 год",
+            "url": "https://store.softline.ru/microsoft/6gq-00084-195981/",
+            "price": 11250.0,
+            "oldprice": 12362.0,
+            "currency": "RUR",
+            "available": true,
+            "params": [
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "ПК",
+                "unit": null
+              },
+              {
+                "name": "Тип организации",
+                "value": "Коммерческая",
+                "unit": null
+              },
+              {
+                "name": "Язык интерфейса",
+                "value": "Русская версия",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "ESD",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "Физлицо",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "12 мес.",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Назначение",
+                "value": "Для дома",
+                "unit": null
+              },
+              {
+                "name": "Разрядность",
+                "value": "32",
+                "unit": "bit"
+              },
+              {
+                "name": "Разрядность",
+                "value": "64",
+                "unit": "bit"
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "picture": "https://img.softline.com/mcf/2b73533f40f005935df3c5c44f42dbfc/870d6649ac8cc870df02/scale-dec-168x168.png",
+            "vendor_code": "6GQ-00084",
+            "description": "Язык интерфейса: русская версия • Срок действия: 12 мес. • Платформа: Android/Apple Mac OS/Windows 10/Windows 11 • Тип лицензии: esd • Тип клиента: физлицо • Минимальная покупка: от 1 шт.",
+            "raw_fields": {
+              "attributes": {
+                "id": "195981",
+                "group_id": "165034",
+                "available": "true"
+              },
+              "fields": {
+                "name": [
+                  "Microsoft 365 для семьи (Family) 6GQ-00084: подписка на 6 пользователей, 1 год"
+                ],
+                "vendor": [
+                  "Программы и лицензии Microsoft Corporation"
+                ],
+                "vendorUrl": [
+                  "https://store.softline.ru/microsoft/"
+                ],
+                "vendorCode": [
+                  "6GQ-00084"
+                ],
+                "url": [
+                  "https://store.softline.ru/microsoft/6gq-00084-195981/"
+                ],
+                "price": [
+                  "11250"
+                ],
+                "oldprice": [
+                  "12362"
+                ],
+                "currencyId": [
+                  "RUR"
+                ],
+                "categoryId": [
+                  "1145"
+                ],
+                "picture": [
+                  "https://img.softline.com/mcf/2b73533f40f005935df3c5c44f42dbfc/870d6649ac8cc870df02/scale-dec-168x168.png"
+                ],
+                "delivery": [
+                  "false"
+                ],
+                "pickup": [
+                  "false"
+                ],
+                "description": [
+                  "Язык интерфейса: русская версия • Срок действия: 12 мес. • Платформа: Android/Apple Mac OS/Windows 10/Windows 11 • Тип лицензии: esd • Тип клиента: физлицо • Минимальная покупка: от 1 шт."
+                ],
+                "group_id": [
+                  "165034"
+                ]
+              }
+            }
+          },
+          "selected_price_and_url_match": true
+        },
+        {
+          "product_key": "group:283494",
+          "name": "Microsoft 365 Personal (Персональный)",
+          "vendor": "Microsoft Corporation",
+          "product_type": "софт",
+          "category_ids": [
+            "1145"
+          ],
+          "section": "Популярное в категории",
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога.",
+          "score": 11.0,
+          "score_components": {
+            "identity": 0.0,
+            "full_text": 0.0,
+            "intent": 0.0,
+            "constraints": 0.0,
+            "availability": 2.0,
+            "known_price": 1.0,
+            "category_context": 8.0
+          },
+          "relevant": false,
+          "constraint_status": {
+            "year": "unknown"
+          },
+          "selected_sku": "195982",
+          "price": 9105.0,
+          "url": "https://store.softline.ru/microsoft/qq2-00004-195982/",
+          "picture": "https://img.softline.com/mcf/b108fac1efe61634b072c0ca94c65ec1/c37e2649ac8f0c37ea02/scale-dec-168x168.png",
+          "badges": [
+            {
+              "label": "Акция",
+              "source": "https://store.softline.ru/microsoft/qq2-00004-195982/",
+              "date": "2026-11-26",
+              "conditions": {
+                "sku": "195982",
+                "price": 9105.0,
+                "oldprice": 10006.0
+              },
+              "evidence_status": "feed"
+            }
+          ],
+          "sources": [],
+          "selected_variant": {
+            "sku": "195982",
+            "name": "Microsoft 365 Персональный, Электронная подписка для 1 пользователя, на 1 год",
+            "url": "https://store.softline.ru/microsoft/qq2-00004-195982/",
+            "price": 9105.0,
+            "oldprice": 10006.0,
+            "currency": "RUR",
+            "available": true,
+            "params": [
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Полная версия",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "ESD",
+                "unit": null
+              },
+              {
+                "name": "Тип организации",
+                "value": "Коммерческая",
+                "unit": null
+              },
+              {
+                "name": "Язык интерфейса",
+                "value": "Русская версия",
+                "unit": null
+              },
+              {
+                "name": "Назначение",
+                "value": "Для дома",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "Физлицо",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "12 мес.",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "picture": "https://img.softline.com/mcf/b108fac1efe61634b072c0ca94c65ec1/c37e2649ac8f0c37ea02/scale-dec-168x168.png",
+            "vendor_code": "QQ2-00004",
+            "description": "Язык интерфейса: русская версия • Срок действия: 12 мес. • Платформа: Mac OS X/Windows 10/Windows 11 • Тип лицензии: esd, полная версия • Тип клиента: физлицо • Минимальная покупка: от 1 шт.",
+            "raw_fields": {
+              "attributes": {
+                "id": "195982",
+                "group_id": "283494",
+                "available": "true"
+              },
+              "fields": {
+                "name": [
+                  "Microsoft 365 Персональный, Электронная подписка для 1 пользователя, на 1 год"
+                ],
+                "vendor": [
+                  "Программы и лицензии Microsoft Corporation"
+                ],
+                "vendorUrl": [
+                  "https://store.softline.ru/microsoft/"
+                ],
+                "vendorCode": [
+                  "QQ2-00004"
+                ],
+                "url": [
+                  "https://store.softline.ru/microsoft/qq2-00004-195982/"
+                ],
+                "price": [
+                  "9105"
+                ],
+                "oldprice": [
+                  "10006"
+                ],
+                "currencyId": [
+                  "RUR"
+                ],
+                "categoryId": [
+                  "1145"
+                ],
+                "picture": [
+                  "https://img.softline.com/mcf/b108fac1efe61634b072c0ca94c65ec1/c37e2649ac8f0c37ea02/scale-dec-168x168.png"
+                ],
+                "delivery": [
+                  "false"
+                ],
+                "pickup": [
+                  "false"
+                ],
+                "description": [
+                  "Язык интерфейса: русская версия • Срок действия: 12 мес. • Платформа: Mac OS X/Windows 10/Windows 11 • Тип лицензии: esd, полная версия • Тип клиента: физлицо • Минимальная покупка: от 1 шт."
+                ],
+                "group_id": [
+                  "283494"
+                ]
+              }
+            }
+          },
+          "selected_price_and_url_match": true
+        },
+        {
+          "product_key": "group:391341",
+          "name": "Microsoft Project Professional 2024",
+          "vendor": "Microsoft Corporation",
+          "product_type": "софт",
+          "category_ids": [
+            "1145"
+          ],
+          "section": "Популярное в категории",
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога.",
+          "score": 11.0,
+          "score_components": {
+            "identity": 0.0,
+            "full_text": 0.0,
+            "intent": 0.0,
+            "constraints": 0.0,
+            "availability": 2.0,
+            "known_price": 1.0,
+            "category_context": 8.0
+          },
+          "relevant": false,
+          "constraint_status": {
+            "year": "unknown"
+          },
+          "selected_sku": "473583",
+          "price": 176639.0,
+          "url": "https://store.softline.ru/microsoft/ep2-07001-473583/",
+          "picture": "https://img.softline.com/mcf/919a98fb92fd5bd2e6f9fb4d0548f750/159a467111948159a702/scale-dec-168x168.png",
+          "badges": [],
+          "sources": [],
+          "selected_variant": {
+            "sku": "473583",
+            "name": "Microsoft Project Professional 2024, электронная лицензия на 1 ПК, бессрочная",
+            "url": "https://store.softline.ru/microsoft/ep2-07001-473583/",
+            "price": 176639.0,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "Не определено",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "не определено",
+                "unit": null
+              },
+              {
+                "name": "Язык интерфейса",
+                "value": "Русская версия",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Full",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "picture": "https://img.softline.com/mcf/919a98fb92fd5bd2e6f9fb4d0548f750/159a467111948159a702/scale-dec-168x168.png",
+            "vendor_code": "EP2-07001",
+            "description": "Язык интерфейса: русская версия • Платформа: Windows • Минимальная покупка: от 1 шт.",
+            "raw_fields": {
+              "attributes": {
+                "id": "473583",
+                "group_id": "391341",
+                "available": "true"
+              },
+              "fields": {
+                "name": [
+                  "Microsoft Project Professional 2024, электронная лицензия на 1 ПК, бессрочная"
+                ],
+                "vendor": [
+                  "Программы и лицензии Microsoft Corporation"
+                ],
+                "vendorUrl": [
+                  "https://store.softline.ru/microsoft/"
+                ],
+                "vendorCode": [
+                  "EP2-07001"
+                ],
+                "url": [
+                  "https://store.softline.ru/microsoft/ep2-07001-473583/"
+                ],
+                "price": [
+                  "176639"
+                ],
+                "currencyId": [
+                  "RUR"
+                ],
+                "categoryId": [
+                  "1145"
+                ],
+                "picture": [
+                  "https://img.softline.com/mcf/919a98fb92fd5bd2e6f9fb4d0548f750/159a467111948159a702/scale-dec-168x168.png"
+                ],
+                "delivery": [
+                  "false"
+                ],
+                "pickup": [
+                  "false"
+                ],
+                "description": [
+                  "Язык интерфейса: русская версия • Платформа: Windows • Минимальная покупка: от 1 шт."
+                ],
+                "group_id": [
+                  "391341"
+                ]
+              }
+            }
+          },
+          "selected_price_and_url_match": true
+        },
+        {
+          "product_key": "group:391344",
+          "name": "Microsoft Project Standard 2024",
+          "vendor": "Microsoft Corporation",
+          "product_type": "софт",
+          "category_ids": [
+            "1145"
+          ],
+          "section": "Популярное в категории",
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога.",
+          "score": 11.0,
+          "score_components": {
+            "identity": 0.0,
+            "full_text": 0.0,
+            "intent": 0.0,
+            "constraints": 0.0,
+            "availability": 2.0,
+            "known_price": 1.0,
+            "category_context": 8.0
+          },
+          "relevant": false,
+          "constraint_status": {
+            "year": "unknown"
+          },
+          "selected_sku": "473584",
+          "price": 101553.0,
+          "url": "https://store.softline.ru/microsoft/ep2-07057-473584/",
+          "picture": "https://img.softline.com/mcf/f1f59b6972fb16916dd6b7d8f10db232/ac242671119beac24402/scale-dec-168x168.png",
+          "badges": [],
+          "sources": [],
+          "selected_variant": {
+            "sku": "473584",
+            "name": "Microsoft Project Standard 2024, электронная лицензия на 1 ПК, бессрочная",
+            "url": "https://store.softline.ru/microsoft/ep2-07057-473584/",
+            "price": 101553.0,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "Не определено",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "не определено",
+                "unit": null
+              },
+              {
+                "name": "Язык интерфейса",
+                "value": "Русская версия",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Full",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "picture": "https://img.softline.com/mcf/f1f59b6972fb16916dd6b7d8f10db232/ac242671119beac24402/scale-dec-168x168.png",
+            "vendor_code": "EP2-07057",
+            "description": "Язык интерфейса: русская версия • Платформа: Windows • Минимальная покупка: от 1 шт.",
+            "raw_fields": {
+              "attributes": {
+                "id": "473584",
+                "group_id": "391344",
+                "available": "true"
+              },
+              "fields": {
+                "name": [
+                  "Microsoft Project Standard 2024, электронная лицензия на 1 ПК, бессрочная"
+                ],
+                "vendor": [
+                  "Программы и лицензии Microsoft Corporation"
+                ],
+                "vendorUrl": [
+                  "https://store.softline.ru/microsoft/"
+                ],
+                "vendorCode": [
+                  "EP2-07057"
+                ],
+                "url": [
+                  "https://store.softline.ru/microsoft/ep2-07057-473584/"
+                ],
+                "price": [
+                  "101553"
+                ],
+                "currencyId": [
+                  "RUR"
+                ],
+                "categoryId": [
+                  "1145"
+                ],
+                "picture": [
+                  "https://img.softline.com/mcf/f1f59b6972fb16916dd6b7d8f10db232/ac242671119beac24402/scale-dec-168x168.png"
+                ],
+                "delivery": [
+                  "false"
+                ],
+                "pickup": [
+                  "false"
+                ],
+                "description": [
+                  "Язык интерфейса: русская версия • Платформа: Windows • Минимальная покупка: от 1 шт."
+                ],
+                "group_id": [
+                  "391344"
+                ]
+              }
+            }
+          },
+          "selected_price_and_url_match": true
+        },
+        {
+          "product_key": "group:391347",
+          "name": "Microsoft Visio Professional 2024",
+          "vendor": "Microsoft Corporation",
+          "product_type": "софт",
+          "category_ids": [
+            "1145"
+          ],
+          "section": "Популярное в категории",
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога.",
+          "score": 11.0,
+          "score_components": {
+            "identity": 0.0,
+            "full_text": 0.0,
+            "intent": 0.0,
+            "constraints": 0.0,
+            "availability": 2.0,
+            "known_price": 1.0,
+            "category_context": 8.0
+          },
+          "relevant": false,
+          "constraint_status": {
+            "year": "unknown"
+          },
+          "selected_sku": "473585",
+          "price": 98446.0,
+          "url": "https://store.softline.ru/microsoft/ep2-07111-473585/",
+          "picture": "https://img.softline.com/mcf/b9c383383bc614e54737d65cf9c10f17/90c8067111a3390c8402/scale-dec-168x168.png",
+          "badges": [],
+          "sources": [],
+          "selected_variant": {
+            "sku": "473585",
+            "name": "Microsoft Visio Professional 2024, электронная лицензия на 1 ПК, бессрочная",
+            "url": "https://store.softline.ru/microsoft/ep2-07111-473585/",
+            "price": 98446.0,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "Не определено",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "не определено",
+                "unit": null
+              },
+              {
+                "name": "Язык интерфейса",
+                "value": "Русская версия",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Full",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "picture": "https://img.softline.com/mcf/b9c383383bc614e54737d65cf9c10f17/90c8067111a3390c8402/scale-dec-168x168.png",
+            "vendor_code": "EP2-07111",
+            "description": "Язык интерфейса: русская версия • Платформа: Windows • Минимальная покупка: от 1 шт.",
+            "raw_fields": {
+              "attributes": {
+                "id": "473585",
+                "group_id": "391347",
+                "available": "true"
+              },
+              "fields": {
+                "name": [
+                  "Microsoft Visio Professional 2024, электронная лицензия на 1 ПК, бессрочная"
+                ],
+                "vendor": [
+                  "Программы и лицензии Microsoft Corporation"
+                ],
+                "vendorUrl": [
+                  "https://store.softline.ru/microsoft/"
+                ],
+                "vendorCode": [
+                  "EP2-07111"
+                ],
+                "url": [
+                  "https://store.softline.ru/microsoft/ep2-07111-473585/"
+                ],
+                "price": [
+                  "98446"
+                ],
+                "currencyId": [
+                  "RUR"
+                ],
+                "categoryId": [
+                  "1145"
+                ],
+                "picture": [
+                  "https://img.softline.com/mcf/b9c383383bc614e54737d65cf9c10f17/90c8067111a3390c8402/scale-dec-168x168.png"
+                ],
+                "delivery": [
+                  "false"
+                ],
+                "pickup": [
+                  "false"
+                ],
+                "description": [
+                  "Язык интерфейса: русская версия • Платформа: Windows • Минимальная покупка: от 1 шт."
+                ],
+                "group_id": [
+                  "391347"
+                ]
+              }
+            }
+          },
+          "selected_price_and_url_match": true
+        },
+        {
+          "product_key": "group:391350",
+          "name": "Microsoft Visio Standard 2024",
+          "vendor": "Microsoft Corporation",
+          "product_type": "софт",
+          "category_ids": [
+            "1145"
+          ],
+          "section": "Популярное в категории",
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога.",
+          "score": 11.0,
+          "score_components": {
+            "identity": 0.0,
+            "full_text": 0.0,
+            "intent": 0.0,
+            "constraints": 0.0,
+            "availability": 2.0,
+            "known_price": 1.0,
+            "category_context": 8.0
+          },
+          "relevant": false,
+          "constraint_status": {
+            "year": "unknown"
+          },
+          "selected_sku": "473586",
+          "price": 49382.0,
+          "url": "https://store.softline.ru/microsoft/ep2-07167-473586/",
+          "picture": "https://img.softline.com/mcf/664367bcbf75649540ca3eb99b63d679/3ac6b67111a8e3ac7002/scale-dec-168x168.png",
+          "badges": [],
+          "sources": [],
+          "selected_variant": {
+            "sku": "473586",
+            "name": "Microsoft Visio Standard 2024, электронная лицензия на 1 ПК, бессрочная",
+            "url": "https://store.softline.ru/microsoft/ep2-07167-473586/",
+            "price": 49382.0,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": true,
+            "params": [
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "Не определено",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "не определено",
+                "unit": null
+              },
+              {
+                "name": "Язык интерфейса",
+                "value": "Русская версия",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Full",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "picture": "https://img.softline.com/mcf/664367bcbf75649540ca3eb99b63d679/3ac6b67111a8e3ac7002/scale-dec-168x168.png",
+            "vendor_code": "EP2-07167",
+            "description": "Язык интерфейса: русская версия • Платформа: Windows • Минимальная покупка: от 1 шт.",
+            "raw_fields": {
+              "attributes": {
+                "id": "473586",
+                "group_id": "391350",
+                "available": "true"
+              },
+              "fields": {
+                "name": [
+                  "Microsoft Visio Standard 2024, электронная лицензия на 1 ПК, бессрочная"
+                ],
+                "vendor": [
+                  "Программы и лицензии Microsoft Corporation"
+                ],
+                "vendorUrl": [
+                  "https://store.softline.ru/microsoft/"
+                ],
+                "vendorCode": [
+                  "EP2-07167"
+                ],
+                "url": [
+                  "https://store.softline.ru/microsoft/ep2-07167-473586/"
+                ],
+                "price": [
+                  "49382"
+                ],
+                "currencyId": [
+                  "RUR"
+                ],
+                "categoryId": [
+                  "1145"
+                ],
+                "picture": [
+                  "https://img.softline.com/mcf/664367bcbf75649540ca3eb99b63d679/3ac6b67111a8e3ac7002/scale-dec-168x168.png"
+                ],
+                "delivery": [
+                  "false"
+                ],
+                "pickup": [
+                  "false"
+                ],
+                "description": [
+                  "Язык интерфейса: русская версия • Платформа: Windows • Минимальная покупка: от 1 шт."
+                ],
+                "group_id": [
+                  "391350"
+                ]
+              }
+            }
+          },
+          "selected_price_and_url_match": true
+        },
+        {
+          "product_key": "group:3224",
+          "name": "Microsoft Exchange Online",
+          "vendor": "Microsoft Corporation",
+          "product_type": "софт",
+          "category_ids": [
+            "1145"
+          ],
+          "section": "Популярное в категории",
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога.",
+          "score": 9.0,
+          "score_components": {
+            "identity": 0.0,
+            "full_text": 0.0,
+            "intent": 0.0,
+            "constraints": 0.0,
+            "availability": 0.0,
+            "known_price": 1.0,
+            "category_context": 8.0
+          },
+          "relevant": false,
+          "constraint_status": {
+            "year": "unknown"
+          },
+          "selected_sku": "367416",
+          "price": 479.0,
+          "url": "https://store.softline.ru/microsoft/cfq7ttc0lhq5-0001-p1m-monthly-367416/",
+          "picture": "https://img.softline.com/mcf/ea6c341d6bba3e421e36d45f53301820/ce9bf5d31d8e9ce9c501/scale-dec-168x168.jpg",
+          "badges": [],
+          "sources": [],
+          "selected_variant": {
+            "sku": "367416",
+            "name": "Microsoft Exchange Online (подписка NCE на 1 месяц), Archiving for Exchange Server",
+            "url": "https://store.softline.ru/microsoft/cfq7ttc0lhq5-0001-p1m-monthly-367416/",
+            "price": 479.0,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": false,
+            "params": [
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "не определено",
+                "unit": null
+              },
+              {
+                "name": "Язык интерфейса",
+                "value": "Русская версия",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Назначение",
+                "value": "Для офиса",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Подписка CSP",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "1 мес.",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип организации",
+                "value": "Коммерческая",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "picture": "https://img.softline.com/mcf/ea6c341d6bba3e421e36d45f53301820/ce9bf5d31d8e9ce9c501/scale-dec-168x168.jpg",
+            "vendor_code": "CFQ7TTC0LHQ5:0001:P1M:Monthly",
+            "description": "Язык интерфейса: русская версия • Срок действия: 1 мес. • Тип лицензии: подписка csp • Минимальная покупка: от 1 шт.",
+            "raw_fields": {
+              "attributes": {
+                "id": "367416",
+                "group_id": "3224",
+                "available": "false"
+              },
+              "fields": {
+                "name": [
+                  "Microsoft Exchange Online (подписка NCE на 1 месяц), Archiving for Exchange Server"
+                ],
+                "vendor": [
+                  "Программы и лицензии Microsoft Corporation"
+                ],
+                "vendorUrl": [
+                  "https://store.softline.ru/microsoft/"
+                ],
+                "vendorCode": [
+                  "CFQ7TTC0LHQ5:0001:P1M:Monthly"
+                ],
+                "url": [
+                  "https://store.softline.ru/microsoft/cfq7ttc0lhq5-0001-p1m-monthly-367416/"
+                ],
+                "price": [
+                  "479"
+                ],
+                "currencyId": [
+                  "RUR"
+                ],
+                "categoryId": [
+                  "1145"
+                ],
+                "picture": [
+                  "https://img.softline.com/mcf/ea6c341d6bba3e421e36d45f53301820/ce9bf5d31d8e9ce9c501/scale-dec-168x168.jpg"
+                ],
+                "delivery": [
+                  "false"
+                ],
+                "pickup": [
+                  "false"
+                ],
+                "description": [
+                  "Язык интерфейса: русская версия • Срок действия: 1 мес. • Тип лицензии: подписка csp • Минимальная покупка: от 1 шт."
+                ],
+                "group_id": [
+                  "3224"
+                ]
+              }
+            }
+          },
+          "selected_price_and_url_match": true
+        },
+        {
+          "product_key": "group:102094",
+          "name": "Microsoft Visio Professional",
+          "vendor": "Microsoft Corporation",
+          "product_type": "софт",
+          "category_ids": [
+            "1145"
+          ],
+          "section": "Популярное в категории",
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога.",
+          "score": 8.0,
+          "score_components": {
+            "identity": 0.0,
+            "full_text": 0.0,
+            "intent": 0.0,
+            "constraints": 0.0,
+            "availability": 0.0,
+            "known_price": 0.0,
+            "category_context": 8.0
+          },
+          "relevant": false,
+          "constraint_status": {
+            "year": "unknown"
+          },
+          "selected_sku": "108839",
+          "price": null,
+          "url": "https://store.softline.ru/microsoft/d87-02398-108839/",
+          "picture": "https://img.softline.com/mcf/47d0c1b2f6e4cd7668116c62e6e335ea/8f3605d326b9b8f36502/scale-dec-168x168.png",
+          "badges": [],
+          "sources": [],
+          "selected_variant": {
+            "sku": "108839",
+            "name": "Microsoft Visio Professional (License &amp; software assurance), 1 PC - Open Value - additional product, 3 Year",
+            "url": "https://store.softline.ru/microsoft/d87-02398-108839/",
+            "price": null,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": false,
+            "params": [
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "Не определено",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "не определено",
+                "unit": null
+              },
+              {
+                "name": "Язык интерфейса",
+                "value": "Русская версия",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "picture": "https://img.softline.com/mcf/47d0c1b2f6e4cd7668116c62e6e335ea/8f3605d326b9b8f36502/scale-dec-168x168.png",
+            "vendor_code": null,
+            "description": "Язык интерфейса: русская версия • Минимальная покупка: от 1 шт.",
+            "raw_fields": {
+              "attributes": {
+                "id": "108839",
+                "group_id": "102094",
+                "available": "false"
+              },
+              "fields": {
+                "name": [
+                  "Microsoft Visio Professional (License &amp; software assurance), 1 PC - Open Value - additional product, 3 Year"
+                ],
+                "vendor": [
+                  "Программы и лицензии Microsoft Corporation"
+                ],
+                "vendorUrl": [
+                  "https://store.softline.ru/microsoft/"
+                ],
+                "vendorCode": [
+                  ""
+                ],
+                "url": [
+                  "https://store.softline.ru/microsoft/d87-02398-108839/"
+                ],
+                "price": [
+                  "0.00"
+                ],
+                "oldprice": [
+                  "0.00"
+                ],
+                "currencyId": [
+                  "RUR"
+                ],
+                "categoryId": [
+                  "1145"
+                ],
+                "picture": [
+                  "https://img.softline.com/mcf/47d0c1b2f6e4cd7668116c62e6e335ea/8f3605d326b9b8f36502/scale-dec-168x168.png"
+                ],
+                "delivery": [
+                  "false"
+                ],
+                "pickup": [
+                  "false"
+                ],
+                "description": [
+                  "Язык интерфейса: русская версия • Минимальная покупка: от 1 шт."
+                ],
+                "group_id": [
+                  "102094"
+                ]
+              }
+            }
+          },
+          "selected_price_and_url_match": true
+        }
+      ],
+      "relevant_count": 2
+    }
+  ]
+}

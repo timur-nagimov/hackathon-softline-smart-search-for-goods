@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 
 
-def summarize(data):
+def summarize(data, expected_flows=None, expected_screens=None):
     flows = data.get("flows", [])
     screens = data.get("screenshots", [])
     counts = [len({c.get("product_key") for c in f.get("results", f.get("cards", []))
@@ -18,6 +18,8 @@ def summarize(data):
     valid = sum(n >= 4 for n in counts)
     return {"flows": len(flows), "screens": len(screens), "four_cards": valid,
             "shape_complete": bool(flows and screens) and valid == len(flows)
+            and (expected_flows is None or len(flows) == expected_flows)
+            and (expected_screens is None or len(screens) == expected_screens)
             and data.get("server_reaped") is True and not data.get("page_errors"),
             "page_errors": data.get("page_errors", []),
             "listener_connect_errno": data.get("listener_connect_errno")}
@@ -30,12 +32,18 @@ def main():
                      "version-refresh.json"]:
         path = HERE / relative
         data = json.loads(path.read_text())
-        observed = summarize(data)
+        expected = (20, 20) if relative == "version-refresh.json" else (60, 81)
+        observed = summarize(data, *expected)
         damaged = copy.deepcopy(data)
         for flow in damaged.get("flows", []):
             flow["results"] = []
             flow["cards"] = []
-        controls = {"empty": summarize({}), "emptied_cards": summarize(damaged)}
+        truncated = copy.deepcopy(data)
+        truncated["flows"] = truncated["flows"][:1]
+        truncated["screenshots"] = truncated["screenshots"][:1]
+        controls = {"empty": summarize({}, *expected),
+                    "emptied_cards": summarize(damaged, *expected),
+                    "truncated": summarize(truncated, *expected)}
         assert not any(c["shape_complete"] for c in controls.values())
         results[relative] = {"observed": observed, "controls": controls}
         assert observed["shape_complete"], relative
@@ -48,6 +56,21 @@ def main():
             rows.append({"file": str(file.relative_to(HERE)), "query": screen["query"],
                          "mode": screen.get("mode", "smart"), "width": width,
                          "height": height, "sha256": hashlib.sha256(content).hexdigest()})
+    report_data = json.loads((HERE / "report-observations.json").read_text())
+    assert not report_data["page_errors"]
+    assert len(report_data["screenshots"]) == 14
+    for screen in report_data["screenshots"]:
+        file = HERE / screen["file"]
+        content = file.read_bytes()
+        assert content.startswith(b"\x89PNG\r\n\x1a\n")
+        width, height = struct.unpack(">II", content[16:24])
+        rows.append({"file": screen["file"], "query": screen["query"],
+                     "mode": screen["mode"], "width": width, "height": height,
+                     "sha256": hashlib.sha256(content).hexdigest()})
+    results["reports"] = {"screens": len(report_data["screenshots"]),
+                           "page_errors": report_data["page_errors"],
+                           "overflow": [s["file"] for s in report_data["screenshots"]
+                                        if s.get("horizontal_overflow")]}
     results["screens"] = rows
     results["checked_head"] = subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()

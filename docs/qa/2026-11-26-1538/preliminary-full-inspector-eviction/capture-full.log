@@ -1,0 +1,182 @@
+official-01 'astra linux'
+official-02 'Microsoft Office для дома и бизнеса'
+official-03 'kaspersky small office security'
+official-04 'крипто про csp 5.0'
+official-05 'anydesk'
+official-06 'кибер бэкап'
+official-07 'сканер-вс'
+official-08 'мтс'
+official-09 'max patrol'
+official-10 '365'
+phenomenon-01 'антивирь'
+phenomenon-02 'винда'
+phenomenon-03 'офис'
+phenomenon-04 'мдаемон'
+phenomenon-05 'астра линукс'
+phenomenon-06 'фыекф дштгч'
+phenomenon-07 'каспер'
+phenomenon-08 'крипто про'
+phenomenon-09 'макс патрол'
+phenomenon-10 'кибербэкап'
+phenomenon-11 'анидеск'
+phenomenon-12 'офис 365'
+phenomenon-13 'р7 офис'
+phenomenon-14 'мой офис'
+intent-01 'сервер'
+intent-02 'серверы'
+intent-03 'купить сервер'
+intent-04 'ПО для сервера'
+intent-05 'windows server'
+intent-06 'серверная лицензия'
+intent-07 'альт сервер'
+intent-08 'ноутбук'
+intent-09 'коммутатор'
+intent-10 'офис на 10 человек на линуксе'
+novel-01 'Microsoft 365 Business Standard'
+novel-02 'Microsoft 365 Персональный'
+novel-03 'Microsoft 365 Premium'
+novel-04 'KSOS на 7 устройств на 2 года'
+novel-05 'AnyDsek на 9 устройств'
+novel-06 'astra linux common edtion'
+novel-07 'D-Link коммутатор на 24 порта'
+novel-08 'ABBYY FineReader'
+novel-09 'TeamViewer'
+novel-10 'microsoft office'
+novel-11 'Интегрированная система безопасности «Интеллект»'
+novel-12 'Продление КриптоПро CSP 5.0 на 19 устройств на 4 года'
+novel-13 'Microsoft Office 2024 для 3 пользователей'
+novel-14 'мicrosoft office'
+novel-15 'коммутатор на 48 портов'
+novel-16 'Astra Linux Common Edition на 17 устройств'
+novel-17 'zzqx-72819?!'
+novel-18 'рецепт торта'
+novel-19 ''
+novel-20 '   '
+novel-21 '<script>alert(1)</script>'
+novel-22 'КриптоПро CSP версии 5'
+novel-23 'Microsoft 365 Business Premium на 6 пользователей'
+novel-24 'сервер Dell'
+novel-25 'СЕРВЕР!!!'
+Exception in callback SyncBase._sync.<locals>.<lambda>(<Task cancell...twork.py:368>>) at /Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_sync_base.py:111
+handle: <Handle SyncBase._sync.<locals>.<lambda>(<Task cancell...twork.py:368>>) at /Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_sync_base.py:111>
+Traceback (most recent call last):
+  File "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1181-e2-a1/docs/qa/2026-11-26-1538/capture_live.py", line 133, in main
+    search(query, f"novel-{i + 1:02d}")
+  File "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1181-e2-a1/docs/qa/2026-11-26-1538/capture_live.py", line 97, in search
+    data = response.json()
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/sync_api/_generated.py", line 682, in json
+    return mapping.from_maybe_impl(self._sync(self._impl_obj.json()))
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_network.py", line 932, in json
+    return json.loads(await self.text())
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_network.py", line 928, in text
+    content = await self.body()
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_network.py", line 921, in body
+    binary = await self._channel.send(
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Response.json: Protocol error (Network.getResponseBody): Request content was evicted from inspector cache
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_network.py", line 369, in abort
+    await self._handle_route(
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_network.py", line 464, in _handle_route
+    await callback()
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_network.py", line 558, in _race_with_page_close
+    await asyncio.wait(
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/asyncio/tasks.py", line 413, in wait
+    return await _wait(fs, timeout, return_when, loop)
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/asyncio/tasks.py", line 525, in _wait
+    await waiter
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/asyncio/events.py", line 80, in _run
+    self._context.run(self._callback, *self._args)
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_sync_base.py", line 111, in <lambda>
+    task.add_done_callback(lambda _: g_self.switch())
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_helper.py", line 455, in _handler
+    self.handler(route, route.request)  # type: ignore
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_impl_to_api_mapping.py", line 123, in wrapper_func
+    return handler(
+  File "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1181-e2-a1/docs/qa/2026-11-26-1538/capture_live.py", line 56, in <lambda>
+    if urlsplit(route.request.url).hostname == "127.0.0.1" else route.abort())
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/sync_api/_generated.py", line 730, in abort
+    self._sync(self._impl_obj.abort(errorCode=error_code))
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+asyncio.exceptions.CancelledError
+Exception in callback Connection.dispatch.<locals>._done_callback(<Task cancell..._page.py:291>>) at /Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_connection.py:466
+handle: <Handle Connection.dispatch.<locals>._done_callback(<Task cancell..._page.py:291>>) at /Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_connection.py:466>
+Traceback (most recent call last):
+  File "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1181-e2-a1/docs/qa/2026-11-26-1538/capture_live.py", line 133, in main
+    search(query, f"novel-{i + 1:02d}")
+  File "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1181-e2-a1/docs/qa/2026-11-26-1538/capture_live.py", line 97, in search
+    data = response.json()
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/sync_api/_generated.py", line 682, in json
+    return mapping.from_maybe_impl(self._sync(self._impl_obj.json()))
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_network.py", line 932, in json
+    return json.loads(await self.text())
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_network.py", line 928, in text
+    content = await self.body()
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_network.py", line 921, in body
+    binary = await self._channel.send(
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Response.json: Protocol error (Network.getResponseBody): Request content was evicted from inspector cache
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_page.py", line 305, in _on_route
+    handled = await route_handler.handle(route)
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_helper.py", line 428, in handle
+    return await self._handle_internal(route)
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_helper.py", line 464, in _handle_internal
+    await handler_finished_future
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/asyncio/events.py", line 80, in _run
+    self._context.run(self._callback, *self._args)
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_connection.py", line 467, in _done_callback
+    exc = future.exception()
+asyncio.exceptions.CancelledError
+Traceback (most recent call last):
+  File "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1181-e2-a1/docs/qa/2026-11-26-1538/capture_live.py", line 227, in <module>
+    main()
+  File "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1181-e2-a1/docs/qa/2026-11-26-1538/capture_live.py", line 133, in main
+    search(query, f"novel-{i + 1:02d}")
+  File "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1181-e2-a1/docs/qa/2026-11-26-1538/capture_live.py", line 97, in search
+    data = response.json()
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/sync_api/_generated.py", line 682, in json
+    return mapping.from_maybe_impl(self._sync(self._impl_obj.json()))
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_network.py", line 932, in json
+    return json.loads(await self.text())
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_network.py", line 928, in text
+    content = await self.body()
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_network.py", line 921, in body
+    binary = await self._channel.send(
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+  File "/Users/nagimov-timur/micromamba/lib/python3.9/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Response.json: Protocol error (Network.getResponseBody): Request content was evicted from inspector cache
+Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed

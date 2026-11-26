@@ -114,7 +114,13 @@ that requirement explicitly. This was not a product failure or a relaxed check.
   objects, all 20 recorded whole search variant rows against source models or the
   explicitly stated synthetic changes, and all recorded asset body hashes/lengths.
   Status counts: 31 HTTP 200, two 206, three 404, four 422, one injected 500.
-- Canonical unfiltered `bash scripts/check.sh`: pending.
+- Canonical unfiltered `bash scripts/check.sh`, started 2026-11-26 20:07:46 UTC
+  on merged `6057ae1ea59cfacc1eb2f96c5ccdb97394310546`: process exit 0;
+  ruff printed `All checks passed!`; pytest collected and passed all 4,592 tests,
+  with one existing warning, in 624.77s. Total shell runtime was 648s.
+  The sole intervening commit, `ad5373e`, updated this report only.
+  Local log SHA-256:
+  `74ba8e23e490fe313818efd5c57fdd10a95e7ce1c39b0947d1f1cdb4bb4e9f92`.
 - Merged origin/main `955b45e63fa8896894d4091d3faa5596225176c8` as
   `6057ae1ea59cfacc1eb2f96c5ccdb97394310546`. Whole owned test/report diff reviewed;
   only the two assigned paths differ from main. No production or shared wiring changes.

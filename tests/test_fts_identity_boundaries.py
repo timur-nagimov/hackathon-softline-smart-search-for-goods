@@ -78,23 +78,40 @@ CASES = [
     (
         "«astra linux common edition»",
         None,
-        {"edition": "common edition", "os": ["Astra Linux"]},
+        {
+            "edition": "common edition",
+            "os": ["Astra Linux"],
+            "unavailable_identity": "astra linux common edition",
+        },
         "unknown",
     ),
     (
         '"фыекф дштгч common edition"',
         None,
-        {"edition": "common edition", "os": ["Astra Linux"]},
+        {
+            "edition": "common edition",
+            "os": ["Astra Linux"],
+            "unavailable_identity": "astra linux common edition",
+        },
         "unknown",
     ),
     (
         "астра линукс common edition",
         None,
-        {"edition": "common edition", "os": ["Astra Linux"]},
+        {
+            "edition": "common edition",
+            "os": ["Astra Linux"],
+            "unavailable_identity": "астра линукс common edition",
+        },
         "unknown",
     ),
-    ("max-patrol:VM на Linux", None, {"os": ["Linux"]}, "unknown"),
-    ('"max patrol siem"', None, {}, "unknown"),
+    (
+        "max-patrol:VM на Linux",
+        None,
+        {"os": ["Linux"], "unavailable_identity": "max patrol vm"},
+        "unknown",
+    ),
+    ('"max patrol siem"', None, {"unavailable_identity": "max patrol siem"}, "unknown"),
 ]
 
 

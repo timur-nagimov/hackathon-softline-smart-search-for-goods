@@ -107,7 +107,9 @@ def test_complete_consistent_capacity_retains_named_dated_saving(comparison):
     assert result[0]["source"] == row["source_url"]
 
 
-@pytest.mark.parametrize("fields", [("users",), ("devices",), ("duration_months",), tuple(CAPACITY)])
+@pytest.mark.parametrize(
+    "fields", [("users",), ("devices",), ("duration_months",), tuple(CAPACITY)]
+)
 @pytest.mark.parametrize("direction", ["canonical", "raw_and_offers"])
 def test_capacity_contradictions_in_either_direction(comparison, fields, direction):
     product, variant, row = comparison
@@ -126,9 +128,13 @@ def test_capacity_contradictions_in_either_direction(comparison, fields, directi
 
 @pytest.mark.parametrize("field", CAPACITY)
 @pytest.mark.parametrize("unknown", [None, "unknown", ""])
-def test_unknown_canonical_capacity_is_not_overridden(comparison, field, unknown):
+@pytest.mark.parametrize("source", ["params", "raw"])
+def test_unknown_capacity_is_not_overridden(comparison, field, unknown, source):
     product, variant, row = comparison
-    next(p for p in variant.params if p["name"] == PARAMETERS[field])["value"] = unknown
+    if source == "params":
+        next(p for p in variant.params if p["name"] == PARAMETERS[field])["value"] = unknown
+    else:
+        variant.raw_fields["commercial_configuration"][field] = unknown
     assert badges(product, variant, row) == []
 
 
@@ -172,3 +178,35 @@ def test_existing_identity_contradictions_stay_hidden(comparison, field):
     for offer in (row["own_offer"], row["competitor_offer"]):
         offer["configuration"][field] = "different"
     assert badges(product, variant, row) == []
+
+
+@pytest.mark.parametrize("field", CAPACITY)
+def test_boolean_is_not_evidence_for_a_single_seat_or_month(field):
+    product, variant, row = synthetic_comparison()
+    next(p for p in variant.params if p["name"] == PARAMETERS[field])["value"] = True
+    variant.raw_fields["commercial_configuration"][field] = 1
+    for offer in (row["own_offer"], row["competitor_offer"]):
+        offer[field] = 1
+    assert badges(product, variant, row) == []
+
+
+def test_boolean_availability_remains_supported():
+    product, variant, row = synthetic_comparison()
+    variant.raw_fields["commercial_configuration"]["availability"] = True
+    for offer in (row["own_offer"], row["competitor_offer"]):
+        offer["availability"] = True
+    assert len(badges(product, variant, row)) == 1
+
+
+@pytest.mark.parametrize(
+    "term,valid", [("not_applicable", True), ("12", False), ("unknown", False)]
+)
+def test_hardware_term_nonapplicability_cannot_erase_canonical_term(term, valid):
+    product, variant, row = synthetic_comparison()
+    product.product_type = "электроника"
+    parameter = next(p for p in variant.params if p["name"] == PARAMETERS["duration_months"])
+    parameter["value"] = term
+    variant.raw_fields["commercial_configuration"]["duration_months"] = "not_applicable"
+    for offer in (row["own_offer"], row["competitor_offer"]):
+        offer["duration_months"] = "not_applicable"
+    assert bool(badges(product, variant, row)) is valid

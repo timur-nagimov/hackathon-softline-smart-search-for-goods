@@ -163,23 +163,30 @@ def _catalog_matches(offer, product, variant, row, now):
     if isinstance(offer["availability"], bool) and offer["availability"] != variant.available:
         return False
     aliases = {
-        "duration_months": ("duration_months", "Срок действия (мес.)"),
-        "devices": ("devices", "К-во узлов"),
-        "users": ("users", "К-во пользователей до"),
+        **{field: _CONFIG_PARAMS[field] for field in ("duration_months", "devices", "users")},
         "tax": ("tax",),
         "availability": ("availability",),
         "conditions": ("conditions",),
     }
     for field, names in aliases.items():
-        actual = configuration.get(field)
-        if actual is None:
-            values = [p["value"] for p in variant.params if p["name"] in names]
-            actual = values[0] if len(set(values)) == 1 else None
+        # Top-level offer terms need the same agreement as explicit configuration:
+        # raw evidence supplements canonical parameters; it cannot override them.
+        actual = [p["value"] for p in variant.params if p["name"] in names]
+        if field in configuration:
+            actual.append(configuration[field])
         expected = offer[field]
         if expected == "not_applicable":
-            if field != "duration_months" or product.product_type != "электроника":
+            if (
+                field != "duration_months"
+                or product.product_type != "электроника"
+                or any(value != expected for value in actual)
+            ):
                 return False
-        elif actual is None or actual != expected and str(actual) != str(expected):
+        elif not actual or any(
+            (not _known(value) and not (field == "availability" and isinstance(value, bool)))
+            or (value != expected and str(value) != str(expected))
+            for value in actual
+        ):
             return False
     return True
 
@@ -203,7 +210,7 @@ def badges_for_variant(product, variant, *, promos=(), prices=(), now=None):
     Comparisons consume importer catalog_bindings and dated own_offer capture,
     or raw_fields.commercial_configuration/exact named SKU parameters binding
     duration_months/devices/users/tax/availability/conditions. Explicit configuration
-    fields also require consistent SKU parameters/raw evidence in either path.
+    fields and top-level terms require all SKU parameters/raw evidence to agree.
     Unknown configuration suppresses a badge even when both snapshots agree.
     """
     now = now or datetime.now(UTC)

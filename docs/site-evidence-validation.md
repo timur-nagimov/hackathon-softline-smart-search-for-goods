@@ -135,6 +135,16 @@ manifest, complete screenshot resource trace, and prepared final integration
 tests. It excludes the full catalogue and browser binaries. Archive size is
 **12,115,822 bytes**, SHA-256
 `2d449492eb79cd871967ebd67570813c4bd0bcc96e5bc9add7ae29a993a2e90f`.
-This expected hash and size were sent separately to the lead for verification
-of an ordinary durable copy. The archive is ignored, not committed. Source
-artifacts remain available here until custody is acknowledged.
+This expected hash and size were sent separately to the lead. Message #3555
+confirms independent size/hash checks before and after its ordinary copy;
+#3564 likewise confirms independent retention of the original PNG.
+
+The task's explicit transport exception (#3565/#3566) additionally preserves the
+**exact same archive bytes**, without recompression, as inert
+[`site-acquisition-20261126.blob`](evidence/site-acquisition-20261126.blob), with
+an [acquisition-only manifest](evidence/site-acquisition-20261126.blob.manifest.json).
+The ignored producer archive remains unchanged until consumer receipt. This
+portable artifact contains historical drafts, not a validated final cache.
+No outside-workspace storage or additional capture was performed. Publication
+and final cache integration remain gated by the task's required green checks
+and reviewed parser/provenance dependencies.

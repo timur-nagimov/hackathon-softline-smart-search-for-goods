@@ -101,7 +101,8 @@ def main():
             "synthetic empty controls do not establish genuine empty markup.",
             "repair_task": "T-1347",
             "initial_failure": "Global SmartCaptcha references caused unavailable_captcha; "
-            "the real result-anchor selector was missing. Exact original and repro sent for repair.",
+            "the real result-anchor selector was missing. "
+            "Exact original and repro sent for repair.",
         },
         integrated_revision=subprocess.check_output(
             ["git", "rev-parse", "HEAD"], text=True

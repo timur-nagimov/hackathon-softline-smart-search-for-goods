@@ -118,3 +118,21 @@ def test_browser_routing_releases_shared_lock_before_playwright_reentry(tmp_path
     )
     helper.reserve_and_continue(SiteLimiter(tmp_path), route, requests)
     assert requests[0]["url"] == route.request.url
+
+
+def test_lossless_acquisition_transport_keeps_historical_drafts_explicit():
+    evidence = FIXTURES.parents[2] / "docs/evidence"
+    path = evidence / "site-acquisition-20261126.blob"
+    manifest = json.loads(path.with_name(path.name + ".manifest.json").read_text())
+    assert manifest["original_filename"] == "site-evidence-acquisition-20261126.tar.gz"
+    assert path.stat().st_size == manifest["size_bytes"] == 12115822
+    with path.open("rb") as stream:
+        observed = hashlib.file_digest(stream, "sha256").hexdigest()
+    assert observed == manifest["sha256"] == (
+        "2d449492eb79cd871967ebd67570813c4bd0bcc96e5bc9add7ae29a993a2e90f"
+    )
+    assert manifest["purpose"] == "acquisition_only_historical_drafts"
+    assert manifest["final_cache_validated"] is False
+    assert manifest["authorization_reference"] == "person:3210"
+    counts = manifest["available_rankings"], manifest["excluded_exact_product_redirects"]
+    assert counts == (155, 14)

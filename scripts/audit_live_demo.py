@@ -4,6 +4,7 @@ Only external requests are aborted; local API responses are never substituted.
 """
 
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -244,6 +245,13 @@ def run(index, out):
                                 "maxResourceBufferSize": 256_000_000,
                             },
                         )
+                        request_ids = {}
+                        inspector.on(
+                            "Network.responseReceived",
+                            lambda event, ids=request_ids: ids.update(
+                                {event["response"]["url"]: event["requestId"]}
+                            ),
+                        )
                         page.set_default_timeout(20000)
 
                         def route_request(route):
@@ -259,12 +267,47 @@ def run(index, out):
                         page.on("pageerror", lambda error: data["page_errors"].append(str(error)))
                         payloads = {}
 
-                        def response_seen(response, payloads=payloads, layout=layout):
+                        def response_seen(
+                            response,
+                            payloads=payloads,
+                            layout=layout,
+                            inspector=inspector,
+                            request_ids=request_ids,
+                        ):
                             parsed = urlparse(response.url)
                             if parsed.path not in ("/search", "/suggest"):
                                 return
                             try:
-                                body = response.body()
+                                capture = "original_browser_response"
+                                try:
+                                    body = response.body()
+                                except Exception as cache_error:
+                                    # Playwright's CDP session has its own smaller cache.
+                                    # Read our separately configured observation session.
+                                    try:
+                                        record = inspector.send(
+                                            "Network.getResponseBody",
+                                            {"requestId": request_ids[response.url]},
+                                        )
+                                        body = (
+                                            base64.b64decode(record["body"])
+                                            if record.get("base64Encoded")
+                                            else record["body"].encode()
+                                        )
+                                        capture = "original_browser_response_separate_cdp_session"
+                                    except Exception:
+                                        # Explicitly labelled extra real API observation. Never
+                                        # substitute this into the page or call it original bytes.
+                                        with urlopen(response.url, timeout=30) as replay:
+                                            body = replay.read()
+                                        capture = "supplementary_real_HTTP_replay"
+                                    data.setdefault("observer_cache_limits", []).append(
+                                        {
+                                            "url": response.url,
+                                            "error": str(cache_error),
+                                            "capture": capture,
+                                        }
+                                    )
                                 payload = json.loads(body)
                                 q = parse_qs(parsed.query).get("q", [""])[0]
                                 mode = parse_qs(parsed.query).get("mode", ["smart"])[0]
@@ -274,6 +317,7 @@ def run(index, out):
                                         "layout": layout,
                                         "url": response.url,
                                         "status": response.status,
+                                        "body_source": capture,
                                         "sha256": hashlib.sha256(body).hexdigest(),
                                     }
                                 )
@@ -321,6 +365,9 @@ def run(index, out):
                         for number, q in enumerate(QUERIES):
                             payload, elapsed = search(q)
                             cards = observe_cards(page)
+                            assert {c["key"] for c in cards} == {
+                                c["product_key"] for c in payload["results"]
+                            }
                             flow = {
                                 "layout": layout,
                                 "query": q,

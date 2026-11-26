@@ -14,7 +14,8 @@ def _time(value):
     try:
         parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
         return parsed.astimezone(UTC) if parsed.tzinfo else None
-    except (ValueError, TypeError, AttributeError):
+    except (ValueError, TypeError, AttributeError, OverflowError):
+        # An ISO offset may put an otherwise valid local date outside UTC's range.
         return None
 
 
@@ -32,11 +33,17 @@ def _feed_observation_date(value, now: datetime) -> str | None:
     except ValueError:
         return None
     if observed.tzinfo is not None:
-        if observed > now:
+        instant = _time(value)
+        if instant is None or instant > now:
             return None
-    elif observed.date() > now.astimezone(UTC).date():
-        # Without an offset we can compare only the reported calendar day.
-        return None
+    else:
+        try:
+            today = now.astimezone(UTC).date()
+        except OverflowError:
+            return None
+        if observed.date() > today:
+            # Without an offset we can compare only the reported calendar day.
+            return None
     return observed.date().isoformat()
 
 

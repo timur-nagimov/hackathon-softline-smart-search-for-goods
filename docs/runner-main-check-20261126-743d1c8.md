@@ -1,11 +1,13 @@
-# Current main executor incident: 743d1c8
+# Main executor incident and recovery: 743d1c8 / b90c404
 
 T-1355 records the current main-check failure on **2026-11-26 UTC**. The
 investigation was performed on 2026-11-27 local time (Europe/Moscow). This is an
-operator handoff, not evidence that the runner has been repaired. T-1316 and
-T-1337 remain historical operator records.
+operator incident and recovery record. The operator subsequently corrected the
+selected uv; current-main hub verification remains outstanding. T-1316 and
+T-1337 remain historical operator records. Earlier observations below retain
+their original SHA and attempt identity.
 
-## Exact current failure
+## Original failure: 743d1c8
 
 Read-only SQLite inspection of
 `/Users/mikemoiseev/.agflow/runner/runner.db` found the latest local
@@ -43,7 +45,7 @@ This reports a uv initialization failure before pytest, with no failing Python
 test node. The dependency preparation and check both failed. The system's
 T-1355 messages #3627/#3628 report the same SHA and failure.
 
-## Actual runner selection
+## Original runner selection (attempt e2-a1)
 
 Bounded inspection used `hostname`, `pwd`, `uname -mrs`, `command -v uv`,
 `uv --version`, `python3` interpreter metadata, and selected fields from
@@ -108,7 +110,7 @@ T-1337 independently recorded the same persisted uv selection and ten-minute
 budget. A prior main pass on R-1001, including `78b4dbb` in system #3454, does
 not establish R-1002 remediation or a passing check on current `743d1c8`.
 
-## Operator action and completion gate
+## Original operator handoff and completion gate
 
 The project owner reserved runner configuration to the AgFlow operator in
 T-1316. T-1337 message #3183 preserves the concrete procedure from
@@ -150,7 +152,7 @@ where appropriate. Do not manufacture a source commit or edit events to trigger
 a green result. This documentation records the incident and is not a claimed
 runner remedy.
 
-## Validation and remaining acceptance
+## Original validation (attempt e2-a1)
 
 T-1355 performed only bounded read-only diagnostics, wrote this incident report
 and reviewed its diff. No install, full suite, reduced suite, alternate-uv
@@ -170,3 +172,99 @@ report's exact SHA remains the historical incident identity if main advances.
 The local SQLite journal alone is not a global hub event readback. Current hub
 failure attribution comes from system #3627/#3628 and the lead's confirmation;
 no newer authoritative main pass was available during this investigation.
+
+## Latest main failure: b90c404
+
+The lead's #3705 confirms authoritative hub `main.checked` event **18934** at
+`2026-11-26T21:52:38.821Z`: main
+`b90c404f9b9f756b3f0a9c90e27d14eb5cc9887f`, runner R-1002, **failed**.
+Attempt e2-a2 independently read the local SQLite journal using `mode=ro`:
+
+| Field | Observed value |
+| --- | --- |
+| Command ID | `2-R-1002-1033` |
+| Started | `2026-11-26T21:52:32.964Z` |
+| Finished | `2026-11-26T21:52:38.787Z` |
+| SHA | `b90c404f9b9f756b3f0a9c90e27d14eb5cc9887f` |
+| Check | `bash scripts/check.sh`, failed, 42 ms |
+| Install / check exits | 101 / 101 |
+| Failure | Same SystemConfiguration NULL-object / Tokio panic before pytest |
+
+This supersedes 743d1c8 as the latest observed main failure. Neither the local
+journal's successful command delivery (`ok: true`) nor its terminal `done` state
+means the contained check passed. The failed check status is explicit.
+
+## Operator repair and readiness (attempt e2-a2)
+
+Operator A-1190 supplied the repair procedure in #3757, expanding the repair
+reported in #3727. These are attributed operator actions, not worker changes:
+
+1. Drain with `agflow runner drain`; verify the coordinated maintenance window.
+2. Stop through `agflow runner stop` with normal handoff and service removal.
+3. In the stopped service configuration, atomically prepend
+   `/Users/mikemoiseev/.agflow/bin` to the prior `capturedPath`, retain mode 0600
+   and all other properties. The operator reports this avoided login-shell
+   reordering of `python3`.
+4. Install the existing protocol-4 service with
+   `~/.local/bin/agflow runner install`, verify online PID 27403 started at
+   `2026-11-26T22:51:26.650Z`, then `agflow runner undrain`.
+
+The operator reports no AgFlow version or `checkMinutes` change. This records
+the actual repair; it does not claim the historical setup proposal above was
+executed. Workers retain no authority to modify the service or configuration.
+
+In #3751, the operator reports a post-repair stock `mainCheckEnv` + `PrepSandbox`
+control on b90c404 using the actual service configuration and captured PATH,
+real project tools path, a disposable clone/cache and zero network:
+
+- Sandbox `command -v uv`: `/Users/mikemoiseev/.agflow/bin/uv`, version 0.13.10.
+- Unchanged stock `scripts/install.sh` and committed lock: exit 0 in 832 ms,
+  CPython 3.14.7, 32 packages resolved and 31 installed.
+- Offline imports of `search`, `fastapi`, `lxml`, `pytest`, `pymorphy3`: exit 0.
+- An initial offline fixture lacked the PyYAML cp314 wheel; the successful
+  control used a complete copied offline cache. This was dependency readiness,
+  not a full suite or a hub main check.
+
+Attempt e2-a2 made these independent bounded observations:
+
+| Field | Observed value |
+| --- | --- |
+| Hostname / runner | `10.211.59.139-vpn.dhcp.yndx.net` / R-1002 |
+| Task checkout | `/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1355-e2-a2` |
+| Integrated main | `b90c404f9b9f756b3f0a9c90e27d14eb5cc9887f` |
+| Integration commit | `633ff6aefc25682810e559c77a52fb5dff981282` |
+| Persisted captured PATH selected uv | `/Users/mikemoiseev/.agflow/bin/uv` |
+| Worker shell selected uv | Same path; `0.13.10 (e3e7c1eac 2026-11-24 aarch64-apple-darwin)` |
+| Persisted `checkMinutes` | 10, unchanged |
+| Task interpreter | `.venv/bin/python`, CPython 3.14.7; `pyvenv.cfg` records uv 0.13.10 |
+
+The worker ran `uv run --offline --no-sync python -c '...'` importing `search`,
+`fastapi`, `lxml`, `pytest`, `pymorphy3` and `ruff`: exit 0. No duplicate install
+was launched. The previous attempt's missing `.venv` observation does not apply
+to this new checkout.
+
+The branch retained substantive report commits 6f95367 and 0269383. After
+reviewing the intervening T-1323 source/test delta, `git fetch origin` and
+`git merge --no-edit origin/main` produced 633ff6a. Relative to integrated main,
+the task changes only this report; it does not change or skip tests.
+
+## Recovery acceptance gate
+
+Readiness has been returned to the lead. No full canonical has started in
+attempt e2-a2: the contract requires explicit actual-R-1002 serial admission
+and its memory guard first. A guard stop or timeout is an incomplete check,
+and the unchanged ten-minute executor limit remains separate from the startup
+panic. Record actual command duration and timeout rather than inferring either
+from historical controls.
+
+- **A1: not yet verified after repair.** A full unfiltered integrated
+  `bash scripts/check.sh` must exit 0 before submitting this substantive report.
+- **A2: verified by the task diff.** Only this owned report differs from main;
+  no test or check/install script was edited, removed or skipped.
+
+After successful canonical validation, the amended contract permits normal
+submission/review/merge of this substantive recovery report. That merge is the
+supported route to a new main check; there is no same-SHA retry or hub mutation.
+Incident closure still requires the authoritative **current merged main**
+`main.checked` passed event, with SHA, runner and timestamp. A local branch
+pass and executable readiness alone cannot close the main gate.

@@ -289,37 +289,38 @@
   }
   function siteObservation(row) {
     const node = el('article', undefined, 'card site-observation');
-    node.append(el('h3', row.name), el('p', 'Наблюдение сайта · не сопоставлено с каталогом', 'reason'));
-    if (row.explanation) node.append(el('p', row.explanation, 'reason'));
+    node.append(el('h3', row.name), el('p', 'Сохранённое наблюдение выдачи сайта', 'reason'));
+    node.append(el('p', 'Цена, статус предложения, SKU, фото и наличие в снимке не представлены.', 'unavailable'));
     evidence(node, row);
     const url = safeURL(row.url);
     if (url) {
       const link = el('a', 'Открыть исходную страницу ↗', 'product-link');
       link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer'; node.append(link);
-    }
+    } else node.append(el('span', 'Ссылка наблюдения недоступна', 'unavailable'));
     return node;
   }
   function renderCards(target, products, seen, site = false, search = null) {
+    if (site) {
+      // Preserve every ordered occurrence, including identical rows. A catalogue
+      // family mapping supplies neither deduplication nor commercial evidence.
+      const group = el('section', undefined, 'result-section'), cards = el('div', undefined, 'cards');
+      group.append(el('h2', 'Сохранённая выдача сайта'), cards);
+      for (const row of products || []) cards.append(siteObservation(row));
+      if (cards.childElementCount) target.append(group);
+      return;
+    }
     const groups = new Map();
-    const observations = new Set();
     for (const product of products || []) {
-      if (!product.product_key) {
-        if (!site || !product.name) continue;
-        const identity = JSON.stringify([product.name, product.url]);
-        if (observations.has(identity)) continue;
-        observations.add(identity);
-      } else {
-        if (seen.has(product.product_key)) continue;
-        seen.add(product.product_key);
-      }
-      const section = product.section || (site ? 'Сохранённая выдача сайта' : 'Связанные решения');
+      if (!product.product_key || seen.has(product.product_key)) continue;
+      seen.add(product.product_key);
+      const section = product.section || 'Связанные решения';
       if (!groups.has(section)) groups.set(section, []);
       groups.get(section).push(product);
     }
     for (const [section, items] of groups) {
       const group = el('section', undefined, 'result-section'), cards = el('div', undefined, 'cards');
       group.append(el('h2', section), cards);
-      items.forEach(product => cards.append(product.product_key ? card(product, search) : siteObservation(product)));
+      items.forEach(product => cards.append(card(product, search)));
       target.append(group);
     }
   }

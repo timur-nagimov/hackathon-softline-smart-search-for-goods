@@ -119,8 +119,8 @@ The tests use the project's committed dependencies and do not suppress it.
 ```json
 {
   "metadata": {
-    "revision": "e34b26438f4332638a120a73b070df3d977b3173",
-    "utc": "2026-11-26T19:45:00.561962+00:00",
+    "revision": "b5491838f1b46bcaf8de5e9c1a0713d51696821c",
+    "utc": "2026-11-26T19:45:22.005850+00:00",
     "python": "3.15.0",
     "fastapi": "0.165.0",
     "starlette": "1.10.0",

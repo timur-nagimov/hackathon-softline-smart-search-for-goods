@@ -94,6 +94,7 @@ def _identity(query: str) -> str:
     return " ".join(word for word in text.split() if word not in _STOP)
 
 
+@lru_cache(maxsize=65536)
 def _entity_text(query: str) -> str:
     """An explicit platform requirement is not another requested product identity."""
     platform = (
@@ -445,8 +446,11 @@ def _understand(
         phrase = normalize(product.name)
         if edition and not _contains(transliterate(phrase), edition):
             continue
-        # A full exact catalogue name remains exact even if it contains a platform phrase.
-        if match := ((100, "exact") if normalized == phrase else _match(entity_text, phrase)):
+        # A platform clause inside a catalogue name belongs to that identity, even
+        # with purchase qualifiers. Other products still match platform-free text,
+        # so an OS requirement does not become a request for the OS itself.
+        product_text = normalized if _entity_text(phrase) != phrase else entity_text
+        if match := _match(product_text, phrase):
             score, label = match
             if label == "layout" and not allow_layout:
                 continue
@@ -564,6 +568,8 @@ def _understand(
     if candidates:
         top = candidates[0]
         selected = [top]
+        if not edition:
+            selected = _named_before_generic(top, identity, products, rows, definitions) or selected
         # Keep an exact historical product first and the directed rename as separate evidence.
         selected.extend(
             c
@@ -611,6 +617,43 @@ def _understand(
     ):
         result.intent = "task"
     return result
+
+
+def _named_before_generic(
+    candidate: tuple,
+    identity: str,
+    products: Sequence[Product],
+    rows: list[dict],
+    definitions: dict,
+) -> list:
+    """A category token inside a near-complete product name is weaker evidence.
+
+    Only generic hardware sources admit this repair. Exact products, vendors and
+    specific software scopes keep priority, as do whole-query category requests.
+    Use the existing whole-name typo threshold, never fuzzy substring matching.
+    """
+    row = candidate[4]
+    if (
+        not row
+        or row.get("vendor")
+        or not all(
+            entity["kind"] == "category" and entity.get("product_type") == "электроника"
+            for entity in candidate[3]
+        )
+    ):
+        return []
+    source = normalize(row["source"])
+    source_identity = _identity(source)
+    if len(compact(identity)) <= len(compact(source_identity)):
+        return []
+    return [
+        match
+        for match in _fuzzy(identity, products, rows, definitions)
+        if match[4] is None
+        and all(entity["kind"] == "product" for entity in match[3])
+        and len(compact(match[3][0]["matched"])) > len(compact(source_identity))
+        and _match(match[3][0]["matched"], source_identity)
+    ]
 
 
 def _fuzzy(identity: str, products: Sequence[Product], rows: list[dict], definitions: dict) -> list:

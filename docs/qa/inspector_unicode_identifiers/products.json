@@ -1,15 +1,15 @@
 [
   {
-    "product_key": "group:caf\u00e9",
+    "product_key": "group:café",
     "name": "SYNTHETIC nfc-nfd left",
     "vendor": "",
     "vendor_url": null,
     "category_ids": [],
     "category_path": [],
-    "product_type": "\u0441\u043e\u0444\u0442",
+    "product_type": "софт",
     "variants": [
       {
-        "sku": "SKU-\u00e9",
+        "sku": "SKU-é",
         "name": "SYNTHETIC nfc-nfd left variant 0",
         "url": "https://example.test/synthetic/0/0",
         "price": 10,
@@ -32,7 +32,7 @@
         }
       },
       {
-        "sku": "SKU-e\u0301",
+        "sku": "SKU-é",
         "name": "SYNTHETIC nfc-nfd left variant 1",
         "url": "https://example.test/synthetic/0/1",
         "price": 11,
@@ -78,7 +78,7 @@
         }
       },
       {
-        "sku": "SKU\u00a0A",
+        "sku": "SKU A",
         "name": "SYNTHETIC nfc-nfd left variant 3",
         "url": "https://example.test/synthetic/0/3",
         "price": 13,
@@ -124,7 +124,7 @@
         }
       },
       {
-        "sku": "SKU-\u200bA",
+        "sku": "SKU-​A",
         "name": "SYNTHETIC nfc-nfd left variant 5",
         "url": "https://example.test/synthetic/0/5",
         "price": 15,
@@ -147,7 +147,7 @@
         }
       },
       {
-        "sku": "SKU-\u200dA",
+        "sku": "SKU-‍A",
         "name": "SYNTHETIC nfc-nfd left variant 6",
         "url": "https://example.test/synthetic/0/6",
         "price": 16,
@@ -170,7 +170,7 @@
         }
       },
       {
-        "sku": "SKU-\u0410",
+        "sku": "SKU-А",
         "name": "SYNTHETIC nfc-nfd left variant 7",
         "url": "https://example.test/synthetic/0/7",
         "price": 17,
@@ -204,13 +204,13 @@
     }
   },
   {
-    "product_key": "group:cafe\u0301",
+    "product_key": "group:café",
     "name": "SYNTHETIC nfc-nfd right",
     "vendor": "",
     "vendor_url": null,
     "category_ids": [],
     "category_path": [],
-    "product_type": "\u0441\u043e\u0444\u0442",
+    "product_type": "софт",
     "variants": [
       {
         "sku": "SKU-1",
@@ -253,7 +253,7 @@
     "vendor_url": null,
     "category_ids": [],
     "category_path": [],
-    "product_type": "\u0441\u043e\u0444\u0442",
+    "product_type": "софт",
     "variants": [
       {
         "sku": "SKU-2",
@@ -290,13 +290,13 @@
     }
   },
   {
-    "product_key": "group:space\u00a0A",
+    "product_key": "group:space A",
     "name": "SYNTHETIC interior-nbsp right",
     "vendor": "",
     "vendor_url": null,
     "category_ids": [],
     "category_path": [],
-    "product_type": "\u0441\u043e\u0444\u0442",
+    "product_type": "софт",
     "variants": [
       {
         "sku": "SKU-3",
@@ -339,7 +339,7 @@
     "vendor_url": null,
     "category_ids": [],
     "category_path": [],
-    "product_type": "\u0441\u043e\u0444\u0442",
+    "product_type": "софт",
     "variants": [
       {
         "sku": "SKU-4",
@@ -376,13 +376,13 @@
     }
   },
   {
-    "product_key": "group:tail\u00a0",
+    "product_key": "group:tail ",
     "name": "SYNTHETIC trailing-nbsp right",
     "vendor": "",
     "vendor_url": null,
     "category_ids": [],
     "category_path": [],
-    "product_type": "\u0441\u043e\u0444\u0442",
+    "product_type": "софт",
     "variants": [
       {
         "sku": "SKU-5",
@@ -425,7 +425,7 @@
     "vendor_url": null,
     "category_ids": [],
     "category_path": [],
-    "product_type": "\u0441\u043e\u0444\u0442",
+    "product_type": "софт",
     "variants": [
       {
         "sku": "SKU-6",
@@ -462,13 +462,13 @@
     }
   },
   {
-    "product_key": "group:zero\u200bA",
+    "product_key": "group:zero​A",
     "name": "SYNTHETIC zero-width-space right",
     "vendor": "",
     "vendor_url": null,
     "category_ids": [],
     "category_path": [],
-    "product_type": "\u0441\u043e\u0444\u0442",
+    "product_type": "софт",
     "variants": [
       {
         "sku": "SKU-7",
@@ -511,7 +511,7 @@
     "vendor_url": null,
     "category_ids": [],
     "category_path": [],
-    "product_type": "\u0441\u043e\u0444\u0442",
+    "product_type": "софт",
     "variants": [
       {
         "sku": "SKU-8",
@@ -548,13 +548,13 @@
     }
   },
   {
-    "product_key": "group:join\u200dA",
+    "product_key": "group:join‍A",
     "name": "SYNTHETIC zero-width-joiner right",
     "vendor": "",
     "vendor_url": null,
     "category_ids": [],
     "category_path": [],
-    "product_type": "\u0441\u043e\u0444\u0442",
+    "product_type": "софт",
     "variants": [
       {
         "sku": "SKU-9",
@@ -597,7 +597,7 @@
     "vendor_url": null,
     "category_ids": [],
     "category_path": [],
-    "product_type": "\u0441\u043e\u0444\u0442",
+    "product_type": "софт",
     "variants": [
       {
         "sku": "SKU-10",
@@ -634,13 +634,13 @@
     }
   },
   {
-    "product_key": "group:P\u0410Y",
+    "product_key": "group:PАY",
     "name": "SYNTHETIC latin-cyrillic right",
     "vendor": "",
     "vendor_url": null,
     "category_ids": [],
     "category_path": [],
-    "product_type": "\u0441\u043e\u0444\u0442",
+    "product_type": "софт",
     "variants": [
       {
         "sku": "SKU-11",
@@ -683,7 +683,7 @@
     "vendor_url": null,
     "category_ids": [],
     "category_path": [],
-    "product_type": "\u0441\u043e\u0444\u0442",
+    "product_type": "софт",
     "variants": [
       {
         "sku": "SKU-12",
@@ -726,7 +726,7 @@
     "vendor_url": null,
     "category_ids": [],
     "category_path": [],
-    "product_type": "\u0441\u043e\u0444\u0442",
+    "product_type": "софт",
     "variants": [
       {
         "sku": "SKU-13",

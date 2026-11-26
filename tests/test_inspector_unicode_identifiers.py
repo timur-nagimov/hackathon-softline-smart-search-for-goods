@@ -34,6 +34,7 @@ def index(tmp_path):
 def test_a1_distinct_unicode_identifiers_select_only_literal_source(index, case, format_):
     before = index.read_bytes()
     expected = ROWS[case["row"]]
+    assert case["key"].encode("utf-8") in before  # Literal source bytes, not JSON escapes.
     assert expected["product_key"] == case["key"]
     assert sum(row["product_key"] == case["key"] for row in ROWS) == 1
     # Exercise both documented index path forms, including a caller outside the source directory.

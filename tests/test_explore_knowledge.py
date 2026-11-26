@@ -217,3 +217,29 @@ def test_inputs_cannot_be_overwritten_and_mutable_exports_are_independent(tmp_pa
     report = explore(directory)
     report["entries"][0]["record"]["scope"] = "edited"
     assert explore(directory)["entries"][0]["record"]["scope"] == "Synthetic scope"
+
+
+def test_invalid_extra_fields_cannot_hide_behind_type_filter(tmp_path, synthetic):
+    directory, row = synthetic
+    row["extra"] = {"nested": float("nan")}
+    (directory / "aliases.yaml").write_text(yaml.safe_dump({"schema_version": 1, "entries": [row]}))
+    result = run_cli(tmp_path, "--type", "complements", knowledge_dir=directory)
+    assert result.returncode == 2
+    assert "Knowledge export failed" in result.stderr
+
+
+def test_changing_inputs_fail_instead_of_attaching_wrong_hash(synthetic, monkeypatch):
+    from search import explore_knowledge
+
+    directory, _ = synthetic
+    original_reader = explore_knowledge.load_relations
+
+    def changing_reader(path):
+        data = original_reader(path)
+        with (directory / "relations.yaml").open("a") as stream:
+            stream.write("\n# synthetic concurrent change\n")
+        return data
+
+    monkeypatch.setattr(explore_knowledge, "load_relations", changing_reader)
+    with pytest.raises(ValueError, match="knowledge changed while reading"):
+        explore(directory)

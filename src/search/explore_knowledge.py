@@ -63,6 +63,8 @@ def explore(knowledge_dir="knowledge", *, query="", relation_type=None):
         raise ValueError("knowledge contains no directed entries")
     if any((directory / name).read_bytes() != raw for name, raw in before.items()):
         raise ValueError("knowledge changed while reading; retry with fixed inputs")
+    # A filter must never conceal malformed extra fields in an excluded record.
+    _json({"entries": entries, "task_templates": templates})
     filtered = [
         entry for entry in entries
         if (relation_type is None or entry["record"]["type"] == relation_type)

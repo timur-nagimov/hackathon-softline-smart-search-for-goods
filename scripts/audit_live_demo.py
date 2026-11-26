@@ -234,6 +234,16 @@ def run(index, out):
                     ):
                         context = browser.new_context(viewport=viewport)
                         page = context.new_page()
+                        # Full genuine SKU arrays can exceed Chromium's default inspector
+                        # response cache. Increase observation buffers; requests/UI stay intact.
+                        inspector = context.new_cdp_session(page)
+                        inspector.send(
+                            "Network.enable",
+                            {
+                                "maxTotalBufferSize": 512_000_000,
+                                "maxResourceBufferSize": 256_000_000,
+                            },
+                        )
                         page.set_default_timeout(20000)
 
                         def route_request(route):

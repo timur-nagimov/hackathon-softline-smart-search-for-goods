@@ -173,6 +173,7 @@ def test_synthetic_novel_accessory_query_overrides_generic_server_entity():
         ("память для сервера", "Модуль памяти ECC 32GB для сервера"),
         ("серверное шасси", "Шасси Rack 2U для сервера"),
         ("направляющие для сервера", "Направляющие телескопические 2U"),
+        ("процессор для сервера", "Процессор Xeon для сервера"),
     ],
 )
 def test_synthetic_unseen_component_phrase_is_not_a_complete_server(query, name):

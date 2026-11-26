@@ -5,6 +5,7 @@ import html
 import json
 import os
 from contextlib import asynccontextmanager
+from copy import deepcopy
 from datetime import datetime
 from pathlib import Path
 from typing import Annotated, Literal
@@ -114,7 +115,7 @@ def create_app(
         chosen = index_dir if index_dir is not None else os.environ.get("SEARCH_INDEX_DIR")
         default = project_path("data/index")
         if products is not None:
-            snapshot = list(products)
+            snapshot = deepcopy(products)
             index = None
             label, fixture = "Переданный снимок каталога", False
         elif chosen is not None or (default / "products.json").exists():

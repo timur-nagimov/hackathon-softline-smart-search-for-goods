@@ -6,6 +6,7 @@ They are never written to the production baseline or knowledge directories.
 
 import hashlib
 import json
+from copy import deepcopy
 
 import pytest
 from fastapi.testclient import TestClient
@@ -274,3 +275,21 @@ def test_badges_bound_to_actual_selected_variant(products):
         assert card["badges"]
         assert all(b["source"] and b["date"] for b in card["badges"])
         assert card["price"] == 100
+
+
+def test_injected_snapshot_is_independent_of_caller_mutations(products):
+    caller_products = deepcopy(products)
+    target = next(p for p in caller_products if p.product_key == "group:121231")
+    with TestClient(create_app(products=caller_products)) as client:
+        original = client.get("/search", params={"q": "astra linux"}).json()
+        suggestions = client.get("/suggest", params={"q": "аст"}).json()
+        assert client.app.state.by_key[target.product_key] is not target
+        target.name = "SYNTHETIC MUTATION AFTER STARTUP"
+        target.min_price = 123456
+        target.raw_fields["synthetic"] = ["mutated"]
+        for variant in target.variants:
+            variant.price = 123456
+            variant.params.append({"name": "synthetic", "value": "mutated", "unit": None})
+        caller_products.clear()
+        assert client.get("/search", params={"q": "astra linux"}).json() == original
+        assert client.get("/suggest", params={"q": "аст"}).json() == suggestions

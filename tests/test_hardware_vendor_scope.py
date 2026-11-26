@@ -277,8 +277,7 @@ def full_catalog_audit(root):
                                         ensure_ascii=False, allow_nan=False) + "\n")
                 rankings[arm][row["query_id"]] = {
                     "understanding": responses[arm]["understanding"],
-                    "results": [{k: c[k] for k in ("product_key", "relevant", "category_ids",
-                                                  "category_path")}
+                    "results": [{k: c[k] for k in ("product_key", "relevant", "category_ids")}
                                 for c in responses[arm]["results"]],
                 }
             if responses["before"] != responses["after"]:

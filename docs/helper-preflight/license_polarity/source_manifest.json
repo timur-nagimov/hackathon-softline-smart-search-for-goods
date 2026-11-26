@@ -1,0 +1,18 @@
+{
+  "commit": "c8f431d526453c3b3842f2d29a6e50ba06403544",
+  "path": "src/search/license_polarity.py",
+  "git_blob": "a992bf6ce239421645b4f333256643c32d4bd282",
+  "size_bytes": 6178,
+  "sha256": "a8e02601a06ff4d8dd0a58379557e2b4d9e4a8a9f54c94c0dddcad04740bacf9",
+  "acquisition": "git show <commit>:<path>; no author workspace used",
+  "author_context": {
+    "tests/test_license_polarity_parser.py": {
+      "size_bytes": 6702,
+      "sha256": "3bbc2b3b20620d8dcb31665e456b2103990683619b1b04fd0e1f5cac702f8e78"
+    },
+    "docs/license-polarity-parser.md": {
+      "size_bytes": 4955,
+      "sha256": "0284c96ce8c3e9c34dc0cf63c5c6f7a57e9224911beedfc0b8fa9778f052341a"
+    }
+  }
+}

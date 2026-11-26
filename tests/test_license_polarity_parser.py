@@ -1,0 +1,99 @@
+"""Synthetic grammar cases; no catalogue/source entitlement is asserted here."""
+
+import pytest
+
+from search.license_polarity import parse_license_polarity
+
+
+@pytest.mark.parametrize(("text", "positive", "excluded", "ambiguous", "phrases"), [
+    ("Ledger: нужна новая лицензия, не продление", "new", ["renewal"], False,
+     ["новая лицензия", "продление"]),
+    ("Без продления; покупаем новую лицензию Ledger", "new", ["renewal"], False,
+     ["продления", "новую лицензию"]),
+    ("Не новую лицензию — нужно продление Ledger", "renewal", ["new"], False,
+     ["новую лицензию", "продление"]),
+    ("Ledger: продление, без первичной лицензии", "renewal", ["new"], False,
+     ["продление", "первичной лицензии"]),
+    ("Ledger NEW LICENCES; not a renewal", "new", ["renewal"], False,
+     ["NEW LICENCES", "renewal"]),
+    ("Without new licenses, renew Ledger", "renewal", ["new"], False,
+     ["new licenses", "renew"]),
+    ("Renewal is not required; a new license is needed", "new", ["renewal"], False,
+     ["Renewal", "new license"]),
+    ("Новая лицензия не нужна. Требуется продление", "renewal", ["new"], False,
+     ["Новая лицензия", "продление"]),
+    ("без ПРОДЛЕНИЯ", None, ["renewal"], False, ["ПРОДЛЕНИЯ"]),
+    ("not a new licence", None, ["new"], False, ["new licence"]),
+    ("не требуется продление", None, ["renewal"], False, ["продление"]),
+    ("renewals are not wanted", None, ["renewal"], False, ["renewals"]),
+    ("нет продления", None, ["renewal"], False, ["продления"]),
+    ("не только продление, но и новая лицензия", None, [], True,
+     ["продление", "новая лицензия"]),
+    ("either a new licence or renewal", None, [], True, ["new licence", "renewal"]),
+    ("продление или новая лицензия", None, [], True, ["продление", "новая лицензия"]),
+    ("нужны новая лицензия и продление", None, [], True, ["новая лицензия", "продление"]),
+    ("new license; no new license", None, ["new"], True, ["new license", "new license"]),
+    ("без продления и новой лицензии", None, ["new", "renewal"], True,
+     ["продления", "новой лицензии"]),
+    ("neither new licence nor renewal", None, ["new", "renewal"], True,
+     ["new licence", "renewal"]),
+    ("Нужна лицензия новая", "new", [], False, ["лицензия новая"]),
+    ("ПРОДЛЁННАЯ лицензия", "renewal", [], False, ["ПРОДЛЁННАЯ лицензия"]),
+    ("renewed licenses", "renewal", [], False, ["renewed licenses"]),
+    ("full licence", "new", [], False, ["full licence"]),
+    ("новые лицензии", "new", [], False, ["новые лицензии"]),
+    ("not for servers; renewal", "renewal", [], False, ["renewal"]),
+    ("без поддержки, новая лицензия", "new", [], False, ["новая лицензия"]),
+    ("no support and renewal", "renewal", [], False, ["renewal"]),
+    ("new license, without support; renewal", None, [], True, ["new license", "renewal"]),
+    ('Продукт «Продление Архив»: новая лицензия', "new", [], False, ["новая лицензия"]),
+    ('Buy "Renewal Studio" without new licences', None, ["new"], False, ["new licences"]),
+    ('product “New License Manager”; renewal', "renewal", [], False, ["renewal"]),
+    ('нужна «новая лицензия», без «продления»', "new", ["renewal"], False,
+     ["новая лицензия", "продления"]),
+    ("renewal history; new license", "new", [], False, ["new license"]),
+    ("справка о продлении; новая лицензия", "new", [], False, ["новая лицензия"]),
+    ("", None, [], False, []),
+    ("совершенно неизвестная фраза", None, [], False, []),
+    ("New York renewalish microrenewable лицензирование", None, [], False, []),
+])
+def test_a1_a2_clause_polarity_and_original_span_oracle(
+    text, positive, excluded, ambiguous, phrases,
+):
+    original_bytes = text.encode("utf-8")
+    # Build the independently specified phrase oracle in source order, including repeats.
+    cursor = 0
+    spans = []
+    for phrase in phrases:
+        start = text.index(phrase, cursor)
+        spans.append([start, start + len(phrase)])
+        cursor = start + len(phrase)
+    assert parse_license_polarity(text) == {
+        "license_type": positive,
+        "excluded_license_types": excluded,
+        "ambiguous": ambiguous,
+        "spans": spans,
+    }
+    assert text.encode("utf-8") == original_bytes
+
+
+def test_a1_offsets_are_original_unicode_indices_and_cover_only_type_evidence():
+    text = "🧾 Ёж Ledger v03.009: БЕЗ продлённой лицензии; НОВАЯ ЛИЦЕНЗИЯ на 7 мест"
+    result = parse_license_polarity(text)
+    assert result == {
+        "license_type": "new", "excluded_license_types": ["renewal"], "ambiguous": False,
+        "spans": [[24, 43], [45, 59]],
+    }
+    assert [text[start:end] for start, end in result["spans"]] == [
+        "продлённой лицензии", "НОВАЯ ЛИЦЕНЗИЯ",
+    ]
+
+
+def test_a2_results_are_independent_mutable_json_values():
+    first = parse_license_polarity("без продления")
+    first["excluded_license_types"].append("new")
+    first["spans"][0][0] = 999
+    assert parse_license_polarity("без продления") == {
+        "license_type": None, "excluded_license_types": ["renewal"],
+        "ambiguous": False, "spans": [[4, 13]],
+    }

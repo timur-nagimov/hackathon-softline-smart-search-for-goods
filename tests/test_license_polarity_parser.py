@@ -55,6 +55,8 @@ from search.license_polarity import parse_license_polarity
     ('Buy "Renewal Studio" without new licences', None, ["new"], False, ["new licences"]),
     ('product “New License Manager”; renewal', "renewal", [], False, ["renewal"]),
     ('product "Do not" renewal', "renewal", [], False, ["renewal"]),
+    ('без «Продление Архив» новая лицензия', "new", [], False, ["новая лицензия"]),
+    ('not "Renewal Studio" new licence', "new", [], False, ["new licence"]),
     ('нужна «новая лицензия», без «продления»', "new", ["renewal"], False,
      ["новая лицензия", "продления"]),
     ("renewal history; new license", "new", [], False, ["new license"]),

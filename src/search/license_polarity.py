@@ -70,7 +70,9 @@ def parse_license_polarity(text: str) -> LicensePolarity:
     quoted = _identity_quotes(text)
     context = list(text)
     for start, end in quoted:
-        context[start:end] = " " * (end - start)
+        # Keep an opaque barrier: deleting the title would let a preceding
+        # "without" incorrectly negate the next, unrelated purchase term.
+        context[start:end] = "\ufffc" + " " * (end - start - 1)
     context = "".join(context)
     mentions = [
         match for match in _TYPE.finditer(text)

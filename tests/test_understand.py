@@ -323,3 +323,58 @@ def test_real_fixture_hardware_and_software_scopes(fixture_catalog):
         assert keys
         assert result.intent == "software_category"
         assert all(p.product_type == "софт" for p in fixture_catalog if p.product_key in keys)
+
+
+@pytest.mark.parametrize(
+    ("query", "excluded", "included"),
+    [
+        ("винда", "group:332806", "group:286676"),
+        ("офис", "group:3761", "group:391338"),
+        ("антивирь", "group:188229", "group:3761"),
+        (
+            "сервер",
+            "url:https://store.softline.ru/depo/depo-race-st918-535372/",
+            "url:https://store.softline.ru/depo/3470s2a-1-438239/",
+        ),
+        (
+            "серверы",
+            "url:https://store.softline.ru/depo/depo-race-st948-535373/",
+            "url:https://store.softline.ru/depo/1040c2x-op-n3060-4gb3sl1-1dt240-cc-4glan-bkt-car1s-531625/",
+        ),
+    ],
+)
+def test_real_fixture_semantic_membership_excludes_incidental_and_conflicting_identity(
+    fixture_catalog,
+    query,
+    excluded,
+    included,
+):
+    real_keys = {p.product_key for p in fixture_catalog}
+    assert {excluded, included} <= real_keys
+    keys = understand(query, fixture_catalog).entities[0]["product_keys"]
+    assert excluded not in keys
+    assert included in keys
+
+
+@pytest.mark.parametrize(
+    ("query", "name", "path"),
+    [
+        ("винда", "Редактор для Windows", ["Операционные системы", "Утилиты"]),
+        ("винда", "Microsoft Windows Server CAL 2022", ["Операционные системы Windows"]),
+        ("офис", "Защита для Microsoft Office", ["Офисные программы", "Программы для защиты"]),
+        ("офис", "Microsoft Office 365 Advanced Security Management", ["Офисные пакеты"]),
+        ("антивирь", "Средство резервного копирования", ["Антивирусы и безопасность", "Другие"]),
+        ("сервер", "Рабочая станция Rack Workstation", ["Серверы и опции", "Rack-серверы"]),
+        ("сервер", "Сетевая карта для сервера", ["Серверы и опции", "Rack-серверы"]),
+    ],
+)
+def test_semantic_scope_does_not_trust_broad_paths_or_compatibility(products, query, name, path):
+    unrelated = Product(
+        "synthetic:incidental",
+        name,
+        category_path=path,
+        product_type="электроника" if query == "сервер" else "софт",
+    )
+    keys = understand(query, [*products, unrelated]).entities[0]["product_keys"]
+    assert keys
+    assert unrelated.product_key not in keys

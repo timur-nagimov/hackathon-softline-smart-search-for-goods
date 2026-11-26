@@ -126,17 +126,66 @@ def _match(query: str, phrase: str) -> tuple[int, str] | None:
     return None
 
 
-def _category_members(slug: str, scope: dict, products: Sequence[Product]) -> list[Product]:
-    # Semantic scopes are not feed IDs. Match catalogue type and meaningful category/name text.
+def _semantic_member(slug: str, product: Product) -> bool:
+    """Require a product identity; raw ancestor labels are not semantic membership."""
+    name = normalize(product.name)
+    leaf = normalize(product.category_path[-1]) if product.category_path else ""
     patterns = {
-        "servers": r"\b(?:сервер\w*|микросервер\w*|rack server|microserver)\b",
-        "notebooks": r"\b(?:ноутбук\w*|notebook|laptop)\b",
-        "network-switches": r"\b(?:коммутатор\w*|switch\w*)\b",
-        "antivirus": r"антивирус|antivirus|endpoint security|small office security|dr web",
-        "windows-os": r"\bwindows\b",
-        "office-suites": r"офис|\boffice\b|microsoft 365",
+        "servers": (
+            r"^(?:(?:rack|tower|стоечный|напольный) )?"
+            r"(?:сервер|микросервер|server|microserver|superserver)\b"
+        ),
+        "notebooks": r"^(?:ноутбук|notebook|laptop)\b",
+        "network-switches": r"^(?:коммутатор|switch)\b",
+        "windows-os": (
+            r"^(?:операционная система )?(?:microsoft )?windows"
+            r"(?:$| (?:\d+\b|server\b|multipoint\b|e[35]\b))"
+        ),
+        "office-suites": (
+            r"^(?:облачная платформа )?"
+            r"(?:microsoft (?:office|365)\b|мойофис\b|р7 офис\b)"
+        ),
         "server-software": r"сервер|\bserver\b",
-        "remote-access": r"удален\w* доступ|remote|anydesk|teamviewer|rudesktop|\brms\b",
+        "remote-access": r"^(?:удален\w* доступ|remote|anydesk|teamviewer|rudesktop|rms)\b",
+    }
+    exclusions = {
+        "servers": (
+            r"шасси|опци\w*|комплект|процессор|память|блок питания|рейк|chassis|"
+            r"\boptions?\b|рабочая станция|workstation"
+        ),
+        "windows-os": r"\bcal\b|remote desktop services|rights management|external connector",
+        "office-suites": (
+            r"security|audit|control management|outlook|publisher|word|excel|"
+            r"powerpoint|access|почта|mail"
+        ),
+        "antivirus": r"services|услуг|safe kids|password|менеджер паролей",
+    }
+    if slug in exclusions and re.search(exclusions[slug], name):
+        return False
+    if slug == "antivirus":
+        # Only the functional leaf, never the broad 'Антивирусы и безопасность' ancestor.
+        return bool(
+            re.fullmatch(r"антивирусы?(?: для .+)?", leaf)
+            or re.search(
+                r"\b(?:антивирус\w*|antivirus|anti virus|endpoint security|endpoint protection|"
+                r"small office security)\b",
+                name,
+            )
+        )
+    return bool(re.search(patterns[slug], name)) if slug in patterns else True
+
+
+def _category_members(slug: str, scope: dict, products: Sequence[Product]) -> list[Product]:
+    # Semantic scopes are not feed IDs. Explicit feed IDs remain separate filters.
+    semantic_categories = {
+        "servers",
+        "notebooks",
+        "network-switches",
+        "antivirus",
+        "windows-os",
+        "office-suites",
+        "server-software",
+        "remote-access",
     }
     members = []
     for product in products:
@@ -148,18 +197,14 @@ def _category_members(slug: str, scope: dict, products: Sequence[Product]) -> li
             continue
         if scope.get("product_keys") and product.product_key not in scope["product_keys"]:
             continue
-        text = normalize(" ".join([product.name, *product.category_path]))
-        if slug in patterns and not re.search(patterns[slug], text):
-            continue
-        if slug == "servers" and re.search(
-            r"шасси|опци\w*|комплект|процессор|память|блок питания|рейк|chassis|\boptions?\b",
-            normalize(product.name),
-        ):
-            continue
-        if slug == "notebooks" and re.search(r"повербанк|power bank", normalize(product.name)):
+        if not _semantic_member(slug, product):
             continue
         # Unrecognised semantic categories require explicit catalogue hints.
-        if slug not in patterns and not scope.get("category_id") and not scope.get("product_keys"):
+        if (
+            slug not in semantic_categories
+            and not scope.get("category_id")
+            and not scope.get("product_keys")
+        ):
             continue
         members.append(product)
     return members

@@ -25,6 +25,95 @@ def response(*keys, intent="product"):
     return {"results": [{"product_key": key} for key in keys], "understanding": {"intent": intent}}
 
 
+@pytest.mark.parametrize("strict_count", [0, 1])
+def test_padding_a1_expected_product_only_in_fallback_has_zero_quality(strict_count):
+    ranking = response("x", "a", "y", "z")
+    for index, card in enumerate(ranking["results"]):
+        card["relevant"] = index < strict_count
+    result = evaluate([row()], {"q": ranking})
+    per = result["per_query"]["q"]
+    assert all(per[metric] == 0 for metric in QUALITY)
+    assert per["result_count"] == per["raw_result_count"] == 4
+    assert per["empty_rate"] == 0
+    assert per["four_card_rate"] == per["intent_accuracy"] == 1
+    assert result["aggregate"]["coverage"] == 1
+    assert all(result["aggregate"]["denominators"][metric] == 1 for metric in METRICS)
+
+
+@pytest.mark.parametrize(
+    "strict_rank,hit,recall,ndcg,mrr",
+    [(1, 1, 1, 1, 1), (4, 0, 1, 0.43067655807339306, 0.25),
+     (10, 0, 0, 0.2890648263178879, 0.1), (11, 0, 0, 0, 1 / 11)],
+)
+def test_padding_a1_cutoffs_use_positions_after_fallback_removal(
+    strict_rank, hit, recall, ndcg, mrr
+):
+    ranking = response("padding", *(f"x{i}" for i in range(strict_rank - 1)), "a")
+    ranking["results"][0]["relevant"] = False
+    for card in ranking["results"][1:]:
+        card["relevant"] = True
+    per = evaluate([row()], {"q": ranking})["per_query"]["q"]
+    assert per["hit_at_1"] == hit
+    assert per["recall_at_4"] == recall
+    assert per["ndcg_at_10"] == pytest.approx(ndcg)
+    assert per["mrr"] == pytest.approx(mrr)
+
+
+def test_padding_a1_category_fallback_does_not_require_retrieved_metadata():
+    ranking = response("a", "x", "y", "z")
+    for card in ranking["results"]:
+        card["relevant"] = False
+    products = {"a": {"category_ids": ["cat"]}}
+    per = evaluate([row(keys="", category="cat")], {"q": ranking}, products=products)[
+        "per_query"
+    ]["q"]
+    assert all(per[metric] == 0 for metric in QUALITY)
+    assert per["relevant_set_size"] == 1
+    assert per["empty_rate"] == 0
+    assert per["four_card_rate"] == 1
+
+
+def test_padding_a1_first_duplicate_wins_before_relevance_filtering():
+    ranking = response("a", "a", "x", "y", "z")
+    ranking["results"][0]["relevant"] = False
+    ranking["results"][1]["relevant"] = True
+    per = evaluate([row()], {"q": ranking})["per_query"]["q"]
+    assert all(per[metric] == 0 for metric in QUALITY)
+    assert per["duplicate_count"] == 1
+    assert per["result_count"] == 4
+    assert per["four_card_rate"] == 1
+
+
+@pytest.mark.parametrize("section", ["Популярное в категории", "Точное совпадение", "Fallback"])
+def test_padding_a2_unflagged_baselines_use_labels_regardless_of_section(section):
+    ranking = response("x", "a", "y", "z")
+    for card in ranking["results"]:
+        card["section"] = section
+    per = evaluate([row()], {"q": ranking})["per_query"]["q"]
+    assert per["hit_at_1"] == 0
+    assert per["recall_at_4"] == 1
+    assert per["mrr"] == 0.5
+    assert per["ndcg_at_10"] == pytest.approx(0.6309297535714575)
+    assert per["empty_rate"] == 0
+    assert per["four_card_rate"] == 1
+
+
+def test_padding_a2_noanswer_and_unavailable_keep_coverage_and_intent_semantics():
+    ranking = response("a", "b", "c", "d", intent="unknown")
+    for card in ranking["results"]:
+        card["relevant"] = False
+    rows = [row("observed", answerable=False, intent="unknown"), row("unavailable")]
+    result = evaluate(rows, {"observed": ranking, "unavailable": None})
+    observed = result["per_query"]["observed"]
+    assert observed["relevance_status"] == "no_answer"
+    assert all(observed[metric] is None for metric in QUALITY)
+    assert observed["empty_rate"] == 0
+    assert observed["four_card_rate"] == observed["intent_accuracy"] == 1
+    assert all(result["per_query"]["unavailable"][metric] is None for metric in METRICS)
+    assert result["aggregate"]["coverage"] == 0.5
+    assert all(result["aggregate"]["denominators"][metric] == 0 for metric in QUALITY)
+
+
 def test_a1_hand_computed_quality_cardinality_intent_and_coverage():
     rows = [
         row("a", "a|b", tags="alias|typo|alias"),

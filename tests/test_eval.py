@@ -44,7 +44,12 @@ class SyntheticLiteral:
 
 
 def response(keys, intent="product"):
-    return {"results": [{"product_key": key} for key in keys], "understanding": {"intent": intent}}
+    return {
+        "results": [
+            {"product_key": key, "selected_sku": f"synthetic-sku-{i}"} for i, key in enumerate(keys)
+        ],
+        "understanding": {"intent": intent},
+    }
 
 
 def hand_calculated(tmp_path):

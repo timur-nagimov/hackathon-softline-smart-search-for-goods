@@ -203,6 +203,24 @@ def test_pitch_queries_through_real_http(tmp_path):
                 }
             if query == "сервер":
                 assert all(card["product_type"] == "электроника" for card in cards[:4])
+            if query == "офис на 10 человек на линуксе":
+                requirements = data["understanding"]["constraints"]
+                assert requirements["users"] == 10 and requirements["os"] == ["Linux"]
+                card = cards[0]
+                # This fixture SKU documents neither seat capacity nor operating system.
+                if card["selected_sku"] == "3040":
+                    assert card["constraint_status"]["users"] == "unknown"
+                    assert card["constraint_status"]["os"] == "unknown"
+                for key in ("users", "os"):
+                    status = card["constraint_status"][key]
+                    assert status in {"match", "unknown", "conflict"}
+                    if status != "match":
+                        assert f"{key} ({status})" in card["explanation"]
+                cue = next(row for row in table.splitlines() if f"`{query}`" in row)
+                assert "10 пользователей и Linux" in cue
+                assert "выбранного SKU" in cue
+                assert "статус unknown, пригодность лицензии не подтверждена" in cue
+                assert "подходящий SKU" not in cue
         assert client.get("/suggest", params={"q": "аст"}).json()["products"]
         site = client.get("/search", params={"q": "сервер", "mode": "site"}).json()
         assert site["baseline"]["status"] == "unavailable_missing"

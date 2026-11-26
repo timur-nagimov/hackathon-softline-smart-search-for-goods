@@ -16,6 +16,8 @@ import subprocess
 from collections import Counter
 from pathlib import Path
 
+from lxml import etree
+
 from search import project_path
 from search.build import load_products
 from search.feed import parse_feed
@@ -361,6 +363,56 @@ def validate_inspection(products, manifest):
     return result
 
 
+def verify_source(path, manifest):
+    """Independently compare frozen witnesses to original XML, without the feed builder."""
+    source_hash = digest(path)
+    if source_hash != manifest["source"]["sha256"]:
+        raise ValueError("Original source hash differs from frozen provenance")
+    expected = {v["sku"]: v for g in manifest["inspection"].values() for v in g["variants"]}
+    counts, seen, total = Counter(), set(), 0
+    for _, offer in etree.iterparse(
+        str(path),
+        events=("end",),
+        tag="offer",
+        load_dtd=False,
+        no_network=True,
+        resolve_entities=False,
+    ):
+        total += 1
+        key, sku = "group:" + str(offer.get("group_id")), offer.get("id")
+        if key in manifest["inspection"]:
+            counts[key] += 1
+            params = [
+                {"name": p.get("name"), "value": (p.text or "").strip(), "unit": p.get("unit")}
+                for p in offer.findall("param")
+            ]
+            raw = {
+                "sku": sku,
+                "name": (offer.findtext("name") or "").strip(),
+                "url": (offer.findtext("url") or "").strip(),
+                "params": params,
+            }
+            witness = expected.get(sku)
+            if witness is None or any(raw[k] != witness[k] for k in raw):
+                raise ValueError(f"Raw source differs from frozen witness: {sku}")
+            seen.add(sku)
+        offer.clear()
+        while offer.getprevious() is not None:
+            del offer.getparent()[0]
+    if (
+        total != manifest["source"]["index_metadata"]["variants"]
+        or seen != set(expected)
+        or dict(counts) != {k: g["variant_count"] for k, g in manifest["inspection"].items()}
+    ):
+        raise ValueError("Incomplete raw source/group inspection")
+    return {
+        "source_sha256": source_hash,
+        "raw_offers": total,
+        "exact_frozen_witnesses": len(seen),
+        "complete_group_counts": dict(counts),
+    }
+
+
 def markdown(report):
     lines = [
         "# Selected-SKU constraint compliance (separate from product relevance)",
@@ -420,6 +472,9 @@ def main(argv=None):
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--feed", type=Path)
     source.add_argument("--index", type=Path)
+    parser.add_argument(
+        "--verify-source", type=Path, help="Verify frozen witnesses against raw XML"
+    )
     parser.add_argument("--output", type=Path, default=project_path("reports/sku_constraints"))
     args = parser.parse_args(argv)
     cases, manifest = load_cases()
@@ -436,6 +491,10 @@ def main(argv=None):
     report = run_audit(cases, products, manifest, rank.search, args.index)
     report["manifest_sha256"] = digest(MANIFEST)
     report["frozen_evidence_validation"] = validate_inspection(products, manifest)
+    verification_path = args.verify_source
+    report["raw_source_verification"] = (
+        verify_source(verification_path, manifest) if verification_path else None
+    )
     report["catalogue"] = {
         "scope": "Provided source only; no claim about other catalogue snapshots",
         "path": str(path),
@@ -448,6 +507,8 @@ def main(argv=None):
     report["rank_module_sha256"] = digest(rank.__file__)
     option = "--index" if args.index else "--feed"
     report["command"] = f"uv run python scripts/audit_sku_constraints.py {option} {path}"
+    if args.verify_source:
+        report["command"] += f" --verify-source {args.verify_source}"
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.with_suffix(".json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n"

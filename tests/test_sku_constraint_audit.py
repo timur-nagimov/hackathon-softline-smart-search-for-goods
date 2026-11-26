@@ -214,6 +214,31 @@ def test_a2_frozen_files_and_case_tampering_rejected(frozen, tmp_path):
         audit.load_cases(corrupted)
 
 
+def test_a1_independent_raw_xml_verification_rejects_partial_source(frozen):
+    _, manifest = frozen
+    with pytest.raises(ValueError, match="source hash differs"):
+        audit.verify_source(project_path("tests/fixtures/feed_sample.xml"), manifest)
+
+
+def test_a1_raw_xml_verifier_on_real_complete_fixture_group(frozen, real_products):
+    _, manifest = frozen
+    fixture = project_path("tests/fixtures/feed_sample.xml")
+    scoped = copy.deepcopy(manifest)  # Explicit fixture scope, never represented as full source.
+    product = next(p for p in real_products if p.product_key == "group:22268")
+    scoped["source"]["sha256"] = audit.digest(fixture)
+    scoped["source"]["index_metadata"]["variants"] = 2263
+    scoped["inspection"] = {
+        product.product_key: {
+            "variant_count": 42,
+            "variants": [v.to_dict() for v in product.variants],
+        }
+    }
+    result = audit.verify_source(fixture, scoped)
+    assert result["raw_offers"] == 2263
+    assert result["exact_frozen_witnesses"] == 42
+    assert result["complete_group_counts"] == {"group:22268": 42}
+
+
 def test_a1_synthetic_aggregate_rates_keep_three_verdicts_separate(frozen, real_products):
     cases, manifest = frozen
     product = next(p for p in real_products if p.product_key == "group:22268")

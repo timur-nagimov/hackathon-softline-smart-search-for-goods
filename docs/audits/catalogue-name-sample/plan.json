@@ -1,0 +1,330 @@
+{
+  "offsets": [
+    0,
+    2000,
+    4000,
+    6000,
+    8000,
+    10000,
+    12000
+  ],
+  "limit": 10,
+  "order": "product_key ascending (lexicographic)",
+  "population": 12538,
+  "selected": 70,
+  "index": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/data/catalogue-name-sample/index",
+  "code_revision": "20fd4dcfa401dc34d1345b407cbc2d7d72bf9668",
+  "verification": {
+    "expected_message": 2454,
+    "producer": "A-1250/T-1249",
+    "producer_build_revision": "c7b4f24",
+    "feed_acquired": "2026-11-26",
+    "catalogue_date": "2026-11-25 14:12",
+    "source_url": "https://drive.usercontent.google.com/download?id=1l0PIJWQ6u7nwymZhp-A2tVTTkg7ugg2E&export=download&confirm=t",
+    "expected": {
+      "feed.xml": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+      "index/products.json": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+      "index/search.sqlite3": "68f6deaae6e917a30c1e9ddffeb55a0606e08544b29d4f10b3d57925c89b04c6",
+      "index/metadata.json": "9802bf329bbd46a135651d55b30c69b2efd4e511e309c9312bc480614e61c7ef"
+    },
+    "observed": {
+      "feed.xml": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+      "index/products.json": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+      "index/search.sqlite3": "68f6deaae6e917a30c1e9ddffeb55a0606e08544b29d4f10b3d57925c89b04c6",
+      "index/metadata.json": "9802bf329bbd46a135651d55b30c69b2efd4e511e309c9312bc480614e61c7ef"
+    },
+    "ordinary_consumer_copy": true,
+    "sqlite_integrity": "ok",
+    "fts_products": 12538
+  },
+  "names": [
+    {
+      "product_key": "group:100033",
+      "query": "Код безопасности: Jinn-Client для подключения к ФАУ «Главгосэкспертиза»"
+    },
+    {
+      "product_key": "group:100107",
+      "query": "Контроллер доставки приложений BIG-IP"
+    },
+    {
+      "product_key": "group:100160",
+      "query": "Visual Studio Enterprise"
+    },
+    {
+      "product_key": "group:100419",
+      "query": "Отдел Кадров Плюс"
+    },
+    {
+      "product_key": "group:100420",
+      "query": "Клиент Плюс"
+    },
+    {
+      "product_key": "group:100421",
+      "query": "ДокПартнер"
+    },
+    {
+      "product_key": "group:100422",
+      "query": "Договор Партнер"
+    },
+    {
+      "product_key": "group:100742",
+      "query": "e-on Plant Factory"
+    },
+    {
+      "product_key": "group:100766",
+      "query": "SOLIDWORKS Electrical"
+    },
+    {
+      "product_key": "group:100767",
+      "query": "SOLIDWORKS Simulation"
+    },
+    {
+      "product_key": "group:308172",
+      "query": "Mailganer"
+    },
+    {
+      "product_key": "group:30824",
+      "query": "Red Gate SQL Multi Script"
+    },
+    {
+      "product_key": "group:308253",
+      "query": "Навител Навигатор. Болгария"
+    },
+    {
+      "product_key": "group:308254",
+      "query": "Навител Навигатор. Бразилия"
+    },
+    {
+      "product_key": "group:308255",
+      "query": "Навител Навигатор. Великобритания, Остров Мэн"
+    },
+    {
+      "product_key": "group:308256",
+      "query": "Навител Навигатор. Восточная Европа"
+    },
+    {
+      "product_key": "group:308257",
+      "query": "Навител Навигатор. Греция"
+    },
+    {
+      "product_key": "group:308258",
+      "query": "Навител Навигатор. Западная Европа"
+    },
+    {
+      "product_key": "group:308259",
+      "query": "Навител Навигатор. Иберия"
+    },
+    {
+      "product_key": "group:308773",
+      "query": "Sike. Электронный курс «Правила эксплуатации сосудов под давлением»"
+    },
+    {
+      "product_key": "group:61172",
+      "query": "CaminoSoft StandbyServer for NetWare"
+    },
+    {
+      "product_key": "group:61179",
+      "query": "CaminoSoft SnapShotServer for NetWare"
+    },
+    {
+      "product_key": "group:61184",
+      "query": "CaminoSoft OFFSite Archive for Netware"
+    },
+    {
+      "product_key": "group:61190",
+      "query": "SOA API Gateway Virtual Appliance"
+    },
+    {
+      "product_key": "group:61194",
+      "query": "SOA Community Manager"
+    },
+    {
+      "product_key": "group:61200",
+      "query": "SOA OAuth Server"
+    },
+    {
+      "product_key": "group:61203",
+      "query": "SOA Policy Manager"
+    },
+    {
+      "product_key": "group:61206",
+      "query": "SOA Service Manager"
+    },
+    {
+      "product_key": "group:61223",
+      "query": "SOA Lifecycle Manager"
+    },
+    {
+      "product_key": "group:61232",
+      "query": "SOA Portfolio Manager"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/cactus/cs-mp-cor02xll-493348/",
+      "query": "Коврик для мыши Cactus Flying hawk 700x400x4мм (CS-MP-COR02XLL)"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/cactus/cs-mp-cor02xxl-493351/",
+      "query": "Коврик для мыши Cactus Musical 900x400x4мм (CS-MP-COR02XXL)"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/cactus/cs-mp-pro10-xl-452502/",
+      "query": "Cactus Игровой коврик Graffiti CS-MP-PRO10ХXL"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/cactus/cs-mp-pro11xl-452493/",
+      "query": "Cactus Игровой коврик Girl CS-MP-PRO11XL"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/cactus/cs-mp-pro15xl-452497/",
+      "query": "Cactus Игровой коврик Wires CS-MP-PRO15XL"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/cactus/cs-mpc-d01m-474591/",
+      "query": "Cactus Игровой коврик Black CS-MPC-D01M"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/cactus/cs-mpc-d02m-474592/",
+      "query": "Cactus Игровой коврик Black Mesh CS-MPC-D02M"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/cactus/cs-mpc-d02s-474590/",
+      "query": "Cactus Игровой коврик Black Mesh CS-MPC-D02S"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/cactus/cs-mpc-d09s-493373/",
+      "query": "Коврик для мыши Cactus Black Cat 250x200x3мм (CS-MPC-D09S)"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/cactus/cs-mpc-d11m-493365/",
+      "query": "Коврик для мыши Cactus White Cat 300x250x3мм (CS-MPC-D11M)"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/hikvision/ds-kh6320-te1-372334/",
+      "query": "7\" IP видеодомофон"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/hikvision/ds-kh8350-wte1-267387/",
+      "query": "Видеодомофон Hikvision DS-KH8350-WTE1 белый"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/hikvision/fs-45602-446202/",
+      "query": "Ламинатор Fellowes Ion A3"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/hikvision/ids-tcm203-a-r-2812-850nm-c-451723/",
+      "query": "Камера видеонаблюдения IP Hikvision iDS-TCM203-A/R/2812(850nm)(C) 2.8-12мм цв. корп.:белый"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/hikvision/las30-57cn-rj45-267326/",
+      "query": "Сопутствующее оборудование Hikvision POE LAS30-57CN-RJ45"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/hikvision/las60-57cn-rj45-267469/",
+      "query": "Сопутствующее оборудование Hikvision POE LAS60-57CN-RJ45"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/hiper/v30-i5144r16n5h6qbi6epbwmkwp-487394/",
+      "query": "Моноблок HIPER V30 512 ΓБ"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/hiwatch/ds-t203l-c-2-8mm-453857/",
+      "query": "Камера видеонаблюдения аналоговая HiWatch DS-T203L(C)(2.8mm) 2.8-2.8мм цв."
+    },
+    {
+      "product_key": "url:https://store.softline.ru/hoco/32508-493651/",
+      "query": "Сетевое зар./устр. Hoco N56 Fundador 30W 3A (PD) (32508)"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/hoco/es70-512224/",
+      "query": "Гарнитура вкладыши Hoco ES70 черный беспроводные bluetooth шейный обод"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/oklick/1185962-362718/",
+      "query": "Мышь Oklick Мышь 185V2 1185962, цвет черный"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/oklick/1185967-362740/",
+      "query": "Клавиатура Oklick KeyBoard 90MV2 1185967, цвет черный"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/oklick/1192373-362805/",
+      "query": "Мышь Oklick Мышь 396M INSOMNIA 1192373, цвет черный"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/oklick/1192375-366196/",
+      "query": "Наушники Oklick HS-L930G SNORTER, цвет черный"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/oklick/1196549-362765/",
+      "query": "Клавиатура Oklick KeyBoard 890S 1196549, цвет серый"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/oklick/1196552-362846/",
+      "query": "Мышь Oklick Мышь 486MW 1196552, цвет серый"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/oklick/1196555-362879/",
+      "query": "Мышь Oklick Мышь 486MW 1196555, цвет черный"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/oklick/1196560-371892/",
+      "query": "Мышь Oklick Мышь 488MW 1196560, цвет черный"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/oklick/1196569-362870/",
+      "query": "Мышь Oklick Мышь 488MW 1196569, цвет синий"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/oklick/1196571-365240/",
+      "query": "Мышь Oklick Мышь 488MW 1196571, цвет черный"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/ubiquiti/lap-gps-538561/",
+      "query": "Точка доступа UBIQUITI LAP-GPS"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/ubiquiti/lbe-m5-23-375206/",
+      "query": "Точка доступа UBIQUITI LBE-M5-23"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/ubiquiti/n-sw-489643/",
+      "query": "Коммутатор UBIQUITI N-SW"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/ubiquiti/nbe-2ac-13-375215/",
+      "query": "Точка доступа UBIQUITI NBE-2AC-13"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/ubiquiti/nbe-m5-16-375212/",
+      "query": "Точка доступа UBIQUITI NBE-M5-16"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/ubiquiti/ns-5ac-450963/",
+      "query": "Точка доступа UBIQUITI NS-5AC"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/ubiquiti/nsm2-520388/",
+      "query": "Точка доступа UBIQUITI NSM2"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/ubiquiti/nsm5-520435/",
+      "query": "Точка доступа UBIQUITI NSM5"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/ubiquiti/pbe-2ac-400-375216/",
+      "query": "Точка доступа UBIQUITI PBE-2AC-400"
+    },
+    {
+      "product_key": "url:https://store.softline.ru/ubiquiti/pbe-5ac-500-375220/",
+      "query": "Точка доступа UBIQUITI PBE-5AC-500"
+    }
+  ],
+  "knowledge": {
+    "knowledge/aliases.yaml": "9ccb3701532c0864ff9ec465b3b7dcc0a46d486f950a27012579b3e8ba11dfbf",
+    "knowledge/intents.yaml": "0b3410e37848a08a01c09200bb1d0112a6c4139c608e0250115e0b5a4bfa6d92",
+    "knowledge/prices.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "knowledge/promos.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "knowledge/relations.yaml": "470745eaa3bd94439ae566027aa0950e7a5b85cf423f587140c1c26828c715d3",
+    "knowledge/sources.md": "895d7db3bc00e08b661c6cc455446cb7001088c444ec237c8627c2488beab17d"
+  }
+}

@@ -1,0 +1,3505 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-11-26T17:43:42.491276+00:00",
+  "status": "observed",
+  "diagnostic_only": true,
+  "stable_inputs": true,
+  "provenance": {
+    "before": {
+      "files": {
+        "catalogue": {
+          "products.json": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/data/catalogue-name-sample/index/products.json",
+            "sha256": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+            "bytes": 417135612,
+            "mtime_ns": 1795714934082366654,
+            "ctime_ns": 1795714934082412445,
+            "stable_read": true
+          },
+          "search.sqlite3": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/data/catalogue-name-sample/index/search.sqlite3",
+            "sha256": "68f6deaae6e917a30c1e9ddffeb55a0606e08544b29d4f10b3d57925c89b04c6",
+            "bytes": 7483392,
+            "mtime_ns": 1795714934265801744,
+            "ctime_ns": 1795714934265825952,
+            "stable_read": true
+          },
+          "metadata.json": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/data/catalogue-name-sample/index/metadata.json",
+            "sha256": "9802bf329bbd46a135651d55b30c69b2efd4e511e309c9312bc480614e61c7ef",
+            "bytes": 800,
+            "mtime_ns": 1795714934269435676,
+            "ctime_ns": 1795714934269445592,
+            "stable_read": true
+          }
+        },
+        "runtime": {
+          "__init__.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/__init__.py",
+            "sha256": "792c044530a91f1c245b21a64e2ca7dc0426507a91bd6ec0f7002e55d4a55be4",
+            "bytes": 431,
+            "mtime_ns": 1795714837555665443,
+            "ctime_ns": 1795714837555665443,
+            "stable_read": true
+          },
+          "analytics.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/analytics.py",
+            "sha256": "04c671f887a15c9c406f265aa580f8c32d978292ff3bb44d06a4246ec13a972b",
+            "bytes": 27371,
+            "mtime_ns": 1795714837555770568,
+            "ctime_ns": 1795714837555770568,
+            "stable_read": true
+          },
+          "api.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/api.py",
+            "sha256": "09fa8c33c69471a26336597361a578a164d763340acd7629b72b0c9304fd0bdd",
+            "bytes": 7791,
+            "mtime_ns": 1795714837555908027,
+            "ctime_ns": 1795714837555908027,
+            "stable_read": true
+          },
+          "audit_reachability.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/audit_reachability.py",
+            "sha256": "fea4973c088fc41bc84d599958eaa3d251f5ac19872095521abec744a96b4f12",
+            "bytes": 14839,
+            "mtime_ns": 1795714837556026194,
+            "ctime_ns": 1795714837556026194,
+            "stable_read": true
+          },
+          "badges.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/badges.py",
+            "sha256": "a339b1e1cbf20119cb04dcac5d3ecea53d5d460ee735d26fd06e1f90ca0fa05e",
+            "bytes": 17341,
+            "mtime_ns": 1795714837556126862,
+            "ctime_ns": 1795714837556126862,
+            "stable_read": true
+          },
+          "baseline.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/baseline.py",
+            "sha256": "109d9ec5a3e80828069022a400397c37ae488c97df12c0582258559491437eb4",
+            "bytes": 8941,
+            "mtime_ns": 1795714837557282533,
+            "ctime_ns": 1795714837557282533,
+            "stable_read": true
+          },
+          "baseline_cache.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/baseline_cache.py",
+            "sha256": "20cf839d11d7ec0366bc3147a1b556b650b2b54d7db5875c9a606bccc364ffc4",
+            "bytes": 5095,
+            "mtime_ns": 1795714837557384117,
+            "ctime_ns": 1795714837557384117,
+            "stable_read": true
+          },
+          "bench.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/bench.py",
+            "sha256": "a1e0b8b3aa0a815c4e072780a0c3e128b34a29c22ac08e6cfb45c39bc6b8b5b6",
+            "bytes": 7705,
+            "mtime_ns": 1795714837557502992,
+            "ctime_ns": 1795714837557502992,
+            "stable_read": true
+          },
+          "build.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/build.py",
+            "sha256": "d4f0c3b44f76dd7c6c7c3301b0c5dd624936a34e811cd71c584ccb9c8e08c771",
+            "bytes": 8715,
+            "mtime_ns": 1795714837557642868,
+            "ctime_ns": 1795714837557642868,
+            "stable_read": true
+          },
+          "catalog_audit.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/catalog_audit.py",
+            "sha256": "76fb08ab95ef251ce9ba72d0cdf450b43e8d8ab645be6277b0c32f5466c420ab",
+            "bytes": 15657,
+            "mtime_ns": 1795714837557769118,
+            "ctime_ns": 1795714837557769118,
+            "stable_read": true
+          },
+          "compare_reports.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/compare_reports.py",
+            "sha256": "3aa701110bf293837a6a973dbb20ba6f16f3fca3e8fd504d11728119def09947",
+            "bytes": 15260,
+            "mtime_ns": 1795714837557952744,
+            "ctime_ns": 1795714837557952744,
+            "stable_read": true
+          },
+          "demo.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/demo.py",
+            "sha256": "547cfcbac893c09c7056967eaeb4969108a81a7e1076c134460e6e31ed1bffca",
+            "bytes": 2275,
+            "mtime_ns": 1795714837558025953,
+            "ctime_ns": 1795714837558025953,
+            "stable_read": true
+          },
+          "effect.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/effect.py",
+            "sha256": "d2f6e95db9cf317d03d78f69da7e1ed382485df78f49ea917a877ee604b26543",
+            "bytes": 8613,
+            "mtime_ns": 1795714837558151161,
+            "ctime_ns": 1795714837558151161,
+            "stable_read": true
+          },
+          "eval.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/eval.py",
+            "sha256": "d0336af9497f6ebd5e0bcd1b535a0ef6e08fb3334da1159cb06c7fac5afb5524",
+            "bytes": 24192,
+            "mtime_ns": 1795714837558245704,
+            "ctime_ns": 1795714837558245704,
+            "stable_read": true
+          },
+          "event_analytics.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/event_analytics.py",
+            "sha256": "d0405ce27e0fcee7987fd12d9b89fc6cc0f241062e2f999ae117fcfaa0d279ee",
+            "bytes": 10901,
+            "mtime_ns": 1795714837558448996,
+            "ctime_ns": 1795714837558448996,
+            "stable_read": true
+          },
+          "events.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/events.py",
+            "sha256": "10e20b7548579752c5ada66068860b1d7c494db541f1eeeb55d80b819817d438",
+            "bytes": 9251,
+            "mtime_ns": 1795714837558628830,
+            "ctime_ns": 1795714837558628830,
+            "stable_read": true
+          },
+          "explore_knowledge.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/explore_knowledge.py",
+            "sha256": "e44cbd08cdbe2fbc9b8aea0f90f47c30e9bcaa8b26b24adff216190c88a9a775",
+            "bytes": 9903,
+            "mtime_ns": 1795714837558818248,
+            "ctime_ns": 1795714837558818248,
+            "stable_read": true
+          },
+          "export_session.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/export_session.py",
+            "sha256": "3bd410cd3211b174e50a4eba19de2364e8a8738e4774399abd9abd788b0d61c7",
+            "bytes": 16412,
+            "mtime_ns": 1795714837558966373,
+            "ctime_ns": 1795714837558966373,
+            "stable_read": true
+          },
+          "feed.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/feed.py",
+            "sha256": "6034e18304f3235d949ca5c57e19ca2841c7fccfd48fcffcc827261ca3be64a0",
+            "bytes": 6415,
+            "mtime_ns": 1795714837559085249,
+            "ctime_ns": 1795714837559085249,
+            "stable_read": true
+          },
+          "inspect_product.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/inspect_product.py",
+            "sha256": "a819e91540fd4363bfc6ab1f71a0171695188681ca7fd3dcc352bb6cd6a22cd9",
+            "bytes": 10137,
+            "mtime_ns": 1795714837559216416,
+            "ctime_ns": 1795714837559216416,
+            "stable_read": true
+          },
+          "knowledge.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/knowledge.py",
+            "sha256": "98182b1e838fd39218adf0818aebf86159af259fae8686f33d859be1c0ba04f7",
+            "bytes": 4336,
+            "mtime_ns": 1795714837559747085,
+            "ctime_ns": 1795714837559747085,
+            "stable_read": true
+          },
+          "metrics.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/metrics.py",
+            "sha256": "ab6b0ff3a6dd7df1f8c1084e3beb87137a4ca6c07db598ae1e5dec6d5eb63fcb",
+            "bytes": 13788,
+            "mtime_ns": 1795714837559903502,
+            "ctime_ns": 1795714837559903502,
+            "stable_read": true
+          },
+          "models.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/models.py",
+            "sha256": "c3723d587994b8188c6610137556f6d9ca17d0dfd57b8bd32f418af487d962db",
+            "bytes": 2878,
+            "mtime_ns": 1795714837559988086,
+            "ctime_ns": 1795714837559988086,
+            "stable_read": true
+          },
+          "normalize.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/normalize.py",
+            "sha256": "158ff1fe255339bbc3e517c82f772dc1cb66d99b15110d2efb1522f6041a224c",
+            "bytes": 2809,
+            "mtime_ns": 1795714837560071336,
+            "ctime_ns": 1795714837560071336,
+            "stable_read": true
+          },
+          "rank.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/rank.py",
+            "sha256": "8f2c33924c1267f910d5dcf82bb4de06ae7926dd5a6c807e31efe6b585a96e0c",
+            "bytes": 32284,
+            "mtime_ns": 1795714837560247962,
+            "ctime_ns": 1795714837560247962,
+            "stable_read": true
+          },
+          "recommend.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/recommend.py",
+            "sha256": "dabaf3d63380a83a11281f0a0e5bbf217dd998d36d84218aeb2dbd2ad7e23cce",
+            "bytes": 11904,
+            "mtime_ns": 1795714837560423879,
+            "ctime_ns": 1795714837560423879,
+            "stable_read": true
+          },
+          "suggest.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/suggest.py",
+            "sha256": "c82f755dce80659db8440a454c0986cf654daa7edc6c87aebaf013f41511dbf7",
+            "bytes": 14418,
+            "mtime_ns": 1795714837560616547,
+            "ctime_ns": 1795714837560616547,
+            "stable_read": true
+          },
+          "understand.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/understand.py",
+            "sha256": "96b5a65d76054efbff9d6220f8411254deeb6589fe846baad986da3a7b6c52fd",
+            "bytes": 47125,
+            "mtime_ns": 1795714837560838631,
+            "ctime_ns": 1795714837560838631,
+            "stable_read": true
+          },
+          "validate_feed.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/validate_feed.py",
+            "sha256": "d002d66678eef6a18474a7dba1da462d3115ea298d7f549228a93272da027d9c",
+            "bytes": 779,
+            "mtime_ns": 1795714837561016382,
+            "ctime_ns": 1795714837561016382,
+            "stable_read": true
+          }
+        },
+        "knowledge": {
+          "aliases.yaml": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/knowledge/aliases.yaml",
+            "sha256": "9ccb3701532c0864ff9ec465b3b7dcc0a46d486f950a27012579b3e8ba11dfbf",
+            "bytes": 24798,
+            "mtime_ns": 1795714837539745836,
+            "ctime_ns": 1795714837539745836,
+            "stable_read": true
+          },
+          "intents.yaml": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/knowledge/intents.yaml",
+            "sha256": "0b3410e37848a08a01c09200bb1d0112a6c4139c608e0250115e0b5a4bfa6d92",
+            "bytes": 7180,
+            "mtime_ns": 1795714837540064628,
+            "ctime_ns": 1795714837540064628,
+            "stable_read": true
+          },
+          "prices.json": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/knowledge/prices.json",
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "bytes": 3,
+            "mtime_ns": 1795714837540323046,
+            "ctime_ns": 1795714837540323046,
+            "stable_read": true
+          },
+          "promos.json": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/knowledge/promos.json",
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "bytes": 3,
+            "mtime_ns": 1795714837540536089,
+            "ctime_ns": 1795714837540536089,
+            "stable_read": true
+          },
+          "relations.yaml": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/knowledge/relations.yaml",
+            "sha256": "470745eaa3bd94439ae566027aa0950e7a5b85cf423f587140c1c26828c715d3",
+            "bytes": 18131,
+            "mtime_ns": 1795714837540789215,
+            "ctime_ns": 1795714837540789215,
+            "stable_read": true
+          },
+          "sources.md": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/knowledge/sources.md",
+            "sha256": "895d7db3bc00e08b661c6cc455446cb7001088c444ec237c8627c2488beab17d",
+            "bytes": 9681,
+            "mtime_ns": 1795714837541173508,
+            "ctime_ns": 1795714837541173508,
+            "stable_read": true
+          }
+        },
+        "configuration": {
+          "pyproject.toml": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/pyproject.toml",
+            "sha256": "fcbcbe040a5597e9e1fc2699453f9a587463ac8b1ba7ef98da77d26fcac148aa",
+            "bytes": 735,
+            "mtime_ns": 1795714837541519385,
+            "ctime_ns": 1795714837541519385,
+            "stable_read": true
+          },
+          "uv.lock": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/uv.lock",
+            "sha256": "586800279ba9475ea1276fdac4a231f1fcac5dffeb5718dc7ec0886235257ead",
+            "bytes": 137155,
+            "mtime_ns": 1795714837590523586,
+            "ctime_ns": 1795714837590523586,
+            "stable_read": true
+          }
+        }
+      },
+      "sha256": {
+        "catalogue": "defbe12e65cb4a719065c72a189a804f988e5b0bbfba538d442dc8476f0c628a",
+        "runtime": "2a910737238a9343764ad2871e687c056ddaace2437ca1ba112a86757ac03789",
+        "knowledge": "cdd869bc5a45bb4af1095ff8eb832bf67b61d2bf9c1a832341d4c9591c34edf2",
+        "configuration": "b91409a18d47fe64c9b624ff017f592c84780d8ab18e02316ef8480cbe046d1b"
+      },
+      "index_generation": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/data/catalogue-name-sample/index",
+      "knowledge_path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/knowledge"
+    },
+    "after": {
+      "files": {
+        "catalogue": {
+          "products.json": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/data/catalogue-name-sample/index/products.json",
+            "sha256": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+            "bytes": 417135612,
+            "mtime_ns": 1795714934082366654,
+            "ctime_ns": 1795714934082412445,
+            "stable_read": true
+          },
+          "search.sqlite3": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/data/catalogue-name-sample/index/search.sqlite3",
+            "sha256": "68f6deaae6e917a30c1e9ddffeb55a0606e08544b29d4f10b3d57925c89b04c6",
+            "bytes": 7483392,
+            "mtime_ns": 1795714934265801744,
+            "ctime_ns": 1795714934265825952,
+            "stable_read": true
+          },
+          "metadata.json": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/data/catalogue-name-sample/index/metadata.json",
+            "sha256": "9802bf329bbd46a135651d55b30c69b2efd4e511e309c9312bc480614e61c7ef",
+            "bytes": 800,
+            "mtime_ns": 1795714934269435676,
+            "ctime_ns": 1795714934269445592,
+            "stable_read": true
+          }
+        },
+        "runtime": {
+          "__init__.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/__init__.py",
+            "sha256": "792c044530a91f1c245b21a64e2ca7dc0426507a91bd6ec0f7002e55d4a55be4",
+            "bytes": 431,
+            "mtime_ns": 1795714837555665443,
+            "ctime_ns": 1795714837555665443,
+            "stable_read": true
+          },
+          "analytics.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/analytics.py",
+            "sha256": "04c671f887a15c9c406f265aa580f8c32d978292ff3bb44d06a4246ec13a972b",
+            "bytes": 27371,
+            "mtime_ns": 1795714837555770568,
+            "ctime_ns": 1795714837555770568,
+            "stable_read": true
+          },
+          "api.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/api.py",
+            "sha256": "09fa8c33c69471a26336597361a578a164d763340acd7629b72b0c9304fd0bdd",
+            "bytes": 7791,
+            "mtime_ns": 1795714837555908027,
+            "ctime_ns": 1795714837555908027,
+            "stable_read": true
+          },
+          "audit_reachability.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/audit_reachability.py",
+            "sha256": "fea4973c088fc41bc84d599958eaa3d251f5ac19872095521abec744a96b4f12",
+            "bytes": 14839,
+            "mtime_ns": 1795714837556026194,
+            "ctime_ns": 1795714837556026194,
+            "stable_read": true
+          },
+          "badges.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/badges.py",
+            "sha256": "a339b1e1cbf20119cb04dcac5d3ecea53d5d460ee735d26fd06e1f90ca0fa05e",
+            "bytes": 17341,
+            "mtime_ns": 1795714837556126862,
+            "ctime_ns": 1795714837556126862,
+            "stable_read": true
+          },
+          "baseline.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/baseline.py",
+            "sha256": "109d9ec5a3e80828069022a400397c37ae488c97df12c0582258559491437eb4",
+            "bytes": 8941,
+            "mtime_ns": 1795714837557282533,
+            "ctime_ns": 1795714837557282533,
+            "stable_read": true
+          },
+          "baseline_cache.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/baseline_cache.py",
+            "sha256": "20cf839d11d7ec0366bc3147a1b556b650b2b54d7db5875c9a606bccc364ffc4",
+            "bytes": 5095,
+            "mtime_ns": 1795714837557384117,
+            "ctime_ns": 1795714837557384117,
+            "stable_read": true
+          },
+          "bench.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/bench.py",
+            "sha256": "a1e0b8b3aa0a815c4e072780a0c3e128b34a29c22ac08e6cfb45c39bc6b8b5b6",
+            "bytes": 7705,
+            "mtime_ns": 1795714837557502992,
+            "ctime_ns": 1795714837557502992,
+            "stable_read": true
+          },
+          "build.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/build.py",
+            "sha256": "d4f0c3b44f76dd7c6c7c3301b0c5dd624936a34e811cd71c584ccb9c8e08c771",
+            "bytes": 8715,
+            "mtime_ns": 1795714837557642868,
+            "ctime_ns": 1795714837557642868,
+            "stable_read": true
+          },
+          "catalog_audit.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/catalog_audit.py",
+            "sha256": "76fb08ab95ef251ce9ba72d0cdf450b43e8d8ab645be6277b0c32f5466c420ab",
+            "bytes": 15657,
+            "mtime_ns": 1795714837557769118,
+            "ctime_ns": 1795714837557769118,
+            "stable_read": true
+          },
+          "compare_reports.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/compare_reports.py",
+            "sha256": "3aa701110bf293837a6a973dbb20ba6f16f3fca3e8fd504d11728119def09947",
+            "bytes": 15260,
+            "mtime_ns": 1795714837557952744,
+            "ctime_ns": 1795714837557952744,
+            "stable_read": true
+          },
+          "demo.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/demo.py",
+            "sha256": "547cfcbac893c09c7056967eaeb4969108a81a7e1076c134460e6e31ed1bffca",
+            "bytes": 2275,
+            "mtime_ns": 1795714837558025953,
+            "ctime_ns": 1795714837558025953,
+            "stable_read": true
+          },
+          "effect.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/effect.py",
+            "sha256": "d2f6e95db9cf317d03d78f69da7e1ed382485df78f49ea917a877ee604b26543",
+            "bytes": 8613,
+            "mtime_ns": 1795714837558151161,
+            "ctime_ns": 1795714837558151161,
+            "stable_read": true
+          },
+          "eval.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/eval.py",
+            "sha256": "d0336af9497f6ebd5e0bcd1b535a0ef6e08fb3334da1159cb06c7fac5afb5524",
+            "bytes": 24192,
+            "mtime_ns": 1795714837558245704,
+            "ctime_ns": 1795714837558245704,
+            "stable_read": true
+          },
+          "event_analytics.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/event_analytics.py",
+            "sha256": "d0405ce27e0fcee7987fd12d9b89fc6cc0f241062e2f999ae117fcfaa0d279ee",
+            "bytes": 10901,
+            "mtime_ns": 1795714837558448996,
+            "ctime_ns": 1795714837558448996,
+            "stable_read": true
+          },
+          "events.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/events.py",
+            "sha256": "10e20b7548579752c5ada66068860b1d7c494db541f1eeeb55d80b819817d438",
+            "bytes": 9251,
+            "mtime_ns": 1795714837558628830,
+            "ctime_ns": 1795714837558628830,
+            "stable_read": true
+          },
+          "explore_knowledge.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/explore_knowledge.py",
+            "sha256": "e44cbd08cdbe2fbc9b8aea0f90f47c30e9bcaa8b26b24adff216190c88a9a775",
+            "bytes": 9903,
+            "mtime_ns": 1795714837558818248,
+            "ctime_ns": 1795714837558818248,
+            "stable_read": true
+          },
+          "export_session.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/export_session.py",
+            "sha256": "3bd410cd3211b174e50a4eba19de2364e8a8738e4774399abd9abd788b0d61c7",
+            "bytes": 16412,
+            "mtime_ns": 1795714837558966373,
+            "ctime_ns": 1795714837558966373,
+            "stable_read": true
+          },
+          "feed.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/feed.py",
+            "sha256": "6034e18304f3235d949ca5c57e19ca2841c7fccfd48fcffcc827261ca3be64a0",
+            "bytes": 6415,
+            "mtime_ns": 1795714837559085249,
+            "ctime_ns": 1795714837559085249,
+            "stable_read": true
+          },
+          "inspect_product.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/inspect_product.py",
+            "sha256": "a819e91540fd4363bfc6ab1f71a0171695188681ca7fd3dcc352bb6cd6a22cd9",
+            "bytes": 10137,
+            "mtime_ns": 1795714837559216416,
+            "ctime_ns": 1795714837559216416,
+            "stable_read": true
+          },
+          "knowledge.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/knowledge.py",
+            "sha256": "98182b1e838fd39218adf0818aebf86159af259fae8686f33d859be1c0ba04f7",
+            "bytes": 4336,
+            "mtime_ns": 1795714837559747085,
+            "ctime_ns": 1795714837559747085,
+            "stable_read": true
+          },
+          "metrics.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/metrics.py",
+            "sha256": "ab6b0ff3a6dd7df1f8c1084e3beb87137a4ca6c07db598ae1e5dec6d5eb63fcb",
+            "bytes": 13788,
+            "mtime_ns": 1795714837559903502,
+            "ctime_ns": 1795714837559903502,
+            "stable_read": true
+          },
+          "models.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/models.py",
+            "sha256": "c3723d587994b8188c6610137556f6d9ca17d0dfd57b8bd32f418af487d962db",
+            "bytes": 2878,
+            "mtime_ns": 1795714837559988086,
+            "ctime_ns": 1795714837559988086,
+            "stable_read": true
+          },
+          "normalize.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/normalize.py",
+            "sha256": "158ff1fe255339bbc3e517c82f772dc1cb66d99b15110d2efb1522f6041a224c",
+            "bytes": 2809,
+            "mtime_ns": 1795714837560071336,
+            "ctime_ns": 1795714837560071336,
+            "stable_read": true
+          },
+          "rank.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/rank.py",
+            "sha256": "8f2c33924c1267f910d5dcf82bb4de06ae7926dd5a6c807e31efe6b585a96e0c",
+            "bytes": 32284,
+            "mtime_ns": 1795714837560247962,
+            "ctime_ns": 1795714837560247962,
+            "stable_read": true
+          },
+          "recommend.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/recommend.py",
+            "sha256": "dabaf3d63380a83a11281f0a0e5bbf217dd998d36d84218aeb2dbd2ad7e23cce",
+            "bytes": 11904,
+            "mtime_ns": 1795714837560423879,
+            "ctime_ns": 1795714837560423879,
+            "stable_read": true
+          },
+          "suggest.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/suggest.py",
+            "sha256": "c82f755dce80659db8440a454c0986cf654daa7edc6c87aebaf013f41511dbf7",
+            "bytes": 14418,
+            "mtime_ns": 1795714837560616547,
+            "ctime_ns": 1795714837560616547,
+            "stable_read": true
+          },
+          "understand.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/understand.py",
+            "sha256": "96b5a65d76054efbff9d6220f8411254deeb6589fe846baad986da3a7b6c52fd",
+            "bytes": 47125,
+            "mtime_ns": 1795714837560838631,
+            "ctime_ns": 1795714837560838631,
+            "stable_read": true
+          },
+          "validate_feed.py": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/src/search/validate_feed.py",
+            "sha256": "d002d66678eef6a18474a7dba1da462d3115ea298d7f549228a93272da027d9c",
+            "bytes": 779,
+            "mtime_ns": 1795714837561016382,
+            "ctime_ns": 1795714837561016382,
+            "stable_read": true
+          }
+        },
+        "knowledge": {
+          "aliases.yaml": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/knowledge/aliases.yaml",
+            "sha256": "9ccb3701532c0864ff9ec465b3b7dcc0a46d486f950a27012579b3e8ba11dfbf",
+            "bytes": 24798,
+            "mtime_ns": 1795714837539745836,
+            "ctime_ns": 1795714837539745836,
+            "stable_read": true
+          },
+          "intents.yaml": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/knowledge/intents.yaml",
+            "sha256": "0b3410e37848a08a01c09200bb1d0112a6c4139c608e0250115e0b5a4bfa6d92",
+            "bytes": 7180,
+            "mtime_ns": 1795714837540064628,
+            "ctime_ns": 1795714837540064628,
+            "stable_read": true
+          },
+          "prices.json": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/knowledge/prices.json",
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "bytes": 3,
+            "mtime_ns": 1795714837540323046,
+            "ctime_ns": 1795714837540323046,
+            "stable_read": true
+          },
+          "promos.json": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/knowledge/promos.json",
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "bytes": 3,
+            "mtime_ns": 1795714837540536089,
+            "ctime_ns": 1795714837540536089,
+            "stable_read": true
+          },
+          "relations.yaml": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/knowledge/relations.yaml",
+            "sha256": "470745eaa3bd94439ae566027aa0950e7a5b85cf423f587140c1c26828c715d3",
+            "bytes": 18131,
+            "mtime_ns": 1795714837540789215,
+            "ctime_ns": 1795714837540789215,
+            "stable_read": true
+          },
+          "sources.md": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/knowledge/sources.md",
+            "sha256": "895d7db3bc00e08b661c6cc455446cb7001088c444ec237c8627c2488beab17d",
+            "bytes": 9681,
+            "mtime_ns": 1795714837541173508,
+            "ctime_ns": 1795714837541173508,
+            "stable_read": true
+          }
+        },
+        "configuration": {
+          "pyproject.toml": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/pyproject.toml",
+            "sha256": "fcbcbe040a5597e9e1fc2699453f9a587463ac8b1ba7ef98da77d26fcac148aa",
+            "bytes": 735,
+            "mtime_ns": 1795714837541519385,
+            "ctime_ns": 1795714837541519385,
+            "stable_read": true
+          },
+          "uv.lock": {
+            "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/uv.lock",
+            "sha256": "586800279ba9475ea1276fdac4a231f1fcac5dffeb5718dc7ec0886235257ead",
+            "bytes": 137155,
+            "mtime_ns": 1795714837590523586,
+            "ctime_ns": 1795714837590523586,
+            "stable_read": true
+          }
+        }
+      },
+      "sha256": {
+        "catalogue": "defbe12e65cb4a719065c72a189a804f988e5b0bbfba538d442dc8476f0c628a",
+        "runtime": "2a910737238a9343764ad2871e687c056ddaace2437ca1ba112a86757ac03789",
+        "knowledge": "cdd869bc5a45bb4af1095ff8eb832bf67b61d2bf9c1a832341d4c9591c34edf2",
+        "configuration": "b91409a18d47fe64c9b624ff017f592c84780d8ab18e02316ef8480cbe046d1b"
+      },
+      "index_generation": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/data/catalogue-name-sample/index",
+      "knowledge_path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/knowledge"
+    }
+  },
+  "environment": {
+    "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "platform": "macOS-26.3.1-arm64-arm-64bit-Mach-O",
+    "dependencies": {
+      "lxml": "6.1.3",
+      "rapidfuzz": "3.14.6",
+      "pymorphy3": "2.0.6",
+      "pymorphy3-dicts-ru": "2.4.417150.4580142",
+      "PyYAML": "6.0.4"
+    }
+  },
+  "catalogue": {
+    "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1256-e2-a1/data/catalogue-name-sample/index",
+    "population_kind": "unspecified",
+    "products": 12538,
+    "variants": 136040,
+    "build_metadata": {
+      "products": 12538,
+      "variants": 136040,
+      "products_by_type": {
+        "софт": 4413,
+        "электроника": 8125
+      },
+      "source_bytes": 291988701,
+      "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+      "source": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1249-e2-a1/data/t1249/feed.xml",
+      "catalog_date": "2026-11-25 14:12",
+      "elapsed_seconds": 49.4322934160009,
+      "peak_rss_bytes": 1593524224,
+      "fts_weights": [
+        0.0,
+        10.0,
+        5.0,
+        3.0,
+        2.0,
+        1.0
+      ],
+      "knowledge": {
+        "path": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1249-e2-a1/knowledge/aliases.yaml",
+        "status": "loaded",
+        "aliases_available": true,
+        "alias_count": 26,
+        "indexed_alias_count": 27
+      }
+    },
+    "name_collision_groups": {
+      "Adobe Premiere Pro": [
+        "group:274408",
+        "group:580"
+      ],
+      "Aspose GroupDocs.Redaction": [
+        "group:188210",
+        "group:210136"
+      ],
+      "Buro Витая пара cat5E": [
+        "url:https://store.softline.ru/buro/bu-cca-050-334937/",
+        "url:https://store.softline.ru/buro/bu-cop-042-339875/",
+        "url:https://store.softline.ru/buro/bu-cop-045-339876/",
+        "url:https://store.softline.ru/buro/bu-cop-048-339877/",
+        "url:https://store.softline.ru/buro/bu-cop-050-342634/"
+      ],
+      "Canon Pixma G3410": [
+        "url:https://store.softline.ru/canon/2315c009-146454/",
+        "url:https://store.softline.ru/canon/2315c009-516392/"
+      ],
+      "Canon i-Sensys LBP6030B": [
+        "url:https://store.softline.ru/canon/1514408-424053/",
+        "url:https://store.softline.ru/canon/8468b006-3484b002-424054/",
+        "url:https://store.softline.ru/canon/8468b006-93868/"
+      ],
+      "Canon i-Sensys MF3010": [
+        "url:https://store.softline.ru/canon/1514394-424046/",
+        "url:https://store.softline.ru/canon/1578784-424048/",
+        "url:https://store.softline.ru/canon/5252b004-3484b002-424047/",
+        "url:https://store.softline.ru/canon/5252b004-525772/",
+        "url:https://store.softline.ru/canon/5252b004-93858/"
+      ],
+      "Canon imageClass LBP6030": [
+        "url:https://store.softline.ru/canon/8468b008-424058/",
+        "url:https://store.softline.ru/canon/8468b008-514198/"
+      ],
+      "Epson M3170": [
+        "url:https://store.softline.ru/epson/c11cg92501-427522/",
+        "url:https://store.softline.ru/epson/c11cg92501-c11cg92508-460166/"
+      ],
+      "HP Inc. Color LaserJet 150a": [
+        "url:https://store.softline.ru/hp/4zb94a-312024/",
+        "url:https://store.softline.ru/hp/4zb94a-423644/",
+        "url:https://store.softline.ru/hp/4zb94a-526840/",
+        "url:https://store.softline.ru/hp/4zb94a-b19-370309/"
+      ],
+      "HP Inc. Color LaserJet 150nw": [
+        "url:https://store.softline.ru/hp/4zb95a-423688/",
+        "url:https://store.softline.ru/hp/4zb95a-515664/",
+        "url:https://store.softline.ru/hp/4zb95a-533783/"
+      ],
+      "HP Inc. Color LaserJet Pro 4303FDW": [
+        "url:https://store.softline.ru/hp/5hh67a-508755/",
+        "url:https://store.softline.ru/hp/5hh67a-b19-461045/"
+      ],
+      "HP Inc. Designjet T1700": [
+        "url:https://store.softline.ru/hp/1vd87a-194387/",
+        "url:https://store.softline.ru/hp/w6b55a-173291/",
+        "url:https://store.softline.ru/hp/w6b55a-b19-146599/"
+      ],
+      "HP Inc. Designjet T230": [
+        "url:https://store.softline.ru/hp/5hb07a-329975/",
+        "url:https://store.softline.ru/hp/5hb07a-b19-338195/",
+        "url:https://store.softline.ru/hp/5hb07d-516421/"
+      ],
+      "HP Inc. Designjet T630": [
+        "url:https://store.softline.ru/hp/5hb09a-329976/",
+        "url:https://store.softline.ru/hp/5hb09a-5hb09d-508756/",
+        "url:https://store.softline.ru/hp/5hb11a-334848/",
+        "url:https://store.softline.ru/hp/5hb11a-5hb11d-506465/"
+      ],
+      "HP Inc. LaserJet Enterprise M430f": [
+        "url:https://store.softline.ru/hp/3pz55a-428924/",
+        "url:https://store.softline.ru/hp/3pz55a-538502/"
+      ],
+      "HP Inc. LaserJet Enterprise M528dn": [
+        "url:https://store.softline.ru/hp/1pv64a-423685/",
+        "url:https://store.softline.ru/hp/1pv64a-515663/",
+        "url:https://store.softline.ru/hp/1pv64a-b19-321361/"
+      ],
+      "HP Inc. LaserJet Enterprise M712dn": [
+        "url:https://store.softline.ru/hp/cf236a-535596/",
+        "url:https://store.softline.ru/hp/cf236a-b19-93696/"
+      ],
+      "HP Inc. LaserJet M111a": [
+        "url:https://store.softline.ru/hp/7md67a-423695/",
+        "url:https://store.softline.ru/hp/7md67a-513984/"
+      ],
+      "HP Inc. LaserJet M111w": [
+        "url:https://store.softline.ru/hp/7md68a-423674/",
+        "url:https://store.softline.ru/hp/7md68a-b19-374499/"
+      ],
+      "HP Inc. LaserJet M236d": [
+        "url:https://store.softline.ru/hp/9yf94a-513998/",
+        "url:https://store.softline.ru/hp/9yf94a-b19-387158/"
+      ],
+      "HP Inc. LaserJet M236sdn": [
+        "url:https://store.softline.ru/hp/9yg08a-423693/",
+        "url:https://store.softline.ru/hp/9yg08a-b19-451512/"
+      ],
+      "HP Inc. LaserJet Pro 4103fdw": [
+        "url:https://store.softline.ru/hp/2z629a-443439/",
+        "url:https://store.softline.ru/hp/2z629a-514001/"
+      ],
+      "HP Inc. LaserJet Pro M255dw": [
+        "url:https://store.softline.ru/hp/7kw64a-344489/",
+        "url:https://store.softline.ru/hp/7kw64a-b19-450734/"
+      ],
+      "HP Inc. LaserJet Pro M443nda": [
+        "url:https://store.softline.ru/hp/8af72a-423683/",
+        "url:https://store.softline.ru/hp/8af72a-b19-449694/"
+      ],
+      "IP-телефон Dinstar C60U(P)": [
+        "url:https://store.softline.ru/dinstar/c60u-535862/",
+        "url:https://store.softline.ru/dinstar/c60up-535860/"
+      ],
+      "IP-телефон FANVIL H3": [
+        "url:https://store.softline.ru/fanvil/h3-515873/",
+        "url:https://store.softline.ru/fanvil/h3-515874/"
+      ],
+      "IP-телефон FANVIL H4": [
+        "url:https://store.softline.ru/fanvil/h4-530787/",
+        "url:https://store.softline.ru/fanvil/h4-539316/"
+      ],
+      "IP-телефон FANVIL H4W": [
+        "url:https://store.softline.ru/fanvil/h4w-531662/",
+        "url:https://store.softline.ru/fanvil/h4w-531677/"
+      ],
+      "IP-телефон FANVIL H603W": [
+        "url:https://store.softline.ru/fanvil/h603w-531661/",
+        "url:https://store.softline.ru/fanvil/h603w-531668/"
+      ],
+      "IP-телефон FANVIL V60P": [
+        "url:https://store.softline.ru/fanvil/v60p-531659/",
+        "url:https://store.softline.ru/fanvil/v60p-533793/"
+      ],
+      "IP-телефон FANVIL V60W": [
+        "url:https://store.softline.ru/fanvil/v60w-531663/",
+        "url:https://store.softline.ru/fanvil/v60w-535259/"
+      ],
+      "IP-телефон FANVIL V61G": [
+        "url:https://store.softline.ru/fanvil/v61g-480663/",
+        "url:https://store.softline.ru/fanvil/v61g-531669/"
+      ],
+      "IP-телефон FANVIL V61W": [
+        "url:https://store.softline.ru/fanvil/v61w-480662/",
+        "url:https://store.softline.ru/fanvil/v61w-529114/"
+      ],
+      "IP-телефон FANVIL V62G": [
+        "url:https://store.softline.ru/fanvil/v62g-529795/",
+        "url:https://store.softline.ru/fanvil/v62g-532076/",
+        "url:https://store.softline.ru/fanvil/v62g-white-480638/"
+      ],
+      "IP-телефон FANVIL V62W": [
+        "url:https://store.softline.ru/fanvil/v62w-480657/",
+        "url:https://store.softline.ru/fanvil/v62w-531658/"
+      ],
+      "IP-телефон FANVIL V65": [
+        "url:https://store.softline.ru/fanvil/v65-518727/",
+        "url:https://store.softline.ru/fanvil/v65-531674/"
+      ],
+      "IP-телефон Flyingvoice P11(G/P)": [
+        "url:https://store.softline.ru/flyingvoice/p11-538195/",
+        "url:https://store.softline.ru/flyingvoice/p11g-535870/",
+        "url:https://store.softline.ru/flyingvoice/p11p-535867/"
+      ],
+      "IP-телефон Flyingvoice P22 (P/G)": [
+        "url:https://store.softline.ru/flyingvoice/p22g-535871/",
+        "url:https://store.softline.ru/flyingvoice/p22p-535864/"
+      ],
+      "IP-телефон Grandstream Телефон IP GRP-2612": [
+        "url:https://store.softline.ru/grandstream/grp-2612-371996/",
+        "url:https://store.softline.ru/grandstream/grp-2612p-371994/"
+      ],
+      "IP-телефон Yealink SIP-T30P": [
+        "url:https://store.softline.ru/yealink/sip-t30p-447886/",
+        "url:https://store.softline.ru/yealink/sip-t30p-493539/",
+        "url:https://store.softline.ru/yealink/sip-t30p-515912/",
+        "url:https://store.softline.ru/yealink/sip-t30p-without-psu-472628/"
+      ],
+      "IP-телефон Yealink SIP-T31": [
+        "url:https://store.softline.ru/yealink/sip-t31-466791/",
+        "url:https://store.softline.ru/yealink/sip-t31p-466790/",
+        "url:https://store.softline.ru/yealink/sip-t31p-light-gray-466792/"
+      ],
+      "IP-телефон Yealink SIP-T31P": [
+        "url:https://store.softline.ru/yealink/sip-t31p-526749/",
+        "url:https://store.softline.ru/yealink/sip-t31p-without-psu-472629/"
+      ],
+      "IP-телефон Yealink SIP-T31W": [
+        "url:https://store.softline.ru/yealink/sip-t31w-466793/",
+        "url:https://store.softline.ru/yealink/sip-t31w-527837/"
+      ],
+      "IP-телефон Yealink SIP-T33G": [
+        "url:https://store.softline.ru/yealink/sip-t33g-466861/",
+        "url:https://store.softline.ru/yealink/sip-t33g-526759/"
+      ],
+      "IP-телефон Yealink SIP-T58W": [
+        "url:https://store.softline.ru/yealink/sip-t58w-472633/",
+        "url:https://store.softline.ru/yealink/sip-t58w-with-camera-472632/"
+      ],
+      "IP-телефон Yealink SIP-T58W Pro": [
+        "url:https://store.softline.ru/yealink/sip-t58w-pro-472630/",
+        "url:https://store.softline.ru/yealink/sip-t58w-pro-with-camera-472631/"
+      ],
+      "IP-телефон для Call-центра FANVIL V64": [
+        "url:https://store.softline.ru/fanvil/v64-411721/",
+        "url:https://store.softline.ru/fanvil/v64-515875/"
+      ],
+      "PANTUM BP5100DN": [
+        "url:https://store.softline.ru/pantum/bp5100dn-363879/",
+        "url:https://store.softline.ru/pantum/bp5100dn-526648/"
+      ],
+      "PANTUM CP1100DN": [
+        "url:https://store.softline.ru/pantum/cp1100dn-432502/",
+        "url:https://store.softline.ru/pantum/cp1100dn-533546/"
+      ],
+      "PANTUM M6550NW": [
+        "url:https://store.softline.ru/pantum/m6550nw-372649/",
+        "url:https://store.softline.ru/pantum/m6550nw-526653/"
+      ],
+      "PANTUM P3020D": [
+        "url:https://store.softline.ru/pantum/p3020d-370569/",
+        "url:https://store.softline.ru/pantum/p3020d-526637/"
+      ],
+      "PICASO 3D Нагревательный блок в сборе 400": [
+        "url:https://store.softline.ru/picaso/picaso-2-469812/",
+        "url:https://store.softline.ru/picaso/picaso-3-469813/"
+      ],
+      "POS-аксессуар NEWLAND Зарядное устройство для MT93": [
+        "url:https://store.softline.ru/newland/nls-mcd9350-01-497685/",
+        "url:https://store.softline.ru/newland/nls-mcd9350-4b-497687/"
+      ],
+      "POS-аксессуар NEWLAND Зарядное устройство для N7": [
+        "url:https://store.softline.ru/newland/nls-cdn7-4b-497697/",
+        "url:https://store.softline.ru/newland/nls-cdn7-c-highv-497674/"
+      ],
+      "POS-аксессуар NEWLAND Пистолетная рукоять": [
+        "url:https://store.softline.ru/newland/nls-pg6750-01-497695/",
+        "url:https://store.softline.ru/newland/nls-pg93-01-497676/"
+      ],
+      "Powercom Power Cord": [
+        "url:https://store.softline.ru/powercom/cable-iec-320-c14-to-c5-237876/",
+        "url:https://store.softline.ru/powercom/scut-237878/"
+      ],
+      "Rack-сервер DEPO Storm 3470E2A": [
+        "url:https://store.softline.ru/depo/3470e2a-6-467607/",
+        "url:https://store.softline.ru/depo/3470e2a-7-467608/",
+        "url:https://store.softline.ru/depo/3470e2a-8-467609/"
+      ],
+      "Rack-сервер DEPO Storm 3470S2A": [
+        "url:https://store.softline.ru/depo/3470s2a-1-438239/",
+        "url:https://store.softline.ru/depo/3470s2a-2-438240/",
+        "url:https://store.softline.ru/depo/3470s2a-3-438241/"
+      ],
+      "Rack-сервер DEPO Storm 3470Z1A": [
+        "url:https://store.softline.ru/depo/3470z1a-4-467610/",
+        "url:https://store.softline.ru/depo/depo-storm-3470z1a-528225/"
+      ],
+      "Ricoh IM C2010": [
+        "url:https://store.softline.ru/ricoh/419345-463966/",
+        "url:https://store.softline.ru/ricoh/419345-526864/"
+      ],
+      "SIP-DECT телефон Gigaset 550, 2 трубки": [
+        "url:https://store.softline.ru/gigaset/s30852-h3001-r604-489836/",
+        "url:https://store.softline.ru/gigaset/s30852-h3001-r604-509105/"
+      ],
+      "SIP-DECT телефон Gigaset 550A, 2 трубки , автоответчик": [
+        "url:https://store.softline.ru/gigaset/s30852-h3021-s204-509106/",
+        "url:https://store.softline.ru/gigaset/s30852-h3037-r104-489832/",
+        "url:https://store.softline.ru/gigaset/s30852-h3037-r104-530995/"
+      ],
+      "SIP-DECT телефон Panasonic TG1611": [
+        "url:https://store.softline.ru/panasonic/kx-tg1611ruh-462353/",
+        "url:https://store.softline.ru/panasonic/kx-tg1611ruw-530993/"
+      ],
+      "SIP-DECT телефон Panasonic TG1711": [
+        "url:https://store.softline.ru/panasonic/kx-tg1711rub-532036/",
+        "url:https://store.softline.ru/panasonic/kx-tg1711ruw-532037/"
+      ],
+      "SIP-DECT телефон Panasonic TG2512, 2 трубки": [
+        "url:https://store.softline.ru/panasonic/kx-tg2512ru1-537901/",
+        "url:https://store.softline.ru/panasonic/kx-tg2512ru2-465395/"
+      ],
+      "SIP-DECT телефон Panasonic TGB610RUB": [
+        "url:https://store.softline.ru/panasonic/kx-tgb610rub-470008/",
+        "url:https://store.softline.ru/panasonic/kx-tgb610rur-470007/"
+      ],
+      "USB-концентратор DIGMA DHUB-4USB-AC": [
+        "url:https://store.softline.ru/digma/dhub-4usb-ac-2-0-482695/",
+        "url:https://store.softline.ru/digma/dhub-4usb-ac-3-0-482696/"
+      ],
+      "USB-концентратор DIGMA DHUB-4USB-C": [
+        "url:https://store.softline.ru/digma/dhub-4usb-c-2-0-482690/",
+        "url:https://store.softline.ru/digma/dhub-4usb-c-3-0-482691/"
+      ],
+      "USB-концентратор DIGMA HUB-3U3.0С-UC-G": [
+        "url:https://store.softline.ru/digma/hub-3u3-0-uc-g-348453/",
+        "url:https://store.softline.ru/digma/hub-4u3-0-uc-s-340412/"
+      ],
+      "VMIX": [
+        "group:122127",
+        "group:168648"
+      ],
+      "WINE@Etersoft": [
+        "group:299098",
+        "group:47011"
+      ],
+      "Wi-Fi роутер ASUS BD4": [
+        "url:https://store.softline.ru/asus/bd4-w-1-pk-491472/",
+        "url:https://store.softline.ru/asus/bd4-w-2-pk-491471/",
+        "url:https://store.softline.ru/asus/bd4-w-3-pk-491470/"
+      ],
+      "Wi-Fi роутер ASUS RT-BE86U": [
+        "url:https://store.softline.ru/asus/90ig08w0-mo9a0v-488112/",
+        "url:https://store.softline.ru/asus/rt-be86u-489689/"
+      ],
+      "Wi-Fi роутер ASUS RT-N12E": [
+        "url:https://store.softline.ru/asus/90-ig29002m03-3pa0-498094/",
+        "url:https://store.softline.ru/asus/rt-n12e-424283/"
+      ],
+      "Wi-Fi роутер CUDY M1200": [
+        "url:https://store.softline.ru/cudy/m1200-1-pack-535577/",
+        "url:https://store.softline.ru/cudy/m1200-2-pack-535344/"
+      ],
+      "Wi-Fi роутер CUDY M1300": [
+        "url:https://store.softline.ru/cudy/m1300-1-pack-535346/",
+        "url:https://store.softline.ru/cudy/m1300-2-pack-535347/"
+      ],
+      "Wi-Fi роутер CUDY M1500": [
+        "url:https://store.softline.ru/cudy/m1500-1-pack-519614/",
+        "url:https://store.softline.ru/cudy/m1500-2-pack-519613/",
+        "url:https://store.softline.ru/cudy/m1500-3-pack-519612/"
+      ],
+      "Wi-Fi роутер CUDY M3000": [
+        "url:https://store.softline.ru/cudy/m3000-2-pack-535568/",
+        "url:https://store.softline.ru/cudy/m3000-3-pack-535569/"
+      ],
+      "Wi-Fi роутер MikroTik RB952UI-5AC2ND": [
+        "url:https://store.softline.ru/mikrotik/rb952ui-5ac2nd-370352/",
+        "url:https://store.softline.ru/mikrotik/rb952ui-5ac2nd-tc-233393/"
+      ],
+      "Wi-Fi роутер TP-LINK Deco X50": [
+        "url:https://store.softline.ru/tp-link/deco-x50-1-pack-399999/",
+        "url:https://store.softline.ru/tp-link/deco-x50-outdoor-1-pack-421511/"
+      ],
+      "Xerox VersaLink C7000": [
+        "url:https://store.softline.ru/xerox/c7000v-dn-172200/",
+        "url:https://store.softline.ru/xerox/c7000v-n-235726/"
+      ],
+      "Xerox WorkCentre 3025": [
+        "url:https://store.softline.ru/xerox/3025v-bi-235728/",
+        "url:https://store.softline.ru/xerox/3025v-ni-253821/"
+      ],
+      "Адаптер Wi-Fi ASUS PCE-AX1800": [
+        "url:https://store.softline.ru/asus/90ig07a0-mo0b00-498317/",
+        "url:https://store.softline.ru/asus/pce-ax1800-426210/"
+      ],
+      "Адаптер Wi-Fi ASUS USB-AX55 NANO": [
+        "url:https://store.softline.ru/asus/90ig06x0-mo0b00-485871/",
+        "url:https://store.softline.ru/asus/usb-ax55-nano-424280/"
+      ],
+      "Аккумулятор для компьютерной техники GoPower Аккумулятор LA-1270": [
+        "url:https://store.softline.ru/gopower/00-00015323-406519/",
+        "url:https://store.softline.ru/gopower/00-00016680-406518/"
+      ],
+      "Аккумулятор для компьютерной техники GoPower Аккумулятор NI-MH HR03": [
+        "url:https://store.softline.ru/gopower/00-00015316-406522/",
+        "url:https://store.softline.ru/gopower/00-00018321-419018/"
+      ],
+      "Аккумулятор для компьютерной техники GoPower Аккумулятор NI-MH HR6": [
+        "url:https://store.softline.ru/gopower/00-00015318-406528/",
+        "url:https://store.softline.ru/gopower/00-00018320-419019/"
+      ],
+      "Аккумулятор для компьютерной техники GoPower Батарея Alkaline LR6": [
+        "url:https://store.softline.ru/gopower/00-00015601-419048/",
+        "url:https://store.softline.ru/gopower/00-00019863-419009/"
+      ],
+      "Аккумулятор для компьютерной техники GoPower Батарея LR03 BL": [
+        "url:https://store.softline.ru/gopower/00-00015602-406536/",
+        "url:https://store.softline.ru/gopower/00-00019862-406535/",
+        "url:https://store.softline.ru/gopower/00-00019864-406534/"
+      ],
+      "Блок питания Accord ACC 500W": [
+        "url:https://store.softline.ru/accord/acc-500-12-75417/",
+        "url:https://store.softline.ru/accord/acc-500-np-297851/"
+      ],
+      "Блок питания Thermalright TR-TG 850S": [
+        "url:https://store.softline.ru/thermalright/tr-tg-850s-490018/",
+        "url:https://store.softline.ru/thermalright/tr-tg850s-w-534359/"
+      ],
+      "Блок питания Thermaltake Toughpower GT Gen.5 80+ gold 850W": [
+        "url:https://store.softline.ru/thermaltake/ps-tpt-0850fnfage-3-478125/",
+        "url:https://store.softline.ru/thermaltake/ps-tpt-0850fnfage-w-509813/"
+      ],
+      "Блок питания Zalman MegaMax ZM700-TXII (V2)": [
+        "url:https://store.softline.ru/zalman/zm700-txii-v2-374789/",
+        "url:https://store.softline.ru/zalman/zm700-txii-v2-433731/"
+      ],
+      "Вентилятор Deepcool для корпуса XFAN Xfan 120": [
+        "url:https://store.softline.ru/deepcool/dp-fdc-xf120-526856/",
+        "url:https://store.softline.ru/deepcool/xfan120-507609/"
+      ],
+      "Вентилятор ID-Cooling для корпуса AS-120 ARGB": [
+        "url:https://store.softline.ru/id-cooling/as-120-argb-k-493128/",
+        "url:https://store.softline.ru/id-cooling/as-120-argb-w-498265/"
+      ],
+      "Вентилятор PCCooler кулер для корпуса EF120 ARGB": [
+        "url:https://store.softline.ru/pccooler/ef120-argb-bk-473552/",
+        "url:https://store.softline.ru/pccooler/ef120-argb-wh-473553/"
+      ],
+      "Вентилятор Zalman Case Fan ZM-F3": [
+        "url:https://store.softline.ru/zalman/zm-f3-fdb-sf-124360/",
+        "url:https://store.softline.ru/zalman/zm-f3-sf-78845/"
+      ],
+      "Видеокарта ASUS GeForce GT 1030 2 ΓБ Retail": [
+        "url:https://store.softline.ru/asus/gt1030-2g-brk-189321/",
+        "url:https://store.softline.ru/asus/gt1030-sl-2g-brk-77949/"
+      ],
+      "Видеокарта Gigabyte GeForce RTX 3060 12 ΓБ Retail": [
+        "url:https://store.softline.ru/gigabyte/gv-n3060wf2oc-12gd-2-0-425314/",
+        "url:https://store.softline.ru/gigabyte/gv-n3060wf2oc-12gd-403360/"
+      ],
+      "Видеокарта Gigabyte GeForce RTX 3070 8 ΓБ Retail": [
+        "url:https://store.softline.ru/gigabyte/gv-n3070eagle-oc-8gd-312867/",
+        "url:https://store.softline.ru/gigabyte/gv-n3070vision-oc-8gd-312866/"
+      ],
+      "Видеокарта Gigabyte GeForce RTX 3080 10 ΓБ Retail": [
+        "url:https://store.softline.ru/gigabyte/gv-n3080aorus-m-10gd-312869/",
+        "url:https://store.softline.ru/gigabyte/gv-n3080eagle-10gd-312864/",
+        "url:https://store.softline.ru/gigabyte/gv-n3080gaming-oc-10gd-300555/",
+        "url:https://store.softline.ru/gigabyte/gv-n3080vision-oc-10gd-312868/"
+      ],
+      "Видеокарта Gigabyte GeForce RTX 5060 Ti 16 ΓБ Retail": [
+        "url:https://store.softline.ru/gigabyte/gv-n506teagle-oc-16gd-500430/",
+        "url:https://store.softline.ru/gigabyte/gv-n506teaglemax-oc-16gd-500473/",
+        "url:https://store.softline.ru/gigabyte/gv-n506teagleoc-ice-16gd-501666/",
+        "url:https://store.softline.ru/gigabyte/gv-n506tgaming-oc-16gd-494535/",
+        "url:https://store.softline.ru/gigabyte/gv-n506twf2max-oc-16gd-502068/"
+      ],
+      "Видеокарта Gigabyte GeForce RTX 5070 12 ΓБ Retail": [
+        "url:https://store.softline.ru/gigabyte/gv-n5070eagle-oc-12gd-494531/",
+        "url:https://store.softline.ru/gigabyte/gv-n5070wf3oc-12gd-490846/"
+      ],
+      "Видеокарта Gigabyte GeForce RTX 5070 Ti 16 ΓБ Retail": [
+        "url:https://store.softline.ru/gigabyte/gv-n507taorus-m-16gd-509315/",
+        "url:https://store.softline.ru/gigabyte/gv-n507teagleoc-ice-16gd-501667/",
+        "url:https://store.softline.ru/gigabyte/gv-n507tgaming-oc-16gd-494533/"
+      ],
+      "Видеокарта MSI GeForce RTX 3050 8 ΓБ Retail": [
+        "url:https://store.softline.ru/msi/geforce-rtx-3050-ventus-2x-xs-8g-oc-439328/",
+        "url:https://store.softline.ru/msi/rtx-3050-ventus-2x-xs-8g-oc-434134/"
+      ],
+      "Видеорегистратор Dahua DHI-NVR": [
+        "url:https://store.softline.ru/dahua/dhi-nvr1108hs-8p-s3-h-446143/",
+        "url:https://store.softline.ru/dahua/dhi-nvr2104hs-p-4ks3-542062/",
+        "url:https://store.softline.ru/dahua/dhi-nvr2108-4ks3-536628/",
+        "url:https://store.softline.ru/dahua/dhi-nvr2108hs-8p-i2-433304/",
+        "url:https://store.softline.ru/dahua/dhi-nvr4108-4ks3-475011/",
+        "url:https://store.softline.ru/dahua/dhi-nvr4116hs-8p-4ks3-530662/",
+        "url:https://store.softline.ru/dahua/dhi-nvr4216-16p-4ks3-483311/"
+      ],
+      "Внешний HDD ADATA DashDrive 1TB": [
+        "url:https://store.softline.ru/a-data/ahd710p-1tu31-cbl-419500/",
+        "url:https://store.softline.ru/a-data/ahd710p-1tu31-cyl-256290/"
+      ],
+      "Внешний HDD ADATA SD620 512GB": [
+        "url:https://store.softline.ru/a-data/sd620-512gcbk-473631/",
+        "url:https://store.softline.ru/a-data/sd620-512gcbl-473632/",
+        "url:https://store.softline.ru/a-data/sd620-512gcrd-473633/"
+      ],
+      "Внешний аккумулятор Vention 10000mAh 22.5W": [
+        "url:https://store.softline.ru/vention/fhob0-501641/",
+        "url:https://store.softline.ru/vention/fhow0-501651/"
+      ],
+      "Внутренний твердотельный накопитель ADATA LEGEND 710 PCIe 3.0 x4 M.2 2280 NVMe 1 TB": [
+        "url:https://store.softline.ru/a-data/aleg-710-1tcs-416682/",
+        "url:https://store.softline.ru/a-data/aleg-710-1tcs-539653/"
+      ],
+      "Внутренний твердотельный накопитель ADATA LEGEND 710 PCIe 3.0 x4 M.2 2280 NVMe 512GB": [
+        "url:https://store.softline.ru/a-data/aleg-710-512gcs-416681/",
+        "url:https://store.softline.ru/a-data/aleg-710-512gcs-539656/"
+      ],
+      "Внутренний твердотельный накопитель ADATA LEGEND 900 PCIe 4.0 x4 M.2 2280, NVMe 1 TB": [
+        "url:https://store.softline.ru/a-data/sleg-900-1tcs-430005/",
+        "url:https://store.softline.ru/a-data/sleg-900-1tcs-541704/"
+      ],
+      "Внутренний твердотельный накопитель ADATA LEGEND 900 PCIe 4.0 x4 M.2 2280, NVMe 2 TB": [
+        "url:https://store.softline.ru/a-data/sleg-900-2tcs-430006/",
+        "url:https://store.softline.ru/a-data/sleg-900-2tcs-492696/"
+      ],
+      "Внутренний твердотельный накопитель ADATA LEGEND 900 PRO PCIe 4.0 x4 M.2 2280, NVMe 1 TB": [
+        "url:https://store.softline.ru/a-data/sleg-900p-1tcs-491242/",
+        "url:https://store.softline.ru/a-data/sleg-900p-1tcs-539654/"
+      ],
+      "Внутренний твердотельный накопитель ADATA LEGEND 900 PRO PCIe 4.0 x4 M.2 2280, NVMe 2 TB": [
+        "url:https://store.softline.ru/a-data/sleg-900p-2tcs-491243/",
+        "url:https://store.softline.ru/a-data/sleg-900p-2tcs-540678/"
+      ],
+      "Внутренний твердотельный накопитель ADATA LEGEND 960 MAX PCIe 4.0 x4  M.2 2280 2 TB": [
+        "url:https://store.softline.ru/a-data/aleg-960m-2tcs-419285/",
+        "url:https://store.softline.ru/a-data/aleg-960m-2tcs-541821/"
+      ],
+      "Внутренний твердотельный накопитель ADATA Legend 860 2TB M.2 2280, PCIe 4.0 x4, NVMe": [
+        "url:https://store.softline.ru/a-data/sleg-860-2000gcs-486898/",
+        "url:https://store.softline.ru/a-data/sleg-860-2000gcs-540163/"
+      ],
+      "Внутренний твердотельный накопитель ADATA SU630 2.5&quot; SATA3.0 480GB": [
+        "url:https://store.softline.ru/a-data/asu630ss-480gq-r-232575/",
+        "url:https://store.softline.ru/a-data/asu630ss-480gq-r-540677/"
+      ],
+      "Внутренний твердотельный накопитель ADATA Ultimate SU650 2.5&quot; SATA3.0 1TB": [
+        "url:https://store.softline.ru/a-data/asu650ss-1tt-r-541367/",
+        "url:https://store.softline.ru/a-data/asu650ss-1tt-r-541820/"
+      ],
+      "Внутренний твердотельный накопитель ADATA Ultimate SU650 2.5&quot; SATA3.0 240GB": [
+        "url:https://store.softline.ru/a-data/asu650ss-240gt-r-194234/",
+        "url:https://store.softline.ru/a-data/asu650ss-240gt-r-540674/"
+      ],
+      "Внутренний твердотельный накопитель ADATA Ultimate SU650 2.5&quot; SATA3.0 480GB": [
+        "url:https://store.softline.ru/a-data/asu650ss-480gt-r-540675/",
+        "url:https://store.softline.ru/a-data/asu650ss-480gt-r-542161/"
+      ],
+      "Внутренний твердотельный накопитель ADATA XPG GAMMIX S60 1024GB": [
+        "url:https://store.softline.ru/a-data/agammixs60-1t-cs-461678/",
+        "url:https://store.softline.ru/a-data/agammixs60-1t-cs-540284/"
+      ],
+      "Внутренний твердотельный накопитель ADATA XPG GAMMIX S70 2TB": [
+        "url:https://store.softline.ru/a-data/agammixs70b-2t-cs-367970/",
+        "url:https://store.softline.ru/a-data/agammixs70b-2t-cs-540839/"
+      ],
+      "Внутренний твердотельный накопитель Kingston A400 SATA3 2.5&quot; 7mm 480GB": [
+        "url:https://store.softline.ru/kingston/sa400s37-480g-269273/",
+        "url:https://store.softline.ru/kingston/sa400s37-480g-539497/"
+      ],
+      "Внутренний твердотельный накопитель Kingston DC600M 7.68TB": [
+        "url:https://store.softline.ru/kingston/sedc600m-7680g-463948/",
+        "url:https://store.softline.ru/kingston/sedc600m-7680g-539498/"
+      ],
+      "Внутренний твердотельный накопитель Kingston NV3 PCIe 4.0 NVMe M.2 2280 2TB": [
+        "url:https://store.softline.ru/kingston/snv3s-2000g-471619/",
+        "url:https://store.softline.ru/kingston/snv3s-2000g-539499/"
+      ],
+      "Внутренний твердотельный накопитель Kingston SSDNow KC600 512GB": [
+        "url:https://store.softline.ru/kingston/skc600-512g-289928/",
+        "url:https://store.softline.ru/kingston/skc600-512g-539673/"
+      ],
+      "Внутренний твердотельный накопитель Kingston набор скоб и винтов для установки SSD/HDD 2,5&quot; в отсек 3,5&quot;": [
+        "url:https://store.softline.ru/kingston/sna-br2-35-107787/",
+        "url:https://store.softline.ru/kingston/sna-br2-35-539672/"
+      ],
+      "Внутренний твердотельный накопитель Netac PCIe 1TB": [
+        "url:https://store.softline.ru/netac/nt01nv5000t-1t0-e4x-471446/",
+        "url:https://store.softline.ru/netac/nt01nv7000t-1t0-e4x-429943/"
+      ],
+      "Внутренний твердотельный накопитель Netac PCIe 500GB": [
+        "url:https://store.softline.ru/netac/nt01nv5000-500-e4x-404593/",
+        "url:https://store.softline.ru/netac/nt01nv5000t-500-e4x-471447/"
+      ],
+      "Внутренний твердотельный накопитель Netac SATA III 1Tb": [
+        "url:https://store.softline.ru/netac/nt01n535n-001t-n8x-426792/",
+        "url:https://store.softline.ru/netac/nt01n5m-001t-m3x-426767/"
+      ],
+      "Внутренний твердотельный накопитель Netac SATA III 2TB": [
+        "url:https://store.softline.ru/netac/nt01n535n-002t-n8x-426793/",
+        "url:https://store.softline.ru/netac/nt01sa500-2t0-s3x-426794/"
+      ],
+      "Внутренний твердотельный накопитель Patriot P220 512GB": [
+        "url:https://store.softline.ru/patriotmemory/p220s512g25-433104/",
+        "url:https://store.softline.ru/patriotmemory/p220s512g25-539375/"
+      ],
+      "Внутренний твердотельный накопитель Samsung 870 EVO 250GB": [
+        "url:https://store.softline.ru/samsung/mz-77e250b-eu-428131/",
+        "url:https://store.softline.ru/samsung/mz-77e250bw-330622/"
+      ],
+      "Внутренний твердотельный накопитель Samsung 870 EVO 2TB": [
+        "url:https://store.softline.ru/samsung/mz-77e2t0b-eu-425399/",
+        "url:https://store.softline.ru/samsung/mz-77e2t0bw-539911/"
+      ],
+      "Внутренний твердотельный накопитель Samsung 870 EVO 4TB": [
+        "url:https://store.softline.ru/samsung/mz-77e4t0b-eu-425398/",
+        "url:https://store.softline.ru/samsung/mz-77e4t0bw-539950/"
+      ],
+      "Встраиваемая микроволная печь Electrolux/ Встраиваемая СВЧ, микроволны и гриль, объем 44 л, выходная мощность микроволн": [
+        "url:https://store.softline.ru/electrolux/evm9e2xt-510617/",
+        "url:https://store.softline.ru/electrolux/kvm9e2xt-510619/"
+      ],
+      "Встраиваемый духовой шкаф Delonghi/ Встраиваемый духовой шкаф Delonghi, объем 78 л, 12 режимов, конвекция, гриль,": [
+        "url:https://store.softline.ru/delonghi/deo-775-nb-savia-536330/",
+        "url:https://store.softline.ru/delonghi/deo-785-nb-savia-536331/"
+      ],
+      "Встраиваемый духовой шкаф ELECTROLUX/ электрический с конвекцией, объем 72 л, 17 режимов, очистка паровая, 3 стекла в": [
+        "url:https://store.softline.ru/electrolux/eoe8p39wx-535034/",
+        "url:https://store.softline.ru/electrolux/eoe9p3st-535036/",
+        "url:https://store.softline.ru/electrolux/loe8h39v-535071/",
+        "url:https://store.softline.ru/electrolux/loe8h39z-535070/"
+      ],
+      "Встраиваемый духовой шкаф/ Электрический духовой шкаф с конвекцией, сенсорное управление,объем 72 л, 11 режимов,": [
+        "url:https://store.softline.ru/electrolux/loe8p39x-510615/",
+        "url:https://store.softline.ru/electrolux/loe8p39z-510616/"
+      ],
+      "Встраиваемый духовой шкаф/ электрический с конвекцией, объем 72 л, 17 режимов, очистка каталитическая, 3 стекла в": [
+        "url:https://store.softline.ru/electrolux/loe8f38x-510614/",
+        "url:https://store.softline.ru/electrolux/loe8f38z-527452/"
+      ],
+      "Гарнитура ASUS ROG DELTA S CORE, цвет красный/черный": [
+        "url:https://store.softline.ru/asus/90yh03jc-b1ua00-468968/",
+        "url:https://store.softline.ru/asus/90yh03jc-b1ua00-515567/"
+      ],
+      "Гарнитура FANVIL HT302, цвет черный": [
+        "url:https://store.softline.ru/fanvil/ht302-478241/",
+        "url:https://store.softline.ru/fanvil/ht302-531673/"
+      ],
+      "Гарнитура Logitech PRO X Gaming, цвет черный": [
+        "url:https://store.softline.ru/logitech/981-000818-329806/",
+        "url:https://store.softline.ru/logitech/981-000819-454662/"
+      ],
+      "Гарнитура с 1 наушником FANVIL HT301, цвет черный": [
+        "url:https://store.softline.ru/fanvil/ht301-518723/",
+        "url:https://store.softline.ru/fanvil/ht301-531671/"
+      ],
+      "Гарнитура с 1 наушником Yealink WH66, цвет черный": [
+        "url:https://store.softline.ru/yealink/wh66-mono-teams-464423/",
+        "url:https://store.softline.ru/yealink/wh66-mono-uc-464422/"
+      ],
+      "Гарнитура с 1 наушником Yealink YHS34, цвет черный": [
+        "url:https://store.softline.ru/yealink/yhs34-lite-mono-464415/",
+        "url:https://store.softline.ru/yealink/yhs34-mono-470328/"
+      ],
+      "Домофоны Dahua Видеодомофон DHI-VTH5221D(W)-S2": [
+        "url:https://store.softline.ru/dahua/dhi-vth5221d-s2-428275/",
+        "url:https://store.softline.ru/dahua/dhi-vth5221dw-s2-541105/"
+      ],
+      "Домофоны Dahua Видеодомофон DHI-VTH5321G(W/B)-W": [
+        "url:https://store.softline.ru/dahua/dhi-vth5321gb-w-428287/",
+        "url:https://store.softline.ru/dahua/dhi-vth5321gw-w-428271/"
+      ],
+      "Домофоны Dahua Видеодомофон DHI-VTH5421H(W/B)-W": [
+        "url:https://store.softline.ru/dahua/dhi-vth5421hb-w-541890/",
+        "url:https://store.softline.ru/dahua/dhi-vth5421hw-w-541102/"
+      ],
+      "Дополнительная трубка Gigaset CL660HX": [
+        "url:https://store.softline.ru/gigaset/s30852-h2862-r101-489835/",
+        "url:https://store.softline.ru/gigaset/s30852-h2862-r101-530996/"
+      ],
+      "Дополнительная трубка Yealink W56H": [
+        "url:https://store.softline.ru/yealink/w56h-192896/",
+        "url:https://store.softline.ru/yealink/w56h-526751/",
+        "url:https://store.softline.ru/yealink/w56h-526752/"
+      ],
+      "Жесткий диск  SEAGATE Barracuda Compute 3.5  1TB 7.2K SATA3": [
+        "url:https://store.softline.ru/seagate/st1000dm014-539922/",
+        "url:https://store.softline.ru/seagate/st1000dm014-540852/"
+      ],
+      "Жесткий диск  SEAGATE Exos 7E10 3.5 3,5&quot; SATA3 10TB 7.2K SATA3": [
+        "url:https://store.softline.ru/seagate/st10000nm017b-372490/",
+        "url:https://store.softline.ru/seagate/st10000nm017b-541617/"
+      ],
+      "Жесткий диск  SEAGATE Exos 7E10 3.5 3,5&quot; SATA3 8TB 7.2K SATA3": [
+        "url:https://store.softline.ru/seagate/st8000nm017b-492485/",
+        "url:https://store.softline.ru/seagate/st8000nm017b-539529/"
+      ],
+      "Жесткий диск  TOSHIBA Enterprise Capacity 3.5 SATA III 3.5&quot; 16 TB 7.2K SATA3": [
+        "url:https://store.softline.ru/toshiba/mg09aca16te-508796/",
+        "url:https://store.softline.ru/toshiba/mg09aca16te-540671/"
+      ],
+      "Жесткий диск  TOSHIBA Enterprise Capacity MG09 3.5 3,5&quot; SATA3 12TB 7.2K SATA3": [
+        "url:https://store.softline.ru/toshiba/mg09aca12te-459286/",
+        "url:https://store.softline.ru/toshiba/mg09aca12te-539518/"
+      ],
+      "Жесткий диск  TOSHIBA Enterprise Capacity MG10 3.5 3.5&quot; SATA3.0 8 TB 7.2K SATA3": [
+        "url:https://store.softline.ru/toshiba/mg10ada800e-508786/",
+        "url:https://store.softline.ru/toshiba/mg10ada800e-539515/"
+      ],
+      "Жесткий диск  Western Digital Purple Pro 3.5 3,5&quot; SATA3 10TB 7.2K SATA3": [
+        "url:https://store.softline.ru/wd/wd102purp-492496/",
+        "url:https://store.softline.ru/wd/wd102purp-539966/"
+      ],
+      "ИБП APC Back-UPS  950VA (BX950MI)": [
+        "url:https://store.softline.ru/apcc/bx950mi-321834/",
+        "url:https://store.softline.ru/apcc/bx950mi-538492/"
+      ],
+      "ИБП APC Back-UPS BX 750 ВA/ 410 Вт BX750MI-GR": [
+        "url:https://store.softline.ru/apcc/bx750mi-gr-320181/",
+        "url:https://store.softline.ru/apcc/bx750mi-gr-536079/"
+      ],
+      "ИБП APC Smart-UPS SC 450VA (SC450RMI1U)": [
+        "url:https://store.softline.ru/apcc/sc450rmi1u-531525/",
+        "url:https://store.softline.ru/apcc/sc450rmi1u-82161/"
+      ],
+      "ИБП APC Smart-UPS SRT 2200VA RM 230V SRT2200RMXLI": [
+        "url:https://store.softline.ru/apcc/srt2200rmxli-531526/",
+        "url:https://store.softline.ru/apcc/srt2200rmxli-82183/"
+      ],
+      "ИБП APC Smart-UPS SRT 3000VA RM 230V SRT3000RMXLI": [
+        "url:https://store.softline.ru/apcc/srt3000rmxli-533089/",
+        "url:https://store.softline.ru/apcc/srt3000rmxli-82185/"
+      ],
+      "ИБП CyberPower Line-Interactive  BR1000ELCD": [
+        "url:https://store.softline.ru/cyberpower/br1000elcd-237936/",
+        "url:https://store.softline.ru/cyberpower/br1000elcd-521264/"
+      ],
+      "ИБП CyberPower Line-Interactive  BR700EA": [
+        "url:https://store.softline.ru/cyberpower/br700ea-445795/",
+        "url:https://store.softline.ru/cyberpower/br700ea-526984/"
+      ],
+      "ИБП CyberPower Line-Interactive  BR700ELCD": [
+        "url:https://store.softline.ru/cyberpower/br700elcd-237938/",
+        "url:https://store.softline.ru/cyberpower/br700elcd-521268/"
+      ],
+      "ИБП CyberPower Line-Interactive  BU1000E": [
+        "url:https://store.softline.ru/cyberpower/bu1000e-237942/",
+        "url:https://store.softline.ru/cyberpower/bu1000e-521287/"
+      ],
+      "ИБП CyberPower Line-Interactive  BU600E": [
+        "url:https://store.softline.ru/cyberpower/bu600e-237943/",
+        "url:https://store.softline.ru/cyberpower/bu600e-521283/"
+      ],
+      "ИБП CyberPower Line-Interactive  PR1000ELCD": [
+        "url:https://store.softline.ru/cyberpower/pr1000elcd-370315/",
+        "url:https://store.softline.ru/cyberpower/pr1000elcd-521321/"
+      ],
+      "ИБП CyberPower Line-Interactive  PR1000ERTXL2U": [
+        "url:https://store.softline.ru/cyberpower/pr1000ertxl2u-366210/",
+        "url:https://store.softline.ru/cyberpower/pr1000ertxl2u-521288/"
+      ],
+      "ИБП CyberPower Line-Interactive  PR1500ELCD": [
+        "url:https://store.softline.ru/cyberpower/pr1500elcd-237954/",
+        "url:https://store.softline.ru/cyberpower/pr1500elcd-521291/"
+      ],
+      "ИБП CyberPower Line-Interactive  PR1500ERTXL2U": [
+        "url:https://store.softline.ru/cyberpower/pr1500ertxl2u-366282/",
+        "url:https://store.softline.ru/cyberpower/pr1500ertxl2u-521293/"
+      ],
+      "ИБП CyberPower Line-Interactive  PR2200ELCDSL": [
+        "url:https://store.softline.ru/cyberpower/pr2200elcdsl-237958/",
+        "url:https://store.softline.ru/cyberpower/pr2200elcdsl-521292/"
+      ],
+      "ИБП CyberPower Line-Interactive  PR2200ERTXL2U": [
+        "url:https://store.softline.ru/cyberpower/pr2200ertxl2u-366283/",
+        "url:https://store.softline.ru/cyberpower/pr2200ertxl2u-521252/"
+      ],
+      "ИБП CyberPower Line-Interactive  PR3000ERTXL2U": [
+        "url:https://store.softline.ru/cyberpower/pr3000ertxl2u-307330/",
+        "url:https://store.softline.ru/cyberpower/pr3000ertxl2u-521262/"
+      ],
+      "ИБП CyberPower Line-Interactive  PR3000ERTXL2UA": [
+        "url:https://store.softline.ru/cyberpower/pr3000ertxl2ua-366287/",
+        "url:https://store.softline.ru/cyberpower/pr3000ertxl2ua-529855/"
+      ],
+      "ИБП CyberPower Line-Interactive  UT1500EIG": [
+        "url:https://store.softline.ru/cyberpower/ut1500eig-444948/",
+        "url:https://store.softline.ru/cyberpower/ut1500eig-521299/"
+      ],
+      "ИБП CyberPower Line-Interactive  UT2200EIG": [
+        "url:https://store.softline.ru/cyberpower/ut2200eig-444947/",
+        "url:https://store.softline.ru/cyberpower/ut2200eig-521300/"
+      ],
+      "ИБП CyberPower Line-Interactive  UTC650E": [
+        "url:https://store.softline.ru/cyberpower/utc650e-237918/",
+        "url:https://store.softline.ru/cyberpower/utc650e-521280/"
+      ],
+      "ИБП CyberPower Line-Interactive  UTC650EI": [
+        "url:https://store.softline.ru/cyberpower/utc650ei-237919/",
+        "url:https://store.softline.ru/cyberpower/utc650ei-521241/"
+      ],
+      "ИБП CyberPower Line-Interactive  UTI675E": [
+        "url:https://store.softline.ru/cyberpower/uti675e-366286/",
+        "url:https://store.softline.ru/cyberpower/uti675e-521249/"
+      ],
+      "ИБП CyberPower Line-Interactive  UTI875E": [
+        "url:https://store.softline.ru/cyberpower/uti875e-237934/",
+        "url:https://store.softline.ru/cyberpower/uti875e-521250/"
+      ],
+      "ИБП CyberPower Line-Interactive  UTI875EI": [
+        "url:https://store.softline.ru/cyberpower/uti875ei-237935/",
+        "url:https://store.softline.ru/cyberpower/uti875ei-534303/"
+      ],
+      "ИБП CyberPower Line-Interactive  VALUE2200EILCD (VALUE 2200EILCD)": [
+        "url:https://store.softline.ru/cyberpower/value-2200eilcd-370313/",
+        "url:https://store.softline.ru/cyberpower/value-2200eilcd-521284/"
+      ],
+      "ИБП CyberPower Line-Interactive  VP1000EILCD": [
+        "url:https://store.softline.ru/cyberpower/vp1000eilcd-521269/",
+        "url:https://store.softline.ru/cyberpower/vp1000eilcd-521272/"
+      ],
+      "ИБП CyberPower Online  OL6KERT3UPM": [
+        "url:https://store.softline.ru/cyberpower/ol6kert3upm-366290/",
+        "url:https://store.softline.ru/cyberpower/ol6kert3upm-529207/"
+      ],
+      "ИБП CyberPower Online  OL6KERTHD": [
+        "url:https://store.softline.ru/cyberpower/ol6kerthd-516824/",
+        "url:https://store.softline.ru/cyberpower/ol6kerthd-534304/"
+      ],
+      "ИБП CyberPower Online  OLS6KERT5U": [
+        "url:https://store.softline.ru/cyberpower/ols6kert5u-445798/",
+        "url:https://store.softline.ru/cyberpower/ols6kert5u-521279/"
+      ],
+      "ИБП ITK ELECTRA ET 1,5кВА/900Вт EET-1500VA-1-002-S": [
+        "url:https://store.softline.ru/itk/eet-1500va-1-002-s-493825/",
+        "url:https://store.softline.ru/itk/eet-1500va-1-002-s-533115/"
+      ],
+      "ИБП Powercom Imperial IMD IMD-1200AP": [
+        "url:https://store.softline.ru/powercom/imd-1200ap-519812/",
+        "url:https://store.softline.ru/powercom/imd-1200ap-82266/"
+      ],
+      "ИБП Powercom Imperial IMD IMD-1500AP": [
+        "url:https://store.softline.ru/powercom/imd-1500ap-507161/",
+        "url:https://store.softline.ru/powercom/imd-1500ap-513619/"
+      ],
+      "ИБП Powercom Imperial IMD IMD-2000AP": [
+        "url:https://store.softline.ru/powercom/imd-2000ap-527804/",
+        "url:https://store.softline.ru/powercom/imd-2000ap-82268/"
+      ],
+      "ИБП Powercom Imperial IMD IMD-3000AP": [
+        "url:https://store.softline.ru/powercom/imd-3000ap-507151/",
+        "url:https://store.softline.ru/powercom/imd-3000ap-517942/"
+      ],
+      "ИБП Powercom Imperial IMD IMD-625AP": [
+        "url:https://store.softline.ru/powercom/imd-625ap-171390/",
+        "url:https://store.softline.ru/powercom/imd-625ap-527783/"
+      ],
+      "ИБП Powercom King Pro RM KIN KIN-1000AP RM": [
+        "url:https://store.softline.ru/powercom/kin-1000ap-rm-519822/",
+        "url:https://store.softline.ru/powercom/kin-1000ap-rm-521183/"
+      ],
+      "ИБП Powercom King Pro RM KIN KIN-1200AP LCD": [
+        "url:https://store.softline.ru/powercom/kin-1200ap-lcd-519789/",
+        "url:https://store.softline.ru/powercom/kin-1200ap-lcd-527760/"
+      ],
+      "ИБП Powercom King Pro RM KIN KIN-1500AP LCD": [
+        "url:https://store.softline.ru/powercom/kin-1500ap-lcd-519790/",
+        "url:https://store.softline.ru/powercom/kin-1500ap-lcd-527789/"
+      ],
+      "ИБП Powercom King Pro RM KIN KIN-600AP RM (1U)": [
+        "url:https://store.softline.ru/powercom/kin-600ap-rm-1u-366361/",
+        "url:https://store.softline.ru/powercom/kin-600ap-rm-521181/",
+        "url:https://store.softline.ru/powercom/kin-600ap-rm-527749/"
+      ],
+      "ИБП Powercom MACAN MAC MAC-1000": [
+        "url:https://store.softline.ru/powercom/mac-1000-237879/",
+        "url:https://store.softline.ru/powercom/mac-1000-507169/"
+      ],
+      "ИБП Powercom MACAN MAC MAC-10K": [
+        "url:https://store.softline.ru/powercom/mac-10k-521216/",
+        "url:https://store.softline.ru/powercom/mac-10k-527799/"
+      ],
+      "ИБП Powercom MACAN MAC MAC-1500": [
+        "url:https://store.softline.ru/powercom/mac-1500-519803/",
+        "url:https://store.softline.ru/powercom/mac-1500-521191/"
+      ],
+      "ИБП Powercom MACAN MAC MAC-2000": [
+        "url:https://store.softline.ru/powercom/mac-2000-237881/",
+        "url:https://store.softline.ru/powercom/mac-2000-276519/"
+      ],
+      "ИБП Powercom MACAN MAC MAC-3000": [
+        "url:https://store.softline.ru/powercom/mac-3000-237883/",
+        "url:https://store.softline.ru/powercom/mac-3000-508820/"
+      ],
+      "ИБП Powercom MACAN MRT MRT-1000SE": [
+        "url:https://store.softline.ru/powercom/mrt-1000se-519804/",
+        "url:https://store.softline.ru/powercom/mrt-1000se-527797/"
+      ],
+      "ИБП Powercom MACAN MRT MRT-1500SE": [
+        "url:https://store.softline.ru/powercom/mrt-1500se-519805/",
+        "url:https://store.softline.ru/powercom/mrt-1500se-527793/"
+      ],
+      "ИБП Powercom MACAN MRT MRT-3000SE": [
+        "url:https://store.softline.ru/powercom/mrt-3000se-233945/",
+        "url:https://store.softline.ru/powercom/mrt-3000se-507176/"
+      ],
+      "ИБП Powercom Next  1000VA/1000W (NXT-1000)": [
+        "url:https://store.softline.ru/powercom/nxt-1000-494593/",
+        "url:https://store.softline.ru/powercom/nxt-1000-527779/"
+      ],
+      "ИБП Powercom Raptor RPT RPT-1500AP": [
+        "url:https://store.softline.ru/powercom/rpt-1500ap-171401/",
+        "url:https://store.softline.ru/powercom/rpt-1500ap-507165/"
+      ],
+      "ИБП Powercom Raptor RPT RPT-600AP": [
+        "url:https://store.softline.ru/powercom/rpt-600ap-237877/",
+        "url:https://store.softline.ru/powercom/rpt-600ap-507170/"
+      ],
+      "ИБП Powercom Raptor RPT RPT-800AP": [
+        "url:https://store.softline.ru/powercom/rpt-800ap-521195/",
+        "url:https://store.softline.ru/powercom/rpt-800ap-527824/"
+      ],
+      "ИБП Powercom Sentinel SNT SNT-1000": [
+        "url:https://store.softline.ru/powercom/snt-1000-345890/",
+        "url:https://store.softline.ru/powercom/snt-1000-527752/"
+      ],
+      "ИБП Powercom Sentinel SNT SNT-1500": [
+        "url:https://store.softline.ru/powercom/snt-1500-519808/",
+        "url:https://store.softline.ru/powercom/snt-1500-521208/"
+      ],
+      "ИБП Powercom Sentinel SNT SNT-3000": [
+        "url:https://store.softline.ru/powercom/snt-3000-345893/",
+        "url:https://store.softline.ru/powercom/snt-3000-527788/",
+        "url:https://store.softline.ru/powercom/snt-3000-538493/"
+      ],
+      "ИБП Powercom Smart King Pro+ SPR SPR-1500 LCD": [
+        "url:https://store.softline.ru/powercom/spr-1500-lcd-519795/",
+        "url:https://store.softline.ru/powercom/spr-1500-lcd-527759/",
+        "url:https://store.softline.ru/powercom/spr-1500-lcd-537690/"
+      ],
+      "ИБП Powercom Smart King Pro+ SPR SPR-3000 LCD": [
+        "url:https://store.softline.ru/powercom/spr-3000-lcd-345875/",
+        "url:https://store.softline.ru/powercom/spr-3000-lcd-521217/",
+        "url:https://store.softline.ru/powercom/spr-3000-lcd-527761/"
+      ],
+      "ИБП Powercom Smart King Pro+ SPR SPR-500": [
+        "url:https://store.softline.ru/powercom/spr-500-366373/",
+        "url:https://store.softline.ru/powercom/spr-500-521179/",
+        "url:https://store.softline.ru/powercom/spr-500-527801/"
+      ],
+      "ИБП Powercom Smart King Pro+ SPR SPR-700": [
+        "url:https://store.softline.ru/powercom/spr-700-527757/",
+        "url:https://store.softline.ru/powercom/spr-700-534286/"
+      ],
+      "ИБП Powercom Smart King Pro+ SPT SPT-1500-II LCD": [
+        "url:https://store.softline.ru/powercom/spt-1500-ii-lcd-521188/",
+        "url:https://store.softline.ru/powercom/spt-1500-ii-lcd-527767/"
+      ],
+      "ИБП Powercom Smart King Pro+ SPT SPT-3000-II LCD": [
+        "url:https://store.softline.ru/powercom/spt-3000-ii-lcd-521202/",
+        "url:https://store.softline.ru/powercom/spt-3000-ii-lcd-527769/"
+      ],
+      "ИБП Powercom Smart King Pro+ SPT SPT-500-II": [
+        "url:https://store.softline.ru/powercom/spt-500-ii-521189/",
+        "url:https://store.softline.ru/powercom/spt-500-ii-527765/"
+      ],
+      "ИБП Powercom Smart King Pro+ SPT SPT-700-II": [
+        "url:https://store.softline.ru/powercom/spt-700-ii-345899/",
+        "url:https://store.softline.ru/powercom/spt-700-ii-521186/"
+      ],
+      "ИБП Powercom Smart King RT SRT SRT-1000A LCD": [
+        "url:https://store.softline.ru/powercom/srt-1000a-lcd-519798/",
+        "url:https://store.softline.ru/powercom/srt-1000a-lcd-527774/",
+        "url:https://store.softline.ru/powercom/srt-1000a-lcd-527814/"
+      ],
+      "ИБП Powercom Spider SPD SPD-1000N": [
+        "url:https://store.softline.ru/powercom/spd-1000n-517946/",
+        "url:https://store.softline.ru/powercom/spd-1000n-527803/"
+      ],
+      "ИБП Powercom Spider SPD SPD-1100U LCD": [
+        "url:https://store.softline.ru/powercom/spd-1100u-lcd-345910/",
+        "url:https://store.softline.ru/powercom/spd-1100u-lcd-527748/"
+      ],
+      "ИБП Powercom Spider SPD SPD-1100U LCD USB": [
+        "url:https://store.softline.ru/powercom/spd-1100u-lcd-usb-345912/",
+        "url:https://store.softline.ru/powercom/spd-1100u-lcd-usb-527800/"
+      ],
+      "ИБП Powercom Spider SPD SPD-450N": [
+        "url:https://store.softline.ru/powercom/spd-450n-507157/",
+        "url:https://store.softline.ru/powercom/spd-450n-517947/"
+      ],
+      "ИБП Powercom Spider SPD SPD-650N": [
+        "url:https://store.softline.ru/powercom/spd-650n-171423/",
+        "url:https://store.softline.ru/powercom/spd-650n-521180/",
+        "url:https://store.softline.ru/powercom/spd-650n-527821/"
+      ],
+      "ИБП Powercom Spider SPD SPD-750U LCD USB": [
+        "url:https://store.softline.ru/powercom/spd-750u-lcd-usb-521193/",
+        "url:https://store.softline.ru/powercom/spd-750u-lcd-usb-527778/"
+      ],
+      "ИБП Powercom Spider SPD SPD-850N": [
+        "url:https://store.softline.ru/powercom/spd-850n-507171/",
+        "url:https://store.softline.ru/powercom/spd-850n-517954/",
+        "url:https://store.softline.ru/powercom/spd-850n-527802/"
+      ],
+      "ИБП Powercom Spider SPD SPD-850U": [
+        "url:https://store.softline.ru/powercom/spd-850u-519779/",
+        "url:https://store.softline.ru/powercom/spd-850u-527822/"
+      ],
+      "ИБП Powercom Spider SPD SPD-900U LCD": [
+        "url:https://store.softline.ru/powercom/spd-900u-lcd-519783/",
+        "url:https://store.softline.ru/powercom/spd-900u-lcd-527805/",
+        "url:https://store.softline.ru/powercom/spd-900u-lcd-527807/"
+      ],
+      "ИБП Powercom WOW  WOW-1000U": [
+        "url:https://store.softline.ru/powercom/wow-1000u-171403/",
+        "url:https://store.softline.ru/powercom/wow-1000u-507166/"
+      ],
+      "ИБП Powercom WOW  WOW-300": [
+        "url:https://store.softline.ru/powercom/wow-300-507138/",
+        "url:https://store.softline.ru/powercom/wow-300-517951/"
+      ],
+      "ИБП Powercom WOW  WOW-500U": [
+        "url:https://store.softline.ru/powercom/wow-500u-507128/",
+        "url:https://store.softline.ru/powercom/wow-500u-517950/"
+      ],
+      "ИБП Powercom WOW  WOW-850U": [
+        "url:https://store.softline.ru/powercom/wow-850u-171404/",
+        "url:https://store.softline.ru/powercom/wow-850u-507168/"
+      ],
+      "ИБП Powercom Однофазные DRU  500 (DRU-500)": [
+        "url:https://store.softline.ru/powercom/dru-500-428491/",
+        "url:https://store.softline.ru/powercom/dru-500-527751/",
+        "url:https://store.softline.ru/powercom/dru-500-527780/"
+      ],
+      "ИБП Powercom Однофазные DRU  850 (DRU-850)": [
+        "url:https://store.softline.ru/powercom/dru-850-428544/",
+        "url:https://store.softline.ru/powercom/dru-850-513617/",
+        "url:https://store.softline.ru/powercom/dru-850-527813/"
+      ],
+      "ИБП Systême Electric Smart-Save SMT 750VA (SMTSE750RMI1U)": [
+        "url:https://store.softline.ru/systeme-electric/smtse750rmi1u-521497/",
+        "url:https://store.softline.ru/systeme-electric/smtse750rmi1u-526570/"
+      ],
+      "ИБП Бастион SKAT-UPS Line-interactive 1000-AID-IN-1X9-8 (8934) (SKAT-UPS 1000-AID-IN-1X9-8)": [
+        "url:https://store.softline.ru/bastion/skat-ups-1000-aid-in-1x9-8-504061/",
+        "url:https://store.softline.ru/bastion/skat-ups-1000-aid-in-1x9-8-541841/"
+      ],
+      "ИБП Импульс МАСТЕР  600ВА / 360Вт MT60102": [
+        "url:https://store.softline.ru/impuls/mt60102-359628/",
+        "url:https://store.softline.ru/impuls/mt60102-526699/"
+      ],
+      "ИБП Импульс МАСТЕР  800ВА / 480Вт MT80103": [
+        "url:https://store.softline.ru/impuls/mt80103-521376/",
+        "url:https://store.softline.ru/impuls/mt80103-526702/"
+      ],
+      "ИБП Импульс МАСТЕР  800ВА / 480Вт MT80107": [
+        "url:https://store.softline.ru/impuls/mt80107-521377/",
+        "url:https://store.softline.ru/impuls/mt80107-526698/"
+      ],
+      "ИБП Импульс СЛИМ  3000 ВА / 2100Вт SL30201": [
+        "url:https://store.softline.ru/impuls/sl30201-507264/",
+        "url:https://store.softline.ru/impuls/sl30201-526715/"
+      ],
+      "ИБП Импульс СЛИМ  500 (SL50101)": [
+        "url:https://store.softline.ru/impuls/sl50101-368472/",
+        "url:https://store.softline.ru/impuls/sl50101-507227/"
+      ],
+      "ИБП Импульс СЛИМ  750 (SL75101)": [
+        "url:https://store.softline.ru/impuls/sl75101-393920/",
+        "url:https://store.softline.ru/impuls/sl75101-526705/"
+      ],
+      "ИБП Импульс ФОРВАРД  2000 (Россия) 2 кВА / 2 кВт (FW20201)": [
+        "url:https://store.softline.ru/impuls/fw20201-484503/",
+        "url:https://store.softline.ru/impuls/fw20201-509231/"
+      ],
+      "ИБП Импульс ЮНИОР 650ВА / 360Вт JN65101": [
+        "url:https://store.softline.ru/impuls/jn65101-427429/",
+        "url:https://store.softline.ru/impuls/jn65101-529035/"
+      ],
+      "ИБП Импульс ЮНИОР 850ВА / 480Вт JN85101": [
+        "url:https://store.softline.ru/impuls/jn85101-509222/",
+        "url:https://store.softline.ru/impuls/jn85101-521378/"
+      ],
+      "ИБП Импульс ЮНИОР 850ВА / 480Вт JN85104": [
+        "url:https://store.softline.ru/impuls/jn85104-503360/",
+        "url:https://store.softline.ru/impuls/jn85104-526719/"
+      ],
+      "ИБП Импульс ЮНИОР ПРО  1000 ВА / 800 Вт JR10201": [
+        "url:https://store.softline.ru/impuls/jr10201-481914/",
+        "url:https://store.softline.ru/impuls/jr10201-526713/"
+      ],
+      "ИБП Импульс ЮНИОР ПРО  3 (JT30201)": [
+        "url:https://store.softline.ru/impuls/jt30201-533156/",
+        "url:https://store.softline.ru/impuls/jt30201-537684/"
+      ],
+      "ИБП Импульс ЮНИОР ПРО  3000 РТ 3кВА / 2.4кВт JR30202": [
+        "url:https://store.softline.ru/impuls/jr30202-507226/",
+        "url:https://store.softline.ru/impuls/jr30202-509228/"
+      ],
+      "ИБП Импульс ЮНИОР СМАРТ 1000ВА / 600Вт JS10102": [
+        "url:https://store.softline.ru/impuls/js10102-446365/",
+        "url:https://store.softline.ru/impuls/js10102-530556/"
+      ],
+      "ИБП Импульс ЮНИОР СМАРТ 1000ВА / 600Вт JS10114": [
+        "url:https://store.softline.ru/impuls/js10114-526710/",
+        "url:https://store.softline.ru/impuls/js10114-534891/"
+      ],
+      "ИБП Импульс ЮНИОР СМАРТ 1200ВА / 720Вт JS12217": [
+        "url:https://store.softline.ru/impuls/js12217-507223/",
+        "url:https://store.softline.ru/impuls/js12217-533157/"
+      ],
+      "ИБП Импульс ЮНИОР СМАРТ 1500 ВА / 900Вт JS15223": [
+        "url:https://store.softline.ru/impuls/js15223-526692/",
+        "url:https://store.softline.ru/impuls/js15223-526700/"
+      ],
+      "ИБП Импульс ЮНИОР СМАРТ 2200ВА / 1320Вт JS22223": [
+        "url:https://store.softline.ru/impuls/js22223-465008/",
+        "url:https://store.softline.ru/impuls/js22223-507286/"
+      ],
+      "ИБП Импульс ЮНИОР СМАРТ 600ВА / 360Вт JS60114": [
+        "url:https://store.softline.ru/impuls/js60114-507225/",
+        "url:https://store.softline.ru/impuls/js60114-509227/"
+      ],
+      "ИБП Импульс ЮНИОР СМАРТ 800ВА / 480Вт JS80102": [
+        "url:https://store.softline.ru/impuls/js80102-427431/",
+        "url:https://store.softline.ru/impuls/js80102-526707/"
+      ],
+      "ИБП Импульс ЮНИОР СМАРТ 800ВА / 480Вт JS80120": [
+        "url:https://store.softline.ru/impuls/js80120-507244/",
+        "url:https://store.softline.ru/impuls/js80120-526711/"
+      ],
+      "ИБП Парус электро Online  СИПБ3БА.10-11": [
+        "url:https://store.softline.ru/parus-elektro/3-10-11-446367/",
+        "url:https://store.softline.ru/parus-elektro/3-10-11-535665/"
+      ],
+      "ИБП СвязьИнжиниринг 10000ВА  СИПБ10КД.10-11/2U": [
+        "url:https://store.softline.ru/svyazinzhiniring/10-10-11-2u-478268/",
+        "url:https://store.softline.ru/svyazinzhiniring/10-10-11-2u-532465/"
+      ],
+      "ИБП СвязьИнжиниринг 1000ВА  СИПБ1БА.10-11": [
+        "url:https://store.softline.ru/svyazinzhiniring/1-10-11-478270/",
+        "url:https://store.softline.ru/svyazinzhiniring/1-10-11-530586/"
+      ],
+      "Игровой манипулятор Razer Gaming Controller Wolverine V3 Tournament Ed": [
+        "url:https://store.softline.ru/razer/rz06-05210100-r3m1-486843/",
+        "url:https://store.softline.ru/razer/rz06-05210200-r3m1-500857/"
+      ],
+      "Карта памяти Netac MicroSDHC P500 ECO 16GB": [
+        "url:https://store.softline.ru/netac/nt02p500eco-016g-r-471475/",
+        "url:https://store.softline.ru/netac/nt02p500eco-016g-s-471474/"
+      ],
+      "Карта памяти Netac MicroSDHC P500 ECO 32GB": [
+        "url:https://store.softline.ru/netac/nt02p500eco-032g-r-471473/",
+        "url:https://store.softline.ru/netac/nt02p500eco-032g-s-471472/"
+      ],
+      "Карта памяти Netac MicroSDHC P500 Extreme PRO 16GB": [
+        "url:https://store.softline.ru/netac/nt02p500pro-016g-r-471462/",
+        "url:https://store.softline.ru/netac/nt02p500pro-016g-s-471461/"
+      ],
+      "Карта памяти Netac MicroSDHC P500 Extreme PRO 32GB": [
+        "url:https://store.softline.ru/netac/nt02p500pro-032g-r-471464/",
+        "url:https://store.softline.ru/netac/nt02p500pro-032g-s-471463/"
+      ],
+      "Карта памяти Netac MicroSDXC P500 Extreme PRO 64GB": [
+        "url:https://store.softline.ru/netac/nt02p500pro-064g-r-471468/",
+        "url:https://store.softline.ru/netac/nt02p500pro-064g-s-471467/"
+      ],
+      "Карта памяти Netac MicroSDXC P500 Standard 64GB": [
+        "url:https://store.softline.ru/netac/nt02p500stn-064g-r-471459/",
+        "url:https://store.softline.ru/netac/nt02p500stn-064g-s-471458/"
+      ],
+      "Клавиатура Logitech K120 920-002522, цвет черный": [
+        "url:https://store.softline.ru/logitech/920-002522-130325/",
+        "url:https://store.softline.ru/logitech/920-002522-83303/"
+      ],
+      "Клавиатура Logitech K250 920-013452, цвет черный": [
+        "url:https://store.softline.ru/logitech/920-013452-503696/",
+        "url:https://store.softline.ru/logitech/920-013452-525195/"
+      ],
+      "Клавиатура MSI Vigor GK20 S11-04RU230-CLA, цвет черный": [
+        "url:https://store.softline.ru/msi/s11-04ru230-cla-328535/",
+        "url:https://store.softline.ru/msi/s11-04ru230-cla-506825/"
+      ],
+      "Клавиатура+мышь Logitech MK235 920-007948, цвет черный": [
+        "url:https://store.softline.ru/logitech/920-007948-530502/",
+        "url:https://store.softline.ru/logitech/920-007948-83257/"
+      ],
+      "Клавиатура+мышь Logitech MK250 920-013853, цвет черный": [
+        "url:https://store.softline.ru/logitech/920-013853-502670/",
+        "url:https://store.softline.ru/logitech/920-013853-515897/",
+        "url:https://store.softline.ru/logitech/920-013853-521135/"
+      ],
+      "Клавиатура+мышь Logitech MK270 920-004518, цвет черный": [
+        "url:https://store.softline.ru/logitech/920-004518-508226/",
+        "url:https://store.softline.ru/logitech/920-004518-515887/"
+      ],
+      "Клавиатура+мышь Logitech MK295 920-009807, цвет черный": [
+        "url:https://store.softline.ru/logitech/920-009807-351103/",
+        "url:https://store.softline.ru/logitech/920-009807-515720/"
+      ],
+      "Клавиатура+мышь Logitech MK850 920-008232, цвет черный": [
+        "url:https://store.softline.ru/logitech/920-008232-515762/",
+        "url:https://store.softline.ru/logitech/920-008232-521132/"
+      ],
+      "Клавиатура+мышь Logitech Wireless Combo MK345 920-008534, цвет черный": [
+        "url:https://store.softline.ru/logitech/920-008534-298156/",
+        "url:https://store.softline.ru/logitech/920-008534-515761/"
+      ],
+      "Колонки SVEN PS-710 (черный)": [
+        "url:https://store.softline.ru/sven/ps-710-468390/",
+        "url:https://store.softline.ru/sven/sv-021696-533532/"
+      ],
+      "Колонки SVEN PS-770": [
+        "url:https://store.softline.ru/sven/ps-770-468392/",
+        "url:https://store.softline.ru/sven/sv-021719-533536/"
+      ],
+      "Колонки SVEN SPS-619 (черный)": [
+        "url:https://store.softline.ru/sven/sv-011277-148170/",
+        "url:https://store.softline.ru/sven/sv-011277-527826/"
+      ],
+      "Колонки SVEN Stereo 120 (черный)": [
+        "url:https://store.softline.ru/sven/sv-013493-515904/",
+        "url:https://store.softline.ru/sven/sv-013493-93519/"
+      ],
+      "Колонки Яндекс Стрит Алиса": [
+        "url:https://store.softline.ru/yandex/yndx-00030grn-494124/",
+        "url:https://store.softline.ru/yandex/yndx-00030vio-541887/"
+      ],
+      "Коммутатор D-LINK DGS-1210-10P": [
+        "url:https://store.softline.ru/d-link/dgs-1210-10p-fl2a-485645/",
+        "url:https://store.softline.ru/d-link/dgs-1210-10p-me-b1a-233235/"
+      ],
+      "Коммутатор D-LINK DGS-1210-28": [
+        "url:https://store.softline.ru/d-link/dgs-1210-28-fl2a-456724/",
+        "url:https://store.softline.ru/d-link/dgs-1210-28-me-a2b-386236/"
+      ],
+      "Коммутатор D-LINK DGS-1210-28MP": [
+        "url:https://store.softline.ru/d-link/dgs-1210-28mp-f3a-484316/",
+        "url:https://store.softline.ru/d-link/dgs-1210-28mp-f4a-434347/"
+      ],
+      "Коммутатор D-LINK DGS-1210-28XS/ME": [
+        "url:https://store.softline.ru/d-link/dgs-1210-28xs-me-b2a-440024/",
+        "url:https://store.softline.ru/d-link/dgs-1210-28xs-me-c1a-539463/"
+      ],
+      "Коммутатор D-LINK DGS-1210-52MP": [
+        "url:https://store.softline.ru/d-link/dgs-1210-52mp-f4a-440017/",
+        "url:https://store.softline.ru/d-link/dgs-1210-52mp-fl1a-419325/"
+      ],
+      "Коммутатор D-LINK DGS-1210-52MPP": [
+        "url:https://store.softline.ru/d-link/dgs-1210-52mpp-e2a-427626/",
+        "url:https://store.softline.ru/d-link/dgs-1210-52mpp-me-b3a-377007/"
+      ],
+      "Коммутатор DEPO Switch 2244RK": [
+        "url:https://store.softline.ru/depo/2244rk-l2-24x1rj-2xc-2x1s-kit-ons1sw-531624/",
+        "url:https://store.softline.ru/depo/2244rk-op-l2-24x1rj-2xc-2x1s-kit-ons1sw-531623/"
+      ],
+      "Коммутатор ORIGO OS1209P": [
+        "url:https://store.softline.ru/origo/os1209p-80w-a1a-517009/",
+        "url:https://store.softline.ru/origo/os1209p-a1a-525760/"
+      ],
+      "Коммутатор Qtech QSW-3310-28TX": [
+        "url:https://store.softline.ru/qtech/qsw-3310-28tx-ac-459154/",
+        "url:https://store.softline.ru/qtech/qsw-3310-28tx-ac-ac-426942/",
+        "url:https://store.softline.ru/qtech/qsw-3310-28tx-poe-ac-426941/"
+      ],
+      "Коммутатор Qtech QSW-4700": [
+        "url:https://store.softline.ru/qtech/qsw-4700-28tx-501240/",
+        "url:https://store.softline.ru/qtech/qsw-4700-28tx-poe-433911/"
+      ],
+      "Коммутатор SNR S1100G": [
+        "url:https://store.softline.ru/snr/snr-s1100g-5t-536724/",
+        "url:https://store.softline.ru/snr/snr-s1100g-8t-536151/"
+      ],
+      "Коммутатор SNR S5210G": [
+        "url:https://store.softline.ru/snr/snr-s5210g-24fx-473535/",
+        "url:https://store.softline.ru/snr/snr-s5210g-24tx-poe-473454/",
+        "url:https://store.softline.ru/snr/snr-s5210g-24tx-ups-473537/"
+      ],
+      "Коммутатор Sofinet SFN2200": [
+        "url:https://store.softline.ru/sofinet/sfn2200-24p4x-472918/",
+        "url:https://store.softline.ru/sofinet/sfn2200-24t4x-472917/"
+      ],
+      "Коммутатор Sofinet SFN3300": [
+        "url:https://store.softline.ru/sofinet/sfn3300-24p4x-2ac-472932/",
+        "url:https://store.softline.ru/sofinet/sfn3300-24p4x-472933/",
+        "url:https://store.softline.ru/sofinet/sfn3300-24t4x-2ac-472930/",
+        "url:https://store.softline.ru/sofinet/sfn3300-24t4x-472931/",
+        "url:https://store.softline.ru/sofinet/sfn3300-48p4x-2ac-472924/",
+        "url:https://store.softline.ru/sofinet/sfn3300-48p4x-2ac-h-472921/",
+        "url:https://store.softline.ru/sofinet/sfn3300-48p4x-472929/",
+        "url:https://store.softline.ru/sofinet/sfn3300-48t4x-2ac-472919/",
+        "url:https://store.softline.ru/sofinet/sfn3300-48t4x-472925/"
+      ],
+      "Коммутатор Sofinet SFN3600": [
+        "url:https://store.softline.ru/sofinet/sfn3600-24p6x-2ac-472934/",
+        "url:https://store.softline.ru/sofinet/sfn3600-24p6x-473123/",
+        "url:https://store.softline.ru/sofinet/sfn3600-24s4x-2ac-472941/",
+        "url:https://store.softline.ru/sofinet/sfn3600-24s4x-472942/",
+        "url:https://store.softline.ru/sofinet/sfn3600-24t6x-2ac-472939/",
+        "url:https://store.softline.ru/sofinet/sfn3600-24t6x-472940/",
+        "url:https://store.softline.ru/sofinet/sfn3600-48p6x-2ac-472937/",
+        "url:https://store.softline.ru/sofinet/sfn3600-48p6x-472938/",
+        "url:https://store.softline.ru/sofinet/sfn3600-48t6x-2ac-472935/",
+        "url:https://store.softline.ru/sofinet/sfn3600-48t6x-472936/"
+      ],
+      "Коммутатор Sofinet SFN5500-WLC": [
+        "url:https://store.softline.ru/sofinet/sfn5500-wlc-1024-473258/",
+        "url:https://store.softline.ru/sofinet/sfn5500-wlc-256-473257/"
+      ],
+      "Коммутатор Sofinet SFN7400": [
+        "url:https://store.softline.ru/sofinet/sfn7400-24x8c-473125/",
+        "url:https://store.softline.ru/sofinet/sfn7400-48x8c-473124/"
+      ],
+      "Коммутатор Sofinet SFN8500": [
+        "url:https://store.softline.ru/sofinet/sfn8500-32c-473120/",
+        "url:https://store.softline.ru/sofinet/sfn8500-48y8c-473126/"
+      ],
+      "Коммутатор TP-LINK TL-SG3428XMP": [
+        "url:https://store.softline.ru/tp-link/sg3428xmp-502714/",
+        "url:https://store.softline.ru/tp-link/tl-sg3428xmp-368335/"
+      ],
+      "Коммутатор UBIQUITI USW-Flex": [
+        "url:https://store.softline.ru/ubiquiti/usw-flex-3-496624/",
+        "url:https://store.softline.ru/ubiquiti/usw-flex-487478/"
+      ],
+      "Конференц-связь Yealink CP925": [
+        "url:https://store.softline.ru/yealink/cp925-466787/",
+        "url:https://store.softline.ru/yealink/cp925-526733/"
+      ],
+      "Конференц-связь Yealink CP935W": [
+        "url:https://store.softline.ru/yealink/cp935w-472690/",
+        "url:https://store.softline.ru/yealink/cp935w-base-472646/"
+      ],
+      "Конференц-связь Yealink MeetingEye 400 Pro": [
+        "url:https://store.softline.ru/yealink/m400-0010-468079/",
+        "url:https://store.softline.ru/yealink/m400-0012-468080/"
+      ],
+      "Корпус A4tech CC103": [
+        "url:https://store.softline.ru/a4tech/bd-cc103-bk-527562/",
+        "url:https://store.softline.ru/a4tech/bd-cc103-wh-527563/"
+      ],
+      "Корпус A4tech CC108": [
+        "url:https://store.softline.ru/a4tech/bd-cc108-bk-527570/",
+        "url:https://store.softline.ru/a4tech/bd-cc108-wh-527567/"
+      ],
+      "Корпус Foxline FL-302": [
+        "url:https://store.softline.ru/foxline/fl-302-fz450-366606/",
+        "url:https://store.softline.ru/foxline/fl-302-fz500r-503246/"
+      ],
+      "Корпус Fractal Design Mood": [
+        "url:https://store.softline.ru/fractal-design/fd-c-mod1n-01-497916/",
+        "url:https://store.softline.ru/fractal-design/fd-c-mod1n-02-498940/"
+      ],
+      "Корпус Fractal Design North TG": [
+        "url:https://store.softline.ru/fractal-design/fd-c-nor1c-02-498947/",
+        "url:https://store.softline.ru/fractal-design/fd-c-nor1c-04-503031/"
+      ],
+      "Корпус JONSBO TK-3": [
+        "url:https://store.softline.ru/jonsbo/tk-3-black-484420/",
+        "url:https://store.softline.ru/jonsbo/tk-3-white-494786/"
+      ],
+      "Корпус MONTECH Air 100 Lite": [
+        "url:https://store.softline.ru/montech/air-100-lite-black-509941/",
+        "url:https://store.softline.ru/montech/air-100-lite-white-509546/"
+      ],
+      "Корпус MONTECH XR TG": [
+        "url:https://store.softline.ru/montech/xr-bl-509551/",
+        "url:https://store.softline.ru/montech/xr-wh-539227/"
+      ],
+      "Корпус MSI MAG Pano M100R PZ": [
+        "url:https://store.softline.ru/msi/306-7g24r25-hh9-478205/",
+        "url:https://store.softline.ru/msi/306-7g24w28-hh9-504302/"
+      ],
+      "Корпус NZXT H5 Flow RGB": [
+        "url:https://store.softline.ru/nzxt/cc-h52fb-r1-500283/",
+        "url:https://store.softline.ru/nzxt/cc-h52fw-r1-497055/"
+      ],
+      "Корпус Ocypus Delta C74": [
+        "url:https://store.softline.ru/ocypus/delta-c74-bkd200xx-gl-534552/",
+        "url:https://store.softline.ru/ocypus/delta-c74-whd200xx-gl-534553/"
+      ],
+      "Корпус Ocypus Iota C50 Curve": [
+        "url:https://store.softline.ru/ocypus/iota-c50-bkd300cd-gl-534549/",
+        "url:https://store.softline.ru/ocypus/iota-c50-whd300cd-gl-534550/"
+      ],
+      "Корпус Zalman S3": [
+        "url:https://store.softline.ru/zalman/s3-290987/",
+        "url:https://store.softline.ru/zalman/s3-black-317045/",
+        "url:https://store.softline.ru/zalman/s3-tg-369808/"
+      ],
+      "Крепление Hikvision DS-1280ZJ": [
+        "url:https://store.softline.ru/hikvision/ds-1280zj-dm18-268886/",
+        "url:https://store.softline.ru/hikvision/ds-1280zj-s-268882/"
+      ],
+      "Кресло Бюрократ  CH-1300N": [
+        "url:https://store.softline.ru/byurokrat/ch-1300n-3c1-376134/",
+        "url:https://store.softline.ru/byurokrat/ch-1300n-3c11-376136/",
+        "url:https://store.softline.ru/byurokrat/ch-1300n-or-16-376137/"
+      ],
+      "Кресло Бюрократ  CH-330M": [
+        "url:https://store.softline.ru/byurokrat/ch-330m-lt-10-376165/",
+        "url:https://store.softline.ru/byurokrat/ch-330m-lt-15-376153/",
+        "url:https://store.softline.ru/byurokrat/ch-330m-lt-20-376167/",
+        "url:https://store.softline.ru/byurokrat/ch-330m-lt-21-376159/",
+        "url:https://store.softline.ru/byurokrat/ch-330m-lt-27-376166/",
+        "url:https://store.softline.ru/byurokrat/ch-330m-or-03-376164/",
+        "url:https://store.softline.ru/byurokrat/ch-330m-velv20-376156/",
+        "url:https://store.softline.ru/byurokrat/ch-330m-white-376144/"
+      ],
+      "Кресло Бюрократ  CH-695N": [
+        "url:https://store.softline.ru/byurokrat/ch-695n-bl-tw-11-376219/",
+        "url:https://store.softline.ru/byurokrat/ch-695n-black-376221/",
+        "url:https://store.softline.ru/byurokrat/ch-695n-dg-tw-11-376220/",
+        "url:https://store.softline.ru/byurokrat/ch-695n-or-tw-11-376218/"
+      ],
+      "Кресло Бюрократ  CH-695N-AV": [
+        "url:https://store.softline.ru/byurokrat/ch-695n-av-b-tw-11-376225/",
+        "url:https://store.softline.ru/byurokrat/ch-695n-av-dg-tw-11-376224/"
+      ],
+      "Кресло Бюрократ  CH-695NLT": [
+        "url:https://store.softline.ru/byurokrat/ch-695nlt-bl-tw-11-376228/",
+        "url:https://store.softline.ru/byurokrat/ch-695nlt-dg-tw-11-376229/",
+        "url:https://store.softline.ru/byurokrat/ch-695nlt-or-tw-11-376227/",
+        "url:https://store.softline.ru/byurokrat/ch-695nlt-r-tw-11-376226/"
+      ],
+      "Кресло Бюрократ  CH-695NSL": [
+        "url:https://store.softline.ru/byurokrat/ch-695n-sl-bl-tw-11-376233/",
+        "url:https://store.softline.ru/byurokrat/ch-695n-sl-black-376235/"
+      ],
+      "Кресло Бюрократ  CH-W695NLT": [
+        "url:https://store.softline.ru/byurokrat/ch-w695nlt-db-tw-10n-376245/",
+        "url:https://store.softline.ru/byurokrat/ch-w695nlt-dg-tw-12-376244/",
+        "url:https://store.softline.ru/byurokrat/ch-w695nlt-pk-tw-13a-376242/",
+        "url:https://store.softline.ru/byurokrat/ch-w695nlt-sd-tw-18-376243/"
+      ],
+      "Кресло детское Бюрократ  BUROKIDS": [
+        "url:https://store.softline.ru/byurokrat/burokids-1-spaceman-376061/",
+        "url:https://store.softline.ru/byurokrat/burokids-1-w-monster-376056/",
+        "url:https://store.softline.ru/byurokrat/burokids-1-w-unicorn-376058/"
+      ],
+      "Кресло детское Бюрократ  CH-W201NX": [
+        "url:https://store.softline.ru/byurokrat/ch-w201nx-lt-28-404624/",
+        "url:https://store.softline.ru/byurokrat/ch-w201nx-maskarad-376070/"
+      ],
+      "Кресло игровое KNIGHT  N1": [
+        "url:https://store.softline.ru/knight/knight-n1-beige-390051/",
+        "url:https://store.softline.ru/knight/knight-n1-black-382065/",
+        "url:https://store.softline.ru/knight/knight-n1-blue-382067/",
+        "url:https://store.softline.ru/knight/knight-n1-grey-382068/",
+        "url:https://store.softline.ru/knight/knight-n1-pink-382064/",
+        "url:https://store.softline.ru/knight/knight-n1-sky-382066/"
+      ],
+      "Кресло игровое KNIGHT  NEON": [
+        "url:https://store.softline.ru/knight/knight-neon-carbon-382081/",
+        "url:https://store.softline.ru/knight/knight-neon-lblue-382082/",
+        "url:https://store.softline.ru/knight/knight-neon-red-382079/",
+        "url:https://store.softline.ru/knight/knight-neon-silver-382080/",
+        "url:https://store.softline.ru/knight/knight-neon-yellow-382078/"
+      ],
+      "Кресло игровое KNIGHT  OUTRIDER": [
+        "url:https://store.softline.ru/knight/knight-outrider-b-384643/",
+        "url:https://store.softline.ru/knight/knight-outrider-br-382076/",
+        "url:https://store.softline.ru/knight/knight-outrider-ltd-382083/"
+      ],
+      "Кресло игровое KNIGHT  TITAN": [
+        "url:https://store.softline.ru/knight/knight-titan-382070/",
+        "url:https://store.softline.ru/knight/knight-titan-br-382063/"
+      ],
+      "Кресло игровое ZOMBIE  10": [
+        "url:https://store.softline.ru/zombie/zombie-10-black-390010/",
+        "url:https://store.softline.ru/zombie/zombie-10-red-390036/",
+        "url:https://store.softline.ru/zombie/zombie-10-white-390035/"
+      ],
+      "Кресло игровое ZOMBIE  8": [
+        "url:https://store.softline.ru/zombie/zombie-8-black-390044/",
+        "url:https://store.softline.ru/zombie/zombie-8-blue-390027/",
+        "url:https://store.softline.ru/zombie/zombie-8-white-390043/"
+      ],
+      "Кресло игровое ZOMBIE  9": [
+        "url:https://store.softline.ru/zombie/zombie-9-black-390030/",
+        "url:https://store.softline.ru/zombie/zombie-9-blue-390031/",
+        "url:https://store.softline.ru/zombie/zombie-9-green-390029/",
+        "url:https://store.softline.ru/zombie/zombie-9-red-390028/"
+      ],
+      "Кресло игровое ZOMBIE  GAME 17": [
+        "url:https://store.softline.ru/zombie/zombie-game-17-carbo-381814/",
+        "url:https://store.softline.ru/zombie/zombie-game-17-grey-381812/"
+      ],
+      "Кресло игровое ZOMBIE  VIKING 7 KNIGHT": [
+        "url:https://store.softline.ru/zombie/viking-7-knight-b-381820/",
+        "url:https://store.softline.ru/zombie/viking-7-knight-bl-381785/",
+        "url:https://store.softline.ru/zombie/viking-7-knight-br-381786/"
+      ],
+      "Кресло игровое ZOMBIE  VIKING KNIGHT": [
+        "url:https://store.softline.ru/zombie/viking-knight-lt15-381783/",
+        "url:https://store.softline.ru/zombie/viking-knight-lt21-381782/",
+        "url:https://store.softline.ru/zombie/viking-knight-lt27-381781/",
+        "url:https://store.softline.ru/zombie/viking-knight-lt28-381784/"
+      ],
+      "Кресло руководителя Бюрократ  AURA": [
+        "url:https://store.softline.ru/byurokrat/aura-black-159136/",
+        "url:https://store.softline.ru/byurokrat/aura-brown-157078/"
+      ],
+      "Кресло руководителя Бюрократ  CH-608": [
+        "url:https://store.softline.ru/byurokrat/ch-608-eco-black-381450/",
+        "url:https://store.softline.ru/byurokrat/ch-608-fabric-beige-381424/",
+        "url:https://store.softline.ru/byurokrat/ch-608-fabric-black-381422/",
+        "url:https://store.softline.ru/byurokrat/ch-608-fabric-dgrey-381423/"
+      ],
+      "Кресло руководителя Бюрократ  CH-609SL": [
+        "url:https://store.softline.ru/byurokrat/ch-609sl-black-382291/",
+        "url:https://store.softline.ru/byurokrat/ch-609sl-eco-black-382285/"
+      ],
+      "Кресло руководителя Бюрократ  CH-808AXSN": [
+        "url:https://store.softline.ru/byurokrat/ch-808axsn-b-381523/",
+        "url:https://store.softline.ru/byurokrat/ch-808axsn-g-165372/",
+        "url:https://store.softline.ru/byurokrat/ch-808axsn-or-16-156978/",
+        "url:https://store.softline.ru/byurokrat/ch-808axsn-tw-11-165368/",
+        "url:https://store.softline.ru/byurokrat/ch-808axsn-tw-12-156893/"
+      ],
+      "Кресло руководителя Бюрократ  CH-808LT": [
+        "url:https://store.softline.ru/byurokrat/ch-808lt-b-381483/",
+        "url:https://store.softline.ru/byurokrat/ch-808lt-g-381482/"
+      ],
+      "Кресло руководителя Бюрократ  CH-824": [
+        "url:https://store.softline.ru/byurokrat/ch-824-alfa44-382656/",
+        "url:https://store.softline.ru/byurokrat/ch-824-lt-21-381494/"
+      ],
+      "Кресло руководителя Бюрократ  CH-868LT": [
+        "url:https://store.softline.ru/byurokrat/ch-868lt-b-381500/",
+        "url:https://store.softline.ru/byurokrat/ch-868lt-grafit-381415/"
+      ],
+      "Кресло руководителя Бюрократ  CH-868N": [
+        "url:https://store.softline.ru/byurokrat/ch-868n-alfa44-381427/",
+        "url:https://store.softline.ru/byurokrat/ch-868n-beige-382300/",
+        "url:https://store.softline.ru/byurokrat/ch-868n-black-381459/",
+        "url:https://store.softline.ru/byurokrat/ch-868n-brown-381460/",
+        "url:https://store.softline.ru/byurokrat/ch-868n-coffee-381442/",
+        "url:https://store.softline.ru/byurokrat/ch-868n-grey-381441/",
+        "url:https://store.softline.ru/byurokrat/ch-868n-lt-20-381425/",
+        "url:https://store.softline.ru/byurokrat/ch-868n-white-381487/"
+      ],
+      "Кресло руководителя Бюрократ  CH-993-LOW": [
+        "url:https://store.softline.ru/byurokrat/ch-993-low-brown-157070/",
+        "url:https://store.softline.ru/byurokrat/ch-993-low-grey-156966/"
+      ],
+      "Кресло руководителя Бюрократ  DAO": [
+        "url:https://store.softline.ru/byurokrat/dao-brown-156870/",
+        "url:https://store.softline.ru/byurokrat/dao-white-156989/"
+      ],
+      "Кресло руководителя Бюрократ  DOMINUS": [
+        "url:https://store.softline.ru/byurokrat/dominus-bl-381520/",
+        "url:https://store.softline.ru/byurokrat/dominus-br-381521/"
+      ],
+      "Кресло руководителя Бюрократ  JONS": [
+        "url:https://store.softline.ru/byurokrat/jons-beige-381513/",
+        "url:https://store.softline.ru/byurokrat/jons-black-381512/",
+        "url:https://store.softline.ru/byurokrat/jons-cashgrey-381514/"
+      ],
+      "Кресло руководителя Бюрократ  KB-10": [
+        "url:https://store.softline.ru/byurokrat/kb-10-black-156937/",
+        "url:https://store.softline.ru/byurokrat/kb-10-walnut-206049/"
+      ],
+      "Кресло руководителя Бюрократ  KB-6N": [
+        "url:https://store.softline.ru/byurokrat/kb-6n-sl-b-tw-11-381507/",
+        "url:https://store.softline.ru/byurokrat/kb-6n-sl-dg-tw-12-384667/"
+      ],
+      "Кресло руководителя Бюрократ  KB-8": [
+        "url:https://store.softline.ru/byurokrat/kb-8-black-157071/",
+        "url:https://store.softline.ru/byurokrat/kb-8-dg-tw-12-157029/"
+      ],
+      "Кресло руководителя Бюрократ  KB-9N": [
+        "url:https://store.softline.ru/byurokrat/kb-9n-black-251604/",
+        "url:https://store.softline.ru/byurokrat/kb-9n-db-tw-10n-381503/",
+        "url:https://store.softline.ru/byurokrat/kb-9n-dg-tw-12-316575/"
+      ],
+      "Кресло руководителя Бюрократ  KB-9N/ECO": [
+        "url:https://store.softline.ru/byurokrat/kb-9n-eco-black-381505/",
+        "url:https://store.softline.ru/byurokrat/kb-9n-eco-or-12-381506/"
+      ],
+      "Кресло руководителя Бюрократ  T-898AXSN": [
+        "url:https://store.softline.ru/byurokrat/t-898-3c11bl-381526/",
+        "url:https://store.softline.ru/byurokrat/t-898-3c1gr-381508/",
+        "url:https://store.softline.ru/byurokrat/t-898-b-381499/"
+      ],
+      "Кресло руководителя Бюрократ  T-9908AXSN": [
+        "url:https://store.softline.ru/byurokrat/t-9908axsn-ab-156982/",
+        "url:https://store.softline.ru/byurokrat/t-9908axsn-black-156979/"
+      ],
+      "Кресло руководителя Бюрократ  T-9923WALNUT": [
+        "url:https://store.softline.ru/byurokrat/t-9923walnut-black-381511/",
+        "url:https://store.softline.ru/byurokrat/t-9923walnut-chok-381465/",
+        "url:https://store.softline.ru/byurokrat/t-9923walnut-ivory-381501/"
+      ],
+      "Кресло руководителя Бюрократ  T-9924WALNUT": [
+        "url:https://store.softline.ru/byurokrat/t-9924walnut-black-382288/",
+        "url:https://store.softline.ru/byurokrat/t-9924walnut-chok-393622/"
+      ],
+      "Кресло руководителя Бюрократ  T-9950": [
+        "url:https://store.softline.ru/byurokrat/t-9950-black-381492/",
+        "url:https://store.softline.ru/byurokrat/t-9950-black-pu-381493/"
+      ],
+      "Кресло руководителя Бюрократ  T-9950LT": [
+        "url:https://store.softline.ru/byurokrat/t-9950lt-black-381490/",
+        "url:https://store.softline.ru/byurokrat/t-9950lt-brown-384672/"
+      ],
+      "Кресло руководителя Бюрократ  T-9950SL": [
+        "url:https://store.softline.ru/byurokrat/t-9950sl-alfa44-381429/",
+        "url:https://store.softline.ru/byurokrat/t-9950sl-lt-20-381428/",
+        "url:https://store.softline.ru/byurokrat/t-9950sl-velv90-381417/"
+      ],
+      "Кронштейн Holder PR-101": [
+        "url:https://store.softline.ru/holder/pr-101-b-93099/",
+        "url:https://store.softline.ru/holder/pr-101-w-93100/"
+      ],
+      "Кронштейн Kromax TECHNO-5": [
+        "url:https://store.softline.ru/kromax/20075-93216/",
+        "url:https://store.softline.ru/kromax/20113-93217/"
+      ],
+      "Кулер Процессорный Corsair Water Cooling System iCUE LINK TITAN 240 RX RGB": [
+        "url:https://store.softline.ru/corsair/cw-9061016-ww-497837/",
+        "url:https://store.softline.ru/corsair/cw-9061020-ww-497832/"
+      ],
+      "Кулер Процессорный Deepcool для CPU Assassin ASSASSIN IV": [
+        "url:https://store.softline.ru/deepcool/r-asn4-bknnmt-g-526854/",
+        "url:https://store.softline.ru/deepcool/r-asn4-whnnmt-g-532264/"
+      ],
+      "Кулер Процессорный Deepcool жидкостная система охлаждения LE360 V2": [
+        "url:https://store.softline.ru/deepcool/r-le360-bkammc-g-2-505457/",
+        "url:https://store.softline.ru/deepcool/r-le360-whammn-g-2-492569/"
+      ],
+      "Кулер Процессорный ID-Cooling для CPU SE-224-XTS": [
+        "url:https://store.softline.ru/id-cooling/se-224-xts-515810/",
+        "url:https://store.softline.ru/id-cooling/se-224-xts-515927/"
+      ],
+      "Кулер Процессорный ID-Cooling система водяного охлаждения FX360 Inf": [
+        "url:https://store.softline.ru/id-cooling/fx360-inf-473394/",
+        "url:https://store.softline.ru/id-cooling/fx360-inf-white-476704/"
+      ],
+      "Кулер Процессорный PCCooler для процессора R400 ARGB": [
+        "url:https://store.softline.ru/pccooler/r400-bkawyx-us-509669/",
+        "url:https://store.softline.ru/pccooler/r400-whawyx-us-481471/"
+      ],
+      "Кухонный комбайн KitchenAid 5KFC3516": [
+        "url:https://store.softline.ru/kitchenaid/5kfc3516eac-534663/",
+        "url:https://store.softline.ru/kitchenaid/5kfc3516eer-534664/"
+      ],
+      "Кухонный комбайн KitchenAid 5KFP0921": [
+        "url:https://store.softline.ru/kitchenaid/5kfp0921ebm-534670/",
+        "url:https://store.softline.ru/kitchenaid/5kfp0921eob-534669/"
+      ],
+      "Ламинатор Fellowes Ion A3": [
+        "url:https://store.softline.ru/fellowes/fs-45602-399989/",
+        "url:https://store.softline.ru/hikvision/fs-45602-446202/"
+      ],
+      "МФУ Kyocera Ecosys FS-1025MFP с картриджем": [
+        "url:https://store.softline.ru/kyocera/1102m63dz2-484706/",
+        "url:https://store.softline.ru/kyocera/1102m63nd2-461522/",
+        "url:https://store.softline.ru/kyocera/1102m63nx2-425601/",
+        "url:https://store.softline.ru/kyocera/1102m63ru0-1102m63ruv-94018/",
+        "url:https://store.softline.ru/kyocera/1102m63ru0-ruv-ru2-443261/",
+        "url:https://store.softline.ru/kyocera/1102m63ru0-ruv-ru2-nx2-443262/",
+        "url:https://store.softline.ru/kyocera/1102m63ru2-146721/"
+      ],
+      "МФУ Kyocera Ecosys FS-1125MFP с картриджем": [
+        "url:https://store.softline.ru/kyocera/1102m73dz2-484693/",
+        "url:https://store.softline.ru/kyocera/1102m73nx2-425600/",
+        "url:https://store.softline.ru/kyocera/1102m73ru0-1102m73ruv-94019/",
+        "url:https://store.softline.ru/kyocera/1102m73ru0-ruv-ru2-443256/",
+        "url:https://store.softline.ru/kyocera/1102m73ru2-172826/",
+        "url:https://store.softline.ru/kyocera/1102m73ruv-132097/"
+      ],
+      "МФУ Kyocera Ecosys M3145dn с картриджем": [
+        "url:https://store.softline.ru/kyocera/1102tf3ax0-442441/",
+        "url:https://store.softline.ru/kyocera/1102tf3nl0-287840/"
+      ],
+      "МФУ Kyocera Ecosys M4132 с картриджем": [
+        "url:https://store.softline.ru/kyocera/1102p13nl0-140748/",
+        "url:https://store.softline.ru/kyocera/1102p13nl0-527455/"
+      ],
+      "МФУ Kyocera Ecosys M8124cidn с картриджем": [
+        "url:https://store.softline.ru/kyocera/1102p43ax0-442078/",
+        "url:https://store.softline.ru/kyocera/1102p43nl0-172660/"
+      ],
+      "МФУ Kyocera Ecosys MA3500cifx с картриджем": [
+        "url:https://store.softline.ru/kyocera/1102z33nl0-453365/",
+        "url:https://store.softline.ru/kyocera/1102z33nl0-514973/"
+      ],
+      "МФУ Kyocera Ecosys MA3500cix с картриджем": [
+        "url:https://store.softline.ru/kyocera/1102yk3nl0-444785/",
+        "url:https://store.softline.ru/kyocera/1102yk3nl0-529726/"
+      ],
+      "МФУ Kyocera Ecosys MA4000x с картриджем": [
+        "url:https://store.softline.ru/kyocera/110c143ax0-517829/",
+        "url:https://store.softline.ru/kyocera/110c143nl0-514955/",
+        "url:https://store.softline.ru/kyocera/110c143nl0-514956/"
+      ],
+      "МФУ Kyocera Ecosys MA4500x с картриджем": [
+        "url:https://store.softline.ru/kyocera/110c133ax0-516926/",
+        "url:https://store.softline.ru/kyocera/110c133nl0-528326/"
+      ],
+      "МФУ Kyocera Ecosys MA6000ifx с картриджем": [
+        "url:https://store.softline.ru/kyocera/110c0v3nl0-453528/",
+        "url:https://store.softline.ru/kyocera/110c0v3nl0-514972/"
+      ],
+      "МФУ Kyocera TASKalfa Ecosys M2635DN с картриджем": [
+        "url:https://store.softline.ru/kyocera/1102s13nl0-188010/",
+        "url:https://store.softline.ru/kyocera/1102s13nl0-519691/",
+        "url:https://store.softline.ru/kyocera/1102s13nl0-527155/",
+        "url:https://store.softline.ru/kyocera/1102s13nl0-94061/"
+      ],
+      "МФУ Kyocera TASKalfa Ecosys M2640idw с картриджем": [
+        "url:https://store.softline.ru/kyocera/1102s53ax0-464687/",
+        "url:https://store.softline.ru/kyocera/1102s53nl0-94062/",
+        "url:https://store.softline.ru/kyocera/1102s53nl0-bp-461525/"
+      ],
+      "МФУ Kyocera TASKalfa Ecosys M2735dw с картриджем": [
+        "url:https://store.softline.ru/kyocera/1102sg3nl0-516412/",
+        "url:https://store.softline.ru/kyocera/1102sg3nl0-94063/",
+        "url:https://store.softline.ru/kyocera/1102sg3nl0-nc2-469628/"
+      ],
+      "МФУ Kyocera TASKalfa M2040DN с картриджем": [
+        "url:https://store.softline.ru/kyocera/1102s33ax0-443706/",
+        "url:https://store.softline.ru/kyocera/1102s33ax0-514961/",
+        "url:https://store.softline.ru/kyocera/1102s33ax0-nc2-469629/",
+        "url:https://store.softline.ru/kyocera/1102s33nl0-94055/",
+        "url:https://store.softline.ru/kyocera/1660323-443309/"
+      ],
+      "МФУ Kyocera TASKalfa MZ4000i с картриджем": [
+        "url:https://store.softline.ru/kyocera/1102zs3ax0-454667/",
+        "url:https://store.softline.ru/kyocera/1102zs3nl0-443291/"
+      ],
+      "Материнская плата ASUS AMD A520 PRIME A520M-R": [
+        "url:https://store.softline.ru/asus/prime-a520m-r-473788/",
+        "url:https://store.softline.ru/asus/prime-a520m-r-532537/"
+      ],
+      "Материнская плата ASUS AMD A620 TUF GAMING A620M-PLUS": [
+        "url:https://store.softline.ru/asus/90mb1ez0-m0eay0-435380/",
+        "url:https://store.softline.ru/asus/tuf-gaming-a620m-plus-541610/"
+      ],
+      "Материнская плата ASUS AMD A620A TUF GAMING A620AM-PLUS WIFI": [
+        "url:https://store.softline.ru/asus/90mb1mz0-m0eay0-533751/",
+        "url:https://store.softline.ru/asus/tuf-gaming-a620am-plus-wifi-529196/"
+      ],
+      "Материнская плата ASUS AMD B550 PRIME B550M-K ARGB": [
+        "url:https://store.softline.ru/asus/90mb1gc0-m0eay0-496928/",
+        "url:https://store.softline.ru/asus/prime-b550m-k-argb-471187/"
+      ],
+      "Материнская плата ASUS AMD B840 PRIME B840M-A-CSM": [
+        "url:https://store.softline.ru/asus/90mb1j10-m0eayc-504466/",
+        "url:https://store.softline.ru/asus/prime-b840m-a-csm-484356/"
+      ],
+      "Материнская плата ASUS AMD B850 B850 MAX GAMING WIFI W": [
+        "url:https://store.softline.ru/asus/90mb1m10-m0eay0-491202/",
+        "url:https://store.softline.ru/asus/b850-max-gaming-wifi-w-493746/"
+      ],
+      "Материнская плата ASUS AMD B850 B850M MAX GAMING WIFI": [
+        "url:https://store.softline.ru/asus/90mb1ll0-m0eay0-504464/",
+        "url:https://store.softline.ru/asus/b850m-max-gaming-wifi-513811/"
+      ],
+      "Материнская плата ASUS AMD B850 TUF GAMING B850-E WIFI": [
+        "url:https://store.softline.ru/asus/tuf-gaming-b850-e-wifi-492365/",
+        "url:https://store.softline.ru/asus/tuf-gaming-b850-e-wifi-513846/"
+      ],
+      "Материнская плата ASUS AMD B850 TUF GAMING B850M-PLUS WIFI7 W": [
+        "url:https://store.softline.ru/asus/90mb1md0-m0eay0-503267/",
+        "url:https://store.softline.ru/asus/tuf-gaming-b850m-plus-wifi7-w-503684/"
+      ],
+      "Материнская плата ASUS AMD X870 ROG STRIX X870-A GAMING WIFI": [
+        "url:https://store.softline.ru/asus/90mb1if0-m0eay0-477816/",
+        "url:https://store.softline.ru/asus/rog-strix-x870-a-gaming-wifi-473784/",
+        "url:https://store.softline.ru/asus/rog-strix-x870-a-gaming-wifi-513823/"
+      ],
+      "Материнская плата ASUS AMD X870E ROG CROSSHAIR X870E APEX": [
+        "url:https://store.softline.ru/asus/90mb1kr0-m0eay0-500458/",
+        "url:https://store.softline.ru/asus/rog-crosshair-x870e-apex-497762/"
+      ],
+      "Материнская плата ASUS AMD X870E TUF GAMING X870E-PLUS WIFI7": [
+        "url:https://store.softline.ru/asus/tuf-gaming-x870e-plus-wifi7-503683/",
+        "url:https://store.softline.ru/asus/tuf-gaming-x870e-plus-wifi7-513813/"
+      ],
+      "Материнская плата ASUS Intel B760 PRIME B760M-A D4-CSM": [
+        "url:https://store.softline.ru/asus/90mb1d00-m1eayc-461849/",
+        "url:https://store.softline.ru/asus/prime-b760m-a-d4-csm-461223/"
+      ],
+      "Материнская плата ASUS Intel B760 TUF GAMING B760M-BTF WIFI": [
+        "url:https://store.softline.ru/asus/90mb1g50-m0eay0-449303/",
+        "url:https://store.softline.ru/asus/tuf-gaming-b760m-btf-wifi-471505/"
+      ],
+      "Материнская плата ASUS Intel B860 PRIME B860M-A-CSM": [
+        "url:https://store.softline.ru/asus/90mb1k00-m0eayc-515446/",
+        "url:https://store.softline.ru/asus/prime-b860m-a-csm-484343/"
+      ],
+      "Материнская плата ASUS Intel B860 PRIME B860M-K": [
+        "url:https://store.softline.ru/asus/90mb1jt0-m0eay0-482536/",
+        "url:https://store.softline.ru/asus/prime-b860m-k-484342/"
+      ],
+      "Материнская плата ASUS Intel B860 ROG STRIX B860-A GAMING WIFI": [
+        "url:https://store.softline.ru/asus/90mb1ji0-m0eay0-488363/",
+        "url:https://store.softline.ru/asus/rog-strix-b860-a-gaming-wifi-485518/"
+      ],
+      "Материнская плата ASUS Intel B860 ROG STRIX B860-F GAMING WIFI": [
+        "url:https://store.softline.ru/asus/rog-strix-b860-f-gaming-wifi-484350/",
+        "url:https://store.softline.ru/asus/rog-strix-b860-f-gaming-wifi-530458/"
+      ],
+      "Материнская плата ASUS Intel B860 TUF GAMING B860M-PLUS": [
+        "url:https://store.softline.ru/asus/90mb1jw0-m0eay0-488919/",
+        "url:https://store.softline.ru/asus/tuf-gaming-b860m-plus-538476/"
+      ],
+      "Материнская плата ASUS Intel B860 TUF GAMING B860M-PLUS WIFI": [
+        "url:https://store.softline.ru/asus/90mb1jv0-m0eay0-488918/",
+        "url:https://store.softline.ru/asus/tuf-gaming-b860m-plus-wifi-484340/"
+      ],
+      "Материнская плата ASUS Intel H610 PRIME H610M-E-CSM": [
+        "url:https://store.softline.ru/asus/90mb1g10-m0eayc-470202/",
+        "url:https://store.softline.ru/asus/prime-h610m-e-csm-448102/"
+      ],
+      "Материнская плата ASUS Intel H610 PRIME H610M-K ARGB": [
+        "url:https://store.softline.ru/asus/90mb1g90-m0eay0-444317/",
+        "url:https://store.softline.ru/asus/prime-h610m-k-argb-457697/"
+      ],
+      "Материнская плата ASUS Intel H610 PRIME H610M-R D4-SI": [
+        "url:https://store.softline.ru/asus/90mb1b40-m0ecy0-405038/",
+        "url:https://store.softline.ru/asus/prime-h610m-r-d4-si-531547/"
+      ],
+      "Материнская плата ASUS Intel Z890 ROG MAXIMUS Z890 APEX": [
+        "url:https://store.softline.ru/asus/90mb1ip0-m0eay0-490154/",
+        "url:https://store.softline.ru/asus/rog-maximus-z890-apex-477284/"
+      ],
+      "Материнская плата ASUS Intel Z890 ROG MAXIMUS Z890 HERO": [
+        "url:https://store.softline.ru/asus/90mb1id0-m0eay0-491209/",
+        "url:https://store.softline.ru/asus/rog-maximus-z890-hero-477282/"
+      ],
+      "Материнская плата Gigabyte AM4 AMD A520 A520M DS3H V2": [
+        "url:https://store.softline.ru/gigabyte/a520m-ds3h-v2-435472/",
+        "url:https://store.softline.ru/gigabyte/a520m-ds3h-v2-525068/"
+      ],
+      "Материнская плата Gigabyte AM4 AMD A520 A520M K V2": [
+        "url:https://store.softline.ru/gigabyte/a520m-k-v2-516910/",
+        "url:https://store.softline.ru/gigabyte/a520m-k-v2-526805/",
+        "url:https://store.softline.ru/gigabyte/a520m-k-v2-535528/"
+      ],
+      "Материнская плата Gigabyte AM4 AMD B550 B550M DS3H R2": [
+        "url:https://store.softline.ru/gigabyte/b550m-ds3h-r2-493007/",
+        "url:https://store.softline.ru/gigabyte/b550m-ds3h-r2-525067/"
+      ],
+      "Материнская плата Gigabyte AM5 AMD B850 B850M FORCE": [
+        "url:https://store.softline.ru/gigabyte/b850m-force-501630/",
+        "url:https://store.softline.ru/gigabyte/b850m-force-513881/"
+      ],
+      "Материнская плата Gigabyte AM5 AMD B850 B850M FORCE WIFI6E": [
+        "url:https://store.softline.ru/gigabyte/b850m-force-wf6e-501629/",
+        "url:https://store.softline.ru/gigabyte/b850m-force-wf6e-508197/"
+      ],
+      "Материнская плата Gigabyte AM5 AMD X870 X870 GAMING WIFI6": [
+        "url:https://store.softline.ru/gigabyte/x870-gaming-wf6-475259/",
+        "url:https://store.softline.ru/gigabyte/x870-gaming-wf6-506738/"
+      ],
+      "Материнская плата Gigabyte LGA 1700 Intel B760 B760M H DDR4": [
+        "url:https://store.softline.ru/gigabyte/b760m-h-ddr4-525066/",
+        "url:https://store.softline.ru/gigabyte/b760m-h-ddr4-526826/"
+      ],
+      "Материнская плата Gigabyte LGA 1700 Intel H610 H610M H V3 DDR4": [
+        "url:https://store.softline.ru/gigabyte/h610m-h-v3-ddr4-446021/",
+        "url:https://store.softline.ru/gigabyte/h610m-h-v3-ddr4-521066/"
+      ],
+      "Материнская плата Gigabyte LGA 1700 Intel H610 H610M K DDR4": [
+        "url:https://store.softline.ru/gigabyte/h610m-k-ddr4-423828/",
+        "url:https://store.softline.ru/gigabyte/h610m-k-ddr4-521063/"
+      ],
+      "Материнская плата Gigabyte LGA1851 Intel B860 B860 EAGLE WIFI6E": [
+        "url:https://store.softline.ru/gigabyte/b860-eagle-wifi6e-482902/",
+        "url:https://store.softline.ru/gigabyte/b860-eagle-wifi6e-506742/"
+      ],
+      "Материнская плата Gigabyte LGA1851 Intel B860 B860 GAMING X WIFI6E": [
+        "url:https://store.softline.ru/gigabyte/b860-gaming-x-wifi6e-483501/",
+        "url:https://store.softline.ru/gigabyte/b860-gaming-x-wifi6e-525063/"
+      ],
+      "Материнская плата Gigabyte LGA1851 Intel B860 B860M D3HP": [
+        "url:https://store.softline.ru/gigabyte/b860m-d3hp-482904/",
+        "url:https://store.softline.ru/gigabyte/b860m-d3hp-535460/"
+      ],
+      "Материнская плата Gigabyte LGA1851 Intel B860 B860M DS3H": [
+        "url:https://store.softline.ru/gigabyte/b860m-ds3h-493006/",
+        "url:https://store.softline.ru/gigabyte/b860m-ds3h-532258/"
+      ],
+      "Материнская плата Gigabyte LGA1851 Intel B860 B860M DS3H WIFI6E": [
+        "url:https://store.softline.ru/gigabyte/b860m-ds3h-wifi6e-488920/",
+        "url:https://store.softline.ru/gigabyte/b860m-ds3h-wifi6e-535461/"
+      ],
+      "Материнская плата Gigabyte LGA1851 Intel B860 B860M GAMING X WIFI6E": [
+        "url:https://store.softline.ru/gigabyte/b860m-gaming-x-wifi6e-491752/",
+        "url:https://store.softline.ru/gigabyte/b860m-gaming-x-wifi6e-525062/"
+      ],
+      "Материнская плата MSI Intel B760 PRO B760M-P": [
+        "url:https://store.softline.ru/msi/pro-b760m-p-425534/",
+        "url:https://store.softline.ru/msi/pro-b760m-p-513910/"
+      ],
+      "Монитор AOC 24B30H3 23.8-inch черный": [
+        "url:https://store.softline.ru/aoc/24b30h3-502671/",
+        "url:https://store.softline.ru/aoc/24b30h3-534457/"
+      ],
+      "Монитор ASRock PG27QFT2A 27.0-inch черный": [
+        "url:https://store.softline.ru/asrock/pg27qft1b-470612/",
+        "url:https://store.softline.ru/asrock/pg27qft2a-470611/"
+      ],
+      "Монитор HP 534pm 34.0-inch черный": [
+        "url:https://store.softline.ru/hp/9e0z2as-529098/",
+        "url:https://store.softline.ru/hp/9e0z2ut-529097/"
+      ],
+      "Монитор HP E27 G5 27.0-inch черный": [
+        "url:https://store.softline.ru/hp/6n4e2aa-453318/",
+        "url:https://store.softline.ru/hp/6n4e2as-475125/"
+      ],
+      "Монитор Philips 24B2N4200 23.8-inch черный": [
+        "url:https://store.softline.ru/philips/24b2n4200-01-495887/",
+        "url:https://store.softline.ru/philips/24b2n4200-502611/"
+      ],
+      "Монитор Philips 24E1N1100A 23.8-inch черный": [
+        "url:https://store.softline.ru/philips/24e1n1100a-01-461328/",
+        "url:https://store.softline.ru/philips/24e1n1100a-463314/"
+      ],
+      "Монитор Philips 24E1N1100D 23.8-inch черный": [
+        "url:https://store.softline.ru/philips/24e1n1100d-502471/",
+        "url:https://store.softline.ru/philips/24e1n1100d-60-492581/"
+      ],
+      "Монитор Philips 24E1N5300HE 23.8-inch": [
+        "url:https://store.softline.ru/philips/24e1n5300he-00-01-461327/",
+        "url:https://store.softline.ru/philips/24e1n5300he-442851/"
+      ],
+      "Монитор Philips 272S1M 27.0-inch черный": [
+        "url:https://store.softline.ru/philips/272s1m-01-473701/",
+        "url:https://store.softline.ru/philips/272s1m-438933/"
+      ],
+      "Монитор Philips 27E1N1200A 27.0-inch черный": [
+        "url:https://store.softline.ru/philips/27e1n1200a-01-492593/",
+        "url:https://store.softline.ru/philips/27e1n1200a-01-506844/",
+        "url:https://store.softline.ru/philips/27e1n1200a-502607/"
+      ],
+      "Монитор Philips 27E1N1800AE 27.0-inch черный": [
+        "url:https://store.softline.ru/philips/27e1n1800ae-01-472419/",
+        "url:https://store.softline.ru/philips/27e1n1800ae-502618/"
+      ],
+      "Монитор Philips 27E1N1900AE 27.0-inch черный": [
+        "url:https://store.softline.ru/philips/27e1n1900ae-01-488935/",
+        "url:https://store.softline.ru/philips/27e1n1900ae-01-534447/"
+      ],
+      "Монитор Xiaomi G27Qi 27.0-inch черный": [
+        "url:https://store.softline.ru/xiaomi/ela6556eu-520053/",
+        "url:https://store.softline.ru/xiaomi/ela6556eu-534435/"
+      ],
+      "Мышь Logitech G PRO 2 LIGHTSPEED 910-007299, цвет черный": [
+        "url:https://store.softline.ru/logitech/910-007299-481866/",
+        "url:https://store.softline.ru/logitech/910-007299-527740/"
+      ],
+      "Мышь Logitech M100 910-006652, цвет черный": [
+        "url:https://store.softline.ru/logitech/910-006652-419539/",
+        "url:https://store.softline.ru/logitech/910-006652-515878/"
+      ],
+      "Мышь Logitech M190 910-005906, цвет черный": [
+        "url:https://store.softline.ru/logitech/910-005906-508225/",
+        "url:https://store.softline.ru/logitech/910-005906-515779/"
+      ],
+      "Мышь Logitech M240 Silent Bluetooth 910-007119, цвет черный": [
+        "url:https://store.softline.ru/logitech/910-007119-435880/",
+        "url:https://store.softline.ru/logitech/910-007119-519830/"
+      ],
+      "Мышь Logitech M720 Triathlon 910-004794, цвет черный": [
+        "url:https://store.softline.ru/logitech/910-004794-449359/",
+        "url:https://store.softline.ru/logitech/910-004794-515738/"
+      ],
+      "Мышь Logitech MX Master 3S 910-006565, цвет черный": [
+        "url:https://store.softline.ru/logitech/910-006565-435088/",
+        "url:https://store.softline.ru/logitech/910-006565-527074/"
+      ],
+      "Мышь/ Logitech Wireless Mouse M171 Black": [
+        "url:https://store.softline.ru/logitech/910-004424-515766/",
+        "url:https://store.softline.ru/logitech/910-004643-515885/"
+      ],
+      "Мясорубка BOSCH/ РОЗНИЧНЫЙ ЭКСКЛЮЗИВ!! 800/2200Вт, 4.3 кг/мин., черный/метал фронт, реверс, отсек для хран., 3 диска,": [
+        "url:https://store.softline.ru/bosch/mfw68640-541921/",
+        "url:https://store.softline.ru/bosch/mfw68680-541924/"
+      ],
+      "Накопитель  ADATA  2.5 SD620 2 TB USB 3.2": [
+        "url:https://store.softline.ru/a-data/sd620-2tcbk-503982/",
+        "url:https://store.softline.ru/a-data/sd620-2tcbl-539562/",
+        "url:https://store.softline.ru/a-data/sd620-2tcbl-539897/",
+        "url:https://store.softline.ru/a-data/sd620-2tcrd-539563/",
+        "url:https://store.softline.ru/a-data/sd620-2tcrd-539898/"
+      ],
+      "Ноутбук ASUS ExpertBook B1 B1503CVA Intel Core 7 150U (серый)": [
+        "url:https://store.softline.ru/asus/90nx0801-m00eu0-495888/",
+        "url:https://store.softline.ru/asus/90nx0801-m00eu0-538620/"
+      ],
+      "Ноутбук Gigabyte Gaming A16 GA63H AMD Ryzen 7 260 (черный)": [
+        "url:https://store.softline.ru/gigabyte/3thk3kz893sd-504258/",
+        "url:https://store.softline.ru/gigabyte/3vhk3kz893sd-504261/"
+      ],
+      "Ноутбук LENOVO Thinkbook 14 G8 IRL Intel Core 5 210H (серый)": [
+        "url:https://store.softline.ru/lenovo/21sg0033gq-501525/",
+        "url:https://store.softline.ru/lenovo/21sg00h9gq-501527/",
+        "url:https://store.softline.ru/lenovo/21sg00hagq-501743/"
+      ],
+      "Ноутбук LENOVO Thinkbook 14 G8 IRL Intel Core 7 240H (серый)": [
+        "url:https://store.softline.ru/lenovo/21sg0034gq-501826/",
+        "url:https://store.softline.ru/lenovo/21sg003dgq-501526/"
+      ],
+      "Ноутбук LENOVO Thinkbook 16 G6 IRL Intel Core i5-1335U (серый)": [
+        "url:https://store.softline.ru/lenovo/21kh001eru-32g-491771/",
+        "url:https://store.softline.ru/lenovo/21kh00smev-476180/"
+      ],
+      "Ноутбук LENOVO Thinkbook 16 G8 IAL Intel Core Ultra 7 255H (серый)": [
+        "url:https://store.softline.ru/lenovo/21sk0030gq-501853/",
+        "url:https://store.softline.ru/lenovo/21sk0030gq-531179/"
+      ],
+      "Ноутбук LENOVO Thinkbook 16 G8 IRL Intel Core 5 210H (серый)": [
+        "url:https://store.softline.ru/lenovo/21sh0049gq-501536/",
+        "url:https://store.softline.ru/lenovo/21sh00jngq-501745/",
+        "url:https://store.softline.ru/lenovo/21sh00jpgq-501537/"
+      ],
+      "Ноутбук LENOVO Thinkbook 16 G8 IRL Intel Core 7 240H (серый)": [
+        "url:https://store.softline.ru/lenovo/21sh002vgq-501535/",
+        "url:https://store.softline.ru/lenovo/21sh0037gq-501747/",
+        "url:https://store.softline.ru/lenovo/21sh00jdfw-501538/"
+      ],
+      "Оперативная память ADATA Laptop DDR4 3200МГц 8GB CL22, AD4S32008G22-SGN": [
+        "url:https://store.softline.ru/a-data/ad4s32008g22-sgn-539570/",
+        "url:https://store.softline.ru/a-data/ad4s32008g22-sgn-541808/"
+      ],
+      "Оперативная память Kingston Laptop DDR5 5600 МГц 16GB CL46, KVR56S46BS8-16": [
+        "url:https://store.softline.ru/kingston/kvr56s46bs8-16-444566/",
+        "url:https://store.softline.ru/kingston/kvr56s46bs8-16-540173/"
+      ],
+      "Планетарный миксер KitchenAid Artisan 4.8л (4 предмета)": [
+        "url:https://store.softline.ru/kitchenaid/5ksm125eac-534674/",
+        "url:https://store.softline.ru/kitchenaid/5ksm125eer-534675/"
+      ],
+      "Планетарный миксер KitchenAid Artisan 4.8л (7 предметов)": [
+        "url:https://store.softline.ru/kitchenaid/5ksm175pseac-534677/",
+        "url:https://store.softline.ru/kitchenaid/5ksm175psebk-534681/",
+        "url:https://store.softline.ru/kitchenaid/5ksm175psedr-534686/",
+        "url:https://store.softline.ru/kitchenaid/5ksm175pseer-534678/",
+        "url:https://store.softline.ru/kitchenaid/5ksm175psefl-534685/",
+        "url:https://store.softline.ru/kitchenaid/5ksm175psejp-534702/",
+        "url:https://store.softline.ru/kitchenaid/5ksm175pseob-534683/",
+        "url:https://store.softline.ru/kitchenaid/5ksm175psepl-534704/",
+        "url:https://store.softline.ru/kitchenaid/5ksm175psept-534680/",
+        "url:https://store.softline.ru/kitchenaid/5ksm175psevb-534684/"
+      ],
+      "Планетарный миксер KitchenAid Artisan 5.6л": [
+        "url:https://store.softline.ru/kitchenaid/5ksm60spxebm-534701/",
+        "url:https://store.softline.ru/kitchenaid/5ksm60spxept-534699/"
+      ],
+      "Плоттер Canon imagePROGRAF TM-255": [
+        "url:https://store.softline.ru/canon/6238c003-461208/",
+        "url:https://store.softline.ru/canon/6238c003-532542/"
+      ],
+      "Принтер Kyocera Ecosys P2235dn с картриджем": [
+        "url:https://store.softline.ru/kyocera/1102rv3nl0-1150-146474/",
+        "url:https://store.softline.ru/kyocera/1102rv3nl0-123228/",
+        "url:https://store.softline.ru/kyocera/1102rv3nl0-bp-471591/",
+        "url:https://store.softline.ru/kyocera/1102rw3nl0-443275/"
+      ],
+      "Принтер Kyocera Ecosys P5026cdn с картриджем": [
+        "url:https://store.softline.ru/kyocera/1102rc3nl0-160706/",
+        "url:https://store.softline.ru/kyocera/1102rc3nl0-d-443259/"
+      ],
+      "Принтер TSC TE200": [
+        "url:https://store.softline.ru/tsc/99-065a101-00lf00-432668/",
+        "url:https://store.softline.ru/tsc/99-065a101-00lf00-506883/"
+      ],
+      "Проводной роутер Sofinet SFN1800R": [
+        "url:https://store.softline.ru/sofinet/sfn1800r-28t4s-473122/",
+        "url:https://store.softline.ru/sofinet/sfn1800r-4t4s-473128/",
+        "url:https://store.softline.ru/sofinet/sfn1800r-52t2s-473127/"
+      ],
+      "Проводной роутер UBIQUITI UISP-R-Pro": [
+        "url:https://store.softline.ru/ubiquiti/uisp-r-pro-520422/",
+        "url:https://store.softline.ru/ubiquiti/uisp-r-pro-520423/"
+      ],
+      "Проводной телефоны Panasonic KX TS2388": [
+        "url:https://store.softline.ru/panasonic/kx-ts2388rub-192922/",
+        "url:https://store.softline.ru/panasonic/kx-ts2388ruw-84922/"
+      ],
+      "Процессор Intel     Core Ultra Ultra 5 225 OEM": [
+        "url:https://store.softline.ru/intel/at8076806415-506664/",
+        "url:https://store.softline.ru/intel/srqcz-502848/"
+      ],
+      "Процессор Intel     Core i3-13100 OEM": [
+        "url:https://store.softline.ru/intel/cm8071505092202-419486/",
+        "url:https://store.softline.ru/intel/srmbu-479501/"
+      ],
+      "Процессор Intel     Core i3-14100F OEM": [
+        "url:https://store.softline.ru/intel/cm8071505092207-459114/",
+        "url:https://store.softline.ru/intel/srmx2-459745/"
+      ],
+      "Процессор Intel     Core i5-14400 OEM": [
+        "url:https://store.softline.ru/intel/cm8071505093012-459115/",
+        "url:https://store.softline.ru/intel/srn46-459744/"
+      ],
+      "Процессор Intel     Core i5-14400F OEM": [
+        "url:https://store.softline.ru/intel/cm8071505093011-459116/",
+        "url:https://store.softline.ru/intel/srn3r-459740/"
+      ],
+      "Процессор Intel     Core i5-14600K OEM": [
+        "url:https://store.softline.ru/intel/cm8071504821015-459133/",
+        "url:https://store.softline.ru/intel/srn43-479479/"
+      ],
+      "Процессор Intel     Core i5-14600KF OEM": [
+        "url:https://store.softline.ru/intel/cm8071504821014-459102/",
+        "url:https://store.softline.ru/intel/srn42-479480/"
+      ],
+      "Процессор Intel     Core i7-12700KF OEM": [
+        "url:https://store.softline.ru/intel/cm8071504553829-459112/",
+        "url:https://store.softline.ru/intel/srl4p-360281/"
+      ],
+      "Процессор Intel     Core i7-14700 OEM": [
+        "url:https://store.softline.ru/intel/cm8071504820817-479492/",
+        "url:https://store.softline.ru/intel/srn40-459742/"
+      ],
+      "Процессор Intel     Core i7-14700F OEM": [
+        "url:https://store.softline.ru/intel/cm8071504820816-459100/",
+        "url:https://store.softline.ru/intel/srn3z-459756/"
+      ],
+      "Процессор Intel     Core i7-14700KF OEM": [
+        "url:https://store.softline.ru/intel/cm8071504820722-459103/",
+        "url:https://store.softline.ru/intel/srn3y-459754/"
+      ],
+      "Процессор Intel     Core i9-12900K OEM": [
+        "url:https://store.softline.ru/intel/cm8071504549230-459124/",
+        "url:https://store.softline.ru/intel/srl4h-459757/"
+      ],
+      "Процессор Intel     Core i9-14900K OEM": [
+        "url:https://store.softline.ru/intel/cm8071505094017-459109/",
+        "url:https://store.softline.ru/intel/srn48-479478/"
+      ],
+      "Процессор Intel     Core i9-14900KF OEM": [
+        "url:https://store.softline.ru/intel/cm8071505094018-459104/",
+        "url:https://store.softline.ru/intel/srn49-459753/"
+      ],
+      "Рабочая станция DEPO Race VT1055": [
+        "url:https://store.softline.ru/depo/depo-race-vt1055-535374/",
+        "url:https://store.softline.ru/depo/race-vt1055-535375/"
+      ],
+      "Радиотелефон Gigaset A116": [
+        "url:https://store.softline.ru/gigaset/s30852-h2801-s301-371957/",
+        "url:https://store.softline.ru/gigaset/s30852-h2801-s301-509117/"
+      ],
+      "Радиотелефон Panasonic TG1611, 1 трубка": [
+        "url:https://store.softline.ru/panasonic/kx-tg1611ruf-84676/",
+        "url:https://store.softline.ru/panasonic/kx-tg1611rur-84679/"
+      ],
+      "Радиотелефон Panasonic TG2512, 2 трубки": [
+        "url:https://store.softline.ru/panasonic/kx-tg2512run-84693/",
+        "url:https://store.softline.ru/panasonic/kx-tg2512rus-84694/"
+      ],
+      "Сетевая карта LR-LINK LREC9712HT": [
+        "url:https://store.softline.ru/lr-link/lrec9712ht-520297/",
+        "url:https://store.softline.ru/lr-link/lrec9712ht-527489/"
+      ],
+      "Сетевая карта LR-LINK LRES1001PF-2SFP28": [
+        "url:https://store.softline.ru/lr-link/lres1001pf-2sfp28-520253/",
+        "url:https://store.softline.ru/lr-link/lres1001pf-2sfp28-520268/"
+      ],
+      "Сетевой фильтр Buro 500SH-1.8-SW": [
+        "url:https://store.softline.ru/buro/500sh-1-8-sw-b-361741/",
+        "url:https://store.softline.ru/buro/500sh-1-8-sw-w-361742/"
+      ],
+      "Сетевой фильтр Buro 800SH-1.8": [
+        "url:https://store.softline.ru/buro/800sh-1-8-b-363648/",
+        "url:https://store.softline.ru/buro/800sh-1-8-w-363660/"
+      ],
+      "Сетевой фильтр Buro 800SH-3": [
+        "url:https://store.softline.ru/buro/800sh-3-b-361847/",
+        "url:https://store.softline.ru/buro/800sh-3-w-363659/"
+      ],
+      "Сетевой фильтр Most EHV 2m": [
+        "url:https://store.softline.ru/most/s-v-2-528765/",
+        "url:https://store.softline.ru/most/s-v-2-528766/"
+      ],
+      "Сетевой фильтр Most HPw 2м (6 розеток)": [
+        "url:https://store.softline.ru/most/most-hpw-2-462092/",
+        "url:https://store.softline.ru/most/most-hpw-2-462095/"
+      ],
+      "Сетевой фильтр Most RG 3m": [
+        "url:https://store.softline.ru/most/s-rg-3-462122/",
+        "url:https://store.softline.ru/most/s-rg-3-528758/"
+      ],
+      "Сетевой фильтр PC Pet AP01006": [
+        "url:https://store.softline.ru/pc-pet/ap01006-5-b-186815/",
+        "url:https://store.softline.ru/pc-pet/ap01006-5-g-186816/",
+        "url:https://store.softline.ru/pc-pet/ap01006-e-b-186817/",
+        "url:https://store.softline.ru/pc-pet/ap01006-e-g-186818/"
+      ],
+      "Сетевой фильтр PROconnect STANDARD 3m": [
+        "url:https://store.softline.ru/proconnect/11-7228-532971/",
+        "url:https://store.softline.ru/proconnect/11-7229-532970/"
+      ],
+      "Сетевой фильтр Pilot S 3m": [
+        "url:https://store.softline.ru/pilot/013-512515/",
+        "url:https://store.softline.ru/pilot/pilot-s-3m-524816/",
+        "url:https://store.softline.ru/pilot/pilot-s-3m-graphite-524805/"
+      ],
+      "Сетевой фильтр Powercube SPG-B 1.9m": [
+        "url:https://store.softline.ru/powercube/spg-b-6-531534/",
+        "url:https://store.softline.ru/powercube/spg-b-6-white-531531/"
+      ],
+      "Сетевой фильтр Powercube SPG-B 5m": [
+        "url:https://store.softline.ru/powercube/spg-b-15-531533/",
+        "url:https://store.softline.ru/powercube/spg-b-15-531535/",
+        "url:https://store.softline.ru/powercube/spg-b-15-white-534926/"
+      ],
+      "Сетевой фильтр Powercube SPG5 (C14) 1.9m": [
+        "url:https://store.softline.ru/powercube/spg5-2-531537/",
+        "url:https://store.softline.ru/powercube/spg5-b2-497963/"
+      ],
+      "Сетевой фильтр Powercube SPG5 5m": [
+        "url:https://store.softline.ru/powercube/spg5-c5-531532/",
+        "url:https://store.softline.ru/powercube/spg5-c5-532319/"
+      ],
+      "Сканер Canon CanoScan LIDE400": [
+        "url:https://store.softline.ru/canon/2996c010-194010/",
+        "url:https://store.softline.ru/canon/2996c010-2996c018-476614/"
+      ],
+      "Сканер штрихкодов Datalogic Magellan 9550i": [
+        "url:https://store.softline.ru/datalogic/9500321311-000331-520684/",
+        "url:https://store.softline.ru/datalogic/957011001-003121-520682/"
+      ],
+      "Сканер штрихкодов Datalogic PowerScan Handheld PD9630": [
+        "url:https://store.softline.ru/datalogic/pd9630-hpk1-497802/",
+        "url:https://store.softline.ru/datalogic/pd9630-srk1-497799/"
+      ],
+      "Сканер штрихкодов Honeywell Voyager 1470G2D": [
+        "url:https://store.softline.ru/honeywell/1470g2d-2usb-1-r-518895/",
+        "url:https://store.softline.ru/honeywell/1470g2d-2usb-r-501407/"
+      ],
+      "Сканер штрихкодов Mindeo MD6600-HD": [
+        "url:https://store.softline.ru/mindeo/md6600-hd-3-5-461549/",
+        "url:https://store.softline.ru/mindeo/md6600-hd-452659/",
+        "url:https://store.softline.ru/mindeo/md6600-hd-stand-469547/"
+      ],
+      "Сканер штрихкодов Zebra DS2208-SR": [
+        "url:https://store.softline.ru/zebra/ds2208-sr7u2100azw-320907/",
+        "url:https://store.softline.ru/zebra/ds2208-sr7u2100sgc-518881/"
+      ],
+      "Сменная батарея для ИБП CSB GP 1272 F2": [
+        "url:https://store.softline.ru/csb/2029479-530790/",
+        "url:https://store.softline.ru/csb/412351-507342/",
+        "url:https://store.softline.ru/csb/gp1272-f2-12v28w-csb-521483/",
+        "url:https://store.softline.ru/csb/gp1272-f2-521488/",
+        "url:https://store.softline.ru/csb/gp1272-f2-csb-521470/"
+      ],
+      "Сменная батарея для ИБП CSB GPL 1272 F2 FR": [
+        "url:https://store.softline.ru/csb/gpl1272-f2-fr-521486/",
+        "url:https://store.softline.ru/csb/gpl1272f2-507338/"
+      ],
+      "Сменная батарея для ИБП CSB HR 1234W F2": [
+        "url:https://store.softline.ru/csb/hr1234w-f2-521493/",
+        "url:https://store.softline.ru/csb/hr1234w-f2-csb-521475/"
+      ],
+      "Сменная батарея для ИБП CyberPower BPE72V60ART2U": [
+        "url:https://store.softline.ru/cyberpower/bpe72v60art2u-521322/",
+        "url:https://store.softline.ru/cyberpower/bpe72v60art2u-534302/"
+      ],
+      "Сменная батарея для ИБП Delta DT 12012": [
+        "url:https://store.softline.ru/delta/dt-12012-528542/",
+        "url:https://store.softline.ru/delta/dt-12012-530619/"
+      ],
+      "Сменная батарея для ИБП Delta DT 12045": [
+        "url:https://store.softline.ru/delta/dt-12045-445807/",
+        "url:https://store.softline.ru/delta/dt-12045-521396/"
+      ],
+      "Сменная батарея для ИБП Delta DT 1207": [
+        "url:https://store.softline.ru/delta/dt-1207-513664/",
+        "url:https://store.softline.ru/delta/dt-1207-518208/"
+      ],
+      "Сменная батарея для ИБП Delta DT 1212": [
+        "url:https://store.softline.ru/delta/dt-1212-513665/",
+        "url:https://store.softline.ru/delta/dt-1212-518209/"
+      ],
+      "Сменная батарея для ИБП Delta DT 1218": [
+        "url:https://store.softline.ru/delta/dt-1218-513657/",
+        "url:https://store.softline.ru/delta/dt-1218-518215/"
+      ],
+      "Сменная батарея для ИБП Delta DTM": [
+        "url:https://store.softline.ru/delta/dtm-12100-l-388356/",
+        "url:https://store.softline.ru/delta/dtm-1217-388360/",
+        "url:https://store.softline.ru/delta/dtm-1233l-388359/",
+        "url:https://store.softline.ru/delta/dtm-1265-l-388357/"
+      ],
+      "Сменная батарея для ИБП Delta DTM 12012": [
+        "url:https://store.softline.ru/delta/dtm-12012-521394/",
+        "url:https://store.softline.ru/delta/dtm-12012-534414/"
+      ],
+      "Сменная батарея для ИБП Delta DTM 12022": [
+        "url:https://store.softline.ru/delta/dtm-12022-416744/",
+        "url:https://store.softline.ru/delta/dtm-12022-520473/"
+      ],
+      "Сменная батарея для ИБП Delta DTM 1205": [
+        "url:https://store.softline.ru/delta/dtm-1205-528527/",
+        "url:https://store.softline.ru/delta/dtm-1205-528541/",
+        "url:https://store.softline.ru/delta/dtm-1205-530611/"
+      ],
+      "Сменная батарея для ИБП Delta DTM 1207": [
+        "url:https://store.softline.ru/delta/dtm-1207-485682/",
+        "url:https://store.softline.ru/delta/dtm-1207-530618/"
+      ],
+      "Сменная батарея для ИБП Delta DTM 1209": [
+        "url:https://store.softline.ru/delta/dtm-1209-513635/",
+        "url:https://store.softline.ru/delta/dtm-1209-518201/"
+      ],
+      "Сменная батарея для ИБП Delta DTM 1212": [
+        "url:https://store.softline.ru/delta/dtm-1212-513645/",
+        "url:https://store.softline.ru/delta/dtm-1212-518204/"
+      ],
+      "Сменная батарея для ИБП Delta DTM 12200 L": [
+        "url:https://store.softline.ru/delta/dtm-12200-l-388358/",
+        "url:https://store.softline.ru/delta/dtm-12200-l-534411/"
+      ],
+      "Сменная батарея для ИБП Delta DTM 1226": [
+        "url:https://store.softline.ru/delta/dtm-1226-513650/",
+        "url:https://store.softline.ru/delta/dtm-1226-518217/"
+      ],
+      "Сменная батарея для ИБП Delta DTM 1240 L": [
+        "url:https://store.softline.ru/delta/dtm-1240-l-405423/",
+        "url:https://store.softline.ru/delta/dtm-1240-l-534579/"
+      ],
+      "Сменная батарея для ИБП Delta GEL": [
+        "url:https://store.softline.ru/delta/gel-12-15-445820/",
+        "url:https://store.softline.ru/delta/gel-12-20-388353/",
+        "url:https://store.softline.ru/delta/gel-12-33-388364/",
+        "url:https://store.softline.ru/delta/gel-12-55-388363/"
+      ],
+      "Сменная батарея для ИБП Delta HR 12-12": [
+        "url:https://store.softline.ru/delta/hr-12-12-513637/",
+        "url:https://store.softline.ru/delta/hr-12-12-518205/"
+      ],
+      "Сменная батарея для ИБП Delta HR 12-18": [
+        "url:https://store.softline.ru/delta/hr-12-18-528534/",
+        "url:https://store.softline.ru/delta/hr-12-18-530615/"
+      ],
+      "Сменная батарея для ИБП Delta HR 12-21 W": [
+        "url:https://store.softline.ru/delta/hr-12-21-w-528528/",
+        "url:https://store.softline.ru/delta/hr-12-21-w-531544/"
+      ],
+      "Сменная батарея для ИБП Delta HR 12-24 W": [
+        "url:https://store.softline.ru/delta/hr-12-24-w-528538/",
+        "url:https://store.softline.ru/delta/hr-12-24-w-530610/"
+      ],
+      "Сменная батарея для ИБП Delta HR 12-5.8": [
+        "url:https://store.softline.ru/delta/hr-12-5-8-513636/",
+        "url:https://store.softline.ru/delta/hr-12-5-8-518216/"
+      ],
+      "Сменная батарея для ИБП Delta HR 12-9": [
+        "url:https://store.softline.ru/delta/hr-12-9-513662/",
+        "url:https://store.softline.ru/delta/hr-12-9-518206/"
+      ],
+      "Сменная батарея для ИБП Delta HR 6-7.2": [
+        "url:https://store.softline.ru/delta/hr-6-7-2-468203/",
+        "url:https://store.softline.ru/delta/hr-6-7-2-521397/"
+      ],
+      "Сменная батарея для ИБП Delta HRL X": [
+        "url:https://store.softline.ru/delta/hrl-12-18-x-445813/",
+        "url:https://store.softline.ru/delta/hrl-12-33-x-475948/",
+        "url:https://store.softline.ru/delta/hrl-12-9-1234w-x-388354/"
+      ],
+      "Сменная батарея для ИБП Delta HRL X HRL 12-12 X": [
+        "url:https://store.softline.ru/delta/hrl-12-12-x-445811/",
+        "url:https://store.softline.ru/delta/hrl-12-12-x-534410/"
+      ],
+      "Сменная батарея для ИБП Delta HRL X HRL 12-26 X": [
+        "url:https://store.softline.ru/delta/hrl-12-26-x-468207/",
+        "url:https://store.softline.ru/delta/hrl-12-26-x-528549/"
+      ],
+      "Сменная батарея для ИБП Delta RBM 140": [
+        "url:https://store.softline.ru/delta/rbm140-445819/",
+        "url:https://store.softline.ru/delta/rbm140-518214/"
+      ],
+      "Сменная батарея для ИБП Delta RBM 152": [
+        "url:https://store.softline.ru/delta/rbm152-445817/",
+        "url:https://store.softline.ru/delta/rbm152-532503/"
+      ],
+      "Сменная батарея для ИБП Delta RBM 2": [
+        "url:https://store.softline.ru/delta/rbm2-475926/",
+        "url:https://store.softline.ru/delta/rbm2-534409/"
+      ],
+      "Сменная батарея для ИБП Ippon Innova RTB": [
+        "url:https://store.softline.ru/ippon/2028481-485117/",
+        "url:https://store.softline.ru/ippon/2028483-485116/",
+        "url:https://store.softline.ru/ippon/2028683-485118/"
+      ],
+      "Сменная батарея для ИБП Ippon Pacific": [
+        "url:https://store.softline.ru/ippon/1976363-483066/",
+        "url:https://store.softline.ru/ippon/1976368-483067/"
+      ],
+      "Сменная батарея для ИБП Systême Electric BPSE72RT2UG1": [
+        "url:https://store.softline.ru/systeme-electric/bpse72rt2ug1-512902/",
+        "url:https://store.softline.ru/systeme-electric/bpse72rt2ug1-526578/"
+      ],
+      "Сопутствующее оборудование MikroTik Power Supply": [
+        "url:https://store.softline.ru/mikrotik/18pow-233398/",
+        "url:https://store.softline.ru/mikrotik/24hpow-233399/"
+      ],
+      "Сопутствующее оборудование OSNOVO Сетевой адаптер DC12V": [
+        "url:https://store.softline.ru/osnovo/ps-12012-376440/",
+        "url:https://store.softline.ru/osnovo/ps-12048-376442/",
+        "url:https://store.softline.ru/osnovo/ps-12084-376438/"
+      ],
+      "Стационарный блендер KitchenAid Artisan K400": [
+        "url:https://store.softline.ru/kitchenaid/5ksb4026eac-534638/",
+        "url:https://store.softline.ru/kitchenaid/5ksb4026eca-534639/",
+        "url:https://store.softline.ru/kitchenaid/5ksb4026ems-534640/",
+        "url:https://store.softline.ru/kitchenaid/5ksb4026eob-534641/"
+      ],
+      "Телевизор STARWIND LED32": [
+        "url:https://store.softline.ru/starwind/sw-led32bg200-405195/",
+        "url:https://store.softline.ru/starwind/sw-led32sg300-405194/"
+      ],
+      "Терминалы сбора данных M3 Mobile US30W": [
+        "url:https://store.softline.ru/m3-mobile/us300d-t2cwse-hf-502286/",
+        "url:https://store.softline.ru/m3-mobile/us300d-tfcwee-hf-517362/",
+        "url:https://store.softline.ru/m3-mobile/us300d-tfcwre-hf-503431/",
+        "url:https://store.softline.ru/m3-mobile/us300d-tfcwse-hf-518030/",
+        "url:https://store.softline.ru/m3-mobile/us300d-tfcwxe-hf-502285/",
+        "url:https://store.softline.ru/m3-mobile/us300d-tlcwee-hf-517360/",
+        "url:https://store.softline.ru/m3-mobile/us300d-tlcwre-hf-517361/"
+      ],
+      "Терминалы сбора данных Urovo DT40-LITE": [
+        "url:https://store.softline.ru/urovo/dt40-lite0u4401x-t-529509/",
+        "url:https://store.softline.ru/urovo/dt40-lite12u4401x-t-476854/"
+      ],
+      "Термопаста ID-Cooling Термопаста FROST X45": [
+        "url:https://store.softline.ru/id-cooling/frost-x45-2g-493127/",
+        "url:https://store.softline.ru/id-cooling/frost-x45-4g-493126/"
+      ],
+      "Тостер KitchenAid 5KMT221E": [
+        "url:https://store.softline.ru/kitchenaid/5kmt221eer-534649/",
+        "url:https://store.softline.ru/kitchenaid/5kmt221esx-534650/"
+      ],
+      "Точка доступа TP-LINK Deco E4": [
+        "url:https://store.softline.ru/tp-link/deco-e4-1-pack-412629/",
+        "url:https://store.softline.ru/tp-link/deco-e4-3-pack-367475/"
+      ],
+      "Точка доступа TP-LINK EAP613": [
+        "url:https://store.softline.ru/tp-link/eap613-427220/",
+        "url:https://store.softline.ru/tp-link/eap613-5-pack-435519/"
+      ],
+      "Точка доступа TP-LINK EAP650": [
+        "url:https://store.softline.ru/tp-link/eap650-381163/",
+        "url:https://store.softline.ru/tp-link/eap650-wall-390377/"
+      ],
+      "Точка доступа UBIQUITI U7-IW": [
+        "url:https://store.softline.ru/ubiquiti/u7-iw-498319/",
+        "url:https://store.softline.ru/ubiquiti/u7-iw-520397/"
+      ],
+      "Трансивер ORIGO OFM310GT": [
+        "url:https://store.softline.ru/origo/310gt-a1a-539397/",
+        "url:https://store.softline.ru/origo/ofm310gt-a1a-485694/"
+      ],
+      "Трансивер ORIGO OFM330R": [
+        "url:https://store.softline.ru/origo/ofm330r-10km-a1a-489373/",
+        "url:https://store.softline.ru/origo/ofm330r-3km-b1a-517363/"
+      ],
+      "Трансивер ORIGO OFM330T": [
+        "url:https://store.softline.ru/origo/ofm330t-10km-a1a-485290/",
+        "url:https://store.softline.ru/origo/ofm330t-3km-b1a-517364/"
+      ],
+      "Трансивер TP-LINK MC112CS": [
+        "url:https://store.softline.ru/tp-link/mc112cs-484155/",
+        "url:https://store.softline.ru/tp-link/mc112cs-86019/"
+      ],
+      "Трансивер TP-LINK TL-SM321B": [
+        "url:https://store.softline.ru/tp-link/sm321b-2-529766/",
+        "url:https://store.softline.ru/tp-link/sm321b-529765/"
+      ],
+      "Трансивер TP-LINK TL-SM5110-LR": [
+        "url:https://store.softline.ru/tp-link/sm5110-lr-502708/",
+        "url:https://store.softline.ru/tp-link/tl-sm5110-lr-375805/"
+      ],
+      "Умные часы DIZO Watch 2": [
+        "url:https://store.softline.ru/dizo/diz-dw2118bk-381951/",
+        "url:https://store.softline.ru/dizo/diz-dw2118si-381952/",
+        "url:https://store.softline.ru/dizo/diz-dw2118wh-381953/"
+      ],
+      "Флешка Netac UA31 32GB": [
+        "url:https://store.softline.ru/netac/nt03ua31n-032g-20bl-471172/",
+        "url:https://store.softline.ru/netac/nt03ua31n-032g-20pk-471171/"
+      ],
+      "Флешка Netac UA31 64GB": [
+        "url:https://store.softline.ru/netac/nt03ua31n-064g-20bl-471169/",
+        "url:https://store.softline.ru/netac/nt03ua31n-064g-20pk-471168/"
+      ],
+      "Флешка Netac UM2 32GB": [
+        "url:https://store.softline.ru/netac/nt03um2n-032g-20bk-470700/",
+        "url:https://store.softline.ru/netac/nt03um2n-032g-32re-470699/"
+      ],
+      "Холодильник Delonghi/ Холодильник Delonghi, отдельностоящий, ВхШхГ 1950х600х658 мм, объем 344 (235+109) л, сенсорное": [
+        "url:https://store.softline.ru/delonghi/dcs-19nfi-bb-damiano-536334/",
+        "url:https://store.softline.ru/delonghi/dcs-19nfi-is-damiano-536348/",
+        "url:https://store.softline.ru/delonghi/dcs-19nfi-nb-damiano-536335/"
+      ],
+      "Чайник KITFORT КТ-640": [
+        "url:https://store.softline.ru/kitfort/640-1-205926/",
+        "url:https://store.softline.ru/kitfort/640-3-205928/"
+      ],
+      "Чайник KitchenAid Artisan": [
+        "url:https://store.softline.ru/kitchenaid/5kek1522eac-534623/",
+        "url:https://store.softline.ru/kitchenaid/5kek1522ebk-534628/",
+        "url:https://store.softline.ru/kitchenaid/5kek1522ems-534625/"
+      ],
+      "Шасси ASUS RS720-E11-RS12U": [
+        "url:https://store.softline.ru/asus/90sf01z1-m00180-453430/",
+        "url:https://store.softline.ru/asus/90sf01z1-m00270-483472/"
+      ],
+      "Шасси ASUS RS720A-E12-RS24U": [
+        "url:https://store.softline.ru/asus/90sf02e1-m00c00-519999/",
+        "url:https://store.softline.ru/asus/90sf02e1-m00mz0-507010/"
+      ],
+      "Шасси Ablecom 2U CS-R25": [
+        "url:https://store.softline.ru/ablecom/cs-r25-41p-529381/",
+        "url:https://store.softline.ru/ablecom/cs-r25-42p-529385/"
+      ],
+      "для ИБП CyberPower PDU 1U": [
+        "url:https://store.softline.ru/cyberpower/pdu20bhviec12r-448064/",
+        "url:https://store.softline.ru/cyberpower/pdu44005-456339/",
+        "url:https://store.softline.ru/cyberpower/pdu81005-485248/"
+      ],
+      "для ИБП CyberPower Rack Mount": [
+        "url:https://store.softline.ru/cyberpower/4postrailkit1832-485240/",
+        "url:https://store.softline.ru/cyberpower/4postrailkit2136-366275/"
+      ],
+      "для ИБП Ippon Rail": [
+        "url:https://store.softline.ru/ippon/1080984-260555/",
+        "url:https://store.softline.ru/ippon/1986301-485124/",
+        "url:https://store.softline.ru/ippon/650014-260556/"
+      ],
+      "для ИБП Lanmaster PDU": [
+        "url:https://store.softline.ru/lanmaster/lan-ep19-8p-s-1-8m-294405/",
+        "url:https://store.softline.ru/lanmaster/lan-ep19-8p-s-294387/",
+        "url:https://store.softline.ru/lanmaster/twt-pdu19-10a8c3-294407/",
+        "url:https://store.softline.ru/lanmaster/twt-pdu19-10a8p-3-0-294411/"
+      ],
+      "для ИБП Systême Electric Карта SNMP-адаптера SE9604": [
+        "url:https://store.softline.ru/systeme-electric/se9604-478423/",
+        "url:https://store.softline.ru/systeme-electric/se9604-526560/"
+      ],
+      "для ИБП Импульс Карта SNMP": [
+        "url:https://store.softline.ru/impuls/cnasnmp1-481920/",
+        "url:https://store.softline.ru/impuls/cnda806-427425/",
+        "url:https://store.softline.ru/impuls/cnmki111-481919/"
+      ],
+      "для ИБП Импульс Комплект креплений": [
+        "url:https://store.softline.ru/impuls/oprk2u1-427434/",
+        "url:https://store.softline.ru/impuls/oprk3u0-370514/"
+      ]
+    },
+    "name_collision_products": 1352
+  },
+  "selection": {
+    "order": "product_key ascending (lexicographic)",
+    "offset": 10000,
+    "requested_limit": 10,
+    "maximum_limit": 200,
+    "count": 10,
+    "coverage_fraction": 0.0007975753708725474,
+    "partial_catalogue": true
+  },
+  "rows": [
+    {
+      "product_key": "url:https://store.softline.ru/oklick/1185962-362718/",
+      "query": "Мышь Oklick Мышь 185V2 1185962, цвет черный",
+      "name_collision_keys": [],
+      "status": "observed",
+      "observed_first_key": "url:https://store.softline.ru/oklick/1185962-362718/",
+      "observed_top4_keys": [
+        "url:https://store.softline.ru/oklick/1185962-362718/",
+        "url:https://store.softline.ru/a4tech/2076752-512201/",
+        "url:https://store.softline.ru/a4tech/3000ns-423883/",
+        "url:https://store.softline.ru/a4tech/3330n-470751/"
+      ],
+      "relevant_top4_keys": [
+        "url:https://store.softline.ru/oklick/1185962-362718/"
+      ],
+      "self_hit1": true,
+      "self_recall4": true,
+      "explanation": [],
+      "self_card_explanation": "Найдено по точному названию «мышь oklick мышь 185v2 1185962 цвет черный»."
+    },
+    {
+      "product_key": "url:https://store.softline.ru/oklick/1185967-362740/",
+      "query": "Клавиатура Oklick KeyBoard 90MV2 1185967, цвет черный",
+      "name_collision_keys": [],
+      "status": "observed",
+      "observed_first_key": "url:https://store.softline.ru/oklick/1185967-362740/",
+      "observed_top4_keys": [
+        "url:https://store.softline.ru/oklick/1185967-362740/",
+        "url:https://store.softline.ru/a4tech/2076752-512201/",
+        "url:https://store.softline.ru/a4tech/3000ns-423883/",
+        "url:https://store.softline.ru/a4tech/3330n-470751/"
+      ],
+      "relevant_top4_keys": [
+        "url:https://store.softline.ru/oklick/1185967-362740/"
+      ],
+      "self_hit1": true,
+      "self_recall4": true,
+      "explanation": [],
+      "self_card_explanation": "Найдено по точному названию «клавиатура oklick keyboard 90mv2 1185967 цвет черный»."
+    },
+    {
+      "product_key": "url:https://store.softline.ru/oklick/1192373-362805/",
+      "query": "Мышь Oklick Мышь 396M INSOMNIA 1192373, цвет черный",
+      "name_collision_keys": [],
+      "status": "observed",
+      "observed_first_key": "url:https://store.softline.ru/oklick/1192373-362805/",
+      "observed_top4_keys": [
+        "url:https://store.softline.ru/oklick/1192373-362805/",
+        "url:https://store.softline.ru/a4tech/2076752-512201/",
+        "url:https://store.softline.ru/a4tech/3000ns-423883/",
+        "url:https://store.softline.ru/a4tech/3330n-470751/"
+      ],
+      "relevant_top4_keys": [
+        "url:https://store.softline.ru/oklick/1192373-362805/"
+      ],
+      "self_hit1": true,
+      "self_recall4": true,
+      "explanation": [],
+      "self_card_explanation": "Найдено по точному названию «мышь oklick мышь 396m insomnia 1192373 цвет черный»."
+    },
+    {
+      "product_key": "url:https://store.softline.ru/oklick/1192375-366196/",
+      "query": "Наушники Oklick HS-L930G SNORTER, цвет черный",
+      "name_collision_keys": [],
+      "status": "observed",
+      "observed_first_key": "url:https://store.softline.ru/oklick/1192375-366196/",
+      "observed_top4_keys": [
+        "url:https://store.softline.ru/oklick/1192375-366196/",
+        "url:https://store.softline.ru/a4tech/a4tech-g500-88687/",
+        "url:https://store.softline.ru/a4tech/fh100i-stone-black-533518/",
+        "url:https://store.softline.ru/a4tech/fh200i-blue-347081/"
+      ],
+      "relevant_top4_keys": [
+        "url:https://store.softline.ru/oklick/1192375-366196/"
+      ],
+      "self_hit1": true,
+      "self_recall4": true,
+      "explanation": [],
+      "self_card_explanation": "Найдено по точному названию «наушники oklick hs l930g snorter цвет черный»."
+    },
+    {
+      "product_key": "url:https://store.softline.ru/oklick/1196549-362765/",
+      "query": "Клавиатура Oklick KeyBoard 890S 1196549, цвет серый",
+      "name_collision_keys": [],
+      "status": "observed",
+      "observed_first_key": "url:https://store.softline.ru/oklick/1196549-362765/",
+      "observed_top4_keys": [
+        "url:https://store.softline.ru/oklick/1196549-362765/",
+        "url:https://store.softline.ru/a4tech/2076752-512201/",
+        "url:https://store.softline.ru/a4tech/3000ns-423883/",
+        "url:https://store.softline.ru/a4tech/3330n-470751/"
+      ],
+      "relevant_top4_keys": [
+        "url:https://store.softline.ru/oklick/1196549-362765/"
+      ],
+      "self_hit1": true,
+      "self_recall4": true,
+      "explanation": [],
+      "self_card_explanation": "Найдено по точному названию «клавиатура oklick keyboard 890s 1196549 цвет серый»."
+    },
+    {
+      "product_key": "url:https://store.softline.ru/oklick/1196552-362846/",
+      "query": "Мышь Oklick Мышь 486MW 1196552, цвет серый",
+      "name_collision_keys": [],
+      "status": "observed",
+      "observed_first_key": "url:https://store.softline.ru/oklick/1196552-362846/",
+      "observed_top4_keys": [
+        "url:https://store.softline.ru/oklick/1196552-362846/",
+        "url:https://store.softline.ru/a4tech/2076752-512201/",
+        "url:https://store.softline.ru/a4tech/3000ns-423883/",
+        "url:https://store.softline.ru/a4tech/3330n-470751/"
+      ],
+      "relevant_top4_keys": [
+        "url:https://store.softline.ru/oklick/1196552-362846/"
+      ],
+      "self_hit1": true,
+      "self_recall4": true,
+      "explanation": [],
+      "self_card_explanation": "Найдено по точному названию «мышь oklick мышь 486mw 1196552 цвет серый»."
+    },
+    {
+      "product_key": "url:https://store.softline.ru/oklick/1196555-362879/",
+      "query": "Мышь Oklick Мышь 486MW 1196555, цвет черный",
+      "name_collision_keys": [],
+      "status": "observed",
+      "observed_first_key": "url:https://store.softline.ru/oklick/1196555-362879/",
+      "observed_top4_keys": [
+        "url:https://store.softline.ru/oklick/1196555-362879/",
+        "url:https://store.softline.ru/a4tech/2076752-512201/",
+        "url:https://store.softline.ru/a4tech/3000ns-423883/",
+        "url:https://store.softline.ru/a4tech/3330n-470751/"
+      ],
+      "relevant_top4_keys": [
+        "url:https://store.softline.ru/oklick/1196555-362879/"
+      ],
+      "self_hit1": true,
+      "self_recall4": true,
+      "explanation": [],
+      "self_card_explanation": "Найдено по точному названию «мышь oklick мышь 486mw 1196555 цвет черный»."
+    },
+    {
+      "product_key": "url:https://store.softline.ru/oklick/1196560-371892/",
+      "query": "Мышь Oklick Мышь 488MW 1196560, цвет черный",
+      "name_collision_keys": [],
+      "status": "observed",
+      "observed_first_key": "url:https://store.softline.ru/oklick/1196560-371892/",
+      "observed_top4_keys": [
+        "url:https://store.softline.ru/oklick/1196560-371892/",
+        "url:https://store.softline.ru/a4tech/2076752-512201/",
+        "url:https://store.softline.ru/a4tech/3000ns-423883/",
+        "url:https://store.softline.ru/a4tech/3330n-470751/"
+      ],
+      "relevant_top4_keys": [
+        "url:https://store.softline.ru/oklick/1196560-371892/"
+      ],
+      "self_hit1": true,
+      "self_recall4": true,
+      "explanation": [],
+      "self_card_explanation": "Найдено по точному названию «мышь oklick мышь 488mw 1196560 цвет черный»."
+    },
+    {
+      "product_key": "url:https://store.softline.ru/oklick/1196569-362870/",
+      "query": "Мышь Oklick Мышь 488MW 1196569, цвет синий",
+      "name_collision_keys": [],
+      "status": "observed",
+      "observed_first_key": "url:https://store.softline.ru/oklick/1196569-362870/",
+      "observed_top4_keys": [
+        "url:https://store.softline.ru/oklick/1196569-362870/",
+        "url:https://store.softline.ru/a4tech/2076752-512201/",
+        "url:https://store.softline.ru/a4tech/3000ns-423883/",
+        "url:https://store.softline.ru/a4tech/3330n-470751/"
+      ],
+      "relevant_top4_keys": [
+        "url:https://store.softline.ru/oklick/1196569-362870/"
+      ],
+      "self_hit1": true,
+      "self_recall4": true,
+      "explanation": [],
+      "self_card_explanation": "Найдено по точному названию «мышь oklick мышь 488mw 1196569 цвет синий»."
+    },
+    {
+      "product_key": "url:https://store.softline.ru/oklick/1196571-365240/",
+      "query": "Мышь Oklick Мышь 488MW 1196571, цвет черный",
+      "name_collision_keys": [],
+      "status": "observed",
+      "observed_first_key": "url:https://store.softline.ru/oklick/1196571-365240/",
+      "observed_top4_keys": [
+        "url:https://store.softline.ru/oklick/1196571-365240/",
+        "url:https://store.softline.ru/a4tech/2076752-512201/",
+        "url:https://store.softline.ru/a4tech/3000ns-423883/",
+        "url:https://store.softline.ru/a4tech/3330n-470751/"
+      ],
+      "relevant_top4_keys": [
+        "url:https://store.softline.ru/oklick/1196571-365240/"
+      ],
+      "self_hit1": true,
+      "self_recall4": true,
+      "explanation": [],
+      "self_card_explanation": "Найдено по точному названию «мышь oklick мышь 488mw 1196571 цвет черный»."
+    }
+  ],
+  "summary": {
+    "selected_rows": 10,
+    "observed_rows": 10,
+    "unscored_rows": 0,
+    "selected_collision_rows": 0,
+    "self_hit1": {
+      "numerator": 10,
+      "denominator": 10,
+      "rate": 1.0
+    },
+    "self_recall4": {
+      "numerator": 10,
+      "denominator": 10,
+      "rate": 1.0
+    },
+    "unambiguous_self_hit1": {
+      "numerator": 10,
+      "denominator": 10,
+      "rate": 1.0
+    },
+    "unambiguous_self_recall4": {
+      "numerator": 10,
+      "denominator": 10,
+      "rate": 1.0
+    }
+  },
+  "limitations": [
+    "Diagnostic of original display names only; not frozen-test relevance quality or popularity.",
+    "Selection is a bounded product_key-ordered slice, not a representative sample.",
+    "Denominators cover observed selected rows only; no whole-catalogue extrapolation.",
+    "Self metrics require the exact product_key and relevant=true in the observed position; fallback presence does not count. Relevance is the engine's flag, not a human judgement.",
+    "Exact display-name collisions are ambiguous identities, not unique desired answers; unambiguous metrics are reported separately. Normalized collisions are not inferred.",
+    "Missing observations/evidence have null metrics, never retrieval-failure scores.",
+    "Build metadata is retained provenance; its feed hash is not independent feed verification.",
+    "Before/after inventories detect persistent changes, not transient edits restored between checks. Use a fresh CLI process and keep sources and inputs frozen throughout the run."
+  ]
+}

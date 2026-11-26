@@ -1,0 +1,129 @@
+"""Scoped exclusions: unchanged source fixture and explicitly synthetic identities."""
+
+import sqlite3
+from pathlib import Path
+
+import pytest
+
+from search.build import build_index, load_products
+from search.models import Product, Variant
+from search.normalize import normalize
+from search.rank import search
+from search.understand import understand
+
+
+@pytest.fixture(scope="module")
+def genuine(tmp_path_factory):
+    index = tmp_path_factory.mktemp("negation-source")
+    build_index(Path(__file__).parent / "fixtures/feed_sample.xml", index)
+    return load_products(index), index
+
+
+@pytest.mark.parametrize("sqlite", [False, True])
+@pytest.mark.parametrize("query", [
+    "сервер, не антивирус", "офис без Microsoft", "office without Microsoft",
+    "AnyDesk without Kaspersky", "AnyDesk не Microsoft", "AnyDesk не антивирус",
+])
+def test_a1_source_exclusions_in_relevance_and_fallback(genuine, sqlite, query):
+    from search.understand import is_excluded
+
+    products, index = genuine
+    response = search(query, products, index if sqlite else None, limit=30)
+    parsed = response["understanding"]
+    exclusions = parsed["constraints"]["excluded_entities"]
+    assert exclusions
+    by_key = {p.product_key: p for p in products}
+    assert len(response["results"]) >= 4
+    assert any(is_excluded(p, exclusions) for p in products)
+    for card in response["results"]:
+        assert not is_excluded(by_key[card["product_key"]], exclusions)
+        assert "excluded_entities" not in card["constraint_status"]
+    assert parsed["normalized"] == normalize(query)
+    if query.startswith("сервер"):
+        assert parsed["intent"] == "hardware_category"
+        assert all(c["product_type"] == "электроника" and c["relevant"]
+                   for c in response["results"][:4])
+    elif query.startswith("AnyDesk"):
+        assert response["results"][0]["product_key"] == "group:306539"
+    else:
+        assert parsed["intent"] == "software_category"
+        assert any(c["relevant"] for c in response["results"])
+
+
+@pytest.fixture(scope="module")
+def neutral(tmp_path_factory):
+    products = [Product(
+        product_key=f"group:neutral-{i}", name=name, vendor=vendor,
+        category_ids=[category], category_path=["Synthetic tools", category],
+        variants=[Variant(sku=str(i), name=name + " version 5.0 2024", url=f"https://example.org/{i}",
+                          price=100 + i, available=True, params=[
+                              {"name": "Срок действия", "value": "2 года", "unit": None},
+                              {"name": "Количество пользователей", "value": "10", "unit": None},
+                          ])],
+    ) for i, (name, vendor, category) in enumerate([
+        ("Quartz Editor", "Northwind Labs", "Editors"),
+        ("Violet Editor", "Southwind Labs", "Editors"),
+        ("Amber Archive", "Southwind Labs", "Archives"),
+        ("Jade Archive", "Northwind Labs", "Archives"),
+        ("Opal Viewer", "Eastwind Labs", "Viewers"),
+        ("Cobalt Viewer", "Westwind Labs", "Viewers"),
+    ])]
+    index = tmp_path_factory.mktemp("negation-neutral")
+    with sqlite3.connect(index / "search.sqlite3") as db:
+        db.execute("CREATE VIRTUAL TABLE products_fts USING fts5("
+                   "product_key UNINDEXED,name,vendor,aliases,category,description)")
+        db.executemany("INSERT INTO products_fts VALUES (?,?,?,?,?,?)", [
+            (p.product_key, p.name, p.vendor, "", " ".join(p.category_path), "") for p in products
+        ])
+    return products, index
+
+
+@pytest.mark.parametrize("sqlite", [False, True])
+@pytest.mark.parametrize(("negative", "kind", "removed"), [
+    ("без Southwind Labs", "vendor", {1, 2}),
+    ("without Southwind Labs", "vendor", {1, 2}),
+    ("не Violet Editor", "product", {1}),
+    ("not Violet Editor", "product", {1}),
+    ("без Archives", "category", {2, 3}),
+    ("without Archives", "category", {2, 3}),
+])
+def test_a2_neutral_scopes_and_positive_constraints(neutral, sqlite, negative, kind, removed):
+    products, index = neutral
+    query = f"Quartz Editor version 5.0 2024 на 2 года для 10 пользователей {negative}"
+    response = search(query, products, index if sqlite else None)
+    constraints = response["understanding"]["constraints"]
+    assert constraints["version"] == "5.0" and constraints["year"] == 2024
+    assert constraints["duration_months"] == 24 and constraints["users"] == 10
+    assert constraints["excluded_entities"][0]["kind"] == kind
+    assert response["results"][0]["product_key"] == products[0].product_key
+    assert len(response["results"]) == len(products) - len(removed)
+    assert not {products[i].product_key for i in removed}.intersection(
+        c["product_key"] for c in response["results"])
+    assert all("excluded_entities" not in c["constraint_status"] for c in response["results"])
+
+
+@pytest.mark.parametrize("suffix", ["не только Southwind Labs", "not only Southwind Labs",
+                                     "без UnrecordedVendor", "without Southwimd"])
+def test_a2_nonexclusive_and_unknown_never_invent_exclusions(neutral, suffix):
+    products, _ = neutral
+    result = understand("Quartz Editor " + suffix, products)
+    assert not result.constraints.get("excluded_entities")
+    assert result.entities[0]["product_key"] == products[0].product_key
+
+
+def test_a2_all_excluded_does_not_fabricate_minimum(neutral):
+    products, _ = neutral
+    response = search("Quartz Editor without Southwind Labs without Northwind Labs", products)
+    assert len(response["results"]) == 2
+    assert all(c["vendor"] in {"Eastwind Labs", "Westwind Labs"} for c in response["results"])
+
+
+@pytest.mark.parametrize("query", ["фыекф дштгч без Microsoft", "КриптоПро CSP5.0 без Microsoft"])
+def test_a2_corrected_identity_and_software_version(genuine, query):
+    products, _ = genuine
+    result = understand(query, products)
+    assert result.constraints["excluded_entities"]
+    assert result.entities[0]["product_key"] == (
+        "group:121231" if query.startswith("фыекф") else "group:22268")
+    if "5.0" in query:
+        assert result.constraints["version"] == "5.0"

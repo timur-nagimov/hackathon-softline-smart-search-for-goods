@@ -150,8 +150,9 @@ following is a reviewable proposal for the runner maintainer/operator:
    the shared remote factory, final WIP and unrelated operations unchanged.
    Do not binary-patch this checkout or conflate it with `finalPush`.
    Ten minutes is a bounded diagnostic allowance, not a proven sufficient
-   upload time. At 125.41 MiB its rough payload-only floor is 0.21 MiB/s,
-   excluding pack negotiation/receiver work.
+   upload time. Hypothetically transmitting 125.41 MiB within that allowance
+   would require about 0.21 MiB/s before negotiation/receiver overhead; the
+   supplied disk-size estimate does not establish the actual wire payload.
 4. Before deployment, maintainer tests must assert that the submission remote
    gets 600000, unrelated remote operations retain 120000, stop/hold interrupts
    retries, and a failed in-flight push reports its actual command timeout.
@@ -190,4 +191,18 @@ timeout, separate submission budget, and separate final-WIP budget. All five
 passed; report assertions for both submission IDs, boundary timestamps, full
 authored OID and bounded proposal/rollback also passed. These checks establish
 source mapping and report completeness, not successful network publication.
-Project check results are recorded after completion below.
+
+- `git fetch origin main` (local vault only), then `git merge origin/main`:
+  already up to date at `9d95139`; no incoming source changes.
+- `bash scripts/check.sh`: Ruff passed; **3647 passed, 1 warning in 325.37s**.
+  Existing Starlette/httpx deprecation warning only. Initial check lacked Ruff;
+  runner dependency preparation crashed inside sandbox; approved locked
+  `scripts/install.sh` succeeded before this complete passing run.
+- `bash scripts/demo.sh --smoke`: exit 0, landing **HTTP/1.1 200 OK**;
+  one-shot completed without a server left running.
+- `git diff --check`: passed. Whole authored diff reviewed; only
+  `docs/audits/publication-timeout-diagnosis.md` changes, no shared wiring.
+
+Outstanding: operator/maintainer approval, implementation and controlled
+publication validation. T-1193 remains blocked; this report does not claim its
+evidence is remotely published or that ten minutes is sufficient.

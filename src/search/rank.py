@@ -16,6 +16,7 @@ from search.understand import understand
 
 _POPULAR = "Популярное в категории"
 _EXACT = "Точное совпадение"
+_STOP = {"купить", "для", "на", "нужный", "по", "лицензия", "цена"}
 _ACCESSORY = re.compile(
     r"шасси|chassis|рейк|направляющ|блок питания|сетевая карта|"
     r"комплект|модуль памяти|оперативная память|процессор|кабель|адаптер|кулер"
@@ -52,20 +53,33 @@ def _words(text: str) -> frozenset[str]:
     return frozenset(lemmas(text).split())
 
 
-def _fts(query: str, index_dir: str | Path | None) -> dict[str, float]:
+def _fts(query: str, index_dir: str | Path | None) -> tuple[dict[str, float], set[str]]:
     """Read built weighted BM25, quoting tokens so input is never FTS syntax."""
     if index_dir is None or not normalize(query):
-        return {}
+        return {}, set()
     path = Path(index_dir) / "search.sqlite3"
-    expression = " OR ".join('"' + token + '"' for token in normalize(query).split())
+    terms = ['"' + token + '"' for token in normalize(query).split() if token not in _STOP]
+    if not terms:
+        return {}, set()
+    expression = " OR ".join(terms)
     with sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True) as db:
         rows = db.execute(
             "SELECT product_key, bm25(products_fts,0,10,5,3,2,1) "
             "FROM products_fts WHERE products_fts MATCH ? ORDER BY 2 LIMIT 300",
             (expression,),
         ).fetchall()
+        # Partial BM25 hits remain score evidence for an entity already identified.
+        # Only complete text matches can introduce a candidate by themselves: a
+        # shorter indexed alias cannot swallow a missing explicit edition suffix.
+        complete = {
+            row[0]
+            for row in db.execute(
+                "SELECT product_key FROM products_fts WHERE products_fts MATCH ? LIMIT 300",
+                (" AND ".join(terms),),
+            )
+        }
     # Bounded BM25 contribution cannot overtake a higher identity tier.
-    return {key: 20 * (-score / (1 + abs(score))) for key, score in rows}
+    return {key: 20 * (-score / (1 + abs(score))) for key, score in rows}, complete
 
 
 def _values(variant: Variant, pattern: str) -> str:
@@ -225,8 +239,8 @@ def search(
         entities = []
         understanding.entities = []
         understanding.intent = "hardware_category"
-    fts = _fts(query, index_dir)
-    tokens = _words(normalized) - {"купить", "для", "на", "нужный", "по", "лицензия"}
+    fts, fts_complete = _fts(query, index_dir)
+    tokens = _words(normalized) - _STOP
     scored = []
     for product in products:
         entity = next((e for e in entities if _entity_match(product, e)), None)
@@ -256,7 +270,8 @@ def search(
                 "former_name": 720,
                 "typo": 600,
             }
-            components["identity"] = float(tier.get(mechanism, 700))
+            # Keep identity tiers apart even with all seven constraint penalties.
+            components["identity"] = float(100 * tier.get(mechanism, 700))
             section = _EXACT
             reason = (
                 f"Найдено по {_MECHANISMS.get(mechanism, mechanism)} "
@@ -267,7 +282,7 @@ def search(
                 reason += " Предложенная интерпретация; область: " + entity.get("scope", "название")
             if entity["kind"] == "successor":
                 section = "Альтернатива"
-                components["identity"] = 400.0
+                components["identity"] = 40000.0
                 reason = "Преемник продукта; проверьте редакцию и условия перехода."
             elif entity["kind"] == "category":
                 section = "По намерению"
@@ -295,7 +310,7 @@ def search(
                 (weight * value for weight, value in zip((40, 20, 8, 4), coverage, strict=True)),
                 default=0,
             )
-            if tokens and (max(coverage) >= 0.6 or (product.product_key in fts and not entities)):
+            if tokens and (max(coverage) >= 0.6 or product.product_key in fts_complete):
                 # Scoped entity results take precedence; other lexical results are candidates.
                 relevant = not entities
                 if relevant:
@@ -354,8 +369,10 @@ def search(
                 )
                 if "conflict" in status.values():
                     section = "Требует проверки ограничений"
-            components["availability"] = 2.0 if selected and selected.available else 0.0
-            components["known_price"] = 1.0 if selected and selected.price else 0.0
+        # The fallback policy also favours purchasable, priced catalogue entries.
+        # It is deterministic availability curation, never a sales-popularity score.
+        components["availability"] = 2.0 if selected and selected.available else 0.0
+        components["known_price"] = 1.0 if selected and selected.price else 0.0
         if re.search(r"рабочая станция|workstation", normalize(product.name)) and any(
             "сервер" in normalize(c) for c in product.category_path
         ):
@@ -389,7 +406,7 @@ def search(
             )
         )
     scored.sort(key=lambda item: (-item[0], -item[1], item[2]))
-    count = max(4, limit) if query.strip() else max(0, limit)
+    count = max(4, limit) if query else max(0, limit)
     results = [item[3] for item in scored[:count]]
     for card in results:
         card["variants"] = [v.to_dict() for v in card["variants"]]

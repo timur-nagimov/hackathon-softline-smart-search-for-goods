@@ -135,3 +135,80 @@ def test_synthetic_explicit_edition_platform_and_version_are_preserved():
         "license_type": "match",
     }
     assert "group:437421" not in {c["product_key"] for c in response["results"] if c["relevant"]}
+
+
+def test_built_fixture_index_uses_real_grouped_cards(tmp_path):
+    from pathlib import Path
+
+    from search.build import build_index, load_products
+
+    build_index(Path(__file__).parent / "fixtures/feed_sample.xml", tmp_path / "index")
+    products = load_products(tmp_path / "index")
+    response = search("крипто про csp 5.0", products, index_dir=tmp_path / "index")
+    card = response["results"][0]
+    assert card["product_key"] == "group:22268"
+    assert card["constraint_status"]["version"] == "match"
+    assert card["score_components"]["full_text"] > 0
+    assert card["selected_sku"] == card["variants"][0]["sku"]
+
+
+def test_synthetic_missing_explicit_edition_is_not_resurrected_by_fts_alias(tmp_path):
+    product = Product("group:437421", "MaxPatrol EPP")
+    with sqlite3.connect(tmp_path / "search.sqlite3") as db:
+        db.execute(
+            "CREATE VIRTUAL TABLE products_fts USING fts5("
+            "product_key UNINDEXED,name,vendor,aliases,category,description)"
+        )
+        db.execute(
+            "INSERT INTO products_fts VALUES (?,?,?,?,?,?)",
+            (product.product_key, product.name, "", "max patrol", "", ""),
+        )
+    response = search("max patrol vm на Linux", [product], index_dir=tmp_path)
+    assert response["relevant_count"] == 0
+    assert response["results"][0]["section"].startswith("Популярное")
+
+
+def test_synthetic_count_ranges_do_not_select_underlicensed_sku():
+    def params(value):
+        return [{"name": "К-во пользователей до", "value": value, "unit": None}]
+
+    product = Product(
+        "synthetic:range",
+        "Range Package",
+        variants=[
+            variant(
+                "small", price=1, params=params("9"), description="К-во пользователей от 5 до 9"
+            ),
+            variant(
+                "suitable",
+                price=100,
+                params=params("14"),
+                description="К-во пользователей от 10 до 14",
+            ),
+        ],
+    )
+    card = search("Range Package для 12 пользователей", [product])["results"][0]
+    assert card["selected_sku"] == "suitable"
+    assert card["constraint_status"] == {"users": "match"}
+
+
+def test_synthetic_exact_history_survives_missing_licence_metadata():
+    products = [
+        Product("synthetic:old", "Office 365 Business Essentials"),
+        Product(
+            "synthetic:new",
+            "Microsoft 365 Business Basic",
+            variants=[
+                variant(
+                    "new",
+                    name="Microsoft 365 Business Basic Linux на 12 пользователей "
+                    "на 2 года продление",
+                )
+            ],
+        ),
+    ]
+    card = search(
+        "Office 365 Business Essentials на Linux для 12 пользователей на 2 года продление", products
+    )["results"][0]
+    assert card["product_key"] == "synthetic:old"
+    assert set(card["constraint_status"].values()) == {"unknown"}

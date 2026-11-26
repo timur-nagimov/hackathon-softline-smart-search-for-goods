@@ -47,3 +47,12 @@ def test_small_empty_and_duplicate_catalogues_never_invent_products():
     product = Product("synthetic:one", "One")
     assert len(search("query", [product, product])["results"]) == 1
     assert search("", [product], limit=0)["results"] == []
+
+
+def test_whitespace_nonempty_input_and_real_catalogue_nonsense():
+    catalog = parse_feed(Path(__file__).parent / "fixtures/feed_sample.xml")
+    for query in (" ", "zzqvkkxx", "рецепт торта", "☃🦄"):
+        response = search(query, catalog, limit=1)
+        assert len(response["results"]) == 4
+        assert response["relevant_count"] == 0
+        assert all(c["section"].startswith("Популярное") for c in response["results"])

@@ -69,15 +69,19 @@ def _contains(text: str, phrase: str) -> bool:
 
 
 @lru_cache(maxsize=256)
-def _query_forms(query: str) -> tuple:
+def _joined_spans(query: str) -> set[str]:
     words = query.split()
-    joined = {
+    return {
         "".join(words[start:end])
         for start in range(len(words))
         for end in range(start + 1, len(words) + 1)
     }
+
+
+@lru_cache(maxsize=256)
+def _query_forms(query: str) -> tuple:
     return (
-        joined,
+        _joined_spans(query),
         lemmas(query),
         [normalize(correct_layout(query, direction)) for direction in ("ru_to_en", "en_to_ru")],
         transliterate(query),
@@ -161,12 +165,12 @@ def _resolve(row: dict, products: Sequence[Product], definitions: dict) -> list[
             dict(common, kind="product", product_key=p.product_key, name=p.name, family=name)
             for p in products
             if _contains(normalize(p.name), normalize(name))
-            or compact(p.name).startswith(compact(name))
+            or compact(name) in _joined_spans(normalize(p.name))
         ]
     if namespace == "vendor":
         vendors = dict.fromkeys(p.vendor for p in products if compact(p.vendor) == compact(name))
         return [dict(common, kind="vendor", vendor=vendor, name=vendor) for vendor in vendors]
-    scope = definitions.get(target, {})
+    scope = {**definitions.get(target, {}), **row}
     members = _category_members(name, scope, products)
     entity = dict(
         common,
@@ -194,11 +198,13 @@ def understand(
     if not normalized:
         return result
     rows = load_knowledge(knowledge_dir)
-    definitions = {
-        row["target"]: row
-        for row in rows
-        if row["target"].startswith("category:") and "product_type" in row
-    }
+    definitions = {}
+    for row in rows:
+        if row["target"].startswith("category:") and "product_type" in row:
+            previous = definitions.get(row["target"])
+            # A vendor-specific expression must not narrow every expression for the category.
+            if previous is None or (previous.get("vendor") and not row.get("vendor")):
+                definitions[row["target"]] = row
     identity = _identity(normalized)
     # A candidate stores priority, phrase length, mechanism, entities and optional provenance.
     candidates = []
@@ -208,7 +214,9 @@ def understand(
             score, label = match
             candidates.append(
                 (
-                    score + (10 if label == "exact" else 0),
+                    score
+                    + (10 if label == "exact" else 0)
+                    + (8 if compact(identity) == compact(phrase) else 0),
                     len(phrase),
                     label,
                     [
@@ -255,6 +263,13 @@ def understand(
         entities = _resolve(row, products, definitions)
         if not entities:
             continue
+        if compact(identity) == compact(phrase):
+            score += 8
+        if label == "exact" and row["target"].startswith("category:"):
+            scope = definitions.get(row["target"], {})
+            if scope.get("category_id") or scope.get("product_keys"):
+                # Explicit vendor/category acceptance scope outranks coincidental product names.
+                score += 20
         label = mechanism(row) if label == "exact" else label
         for entity in entities:
             entity["matched"] = row["source"]
@@ -296,6 +311,12 @@ def understand(
         if label not in result.mechanisms:
             result.mechanisms.append(label)
     primary = next((e for e in result.entities if e["kind"] != "successor"), None)
+    if "layout" in result.mechanisms:
+        for direction in ("ru_to_en", "en_to_ru"):
+            for key, value in _constraints(
+                normalize(correct_layout(normalized, direction))
+            ).items():
+                result.constraints.setdefault(key, value)
     if primary:
         if primary["kind"] == "category":
             result.intent = (

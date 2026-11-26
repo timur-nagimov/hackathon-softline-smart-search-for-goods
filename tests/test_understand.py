@@ -108,6 +108,19 @@ def test_explicit_server_software(products, query):
     assert all(entity.get("semantic_category") != "servers" for entity in result.entities)
 
 
+def test_server_software_expression_keeps_its_own_vendor_scope(products):
+    windows = understand("windows server", products).entities[0]
+    assert windows["vendor"] == "Microsoft"
+    assert windows["product_keys"] == ["synthetic:winserver"]
+    alt = understand("альт сервер", products).entities[0]
+    assert alt["vendor"] == "Базальт СПО"
+    assert alt["product_keys"] == ["synthetic:altserver"]
+    generic = understand("ПО для сервера", products).entities[0]
+    assert "vendor" not in generic
+    assert "synthetic:altserver" in generic["product_keys"]
+    assert "synthetic:winserver" in generic["product_keys"]
+
+
 def test_constraints_before_correction_and_layout_year(products):
     result = understand("CSP 5.0 на 2 года для 15 пользователей продление", products)
     assert result.constraints == {
@@ -118,6 +131,7 @@ def test_constraints_before_correction_and_layout_year(products):
     }
     result = understand("фыекф дштгч 2024", products)
     assert result.constraints["year"] == 2024
+    assert result.constraints["os"] == ["Astra Linux"]
     assert result.entities[0]["product_key"] == "group:121231"
     assert "layout" in result.mechanisms
     result = understand("офис на 10 человек на линуксе новая лицензия на 6 месяцев", products)
@@ -163,10 +177,42 @@ def test_family_and_category_scope_conflicts(products):
     result = understand("кибербэкап", catalog)
     assert result.entities[0]["product_keys"] == ["group:173614"]
     assert result.entities[0]["category_id"] == "1033"
+    result = understand("кибер бэкап", catalog)
+    assert result.entities[0]["product_keys"] == ["group:173614"]
     assert understand("maxpatrol vm", catalog).entities[0]["product_key"] == "synthetic:vm"
+    assert understand("max patrol vm", catalog).entities[0]["product_key"] == "synthetic:vm"
     result = understand("Microsoft 365 Business Premium", catalog)
     assert result.entities[0]["product_key"] == "synthetic:premium"
     assert not any(source["relation"] == "former_name" for source in result.sources)
+
+
+@pytest.mark.parametrize("query", ["КриптоПро CSP 5.0", "крипто-про csp 5.0"])
+def test_joined_split_product_specificity(products, query):
+    result = understand(query, products)
+    assert result.entities[0]["product_key"] == "group:22268"
+    assert result.constraints["version"] == "5.0"
+
+
+def test_historical_exact_names_do_not_rename_current_or_unrelated_families(products):
+    catalog = [
+        *products,
+        Product("synthetic:oldplan", "Office 365 Business Essentials", "Microsoft"),
+        Product("synthetic:newplan", "Microsoft 365 Business Basic", "Microsoft"),
+        Product("synthetic:oldwebinar", "Webinar.ru", "Webinar"),
+        Product("synthetic:lookalike", "MDaemonette", "Other"),
+    ]
+    before = deepcopy(catalog)
+    old = understand("Office 365 Business Essentials на 12 месяцев продление", catalog)
+    assert old.entities[0]["product_key"] == "synthetic:oldplan"
+    assert old.constraints == {"duration_months": 12, "license_type": "renewal"}
+    assert old.sources[0]["relation"] == "former_name"
+    assert understand("Webinar.ru", catalog).entities[0]["product_key"] == "synthetic:oldwebinar"
+    assert not understand("Microsoft 365 Business Basic", catalog).sources
+    assert all(
+        e.get("product_key") != "synthetic:lookalike"
+        for e in understand("мдаемон", catalog).entities
+    )
+    assert catalog == before
     result = understand("Azure AD B2C", catalog)
     assert not any(source["relation"] == "former_name" for source in result.sources)
 

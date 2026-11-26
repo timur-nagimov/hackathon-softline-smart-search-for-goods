@@ -344,3 +344,33 @@ def test_synthetic_unavailable_edition_is_not_a_strict_lexical_match(monkeypatch
     assert card["product_key"] == "synthetic:common" and card["relevant"]
     assert card["selected_sku"] == "common" and card["price"] == 300
     assert card["constraint_status"]["edition"] == "match"
+
+
+def test_synthetic_platform_edition_does_not_replace_requested_product(monkeypatch):
+    query = "max patrol vm на Astra Linux Common Edition"
+
+    def understanding(*args, **kwargs):
+        return QueryUnderstanding(
+            query,
+            intent="product",
+            entities=[
+                {"kind": "product", "product_key": "synthetic:vm", "mechanism": "normalization"}
+            ],
+            constraints={"os": ["Astra Linux"], "os_edition": "common edition"},
+        )
+
+    monkeypatch.setattr("search.rank.understand", understanding)
+    products = [
+        Product(
+            "synthetic:vm",
+            "MaxPatrol VM",
+            variants=[variant("vm", name="MaxPatrol VM", description="Платформа Astra Linux")],
+        ),
+        Product("synthetic:special", "Astra Linux Special Edition"),
+        Product("synthetic:common", "Astra Linux Common Edition"),
+        Product("synthetic:other", "Other product"),
+    ]
+    card = search(query, products)["results"][0]
+    assert card["product_key"] == "synthetic:vm" and card["relevant"]
+    assert card["constraint_status"] == {"os": "match", "os_edition": "unknown"}
+    assert "os_edition (unknown)" in card["explanation"]

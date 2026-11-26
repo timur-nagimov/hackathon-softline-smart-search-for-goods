@@ -46,4 +46,4 @@ no A1/A2 archive completion claim. The independent expectations and miniature te
 are committed so the next attempt can continue without reconstructing history.
 
 Validation so far: `bash scripts/check.sh tests/test_negation_response_retention.py`
-passes Ruff and all 14 tests. This targeted command is not the full canonical suite.
+passes Ruff and all 15 tests. This targeted command is not the full canonical suite.

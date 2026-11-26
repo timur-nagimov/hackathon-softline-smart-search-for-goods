@@ -4,6 +4,8 @@ import gzip
 import hashlib
 import json
 import runpy
+import subprocess
+import sys
 from copy import deepcopy
 from pathlib import Path
 
@@ -81,6 +83,16 @@ def test_original_hash_inventory_adapter_preserves_complete_arms(miniature):
     assert result == (3, ["novel-1"])
     assert pairs[1] == ("novel-1", old[1]["response"], new[1]["response"])
     assert original == snapshot
+
+
+def test_standalone_entry_point_rejects_missing_corpus_from_unrelated_cwd(tmp_path):
+    completed = subprocess.run(
+        [sys.executable, "-B", "-E", str(AUDIT), str(tmp_path)],
+        cwd=tmp_path, capture_output=True, text=True, timeout=10,
+    )
+    assert completed.returncode == 1
+    assert "Verification failed: missing ordinary artifact: before-dev.jsonl.gz" in completed.stderr
+    assert not completed.stdout
 
 
 @pytest.mark.parametrize("arm", ("before", "after"))

@@ -243,6 +243,8 @@ def _select_variants(product: Product, constraints: dict) -> tuple[list[Variant]
 
 
 def _entity_match(product: Product, entity: dict) -> bool:
+    if entity.get("product_key") and product.product_key != entity["product_key"]:
+        return False
     if family := entity.get("family"):
         # Family vocabulary names an identity, not any product mentioning that
         # family as a platform, compatibility target or support dependency.
@@ -263,6 +265,26 @@ def _entity_match(product: Product, entity: dict) -> bool:
         # An explicitly resolved empty scope stays empty; ancestry cannot widen it.
         return product.product_key in entity.get("product_keys", [])
     return False
+
+
+def _resolved_entities(products: Sequence[Product], entities: list[dict]) -> dict[str, dict]:
+    """Resolve once, preserving interpreter priority without rescanning every family."""
+    by_key = {p.product_key: p for p in products}
+    matched = {}
+    for entity in entities:
+        if key := entity.get("product_key"):
+            product = by_key.get(key)
+            if product and _entity_match(product, entity):
+                matched.setdefault(key, entity)
+        elif entity["kind"] == "category":
+            for key in entity.get("product_keys", []):
+                if key in by_key:
+                    matched.setdefault(key, entity)
+        elif entity["kind"] == "vendor":
+            for product in products:
+                if product.vendor == entity.get("vendor"):
+                    matched.setdefault(product.product_key, entity)
+    return matched
 
 
 def search(
@@ -295,10 +317,11 @@ def search(
         understanding.entities = []
         understanding.intent = "hardware_category"
     fts, fts_complete = _fts(query, index_dir)
+    resolved = _resolved_entities(products, entities)
     tokens = _words(normalized) - _STOP
     scored = []
     for product in products:
-        entity = next((e for e in entities if _entity_match(product, e)), None)
+        entity = resolved.get(product.product_key)
         mechanism = entity.get("mechanism", "exact") if entity else None
         components = {
             "identity": 0.0,

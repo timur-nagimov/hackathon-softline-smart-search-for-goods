@@ -252,3 +252,98 @@ def test_source_observation_dates_and_implementation_inputs_untouched(report):
     result = compare_reports(report, report)
     assert result["latency"]["before"]["measured_at"] == report["latency"]["measured_at"]
     assert report == original
+
+
+def synthetic_unobserved_scores(report, metrics):
+    """Review reproduction: coherent zero averages, but no website observations."""
+    measured = system(report, name="website")
+    for metric in metrics:
+        for record in measured["per_query"].values():
+            assert record["observed"] is False
+            record[metric] = 0.0
+        measured["aggregate"][metric] = 0.0
+        measured["aggregate"]["denominators"][metric] = len(measured["per_query"])
+        measured["aggregate"]["metric_coverage"][metric] = 1.0
+    assert measured["aggregate"]["counts"]["observed"] == 0
+    return sign(report)
+
+
+@pytest.mark.parametrize("metric", METRICS)
+def test_unobserved_records_cannot_supply_any_metric(report, metric):
+    after = synthetic_unobserved_scores(copy.deepcopy(report), [metric])
+    for before, following in ((report, after), (after, report), (after, after)):
+        result = compare_reports(before, following)
+        assert result["status"] == "incomparable"
+        assert result["datasets"] == {}
+        assert "Unobserved record supplies metrics" in result["reasons"][0]
+        assert "No quality deltas" in render_comparison(result)
+
+
+def test_review_reproduction_cli_rejects_zero_metrics_without_observations(report, tmp_path):
+    genuine = project_path("reports/metrics.json")
+    after = synthetic_unobserved_scores(copy.deepcopy(report), METRICS)
+    block = after["quality"]["datasets"]["v1"]["splits"]["test"]
+    assert all(case["systems"]["website"]["results"] is None for case in block["cases"])
+    synthetic = tmp_path / "SYNTHETIC.json"
+    synthetic.write_text(json.dumps(after, ensure_ascii=False))
+    contents = [path.read_bytes() for path in (genuine, synthetic)]
+    output = tmp_path / "comparison.md"
+    process = subprocess.run(
+        [sys.executable, "-m", "search.compare_reports", str(genuine), str(synthetic),
+         "--output", str(output)], capture_output=True, text=True, check=False,
+    )
+    assert process.returncode == 1, process.stderr
+    rendered = output.read_text()
+    assert "Status: incomparable" in rendered
+    assert "Unobserved record supplies metrics" in rendered
+    assert "No quality deltas" in rendered
+    assert "| website /" not in rendered
+    assert contents == [path.read_bytes() for path in (genuine, synthetic)]
+
+
+@pytest.mark.parametrize("flag", [0, 1, "false", None])
+def test_observation_flag_requires_boolean(report, flag):
+    measured = system(report, name="website")
+    next(iter(measured["per_query"].values()))["observed"] = flag
+    result = compare_reports(sign(report), report)
+    assert result["status"] == "incomparable"
+    assert "Observation flag must be a boolean" in result["reasons"][0]
+
+
+def test_observed_flag_cannot_replace_missing_case_evidence(report):
+    after = copy.deepcopy(report)
+    measured = system(after, name="website")
+    next(iter(measured["per_query"].values()))["observed"] = True
+    measured["aggregate"]["counts"]["observed"] = 1
+    result = compare_reports(report, sign(after))
+    assert result["status"] == "incomparable"
+    assert "Observation flag contradicts case results evidence" in result["reasons"][0]
+
+
+def test_observed_empty_website_results_keep_measured_zero(report):
+    after = copy.deepcopy(report)
+    measured = system(after, name="website")
+    query_id, record = next((q, r) for q, r in measured["per_query"].items() if r["answerable"])
+    record["observed"] = True
+    block = after["quality"]["datasets"]["v1"]["splits"]["test"]
+    case = next(case for case in block["cases"] if case["query_id"] == query_id)
+    case["systems"]["website"]["results"] = []
+    for metric in METRICS:
+        value = 1.0 if metric == "empty_rate" else 0.0
+        record[metric] = measured["aggregate"][metric] = value
+        measured["aggregate"]["denominators"][metric] = 1
+        eligible = measured["aggregate"]["counts"][
+            "answerable" if metric in {"hit_at_1", "recall_at_4", "mrr", "ndcg_at_10"}
+            else "queries"
+        ]
+        measured["aggregate"]["metric_coverage"][metric] = 1 / eligible
+    measured["aggregate"]["counts"]["observed"] = 1
+    measured["aggregate"]["counts"]["unavailable"] -= 1
+    measured["aggregate"]["counts"]["answerable_observed"] = 1
+    result = compare_reports(report, sign(after))
+    assert result["status"] == "comparable", result["reasons"]
+    metrics = result["datasets"]["v1"]["test"]["systems"]["website"]
+    assert metrics["hit_at_1"]["after"] == 0.0
+    assert metrics["hit_at_1"]["denominator_after"] == 1
+    assert metrics["hit_at_1"]["delta"] is None
+    assert metrics["empty_rate"]["after"] == 1.0

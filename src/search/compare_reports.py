@@ -77,12 +77,25 @@ def _validate(report):
                 for field in CASE_FIELDS:
                     if field not in case:
                         raise ValueError(f"Missing query/label field: {field}")
+            cases_by_id = {case["query_id"]: case for case in cases}
             for system in ("engine", "naive", "website"):
                 measured = block["systems"][system]
                 records = measured["per_query"]
                 aggregate = measured["aggregate"]
                 if set(records) != set(ids) or aggregate["counts"]["queries"] != len(ids):
                     raise ValueError(f"Observation cohort mismatch: {name}/{split}/{system}")
+                for query_id, record in records.items():
+                    observed = record["observed"]
+                    if type(observed) is not bool:
+                        raise ValueError("Observation flag must be a boolean")
+                    if not observed and any(record[metric] is not None for metric in METRICS):
+                        raise ValueError(
+                            "Unobserved record supplies metrics: "
+                            f"{name}/{split}/{system}/{query_id}"
+                        )
+                    results = cases_by_id[query_id]["systems"][system]["results"]
+                    if observed != (results is not None):
+                        raise ValueError("Observation flag contradicts case results evidence")
                 if aggregate["counts"]["observed"] != sum(r["observed"] for r in records.values()):
                     raise ValueError("Observed count contradicts per-query evidence")
                 for metric in METRICS:
@@ -116,8 +129,10 @@ def _cohort(block):
 
 def _metric(before, after, metric):
     left, right = before["aggregate"], after["aggregate"]
-    ids_before = {q for q, r in before["per_query"].items() if r[metric] is not None}
-    ids_after = {q for q, r in after["per_query"].items() if r[metric] is not None}
+    ids_before = {q for q, r in before["per_query"].items()
+                  if r["observed"] is True and r[metric] is not None}
+    ids_after = {q for q, r in after["per_query"].items()
+                 if r["observed"] is True and r[metric] is not None}
     status = "measured"
     if not ids_before or not ids_after:
         status = "unavailable"

@@ -28,7 +28,11 @@ Compatibility requires identical catalog source/counts/scope and `products.json`
 artifact, frozen CSV/manifest hashes, dataset population/split counts/freeze/metric
 contract, evaluated splits, actual query IDs/text/labels, metric definitions, metric
 implementation hash, and label-audit artifact when supplied. Per-query observations
-must agree with aggregate metric values and denominators. Paths may move between
+must agree with aggregate metric values and denominators. Observation flags must be
+booleans and match whether case results are present: null means unavailable, while
+an empty list is an observed empty response. Unobserved records must have null for
+every metric; even digest-valid zero scores on those records reject the report.
+Paths may move between
 checkouts. Rank, understanding, knowledge and index implementation hashes may change:
 all supplied artifact hashes remain visible so reviewers can inspect those changes.
 
@@ -90,6 +94,10 @@ These are behavior controls, not evidence of a measured quality improvement.
 | Changed CSV/manifest, population/split, query/text/label, catalog source/products, metric contract/implementation | Incomparable, no headline deltas despite recomputed digest |
 | Modified aggregate without updating digest | Rejected: serialized quality digest mismatch |
 | Modified aggregate with recomputed digest but contradictory per-query scores | Rejected: inconsistent metric evidence |
+| Review reproduction: all seven website metrics set to 0, denominators/coverage filled, but observed flags false and case results null; digest recomputed | CLI exits 1, incomparable, no quality deltas or metric table |
+| Each individual metric filled on an unobserved record, in before/after/both reports | Rejected: unobserved record supplies metrics |
+| Observation flag changed to true while case results remain null | Rejected: contradictory observation evidence |
+| Synthetic observed empty website response with results `[]` | Zero relevance score remains measured with denominator 1; absent before observation keeps delta unavailable |
 | Different latency machine/workload/count | Quality remains comparable; separate samples and no causal speedup claim |
 | Challenge-only self-comparison | Supplemental deltas available; v1/test headline unavailable |
 

@@ -36,7 +36,8 @@ INTENTS = [
 NOVEL = [
     "Продление КриптоПро CSP 5.0 на 13 устройств на 3 года",
     "Microsoft Office 2024 для 3 пользователей", "мicrosoft office",
-    "коммутатор на 24 порта", "Astra Linux Common Edition на 17 устройств", "zzqx-72819?!", "рецепт торта", "", "   ",
+    "коммутатор на 24 порта", "Astra Linux Common Edition на 17 устройств",
+    "zzqx-72819?!", "рецепт торта", "", "   ",
     "<script>alert(1)</script>",
 ]
 PREFIXES = ["аст", "фыек", "каспер", "криптоп", "мдае", "серв", "а", "", "☃??"]
@@ -90,7 +91,10 @@ def main():
             capture("09-analytics-route-404.png", "/reports/analytics.html")
             capture("10-static-ui-route-404.png", "/web/index.html")
             capture("11-suggest-empty-404.png", "/suggest?q=")
-            capture("12-search-licence-404.png", "/search?" + urlencode({"q": "CSP 5.0 продление на 17 устройств на 3 года"}))
+            capture(
+                "12-search-licence-404.png",
+                "/search?" + urlencode({"q": "CSP 5.0 продление на 17 устройств на 3 года"}),
+            )
             for endpoint, cases in [
                 ("/search", OFFICIAL + PHENOMENA + INTENTS + NOVEL),
                 ("/suggest", PREFIXES),

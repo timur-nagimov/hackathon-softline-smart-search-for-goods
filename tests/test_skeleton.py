@@ -121,6 +121,7 @@ def test_smoke_prints_real_landing_and_api_without_binding_socket(capsys, monkey
         pytest.fail("--smoke must not create a server")
 
     monkeypatch.setattr("search.demo.uvicorn.run", forbidden_server)
+    monkeypatch.setattr("socket.socket.bind", forbidden_server)
     with TestClient(create_app()) as client:
         response = client.get("/")
         assert response.status_code == 200

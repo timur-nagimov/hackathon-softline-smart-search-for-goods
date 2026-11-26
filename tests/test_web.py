@@ -98,6 +98,7 @@ def test_normal_demo_runs_real_asgi_app_and_forwards_options(monkeypatch, capsys
     assert "0–1 мин" in output and "4–5 мин" in output
 
 
-def test_invalid_port_is_rejected():
+@pytest.mark.parametrize("port", ["-1", "0", "65536"])
+def test_invalid_port_is_rejected(port):
     with pytest.raises(SystemExit):
-        main(["--port", "65536"])
+        main(["--port", port])

@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 from datetime import datetime
 from pathlib import Path
 from typing import Annotated, Literal
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse, HTMLResponse
@@ -52,7 +52,9 @@ def _site_response(query: str, root: Path) -> dict:
         if (
             stamp.tzinfo is None
             or source.scheme != "https"
-            or source.hostname != "store.softline.ru"
+            or source.netloc != "store.softline.ru"
+            or source.path != "/search/"
+            or parse_qs(source.query, keep_blank_values=True).get("query") != [query]
         ):
             raise ValueError("invalid provenance")
         status = record.get("status")

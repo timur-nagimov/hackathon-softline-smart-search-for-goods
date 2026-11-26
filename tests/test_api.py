@@ -153,7 +153,14 @@ def test_latest_cache_wins_and_empty_ok_is_available(products, tmp_path):
 
 @pytest.mark.parametrize(
     "change",
-    [{"query": "different"}, {"source_url": None}, {"fetched_at": "bad"}, {"results": [None]}],
+    [
+        {"query": "different"},
+        {"source_url": None},
+        {"fetched_at": "bad"},
+        {"results": [None]},
+        {"source_url": "https://store.softline.ru/search/?query=other"},
+        {"source_url": "https://store.softline.ru:443/search/?query=сервер"},
+    ],
 )
 def test_malformed_cache_is_explicitly_unavailable(products, tmp_path, change):
     path = save_cache(tmp_path)
@@ -164,6 +171,20 @@ def test_malformed_cache_is_explicitly_unavailable(products, tmp_path, change):
         data = client.get("/search", params={"q": "сервер", "mode": "site"}).json()
         assert data["baseline"]["status"] == "unavailable_invalid"
         assert data["results"] == []
+
+
+def test_offline_runtime_does_not_open_network_connections(products, tmp_path, monkeypatch):
+    def forbidden(*args, **kwargs):
+        pytest.fail("API runtime must not acquire remote evidence")
+
+    monkeypatch.setattr("socket.create_connection", forbidden)
+    monkeypatch.setattr("urllib.request.urlopen", forbidden)
+    with TestClient(create_app(products=products, baseline_dir=tmp_path)) as client:
+        assert client.get("/").status_code == 200
+        assert client.get("/suggest", params={"q": "аст"}).json()["products"]
+        assert client.get("/search", params={"q": "astra linux"}).json()["recommendations"]
+        data = client.get("/search", params={"q": "сервер", "mode": "site"}).json()
+        assert data["baseline"]["status"] == "unavailable_missing"
 
 
 def test_index_loaded_once_env_and_cwd_independent(products, tmp_path, monkeypatch):

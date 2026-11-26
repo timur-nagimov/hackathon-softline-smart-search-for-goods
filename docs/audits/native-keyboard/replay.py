@@ -209,10 +209,12 @@ def main():
                         "events": page.evaluate("window.auditEvents"),
                     })
                     if before["index"] != after["index"]:
-                        page.screenshot(path=str(OUT / f"headed-{after['selected_sku']}.png"))
+                        page.screenshot(
+                            path=str(OUT / f"headed-{after['selected_sku']}.png"), full_page=True
+                        )
                     # Close any native popup before the next independent navigation.
                     page.keyboard.press("Escape")
-                page.screenshot(path=str(OUT / "headed-final.png"))
+                page.screenshot(path=str(OUT / "headed-final.png"), full_page=True)
                 # A2 check: record visible status transitions only, never infer speech.
                 load("synthetic-slow")
                 expect(page.locator("#status")).to_have_text("Ищем «synthetic-slow»…")

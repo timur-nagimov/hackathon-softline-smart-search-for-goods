@@ -112,7 +112,8 @@ def test_a2_replay_preserves_originals_and_unknown_rank_without_sku_enrichment(t
     def forbidden(url):
         pytest.fail(f"Offline Capture replay attempted acquisition: {url}")
 
-    replay = Capture(root, now=lambda: INPUTS["fetched_at"], transport=forbidden).get(INPUTS["query"])
+    capture = Capture(root, now=lambda: INPUTS["fetched_at"], transport=forbidden)
+    replay = capture.get(INPUTS["query"])
     assert replay == record
     raw = root / INPUTS["fetched_at"][:10] / record["raw_path"]
     assert raw.read_bytes() == original.read_bytes()

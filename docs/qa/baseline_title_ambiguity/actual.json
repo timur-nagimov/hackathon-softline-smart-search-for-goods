@@ -1,0 +1,231 @@
+{
+  "synthetic": true,
+  "genuine_observations": 0,
+  "head": "9b73cc495ea9a2e51e2ac1d65dfb4bc90dbebef6",
+  "cases": {
+    "collision": {
+      "expected_keys": [
+        null
+      ],
+      "import_record": {
+        "query": "synthetic Nimbus / edition-year №1391",
+        "fetched_at": "2026-11-25T17:23:41+03:00",
+        "source_url": "https://store.softline.ru/search/?query=synthetic+Nimbus+%2F+edition-year+%E2%84%961391",
+        "status": "ok",
+        "results": [
+          {
+            "name": "Synthetic Nimbus Archive",
+            "url": "https://store.softline.ru/synthetic-archive/-139126/",
+            "product_key": "group:synthetic-duplicate-a"
+          }
+        ],
+        "http_status": null,
+        "provenance": "manual_import",
+        "saved_by": "explicitly synthetic T1391 audit; not a website observation",
+        "raw_path": "df8337a4384a6daf1430189b0808c6910de1158b39bbcfff771b08a3aaff043a.saved.json",
+        "sha256": "4a925de507aa0fac42439e9cfef2a4c34132bee60a60c5d1a6e02a8b1f99b1fe",
+        "robots": {
+          "allowed": null,
+          "decision": "offline_manual_import_no_request",
+          "source_url": "https://store.softline.ru/robots.txt"
+        }
+      },
+      "adapter_response": {
+        "results": [
+          {
+            "name": "Synthetic Nimbus Archive",
+            "url": "https://store.softline.ru/synthetic-archive/-139126/",
+            "product_key": "unmapped-site:3eb76e5d0bfba1b4281b0bc5cc9b49d4dd374add1a430880f16415ee0b2a63a1",
+            "category_ids": [],
+            "category_path": []
+          }
+        ]
+      },
+      "adapter_evidence": {
+        "status": "ok",
+        "cache_sha256": "2df4ed99227aa6169b2f459a83ecb2d2412c3c5b369b8a1457335d978fff1ea4",
+        "fetched_at": "2026-11-25T17:23:41+03:00",
+        "source_url": "https://store.softline.ru/search/?query=synthetic+Nimbus+%2F+edition-year+%E2%84%961391",
+        "provenance": "manual_import",
+        "raw_sha256": "4a925de507aa0fac42439e9cfef2a4c34132bee60a60c5d1a6e02a8b1f99b1fe",
+        "mapped": 0,
+        "results": 1
+      },
+      "http_status": 200,
+      "http_response": {
+        "query": "synthetic Nimbus / edition-year №1391",
+        "understanding": {},
+        "results": [
+          {
+            "product_key": "group:synthetic-duplicate-a",
+            "name": "Synthetic Nimbus Archive",
+            "url": "https://store.softline.ru/synthetic-archive/-139126/",
+            "section": "Выдача сайта",
+            "explanation": "Сохранённое наблюдение выдачи сайта"
+          }
+        ],
+        "recommendations": [],
+        "baseline": {
+          "status": "available",
+          "reason": "Сохранённая выдача сайта",
+          "source": "https://store.softline.ru/search/?query=synthetic+Nimbus+%2F+edition-year+%E2%84%961391",
+          "date": "2026-11-25T17:23:41+03:00",
+          "original_status": "ok"
+        }
+      },
+      "cache_bytes_unchanged": true
+    },
+    "ordered": {
+      "expected_keys": [
+        null,
+        null,
+        null,
+        null,
+        "group:synthetic-pro-2024"
+      ],
+      "import_record": {
+        "query": "synthetic Nimbus / edition-year №1391",
+        "fetched_at": "2026-11-25T17:23:41+03:00",
+        "source_url": "https://store.softline.ru/search/?query=synthetic+Nimbus+%2F+edition-year+%E2%84%961391",
+        "status": "ok",
+        "results": [
+          {
+            "name": "Synthetic Nimbus Pro 2023",
+            "url": "https://store.softline.ru/synthetic-nimbus/-139124/",
+            "product_key": null
+          },
+          {
+            "name": "Synthetic Nimbus Home 2021",
+            "url": "https://store.softline.ru/synthetic-nimbus/-139124/",
+            "product_key": null
+          },
+          {
+            "name": "Synthetic Tool Enterprise 2024",
+            "url": "https://store.softline.ru/synthetic-tool/-139125/",
+            "product_key": null
+          },
+          {
+            "name": "Synthetic Nimbus Pro",
+            "url": "https://store.softline.ru/synthetic-nimbus/-139124/",
+            "product_key": null
+          },
+          {
+            "name": "  SYNTHETIC   NIMBUS Pro 2024 ",
+            "url": "https://store.softline.ru/synthetic-unlinked-observation/",
+            "product_key": "group:synthetic-pro-2024"
+          }
+        ],
+        "http_status": null,
+        "provenance": "manual_import",
+        "saved_by": "explicitly synthetic T1391 audit; not a website observation",
+        "raw_path": "df8337a4384a6daf1430189b0808c6910de1158b39bbcfff771b08a3aaff043a.saved.json",
+        "sha256": "4e48a6a8e1fcf03055d2661ff60941702b1e96ea7a4a5e57fa43725a9022fbe1",
+        "robots": {
+          "allowed": null,
+          "decision": "offline_manual_import_no_request",
+          "source_url": "https://store.softline.ru/robots.txt"
+        }
+      },
+      "adapter_response": {
+        "results": [
+          {
+            "name": "Synthetic Nimbus Pro 2023",
+            "url": "https://store.softline.ru/synthetic-nimbus/-139124/",
+            "product_key": "unmapped-site:2df8e180126f8c423a1adc8e63fcd6a7997a1cf25e05b2ae7a5a0d99a3cd199d",
+            "category_ids": [],
+            "category_path": []
+          },
+          {
+            "name": "Synthetic Nimbus Home 2021",
+            "url": "https://store.softline.ru/synthetic-nimbus/-139124/",
+            "product_key": "unmapped-site:512b1273945b97d73e1f6d7c57b690eaaff103516b8400c22f12422772a38385",
+            "category_ids": [],
+            "category_path": []
+          },
+          {
+            "name": "Synthetic Tool Enterprise 2024",
+            "url": "https://store.softline.ru/synthetic-tool/-139125/",
+            "product_key": "unmapped-site:4fc16920e92f4d20bd5cc6d3311811ad24078eef344a3581ae4f8a64579d57a7",
+            "category_ids": [],
+            "category_path": []
+          },
+          {
+            "name": "Synthetic Nimbus Pro",
+            "url": "https://store.softline.ru/synthetic-nimbus/-139124/",
+            "product_key": "unmapped-site:77cebaa6d23f2da8f5c199e6da26d6b4b73c55babab35acb9fb850568d113d9e",
+            "category_ids": [],
+            "category_path": []
+          },
+          {
+            "name": "  SYNTHETIC   NIMBUS Pro 2024 ",
+            "url": "https://store.softline.ru/synthetic-unlinked-observation/",
+            "product_key": "group:synthetic-pro-2024",
+            "category_ids": [],
+            "category_path": []
+          }
+        ]
+      },
+      "adapter_evidence": {
+        "status": "ok",
+        "cache_sha256": "cc22da284541b22c693472a376572a897803fcb8068236fec30bfafd6d73744e",
+        "fetched_at": "2026-11-25T17:23:41+03:00",
+        "source_url": "https://store.softline.ru/search/?query=synthetic+Nimbus+%2F+edition-year+%E2%84%961391",
+        "provenance": "manual_import",
+        "raw_sha256": "4e48a6a8e1fcf03055d2661ff60941702b1e96ea7a4a5e57fa43725a9022fbe1",
+        "mapped": 1,
+        "results": 5
+      },
+      "http_status": 200,
+      "http_response": {
+        "query": "synthetic Nimbus / edition-year №1391",
+        "understanding": {},
+        "results": [
+          {
+            "product_key": null,
+            "name": "Synthetic Nimbus Pro 2023",
+            "url": "https://store.softline.ru/synthetic-nimbus/-139124/",
+            "section": "Выдача сайта",
+            "explanation": "Сохранённое наблюдение выдачи сайта"
+          },
+          {
+            "product_key": null,
+            "name": "Synthetic Nimbus Home 2021",
+            "url": "https://store.softline.ru/synthetic-nimbus/-139124/",
+            "section": "Выдача сайта",
+            "explanation": "Сохранённое наблюдение выдачи сайта"
+          },
+          {
+            "product_key": null,
+            "name": "Synthetic Tool Enterprise 2024",
+            "url": "https://store.softline.ru/synthetic-tool/-139125/",
+            "section": "Выдача сайта",
+            "explanation": "Сохранённое наблюдение выдачи сайта"
+          },
+          {
+            "product_key": null,
+            "name": "Synthetic Nimbus Pro",
+            "url": "https://store.softline.ru/synthetic-nimbus/-139124/",
+            "section": "Выдача сайта",
+            "explanation": "Сохранённое наблюдение выдачи сайта"
+          },
+          {
+            "product_key": "group:synthetic-pro-2024",
+            "name": "  SYNTHETIC   NIMBUS Pro 2024 ",
+            "url": "https://store.softline.ru/synthetic-unlinked-observation/",
+            "section": "Выдача сайта",
+            "explanation": "Сохранённое наблюдение выдачи сайта"
+          }
+        ],
+        "recommendations": [],
+        "baseline": {
+          "status": "available",
+          "reason": "Сохранённая выдача сайта",
+          "source": "https://store.softline.ru/search/?query=synthetic+Nimbus+%2F+edition-year+%E2%84%961391",
+          "date": "2026-11-25T17:23:41+03:00",
+          "original_status": "ok"
+        }
+      },
+      "cache_bytes_unchanged": true
+    }
+  }
+}

@@ -74,5 +74,18 @@ Reported to lead in messages #1469 and #1478; no production module edited.
 
 Initial public audit run: **14 passed, 2 failed** (D1's version and licence
 cases). Strict expected-result assertions remain enabled; no xfail or skip.
-Ruff on the new audit test passes. Full check and final main integration will
-be recorded after the owner fixes D1; completion requires the full check pass.
+Merged `origin/main` at `7fc7eab` into the task branch before the full check.
+`bash scripts/check.sh`: ruff passed; pytest **720 passed, 2 failed** in 25.65s.
+The only failures are D1's two strict cases. Read the complete owned diff.
+
+Also ran a one-shot Python command loading `synthetic_comparison` via
+`runpy.run_path` and calling `badges_for_variant`: complete control printed the
+named-store dated 50 ₽ saving; changing both offer currencies to USD printed
+`Contradictory currency: []`. No server or files were left running/written.
+
+Lead assigned production correction to **T-1092** and requested dependency
+blocking to free its runner slot (messages #1479/#1482). A1 remains unfulfilled
+until that fix is reviewed/merged and these strict cases pass. A2 is covered by
+the provenance distinction, coverage inventory, novel cases and public repro
+above. After integration, rerun this audit, the one-shot command and the full
+check, then update this status before submission.

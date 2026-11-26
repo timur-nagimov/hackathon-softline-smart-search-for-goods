@@ -168,8 +168,13 @@ the full feed; synthetic fixture results cannot be represented as production mea
 
 Shared settings, scripts, models, architecture and AGENTS conventions have the skeleton owner.
 Feed/build, query understanding, ranking, recommendations, suggestions, API/UI, evaluation and
-analytics owners implement only their assigned paths. One-line shared wiring changes must be
-reported. Preserve all source/date evidence. Raw feed, index and baseline are ignored;
+analytics owners implement only their assigned paths.
+
+Workers change only their task's `ownedPaths`. Before modifying any shared file, including
+one-line wiring, the lead must assign ownership of that path via a task update or a separate
+curation task. Reporting a change does not authorize it.
+
+Preserve all source/date evidence. Raw feed, index and baseline are ignored;
 data/eval stays versioned. Tests label synthetic data explicitly. No catalogue rows, cached
 website results or metrics may be fabricated. Website baseline acquisition obeys robots:
 the live 2026-11-26 policy disallows automated `/search/`; genuine authorized manual snapshots

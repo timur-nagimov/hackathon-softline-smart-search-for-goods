@@ -119,6 +119,28 @@ test to pass the real fixture feed and catalogue, then reran all ten cases.
 No checks were skipped, weakened or marked xfail. Canonical check result is
 recorded below after completion.
 
+### Restart and merge verification
+
+On 2026-11-26, both earlier canonical sessions were unavailable after runner
+restarts; neither is claimed as a successful run. The resumed clean branch
+contained test commit `f7612e9`, report commit `e75d9b9` and merge `29bbdc0`.
+After `git fetch origin main && git merge origin/main`, the checked revision is
+`9f7076085fa6393d6aec9bae2c0f7932742b6966`, incorporating upstream
+`955b45e63fa8896894d4091d3faa5596225176c8`. Upstream adds optical-measurement
+evidence and tests; this task still changes only its two owned paths.
+
+All four captured source SHA-256 values below still match the merged checkout.
+Read-only replay verified the 19 captured fixture SKU/URL/parameter rows and
+all 12 saved result/status sections against fresh public entry-point calls.
+The mixed-cohort capture includes every result section and omits only the
+static `definitions` dictionary. The comparison capture includes every quality
+metric/status and omits only the ancillary `latency` and `provenance` blocks.
+The original observations and source bytes remain unchanged.
+
+A fresh unfiltered `bash scripts/check.sh` was started at the merged revision:
+Ruff passed and pytest collected 4,590 tests, including the ten dedicated audit
+instances. Its final result is recorded below once the command exits.
+
 A1 evidence: independent expectations above match public outputs/statuses below;
 ten regression instances include positive, altered and rejected controls.
 A2 evidence: fresh-checkout regressions use only committed fixture input and

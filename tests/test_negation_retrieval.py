@@ -171,3 +171,25 @@ def test_a2_nonexclusive_negative_syntax_keeps_original_positive_behavior(neutra
     response = search("Quartz Editor " + suffix, products, index)
     assert len(response["results"]) == len(products)
     assert {c["product_key"] for c in response["results"]} == {p.product_key for p in products}
+
+
+@pytest.mark.parametrize("query", ["office", "office suites", "нужен office для 7 пользователей",
+                                  "office not Adobe Systems", "office без КриптоПро"])
+def test_a2_english_office_is_a_general_workplace_category(genuine, query):
+    products, index = genuine
+    response = search(query, products, index)
+    parsed = response["understanding"]
+    assert parsed["intent"] == ("task" if "7" in query else "software_category")
+    assert parsed["entities"][0]["semantic_category"] == "office-suites"
+    assert response["results"][0]["relevant"]
+    if "7" in query:
+        assert parsed["constraints"]["users"] == 7
+
+
+@pytest.mark.parametrize("suffix", ["", " without Adobe Systems"])
+def test_a2_english_category_never_overrides_exact_qualified_identity(genuine, suffix):
+    products, index = genuine
+    name = next(p.name for p in products if p.product_key == "group:391338")
+    response = search(name + suffix, products, index)
+    assert response["understanding"]["intent"] == "product"
+    assert response["results"][0]["product_key"] == "group:391338"

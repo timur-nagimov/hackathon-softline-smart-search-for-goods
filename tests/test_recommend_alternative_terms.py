@@ -12,8 +12,10 @@ from search import project_path
 from search.api import create_app
 from search.feed import parse_feed
 from search.models import Product, Variant
+from search.normalize import correct_layout
 from search.rank import search
 from search.recommend import recommend
+from search.understand import understand
 
 NOW = datetime(2026, 11, 26, 12, tzinfo=UTC)
 
@@ -58,6 +60,83 @@ def test_a1_genuine_api_and_recommend_select_own_two_year_variant(products, quer
     assert target["product_key"] == "group:121231"
     assert target["selected_sku"] == "482095"
     assert target["constraint_status"]["duration_months"] == "match"
+
+
+@pytest.mark.parametrize("query,months", [
+    ("Windows 10 for 2 years", 24),
+    ("цштвщцы 10 ащк 2 нуфкы", 24),
+    ("Windows 10 на -2 года", None),
+    ("Windows 10 на +2 года", None),
+    ("Windows 10 на 1/2 года", None),
+    ("Windows 10 на 1 . 2 года", None),
+])
+def test_a4_genuine_http_and_direct_share_original_interpretation(products, query, months):
+    with TestClient(create_app(products=products)) as client:
+        response = client.get("/search", params={"q": query})
+    assert response.status_code == 200
+    payload = response.json()
+    parsed = payload["understanding"]
+    assert parsed["constraints"].get("duration_months") == months
+    if query.startswith("цшт"):
+        assert "layout" in parsed["mechanisms"]
+    keys = [c["product_key"] for c in payload["results"] if c.get("relevant")]
+    cards = [
+        next(c for c in collection if c["product_key"] == "group:121231")
+        for collection in (
+            payload["recommendations"], recommend(query, products, keys, now=NOW),
+        )
+    ]
+    for card in cards:
+        selected = next(v for v in card["variants"] if v["sku"] == card["selected_sku"])
+        assert (card["price"], card["url"]) == (selected["price"], selected["url"])
+        if card["evidence_status"] == "catalog_category":
+            witness = card["provenance"]["catalog_observations"]["target"]
+            assert (witness["sku"], witness["url"]) == (card["selected_sku"], card["url"])
+        if months:
+            assert card["selected_sku"] == "482095"
+            assert selected["available"]
+            assert card["constraint_status"] == {"duration_months": "match"}
+        else:
+            assert "duration_months" not in card.get("constraint_status", {})
+            assert "Срок действия: соответствует запросу" not in card["explanation"]
+
+
+@pytest.mark.parametrize("term,months", [
+    ("for 1,25 years", 15), ("на 0.25 года", 3),
+    ("на −3 года", None), ("for 1e2 years", None),
+    ("на 1, 25 года", None), ("на 0.1 года", None),
+])
+@pytest.mark.parametrize("order", ["before", "after"])
+def test_a4_novel_raw_terms_and_orders_follow_shared_semantics(tmp_path, term, months, order):
+    synthetic = catalog([
+        variant("cheap", 10, [("Срок действия", "12 мес.")]),
+        variant("matching", 90, [("Срок действия", f"{months or 15} мес.")]),
+    ])
+    query = f"{term} Synthetic Source" if order == "before" else f"Synthetic Source {term}"
+    assert understand(query, synthetic, tmp_path).constraints.get("duration_months") == months
+    (card,) = recommend(query, synthetic, [synthetic[0].product_key], tmp_path, now=NOW)
+    if months:
+        assert card["selected_sku"] == "matching"
+        assert card["constraint_status"] == {"duration_months": "match"}
+    else:
+        assert card["selected_sku"] == "cheap"
+        assert "constraint_status" not in card
+
+
+def test_a4_novel_layout_purchase_terms_use_same_knowledge(tmp_path):
+    synthetic = catalog([
+        variant("cheap", 10, [("К-во пользователей до", "7")]),
+        variant("matching", 90, [("К-во пользователей до", "17")]),
+    ])
+    synthetic[0].name = "Prism Journal"
+    query = correct_layout("Prism Journal for 17 users renewal", "en_to_ru")
+    parsed = understand(query, synthetic, tmp_path)
+    assert "layout" in parsed.mechanisms
+    assert parsed.constraints["users"] == 17
+    assert parsed.constraints["license_type"] == "renewal"
+    (card,) = recommend(query, synthetic, [synthetic[0].product_key], tmp_path, now=NOW)
+    assert card["selected_sku"] == "matching"
+    assert card["constraint_status"] == {"users": "match", "license_type": "unknown"}
 
 
 def variant(sku, price, params=(), *, available=True):

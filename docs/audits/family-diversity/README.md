@@ -128,7 +128,7 @@ bad output without requiring that future runtime code keep producing that bug.
 
 - T-1244 must repair the source-proven server duplicate and recheck actual top4
   without sacrificing complete-server identity or collapsing different models.
-- The lead should route the Lenovo vendor mismatch and Linux/task suitability
-  to the relevant owners; this task does not change their behavior.
+- T-1189 owns the Lenovo vendor mismatch (lead message 2350). Linux/task
+  suitability still needs owner review; this task does not change their behavior.
 - Full-catalogue coverage and source-insufficient hardware grouping remain
   unverified; do not promote ambiguity or this fixture audit to a global proof.

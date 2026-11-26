@@ -13,6 +13,7 @@ import platform
 import shlex
 import sys
 import time
+from datetime import UTC, datetime
 from pathlib import Path
 
 from search import project_path
@@ -73,6 +74,8 @@ def read_queries(path):
         raise ValueError("Queries require the frozen ten-column CSV schema")
     ids = set()
     for row in rows:
+        if any(not isinstance(row.get(field), str) for field in required) or None in row:
+            raise ValueError("Malformed query CSV row")
         if not row["query_id"] or row["query_id"] in ids or not row["query"].strip():
             raise ValueError("Queries require unique nonempty IDs and nonempty query text")
         ids.add(row["query_id"])
@@ -280,6 +283,7 @@ def measure_latency(products, index, knowledge, queries, count):
     from search.suggest import suggest
 
     latency = {
+        "measured_at": datetime.now(UTC).isoformat(),
         "machine": {
             "platform": platform.platform(),
             "python": sys.version,
@@ -443,7 +447,12 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--split", choices=("dev", "test", "all"), default="test")
     parser.add_argument("--index", type=Path, default=project_path("data/index"))
-    parser.add_argument("--feed", type=Path, default=project_path("data/feed.xml"))
+    parser.add_argument(
+        "--feed",
+        type=Path,
+        default=project_path("data/feed.xml"),
+        help="source XML; raw offer order defines the literal baseline",
+    )
     parser.add_argument("--queries", type=Path, default=project_path("data/eval/queries.csv"))
     parser.add_argument("--challenge", type=Path, default=project_path("data/eval/challenge.csv"))
     parser.add_argument("--knowledge", type=Path, default=project_path("knowledge"))
@@ -486,10 +495,15 @@ def main(argv=None):
             if not population:
                 continue
             responses = {}
-            for row in population:
+            print(
+                f"Evaluating {name}/{split}: {len(population)} queries", file=sys.stderr, flush=True
+            )
+            for number, row in enumerate(population, 1):
                 responses[row["query_id"]] = search(
                     row["query"], products, index_dir=args.index, knowledge_dir=args.knowledge
                 )
+                if number % 50 == 0:
+                    print(f"  {number}/{len(population)}", file=sys.stderr, flush=True)
             info["splits"][split] = evaluate_split(population, responses, naive, website, metadata)
             if name == "v1":
                 # Spread the deterministic workload over the complete split, not its first names.

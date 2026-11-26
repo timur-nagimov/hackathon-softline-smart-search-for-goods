@@ -178,3 +178,429 @@ not reconstruction or authentication of historical benchmark responses.
 | `tests/test_bench.py` | 4894 | `ea427ba42c1820b51bdcd943c154be0ed26783886a96ff4fdb523cccb20dbf98` |
 | `tests/test_bench_provenance.py` | 6482 | `c7996cd1af2b16e14f00090a64f5026dce7cff698daf75f675213aed315de80a` |
 
+## Original tiny CLI JSON
+
+The following is the original output file content (including its final newline),
+retained solely as synthetic accounting evidence. Observed size: 10735 bytes;
+observed SHA-256: `1ad23d36b78e32b8720d288f615fb56b4fea03b48b7ee7096d79c2c9d845cf31`.
+This is a newly generated local smoke observation, not historical full-feed evidence.
+The absolute paths identify the temporary consumer-owned inputs used in this run.
+
+```json
+{
+  "schema_version": 1,
+  "measured_at": "2026-11-26T20:41:22.265918+00:00",
+  "method": "perf_counter_ns; sequential complete calls; nearest-rank p95; warmed process",
+  "machine": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "processor": "arm",
+    "python": "3.15.0 (main, Oct  9 2026, 11:16:41) [Clang 21.0.0 (clang-2100.3.34.2)]"
+  },
+  "catalogue": {
+    "path": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1321-e2-a1/.agflow/run/tmp/pytest-of-nagimov-timur/pytest-0/test_a2_tiny_public_cli_reconc0/tiny catalogue/products.json",
+    "sha256": "a902f23ea3abe6a33e83a27d151ad53f2e5ee4061c4d8edefd5dc085c1eca989",
+    "products": 4,
+    "variants": 4,
+    "build_metadata": null,
+    "sqlite": {
+      "path": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1321-e2-a1/.agflow/run/tmp/pytest-of-nagimov-timur/pytest-0/test_a2_tiny_public_cli_reconc0/tiny catalogue/search.sqlite3",
+      "status": "absent",
+      "sha256": null
+    }
+  },
+  "knowledge_sha256": {
+    "aliases.yaml": null,
+    "intents.yaml": null,
+    "relations.yaml": null,
+    "promos.json": null,
+    "prices.json": null
+  },
+  "implementation_sha256": {
+    "__init__.py": "792c044530a91f1c245b21a64e2ca7dc0426507a91bd6ec0f7002e55d4a55be4",
+    "bench.py": "a1e0b8b3aa0a815c4e072780a0c3e128b34a29c22ac08e6cfb45c39bc6b8b5b6",
+    "build.py": "d4f0c3b44f76dd7c6c7c3301b0c5dd624936a34e811cd71c584ccb9c8e08c771",
+    "catalog_audit.py": "76fb08ab95ef251ce9ba72d0cdf450b43e8d8ab645be6277b0c32f5466c420ab",
+    "feed.py": "6034e18304f3235d949ca5c57e19ca2841c7fccfd48fcffcc827261ca3be64a0",
+    "knowledge.py": "98182b1e838fd39218adf0818aebf86159af259fae8686f33d859be1c0ba04f7",
+    "models.py": "c3723d587994b8188c6610137556f6d9ca17d0dfd57b8bd32f418af487d962db",
+    "normalize.py": "27b740cd84fce88af54eb72a23f1e286370df94c41d2f9f02d76c2aa77b9be48",
+    "rank.py": "f42fc2de5c704fbc2ad6fe90efbe56f1a7a83a282af64e774b6b715f1080d778",
+    "suggest.py": "c82f755dce80659db8440a454c0986cf654daa7edc6c87aebaf013f41511dbf7",
+    "understand.py": "517c62fc9ea81a1af23a158920b0399bb86410cd56634d2e3dfd59a1ec3c6997",
+    "recommend.py": "f61109858d57eceb8444ed0552fbf7f45e48498e9901b31f7291f37d47d1ae93",
+    "badges.py": "a339b1e1cbf20119cb04dcac5d3ecea53d5d460ee735d26fd06e1f90ca0fa05e"
+  },
+  "config": {
+    "iterations": 3,
+    "warmup_rounds": 2,
+    "suggest_limit": 8,
+    "search_limit": 10,
+    "suggest_queries": [
+      "аст",
+      "фыек",
+      "каспер",
+      "криптоп",
+      "мдае",
+      "серв",
+      "а",
+      "m",
+      "kaspersjy",
+      "zzqx",
+      "max patrol vm",
+      "maxpatrol vm"
+    ],
+    "search_queries": [
+      "astra linux",
+      "Microsoft Office для дома и бизнеса",
+      "kaspersky small office security",
+      "крипто про csp 5.0",
+      "anydesk",
+      "кибер бэкап",
+      "сканер-вс",
+      "мтс",
+      "max patrol",
+      "365",
+      "сервер",
+      "антивирь",
+      "офис на 10 человек на линуксе",
+      "неизвестный товар zzqx"
+    ]
+  },
+  "suggest": {
+    "status": "measured",
+    "cold_first_call_ms": 25.190834,
+    "samples": 36,
+    "p50_ms": 0.0414165,
+    "p95_ms": 0.051542,
+    "max_ms": 0.053292,
+    "mean_ms": 0.042345,
+    "per_query": {
+      "аст": {
+        "samples": 3,
+        "p50_ms": 0.040334,
+        "p95_ms": 0.040458,
+        "max_ms": 0.040458,
+        "mean_ms": 0.03916666666666667,
+        "samples_ms": [
+          0.040334,
+          0.040458,
+          0.036708
+        ]
+      },
+      "фыек": {
+        "samples": 3,
+        "p50_ms": 0.042375,
+        "p95_ms": 0.043583,
+        "max_ms": 0.043583,
+        "mean_ms": 0.042152666666666665,
+        "samples_ms": [
+          0.042375,
+          0.043583,
+          0.0405
+        ]
+      },
+      "каспер": {
+        "samples": 3,
+        "p50_ms": 0.045584,
+        "p95_ms": 0.046083,
+        "max_ms": 0.046083,
+        "mean_ms": 0.044611333333333336,
+        "samples_ms": [
+          0.046083,
+          0.045584,
+          0.042167
+        ]
+      },
+      "криптоп": {
+        "samples": 3,
+        "p50_ms": 0.043292,
+        "p95_ms": 0.045584,
+        "max_ms": 0.045584,
+        "mean_ms": 0.043875333333333336,
+        "samples_ms": [
+          0.043292,
+          0.045584,
+          0.04275
+        ]
+      },
+      "мдае": {
+        "samples": 3,
+        "p50_ms": 0.0405,
+        "p95_ms": 0.0405,
+        "max_ms": 0.0405,
+        "mean_ms": 0.04041666666666667,
+        "samples_ms": [
+          0.0405,
+          0.0405,
+          0.04025
+        ]
+      },
+      "серв": {
+        "samples": 3,
+        "p50_ms": 0.040333,
+        "p95_ms": 0.040666,
+        "max_ms": 0.040666,
+        "mean_ms": 0.04040266666666667,
+        "samples_ms": [
+          0.040209,
+          0.040666,
+          0.040333
+        ]
+      },
+      "а": {
+        "samples": 3,
+        "p50_ms": 0.03475,
+        "p95_ms": 0.034958,
+        "max_ms": 0.034958,
+        "mean_ms": 0.034694333333333334,
+        "samples_ms": [
+          0.034958,
+          0.03475,
+          0.034375
+        ]
+      },
+      "m": {
+        "samples": 3,
+        "p50_ms": 0.034542,
+        "p95_ms": 0.035042,
+        "max_ms": 0.035042,
+        "mean_ms": 0.034666666666666665,
+        "samples_ms": [
+          0.035042,
+          0.034542,
+          0.034416
+        ]
+      },
+      "kaspersjy": {
+        "samples": 3,
+        "p50_ms": 0.045542,
+        "p95_ms": 0.046084,
+        "max_ms": 0.046084,
+        "mean_ms": 0.04561133333333333,
+        "samples_ms": [
+          0.046084,
+          0.045542,
+          0.045208
+        ]
+      },
+      "zzqx": {
+        "samples": 3,
+        "p50_ms": 0.040583,
+        "p95_ms": 0.045417,
+        "max_ms": 0.045417,
+        "mean_ms": 0.042139,
+        "samples_ms": [
+          0.045417,
+          0.040583,
+          0.040417
+        ]
+      },
+      "max patrol vm": {
+        "samples": 3,
+        "p50_ms": 0.05075,
+        "p95_ms": 0.051542,
+        "max_ms": 0.051542,
+        "mean_ms": 0.050694666666666666,
+        "samples_ms": [
+          0.051542,
+          0.05075,
+          0.049792
+        ]
+      },
+      "maxpatrol vm": {
+        "samples": 3,
+        "p50_ms": 0.048292,
+        "p95_ms": 0.053292,
+        "max_ms": 0.053292,
+        "mean_ms": 0.049708666666666665,
+        "samples_ms": [
+          0.053292,
+          0.048292,
+          0.047542
+        ]
+      }
+    }
+  },
+  "search": {
+    "status": "measured",
+    "cold_first_call_ms": 0.42,
+    "samples": 42,
+    "p50_ms": 0.13810450000000002,
+    "p95_ms": 0.202666,
+    "max_ms": 0.211875,
+    "mean_ms": 0.1451330238095238,
+    "per_query": {
+      "astra linux": {
+        "samples": 3,
+        "p50_ms": 0.140208,
+        "p95_ms": 0.143542,
+        "max_ms": 0.143542,
+        "mean_ms": 0.14034733333333332,
+        "samples_ms": [
+          0.140208,
+          0.137292,
+          0.143542
+        ]
+      },
+      "Microsoft Office для дома и бизнеса": {
+        "samples": 3,
+        "p50_ms": 0.203583,
+        "p95_ms": 0.211875,
+        "max_ms": 0.211875,
+        "mean_ms": 0.20604133333333333,
+        "samples_ms": [
+          0.211875,
+          0.203583,
+          0.202666
+        ]
+      },
+      "kaspersky small office security": {
+        "samples": 3,
+        "p50_ms": 0.160292,
+        "p95_ms": 0.161083,
+        "max_ms": 0.161083,
+        "mean_ms": 0.159375,
+        "samples_ms": [
+          0.160292,
+          0.161083,
+          0.15675
+        ]
+      },
+      "крипто про csp 5.0": {
+        "samples": 3,
+        "p50_ms": 0.177083,
+        "p95_ms": 0.177959,
+        "max_ms": 0.177959,
+        "mean_ms": 0.17680566666666667,
+        "samples_ms": [
+          0.177959,
+          0.177083,
+          0.175375
+        ]
+      },
+      "anydesk": {
+        "samples": 3,
+        "p50_ms": 0.126875,
+        "p95_ms": 0.136791,
+        "max_ms": 0.136791,
+        "mean_ms": 0.129861,
+        "samples_ms": [
+          0.126875,
+          0.136791,
+          0.125917
+        ]
+      },
+      "кибер бэкап": {
+        "samples": 3,
+        "p50_ms": 0.138875,
+        "p95_ms": 0.140333,
+        "max_ms": 0.140333,
+        "mean_ms": 0.13904166666666667,
+        "samples_ms": [
+          0.140333,
+          0.138875,
+          0.137917
+        ]
+      },
+      "сканер-вс": {
+        "samples": 3,
+        "p50_ms": 0.132292,
+        "p95_ms": 0.134917,
+        "max_ms": 0.134917,
+        "mean_ms": 0.13247233333333333,
+        "samples_ms": [
+          0.132292,
+          0.134917,
+          0.130208
+        ]
+      },
+      "мтс": {
+        "samples": 3,
+        "p50_ms": 0.117667,
+        "p95_ms": 0.132125,
+        "max_ms": 0.132125,
+        "mean_ms": 0.12183366666666666,
+        "samples_ms": [
+          0.117667,
+          0.132125,
+          0.115709
+        ]
+      },
+      "max patrol": {
+        "samples": 3,
+        "p50_ms": 0.134333,
+        "p95_ms": 0.142833,
+        "max_ms": 0.142833,
+        "mean_ms": 0.13690233333333332,
+        "samples_ms": [
+          0.134333,
+          0.142833,
+          0.133541
+        ]
+      },
+      "365": {
+        "samples": 3,
+        "p50_ms": 0.107416,
+        "p95_ms": 0.107917,
+        "max_ms": 0.107917,
+        "mean_ms": 0.10706933333333334,
+        "samples_ms": [
+          0.107917,
+          0.107416,
+          0.105875
+        ]
+      },
+      "сервер": {
+        "samples": 3,
+        "p50_ms": 0.12525,
+        "p95_ms": 0.127209,
+        "max_ms": 0.127209,
+        "mean_ms": 0.12558366666666665,
+        "samples_ms": [
+          0.127209,
+          0.124292,
+          0.12525
+        ]
+      },
+      "антивирь": {
+        "samples": 3,
+        "p50_ms": 0.128,
+        "p95_ms": 0.138292,
+        "max_ms": 0.138292,
+        "mean_ms": 0.13075033333333333,
+        "samples_ms": [
+          0.125959,
+          0.138292,
+          0.128
+        ]
+      },
+      "офис на 10 человек на линуксе": {
+        "samples": 3,
+        "p50_ms": 0.154709,
+        "p95_ms": 0.156792,
+        "max_ms": 0.156792,
+        "mean_ms": 0.155181,
+        "samples_ms": [
+          0.156792,
+          0.154709,
+          0.154042
+        ]
+      },
+      "неизвестный товар zzqx": {
+        "samples": 3,
+        "p50_ms": 0.17075,
+        "p95_ms": 0.172709,
+        "max_ms": 0.172709,
+        "mean_ms": 0.17059766666666668,
+        "samples_ms": [
+          0.17075,
+          0.172709,
+          0.168334
+        ]
+      }
+    }
+  }
+}
+```
+

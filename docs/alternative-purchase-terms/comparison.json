@@ -1,0 +1,127 @@
+{
+  "queries": 466,
+  "entry_point": "Actual full-index FastAPI /search via TestClient; official search.eval metrics",
+  "scope": "T1204 change alone on d54396f merged base; excludes later T1249 shared validator",
+  "timing_comparison": "Not performed: PYTHONHASHSEED was uncontrolled; latency fields unused",
+  "fixed_tree_during_each_run": true,
+  "changed_tree_paths": [
+    "src/search/recommend.py"
+  ],
+  "changed_complete_responses": 1,
+  "changed_queries": [
+    {
+      "query": "продление AnyDesk",
+      "paths": [
+        "/recommendations/0/constraint_status",
+        "/recommendations/0/explanation",
+        "/recommendations/1/constraint_status",
+        "/recommendations/1/explanation"
+      ]
+    }
+  ],
+  "selected_sku_changes": [],
+  "official_metrics": {
+    "v1": {
+      "before": {
+        "counts": {
+          "answerable": 460,
+          "answerable_observed": 460,
+          "no_answer": 6,
+          "observed": 466,
+          "queries": 466,
+          "unavailable": 0
+        },
+        "coverage": 1.0,
+        "denominators": {
+          "empty_rate": 466,
+          "four_card_rate": 466,
+          "hit_at_1": 460,
+          "intent_accuracy": 466,
+          "mrr": 460,
+          "ndcg_at_10": 457,
+          "recall_at_4": 460
+        },
+        "empty_rate": 0.0,
+        "four_card_rate": 1.0,
+        "hit_at_1": 0.9586956521739131,
+        "intent_accuracy": 0.924892703862661,
+        "metric_coverage": {
+          "empty_rate": 1.0,
+          "four_card_rate": 1.0,
+          "hit_at_1": 1.0,
+          "intent_accuracy": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.9934782608695653,
+          "recall_at_4": 1.0
+        },
+        "mrr": 0.9615424430641821,
+        "ndcg_at_10": 0.9671539574701183,
+        "recall_at_4": 0.9652173913043478
+      },
+      "after": {
+        "counts": {
+          "answerable": 460,
+          "answerable_observed": 460,
+          "no_answer": 6,
+          "observed": 466,
+          "queries": 466,
+          "unavailable": 0
+        },
+        "coverage": 1.0,
+        "denominators": {
+          "empty_rate": 466,
+          "four_card_rate": 466,
+          "hit_at_1": 460,
+          "intent_accuracy": 466,
+          "mrr": 460,
+          "ndcg_at_10": 457,
+          "recall_at_4": 460
+        },
+        "empty_rate": 0.0,
+        "four_card_rate": 1.0,
+        "hit_at_1": 0.9586956521739131,
+        "intent_accuracy": 0.924892703862661,
+        "metric_coverage": {
+          "empty_rate": 1.0,
+          "four_card_rate": 1.0,
+          "hit_at_1": 1.0,
+          "intent_accuracy": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.9934782608695653,
+          "recall_at_4": 1.0
+        },
+        "mrr": 0.9615424430641821,
+        "ndcg_at_10": 0.9671539574701183,
+        "recall_at_4": 0.9652173913043478
+      },
+      "entire_engine_metric_object_equal": true
+    }
+  },
+  "raw_artifacts": {
+    "api-before.md": "f84f0006d3bca637a00a8f207a69d695c5ddae18692a57b5d181e8e0caf58317",
+    "api-before.metrics.json": "efd1a4b03b486da53b875333628270dd88e6da5b4565f79e9b881cc844bc2e29",
+    "api-before.responses.json.gz": "f677c9a21008b360abf0e78c3a1aec57a835e09e03cc07e60af9c9cb83113506",
+    "api-after.md": "1148d0cddbe8ea73a2fccd75d5f9f5e958fc6c9a46f2744a396c8c5e0f5dfbd0",
+    "api-after.metrics.json": "8f152f2709c0b54dfa95aaf45525cc40eb7589717b9c20cc4e9bfeecae0e25ad",
+    "api-after.responses.json.gz": "75804379d7671061503de6fd870a9f79d3af84dc2608d677421bdc0fa4f28b4d"
+  },
+  "manifest_sha256": {
+    "api-before.manifest.json": "6a9176a7ed6f9436fdc646e1fd7097cce75b77568f7ec83ff25ea371669f4892",
+    "api-after.manifest.json": "e5451ceeb9f8cbf04beb30f69db540f00735ffcf802665b4e0811d1f160f28f0"
+  },
+  "capture_script_sha256": "6f4eef261552c9e382e7e54bae0842bb2ff275cd50d4cb8be95012166172dbfd",
+  "revisions": [
+    "1eb9636073caf3dfba7b1b3ca88db5bfc1c62532",
+    "bdd0e8ce1daeb8e6fe5ab8cce641add05c64bc22"
+  ],
+  "source_hashes": {
+    "data/full-handoff/feed.xml": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+    "data/full-handoff/index/metadata.json": "b40d49c937f07c22336ff9ad55ba286a04481d3dcbf35cbc61c8c75668c6b62a",
+    "data/full-handoff/index/products.json": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+    "data/full-handoff/index/search.sqlite3": "7b1ba7d9b205f2eeb2eca3c8065a0a1a2aeb2ceb66bb7c05dfc4a7de2dcb2e74"
+  },
+  "preliminary_runs": [
+    "before",
+    "final-before"
+  ]
+}

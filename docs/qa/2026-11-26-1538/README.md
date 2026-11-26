@@ -45,6 +45,10 @@ Merged `origin/main d2a8c39` as `87e88a2`: only upstream pitch wording and its
 documentation regression changed. The measured runtime, knowledge, lock and
 frozen evaluation files remain unchanged by that merge. T-1180 now explicitly
 distinguishes extracted requirements from unverified SKU suitability.
+Main then merged T-1182 during validation. Integrated36a2919 asf56126e, refreshed
+the full81-screen walkthrough and2composition screens, and repeated the entire
+check. All32 evaluator artifacts/backend measurements are unchanged by that
+frontend-only fix. Earlier captures are explicitly historical.
 
 | Replay | Screens | Scope |
 | --- | ---: | --- |
@@ -71,6 +75,11 @@ original object unchanged. It neither substitutes results nor makes a second
 search request. The failures belong to observation tooling, not a product
 failure or acceptance claim. Empty, truncated and emptied-card controls in the
 summary cannot pass; both partial replays are classified incomplete.
+An additional83 completed pre-IME-merge screens are [archived separately](historical-screens.md),
+including the original negative composition case. All401 saved PNGs have hashes.
+The final IME capture blocks external images like the primary walkthrough. The
+initial archived IME run did not restrict image fetches and makes no external
+image-availability or website-baseline acquisition claim.
 
 ## Current CLI and measurements
 
@@ -123,18 +132,24 @@ tightens the baseline adapter's collector validation. T-1013 consumes existing
 catalogue/effect/evaluator contracts in one standalone report; T-1015 uses one
 generated README metrics block. T-1180 corrects the pitch's unknown-suitability
 cue. No duplicate router/search widget/renderer/selector was found.
+T-1182 extends the existing input/debounce handlers with composition guards and
+stale-response invalidation; ordinary input/licence/keyboard flows still pass
+in the refreshed full replay.
 
 Excluded as already owned: T-1036 genuine website/screenshot; T-1153 unresolved
 identity; T-1107 vendor-prefixed *catalogue switch-name* coverage; T-1144 retrieval
 audit; T-1149 translated suggestions; T-1125 selected-SKU audit; T-1132 latency;
-T-1155–1157 final reports/docs. New owners T-1182 composition, T-1183 fractional
+T-1155–1157 final reports/docs. T-1182 composition is now merged and passes
+its fresh control: zero interim requests, exactly one committed request.
+Owners T-1183 fractional
 query years, T-1184 future internal identity metadata display and T-1185 badge
 source dates/promo freshness are also excluded. [Fresh real fixture API controls](known-owned-gaps.json)
 reproduce1.5/0.5years→60months plus invented version and feed date2026-11-25→
-request day2026-11-26. [Synthetic composition events](ime-observations.json)
-reproduce an interim suggestion request before composition commit.
+request day2026-11-26. [Current synthetic composition events](ime-observations.json)
+confirm the merged fix; the original interim-request failure is historical.
 
-One new unowned defect remains: start `bash scripts/demo.sh`, search **сервер Dell**.
+One new finding was assigned **T-1189** by the lead during final deduplication:
+start `bash scripts/demo.sh`, search **сервер Dell**.
 Full index returns INFERIT servers as relevant “По намерению”; clean fixture
 returns DEPO. Dell is a genuine vendor (33 catalogue products), but no complete
 Dell server is in the semantic scope. The query's unsupported vendor is silently
@@ -143,6 +158,11 @@ dropped instead of being explained with honest alternative/fallback labels.
 Available DEPO/INFERIT server, Lenovo laptop and D-Link switch controls preserve
 the requested vendor. This differs from T-1107's missing switch identities and
 T-1153's sourced qualified software family/edition boundary.
+[Direct independent XML enumeration](dell-source-witness.json) retains all33Dell
+offers and all22 raw Rack/micro-server offers across vendors: no complete Dell
+server appears in either set. This control does not reuse search/understanding
+filters. T-1190 also now owns own-discount presentation after variant changes.
+Both are excluded from new-defect submission lines; **no unowned defects remain**.
 
 ## Reproduce
 
@@ -171,9 +191,12 @@ permanent. Obtain a current durable handoff before another measurement.
 
 ## Final validation
 
-The [final project check](check-final.log), on fixed integrated tree `7a0130e`,
-passes ruff and **2458 tests in196.50s**, with one existing upstream warning.
-[Independent read-only verification](review-verification.log) matches all32
-current evaluator artifact hashes,318PNG hashes,86requirement rows and387owned
-changed paths. Subsequent edits record validation and the final deduplication
-board only; application code and measurement inputs remain unchanged.
+The [pre-IME check](check-before-ime-merge.log) on7a0130e passed2458tests/196.50s.
+The [final post-IME check](check-final.log) on the fixed f56126e integration
+passes ruff and **2460 tests in216.03s**, with one existing upstream warning.
+Backend/knowledge/data hashes remain unchanged. After that run, QA-only image
+isolation was tightened for the final2IME screens and a direct XML inventory
+witness was added; those audit tools ran successfully and ruff passed. No
+application or test source was authored. [Earlier verification](review-verification.log)
+covers its pre-IME snapshot; [final verification](review-verification-after-ime.log)
+covers all32 evaluator artifacts,401PNG hashes,86requirement rows and ownership.

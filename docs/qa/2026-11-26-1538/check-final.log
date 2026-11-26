@@ -5,7 +5,7 @@ rootdir: /Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T
 configfile: pyproject.toml
 testpaths: tests
 plugins: anyio-4.16.0
-collected 2458 items
+collected 2460 items
 
 tests/fixtures/baseline_imported/test_acquisition_audit.py ...           [  0%]
 tests/test_alias_data.py ..............................................  [  1%]
@@ -78,12 +78,12 @@ tests/test_rank_version_precision.py ................................... [ 79%]
 ...............................................................          [ 82%]
 tests/test_ranking_properties.py .......                                 [ 82%]
 tests/test_recommend.py ..............................                   [ 83%]
-tests/test_recommend_noninterference.py ........                         [ 84%]
+tests/test_recommend_noninterference.py ........                         [ 83%]
 tests/test_recommend_response_isolation.py ......                        [ 84%]
 tests/test_relation_data.py ......                                       [ 84%]
 tests/test_skeleton.py ...........................                       [ 85%]
 tests/test_sku_constraint_audit.py ................                      [ 86%]
-tests/test_suggest.py ...................                                [ 87%]
+tests/test_suggest.py ...................                                [ 86%]
 tests/test_suggest_snapshot_isolation.py ..........                      [ 87%]
 tests/test_understand.py ............................................... [ 89%]
 ........................                                                 [ 90%]
@@ -97,6 +97,7 @@ tests/test_understand_scope_regressions.py ............................. [ 98%]
 tests/test_web.py .............                                          [ 99%]
 tests/test_web_badge_presentation.py ..                                  [ 99%]
 tests/test_web_focus_edges.py ...                                        [ 99%]
+tests/test_web_ime_composition.py ..                                     [ 99%]
 tests/test_web_link_boundaries.py ..                                     [ 99%]
 tests/test_web_overflow.py ..                                            [ 99%]
 tests/test_web_response_ordering.py .                                    [ 99%]
@@ -108,4 +109,4 @@ tests/test_web_ui.py ..                                                  [100%]
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-================= 2458 passed, 1 warning in 196.50s (0:03:16) ==================
+================= 2460 passed, 1 warning in 216.03s (0:03:36) ==================

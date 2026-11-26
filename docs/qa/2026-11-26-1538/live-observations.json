@@ -1,6 +1,6 @@
 {
-  "checked_head": "72fe48083e94e10cde3b2d4eae72fca76a07efe6",
-  "started_at": "2026-11-26T15:49:32.239959+00:00",
+  "checked_head": "f56126e97828d8e8f0964c06c351f79e2c27d22f",
+  "started_at": "2026-11-26T16:06:01.795539+00:00",
   "population": "owned verified full index",
   "command": [
     "bash",
@@ -8,7 +8,7 @@
     "--host",
     "127.0.0.1",
     "--port",
-    "63960"
+    "53391"
   ],
   "external_images": "blocked by QA browser to verify offline placeholder behavior",
   "screenshots": [
@@ -98901,8 +98901,8 @@
     "link": "https://store.softline.ru/astralinux/tc1000x8600digsktws00-st12-482094/"
   },
   "server_exit": 143,
-  "finished_at": "2026-11-26T15:51:57.146497+00:00",
+  "finished_at": "2026-11-26T16:08:04.434312+00:00",
   "server_reaped": true,
   "listener_connect_errno": 61,
-  "base": "http://127.0.0.1:63960"
+  "base": "http://127.0.0.1:53391"
 }

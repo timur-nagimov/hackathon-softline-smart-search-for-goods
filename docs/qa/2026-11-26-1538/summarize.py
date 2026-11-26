@@ -108,6 +108,28 @@ def main():
     (HERE / "preliminary-screens.md").write_text(
         "# Incomplete inspector-eviction attempts, not acceptance evidence\n\n"
         + preliminary_table)
+    historical_rows = []
+    archive = HERE / "before-ime-merge"
+    for name in ("live-observations.json", "ime-observations.json"):
+        data = json.loads((archive / name).read_text())
+        assert data["server_reaped"] and data["listener_connect_errno"] != 0
+        for screen in data["screenshots"]:
+            file = archive / screen["file"]
+            content = file.read_bytes()
+            assert content.startswith(b"\x89PNG\r\n\x1a\n")
+            historical_rows.append({"file": str(file.relative_to(HERE)),
+                                    "query": screen["query"],
+                                    "sha256": hashlib.sha256(content).hexdigest()})
+    assert len(historical_rows) == 83
+    results["historical_screens"] = historical_rows
+    historical_table = "| Screen | Query | SHA256 |\n| --- | --- | --- |\n"
+    for row in historical_rows:
+        query = row["query"].replace("|", "\\|").replace("<", "&lt;").replace(">", "&gt;")
+        historical_table += (f"| [{row['file']}]({row['file']}) | {query or '(empty)'} | "
+                             f"{row['sha256']} |\n")
+    (HERE / "historical-screens.md").write_text(
+        "# Completed observations before main36a2919 IME fix, explicitly historical\n\n"
+        + historical_table)
     results["checked_head"] = subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     results["source_hash_scope"] = (

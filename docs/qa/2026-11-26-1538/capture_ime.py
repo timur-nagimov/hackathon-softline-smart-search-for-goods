@@ -30,6 +30,9 @@ def main():
                 browser = playwright.chromium.launch(headless=True)
                 try:
                     page = browser.new_page(viewport={"width": 1280, "height": 900})
+                    page.route("**/*", lambda route: route.continue_()
+                               if urlsplit(route.request.url).hostname == "127.0.0.1"
+                               else route.abort())
                     page.on("pageerror", lambda error: report["page_errors"].append(str(error)))
                     page.on("request", lambda request: report["requests"].append(request.url)
                             if urlsplit(request.url).path in ("/search", "/suggest") else None)

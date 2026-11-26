@@ -151,3 +151,29 @@ Owned paths: src/search/badges.py, tests/test_badge_observation_freshness.py, te
 Branch: agflow/T-1185-e2-preserve-badge-observation-dates-and-enf
 Notes:
 - [progress] Fixed and committed as 8383ff70ad2b33044d9d335fc3292998a8f031f1 on current main d2a8c39. Actual fixture /search selects SKU195981 and shows the XML date 2026-11-25 at unchanged 11250/12362. Independent public replay and legacy-index probe: all 14 controls passed; original implementation failed five. Dedicated regressions: 16/16 passed, including missing/malformed/future dates, timezone offsets preserving source day, exact 24h, +1 second and independent feed discount. Full scripts/check.sh on frozen commit running.
+
+T-1189 [blocked] p7 Respect explicit vendor within hardware intent · waiting on T-1183, T-1132
+Objective: SPEC F2/F3/F7 AC2/AC4: T1181 genuine full-feed audit confirms 'сервер Dell' resolves category:servers then labels INFERIT/DEPO relevant, although all33 Dell offers in original XML contain zero complete servers. Preserve an explicit catalog-sourced vendor when combining hardware category scope with retrieval. Recognize sourced vendor aliases/name forms generally; intersect complete hardware scope with vendor before relevance classification. Empty intersection must retain honest nonrelevant fallback rather than relabel other vendors as requested matches. Use existing public vendor/entity contracts where possible; coordinate any interface addition with lead before edits. Read docs/qa/2026-11-26-1538/dell-handoff.json and dell-source-witness.json after T1181 merges; obtain artifacts from A1193 if needed. Sequence shared parser after T1183 and rank after T1132. Verify original full data independently and paired466 dev responses, explain intended changes without changing frozen inputs.
+Non-goals:
+- T1107 owns switch identity taxonomy; no feed/knowledge/eval/schema edits
+- T1181 owns dated STATUS/QA; no archived evidence rewrites
+Acceptance criteria:
+- A1: Actual memory and SQLite-backed public search for сервер Dell has no relevant or exact other-vendor complete servers when source contains no Dell complete server; still supplies at least4 genuine honestly labeled cards when catalog permits.
+- A2: сервер DEPO, сервер INFERIT, ноутбук Lenovo, коммутатор D-Link and novel sourced alias/order controls preserve matching complete hardware, exclude parts/support/incidental mentions, and never match vendor by arbitrary substring. Compare all466 dev responses and disclose intended changes; frozen labels unchanged.
+Owned paths: src/search/understand.py, src/search/rank.py, tests/test_hardware_vendor_scope.py
+Depends on: T-1183, T-1132
+Recent messages:
+[agflow message #2032 from agent:A-1175 about T-1189]
+> Additional source evidence2031: auditor independently streamed ALL22 raw Rack-серверы/Микросерверы rows across every vendor as well as ALL33Dell offers; no complete server row has Dell in source name/vendor. Full rows retained in docs/qa/2026-11-26-1538/dell-source-witness.json. No semantic parser filter used. Preserve/reuse witnesses after1181merge.
+
+T-1190 [blocked] p7 Show selected variant's own verified discount · waiting on T-1184
+Objective: SPEC F4/F7: independently reproduced by A1190 via genuine /search?q=astra linux and real app.js: initial SKU517991 discount shows; switching to independently discounted517989 or517995 updates price/link but hides its own discount. After T1184 app.js owner, supply narrowly bounded validated evidence for selected variant and render it. Reuse badges.py gates including T1185 source dates/freshness. Choose a documented additive API contract; avoid per-keystroke searches, per-variant request fan-out, unbounded evidence computation or copying selected-card badges to another SKU. A single bounded on-selection evidence request is acceptable with stale-response guards. Read models/architecture and preserve existing response contracts. Own only paths below; ask lead for any additional shared-file ownership. Exercise actual API and browser DOM on genuine fixture, plus independently verified full witnesses if available.
+Non-goals:
+- No rank/understand/recommend/model/feed/knowledge changes
+- No generic commercial redesign; existing price/SKU/source gates remain authoritative
+- T1181 owns current STATUS/QA archive
+Acceptance criteria:
+- A1: Actual Astra card transitions discounted517991→different discounted517989/517995→undiscounted→original show each selected SKU's own validated feed discount, amount/source/date and correct price/link; a card initially undiscounted also gains its valid selected-variant discount.
+- A2: Missing SKU, unavailable or invalid-price variants, absent/invalid source dates and rapid out-of-order selection responses cannot display foreign/stale evidence. Competitor/promo/compatibility badges stay bound to their independently verified SKU, no selection fan-out/per-keystroke search; keyboard/IME and unavailable identity summaries remain intact.
+Owned paths: src/search/api.py, src/search/badges.py, web/app.js, docs/architecture.md, tests/test_variant_discount_selection.py
+Depends on: T-1184

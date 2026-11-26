@@ -4,6 +4,7 @@
 # ruff: noqa: E501
 
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -16,6 +17,11 @@ def read(name):
 
 
 def main():
+    check = (HERE / "check-final.log").read_text()
+    final_line = check.strip().splitlines()[-1]
+    passed = re.search(r"(\d+) passed.*? in ([0-9.]+)s", final_line)
+    assert passed and " failed" not in final_line and " error" not in final_line
+    assert "All checks passed!" in check
     observations = read("observation-summary.json")
     for name in ("clean/live-observations.json", "live-observations.json", "version-refresh.json"):
         assert observations[name]["observed"]["shape_complete"], name
@@ -34,7 +40,10 @@ def main():
     known = read("known-owned-gaps.json")
     ime = read("ime-observations.json")
     assert known["queries"][0]["understanding"]["constraints"]["duration_months"] == 60
-    assert ime["interim_requests"] and ime["server_reaped"]
+    assert ime["server_reaped"] and len(ime["screenshots"]) == 2 and ime["requests"]
+    ime_bad = bool(ime["interim_requests"])
+    if not ime_bad:
+        assert len(ime["requests"]) == 1
     split = metrics["quality"]["datasets"]["v1"]["splits"]["test"]
     engine = split["systems"]["engine"]["aggregate"]
     naive = split["systems"]["naive"]["aggregate"]
@@ -56,12 +65,14 @@ def main():
             proofs[index] = state, evidence
 
     org = "N1/N2/N5/N10: all ten current product-key checks pass; Cyberprotect first4/category1033 and MTS first3."
-    demo = "N2/N5: ordinary demo/search/licence/keyboard/mobile/error/toggle flows work. N11 synthetic composing input incorrectly sends interim suggestions before commit (T1182); no physical-keyboard claim."
+    ime_status = "broken" if ime_bad else "working"
+    ime_proof = ("N11 synthetic composing input incorrectly sends interim suggestions before commit (T1182)." if ime_bad else "N11 after main36a2919: no interim composition request, exactly one committed suggestion. Original failure archived; synthetic DOM events only.")
+    demo = "N2/N5: actual demo/search/licence/keyboard/mobile/error/toggle flows work. " + ime_proof
     structure = "N1 field/grouping/fidelity/serialization tests; N3 four verified ordinary copies/12538FTS rows; N4 real fixture/full CLI. Raw ancestry, repeated params and unknown prices retained."
     norm = "N1 normalization/layout/translit/morphology/knowledge tests; N2/N5 fourteen AC3 forms plus exact/typo/novel controls. Sources/date/checker retained; synthetic typos remain evaluation data."
     rec = "N1 relation/source/certificate/template/isolation tests; N2/N5 Astra4 complements across3 categories, Office MyOffice/R7 alternatives, reasons/source/date/caveats. No order-frequency or certified-installation claim."
     cards = "N1 properties; N2/N5/N6: 140 completed nonempty UI searches each show >=4 distinct real explained products. Empty clears; nonsense uses honest popular fallback. Relevance is separate."
-    identity = "N5/N6: Common-edtion can resolve Special; Office2021 HomeBusiness can resolve2024 with year conflict (T1153/T1125). N10: absent Dell server qualifier drops while other vendors remain; new defect below."
+    identity = "N5/N6: Common-edtion can resolve Special; Office2021 HomeBusiness can resolve2024 with year conflict (T1153/T1125). N10: absent Dell server qualifier drops while other vendors remain; assigned T1189."
     prefix = (f"N1/N2/N5 six required prefixes, first character/groups/keyboard. N7 full-index warmed suggest p95={bench['suggest']['p95_ms']:.3f}ms/60calls; cold separately recorded. Translated plan recall remains T1149.")
     build = (f"N4 fresh full build: {cli['full_build_metadata']['elapsed_seconds']:.2f}s, "
              f"{cli['full_build_metadata']['peak_rss_bytes']} peakRSSbytes,12538products/136040variants; below10min/2GB.")
@@ -82,11 +93,11 @@ def main():
     rows([5,41,42,43,44], "working", rec)
     rows([6,16,45], "broken", commercial)
     rows([46,47], "working", "N1 <=6 comparison observations,article/term/devices/conditions and <=24h freshness gates. Unknown/stale hidden; positive controls synthetic, genuine external prices absent.")
-    rows([7,17,48], "broken", prefix + " N11 interim composition requests violate typing interaction (T1182).")
+    rows([7,17,48], ime_status, prefix + " " + ime_proof)
     rows([49], suggest, prefix)
     rows([8,20,65], "missing", quality)
     rows([9,51,53,55], "working", analytics)
-    rows([10,19,56], "broken", demo)
+    rows([10,19,56], ime_status, demo)
     rows([57,58], "working", "N2/N5 same-query unavailable site/smart restore; host/port/scenario and smoke0 work; all servers reaped/ports refused.")
     rows([11], "missing", "Current pitch has scheme,5min10official+5hard,metrics,3insights,money/next steps. T1180 now clarifies unknown suitability. Genuine original server screenshot remains missing T1036; final sync T1157.")
     rows([12], "working", "N1/N4 README3commands, actual locked install/build/demo and generator --check0; source/date/robots checks. Published numbers match their pinned report, not a claim of current final quality.")
@@ -115,8 +126,9 @@ def main():
     header = f"""# Requirement evidence ledger
 
 Demo check **T-1181**, 2026-11-26; normative [SPEC §§0–7](../SPEC.md).
-Started clean main e72694f. Browser/evaluator app at72fe480 has the same runtime/knowledge
-as that starting main; later origin/main d2a8c39 adds the T1180 pitch wording/test only.
+Started clean main e72694f. Evaluator/backend at72fe480 is unchanged by later main
+d2a8c39 (pitch) and36a2919 (IME frontend). N5/N11 browser evidence was refreshed
+after the IME merge; the initial negative captures are explicitly historical.
 The [previous ledger](qa/2026-11-26-1538/STATUS-before-T1181.txt) is historical.
 **working** is observed within stated scope; **broken** is implemented contrary behavior;
 **missing** is absent evidence/capability. Optional omissions are labelled.
@@ -127,7 +139,7 @@ No current website superiority, complete SPEC delivery, confirmed unknown SKU su
 
 | ID | Evidence and scope |
 | --- | --- |
-| N1 | [Install](qa/2026-11-26-1538/install.log), [initial check](qa/2026-11-26-1538/check-initial.log), [final integrated check](qa/2026-11-26-1538/check-final.log). Initial ruff+2458passed/202.90s; one existing upstream warning. No audit test added/altered. |
+| N1 | [Install](qa/2026-11-26-1538/install.log), [initial check](qa/2026-11-26-1538/check-initial.log), [final post-IME check](qa/2026-11-26-1538/check-final.log). Initial ruff+2458passed/202.90s; final ruff+{passed.group(1)}passed/{passed.group(2)}s on f56126e integration. One existing upstream warning. No audit test added/altered. |
 | N2 | [Clean actual demo](qa/2026-11-26-1538/clean/live-observations.json):348 genuine fixture products,81screens/60nonempty searches;0JS errors/overflow;server reaped/port61. |
 | N3 | [Independent lead1967 handoff verification](qa/2026-11-26-1538/data-verification.json):4ordinary owned files,expected=observed SHA,SQLite integrityok/12538rows; feed2026-11-25. |
 | N4 | [CLI](qa/2026-11-26-1538/cli-observations.json), [current metrics](qa/2026-11-26-1538/current-metrics.md), [JSON](qa/2026-11-26-1538/current-metrics.json):full build/eval/analytics/catalog/effect/READMEcheck0;empty eval1,invalidsplit2,mismatchedanalytics2/no success outputs. Shared reports unchanged. |
@@ -137,7 +149,7 @@ No current website superiority, complete SPEC delivery, confirmed unknown SKU su
 | N8 | [Report browser observations](qa/2026-11-26-1538/report-observations.json):14screens,5sections in each published/current HTML,expanded detail/mobile,0JS errors/overflow. [All198 completed screens](qa/2026-11-26-1538/screens.md). |
 | N9 | [Board](qa/2026-11-26-1538/task-board-final.txt), [merged history](qa/2026-11-26-1538/merged-history-final.txt), [audit narrative](qa/2026-11-26-1538/README.md). New finding deduplicated against open scopes. |
 | N10 | [Semantic checks](qa/2026-11-26-1538/semantic-observations.json), [structural summary](qa/2026-11-26-1538/observation-summary.json):10organiser checks pass clean/full;empty/truncated/emptied-card controls cannot pass;all4data hashes unchanged. Structural success does not certify every constraint. |
-| N11 | [Known owned gaps through real fixture API](qa/2026-11-26-1538/known-owned-gaps.json):fractional query years and feed-badge date reproduced. [Actual-demo composition](qa/2026-11-26-1538/ime-observations.json):2screens,interim suggest before composition commit,0JSerrors,server reaped/port61. Synthetic DOM events, not physical keyboard evidence. |
+| N11 | [Known owned gaps through real fixture API](qa/2026-11-26-1538/known-owned-gaps.json):fractional query years and feed-badge date reproduced. [Actual-demo composition](qa/2026-11-26-1538/ime-observations.json):2screens,no interim request/exactly one committed suggestion after main36a2919,0JSerrors,server reaped/port61. Original failure archived; synthetic DOM events, not physical keyboard evidence. |
 
 ## Every normative requirement
 
@@ -164,14 +176,20 @@ Existing exclusions: T1036 genuine website/screenshot; T1107 vendor-prefixed swi
 catalogue identity coverage; T1153 unresolved/corrected qualified software identities;
 T1144 retrieval audit; T1149 translated suggestions; T1125 independent SKU audit;
 T1132 latency; T1155/1156/1157 final measured reports/docs. Those are not new defects.
-T1182 owns IME composition, T1183 fractional query-year extraction, T1184 future
+T1182 IME composition is now merged and has a fresh positive N11 control. T1183 owns fractional query-year extraction, T1184 future
 unavailable-identity metadata display, T1185 badge source dates/promo freshness.
-N11 independently reproduces current T1182/1183/1185 behavior; these are excluded.
+N11 independently reproduces current T1183/1185 behavior; these are excluded.
+During final deduplication lead assigned T1189 to the Dell-vendor absence case
+below and T1190 to own-discount presentation after variant selection. These are
+already owned; **no unowned defects remain** in this audit.
 
-**New unowned defect:** absent hardware-vendor qualifier is silently discarded. Run
+**Observed defect, assigned T1189 during this audit:** absent hardware-vendor qualifier is silently discarded. Run
 `bash scripts/demo.sh`, search `сервер Dell`: full index shows four INFERIT servers
 as relevant in “По намерению”; clean fixture shows DEPO. Dell is a genuine catalogue
 vendor (33 source products) but has no complete server in the semantic scope.
+[Direct XML witness](qa/2026-11-26-1538/dell-source-witness.json) independently
+enumerates all33Dell offers and all22 raw server-category offers across vendors;
+none is a Dell server. No rank/understand/top-result inference was used for this control.
 `сервер DEPO`, `сервер INFERIT`, `ноутбук Lenovo`, `коммутатор D-Link` are positive
 controls preserving the requested vendor. Unsupported Dell should be explained and
 other vendors honestly offered as alternatives/fallback. See N10 and

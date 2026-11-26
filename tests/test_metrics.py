@@ -231,3 +231,116 @@ def test_a1_a2_json_serializable_deterministic_and_inputs_unchanged():
     assert (rows, rankings) == before
     first["definitions"]["recall_at_4"] = "caller modified its result"
     assert evaluate(rows, rankings)["definitions"] != first["definitions"]
+
+
+def test_a2_idcg_is_capped_at_ten_and_truncation_cannot_make_ndcg_perfect():
+    keys = [f"a{i}" for i in range(12)]
+    labels = [row(keys="|".join(keys))]
+    complete = evaluate(labels, {"q": response(*keys)})["aggregate"]
+    assert complete["ndcg_at_10"] == 1
+    truncated = evaluate(labels, {"q": response(keys[0])})["aggregate"]
+    # Ten ideal discounts sum to 4.5435593381; a lone top hit scores 1/IDCG.
+    assert truncated["ndcg_at_10"] == pytest.approx(0.22009176629808017)
+    assert truncated["recall_at_4"] == 1
+
+
+def test_a2_partial_or_empty_category_universe_never_has_perfect_ndcg():
+    labels = [row(keys="", category="cat")]
+    partial = {"a": {"category_ids": ["cat"]}, "b": {}}
+    per = evaluate(labels, {"q": response("a")}, products=partial)["per_query"]["q"]
+    assert per["hit_at_1"] == 1
+    assert per["relevant_set_size"] is per["ndcg_at_10"] is None
+    empty = evaluate(labels, {"q": response()}, products={})["per_query"]["q"]
+    assert empty["relevant_set_size"] == 0
+    assert empty["ndcg_at_10"] is None
+    assert empty["hit_at_1"] == empty["recall_at_4"] == empty["mrr"] == 0
+    omitted = response("a")
+    omitted["results"][0]["category_ids"] = ["cat"]
+    with pytest.raises(ValueError, match="omits a returned"):
+        evaluate(labels, {"q": omitted}, products={})
+
+
+@pytest.mark.parametrize("understanding", [None, {}, {"intent": None}, {"intent": ""}])
+def test_a1_missing_intent_has_separate_coverage_from_observed_ranking(understanding):
+    ranking = response("a")
+    ranking["understanding"] = understanding
+    aggregate = evaluate([row()], {"q": ranking})["aggregate"]
+    assert aggregate["hit_at_1"] == aggregate["coverage"] == 1
+    assert aggregate["intent_accuracy"] is None
+    assert aggregate["denominators"]["intent_accuracy"] == 0
+    assert aggregate["metric_coverage"]["intent_accuracy"] == 0
+
+
+@pytest.mark.parametrize("answerable", [True, False, "TRUE", " false "])
+def test_a1_json_and_csv_answerability_agree(answerable):
+    labels = row()
+    labels["answerable"] = answerable
+    result = evaluate([labels], {"q": response("a")})["per_query"]["q"]
+    expected = answerable is True or answerable == "TRUE"
+    assert result["answerable"] is expected
+    assert result["hit_at_1"] == (1 if expected else None)
+
+
+@pytest.mark.parametrize("answerable", [None, 1, 0, "", "yes"])
+def test_a1_ambiguous_answerability_is_rejected(answerable):
+    labels = row()
+    labels["answerable"] = answerable
+    with pytest.raises(ValueError, match="answerable"):
+        evaluate([labels], {})
+
+
+@pytest.mark.parametrize("query_id", [None, "", " ", 1])
+def test_a1_invalid_query_ids_are_rejected(query_id):
+    labels = row()
+    labels["query_id"] = query_id
+    with pytest.raises(ValueError, match="query_id"):
+        evaluate([labels], {})
+
+
+def test_a1_duplicate_query_id_cannot_overwrite_evidence():
+    with pytest.raises(ValueError, match="unique"):
+        evaluate([row(), row()], {"q": response("a")})
+
+
+@pytest.mark.parametrize(
+    "ranking",
+    [
+        [],
+        {},
+        {"results": None},
+        {"results": ["a"]},
+        {"results": [{}]},
+        {"results": [{"product_key": " "}]},
+        {"results": [], "understanding": "product"},
+        {"results": [], "understanding": {"intent": 1}},
+    ],
+)
+def test_a1_malformed_observations_are_rejected_instead_of_missing_or_zero(ranking):
+    with pytest.raises(ValueError):
+        evaluate([row()], {"q": ranking})
+
+
+@pytest.mark.parametrize("metadata", [{"category_ids": "cat"}, {"category_path": [1]}])
+def test_a2_malformed_category_metadata_is_rejected(metadata):
+    ranking = response("a")
+    ranking["results"][0].update(metadata)
+    with pytest.raises(ValueError, match="lists of strings"):
+        evaluate([row(keys="", category="cat")], {"q": ranking})
+
+
+@pytest.mark.parametrize(
+    "products", [[], {"a": None}, {1: {}}, {"": {}}, {"a": {"product_key": "b"}}]
+)
+def test_a2_malformed_catalogue_identities_are_rejected(products):
+    with pytest.raises(ValueError):
+        evaluate([row()], {"q": response("a")}, products=products)
+
+
+@pytest.mark.parametrize(
+    "field", ["intent", "phenomenon", "expected_product_keys", "expected_category"]
+)
+def test_a1_malformed_csv_labels_are_rejected_even_without_observations(field):
+    labels = row()
+    labels[field] = None
+    with pytest.raises(ValueError, match=field):
+        evaluate([labels], {})

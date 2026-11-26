@@ -87,6 +87,8 @@ def _category_match(card: Mapping[str, Any], category: str) -> bool | None:
 
 
 def _unique_cards(response: Mapping[str, Any]) -> tuple[list[dict], int]:
+    if not isinstance(response, Mapping):
+        raise ValueError("observed response must be an object or None")
     cards = response.get("results")
     if not isinstance(cards, list):
         raise ValueError("observed response requires a results list; use None if unavailable")
@@ -98,6 +100,18 @@ def _unique_cards(response: Mapping[str, Any]) -> tuple[list[dict], int]:
             raise ValueError("product_key must not be blank")
         unique.setdefault(card["product_key"], card)
     return list(unique.values()), len(cards)
+
+
+def _predicted_intent(response: Mapping[str, Any]) -> str | None:
+    understanding = response.get("understanding")
+    if understanding is None:
+        return None
+    if not isinstance(understanding, Mapping):
+        raise ValueError("understanding must be an object or None")
+    predicted = understanding.get("intent")
+    if predicted is not None and not isinstance(predicted, str):
+        raise ValueError("predicted intent must be a string or None")
+    return predicted or None
 
 
 def _quality(row: Mapping[str, Any], cards: list[dict], products: Mapping | None) -> dict:
@@ -180,8 +194,26 @@ def evaluate(
     Malformed observed responses raise ValueError instead of becoming false zeros.
     ``products`` must describe the complete evaluated catalogue, not just hits.
     """
+    if not isinstance(rankings, Mapping):
+        raise ValueError("rankings must map query_id to a response or None")
+    if products is not None:
+        if not isinstance(products, Mapping):
+            raise ValueError("products must map product_key to JSON product objects")
+        for key, product in products.items():
+            if (
+                not isinstance(key, str)
+                or not key.strip()
+                or not isinstance(product, dict)
+                or product.get("product_key", key) != key
+            ):
+                raise ValueError("catalogue keys must agree with JSON product identities")
     per_query = {}
     for row in rows:
+        if not isinstance(row, Mapping):
+            raise ValueError("each row must be a CSV-schema object")
+        for field in ("intent", "phenomenon", "expected_product_keys", "expected_category"):
+            if not isinstance(row.get(field, ""), str):
+                raise ValueError(f"{field} must be a string")
         query_id = row.get("query_id")
         if not isinstance(query_id, str) or not query_id.strip() or query_id in per_query:
             raise ValueError("query_id must be a unique nonblank string")
@@ -214,7 +246,7 @@ def evaluate(
                 empty_rate=float(not cards),
                 four_card_rate=float(len(cards) >= 4),
             )
-            predicted = response.get("understanding", {}).get("intent")
+            predicted = _predicted_intent(response)
             if predicted is not None and record["expected_intent"]:
                 record["intent_accuracy"] = float(predicted == record["expected_intent"])
             if answerable:

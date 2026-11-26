@@ -11,7 +11,8 @@ uv run --offline --no-sync python -m search.inspect_product --index data/index -
 the calling directory. JSON goes to stdout by default; `--output` writes a UTF-8 file using
 atomic replacement only after successful inspection and rendering. Unknown keys, invalid
 JSON/model shapes, missing files and invalid limits return nonzero with a diagnostic on
-stderr. Existing output survives those failures. Output cannot replace the source JSON.
+stderr. Existing output survives those failures. Output cannot replace the source JSON or
+canonical index companions (`metadata.json`, `search.sqlite3`, `.current`), including symlinks.
 
 Open the standalone HTML in a browser and use native Find. All displayed variant parameters
 are visible in source order, including duplicate names, conflicting values and units.

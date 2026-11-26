@@ -157,6 +157,7 @@ def test_a2_hostile_fields_and_safe_links(tmp_path, url, clickable):
     '"url":"x","params":[{"name":"n","value":[] ,"unit":null}]}]}]',
     '[{"product_key":"x","name":"x","min_price":NaN}]',
     '[{"product_key":"x","name":"x","available":"yes"}]',
+    '[{"product_key":"x","name":"first","name":"silently replaced"}]',
     '[{"product_key":"x","name":"x"},{"product_key":"x","name":"duplicate"}]',
 ])
 def test_a2_malformed_index_preserves_output(tmp_path, bad):
@@ -186,6 +187,17 @@ def test_a2_unknown_missing_and_output_protection(tmp_path, genuine_index):
     result = cli(genuine_index, "group:22268", "--output", source)
     assert result.returncode != 0 and "overwrite source index" in result.stderr
     assert source.read_bytes() == before
+    for name in ("metadata.json", "search.sqlite3"):
+        companion = genuine_index / name
+        original = companion.read_bytes()
+        result = cli(genuine_index, "group:22268", "--output", companion)
+        assert result.returncode != 0 and "overwrite source index" in result.stderr
+        assert companion.read_bytes() == original
+    alias = tmp_path / "source-alias.json"
+    alias.symlink_to(source)
+    result = cli(genuine_index, "group:22268", "--output", alias)
+    assert result.returncode != 0 and "overwrite source index" in result.stderr
+    assert source.read_bytes() == before
     for bad_limit in ("0", "-2", "nonsense"):
         result = cli(genuine_index, "group:22268", "--limit", bad_limit, "--output", output)
         assert result.returncode != 0
@@ -194,3 +206,15 @@ def test_a2_unknown_missing_and_output_protection(tmp_path, genuine_index):
     assert result.returncode == 0, result.stderr
     assert not result.stdout
     assert json.loads(output.read_text())["variant_count"] == 42
+
+
+def test_a2_failed_output_write_keeps_existing_directory(tmp_path, genuine_index):
+    destination = tmp_path / "existing-directory"
+    destination.mkdir()
+    sentinel = destination / "keep.txt"
+    sentinel.write_text("keep")
+    before = set(tmp_path.iterdir())
+    result = cli(genuine_index, "group:22268", "--output", destination)
+    assert result.returncode != 0 and "Product inspection failed" in result.stderr
+    assert sentinel.read_text() == "keep"
+    assert set(tmp_path.iterdir()) == before  # No temporary output remains.

@@ -17,6 +17,15 @@ def _invalid_constant(value):
     raise ValueError(f"Nonfinite JSON number: {value}")
 
 
+def _unique_fields(pairs):
+    result = {}
+    for name, value in pairs:
+        if name in result:
+            raise ValueError(f"Duplicate JSON field: {name}")
+        result[name] = value
+    return result
+
+
 def _validate(product):
     """Validate evidence shapes not enforced by dataclass constructors."""
     def require(value, kind, label):
@@ -54,7 +63,7 @@ def inspect_product(index: str | Path, product_key: str) -> dict:
     if path.is_dir():
         path /= "products.json"
     payload = path.read_bytes()
-    rows = json.loads(payload, parse_constant=_invalid_constant)
+    rows = json.loads(payload, parse_constant=_invalid_constant, object_pairs_hook=_unique_fields)
     if not isinstance(rows, list):
         raise ValueError("Index must be a JSON array of products")
     keys, selected = set(), None
@@ -128,7 +137,7 @@ def render_html(report: dict, limit: int = 50) -> str:
              f'<p>Product key: {_text(product["product_key"])}; '
              f'Type: {_text(product["product_type"])}</p>',
              f'<p>Vendor: {_text(product["vendor"])}; '
-             f'Original vendor: {_text(product["raw_fields"].get("vendor", "unknown"))}</p>',
+             f'Original vendor: {_text(product["raw_fields"].get("vendor") or "unknown")}</p>',
              f'<p>Raw category ancestry: {_text(" > ".join(product["category_path"]))}; '
              f'Category IDs: {_text(", ".join(product["category_ids"]))}</p>',
              f'<p>Catalogue source date: {_text(source["catalog_date"] or "unknown")}</p>',
@@ -177,7 +186,11 @@ def main(argv=None) -> int:
     temporary = None
     try:
         source = args.index / "products.json" if args.index.is_dir() else args.index
-        if args.output and args.output.resolve() == source.resolve():
+        protected = {source.resolve()}
+        for parent in (source.parent, source.resolve().parent):
+            protected.update((parent / name).resolve() for name in
+                             ("products.json", "metadata.json", "search.sqlite3", ".current"))
+        if args.output and args.output.resolve() in protected:
             raise ValueError("Output must not overwrite source index")
         report = inspect_product(args.index, args.product_key)
         rendered = (render_html(report, args.limit) if args.format == "html" else

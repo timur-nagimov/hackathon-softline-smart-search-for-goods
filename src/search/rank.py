@@ -200,13 +200,15 @@ def _capacity(variant: Variant, key: str) -> tuple[int, int] | None:
 
     # Each title statement is independent, including title-versus-param proof.
     for match in re.finditer(
-        rf"(?<![\w.,+/\-–—]){count}\s*(?:{title_units})\b", variant.name.casefold()
+        rf"(?<![\w.,+/\-–—]){count}[\W_]*(?:{title_units})\b", variant.name.casefold()
     ):
         remember(match)
 
-    # Descriptions in the feed state bounds after the named characteristic.
+    # Field punctuation separates the characteristic from its explicit range.
+    # Keep numeric boundaries raw: normalizing the whole description can erase
+    # a negative sign or a leading decimal separator and manufacture a count.
     for low, high in re.findall(
-        rf"(?:{title_units})\s+от\s+(\d+)\s+до\s+(\d+)", variant.description.casefold()
+        rf"(?:{title_units})[\W_]+от\s+(\d+)\s+до\s+(\d+)", variant.description.casefold()
     ):
         if int(low) > 0:
             capacities.append((int(low), int(high)))

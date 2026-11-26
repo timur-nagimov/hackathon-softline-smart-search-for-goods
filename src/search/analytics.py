@@ -60,23 +60,47 @@ def _failures(splits):
             qid = case["query_id"]
             records = {s: data["systems"].get(s, {}).get("per_query", {}).get(qid, {})
                        for s in SYSTEMS}
-            failed = any(r.get("observed") is True and r.get("answerable") is True
-                         and any(r.get(k) == 0 for k in ("hit_at_1", "recall_at_4"))
-                         for r in records.values())
+            failed = _failure_kinds(case, records)
             if qid not in seen and failed:
                 seen.add(qid)
                 failures.append((dataset, split, case, records))
-    # Show different phenomena before taking more examples from the same group.
-    representatives, remainder, groups = [], [], set()
+    # Reserve examples for each measured failure kind and split before phenomena,
+    # so the display limit cannot hide all intent-only errors behind relevance misses.
+    kinds, representatives, remainder, groups, kind_groups = [], [], [], set(), set()
     for failure in failures:
-        dataset, split, case, _ = failure
+        dataset, split, case, records = failure
         group = (dataset, split, case.get("phenomenon", ""))
-        if group in groups:
+        kind_group = (dataset, split, _failure_kinds(case, records))
+        if kind_group not in kind_groups:
+            kind_groups.add(kind_group)
+            groups.add(group)
+            kinds.append(failure)
+        elif group in groups:
             remainder.append(failure)
         else:
             groups.add(group)
             representatives.append(failure)
-    return representatives + remainder
+    return kinds + representatives + remainder
+
+
+def _intent_evidence(case, system, record):
+    expected = record.get("expected_intent", case.get("intent", ""))
+    evidence = case.get("systems", {}).get(system, {})
+    predicted = evidence.get("predicted_intent",
+                             (evidence.get("understanding") or {}).get("intent"))
+    if record.get("observed") is not True:
+        predicted = None
+    accuracy = record.get("intent_accuracy") if expected and predicted else None
+    return expected, predicted, accuracy
+
+
+def _failure_kinds(case, records):
+    relevance = any(r.get("observed") is True and r.get("answerable") is True
+                    and any(r.get(k) == 0 for k in ("hit_at_1", "recall_at_4"))
+                    for r in records.values())
+    intent = any(_intent_evidence(case, s, r)[2] == 0 for s, r in records.items())
+    return tuple(label for label, failed in (("relevance", relevance), ("intent", intent))
+                 if failed)
 
 
 def _catalog_section(audit):
@@ -128,6 +152,12 @@ def _failure_section(metrics, splits, failures):
         "relevant:false карточки дополнения исключены из качества поиска. Пустота и "
         "правило четырёх карточек используют все показанные различные продукты. "
         "Недоступный сайт исключён из знаменателей; это не нулевая точность сайта.</p>")
+    body += (
+        "<p>Намерение оценивается отдельно от релевантности: правильный первый товар "
+        "не исключает ошибку намерения. Измеренная ошибка намерения требует наблюдения, "
+        "размеченного намерения, предсказания и метрики. Отсутствие предсказания "
+        "остаётся недоступным, а не ошибкой. Покрытие намерения — доля измеренных "
+        "среди запросов с размеченным намерением; теги могут пересекаться.</p>")
     for dataset, split, data in splits:
         body += f"<h3>{_text(dataset)} / {_text(split)}: до и после</h3>"
         site_counts = data["systems"].get("website", {}).get("aggregate", {}).get("counts", {})
@@ -144,12 +174,24 @@ def _failure_section(metrics, splits, failures):
             rows.extend((TITLES[system], m, _metric(aggregate.get(m)),
                          aggregate.get("denominators", {}).get(m, 0)) for m in METRICS)
             for tag, summary in result.get("per_phenomenon", {}).items():
+                intent_records = [r for r in result.get("per_query", {}).values()
+                                  if tag in r.get("phenomena", [])]
+                eligible = sum(bool(r.get("expected_intent")) for r in intent_records)
+                measured = summary.get("denominators", {}).get("intent_accuracy", 0)
+                correct = sum(r.get("observed") is True and r.get("intent_accuracy") == 1
+                              for r in intent_records)
                 phenomena.append((tag, TITLES[system], _metric(summary.get("hit_at_1")),
                                   _metric(summary.get("recall_at_4")),
                                   summary.get("denominators", {}).get("hit_at_1", 0),
-                                  summary.get("denominators", {}).get("recall_at_4", 0)))
+                                  summary.get("denominators", {}).get("recall_at_4", 0),
+                                  _metric(summary.get("intent_accuracy")),
+                                  f"{correct} / {measured}", eligible, eligible - measured,
+                                  _metric(summary.get("metric_coverage", {})
+                                          .get("intent_accuracy"))))
         body += _table(["Система", "Метрика", "Значение", "Знаменатель"], rows)
-        body += _table(["Явление", "Система", "Hit@1", "Recall@4", "N Hit", "N Recall"],
+        body += _table(["Явление", "Система", "Hit@1", "Recall@4", "N Hit", "N Recall",
+                        "Точность намерения", "Верно / измерено намерений",
+                        "Размечено намерений", "Намерение недоступно", "Покрытие намерения"],
                        phenomena)
         body += _table(["Порог движка", "Измерено", "Цель", "Итог"], [
             (name, _metric(threshold.get("value")), _metric(threshold.get("target")),
@@ -171,6 +213,14 @@ def _failure_section(metrics, splits, failures):
             "но сам по себе не доказывает причинность провала.</p>")
         target = case.get("expected_product_keys") or case.get("expected_category")
         body += f"<p>Размеченная цель: {_text(target)}.</p>"
+        intent_rows = []
+        for system, record in records.items():
+            expected, predicted, accuracy = _intent_evidence(case, system, record)
+            outcome = {0: "Ошибка намерения", 1: "Намерение верно"}.get(accuracy, "Недоступно")
+            intent_rows.append((TITLES[system], expected or "Недоступно",
+                                predicted or "Недоступно", outcome))
+        body += _table(["Система", "Ожидаемое намерение", "Предсказанное намерение",
+                        "Итог намерения"], intent_rows)
         body += _table(["Система", "Hit@1", "Recall@4", "Карточек", "Наблюдение"], [
             (TITLES[s], _metric(r.get("hit_at_1")), _metric(r.get("recall_at_4")),
              r.get("result_count"), "измерено" if r.get("observed") else "недоступно")

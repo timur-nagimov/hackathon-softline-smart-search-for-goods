@@ -191,7 +191,7 @@ def _failure_section(metrics, splits, failures):
              "да" if card.get("relevant") is False else "нет явного флага дополнения")
             for system in SYSTEMS
             for position, card in enumerate(
-                case.get("systems", {}).get(system, {}).get("results", [])[:4], 1)])
+                (case.get("systems", {}).get(system, {}).get("results") or [])[:4], 1)])
         body += _details("Ожидание, фактические товары и объяснения", case) + "</article>"
     if metrics:
         body += _details("Происхождение метрик и ограничения", {

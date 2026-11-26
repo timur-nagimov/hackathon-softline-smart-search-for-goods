@@ -65,6 +65,19 @@ def test_a1_five_sections_twelve_observed_failure_analyses_and_missing_site(prod
     assert all(not url.startswith("http") for url in doc.xpath("//a/@href"))
 
 
+def test_a1_evaluator_null_website_results_remain_missing_observations(products, metrics):
+    split = metrics["quality"]["datasets"]["v1"]["splits"]["test"]
+    for case in split["cases"]:
+        case["systems"]["website"] = {"results": None, "predicted_intent": None}
+    report = render_report(products, metrics)
+    failures = html.fromstring(report).xpath("//article[@class='failure']")
+    assert len(failures) == 12
+    for failure in failures:
+        assert "Сайт: кэш: Сравнение недоступно" in failure.text_content()
+        cards = failure.xpath(".//table[thead/tr/th='Позиция показа']/tbody/tr")
+        assert not any(row.xpath("./td")[0].text_content() == "Сайт: кэш" for row in cards)
+
+
 def test_a1_unobserved_and_no_answer_do_not_become_failure_analyses(products, metrics):
     for system in ("engine", "naive", "website"):
         for record in metrics["quality"]["datasets"]["v1"]["splits"]["test"][

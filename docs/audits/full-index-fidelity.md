@@ -369,3 +369,16 @@ audit paths, and `git diff --check` passed. No shared wiring was needed.
 ```bash
 uv run --offline --no-sync pytest -q tests/test_full_index_fidelity_audit.py
 ```
+
+### Resubmission validation — 2026-11-26
+
+The first submission's runner check failed on an unrelated timestamp-sensitive
+assertion in the suggestion audit tests (1,653 passed, one failed). The reviewed
+T-1158 fix was merged from `origin/main` (`4182f89`) in merge `a77147e` before
+this validation; no competing changes to that shared test were made here.
+
+`bash scripts/check.sh` then passed ruff and **1,662 tests in 233.98 seconds**, with
+one dependency deprecation warning. This includes all **31** fidelity auditor
+CLI tests and **18** suggestion audit tests. The original report's **18,038-byte**
+prefix was compared against `origin/main` and remains byte-identical. This is a
+synthetic-control and project-check observation, not a new full-feed measurement.

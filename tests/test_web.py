@@ -1,5 +1,10 @@
 """Serve the actual independently owned UI through its production API routes."""
 
+import os
+import shutil
+import subprocess
+import sys
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -107,3 +112,52 @@ def test_normal_demo_runs_real_asgi_app_and_forwards_options(monkeypatch, capsys
 def test_invalid_port_is_rejected(port):
     with pytest.raises(SystemExit):
         main(["--port", port])
+
+
+def test_actual_api_and_assets_use_project_root_from_unrelated_cwd(tmp_path):
+    root = tmp_path / "deployed assets Ω"
+    caller = tmp_path / "unrelated caller"
+    caller.mkdir()
+    for directory in ("knowledge", "web", "tests/fixtures"):
+        shutil.copytree(project_path(directory), root / directory)
+    # Distinguish deployed assets from both checkout assets and cwd decoys.
+    with (root / "web/index.html").open("a") as page:
+        page.write("<!-- deployed-root-marker -->")
+    (caller / "web").mkdir()
+    (caller / "web/index.html").write_text("wrong cwd assets")
+    (caller / "data/index").mkdir(parents=True)
+    (caller / "data/index/products.json").write_text("[]")
+    probe = """
+from fastapi.testclient import TestClient
+from search import PROJECT_ROOT
+from search.api import create_app
+from search.build import build_index
+build_index(PROJECT_ROOT / 'tests/fixtures/feed_sample.xml')
+with TestClient(create_app()) as client:
+    page = client.get('/')
+    assert page.status_code == 200
+    assert 'deployed-root-marker' in page.text
+    for asset in ('app.js', 'style.css'):
+        response = client.get('/' + asset)
+        assert response.status_code == 200
+        assert response.content == (PROJECT_ROOT / 'web' / asset).read_bytes()
+    result = client.get('/search', params={'q': 'астра линукс'}).json()
+    assert result['results'][0]['product_key'] == 'group:121231'
+    assert result['recommendations']
+    assert not result['catalog']['fixture']
+    assert client.app.state.index == PROJECT_ROOT / 'data/index'
+    assert client.get('/suggest', params={'q': 'аст'}).json()['products']
+    site = client.get('/search', params={'q': result['query'], 'mode': 'site'}).json()
+    assert site['baseline']['status'] == 'unavailable_missing'
+    assert site['results'] == []
+print('Actual API, index, knowledge and web assets use deployed root')
+"""
+    env = {**os.environ, "SEARCH_PROJECT_ROOT": str(root)}
+    for name in ("SEARCH_INDEX_DIR", "SEARCH_BASELINE_DIR"):
+        env.pop(name, None)
+    result = subprocess.run(
+        [sys.executable, "-c", probe], cwd=caller, env=env,
+        capture_output=True, text=True, timeout=90,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "Actual API, index, knowledge and web assets use deployed root" in result.stdout

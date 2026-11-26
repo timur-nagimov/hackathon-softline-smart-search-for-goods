@@ -1,9 +1,9 @@
 # Shared application contracts
 
 [SPEC.md §§0–7](../SPEC.md) define the product; this document describes implemented
-interfaces, not acceptance or measured readiness. Source audit: 2026-11-26,
-reviewed main `d8dc7733d24b7b4d45601cdfde0d28ab91d967f9`
-([revision](https://github.com/timur-nagimov/hackathon-softline-smart-search-for-goods/tree/d8dc7733d24b7b4d45601cdfde0d28ab91d967f9)). This document fixes the interfaces shared by independently
+interfaces, not acceptance or measured readiness. Source audit refreshed: 2026-11-27,
+reviewed main `b90c404f9b9f756b3f0a9c90e27d14eb5cc9887f`
+([revision](https://github.com/timur-nagimov/hackathon-softline-smart-search-for-goods/tree/b90c404f9b9f756b3f0a9c90e27d14eb5cc9887f)). This document fixes the interfaces shared by independently
 owned features. Python 3.12+, uv, src/search and pytest are required. There is one in-process
 application and one offline index; no database service or frontend build is needed.
 
@@ -109,6 +109,12 @@ not override this task contract. `category_ids` holds the unique functional cate
 offers, excluding software group IDs; `category_path` contains human-readable ancestor names
 from root to functional leaf. `product_type` values are `софт`, `электроника`, `услуга`.
 Vendor normalization must preserve the source string in raw fields when it changes.
+
+The parser rejects nested XML markup in category names and every direct offer field,
+including parameters and raw-only fields, before silently truncating scalar values.
+Escaped strings and CDATA remain text. See the reviewed
+[nested scalar contract](feed-nested-scalar-rejection.md) for parser/build rejection
+and preservation checks; this adds no model fields or index schema changes.
 
 ## Offline index and feature entry points
 
@@ -247,6 +253,8 @@ evidence for other variants. Unavailable SKUs, invalid prices, missing/invalid/f
 catalogue dates or non-HTTP source URLs yield an empty badges list. Feed badges
 include additive `sku`, original SKU URL, catalogue observation date and
 `conditions: {sku, price, oldprice}`. No request date is substituted for provenance.
+Unrepresentable UTC conversions also suppress the affected evidence; the
+[timezone overflow contract](badge-timezone-overflow.md) describes these boundaries.
 
 An optional `q` asks how this SKU fits the original search. The response then
 includes `query` (the exact submitted string) and `constraint_status`, keyed by
@@ -304,14 +312,14 @@ API/UI integration T-1217 remains separate.
 [Events](../src/search/events.py) provides `build_event`, `validate_event` and
 `append_event`; [event analytics](../src/search/event_analytics.py) produces standalone local
 reports. See the [schema/CLI contract](search-events.md) and the later
-[duplicate/conflict policy](event-conflict-handling.md). These modules distinguish fixture,
+[duplicate/conflict policy](event-conflict-handling.md) and
+[LF record framing](event-lf-framing.md). These modules distinguish fixture,
 mock, offline evaluation and observed sessions. No automatic event logging, event-path
 factory argument or report endpoint exists in the pinned API; integration T-1221 is pending.
 These observations do not measure orders, conversion or causal revenue effects.
 
-As of this audit, T-1232 scoped vendor/category negation is submitted under review,
-T-1253 certificate-source validation and T-1314 nested-XML-scalar rejection are blocked;
-none is reviewed and merged into the pinned main. Their proposed behavior is pending,
+As of this audit, T-1232 scoped vendor/category negation and T-1253 certificate-source
+validation remain blocked and unmerged. Their proposed behavior is pending,
 not a guarantee of this snapshot. In particular the compatibility requirements in SPEC
 remain requirements; this document does not certify every current knowledge relation.
 The [independent certificate-source audit](audits/catalogue-compatibility-source/README.md)

@@ -184,6 +184,35 @@ def _capacity(variant: Variant, key: str) -> tuple[int, int] | None:
     return (1, numbers[0]) if upper_bound or "до" in values else (numbers[0], numbers[0])
 
 
+def _duration_status(variant: Variant, requested: int) -> str:
+    # Preserve raw decimal separators: normalization can erase a leading dot or
+    # comma. Only a complete integer with a recognized term unit proves months.
+    values = [
+        p["value"] + " " + (p.get("unit") or "")
+        for p in variant.params
+        if normalize(p["name"]) == "срок действия"
+    ] or [variant.name]
+    observed = set()
+    fractional = False
+    perpetual = False
+    for value in values:
+        value = value.casefold()
+        perpetual |= "бессроч" in value or "perpetual" in value
+        for number, unit in re.findall(
+            r"(?<![\w.,])(\d+(?:[.,]\d+)*)\s*"
+            r"(мес(?:яц(?:а|ев|ы)?)?|months?|год(?:а|ов)?|лет|years?)\b", value
+        ):
+            if "." in number or "," in number:
+                fractional = True
+                continue
+            observed.add(int(number) * (1 if unit.startswith(("мес", "month")) else 12))
+    if perpetual or observed - {requested}:
+        return "conflict"
+    if observed and not fractional:
+        return "match"
+    return "unknown"
+
+
 def _constraint_status(variant: Variant, constraints: dict) -> dict[str, str]:
     """Three-valued evidence: missing metadata never proves suitability."""
     status = {}
@@ -222,13 +251,7 @@ def _constraint_status(variant: Variant, constraints: dict) -> dict[str, str]:
         elif key == "edition":
             verdict = _variant_edition(variant, requested)
         elif key == "duration_months":
-            values = _values(variant, r"^срок действия$") or name
-            match = re.search(r"(\d+)\s*(мес\w*|month\w*|год\w*|лет|year\w*)", values)
-            if match:
-                months = int(match[1]) * (1 if match[2].startswith(("мес", "month")) else 12)
-                verdict = "match" if months == requested else "conflict"
-            elif "бессроч" in values or "perpetual" in values:
-                verdict = "conflict"
+            verdict = _duration_status(variant, requested)
         elif key in {"users", "devices"}:
             capacity = _capacity(variant, key)
             if capacity:

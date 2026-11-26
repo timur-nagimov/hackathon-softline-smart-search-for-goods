@@ -248,17 +248,71 @@ reviewing the intervening T-1323 source/test delta, `git fetch origin` and
 `git merge --no-edit origin/main` produced 633ff6a. Relative to integrated main,
 the task changes only this report; it does not change or skip tests.
 
-## Recovery acceptance gate
+## Admitted integrated canonical: passed
 
-Readiness has been returned to the lead. No full canonical has started in
-attempt e2-a2: the contract requires explicit actual-R-1002 serial admission
-and its memory guard first. A guard stop or timeout is an incomplete check,
-and the unchanged ten-minute executor limit remains separate from the startup
-panic. Record actual command duration and timeout rather than inferring either
-from historical controls.
+Lead #3774 and the amended contract admitted exactly one unfiltered author
+canonical on R-1002, frozen at 633ff6a, with external process-tree monitoring.
+Readiness report 114d0f1 had been committed before admission arrived. The worker
+temporarily detached at the exact admitted 633ff6a for the run, then returned to
+the task branch after terminal success. The two commits differ only in this
+report. Source, tests and inputs remained frozen throughout; no install, test
+filter, retry or configuration change was used.
 
-- **A1: not yet verified after repair.** A full unfiltered integrated
-  `bash scripts/check.sh` must exit 0 before submitting this substantive report.
+| Field | Observed result |
+| --- | --- |
+| Runner / hostname | R-1002 / `10.211.59.139-vpn.dhcp.yndx.net` |
+| Frozen integrated SHA | `633ff6aefc25682810e559c77a52fb5dff981282` |
+| Main included | `b90c404f9b9f756b3f0a9c90e27d14eb5cc9887f` |
+| Command | `bash scripts/check.sh`, no arguments |
+| Check PID / PGID | 31848 / 31848 |
+| Started UTC | `2026-11-26T22:56:27.236521Z` |
+| Finished UTC | `2026-11-26T23:06:08.468662Z` |
+| Exact outer command wall time | 581.2375674999785 seconds |
+| Ruff | `All checks passed!` |
+| Pytest | 5022 passed, 1 warning, 569.58 seconds |
+| Warning | FastAPI's TestClient import emits Starlette's httpx deprecation warning |
+| Command exit | **0** |
+| Guard stop / timeout | None |
+
+The external monitor sampled `ps -axo pid=,ppid=,pgid=,rss=` approximately once
+per second. It iteratively found descendants of service PID 27403 and of the
+check PID, included the check process group, and counted the union of PIDs once
+for the runner bound. An orphaned check group therefore remained covered.
+It made **563 samples**. Sampled RSS peaks were **5,720,457,216 bytes** for the
+check tree and **6,783,533,056 bytes** for the runner tree, below the respective
+7,000,000,000 and 8,000,000,000 byte limits. RSS includes shared mappings, so
+these sums are conservative rather than deduplicated physical-memory totals;
+short peaks between samples are unobserved. No guard signal was sent.
+
+The normal workspace sandbox disallowed `ps`. Only the external monitor ran
+with approved process-inspection access; the actual check used the normal
+workspace execution environment. The monitor was prepared before the run and
+did not edit any source, tests or check scripts. It would terminate only the
+check's isolated process group upon crossing a limit. Both tool sessions
+terminated after the command; no server or monitoring process was left running.
+
+Ignored local artifacts under `data/runner-recovery-check/` retain `guard.py`,
+`check.log`, `samples.jsonl`, `check-pid.json`, `check-terminal.json` and
+`guard-terminal.json`. The monitor's 590.9038200001232 seconds includes waiting
+before check startup; it is not the command duration.
+
+The observed service `checkMinutes` remains **10 (600 seconds)**. This author
+command completed 18.7624325000215 seconds below that allowance. One author
+run does not guarantee executor headroom under different load, and it is not
+an actual hub check. The historical 600.17-second stop and the separately
+reported 601.548-second successful command remain distinct observations.
+Operator A-1190 assessed this in #3907 as approximately 3.1% headroom, with
+variable margin across revisions and runs. The operator proposes no timeout
+change unless the stock executor itself times out; the existing operator grant
+covers uv only. The worker did not alter the timeout. The next actual main-check
+result remains necessary.
+
+## Recovery acceptance and remaining main gate
+
+- **A1: verified on the integrated author branch.** The exact unfiltered check
+  above exited 0 with main b90c404 merged in. Subsequent task edits are report
+  only; `git diff --quiet 633ff6a -- src tests scripts pyproject.toml uv.lock
+  data/eval knowledge web` passed after returning to the task branch.
 - **A2: verified by the task diff.** Only this owned report differs from main;
   no test or check/install script was edited, removed or skipped.
 

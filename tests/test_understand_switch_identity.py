@@ -24,6 +24,13 @@ SOURCE_SWITCHES = (
     ("406512", "xs1930-10-zz0101f-406512", "ZYXEL Hybrid Smart Switch ZYXEL NebulaFlex "
      "XS1930-10, rack 19 &quot;, 8xRJ-45: 1 / 2.5 / 5 / 10G, 2xSFP +, standalone /"),
 )
+# Genuine full-source telephone accessories reviewed during the full-catalog run.
+SOURCE_ACCESSORIES = (
+    ("468577", "rch40-e2-468577", "Yealink RCH40 (коммутатор неуправляемый E2 PoE 90Вт, "
+     "EEE отключен, 4 порта PoE GE, AMS - 2 года)"),
+    ("485146", "avhub-485146", "Yealink AVhub (коммутатор аудио и видеопериферии для "
+     "терминалов Yealink, AMS - 2 года)"),
+)
 
 
 def scope_keys(result):
@@ -79,6 +86,31 @@ def test_a1_audited_switches_and_previous_members(catalog, query):
         assert actual == expected
 
 
+@pytest.mark.parametrize("sku", [row[0] for row in SOURCE_SWITCHES])
+def test_a2_audited_switch_exact_names_remain_retrievable(catalog, sku):
+    product = next(p for p in catalog if any(v.sku == sku for v in p.variants))
+    assert named_keys(understand(product.name, catalog)) == {product.product_key}
+
+
+@pytest.mark.parametrize(("sku", "slug", "name"), SOURCE_ACCESSORIES)
+def test_a2_genuine_telephone_accessory_mentions_keep_their_identity(catalog, sku, slug, name):
+    url = f"https://store.softline.ru/yealink/{slug}/"
+    if os.environ.get("SEARCH_SWITCH_PRODUCTS"):
+        product = next(p for p in catalog if any(v.sku == sku for v in p.variants))
+    else:
+        product = Product(
+            "url:" + url, name, "Yealink", product_type="электроника",
+            category_ids=["85134"], category_path=["Телефония", "Аксессуары для телефонов"],
+            variants=[Variant(sku, name, url)],
+        )
+    assert product.name == name
+    assert product.product_key == "url:" + url
+    assert product.category_ids == ["85134"]
+    assert product.category_path == ["Телефония", "Аксессуары для телефонов"]
+    assert scope_keys(understand("коммутаторы", [product])) == set()
+    assert named_keys(understand(product.name, [product])) == {product.product_key}
+
+
 @pytest.mark.parametrize("name", [
     "Northstar Networks NX-57 24-port Managed Layer 3 Switch with 2 SFP slots",
     "Northstar Networks Hybrid Smart Switch NX-57",
@@ -113,6 +145,8 @@ NEGATIVE_NAMES = (
     "Коммутатор NX-57 комплект крепления",
     "NX-57 Switch-compatible antenna",
     "Northstar Networks Switchless NX-57",
+    "Northstar Networks AVhub (коммутатор аудио и видеопериферии для терминалов)",
+    "Northstar Networks RCH40 (коммутатор для подключения телефонной периферии)",
 )
 
 

@@ -144,8 +144,12 @@ The warning is the installed Starlette TestClient's httpx deprecation notice.
   generation. All 18 concurrent injected non-atomic reader controls reject the
   deliberately broken publication across six parametrized cases.
 
-The required full `bash scripts/check.sh` is running; its final result will be
-recorded before submission.
+The required full `bash scripts/check.sh` on the integrated tree passed:
+**Ruff: All checks passed; pytest: 4,375 passed, 1 warning in 290.11s**.
+The original ten audit cases also passed within that full run. The complete
+task diff against `origin/main` was reviewed: only the two owned paths differ,
+with no production/shared changes, skipped tests, or weakened assertions.
+`git diff --check` passed. Only this evidence note changed after the full run.
 
 Limits: fixed small source-derived generations on this filesystem, one writer,
 and controlled concurrent threads. No claim about cross-process stress, initial

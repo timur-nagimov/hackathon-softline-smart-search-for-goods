@@ -12,10 +12,16 @@ OS edition describe a different product identity and are not applied to the
 replacement. Complements and certified compatibility bindings retain their
 existing SKU selection and evidence checks.
 
+Selection also checks the replacement's own explicit version, year, edition and
+OS parsed from its catalogue product name. These identity requirements precede
+purchase-term ordering, as in direct search. They come from the target, never
+from the source request. This distinction selects the fully identified Astra
+Special Edition SKU 482095 instead of an abbreviated academic ALSE variant.
+
 Both curated alternatives (including sources absent from the feed) and generated
-same-category alternatives use this selection. Fewer conflicts, then fewer
-unknown constraints, precede availability, known price, price and SKU tie-breaks,
-as in direct ranking. All requested purchase terms are evaluated together.
+same-category alternatives use this selection. After target identity, fewer
+conflicts, then fewer unknown constraints, precede availability, known price,
+price and SKU tie-breaks, as in direct ranking. All requested purchase terms are evaluated together.
 The algorithm can select an unavailable matching SKU ahead of an available
 conflicting SKU, following the existing ranking contract. Catalogue availability
 and variant availability remain the supplied observations.
@@ -49,3 +55,30 @@ complements, unconstrained requests and empty variant lists.
 Run `uv run --offline --no-sync pytest -q tests/test_recommend_alternative_terms.py`.
 Full-feed DEV comparison and reproducibility instructions are recorded under
 [`alternative-purchase-terms/`](alternative-purchase-terms/).
+
+The scoped comparison of commits `1eb9636` and `bdd0e8c` used all 466 frozen DEV
+queries through the real full-index API. Exactly one complete response changed:
+`продление AnyDesk` gained licence-status verdicts and explanations for two
+alternatives. No DEV selected SKUs changed. All official per-query,
+per-phenomenon and aggregate engine quality metrics were exactly equal:
+Hit@1 0.9586956521739131, Recall@4 0.9652173913043478, nDCG@10
+0.9671539574701183, MRR 0.9615424430641821, intent accuracy
+0.924892703862661, empty rate 0 and four-card rate 1. The Windows term defect
+is covered separately by the genuine fixture API/direct-target regressions;
+this DEV corpus does not demonstrate a SKU-selection improvement for it.
+
+This comparison measures the T-1204 change on the fixed `d54396f` base. It excludes
+the later T-1249 shared capacity fix and is not final merged-runtime evidence.
+No held-out tuning or timing comparison was performed. Hash seed was uncontrolled;
+the official reports' latency fields are unused. The initial `before` engine-only
+run and cancelled `final-before` engine-only run are preliminary and excluded.
+
+Integration remains blocked on reviewed T-1249. Four synthetic recommendation
+controls distinguish repeated exact device assertions `5` and `50` from the
+explicit interval `5-50` for a request of `20`. Before that dependency, the two
+contradictory-order controls and cheaper-conflicting-SKU selection control fail;
+the explicit-range control passes. Current focused result: 23 passed, 3 failed.
+At `bdd0e8c`, the initial 52 purchase-term/observation-date tests passed.
+The required project check must run after integrating the reviewed dependency.
+The separate selected-source certificate binding defect belongs to T-1253;
+this change preserves the existing compatibility gate and does not claim to fix it.

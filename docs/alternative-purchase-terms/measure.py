@@ -11,8 +11,11 @@ import json
 import subprocess
 from pathlib import Path
 
+from fastapi.testclient import TestClient
+
 from search import eval as evaluation
 from search import rank
+from search.api import create_app
 
 
 def digest(path):
@@ -36,8 +39,13 @@ def main():
     responses = []
     original = rank.search
 
+    client = TestClient(create_app(index_dir=args.inputs / "index"))
+    client.__enter__()
+
     def capture(query, *positional, **kwargs):
-        result = original(query, *positional, **kwargs)
+        response = client.get("/search", params={"q": query})
+        response.raise_for_status()
+        result = response.json()
         if len(responses) < 466:
             responses.append(result)
         return result
@@ -62,6 +70,7 @@ def main():
         )
     finally:
         rank.search = original
+        client.__exit__(None, None, None)
     assert len(responses) == 466, len(responses)
     raw = args.output / (args.label + ".responses.json.gz")
     with gzip.open(raw, "wt", encoding="utf-8") as stream:
@@ -72,6 +81,8 @@ def main():
         "revision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "tree": before,
         "fixed_tree": True,
+        "entry_point": "FastAPI /search TestClient with actual full index",
+        "capture_script_sha256": digest(__file__),
         "responses": len(responses),
         "artifacts": {
             args.label + suffix: digest(args.output / (args.label + suffix))

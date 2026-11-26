@@ -7,6 +7,7 @@ import pytest
 import yaml
 from fastapi.testclient import TestClient
 
+from search import api as api_module
 from search import project_path
 from search.api import create_app
 from search.feed import parse_feed
@@ -23,7 +24,11 @@ def products():
 
 
 @pytest.mark.parametrize("query", ["Windows 10 на 2 года", "Windows 10 Pro на 2 года"])
-def test_a1_genuine_api_and_recommend_select_own_two_year_variant(products, query):
+def test_a1_genuine_api_and_recommend_select_own_two_year_variant(products, query, monkeypatch):
+    def dated_recommend(*args, **kwargs):
+        return recommend(*args, **kwargs, now=NOW)
+
+    monkeypatch.setattr(api_module, "recommend", dated_recommend)
     with TestClient(create_app(products=products)) as client:
         response = client.get("/search", params={"q": query})
     assert response.status_code == 200
@@ -280,3 +285,76 @@ def test_a2_unconstrained_selection_and_empty_variant_controls(tmp_path):
         )
         == []
     )
+
+
+@pytest.mark.parametrize(
+    "values,expected",
+    [
+        (["5", "50"], "conflict"),
+        (["50", "5"], "conflict"),
+        (["5-50"], "match"),
+    ],
+)
+def test_a2_shared_validator_preserves_independent_device_assertions(tmp_path, values, expected):
+    """Synthetic repeated exact assertions differ from an explicit sourced range."""
+    synthetic = catalog([variant("only", 10, [("К-во узлов", n) for n in values])])
+    (card,) = recommend(
+        "Synthetic Source для 20 устройств",
+        synthetic,
+        [synthetic[0].product_key],
+        tmp_path,
+        now=NOW,
+    )
+    assert card["constraint_status"] == {"devices": expected}
+    if expected == "conflict":
+        assert "не соответствует запросу" in card["explanation"]
+
+
+def test_a2_shared_validator_prefers_explicit_range_to_contradictory_cheap_sku(tmp_path):
+    synthetic = catalog(
+        [
+            variant("cheap", 10, [("К-во узлов", "5"), ("К-во узлов", "50")]),
+            variant("matching", 90, [("К-во узлов", "5-50")]),
+        ]
+    )
+    (card,) = recommend(
+        "Synthetic Source для 20 устройств",
+        synthetic,
+        [synthetic[0].product_key],
+        tmp_path,
+        now=NOW,
+    )
+    assert card["selected_sku"] == "matching"
+    assert card["constraint_status"] == {"devices": "match"}
+
+
+def test_a3_retained_comparison_records_complete_fixed_input_quality_pair():
+    import hashlib
+    import json
+
+    directory = project_path("docs/alternative-purchase-terms")
+    summary = json.loads((directory / "comparison.json").read_text())
+    manifests = [
+        json.loads((directory / (label + ".manifest.json")).read_text())
+        for label in ("api-before", "api-after")
+    ]
+    assert summary["queries"] == 466
+    assert summary["fixed_tree_during_each_run"] is True
+    assert summary["changed_tree_paths"] == ["src/search/recommend.py"]
+    assert all(m["fixed_tree"] and m["responses"] == 466 for m in manifests)
+    assert manifests[0]["capture_script_sha256"] == manifests[1]["capture_script_sha256"]
+    captured_script = (directory / "captured-script.txt").read_bytes()
+    assert hashlib.sha256(captured_script).hexdigest() == summary["capture_script_sha256"]
+    for name, sha in summary["source_hashes"].items():
+        assert manifests[0]["tree"][name] == manifests[1]["tree"][name] == sha
+    for label, manifest in zip(("api-before", "api-after"), manifests, strict=True):
+        raw_name = label + ".responses.json.gz"
+        assert manifest["artifacts"][raw_name] == summary["raw_artifacts"][raw_name]
+        assert len(bytes.fromhex(manifest["artifacts"][raw_name])) == 32
+        file_name = label + ".manifest.json"
+        actual = hashlib.sha256((directory / file_name).read_bytes()).hexdigest()
+        assert summary["manifest_sha256"][file_name] == actual
+    for metrics in summary["official_metrics"].values():
+        assert metrics["entire_engine_metric_object_equal"] is True
+        assert metrics["before"] == metrics["after"]
+        assert metrics["before"]["counts"]["queries"] == 466

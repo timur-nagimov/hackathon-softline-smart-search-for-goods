@@ -1,0 +1,305 @@
+[
+  {
+    "id": "quoted-model-numbers",
+    "input": "\"Falcon 7.25 2031\" for 4 months and 2 years 512 GB 14 users",
+    "expected": {
+      "duration_months": 28,
+      "spans": [
+        [
+          19,
+          43
+        ]
+      ],
+      "ambiguous": false
+    },
+    "span_texts": [
+      "for 4 months and 2 years"
+    ],
+    "reason": "A quoted numeric model, capacity, year and user count are outside the term; 4+2*12=28.",
+    "category": "contract"
+  },
+  {
+    "id": "unicode-codepoint-offsets",
+    "input": "é é 🧪𐐀 for 4 months and 2 years 2031 512 GB",
+    "expected": {
+      "duration_months": 28,
+      "spans": [
+        [
+          8,
+          32
+        ]
+      ],
+      "ambiguous": false
+    },
+    "span_texts": [
+      "for 4 months and 2 years"
+    ],
+    "reason": "Combining mark and astral characters count as Python characters, not UTF-8 bytes or UTF-16 units; prefix length is 8.",
+    "category": "contract"
+  },
+  {
+    "id": "semicolon-separates",
+    "input": "Atlas 2 years; 8 months 2031",
+    "expected": null,
+    "span_texts": [],
+    "reason": "Semicolon is sentence punctuation, outside the bounded connector grammar; no mixed-unit compound.",
+    "category": "contract"
+  },
+  {
+    "id": "colon-separates",
+    "input": "Atlas 2 years: 8 months 512 GB",
+    "expected": null,
+    "span_texts": [],
+    "reason": "Colon ends a region; recognizing two isolated units must not create a sum.",
+    "category": "contract"
+  },
+  {
+    "id": "two-equal-clauses",
+    "input": "for 2 years and 8 months; for 8 months and 2 years",
+    "expected": {
+      "duration_months": null,
+      "spans": [
+        [
+          0,
+          24
+        ],
+        [
+          26,
+          50
+        ]
+      ],
+      "ambiguous": true
+    },
+    "span_texts": [
+      "for 2 years and 8 months",
+      "for 8 months and 2 years"
+    ],
+    "reason": "Even equal totals in disconnected clauses remain ambiguous by the documented interface.",
+    "category": "contract"
+  },
+  {
+    "id": "split-exponent-sign-tail",
+    "input": "Atlas for 2 years and 3e + - 7 months 512 GB",
+    "expected": {
+      "duration_months": null,
+      "spans": [
+        [
+          6,
+          37
+        ]
+      ],
+      "ambiguous": true
+    },
+    "span_texts": [
+      "for 2 years and 3e + - 7 months"
+    ],
+    "reason": "The entire whitespace-split exponent/sign tail is malformed; neither 3 nor 7 may become an accepted month count.",
+    "category": "contract"
+  },
+  {
+    "id": "missing-exponent-digits",
+    "input": "Atlas 4e + + years and 8 months v7.25",
+    "expected": {
+      "duration_months": null,
+      "spans": [
+        [
+          6,
+          31
+        ]
+      ],
+      "ambiguous": true
+    },
+    "span_texts": [
+      "4e + + years and 8 months"
+    ],
+    "reason": "Incomplete exponent with multiple sign tokens cannot fall back to 4 years.",
+    "category": "contract"
+  },
+  {
+    "id": "split-double-plus",
+    "input": "Atlas 2 years + +8 months 14 users",
+    "expected": {
+      "duration_months": null,
+      "spans": [
+        [
+          6,
+          25
+        ]
+      ],
+      "ambiguous": true
+    },
+    "span_texts": [
+      "2 years + +8 months"
+    ],
+    "reason": "Two separated plus signs are malformed, unlike one additive plus.",
+    "category": "contract"
+  },
+  {
+    "id": "split-double-minus",
+    "input": "Atlas 2 years - -8 months 14 users",
+    "expected": {
+      "duration_months": null,
+      "spans": [
+        [
+          6,
+          25
+        ]
+      ],
+      "ambiguous": true
+    },
+    "span_texts": [
+      "2 years - -8 months"
+    ],
+    "reason": "Two negatives must not cancel into a positive or permit suffix extraction.",
+    "category": "contract"
+  },
+  {
+    "id": "or-not-additive",
+    "input": "Atlas 2 years or 8 months 2031",
+    "expected": {
+      "duration_months": null,
+      "spans": [
+        [
+          6,
+          25
+        ]
+      ],
+      "ambiguous": true
+    },
+    "span_texts": [
+      "2 years or 8 months"
+    ],
+    "reason": "OR requests alternatives rather than the 32-month additive total.",
+    "category": "contract"
+  },
+  {
+    "id": "unicode-range",
+    "input": "Atlas 2 years–8 months v7.25",
+    "expected": {
+      "duration_months": null,
+      "spans": [
+        [
+          6,
+          22
+        ]
+      ],
+      "ambiguous": true
+    },
+    "span_texts": [
+      "2 years–8 months"
+    ],
+    "reason": "En dash denotes an unsupported mixed-unit range, not addition.",
+    "category": "contract"
+  },
+  {
+    "id": "fractional-reversed-plus",
+    "input": "Atlas 5 months + 2.25 years 2031 512 GB",
+    "expected": {
+      "duration_months": 32,
+      "spans": [
+        [
+          6,
+          27
+        ]
+      ],
+      "ambiguous": false
+    },
+    "span_texts": [
+      "5 months + 2.25 years"
+    ],
+    "reason": "Reversed components plus a decimal year each express whole months: 5+27=32.",
+    "category": "contract"
+  },
+  {
+    "id": "zero-month-component",
+    "input": "Atlas for 0 months and 2.25 years 2031",
+    "expected": {
+      "duration_months": 27,
+      "spans": [
+        [
+          6,
+          33
+        ]
+      ],
+      "ambiguous": false
+    },
+    "span_texts": [
+      "for 0 months and 2.25 years"
+    ],
+    "reason": "Zero is supported as one component; 2.25*12=27 remains positive.",
+    "category": "contract"
+  },
+  {
+    "id": "new-russian-inflections",
+    "input": "Ирис на 3 годами и 11 месяцами 2042 24 устройства",
+    "expected": {
+      "duration_months": 47,
+      "spans": [
+        [
+          5,
+          30
+        ]
+      ],
+      "ambiguous": false
+    },
+    "span_texts": [
+      "на 3 годами и 11 месяцами"
+    ],
+    "reason": "The documented Russian inflections are lexical forms; 3*12+11=47; unrelated year/count stay outside.",
+    "category": "contract"
+  },
+  {
+    "id": "numeric-identities-only",
+    "input": "\"Falcon 7.25 2031\" 512 GB 14 users",
+    "expected": null,
+    "span_texts": [],
+    "reason": "Numbers without term units do not form a compound.",
+    "category": "contract"
+  },
+  {
+    "id": "quoted-unit-identity-limit",
+    "input": "\"8 months and 2 years\" 512 GB",
+    "expected": {
+      "duration_months": 32,
+      "spans": [
+        [
+          1,
+          21
+        ]
+      ],
+      "ambiguous": false
+    },
+    "span_texts": [
+      "8 months and 2 years"
+    ],
+    "reason": "The helper explicitly does not handle identities: raw quoted unit text is parsed lexically. Caller identity masking remains required.",
+    "category": "documented-caller-limit"
+  },
+  {
+    "id": "word-breaks-malformed-region",
+    "input": "Atlas 2 years and 8e - 2x 3 months",
+    "expected": null,
+    "span_texts": [],
+    "reason": "Arbitrary word x ends the supported numeric region; this helper is not a universal malformed-expression grammar.",
+    "category": "documented-grammar-limit"
+  },
+  {
+    "id": "newline-is-whitespace",
+    "input": "Atlas on 3 years\n&\t11 months 2042",
+    "expected": {
+      "duration_months": 47,
+      "spans": [
+        [
+          6,
+          28
+        ]
+      ],
+      "ambiguous": false
+    },
+    "span_texts": [
+      "on 3 years\n&\t11 months"
+    ],
+    "reason": "Newlines and tabs are Unicode whitespace, while & is supported addition: 36+11=47.",
+    "category": "contract"
+  }
+]

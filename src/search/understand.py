@@ -910,7 +910,7 @@ def _understand(
         for entity in entities:
             if row and row["type"] == "successor":
                 entity["kind"] = "successor"
-            entity["mechanism"] = label
+            entity["mechanism"] = "typo" if interpreted != normalized else label
             key = (
                 entity["kind"],
                 entity.get("product_key"),

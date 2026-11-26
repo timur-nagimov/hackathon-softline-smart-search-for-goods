@@ -85,6 +85,9 @@ def test_a2_valid_controls(entry, query, expected):
     assert "unavailable_identity" not in response["understanding"]["constraints"]
     assert response["results"][0]["product_key"] == expected
     assert response["results"][0]["relevant"]
+    if "edtion" in query:
+        assert response["understanding"]["entities"][0]["mechanism"] == "typo"
+        assert "опечат" in response["results"][0]["explanation"]
     if index:
         assert response["results"][0]["score_components"]["full_text"] > 0
 

@@ -29,8 +29,10 @@ def product_keys(result):
 def test_a1_absent_explicit_edition_keeps_identity(catalog, edition, qualifier):
     result = understand(f"Astra Linux {edition} Edition{qualifier}", catalog)
     assert result.entities == []
-    assert result.constraints["edition"] == f"{edition.lower()} edition"
-    assert result.constraints["os"] == ["Astra Linux"]
+    expected = {"edition": f"{edition.lower()} edition", "os": ["Astra Linux"]}
+    if qualifier:
+        expected.update(users=12, duration_months=24, license_type="renewal")
+    assert result.constraints == expected
     assert "typo" not in result.mechanisms
     assert product_keys(understand("astra linux", catalog)) == {"group:121231"}
     assert product_keys(understand("Astra Linux Special Edition", catalog)) == {"group:121231"}
@@ -90,6 +92,21 @@ def test_a1_explicit_edition_is_not_fuzzily_replaced():
     result = understand("Example Suite Common Edition", products)
     assert result.entities == []
     assert result.constraints == {"edition": "common edition"}
+
+
+def test_a1_unavailable_edition_keeps_year_version_and_device_constraints(catalog):
+    result = understand(
+        "Astra Linux Common Edition 1.7 2024 для 4 устройств новая лицензия", catalog
+    )
+    assert result.entities == []
+    assert result.constraints == {
+        "edition": "common edition",
+        "version": "1.7",
+        "year": 2024,
+        "devices": 4,
+        "os": ["Astra Linux"],
+        "license_type": "new",
+    }
 
 
 @pytest.mark.parametrize("query", ["windows server", "windows ser", "купить windows server"])

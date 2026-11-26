@@ -120,10 +120,14 @@ def _invalid_documents():
         ("unknown-relation", "type", "same_as"),
         ("nonstring-relation", "type", []),
         ("reversed-direction", "direction", "target_to_source"),
+        ("nonstring-direction", "direction", {"synthetic": "source_to_target"}),
         ("invalid-date", "verified_on", "2026-02-30"),
+        ("nonstring-date", "verified_on", None),
+        ("nonstring-target", "target", ["group:alpha"]),
         ("untyped-target", "target", "untyped-synthetic-target"),
         ("missing-target-separator", "target", "group"),
         ("empty-target-identity", "target", "group:"),
+        ("blank-target-identity", "target", "group:  "),
     ]:
         yield name, _document({**base, field: value})
 
@@ -132,13 +136,14 @@ def _invalid_documents():
     "case,document", list(_invalid_documents()), ids=lambda x: x if isinstance(x, str) else None
 )
 @pytest.mark.parametrize("entry_point", ["load", "understand", "suggest"])
+@pytest.mark.parametrize("filename", ["aliases.yaml", "intents.yaml"])
 def test_a2_rejection_names_file_and_valid_rewrite_recovers(
-    tmp_path, products, case, document, entry_point
+    tmp_path, products, case, document, entry_point, filename
 ):
     good = _row()
-    path = _write(tmp_path, _document(good))
+    path = _write(tmp_path, _document(good), filename)
     _assert_public(tmp_path, good, products)
-    _write(tmp_path, document)
+    _write(tmp_path, document, filename)
     calls = {
         "load": lambda: load_knowledge(tmp_path),
         "understand": lambda: understand(ALIAS, products, tmp_path),
@@ -151,7 +156,7 @@ def test_a2_rejection_names_file_and_valid_rewrite_recovers(
     finally:
         # Recovery runs even when rejection assertions fail, without clearing caches.
         restored = _row("beta", "2026-11-23")
-        _write(tmp_path, _document(restored))
+        _write(tmp_path, _document(restored), filename)
         assert load_knowledge(tmp_path) == [restored]
         _assert_public(tmp_path, restored, products)
 

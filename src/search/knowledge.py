@@ -45,13 +45,21 @@ def _load(files: tuple) -> list[dict]:
         for row in data["entries"]:
             if not isinstance(row, dict) or _REQUIRED - row.keys():
                 raise ValueError(f"{filename}: incomplete sourced knowledge entry")
-            if row["type"] not in _RELATIONS or row["direction"] != "source_to_target":
-                raise ValueError(f"{filename}: unsupported relation or direction")
             if any(not isinstance(row[field], str) or not row[field] for field in _REQUIRED):
                 raise ValueError(f"{filename}: evidence fields must be nonempty strings")
-            date.fromisoformat(row["verified_on"])
-            if row["target"].split(":", 1)[0] not in {"group", "vendor", "family", "category"}:
-                raise ValueError(f"{filename}: untyped target")
+            if row["type"] not in _RELATIONS or row["direction"] != "source_to_target":
+                raise ValueError(f"{filename}: unsupported relation or direction")
+            try:
+                date.fromisoformat(row["verified_on"])
+            except ValueError as error:
+                raise ValueError(f"{filename}: invalid verified_on date") from error
+            namespace, separator, identity = row["target"].partition(":")
+            if (
+                namespace not in {"group", "vendor", "family", "category"}
+                or not separator
+                or not identity.strip()
+            ):
+                raise ValueError(f"{filename}: untyped target or empty target identity")
             rows.append(row)
     return rows
 

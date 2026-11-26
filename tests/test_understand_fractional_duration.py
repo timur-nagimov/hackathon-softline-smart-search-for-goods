@@ -199,8 +199,9 @@ def test_a2_long_unknown_numeric_text_does_not_stall(tmp_path):
     script = tmp_path / "unknown_numeric.py"
     script.write_text(
         "from search.understand import understand\n"
-        "result = understand('1.' * 150 + 'x', [])\n"
-        "assert 'duration_months' not in result.constraints\n"
+        "for query in ['1.' * 150 + 'x', '1.5e - ' * 60 + 'x', '1.5e' + ' -' * 150 + 'x']:\n"
+        "    result = understand(query, [])\n"
+        "    assert 'duration_months' not in result.constraints\n"
     )
     subprocess.run([sys.executable, str(script)], check=True, timeout=10)
 

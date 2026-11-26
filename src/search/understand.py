@@ -20,10 +20,12 @@ _COUNT = (
 )
 # Capture the complete number-like span, including malformed decimal syntax, so
 # neither version extraction nor a retry at its numeric suffix can invent a term.
+# Exponent markers and signs remain in that span across repetitions/whitespace;
+# the separate decimal validator alone decides whether the term is supported.
 _TERM = (
     r"(?<![\w.,/⁄+\-−])(?:на\s*)?"
     r"((?:[+\-−/⁄]+\s*)?(?:[.,]+\s*)?\d+"
-    r"(?:\s*[.,/⁄+\-−]+\s*\d+)*[.,/⁄+\-−]*(?:e[+\-−]?\d*)?)\s*"
+    r"(?:\s*[.,/⁄+\-−e](?:\s*\d+)?)*)\s*"
     r"(год(?:а|у|ов|ом|ами|ах)?|лет|месяц(?:а|ы|ев|у|ем|ами|ах)?|мес|years?|months?)\b"
 )
 _LICENSE_NOUN = r"(?:лиценз\w*|license)"

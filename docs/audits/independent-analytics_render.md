@@ -113,4 +113,8 @@ knowledge reports SPEC.md tests/fixtures` was empty after the audit tests.
 
 An unfiltered `bash scripts/check.sh` is awaiting the lead's scheduled slot under
 runner contention rule #3014. The targeted invocation above is not a full-suite
-pass. No new full-catalogue benchmark was launched.
+pass. Message #3074 records A-1328 starting a canonical suite on this same
+`nagimov-timur` runner. This audit did not overlap that run; messages #3078 and
+#3079 request a completion notification and scheduling decision. Full canonical
+validation remains an external prerequisite to submission. No new full-catalogue
+benchmark was launched.

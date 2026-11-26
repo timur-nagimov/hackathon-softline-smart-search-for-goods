@@ -1,0 +1,150 @@
+{
+  "checked_head": "0cb6dac26c1b87658023be96be8ab96ce15ee37a",
+  "commands": [
+    {
+      "command": [
+        "bash",
+        "scripts/install.sh"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Resolved 32 packages in 4ms\nChecked 31 packages in 4ms\n"
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/demo.sh",
+        "--smoke"
+      ],
+      "exit": 0,
+      "stdout": "Сценарий: сервер → винда → фыекф дштгч → astra linux\nHTTP/1.0 200 OK\nContent-Type: text/html; charset=utf-8\nContent-Length: 1329\n\n<!doctype html>\n<html lang=\"ru\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Умный поиск Softline</title>\n<style>\nbody {font: 18px/1.6 system-ui,sans-serif; max-width: 780px; margin: 8vh auto; padding: 24px;\n      color: #162b48; background: #f5f8fc}\nmain {background: white; padding: 32px; border-radius: 18px}\nh1 {line-height: 1.2} code {background: #edf2f8; padding: 3px 6px}\n</style>\n<main>\n<h1>Умный поиск товаров Softline</h1>\n<p>Прототип объяснимого поиска по каталогу программ и оборудования.</p>\n<p>Сейчас доступна стартовая страница проекта. Поиск и каталог подключаются следующим этапом.</p>\n<h2>Сценарий демонстрации</h2>\n<ol>\n<li>«сервер» — серверное оборудование.</li>\n<li>«винда», «антивирь», «фыекф дштгч» — понимание запроса и объяснение исправлений.</li>\n<li>«astra linux» — продукт, варианты лицензии и подтверждённые связи.</li>\n</ol>\n<p>Проверка проекта: <code>bash scripts/check.sh</code></p>\n</main>\n</html>\n\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/demo.sh",
+        "--port",
+        "not-a-port"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "usage: demo [-h] [--smoke] [--host HOST] [--port PORT]\ndemo: error: argument --port: invalid int value: 'not-a-port'\n"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "-m",
+        "search.build",
+        "tests/fixtures/feed_sample.xml"
+      ],
+      "exit": 0,
+      "stdout": "{\"products\": 348, \"variants\": 2263, \"products_by_type\": {\"софт\": 205, \"электроника\": 143}, \"source_bytes\": 4213999, \"source_sha256\": \"33f98a92f94d4fa871f8dc2ee99bbfda8f709eef32926c0d96cf9b1c2c99f678\", \"source\": \"/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1075-e2-a1/tests/fixtures/feed_sample.xml\", \"catalog_date\": \"2026-11-25 14:12\", \"elapsed_seconds\": 0.3387639579595998, \"peak_rss_bytes\": 62685184, \"fts_weights\": [0.0, 10.0, 5.0, 3.0, 2.0, 1.0]}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "-m",
+        "search.eval",
+        "--split",
+        "test"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1075-e2-a1/.venv/bin/python: No module named search.eval\n"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "-m",
+        "search.bench"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"schema_version\": 1,\n  \"measured_at\": \"2026-11-26T13:23:25.099144+00:00\",\n  \"method\": \"perf_counter_ns; sequential complete calls; nearest-rank p95; warmed process\",\n  \"machine\": {\n    \"platform\": \"macOS-26.6.2-arm64-arm-64bit-Mach-O\",\n    \"machine\": \"arm64\",\n    \"processor\": \"arm\",\n    \"python\": \"3.15.0 (main, Oct  9 2026, 11:16:41) [Clang 21.0.0 (clang-2100.3.34.2)]\"\n  },\n  \"catalogue\": {\n    \"path\": \"/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1075-e2-a1/data/index/products.json\",\n    \"sha256\": \"2e7c5762dcec25043ff1dfa635fc53862d6cf87865a8c4dce459f2a60e39d7dc\",\n    \"products\": 348,\n    \"variants\": 2263,\n    \"build_metadata\": {\n      \"products\": 348,\n      \"variants\": 2263,\n      \"products_by_type\": {\n        \"софт\": 205,\n        \"электроника\": 143\n      },\n      \"source_bytes\": 4213999,\n      \"source_sha256\": \"33f98a92f94d4fa871f8dc2ee99bbfda8f709eef32926c0d96cf9b1c2c99f678\",\n      \"source\": \"/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1075-e2-a1/tests/fixtures/feed_sample.xml\",\n      \"catalog_date\": \"2026-11-25 14:12\",\n      \"elapsed_seconds\": 0.3387639579595998,\n      \"peak_rss_bytes\": 62685184,\n      \"fts_weights\": [\n        0.0,\n        10.0,\n        5.0,\n        3.0,\n        2.0,\n        1.0\n      ]\n    }\n  },\n  \"knowledge_sha256\": {\n    \"aliases.yaml\": \"9ccb3701532c0864ff9ec465b3b7dcc0a46d486f950a27012579b3e8ba11dfbf\",\n    \"intents.yaml\": \"0b3410e37848a08a01c09200bb1d0112a6c4139c608e0250115e0b5a4bfa6d92\"\n  },\n  \"implementation_sha256\": {\n    \"suggest.py\": \"a59866f92cadfd3a8347c49c06f8ff1246666648e9b139dd7275a286a7e33a29\",\n    \"bench.py\": \"a6046920f6e5de2b7c52e3c1b86107f61cd0f61b2b5dde0f42beda5beb5e6648\"\n  },\n  \"config\": {\n    \"iterations\": 20,\n    \"warmup_rounds\": 2,\n    \"suggest_limit\": 8,\n    \"search_limit\": 10,\n    \"suggest_queries\": [\n      \"аст\",\n      \"фыек\",\n      \"каспер\",\n      \"криптоп\",\n      \"мдае\",\n      \"серв\",\n      \"а\",\n      \"m\",\n      \"kaspersjy\",\n      \"zzqx\",\n      \"max patrol vm\",\n      \"maxpatrol vm\"\n    ],\n    \"search_queries\": [\n      \"astra linux\",\n      \"Microsoft Office для дома и бизнеса\",\n      \"kaspersky small office security\",\n      \"крипто про csp 5.0\",\n      \"anydesk\",\n      \"кибер бэкап\",\n      \"сканер-вс\",\n      \"мтс\",\n      \"max patrol\",\n      \"365\",\n      \"сервер\",\n      \"антивирь\",\n      \"офис на 10 человек на линуксе\",\n      \"неизвестный товар zzqx\"\n    ]\n  },\n  \"suggest\": {\n    \"status\": \"measured\",\n    \"cold_first_call_ms\": 522.078834,\n    \"samples\": 240,\n    \"p50_ms\": 0.107875,\n    \"p95_ms\": 0.56125,\n    \"max_ms\": 0.615708,\n    \"mean_ms\": 0.16170429166666667,\n    \"per_query\": {\n      \"аст\": {\n        \"samples\": 20,\n        \"p50_ms\": 0.125417,\n        \"p95_ms\": 0.18875,\n        \"max_ms\": 0.197959,\n        \"mean_ms\": 0.13237505,\n        \"samples_ms\": [\n          0.126542,\n          0.107916,\n          0.09975,\n          0.1435,\n          0.155458,\n          0.136625,\n          0.18875,\n          0.1545,\n          0.197959,\n          0.149875,\n          0.124292,\n          0.102917,\n          0.106125,\n          0.107834,\n          0.114708,\n          0.10675,\n          0.155875,\n          0.119,\n          0.099,\n          0.150125\n        ]\n      },\n      \"фыек\": {\n        \"samples\": 20,\n        \"p50_ms\": 0.1035,\n        \"p95_ms\": 0.115834,\n        \"max_ms\": 0.117834,\n        \"mean_ms\": 0.10537085,\n        \"samples_ms\": [\n          0.101292,\n          0.100542,\n          0.101625,\n          0.104166,\n          0.104291,\n          0.103709,\n          0.115834,\n          0.109,\n          0.117834,\n          0.112542,\n          0.101791,\n          0.101666,\n          0.102625,\n          0.1025,\n          0.103459,\n          0.103541,\n          0.110208,\n          0.101584,\n          0.102375,\n          0.106833\n        ]\n      },\n      \"каспер\": {\n        \"samples\": 20,\n        \"p50_ms\": 0.066021,\n        \"p95_ms\": 0.079,\n        \"max_ms\": 0.080833,\n        \"mean_ms\": 0.06753945,\n        \"samples_ms\": [\n          0.065333,\n          0.062542,\n          0.062458,\n          0.068458,\n          0.070667,\n          0.064958,\n          0.080833,\n          0.070417,\n          0.078708,\n          0.079,\n          0.066709,\n          0.061791,\n          0.062833,\n          0.063416,\n          0.063583,\n          0.067417,\n          0.069,\n          0.063,\n          0.061291,\n          0.068375\n        ]\n      },\n      \"криптоп\": {\n        \"samples\": 20,\n        \"p50_ms\": 0.048604,\n        \"p95_ms\": 0.056583,\n        \"max_ms\": 0.057958,\n        \"mean_ms\": 0.0501937,\n        \"samples_ms\": [\n          0.048583,\n          0.047084,\n          0.047458,\n          0.051292,\n          0.053208,\n          0.048625,\n          0.057958,\n          0.052833,\n          0.056,\n          0.056583,\n          0.049542,\n          0.046667,\n          0.048375,\n          0.047083,\n          0.047459,\n          0.047709,\n          0.05325,\n          0.047666,\n          0.045791,\n          0.050708\n        ]\n      },\n      \"мдае\": {\n        \"samples\": 20,\n        \"p50_ms\": 0.0501875,\n        \"p95_ms\": 0.057334,\n        \"max_ms\": 0.061917,\n        \"mean_ms\": 0.0514458,\n        \"samples_ms\": [\n          0.05025,\n          0.048875,\n          0.048709,\n          0.051708,\n          0.053083,\n          0.049792,\n          0.056,\n          0.053083,\n          0.057334,\n          0.061917,\n          0.053083,\n          0.047916,\n          0.049375,\n          0.048834,\n          0.049583,\n          0.050125,\n          0.052125,\n          0.048542,\n          0.047416,\n          0.051166\n        ]\n      },\n      \"серв\": {\n        \"samples\": 20,\n        \"p50_ms\": 0.139854,\n        \"p95_ms\": 0.16,\n        \"max_ms\": 0.178167,\n        \"mean_ms\": 0.14322285,\n        \"samples_ms\": [\n          0.140125,\n          0.136166,\n          0.133625,\n          0.145708,\n          0.146791,\n          0.138167,\n          0.178167,\n          0.149708,\n          0.16,\n          0.155167,\n          0.139583,\n          0.132958,\n          0.13525,\n          0.140625,\n          0.13725,\n          0.13725,\n          0.147417,\n          0.136791,\n          0.131209,\n          0.1425\n        ]\n      },\n      \"а\": {\n        \"samples\": 20,\n        \"p50_ms\": 0.116875,\n        \"p95_ms\": 0.192375,\n        \"max_ms\": 0.201333,\n        \"mean_ms\": 0.12787705,\n        \"samples_ms\": [\n          0.114292,\n          0.109458,\n          0.108792,\n          0.130875,\n          0.128291,\n          0.114833,\n          0.192375,\n          0.137917,\n          0.201333,\n          0.138292,\n          0.117,\n          0.110292,\n          0.114375,\n          0.11675,\n          0.112958,\n          0.119042,\n          0.132083,\n          0.114,\n          0.108458,\n          0.136125\n        ]\n      },\n      \"m\": {\n        \"samples\": 20,\n        \"p50_ms\": 0.24454199999999998,\n        \"p95_ms\": 0.311958,\n        \"max_ms\": 0.334875,\n        \"mean_ms\": 0.2544292,\n        \"samples_ms\": [\n          0.242417,\n          0.229375,\n          0.230416,\n          0.267208,\n          0.260167,\n          0.232958,\n          0.334875,\n          0.275709,\n          0.311958,\n          0.267833,\n          0.238625,\n          0.226083,\n          0.236042,\n          0.246667,\n          0.232125,\n          0.267292,\n          0.269584,\n          0.237875,\n          0.232583,\n          0.248792\n        ]\n      },\n      \"kaspersjy\": {\n        \"samples\": 20,\n        \"p50_ms\": 0.5638540000000001,\n        \"p95_ms\": 0.599417,\n        \"max_ms\": 0.615708,\n        \"mean_ms\": 0.5703061,\n        \"samples_ms\": [\n          0.558833,\n          0.555833,\n          0.566958,\n          0.594791,\n          0.566417,\n          0.5545,\n          0.615708,\n          0.575583,\n          0.598583,\n          0.599417,\n          0.561458,\n          0.549417,\n          0.555458,\n          0.559083,\n          0.558542,\n          0.584916,\n          0.56625,\n          0.551208,\n          0.571917,\n          0.56125\n        ]\n      },\n      \"zzqx\": {\n        \"samples\": 20,\n        \"p50_ms\": 0.3475835,\n        \"p95_ms\": 0.398625,\n        \"max_ms\": 0.58625,\n        \"mean_ms\": 0.3642583,\n        \"samples_ms\": [\n          0.340958,\n          0.344167,\n          0.350084,\n          0.350458,\n          0.345083,\n          0.398166,\n          0.359292,\n          0.58625,\n          0.354834,\n          0.354791,\n          0.343833,\n          0.344959,\n          0.33975,\n          0.341041,\n          0.398625,\n          0.357583,\n          0.339875,\n          0.3395,\n          0.354167,\n          0.34175\n        ]\n      },\n      \"max patrol vm\": {\n        \"samples\": 20,\n        \"p50_ms\": 0.031521,\n        \"p95_ms\": 0.06275,\n        \"max_ms\": 0.191292,\n        \"mean_ms\": 0.04147915,\n        \"samples_ms\": [\n          0.030416,\n          0.031375,\n          0.030708,\n          0.03225,\n          0.040375,\n          0.191292,\n          0.032834,\n          0.06275,\n          0.038833,\n          0.029833,\n          0.029958,\n          0.029625,\n          0.02875,\n          0.033,\n          0.033209,\n          0.031667,\n          0.030833,\n          0.029541,\n          0.0325,\n          0.029834\n        ]\n      },\n      \"maxpatrol vm\": {\n        \"samples\": 20,\n        \"p50_ms\": 0.027625,\n        \"p95_ms\": 0.035125,\n        \"max_ms\": 0.105542,\n        \"mean_ms\": 0.031953999999999996,\n        \"samples_ms\": [\n          0.027958,\n          0.027958,\n          0.027625,\n          0.027625,\n          0.028,\n          0.105542,\n          0.028416,\n          0.0295,\n          0.035125,\n          0.031583,\n          0.026625,\n          0.027083,\n          0.026959,\n          0.026791,\n          0.026958,\n          0.02825,\n          0.026958,\n          0.026666,\n          0.027375,\n          0.026083\n        ]\n      }\n    }\n  },\n  \"search\": {\n    \"status\": \"unavailable\",\n    \"reason\": \"search.rank is not installed\"\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "-m",
+        "search.analytics"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1075-e2-a1/.venv/bin/python: No module named search.analytics\n"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "scripts/make_fixture.py",
+        "--validate",
+        "tests/fixtures/feed_sample.xml"
+      ],
+      "exit": 0,
+      "stdout": "(337, 2263)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "scripts/import_baseline.py",
+        "--help"
+      ],
+      "exit": 0,
+      "stdout": "usage: import_baseline.py [-h] --query QUERY --source-url SOURCE_URL\n                          --fetched-at FETCHED_AT --saved-by SAVED_BY\n                          [--cache CACHE] [--catalog CATALOG]\n                          path\n\nImport genuine manually saved HTML/JSON without making network requests.\n\npositional arguments:\n  path\n\noptions:\n  -h, --help            show this help message and exit\n  --query QUERY\n  --source-url SOURCE_URL\n  --fetched-at FETCHED_AT\n  --saved-by SAVED_BY\n  --cache CACHE\n  --catalog CATALOG     products.json for unique exact-name mapping\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "scripts/capture_baseline.py",
+        "--help"
+      ],
+      "exit": 0,
+      "stdout": "usage: capture_baseline.py [-h] (--query QUERY | --queries QUERIES)\n                           [--cache CACHE] [--catalog CATALOG]\n\nRobots-gated, dated website baseline. Unavailable is never an empty result.\n\noptions:\n  -h, --help         show this help message and exit\n  --query QUERY\n  --queries QUERIES  frozen CSV; only split=test rows\n  --cache CACHE\n  --catalog CATALOG  products.json for unique exact-name mapping\n",
+      "stderr": ""
+    }
+  ],
+  "facts": {
+    "fixture_sha256": "33f98a92f94d4fa871f8dc2ee99bbfda8f709eef32926c0d96cf9b1c2c99f678",
+    "fixture_bytes": 4213999,
+    "fixture_offers": 2263,
+    "fixture_categories": 337,
+    "manifest_fixture_sha256": "33f98a92f94d4fa871f8dc2ee99bbfda8f709eef32926c0d96cf9b1c2c99f678",
+    "corpus_rows": 635,
+    "corpus_splits": {
+      "dev": 466,
+      "test": 169
+    },
+    "corpus_sha256": "c8f7c5f369a0f205c0f1249d47795555e2fd85c5c251f5383abcd9296884239c"
+  }
+}

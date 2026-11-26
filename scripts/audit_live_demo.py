@@ -330,12 +330,21 @@ def run(index, out):
                         page.goto(origin)
                         query = page.locator("#query")
 
-                        def search(q, query=query, page=page, payloads=payloads):
+                        def observed_payload(key, page=page, payloads=payloads):
+                            deadline = time.monotonic() + 30
+                            while key not in payloads:
+                                if time.monotonic() > deadline:
+                                    raise RuntimeError(f"Observer did not capture {key}")
+                                page.wait_for_timeout(50)
+                            return payloads[key]
+
+                        def search(q, query=query, page=page, observed_payload=observed_payload):
                             query.fill(q)
                             started = time.monotonic()
                             query.press("Enter")
                             expect(page.locator("#status")).to_contain_text(f"«{q}» ·")
-                            return payloads[("/search", q, "smart")], time.monotonic() - started
+                            payload = observed_payload(("/search", q, "smart"))
+                            return payload, time.monotonic() - started
 
                         query.fill("а")
                         expect(page.locator("#suggestions")).to_be_visible()
@@ -470,7 +479,7 @@ def run(index, out):
                                 "layout": layout,
                                 "query": query.input_value(),
                                 "status": page.locator("#status").inner_text(),
-                                "baseline": payloads[("/search", "astra linux", "site")][
+                                "baseline": observed_payload(("/search", "astra linux", "site"))[
                                     "baseline"
                                 ],
                             }
@@ -516,6 +525,7 @@ def main():
         args.render_evidence.with_name("report.md").write_text(render_report(data))
     else:
         data = run(args.index, args.out)
+    data["summary"] = summarize(data)
     print(json.dumps({"summary": data["summary"], "error": data.get("error")}))
     return 0 if data["summary"]["complete"] else 1
 

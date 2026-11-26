@@ -928,7 +928,120 @@ def understand(
     An edition inside a platform clause is retained separately as constraints.os_edition.
     Cyrillic edition spellings retain mechanical transliteration, without equating plans.
     """
-    return _understand(query, products, knowledge_dir)
+    positive, exclusions, sources = _scoped_negations(query, products, knowledge_dir)
+    result = _understand(positive, products, knowledge_dir)
+    result.normalized = normalize(query)
+    if exclusions:
+        result.constraints["excluded_entities"] = exclusions
+        result.sources.extend(source for source in sources if source not in result.sources)
+    return result
+
+
+_NEGATION = re.compile(r"\b(?:не|без|not|without)\s+", re.IGNORECASE)
+
+
+def is_excluded(product: Product, excluded_entities: list[dict]) -> bool:
+    """Match resolved retrieval selectors; never infer exclusions from free text."""
+    for entity in excluded_entities:
+        kind, target = entity.get("kind"), entity.get("target")
+        if kind == "product" and target == product.product_key:
+            return True
+        if kind == "vendor" and isinstance(target, str) and (
+            _vendor_key(target) == _vendor_key(product.vendor)
+        ):
+            return True
+        if kind == "category" and isinstance(target, dict) and (
+            product.product_key in target.get("product_keys", [])
+        ):
+            return True
+    return False
+
+
+def positive_query(query: str, excluded_entities: list[dict]) -> str:
+    """Remove exactly resolved negative spans, preserving raw positive syntax."""
+    for entity in excluded_entities:
+        query = query.replace(entity["matched"], " ")
+    return query
+
+
+def _scoped_negations(query: str, products: Sequence[Product], knowledge_dir: str | Path):
+    markers = list(_NEGATION.finditer(query))
+    if not markers:
+        return query, [], []
+    # Vocabulary is consulted only for explicit negative syntax. No fuzzy, layout,
+    # transliteration or substring repair can create an exclusion.
+    rows = load_knowledge(knowledge_dir)
+    definitions = {}
+    for row in rows:
+        if row["target"].startswith("category:") and "product_type" in row:
+            previous = definitions.get(row["target"])
+            if previous is None or (previous.get("vendor") and not row.get("vendor")):
+                definitions[row["target"]] = row
+    vocabulary = {}
+    category_keys = {}
+    for product in products:
+        for category in product.category_path:
+            category_keys.setdefault(category, set()).add(product.product_key)
+
+    def add(phrase, kind, target, source=None, priority=0):
+        phrase = normalize(phrase)
+        if phrase:
+            item = (priority, kind, target, source)
+            entries = vocabulary.setdefault(phrase, [])
+            if item not in entries:
+                entries.append(item)
+
+    for product in products:
+        add(product.name, "product", product.product_key, priority=3)
+        for name in _vendor_forms(product):
+            add(name, "vendor", product.vendor, priority=2)
+        if product.vendor_url:
+            url = urlsplit(product.vendor_url)
+            slug = normalize(unquote(url.path.rstrip("/").rsplit("/", 1)[-1]))
+            # A vendor-page slug is corroborated by its own product brand, even
+            # when the legal vendor is in another script (Kaspersky / Касперского).
+            if url.scheme in {"http", "https"} and url.netloc and slug and (
+                normalize(product.name).startswith(slug + " ")
+            ):
+                add(slug, "vendor", product.vendor, priority=2)
+    for category, keys in category_keys.items():
+        add(category, "category", {"product_keys": sorted(keys)}, priority=1)
+    for row in rows:
+        if row["type"] not in {"alias", "slang"}:
+            continue
+        for entity in _resolve(row, products, definitions):
+            kind = entity["kind"]
+            target = (entity["product_key"] if kind == "product" else entity["vendor"]
+                      if kind == "vendor" else {"product_keys": entity["product_keys"]})
+            add(row["source"], kind, target, evidence(row))
+    exclusions, sources = [], []
+    for marker in markers:
+        tail = query[marker.end():]
+        if re.match(r"(?:только|only)\b", tail, re.IGNORECASE):
+            continue
+        best = None
+        # Match complete token prefixes only, longest first. Stop at punctuation
+        # clause boundaries; decimal points and identity hyphens stay available.
+        boundary = re.search(r"[,;!?\n]", tail)
+        clause = tail[:boundary.start()] if boundary else tail
+        for end in re.finditer(r"\S+(?=\s|$)", clause):
+            phrase = normalize(clause[:end.end()])
+            if phrase in vocabulary:
+                best = (end.end(), vocabulary[phrase])
+        if best is None:
+            continue
+        length, selectors = best
+        priority = max(item[0] for item in selectors)
+        matched = query[marker.start():marker.end() + length]
+        for weight, kind, target, source in selectors:
+            if weight != priority:
+                continue
+            exclusion = {"kind": kind, "target": target, "matched": matched}
+            if exclusion not in exclusions:
+                exclusions.append(exclusion)
+            if source and source not in sources:
+                sources.append(source)
+    return positive_query(query, exclusions), exclusions, sources
 
 
 def _understand(
@@ -964,6 +1077,11 @@ def _understand(
             # A vendor-specific expression must not narrow every expression for the category.
             if previous is None or (previous.get("vendor") and not row.get("vendor")):
                 definitions[row["target"]] = row
+    # English category terminology is also present in catalogue suite identities.
+    # Keep the generic workplace category separate from Microsoft Office families.
+    office = definitions.get("category:office-suites")
+    if office:
+        rows = [*rows, {**office, "source": "office"}, {**office, "source": "office suites"}]
     entity_text = _entity_text(interpreted)
     identity = _identity(entity_text)
     edition = result.constraints.get("edition")

@@ -127,3 +127,47 @@ def test_a2_corrected_identity_and_software_version(genuine, query):
         "group:121231" if query.startswith("фыекф") else "group:22268")
     if "5.0" in query:
         assert result.constraints["version"] == "5.0"
+
+
+@pytest.mark.parametrize("query", ["Quartz Editor without Violet Editor",
+                                  "Quartz Editor не Violet Editor"])
+def test_a2_negative_product_cannot_become_positive_entity(neutral, query):
+    products, _ = neutral
+    result = understand(query, products)
+    assert {e.get("product_key") for e in result.entities} == {products[0].product_key}
+    assert result.constraints["excluded_entities"] == [{
+        "kind": "product", "target": products[1].product_key,
+        "matched": query[query.index("without"):] if "without" in query else "не Violet Editor",
+    }]
+
+
+def test_a2_fts_uses_only_positive_spans(neutral, monkeypatch):
+    import search.rank as rank
+
+    products, index = neutral
+    calls = []
+    original = rank._fts
+
+    def observe(query, directory):
+        calls.append(query)
+        return original(query, directory)
+
+    monkeypatch.setattr(rank, "_fts", observe)
+    search("Quartz Editor without Violet Editor", products, index)
+    assert len(calls) == 1 and normalize(calls[0]) == "quartz editor"
+
+
+def test_a3_retrieval_metadata_is_not_sku_evidence(neutral):
+    from search.rank import _constraint_status
+
+    products, _ = neutral
+    constraints = understand("Quartz Editor without Southwind Labs", products).constraints
+    assert _constraint_status(products[0].variants[0], constraints) == {}
+
+
+@pytest.mark.parametrize("suffix", ["не только Southwind Labs", "not only Southwind Labs"])
+def test_a2_nonexclusive_negative_syntax_keeps_original_positive_behavior(neutral, suffix):
+    products, index = neutral
+    response = search("Quartz Editor " + suffix, products, index)
+    assert len(response["results"]) == len(products)
+    assert {c["product_key"] for c in response["results"]} == {p.product_key for p in products}

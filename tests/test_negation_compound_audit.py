@@ -39,16 +39,18 @@ def totals(rows):
             "status": "unavailable" if not rows else "fail" if failing else "pass"}
 
 
-def case(query, *, key=None, server=False, vendor=None, antivirus=False, constraints=None):
+def case(query, *, key=None, server=False, vendor=None, antivirus=False,
+         excluded_type=None, constraints=None):
     return {
         "query": query, "key": key, "server": server, "excluded_vendor": vendor,
         "excluded_antivirus": antivirus, "constraints": constraints or {},
+        "excluded_type": excluded_type,
     }
 
 
 CASES = [
-    case("сервер, не ПО", server=True),
-    case("сервер без программного обеспечения", server=True),
+    case("сервер, не ПО", server=True, excluded_type="софт"),
+    case("сервер без программного обеспечения", server=True, excluded_type="софт"),
     case("office without Microsoft", vendor=MICROSOFT),
     case("офис без Microsoft", vendor=MICROSOFT),
     case("сервер, не антивирус", server=True, antivirus=True),
@@ -134,6 +136,8 @@ def violations(spec, response, products):
             continue
         if spec["excluded_vendor"] and product.vendor == spec["excluded_vendor"]:
             errors.append(f"excluded vendor displayed: {key}")
+        if spec["excluded_type"] and product.product_type == spec["excluded_type"]:
+            errors.append(f"excluded product type displayed: {key}")
         if spec["excluded_antivirus"] and any(
             part.startswith("Антивирусы для") for part in product.category_path
         ):
@@ -296,4 +300,6 @@ def capture():
 
 
 if __name__ == "__main__":
-    print(json.dumps(capture(), ensure_ascii=False, indent=2))
+    report = capture()
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    raise SystemExit(0 if report["status"] == "pass" else 1)

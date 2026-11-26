@@ -1,0 +1,16 @@
+{
+  "dependencies": [
+    {
+      "run": [
+        "bash",
+        "scripts/install.sh"
+      ],
+      "when": [
+        "scripts/install.sh",
+        "pyproject.toml",
+        "uv.lock"
+      ]
+    }
+  ],
+  "check": "bash scripts/check.sh"
+}

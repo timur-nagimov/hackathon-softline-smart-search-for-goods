@@ -110,16 +110,22 @@
     if (product.caveats) node.append(el('p', Array.isArray(product.caveats) ? product.caveats.join('; ') : product.caveats, 'reason'));
     if (product.caveat) node.append(el('p', product.caveat, 'reason'));
     evidence(node, product);
+    const badgeNodes = [];
     for (const badge of product.badges || []) {
       const badgeNode = el('div', badge.label, 'badge');
       if (badge.conditions) badgeNode.append(el('p', typeof badge.conditions === 'string' ? badge.conditions : JSON.stringify(badge.conditions)));
-      evidence(badgeNode, badge); node.append(badgeNode);
+      evidence(badgeNode, badge); node.append(badgeNode); badgeNodes.push([badgeNode, badge]);
     }
     const variants = product.variants || [];
     const details = el('div', undefined, 'parameters'), amount = el('p', undefined, 'price');
     const linkSlot = el('div', undefined, 'product-link');
     function selectVariant(variant) {
       const selected = variant || product;
+      // The API verified badges for its selected SKU. Do not carry those claims
+      // onto a different licence without matching SKU evidence.
+      badgeNodes.forEach(([badgeNode, badge]) => {
+        badgeNode.hidden = Boolean(variant && variant.sku !== product.selected_sku && badge.sku !== variant.sku);
+      });
       imageSlot.replaceChildren(picture(selected.picture || product.picture, product.name));
       amount.textContent = price(selected.price, selected.currency);
       details.textContent = (selected.params || []).map(p => `${p.name}: ${p.value}${p.unit ? ` ${p.unit}` : ''}`).join('\n');
@@ -199,7 +205,9 @@
     if (event.key === 'Escape') { cancelSuggestions(); return; }
     if (!choices.length) return;
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      event.preventDefault(); markChoice((active + (event.key === 'ArrowDown' ? 1 : choices.length - 1) + choices.length) % choices.length);
+      event.preventDefault();
+      markChoice(active < 0 ? (event.key === 'ArrowDown' ? 0 : choices.length - 1)
+        : (active + (event.key === 'ArrowDown' ? 1 : choices.length - 1)) % choices.length);
     } else if (event.key === 'Enter' && active >= 0) { event.preventDefault(); choose(active); }
   });
   input.addEventListener('blur', closeSuggestions);

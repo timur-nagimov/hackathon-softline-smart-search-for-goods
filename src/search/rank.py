@@ -165,7 +165,8 @@ def _user_capacity(variant: Variant) -> tuple[int, int] | None:
             continue
         value = p["value"].casefold().strip()
         match = re.fullmatch(
-            r"(?:(от|до)\s+)?(\d+)(?:\s*(?:[-–—]|до)\s*(\d+))?", value
+            r"(?:(от|до)\s+)?(\d+)(?:\s*(?:[-–—]|до)\s*(\d+))?"
+            r"(?:\s*(?:users?|пользовател(?:ь|я|ей|и)|человек(?:а)?)\.?)?", value
         )
         if not match or int(match[2]) <= 0:
             # A nonempty placeholder/customer type cannot suppress title proof.

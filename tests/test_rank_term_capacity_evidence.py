@@ -276,3 +276,80 @@ def test_synthetic_noninteger_seat_metadata_cannot_certify_integer_suffix(value)
         "Synthetic Ledger", [parameter("Users", value)], "для 13 пользователей"
     )
     assert card["constraint_status"] == {"users": "unknown"}
+
+
+@pytest.mark.parametrize(
+    "field,value,unit",
+    [("Users", "7 users", None), ("Users", "7 user", None),
+     ("К-во пользователей до", "7 пользователей", None),
+     ("Количество пользователей", "7 пользователя", None),
+     ("Users", "7", "users")],
+)
+@pytest.mark.parametrize("with_correct_variant", [True, False])
+def test_synthetic_numeric_seat_units_retain_conflict_and_variant_selection(
+    field, value, unit, with_correct_variant
+):
+    bad = Variant(
+        "bad", "Synthetic Ledger на 13 пользователей", "https://example.test/bad",
+        price=1, available=True, params=[parameter(field, value, unit)],
+    )
+    correct = Variant(
+        "correct", "Synthetic Ledger на 13 пользователей", "https://example.test/correct",
+        price=100,
+    )
+    product = Product("synthetic:ledger", "Synthetic Ledger", variants=[bad])
+    if with_correct_variant:
+        product.variants.append(correct)
+    card = search("Synthetic Ledger для 13 пользователей", [product])["results"][0]
+    assert card["selected_sku"] == ("correct" if with_correct_variant else "bad")
+    assert card["constraint_status"] == {"users": "match" if with_correct_variant else "conflict"}
+    assert card["price"] == (100 if with_correct_variant else 1)
+    if not with_correct_variant:
+        assert "users (conflict)" in card["explanation"]
+
+
+@pytest.mark.parametrize(
+    "value", ["13 users", "13 USER", "13users", "13 пользователь", "13 пользователя",
+              "13 пользователей", "13 человек", "13 человека", "13 users."],
+)
+def test_synthetic_explicit_seat_unit_suffix_proves_capacity_without_title_count(value):
+    card = synthetic_card("Synthetic Ledger", [parameter("Users", value)], "для 13 пользователей")
+    assert card["constraint_status"] == {"users": "match"}
+    card = synthetic_card("Synthetic Ledger", [parameter("Users", value)], "для 17 пользователей")
+    assert card["constraint_status"] == {"users": "conflict"}
+
+
+@pytest.mark.parametrize("value", ["7-17 users", "от 7 до 17 пользователей", "7–17 человек"])
+@pytest.mark.parametrize("requested,status", [(6, "conflict"), (13, "match"), (18, "conflict")])
+def test_synthetic_seat_unit_range_preserves_both_bounds(value, requested, status):
+    card = synthetic_card(
+        "Synthetic Ledger", [parameter("Users", value)], f"для {requested} пользователей"
+    )
+    assert card["constraint_status"] == {"users": status}
+
+
+def test_synthetic_seat_suffix_preserves_upper_bound_semantics():
+    card = synthetic_card(
+        "Synthetic Ledger", [parameter("К-во пользователей до", "17 пользователей")],
+        "для 13 пользователей",
+    )
+    assert card["constraint_status"] == {"users": "match"}
+
+
+def test_synthetic_repeated_unit_seat_parameters_cannot_hide_contradictions():
+    params = [parameter("Users", "7 users"), parameter("Users", "13 users"),
+              parameter("Пользователь", "Юрлицо")]
+    for ordered in (params, params[::-1]):
+        card = synthetic_card(
+            "Synthetic Ledger на 13 пользователей", ordered, "для 13 пользователей"
+        )
+        assert card["constraint_status"] == {"users": "conflict"}
+
+
+@pytest.mark.parametrize(
+    "value", [".13 users", "0,13 пользователей", "1/13users", "13 usergroup", "13 devices",
+              "Юрлицо 13", "13 users plus 7 users"],
+)
+def test_synthetic_seat_suffix_parser_does_not_accept_unbounded_numeric_fragments(value):
+    card = synthetic_card("Synthetic Ledger", [parameter("Users", value)], "для 13 пользователей")
+    assert card["constraint_status"] == {"users": "unknown"}

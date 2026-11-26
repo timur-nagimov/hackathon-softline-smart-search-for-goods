@@ -39,5 +39,19 @@ SHA-256 values are independently recomputed in the tests.
 
 The production fix and regression tests were committed as `159b7b8`, then
 `origin/main` at `4dc5c05` was merged before the required canonical check.
-The full check is queued on R1001 under standing rule #3014; its result must be
-recorded before submission.
+On resume, current `origin/main` at `b999d8d` was merged as
+`c243c581c428c9cdeb5247b081cb75765ad13926`. At that revision the focused command
+above passed again: **174 passed**, one existing warning, in 12.90 seconds;
+scoped ruff also passed. These results used the unchanged code, tests and inputs
+at that revision; this evidence update is documentation only.
+
+The resumed workspace lacked installed development tools. The canonical command
+exited 1 in 0.04 seconds because `ruff` could not be spawned, before any lint or
+tests executed. `bash scripts/install.sh --offline` then installed the committed
+lock and development tools successfully without configuration changes.
+
+The resumed hostname `10.211.59.139-vpn.dhcp.yndx.net` is R1002, so the previous
+R1001 admission does not apply. Lead messages #3254/#3262 require waiting for an
+explicit R1002 slot after T-1232 and the T-1323 diagnostic, before T-1322. No full
+suite is running and no canonical retry was made. The full check remains
+unverified and must complete before submission.

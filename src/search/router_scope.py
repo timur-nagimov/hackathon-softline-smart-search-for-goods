@@ -80,6 +80,11 @@ def router_evidence(product: Product) -> dict:
                 is_router = bool(_ROUTER_CATEGORY.fullmatch(value))
                 record(field, param["value"], "" if is_router else "device_type_unconfirmed")
                 corroborated |= is_router
+            elif key in {"модель", "модель устройства", "model"}:
+                # A model label is useful only when it identifies this original
+                # title, not some compatible router mentioned elsewhere.
+                matches = bool(value) and f" {value} " in f" {_normal(variant.name)} "
+                record(field, param["value"], "" if matches else "model_unconfirmed")
 
     for field, title in titles:
         normalized = _normal(title)

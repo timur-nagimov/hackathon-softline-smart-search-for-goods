@@ -167,6 +167,19 @@ def test_a1_a2_synthetic_device_type_can_corroborate_but_not_override_category()
     assert not router_evidence(product)["complete"]
 
 
+@pytest.mark.parametrize("model", ["", "unknown", "другое или отсутствует", "R901", "R90"])
+def test_a2_synthetic_unknown_or_conflicting_explicit_model(model):
+    product = synthetic()
+    product.variants[0].params = [{"name": "Модель", "value": model, "unit": None}]
+    assert "model_unconfirmed" in router_evidence(product)["exclusions"]
+
+
+def test_a1_synthetic_consistent_explicit_model_is_supported():
+    product = synthetic()
+    product.variants[0].params = [{"name": "Модель", "value": "R900", "unit": None}]
+    assert router_evidence(product)["complete"]
+
+
 @pytest.mark.parametrize("original", ["", "NovelMaker R901 Router", "Router R900 module"])
 @pytest.mark.parametrize("where", ["variant", "raw"])
 def test_a2_synthetic_conflicting_original_model_or_empty_identity(original, where):
@@ -180,7 +193,12 @@ def test_a2_synthetic_conflicting_original_model_or_empty_identity(original, whe
 
 def test_a2_all_source_rows_and_fixture_remain_unchanged_and_evidence_detached(source_rows):
     products = [from_source(r) for r in source_rows]
-    products += parse_feed(ROOT / "tests/fixtures/feed_sample.xml")
+    fixture_products = parse_feed(ROOT / "tests/fixtures/feed_sample.xml")
+    # Source parser entry point: exactly the genuine TL-MR3020 is a router.
+    # All other fixture server/switch/software/accessory identities remain false.
+    assert {v.sku for p in fixture_products if router_evidence(p)["complete"]
+            for v in p.variants} == {"84937"}
+    products += fixture_products
     before = deepcopy([p.to_dict() for p in products])
     for product in products:
         result = router_evidence(product)

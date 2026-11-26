@@ -54,6 +54,14 @@ have different eligibility rules and are outside this audit.
 
 ## Result and diagnosis
 
+The final run includes merged `origin/main` **fa65a38**, including T-1051 and
+T-1071, at audit merge commit `b9ccabd5f40f6395639786cc1f662c384301f0b1`.
+The initial merged implementation was replayed twice before that merge; the final
+replay keeps the same 48 mismatched queries and the same intent confusion matrix.
+T-1051 correctly narrows four Windows Server mismatch payloads from 36 products
+to four OS products in raw category `2050`; that scope improvement does not change
+their literal intent labels. The exact mismatch table below uses the final scopes.
+
 Public replay matches **418/466 = 0.8969957081545065**, with **48 mismatches**.
 At least 420 correct predictions would be needed for 0.90 on this denominator.
 That arithmetic does not justify turning two ambiguous labels into product fixes.
@@ -153,9 +161,10 @@ current faulty results are correct. There are no intentionally failing/xfail tes
 T-1051 already owns absent-edition preservation, Office365 incidental membership,
 and Windows Server source/prefix scope. Its owner confirmed in message #1446
 that P, F and punctuation loss L are outside the current correction/edition fix.
-The Windows Server rows below additionally show its already-open scope pollution
-(36 Microsoft products from five functional categories); request no duplicate fix
-for that scope. An explicit corrected Standard identity remains a separate F/M
+The baseline Windows Server rows showed its already-open scope pollution
+(36 Microsoft products from five functional categories); the final merged replay
+confirms that scope is fixed. Request no duplicate fix for it. An explicit
+corrected Standard identity remains a separate F/M
 diagnostic from the broad category's membership. Office365/Common Edition is not
 a new error family found by this dev audit.
 
@@ -181,6 +190,9 @@ belongs in ambiguity A because a genuinely identically named product exists.
 Lead was sent confirmed genuine-key P/F repros in #1455 and L plus T/M convention
 evidence in #1456 for a separately owned follow-up after T-1051. This task changes
 no production modules, shared wiring, knowledge YAML, or frozen data.
+Lead confirmed those two sequential follow-up assignments in #1460: P/F identity
+preservation, then L punctuation-key recovery after T-1051/T-1071. No speculative
+NAS/domestic-OS/transliteration-convention change was assigned.
 
 ## Exact mismatches
 
@@ -208,12 +220,12 @@ Full key lists and raw category paths are emitted by the replay JSON.
 | 15 / q-5b9c3ab3745f51c0 | `rb,th ,'rfg cnfhn` | product; group:444870 | unknown; — | L |
 | 16 / q-5cb3df0276b4e412 | `rjl ,tpjgfcyjcnb: оштт-сдшуте lkz gjlrk.xtybz r afe «ukfdujc'rcgthnbpf»` | product; group:100033 | unknown; — | L |
 | 17 / q-620ad521df123d52 | `virtualnaya laboratoriya obschey fiziki: termodinamika i molekulyarnaya fizika` | product; group:436801 | unknown; — | T |
-| 18 / q-637b72b69243a23a | `поерационная система microsoft windows server standard` | product; group:161664 | software_category; category:server-software; raw 1140,769,369,3550,2050; 36 keys | F |
-| 19 / q-6608167fd131ae77 | `operatsionnaya sistema microsoft windows server standard` | product; group:161664 | software_category; category:server-software; raw 1140,769,369,3550,2050; 36 keys | F |
+| 18 / q-637b72b69243a23a | `поерационная система microsoft windows server standard` | product; group:161664 | software_category; category:server-software; raw 2050; 4 keys | F |
+| 19 / q-6608167fd131ae77 | `operatsionnaya sistema microsoft windows server standard` | product; group:161664 | software_category; category:server-software; raw 2050; 4 keys | F |
 | 20 / q-6db2ad34fbb190fd | `каспер` | product; group:3761 | vendor; vendor:Лаборатория Касперского | A |
 | 21 / q-7433aa089b89b238 | `microsoft windows 11 pro (professionalnaya)` | product; group:286676 | software_category; category:windows-os; raw 2050,445047; 11 keys | F |
 | 22 / q-750b6314a6ad0f87 | `цена Технософт ПВ-Безопасность для Windows 3.X` | product; group:64086 | vendor; vendor:Технософт | P |
-| 23 / q-7c2a02d1abb9074e | `windows server` | product; group:161664 | software_category; category:server-software; raw 1140,769,369,3550,2050; 36 keys | A |
+| 23 / q-7c2a02d1abb9074e | `windows server` | product; group:161664 | software_category; category:server-software; raw 2050; 4 keys | A |
 | 24 / q-817b396c0580149b | `дб «гранд-стройматериалы»` | product; group:413851 | vendor; vendor:Гранд | F |
 | 25 / q-820cc58495be201b | `зщыепкуы зкщ сукешашув (acn'r)` | product; group:69455 | unknown; — | L |
 | 26 / q-883c0915e7c7ed07 | `крипто про` | product; group:22268 | vendor; vendor:КриптоПро | A |
@@ -228,7 +240,7 @@ Full key lists and raw category paths are emitted by the replay JSON.
 | 35 / q-d0de8ae5fba48cfc | `oslarwinds server & application monitor 6` | product; group:17176 | hardware_category; category:servers; raw 86563,87268; 20 keys | F |
 | 36 / q-d33c8ed4d25c5434 | `Акронис-Инфозащита` | product; group:173614, group:173615, group:442025, group:444870 | vendor; vendor:Киберпротект | A |
 | 37 / q-d541a1a07f8cee89 | `лицензия Технософт ПВ-Безопасность для Windows 3.X` | product; group:64086 | vendor; vendor:Технософт | P |
-| 38 / q-d7fa585e1441cec2 | `jgthfwbjyyfz cbcntvf ьшскщыщае цштвщцы ыукмук ыефтвфкв` | product; group:161664 | software_category; category:server-software; raw 1140,769,369,3550,2050; 36 keys | M |
+| 38 / q-d7fa585e1441cec2 | `jgthfwbjyyfz cbcntvf ьшскщыщае цштвщцы ыукмук ыефтвфкв` | product; group:161664 | software_category; category:server-software; raw 2050; 4 keys | M |
 | 39 / q-da0ef5dcf6c62181 | `Webinar` | product; group:414326, group:447242, group:447243 | vendor; vendor:МТС Линк | A |
 | 40 / q-db5666741d742588 | `rb,th ,'rfg cnfylfhnyfz htlfrwbz` | product; group:173614 | unknown; — | L |
 | 41 / q-e30908c39edd6815 | `vnc kbyr щзешьгь 30` | product; group:414326 | vendor; vendor:МТС Линк | M |
@@ -265,3 +277,33 @@ and all 48 mismatch payloads.
 | knowledge/relations.yaml | `470745eaa3bd94439ae566027aa0950e7a5b85cf423f587140c1c26828c715d3` |
 | uv.lock | `586800279ba9475ea1276fdac4a231f1fcac5dffeb5718dc7ec0886235257ead` |
 | tests/test_dev_intent_boundaries.py | `d49513c8187bc86005d0ca2e0e1c20058923f49d46f905f5350b46e4b0ac4039` |
+
+## Final merged verification
+
+Final replay: `uv run --offline --no-sync python tests/test_dev_intent_boundaries.py`,
+at commit `b9ccabd5f40f6395639786cc1f662c384301f0b1`.
+It independently reverified the owned feed and index and ran all 466 frozen dev
+rows through public `understand()`: 418 correct, 48 mismatches, accuracy
+0.8969957081545065. No mismatch was added or removed compared with baseline.
+Source/index/corpus/dev-row/knowledge/lock/audit-runner hashes remain exactly as
+in the baseline provenance table. The two changed implementation hashes are:
+
+| Artifact | Final SHA256 |
+| --- | --- |
+| src/search/understand.py | `673d87268a5b4c66f86675ace89076bf7a2d812cc3b3b51bfff681d3facbc63c` |
+| src/search/normalize.py | `158ff1fe255339bbc3e517c82f772dc1cb66d99b15110d2efb1522f6041a224c` |
+
+The final Windows Server scope, shared by table rows 18, 19, 23 and 38, is
+`group:161826, group:161664, group:281974, group:294539`, raw category `2050`.
+The other 44 mismatch payloads are unchanged. All eleven isolated synthetic
+probe payloads are unchanged, including the three confirmed faulty boundaries
+and their passing controls.
+
+Validation after the required main merge: `bash scripts/check.sh` passed Ruff
+and **711 tests** in 21.99 seconds, including all ten owned tests.
+Read the whole two-file diff against the contract and `origin/main`;
+`git diff --check` passed. No shared wiring was necessary.
+
+Remaining product work belongs to the separately assigned identity/layout
+follow-ups. T-1012 owns final integrated metrics and heldout reporting; this dev
+audit provides neither a heldout score nor a revised-label score.

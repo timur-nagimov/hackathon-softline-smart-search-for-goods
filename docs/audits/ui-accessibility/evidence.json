@@ -1,0 +1,117 @@
+{
+  "date": "2026-11-26T12:56:17Z",
+  "revision": "4e48c6721a386dffb61492ae78125c4e40353424",
+  "fixture": "SYNTHETIC HTTP responses; no ranking, API or website claims",
+  "main_revision": "a9aff1d60e75309500650e0f91aa981ff1a4535f",
+  "asset_revision": "f3564e5da3c559639131efb983a97160bf348f7a",
+  "observations": {
+    "input_focus": {
+      "outline": "rgb(41, 103, 172) solid 3px",
+      "visible": true
+    },
+    "groups": [
+      "ЗапросыSYNTHETIC query <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script><img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>",
+      "КатегорииSYNTHETIC category",
+      "ПродуктыНет фотоSYNTHETIC product 0 <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>Цена по запросу<img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>Нет фотоSYNTHETIC product 1 <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>Цена по запросу<img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>Нет фотоSYNTHETIC product 2 <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>Цена по запросу<img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>Нет фотоSYNTHETIC product 3 <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>Цена по запросу<img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>Нет фотоSYNTHETIC product 4 <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>Цена по запросу<img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>Нет фотоSYNTHETIC product 5 <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>Цена по запросу<img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>Нет фотоSYNTHETIC product 6 <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>Цена по запросу<img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>Нет фотоSYNTHETIC product 7 <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>Цена по запросу<img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>Нет фотоSYNTHETIC product 8 <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>Цена по запросу<img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>Нет фотоSYNTHETIC product 9 <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>Цена по запросу<img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>Нет фотоSYNTHETIC product 10 <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>Цена по запросу<img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>Нет фотоSYNTHETIC product 11 <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>Цена по запросу<img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>",
+      "Режим поиска Наш поиск Как сейчас на сайте"
+    ],
+    "escape_query": "",
+    "selection_focus_retained": true,
+    "select_names": [
+      "Вариант лицензии / комплектации",
+      "Вариант лицензии / комплектации",
+      "Вариант лицензии / комплектации",
+      "Вариант лицензии / комплектации"
+    ],
+    "select_focus": "rgb(41, 103, 172) solid 3px",
+    "select_keyboard_value": "0",
+    "select_change_method": "Playwright select_option fallback",
+    "same_query_toggle": true,
+    "desktop_cache_inert": true,
+    "clear_after_error_status_class": "error",
+    "error_empty_loading_unavailable": "verified",
+    "mobile_last_option": {
+      "x": 19,
+      "y": 628.453125,
+      "width": 322,
+      "height": 151.953125
+    },
+    "mobile_overflow_elements": [],
+    "mobile_width": 441,
+    "mobile_overflow_text": [
+      {
+        "tag": "H2",
+        "cls": "",
+        "text": "SYNTHETIC section <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>"
+      }
+    ],
+    "inert_attack": "<img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>",
+    "page_errors": []
+  },
+  "origin": "http://127.0.0.1:58359",
+  "browser": "148.0.7778.96",
+  "browser_closed": true,
+  "server_closed": true,
+  "requests": [
+    {
+      "path": "/suggest",
+      "q": "ж",
+      "mode": "smart"
+    },
+    {
+      "path": "/suggest",
+      "q": "Ω",
+      "mode": "smart"
+    },
+    {
+      "path": "/search",
+      "q": "SYNTHETIC query <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>",
+      "mode": "smart"
+    },
+    {
+      "path": "/search",
+      "q": "SYNTHETIC query <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>",
+      "mode": "site"
+    },
+    {
+      "path": "/search",
+      "q": "cache <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>",
+      "mode": "site"
+    },
+    {
+      "path": "/search",
+      "q": "cache-empty",
+      "mode": "site"
+    },
+    {
+      "path": "/search",
+      "q": "slow",
+      "mode": "smart"
+    },
+    {
+      "path": "/search",
+      "q": "empty",
+      "mode": "smart"
+    },
+    {
+      "path": "/search",
+      "q": "error",
+      "mode": "smart"
+    },
+    {
+      "path": "/suggest",
+      "q": "error",
+      "mode": "smart"
+    },
+    {
+      "path": "/suggest",
+      "q": "мобильный <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>",
+      "mode": "smart"
+    },
+    {
+      "path": "/search",
+      "q": "SYNTHETIC product 11 <img src=x onerror=\"window.auditExecuted=1\"><script>window.auditExecuted=2</script>",
+      "mode": "smart"
+    }
+  ]
+}

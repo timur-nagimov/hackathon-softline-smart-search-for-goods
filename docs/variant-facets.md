@@ -7,10 +7,10 @@ search query. Run from the installed checkout, with an existing index directory 
 ```bash
 uv run --offline --no-sync python -m search.variant_facets --index data/index --product-key group:3761 --output data/ksos-options.json
 uv run --offline --no-sync python -m search.variant_facets --index data/index --product-key group:3761 --output data/ksos-options.html
-uv run --offline --no-sync python -m search.variant_facets --index data/index --product-key group:3761 --param 'Тип лицензии' --value 'Базовая лицензия' --output data/ksos-exact-options.html
+uv run --offline --no-sync python -m search.variant_facets --index data/index --product-key group:3761 --param 'Тип лицензии' --value 'Полная версия' --output data/ksos-exact-options.html
 ```
 
-The last command deliberately uses a literal example: inspect the JSON to copy the exact
+The last command uses a genuine fixture value: inspect the JSON to copy the exact
 source name and value you want. If that exact value is absent, the result has zero matching
 rows. Case, whitespace, spelling, punctuation and Unicode are significant. Both `--param`
 and `--value` must be provided together; an explicitly empty string is a literal value.
@@ -101,7 +101,8 @@ uv run --offline --no-sync python -m search.variant_facets --index data/facet-fi
 uv run --offline --no-sync pytest -q tests/test_variant_facets.py
 ```
 
-The genuine fixture contains 31 variants of Kaspersky Small Office Security (`group:3761`).
+The genuine fixture contains 31 variants of Kaspersky Small Office Security (`group:3761`):
+11 have `Тип лицензии = Полная версия`, 11 have `Продление`, and 9 have `Миграция`.
 Tests independently count XML parameter triples and compare original SKU/price/currency/
 stock/URL/quantity bindings through the actual module CLI. Fixture provenance remains in
 `tests/fixtures/feed_provenance.json`. These checks are fixture evidence, not full-catalogue

@@ -36,7 +36,13 @@ bash scripts/check.sh
 ```
 
 Targeted result: `All checks passed!` and `9 passed in 5.21s` (exit 0).
-Canonical check result is recorded below after completion.
+Final unfiltered `bash scripts/check.sh` result on the merged revision:
+`All checks passed!` (ruff), then
+`4589 passed, 1 warning in 681.78s (0:11:21)` (pytest), command exit **0**.
+The final exit was observed at 2026-11-26 20:22 UTC. All nine dedicated audit
+regressions passed within this run. The sole warning was the installed
+FastAPI/Starlette TestClient's `httpx` deprecation warning. No check was filtered,
+disabled or weakened. Only this report's validation record changed afterward.
 Runner restarts interrupted earlier canonical attempts, including the retry at
 2026-11-26 19:59 UTC. Those attempts have no retained exit result and are not
 counted as successful checks. Final validation runs the same unfiltered command

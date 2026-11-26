@@ -189,6 +189,11 @@ def test_pitch_queries_through_real_http(tmp_path):
                 assert card["explanation"] and card["section"]
             if query in targets:
                 assert cards[0]["product_key"] == targets[query], query
+            if query == "крипто про csp 5.0":
+                card = cards[0]
+                variant = next(v for v in card["variants"] if v["sku"] == card["selected_sku"])
+                assert "5.0" in variant["name"]
+                assert card["price"] == variant["price"]
             if query == "кибер бэкап":
                 assert all("1033" in card["category_ids"] for card in cards[:4])
             if query == "мтс":

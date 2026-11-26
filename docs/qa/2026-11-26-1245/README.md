@@ -116,6 +116,9 @@ Final [check-final.log](check-final.log): ruff passed and **586 tests passed in
 13.59s** after the origin/main merge. No test was added or changed. All authored
 tracked changes are under docs/STATUS.md and docs/qa/**; scripts/demo.sh required
 no edit. Upstream product files in the merge are not authored QA changes.
+[Artifact verification](audit-verification.json) records 85 requirement-status
+rows, ten PNG captures, 58 endpoint probes, server cleanup, valid document links
+and authored-path compliance against origin/main a9aff1d.
 
 ## Reproduction
 

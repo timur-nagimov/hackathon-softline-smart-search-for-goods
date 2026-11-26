@@ -105,3 +105,60 @@ def test_a2_results_are_independent_mutable_json_values():
         "license_type": None, "excluded_license_types": ["renewal"],
         "ambiguous": False, "spans": [[4, 13]],
     }
+
+
+@pytest.mark.parametrize(("text", "positive", "excluded", "ambiguous", "phrases"), [
+    ("without new licences and any renewals", None, ["new", "renewal"], True,
+     ["new licences", "renewals"]),
+    ("without the new licence or the renewal", None, ["new", "renewal"], True,
+     ["new licence", "renewal"]),
+    ("without renewal or any new licence", None, ["new", "renewal"], True,
+     ["renewal", "new licence"]),
+    ("neither a renewal nor any full licences", None, ["new", "renewal"], True,
+     ["renewal", "full licences"]),
+    ("no new license and support for renewal", "renewal", ["new"], False,
+     ["new license", "renewal"]),
+    ("without new licenses and a renewal", None, ["new", "renewal"], True,
+     ["new licenses", "renewal"]),
+    ("WITHOUT NEW LICENSES OR THE REQUIRED RENEWAL", None, ["new", "renewal"], True,
+     ["NEW LICENSES", "RENEWAL"]),
+    ("без новой лицензии и автоматического продления", None, ["new", "renewal"], True,
+     ["новой лицензии", "продления"]),
+    ("без продления или требуемой новой лицензии", None, ["new", "renewal"], True,
+     ["продления", "новой лицензии"]),
+    ("without renewal or any new", None, ["new", "renewal"], True,
+     ["renewal", "new"]),
+    ("without new or the renewal licence", None, ["new", "renewal"], True,
+     ["new", "renewal licence"]),
+    ("without new licences and any required renewal", None, ["new", "renewal"], True,
+     ["new licences", "renewal"]),
+    ("new licences and any renewals", None, [], True, ["new licences", "renewals"]),
+    ("the renewal or any new licence", None, [], True, ["renewal", "new licence"]),
+    ("without any renewals", None, ["renewal"], False, ["renewals"]),
+    ("without the new licence", None, ["new"], False, ["new licence"]),
+    ("without new licences; any renewal", "renewal", ["new"], False,
+     ["new licences", "renewal"]),
+    ("without renewal but any new licence", "new", ["renewal"], False,
+     ["renewal", "new licence"]),
+    ('without new licences and "Renewal Studio" any renewal', "renewal", ["new"], False,
+     ["new licences", "renewal"]),
+    ('без продления и «Архив» нужная новая лицензия', "new", ["renewal"], False,
+     ["продления", "новая лицензия"]),
+])
+def test_a3_bounded_coordinated_fillers_and_scope_controls(
+    text, positive, excluded, ambiguous, phrases,
+):
+    original_bytes = text.encode("utf-8")
+    cursor = 0
+    spans = []
+    for phrase in phrases:
+        start = text.index(phrase, cursor)
+        spans.append([start, start + len(phrase)])
+        cursor = start + len(phrase)
+    assert parse_license_polarity(text) == {
+        "license_type": positive,
+        "excluded_license_types": excluded,
+        "ambiguous": ambiguous,
+        "spans": spans,
+    }
+    assert text.encode("utf-8") == original_bytes

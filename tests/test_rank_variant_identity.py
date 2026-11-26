@@ -145,7 +145,11 @@ def test_synthetic_repeated_parameters_preserve_all_numeric_identity_evidence(
 
 @pytest.mark.parametrize(
     "requested,wrong,key,target",
-    [("7.3", "6.2", "version", "Astra Linux 1.8"), ("2027", "2025", "year", "Windows Server 2025")],
+    [
+        ("7.3", "6.2", "version", "Astra Linux 1.8"),
+        ("2027", "2025", "year", "Windows Server 2025"),
+        ("7.3", "6.2", "version", "Data Engine 16.2"),
+    ],
 )
 @pytest.mark.parametrize("params_known", [True, False])
 @pytest.mark.parametrize("qualifier", ["для", "for", "совместимо с", "compatible with"])

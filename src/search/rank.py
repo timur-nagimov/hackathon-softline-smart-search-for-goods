@@ -109,15 +109,25 @@ def _sku_identity_title(name: str) -> str:
     # repeated product identity. An unqualified OS name is still a product name:
     # e.g. Windows Server 2025 must retain its own year. Ordinary edition phrases
     # such as "для дома и бизнеса" are not compatibility qualifiers.
-    return normalize(
-        re.sub(
-            rf"\b(?:(?:совместим\w*\s+с|compatible\s+with)\s+|"
-            rf"(?:для|под|на|for|on|under)\s+(?:{platform})\b)[^,;()\n]*",
-            " ",
-            name,
-            flags=re.I,
-        )
+    name = re.sub(
+        rf"\b(?:(?:совместим\w*\s+с|compatible\s+with)\s+|"
+        rf"(?:для|под|на|for|on|under)\s+(?:{platform})\b)[^,;()\n]*",
+        " ",
+        name,
+        flags=re.I,
     )
+    # Once a title has stated its identity number, a qualified target belongs to
+    # the following clause even when that platform is absent from our vocabulary.
+    # Preserve all identity numbers before it and all independently separated clauses.
+    name = re.sub(
+        r"(\b(?:\d+[.,]\d+(?:[.,]\d+)*|20\d{2}|"
+        r"(?:версия|версии|version)\s+\d+)\b[^,;()\n]*?)"
+        r"\s+(?:для|под|на|for|on|under)\s+[^,;()\n]*",
+        r"\1",
+        name,
+        flags=re.I,
+    )
+    return normalize(name)
 
 
 def _edition_status(text: str, requested: str) -> str:

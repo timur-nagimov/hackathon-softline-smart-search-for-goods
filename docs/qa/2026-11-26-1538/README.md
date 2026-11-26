@@ -168,3 +168,12 @@ Use a new evidence directory for later reruns, retaining this dated audit.
 a genuinely fresh checkout without ignored data. `copy_data.py` records the
 independent lead1967 manifest and source used here; that path is not promised
 permanent. Obtain a current durable handoff before another measurement.
+
+## Final validation
+
+The [final project check](check-final.log), on fixed integrated tree `7a0130e`,
+passes ruff and **2458 tests in196.50s**, with one existing upstream warning.
+[Independent read-only verification](review-verification.log) matches all32
+current evaluator artifact hashes,318PNG hashes,86requirement rows and387owned
+changed paths. Subsequent edits record validation and the final deduplication
+board only; application code and measurement inputs remain unchanged.

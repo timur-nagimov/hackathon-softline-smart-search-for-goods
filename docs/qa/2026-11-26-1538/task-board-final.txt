@@ -150,7 +150,7 @@ T-1149 [blocked] p8 Suggest valid translated plan identities without losing spec
 T-1150 [cancelled] p1 Review of T-1133 (S-1140): Inventory genuine licence parameter names and units
 T-1151 [merged] p7 Isolate demo smoke tests from ambient full-catalog data · A-1157
 T-1152 [cancelled] p1 Review of T-1142 (S-1141): Derive suggestion audit conclusions from current observations
-T-1153 [working] p7 Preserve unresolved qualified identity through retrieval · A-1189
+T-1153 [submitted] p7 Preserve unresolved qualified identity through retrieval · A-1189
 T-1154 [cancelled] p1 Review of T-1145 (S-1142): Audit knowledge loader cache and evidence isolation
 T-1155 [blocked] p8 Refresh final evaluation after reviewed search fixes · waiting on T-1132, T-1107, T-1149, T-1153, T-1183, T-1185
 T-1156 [blocked] p8 Regenerate analytics from final measured search · waiting on T-1155
@@ -179,7 +179,9 @@ T-1178 [cancelled] p1 Review of T-1177 (S-1179): Render promotion evidence as re
 T-1179 [cancelled] p1 Review of T-1015 (S-1180): Final pitch and reproducible README
 T-1180 [merged] p7 Clarify unknown licence suitability in pitch task query · A-1190
 T-1181 [working] p1 Demo check after 81 tasks · A-1193
-T-1182 [working] p7 Preserve IME composition through search and suggestions · A-1194
+T-1182 [merged] p7 Preserve IME composition through search and suggestions · A-1194
 T-1183 [blocked] p7 Extract fractional-year query terms without losing versions · waiting on T-1153, T-1107
-T-1184 [blocked] p7 Keep unavailable identity metadata out of shopper constraints · waiting on T-1153, T-1182
+T-1184 [blocked] p7 Keep unavailable identity metadata out of shopper constraints · waiting on T-1153
 T-1185 [working] p7 Preserve badge observation dates and enforce promo freshness · A-1190
+T-1186 [cancelled] p1 Review of T-1182 (S-1184): Preserve IME composition through search and suggestions
+T-1187 [claimed] p1 Review of T-1153 (S-1185): Preserve unresolved qualified identity through retrieval · A-1196

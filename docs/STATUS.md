@@ -9,6 +9,10 @@ The [previous ledger](qa/2026-11-26-1538/STATUS-before-T1181.txt) is historical.
 Current counts: **55 working, 17 broken, 14 missing**,86 rows.
 No current website superiority, complete SPEC delivery, confirmed unknown SKU suitability or revenue uplift is claimed.
 
+Final integrated [check](qa/2026-11-26-1538/check-final.log) on7a0130e passed ruff
+and2458tests in196.50s (one existing upstream warning). The final commit records
+validation/board evidence only; runtime and measurement inputs remain unchanged.
+
 ## Current evidence
 
 | ID | Evidence and scope |

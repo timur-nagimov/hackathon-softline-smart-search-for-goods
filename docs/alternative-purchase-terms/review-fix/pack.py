@@ -5,6 +5,7 @@ import gzip
 import hashlib
 import io
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -13,16 +14,45 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def canonical_chunks(value):
+    """Yield the historical JSON encoding as bounded UTF-8 chunks."""
+    encoder = json.JSONEncoder(ensure_ascii=False, sort_keys=True, allow_nan=False)
+    batch = []
+    characters = 0
+    chunk_size = 64 * 1024
+    for fragment in encoder.iterencode(value):
+        if batch and characters + len(fragment) > chunk_size:
+            yield "".join(batch).encode()
+            batch.clear()
+            characters = 0
+        # A long string token can itself span several UTF-8 writes.
+        if len(fragment) > chunk_size:
+            for offset in range(0, len(fragment), chunk_size):
+                yield fragment[offset:offset + chunk_size].encode()
+        else:
+            batch.append(fragment)
+            characters += len(fragment)
+    if batch:
+        yield "".join(batch).encode()
+
+
 def encode(value):
-    return json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False).encode()
+    output = io.BytesIO()
+    for chunk in canonical_chunks(value):
+        output.write(chunk)
+    return output.getvalue()
 
 
-def compress(raw):
+def _gzip_writer(destination):
     """Match historical level-9 archives, including their portable OS=255 header."""
     # gzip.compress defaults changed in 3.15; its 3.12 mtime=0 fast path also
     # delegates the OS header byte to zlib. GzipFile pins that byte to 255.
+    return gzip.GzipFile(filename="", mode="wb", fileobj=destination, compresslevel=9, mtime=0)
+
+
+def compress(raw):
     buffer = io.BytesIO()
-    with gzip.GzipFile(filename="", mode="wb", fileobj=buffer, compresslevel=9, mtime=0) as out:
+    with _gzip_writer(buffer) as out:
         out.write(raw)
     return buffer.getvalue()
 
@@ -47,6 +77,113 @@ def changed_paths(left, right, path=""):
             for change in changed_paths(a, b, path + "/" + str(index))
         ]
     return [path]
+
+
+class _DigestWriter:
+    def __init__(self):
+        self.digest = hashlib.sha256()
+
+    def write(self, data):
+        self.digest.update(data)
+        return len(data)
+
+
+def response_hashes(responses):
+    raw = hashlib.sha256()
+    archive = _DigestWriter()
+    with _gzip_writer(archive) as out:
+        for chunk in canonical_chunks(responses):
+            raw.update(chunk)
+            out.write(chunk)
+    # Closing the stream writes the gzip trailer into the archive digest.
+    return raw.hexdigest(), archive.digest.hexdigest()
+
+
+_JSON_SPACE = " \t\r\n"
+# Skip an escaped character together with its backslash. A lone backslash can
+# occur at the end of a chunk, with the escaped character in the next one.
+_JSON_MARKS = re.compile(r'\\.|["\\{}\[\],]', re.DOTALL)
+
+
+def read_responses(path, chunk_size=256 * 1024):
+    """Read one gzip JSON array, materializing one element's source text at a time."""
+    if chunk_size <= 0:
+        raise ValueError("chunk_size must be positive")
+    with gzip.open(path, "rb") as raw:
+        encoding = json.detect_encoding(raw.read(4))
+        raw.seek(0)
+        with io.TextIOWrapper(raw, encoding=encoding, errors="surrogatepass", newline="") as stream:
+            chunks = iter(lambda: stream.read(chunk_size), "")
+            for chunk in chunks:
+                first = chunk.lstrip(_JSON_SPACE)
+                if first.startswith("["):
+                    return _read_array(first[1:], chunks)
+                if first:
+                    break
+            raise ValueError("expected an array of responses")
+
+
+def _decode_response(element):
+    # Catalogue attributes recur across many variants in the same response.
+    strings = {}
+
+    def share_strings(container):
+        pending = [container]
+        while pending:
+            current = pending.pop()
+            entries = current.items() if isinstance(current, dict) else enumerate(current)
+            for key, value in entries:
+                if isinstance(value, str):
+                    current[key] = strings.setdefault(value, value)
+                elif isinstance(value, list):
+                    pending.append(value)
+                # The JSON decoder already called this hook for each nested dict.
+        return container
+
+    response = json.loads(element, object_hook=share_strings)
+    if isinstance(response, list):
+        share_strings(response)
+    return response
+
+
+def _read_array(chunk, chunks):
+    responses, parts = [], []
+    depth = 0
+    in_string = escaped = False
+    while True:
+        start = 0
+        marks = _JSON_MARKS.finditer(chunk, int(escaped))
+        escaped = False
+        for mark in marks:
+            token = mark[0]
+            if token == '"':
+                in_string = not in_string
+            elif in_string:
+                escaped = token == "\\"
+            elif token in ("[", "{"):
+                depth += 1
+            elif token == "}" or (token == "]" and depth):
+                if not depth:
+                    raise ValueError("unexpected closing brace in response array")
+                depth -= 1
+            elif not depth and token in (",", "]"):
+                parts.append(chunk[start:mark.start()])
+                element = "".join(parts)
+                # Only the empty array may end without an element.
+                if responses or token == "," or element.strip(_JSON_SPACE):
+                    responses.append(_decode_response(element))
+                parts.clear()
+                del element
+                start = mark.end()
+                if token == "]":
+                    if (chunk[start:].strip(_JSON_SPACE)
+                            or any(s.strip(_JSON_SPACE) for s in chunks)):
+                        raise ValueError("unexpected data after response array")
+                    return responses
+        parts.append(chunk[start:])
+        chunk = next(chunks, "")
+        if not chunk:
+            raise ValueError("unterminated response array")
 
 
 def verify(directory):
@@ -74,18 +211,18 @@ def verify(directory):
                 "before": left["aggregate"], "after": right["aggregate"],
                 "entire_engine_metric_object_equal": True,
             }
-    base = (directory / "before.responses.json.gz").read_bytes()
-    before = json.loads(gzip.decompress(base))
+    before = read_responses(directory / "before.responses.json.gz")
     delta = json.loads(gzip.decompress((directory / "changed-responses.json.gz").read_bytes()))
     after = [delta.get(str(i), response) for i, response in enumerate(before)]
     assert len(before) == len(after) == summary["queries"] == 466
-    for label, body in (("before", before), ("after", after)):
-        raw = encode(body)
-        manifest = json.loads((directory / (label + ".manifest.json")).read_text())
-        assert sha(raw) == manifest["uncompressed_sha256"], label
-        assert sha(compress(raw)) == manifest["artifacts"][
-            label + ".responses.json.gz"
-        ], label
+    before_hashes = response_hashes(before)
+    # An empty delta reconstructs the same responses in the same order.
+    after_hashes = response_hashes(after) if delta else before_hashes
+    for label, manifest, (raw_hash, archive_hash) in zip(
+        ("before", "after"), manifests, (before_hashes, after_hashes), strict=True,
+    ):
+        assert raw_hash == manifest["uncompressed_sha256"], label
+        assert archive_hash == manifest["artifacts"][label + ".responses.json.gz"], label
     changes = [
         {"query": a["query"], "paths": changed_paths(a, b)}
         for a, b in zip(before, after, strict=True) if a != b

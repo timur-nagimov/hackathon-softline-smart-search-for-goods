@@ -42,8 +42,12 @@ def _vendor_key(name: str) -> str:
 def _constraints(query: str) -> dict:
     result = {}
     # An edition is an identity requirement even when it is absent from the catalogue.
-    if match := re.search(r"\b\w+ edition\b", query):
+    edition_text = _entity_text(query)
+    if match := re.search(r"\b\w+ edition\b", edition_text):
         result["edition"] = match[0]
+    for match in re.finditer(r"\b\w+ edition\b", query):
+        if not _contains(edition_text, match[0]):
+            result["os_edition"] = match[0]
     if match := re.search(r"(?<!\w)\d+\.\d+(?:\.\d+)*(?!\w)", query):
         result["version"] = match[0]
     elif match := re.search(r"\b(?:версия|версии|version)\s+(\d+)\b", query):
@@ -93,7 +97,9 @@ def _entity_text(query: str) -> str:
         r"(?:astra linux|астра линукс|astra|астр[аеу]|linux|линукс\w*|windows|винд\w*|"
         r"macos|mac os|android|андроид\w*|ред ос)"
     )
-    return normalize(re.sub(rf"\b(?:на|под|для|on|under)\s+{platform}\b", " ", query))
+    return normalize(
+        re.sub(rf"\b(?:на|под|для|on|under)\s+{platform}\b(?: \w+ edition\b)?", " ", query)
+    )
 
 
 def _prefer_specific(candidates: list, query: str, recognized: list[str]) -> list:
@@ -140,8 +146,9 @@ def _family_member(product: Product, family: str) -> bool:
     if vendor and not _contains(phrase, vendor) and name.startswith(vendor + " "):
         name = name[len(vendor) + 1 :]
     words = name.split()
+    family_key = compact(phrase)
     starts_family = any(
-        compact(phrase) == "".join(words[:end]) for end in range(1, len(words) + 1)
+        family_key == "".join(words[:end]) for end in range(1, len(words) + 1)
     )
     return starts_family and not re.search(
         r"\bsupport\b|поддерж\w*|сопровожд\w*|\bcompatible\b|совместим\w*|"
@@ -355,6 +362,7 @@ def understand(
 
     constraints.edition retains a normalized '<label> edition' identity. An absent
     explicit edition yields no substituted product entity and never triggers fuzzy repair.
+    An edition inside a platform clause is retained separately as constraints.os_edition.
     """
     normalized = normalize(query)
     result = QueryUnderstanding(normalized, constraints=_constraints(normalized))

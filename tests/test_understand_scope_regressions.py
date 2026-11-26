@@ -8,7 +8,8 @@ import pytest
 
 from search.build import load_products
 from search.feed import parse_feed
-from search.models import Product, QueryUnderstanding
+from search.models import Product, QueryUnderstanding, Variant
+from search.suggest import suggest
 from search.understand import understand
 
 
@@ -127,3 +128,38 @@ def test_a3_explicit_security_family_and_constraints_survive(catalog, family):
     }
     assert result.sources[0]["to"] == f"family:MaxPatrol {family}"
     assert result.sources[0]["date"] and result.sources[0]["source"]
+
+
+def test_a3_platform_edition_does_not_replace_requested_security_product():
+    products = [
+        Product("synthetic:vm", "MaxPatrol VM 2.0"),
+        Product("group:437421", "MaxPatrol EPP"),
+        Product("group:121231", "Astra Linux Special Edition"),
+    ]
+    result = understand("max patrol vm на Astra Linux Common Edition", products)
+    assert product_keys(result) == {"synthetic:vm"}
+    assert result.constraints == {"os": ["Astra Linux"], "os_edition": "common edition"}
+    assert result.sources[0]["to"] == "family:MaxPatrol VM"
+
+
+def test_a3_suggestion_prefix_consumes_resolved_windows_server_scope(catalog):
+    # Explicitly synthetic application identities sharing misleading OS ancestry.
+    products = [
+        *catalog,
+        *[
+            Product(
+                f"synthetic:{application}",
+                f"Microsoft {application} Server",
+                "Microsoft Corporation",
+                category_path=["Операционные системы", "Операционные системы Windows"],
+                variants=[Variant(application, application, f"https://example.invalid/{application}")],
+            )
+            for application in ("Project", "SharePoint", "BizTalk", "Exchange")
+        ],
+    ]
+    result = suggest("windows ser", products, limit=100)
+    assert result["products"]
+    assert all("windows server" in card["name"].lower() for card in result["products"])
+    assert all(not card["product_key"].startswith("synthetic:") for card in result["products"])
+    assert result["queries"][0]["sources"][0]["from"] == "windows server"
+    assert all(card["url"] and card["explanation"] for card in result["products"])

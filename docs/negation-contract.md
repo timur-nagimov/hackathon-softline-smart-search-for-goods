@@ -63,7 +63,9 @@ knowledge or frozen evaluation files are changed here.
 
 ## Verification
 
-Final `bash scripts/check.sh` passed Ruff and **4,634 tests in 801.86 seconds**,
+### S-1304 historical verification
+
+The prior `bash scripts/check.sh` passed Ruff and **4,634 tests in 801.86 seconds**,
 including all **54** new scoped-negation tests and the existing official-query,
 optical, version and licence suites. It ran after the required main merge
 `7e367d5` on the final production code. The whole owned diff was reviewed;
@@ -103,7 +105,7 @@ added optical evidence/tests without changing the runtime inputs. T-1325 owns
 independent final archive preservation in `docs/negation-response-evidence/`;
 producer originals remain available until its verified acknowledgement.
 
-### Closed corrected measurement
+### S-1304 closed measurement
 
 The corrected capture exited successfully on tree `68e830f` with production code
 `82e54ce`. A separate streaming reader reopened every complete before/after
@@ -145,6 +147,29 @@ lead in messages #3024/#3025, before consumer copying:
 | before_understand.py | 54537 | 517c62fc9ea81a1af23a158920b0399bb86410cd56634d2e3dfd59a1ec3c6997 |
 | before_rank.py | 32057 | f42fc2de5c704fbc2ad6fe90efbe56f1a7a83a282af64e774b6b715f1080d778 |
 | verified/expected.json | 364 | 9444f74211912a850e53b74d4190abfb0cd8c8513a84c8aa92dc89d28c4ae4fc |
+
+### T-1336 review correction: punctuation inside known identities
+
+S-1304 was rejected on A2: unconditional comma truncation hid the complete
+negative catalogue name `ПК IRU City 519 MT, 400899` (source SKU `68844`).
+The longer negative product then became positive evidence and displaced AnyDesk.
+The correction at `a7d2510` resolves complete known normalized prefixes across
+catalogue punctuation, including commas and semicolons. A newline still ends the
+bounded span. Unknown suffixes cannot extend a match unless the whole prefix is
+an actual known identity. Selector shape and consumer interfaces are unchanged.
+
+The strict original-source RU/EN tests and neutral punctuation controls reproduced
+**32 failures** before the repair. All **87** scoped-negation tests pass after it,
+including all four markers in memory and fresh SQLite indexes, a longer punctuated
+product with a shorter known decoy, vendor/category names, positive version/year,
+an 18-month term and ten users, plus comma-separated independent negative clauses.
+The exact review one-shot now retains sole positive entity `group:306539`, records
+the complete raw IRU negative span and excludes that family from every direct card.
+Ruff passes. The earlier check/capture above is historical S-1304 evidence; its
+raw artifacts and hashes remain unchanged. Fresh integrated checks and comparison
+for this repair are recorded separately when completed, subject to the lead's
+serialized runner gate. T-1325 owns independent portable archive preservation;
+the reviewer did not claim an independent replay of the original absent archives.
 
 ## Reproduce the paired capture
 

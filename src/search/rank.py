@@ -298,7 +298,15 @@ def _constraint_status(variant: Variant, constraints: dict) -> dict[str, str]:
             # evidence sources, including repeated params; a matching number cannot
             # erase an explicit contradiction elsewhere. Group names are not proof.
             if observed:
-                verdict = "match" if observed == {str(requested)} else "conflict"
+                expected = str(requested)
+                matches = observed == {expected}
+                if key == "version" and expected.isdecimal() and len(observed) == 1:
+                    # A major-only request accepts that major's releases, without
+                    # treating 15.x as 5 or inventing a requested minor. Distinct
+                    # purchased releases remain contradictory; dotted requests
+                    # retain exact equality rather than numeric/string prefixes.
+                    matches = int(next(iter(observed)).split(".")[0]) == int(expected)
+                verdict = "match" if matches else "conflict"
         elif key == "edition":
             verdict = _variant_edition(variant, requested)
         elif key == "duration_months":
@@ -595,6 +603,11 @@ def search(
             components["constraints"] = sum(
                 {"match": 10, "unknown": -20, "conflict": -150}[value] for value in status.values()
             )
+            if status.get("version") == "match" and str(constraints["version"]).isdecimal():
+                reason += (
+                    " Версия SKU соответствует запрошенной основной версии "
+                    f"«{constraints['version']}»."
+                )
             if any(value != "match" for value in status.values()):
                 reason += (
                     " Ограничения требуют проверки: "

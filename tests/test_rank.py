@@ -96,6 +96,14 @@ def test_synthetic_weighted_bm25_and_quoted_input(tmp_path):
     assert len(response["results"]) == 4
 
 
+def test_synthetic_json_only_index_keeps_in_memory_search_without_creating_database(tmp_path):
+    products = [Product(f"synthetic:{n}", f"Package {n}") for n in range(4)]
+    expected = search("Package 2", products)
+    assert search("Package 2", products, index_dir=tmp_path) == expected
+    assert search("Package 2", products, index_dir=tmp_path / "missing") == expected
+    assert not (tmp_path / "search.sqlite3").exists()
+
+
 def test_synthetic_historical_exact_beats_rename_successor_is_separate():
     products = [
         Product("synthetic:old", "Office 365 Business Essentials"),

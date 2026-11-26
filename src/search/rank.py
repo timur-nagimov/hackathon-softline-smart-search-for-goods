@@ -59,6 +59,10 @@ def _fts(query: str, index_dir: str | Path | None) -> tuple[dict[str, float], se
     if index_dir is None or not normalize(query):
         return {}, set()
     path = Path(index_dir) / "search.sqlite3"
+    if not path.is_file():
+        # JSON-only catalogues still support the documented in-memory engine.
+        # Never create an empty SQLite file or claim an indexed BM25 contribution.
+        return {}, set()
     terms = ['"' + token + '"' for token in normalize(query).split() if token not in _STOP]
     if not terms:
         return {}, set()

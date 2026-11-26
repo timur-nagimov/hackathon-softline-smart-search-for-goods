@@ -64,17 +64,17 @@ def evidence(catalogue):
 
 @pytest.fixture(params=["direct", "files"])
 def invoke(request, tmp_path):
-    def run(product, variant, price=None, promo=None):
+    def run(product, variant, price=None, promo=None, now=NOW):
         prices, promos = ([price] if price else []), ([promo] if promo else [])
         original = deepcopy((product.to_dict(), prices, promos))
         if request.param == "direct":
-            result = badges_for_variant(product, variant, prices=prices, promos=promos, now=NOW)
+            result = badges_for_variant(product, variant, prices=prices, promos=promos, now=now)
         else:
             paths = {tmp_path / "prices.json": prices, tmp_path / "promos.json": promos}
             for path, rows in paths.items():
                 path.write_text(json.dumps(rows), encoding="utf-8")
             before = {p: p.read_bytes() for p in paths}
-            result = load_badges(product, variant, tmp_path, now=NOW)
+            result = load_badges(product, variant, tmp_path, now=now)
             assert {p: p.read_bytes() for p in paths} == before
         assert (product.to_dict(), prices, promos) == original
         return result
@@ -163,3 +163,28 @@ def test_feed_keeps_original_calendar_day(catalogue, invoke, stamp, expected):
     product.raw_fields["catalog_date"] = stamp
     badge, = invoke(product, variant)
     assert badge["date"] == expected
+
+
+@pytest.mark.parametrize("stamp", OVERFLOWS)
+def test_naive_feed_date_cannot_use_unrepresentable_clock(catalogue, invoke, stamp):
+    product = deepcopy(next(p for p in catalogue if p.product_key == "group:165034"))
+    variant = next(v for v in product.variants if v.sku == "195981")
+    now = datetime.fromisoformat(stamp)
+    badge, = invoke(product, variant, now=now)
+    assert badge["date"] is None
+    assert selected_feed_badges(product, variant, now=now) == []
+
+
+@pytest.mark.parametrize("stamp", [
+    "0001-01-01T14:00:00+14:00",
+    "9999-12-31T09:59:59.999999-14:00",
+])
+def test_representable_extreme_instants_remain_eligible(evidence, invoke, stamp):
+    product, variant, price, promo = evidence
+    now = datetime.fromisoformat(stamp).astimezone(UTC)
+    for target in (price, price["own_offer"]["source"], price["competitor_offer"]["source"], promo):
+        target["checked_at"] = stamp
+    promo["starts_at"] = promo["ends_at"] = stamp
+    badges = invoke(product, variant, price, promo, now=now)
+    assert len(badges) == 2
+    assert all(b["date"] == now.isoformat() for b in badges)

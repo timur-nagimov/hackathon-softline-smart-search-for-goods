@@ -104,10 +104,12 @@ def test_short_write_raises_and_preserves_exact_bytes(
         assert path.read_bytes() == before + payload(healthy)
 
 
-@pytest.mark.parametrize("reported", [None, -1, True, False, 7.0, "7", 10**9])
+@pytest.mark.parametrize("reported", [None, -1, True, False, 7.0, "7", 10**9, "full_float"])
 def test_invalid_progress_is_explicit_failure_without_retry(tmp_path, monkeypatch, reported):
     path = tmp_path / "events.jsonl"
     previous, attempted = event("ранее"), event()
+    if reported == "full_float":
+        reported = float(len(payload(attempted)))
     append_event(path, previous)
     before = path.read_bytes()
     with monkeypatch.context() as patch:

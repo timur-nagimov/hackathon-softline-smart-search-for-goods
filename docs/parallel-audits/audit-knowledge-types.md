@@ -115,6 +115,15 @@ and all four source hashes above were independently recomputed on that checkout
 and matched. Earlier canonical runs interrupted by runner restarts have no
 recoverable successful exit and are not counted as passing evidence.
 
+Final canonical validation: unfiltered `bash scripts/check.sh` at
+`a69286f8f071b390231edce52cc851fe9bd8b931` exited **0**. Ruff printed
+`All checks passed!`; pytest collected and passed **4,597 tests**, with one
+upstream Starlette/httpx deprecation warning, in **638.22 seconds**. The durable
+wrapper recorded start `2026-11-26T20:11:09.177909+00:00`, completion
+`2026-11-26T20:22:05.050367+00:00`, and total elapsed **655.867 seconds**.
+The only subsequent changes are this report's validation paragraphs. The complete
+owned diff was reviewed and `git diff --check` passed. No server was left running.
+
 No new production defect was established by these inputs. The separate exporter
 hard-link overwrite reported by T-1304 belongs to repair T-1312; this audit neither
 duplicates that repair nor claims it is fixed. Malformed relation records being

@@ -1,0 +1,761 @@
+{
+  "commit": "bf3ad7158d4673e44efe7824f2f9e4f6e79f1933",
+  "source_sha256": "e75935b20094ea50c88d99e6965c2d3bdfa1978ddd7ae4902055aaf4ab4119d8",
+  "size_bytes": 6357,
+  "records": [
+    {
+      "id": "opaque-identities",
+      "input": "Product \"Renewal Vault\" and “New License Console”; not a renewal",
+      "reason": "Both multiword quoted identities are opaque; only the final negative purchase clause contributes.",
+      "expected": {
+        "license_type": null,
+        "excluded_license_types": [
+          "renewal"
+        ],
+        "ambiguous": false,
+        "spans": [
+          [
+            57,
+            64
+          ]
+        ]
+      },
+      "actual": {
+        "license_type": null,
+        "excluded_license_types": [
+          "renewal"
+        ],
+        "ambiguous": false,
+        "spans": [
+          [
+            57,
+            64
+          ]
+        ]
+      },
+      "matches": true
+    },
+    {
+      "id": "nested-opaque-success-limited",
+      "input": "Product «Archive “Renewal Studio”»: new licence; no renewal",
+      "reason": "Outer opaque title encloses a differently quoted identity. This specific nesting is safely masked; nested grammar in general is explicitly outside the documented interface.",
+      "expected": {
+        "license_type": "new",
+        "excluded_license_types": [
+          "renewal"
+        ],
+        "ambiguous": false,
+        "spans": [
+          [
+            36,
+            47
+          ],
+          [
+            52,
+            59
+          ]
+        ]
+      },
+      "actual": {
+        "license_type": "new",
+        "excluded_license_types": [
+          "renewal"
+        ],
+        "ambiguous": false,
+        "spans": [
+          [
+            36,
+            47
+          ],
+          [
+            52,
+            59
+          ]
+        ]
+      },
+      "matches": true
+    },
+    {
+      "id": "repeated-mentions",
+      "input": "новая лицензия и новая лицензия; без продления и без продления",
+      "reason": "Repeated positive and repeated explicitly negative mentions must deduplicate types while retaining all original spans.",
+      "expected": {
+        "license_type": "new",
+        "excluded_license_types": [
+          "renewal"
+        ],
+        "ambiguous": false,
+        "spans": [
+          [
+            0,
+            14
+          ],
+          [
+            17,
+            31
+          ],
+          [
+            37,
+            46
+          ],
+          [
+            53,
+            62
+          ]
+        ]
+      },
+      "actual": {
+        "license_type": "new",
+        "excluded_license_types": [
+          "renewal"
+        ],
+        "ambiguous": false,
+        "spans": [
+          [
+            0,
+            14
+          ],
+          [
+            17,
+            31
+          ],
+          [
+            37,
+            46
+          ],
+          [
+            53,
+            62
+          ]
+        ]
+      },
+      "matches": true
+    },
+    {
+      "id": "distant-negation-clause-boundary",
+      "input": "не требуется поддержка. Нужна новая лицензия; продление не нужно",
+      "reason": "An unrelated support negation ends at the period; the new licence is positive and the renewal has its own local negative suffix.",
+      "expected": {
+        "license_type": "new",
+        "excluded_license_types": [
+          "renewal"
+        ],
+        "ambiguous": false,
+        "spans": [
+          [
+            30,
+            44
+          ],
+          [
+            46,
+            55
+          ]
+        ]
+      },
+      "actual": {
+        "license_type": "new",
+        "excluded_license_types": [
+          "renewal"
+        ],
+        "ambiguous": false,
+        "spans": [
+          [
+            30,
+            44
+          ],
+          [
+            46,
+            55
+          ]
+        ]
+      },
+      "matches": true
+    },
+    {
+      "id": "distant-unrelated-english",
+      "input": "no support with installation and maintenance; renewal",
+      "reason": "The semicolon prevents distant support negation from governing the positive renewal clause.",
+      "expected": {
+        "license_type": "renewal",
+        "excluded_license_types": [],
+        "ambiguous": false,
+        "spans": [
+          [
+            46,
+            53
+          ]
+        ]
+      },
+      "actual": {
+        "license_type": "renewal",
+        "excluded_license_types": [],
+        "ambiguous": false,
+        "spans": [
+          [
+            46,
+            53
+          ]
+        ]
+      },
+      "matches": true
+    },
+    {
+      "id": "repeated-conflict-after-negative-list",
+      "input": "без новой лицензии и продления; нужна новая лицензия",
+      "reason": "A directly coordinated negative list excludes both types; the later positive new requirement conflicts and cannot be fulfilled.",
+      "expected": {
+        "license_type": null,
+        "excluded_license_types": [
+          "new",
+          "renewal"
+        ],
+        "ambiguous": true,
+        "spans": [
+          [
+            4,
+            18
+          ],
+          [
+            21,
+            30
+          ],
+          [
+            38,
+            52
+          ]
+        ]
+      },
+      "actual": {
+        "license_type": null,
+        "excluded_license_types": [
+          "new",
+          "renewal"
+        ],
+        "ambiguous": true,
+        "spans": [
+          [
+            4,
+            18
+          ],
+          [
+            21,
+            30
+          ],
+          [
+            38,
+            52
+          ]
+        ]
+      },
+      "matches": true
+    },
+    {
+      "id": "or-plus-explicit-conflict",
+      "input": "new license or renewal and not new license",
+      "reason": "Both types are positive in the union and new is also excluded. The documented interface collapses union/conflict to ambiguity, never renewal-only.",
+      "expected": {
+        "license_type": null,
+        "excluded_license_types": [
+          "new"
+        ],
+        "ambiguous": true,
+        "spans": [
+          [
+            0,
+            11
+          ],
+          [
+            15,
+            22
+          ],
+          [
+            31,
+            42
+          ]
+        ]
+      },
+      "actual": {
+        "license_type": null,
+        "excluded_license_types": [
+          "new"
+        ],
+        "ambiguous": true,
+        "spans": [
+          [
+            0,
+            11
+          ],
+          [
+            15,
+            22
+          ],
+          [
+            31,
+            42
+          ]
+        ]
+      },
+      "matches": true
+    },
+    {
+      "id": "unknown-entitlement-negative-only",
+      "input": "not a renewal; product \"Unknown entitlement\"",
+      "reason": "Unknown source context supplies no entitlement: a negative-only renewal clause must not infer a positive new requirement.",
+      "expected": {
+        "license_type": null,
+        "excluded_license_types": [
+          "renewal"
+        ],
+        "ambiguous": false,
+        "spans": [
+          [
+            6,
+            13
+          ]
+        ]
+      },
+      "actual": {
+        "license_type": null,
+        "excluded_license_types": [
+          "renewal"
+        ],
+        "ambiguous": false,
+        "spans": [
+          [
+            6,
+            13
+          ]
+        ]
+      },
+      "matches": true
+    },
+    {
+      "id": "unicode-reordered-clauses",
+      "input": "🧪 Café v09.004: not a renewal! Full licence for 19 seats",
+      "reason": "Emoji/accent/version remain intact; a negative renewal followed by positive full licence must report original character offsets.",
+      "expected": {
+        "license_type": "new",
+        "excluded_license_types": [
+          "renewal"
+        ],
+        "ambiguous": false,
+        "spans": [
+          [
+            22,
+            29
+          ],
+          [
+            31,
+            43
+          ]
+        ]
+      },
+      "actual": {
+        "license_type": "new",
+        "excluded_license_types": [
+          "renewal"
+        ],
+        "ambiguous": false,
+        "spans": [
+          [
+            22,
+            29
+          ],
+          [
+            31,
+            43
+          ]
+        ]
+      },
+      "matches": true
+    },
+    {
+      "id": "coordinated-negative-bare-control",
+      "input": "without new licences and renewals",
+      "reason": "Bare coordinated negative list is the helper-sensitive control for the same boundary as the any/the regressions.",
+      "expected": {
+        "license_type": null,
+        "excluded_license_types": [
+          "new",
+          "renewal"
+        ],
+        "ambiguous": true,
+        "spans": [
+          [
+            8,
+            20
+          ],
+          [
+            25,
+            33
+          ]
+        ]
+      },
+      "actual": {
+        "license_type": null,
+        "excluded_license_types": [
+          "new",
+          "renewal"
+        ],
+        "ambiguous": true,
+        "spans": [
+          [
+            8,
+            20
+          ],
+          [
+            25,
+            33
+          ]
+        ]
+      },
+      "matches": true
+    },
+    {
+      "id": "defect-any-in-coordinated-negative-list",
+      "input": "without new licences and any renewals",
+      "reason": "Without governs the directly coordinated list. Any is already a supported bounded auxiliary word, not a new clause or positive requirement.",
+      "expected": {
+        "license_type": null,
+        "excluded_license_types": [
+          "new",
+          "renewal"
+        ],
+        "ambiguous": true,
+        "spans": [
+          [
+            8,
+            20
+          ],
+          [
+            29,
+            37
+          ]
+        ]
+      },
+      "actual": {
+        "license_type": null,
+        "excluded_license_types": [
+          "new",
+          "renewal"
+        ],
+        "ambiguous": true,
+        "spans": [
+          [
+            8,
+            20
+          ],
+          [
+            29,
+            37
+          ]
+        ]
+      },
+      "matches": true
+    },
+    {
+      "id": "defect-the-in-coordinated-negative-list",
+      "input": "without the new licence or the renewal",
+      "reason": "Without governs either listed type; repeating the definite article cannot assert a positive renewal requirement. The is already a supported prefix auxiliary.",
+      "expected": {
+        "license_type": null,
+        "excluded_license_types": [
+          "new",
+          "renewal"
+        ],
+        "ambiguous": true,
+        "spans": [
+          [
+            12,
+            23
+          ],
+          [
+            31,
+            38
+          ]
+        ]
+      },
+      "actual": {
+        "license_type": null,
+        "excluded_license_types": [
+          "new",
+          "renewal"
+        ],
+        "ambiguous": true,
+        "spans": [
+          [
+            12,
+            23
+          ],
+          [
+            31,
+            38
+          ]
+        ]
+      },
+      "matches": true
+    },
+    {
+      "id": "repair-three-fillers-reverse-order",
+      "input": "without any renewal or the required wanted new licence",
+      "reason": "Reversing the type order and combining three documented fillers must preserve negative coordination; the determiner on the first type is local negation.",
+      "expected": {
+        "license_type": null,
+        "excluded_license_types": [
+          "new",
+          "renewal"
+        ],
+        "ambiguous": true,
+        "spans": [
+          [
+            12,
+            19
+          ],
+          [
+            43,
+            54
+          ]
+        ]
+      },
+      "actual": {
+        "license_type": null,
+        "excluded_license_types": [
+          "new",
+          "renewal"
+        ],
+        "ambiguous": true,
+        "spans": [
+          [
+            12,
+            19
+          ],
+          [
+            43,
+            54
+          ]
+        ]
+      },
+      "matches": true
+    },
+    {
+      "id": "repair-four-filler-bound",
+      "input": "without renewal or the required wanted needed full licence",
+      "reason": "Exactly four supported fillers still inherit negation under the documented bounded grammar.",
+      "expected": {
+        "license_type": null,
+        "excluded_license_types": [
+          "new",
+          "renewal"
+        ],
+        "ambiguous": true,
+        "spans": [
+          [
+            8,
+            15
+          ],
+          [
+            46,
+            58
+          ]
+        ]
+      },
+      "actual": {
+        "license_type": null,
+        "excluded_license_types": [
+          "new",
+          "renewal"
+        ],
+        "ambiguous": true,
+        "spans": [
+          [
+            8,
+            15
+          ],
+          [
+            46,
+            58
+          ]
+        ]
+      },
+      "matches": true
+    },
+    {
+      "id": "repair-five-fillers-outside-bound",
+      "input": "without renewal or the required wanted needed any full licence",
+      "reason": "Five fillers exceed the explicit four-word scope bound. This records that interface limit rather than claiming general linguistic correctness.",
+      "expected": {
+        "license_type": "new",
+        "excluded_license_types": [
+          "renewal"
+        ],
+        "ambiguous": false,
+        "spans": [
+          [
+            8,
+            15
+          ],
+          [
+            50,
+            62
+          ]
+        ]
+      },
+      "actual": {
+        "license_type": "new",
+        "excluded_license_types": [
+          "renewal"
+        ],
+        "ambiguous": false,
+        "spans": [
+          [
+            8,
+            15
+          ],
+          [
+            50,
+            62
+          ]
+        ]
+      },
+      "matches": true
+    },
+    {
+      "id": "repair-repeated-positive-after-negative-list",
+      "input": "without full licences or any renewals; any new licence",
+      "reason": "The repaired negative list excludes both types; a repeated positive after a clause boundary remains contradictory rather than erasing exclusions.",
+      "expected": {
+        "license_type": null,
+        "excluded_license_types": [
+          "new",
+          "renewal"
+        ],
+        "ambiguous": true,
+        "spans": [
+          [
+            8,
+            21
+          ],
+          [
+            29,
+            37
+          ],
+          [
+            43,
+            54
+          ]
+        ]
+      },
+      "actual": {
+        "license_type": null,
+        "excluded_license_types": [
+          "new",
+          "renewal"
+        ],
+        "ambiguous": true,
+        "spans": [
+          [
+            8,
+            21
+          ],
+          [
+            29,
+            37
+          ],
+          [
+            43,
+            54
+          ]
+        ]
+      },
+      "matches": true
+    },
+    {
+      "id": "repair-opaque-barrier-after-filler",
+      "input": "without new licences or any \"Renewal Ledger\" renewal",
+      "reason": "An opaque quoted identity after a supported filler still blocks inherited negation; its inner type mention contributes no span.",
+      "expected": {
+        "license_type": "renewal",
+        "excluded_license_types": [
+          "new"
+        ],
+        "ambiguous": false,
+        "spans": [
+          [
+            8,
+            20
+          ],
+          [
+            45,
+            52
+          ]
+        ]
+      },
+      "actual": {
+        "license_type": "renewal",
+        "excluded_license_types": [
+          "new"
+        ],
+        "ambiguous": false,
+        "spans": [
+          [
+            8,
+            20
+          ],
+          [
+            45,
+            52
+          ]
+        ]
+      },
+      "matches": true
+    },
+    {
+      "id": "repair-positive-list-and-local-exclusion",
+      "input": "new licences or any renewals; not a renewal",
+      "reason": "A filler in a positive disjunction supplies no negation; the later explicit exclusion conflicts with renewal, retaining ambiguity.",
+      "expected": {
+        "license_type": null,
+        "excluded_license_types": [
+          "renewal"
+        ],
+        "ambiguous": true,
+        "spans": [
+          [
+            0,
+            12
+          ],
+          [
+            20,
+            28
+          ],
+          [
+            36,
+            43
+          ]
+        ]
+      },
+      "actual": {
+        "license_type": null,
+        "excluded_license_types": [
+          "renewal"
+        ],
+        "ambiguous": true,
+        "spans": [
+          [
+            0,
+            12
+          ],
+          [
+            20,
+            28
+          ],
+          [
+            36,
+            43
+          ]
+        ]
+      },
+      "matches": true
+    }
+  ]
+}

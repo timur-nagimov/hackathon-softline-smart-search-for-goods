@@ -145,3 +145,10 @@ replay as a dated failure reproduction. Do not substitute observed bad outputs,
 skip tests or overwrite historical bytes to obtain a green result. Then request
 actual-runner admission, merge origin/main, review the whole diff, run required
 `bash scripts/check.sh`, and submit only after all required checks succeed.
+
+## Repair continuation, 2026-11-27 MSK
+
+The separately pinned repair and unchanged-case re-review are recorded in
+[repaired/README.md](repaired/README.md). The historical source, case oracles,
+recorded outputs and CLI above remain intact. The current focused pytest suite
+checks the repaired helper strictly and separately reproduces both old failures.

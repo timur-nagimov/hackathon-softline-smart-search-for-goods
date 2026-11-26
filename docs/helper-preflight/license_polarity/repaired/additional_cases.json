@@ -1,0 +1,56 @@
+[
+  {
+    "id": "repair-three-fillers-reverse-order",
+    "text": "without any renewal or the required wanted new licence",
+    "positive": null,
+    "excluded": ["new", "renewal"],
+    "ambiguous": true,
+    "phrases": ["renewal", "new licence"],
+    "reason": "Reversing the type order and combining three documented fillers must preserve negative coordination; the determiner on the first type is local negation."
+  },
+  {
+    "id": "repair-four-filler-bound",
+    "text": "without renewal or the required wanted needed full licence",
+    "positive": null,
+    "excluded": ["new", "renewal"],
+    "ambiguous": true,
+    "phrases": ["renewal", "full licence"],
+    "reason": "Exactly four supported fillers still inherit negation under the documented bounded grammar."
+  },
+  {
+    "id": "repair-five-fillers-outside-bound",
+    "text": "without renewal or the required wanted needed any full licence",
+    "positive": "new",
+    "excluded": ["renewal"],
+    "ambiguous": false,
+    "phrases": ["renewal", "full licence"],
+    "reason": "Five fillers exceed the explicit four-word scope bound. This records that interface limit rather than claiming general linguistic correctness."
+  },
+  {
+    "id": "repair-repeated-positive-after-negative-list",
+    "text": "without full licences or any renewals; any new licence",
+    "positive": null,
+    "excluded": ["new", "renewal"],
+    "ambiguous": true,
+    "phrases": ["full licences", "renewals", "new licence"],
+    "reason": "The repaired negative list excludes both types; a repeated positive after a clause boundary remains contradictory rather than erasing exclusions."
+  },
+  {
+    "id": "repair-opaque-barrier-after-filler",
+    "text": "without new licences or any \"Renewal Ledger\" renewal",
+    "positive": "renewal",
+    "excluded": ["new"],
+    "ambiguous": false,
+    "phrases": ["new licences", "renewal"],
+    "reason": "An opaque quoted identity after a supported filler still blocks inherited negation; its inner type mention contributes no span."
+  },
+  {
+    "id": "repair-positive-list-and-local-exclusion",
+    "text": "new licences or any renewals; not a renewal",
+    "positive": null,
+    "excluded": ["renewal"],
+    "ambiguous": true,
+    "phrases": ["new licences", "renewals", "renewal"],
+    "reason": "A filler in a positive disjunction supplies no negation; the later explicit exclusion conflicts with renewal, retaining ambiguity."
+  }
+]

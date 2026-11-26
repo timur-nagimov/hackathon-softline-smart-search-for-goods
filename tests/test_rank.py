@@ -8,7 +8,7 @@ import pytest
 import yaml
 
 from search.knowledge import load_knowledge
-from search.models import Product, Variant
+from search.models import Product, QueryUnderstanding, Variant
 from search.rank import search
 
 
@@ -299,3 +299,48 @@ def test_synthetic_family_alias_excludes_incidental_compatibility_but_named_prod
         "synthetic:compatibility"
     )
     assert products == original
+
+
+def test_synthetic_unavailable_edition_is_not_a_strict_lexical_match(monkeypatch):
+    query = "astra linux common edition"
+
+    def understanding(*args, **kwargs):
+        return QueryUnderstanding(query, constraints={"edition": "common edition"})
+
+    monkeypatch.setattr("search.rank.understand", understanding)
+    products = [
+        Product(
+            "synthetic:special",
+            "Astra Linux Special Edition",
+            variants=[
+                variant("special", name="Astra Linux Special Edition", available=True, price=1)
+            ],
+        ),
+        Product("synthetic:unknown", "Astra Linux", variants=[variant("unknown")]),
+        Product("synthetic:third", "Package Three", variants=[variant("third")]),
+        Product("synthetic:fourth", "Package Four", variants=[variant("fourth")]),
+    ]
+    response = search(query, products, limit=1)
+    assert len(response["results"]) == 4
+    assert response["relevant_count"] == 0
+    assert response["understanding"]["constraints"] == {"edition": "common edition"}
+    cards = {c["product_key"]: c for c in response["results"]}
+    special = cards["synthetic:special"]
+    assert not special["relevant"] and special["section"].startswith("Популярное")
+    assert special["constraint_status"]["edition"] == "conflict"
+    assert "противоречит" in special["explanation"]
+    assert cards["synthetic:unknown"]["constraint_status"]["edition"] == "unknown"
+    products.append(
+        Product(
+            "synthetic:common",
+            "Astra Linux Common Edition",
+            variants=[
+                variant("wrong", name="Astra Linux Special Edition", available=True, price=1),
+                variant("common", name="Astra Linux Common Edition", price=300),
+            ],
+        )
+    )
+    card = search(query, products)["results"][0]
+    assert card["product_key"] == "synthetic:common" and card["relevant"]
+    assert card["selected_sku"] == "common" and card["price"] == 300
+    assert card["constraint_status"]["edition"] == "match"

@@ -95,6 +95,32 @@ def _number_values(text: str) -> list[int]:
     return [int(n) for n in re.findall(r"(?<![\d.])\d+(?![\d.])", text)]
 
 
+def _edition_status(text: str, requested: str) -> str:
+    observed = set(re.findall(r"\b\w+ edition\b", normalize(text)))
+    requested = normalize(requested)
+    if observed == {requested}:
+        return "match"
+    if observed and requested not in observed:
+        return "conflict"
+    # No edition, an abbreviation, or a transition mentioning multiple editions
+    # cannot prove that the requested edition is the one being purchased.
+    return "unknown"
+
+
+def _variant_edition(variant: Variant, requested: str) -> str:
+    return _edition_status(_values(variant, r"редакц|edition") or variant.name, requested)
+
+
+def _product_edition(product: Product, requested: str) -> str:
+    identity = _edition_status(product.name, requested)
+    variants = [_variant_edition(v, requested) for v in product.variants]
+    if identity == "conflict" or (variants and all(value == "conflict" for value in variants)):
+        return "conflict"
+    if identity == "match" or "match" in variants:
+        return "match"
+    return "unknown"
+
+
 def _capacity(variant: Variant, key: str) -> tuple[int, int] | None:
     pattern = r"пользовател|users?|человек" if key == "users" else r"устройств|узл|devices?|пк"
     parameters = [p for p in variant.params if re.search(pattern, normalize(p["name"]))]
@@ -138,6 +164,8 @@ def _constraint_status(variant: Variant, constraints: dict) -> dict[str, str]:
             )
             if observed:
                 verdict = "match" if str(requested) in observed else "conflict"
+        elif key == "edition":
+            verdict = _variant_edition(variant, requested)
         elif key == "duration_months":
             values = _values(variant, r"^срок действия$") or name
             match = re.search(r"(\d+)\s*(мес\w*|month\w*|год\w*|лет|year\w*)", values)
@@ -189,7 +217,7 @@ def _select_variants(product: Product, constraints: dict) -> tuple[list[Variant]
         # Version/year is identity; never trade it for availability or another condition.
         identity_conflicts = sum(
             {"match": 0, "conflict": 1, "unknown": 2}[status[k]]
-            for k in ("version", "year")
+            for k in ("version", "year", "edition")
             if k in status
         )
         conflicts = list(status.values()).count("conflict")
@@ -353,9 +381,15 @@ def search(
                     reason = (
                         f"Аксессуар / компонент «{accessory[0]}» по запросу; не готовый сервер."
                     )
+        edition = (
+            _product_edition(product, constraints["edition"]) if "edition" in constraints else None
+        )
+        if edition in {"conflict", "unknown"}:
+            relevant = False
         if not relevant:
             components["identity"] = 0.0
             components["intent"] = 0.0
+            components["full_text"] = 0.0
             section = _POPULAR
             reason = (
                 "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
@@ -377,6 +411,13 @@ def search(
             )
         )
         selected = variants[0] if variants else None
+        if not relevant and edition:
+            status["edition"] = edition
+            reason += f" Запрошенная редакция «{constraints['edition']}» " + (
+                "противоречит редакции товара."
+                if edition == "conflict"
+                else "для этого товара не подтверждена."
+            )
         if relevant:
             if (
                 product.product_key in curated

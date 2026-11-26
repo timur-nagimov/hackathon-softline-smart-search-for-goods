@@ -153,6 +153,20 @@ def test_a2_existing_title_description_and_upper_bound_evidence(key, field, suff
     assert card(key, params, 19, **kwargs)["constraint_status"] == {key: "match"}
 
 
+@pytest.mark.parametrize(
+    "key,suffix",
+    [
+        ("users", "пользователям"),
+        ("users", "пользовательских лицензий"),
+        ("devices", "устройствах"),
+        ("devices", "компьютерах"),
+    ],
+)
+def test_a2_existing_title_count_inflections_are_preserved(key, suffix):
+    result = card(key, [], 19, title=f"19 {suffix}")
+    assert result["constraint_status"] == {key: "match"}
+
+
 @pytest.mark.parametrize("key,field", [("devices", "К-во узлов"), ("users", "Users")])
 @pytest.mark.parametrize(
     "values,requested,status",

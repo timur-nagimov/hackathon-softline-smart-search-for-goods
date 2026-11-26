@@ -164,6 +164,11 @@ def _capacity(variant: Variant, key: str) -> tuple[int, int] | None:
         if key == "users"
         else r"устройств(?:о|а)?|уз(?:ел|ла|лов|лы)|devices?|пк|компьютер(?:а|ов|ы)?|pcs?"
     )
+    title_units = (
+        r"пользовател\w*|users?|человек\w*"
+        if key == "users"
+        else r"компьютер\w*|устройств\w*|узл\w*|узел|devices?|пк|pcs?"
+    )
     fields = r"пользовател|users?|человек" if key == "users" else (
         r"устройств|узл|devices?|пк|компьютер|\bpcs?\b"
     )
@@ -195,13 +200,13 @@ def _capacity(variant: Variant, key: str) -> tuple[int, int] | None:
 
     # Each title statement is independent, including title-versus-param proof.
     for match in re.finditer(
-        rf"(?<![\w.,+/\-–—]){count}\s*(?:{units})\b", variant.name.casefold()
+        rf"(?<![\w.,+/\-–—]){count}\s*(?:{title_units})\b", variant.name.casefold()
     ):
         remember(match)
 
     # Descriptions in the feed state bounds after the named characteristic.
     for low, high in re.findall(
-        rf"(?:{units})\s+от\s+(\d+)\s+до\s+(\d+)", variant.description.casefold()
+        rf"(?:{title_units})\s+от\s+(\d+)\s+до\s+(\d+)", variant.description.casefold()
     ):
         if int(low) > 0:
             capacities.append((int(low), int(high)))

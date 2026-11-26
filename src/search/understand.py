@@ -232,6 +232,10 @@ def _qualifier_match(requested: str, observed: str) -> bool:
     )
 
 
+def _family_label(text: str) -> str:
+    return " ".join(word for word in _identity(text).split() if word not in {"for", "on", "under"})
+
+
 def _qualified_families(
     candidates: list,
     query: str,
@@ -286,18 +290,21 @@ def _qualified_families(
         tail = re.split(
             r"\b(?:для (?:отдел\w*|задач\w*)|for (?:department|task)\b)", tail, maxsplit=1
         )[0]
-        qualifier = _identity(tail)
-        qualifier = " ".join(w for w in qualifier.split() if w not in {"for", "on", "under"})
+        qualifier = _family_label(tail)
         year = constraints.get("year")
         if not qualifier:
             continue
         entities = []
         qualifier_correction = False
         for entity in _resolve(row, products, definitions):
+            if constraints.get("edition") and not _contains(
+                transliterate(normalize(entity["name"])), constraints["edition"]
+            ):
+                continue
             suffix = _family_suffix(entity["name"], normalize(family))
             if not suffix:
                 continue
-            observed = _identity(suffix[0])
+            observed = _family_label(suffix[0])
             if not _qualifier_match(qualifier, observed):
                 continue
             if year and str(year) not in normalize(entity["name"]).split():
@@ -318,6 +325,8 @@ def _qualified_families(
     allowed = {entity["product_key"] for _, _, entities, _ in requests for entity in entities}
     narrowed = []
     for score, length, label, entities, row in candidates:
+        if row and row["target"].startswith("family:"):
+            continue  # Reassemble narrowed family evidence, including label correction.
         entities = [entity for entity in entities if entity.get("product_key") in allowed]
         if entities:
             narrowed.append((score, length, label, entities, row))

@@ -169,6 +169,7 @@ def test_qualifier_rule_uses_supplied_family_vocabulary(tmp_path):
         Product("synthetic:basic", "Облачная платформа Example Suite Basic"),
         Product("synthetic:team", "Example Suite Team (для команды)"),
         Product("synthetic:home", "Example Suite 2024 для дома и бизнеса"),
+        Product("synthetic:apps", "Example Suite Apps for business"),
     ]
     for query, expected in [
         ("Example Suite Basic", {"synthetic:basic"}),
@@ -177,6 +178,8 @@ def test_qualifier_rule_uses_supplied_family_vocabulary(tmp_path):
         ("Example Suite 2021 для школы", set()),
         ("Example Suite 2021 для дома и бизнеса", set()),
         ("Example Suite 2024 для дома и бизнеса", {"synthetic:home"}),
+        ("Example Suite Apps for business", {"synthetic:apps"}),
+        ("Example Suite Apps for enterprise", set()),
     ]:
         assert keys(understand(query, products, tmp_path)) == expected
     # No available home edition is needed to preserve an unavailable home request.

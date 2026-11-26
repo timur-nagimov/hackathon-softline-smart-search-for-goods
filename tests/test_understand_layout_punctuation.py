@@ -9,6 +9,7 @@ from search.build import load_products
 from search.feed import parse_feed
 from search.models import Product
 from search.normalize import correct_layout, normalize
+from search.rank import search
 from search.understand import understand
 
 
@@ -136,3 +137,61 @@ def test_a2_existing_native_catalog_identity():
     assert keys(result) == {"group:22268"}
     assert result.constraints == {"version": "5.0", "duration_months": 24}
     assert "layout" not in result.mechanisms
+
+
+@pytest.fixture(scope="module")
+def genuine_catalog():
+    return parse_feed(Path(__file__).parent / "fixtures" / "feed_sample.xml")
+
+
+@pytest.mark.parametrize("punctuation", [".", ",", ";", "'", "[", "]", "`", "!?"])
+@pytest.mark.parametrize("qualifier", ["", " для 5 пользователей"])
+def test_b1_ordinary_punctuation_keeps_vendor_layout(genuine_catalog, punctuation, qualifier):
+    query = f"vnc{punctuation}{qualifier}"
+    result = understand(query, genuine_catalog)
+    assert result.intent == "vendor"
+    assert result.entities[0]["vendor"] == "МТС Линк"
+    assert result.entities[0]["mechanism"] == "layout"
+    assert result.normalized == normalize(query)
+    assert result.constraints == ({"users": 5} if qualifier else {})
+    ranked = search(query, genuine_catalog)
+    mts_keys = {p.product_key for p in genuine_catalog if p.vendor == "МТС Линк"}
+    assert ranked["results"][0]["product_key"] in mts_keys
+    assert ranked["results"][0]["section"] == "Точное совпадение"
+
+
+@pytest.mark.parametrize("punctuation", [".", ",", ";", "[]", "'", "`"])
+def test_b1_product_punctuation_with_native_platform(genuine_catalog, punctuation):
+    query = f"fcnhf kbyerc{punctuation} на Linux"
+    result = understand(query, genuine_catalog)
+    assert keys(result) == {"group:121231"}
+    assert result.intent == "product"
+    assert result.constraints == {"os": ["Linux"]}
+    assert result.entities[0]["mechanism"] == "layout"
+    assert search(query, genuine_catalog)["results"][0]["product_key"] == "group:121231"
+
+
+@pytest.mark.parametrize("query", ["fcnhf,kbyerc", "fcnhf.kbyerc", "(fcnhf kbyerc)"])
+def test_b1_novel_separator_punctuation_keeps_product(genuine_catalog, query):
+    result = understand(query, genuine_catalog)
+    assert keys(result) == {"group:121231"}
+    assert result.intent == "product"
+    assert result.entities[0]["mechanism"] == "layout"
+
+
+@pytest.mark.parametrize("query", ["vncplus.", "fcnhf kbyercplus,", "zzzxv.;"])
+def test_b1_punctuation_fallback_requires_known_identity(genuine_catalog, query):
+    result = understand(query, genuine_catalog)
+    assert result.intent == "unknown"
+    assert result.entities == []
+    assert "layout" not in result.mechanisms
+
+
+def test_b1_raw_letter_identity_precedes_punctuation_stripped_guess():
+    products = [
+        Product("synthetic:short", "МТС"),
+        Product("synthetic:raw", "МТСЮ"),
+    ]
+    result = understand("vnc.", products)
+    assert keys(result) == {products[1].product_key}
+    assert result.entities[0]["mechanism"] == "layout"

@@ -119,3 +119,21 @@ results. Completion still requires explicit admission for the actual runner, res
 and hash verification of the original independent audit artifacts, and one retained
 unfiltered `bash scripts/check.sh` on frozen current inputs. No fresh full-check result
 is claimed, and the task remains blocked on runner admission.
+
+## Attempt A6 runner gate
+
+Attempt A6 resumed from clean `a16c82c` on the same R-1002 hostname,
+`10.211.59.139-vpn.dhcp.yndx.net`, in
+`/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1253-e2-a6`.
+Lead message #3607 conditionally admits one canonical check only on R-1001
+(`nagimov-timur-x`, `/Users/nagimov-timur`) after dependency and original-audit
+verification. It explicitly directs R-1002 resumptions to preserve the handoff and
+block without installing dependencies, running checks or repeating focused tests;
+T-1323 retains the exclusive R-1002 guarded full-check admission.
+
+The contract, branch history and existing evidence were reviewed before changes.
+No runtime, test, dependency, source-data or frozen-evaluation changes were made.
+No installation, tests or demo were started; earlier passing results remain historical.
+Completion still requires an eligible actual runner and serial admission, followed by
+current-main integration, original-audit restoration and hash verification, frozen-input
+validation and one retained unfiltered canonical check.

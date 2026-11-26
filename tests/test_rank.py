@@ -95,6 +95,30 @@ def test_synthetic_novel_accessory_query_overrides_generic_server_entity():
     assert response["relevant_count"] == 1
 
 
+@pytest.mark.parametrize(
+    ("query", "name"),
+    [
+        ("нужен блок питания для сервера", "Блок питания для сервера 900W"),
+        ("память для сервера", "Модуль памяти ECC 32GB для сервера"),
+        ("серверное шасси", "Шасси Rack 2U для сервера"),
+        ("направляющие для сервера", "Направляющие телескопические 2U"),
+    ],
+)
+def test_synthetic_unseen_component_phrase_is_not_a_complete_server(query, name):
+    products = [
+        Product("synthetic:component", name, product_type="электроника"),
+        Product("synthetic:server", "Сервер Rack", product_type="электроника"),
+        Product("synthetic:os", "Server Operating System"),
+        Product("synthetic:other", "Notebook", product_type="электроника"),
+    ]
+    response = search(query, products)
+    card = response["results"][0]
+    assert card["product_key"] == "synthetic:component" and card["relevant"]
+    assert card["section"] == "По намерению"
+    assert response["understanding"]["intent"] == "hardware_category"
+    assert response["relevant_count"] == 1
+
+
 def test_synthetic_weighted_bm25_and_quoted_input(tmp_path):
     products = [
         Product("synthetic:name", "Quasar"),

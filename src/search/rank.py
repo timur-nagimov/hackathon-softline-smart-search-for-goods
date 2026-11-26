@@ -19,8 +19,8 @@ _POPULAR = "Популярное в категории"
 _EXACT = "Точное совпадение"
 _STOP = {"купить", "для", "на", "нужный", "по", "лицензия", "цена"}
 _ACCESSORY = re.compile(
-    r"шасси|chassis|рейк|направляющ|блок питания|сетевая карта|"
-    r"комплект|модуль памяти|оперативная память|процессор|кабель|адаптер|кулер"
+    r"шасси|chassis|рейк|направляющ\w*|блок питания|сетевая карта|"
+    r"комплект|модуль памяти|оперативная память|памят\w*|процессор|кабель|адаптер|кулер"
 )
 _SERVER = re.compile(
     r"^(?:(?:rack|tower|стоечный|напольный) )?"
@@ -404,7 +404,7 @@ def search(
             if accessory:
                 relevant = bool(
                     product.product_type == "электроника"
-                    and accessory[0] in normalize(product.name)
+                    and lemmas(accessory[0]) in lemmas(product.name)
                 )
                 if relevant:
                     components["intent"] = 80.0

@@ -160,6 +160,6 @@ def test_a2_default_archive_integrity_and_documented_interface():
     assert (plan["limit"], plan["population"], plan["selected"]) == (10, 12538, 70)
     for name, expected in read(ARCHIVE / "manifest.json").items():
         assert digest(ARCHIVE / name) == expected
-    doc = (ARCHIVE / "README.md").read_text()
+    doc = project_path("docs/replay-name-sample.md").read_text()
     assert "search.replay_name_sample" in doc
     assert all(option in doc for option in ("--index", "--feed", "--output", "--expected"))

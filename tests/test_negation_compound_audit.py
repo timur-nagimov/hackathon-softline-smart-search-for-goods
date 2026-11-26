@@ -23,6 +23,18 @@ from search.understand import understand
 FIXTURE = project_path("tests/fixtures/feed_sample.xml")
 MICROSOFT = "Microsoft Corporation"
 KASPERSKY = "Лаборатория Касперского"
+CARD_FIELDS = ("product_key", "name", "selected_sku", "relevant", "section",
+               "constraint_status", "explanation")
+
+
+def projected_cards(cards):
+    return [{k: c[k] for k in CARD_FIELDS} for c in cards]
+
+
+def totals(rows):
+    failing = sum(bool(r["violations"] or r["public_violations"]) for r in rows)
+    return {"case_count": len(rows), "passing": len(rows) - failing, "failing": failing,
+            "status": "unavailable" if not rows else "fail" if failing else "pass"}
 
 
 def case(query, *, key=None, server=False, vendor=None, antivirus=False, constraints=None):
@@ -145,8 +157,9 @@ def observe(spec, products, client):
     assert http.status_code == 200
     api = http.json()
     assert parsed == public["understanding"] == api["understanding"]
-    assert public["results"] == api["results"]
-    assert public["recommendations"] == api["recommendations"]
+    # API deliberately enriches badges and adds recommendations when rank has none.
+    # Compare retrieval/constraint semantics; capture both recommendation surfaces.
+    assert projected_cards(public["results"]) == projected_cards(api["results"])
     return public, api
 
 
@@ -166,8 +179,9 @@ def audit():
 def test_a1_public_and_http_negation_compounds(audit, spec):
     products, client = audit
     public, api = observe(spec, products, client)
-    assert not violations(spec, public, products), violations(spec, public, products)
-    assert not violations(spec, api, products), violations(spec, api, products)
+    errors = {"public": violations(spec, public, products),
+              "api": violations(spec, api, products)}
+    assert not any(errors.values()), errors
 
 
 def test_a1_expected_exclusions_and_positive_constraints_have_source_witnesses(audit):
@@ -204,6 +218,26 @@ def test_a2_oracle_rejects_empty_and_failing_controls(audit):
     for card in failed["results"]:
         card["relevant"] = False
     assert "no relevant result" in violations(spec, failed, products)
+    assert totals([]) == {"case_count": 0, "passing": 0, "failing": 0,
+                          "status": "unavailable"}
+    assert totals([{"violations": ["synthetic failure"], "public_violations": []}]) == {
+        "case_count": 1, "passing": 0, "failing": 1, "status": "fail",
+    }
+
+
+def test_a2_oracle_rejects_wrong_source_version_and_lost_constraints(audit):
+    products, client = audit
+    spec = CASES[9]
+    public, _ = observe(spec, products, client)
+    assert not violations(spec, public, products)
+    wrong = deepcopy(public)
+    wrong["results"][0]["selected_sku"] = "25266"  # Genuine CSP4.0, not CSP5.0/year.
+    assert "selected SKU lacks explicit source constraint evidence" in violations(
+        spec, wrong, products
+    )
+    wrong = deepcopy(public)
+    wrong["understanding"]["constraints"].pop("duration_months")
+    assert "positive constraints lost" in violations(spec, wrong, products)
 
 
 def capture():
@@ -216,22 +250,28 @@ def capture():
     with TestClient(create_app(products=products)) as client:
         for i, spec in enumerate(CASES, 1):
             public, api = observe(spec, products, client)
-            fields = ("product_key", "name", "selected_sku", "relevant", "section",
-                      "constraint_status", "explanation")
             rows.append({
                 "id": f"N{i:02}", "expected": spec,
                 "understanding": public["understanding"],
-                "results": [{k: c[k] for k in fields} for c in public["results"]],
-                "recommendations": public["recommendations"],
+                "results": projected_cards(public["results"]),
+                "public_recommendations": [
+                    {k: c[k] for k in (*CARD_FIELDS, "relation", "source", "date")}
+                    for c in public["recommendations"]
+                ],
+                "api_recommendations": [
+                    {k: c[k] for k in (*CARD_FIELDS, "relation", "source", "date")}
+                    for c in api["recommendations"]
+                ],
                 "relevant_count": public["relevant_count"],
-                "api_status": 200, "public_api_results_equal": True,
+                "api_status": 200, "public_api_retrieval_projection_equal": True,
                 "public_sha256": hashlib.sha256(json.dumps(
                     public, ensure_ascii=False, sort_keys=True).encode()).hexdigest(),
                 "api_sha256": hashlib.sha256(json.dumps(
                     api, ensure_ascii=False, sort_keys=True).encode()).hexdigest(),
+                "public_violations": violations(spec, public, products),
                 "violations": violations(spec, api, products),
             })
-            for card in public["results"]:
+            for card in [*public["results"], *api["recommendations"]]:
                 p = by_key[card["product_key"]]
                 v = next(v for v in p.variants if v.sku == card["selected_sku"])
                 witnesses[v.sku] = {"product_key": p.product_key, "name": p.name,
@@ -243,8 +283,7 @@ def capture():
     return {"observed_at": datetime.now(UTC).isoformat(),
             "revision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
             "inputs_unchanged": before == after, "input_hashes": before,
-            "case_count": len(rows), "passing": sum(not r["violations"] for r in rows),
-            "failing": sum(bool(r["violations"]) for r in rows),
+            **totals(rows),
             "cases": rows, "source_witnesses": witnesses}
 
 

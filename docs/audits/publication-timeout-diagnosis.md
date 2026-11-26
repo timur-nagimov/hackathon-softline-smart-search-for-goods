@@ -15,7 +15,7 @@ establishes the duration allowed for a single Git push.
 
 This worker runs on R1002 (`/Users/mikemoiseev`); the R1001 paths in the contract
 do not exist here. R1001 facts below are explicitly attributed to lead messages
-#2486, #2490, #2493 and T-1193 task/system records. No R1001 config body or
+#2486, #2490, #2493, #2500 and T-1193 task/system records. No R1001 config body or
 credentials were requested or copied. T-1193's WIP ref/object is absent in this
 worker's repository; its preservation and inventory are supplied evidence,
 not an independent local recount.
@@ -31,9 +31,13 @@ not an independent local recount.
 | Runner-integrated retry commit | `eb21d4c344e96fd46f97abb5ed57cc8ecffa773e` |
 | Earlier submitted authored checkpoint | `7fb1bac`; runner merge `d139c7f5343842f6d9ec0efc9c4bd6ff64ca1cb5` recorded during S-1209 |
 | Object population | Supplied new Git objects **125.41 MiB**, **220 original PNGs**, original hashes unchanged; task's earlier progress describes audit files as approximately 158 MB |
+| R1001 worker object store (#2500) | `count=360`, `size=128484` KiB, `in-pack=0`, `packs=0`, `size-pack=0`, `prune-packable=360`, `garbage=0`; alternates point at vault objects |
 
 125.41 MiB is a supplied new-object size, not a measured transmitted pack or a
 single oversized blob. The approximate audit-file size has a different basis.
+The 128484 KiB count is compressed loose-object disk usage (about 125.47 MiB),
+not the same measurement as the supplied 125.41 MiB new-object estimate; objects
+also visible in alternates account for the prune-packable population.
 No largest-object size, negotiated pack size, upload rate, receiver progress or
 server error was supplied; size alone does not prove bandwidth is the cause.
 
@@ -71,10 +75,10 @@ prep = 900000 ms
 
 Worker `origin` is a **local filesystem vault** on both runners (R1001 supplied
 #2490; R1002 locally verified). The failing `pushRefs` uses the vault's own
-`origin` under the runner's remote environment. Worker-origin classification
-does not establish whether that failing transport is HTTPS or SSH. The actual
-R1001 vault-origin scheme remains unverified here; no credential-bearing URL
-is included.
+`origin` under the runner's remote environment. Lead #2500 classified the actual
+R1001 vault origin as **HTTPS**, using a local-only config read that emitted no
+URL or credentials. That separate observation establishes the failing transport;
+worker-origin classification alone would not establish it.
 
 ## Bounded executable inspection
 
@@ -111,11 +115,13 @@ dependency does not supply one. Retry budgets are not strict wall-clock caps:
 the loop starts a command before checking remaining time after failure, and a
 single in-flight command can run beyond the remaining retry budget.
 
-R1001 already has the matching timeout-detail source at byte 61536405 and
-final-WIP budget use at 64487150 (lead #2486/#2493), plus actual 120000 ms logs.
-Critical R1001 remote-construction confirmation is requested separately because
-the binaries differ; until confirmed the complete source trace above is R1002
-evidence and the R1001 runtime cutoff is directly observed in supplied logs.
+R1001 has matching timeout-detail source at byte 61536405 and final-WIP budget
+use at 64487150 (#2486/#2493). Lead #2500 independently confirms its critical
+source path: `remoteGitEnv` at 61530044 defaults to `REMOTE_GIT_TIMEOUT_MS`;
+constant at 61533018 is 120000; submission dependency at 64545913 invokes
+`remoteGitEnv({ gitDir: vault.path })` without override; `runGit` at 61531395
+uses the environment timeout and its timer sends SIGKILL to the process group.
+This confirms the mapping on the failing runner despite differing binary hashes.
 
 ## Proposed operator remediation and rollback (A2)
 
@@ -135,13 +141,14 @@ following is a reviewable proposal for the runner maintainer/operator:
    authentication, object rejection or remote storage limits appear: a longer
    timeout does not repair those failures.
 3. Minimal source proposal in the runner's
-   `packages/runner/src/runner.ts` attempt-dependency construction (file location
-   to confirm in its own source tree): change exactly
-   `remote: () => remoteGitEnv({ gitDir: vault.path })` to
-   `remote: () => remoteGitEnv({ gitDir: vault.path, timeoutMs: 600000 })`.
-   Scope this override to submission publication if the dependency is shared
-   with unrelated operations; prefer a named submission-specific dependency in
-   that case. Do not binary-patch this checkout or conflate it with `finalPush`.
+   `packages/runner/src/attempt/controller.ts` (embedded source marker locally
+   verified at 64433631): **only inside the `pushSubmission` call** in the
+   submission retry closure, change
+   `remote: await this.deps.remote(),` to
+   `remote: { ...await this.deps.remote(), timeoutMs: 600000 },`.
+   This creates a new environment object for submission publication and leaves
+   the shared remote factory, final WIP and unrelated operations unchanged.
+   Do not binary-patch this checkout or conflate it with `finalPush`.
    Ten minutes is a bounded diagnostic allowance, not a proven sufficient
    upload time. At 125.41 MiB its rough payload-only floor is 0.21 MiB/s,
    excluding pack negotiation/receiver work.
@@ -176,5 +183,11 @@ A1 is supported by the source path, exact supplied timestamp fields, task
 records, explicit provenance and unverified boundaries above. A2 is supported
 by the concrete proposed change, bounded validation gate and rollback above.
 No repository test is added: the only owned path is this research report;
-one-shot inspection exercises the real runner executable. Project check and
-final source-confirmation results are recorded after completion below.
+one-shot inspection exercises the real runner executable. A bounded Python
+assertion command independently checked five local executable invariants:
+fixed default, remote factory without override, command using environment
+timeout, separate submission budget, and separate final-WIP budget. All five
+passed; report assertions for both submission IDs, boundary timestamps, full
+authored OID and bounded proposal/rollback also passed. These checks establish
+source mapping and report completeness, not successful network publication.
+Project check results are recorded after completion below.

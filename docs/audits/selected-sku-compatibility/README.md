@@ -147,8 +147,11 @@ Initial focused run: **22 passed, 1 failed**, retained in
 genuine cases pass. Only the changed selected-source certificate regression
 fails. Ruff passed on both new Python files.
 
-Merged `origin/main` (`e31b4de`) before the full check. The complete project result
-is retained in [initial-project-check.txt](initial-project-check.txt); its failure
+Merged `origin/main` (`e31b4de`, local merge `bfb96df`) before the full check.
+`bash scripts/check.sh` finished with **ruff passed; 3,475 passed, 1 failed**
+in 356.07 seconds. The only failure is the same selected-source certificate
+regression. The complete project result is retained in
+[initial-project-check.txt](initial-project-check.txt); its failure
 is not waived or marked expected. No test was skipped or weakened. Before final
 submission, resume after T-1253, merge current main, replay the strict audit and
 full project check, review the complete diff, and record the resolved result.

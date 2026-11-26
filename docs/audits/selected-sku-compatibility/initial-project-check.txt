@@ -1,0 +1,184 @@
+All checks passed!
+============================= test session starts ==============================
+platform darwin -- Python 3.15.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1246-e2-a1
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 3476 items
+
+tests/fixtures/baseline_imported/test_acquisition_audit.py ...           [  0%]
+tests/test_alias_data.py ..............................................  [  1%]
+tests/test_analytics.py ......................                           [  2%]
+tests/test_analytics_intent_failures.py ...........                      [  2%]
+tests/test_api.py ...................................................    [  3%]
+tests/test_api_concurrent_isolation.py .......                           [  4%]
+tests/test_api_query_transport.py ...................................... [  5%]
+..........................................................               [  6%]
+tests/test_badge_capacity_identity.py .................................. [  7%]
+........................................................................ [  9%]
+..........................................                               [ 11%]
+tests/test_badge_observation_freshness.py ................               [ 11%]
+tests/test_badge_sku_identity.py ....................................... [ 12%]
+......................................................                   [ 14%]
+tests/test_badges.py ................................................... [ 15%]
+........................................................                 [ 17%]
+tests/test_baseline.py ......................................            [ 18%]
+tests/test_baseline_cache_integrity.py .......................           [ 19%]
+tests/test_baseline_capture.py .......................................   [ 20%]
+tests/test_bench.py ........                                             [ 20%]
+tests/test_bench_provenance.py .......                                   [ 20%]
+tests/test_build.py .......                                              [ 20%]
+tests/test_build_knowledge_diagnostics.py ....................           [ 21%]
+tests/test_build_semantic_determinism.py ...                             [ 21%]
+tests/test_capture_cache_provenance.py ...............................   [ 22%]
+tests/test_capture_cached_rows.py ...................................    [ 23%]
+tests/test_catalog_audit.py ....                                         [ 23%]
+tests/test_challenge_corpus.py ..........                                [ 23%]
+tests/test_cli_index_diagnostics.py .................................... [ 24%]
+........................................................................ [ 26%]
+............                                                             [ 27%]
+tests/test_commercial_boundary_audit.py ................                 [ 27%]
+tests/test_commercial_evidence.py .............................          [ 28%]
+tests/test_compare_reports.py .......................................... [ 29%]
+...                                                                      [ 29%]
+tests/test_dev_intent_boundaries.py ..........                           [ 30%]
+tests/test_documentation.py ................                             [ 30%]
+tests/test_effect.py ..........................................          [ 31%]
+tests/test_effect_units_audit.py ......................                  [ 32%]
+tests/test_eval.py ....................                                  [ 32%]
+tests/test_eval_corpus.py ........................                       [ 33%]
+tests/test_explore_knowledge.py ..........................               [ 34%]
+tests/test_export_session.py .............................               [ 35%]
+tests/test_feed.py ..........                                            [ 35%]
+tests/test_feed_xml_boundaries.py ..........                             [ 35%]
+tests/test_fetch_data_semantic_validation.py ........................... [ 36%]
+....                                                                     [ 36%]
+tests/test_fixture_integrity.py ...........                              [ 36%]
+tests/test_fixture_tools.py .........                                    [ 37%]
+tests/test_fts_identity_boundaries.py ......................             [ 37%]
+tests/test_full_index_fidelity_audit.py ...............................  [ 38%]
+tests/test_full_suggestion_evidence_audit.py ..................          [ 39%]
+tests/test_hardware_scope_audit.py ............                          [ 39%]
+tests/test_identity_permutation_boundaries.py ......................     [ 40%]
+tests/test_index_failure_isolation.py .....                              [ 40%]
+tests/test_index_fidelity.py ........                                    [ 40%]
+tests/test_inspect_product.py .........................                  [ 41%]
+tests/test_knowledge_loader_boundaries.py .............................. [ 42%]
+........................................................................ [ 44%]
+..................................................................       [ 46%]
+tests/test_license_vocabulary_audit.py ....................              [ 46%]
+tests/test_live_demo_audit.py .......................................... [ 47%]
+........................................................................ [ 50%]
+........................................................................ [ 52%]
+........                                                                 [ 52%]
+tests/test_metric_boundary_oracle.py ...                                 [ 52%]
+tests/test_metrics.py .................................................. [ 53%]
+..........................                                               [ 54%]
+tests/test_model_boundary_audit.py ...........                           [ 54%]
+tests/test_normalize.py ........                                         [ 55%]
+tests/test_normalize_invariants.py ...................................   [ 56%]
+tests/test_normalize_version_boundaries.py ..................            [ 56%]
+tests/test_official_queries.py ......................................... [ 57%]
+.                                                                        [ 57%]
+tests/test_organizer_answers.py ..........                               [ 58%]
+tests/test_project_root_boundaries.py ..........................         [ 58%]
+tests/test_rank.py ...............................                       [ 59%]
+tests/test_rank_performance_parity.py ..........                         [ 60%]
+tests/test_rank_term_capacity_evidence.py .............................. [ 60%]
+........................................................................ [ 63%]
+.....................                                                    [ 63%]
+tests/test_rank_variant_identity.py .................................... [ 64%]
+...............                                                          [ 65%]
+tests/test_rank_version_precision.py ................................... [ 66%]
+...............................................................          [ 67%]
+tests/test_ranking_properties.py .......                                 [ 68%]
+tests/test_recommend.py ..............................                   [ 69%]
+tests/test_recommend_noninterference.py ........                         [ 69%]
+tests/test_recommend_observation_dates.py .............................. [ 70%]
+.                                                                        [ 70%]
+tests/test_recommend_purchase_clauses.py ............                    [ 70%]
+tests/test_recommend_response_isolation.py ......                        [ 70%]
+tests/test_relation_data.py ......                                       [ 70%]
+tests/test_selected_sku_compatibility_audit.py .....................F.   [ 71%]
+tests/test_skeleton.py ...........................                       [ 72%]
+tests/test_sku_constraint_audit.py ................                      [ 72%]
+tests/test_source_evidence_audit.py .........                            [ 72%]
+tests/test_suggest.py ...................                                [ 73%]
+tests/test_suggest_plan_identity.py .................................... [ 74%]
+..............                                                           [ 74%]
+tests/test_suggest_snapshot_isolation.py ..........                      [ 75%]
+tests/test_unavailable_identity_retrieval.py ........................... [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 82%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+.................................                                        [ 87%]
+tests/test_understand.py ............................................... [ 88%]
+........................                                                 [ 89%]
+tests/test_understand_layout_punctuation.py ............................ [ 90%]
+...........................                                              [ 90%]
+tests/test_understand_named_server_products.py ........................  [ 91%]
+tests/test_understand_plan_identity.py ................................. [ 92%]
+............................................................             [ 94%]
+tests/test_understand_scope_regressions.py ............................. [ 95%]
+............                                                             [ 95%]
+tests/test_understand_switch_identity.py ............................... [ 96%]
+........................................................................ [ 98%]
+.......                                                                  [ 98%]
+tests/test_variant_discount_selection.py ................                [ 99%]
+tests/test_web.py .............                                          [ 99%]
+tests/test_web_badge_presentation.py ..                                  [ 99%]
+tests/test_web_focus_edges.py ...                                        [ 99%]
+tests/test_web_ime_composition.py ..                                     [ 99%]
+tests/test_web_link_boundaries.py ..                                     [ 99%]
+tests/test_web_overflow.py ..                                            [ 99%]
+tests/test_web_response_ordering.py .                                    [ 99%]
+tests/test_web_ui.py ..                                                  [ 99%]
+tests/test_web_unavailable_identity.py ...                               [100%]
+
+=================================== FAILURES ===================================
+________ test_a2_changed_source_selection_cannot_reuse_other_sku_matrix ________
+
+synthetic = ([Product(product_key='synthetic:scope-source', name='Synthetic Scope Host', vendor='', vendor_url=None, category_ids=...tline-smart-49043f6c86/T-1246-e2-a1/.agflow/run/tmp/pytest-of-nagimov-timur/pytest-2/test_a2_changed_source_selecti0'))
+
+    def test_a2_changed_source_selection_cannot_reuse_other_sku_matrix(synthetic):
+        products, row, directory = synthetic
+        payload = api_response(products, row, directory, "Synthetic Scope Host версия 2.0")
+        source = source_selection(payload, row["source"])
+        assert source["sku"] == "synthetic:src2"
+        for card in payload["recommendations"]:
+>           audit.assert_honest_emission(card, row, source, TODAY)
+
+tests/test_selected_sku_compatibility_audit.py:196: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+card = {'product_key': 'synthetic:scope-target', 'name': 'Synthetic Scope Agent', 'section': 'Совместимо / может понадобиться...n': 'Synthetic matrix control, not real compatibility. Synthetic exact configuration only; never a vendor claim.', ...}
+row = {'id': 'synthetic:exact-matrix', 'source': 'synthetic:scope-source', 'target': 'synthetic:scope-target', 'type': 'compatible_with', ...}
+source = {'product_key': 'synthetic:scope-source', 'sku': 'synthetic:src2', 'name': 'Synthetic Scope Host версия 2.0', 'url': 'https://example.org/synthetic:src2', ...}
+today = datetime.date(2026, 11, 26)
+
+    def assert_honest_emission(card, row, source, today):
+        target = selected(card)
+        assert card["provenance"] == row, "emitted relation must match local source record"
+        assert card["relation"] == row["type"]
+        assert card["source"] == row["source_url"] and card["date"] == row["verified_on"]
+        assert card["caveat"] == row["caveat"] and row["caveat"] in card["explanation"]
+        verdict = assess(row, source, target, today)
+        badges = [b for b in card["badges"] if "совместим" in b["label"].casefold()]
+        if card["compatibility_badge_eligible"] or badges or card["relation"] == "compatible_with":
+>           assert verdict["verdict"] == "verified", verdict["issues"]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: ['source selected SKU differs from matrix', 'source version differs or is contradictory']
+
+docs/audits/selected-sku-compatibility/replay.py:155: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.15/site-packages/fastapi/testclient.py:1
+  /Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1246-e2-a1/.venv/lib/python3.15/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_selected_sku_compatibility_audit.py::test_a2_changed_source_selection_cannot_reuse_other_sku_matrix
+============ 1 failed, 3475 passed, 1 warning in 356.07s (0:05:56) =============

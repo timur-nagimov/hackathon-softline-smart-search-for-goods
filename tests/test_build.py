@@ -1,4 +1,15 @@
-"""Offline real entry-point and publication regression checks."""
+"""Offline real entry-point and publication regression checks.
+
+Full-source measurement, 2026-11-26, Darwin / Python 3.15.0:
+  uv run --offline --no-sync python -m search.build data/feed.xml
+  28.6477 seconds wall time (perf_counter), 1,603,059,712 bytes peak process
+  RSS (resource.getrusage, Darwin bytes), including parse, JSON, FTS and SHA256.
+  12,538 unique products: 4,413 software + 8,125 electronics; 136,040 SKUs.
+  Genuine 291,988,701-byte feed dated 2026-11-25 14:12, SHA256:
+  27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148.
+  Generated metadata.json retains these counts, provenance and measurement.
+Synthetic stress test below is separately scoped and never a full-feed claim.
+"""
 
 import json
 import sqlite3

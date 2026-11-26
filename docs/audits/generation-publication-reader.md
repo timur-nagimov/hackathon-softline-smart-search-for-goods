@@ -14,10 +14,10 @@ uv run --offline --no-sync pytest -q tests/test_generation_publication_reader_au
 uv run --offline --no-sync ruff check tests/test_generation_publication_reader_audit.py
 ```
 
-## Finding: HTTP readers mix generations
+## Historical finding: HTTP readers mixed generations
 
-`test_a1_loaded_http_snapshot_survives_successful_publication` fails on the
-audited production implementation:
+`test_a1_loaded_http_snapshot_survives_successful_publication` failed on the
+pre-fix implementation audited in commits `d603fd7` and `5b756aa`:
 build an old generation, enter `TestClient(create_app(index_dir=output))`, search
 for `Adobe InCopy`, publish a different real-offer subset to the same output,
 and repeat the request. The app keeps product `group:556`, SKU `504`, but its
@@ -25,7 +25,7 @@ positive FTS score becomes zero because it opens the new generation's SQLite
 database. The old generation's three canonical artifact hashes remain unchanged.
 Thus writer atomicity alone does not give the app a coherent immutable snapshot.
 The test now coordinates concurrent requests at the publication boundary.
-`test_a1_http_startup_straddles_publication` independently fails when an app
+`test_a1_http_startup_straddles_publication` independently failed when an app
 startup pauses immediately after loading old JSON, the new generation publishes,
 and startup resumes. A separate fresh app started after publication returns only
 new SKUs, while the paused app returns old SKUs with new FTS evidence. This
@@ -33,8 +33,11 @@ distinguishes lifetime pinning from a fix that resolves SQLite only after loadin
 JSON. Both regressions are active, without skips or expected-failure markers.
 
 Reported to the lead in message #2386; minimal regression commit `d603fd7` was
-sent to production-fix task T-1252 in message #2393. T-1252 is now a formal
-dependency. No production files or existing tests were changed by this audit.
+sent to production-fix task T-1252 in message #2393. The reviewed T-1252 fix
+was merged into main as `c90c17b` and integrated here as `fe80a05`. It resolves
+the completed generation before JSON loading and retains that parent for FTS.
+Both original regressions now pass unchanged. No production files or existing
+tests were changed by this audit.
 
 ## Source provenance
 
@@ -111,25 +114,38 @@ explicit `FTS/product generation mismatch` assertion. Unexpected errors or a
 reader passing the oracle fail the control. These controls validate the oracle;
 they do not replace the two active regressions for the real defect.
 
-## Recorded verification and handoff
+## Recorded verification
 
-On Python 3.14.7 with the locked dependencies installed through
-`bash scripts/install.sh`, the focused audit reports **8 passed, 2 failed**.
+The original pre-fix run on Python 3.14.7 with locked dependencies installed
+through `bash scripts/install.sh` reported **8 passed, 2 failed**.
 Both failures are the real HTTP snapshot regressions described above. The
 successful publication boundary, failed completed staging, and six repeated
 negative-control cases pass. Ruff passes for the owned test module.
 
-- A1: writer/pinned-reader controls pass, but real HTTP reader coherence is
-  disproved by both retained-app and startup-straddling regressions. Acceptance
-  remains unmet until T-1252 fixes generation pinning before JSON load.
-- A2: passed; failed staging preserves both reader kinds, and all 18 injected
-  non-atomic reader controls reject the deliberately broken publication.
+On **2026-11-26**, after the reviewed dependency merge, the independent rerun
+on Python **3.15.0**, pytest **9.2.0**, with the installed locked environment:
 
-Per lead message #2389, do not run a known-failing full check or submit this
-task while T-1252 is unresolved. After its reviewed merge, integrate origin/main,
-rerun the entire audit with both regressions still active, run
-`bash scripts/check.sh`, inspect the complete diff, and update this note with
-the final evidence before submission.
+```text
+uv run --offline --no-sync pytest -q tests/test_generation_publication_reader_audit.py --tb=short
+10 passed, 1 warning in 7.15s
+```
+
+The module is byte-for-byte unchanged from `5b756aa`, SHA-256
+`2eca020515c041f0c2eafae75b89937a48fdad2b86111c25ab6d5564a5d6ce35`.
+An independent one-shot invocation of its subset builder reverified every input
+byte count, source SHA-256, alias SHA-256, and selected SKU set recorded above.
+The warning is the installed Starlette TestClient's httpx deprecation notice.
+
+- A1: passed; current and retained readers match complete source-backed
+  generations around the controlled switch, with unchanged prior artifact
+  hashes. Both retained-app and startup-straddling HTTP regressions pass;
+  a fresh app after publication returns the disjoint new SKU set.
+- A2: passed; failed staging preserves both reader kinds and cleans the staged
+  generation. All 18 concurrent injected non-atomic reader controls reject the
+  deliberately broken publication across six parametrized cases.
+
+The required full `bash scripts/check.sh` is running; its final result will be
+recorded before submission.
 
 Limits: fixed small source-derived generations on this filesystem, one writer,
 and controlled concurrent threads. No claim about cross-process stress, initial

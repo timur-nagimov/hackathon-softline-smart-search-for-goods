@@ -32,6 +32,7 @@ def synthetic_report():
             "denominators": dict.fromkeys((key for key, _ in generator.METRICS), n),
         }}
     return {"schema_version": 1, "quality": {
+        "catalogue": {"products": 23, "variants": 41, "scope": "synthetic_test_only"},
         "datasets": {"v1": {"splits": {"test": {"systems": systems}}}},
     }, "latency": {"p95_ms": 999}}
 
@@ -52,6 +53,8 @@ def test_synthetic_metrics_exact_source_and_missing_values(tmp_path):
     report = synthetic_report()
     rendered = generator.render(report)
     assert "0.812500 (n=16) | 0.250000 (n=16) | недоступно (n=0)" in rendered
+    assert "23 продуктов, 41 SKU" in rendered
+    assert "synthetic_test_only" in rendered
     report["latency"]["p95_ms"] = 123
     assert generator.render(report) == rendered
     report["quality"]["datasets"]["v1"]["splits"]["test"]["systems"]["engine"][
@@ -79,6 +82,18 @@ def test_invalid_metric_never_published(value):
         generator.number(value)
 
 
+def test_synthetic_zero_denominator_and_schema_rejected():
+    report = synthetic_report()
+    report["schema_version"] = 2
+    with pytest.raises(ValueError, match="unsupported"):
+        generator.render(report)
+    report["schema_version"] = 1
+    report["quality"]["datasets"]["v1"]["splits"]["test"]["systems"]["website"][
+        "aggregate"]["hit_at_1"] = 0
+    with pytest.raises(ValueError, match="null"):
+        generator.render(report)
+
+
 def test_real_fixture_documented_entry_commands(tmp_path):
     readme = (ROOT / "README.md").read_text()
     first = re.findall(r"```bash\n(.*?)```", readme, re.S)[0].strip().splitlines()
@@ -100,6 +115,15 @@ def test_real_fixture_documented_entry_commands(tmp_path):
     assert "Умный поиск" in smoke.stdout or "Softline" in smoke.stdout
     tracked = run("git", "ls-files", "data/feed.xml", "data/index").stdout
     assert not tracked
+
+
+def test_fetch_entry_preserves_genuine_fixture_bytes(tmp_path):
+    # Exercise the actual downloader and validator without another external acquisition.
+    fixture = ROOT / "tests/fixtures/feed_sample.xml"
+    destination = tmp_path / "feed.xml"
+    env = {**os.environ, "FEED_URL": fixture.as_uri()}
+    run("bash", "scripts/fetch_data.sh", str(destination), env=env)
+    assert destination.read_bytes() == fixture.read_bytes()
 
 
 def test_pitch_scenario_and_evidence_links():

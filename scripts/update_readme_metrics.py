@@ -34,6 +34,12 @@ def number(value):
     return format(value, ".6f")
 
 
+def count(value):
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+        raise ValueError("count must be a nonnegative integer")
+    return str(value)
+
+
 def render(report):
     if report is None:
         return PENDING
@@ -42,9 +48,14 @@ def render(report):
     quality = report["quality"]
     split = quality["datasets"]["v1"]["splits"]["test"]
     systems = split["systems"]
+    catalogue = quality["catalogue"]
     lines = [
         "Источник: [metrics.json](reports/metrics.json), [metrics.md](reports/metrics.md).",
         "Область: замороженный v1/test; каталог и код закреплены в quality.artifacts.",
+        f"Каталог: {count(catalogue['products'])} продуктов, "
+        f"{count(catalogue['variants'])} SKU. "
+        "Область каталога (scope): `"
+        + str(catalogue["scope"]).replace("`", "").replace("\n", " ") + "`.",
         "Challenge и dev не смешиваются с test. Значения — доли; n — знаменатель метрики.",
         "",
         "| Метрика | Наш поиск | Подстрока | Сайт |",
@@ -56,8 +67,7 @@ def render(report):
             aggregate = systems[system]["aggregate"]
             value = number(aggregate[key])
             denominator = aggregate["denominators"][key]
-            if isinstance(denominator, bool) or not isinstance(denominator, int) or denominator < 0:
-                raise ValueError("denominator must be a nonnegative integer")
+            count(denominator)
             if denominator == 0 and aggregate[key] is not None:
                 raise ValueError("metric without observations must be null")
             cells.append(f"{value} (n={denominator})")

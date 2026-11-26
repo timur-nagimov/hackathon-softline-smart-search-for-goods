@@ -1,0 +1,2320 @@
+{
+  "synthetic": true,
+  "captured_at": "2026-11-26T23:23:44.575277+00:00",
+  "hostname": "10.211.59.139-vpn.dhcp.yndx.net",
+  "python": "3.14.7",
+  "git_head": "e94fac61e3fe4af2ba2a71e60a52c74203dc982f",
+  "file_sha256": {
+    "docs/qa/inspector_unicode_identifiers/products.json": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+    "docs/qa/inspector_unicode_identifiers/cases.json": "eab5c4cac0b235207b3e1a830e647a1cde1d406e4d0ff30b7a5ae8427d589f0d",
+    "docs/qa/inspector_unicode_identifiers/capture.py": "6ac40557bac30462b6153a096cfe5f64f319236f1dc134b9faed456f911c250a",
+    "src/search/inspect_product.py": "a819e91540fd4363bfc6ab1f71a0171695188681ca7fd3dcc352bb6cd6a22cd9",
+    "src/search/models.py": "c3723d587994b8188c6610137556f6d9ca17d0dfd57b8bd32f418af487d962db",
+    "tests/test_inspector_unicode_identifiers.py": "6921b06b74e84d0b44bf71a52a3ece163e5527f626ff9cac076492c02380ada7"
+  },
+  "observations": [
+    {
+      "id": "nfc-nfd-left",
+      "key": "group:caf\u00e9",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+0063",
+        "U+0061",
+        "U+0066",
+        "U+00E9"
+      ],
+      "format": "json",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/products.json",
+        "--product-key",
+        "group:caf\u00e9",
+        "--format",
+        "json"
+      ],
+      "expected": {
+        "exit": 0,
+        "source_row": 0,
+        "stderr": ""
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "{\n  \"schema_version\": 1,\n  \"source\": {\n    \"products_sha256\": \"b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c\",\n    \"product_count\": 14,\n    \"catalog_date\": null\n  },\n  \"product\": {\n    \"product_key\": \"group:caf\u00e9\",\n    \"name\": \"SYNTHETIC nfc-nfd left\",\n    \"vendor\": \"\",\n    \"vendor_url\": null,\n    \"category_ids\": [],\n    \"category_path\": [],\n    \"product_type\": \"\u0441\u043e\u0444\u0442\",\n    \"variants\": [\n      {\n        \"sku\": \"SKU-\u00e9\",\n        \"name\": \"SYNTHETIC nfc-nfd left variant 0\",\n        \"url\": \"https://example.test/synthetic/0/0\",\n        \"price\": 10,\n        \"oldprice\": null,\n        \"currency\": \"RUR\",\n        \"available\": false,\n        \"params\": [\n          {\n            \"name\": \"Synthetic source position\",\n            \"value\": \"0\",\n            \"unit\": null\n          }\n        ],\n        \"picture\": null,\n        \"vendor_code\": null,\n        \"description\": \"\",\n        \"raw_fields\": {\n          \"synthetic\": true,\n          \"source_position\": 0\n        }\n      },\n      {\n        \"sku\": \"SKU-e\u0301\",\n        \"name\": \"SYNTHETIC nfc-nfd left variant 1\",\n        \"url\": \"https://example.test/synthetic/0/1\",\n        \"price\": 11,\n        \"oldprice\": null,\n        \"currency\": \"RUR\",\n        \"available\": true,\n        \"params\": [\n          {\n            \"name\": \"Synthetic source position\",\n            \"value\": \"1\",\n            \"unit\": null\n          }\n        ],\n        \"picture\": null,\n        \"vendor_code\": null,\n        \"description\": \"\",\n        \"raw_fields\": {\n          \"synthetic\": true,\n          \"source_position\": 1\n        }\n      },\n      {\n        \"sku\": \"SKU A\",\n        \"name\": \"SYNTHETIC nfc-nfd left variant 2\",\n        \"url\": \"https://example.test/synthetic/0/2\",\n        \"price\": 12,\n        \"oldprice\": null,\n        \"currency\": \"RUR\",\n        \"available\": false,\n        \"params\": [\n          {\n            \"name\": \"Synthetic source position\",\n            \"value\": \"2\",\n            \"unit\": null\n          }\n        ],\n        \"picture\": null,\n        \"vendor_code\": null,\n        \"description\": \"\",\n        \"raw_fields\": {\n          \"synthetic\": true,\n          \"source_position\": 2\n        }\n      },\n      {\n        \"sku\": \"SKU\u00a0A\",\n        \"name\": \"SYNTHETIC nfc-nfd left variant 3\",\n        \"url\": \"https://example.test/synthetic/0/3\",\n        \"price\": 13,\n        \"oldprice\": null,\n        \"currency\": \"RUR\",\n        \"available\": true,\n        \"params\": [\n          {\n            \"name\": \"Synthetic source position\",\n            \"value\": \"3\",\n            \"unit\": null\n          }\n        ],\n        \"picture\": null,\n        \"vendor_code\": null,\n        \"description\": \"\",\n        \"raw_fields\": {\n          \"synthetic\": true,\n          \"source_position\": 3\n        }\n      },\n      {\n        \"sku\": \"SKU-A\",\n        \"name\": \"SYNTHETIC nfc-nfd left variant 4\",\n        \"url\": \"https://example.test/synthetic/0/4\",\n        \"price\": 14,\n        \"oldprice\": null,\n        \"currency\": \"RUR\",\n        \"available\": false,\n        \"params\": [\n          {\n            \"name\": \"Synthetic source position\",\n            \"value\": \"4\",\n            \"unit\": null\n          }\n        ],\n        \"picture\": null,\n        \"vendor_code\": null,\n        \"description\": \"\",\n        \"raw_fields\": {\n          \"synthetic\": true,\n          \"source_position\": 4\n        }\n      },\n      {\n        \"sku\": \"SKU-\u200bA\",\n        \"name\": \"SYNTHETIC nfc-nfd left variant 5\",\n        \"url\": \"https://example.test/synthetic/0/5\",\n        \"price\": 15,\n        \"oldprice\": null,\n        \"currency\": \"RUR\",\n        \"available\": true,\n        \"params\": [\n          {\n            \"name\": \"Synthetic source position\",\n            \"value\": \"5\",\n            \"unit\": null\n          }\n        ],\n        \"picture\": null,\n        \"vendor_code\": null,\n        \"description\": \"\",\n        \"raw_fields\": {\n          \"synthetic\": true,\n          \"source_position\": 5\n        }\n      },\n      {\n        \"sku\": \"SKU-\u200dA\",\n        \"name\": \"SYNTHETIC nfc-nfd left variant 6\",\n        \"url\": \"https://example.test/synthetic/0/6\",\n        \"price\": 16,\n        \"oldprice\": null,\n        \"currency\": \"RUR\",\n        \"available\": false,\n        \"params\": [\n          {\n            \"name\": \"Synthetic source position\",\n            \"value\": \"6\",\n            \"unit\": null\n          }\n        ],\n        \"picture\": null,\n        \"vendor_code\": null,\n        \"description\": \"\",\n        \"raw_fields\": {\n          \"synthetic\": true,\n          \"source_position\": 6\n        }\n      },\n      {\n        \"sku\": \"SKU-\u0410\",\n        \"name\": \"SYNTHETIC nfc-nfd left variant 7\",\n        \"url\": \"https://example.test/synthetic/0/7\",\n        \"price\": 17,\n        \"oldprice\": null,\n        \"currency\": \"RUR\",\n        \"available\": true,\n        \"params\": [\n          {\n            \"name\": \"Synthetic source position\",\n            \"value\": \"7\",\n            \"unit\": null\n          }\n        ],\n        \"picture\": null,\n        \"vendor_code\": null,\n        \"description\": \"\",\n        \"raw_fields\": {\n          \"synthetic\": true,\n          \"source_position\": 7\n        }\n      }\n    ],\n    \"min_price\": null,\n    \"available\": false,\n    \"picture\": null,\n    \"description\": \"\",\n    \"raw_fields\": {\n      \"synthetic\": true,\n      \"case\": \"nfc-nfd\",\n      \"side\": \"left\"\n    }\n  },\n  \"variant_count\": 8,\n  \"variant_dimensions\": [\n    {\n      \"name\": \"Synthetic source position\",\n      \"occurrences\": [\n        {\n          \"variant_index\": 0,\n          \"sku\": \"SKU-\u00e9\",\n          \"parameter_index\": 0,\n          \"value\": \"0\",\n          \"unit\": null\n        },\n        {\n          \"variant_index\": 1,\n          \"sku\": \"SKU-e\u0301\",\n          \"parameter_index\": 0,\n          \"value\": \"1\",\n          \"unit\": null\n        },\n        {\n          \"variant_index\": 2,\n          \"sku\": \"SKU A\",\n          \"parameter_index\": 0,\n          \"value\": \"2\",\n          \"unit\": null\n        },\n        {\n          \"variant_index\": 3,\n          \"sku\": \"SKU\u00a0A\",\n          \"parameter_index\": 0,\n          \"value\": \"3\",\n          \"unit\": null\n        },\n        {\n          \"variant_index\": 4,\n          \"sku\": \"SKU-A\",\n          \"parameter_index\": 0,\n          \"value\": \"4\",\n          \"unit\": null\n        },\n        {\n          \"variant_index\": 5,\n          \"sku\": \"SKU-\u200bA\",\n          \"parameter_index\": 0,\n          \"value\": \"5\",\n          \"unit\": null\n        },\n        {\n          \"variant_index\": 6,\n          \"sku\": \"SKU-\u200dA\",\n          \"parameter_index\": 0,\n          \"value\": \"6\",\n          \"unit\": null\n        },\n        {\n          \"variant_index\": 7,\n          \"sku\": \"SKU-\u0410\",\n          \"parameter_index\": 0,\n          \"value\": \"7\",\n          \"unit\": null\n        }\n      ]\n    }\n  ]\n}\n",
+        "stderr": ""
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "nfc-nfd-left",
+      "key": "group:caf\u00e9",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+0063",
+        "U+0061",
+        "U+0066",
+        "U+00E9"
+      ],
+      "format": "html",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u",
+        "--product-key",
+        "group:caf\u00e9",
+        "--format",
+        "html"
+      ],
+      "expected": {
+        "exit": 0,
+        "source_row": 0,
+        "stderr": ""
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "<!doctype html><html lang=\"ru\"><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'\">\n<title>Product licence inspection</title><style>\nbody{font:16px system-ui;margin:2rem;line-height:1.5} table{border-collapse:collapse;width:100%;margin:1rem 0} td,th{border:1px solid #aaa;padding:.4rem;text-align:left;vertical-align:top} td{overflow-wrap:anywhere} pre{white-space:pre-wrap;overflow-wrap:anywhere}\n</style><body>\n<h1>SYNTHETIC nfc-nfd left</h1>\n<p>Source observations only; no licence suitability or compatibility inference.</p>\n<p>Product key: group:caf\u00e9; Type: \u0441\u043e\u0444\u0442</p>\n<p>Vendor: ; Original vendor: unknown</p>\n<p>Raw category ancestry: ; Category IDs: </p>\n<p>Catalogue source date: unknown</p>\n<p>Index products: 14; products.json SHA-256: b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c</p>\n<p>Total variants: 8. Displayed: 8. Omitted: 0. Variant limit: 50. JSON always includes all variants.</p>\n<h2>Parameter dimensions (all variants)</h2><ul>\n<li>Synthetic source position: 8 occurrences</li>\n</ul><h2>Original variants in source order</h2>\n<article><h3>SKU SKU-\u00e9: SYNTHETIC nfc-nfd left variant 0</h3>\n<p>Price: 10 RUR; Stock: unavailable</p>\n<p>Source URL: <a href=\"https://example.test/synthetic/0/0\" rel=\"noreferrer noopener\">https://example.test/synthetic/0/0</a></p>\n<table><thead><tr><th>Position</th><th>Parameter</th><th>Value</th><th>Unit</th></tr></thead><tbody>\n<tr><td>0</td><td>Synthetic source position</td><td>0</td><td>unknown</td></tr>\n</tbody></table><details open><summary>Original model fields</summary><pre>{\n  &quot;sku&quot;: &quot;SKU-\u00e9&quot;,\n  &quot;name&quot;: &quot;SYNTHETIC nfc-nfd left variant 0&quot;,\n  &quot;url&quot;: &quot;https://example.test/synthetic/0/0&quot;,\n  &quot;price&quot;: 10,\n  &quot;oldprice&quot;: null,\n  &quot;currency&quot;: &quot;RUR&quot;,\n  &quot;available&quot;: false,\n  &quot;params&quot;: [\n    {\n      &quot;name&quot;: &quot;Synthetic source position&quot;,\n      &quot;value&quot;: &quot;0&quot;,\n      &quot;unit&quot;: null\n    }\n  ],\n  &quot;picture&quot;: null,\n  &quot;vendor_code&quot;: null,\n  &quot;description&quot;: &quot;&quot;,\n  &quot;raw_fields&quot;: {\n    &quot;synthetic&quot;: true,\n    &quot;source_position&quot;: 0\n  }\n}</pre></details></article>\n<article><h3>SKU SKU-e\u0301: SYNTHETIC nfc-nfd left variant 1</h3>\n<p>Price: 11 RUR; Stock: available</p>\n<p>Source URL: <a href=\"https://example.test/synthetic/0/1\" rel=\"noreferrer noopener\">https://example.test/synthetic/0/1</a></p>\n<table><thead><tr><th>Position</th><th>Parameter</th><th>Value</th><th>Unit</th></tr></thead><tbody>\n<tr><td>0</td><td>Synthetic source position</td><td>1</td><td>unknown</td></tr>\n</tbody></table><details open><summary>Original model fields</summary><pre>{\n  &quot;sku&quot;: &quot;SKU-e\u0301&quot;,\n  &quot;name&quot;: &quot;SYNTHETIC nfc-nfd left variant 1&quot;,\n  &quot;url&quot;: &quot;https://example.test/synthetic/0/1&quot;,\n  &quot;price&quot;: 11,\n  &quot;oldprice&quot;: null,\n  &quot;currency&quot;: &quot;RUR&quot;,\n  &quot;available&quot;: true,\n  &quot;params&quot;: [\n    {\n      &quot;name&quot;: &quot;Synthetic source position&quot;,\n      &quot;value&quot;: &quot;1&quot;,\n      &quot;unit&quot;: null\n    }\n  ],\n  &quot;picture&quot;: null,\n  &quot;vendor_code&quot;: null,\n  &quot;description&quot;: &quot;&quot;,\n  &quot;raw_fields&quot;: {\n    &quot;synthetic&quot;: true,\n    &quot;source_position&quot;: 1\n  }\n}</pre></details></article>\n<article><h3>SKU SKU A: SYNTHETIC nfc-nfd left variant 2</h3>\n<p>Price: 12 RUR; Stock: unavailable</p>\n<p>Source URL: <a href=\"https://example.test/synthetic/0/2\" rel=\"noreferrer noopener\">https://example.test/synthetic/0/2</a></p>\n<table><thead><tr><th>Position</th><th>Parameter</th><th>Value</th><th>Unit</th></tr></thead><tbody>\n<tr><td>0</td><td>Synthetic source position</td><td>2</td><td>unknown</td></tr>\n</tbody></table><details open><summary>Original model fields</summary><pre>{\n  &quot;sku&quot;: &quot;SKU A&quot;,\n  &quot;name&quot;: &quot;SYNTHETIC nfc-nfd left variant 2&quot;,\n  &quot;url&quot;: &quot;https://example.test/synthetic/0/2&quot;,\n  &quot;price&quot;: 12,\n  &quot;oldprice&quot;: null,\n  &quot;currency&quot;: &quot;RUR&quot;,\n  &quot;available&quot;: false,\n  &quot;params&quot;: [\n    {\n      &quot;name&quot;: &quot;Synthetic source position&quot;,\n      &quot;value&quot;: &quot;2&quot;,\n      &quot;unit&quot;: null\n    }\n  ],\n  &quot;picture&quot;: null,\n  &quot;vendor_code&quot;: null,\n  &quot;description&quot;: &quot;&quot;,\n  &quot;raw_fields&quot;: {\n    &quot;synthetic&quot;: true,\n    &quot;source_position&quot;: 2\n  }\n}</pre></details></article>\n<article><h3>SKU SKU\u00a0A: SYNTHETIC nfc-nfd left variant 3</h3>\n<p>Price: 13 RUR; Stock: available</p>\n<p>Source URL: <a href=\"https://example.test/synthetic/0/3\" rel=\"noreferrer noopener\">https://example.test/synthetic/0/3</a></p>\n<table><thead><tr><th>Position</th><th>Parameter</th><th>Value</th><th>Unit</th></tr></thead><tbody>\n<tr><td>0</td><td>Synthetic source position</td><td>3</td><td>unknown</td></tr>\n</tbody></table><details open><summary>Original model fields</summary><pre>{\n  &quot;sku&quot;: &quot;SKU\u00a0A&quot;,\n  &quot;name&quot;: &quot;SYNTHETIC nfc-nfd left variant 3&quot;,\n  &quot;url&quot;: &quot;https://example.test/synthetic/0/3&quot;,\n  &quot;price&quot;: 13,\n  &quot;oldprice&quot;: null,\n  &quot;currency&quot;: &quot;RUR&quot;,\n  &quot;available&quot;: true,\n  &quot;params&quot;: [\n    {\n      &quot;name&quot;: &quot;Synthetic source position&quot;,\n      &quot;value&quot;: &quot;3&quot;,\n      &quot;unit&quot;: null\n    }\n  ],\n  &quot;picture&quot;: null,\n  &quot;vendor_code&quot;: null,\n  &quot;description&quot;: &quot;&quot;,\n  &quot;raw_fields&quot;: {\n    &quot;synthetic&quot;: true,\n    &quot;source_position&quot;: 3\n  }\n}</pre></details></article>\n<article><h3>SKU SKU-A: SYNTHETIC nfc-nfd left variant 4</h3>\n<p>Price: 14 RUR; Stock: unavailable</p>\n<p>Source URL: <a href=\"https://example.test/synthetic/0/4\" rel=\"noreferrer noopener\">https://example.test/synthetic/0/4</a></p>\n<table><thead><tr><th>Position</th><th>Parameter</th><th>Value</th><th>Unit</th></tr></thead><tbody>\n<tr><td>0</td><td>Synthetic source position</td><td>4</td><td>unknown</td></tr>\n</tbody></table><details open><summary>Original model fields</summary><pre>{\n  &quot;sku&quot;: &quot;SKU-A&quot;,\n  &quot;name&quot;: &quot;SYNTHETIC nfc-nfd left variant 4&quot;,\n  &quot;url&quot;: &quot;https://example.test/synthetic/0/4&quot;,\n  &quot;price&quot;: 14,\n  &quot;oldprice&quot;: null,\n  &quot;currency&quot;: &quot;RUR&quot;,\n  &quot;available&quot;: false,\n  &quot;params&quot;: [\n    {\n      &quot;name&quot;: &quot;Synthetic source position&quot;,\n      &quot;value&quot;: &quot;4&quot;,\n      &quot;unit&quot;: null\n    }\n  ],\n  &quot;picture&quot;: null,\n  &quot;vendor_code&quot;: null,\n  &quot;description&quot;: &quot;&quot;,\n  &quot;raw_fields&quot;: {\n    &quot;synthetic&quot;: true,\n    &quot;source_position&quot;: 4\n  }\n}</pre></details></article>\n<article><h3>SKU SKU-\u200bA: SYNTHETIC nfc-nfd left variant 5</h3>\n<p>Price: 15 RUR; Stock: available</p>\n<p>Source URL: <a href=\"https://example.test/synthetic/0/5\" rel=\"noreferrer noopener\">https://example.test/synthetic/0/5</a></p>\n<table><thead><tr><th>Position</th><th>Parameter</th><th>Value</th><th>Unit</th></tr></thead><tbody>\n<tr><td>0</td><td>Synthetic source position</td><td>5</td><td>unknown</td></tr>\n</tbody></table><details open><summary>Original model fields</summary><pre>{\n  &quot;sku&quot;: &quot;SKU-\u200bA&quot;,\n  &quot;name&quot;: &quot;SYNTHETIC nfc-nfd left variant 5&quot;,\n  &quot;url&quot;: &quot;https://example.test/synthetic/0/5&quot;,\n  &quot;price&quot;: 15,\n  &quot;oldprice&quot;: null,\n  &quot;currency&quot;: &quot;RUR&quot;,\n  &quot;available&quot;: true,\n  &quot;params&quot;: [\n    {\n      &quot;name&quot;: &quot;Synthetic source position&quot;,\n      &quot;value&quot;: &quot;5&quot;,\n      &quot;unit&quot;: null\n    }\n  ],\n  &quot;picture&quot;: null,\n  &quot;vendor_code&quot;: null,\n  &quot;description&quot;: &quot;&quot;,\n  &quot;raw_fields&quot;: {\n    &quot;synthetic&quot;: true,\n    &quot;source_position&quot;: 5\n  }\n}</pre></details></article>\n<article><h3>SKU SKU-\u200dA: SYNTHETIC nfc-nfd left variant 6</h3>\n<p>Price: 16 RUR; Stock: unavailable</p>\n<p>Source URL: <a href=\"https://example.test/synthetic/0/6\" rel=\"noreferrer noopener\">https://example.test/synthetic/0/6</a></p>\n<table><thead><tr><th>Position</th><th>Parameter</th><th>Value</th><th>Unit</th></tr></thead><tbody>\n<tr><td>0</td><td>Synthetic source position</td><td>6</td><td>unknown</td></tr>\n</tbody></table><details open><summary>Original model fields</summary><pre>{\n  &quot;sku&quot;: &quot;SKU-\u200dA&quot;,\n  &quot;name&quot;: &quot;SYNTHETIC nfc-nfd left variant 6&quot;,\n  &quot;url&quot;: &quot;https://example.test/synthetic/0/6&quot;,\n  &quot;price&quot;: 16,\n  &quot;oldprice&quot;: null,\n  &quot;currency&quot;: &quot;RUR&quot;,\n  &quot;available&quot;: false,\n  &quot;params&quot;: [\n    {\n      &quot;name&quot;: &quot;Synthetic source position&quot;,\n      &quot;value&quot;: &quot;6&quot;,\n      &quot;unit&quot;: null\n    }\n  ],\n  &quot;picture&quot;: null,\n  &quot;vendor_code&quot;: null,\n  &quot;description&quot;: &quot;&quot;,\n  &quot;raw_fields&quot;: {\n    &quot;synthetic&quot;: true,\n    &quot;source_position&quot;: 6\n  }\n}</pre></details></article>\n<article><h3>SKU SKU-\u0410: SYNTHETIC nfc-nfd left variant 7</h3>\n<p>Price: 17 RUR; Stock: available</p>\n<p>Source URL: <a href=\"https://example.test/synthetic/0/7\" rel=\"noreferrer noopener\">https://example.test/synthetic/0/7</a></p>\n<table><thead><tr><th>Position</th><th>Parameter</th><th>Value</th><th>Unit</th></tr></thead><tbody>\n<tr><td>0</td><td>Synthetic source position</td><td>7</td><td>unknown</td></tr>\n</tbody></table><details open><summary>Original model fields</summary><pre>{\n  &quot;sku&quot;: &quot;SKU-\u0410&quot;,\n  &quot;name&quot;: &quot;SYNTHETIC nfc-nfd left variant 7&quot;,\n  &quot;url&quot;: &quot;https://example.test/synthetic/0/7&quot;,\n  &quot;price&quot;: 17,\n  &quot;oldprice&quot;: null,\n  &quot;currency&quot;: &quot;RUR&quot;,\n  &quot;available&quot;: true,\n  &quot;params&quot;: [\n    {\n      &quot;name&quot;: &quot;Synthetic source position&quot;,\n      &quot;value&quot;: &quot;7&quot;,\n      &quot;unit&quot;: null\n    }\n  ],\n  &quot;picture&quot;: null,\n  &quot;vendor_code&quot;: null,\n  &quot;description&quot;: &quot;&quot;,\n  &quot;raw_fields&quot;: {\n    &quot;synthetic&quot;: true,\n    &quot;source_position&quot;: 7\n  }\n}</pre></details></article>\n</body></html>\n",
+        "stderr": ""
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "nfc-nfd-right",
+      "key": "group:cafe\u0301",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+0063",
+        "U+0061",
+        "U+0066",
+        "U+0065",
+        "U+0301"
+      ],
+      "format": "json",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/products.json",
+        "--product-key",
+        "group:cafe\u0301",
+        "--format",
+        "json"
+      ],
+      "expected": {
+        "exit": 0,
+        "source_row": 1,
+        "stderr": ""
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "{\n  \"schema_version\": 1,\n  \"source\": {\n    \"products_sha256\": \"b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c\",\n    \"product_count\": 14,\n    \"catalog_date\": null\n  },\n  \"product\": {\n    \"product_key\": \"group:cafe\u0301\",\n    \"name\": \"SYNTHETIC nfc-nfd right\",\n    \"vendor\": \"\",\n    \"vendor_url\": null,\n    \"category_ids\": [],\n    \"category_path\": [],\n    \"product_type\": \"\u0441\u043e\u0444\u0442\",\n    \"variants\": [\n      {\n        \"sku\": \"SKU-1\",\n        \"name\": \"SYNTHETIC nfc-nfd right variant 0\",\n        \"url\": \"https://example.test/synthetic/1/0\",\n        \"price\": 10,\n        \"oldprice\": null,\n        \"currency\": \"RUR\",\n        \"available\": false,\n        \"params\": [\n          {\n            \"name\": \"Synthetic source position\",\n            \"value\": \"0\",\n            \"unit\": null\n          }\n        ],\n        \"picture\": null,\n        \"vendor_code\": null,\n        \"description\": \"\",\n        \"raw_fields\": {\n          \"synthetic\": true,\n          \"source_position\": 0\n        }\n      }\n    ],\n    \"min_price\": null,\n    \"available\": false,\n    \"picture\": null,\n    \"description\": \"\",\n    \"raw_fields\": {\n      \"synthetic\": true,\n      \"case\": \"nfc-nfd\",\n      \"side\": \"right\"\n    }\n  },\n  \"variant_count\": 1,\n  \"variant_dimensions\": [\n    {\n      \"name\": \"Synthetic source position\",\n      \"occurrences\": [\n        {\n          \"variant_index\": 0,\n          \"sku\": \"SKU-1\",\n          \"parameter_index\": 0,\n          \"value\": \"0\",\n          \"unit\": null\n        }\n      ]\n    }\n  ]\n}\n",
+        "stderr": ""
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "nfc-nfd-right",
+      "key": "group:cafe\u0301",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+0063",
+        "U+0061",
+        "U+0066",
+        "U+0065",
+        "U+0301"
+      ],
+      "format": "html",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u",
+        "--product-key",
+        "group:cafe\u0301",
+        "--format",
+        "html"
+      ],
+      "expected": {
+        "exit": 0,
+        "source_row": 1,
+        "stderr": ""
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "<!doctype html><html lang=\"ru\"><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'\">\n<title>Product licence inspection</title><style>\nbody{font:16px system-ui;margin:2rem;line-height:1.5} table{border-collapse:collapse;width:100%;margin:1rem 0} td,th{border:1px solid #aaa;padding:.4rem;text-align:left;vertical-align:top} td{overflow-wrap:anywhere} pre{white-space:pre-wrap;overflow-wrap:anywhere}\n</style><body>\n<h1>SYNTHETIC nfc-nfd right</h1>\n<p>Source observations only; no licence suitability or compatibility inference.</p>\n<p>Product key: group:cafe\u0301; Type: \u0441\u043e\u0444\u0442</p>\n<p>Vendor: ; Original vendor: unknown</p>\n<p>Raw category ancestry: ; Category IDs: </p>\n<p>Catalogue source date: unknown</p>\n<p>Index products: 14; products.json SHA-256: b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c</p>\n<p>Total variants: 1. Displayed: 1. Omitted: 0. Variant limit: 50. JSON always includes all variants.</p>\n<h2>Parameter dimensions (all variants)</h2><ul>\n<li>Synthetic source position: 1 occurrences</li>\n</ul><h2>Original variants in source order</h2>\n<article><h3>SKU SKU-1: SYNTHETIC nfc-nfd right variant 0</h3>\n<p>Price: 10 RUR; Stock: unavailable</p>\n<p>Source URL: <a href=\"https://example.test/synthetic/1/0\" rel=\"noreferrer noopener\">https://example.test/synthetic/1/0</a></p>\n<table><thead><tr><th>Position</th><th>Parameter</th><th>Value</th><th>Unit</th></tr></thead><tbody>\n<tr><td>0</td><td>Synthetic source position</td><td>0</td><td>unknown</td></tr>\n</tbody></table><details open><summary>Original model fields</summary><pre>{\n  &quot;sku&quot;: &quot;SKU-1&quot;,\n  &quot;name&quot;: &quot;SYNTHETIC nfc-nfd right variant 0&quot;,\n  &quot;url&quot;: &quot;https://example.test/synthetic/1/0&quot;,\n  &quot;price&quot;: 10,\n  &quot;oldprice&quot;: null,\n  &quot;currency&quot;: &quot;RUR&quot;,\n  &quot;available&quot;: false,\n  &quot;params&quot;: [\n    {\n      &quot;name&quot;: &quot;Synthetic source position&quot;,\n      &quot;value&quot;: &quot;0&quot;,\n      &quot;unit&quot;: null\n    }\n  ],\n  &quot;picture&quot;: null,\n  &quot;vendor_code&quot;: null,\n  &quot;description&quot;: &quot;&quot;,\n  &quot;raw_fields&quot;: {\n    &quot;synthetic&quot;: true,\n    &quot;source_position&quot;: 0\n  }\n}</pre></details></article>\n</body></html>\n",
+        "stderr": ""
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "interior-nbsp-left",
+      "key": "group:space A",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+0073",
+        "U+0070",
+        "U+0061",
+        "U+0063",
+        "U+0065",
+        "U+0020",
+        "U+0041"
+      ],
+      "format": "json",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/products.json",
+        "--product-key",
+        "group:space A",
+        "--format",
+        "json"
+      ],
+      "expected": {
+        "exit": 0,
+        "source_row": 2,
+        "stderr": ""
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "{\n  \"schema_version\": 1,\n  \"source\": {\n    \"products_sha256\": \"b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c\",\n    \"product_count\": 14,\n    \"catalog_date\": null\n  },\n  \"product\": {\n    \"product_key\": \"group:space A\",\n    \"name\": \"SYNTHETIC interior-nbsp left\",\n    \"vendor\": \"\",\n    \"vendor_url\": null,\n    \"category_ids\": [],\n    \"category_path\": [],\n    \"product_type\": \"\u0441\u043e\u0444\u0442\",\n    \"variants\": [\n      {\n        \"sku\": \"SKU-2\",\n        \"name\": \"SYNTHETIC interior-nbsp left variant 0\",\n        \"url\": \"https://example.test/synthetic/2/0\",\n        \"price\": 10,\n        \"oldprice\": null,\n        \"currency\": \"RUR\",\n        \"available\": false,\n        \"params\": [\n          {\n            \"name\": \"Synthetic source position\",\n            \"value\": \"0\",\n            \"unit\": null\n          }\n        ],\n        \"picture\": null,\n        \"vendor_code\": null,\n        \"description\": \"\",\n        \"raw_fields\": {\n          \"synthetic\": true,\n          \"source_position\": 0\n        }\n      }\n    ],\n    \"min_price\": null,\n    \"available\": false,\n    \"picture\": null,\n    \"description\": \"\",\n    \"raw_fields\": {\n      \"synthetic\": true,\n      \"case\": \"interior-nbsp\",\n      \"side\": \"left\"\n    }\n  },\n  \"variant_count\": 1,\n  \"variant_dimensions\": [\n    {\n      \"name\": \"Synthetic source position\",\n      \"occurrences\": [\n        {\n          \"variant_index\": 0,\n          \"sku\": \"SKU-2\",\n          \"parameter_index\": 0,\n          \"value\": \"0\",\n          \"unit\": null\n        }\n      ]\n    }\n  ]\n}\n",
+        "stderr": ""
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "interior-nbsp-left",
+      "key": "group:space A",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+0073",
+        "U+0070",
+        "U+0061",
+        "U+0063",
+        "U+0065",
+        "U+0020",
+        "U+0041"
+      ],
+      "format": "html",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u",
+        "--product-key",
+        "group:space A",
+        "--format",
+        "html"
+      ],
+      "expected": {
+        "exit": 0,
+        "source_row": 2,
+        "stderr": ""
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "<!doctype html><html lang=\"ru\"><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'\">\n<title>Product licence inspection</title><style>\nbody{font:16px system-ui;margin:2rem;line-height:1.5} table{border-collapse:collapse;width:100%;margin:1rem 0} td,th{border:1px solid #aaa;padding:.4rem;text-align:left;vertical-align:top} td{overflow-wrap:anywhere} pre{white-space:pre-wrap;overflow-wrap:anywhere}\n</style><body>\n<h1>SYNTHETIC interior-nbsp left</h1>\n<p>Source observations only; no licence suitability or compatibility inference.</p>\n<p>Product key: group:space A; Type: \u0441\u043e\u0444\u0442</p>\n<p>Vendor: ; Original vendor: unknown</p>\n<p>Raw category ancestry: ; Category IDs: </p>\n<p>Catalogue source date: unknown</p>\n<p>Index products: 14; products.json SHA-256: b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c</p>\n<p>Total variants: 1. Displayed: 1. Omitted: 0. Variant limit: 50. JSON always includes all variants.</p>\n<h2>Parameter dimensions (all variants)</h2><ul>\n<li>Synthetic source position: 1 occurrences</li>\n</ul><h2>Original variants in source order</h2>\n<article><h3>SKU SKU-2: SYNTHETIC interior-nbsp left variant 0</h3>\n<p>Price: 10 RUR; Stock: unavailable</p>\n<p>Source URL: <a href=\"https://example.test/synthetic/2/0\" rel=\"noreferrer noopener\">https://example.test/synthetic/2/0</a></p>\n<table><thead><tr><th>Position</th><th>Parameter</th><th>Value</th><th>Unit</th></tr></thead><tbody>\n<tr><td>0</td><td>Synthetic source position</td><td>0</td><td>unknown</td></tr>\n</tbody></table><details open><summary>Original model fields</summary><pre>{\n  &quot;sku&quot;: &quot;SKU-2&quot;,\n  &quot;name&quot;: &quot;SYNTHETIC interior-nbsp left variant 0&quot;,\n  &quot;url&quot;: &quot;https://example.test/synthetic/2/0&quot;,\n  &quot;price&quot;: 10,\n  &quot;oldprice&quot;: null,\n  &quot;currency&quot;: &quot;RUR&quot;,\n  &quot;available&quot;: false,\n  &quot;params&quot;: [\n    {\n      &quot;name&quot;: &quot;Synthetic source position&quot;,\n      &quot;value&quot;: &quot;0&quot;,\n      &quot;unit&quot;: null\n    }\n  ],\n  &quot;picture&quot;: null,\n  &quot;vendor_code&quot;: null,\n  &quot;description&quot;: &quot;&quot;,\n  &quot;raw_fields&quot;: {\n    &quot;synthetic&quot;: true,\n    &quot;source_position&quot;: 0\n  }\n}</pre></details></article>\n</body></html>\n",
+        "stderr": ""
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "interior-nbsp-right",
+      "key": "group:space\u00a0A",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+0073",
+        "U+0070",
+        "U+0061",
+        "U+0063",
+        "U+0065",
+        "U+00A0",
+        "U+0041"
+      ],
+      "format": "json",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/products.json",
+        "--product-key",
+        "group:space\u00a0A",
+        "--format",
+        "json"
+      ],
+      "expected": {
+        "exit": 0,
+        "source_row": 3,
+        "stderr": ""
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "{\n  \"schema_version\": 1,\n  \"source\": {\n    \"products_sha256\": \"b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c\",\n    \"product_count\": 14,\n    \"catalog_date\": null\n  },\n  \"product\": {\n    \"product_key\": \"group:space\u00a0A\",\n    \"name\": \"SYNTHETIC interior-nbsp right\",\n    \"vendor\": \"\",\n    \"vendor_url\": null,\n    \"category_ids\": [],\n    \"category_path\": [],\n    \"product_type\": \"\u0441\u043e\u0444\u0442\",\n    \"variants\": [\n      {\n        \"sku\": \"SKU-3\",\n        \"name\": \"SYNTHETIC interior-nbsp right variant 0\",\n        \"url\": \"https://example.test/synthetic/3/0\",\n        \"price\": 10,\n        \"oldprice\": null,\n        \"currency\": \"RUR\",\n        \"available\": false,\n        \"params\": [\n          {\n            \"name\": \"Synthetic source position\",\n            \"value\": \"0\",\n            \"unit\": null\n          }\n        ],\n        \"picture\": null,\n        \"vendor_code\": null,\n        \"description\": \"\",\n        \"raw_fields\": {\n          \"synthetic\": true,\n          \"source_position\": 0\n        }\n      }\n    ],\n    \"min_price\": null,\n    \"available\": false,\n    \"picture\": null,\n    \"description\": \"\",\n    \"raw_fields\": {\n      \"synthetic\": true,\n      \"case\": \"interior-nbsp\",\n      \"side\": \"right\"\n    }\n  },\n  \"variant_count\": 1,\n  \"variant_dimensions\": [\n    {\n      \"name\": \"Synthetic source position\",\n      \"occurrences\": [\n        {\n          \"variant_index\": 0,\n          \"sku\": \"SKU-3\",\n          \"parameter_index\": 0,\n          \"value\": \"0\",\n          \"unit\": null\n        }\n      ]\n    }\n  ]\n}\n",
+        "stderr": ""
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "interior-nbsp-right",
+      "key": "group:space\u00a0A",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+0073",
+        "U+0070",
+        "U+0061",
+        "U+0063",
+        "U+0065",
+        "U+00A0",
+        "U+0041"
+      ],
+      "format": "html",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u",
+        "--product-key",
+        "group:space\u00a0A",
+        "--format",
+        "html"
+      ],
+      "expected": {
+        "exit": 0,
+        "source_row": 3,
+        "stderr": ""
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "<!doctype html><html lang=\"ru\"><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'\">\n<title>Product licence inspection</title><style>\nbody{font:16px system-ui;margin:2rem;line-height:1.5} table{border-collapse:collapse;width:100%;margin:1rem 0} td,th{border:1px solid #aaa;padding:.4rem;text-align:left;vertical-align:top} td{overflow-wrap:anywhere} pre{white-space:pre-wrap;overflow-wrap:anywhere}\n</style><body>\n<h1>SYNTHETIC interior-nbsp right</h1>\n<p>Source observations only; no licence suitability or compatibility inference.</p>\n<p>Product key: group:space\u00a0A; Type: \u0441\u043e\u0444\u0442</p>\n<p>Vendor: ; Original vendor: unknown</p>\n<p>Raw category ancestry: ; Category IDs: </p>\n<p>Catalogue source date: unknown</p>\n<p>Index products: 14; products.json SHA-256: b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c</p>\n<p>Total variants: 1. Displayed: 1. Omitted: 0. Variant limit: 50. JSON always includes all variants.</p>\n<h2>Parameter dimensions (all variants)</h2><ul>\n<li>Synthetic source position: 1 occurrences</li>\n</ul><h2>Original variants in source order</h2>\n<article><h3>SKU SKU-3: SYNTHETIC interior-nbsp right variant 0</h3>\n<p>Price: 10 RUR; Stock: unavailable</p>\n<p>Source URL: <a href=\"https://example.test/synthetic/3/0\" rel=\"noreferrer noopener\">https://example.test/synthetic/3/0</a></p>\n<table><thead><tr><th>Position</th><th>Parameter</th><th>Value</th><th>Unit</th></tr></thead><tbody>\n<tr><td>0</td><td>Synthetic source position</td><td>0</td><td>unknown</td></tr>\n</tbody></table><details open><summary>Original model fields</summary><pre>{\n  &quot;sku&quot;: &quot;SKU-3&quot;,\n  &quot;name&quot;: &quot;SYNTHETIC interior-nbsp right variant 0&quot;,\n  &quot;url&quot;: &quot;https://example.test/synthetic/3/0&quot;,\n  &quot;price&quot;: 10,\n  &quot;oldprice&quot;: null,\n  &quot;currency&quot;: &quot;RUR&quot;,\n  &quot;available&quot;: false,\n  &quot;params&quot;: [\n    {\n      &quot;name&quot;: &quot;Synthetic source position&quot;,\n      &quot;value&quot;: &quot;0&quot;,\n      &quot;unit&quot;: null\n    }\n  ],\n  &quot;picture&quot;: null,\n  &quot;vendor_code&quot;: null,\n  &quot;description&quot;: &quot;&quot;,\n  &quot;raw_fields&quot;: {\n    &quot;synthetic&quot;: true,\n    &quot;source_position&quot;: 0\n  }\n}</pre></details></article>\n</body></html>\n",
+        "stderr": ""
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "trailing-nbsp-left",
+      "key": "group:tail",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+0074",
+        "U+0061",
+        "U+0069",
+        "U+006C"
+      ],
+      "format": "json",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/products.json",
+        "--product-key",
+        "group:tail",
+        "--format",
+        "json"
+      ],
+      "expected": {
+        "exit": 0,
+        "source_row": 4,
+        "stderr": ""
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "{\n  \"schema_version\": 1,\n  \"source\": {\n    \"products_sha256\": \"b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c\",\n    \"product_count\": 14,\n    \"catalog_date\": null\n  },\n  \"product\": {\n    \"product_key\": \"group:tail\",\n    \"name\": \"SYNTHETIC trailing-nbsp left\",\n    \"vendor\": \"\",\n    \"vendor_url\": null,\n    \"category_ids\": [],\n    \"category_path\": [],\n    \"product_type\": \"\u0441\u043e\u0444\u0442\",\n    \"variants\": [\n      {\n        \"sku\": \"SKU-4\",\n        \"name\": \"SYNTHETIC trailing-nbsp left variant 0\",\n        \"url\": \"https://example.test/synthetic/4/0\",\n        \"price\": 10,\n        \"oldprice\": null,\n        \"currency\": \"RUR\",\n        \"available\": false,\n        \"params\": [\n          {\n            \"name\": \"Synthetic source position\",\n            \"value\": \"0\",\n            \"unit\": null\n          }\n        ],\n        \"picture\": null,\n        \"vendor_code\": null,\n        \"description\": \"\",\n        \"raw_fields\": {\n          \"synthetic\": true,\n          \"source_position\": 0\n        }\n      }\n    ],\n    \"min_price\": null,\n    \"available\": false,\n    \"picture\": null,\n    \"description\": \"\",\n    \"raw_fields\": {\n      \"synthetic\": true,\n      \"case\": \"trailing-nbsp\",\n      \"side\": \"left\"\n    }\n  },\n  \"variant_count\": 1,\n  \"variant_dimensions\": [\n    {\n      \"name\": \"Synthetic source position\",\n      \"occurrences\": [\n        {\n          \"variant_index\": 0,\n          \"sku\": \"SKU-4\",\n          \"parameter_index\": 0,\n          \"value\": \"0\",\n          \"unit\": null\n        }\n      ]\n    }\n  ]\n}\n",
+        "stderr": ""
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "trailing-nbsp-left",
+      "key": "group:tail",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+0074",
+        "U+0061",
+        "U+0069",
+        "U+006C"
+      ],
+      "format": "html",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u",
+        "--product-key",
+        "group:tail",
+        "--format",
+        "html"
+      ],
+      "expected": {
+        "exit": 0,
+        "source_row": 4,
+        "stderr": ""
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "<!doctype html><html lang=\"ru\"><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'\">\n<title>Product licence inspection</title><style>\nbody{font:16px system-ui;margin:2rem;line-height:1.5} table{border-collapse:collapse;width:100%;margin:1rem 0} td,th{border:1px solid #aaa;padding:.4rem;text-align:left;vertical-align:top} td{overflow-wrap:anywhere} pre{white-space:pre-wrap;overflow-wrap:anywhere}\n</style><body>\n<h1>SYNTHETIC trailing-nbsp left</h1>\n<p>Source observations only; no licence suitability or compatibility inference.</p>\n<p>Product key: group:tail; Type: \u0441\u043e\u0444\u0442</p>\n<p>Vendor: ; Original vendor: unknown</p>\n<p>Raw category ancestry: ; Category IDs: </p>\n<p>Catalogue source date: unknown</p>\n<p>Index products: 14; products.json SHA-256: b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c</p>\n<p>Total variants: 1. Displayed: 1. Omitted: 0. Variant limit: 50. JSON always includes all variants.</p>\n<h2>Parameter dimensions (all variants)</h2><ul>\n<li>Synthetic source position: 1 occurrences</li>\n</ul><h2>Original variants in source order</h2>\n<article><h3>SKU SKU-4: SYNTHETIC trailing-nbsp left variant 0</h3>\n<p>Price: 10 RUR; Stock: unavailable</p>\n<p>Source URL: <a href=\"https://example.test/synthetic/4/0\" rel=\"noreferrer noopener\">https://example.test/synthetic/4/0</a></p>\n<table><thead><tr><th>Position</th><th>Parameter</th><th>Value</th><th>Unit</th></tr></thead><tbody>\n<tr><td>0</td><td>Synthetic source position</td><td>0</td><td>unknown</td></tr>\n</tbody></table><details open><summary>Original model fields</summary><pre>{\n  &quot;sku&quot;: &quot;SKU-4&quot;,\n  &quot;name&quot;: &quot;SYNTHETIC trailing-nbsp left variant 0&quot;,\n  &quot;url&quot;: &quot;https://example.test/synthetic/4/0&quot;,\n  &quot;price&quot;: 10,\n  &quot;oldprice&quot;: null,\n  &quot;currency&quot;: &quot;RUR&quot;,\n  &quot;available&quot;: false,\n  &quot;params&quot;: [\n    {\n      &quot;name&quot;: &quot;Synthetic source position&quot;,\n      &quot;value&quot;: &quot;0&quot;,\n      &quot;unit&quot;: null\n    }\n  ],\n  &quot;picture&quot;: null,\n  &quot;vendor_code&quot;: null,\n  &quot;description&quot;: &quot;&quot;,\n  &quot;raw_fields&quot;: {\n    &quot;synthetic&quot;: true,\n    &quot;source_position&quot;: 0\n  }\n}</pre></details></article>\n</body></html>\n",
+        "stderr": ""
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "trailing-nbsp-right",
+      "key": "group:tail\u00a0",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+0074",
+        "U+0061",
+        "U+0069",
+        "U+006C",
+        "U+00A0"
+      ],
+      "format": "json",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/products.json",
+        "--product-key",
+        "group:tail\u00a0",
+        "--format",
+        "json"
+      ],
+      "expected": {
+        "exit": 0,
+        "source_row": 5,
+        "stderr": ""
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "{\n  \"schema_version\": 1,\n  \"source\": {\n    \"products_sha256\": \"b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c\",\n    \"product_count\": 14,\n    \"catalog_date\": null\n  },\n  \"product\": {\n    \"product_key\": \"group:tail\u00a0\",\n    \"name\": \"SYNTHETIC trailing-nbsp right\",\n    \"vendor\": \"\",\n    \"vendor_url\": null,\n    \"category_ids\": [],\n    \"category_path\": [],\n    \"product_type\": \"\u0441\u043e\u0444\u0442\",\n    \"variants\": [\n      {\n        \"sku\": \"SKU-5\",\n        \"name\": \"SYNTHETIC trailing-nbsp right variant 0\",\n        \"url\": \"https://example.test/synthetic/5/0\",\n        \"price\": 10,\n        \"oldprice\": null,\n        \"currency\": \"RUR\",\n        \"available\": false,\n        \"params\": [\n          {\n            \"name\": \"Synthetic source position\",\n            \"value\": \"0\",\n            \"unit\": null\n          }\n        ],\n        \"picture\": null,\n        \"vendor_code\": null,\n        \"description\": \"\",\n        \"raw_fields\": {\n          \"synthetic\": true,\n          \"source_position\": 0\n        }\n      }\n    ],\n    \"min_price\": null,\n    \"available\": false,\n    \"picture\": null,\n    \"description\": \"\",\n    \"raw_fields\": {\n      \"synthetic\": true,\n      \"case\": \"trailing-nbsp\",\n      \"side\": \"right\"\n    }\n  },\n  \"variant_count\": 1,\n  \"variant_dimensions\": [\n    {\n      \"name\": \"Synthetic source position\",\n      \"occurrences\": [\n        {\n          \"variant_index\": 0,\n          \"sku\": \"SKU-5\",\n          \"parameter_index\": 0,\n          \"value\": \"0\",\n          \"unit\": null\n        }\n      ]\n    }\n  ]\n}\n",
+        "stderr": ""
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "trailing-nbsp-right",
+      "key": "group:tail\u00a0",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+0074",
+        "U+0061",
+        "U+0069",
+        "U+006C",
+        "U+00A0"
+      ],
+      "format": "html",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u",
+        "--product-key",
+        "group:tail\u00a0",
+        "--format",
+        "html"
+      ],
+      "expected": {
+        "exit": 0,
+        "source_row": 5,
+        "stderr": ""
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "<!doctype html><html lang=\"ru\"><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'\">\n<title>Product licence inspection</title><style>\nbody{font:16px system-ui;margin:2rem;line-height:1.5} table{border-collapse:collapse;width:100%;margin:1rem 0} td,th{border:1px solid #aaa;padding:.4rem;text-align:left;vertical-align:top} td{overflow-wrap:anywhere} pre{white-space:pre-wrap;overflow-wrap:anywhere}\n</style><body>\n<h1>SYNTHETIC trailing-nbsp right</h1>\n<p>Source observations only; no licence suitability or compatibility inference.</p>\n<p>Product key: group:tail\u00a0; Type: \u0441\u043e\u0444\u0442</p>\n<p>Vendor: ; Original vendor: unknown</p>\n<p>Raw category ancestry: ; Category IDs: </p>\n<p>Catalogue source date: unknown</p>\n<p>Index products: 14; products.json SHA-256: b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c</p>\n<p>Total variants: 1. Displayed: 1. Omitted: 0. Variant limit: 50. JSON always includes all variants.</p>\n<h2>Parameter dimensions (all variants)</h2><ul>\n<li>Synthetic source position: 1 occurrences</li>\n</ul><h2>Original variants in source order</h2>\n<article><h3>SKU SKU-5: SYNTHETIC trailing-nbsp right variant 0</h3>\n<p>Price: 10 RUR; Stock: unavailable</p>\n<p>Source URL: <a href=\"https://example.test/synthetic/5/0\" rel=\"noreferrer noopener\">https://example.test/synthetic/5/0</a></p>\n<table><thead><tr><th>Position</th><th>Parameter</th><th>Value</th><th>Unit</th></tr></thead><tbody>\n<tr><td>0</td><td>Synthetic source position</td><td>0</td><td>unknown</td></tr>\n</tbody></table><details open><summary>Original model fields</summary><pre>{\n  &quot;sku&quot;: &quot;SKU-5&quot;,\n  &quot;name&quot;: &quot;SYNTHETIC trailing-nbsp right variant 0&quot;,\n  &quot;url&quot;: &quot;https://example.test/synthetic/5/0&quot;,\n  &quot;price&quot;: 10,\n  &quot;oldprice&quot;: null,\n  &quot;currency&quot;: &quot;RUR&quot;,\n  &quot;available&quot;: false,\n  &quot;params&quot;: [\n    {\n      &quot;name&quot;: &quot;Synthetic source position&quot;,\n      &quot;value&quot;: &quot;0&quot;,\n      &quot;unit&quot;: null\n    }\n  ],\n  &quot;picture&quot;: null,\n  &quot;vendor_code&quot;: null,\n  &quot;description&quot;: &quot;&quot;,\n  &quot;raw_fields&quot;: {\n    &quot;synthetic&quot;: true,\n    &quot;source_position&quot;: 0\n  }\n}</pre></details></article>\n</body></html>\n",
+        "stderr": ""
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "zero-width-space-left",
+      "key": "group:zeroA",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+007A",
+        "U+0065",
+        "U+0072",
+        "U+006F",
+        "U+0041"
+      ],
+      "format": "json",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/products.json",
+        "--product-key",
+        "group:zeroA",
+        "--format",
+        "json"
+      ],
+      "expected": {
+        "exit": 0,
+        "source_row": 6,
+        "stderr": ""
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "{\n  \"schema_version\": 1,\n  \"source\": {\n    \"products_sha256\": \"b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c\",\n    \"product_count\": 14,\n    \"catalog_date\": null\n  },\n  \"product\": {\n    \"product_key\": \"group:zeroA\",\n    \"name\": \"SYNTHETIC zero-width-space left\",\n    \"vendor\": \"\",\n    \"vendor_url\": null,\n    \"category_ids\": [],\n    \"category_path\": [],\n    \"product_type\": \"\u0441\u043e\u0444\u0442\",\n    \"variants\": [\n      {\n        \"sku\": \"SKU-6\",\n        \"name\": \"SYNTHETIC zero-width-space left variant 0\",\n        \"url\": \"https://example.test/synthetic/6/0\",\n        \"price\": 10,\n        \"oldprice\": null,\n        \"currency\": \"RUR\",\n        \"available\": false,\n        \"params\": [\n          {\n            \"name\": \"Synthetic source position\",\n            \"value\": \"0\",\n            \"unit\": null\n          }\n        ],\n        \"picture\": null,\n        \"vendor_code\": null,\n        \"description\": \"\",\n        \"raw_fields\": {\n          \"synthetic\": true,\n          \"source_position\": 0\n        }\n      }\n    ],\n    \"min_price\": null,\n    \"available\": false,\n    \"picture\": null,\n    \"description\": \"\",\n    \"raw_fields\": {\n      \"synthetic\": true,\n      \"case\": \"zero-width-space\",\n      \"side\": \"left\"\n    }\n  },\n  \"variant_count\": 1,\n  \"variant_dimensions\": [\n    {\n      \"name\": \"Synthetic source position\",\n      \"occurrences\": [\n        {\n          \"variant_index\": 0,\n          \"sku\": \"SKU-6\",\n          \"parameter_index\": 0,\n          \"value\": \"0\",\n          \"unit\": null\n        }\n      ]\n    }\n  ]\n}\n",
+        "stderr": ""
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "zero-width-space-left",
+      "key": "group:zeroA",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+007A",
+        "U+0065",
+        "U+0072",
+        "U+006F",
+        "U+0041"
+      ],
+      "format": "html",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u",
+        "--product-key",
+        "group:zeroA",
+        "--format",
+        "html"
+      ],
+      "expected": {
+        "exit": 0,
+        "source_row": 6,
+        "stderr": ""
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "<!doctype html><html lang=\"ru\"><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'\">\n<title>Product licence inspection</title><style>\nbody{font:16px system-ui;margin:2rem;line-height:1.5} table{border-collapse:collapse;width:100%;margin:1rem 0} td,th{border:1px solid #aaa;padding:.4rem;text-align:left;vertical-align:top} td{overflow-wrap:anywhere} pre{white-space:pre-wrap;overflow-wrap:anywhere}\n</style><body>\n<h1>SYNTHETIC zero-width-space left</h1>\n<p>Source observations only; no licence suitability or compatibility inference.</p>\n<p>Product key: group:zeroA; Type: \u0441\u043e\u0444\u0442</p>\n<p>Vendor: ; Original vendor: unknown</p>\n<p>Raw category ancestry: ; Category IDs: </p>\n<p>Catalogue source date: unknown</p>\n<p>Index products: 14; products.json SHA-256: b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c</p>\n<p>Total variants: 1. Displayed: 1. Omitted: 0. Variant limit: 50. JSON always includes all variants.</p>\n<h2>Parameter dimensions (all variants)</h2><ul>\n<li>Synthetic source position: 1 occurrences</li>\n</ul><h2>Original variants in source order</h2>\n<article><h3>SKU SKU-6: SYNTHETIC zero-width-space left variant 0</h3>\n<p>Price: 10 RUR; Stock: unavailable</p>\n<p>Source URL: <a href=\"https://example.test/synthetic/6/0\" rel=\"noreferrer noopener\">https://example.test/synthetic/6/0</a></p>\n<table><thead><tr><th>Position</th><th>Parameter</th><th>Value</th><th>Unit</th></tr></thead><tbody>\n<tr><td>0</td><td>Synthetic source position</td><td>0</td><td>unknown</td></tr>\n</tbody></table><details open><summary>Original model fields</summary><pre>{\n  &quot;sku&quot;: &quot;SKU-6&quot;,\n  &quot;name&quot;: &quot;SYNTHETIC zero-width-space left variant 0&quot;,\n  &quot;url&quot;: &quot;https://example.test/synthetic/6/0&quot;,\n  &quot;price&quot;: 10,\n  &quot;oldprice&quot;: null,\n  &quot;currency&quot;: &quot;RUR&quot;,\n  &quot;available&quot;: false,\n  &quot;params&quot;: [\n    {\n      &quot;name&quot;: &quot;Synthetic source position&quot;,\n      &quot;value&quot;: &quot;0&quot;,\n      &quot;unit&quot;: null\n    }\n  ],\n  &quot;picture&quot;: null,\n  &quot;vendor_code&quot;: null,\n  &quot;description&quot;: &quot;&quot;,\n  &quot;raw_fields&quot;: {\n    &quot;synthetic&quot;: true,\n    &quot;source_position&quot;: 0\n  }\n}</pre></details></article>\n</body></html>\n",
+        "stderr": ""
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "zero-width-space-right",
+      "key": "group:zero\u200bA",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+007A",
+        "U+0065",
+        "U+0072",
+        "U+006F",
+        "U+200B",
+        "U+0041"
+      ],
+      "format": "json",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/products.json",
+        "--product-key",
+        "group:zero\u200bA",
+        "--format",
+        "json"
+      ],
+      "expected": {
+        "exit": 0,
+        "source_row": 7,
+        "stderr": ""
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "{\n  \"schema_version\": 1,\n  \"source\": {\n    \"products_sha256\": \"b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c\",\n    \"product_count\": 14,\n    \"catalog_date\": null\n  },\n  \"product\": {\n    \"product_key\": \"group:zero\u200bA\",\n    \"name\": \"SYNTHETIC zero-width-space right\",\n    \"vendor\": \"\",\n    \"vendor_url\": null,\n    \"category_ids\": [],\n    \"category_path\": [],\n    \"product_type\": \"\u0441\u043e\u0444\u0442\",\n    \"variants\": [\n      {\n        \"sku\": \"SKU-7\",\n        \"name\": \"SYNTHETIC zero-width-space right variant 0\",\n        \"url\": \"https://example.test/synthetic/7/0\",\n        \"price\": 10,\n        \"oldprice\": null,\n        \"currency\": \"RUR\",\n        \"available\": false,\n        \"params\": [\n          {\n            \"name\": \"Synthetic source position\",\n            \"value\": \"0\",\n            \"unit\": null\n          }\n        ],\n        \"picture\": null,\n        \"vendor_code\": null,\n        \"description\": \"\",\n        \"raw_fields\": {\n          \"synthetic\": true,\n          \"source_position\": 0\n        }\n      }\n    ],\n    \"min_price\": null,\n    \"available\": false,\n    \"picture\": null,\n    \"description\": \"\",\n    \"raw_fields\": {\n      \"synthetic\": true,\n      \"case\": \"zero-width-space\",\n      \"side\": \"right\"\n    }\n  },\n  \"variant_count\": 1,\n  \"variant_dimensions\": [\n    {\n      \"name\": \"Synthetic source position\",\n      \"occurrences\": [\n        {\n          \"variant_index\": 0,\n          \"sku\": \"SKU-7\",\n          \"parameter_index\": 0,\n          \"value\": \"0\",\n          \"unit\": null\n        }\n      ]\n    }\n  ]\n}\n",
+        "stderr": ""
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "zero-width-space-right",
+      "key": "group:zero\u200bA",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+007A",
+        "U+0065",
+        "U+0072",
+        "U+006F",
+        "U+200B",
+        "U+0041"
+      ],
+      "format": "html",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u",
+        "--product-key",
+        "group:zero\u200bA",
+        "--format",
+        "html"
+      ],
+      "expected": {
+        "exit": 0,
+        "source_row": 7,
+        "stderr": ""
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "<!doctype html><html lang=\"ru\"><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'\">\n<title>Product licence inspection</title><style>\nbody{font:16px system-ui;margin:2rem;line-height:1.5} table{border-collapse:collapse;width:100%;margin:1rem 0} td,th{border:1px solid #aaa;padding:.4rem;text-align:left;vertical-align:top} td{overflow-wrap:anywhere} pre{white-space:pre-wrap;overflow-wrap:anywhere}\n</style><body>\n<h1>SYNTHETIC zero-width-space right</h1>\n<p>Source observations only; no licence suitability or compatibility inference.</p>\n<p>Product key: group:zero\u200bA; Type: \u0441\u043e\u0444\u0442</p>\n<p>Vendor: ; Original vendor: unknown</p>\n<p>Raw category ancestry: ; Category IDs: </p>\n<p>Catalogue source date: unknown</p>\n<p>Index products: 14; products.json SHA-256: b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c</p>\n<p>Total variants: 1. Displayed: 1. Omitted: 0. Variant limit: 50. JSON always includes all variants.</p>\n<h2>Parameter dimensions (all variants)</h2><ul>\n<li>Synthetic source position: 1 occurrences</li>\n</ul><h2>Original variants in source order</h2>\n<article><h3>SKU SKU-7: SYNTHETIC zero-width-space right variant 0</h3>\n<p>Price: 10 RUR; Stock: unavailable</p>\n<p>Source URL: <a href=\"https://example.test/synthetic/7/0\" rel=\"noreferrer noopener\">https://example.test/synthetic/7/0</a></p>\n<table><thead><tr><th>Position</th><th>Parameter</th><th>Value</th><th>Unit</th></tr></thead><tbody>\n<tr><td>0</td><td>Synthetic source position</td><td>0</td><td>unknown</td></tr>\n</tbody></table><details open><summary>Original model fields</summary><pre>{\n  &quot;sku&quot;: &quot;SKU-7&quot;,\n  &quot;name&quot;: &quot;SYNTHETIC zero-width-space right variant 0&quot;,\n  &quot;url&quot;: &quot;https://example.test/synthetic/7/0&quot;,\n  &quot;price&quot;: 10,\n  &quot;oldprice&quot;: null,\n  &quot;currency&quot;: &quot;RUR&quot;,\n  &quot;available&quot;: false,\n  &quot;params&quot;: [\n    {\n      &quot;name&quot;: &quot;Synthetic source position&quot;,\n      &quot;value&quot;: &quot;0&quot;,\n      &quot;unit&quot;: null\n    }\n  ],\n  &quot;picture&quot;: null,\n  &quot;vendor_code&quot;: null,\n  &quot;description&quot;: &quot;&quot;,\n  &quot;raw_fields&quot;: {\n    &quot;synthetic&quot;: true,\n    &quot;source_position&quot;: 0\n  }\n}</pre></details></article>\n</body></html>\n",
+        "stderr": ""
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "zero-width-joiner-left",
+      "key": "group:joinA",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+006A",
+        "U+006F",
+        "U+0069",
+        "U+006E",
+        "U+0041"
+      ],
+      "format": "json",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/products.json",
+        "--product-key",
+        "group:joinA",
+        "--format",
+        "json"
+      ],
+      "expected": {
+        "exit": 0,
+        "source_row": 8,
+        "stderr": ""
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "{\n  \"schema_version\": 1,\n  \"source\": {\n    \"products_sha256\": \"b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c\",\n    \"product_count\": 14,\n    \"catalog_date\": null\n  },\n  \"product\": {\n    \"product_key\": \"group:joinA\",\n    \"name\": \"SYNTHETIC zero-width-joiner left\",\n    \"vendor\": \"\",\n    \"vendor_url\": null,\n    \"category_ids\": [],\n    \"category_path\": [],\n    \"product_type\": \"\u0441\u043e\u0444\u0442\",\n    \"variants\": [\n      {\n        \"sku\": \"SKU-8\",\n        \"name\": \"SYNTHETIC zero-width-joiner left variant 0\",\n        \"url\": \"https://example.test/synthetic/8/0\",\n        \"price\": 10,\n        \"oldprice\": null,\n        \"currency\": \"RUR\",\n        \"available\": false,\n        \"params\": [\n          {\n            \"name\": \"Synthetic source position\",\n            \"value\": \"0\",\n            \"unit\": null\n          }\n        ],\n        \"picture\": null,\n        \"vendor_code\": null,\n        \"description\": \"\",\n        \"raw_fields\": {\n          \"synthetic\": true,\n          \"source_position\": 0\n        }\n      }\n    ],\n    \"min_price\": null,\n    \"available\": false,\n    \"picture\": null,\n    \"description\": \"\",\n    \"raw_fields\": {\n      \"synthetic\": true,\n      \"case\": \"zero-width-joiner\",\n      \"side\": \"left\"\n    }\n  },\n  \"variant_count\": 1,\n  \"variant_dimensions\": [\n    {\n      \"name\": \"Synthetic source position\",\n      \"occurrences\": [\n        {\n          \"variant_index\": 0,\n          \"sku\": \"SKU-8\",\n          \"parameter_index\": 0,\n          \"value\": \"0\",\n          \"unit\": null\n        }\n      ]\n    }\n  ]\n}\n",
+        "stderr": ""
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "zero-width-joiner-left",
+      "key": "group:joinA",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+006A",
+        "U+006F",
+        "U+0069",
+        "U+006E",
+        "U+0041"
+      ],
+      "format": "html",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u",
+        "--product-key",
+        "group:joinA",
+        "--format",
+        "html"
+      ],
+      "expected": {
+        "exit": 0,
+        "source_row": 8,
+        "stderr": ""
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "<!doctype html><html lang=\"ru\"><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'\">\n<title>Product licence inspection</title><style>\nbody{font:16px system-ui;margin:2rem;line-height:1.5} table{border-collapse:collapse;width:100%;margin:1rem 0} td,th{border:1px solid #aaa;padding:.4rem;text-align:left;vertical-align:top} td{overflow-wrap:anywhere} pre{white-space:pre-wrap;overflow-wrap:anywhere}\n</style><body>\n<h1>SYNTHETIC zero-width-joiner left</h1>\n<p>Source observations only; no licence suitability or compatibility inference.</p>\n<p>Product key: group:joinA; Type: \u0441\u043e\u0444\u0442</p>\n<p>Vendor: ; Original vendor: unknown</p>\n<p>Raw category ancestry: ; Category IDs: </p>\n<p>Catalogue source date: unknown</p>\n<p>Index products: 14; products.json SHA-256: b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c</p>\n<p>Total variants: 1. Displayed: 1. Omitted: 0. Variant limit: 50. JSON always includes all variants.</p>\n<h2>Parameter dimensions (all variants)</h2><ul>\n<li>Synthetic source position: 1 occurrences</li>\n</ul><h2>Original variants in source order</h2>\n<article><h3>SKU SKU-8: SYNTHETIC zero-width-joiner left variant 0</h3>\n<p>Price: 10 RUR; Stock: unavailable</p>\n<p>Source URL: <a href=\"https://example.test/synthetic/8/0\" rel=\"noreferrer noopener\">https://example.test/synthetic/8/0</a></p>\n<table><thead><tr><th>Position</th><th>Parameter</th><th>Value</th><th>Unit</th></tr></thead><tbody>\n<tr><td>0</td><td>Synthetic source position</td><td>0</td><td>unknown</td></tr>\n</tbody></table><details open><summary>Original model fields</summary><pre>{\n  &quot;sku&quot;: &quot;SKU-8&quot;,\n  &quot;name&quot;: &quot;SYNTHETIC zero-width-joiner left variant 0&quot;,\n  &quot;url&quot;: &quot;https://example.test/synthetic/8/0&quot;,\n  &quot;price&quot;: 10,\n  &quot;oldprice&quot;: null,\n  &quot;currency&quot;: &quot;RUR&quot;,\n  &quot;available&quot;: false,\n  &quot;params&quot;: [\n    {\n      &quot;name&quot;: &quot;Synthetic source position&quot;,\n      &quot;value&quot;: &quot;0&quot;,\n      &quot;unit&quot;: null\n    }\n  ],\n  &quot;picture&quot;: null,\n  &quot;vendor_code&quot;: null,\n  &quot;description&quot;: &quot;&quot;,\n  &quot;raw_fields&quot;: {\n    &quot;synthetic&quot;: true,\n    &quot;source_position&quot;: 0\n  }\n}</pre></details></article>\n</body></html>\n",
+        "stderr": ""
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "zero-width-joiner-right",
+      "key": "group:join\u200dA",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+006A",
+        "U+006F",
+        "U+0069",
+        "U+006E",
+        "U+200D",
+        "U+0041"
+      ],
+      "format": "json",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/products.json",
+        "--product-key",
+        "group:join\u200dA",
+        "--format",
+        "json"
+      ],
+      "expected": {
+        "exit": 0,
+        "source_row": 9,
+        "stderr": ""
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "{\n  \"schema_version\": 1,\n  \"source\": {\n    \"products_sha256\": \"b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c\",\n    \"product_count\": 14,\n    \"catalog_date\": null\n  },\n  \"product\": {\n    \"product_key\": \"group:join\u200dA\",\n    \"name\": \"SYNTHETIC zero-width-joiner right\",\n    \"vendor\": \"\",\n    \"vendor_url\": null,\n    \"category_ids\": [],\n    \"category_path\": [],\n    \"product_type\": \"\u0441\u043e\u0444\u0442\",\n    \"variants\": [\n      {\n        \"sku\": \"SKU-9\",\n        \"name\": \"SYNTHETIC zero-width-joiner right variant 0\",\n        \"url\": \"https://example.test/synthetic/9/0\",\n        \"price\": 10,\n        \"oldprice\": null,\n        \"currency\": \"RUR\",\n        \"available\": false,\n        \"params\": [\n          {\n            \"name\": \"Synthetic source position\",\n            \"value\": \"0\",\n            \"unit\": null\n          }\n        ],\n        \"picture\": null,\n        \"vendor_code\": null,\n        \"description\": \"\",\n        \"raw_fields\": {\n          \"synthetic\": true,\n          \"source_position\": 0\n        }\n      }\n    ],\n    \"min_price\": null,\n    \"available\": false,\n    \"picture\": null,\n    \"description\": \"\",\n    \"raw_fields\": {\n      \"synthetic\": true,\n      \"case\": \"zero-width-joiner\",\n      \"side\": \"right\"\n    }\n  },\n  \"variant_count\": 1,\n  \"variant_dimensions\": [\n    {\n      \"name\": \"Synthetic source position\",\n      \"occurrences\": [\n        {\n          \"variant_index\": 0,\n          \"sku\": \"SKU-9\",\n          \"parameter_index\": 0,\n          \"value\": \"0\",\n          \"unit\": null\n        }\n      ]\n    }\n  ]\n}\n",
+        "stderr": ""
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "zero-width-joiner-right",
+      "key": "group:join\u200dA",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+006A",
+        "U+006F",
+        "U+0069",
+        "U+006E",
+        "U+200D",
+        "U+0041"
+      ],
+      "format": "html",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u",
+        "--product-key",
+        "group:join\u200dA",
+        "--format",
+        "html"
+      ],
+      "expected": {
+        "exit": 0,
+        "source_row": 9,
+        "stderr": ""
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "<!doctype html><html lang=\"ru\"><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'\">\n<title>Product licence inspection</title><style>\nbody{font:16px system-ui;margin:2rem;line-height:1.5} table{border-collapse:collapse;width:100%;margin:1rem 0} td,th{border:1px solid #aaa;padding:.4rem;text-align:left;vertical-align:top} td{overflow-wrap:anywhere} pre{white-space:pre-wrap;overflow-wrap:anywhere}\n</style><body>\n<h1>SYNTHETIC zero-width-joiner right</h1>\n<p>Source observations only; no licence suitability or compatibility inference.</p>\n<p>Product key: group:join\u200dA; Type: \u0441\u043e\u0444\u0442</p>\n<p>Vendor: ; Original vendor: unknown</p>\n<p>Raw category ancestry: ; Category IDs: </p>\n<p>Catalogue source date: unknown</p>\n<p>Index products: 14; products.json SHA-256: b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c</p>\n<p>Total variants: 1. Displayed: 1. Omitted: 0. Variant limit: 50. JSON always includes all variants.</p>\n<h2>Parameter dimensions (all variants)</h2><ul>\n<li>Synthetic source position: 1 occurrences</li>\n</ul><h2>Original variants in source order</h2>\n<article><h3>SKU SKU-9: SYNTHETIC zero-width-joiner right variant 0</h3>\n<p>Price: 10 RUR; Stock: unavailable</p>\n<p>Source URL: <a href=\"https://example.test/synthetic/9/0\" rel=\"noreferrer noopener\">https://example.test/synthetic/9/0</a></p>\n<table><thead><tr><th>Position</th><th>Parameter</th><th>Value</th><th>Unit</th></tr></thead><tbody>\n<tr><td>0</td><td>Synthetic source position</td><td>0</td><td>unknown</td></tr>\n</tbody></table><details open><summary>Original model fields</summary><pre>{\n  &quot;sku&quot;: &quot;SKU-9&quot;,\n  &quot;name&quot;: &quot;SYNTHETIC zero-width-joiner right variant 0&quot;,\n  &quot;url&quot;: &quot;https://example.test/synthetic/9/0&quot;,\n  &quot;price&quot;: 10,\n  &quot;oldprice&quot;: null,\n  &quot;currency&quot;: &quot;RUR&quot;,\n  &quot;available&quot;: false,\n  &quot;params&quot;: [\n    {\n      &quot;name&quot;: &quot;Synthetic source position&quot;,\n      &quot;value&quot;: &quot;0&quot;,\n      &quot;unit&quot;: null\n    }\n  ],\n  &quot;picture&quot;: null,\n  &quot;vendor_code&quot;: null,\n  &quot;description&quot;: &quot;&quot;,\n  &quot;raw_fields&quot;: {\n    &quot;synthetic&quot;: true,\n    &quot;source_position&quot;: 0\n  }\n}</pre></details></article>\n</body></html>\n",
+        "stderr": ""
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "latin-cyrillic-left",
+      "key": "group:PAY",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+0050",
+        "U+0041",
+        "U+0059"
+      ],
+      "format": "json",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/products.json",
+        "--product-key",
+        "group:PAY",
+        "--format",
+        "json"
+      ],
+      "expected": {
+        "exit": 0,
+        "source_row": 10,
+        "stderr": ""
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "{\n  \"schema_version\": 1,\n  \"source\": {\n    \"products_sha256\": \"b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c\",\n    \"product_count\": 14,\n    \"catalog_date\": null\n  },\n  \"product\": {\n    \"product_key\": \"group:PAY\",\n    \"name\": \"SYNTHETIC latin-cyrillic left\",\n    \"vendor\": \"\",\n    \"vendor_url\": null,\n    \"category_ids\": [],\n    \"category_path\": [],\n    \"product_type\": \"\u0441\u043e\u0444\u0442\",\n    \"variants\": [\n      {\n        \"sku\": \"SKU-10\",\n        \"name\": \"SYNTHETIC latin-cyrillic left variant 0\",\n        \"url\": \"https://example.test/synthetic/10/0\",\n        \"price\": 10,\n        \"oldprice\": null,\n        \"currency\": \"RUR\",\n        \"available\": false,\n        \"params\": [\n          {\n            \"name\": \"Synthetic source position\",\n            \"value\": \"0\",\n            \"unit\": null\n          }\n        ],\n        \"picture\": null,\n        \"vendor_code\": null,\n        \"description\": \"\",\n        \"raw_fields\": {\n          \"synthetic\": true,\n          \"source_position\": 0\n        }\n      }\n    ],\n    \"min_price\": null,\n    \"available\": false,\n    \"picture\": null,\n    \"description\": \"\",\n    \"raw_fields\": {\n      \"synthetic\": true,\n      \"case\": \"latin-cyrillic\",\n      \"side\": \"left\"\n    }\n  },\n  \"variant_count\": 1,\n  \"variant_dimensions\": [\n    {\n      \"name\": \"Synthetic source position\",\n      \"occurrences\": [\n        {\n          \"variant_index\": 0,\n          \"sku\": \"SKU-10\",\n          \"parameter_index\": 0,\n          \"value\": \"0\",\n          \"unit\": null\n        }\n      ]\n    }\n  ]\n}\n",
+        "stderr": ""
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "latin-cyrillic-left",
+      "key": "group:PAY",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+0050",
+        "U+0041",
+        "U+0059"
+      ],
+      "format": "html",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u",
+        "--product-key",
+        "group:PAY",
+        "--format",
+        "html"
+      ],
+      "expected": {
+        "exit": 0,
+        "source_row": 10,
+        "stderr": ""
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "<!doctype html><html lang=\"ru\"><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'\">\n<title>Product licence inspection</title><style>\nbody{font:16px system-ui;margin:2rem;line-height:1.5} table{border-collapse:collapse;width:100%;margin:1rem 0} td,th{border:1px solid #aaa;padding:.4rem;text-align:left;vertical-align:top} td{overflow-wrap:anywhere} pre{white-space:pre-wrap;overflow-wrap:anywhere}\n</style><body>\n<h1>SYNTHETIC latin-cyrillic left</h1>\n<p>Source observations only; no licence suitability or compatibility inference.</p>\n<p>Product key: group:PAY; Type: \u0441\u043e\u0444\u0442</p>\n<p>Vendor: ; Original vendor: unknown</p>\n<p>Raw category ancestry: ; Category IDs: </p>\n<p>Catalogue source date: unknown</p>\n<p>Index products: 14; products.json SHA-256: b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c</p>\n<p>Total variants: 1. Displayed: 1. Omitted: 0. Variant limit: 50. JSON always includes all variants.</p>\n<h2>Parameter dimensions (all variants)</h2><ul>\n<li>Synthetic source position: 1 occurrences</li>\n</ul><h2>Original variants in source order</h2>\n<article><h3>SKU SKU-10: SYNTHETIC latin-cyrillic left variant 0</h3>\n<p>Price: 10 RUR; Stock: unavailable</p>\n<p>Source URL: <a href=\"https://example.test/synthetic/10/0\" rel=\"noreferrer noopener\">https://example.test/synthetic/10/0</a></p>\n<table><thead><tr><th>Position</th><th>Parameter</th><th>Value</th><th>Unit</th></tr></thead><tbody>\n<tr><td>0</td><td>Synthetic source position</td><td>0</td><td>unknown</td></tr>\n</tbody></table><details open><summary>Original model fields</summary><pre>{\n  &quot;sku&quot;: &quot;SKU-10&quot;,\n  &quot;name&quot;: &quot;SYNTHETIC latin-cyrillic left variant 0&quot;,\n  &quot;url&quot;: &quot;https://example.test/synthetic/10/0&quot;,\n  &quot;price&quot;: 10,\n  &quot;oldprice&quot;: null,\n  &quot;currency&quot;: &quot;RUR&quot;,\n  &quot;available&quot;: false,\n  &quot;params&quot;: [\n    {\n      &quot;name&quot;: &quot;Synthetic source position&quot;,\n      &quot;value&quot;: &quot;0&quot;,\n      &quot;unit&quot;: null\n    }\n  ],\n  &quot;picture&quot;: null,\n  &quot;vendor_code&quot;: null,\n  &quot;description&quot;: &quot;&quot;,\n  &quot;raw_fields&quot;: {\n    &quot;synthetic&quot;: true,\n    &quot;source_position&quot;: 0\n  }\n}</pre></details></article>\n</body></html>\n",
+        "stderr": ""
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "latin-cyrillic-right",
+      "key": "group:P\u0410Y",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+0050",
+        "U+0410",
+        "U+0059"
+      ],
+      "format": "json",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/products.json",
+        "--product-key",
+        "group:P\u0410Y",
+        "--format",
+        "json"
+      ],
+      "expected": {
+        "exit": 0,
+        "source_row": 11,
+        "stderr": ""
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "{\n  \"schema_version\": 1,\n  \"source\": {\n    \"products_sha256\": \"b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c\",\n    \"product_count\": 14,\n    \"catalog_date\": null\n  },\n  \"product\": {\n    \"product_key\": \"group:P\u0410Y\",\n    \"name\": \"SYNTHETIC latin-cyrillic right\",\n    \"vendor\": \"\",\n    \"vendor_url\": null,\n    \"category_ids\": [],\n    \"category_path\": [],\n    \"product_type\": \"\u0441\u043e\u0444\u0442\",\n    \"variants\": [\n      {\n        \"sku\": \"SKU-11\",\n        \"name\": \"SYNTHETIC latin-cyrillic right variant 0\",\n        \"url\": \"https://example.test/synthetic/11/0\",\n        \"price\": 10,\n        \"oldprice\": null,\n        \"currency\": \"RUR\",\n        \"available\": false,\n        \"params\": [\n          {\n            \"name\": \"Synthetic source position\",\n            \"value\": \"0\",\n            \"unit\": null\n          }\n        ],\n        \"picture\": null,\n        \"vendor_code\": null,\n        \"description\": \"\",\n        \"raw_fields\": {\n          \"synthetic\": true,\n          \"source_position\": 0\n        }\n      }\n    ],\n    \"min_price\": null,\n    \"available\": false,\n    \"picture\": null,\n    \"description\": \"\",\n    \"raw_fields\": {\n      \"synthetic\": true,\n      \"case\": \"latin-cyrillic\",\n      \"side\": \"right\"\n    }\n  },\n  \"variant_count\": 1,\n  \"variant_dimensions\": [\n    {\n      \"name\": \"Synthetic source position\",\n      \"occurrences\": [\n        {\n          \"variant_index\": 0,\n          \"sku\": \"SKU-11\",\n          \"parameter_index\": 0,\n          \"value\": \"0\",\n          \"unit\": null\n        }\n      ]\n    }\n  ]\n}\n",
+        "stderr": ""
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "latin-cyrillic-right",
+      "key": "group:P\u0410Y",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+0050",
+        "U+0410",
+        "U+0059"
+      ],
+      "format": "html",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u",
+        "--product-key",
+        "group:P\u0410Y",
+        "--format",
+        "html"
+      ],
+      "expected": {
+        "exit": 0,
+        "source_row": 11,
+        "stderr": ""
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "<!doctype html><html lang=\"ru\"><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'\">\n<title>Product licence inspection</title><style>\nbody{font:16px system-ui;margin:2rem;line-height:1.5} table{border-collapse:collapse;width:100%;margin:1rem 0} td,th{border:1px solid #aaa;padding:.4rem;text-align:left;vertical-align:top} td{overflow-wrap:anywhere} pre{white-space:pre-wrap;overflow-wrap:anywhere}\n</style><body>\n<h1>SYNTHETIC latin-cyrillic right</h1>\n<p>Source observations only; no licence suitability or compatibility inference.</p>\n<p>Product key: group:P\u0410Y; Type: \u0441\u043e\u0444\u0442</p>\n<p>Vendor: ; Original vendor: unknown</p>\n<p>Raw category ancestry: ; Category IDs: </p>\n<p>Catalogue source date: unknown</p>\n<p>Index products: 14; products.json SHA-256: b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c</p>\n<p>Total variants: 1. Displayed: 1. Omitted: 0. Variant limit: 50. JSON always includes all variants.</p>\n<h2>Parameter dimensions (all variants)</h2><ul>\n<li>Synthetic source position: 1 occurrences</li>\n</ul><h2>Original variants in source order</h2>\n<article><h3>SKU SKU-11: SYNTHETIC latin-cyrillic right variant 0</h3>\n<p>Price: 10 RUR; Stock: unavailable</p>\n<p>Source URL: <a href=\"https://example.test/synthetic/11/0\" rel=\"noreferrer noopener\">https://example.test/synthetic/11/0</a></p>\n<table><thead><tr><th>Position</th><th>Parameter</th><th>Value</th><th>Unit</th></tr></thead><tbody>\n<tr><td>0</td><td>Synthetic source position</td><td>0</td><td>unknown</td></tr>\n</tbody></table><details open><summary>Original model fields</summary><pre>{\n  &quot;sku&quot;: &quot;SKU-11&quot;,\n  &quot;name&quot;: &quot;SYNTHETIC latin-cyrillic right variant 0&quot;,\n  &quot;url&quot;: &quot;https://example.test/synthetic/11/0&quot;,\n  &quot;price&quot;: 10,\n  &quot;oldprice&quot;: null,\n  &quot;currency&quot;: &quot;RUR&quot;,\n  &quot;available&quot;: false,\n  &quot;params&quot;: [\n    {\n      &quot;name&quot;: &quot;Synthetic source position&quot;,\n      &quot;value&quot;: &quot;0&quot;,\n      &quot;unit&quot;: null\n    }\n  ],\n  &quot;picture&quot;: null,\n  &quot;vendor_code&quot;: null,\n  &quot;description&quot;: &quot;&quot;,\n  &quot;raw_fields&quot;: {\n    &quot;synthetic&quot;: true,\n    &quot;source_position&quot;: 0\n  }\n}</pre></details></article>\n</body></html>\n",
+        "stderr": ""
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "url-escape-case-left",
+      "key": "url:https://example.test/%C3%A9",
+      "key_codepoints": [
+        "U+0075",
+        "U+0072",
+        "U+006C",
+        "U+003A",
+        "U+0068",
+        "U+0074",
+        "U+0074",
+        "U+0070",
+        "U+0073",
+        "U+003A",
+        "U+002F",
+        "U+002F",
+        "U+0065",
+        "U+0078",
+        "U+0061",
+        "U+006D",
+        "U+0070",
+        "U+006C",
+        "U+0065",
+        "U+002E",
+        "U+0074",
+        "U+0065",
+        "U+0073",
+        "U+0074",
+        "U+002F",
+        "U+0025",
+        "U+0043",
+        "U+0033",
+        "U+0025",
+        "U+0041",
+        "U+0039"
+      ],
+      "format": "json",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/products.json",
+        "--product-key",
+        "url:https://example.test/%C3%A9",
+        "--format",
+        "json"
+      ],
+      "expected": {
+        "exit": 0,
+        "source_row": 12,
+        "stderr": ""
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "{\n  \"schema_version\": 1,\n  \"source\": {\n    \"products_sha256\": \"b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c\",\n    \"product_count\": 14,\n    \"catalog_date\": null\n  },\n  \"product\": {\n    \"product_key\": \"url:https://example.test/%C3%A9\",\n    \"name\": \"SYNTHETIC url-escape-case left\",\n    \"vendor\": \"\",\n    \"vendor_url\": null,\n    \"category_ids\": [],\n    \"category_path\": [],\n    \"product_type\": \"\u0441\u043e\u0444\u0442\",\n    \"variants\": [\n      {\n        \"sku\": \"SKU-12\",\n        \"name\": \"SYNTHETIC url-escape-case left variant 0\",\n        \"url\": \"https://example.test/synthetic/12/0\",\n        \"price\": 10,\n        \"oldprice\": null,\n        \"currency\": \"RUR\",\n        \"available\": false,\n        \"params\": [\n          {\n            \"name\": \"Synthetic source position\",\n            \"value\": \"0\",\n            \"unit\": null\n          }\n        ],\n        \"picture\": null,\n        \"vendor_code\": null,\n        \"description\": \"\",\n        \"raw_fields\": {\n          \"synthetic\": true,\n          \"source_position\": 0\n        }\n      }\n    ],\n    \"min_price\": null,\n    \"available\": false,\n    \"picture\": null,\n    \"description\": \"\",\n    \"raw_fields\": {\n      \"synthetic\": true,\n      \"case\": \"url-escape-case\",\n      \"side\": \"left\"\n    }\n  },\n  \"variant_count\": 1,\n  \"variant_dimensions\": [\n    {\n      \"name\": \"Synthetic source position\",\n      \"occurrences\": [\n        {\n          \"variant_index\": 0,\n          \"sku\": \"SKU-12\",\n          \"parameter_index\": 0,\n          \"value\": \"0\",\n          \"unit\": null\n        }\n      ]\n    }\n  ]\n}\n",
+        "stderr": ""
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "url-escape-case-left",
+      "key": "url:https://example.test/%C3%A9",
+      "key_codepoints": [
+        "U+0075",
+        "U+0072",
+        "U+006C",
+        "U+003A",
+        "U+0068",
+        "U+0074",
+        "U+0074",
+        "U+0070",
+        "U+0073",
+        "U+003A",
+        "U+002F",
+        "U+002F",
+        "U+0065",
+        "U+0078",
+        "U+0061",
+        "U+006D",
+        "U+0070",
+        "U+006C",
+        "U+0065",
+        "U+002E",
+        "U+0074",
+        "U+0065",
+        "U+0073",
+        "U+0074",
+        "U+002F",
+        "U+0025",
+        "U+0043",
+        "U+0033",
+        "U+0025",
+        "U+0041",
+        "U+0039"
+      ],
+      "format": "html",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u",
+        "--product-key",
+        "url:https://example.test/%C3%A9",
+        "--format",
+        "html"
+      ],
+      "expected": {
+        "exit": 0,
+        "source_row": 12,
+        "stderr": ""
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "<!doctype html><html lang=\"ru\"><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'\">\n<title>Product licence inspection</title><style>\nbody{font:16px system-ui;margin:2rem;line-height:1.5} table{border-collapse:collapse;width:100%;margin:1rem 0} td,th{border:1px solid #aaa;padding:.4rem;text-align:left;vertical-align:top} td{overflow-wrap:anywhere} pre{white-space:pre-wrap;overflow-wrap:anywhere}\n</style><body>\n<h1>SYNTHETIC url-escape-case left</h1>\n<p>Source observations only; no licence suitability or compatibility inference.</p>\n<p>Product key: url:https://example.test/%C3%A9; Type: \u0441\u043e\u0444\u0442</p>\n<p>Vendor: ; Original vendor: unknown</p>\n<p>Raw category ancestry: ; Category IDs: </p>\n<p>Catalogue source date: unknown</p>\n<p>Index products: 14; products.json SHA-256: b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c</p>\n<p>Total variants: 1. Displayed: 1. Omitted: 0. Variant limit: 50. JSON always includes all variants.</p>\n<h2>Parameter dimensions (all variants)</h2><ul>\n<li>Synthetic source position: 1 occurrences</li>\n</ul><h2>Original variants in source order</h2>\n<article><h3>SKU SKU-12: SYNTHETIC url-escape-case left variant 0</h3>\n<p>Price: 10 RUR; Stock: unavailable</p>\n<p>Source URL: <a href=\"https://example.test/synthetic/12/0\" rel=\"noreferrer noopener\">https://example.test/synthetic/12/0</a></p>\n<table><thead><tr><th>Position</th><th>Parameter</th><th>Value</th><th>Unit</th></tr></thead><tbody>\n<tr><td>0</td><td>Synthetic source position</td><td>0</td><td>unknown</td></tr>\n</tbody></table><details open><summary>Original model fields</summary><pre>{\n  &quot;sku&quot;: &quot;SKU-12&quot;,\n  &quot;name&quot;: &quot;SYNTHETIC url-escape-case left variant 0&quot;,\n  &quot;url&quot;: &quot;https://example.test/synthetic/12/0&quot;,\n  &quot;price&quot;: 10,\n  &quot;oldprice&quot;: null,\n  &quot;currency&quot;: &quot;RUR&quot;,\n  &quot;available&quot;: false,\n  &quot;params&quot;: [\n    {\n      &quot;name&quot;: &quot;Synthetic source position&quot;,\n      &quot;value&quot;: &quot;0&quot;,\n      &quot;unit&quot;: null\n    }\n  ],\n  &quot;picture&quot;: null,\n  &quot;vendor_code&quot;: null,\n  &quot;description&quot;: &quot;&quot;,\n  &quot;raw_fields&quot;: {\n    &quot;synthetic&quot;: true,\n    &quot;source_position&quot;: 0\n  }\n}</pre></details></article>\n</body></html>\n",
+        "stderr": ""
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "url-escape-case-right",
+      "key": "url:https://example.test/%c3%a9",
+      "key_codepoints": [
+        "U+0075",
+        "U+0072",
+        "U+006C",
+        "U+003A",
+        "U+0068",
+        "U+0074",
+        "U+0074",
+        "U+0070",
+        "U+0073",
+        "U+003A",
+        "U+002F",
+        "U+002F",
+        "U+0065",
+        "U+0078",
+        "U+0061",
+        "U+006D",
+        "U+0070",
+        "U+006C",
+        "U+0065",
+        "U+002E",
+        "U+0074",
+        "U+0065",
+        "U+0073",
+        "U+0074",
+        "U+002F",
+        "U+0025",
+        "U+0063",
+        "U+0033",
+        "U+0025",
+        "U+0061",
+        "U+0039"
+      ],
+      "format": "json",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/products.json",
+        "--product-key",
+        "url:https://example.test/%c3%a9",
+        "--format",
+        "json"
+      ],
+      "expected": {
+        "exit": 0,
+        "source_row": 13,
+        "stderr": ""
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "{\n  \"schema_version\": 1,\n  \"source\": {\n    \"products_sha256\": \"b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c\",\n    \"product_count\": 14,\n    \"catalog_date\": null\n  },\n  \"product\": {\n    \"product_key\": \"url:https://example.test/%c3%a9\",\n    \"name\": \"SYNTHETIC url-escape-case right\",\n    \"vendor\": \"\",\n    \"vendor_url\": null,\n    \"category_ids\": [],\n    \"category_path\": [],\n    \"product_type\": \"\u0441\u043e\u0444\u0442\",\n    \"variants\": [\n      {\n        \"sku\": \"SKU-13\",\n        \"name\": \"SYNTHETIC url-escape-case right variant 0\",\n        \"url\": \"https://example.test/synthetic/13/0\",\n        \"price\": 10,\n        \"oldprice\": null,\n        \"currency\": \"RUR\",\n        \"available\": false,\n        \"params\": [\n          {\n            \"name\": \"Synthetic source position\",\n            \"value\": \"0\",\n            \"unit\": null\n          }\n        ],\n        \"picture\": null,\n        \"vendor_code\": null,\n        \"description\": \"\",\n        \"raw_fields\": {\n          \"synthetic\": true,\n          \"source_position\": 0\n        }\n      }\n    ],\n    \"min_price\": null,\n    \"available\": false,\n    \"picture\": null,\n    \"description\": \"\",\n    \"raw_fields\": {\n      \"synthetic\": true,\n      \"case\": \"url-escape-case\",\n      \"side\": \"right\"\n    }\n  },\n  \"variant_count\": 1,\n  \"variant_dimensions\": [\n    {\n      \"name\": \"Synthetic source position\",\n      \"occurrences\": [\n        {\n          \"variant_index\": 0,\n          \"sku\": \"SKU-13\",\n          \"parameter_index\": 0,\n          \"value\": \"0\",\n          \"unit\": null\n        }\n      ]\n    }\n  ]\n}\n",
+        "stderr": ""
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "url-escape-case-right",
+      "key": "url:https://example.test/%c3%a9",
+      "key_codepoints": [
+        "U+0075",
+        "U+0072",
+        "U+006C",
+        "U+003A",
+        "U+0068",
+        "U+0074",
+        "U+0074",
+        "U+0070",
+        "U+0073",
+        "U+003A",
+        "U+002F",
+        "U+002F",
+        "U+0065",
+        "U+0078",
+        "U+0061",
+        "U+006D",
+        "U+0070",
+        "U+006C",
+        "U+0065",
+        "U+002E",
+        "U+0074",
+        "U+0065",
+        "U+0073",
+        "U+0074",
+        "U+002F",
+        "U+0025",
+        "U+0063",
+        "U+0033",
+        "U+0025",
+        "U+0061",
+        "U+0039"
+      ],
+      "format": "html",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u",
+        "--product-key",
+        "url:https://example.test/%c3%a9",
+        "--format",
+        "html"
+      ],
+      "expected": {
+        "exit": 0,
+        "source_row": 13,
+        "stderr": ""
+      },
+      "actual": {
+        "exit": 0,
+        "stdout": "<!doctype html><html lang=\"ru\"><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'\">\n<title>Product licence inspection</title><style>\nbody{font:16px system-ui;margin:2rem;line-height:1.5} table{border-collapse:collapse;width:100%;margin:1rem 0} td,th{border:1px solid #aaa;padding:.4rem;text-align:left;vertical-align:top} td{overflow-wrap:anywhere} pre{white-space:pre-wrap;overflow-wrap:anywhere}\n</style><body>\n<h1>SYNTHETIC url-escape-case right</h1>\n<p>Source observations only; no licence suitability or compatibility inference.</p>\n<p>Product key: url:https://example.test/%c3%a9; Type: \u0441\u043e\u0444\u0442</p>\n<p>Vendor: ; Original vendor: unknown</p>\n<p>Raw category ancestry: ; Category IDs: </p>\n<p>Catalogue source date: unknown</p>\n<p>Index products: 14; products.json SHA-256: b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c</p>\n<p>Total variants: 1. Displayed: 1. Omitted: 0. Variant limit: 50. JSON always includes all variants.</p>\n<h2>Parameter dimensions (all variants)</h2><ul>\n<li>Synthetic source position: 1 occurrences</li>\n</ul><h2>Original variants in source order</h2>\n<article><h3>SKU SKU-13: SYNTHETIC url-escape-case right variant 0</h3>\n<p>Price: 10 RUR; Stock: unavailable</p>\n<p>Source URL: <a href=\"https://example.test/synthetic/13/0\" rel=\"noreferrer noopener\">https://example.test/synthetic/13/0</a></p>\n<table><thead><tr><th>Position</th><th>Parameter</th><th>Value</th><th>Unit</th></tr></thead><tbody>\n<tr><td>0</td><td>Synthetic source position</td><td>0</td><td>unknown</td></tr>\n</tbody></table><details open><summary>Original model fields</summary><pre>{\n  &quot;sku&quot;: &quot;SKU-13&quot;,\n  &quot;name&quot;: &quot;SYNTHETIC url-escape-case right variant 0&quot;,\n  &quot;url&quot;: &quot;https://example.test/synthetic/13/0&quot;,\n  &quot;price&quot;: 10,\n  &quot;oldprice&quot;: null,\n  &quot;currency&quot;: &quot;RUR&quot;,\n  &quot;available&quot;: false,\n  &quot;params&quot;: [\n    {\n      &quot;name&quot;: &quot;Synthetic source position&quot;,\n      &quot;value&quot;: &quot;0&quot;,\n      &quot;unit&quot;: null\n    }\n  ],\n  &quot;picture&quot;: null,\n  &quot;vendor_code&quot;: null,\n  &quot;description&quot;: &quot;&quot;,\n  &quot;raw_fields&quot;: {\n    &quot;synthetic&quot;: true,\n    &quot;source_position&quot;: 0\n  }\n}</pre></details></article>\n</body></html>\n",
+        "stderr": ""
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "missing-nfd-extra-mark",
+      "key": "group:cafe\u0301\u0301",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+0063",
+        "U+0061",
+        "U+0066",
+        "U+0065",
+        "U+0301",
+        "U+0301"
+      ],
+      "format": "json",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/products.json",
+        "--product-key",
+        "group:cafe\u0301\u0301",
+        "--format",
+        "json",
+        "--output",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/previous-output"
+      ],
+      "expected": {
+        "exit": 1,
+        "source_row": null,
+        "stderr": "Product inspection failed: Unknown product key: group:cafe\u0301\u0301\n"
+      },
+      "actual": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Product inspection failed: Unknown product key: group:cafe\u0301\u0301\n"
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "missing-nfd-extra-mark",
+      "key": "group:cafe\u0301\u0301",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+0063",
+        "U+0061",
+        "U+0066",
+        "U+0065",
+        "U+0301",
+        "U+0301"
+      ],
+      "format": "html",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u",
+        "--product-key",
+        "group:cafe\u0301\u0301",
+        "--format",
+        "html",
+        "--output",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/previous-output"
+      ],
+      "expected": {
+        "exit": 1,
+        "source_row": null,
+        "stderr": "Product inspection failed: Unknown product key: group:cafe\u0301\u0301\n"
+      },
+      "actual": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Product inspection failed: Unknown product key: group:cafe\u0301\u0301\n"
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "missing-narrow-nbsp",
+      "key": "group:space\u202fA",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+0073",
+        "U+0070",
+        "U+0061",
+        "U+0063",
+        "U+0065",
+        "U+202F",
+        "U+0041"
+      ],
+      "format": "json",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/products.json",
+        "--product-key",
+        "group:space\u202fA",
+        "--format",
+        "json",
+        "--output",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/previous-output"
+      ],
+      "expected": {
+        "exit": 1,
+        "source_row": null,
+        "stderr": "Product inspection failed: Unknown product key: group:space\u202fA\n"
+      },
+      "actual": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Product inspection failed: Unknown product key: group:space\u202fA\n"
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "missing-narrow-nbsp",
+      "key": "group:space\u202fA",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+0073",
+        "U+0070",
+        "U+0061",
+        "U+0063",
+        "U+0065",
+        "U+202F",
+        "U+0041"
+      ],
+      "format": "html",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u",
+        "--product-key",
+        "group:space\u202fA",
+        "--format",
+        "html",
+        "--output",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/previous-output"
+      ],
+      "expected": {
+        "exit": 1,
+        "source_row": null,
+        "stderr": "Product inspection failed: Unknown product key: group:space\u202fA\n"
+      },
+      "actual": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Product inspection failed: Unknown product key: group:space\u202fA\n"
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "missing-leading-nbsp",
+      "key": "\u00a0group:tail",
+      "key_codepoints": [
+        "U+00A0",
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+0074",
+        "U+0061",
+        "U+0069",
+        "U+006C"
+      ],
+      "format": "json",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/products.json",
+        "--product-key",
+        "\u00a0group:tail",
+        "--format",
+        "json",
+        "--output",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/previous-output"
+      ],
+      "expected": {
+        "exit": 1,
+        "source_row": null,
+        "stderr": "Product inspection failed: Unknown product key: \u00a0group:tail\n"
+      },
+      "actual": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Product inspection failed: Unknown product key: \u00a0group:tail\n"
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "missing-leading-nbsp",
+      "key": "\u00a0group:tail",
+      "key_codepoints": [
+        "U+00A0",
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+0074",
+        "U+0061",
+        "U+0069",
+        "U+006C"
+      ],
+      "format": "html",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u",
+        "--product-key",
+        "\u00a0group:tail",
+        "--format",
+        "html",
+        "--output",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/previous-output"
+      ],
+      "expected": {
+        "exit": 1,
+        "source_row": null,
+        "stderr": "Product inspection failed: Unknown product key: \u00a0group:tail\n"
+      },
+      "actual": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Product inspection failed: Unknown product key: \u00a0group:tail\n"
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "missing-word-joiner",
+      "key": "group:zero\u2060A",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+007A",
+        "U+0065",
+        "U+0072",
+        "U+006F",
+        "U+2060",
+        "U+0041"
+      ],
+      "format": "json",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/products.json",
+        "--product-key",
+        "group:zero\u2060A",
+        "--format",
+        "json",
+        "--output",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/previous-output"
+      ],
+      "expected": {
+        "exit": 1,
+        "source_row": null,
+        "stderr": "Product inspection failed: Unknown product key: group:zero\u2060A\n"
+      },
+      "actual": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Product inspection failed: Unknown product key: group:zero\u2060A\n"
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "missing-word-joiner",
+      "key": "group:zero\u2060A",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+007A",
+        "U+0065",
+        "U+0072",
+        "U+006F",
+        "U+2060",
+        "U+0041"
+      ],
+      "format": "html",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u",
+        "--product-key",
+        "group:zero\u2060A",
+        "--format",
+        "html",
+        "--output",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/previous-output"
+      ],
+      "expected": {
+        "exit": 1,
+        "source_row": null,
+        "stderr": "Product inspection failed: Unknown product key: group:zero\u2060A\n"
+      },
+      "actual": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Product inspection failed: Unknown product key: group:zero\u2060A\n"
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "missing-zwnj",
+      "key": "group:join\u200cA",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+006A",
+        "U+006F",
+        "U+0069",
+        "U+006E",
+        "U+200C",
+        "U+0041"
+      ],
+      "format": "json",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/products.json",
+        "--product-key",
+        "group:join\u200cA",
+        "--format",
+        "json",
+        "--output",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/previous-output"
+      ],
+      "expected": {
+        "exit": 1,
+        "source_row": null,
+        "stderr": "Product inspection failed: Unknown product key: group:join\u200cA\n"
+      },
+      "actual": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Product inspection failed: Unknown product key: group:join\u200cA\n"
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "missing-zwnj",
+      "key": "group:join\u200cA",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+006A",
+        "U+006F",
+        "U+0069",
+        "U+006E",
+        "U+200C",
+        "U+0041"
+      ],
+      "format": "html",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u",
+        "--product-key",
+        "group:join\u200cA",
+        "--format",
+        "html",
+        "--output",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/previous-output"
+      ],
+      "expected": {
+        "exit": 1,
+        "source_row": null,
+        "stderr": "Product inspection failed: Unknown product key: group:join\u200cA\n"
+      },
+      "actual": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Product inspection failed: Unknown product key: group:join\u200cA\n"
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "missing-cyrillic-p",
+      "key": "group:\u0420AY",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+0420",
+        "U+0041",
+        "U+0059"
+      ],
+      "format": "json",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/products.json",
+        "--product-key",
+        "group:\u0420AY",
+        "--format",
+        "json",
+        "--output",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/previous-output"
+      ],
+      "expected": {
+        "exit": 1,
+        "source_row": null,
+        "stderr": "Product inspection failed: Unknown product key: group:\u0420AY\n"
+      },
+      "actual": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Product inspection failed: Unknown product key: group:\u0420AY\n"
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "missing-cyrillic-p",
+      "key": "group:\u0420AY",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+0420",
+        "U+0041",
+        "U+0059"
+      ],
+      "format": "html",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u",
+        "--product-key",
+        "group:\u0420AY",
+        "--format",
+        "html",
+        "--output",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/previous-output"
+      ],
+      "expected": {
+        "exit": 1,
+        "source_row": null,
+        "stderr": "Product inspection failed: Unknown product key: group:\u0420AY\n"
+      },
+      "actual": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Product inspection failed: Unknown product key: group:\u0420AY\n"
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "missing-url-decoded",
+      "key": "url:https://example.test/\u00e9",
+      "key_codepoints": [
+        "U+0075",
+        "U+0072",
+        "U+006C",
+        "U+003A",
+        "U+0068",
+        "U+0074",
+        "U+0074",
+        "U+0070",
+        "U+0073",
+        "U+003A",
+        "U+002F",
+        "U+002F",
+        "U+0065",
+        "U+0078",
+        "U+0061",
+        "U+006D",
+        "U+0070",
+        "U+006C",
+        "U+0065",
+        "U+002E",
+        "U+0074",
+        "U+0065",
+        "U+0073",
+        "U+0074",
+        "U+002F",
+        "U+00E9"
+      ],
+      "format": "json",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/products.json",
+        "--product-key",
+        "url:https://example.test/\u00e9",
+        "--format",
+        "json",
+        "--output",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/previous-output"
+      ],
+      "expected": {
+        "exit": 1,
+        "source_row": null,
+        "stderr": "Product inspection failed: Unknown product key: url:https://example.test/\u00e9\n"
+      },
+      "actual": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Product inspection failed: Unknown product key: url:https://example.test/\u00e9\n"
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "missing-url-decoded",
+      "key": "url:https://example.test/\u00e9",
+      "key_codepoints": [
+        "U+0075",
+        "U+0072",
+        "U+006C",
+        "U+003A",
+        "U+0068",
+        "U+0074",
+        "U+0074",
+        "U+0070",
+        "U+0073",
+        "U+003A",
+        "U+002F",
+        "U+002F",
+        "U+0065",
+        "U+0078",
+        "U+0061",
+        "U+006D",
+        "U+0070",
+        "U+006C",
+        "U+0065",
+        "U+002E",
+        "U+0074",
+        "U+0065",
+        "U+0073",
+        "U+0074",
+        "U+002F",
+        "U+00E9"
+      ],
+      "format": "html",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u",
+        "--product-key",
+        "url:https://example.test/\u00e9",
+        "--format",
+        "html",
+        "--output",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/previous-output"
+      ],
+      "expected": {
+        "exit": 1,
+        "source_row": null,
+        "stderr": "Product inspection failed: Unknown product key: url:https://example.test/\u00e9\n"
+      },
+      "actual": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Product inspection failed: Unknown product key: url:https://example.test/\u00e9\n"
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "missing-fullwidth-a",
+      "key": "group:P\uff21Y",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+0050",
+        "U+FF21",
+        "U+0059"
+      ],
+      "format": "json",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/products.json",
+        "--product-key",
+        "group:P\uff21Y",
+        "--format",
+        "json",
+        "--output",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/previous-output"
+      ],
+      "expected": {
+        "exit": 1,
+        "source_row": null,
+        "stderr": "Product inspection failed: Unknown product key: group:P\uff21Y\n"
+      },
+      "actual": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Product inspection failed: Unknown product key: group:P\uff21Y\n"
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "missing-fullwidth-a",
+      "key": "group:P\uff21Y",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+0050",
+        "U+FF21",
+        "U+0059"
+      ],
+      "format": "html",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u",
+        "--product-key",
+        "group:P\uff21Y",
+        "--format",
+        "html",
+        "--output",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/previous-output"
+      ],
+      "expected": {
+        "exit": 1,
+        "source_row": null,
+        "stderr": "Product inspection failed: Unknown product key: group:P\uff21Y\n"
+      },
+      "actual": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Product inspection failed: Unknown product key: group:P\uff21Y\n"
+      },
+      "source_sha256_before": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_sha256_after": "b6b2f7ed64a0975d8d11ab1d1eb2a679c309af0db8979dbf029cc398751a010c",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "duplicate-row-0-exact",
+      "key": "group:caf\u00e9",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+0063",
+        "U+0061",
+        "U+0066",
+        "U+00E9"
+      ],
+      "format": "json",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/products.json",
+        "--product-key",
+        "group:caf\u00e9",
+        "--format",
+        "json",
+        "--output",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/previous-output"
+      ],
+      "expected": {
+        "exit": 1,
+        "source_row": null,
+        "stderr": "Product inspection failed: Index contains empty or duplicate product keys\n"
+      },
+      "actual": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Product inspection failed: Index contains empty or duplicate product keys\n"
+      },
+      "source_sha256_before": "438b4acaf39d80ef801c59b812f37a489419df18fd4b209d6536a8868a8e3721",
+      "source_sha256_after": "438b4acaf39d80ef801c59b812f37a489419df18fd4b209d6536a8868a8e3721",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "duplicate-row-0-unrelated",
+      "key": "url:https://example.test/%c3%a9",
+      "key_codepoints": [
+        "U+0075",
+        "U+0072",
+        "U+006C",
+        "U+003A",
+        "U+0068",
+        "U+0074",
+        "U+0074",
+        "U+0070",
+        "U+0073",
+        "U+003A",
+        "U+002F",
+        "U+002F",
+        "U+0065",
+        "U+0078",
+        "U+0061",
+        "U+006D",
+        "U+0070",
+        "U+006C",
+        "U+0065",
+        "U+002E",
+        "U+0074",
+        "U+0065",
+        "U+0073",
+        "U+0074",
+        "U+002F",
+        "U+0025",
+        "U+0063",
+        "U+0033",
+        "U+0025",
+        "U+0061",
+        "U+0039"
+      ],
+      "format": "json",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/products.json",
+        "--product-key",
+        "url:https://example.test/%c3%a9",
+        "--format",
+        "json",
+        "--output",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/previous-output"
+      ],
+      "expected": {
+        "exit": 1,
+        "source_row": null,
+        "stderr": "Product inspection failed: Index contains empty or duplicate product keys\n"
+      },
+      "actual": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Product inspection failed: Index contains empty or duplicate product keys\n"
+      },
+      "source_sha256_before": "438b4acaf39d80ef801c59b812f37a489419df18fd4b209d6536a8868a8e3721",
+      "source_sha256_after": "438b4acaf39d80ef801c59b812f37a489419df18fd4b209d6536a8868a8e3721",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "duplicate-row-1-exact",
+      "key": "group:cafe\u0301",
+      "key_codepoints": [
+        "U+0067",
+        "U+0072",
+        "U+006F",
+        "U+0075",
+        "U+0070",
+        "U+003A",
+        "U+0063",
+        "U+0061",
+        "U+0066",
+        "U+0065",
+        "U+0301"
+      ],
+      "format": "json",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/products.json",
+        "--product-key",
+        "group:cafe\u0301",
+        "--format",
+        "json",
+        "--output",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/previous-output"
+      ],
+      "expected": {
+        "exit": 1,
+        "source_row": null,
+        "stderr": "Product inspection failed: Index contains empty or duplicate product keys\n"
+      },
+      "actual": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Product inspection failed: Index contains empty or duplicate product keys\n"
+      },
+      "source_sha256_before": "7196db89fefc282343651a5ba646a32ac4f97bd1750a1820c1c11f71e1d4f31f",
+      "source_sha256_after": "7196db89fefc282343651a5ba646a32ac4f97bd1750a1820c1c11f71e1d4f31f",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "duplicate-row-1-unrelated",
+      "key": "url:https://example.test/%c3%a9",
+      "key_codepoints": [
+        "U+0075",
+        "U+0072",
+        "U+006C",
+        "U+003A",
+        "U+0068",
+        "U+0074",
+        "U+0074",
+        "U+0070",
+        "U+0073",
+        "U+003A",
+        "U+002F",
+        "U+002F",
+        "U+0065",
+        "U+0078",
+        "U+0061",
+        "U+006D",
+        "U+0070",
+        "U+006C",
+        "U+0065",
+        "U+002E",
+        "U+0074",
+        "U+0065",
+        "U+0073",
+        "U+0074",
+        "U+002F",
+        "U+0025",
+        "U+0063",
+        "U+0033",
+        "U+0025",
+        "U+0061",
+        "U+0039"
+      ],
+      "format": "json",
+      "argv": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.venv/bin/python",
+        "-m",
+        "search.inspect_product",
+        "--index",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/products.json",
+        "--product-key",
+        "url:https://example.test/%c3%a9",
+        "--format",
+        "json",
+        "--output",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1390-e2-a1/.agflow/run/tmp/inspector-unicode-4eftwn1u/previous-output"
+      ],
+      "expected": {
+        "exit": 1,
+        "source_row": null,
+        "stderr": "Product inspection failed: Index contains empty or duplicate product keys\n"
+      },
+      "actual": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Product inspection failed: Index contains empty or duplicate product keys\n"
+      },
+      "source_sha256_before": "7196db89fefc282343651a5ba646a32ac4f97bd1750a1820c1c11f71e1d4f31f",
+      "source_sha256_after": "7196db89fefc282343651a5ba646a32ac4f97bd1750a1820c1c11f71e1d4f31f",
+      "source_unchanged": true,
+      "previous_output_unchanged": true,
+      "passed": true
+    }
+  ]
+}

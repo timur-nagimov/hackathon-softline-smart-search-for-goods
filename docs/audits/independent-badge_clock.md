@@ -146,3 +146,15 @@ preservation on every invocation. All commercial controls remain explicitly synt
 Canonical check scheduling was requested from the lead with the runner hostname;
 its result will be appended before submission. The original production dependency
 and unchanged-oracle replay gaps are resolved.
+
+Current validation status: owned-test ruff and `git diff --check` pass. The full
+task diff against integrated main contains only the two owned audit files and was
+reviewed. Per lead instructions #3191/#3192 and the reserved runner queues,
+`bash scripts/check.sh` has not been launched in this attempt. Scheduling requests
+#3199/#3202/#3203 identify macOS hostname `10.211.59.139-vpn.dhcp.yndx.net`.
+No slot assignment had arrived at handoff. This is a scheduling blocker, not a
+production failure or a canonical pass. A1 and A2 have independent audit evidence;
+the required canonical check remains unverified, so the task is not submitted.
+
+gap: Lead must assign a canonical check slot; resume T-1318, integrate current main,
+rerun the unchanged oracle and `bash scripts/check.sh`, and append actual outcomes.

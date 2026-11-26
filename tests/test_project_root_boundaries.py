@@ -121,7 +121,9 @@ def test_a1_public_consumers_use_alternate_default_index(assets, module):
         assert report["catalogue"]["products"] == stats["products"]
         assert report["knowledge_sha256"] == {
             name: hashlib.sha256((root / "knowledge" / name).read_bytes()).hexdigest()
-            for name in ("aliases.yaml", "intents.yaml", "relations.yaml", "promos.json", "prices.json")
+            for name in (
+                "aliases.yaml", "intents.yaml", "relations.yaml", "promos.json", "prices.json"
+            )
         }
 
 

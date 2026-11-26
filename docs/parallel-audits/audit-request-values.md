@@ -62,7 +62,16 @@ runs from the prior attempt do not count as successful checks.
 A final pre-submission fetch found `origin/main` at
 `955b45e` (optical evidence documentation and tests). It was merged as
 `807f7a40ca5bc49003d7d66efea5f8d507eba92a`, without changing application code.
-The unfiltered canonical check is being rerun to verify the added evidence tests.
+The merged-tree `bash scripts/check.sh` exited **0**: ruff passed and **4,732 tests
+passed in 609.81 seconds**, with one dependency deprecation warning. All 20 newly
+added optical evidence tests passed. This was an unfiltered run with no skips,
+weakened assertions or disabled checks.
+
+The separate complete-response replay was also repeated on
+`ea0a7408d342531fc2c146687fd5f28f00df6307` after this merge: all 15 statuses and
+complete JSON bodies, every source hash and both source witnesses still matched.
+Only additive verification notes changed after the observed revision; production
+code, dedicated regressions and original observation blocks remained intact.
 
 ## Pinned runtime and source witnesses
 

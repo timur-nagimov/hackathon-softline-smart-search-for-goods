@@ -1,0 +1,3156 @@
+{
+  "synthetic": true,
+  "expected": {
+    "A1": "Reject contradictory identity/offer members or retain distinguishable evidence",
+    "A2": "Accept unique members/arbitrary metadata; document neutral duplicate policy"
+  },
+  "actual": {
+    "sku": {
+      "case": "sku",
+      "sha256": "dc47da31ff6f4e355aba1ed8ef531a4b8cf91760da51812f37338852fe5218ca",
+      "loader": {
+        "products": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "vendor": "Synthetic Vendor",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "SYN-LAST",
+                "name": "Synthetic Nimbus 5.0",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "price": 123,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": "ARTICLE-LAST",
+                "description": "",
+                "raw_fields": {
+                  "synthetic": true
+                }
+              }
+            ],
+            "min_price": 123,
+            "available": true,
+            "picture": null,
+            "description": "",
+            "raw_fields": {
+              "synthetic": true,
+              "catalog_date": "2026-11-25 14:12"
+            }
+          }
+        ]
+      },
+      "rank": {
+        "query": "Synthetic Nimbus 5.0",
+        "understanding": {
+          "normalized": "synthetic nimbus 5.0",
+          "intent": "product",
+          "entities": [
+            {
+              "kind": "product",
+              "product_key": "group:synthetic-nimbus",
+              "name": "Synthetic Nimbus",
+              "matched": "synthetic nimbus",
+              "mechanism": "exact"
+            }
+          ],
+          "constraints": {
+            "version": "5.0"
+          },
+          "mechanisms": [
+            "normalization",
+            "exact"
+          ],
+          "sources": []
+        },
+        "results": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "vendor": "Synthetic Vendor",
+            "product_type": "софт",
+            "category_ids": [],
+            "section": "Точное совпадение",
+            "explanation": "Найдено по точному названию «synthetic nimbus».",
+            "score": 100013.0,
+            "score_components": {
+              "identity": 100000.0,
+              "full_text": 0.0,
+              "intent": 0.0,
+              "constraints": 10,
+              "availability": 2.0,
+              "known_price": 1.0
+            },
+            "relevant": true,
+            "constraint_status": {
+              "version": "match"
+            },
+            "variants": [
+              {
+                "sku": "SYN-LAST",
+                "name": "Synthetic Nimbus 5.0",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "price": 123,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": "ARTICLE-LAST",
+                "description": "",
+                "raw_fields": {
+                  "synthetic": true
+                }
+              }
+            ],
+            "selected_sku": "SYN-LAST",
+            "price": 123,
+            "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+            "picture": null,
+            "badges": [],
+            "sources": []
+          }
+        ],
+        "recommendations": [],
+        "relevant_count": 1
+      },
+      "suggest": {
+        "queries": [
+          {
+            "query": "Synthetic Nimbus",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [],
+        "products": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "price": 123,
+            "price_label": "123 ₽",
+            "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "inspection": {
+        "rejected": "Duplicate JSON field: sku"
+      },
+      "api": {
+        "search": {
+          "status": 200,
+          "body": {
+            "query": "Synthetic Nimbus 5.0",
+            "understanding": {
+              "normalized": "synthetic nimbus 5.0",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:synthetic-nimbus",
+                  "name": "Synthetic Nimbus",
+                  "matched": "synthetic nimbus",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {
+                "version": "5.0"
+              },
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:synthetic-nimbus",
+                "name": "Synthetic Nimbus",
+                "vendor": "Synthetic Vendor",
+                "product_type": "софт",
+                "category_ids": [],
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «synthetic nimbus».",
+                "score": 100013.0,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 10,
+                  "availability": 2.0,
+                  "known_price": 1.0
+                },
+                "relevant": true,
+                "constraint_status": {
+                  "version": "match"
+                },
+                "variants": [
+                  {
+                    "sku": "SYN-LAST",
+                    "name": "Synthetic Nimbus 5.0",
+                    "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                    "price": 123,
+                    "oldprice": null,
+                    "currency": "RUR",
+                    "available": true,
+                    "params": [],
+                    "picture": null,
+                    "vendor_code": "ARTICLE-LAST",
+                    "description": "",
+                    "raw_fields": {
+                      "synthetic": true
+                    }
+                  }
+                ],
+                "selected_sku": "SYN-LAST",
+                "price": 123,
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "picture": null,
+                "badges": [],
+                "sources": []
+              }
+            ],
+            "recommendations": [],
+            "relevant_count": 1
+          }
+        },
+        "suggest": {
+          "status": 200,
+          "body": {
+            "queries": [
+              {
+                "query": "Synthetic Nimbus",
+                "explanation": "Совпадение префикса",
+                "mechanism": "exact",
+                "sources": []
+              }
+            ],
+            "categories": [],
+            "products": [
+              {
+                "product_key": "group:synthetic-nimbus",
+                "name": "Synthetic Nimbus",
+                "price": 123,
+                "price_label": "123 ₽",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "picture": null,
+                "explanation": "Совпадение префикса",
+                "mechanism": "exact",
+                "sources": []
+              }
+            ]
+          }
+        },
+        "selection": {
+          "status": 200,
+          "body": {
+            "product_key": "group:synthetic-nimbus",
+            "sku": "SYN-LAST",
+            "badges": [],
+            "query": "Synthetic Nimbus 5.0",
+            "constraint_status": {
+              "version": "match"
+            }
+          }
+        },
+        "earlier_sku": {
+          "status": 404,
+          "body": {
+            "detail": "Product or SKU not found"
+          }
+        }
+      },
+      "catalog": {
+        "label": "Индекс: /Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1400-e2-a1/docs/qa/json_duplicate_source_members/inputs/sku.json",
+        "fixture": false,
+        "count": 1
+      }
+    },
+    "name": {
+      "case": "name",
+      "sha256": "5d605cac1b61ba29da50f867227eea54a13ab659131625c98adf67fbb0f2f2fe",
+      "loader": {
+        "products": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "vendor": "Synthetic Vendor",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "SYN-LAST",
+                "name": "Synthetic Nimbus 5.0",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "price": 123,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": "ARTICLE-LAST",
+                "description": "",
+                "raw_fields": {
+                  "synthetic": true
+                }
+              }
+            ],
+            "min_price": 123,
+            "available": true,
+            "picture": null,
+            "description": "",
+            "raw_fields": {
+              "synthetic": true,
+              "catalog_date": "2026-11-25 14:12"
+            }
+          }
+        ]
+      },
+      "rank": {
+        "query": "Synthetic Nimbus 5.0",
+        "understanding": {
+          "normalized": "synthetic nimbus 5.0",
+          "intent": "product",
+          "entities": [
+            {
+              "kind": "product",
+              "product_key": "group:synthetic-nimbus",
+              "name": "Synthetic Nimbus",
+              "matched": "synthetic nimbus",
+              "mechanism": "exact"
+            }
+          ],
+          "constraints": {
+            "version": "5.0"
+          },
+          "mechanisms": [
+            "normalization",
+            "exact"
+          ],
+          "sources": []
+        },
+        "results": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "vendor": "Synthetic Vendor",
+            "product_type": "софт",
+            "category_ids": [],
+            "section": "Точное совпадение",
+            "explanation": "Найдено по точному названию «synthetic nimbus».",
+            "score": 100013.0,
+            "score_components": {
+              "identity": 100000.0,
+              "full_text": 0.0,
+              "intent": 0.0,
+              "constraints": 10,
+              "availability": 2.0,
+              "known_price": 1.0
+            },
+            "relevant": true,
+            "constraint_status": {
+              "version": "match"
+            },
+            "variants": [
+              {
+                "sku": "SYN-LAST",
+                "name": "Synthetic Nimbus 5.0",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "price": 123,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": "ARTICLE-LAST",
+                "description": "",
+                "raw_fields": {
+                  "synthetic": true
+                }
+              }
+            ],
+            "selected_sku": "SYN-LAST",
+            "price": 123,
+            "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+            "picture": null,
+            "badges": [],
+            "sources": []
+          }
+        ],
+        "recommendations": [],
+        "relevant_count": 1
+      },
+      "suggest": {
+        "queries": [
+          {
+            "query": "Synthetic Nimbus",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [],
+        "products": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "price": 123,
+            "price_label": "123 ₽",
+            "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "inspection": {
+        "rejected": "Duplicate JSON field: name"
+      },
+      "api": {
+        "search": {
+          "status": 200,
+          "body": {
+            "query": "Synthetic Nimbus 5.0",
+            "understanding": {
+              "normalized": "synthetic nimbus 5.0",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:synthetic-nimbus",
+                  "name": "Synthetic Nimbus",
+                  "matched": "synthetic nimbus",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {
+                "version": "5.0"
+              },
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:synthetic-nimbus",
+                "name": "Synthetic Nimbus",
+                "vendor": "Synthetic Vendor",
+                "product_type": "софт",
+                "category_ids": [],
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «synthetic nimbus».",
+                "score": 100013.0,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 10,
+                  "availability": 2.0,
+                  "known_price": 1.0
+                },
+                "relevant": true,
+                "constraint_status": {
+                  "version": "match"
+                },
+                "variants": [
+                  {
+                    "sku": "SYN-LAST",
+                    "name": "Synthetic Nimbus 5.0",
+                    "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                    "price": 123,
+                    "oldprice": null,
+                    "currency": "RUR",
+                    "available": true,
+                    "params": [],
+                    "picture": null,
+                    "vendor_code": "ARTICLE-LAST",
+                    "description": "",
+                    "raw_fields": {
+                      "synthetic": true
+                    }
+                  }
+                ],
+                "selected_sku": "SYN-LAST",
+                "price": 123,
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "picture": null,
+                "badges": [],
+                "sources": []
+              }
+            ],
+            "recommendations": [],
+            "relevant_count": 1
+          }
+        },
+        "suggest": {
+          "status": 200,
+          "body": {
+            "queries": [
+              {
+                "query": "Synthetic Nimbus",
+                "explanation": "Совпадение префикса",
+                "mechanism": "exact",
+                "sources": []
+              }
+            ],
+            "categories": [],
+            "products": [
+              {
+                "product_key": "group:synthetic-nimbus",
+                "name": "Synthetic Nimbus",
+                "price": 123,
+                "price_label": "123 ₽",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "picture": null,
+                "explanation": "Совпадение префикса",
+                "mechanism": "exact",
+                "sources": []
+              }
+            ]
+          }
+        },
+        "selection": {
+          "status": 200,
+          "body": {
+            "product_key": "group:synthetic-nimbus",
+            "sku": "SYN-LAST",
+            "badges": [],
+            "query": "Synthetic Nimbus 5.0",
+            "constraint_status": {
+              "version": "match"
+            }
+          }
+        },
+        "earlier_sku": {
+          "status": 404,
+          "body": {
+            "detail": "Product or SKU not found"
+          }
+        }
+      },
+      "catalog": {
+        "label": "Индекс: /Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1400-e2-a1/docs/qa/json_duplicate_source_members/inputs/name.json",
+        "fixture": false,
+        "count": 1
+      }
+    },
+    "vendor_code": {
+      "case": "vendor_code",
+      "sha256": "c44bbeea8909d9b5e61aed2e12660b1901cca81526c0e978d3bbe7172c1990ec",
+      "loader": {
+        "products": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "vendor": "Synthetic Vendor",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "SYN-LAST",
+                "name": "Synthetic Nimbus 5.0",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "price": 123,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": "ARTICLE-LAST",
+                "description": "",
+                "raw_fields": {
+                  "synthetic": true
+                }
+              }
+            ],
+            "min_price": 123,
+            "available": true,
+            "picture": null,
+            "description": "",
+            "raw_fields": {
+              "synthetic": true,
+              "catalog_date": "2026-11-25 14:12"
+            }
+          }
+        ]
+      },
+      "rank": {
+        "query": "Synthetic Nimbus 5.0",
+        "understanding": {
+          "normalized": "synthetic nimbus 5.0",
+          "intent": "product",
+          "entities": [
+            {
+              "kind": "product",
+              "product_key": "group:synthetic-nimbus",
+              "name": "Synthetic Nimbus",
+              "matched": "synthetic nimbus",
+              "mechanism": "exact"
+            }
+          ],
+          "constraints": {
+            "version": "5.0"
+          },
+          "mechanisms": [
+            "normalization",
+            "exact"
+          ],
+          "sources": []
+        },
+        "results": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "vendor": "Synthetic Vendor",
+            "product_type": "софт",
+            "category_ids": [],
+            "section": "Точное совпадение",
+            "explanation": "Найдено по точному названию «synthetic nimbus».",
+            "score": 100013.0,
+            "score_components": {
+              "identity": 100000.0,
+              "full_text": 0.0,
+              "intent": 0.0,
+              "constraints": 10,
+              "availability": 2.0,
+              "known_price": 1.0
+            },
+            "relevant": true,
+            "constraint_status": {
+              "version": "match"
+            },
+            "variants": [
+              {
+                "sku": "SYN-LAST",
+                "name": "Synthetic Nimbus 5.0",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "price": 123,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": "ARTICLE-LAST",
+                "description": "",
+                "raw_fields": {
+                  "synthetic": true
+                }
+              }
+            ],
+            "selected_sku": "SYN-LAST",
+            "price": 123,
+            "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+            "picture": null,
+            "badges": [],
+            "sources": []
+          }
+        ],
+        "recommendations": [],
+        "relevant_count": 1
+      },
+      "suggest": {
+        "queries": [
+          {
+            "query": "Synthetic Nimbus",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [],
+        "products": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "price": 123,
+            "price_label": "123 ₽",
+            "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "inspection": {
+        "rejected": "Duplicate JSON field: vendor_code"
+      },
+      "api": {
+        "search": {
+          "status": 200,
+          "body": {
+            "query": "Synthetic Nimbus 5.0",
+            "understanding": {
+              "normalized": "synthetic nimbus 5.0",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:synthetic-nimbus",
+                  "name": "Synthetic Nimbus",
+                  "matched": "synthetic nimbus",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {
+                "version": "5.0"
+              },
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:synthetic-nimbus",
+                "name": "Synthetic Nimbus",
+                "vendor": "Synthetic Vendor",
+                "product_type": "софт",
+                "category_ids": [],
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «synthetic nimbus».",
+                "score": 100013.0,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 10,
+                  "availability": 2.0,
+                  "known_price": 1.0
+                },
+                "relevant": true,
+                "constraint_status": {
+                  "version": "match"
+                },
+                "variants": [
+                  {
+                    "sku": "SYN-LAST",
+                    "name": "Synthetic Nimbus 5.0",
+                    "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                    "price": 123,
+                    "oldprice": null,
+                    "currency": "RUR",
+                    "available": true,
+                    "params": [],
+                    "picture": null,
+                    "vendor_code": "ARTICLE-LAST",
+                    "description": "",
+                    "raw_fields": {
+                      "synthetic": true
+                    }
+                  }
+                ],
+                "selected_sku": "SYN-LAST",
+                "price": 123,
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "picture": null,
+                "badges": [],
+                "sources": []
+              }
+            ],
+            "recommendations": [],
+            "relevant_count": 1
+          }
+        },
+        "suggest": {
+          "status": 200,
+          "body": {
+            "queries": [
+              {
+                "query": "Synthetic Nimbus",
+                "explanation": "Совпадение префикса",
+                "mechanism": "exact",
+                "sources": []
+              }
+            ],
+            "categories": [],
+            "products": [
+              {
+                "product_key": "group:synthetic-nimbus",
+                "name": "Synthetic Nimbus",
+                "price": 123,
+                "price_label": "123 ₽",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "picture": null,
+                "explanation": "Совпадение префикса",
+                "mechanism": "exact",
+                "sources": []
+              }
+            ]
+          }
+        },
+        "selection": {
+          "status": 200,
+          "body": {
+            "product_key": "group:synthetic-nimbus",
+            "sku": "SYN-LAST",
+            "badges": [],
+            "query": "Synthetic Nimbus 5.0",
+            "constraint_status": {
+              "version": "match"
+            }
+          }
+        },
+        "earlier_sku": {
+          "status": 404,
+          "body": {
+            "detail": "Product or SKU not found"
+          }
+        }
+      },
+      "catalog": {
+        "label": "Индекс: /Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1400-e2-a1/docs/qa/json_duplicate_source_members/inputs/vendor_code.json",
+        "fixture": false,
+        "count": 1
+      }
+    },
+    "available": {
+      "case": "available",
+      "sha256": "643317bb372642126653a0f38828cf8b00e0872a59c66dda797c7bf5e73bab24",
+      "loader": {
+        "products": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "vendor": "Synthetic Vendor",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "SYN-LAST",
+                "name": "Synthetic Nimbus 5.0",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "price": 123,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": "ARTICLE-LAST",
+                "description": "",
+                "raw_fields": {
+                  "synthetic": true
+                }
+              }
+            ],
+            "min_price": 123,
+            "available": true,
+            "picture": null,
+            "description": "",
+            "raw_fields": {
+              "synthetic": true,
+              "catalog_date": "2026-11-25 14:12"
+            }
+          }
+        ]
+      },
+      "rank": {
+        "query": "Synthetic Nimbus 5.0",
+        "understanding": {
+          "normalized": "synthetic nimbus 5.0",
+          "intent": "product",
+          "entities": [
+            {
+              "kind": "product",
+              "product_key": "group:synthetic-nimbus",
+              "name": "Synthetic Nimbus",
+              "matched": "synthetic nimbus",
+              "mechanism": "exact"
+            }
+          ],
+          "constraints": {
+            "version": "5.0"
+          },
+          "mechanisms": [
+            "normalization",
+            "exact"
+          ],
+          "sources": []
+        },
+        "results": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "vendor": "Synthetic Vendor",
+            "product_type": "софт",
+            "category_ids": [],
+            "section": "Точное совпадение",
+            "explanation": "Найдено по точному названию «synthetic nimbus».",
+            "score": 100013.0,
+            "score_components": {
+              "identity": 100000.0,
+              "full_text": 0.0,
+              "intent": 0.0,
+              "constraints": 10,
+              "availability": 2.0,
+              "known_price": 1.0
+            },
+            "relevant": true,
+            "constraint_status": {
+              "version": "match"
+            },
+            "variants": [
+              {
+                "sku": "SYN-LAST",
+                "name": "Synthetic Nimbus 5.0",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "price": 123,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": "ARTICLE-LAST",
+                "description": "",
+                "raw_fields": {
+                  "synthetic": true
+                }
+              }
+            ],
+            "selected_sku": "SYN-LAST",
+            "price": 123,
+            "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+            "picture": null,
+            "badges": [],
+            "sources": []
+          }
+        ],
+        "recommendations": [],
+        "relevant_count": 1
+      },
+      "suggest": {
+        "queries": [
+          {
+            "query": "Synthetic Nimbus",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [],
+        "products": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "price": 123,
+            "price_label": "123 ₽",
+            "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "inspection": {
+        "rejected": "Duplicate JSON field: available"
+      },
+      "api": {
+        "search": {
+          "status": 200,
+          "body": {
+            "query": "Synthetic Nimbus 5.0",
+            "understanding": {
+              "normalized": "synthetic nimbus 5.0",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:synthetic-nimbus",
+                  "name": "Synthetic Nimbus",
+                  "matched": "synthetic nimbus",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {
+                "version": "5.0"
+              },
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:synthetic-nimbus",
+                "name": "Synthetic Nimbus",
+                "vendor": "Synthetic Vendor",
+                "product_type": "софт",
+                "category_ids": [],
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «synthetic nimbus».",
+                "score": 100013.0,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 10,
+                  "availability": 2.0,
+                  "known_price": 1.0
+                },
+                "relevant": true,
+                "constraint_status": {
+                  "version": "match"
+                },
+                "variants": [
+                  {
+                    "sku": "SYN-LAST",
+                    "name": "Synthetic Nimbus 5.0",
+                    "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                    "price": 123,
+                    "oldprice": null,
+                    "currency": "RUR",
+                    "available": true,
+                    "params": [],
+                    "picture": null,
+                    "vendor_code": "ARTICLE-LAST",
+                    "description": "",
+                    "raw_fields": {
+                      "synthetic": true
+                    }
+                  }
+                ],
+                "selected_sku": "SYN-LAST",
+                "price": 123,
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "picture": null,
+                "badges": [],
+                "sources": []
+              }
+            ],
+            "recommendations": [],
+            "relevant_count": 1
+          }
+        },
+        "suggest": {
+          "status": 200,
+          "body": {
+            "queries": [
+              {
+                "query": "Synthetic Nimbus",
+                "explanation": "Совпадение префикса",
+                "mechanism": "exact",
+                "sources": []
+              }
+            ],
+            "categories": [],
+            "products": [
+              {
+                "product_key": "group:synthetic-nimbus",
+                "name": "Synthetic Nimbus",
+                "price": 123,
+                "price_label": "123 ₽",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "picture": null,
+                "explanation": "Совпадение префикса",
+                "mechanism": "exact",
+                "sources": []
+              }
+            ]
+          }
+        },
+        "selection": {
+          "status": 200,
+          "body": {
+            "product_key": "group:synthetic-nimbus",
+            "sku": "SYN-LAST",
+            "badges": [],
+            "query": "Synthetic Nimbus 5.0",
+            "constraint_status": {
+              "version": "match"
+            }
+          }
+        },
+        "earlier_sku": {
+          "status": 404,
+          "body": {
+            "detail": "Product or SKU not found"
+          }
+        }
+      },
+      "catalog": {
+        "label": "Индекс: /Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1400-e2-a1/docs/qa/json_duplicate_source_members/inputs/available.json",
+        "fixture": false,
+        "count": 1
+      }
+    },
+    "url": {
+      "case": "url",
+      "sha256": "b8726c477da53159aa70815e244812bf5d2a12e85750210ebf92c290dbd3c07a",
+      "loader": {
+        "products": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "vendor": "Synthetic Vendor",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "SYN-LAST",
+                "name": "Synthetic Nimbus 5.0",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "price": 123,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": "ARTICLE-LAST",
+                "description": "",
+                "raw_fields": {
+                  "synthetic": true
+                }
+              }
+            ],
+            "min_price": 123,
+            "available": true,
+            "picture": null,
+            "description": "",
+            "raw_fields": {
+              "synthetic": true,
+              "catalog_date": "2026-11-25 14:12"
+            }
+          }
+        ]
+      },
+      "rank": {
+        "query": "Synthetic Nimbus 5.0",
+        "understanding": {
+          "normalized": "synthetic nimbus 5.0",
+          "intent": "product",
+          "entities": [
+            {
+              "kind": "product",
+              "product_key": "group:synthetic-nimbus",
+              "name": "Synthetic Nimbus",
+              "matched": "synthetic nimbus",
+              "mechanism": "exact"
+            }
+          ],
+          "constraints": {
+            "version": "5.0"
+          },
+          "mechanisms": [
+            "normalization",
+            "exact"
+          ],
+          "sources": []
+        },
+        "results": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "vendor": "Synthetic Vendor",
+            "product_type": "софт",
+            "category_ids": [],
+            "section": "Точное совпадение",
+            "explanation": "Найдено по точному названию «synthetic nimbus».",
+            "score": 100013.0,
+            "score_components": {
+              "identity": 100000.0,
+              "full_text": 0.0,
+              "intent": 0.0,
+              "constraints": 10,
+              "availability": 2.0,
+              "known_price": 1.0
+            },
+            "relevant": true,
+            "constraint_status": {
+              "version": "match"
+            },
+            "variants": [
+              {
+                "sku": "SYN-LAST",
+                "name": "Synthetic Nimbus 5.0",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "price": 123,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": "ARTICLE-LAST",
+                "description": "",
+                "raw_fields": {
+                  "synthetic": true
+                }
+              }
+            ],
+            "selected_sku": "SYN-LAST",
+            "price": 123,
+            "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+            "picture": null,
+            "badges": [],
+            "sources": []
+          }
+        ],
+        "recommendations": [],
+        "relevant_count": 1
+      },
+      "suggest": {
+        "queries": [
+          {
+            "query": "Synthetic Nimbus",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [],
+        "products": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "price": 123,
+            "price_label": "123 ₽",
+            "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "inspection": {
+        "rejected": "Duplicate JSON field: url"
+      },
+      "api": {
+        "search": {
+          "status": 200,
+          "body": {
+            "query": "Synthetic Nimbus 5.0",
+            "understanding": {
+              "normalized": "synthetic nimbus 5.0",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:synthetic-nimbus",
+                  "name": "Synthetic Nimbus",
+                  "matched": "synthetic nimbus",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {
+                "version": "5.0"
+              },
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:synthetic-nimbus",
+                "name": "Synthetic Nimbus",
+                "vendor": "Synthetic Vendor",
+                "product_type": "софт",
+                "category_ids": [],
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «synthetic nimbus».",
+                "score": 100013.0,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 10,
+                  "availability": 2.0,
+                  "known_price": 1.0
+                },
+                "relevant": true,
+                "constraint_status": {
+                  "version": "match"
+                },
+                "variants": [
+                  {
+                    "sku": "SYN-LAST",
+                    "name": "Synthetic Nimbus 5.0",
+                    "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                    "price": 123,
+                    "oldprice": null,
+                    "currency": "RUR",
+                    "available": true,
+                    "params": [],
+                    "picture": null,
+                    "vendor_code": "ARTICLE-LAST",
+                    "description": "",
+                    "raw_fields": {
+                      "synthetic": true
+                    }
+                  }
+                ],
+                "selected_sku": "SYN-LAST",
+                "price": 123,
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "picture": null,
+                "badges": [],
+                "sources": []
+              }
+            ],
+            "recommendations": [],
+            "relevant_count": 1
+          }
+        },
+        "suggest": {
+          "status": 200,
+          "body": {
+            "queries": [
+              {
+                "query": "Synthetic Nimbus",
+                "explanation": "Совпадение префикса",
+                "mechanism": "exact",
+                "sources": []
+              }
+            ],
+            "categories": [],
+            "products": [
+              {
+                "product_key": "group:synthetic-nimbus",
+                "name": "Synthetic Nimbus",
+                "price": 123,
+                "price_label": "123 ₽",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "picture": null,
+                "explanation": "Совпадение префикса",
+                "mechanism": "exact",
+                "sources": []
+              }
+            ]
+          }
+        },
+        "selection": {
+          "status": 200,
+          "body": {
+            "product_key": "group:synthetic-nimbus",
+            "sku": "SYN-LAST",
+            "badges": [],
+            "query": "Synthetic Nimbus 5.0",
+            "constraint_status": {
+              "version": "match"
+            }
+          }
+        },
+        "earlier_sku": {
+          "status": 404,
+          "body": {
+            "detail": "Product or SKU not found"
+          }
+        }
+      },
+      "catalog": {
+        "label": "Индекс: /Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1400-e2-a1/docs/qa/json_duplicate_source_members/inputs/url.json",
+        "fixture": false,
+        "count": 1
+      }
+    },
+    "product_key": {
+      "case": "product_key",
+      "sha256": "69e5e58009b8483c6ba2c36dc31cdfc5da297629eaf8beee428e8e268966c694",
+      "loader": {
+        "products": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "vendor": "Synthetic Vendor",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "SYN-LAST",
+                "name": "Synthetic Nimbus 5.0",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "price": 123,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": "ARTICLE-LAST",
+                "description": "",
+                "raw_fields": {
+                  "synthetic": true
+                }
+              }
+            ],
+            "min_price": 123,
+            "available": true,
+            "picture": null,
+            "description": "",
+            "raw_fields": {
+              "synthetic": true,
+              "catalog_date": "2026-11-25 14:12"
+            }
+          }
+        ]
+      },
+      "rank": {
+        "query": "Synthetic Nimbus 5.0",
+        "understanding": {
+          "normalized": "synthetic nimbus 5.0",
+          "intent": "product",
+          "entities": [
+            {
+              "kind": "product",
+              "product_key": "group:synthetic-nimbus",
+              "name": "Synthetic Nimbus",
+              "matched": "synthetic nimbus",
+              "mechanism": "exact"
+            }
+          ],
+          "constraints": {
+            "version": "5.0"
+          },
+          "mechanisms": [
+            "normalization",
+            "exact"
+          ],
+          "sources": []
+        },
+        "results": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "vendor": "Synthetic Vendor",
+            "product_type": "софт",
+            "category_ids": [],
+            "section": "Точное совпадение",
+            "explanation": "Найдено по точному названию «synthetic nimbus».",
+            "score": 100013.0,
+            "score_components": {
+              "identity": 100000.0,
+              "full_text": 0.0,
+              "intent": 0.0,
+              "constraints": 10,
+              "availability": 2.0,
+              "known_price": 1.0
+            },
+            "relevant": true,
+            "constraint_status": {
+              "version": "match"
+            },
+            "variants": [
+              {
+                "sku": "SYN-LAST",
+                "name": "Synthetic Nimbus 5.0",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "price": 123,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": "ARTICLE-LAST",
+                "description": "",
+                "raw_fields": {
+                  "synthetic": true
+                }
+              }
+            ],
+            "selected_sku": "SYN-LAST",
+            "price": 123,
+            "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+            "picture": null,
+            "badges": [],
+            "sources": []
+          }
+        ],
+        "recommendations": [],
+        "relevant_count": 1
+      },
+      "suggest": {
+        "queries": [
+          {
+            "query": "Synthetic Nimbus",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [],
+        "products": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "price": 123,
+            "price_label": "123 ₽",
+            "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "inspection": {
+        "rejected": "Duplicate JSON field: product_key"
+      },
+      "api": {
+        "search": {
+          "status": 200,
+          "body": {
+            "query": "Synthetic Nimbus 5.0",
+            "understanding": {
+              "normalized": "synthetic nimbus 5.0",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:synthetic-nimbus",
+                  "name": "Synthetic Nimbus",
+                  "matched": "synthetic nimbus",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {
+                "version": "5.0"
+              },
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:synthetic-nimbus",
+                "name": "Synthetic Nimbus",
+                "vendor": "Synthetic Vendor",
+                "product_type": "софт",
+                "category_ids": [],
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «synthetic nimbus».",
+                "score": 100013.0,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 10,
+                  "availability": 2.0,
+                  "known_price": 1.0
+                },
+                "relevant": true,
+                "constraint_status": {
+                  "version": "match"
+                },
+                "variants": [
+                  {
+                    "sku": "SYN-LAST",
+                    "name": "Synthetic Nimbus 5.0",
+                    "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                    "price": 123,
+                    "oldprice": null,
+                    "currency": "RUR",
+                    "available": true,
+                    "params": [],
+                    "picture": null,
+                    "vendor_code": "ARTICLE-LAST",
+                    "description": "",
+                    "raw_fields": {
+                      "synthetic": true
+                    }
+                  }
+                ],
+                "selected_sku": "SYN-LAST",
+                "price": 123,
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "picture": null,
+                "badges": [],
+                "sources": []
+              }
+            ],
+            "recommendations": [],
+            "relevant_count": 1
+          }
+        },
+        "suggest": {
+          "status": 200,
+          "body": {
+            "queries": [
+              {
+                "query": "Synthetic Nimbus",
+                "explanation": "Совпадение префикса",
+                "mechanism": "exact",
+                "sources": []
+              }
+            ],
+            "categories": [],
+            "products": [
+              {
+                "product_key": "group:synthetic-nimbus",
+                "name": "Synthetic Nimbus",
+                "price": 123,
+                "price_label": "123 ₽",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "picture": null,
+                "explanation": "Совпадение префикса",
+                "mechanism": "exact",
+                "sources": []
+              }
+            ]
+          }
+        },
+        "selection": {
+          "status": 200,
+          "body": {
+            "product_key": "group:synthetic-nimbus",
+            "sku": "SYN-LAST",
+            "badges": [],
+            "query": "Synthetic Nimbus 5.0",
+            "constraint_status": {
+              "version": "match"
+            }
+          }
+        },
+        "earlier_sku": {
+          "status": 404,
+          "body": {
+            "detail": "Product or SKU not found"
+          }
+        }
+      },
+      "catalog": {
+        "label": "Индекс: /Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1400-e2-a1/docs/qa/json_duplicate_source_members/inputs/product_key.json",
+        "fixture": false,
+        "count": 1
+      }
+    },
+    "escaped_sku": {
+      "case": "escaped_sku",
+      "sha256": "a743fa38e067b15904fdd8627bc1875bbc2d4c795675ea1ec5d2c21d8636ff6d",
+      "loader": {
+        "products": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "vendor": "Synthetic Vendor",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "SYN-LAST",
+                "name": "Synthetic Nimbus 5.0",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "price": 123,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": "ARTICLE-LAST",
+                "description": "",
+                "raw_fields": {
+                  "synthetic": true
+                }
+              }
+            ],
+            "min_price": 123,
+            "available": true,
+            "picture": null,
+            "description": "",
+            "raw_fields": {
+              "synthetic": true,
+              "catalog_date": "2026-11-25 14:12"
+            }
+          }
+        ]
+      },
+      "rank": {
+        "query": "Synthetic Nimbus 5.0",
+        "understanding": {
+          "normalized": "synthetic nimbus 5.0",
+          "intent": "product",
+          "entities": [
+            {
+              "kind": "product",
+              "product_key": "group:synthetic-nimbus",
+              "name": "Synthetic Nimbus",
+              "matched": "synthetic nimbus",
+              "mechanism": "exact"
+            }
+          ],
+          "constraints": {
+            "version": "5.0"
+          },
+          "mechanisms": [
+            "normalization",
+            "exact"
+          ],
+          "sources": []
+        },
+        "results": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "vendor": "Synthetic Vendor",
+            "product_type": "софт",
+            "category_ids": [],
+            "section": "Точное совпадение",
+            "explanation": "Найдено по точному названию «synthetic nimbus».",
+            "score": 100013.0,
+            "score_components": {
+              "identity": 100000.0,
+              "full_text": 0.0,
+              "intent": 0.0,
+              "constraints": 10,
+              "availability": 2.0,
+              "known_price": 1.0
+            },
+            "relevant": true,
+            "constraint_status": {
+              "version": "match"
+            },
+            "variants": [
+              {
+                "sku": "SYN-LAST",
+                "name": "Synthetic Nimbus 5.0",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "price": 123,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": "ARTICLE-LAST",
+                "description": "",
+                "raw_fields": {
+                  "synthetic": true
+                }
+              }
+            ],
+            "selected_sku": "SYN-LAST",
+            "price": 123,
+            "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+            "picture": null,
+            "badges": [],
+            "sources": []
+          }
+        ],
+        "recommendations": [],
+        "relevant_count": 1
+      },
+      "suggest": {
+        "queries": [
+          {
+            "query": "Synthetic Nimbus",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [],
+        "products": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "price": 123,
+            "price_label": "123 ₽",
+            "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "inspection": {
+        "rejected": "Duplicate JSON field: sku"
+      },
+      "api": {
+        "search": {
+          "status": 200,
+          "body": {
+            "query": "Synthetic Nimbus 5.0",
+            "understanding": {
+              "normalized": "synthetic nimbus 5.0",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:synthetic-nimbus",
+                  "name": "Synthetic Nimbus",
+                  "matched": "synthetic nimbus",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {
+                "version": "5.0"
+              },
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:synthetic-nimbus",
+                "name": "Synthetic Nimbus",
+                "vendor": "Synthetic Vendor",
+                "product_type": "софт",
+                "category_ids": [],
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «synthetic nimbus».",
+                "score": 100013.0,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 10,
+                  "availability": 2.0,
+                  "known_price": 1.0
+                },
+                "relevant": true,
+                "constraint_status": {
+                  "version": "match"
+                },
+                "variants": [
+                  {
+                    "sku": "SYN-LAST",
+                    "name": "Synthetic Nimbus 5.0",
+                    "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                    "price": 123,
+                    "oldprice": null,
+                    "currency": "RUR",
+                    "available": true,
+                    "params": [],
+                    "picture": null,
+                    "vendor_code": "ARTICLE-LAST",
+                    "description": "",
+                    "raw_fields": {
+                      "synthetic": true
+                    }
+                  }
+                ],
+                "selected_sku": "SYN-LAST",
+                "price": 123,
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "picture": null,
+                "badges": [],
+                "sources": []
+              }
+            ],
+            "recommendations": [],
+            "relevant_count": 1
+          }
+        },
+        "suggest": {
+          "status": 200,
+          "body": {
+            "queries": [
+              {
+                "query": "Synthetic Nimbus",
+                "explanation": "Совпадение префикса",
+                "mechanism": "exact",
+                "sources": []
+              }
+            ],
+            "categories": [],
+            "products": [
+              {
+                "product_key": "group:synthetic-nimbus",
+                "name": "Synthetic Nimbus",
+                "price": 123,
+                "price_label": "123 ₽",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "picture": null,
+                "explanation": "Совпадение префикса",
+                "mechanism": "exact",
+                "sources": []
+              }
+            ]
+          }
+        },
+        "selection": {
+          "status": 200,
+          "body": {
+            "product_key": "group:synthetic-nimbus",
+            "sku": "SYN-LAST",
+            "badges": [],
+            "query": "Synthetic Nimbus 5.0",
+            "constraint_status": {
+              "version": "match"
+            }
+          }
+        },
+        "earlier_sku": {
+          "status": 404,
+          "body": {
+            "detail": "Product or SKU not found"
+          }
+        }
+      },
+      "catalog": {
+        "label": "Индекс: /Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1400-e2-a1/docs/qa/json_duplicate_source_members/inputs/escaped_sku.json",
+        "fixture": false,
+        "count": 1
+      }
+    },
+    "unique": {
+      "case": "unique",
+      "sha256": "c75fe59c12210332ce4d0d5268b73e68fa063dadd045604b1b0d2687478bc40a",
+      "loader": {
+        "products": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "vendor": "Synthetic Vendor",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "SYN-LAST",
+                "name": "Synthetic Nimbus 5.0",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "price": 123,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": "ARTICLE-LAST",
+                "description": "",
+                "raw_fields": {
+                  "synthetic": true
+                }
+              }
+            ],
+            "min_price": 123,
+            "available": true,
+            "picture": null,
+            "description": "",
+            "raw_fields": {
+              "synthetic": true,
+              "catalog_date": "2026-11-25 14:12"
+            }
+          }
+        ]
+      },
+      "rank": {
+        "query": "Synthetic Nimbus 5.0",
+        "understanding": {
+          "normalized": "synthetic nimbus 5.0",
+          "intent": "product",
+          "entities": [
+            {
+              "kind": "product",
+              "product_key": "group:synthetic-nimbus",
+              "name": "Synthetic Nimbus",
+              "matched": "synthetic nimbus",
+              "mechanism": "exact"
+            }
+          ],
+          "constraints": {
+            "version": "5.0"
+          },
+          "mechanisms": [
+            "normalization",
+            "exact"
+          ],
+          "sources": []
+        },
+        "results": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "vendor": "Synthetic Vendor",
+            "product_type": "софт",
+            "category_ids": [],
+            "section": "Точное совпадение",
+            "explanation": "Найдено по точному названию «synthetic nimbus».",
+            "score": 100013.0,
+            "score_components": {
+              "identity": 100000.0,
+              "full_text": 0.0,
+              "intent": 0.0,
+              "constraints": 10,
+              "availability": 2.0,
+              "known_price": 1.0
+            },
+            "relevant": true,
+            "constraint_status": {
+              "version": "match"
+            },
+            "variants": [
+              {
+                "sku": "SYN-LAST",
+                "name": "Synthetic Nimbus 5.0",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "price": 123,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": "ARTICLE-LAST",
+                "description": "",
+                "raw_fields": {
+                  "synthetic": true
+                }
+              }
+            ],
+            "selected_sku": "SYN-LAST",
+            "price": 123,
+            "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+            "picture": null,
+            "badges": [],
+            "sources": []
+          }
+        ],
+        "recommendations": [],
+        "relevant_count": 1
+      },
+      "suggest": {
+        "queries": [
+          {
+            "query": "Synthetic Nimbus",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [],
+        "products": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "price": 123,
+            "price_label": "123 ₽",
+            "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "inspection": {
+        "report": {
+          "schema_version": 1,
+          "source": {
+            "products_sha256": "c75fe59c12210332ce4d0d5268b73e68fa063dadd045604b1b0d2687478bc40a",
+            "product_count": 1,
+            "catalog_date": "2026-11-25 14:12"
+          },
+          "product": {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "vendor": "Synthetic Vendor",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "SYN-LAST",
+                "name": "Synthetic Nimbus 5.0",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "price": 123,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": "ARTICLE-LAST",
+                "description": "",
+                "raw_fields": {
+                  "synthetic": true
+                }
+              }
+            ],
+            "min_price": 123,
+            "available": true,
+            "picture": null,
+            "description": "",
+            "raw_fields": {
+              "synthetic": true,
+              "catalog_date": "2026-11-25 14:12"
+            }
+          },
+          "variant_count": 1,
+          "variant_dimensions": []
+        }
+      },
+      "api": {
+        "search": {
+          "status": 200,
+          "body": {
+            "query": "Synthetic Nimbus 5.0",
+            "understanding": {
+              "normalized": "synthetic nimbus 5.0",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:synthetic-nimbus",
+                  "name": "Synthetic Nimbus",
+                  "matched": "synthetic nimbus",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {
+                "version": "5.0"
+              },
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:synthetic-nimbus",
+                "name": "Synthetic Nimbus",
+                "vendor": "Synthetic Vendor",
+                "product_type": "софт",
+                "category_ids": [],
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «synthetic nimbus».",
+                "score": 100013.0,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 10,
+                  "availability": 2.0,
+                  "known_price": 1.0
+                },
+                "relevant": true,
+                "constraint_status": {
+                  "version": "match"
+                },
+                "variants": [
+                  {
+                    "sku": "SYN-LAST",
+                    "name": "Synthetic Nimbus 5.0",
+                    "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                    "price": 123,
+                    "oldprice": null,
+                    "currency": "RUR",
+                    "available": true,
+                    "params": [],
+                    "picture": null,
+                    "vendor_code": "ARTICLE-LAST",
+                    "description": "",
+                    "raw_fields": {
+                      "synthetic": true
+                    }
+                  }
+                ],
+                "selected_sku": "SYN-LAST",
+                "price": 123,
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "picture": null,
+                "badges": [],
+                "sources": []
+              }
+            ],
+            "recommendations": [],
+            "relevant_count": 1
+          }
+        },
+        "suggest": {
+          "status": 200,
+          "body": {
+            "queries": [
+              {
+                "query": "Synthetic Nimbus",
+                "explanation": "Совпадение префикса",
+                "mechanism": "exact",
+                "sources": []
+              }
+            ],
+            "categories": [],
+            "products": [
+              {
+                "product_key": "group:synthetic-nimbus",
+                "name": "Synthetic Nimbus",
+                "price": 123,
+                "price_label": "123 ₽",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "picture": null,
+                "explanation": "Совпадение префикса",
+                "mechanism": "exact",
+                "sources": []
+              }
+            ]
+          }
+        },
+        "selection": {
+          "status": 200,
+          "body": {
+            "product_key": "group:synthetic-nimbus",
+            "sku": "SYN-LAST",
+            "badges": [],
+            "query": "Synthetic Nimbus 5.0",
+            "constraint_status": {
+              "version": "match"
+            }
+          }
+        },
+        "earlier_sku": {
+          "status": 404,
+          "body": {
+            "detail": "Product or SKU not found"
+          }
+        }
+      },
+      "catalog": {
+        "label": "Индекс: /Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1400-e2-a1/docs/qa/json_duplicate_source_members/inputs/unique.json",
+        "fixture": false,
+        "count": 1
+      }
+    },
+    "same_values": {
+      "case": "same_values",
+      "sha256": "8bb2d7022cd307bf1183763fa608c9cd8839fb48d996728f1bbd4217ea920fa0",
+      "loader": {
+        "products": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "vendor": "Synthetic Vendor",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "SYN-LAST",
+                "name": "Synthetic Nimbus 5.0",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "price": 123,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": "ARTICLE-LAST",
+                "description": "",
+                "raw_fields": {
+                  "synthetic": true
+                }
+              }
+            ],
+            "min_price": 123,
+            "available": true,
+            "picture": null,
+            "description": "",
+            "raw_fields": {
+              "synthetic": true,
+              "catalog_date": "2026-11-25 14:12"
+            }
+          }
+        ]
+      },
+      "rank": {
+        "query": "Synthetic Nimbus 5.0",
+        "understanding": {
+          "normalized": "synthetic nimbus 5.0",
+          "intent": "product",
+          "entities": [
+            {
+              "kind": "product",
+              "product_key": "group:synthetic-nimbus",
+              "name": "Synthetic Nimbus",
+              "matched": "synthetic nimbus",
+              "mechanism": "exact"
+            }
+          ],
+          "constraints": {
+            "version": "5.0"
+          },
+          "mechanisms": [
+            "normalization",
+            "exact"
+          ],
+          "sources": []
+        },
+        "results": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "vendor": "Synthetic Vendor",
+            "product_type": "софт",
+            "category_ids": [],
+            "section": "Точное совпадение",
+            "explanation": "Найдено по точному названию «synthetic nimbus».",
+            "score": 100013.0,
+            "score_components": {
+              "identity": 100000.0,
+              "full_text": 0.0,
+              "intent": 0.0,
+              "constraints": 10,
+              "availability": 2.0,
+              "known_price": 1.0
+            },
+            "relevant": true,
+            "constraint_status": {
+              "version": "match"
+            },
+            "variants": [
+              {
+                "sku": "SYN-LAST",
+                "name": "Synthetic Nimbus 5.0",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "price": 123,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": "ARTICLE-LAST",
+                "description": "",
+                "raw_fields": {
+                  "synthetic": true
+                }
+              }
+            ],
+            "selected_sku": "SYN-LAST",
+            "price": 123,
+            "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+            "picture": null,
+            "badges": [],
+            "sources": []
+          }
+        ],
+        "recommendations": [],
+        "relevant_count": 1
+      },
+      "suggest": {
+        "queries": [
+          {
+            "query": "Synthetic Nimbus",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [],
+        "products": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "price": 123,
+            "price_label": "123 ₽",
+            "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "inspection": {
+        "rejected": "Duplicate JSON field: sku"
+      },
+      "api": {
+        "search": {
+          "status": 200,
+          "body": {
+            "query": "Synthetic Nimbus 5.0",
+            "understanding": {
+              "normalized": "synthetic nimbus 5.0",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:synthetic-nimbus",
+                  "name": "Synthetic Nimbus",
+                  "matched": "synthetic nimbus",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {
+                "version": "5.0"
+              },
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:synthetic-nimbus",
+                "name": "Synthetic Nimbus",
+                "vendor": "Synthetic Vendor",
+                "product_type": "софт",
+                "category_ids": [],
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «synthetic nimbus».",
+                "score": 100013.0,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 10,
+                  "availability": 2.0,
+                  "known_price": 1.0
+                },
+                "relevant": true,
+                "constraint_status": {
+                  "version": "match"
+                },
+                "variants": [
+                  {
+                    "sku": "SYN-LAST",
+                    "name": "Synthetic Nimbus 5.0",
+                    "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                    "price": 123,
+                    "oldprice": null,
+                    "currency": "RUR",
+                    "available": true,
+                    "params": [],
+                    "picture": null,
+                    "vendor_code": "ARTICLE-LAST",
+                    "description": "",
+                    "raw_fields": {
+                      "synthetic": true
+                    }
+                  }
+                ],
+                "selected_sku": "SYN-LAST",
+                "price": 123,
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "picture": null,
+                "badges": [],
+                "sources": []
+              }
+            ],
+            "recommendations": [],
+            "relevant_count": 1
+          }
+        },
+        "suggest": {
+          "status": 200,
+          "body": {
+            "queries": [
+              {
+                "query": "Synthetic Nimbus",
+                "explanation": "Совпадение префикса",
+                "mechanism": "exact",
+                "sources": []
+              }
+            ],
+            "categories": [],
+            "products": [
+              {
+                "product_key": "group:synthetic-nimbus",
+                "name": "Synthetic Nimbus",
+                "price": 123,
+                "price_label": "123 ₽",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "picture": null,
+                "explanation": "Совпадение префикса",
+                "mechanism": "exact",
+                "sources": []
+              }
+            ]
+          }
+        },
+        "selection": {
+          "status": 200,
+          "body": {
+            "product_key": "group:synthetic-nimbus",
+            "sku": "SYN-LAST",
+            "badges": [],
+            "query": "Synthetic Nimbus 5.0",
+            "constraint_status": {
+              "version": "match"
+            }
+          }
+        },
+        "earlier_sku": {
+          "status": 404,
+          "body": {
+            "detail": "Product or SKU not found"
+          }
+        }
+      },
+      "catalog": {
+        "label": "Индекс: /Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1400-e2-a1/docs/qa/json_duplicate_source_members/inputs/same_values.json",
+        "fixture": false,
+        "count": 1
+      }
+    },
+    "metadata_unique": {
+      "case": "metadata_unique",
+      "sha256": "0f90ffb3872ebc54c5fa27a8a43f7181de7f58a5887840b33b1fc8f540c3030a",
+      "loader": {
+        "products": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "vendor": "Synthetic Vendor",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "SYN-LAST",
+                "name": "Synthetic Nimbus 5.0",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "price": 123,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": "ARTICLE-LAST",
+                "description": "",
+                "raw_fields": {
+                  "synthetic": true,
+                  "annotation": {
+                    "sku": [
+                      7,
+                      "free text"
+                    ],
+                    "available": "unparsed prose",
+                    "name": {
+                      "opaque": null
+                    },
+                    "url": "not a source URL"
+                  }
+                }
+              }
+            ],
+            "min_price": 123,
+            "available": true,
+            "picture": null,
+            "description": "",
+            "raw_fields": {
+              "synthetic": true,
+              "catalog_date": "2026-11-25 14:12"
+            }
+          }
+        ]
+      },
+      "rank": {
+        "query": "Synthetic Nimbus 5.0",
+        "understanding": {
+          "normalized": "synthetic nimbus 5.0",
+          "intent": "product",
+          "entities": [
+            {
+              "kind": "product",
+              "product_key": "group:synthetic-nimbus",
+              "name": "Synthetic Nimbus",
+              "matched": "synthetic nimbus",
+              "mechanism": "exact"
+            }
+          ],
+          "constraints": {
+            "version": "5.0"
+          },
+          "mechanisms": [
+            "normalization",
+            "exact"
+          ],
+          "sources": []
+        },
+        "results": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "vendor": "Synthetic Vendor",
+            "product_type": "софт",
+            "category_ids": [],
+            "section": "Точное совпадение",
+            "explanation": "Найдено по точному названию «synthetic nimbus».",
+            "score": 100013.0,
+            "score_components": {
+              "identity": 100000.0,
+              "full_text": 0.0,
+              "intent": 0.0,
+              "constraints": 10,
+              "availability": 2.0,
+              "known_price": 1.0
+            },
+            "relevant": true,
+            "constraint_status": {
+              "version": "match"
+            },
+            "variants": [
+              {
+                "sku": "SYN-LAST",
+                "name": "Synthetic Nimbus 5.0",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "price": 123,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": "ARTICLE-LAST",
+                "description": "",
+                "raw_fields": {
+                  "synthetic": true,
+                  "annotation": {
+                    "sku": [
+                      7,
+                      "free text"
+                    ],
+                    "available": "unparsed prose",
+                    "name": {
+                      "opaque": null
+                    },
+                    "url": "not a source URL"
+                  }
+                }
+              }
+            ],
+            "selected_sku": "SYN-LAST",
+            "price": 123,
+            "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+            "picture": null,
+            "badges": [],
+            "sources": []
+          }
+        ],
+        "recommendations": [],
+        "relevant_count": 1
+      },
+      "suggest": {
+        "queries": [
+          {
+            "query": "Synthetic Nimbus",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [],
+        "products": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "price": 123,
+            "price_label": "123 ₽",
+            "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "inspection": {
+        "report": {
+          "schema_version": 1,
+          "source": {
+            "products_sha256": "0f90ffb3872ebc54c5fa27a8a43f7181de7f58a5887840b33b1fc8f540c3030a",
+            "product_count": 1,
+            "catalog_date": "2026-11-25 14:12"
+          },
+          "product": {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "vendor": "Synthetic Vendor",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "SYN-LAST",
+                "name": "Synthetic Nimbus 5.0",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "price": 123,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": "ARTICLE-LAST",
+                "description": "",
+                "raw_fields": {
+                  "synthetic": true,
+                  "annotation": {
+                    "sku": [
+                      7,
+                      "free text"
+                    ],
+                    "available": "unparsed prose",
+                    "name": {
+                      "opaque": null
+                    },
+                    "url": "not a source URL"
+                  }
+                }
+              }
+            ],
+            "min_price": 123,
+            "available": true,
+            "picture": null,
+            "description": "",
+            "raw_fields": {
+              "synthetic": true,
+              "catalog_date": "2026-11-25 14:12"
+            }
+          },
+          "variant_count": 1,
+          "variant_dimensions": []
+        }
+      },
+      "api": {
+        "search": {
+          "status": 200,
+          "body": {
+            "query": "Synthetic Nimbus 5.0",
+            "understanding": {
+              "normalized": "synthetic nimbus 5.0",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:synthetic-nimbus",
+                  "name": "Synthetic Nimbus",
+                  "matched": "synthetic nimbus",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {
+                "version": "5.0"
+              },
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:synthetic-nimbus",
+                "name": "Synthetic Nimbus",
+                "vendor": "Synthetic Vendor",
+                "product_type": "софт",
+                "category_ids": [],
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «synthetic nimbus».",
+                "score": 100013.0,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 10,
+                  "availability": 2.0,
+                  "known_price": 1.0
+                },
+                "relevant": true,
+                "constraint_status": {
+                  "version": "match"
+                },
+                "variants": [
+                  {
+                    "sku": "SYN-LAST",
+                    "name": "Synthetic Nimbus 5.0",
+                    "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                    "price": 123,
+                    "oldprice": null,
+                    "currency": "RUR",
+                    "available": true,
+                    "params": [],
+                    "picture": null,
+                    "vendor_code": "ARTICLE-LAST",
+                    "description": "",
+                    "raw_fields": {
+                      "synthetic": true,
+                      "annotation": {
+                        "sku": [
+                          7,
+                          "free text"
+                        ],
+                        "available": "unparsed prose",
+                        "name": {
+                          "opaque": null
+                        },
+                        "url": "not a source URL"
+                      }
+                    }
+                  }
+                ],
+                "selected_sku": "SYN-LAST",
+                "price": 123,
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "picture": null,
+                "badges": [],
+                "sources": []
+              }
+            ],
+            "recommendations": [],
+            "relevant_count": 1
+          }
+        },
+        "suggest": {
+          "status": 200,
+          "body": {
+            "queries": [
+              {
+                "query": "Synthetic Nimbus",
+                "explanation": "Совпадение префикса",
+                "mechanism": "exact",
+                "sources": []
+              }
+            ],
+            "categories": [],
+            "products": [
+              {
+                "product_key": "group:synthetic-nimbus",
+                "name": "Synthetic Nimbus",
+                "price": 123,
+                "price_label": "123 ₽",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "picture": null,
+                "explanation": "Совпадение префикса",
+                "mechanism": "exact",
+                "sources": []
+              }
+            ]
+          }
+        },
+        "selection": {
+          "status": 200,
+          "body": {
+            "product_key": "group:synthetic-nimbus",
+            "sku": "SYN-LAST",
+            "badges": [],
+            "query": "Synthetic Nimbus 5.0",
+            "constraint_status": {
+              "version": "match"
+            }
+          }
+        },
+        "earlier_sku": {
+          "status": 404,
+          "body": {
+            "detail": "Product or SKU not found"
+          }
+        }
+      },
+      "catalog": {
+        "label": "Индекс: /Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1400-e2-a1/docs/qa/json_duplicate_source_members/inputs/metadata_unique.json",
+        "fixture": false,
+        "count": 1
+      }
+    },
+    "metadata_duplicate": {
+      "case": "metadata_duplicate",
+      "sha256": "eaec69a4489b8f79be172a9f1923020e092da6fd5e4359474e5e95a6280ace2d",
+      "loader": {
+        "products": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "vendor": "Synthetic Vendor",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "SYN-LAST",
+                "name": "Synthetic Nimbus 5.0",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "price": 123,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": "ARTICLE-LAST",
+                "description": "",
+                "raw_fields": {
+                  "synthetic": true,
+                  "annotation": {
+                    "label": "final prose",
+                    "available": "not stock"
+                  }
+                }
+              }
+            ],
+            "min_price": 123,
+            "available": true,
+            "picture": null,
+            "description": "",
+            "raw_fields": {
+              "synthetic": true,
+              "catalog_date": "2026-11-25 14:12"
+            }
+          }
+        ]
+      },
+      "rank": {
+        "query": "Synthetic Nimbus 5.0",
+        "understanding": {
+          "normalized": "synthetic nimbus 5.0",
+          "intent": "product",
+          "entities": [
+            {
+              "kind": "product",
+              "product_key": "group:synthetic-nimbus",
+              "name": "Synthetic Nimbus",
+              "matched": "synthetic nimbus",
+              "mechanism": "exact"
+            }
+          ],
+          "constraints": {
+            "version": "5.0"
+          },
+          "mechanisms": [
+            "normalization",
+            "exact"
+          ],
+          "sources": []
+        },
+        "results": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "vendor": "Synthetic Vendor",
+            "product_type": "софт",
+            "category_ids": [],
+            "section": "Точное совпадение",
+            "explanation": "Найдено по точному названию «synthetic nimbus».",
+            "score": 100013.0,
+            "score_components": {
+              "identity": 100000.0,
+              "full_text": 0.0,
+              "intent": 0.0,
+              "constraints": 10,
+              "availability": 2.0,
+              "known_price": 1.0
+            },
+            "relevant": true,
+            "constraint_status": {
+              "version": "match"
+            },
+            "variants": [
+              {
+                "sku": "SYN-LAST",
+                "name": "Synthetic Nimbus 5.0",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "price": 123,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": "ARTICLE-LAST",
+                "description": "",
+                "raw_fields": {
+                  "synthetic": true,
+                  "annotation": {
+                    "label": "final prose",
+                    "available": "not stock"
+                  }
+                }
+              }
+            ],
+            "selected_sku": "SYN-LAST",
+            "price": 123,
+            "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+            "picture": null,
+            "badges": [],
+            "sources": []
+          }
+        ],
+        "recommendations": [],
+        "relevant_count": 1
+      },
+      "suggest": {
+        "queries": [
+          {
+            "query": "Synthetic Nimbus",
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ],
+        "categories": [],
+        "products": [
+          {
+            "product_key": "group:synthetic-nimbus",
+            "name": "Synthetic Nimbus",
+            "price": 123,
+            "price_label": "123 ₽",
+            "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+            "picture": null,
+            "explanation": "Совпадение префикса",
+            "mechanism": "exact",
+            "sources": []
+          }
+        ]
+      },
+      "inspection": {
+        "rejected": "Duplicate JSON field: label"
+      },
+      "api": {
+        "search": {
+          "status": 200,
+          "body": {
+            "query": "Synthetic Nimbus 5.0",
+            "understanding": {
+              "normalized": "synthetic nimbus 5.0",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:synthetic-nimbus",
+                  "name": "Synthetic Nimbus",
+                  "matched": "synthetic nimbus",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {
+                "version": "5.0"
+              },
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:synthetic-nimbus",
+                "name": "Synthetic Nimbus",
+                "vendor": "Synthetic Vendor",
+                "product_type": "софт",
+                "category_ids": [],
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «synthetic nimbus».",
+                "score": 100013.0,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 10,
+                  "availability": 2.0,
+                  "known_price": 1.0
+                },
+                "relevant": true,
+                "constraint_status": {
+                  "version": "match"
+                },
+                "variants": [
+                  {
+                    "sku": "SYN-LAST",
+                    "name": "Synthetic Nimbus 5.0",
+                    "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                    "price": 123,
+                    "oldprice": null,
+                    "currency": "RUR",
+                    "available": true,
+                    "params": [],
+                    "picture": null,
+                    "vendor_code": "ARTICLE-LAST",
+                    "description": "",
+                    "raw_fields": {
+                      "synthetic": true,
+                      "annotation": {
+                        "label": "final prose",
+                        "available": "not stock"
+                      }
+                    }
+                  }
+                ],
+                "selected_sku": "SYN-LAST",
+                "price": 123,
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "picture": null,
+                "badges": [],
+                "sources": []
+              }
+            ],
+            "recommendations": [],
+            "relevant_count": 1
+          }
+        },
+        "suggest": {
+          "status": 200,
+          "body": {
+            "queries": [
+              {
+                "query": "Synthetic Nimbus",
+                "explanation": "Совпадение префикса",
+                "mechanism": "exact",
+                "sources": []
+              }
+            ],
+            "categories": [],
+            "products": [
+              {
+                "product_key": "group:synthetic-nimbus",
+                "name": "Synthetic Nimbus",
+                "price": 123,
+                "price_label": "123 ₽",
+                "url": "https://example.invalid/nimbus/last?x=1&x=2#sku",
+                "picture": null,
+                "explanation": "Совпадение префикса",
+                "mechanism": "exact",
+                "sources": []
+              }
+            ]
+          }
+        },
+        "selection": {
+          "status": 200,
+          "body": {
+            "product_key": "group:synthetic-nimbus",
+            "sku": "SYN-LAST",
+            "badges": [],
+            "query": "Synthetic Nimbus 5.0",
+            "constraint_status": {
+              "version": "match"
+            }
+          }
+        },
+        "earlier_sku": {
+          "status": 404,
+          "body": {
+            "detail": "Product or SKU not found"
+          }
+        }
+      },
+      "catalog": {
+        "label": "Индекс: /Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1400-e2-a1/docs/qa/json_duplicate_source_members/inputs/metadata_duplicate.json",
+        "fixture": false,
+        "count": 1
+      }
+    }
+  }
+}

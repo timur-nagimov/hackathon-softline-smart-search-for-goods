@@ -12,7 +12,9 @@
         "SYN-FIRST",
         "SYN-LAST"
       ],
-      "sha256": "dc47da31ff6f4e355aba1ed8ef531a4b8cf91760da51812f37338852fe5218ca"
+      "sha256": "dc47da31ff6f4e355aba1ed8ef531a4b8cf91760da51812f37338852fe5218ca",
+      "path": "docs/qa/json_duplicate_source_members/inputs/sku.json",
+      "bytes": 647
     },
     {
       "id": "name",
@@ -23,7 +25,9 @@
         "Synthetic Nimbus 4.0",
         "Synthetic Nimbus 5.0"
       ],
-      "sha256": "5d605cac1b61ba29da50f867227eea54a13ab659131625c98adf67fbb0f2f2fe"
+      "sha256": "5d605cac1b61ba29da50f867227eea54a13ab659131625c98adf67fbb0f2f2fe",
+      "path": "docs/qa/json_duplicate_source_members/inputs/name.json",
+      "bytes": 659
     },
     {
       "id": "vendor_code",
@@ -34,7 +38,9 @@
         "ARTICLE-FIRST",
         "ARTICLE-LAST"
       ],
-      "sha256": "c44bbeea8909d9b5e61aed2e12660b1901cca81526c0e978d3bbe7172c1990ec"
+      "sha256": "c44bbeea8909d9b5e61aed2e12660b1901cca81526c0e978d3bbe7172c1990ec",
+      "path": "docs/qa/json_duplicate_source_members/inputs/vendor_code.json",
+      "bytes": 659
     },
     {
       "id": "available",
@@ -45,7 +51,9 @@
         false,
         true
       ],
-      "sha256": "643317bb372642126653a0f38828cf8b00e0872a59c66dda797c7bf5e73bab24"
+      "sha256": "643317bb372642126653a0f38828cf8b00e0872a59c66dda797c7bf5e73bab24",
+      "path": "docs/qa/json_duplicate_source_members/inputs/available.json",
+      "bytes": 647
     },
     {
       "id": "url",
@@ -56,7 +64,9 @@
         "https://example.invalid/nimbus/first",
         "https://example.invalid/nimbus/last?x=1&x=2#sku"
       ],
-      "sha256": "b8726c477da53159aa70815e244812bf5d2a12e85750210ebf92c290dbd3c07a"
+      "sha256": "b8726c477da53159aa70815e244812bf5d2a12e85750210ebf92c290dbd3c07a",
+      "path": "docs/qa/json_duplicate_source_members/inputs/url.json",
+      "bytes": 674
     },
     {
       "id": "product_key",
@@ -67,7 +77,9 @@
         "group:synthetic-original",
         "group:synthetic-nimbus"
       ],
-      "sha256": "69e5e58009b8483c6ba2c36dc31cdfc5da297629eaf8beee428e8e268966c694"
+      "sha256": "69e5e58009b8483c6ba2c36dc31cdfc5da297629eaf8beee428e8e268966c694",
+      "path": "docs/qa/json_duplicate_source_members/inputs/product_key.json",
+      "bytes": 670
     },
     {
       "id": "escaped_sku",
@@ -78,31 +90,41 @@
         "SYN-FIRST",
         "SYN-LAST"
       ],
-      "sha256": "a743fa38e067b15904fdd8627bc1875bbc2d4c795675ea1ec5d2c21d8636ff6d"
+      "sha256": "a743fa38e067b15904fdd8627bc1875bbc2d4c795675ea1ec5d2c21d8636ff6d",
+      "path": "docs/qa/json_duplicate_source_members/inputs/escaped_sku.json",
+      "bytes": 652
     },
     {
       "id": "unique",
       "kind": "control",
       "duplicate_members": false,
-      "sha256": "c75fe59c12210332ce4d0d5268b73e68fa063dadd045604b1b0d2687478bc40a"
+      "sha256": "c75fe59c12210332ce4d0d5268b73e68fa063dadd045604b1b0d2687478bc40a",
+      "path": "docs/qa/json_duplicate_source_members/inputs/unique.json",
+      "bytes": 627
     },
     {
       "id": "same_values",
       "kind": "control",
       "duplicate_members": true,
-      "sha256": "8bb2d7022cd307bf1183763fa608c9cd8839fb48d996728f1bbd4217ea920fa0"
+      "sha256": "8bb2d7022cd307bf1183763fa608c9cd8839fb48d996728f1bbd4217ea920fa0",
+      "path": "docs/qa/json_duplicate_source_members/inputs/same_values.json",
+      "bytes": 805
     },
     {
       "id": "metadata_unique",
       "kind": "control",
       "duplicate_members": false,
-      "sha256": "0f90ffb3872ebc54c5fa27a8a43f7181de7f58a5887840b33b1fc8f540c3030a"
+      "sha256": "0f90ffb3872ebc54c5fa27a8a43f7181de7f58a5887840b33b1fc8f540c3030a",
+      "path": "docs/qa/json_duplicate_source_members/inputs/metadata_unique.json",
+      "bytes": 752
     },
     {
       "id": "metadata_duplicate",
       "kind": "control",
       "duplicate_members": true,
-      "sha256": "eaec69a4489b8f79be172a9f1923020e092da6fd5e4359474e5e95a6280ace2d"
+      "sha256": "eaec69a4489b8f79be172a9f1923020e092da6fd5e4359474e5e95a6280ace2d",
+      "path": "docs/qa/json_duplicate_source_members/inputs/metadata_duplicate.json",
+      "bytes": 717
     }
   ]
 }

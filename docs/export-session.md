@@ -1,0 +1,74 @@
+# Offline search session
+
+Export a dated observation for demo review without starting a listener or fetching
+anything. The page includes inline styles, actual cards, selected SKU prices and
+links, source dates, recommendations and input hashes. It opens directly from disk
+at desktop and mobile widths. Images are omitted so opening it makes no asset
+requests. Links are ordinary HTTP(S) links and need a connection only when clicked.
+
+From the repository root, using the committed genuine feed fixture:
+
+```bash
+uv run --offline --no-sync python -m search.build tests/fixtures/feed_sample.xml --output data/export-fixture
+uv run --offline --no-sync python -m search.export_session --index data/export-fixture --query 'astra linux' --query 'крипто про csp 5.0 на 2 года' --output data/session.html --json-output data/session.json
+```
+
+Open `data/session.html` from disk. This fixture contains 348 products and 2,263
+SKU variants; it is not the full catalogue. The Astra observation includes real
+recommendations and a feed discount badge. The CSP observation retains version
+5.0 and the two-year term, with the selected SKU price rather than a cheaper
+unrelated licence. These are saved observations, not current offers.
+
+Try these additional inputs with repeatable `--query` (one to eight per export):
+
+```bash
+uv run --offline --no-sync python -m search.export_session --index data/export-fixture --query 'Microsoft Office 2024 для дома и бизнеса' --query 'Microsoft Office 2021 для дома и бизнеса на 7 пользователей' --query '<script>window.exportInjected=1</script>' --output data/review.html --json-output data/review.json
+```
+
+The first is a valid supplied identity. The absent 2021 identity retains its
+absence explanation and shows honest fallback cards. The hostile string is shown
+as text. No script executes. Unsafe SKU/source URLs also remain text. Unknown
+prices show «Цена по запросу»; an empty or small supplied catalogue does not gain
+invented cards. Missing source dates remain unspecified.
+
+The module exposes `build_session(queries, products, index_dir=None,
+knowledge_dir="knowledge") -> dict` and `render_session(session) -> str`.
+They write no files and make no network requests. The builder uses real
+`rank.search`, `recommend.recommend` and `badges.load_badges` with the same relevant
+key selection and selected-SKU binding as `/search`. Responses retain every
+search field and actual recommendations/badges. The HTTP-only `catalog` label is
+represented by the export's more detailed top-level `source` population/scope.
+Rendering leaves the snapshot unchanged; returned nested data is isolated from
+supplied products. `--knowledge PATH` selects the same local knowledge inputs as
+the demo. Default knowledge paths resolve from the project, independently of cwd.
+
+JSON schema version 1 contains `created_at` (UTC export clock), `observation_scope`,
+`source` and `queries: [{query, response}]`. Source includes product/SKU counts,
+available catalogue dates, canonical catalogue SHA-256, individual SHA-256 hashes
+of the supplied index and existing runtime knowledge files, and build metadata.
+The canonical catalogue hash covers the ordered array of `Product.to_dict()` as
+UTF-8 `json.dumps(..., ensure_ascii=False, sort_keys=True, allow_nan=False)`.
+The feed hash in build metadata is explicitly builder-reported; the exporter
+does not claim independent verification of an unavailable original feed.
+Source observation dates never become the export date.
+
+For a managed built index, one `.current` generation is resolved before loading.
+The exporter verifies JSON/SQLite populations agree, then rejects changes to
+hashed inputs during assembly. Keep inputs fixed for the whole command. Hashes
+identify the saved inputs; retain those files if a later rerun is required.
+The returned snapshot is an observation, so freshness-sensitive badges may change
+on a later rerun with another clock. Nothing is published or served.
+
+`--index`, at least one nonblank `--query`, and `--output` are required. The index
+must contain genuine `products.json` and `search.sqlite3`; build metadata is
+preserved when supplied. Output parent directories must already exist. Missing,
+malformed or mismatched inputs, more than eight queries, colliding destinations,
+and attempts to overwrite inputs fail with exit code 2. Validation and staging
+finish before either output is replaced, preserving existing files on input
+errors. Each replacement is atomic; the two files are not a transactional pair
+against an external filesystem failure during publication.
+
+Run `uv run --offline --no-sync pytest tests/test_export_session.py -q` for CLI
+equivalence against the actual fixture `/search`, hashes, unknown/absent/small
+catalogues, isolated response containers, hostile content/URL controls, input
+mutation rejection, and invalid-input output preservation.

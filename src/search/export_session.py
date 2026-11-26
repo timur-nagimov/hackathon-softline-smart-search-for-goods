@@ -70,9 +70,17 @@ def _validate_index(index: Path, products) -> None:
     if _catalog_hash(load_products(index)) != _catalog_hash(products):
         raise ValueError("supplied catalogue does not match index products.json")
     with sqlite3.connect((index / "search.sqlite3").as_uri() + "?mode=ro", uri=True) as db:
-        keys = [row[0] for row in db.execute("SELECT product_key FROM products_fts")]
+        keys = [row[0] for row in db.execute(
+            "SELECT product_key,name,vendor,aliases,category,description FROM products_fts")]
     if Counter(keys) != Counter(p.product_key for p in products):
         raise ValueError("SQLite product population does not match supplied catalogue")
+
+
+def _load_catalog(index: Path) -> list[Product]:
+    try:
+        return load_products(index)
+    except (AttributeError, TypeError, KeyError) as error:
+        raise ValueError(f"invalid products.json catalogue: {error}") from error
 
 
 def build_session(
@@ -302,11 +310,13 @@ def main() -> None:
     args = parser.parse_args()
     try:
         index = _pin_index(args.index)
-        session = build_session(args.query, load_products(index), index, args.knowledge)
+        session = build_session(args.query, _load_catalog(index), index, args.knowledge)
         outputs = [(args.output, render_session(session))]
         if args.json_output is not None:
             outputs.append((args.json_output, _json(session) + "\n"))
         protected = {Path(p) for p in session["source"]["file_sha256"]}
+        protected.update((project_path(args.knowledge) / name).resolve()
+                         for name in _KNOWLEDGE_NAMES)
         _save_outputs(outputs, protected)
     except (OSError, ValueError, TypeError, KeyError, sqlite3.Error) as error:
         parser.exit(2, f"export_session: {error}\n")

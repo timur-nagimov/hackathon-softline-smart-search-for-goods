@@ -182,9 +182,23 @@ def test_a2_bad_sqlite_and_mismatched_catalogue_fail(genuine, tmp_path):
         build_session(["AnyDesk"], products[:-1], index)
     (broken / "search.sqlite3").unlink()
     with sqlite3.connect(broken / "search.sqlite3") as db:
-        db.execute("CREATE VIRTUAL TABLE products_fts USING fts5(product_key)")
+        db.execute("CREATE VIRTUAL TABLE products_fts USING fts5("
+                   "product_key,name,vendor,aliases,category,description)")
     with pytest.raises(ValueError, match="population"):
         build_session(["AnyDesk"], products, broken)
+
+
+@pytest.mark.parametrize("malformed", ["{", "null", '{"bad": "shape"}', '[{}]'])
+def test_a2_malformed_catalogue_exits_without_traceback_or_output_loss(tmp_path, malformed):
+    index = tmp_path / "malformed"
+    index.mkdir()
+    (index / "products.json").write_text(malformed)
+    (index / "search.sqlite3").write_text("unused invalid database")
+    output = tmp_path / "existing.html"
+    output.write_text("saved")
+    result = cli(index, "--query", "Indigo Desk", "--output", output)
+    assert result.returncode == 2 and "Traceback" not in result.stderr
+    assert result.stderr.strip() and output.read_text() == "saved"
 
 
 def test_a2_inputs_changed_during_export_are_rejected(genuine, tmp_path, monkeypatch):

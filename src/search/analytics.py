@@ -66,7 +66,17 @@ def _failures(splits):
             if qid not in seen and failed:
                 seen.add(qid)
                 failures.append((dataset, split, case, records))
-    return failures
+    # Show different phenomena before taking more examples from the same group.
+    representatives, remainder, groups = [], [], set()
+    for failure in failures:
+        dataset, split, case, _ = failure
+        group = (dataset, split, case.get("phenomenon", ""))
+        if group in groups:
+            remainder.append(failure)
+        else:
+            groups.add(group)
+            representatives.append(failure)
+    return representatives + remainder
 
 
 def _catalog_section(audit):
@@ -147,10 +157,30 @@ def _failure_section(metrics, splits, failures):
             f"Размеченное явление: {_text(case.get('phenomenon', ''))}. "
             "Ниже наблюдаемые ранги и метрики; тег описывает запрос, "
             "но сам по себе не доказывает причинность провала.</p>")
+        target = case.get("expected_product_keys") or case.get("expected_category")
+        body += f"<p>Размеченная цель: {_text(target)}.</p>"
         body += _table(["Система", "Hit@1", "Recall@4", "Карточек", "Наблюдение"], [
             (TITLES[s], _metric(r.get("hit_at_1")), _metric(r.get("recall_at_4")),
              r.get("result_count"), "измерено" if r.get("observed") else "недоступно")
             for s, r in records.items()])
+        for system, record in records.items():
+            if not record.get("observed"):
+                outcome = "Сравнение недоступно: фактической выдачи нет."
+            elif record.get("recall_at_4") == 0:
+                outcome = "Цель отсутствует в первых четырёх релевантных кандидатах."
+            elif record.get("hit_at_1") == 0:
+                outcome = "Первая позиция ошибочна; цель найдена в пределах top-4."
+            elif record.get("hit_at_1") == 1:
+                outcome = "Цель найдена на первой позиции."
+            else:
+                outcome = "Выдача наблюдалась, но метрика релевантности недоступна."
+            body += f"<p>{_text(TITLES[system])}: {_text(outcome)}</p>"
+        body += _table(["Система", "Позиция показа", "Товар", "Ключ", "Дополнение"], [
+            (TITLES[system], position, card.get("name", ""), card.get("product_key", ""),
+             "да" if card.get("relevant") is False else "нет явного флага дополнения")
+            for system in SYSTEMS
+            for position, card in enumerate(
+                case.get("systems", {}).get(system, {}).get("results", [])[:4], 1)])
         body += _details("Ожидание, фактические товары и объяснения", case) + "</article>"
     if metrics:
         body += _details("Происхождение метрик и ограничения", {
@@ -289,7 +319,8 @@ def main():
                 population = "full_catalog"
         metrics = json.loads(args.metrics.read_text(encoding="utf-8"))
         product_path = directory / "products.json"
-        product_hash = hashlib.sha256(product_path.read_bytes()).hexdigest()
+        with product_path.open("rb") as stream:
+            product_hash = hashlib.file_digest(stream, "sha256").hexdigest()
         artifacts = metrics.get("quality", {}).get("artifacts", {})
         hashes = {value.get("sha256") for key, value in artifacts.items()
                   if Path(key).name == "products.json"}

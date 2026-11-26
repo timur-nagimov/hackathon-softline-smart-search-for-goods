@@ -283,7 +283,9 @@ def capture():
                 witnesses[v.sku] = {"product_key": p.product_key, "name": p.name,
                                     "vendor": p.vendor, "product_type": p.product_type,
                                     "category_ids": p.category_ids,
-                                    "category_path": p.category_path, "variant": v.to_dict()}
+                                    "category_path": p.category_path,
+                                    "variant": {k: getattr(v, k)
+                                                for k in ("sku", "name", "url", "params")}}
     after = input_hashes()
     assert before == after
     return {"observed_at": datetime.now(UTC).isoformat(),

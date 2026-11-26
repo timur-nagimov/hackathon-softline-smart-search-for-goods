@@ -32,6 +32,8 @@ SUGGEST_QUERIES = (
     "m",
     "kaspersjy",
     "zzqx",
+    "max patrol vm",
+    "maxpatrol vm",
 )
 SEARCH_QUERIES = (
     "astra linux",

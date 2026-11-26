@@ -51,6 +51,7 @@ class _Vocabulary:
             if row["type"] not in {"alias", "slang", "former_name", "successor"}:
                 continue
             resolved = understand(row["source"], products, directory)
+            added = False
             for entity in resolved.entities:
                 if entity.get("target") != row["target"]:
                     continue
@@ -70,6 +71,7 @@ class _Vocabulary:
                 elif entity["kind"] == "vendor":
                     keys = vendors.get(entity["vendor"], [])
                 if keys:
+                    added = True
                     self.add(
                         row["source"],
                         keys,
@@ -78,6 +80,11 @@ class _Vocabulary:
                         resolved.sources,
                         entity if entity["kind"] == "category" else None,
                     )
+            if not added:
+                # Recognition survives a missing catalogue target. Otherwise an
+                # explicit different edition (e.g. MaxPatrol VM) could fall through
+                # to fuzzy EPP candidates and be misrepresented as a spelling error.
+                self.entries.setdefault(compact(row["source"]), [])
         self.terms = sorted(self.entries)
 
     def add(self, phrase, keys, mechanism, priority, sources=None, category=None):

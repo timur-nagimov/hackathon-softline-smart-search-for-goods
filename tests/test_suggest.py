@@ -129,6 +129,31 @@ def test_a2_novel_scoped_plan_history_and_successor_order():
     assert "Преемник" in cards[1]["explanation"]
 
 
+@pytest.mark.parametrize(
+    "query", ["max patrol vm", "maxpatrol vm", "maxpatrol v", "max patrol siem"]
+)
+def test_a2_unavailable_scoped_identity_cannot_become_epp_typo(query):
+    # Synthetic catalogue deliberately lacks VM and SIEM; genuine knowledge
+    # distinguishes them from the organiser's shorter MaxPatrol -> EPP alias.
+    products = [
+        Product(
+            "group:437421",
+            "MaxPatrol Endpoint Protection Platform",
+            variants=[Variant("epp", "MaxPatrol EPP", "https://example.test/epp")],
+        )
+    ]
+    result = suggest(query, products)
+    assert result == {"queries": [], "categories": [], "products": []}
+    assert suggest("max patrol", products)["products"][0]["product_key"] == "group:437421"
+
+
+def test_a2_resolved_scoped_identity_still_suggests_its_own_product():
+    products = [synthetic("vm", "MaxPatrol VM"), synthetic("epp", "MaxPatrol EPP")]
+    result = suggest("max patrol vm", products)
+    assert [p["product_key"] for p in result["products"]] == ["synthetic:vm"]
+    assert result["products"][0]["mechanism"] != "typo"
+
+
 def test_a1_semantic_scope_excludes_incidental_ancestry():
     products = [
         synthetic("server", "Rack-сервер Synthetic", product_type="электроника"),

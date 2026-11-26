@@ -5,29 +5,38 @@ The directory name is contractual; actual UTC timestamps and revisions are in
 the observations. QA changes only: docs/STATUS.md and docs/qa/**. No product fix,
 test, dependency, wiring or demo-script change is authored.
 
-## Current result and outstanding check
+## Current result
 
 The integrated real demo now works: search, grouped live suggestions, licence
 selection, sourced recommendations, feed promotion badges, keyboard/mobile
 controls, same-query site toggle and transport-error recovery were exercised.
-Known CSP selected-SKU and Microsoft suite specificity failures remain explicitly
-broken. Evaluation/analytics/pitch/README and genuine website evidence remain
+Literal CSP5.0 version selection is repaired by merged T1123; the major-only5
+query still selects4.0 and is recorded as a new defect. Fractional term/user-count
+and Microsoft suite specificity failures remain explicitly broken.
+Evaluation/analytics/pitch/README and genuine website evidence remain
 missing. The [ledger](../../STATUS.md) covers86requirement rows, including all13ACs:
-57working /8broken /21missing. Optional missing features are distinguished.
+58working /7broken /21missing. Optional missing features are distinguished.
 
-Project check is **pending the T-1151 fixture-isolation fix**. The initial
-[check](check-initial.log) passed ruff+1351tests/95.37s. The
+Reviewed T1151 is merged. The ordinary [post-isolation check](check-after1151.log)
+passed ruff+1649tests/220.50s with the full default index present. The final-tree
+[check](check-final.log) after two additional audit-only tasks also passes:
+ruff+1679tests/171.22s, one upstream deprecation warning. [Provenance](final-project-check.json)
+records exit0, log hash and all four unchanged post-check full-data hashes. The initial
+[check](check-initial.log) passed ruff+1351tests/95.37s. The historical
 [mid-merge check](check-during-merge.log) failed an obsolete already-collected
 pre-API test and an ambient-full-index smoke subprocess. The
 [isolated reproduction](isolated-smoke-test.json) on the final integrated code
 confirmed the latter: the unchanged30s forwarding test times out, exit1 after
 30.9512s, with genuine full data/index present and no concurrent QA cold startup.
-The lead assigned T-1151; no timeout is raised and the full index is retained.
-Current integrated [API/web checks](api-web-check.log) pass64existing tests
-in34.91s. A final `bash scripts/check.sh` must pass after that merge before submission.
+The lead assigned T1151, now fixed; no timeout was raised. Resume restored ordinary
+full feed/index files from the active lead's complete backup because ignored data
+did not survive workspace recreation. All four independently supplied hashes match
+[before use](resumed-data-verification.json) and [after check](resumed-check.json).
+Earlier integrated [API/web checks](api-web-check.log) pass64existing tests
+in34.91s; those are separate historical observations.
 [Artifact verification](artifact-verification.json) checks structure separately
 from project-check readiness; empty/failing observation controls cannot report
-success. Its current readiness=false is intentional pending that dependency.
+success. It includes the twelve dated follow-up screenshots and checks cleanup.
 
 ## Evidence populations and revisions
 
@@ -45,13 +54,14 @@ success. Its current readiness=false is intentional pending that dependency.
   match [observed hashes](index-sha256.txt) before use. Expected hashes were
   independently recorded in prior source handoff; lead message1631 also confirms
   recovered productsJSON. Feed/index remain ignored and owned here.
-- [Rank](ranked-observations.json), [identity](final-plan-identity.json),
+- Pre-T1123 [rank](ranked-observations.json), [identity](final-plan-identity.json),
   [suggest](suggestion-observations.json) and [benchmark](full-bench.json):
-  current public entry points, own full index, manual queries, no frozen-test
+  dated public entry points, own full index, manual queries, no frozen-test
   tuning or quality evaluation. Rank67queries: all4distinct explained real cards
   and selected price/URL agreement. That structural agreement does **not** prove
-  selected-SKU constraint compliance: CSP5/5.0 still selects explicit4.0 SKU197905.
-  Office2021HomeBusiness still broadens to2024; both have open owners.
+  selected-SKU constraint compliance: then CSP5/5.0 selected explicit4.0 SKU197905.
+  Then Office2021HomeBusiness broadened to2024. The dated refresh below supersedes
+  those observations for the same queries, without rewriting the original files.
   Genuine punctuation-layout ht,ec-cjd now resolves group415928 РЕБУС-СОВ.
 - Full component benchmark:60warmed suggestion calls p9515.867459ms,
   cold28530.354667ms;70warmed search calls p951741.056416ms,
@@ -74,6 +84,19 @@ success. Its current readiness=false is intentional pending that dependency.
   cases and pure metric controls are explicitly synthetic, not demand/revenue data.
   [Current inventory](integration-audit.json) and
   [initial inventory](initial-integration-audit.json) preserve the API transition.
+- [Dated browser refresh](version-refresh.json) at3858813 (same runtime as final
+  mergefde8ab3):12new screenshots/12actual UI searches on the restored full index.
+  Literal CSP5.0 now selects197894/versionmatch; CSP4.0 selects197905/versionmatch.
+  Major-only “КриптоПро CSP версии 5” still selects197905/4.0 with versionconflict,
+  displayed under “Требует проверки ограничений”. Available5.0 does not win.
+  Office2024/2019 SKU years match. Absent Office2021HomeBusiness now yields
+  Outlook2021/yearmatch; year selection improved but suite identity remains wrong.
+  Targetprocess329months/BotMek9856months falsely match fractional terms;
+  FormReturn1user/PRO32 21users are unknown (known T1148). Each search returned
+  ten distinct real cards with selected price/URL agreement, no JS errors/overflow.
+  Demo process reaped, listener errno61; no performance numbers inferred.
+- [Pre-resume ledger](STATUS-at-56d3be7.txt) preserves the earlier requirement
+  conclusions. Full cold/warm timings above remain original dated measurements.
 
 Chromium requires the approved outside-sandbox launch on this macOS host because
 Mach-port IPC is denied by the sandbox. Browser blocks external image requests
@@ -175,6 +198,23 @@ screens were visually inspected.
 | [live-commercial-feed-promotion.png](live-commercial-feed-promotion.png) | Интегрированная система безопасности «Интеллект» | Real catalogue commercial flow. |
 
 
+### Dated version/year and constraint refresh screens
+
+| Screen | Query | Observed state |
+| --- | --- | --- |
+| [refresh-01.png](refresh-01.png) | крипто про csp 5.0 | SKU197894 explicitly5.0, match. |
+| [refresh-02.png](refresh-02.png) | КриптоПро CSP версии 5 | SKU197905 explicitly4.0, conflict; new major-version defect. |
+| [refresh-03.png](refresh-03.png) | КриптоПро CSP 4.0 | SKU197905 explicitly4.0, match. |
+| [refresh-04.png](refresh-04.png) | CSP5.0 renewal,19devices,4years | Versionmatch; durationconflict, devices/licenceunknown. |
+| [refresh-05.png](refresh-05.png) | Office2024 HomeBusiness | SKU473582/yearmatch. |
+| [refresh-06.png](refresh-06.png) | Office2021 HomeBusiness | Outlook2021, yearmatch; wrong suite identity. |
+| [refresh-07.png](refresh-07.png) | Microsoft Office2019 | Standard2019/yearmatch. |
+| [refresh-08.png](refresh-08.png) | Targetprocess329months | SKU159142/1day falsely durationmatch. |
+| [refresh-09.png](refresh-09.png) | BotMek9856months | SKU369662/30days falsely durationmatch. |
+| [refresh-10.png](refresh-10.png) | EB Strada FormReturn1user | Explicit1user SKU59983, usersunknown. |
+| [refresh-11.png](refresh-11.png) | PRO32 21users | Selects5user SKU509942, usersunknown. |
+| [refresh-12.png](refresh-12.png) | zzqx-62837?! | Honest popular fallback. |
+
 ## Merges, defect deduplication and reproduction
 
 Read first-parent merges since previous QA and their production diffs:
@@ -183,20 +223,26 @@ native focus T1083, cache row validation T1108/explicit audit outcome T1118,
 optional knowledge diagnostics T1111, independent SKU/suggestion/fidelity audits
 T1035/T1121/T1120, and actual API/shared provenance T1014. Latest main also
 brings concise CLI diagnostics T1112 and XML boundary audit T1134.
+Resume merges reviewed T1123 version/year evidence, T1151 fixture-isolated smoke,
+T1133 independent raw vocabulary census and T1158 timestamp-independent test oracle.
+Final mergefde8ab3 includes T1135 genuine browser evidence/harness and T1146 seeded
+identity-order tests. These latter merges change no production module. The
+[resumed history](merged-history-resumed.txt) records these integrations.
 [Final history](merged-history-final.txt) distinguishes upstream merges from this
 task's documentation. Interfaces extend the existing engines; no duplicate
 search or UI implementation is introduced.
 
-Called list_tasks; saved [initial](task-board-initial.txt)/[final](task-board-final.txt) boards. Remaining failures are covered by
-T1105 suite identity, T1107 switch scope, T1123 selected-SKU versions/years,
+Called list_tasks; saved [initial](task-board-initial.txt)/[earlier final](task-board-final.txt)
+and [resume](task-board-resumed-final.txt)/[submission](task-board-submit.txt) boards. Remaining assigned failures are covered by
+T1105 suite identity, T1107 switch scope, T1153 unavailable qualified identity,
 T1148 fractional term/user counts, T1149 translated suite suggestions,
-T1132 warmed search latency, T1151 ambient-full-index smoke-test isolation,
+T1132 warmed search latency,
 T1012 evaluation, T1013 analytics, T1015 README/pitch, T1036 genuine site cohort,
-T1135 browser-depth audit and T1151 smoke-test isolation. T1142 audit conclusion generation is now merged. No duplicate
-defect is submitted. The smoke isolation issue was assigned during this audit;
-it is excluded under the contract's open-task rule.
+and downstream refreshes T1155/T1156/T1157. T1123, T1135, T1142 and T1151 are now
+merged. No duplicate assigned defect is submitted. Major-only numeric version
+matching has no open owner after the literal5.0 fix and is reported below.
 
-DEFECTS: none
+DEFECT: With the genuine full index, start scripts/demo.sh and search “КриптоПро CSP версии 5”: group22268 selects explicit4.0 SKU197905/versionconflict ahead available5.0. Search “крипто про csp 5.0” on the same index selects explicit5.0 SKU197894/versionmatch. Prefer matching major5.x over4.x for a major-only5 request; retain honest uncertainty about unspecified minor releases. Evidence: refresh-02.png/version-refresh.json.
 
 Reproduction uses the committed scripts and actual public entry points:
 
@@ -211,6 +257,7 @@ uv run --offline --no-sync python docs/qa/2026-11-26-1404/probe_plan_identity.py
 uv run --offline --no-sync python docs/qa/2026-11-26-1404/probe_suggestions.py
 uv run --offline --no-sync python -m search.bench --iterations 5 --warmup 1 --output docs/qa/2026-11-26-1404/full-bench.json
 PLAYWRIGHT_BROWSERS_PATH=/Users/nagimov-timur/Library/Caches/ms-playwright /Users/nagimov-timur/micromamba/bin/python3 docs/qa/2026-11-26-1404/capture_live.py
+PLAYWRIGHT_BROWSERS_PATH=/Users/nagimov-timur/Library/Caches/ms-playwright /Users/nagimov-timur/micromamba/bin/python3 docs/qa/2026-11-26-1404/capture_version_refresh.py
 bash scripts/check.sh
 uv run --offline --no-sync python docs/qa/2026-11-26-1404/verify_evidence.py
 ```

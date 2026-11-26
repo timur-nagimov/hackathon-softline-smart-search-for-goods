@@ -1,9 +1,9 @@
 {
-  "checked_head": "ef134eb03185ac8b4ba709dc11cc9b1849a24698",
+  "checked_head": "fde8ab3235086d004c7d21df77d8ed05d6600b68",
   "requirement_rows": 86,
   "statuses": {
-    "working": 57,
-    "broken": 8,
+    "working": 58,
+    "broken": 7,
     "missing": 21
   },
   "all_previous_requirement_names_retained": true,
@@ -719,6 +719,114 @@
         4772
       ],
       "bytes": 720933
+    },
+    {
+      "file": "refresh-01.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        5797
+      ],
+      "bytes": 855986
+    },
+    {
+      "file": "refresh-02.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        5818
+      ],
+      "bytes": 866953
+    },
+    {
+      "file": "refresh-03.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        5797
+      ],
+      "bytes": 857155
+    },
+    {
+      "file": "refresh-04.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        5878
+      ],
+      "bytes": 889948
+    },
+    {
+      "file": "refresh-05.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        5844
+      ],
+      "bytes": 933294
+    },
+    {
+      "file": "refresh-06.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        9397
+      ],
+      "bytes": 1457256
+    },
+    {
+      "file": "refresh-07.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        7763
+      ],
+      "bytes": 1231164
+    },
+    {
+      "file": "refresh-08.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        22713
+      ],
+      "bytes": 3581960
+    },
+    {
+      "file": "refresh-09.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        4718
+      ],
+      "bytes": 672602
+    },
+    {
+      "file": "refresh-10.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        4733
+      ],
+      "bytes": 656063
+    },
+    {
+      "file": "refresh-11.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        6864
+      ],
+      "bytes": 1095472
+    },
+    {
+      "file": "refresh-12.png",
+      "valid_png": true,
+      "dimensions": [
+        1280,
+        4162
+      ],
+      "bytes": 605374
     }
   ],
   "http_requests": 59,
@@ -731,7 +839,15 @@
   "live_http_edges": 10,
   "live_page_errors": [],
   "live_overflow_screens": [],
-  "project_check_latest_passed": false,
+  "refresh_card_structure": {
+    "observations": 12,
+    "all_card_structure_checks_pass": true
+  },
+  "refresh_server_reaped": true,
+  "refresh_listener_connect_errno": 61,
+  "refresh_page_errors": [],
+  "refresh_overflow_screens": [],
+  "project_check_latest_passed": true,
   "ranked_card_structure": {
     "observations": 67,
     "all_card_structure_checks_pass": true
@@ -867,6 +983,41 @@
     },
     {
       "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/resumed-data-verification.json",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/check-after1151.log",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/check-final.log",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/final-project-check.json",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/version-refresh.json",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/capture_version_refresh.py",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
+      "target": "qa/2026-11-26-1404/STATUS-at-56d3be7.txt",
+      "exists": true
+    },
+    {
+      "document": "docs/STATUS.md",
       "target": "qa.md",
       "exists": true
     },
@@ -887,6 +1038,21 @@
     },
     {
       "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "check-after1151.log",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "check-final.log",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "final-project-check.json",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
       "target": "check-initial.log",
       "exists": true
     },
@@ -898,6 +1064,16 @@
     {
       "document": "docs/qa/2026-11-26-1404/README.md",
       "target": "isolated-smoke-test.json",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "resumed-data-verification.json",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "resumed-check.json",
       "exists": true
     },
     {
@@ -973,6 +1149,16 @@
     {
       "document": "docs/qa/2026-11-26-1404/README.md",
       "target": "initial-integration-audit.json",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "version-refresh.json",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "STATUS-at-56d3be7.txt",
       "exists": true
     },
     {
@@ -1372,6 +1558,71 @@
     },
     {
       "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "refresh-01.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "refresh-02.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "refresh-03.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "refresh-04.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "refresh-05.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "refresh-06.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "refresh-07.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "refresh-08.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "refresh-09.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "refresh-10.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "refresh-11.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "refresh-12.png",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "merged-history-resumed.txt",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
       "target": "merged-history-final.txt",
       "exists": true
     },
@@ -1384,10 +1635,20 @@
       "document": "docs/qa/2026-11-26-1404/README.md",
       "target": "task-board-final.txt",
       "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "task-board-resumed-final.txt",
+      "exists": true
+    },
+    {
+      "document": "docs/qa/2026-11-26-1404/README.md",
+      "target": "task-board-submit.txt",
+      "exists": true
     }
   ],
   "outside_owned_authored_paths": [],
   "limits": "Card structure/price/URL agreement does not establish selected-SKU compliance. Manual observations are not frozen-test quality or HTTP latency metrics.",
   "artifact_checks_pass": true,
-  "ready_to_submit": false
+  "ready_to_submit": true
 }

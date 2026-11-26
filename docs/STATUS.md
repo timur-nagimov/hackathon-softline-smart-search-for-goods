@@ -15,7 +15,7 @@ measured revenue uplift remain unavailable.
 
 ## Current evidence and historical references
 
-The clause tables cite this run's N1–N13 observations. Historical measurements
+The clause tables cite this run's N1–N15 observations. Historical measurements
 and conclusions remain in the archived T-1106 ledger and are not current proof.
 Current manual observations are distinct from a frozen-test quality evaluation.
 
@@ -27,16 +27,20 @@ Current manual observations are distinct from a frozen-test quality evaluation.
 | N4 | [Full build](qa/2026-11-26-1404/full-build-observations.json), [source SHA](qa/2026-11-26-1404/source-sha256.txt), [index SHA](qa/2026-11-26-1404/index-sha256.txt) | Lead message1622 supplied durable ordinary feed and expected SHA27eaec9e…cb148; copied into owned ignored data and verified before build.33.6199s/1612152832peakRSSbytes;12538products/136040variants/12538FTSrows. Products f59dc02c…f4ab and SQLite7b1ba7d9…2e74 match independently recorded canonical hashes before use. |
 | N5 | [Components](qa/2026-11-26-1404/components.json) | Genuine fixture: Astra4complements/3categories, Office2required alternatives; all five task templates and unavailable FineReader controls.20feed discounts. Catalogue/effect CLI0; financial edge inputs explicitly synthetic. No genuine competitor observations. |
 | N6 | [Inventory and metric controls](qa/2026-11-26-1404/integration-audit.json) | API is now present after T-1014 integration. Eval/analytics/README/pitch/metrics/analyticsHTML remain absent; initial inventory is separately archived. Pure metric synthetic fallback exclusion and unavailable-site null controls; no measured product-quality claim. |
-| N7 | [Ranked manual flows](qa/2026-11-26-1404/ranked-observations.json), [helper](qa/2026-11-26-1404/probe_rank.py) | Own SHA-verified full index/public search. Manual official/phenomenon/intent/constraint/novel cases; no frozen-test replay or tuning. Selected SKU evidence retained independently from price/URL agreement. |
+| N7 | [Ranked manual flows](qa/2026-11-26-1404/ranked-observations.json), [helper](qa/2026-11-26-1404/probe_rank.py) | Dated pre-T1123 public-search observations on own SHA-verified full index. Manual official/phenomenon/intent/constraint/novel cases; no frozen-test replay or tuning. Selected SKU evidence retained independently from price/URL agreement. Version/year follow-up is N15. |
 | N8 | [Identity follow-ups](qa/2026-11-26-1404/final-plan-identity.json) | Own SHA-verified full catalogue; explicit suite identities, absent editions, named-software controls and punctuation-layout controls. Known remaining suite specificity is T-1105. |
 | N9 | [Suggestions](qa/2026-11-26-1404/suggestion-observations.json) | Public full-catalogue prefixes, first letter, typo/layout, absent edition, nonsense/empty/wrong controls. Component content is separate from live HTTP/browser proof N11. |
-| N10 | [Current benchmark](qa/2026-11-26-1404/full-bench.json) | Fresh full-index component timing; HTTP latency/frozen quality remain unavailable. Suggestion60calls/p9515.867459ms/cold28530.354667ms; search70calls/p951741.056416ms. Complete component calls on shared runner; sample/cold/warm scope in artifact. |
+| N10 | [Dated benchmark](qa/2026-11-26-1404/full-bench.json) | Earlier full-index component timing, retained at its recorded revision; no new resume timing claim. HTTP latency/frozen quality remain unavailable. Suggestion60calls/p9515.867459ms/cold28530.354667ms; search70calls/p951741.056416ms. Complete component calls on shared runner; sample/cold/warm scope in artifact. |
 
 | N11 | [Live browser](qa/2026-11-26-1404/live-observations.json), [commercial screens](qa/2026-11-26-1404/commercial-browser-observations.json), [actual smoke](qa/2026-11-26-1404/live-smoke.log) | Integrated real demo on own full index:65screens/44nonempty UI searches +2commercialscreens;10HTTPedgeprobes. Licence option changes actual SKU/price/link, smart/site restores same query, keyboard/mobile/error recovery.0JSerrors/0horizontaloverflow. External images blocked only by QA; genuine feed-badges shown. Server stopped/reaped. |
 
-| N12 | [Isolated smoke regression](qa/2026-11-26-1404/isolated-smoke-test.json), [mid-merge check](qa/2026-11-26-1404/check-during-merge.log) | Unchanged30s shellsmoke forwarding test consumes ambient fullindex and times out even with no competing QA cold startup; exit1 after30.9512s. Lead assigned T-1151. Final project check is pending that external test-isolation fix; initial1351pass is historical and is not a final-tree success claim. |
+| N12 | [Isolated smoke regression](qa/2026-11-26-1404/isolated-smoke-test.json), [mid-merge check](qa/2026-11-26-1404/check-during-merge.log) | Historical pre-T1151 failure: unchanged30s shellsmoke test consumed ambient fullindex and timed out without competing QA cold startup; exit1 after30.9512s. Reviewed T1151 now isolates genuine fixture selection; ordinary ambient-full-index check passes N14. Original cold timings remain separate N10. |
 
-| N13 | [Integrated API/web regressions](qa/2026-11-26-1404/api-web-check.log) | Current integrated code:64existing API/web tests pass in34.91s, including provenance/schema/isolation and real asset/search routes. One upstream deprecation warning. This focused success does not replace the pending full project check. |
+| N13 | [Integrated API/web regressions](qa/2026-11-26-1404/api-web-check.log) | Earlier integrated revision:64existing API/web tests pass in34.91s, including provenance/schema/isolation and real asset/search routes. One upstream deprecation warning. Final ordinary check is N14. |
+
+| N14 | [Restored data verification](qa/2026-11-26-1404/resumed-data-verification.json), [ordinary check after T1151](qa/2026-11-26-1404/check-after1151.log), [final check](qa/2026-11-26-1404/check-final.log), [final provenance/hashes](qa/2026-11-26-1404/final-project-check.json) | Resume lost ignored files. Copied four ordinary files from active lead backup, independently verified expected hashes from message1799 before use;12538FTSrows/integrity=ok. Ordinary check at5080ca6 passes ruff+1649tests/220.50s. After audit-only mergefde8ab3, final ordinary check passes ruff+1679tests/171.22s (one upstream deprecation warning), with full default index present and no global fixture override. All four hashes unchanged afterward; frozen eval unchanged. |
+
+| N15 | [Version/year and constraint follow-up](qa/2026-11-26-1404/version-refresh.json), [helper](qa/2026-11-26-1404/capture_version_refresh.py) | Actual scripts/demo.sh/full owned index at3858813:12HTTP/browser queries/12new screenshots,10distinct real cards each, no JS errors/overflow; process reaped/listener errno61. Literal CSP5.0 selects197894 explicitly5.0; CSP4.0 selects197905/match. Major-only “КриптоПро CSP версии5” still selects4.0 SKU197905/conflict ahead available5.0; decimal identity comparison does not recognize the requested major version. New unowned defect below; no false unknown/exact claim remains for it. Office2024 selects473582/yearmatch, Office2019 selects192180/yearmatch. Absent Office2021HomeBusiness selects Outlook2021/yearmatch: year fixed, suite identity still wrong T1105/T1153. Targetprocess329months/BotMek9856months incorrectly match fractional source terms; FormReturn1user/PRO32 21users remain unknown T1148. |
 
 ## Merged-feature review
 
@@ -57,8 +61,14 @@ extend existing interfaces; no duplicate search engine or UI flow was introduced
 T-1014 API/shared cache replay is now integrated from main c76e0bd; T-1112
 concise index CLI failures and T-1134 XML boundaries also merged. N11 exercises
 actual page keyboard/mobile/search/licence behavior; no synthetic search response
-was served. Initial skeleton captures remain historical. T-1151 owns smoke-test
-isolation from ambient full-index data; no timeout or test is changed by this audit.
+was served. Initial skeleton captures remain historical. Reviewed T1151 fixture
+isolation and T1123 SKU version/year evidence fixes are merged at5080ca6;
+T1133 raw vocabulary census and T1158 timestamp-independent audit-test oracle
+also merged. N15 distinguishes repaired literal version/year handling from remaining
+term/capacity and suite-identity gaps. T1135 real-browser audit and T1146 seeded
+identity-order audit merged atfde8ab3; these add independent evidence/tests, with
+no runtime changes. No timeout or test is changed by this task. The
+[pre-resume ledger](qa/2026-11-26-1404/STATUS-at-56d3be7.txt) preserves prior conclusions.
 
 ## SPEC §3 acceptance criteria
 
@@ -68,7 +78,7 @@ isolation from ambient full-index data; no timeout or test is changed by this au
 | AC-2 | working | N7 full search: three bare-server forms return four complete hardware servers; four software forms return software. Source workstation/accessory negative controls pass N1. Raw ancestry is preserved, not used as identity proof. |
 | AC-3 | working | All fourteen phenomenon queries return relevant expected products in top4 with mechanism explanations through full-catalogue public search N7; genuine fixture official tests N1. Page display observed N11. |
 | AC-4 | working | N7 public full-catalogue search returns four distinct real products for every manual case, including nonsense, whitespace and novel values; fallback cards have honest popular/no-sales-data reasons. Entire corpus/random fixture property checks pass N1. HTTP/page assembly observed N11. |
-| AC-5 | broken | N7 fails CSP version selection: «крипто про csp 5.0» and «КриптоПро CSP версии 5» select SKU197905 explicitly named CSP4.0. Returned version=unknown is an incorrect classification of known contradictory title evidence, not proof of missing support. T-1123 owns the version/year fix; T-1148 owns fractional-term/user evidence. Selected price/URL bindings and specific Kaspersky term/count cases hold; these do not establish general constraint compliance. Suite specificity remains T-1105. |
+| AC-5 | broken | N15 confirms merged T1123 repairs literal CSP5.0 selection (197894/versionmatch) and SKU year evidence. Major-only “версии5” still selects4.0/conflict ahead5.0 (new defect). Actual fractional terms falsely match329/9856months; explicit FormReturn1user and PRO32 21users remain unknown (T1148). A constrained CSP renewal selects5.0 but honestly reports durationconflict/devicesunknown/licenceunknown. Specific Kaspersky successes do not establish general compliance. Suite specificity remains T1105/T1153. |
 | AC-6 | working | Final recommend() N5: Astra four products in three categories, dated sources/reasons/caveats; Office→МойОфис group:344604 and Р7 group:222227. Endpoint/category integrity tests pass N1. Task complements, not certified compatibility. Actual page display observed N11. |
 | AC-7 | working | Feed, active-expiry, freshness and selected-SKU identity gates pass N1/N5. Twenty genuine fixture discounts. T-1092/T-1117 merged: explicit version/licence/edition/OS requires independent consistent SKU evidence. Commercial observations remain empty; no real competitor saving claimed. Actual page badges observed N11. |
 | AC-8 | working | N9/N11 real full-catalogue prefix/layout/typo suggestions and first letter. N10 component p95=15.867459ms over60warmed calls; cold28530.354667ms separately. No HTTP p95 claim. |
@@ -84,7 +94,7 @@ isolation from ambient full-index data; no timeout or test is changed by this au
 | --- | --- | --- |
 | F1 index | working | Streaming/grouping/JSON/FTS build implemented; resource/full-source scope stated separately at N4. |
 | F2 understanding | broken | Public interpretation N7 and N8 works for organiser cases and corrected absent Common. Named-software/platform fixes verified N8. Microsoft365/perpetual Office qualifiers still widen contradictory families T-1105; T-1085 punctuation-layout fix is merged and verified; Microsoft suite and switch scope remain T-1105/T-1107. |
-| F3 ranking | broken | Public cards, FTS, explanations and fallback are observed N7, but CSP5/5.0 selects explicitly contradictory4.0 SKU197905 as version=unknown; T-1123 owns version/year selection. Family identity remains T-1105, Actual API assembly is N11. Price/URL agreement does not prove a matching licence. |
+| F3 ranking | broken | Cards/FTS/explanations/fallback N7/N11 hold. Literal CSP5.0 and year selection repaired by merged T1123, observed N15; fractional duration falsematches/user evidence still fail T1148. Suite identity remains T1105/T1153. Price/URL agreement alone does not prove a matching licence. |
 | F4 recommendations | working | Sourced cards, five task templates, feed badges and selected-SKU comparison gates work N1/N5. Response isolation T-1082 and commercial identity T-1092 are merged. Actual page attachment observed N11. |
 | F5 suggestions | working | N9/N10 component scope and N11 actual browser groups/prefixes/keyboard selection. Full-index warmed p95<50ms. |
 | F6 analytics | missing | Catalogue diagnostics and financial model components work N5; integrated five-section HTML missing T-1013. |
@@ -113,8 +123,8 @@ does not imply runtime compliance.
 | F2 hard version/year/term/users/devices/OS/new/renewal extracted before fuzzy | working | N7 extracts CSP v5.0,36months,17devices,renewal; Office2024,13users,macOS; original constraints survive corrected absent Common. This covers numeric/OS/licence fields, not every plan identity or selected-SKU compliance. |
 | F2 optional JSON-schema LLM, pluggable provider/env, timeout/rules fallback | missing | Optional provider absent. Mandatory offline/no-key rules work N1/N7. |
 | F3 exact entities + weighted BM25 name>vendor>alias>category>description + fuzzy candidates | working | Merged public search uses exact/scoped entities and corrected fuzzy identities plus real weighted SQLite FTS. N7 uses the owned full index; in-memory/JSON-only/FTS controls pass N1. |
-| F3 explainable exact>alias>typo>FTS>optional semantic score; intent, constraints, stock and known price components | broken | Score components and reasons are present N7, but CSP4.0 selected for5/5.0 is incorrectly scored as version=unknown despite explicit title evidence. Constraint scoring/compliance fails; T-1123. Other stock/price/tier observations and passing fixture tests do not override this full-catalogue failure. Optional embeddings absent. |
-| F3 deduplicated products, variants within card, matching selected SKU and price “от”/unknown | broken | N7 has distinct product keys and selected price/URL matching the listed SKU. That SKU is197905, explicitly CSP4.0, for both5.0 and integer5 requests: matching-version selection fails, while the response incorrectly labels the known contradiction unknown. T-1123 owns the fix. Specific Kaspersky term/count successes do not establish general numeric compliance; visual selector observed N11; it does not repair the incorrect initial selection. |
+| F3 explainable exact>alias>typo>FTS>optional semantic score; intent, constraints, stock and known price components | broken | N7/N15 retain score components/reasons; T1123 literal version/year evidence fixed. N15 Targetprocess329months and BotMek9856months falsely receive durationmatch from fractional raw terms; constraint scoring still fails T1148. Optional embeddings absent. |
+| F3 deduplicated products, variants within card, matching selected SKU and price “от”/unknown | broken | N7/N15 distinct keys, selected price/URL bindings and N11 visual selector work. N15 literal CSP5.0 selects real5.0; year evidence works. PRO32 21users still selects509942 (title5users)/usersunknown ahead explicit21user SKU, and FormReturn1user unknown; T1148. Suite identity T1105/T1153 also remains. |
 | F3 ≥4 distinct real products for every nonempty query; exact/alternative/compatible/popular sections and reason per card | working | Public search N7 supplies at least4 distinct real cards with sections/reasons; nonsense yields popular fallback with no invented match/popularity. Separate alternatives/complements work N5; combined HTTP/page assembly observed N11. |
 | F4 certified compatibility only from certificate/matrix; no “frequently bought” without order data | working | Static knowledge makes no unsupported claim N1; runtime matrix/version/platform/SKU gating tests pass N1. No order data received. |
 | F4 five templates with reasons: OS/office/AV/backup, CSP/token, remote access, backup/storage, scanner/endpoint | working | Source-backed YAML, real endpoints/category membership and reason/caveat tests N1. Task suggestions do not certify installation compatibility. |
@@ -155,7 +165,7 @@ does not imply runtime compliance.
 | §1.3 cached snapshot provenance remains verifiable before replay | working | T1093/T1108/T1014 share installed baseline_cache validator; current API/capture regressions cover rawhash/source/query/date/folder containment, malformed rows and genuine denials. N11 missing cache honestly unavailable. Synthetic regression observations are not genuine website measurements. |
 | §1.3 genuine site responses/manual fallback and dated public vendor/compatibility/register sources | missing | Genuine site cohort/screenshot absent T-1036. Knowledge source/date integrity passes N1; marketing is not compatibility certification or register proof. External promo/price arrays empty. |
 | §4 Python≥3.12, uv/ruff/pytest; lxml/FastAPI/uvicorn/rapidfuzz/pymorphy3/PyYAML; SQLite, no DB service/Docker | working | Locked install/check N1; Python3.15 satisfies >=3.12, required dependencies and SQLite installed. No DB service/Docker. FastAPI API and actual uvicorn demo integrated and exercised N11. |
-| §4 source, scripts, knowledge/data/tests layout; network-free offline check | broken | Initial clean checkout N1 passed; current isolated full-index ambient smoke test times out30s (N12/T-1151). Full source/index retained; no test/timeout changed. Remaining missing modules/reports itemized above. |
+| §4 source, scripts, knowledge/data/tests layout; network-free offline check | working | Ordinary offline check with full default index passes N14 after reviewed T1151 genuine-fixture isolation. Full source/index retained and hashes unchanged; task edits no test or timeout. Required missing modules/reports remain explicitly missing in their rows. |
 | §4 deterministic fixture includes all mandatory organiser SKUs, server/laptop/storage scopes, AC-3 and root strata | working | Independent actual-XML scope/membership/corruption tests N1; N3 checksum/provenance. Storage scope is 43 equipment rows + 8 options, not 51 complete systems. |
 | §4 optional LLM enrichment cached in knowledge with llm/date/human review | missing | Optional enrichment absent; no enrichment or human verification fabricated. Rules work without keys N7. |
 | §4 optional downloaded-at-build embeddings, no model/network in tests, use only if dev/test improves | missing | Optional feature absent; no semantic uplift claim. |
@@ -191,13 +201,13 @@ Called list_tasks; [initial board](qa/2026-11-26-1404/task-board-initial.txt) an
 final board in the manifest preserve deduplication. API/static serving T-1014 is merged;
 evaluation T-1012, analytics T-1013, README/pitch T-1015 and genuine website
 cohort/screenshot T-1036 cover the remaining absent reports/evidence. Microsoft suite identities
-T-1105, vendor-prefixed switches T-1107, selected-SKU versions/years T-1123,
-independent SKU refresh T-1125, search latency T-1132, real browser validation
-T-1135 already have open owners. T-1112 concise CLI errors and T-1142 audit
-conclusions are now merged. T-1151 covers full-index ambient smoke-test isolation;
-the30s timeout remains unchanged. T-1148 owns fractional-term/user-SKU evidence.
+T-1105, vendor-prefixed switches T-1107, qualified unavailable identity T-1153,
+independent SKU refresh T-1125 and search latency T-1132 have open owners.
+T-1112 concise CLI errors, T-1142 audit conclusions, T-1123 literal SKU version/year
+selection, T-1135 browser validation and T-1151 smoke-test isolation are merged;
+the30s timeout remains unchanged. T-1148 owns reproduced fractional-term/user-SKU evidence.
 Merged focus/layout/cache/capacity fixes are not
 listed as open defects. No product fix, test, dependency, wiring or demo-script
 change is authored here; only docs/STATUS.md and docs/qa/**.
 
-DEFECTS: none
+DEFECT: Major-only version request picks a different major version: with the genuine full index, run scripts/demo.sh and search “КриптоПро CSP версии 5”. Group22268 selects SKU197905 explicitly4.0, versionconflict, although the same catalogue’s “крипто про csp 5.0” selects explicit5.0 SKU197894/versionmatch. Major-only5 should prefer an available5.x SKU over4.x while retaining honest uncertainty about unspecified minor releases. See N15/refresh-02.png; no open task covers major-only numeric version matching after T1123 merged.

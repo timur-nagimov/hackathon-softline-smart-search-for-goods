@@ -1,0 +1,37 @@
+{
+  "utc": "2026-11-26T14:50:34.700877+00:00",
+  "check_started_head": "5080ca64e517d37c3d7927bf5bc453e2823d5617",
+  "command": "bash scripts/check.sh > docs/qa/2026-11-26-1404/check-final.log 2>&1",
+  "exit_code": 0,
+  "ruff": "passed",
+  "pytest_passed": 1649,
+  "pytest_warnings": 1,
+  "pytest_seconds": 220.5,
+  "runtime_rank_sha256": "48deab92449fc0d84017a11071ec6b8dfaadffdd259859c8dc96e292986a45d6",
+  "full_default_index_present": true,
+  "post_check_hashes": {
+    "feed.xml": {
+      "expected": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+      "after_check": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+      "ordinary_file": true
+    },
+    "index/products.json": {
+      "expected": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+      "after_check": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+      "ordinary_file": true
+    },
+    "index/search.sqlite3": {
+      "expected": "7b1ba7d9b205f2eeb2eca3c8065a0a1a2aeb2ceb66bb7c05dfc4a7de2dcb2e74",
+      "after_check": "7b1ba7d9b205f2eeb2eca3c8065a0a1a2aeb2ceb66bb7c05dfc4a7de2dcb2e74",
+      "ordinary_file": true
+    },
+    "index/metadata.json": {
+      "expected": "30a375240c57e87f3fdf7bc02443721728059c7af6ac9cd3c13b9df534e7a21f",
+      "after_check": "30a375240c57e87f3fdf7bc02443721728059c7af6ac9cd3c13b9df534e7a21f",
+      "ordinary_file": true
+    }
+  },
+  "frozen_eval_differs_from_main": false,
+  "archived_log": "check-after1151.log",
+  "note": "Original check-final.log was archived before the second ordinary final-tree check; do not attribute this first-run count to the replaced file."
+}

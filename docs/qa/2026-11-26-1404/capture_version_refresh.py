@@ -28,6 +28,10 @@ QUERIES = [
     "Microsoft Office 2024 для дома и бизнеса",
     "Microsoft Office 2021 для дома и бизнеса",
     "Microsoft Office 2019",
+    "Targetprocess On-Site workshop на 329 месяцев",
+    "BotMek на 9856 месяцев",
+    "EB Strada FormReturn на 1 пользователя",
+    "PRO32 на 21 пользователя",
     "zzqx-62837?!",
 ]
 

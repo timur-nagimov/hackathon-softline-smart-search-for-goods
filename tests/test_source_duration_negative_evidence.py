@@ -55,6 +55,22 @@ def entry(request, catalogue):
     assert products == before
 
 
+@pytest.fixture(scope="module", params=["http-memory", "http-fts"])
+def selection_entry(request, catalogue):
+    yield from entry.__wrapped__(request, catalogue)
+
+
+def check_selection(case, outcome):
+    for key in ("direct", "cached"):
+        selected_evidence = outcome[key]
+        assert selected_evidence["query"] == case["query"]
+        assert selected_evidence["sku"] == case["sku"]
+        assert selected_evidence["product_key"] == case["product_key"]
+        assert selected_evidence["constraint_status"]["duration_months"] in (
+            case["allowed_selection_status"]
+        )
+
+
 def check_outcome(case, outcome):
     """Independent allowed verdicts, never derived from the production parser."""
     response = outcome["search"]
@@ -74,20 +90,18 @@ def check_outcome(case, outcome):
     if card["constraint_status"]["duration_months"] != "match":
         assert card["section"] != "Точное совпадение"
         assert "duration_months" in card["explanation"]
-    for key in ("direct", "cached"):
-        if key in outcome:
-            selected_evidence = outcome[key]
-            assert selected_evidence["query"] == case["query"]
-            assert selected_evidence["sku"] == case["sku"]
-            assert selected_evidence["product_key"] == case["product_key"]
-            assert selected_evidence["constraint_status"]["duration_months"] in (
-                case["allowed_selection_status"]
-            )
+    if "direct" in outcome:
+        check_selection(case, outcome)
 
 
 @pytest.mark.parametrize("case", CASES, ids=lambda c: c["id"])
 def test_a1_a2_source_duration_claims(entry, case):
     check_outcome(case, entry(case))
+
+
+@pytest.mark.parametrize("case", CASES, ids=lambda c: c["id"])
+def test_a1_a2_selection_claims_independently(selection_entry, case):
+    check_selection(case, selection_entry(case))
 
 
 def test_a2_raw_order_and_source_bytes_survive_public_entries(catalogue, entry):

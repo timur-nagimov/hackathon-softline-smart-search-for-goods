@@ -206,3 +206,65 @@ def test_qualified_public_responses_do_not_mutate_catalog(catalog):
     assert second["understanding"]["entities"][0]["name"] != "changed"
     assert second["results"][0]["variants"][0]["params"]
     assert personal == before
+
+
+@pytest.mark.parametrize(
+    "qualifier",
+    ["", " на 5 пользователей", " for 5 users on 2 years renewal license"],
+)
+@pytest.mark.parametrize("name", ["MaxPatrol EPP", "max patrol epp"])
+def test_a3_sourced_abbreviation_beats_literal_family_suffix(catalog, name, qualifier):
+    result = understand(name + qualifier, catalog)
+    assert keys(result) == {"group:437421"}
+    assert result.sources[0]["from"] == "maxpatrol epp"
+    if qualifier:
+        assert result.constraints["users"] == 5
+    response = search(name + qualifier, catalog)
+    assert response["results"][0]["product_key"] == "group:437421"
+    assert response["results"][0]["relevant"]
+
+
+def test_a3_public_suggestion_keeps_sourced_abbreviation(catalog):
+    assert {card["product_key"] for card in suggest("MaxPatrol EPP", catalog)["products"]} == {
+        "group:437421"
+    }
+
+
+@pytest.mark.parametrize(
+    ("name", "expected"),
+    [
+        ("Microsoft Office 2024 для дома и бизнеса", "group:391338"),
+        ("Microsoft 365 бизнес стандарт", "group:169704"),
+        ("Microsoft 365 Business Standard", "group:169704"),
+    ],
+)
+@pytest.mark.parametrize(
+    ("qualifier", "license_type"),
+    [
+        (" new license", "new"),
+        (" новая лицензия", "new"),
+        (" renewal license for 6 users on 2 years", "renewal"),
+        (" license renewal for 6 users on 2 years", "renewal"),
+        (" продление лицензии на 2 года для 6 пользователей", "renewal"),
+    ],
+)
+def test_a3_purchase_clause_is_not_an_edition(catalog, name, expected, qualifier, license_type):
+    result = understand(name + qualifier, catalog)
+    assert keys(result) == {expected}
+    assert result.constraints["license_type"] == license_type
+    if license_type == "renewal":
+        assert result.constraints["users"] == 6
+        assert result.constraints["duration_months"] == 24
+    response = search(name + qualifier, catalog)
+    assert response["results"][0]["product_key"] == expected
+    assert response["results"][0]["relevant"]
+
+
+@pytest.mark.parametrize(
+    "name", ["Microsoft 365 Business Premium", "Microsoft Office 2021 для дома и бизнеса"]
+)
+@pytest.mark.parametrize("qualifier", [" new license", " новая лицензия", " renewal license"])
+def test_a3_purchase_clause_does_not_hide_unavailable_identity(catalog, name, qualifier):
+    result = understand(name + qualifier, catalog)
+    assert result.entities == []
+    assert result.constraints["license_type"] == ("renewal" if "renewal" in qualifier else "new")

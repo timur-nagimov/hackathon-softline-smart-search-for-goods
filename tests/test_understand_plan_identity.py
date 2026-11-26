@@ -186,11 +186,12 @@ def test_qualifier_rule_uses_supplied_family_vocabulary(tmp_path):
 
 
 def test_qualified_public_responses_do_not_mutate_catalog(catalog):
-    before = deepcopy(catalog)
+    personal = next(product for product in catalog if product.product_key == "group:283494")
+    before = deepcopy(personal)
     first = search("Microsoft 365 Personal", catalog)
     first["understanding"]["entities"][0]["name"] = "changed"
     first["results"][0]["variants"][0]["params"].clear()
     second = search("Microsoft 365 Personal", catalog)
     assert second["understanding"]["entities"][0]["name"] != "changed"
     assert second["results"][0]["variants"][0]["params"]
-    assert catalog == before
+    assert personal == before

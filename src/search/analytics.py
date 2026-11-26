@@ -130,6 +130,13 @@ def _failure_section(metrics, splits, failures):
         "Недоступный сайт исключён из знаменателей; это не нулевая точность сайта.</p>")
     for dataset, split, data in splits:
         body += f"<h3>{_text(dataset)} / {_text(split)}: до и после</h3>"
+        site_counts = data["systems"].get("website", {}).get("aggregate", {}).get("counts", {})
+        body += (
+            f"<p>Покрытие сайта: наблюдалось {_text(site_counts.get('observed', 0))} "
+            f"из {_text(site_counts.get('queries', 'неизвестно'))} запросов; "
+            f"недоступно {_text(site_counts.get('unavailable', 'неизвестно'))}. "
+            "Вывод о превосходстве над сайтом требует не менее 100 реальных "
+            "test-снимков и сравнения на общем покрытии.</p>")
         rows, phenomena = [], []
         for system in SYSTEMS:
             result = data["systems"].get(system, {})
@@ -167,7 +174,7 @@ def _failure_section(metrics, splits, failures):
             if not record.get("observed"):
                 outcome = "Сравнение недоступно: фактической выдачи нет."
             elif record.get("recall_at_4") == 0:
-                outcome = "Цель отсутствует в первых четырёх релевантных кандидатах."
+                outcome = "Цель отсутствует в первых четырёх кандидатах без явных дополнений."
             elif record.get("hit_at_1") == 0:
                 outcome = "Первая позиция ошибочна; цель найдена в пределах top-4."
             elif record.get("hit_at_1") == 1:
@@ -239,8 +246,9 @@ def _financial_section(model):
         "восстановление и конверсия являются допущениями.</p>")
     body += _table(["Допущение / показатель", "Значение"], [
         ("Поисков в день (SPEC)", assumptions["searches_per_day"]),
-        ("Доля неудачных (SPEC)", assumptions["failure_rate"]),
-        ("Конверсия восстановленных (SPEC)", assumptions["conversion_range"]),
+        ("Доля неудачных (SPEC)", f"{assumptions['failure_rate']:.0%}"),
+        ("Конверсия восстановленных (SPEC)",
+         " … ".join(f"{value:.0%}" for value in assumptions["conversion_range"])),
         ("Горизонт, дней", assumptions["days"]),
         ("Всего цен вариантов", prices["total_count"]),
         ("Положительных цен", prices["known_count"]),

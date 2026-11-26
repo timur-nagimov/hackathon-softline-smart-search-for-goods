@@ -2,6 +2,7 @@
 
 import json
 import sqlite3
+from dataclasses import replace
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -253,3 +254,84 @@ def test_a2_original_optical_units_survive_negative_context(optical, sqlite, cam
     assert card["url"] == camera.findtext("url")
     assert card["price"] == float(camera.findtext("price"))
     assert "version" not in card["constraint_status"]
+
+
+@pytest.mark.parametrize("sqlite", [False, True])
+@pytest.mark.parametrize("marker", ["не", "без", "not", "without"])
+def test_a2_exact_source_negative_keeps_comma_bearing_identity(genuine, sqlite, marker):
+    products, index = genuine
+    negative = next(p for p in products
+                    if p.product_key == "url:https://store.softline.ru/iru/400899-68844/")
+    assert negative.name == "ПК IRU City 519 MT, 400899"
+    assert any(v.sku == "68844" for v in negative.variants)
+    query = f"AnyDesk {marker} {negative.name}"
+    response = search(query, products, index if sqlite else None, limit=30)
+    parsed = response["understanding"]
+    assert parsed["normalized"] == normalize(query)
+    assert parsed["intent"] == "product"
+    assert {e.get("product_key") for e in parsed["entities"]} == {"group:306539"}
+    assert parsed["constraints"]["excluded_entities"] == [{
+        "kind": "product", "target": negative.product_key,
+        "matched": f"{marker} {negative.name}",
+    }]
+    assert response["results"][0]["product_key"] == "group:306539"
+    assert negative.product_key not in {c["product_key"] for c in response["results"]}
+    assert len(response["results"]) >= 4
+
+
+@pytest.fixture(scope="module")
+def punctuated(neutral, tmp_path_factory):
+    products, _ = neutral
+    products = [replace(p, vendor=p.vendor.replace("Southwind Labs", "Southwind, Labs"),
+                        category_path=[c.replace("Archives", "Archives, records")
+                                       for c in p.category_path]) for p in products]
+    products.append(Product(product_key="group:punctuated", vendor="Eastwind Labs",
+                            name="Violet Editor, Series B; Revision C", variants=[
+                                Variant(sku="punctuated", name="Violet Editor, Series B; Revision C",
+                                        url="https://example.org/punctuated", price=200),
+                            ]))
+    index = tmp_path_factory.mktemp("negation-punctuated")
+    with sqlite3.connect(index / "search.sqlite3") as db:
+        db.execute("CREATE VIRTUAL TABLE products_fts USING fts5("
+                   "product_key UNINDEXED,name,vendor,aliases,category,description)")
+        db.executemany("INSERT INTO products_fts VALUES (?,?,?,?,?,?)", [
+            (p.product_key, p.name, p.vendor, "", " ".join(p.category_path), "") for p in products
+        ])
+    return products, index
+
+
+@pytest.mark.parametrize("sqlite", [False, True])
+@pytest.mark.parametrize("marker", ["не", "без", "not", "without"])
+@pytest.mark.parametrize(("name", "kind", "removed"), [
+    ("Violet Editor, Series B; Revision C", "product", {"group:punctuated"}),
+    ("Southwind, Labs", "vendor", {"group:neutral-1", "group:neutral-2"}),
+    ("Archives, records", "category", {"group:neutral-2", "group:neutral-3"}),
+])
+def test_a2_neutral_punctuation_resolves_longest_known_scope(
+    punctuated, sqlite, marker, name, kind, removed,
+):
+    products, index = punctuated
+    query = f"Quartz Editor version 5.0 2024 на 1.5 года для 10 пользователей {marker} {name}"
+    response = search(query, products, index if sqlite else None)
+    parsed = response["understanding"]
+    constraints = parsed["constraints"]
+    assert constraints["version"] == "5.0" and constraints["year"] == 2024
+    assert constraints["duration_months"] == 18 and constraints["users"] == 10
+    assert len(constraints["excluded_entities"]) == 1
+    exclusion = constraints["excluded_entities"][0]
+    assert exclusion["kind"] == kind and exclusion["matched"] == f"{marker} {name}"
+    assert {e.get("product_key") for e in parsed["entities"]} == {"group:neutral-0"}
+    assert response["results"][0]["product_key"] == "group:neutral-0"
+    assert {c["product_key"] for c in response["results"]} == {
+        p.product_key for p in products
+    } - removed
+
+
+def test_a2_comma_delimited_positive_and_multiple_negatives_stay_separate(neutral):
+    products, _ = neutral
+    response = search("Quartz Editor, without Violet Editor, without Amber Archive", products)
+    exclusions = response["understanding"]["constraints"]["excluded_entities"]
+    assert {e["target"] for e in exclusions} == {"group:neutral-1", "group:neutral-2"}
+    assert response["results"][0]["product_key"] == "group:neutral-0"
+    assert not {"group:neutral-1", "group:neutral-2"}.intersection(
+        c["product_key"] for c in response["results"])

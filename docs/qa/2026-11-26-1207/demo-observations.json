@@ -1,0 +1,464 @@
+{
+  "checked_head": "f4e5df38fe84da95470e3c95e1cf1777084bf7a2",
+  "started_at": "2026-11-26T12:12:32.284146+00:00",
+  "command": "bash scripts/demo.sh --host 127.0.0.1 --port 0",
+  "responses": [
+    {
+      "endpoint": "/search",
+      "query": "astra linux",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "Microsoft Office для дома и бизнеса",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "kaspersky small office security",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "крипто про csp 5.0",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "anydesk",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "кибер бэкап",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "сканер-вс",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "мтс",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "max patrol",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "365",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "антивирь",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "винда",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "офис",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "мдаемон",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "астра линукс",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "фыекф дштгч",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "каспер",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "крипто про",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "макс патрол",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "кибербэкап",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "анидеск",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "офис 365",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "р7 офис",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "мой офис",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "сервер",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "серверы",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "купить сервер",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "ПО для сервера",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "windows server",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "серверная лицензия",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "альт сервер",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "ноутбук",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "коммутатор",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "офис на 10 человек на линуксе",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "Продление КриптоПро CSP 5.0 на 17 устройств на 2 года",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "Microsoft Office 2024 для 3 пользователей",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "мicrosoft office",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "клавиатура USB",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "жжж-91827?!",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "рецепт торта",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "   ",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/search",
+      "query": "<script>alert(1)</script>",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/suggest",
+      "query": "аст",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/suggest",
+      "query": "фыек",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/suggest",
+      "query": "каспер",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/suggest",
+      "query": "криптоп",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/suggest",
+      "query": "мдае",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/suggest",
+      "query": "серв",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/suggest",
+      "query": "а",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/suggest",
+      "query": "",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "endpoint": "/suggest",
+      "query": "☃??",
+      "status": 404,
+      "content_type": "text/html;charset=utf-8",
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: Not Found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n"
+    },
+    {
+      "path": "/search",
+      "status": 404
+    },
+    {
+      "path": "/suggest",
+      "status": 404
+    },
+    {
+      "path": "/search?q=astra&q=linux",
+      "status": 404
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "01-landing-desktop.png",
+      "path": "/",
+      "status": 200,
+      "title": "Умный поиск Softline",
+      "text": "Умный поиск товаров Softline\n\nПрототип объяснимого поиска по каталогу программ и оборудования.\n\nСейчас доступна стартовая страница проекта. Поиск и каталог подключаются следующим этапом.\n\nСценарий демонстрации\n«сервер» — серверное оборудование.\n«винда», «антивирь», «фыекф дштгч» — понимание запроса и объяснение исправлений.\n«astra linux» — продукт, варианты лицензии и подтверждённые связи.\n\nПроверка проекта: bash scripts/check.sh",
+      "inputs": 0,
+      "buttons": 0
+    },
+    {
+      "file": "02-root-query-ignored.png",
+      "path": "/?q=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80",
+      "status": 200,
+      "title": "Умный поиск Softline",
+      "text": "Умный поиск товаров Softline\n\nПрототип объяснимого поиска по каталогу программ и оборудования.\n\nСейчас доступна стартовая страница проекта. Поиск и каталог подключаются следующим этапом.\n\nСценарий демонстрации\n«сервер» — серверное оборудование.\n«винда», «антивирь», «фыекф дштгч» — понимание запроса и объяснение исправлений.\n«astra linux» — продукт, варианты лицензии и подтверждённые связи.\n\nПроверка проекта: bash scripts/check.sh",
+      "inputs": 0,
+      "buttons": 0
+    },
+    {
+      "file": "03-search-server-404.png",
+      "path": "/search?q=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80",
+      "status": 404,
+      "title": "Error response",
+      "text": "Error response\n\nError code: 404\n\nMessage: Not Found.\n\nError code explanation: 404 - Nothing matches the given URI.",
+      "inputs": 0,
+      "buttons": 0
+    },
+    {
+      "file": "04-suggest-prefix-404.png",
+      "path": "/suggest?q=%D0%B0%D1%81%D1%82",
+      "status": 404,
+      "title": "Error response",
+      "text": "Error response\n\nError code: 404\n\nMessage: Not Found.\n\nError code explanation: 404 - Nothing matches the given URI.",
+      "inputs": 0,
+      "buttons": 0
+    },
+    {
+      "file": "05-search-empty-404.png",
+      "path": "/search?q=",
+      "status": 404,
+      "title": "Error response",
+      "text": "Error response\n\nError code: 404\n\nMessage: Not Found.\n\nError code explanation: 404 - Nothing matches the given URI.",
+      "inputs": 0,
+      "buttons": 0
+    },
+    {
+      "file": "06-search-invalid-404.png",
+      "path": "/search?q=%D0%B6%D0%B6%D0%B6-91827%3F%21",
+      "status": 404,
+      "title": "Error response",
+      "text": "Error response\n\nError code: 404\n\nMessage: Not Found.\n\nError code explanation: 404 - Nothing matches the given URI.",
+      "inputs": 0,
+      "buttons": 0
+    },
+    {
+      "file": "07-unknown-route-404.png",
+      "path": "/not-a-real-route",
+      "status": 404,
+      "title": "Error response",
+      "text": "Error response\n\nError code: 404\n\nMessage: Not Found.\n\nError code explanation: 404 - Nothing matches the given URI.",
+      "inputs": 0,
+      "buttons": 0
+    },
+    {
+      "file": "08-landing-mobile.png",
+      "path": "/",
+      "status": 200,
+      "title": "Умный поиск Softline",
+      "text": "Умный поиск товаров Softline\n\nПрототип объяснимого поиска по каталогу программ и оборудования.\n\nСейчас доступна стартовая страница проекта. Поиск и каталог подключаются следующим этапом.\n\nСценарий демонстрации\n«сервер» — серверное оборудование.\n«винда», «антивирь», «фыекф дштгч» — понимание запроса и объяснение исправлений.\n«astra linux» — продукт, варианты лицензии и подтверждённые связи.\n\nПроверка проекта: bash scripts/check.sh",
+      "inputs": 0,
+      "buttons": 0
+    }
+  ],
+  "startup": [
+    "Сценарий: сервер → винда → фыекф дштгч → astra linux",
+    "Демо: http://127.0.0.1:49423/"
+  ],
+  "server_log": "127.0.0.1 - - [26/Nov/2026 15:12:32] \"GET / HTTP/1.1\" 200 -\n127.0.0.1 - - [26/Nov/2026 15:12:33] \"GET /?q=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80 HTTP/1.1\" 200 -\n127.0.0.1 - - [26/Nov/2026 15:12:33] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:33] \"GET /search?q=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:34] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:34] \"GET /suggest?q=%D0%B0%D1%81%D1%82 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:34] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:34] \"GET /search?q= HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:35] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:35] \"GET /search?q=%D0%B6%D0%B6%D0%B6-91827%3F%21 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:36] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:36] \"GET /not-a-real-route HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:36] \"GET / HTTP/1.1\" 200 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=astra+linux HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=Microsoft+Office+%D0%B4%D0%BB%D1%8F+%D0%B4%D0%BE%D0%BC%D0%B0+%D0%B8+%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=kaspersky+small+office+security HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE+%D0%BF%D1%80%D0%BE+csp+5.0 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=anydesk HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D0%BA%D0%B8%D0%B1%D0%B5%D1%80+%D0%B1%D1%8D%D0%BA%D0%B0%D0%BF HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D0%B2%D1%81 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D0%BC%D1%82%D1%81 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=max+patrol HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=365 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%8C HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D0%B2%D0%B8%D0%BD%D0%B4%D0%B0 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D0%BE%D1%84%D0%B8%D1%81 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D0%BC%D0%B4%D0%B0%D0%B5%D0%BC%D0%BE%D0%BD HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D0%B0%D1%81%D1%82%D1%80%D0%B0+%D0%BB%D0%B8%D0%BD%D1%83%D0%BA%D1%81 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D1%84%D1%8B%D0%B5%D0%BA%D1%84+%D0%B4%D1%88%D1%82%D0%B3%D1%87 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D0%BA%D0%B0%D1%81%D0%BF%D0%B5%D1%80 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE+%D0%BF%D1%80%D0%BE HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D0%BC%D0%B0%D0%BA%D1%81+%D0%BF%D0%B0%D1%82%D1%80%D0%BE%D0%BB HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D0%BA%D0%B8%D0%B1%D0%B5%D1%80%D0%B1%D1%8D%D0%BA%D0%B0%D0%BF HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D0%B0%D0%BD%D0%B8%D0%B4%D0%B5%D1%81%D0%BA HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D0%BE%D1%84%D0%B8%D1%81+365 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D1%807+%D0%BE%D1%84%D0%B8%D1%81 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D0%BC%D0%BE%D0%B9+%D0%BE%D1%84%D0%B8%D1%81 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D1%8B HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D0%9F%D0%9E+%D0%B4%D0%BB%D1%8F+%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D0%B0 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=windows+server HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D0%BD%D0%B0%D1%8F+%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D0%B0%D0%BB%D1%8C%D1%82+%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D0%BD%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D0%BA%D0%BE%D0%BC%D0%BC%D1%83%D1%82%D0%B0%D1%82%D0%BE%D1%80 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D0%BE%D1%84%D0%B8%D1%81+%D0%BD%D0%B0+10+%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA+%D0%BD%D0%B0+%D0%BB%D0%B8%D0%BD%D1%83%D0%BA%D1%81%D0%B5 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D0%9F%D1%80%D0%BE%D0%B4%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5+%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%9F%D1%80%D0%BE+CSP+5.0+%D0%BD%D0%B0+17+%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2+%D0%BD%D0%B0+2+%D0%B3%D0%BE%D0%B4%D0%B0 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=Microsoft+Office+2024+%D0%B4%D0%BB%D1%8F+3+%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D0%B5%D0%B9 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D0%BCicrosoft+office HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D0%BA%D0%BB%D0%B0%D0%B2%D0%B8%D0%B0%D1%82%D1%83%D1%80%D0%B0+USB HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D0%B6%D0%B6%D0%B6-91827%3F%21 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%D1%80%D0%B5%D1%86%D0%B5%D0%BF%D1%82+%D1%82%D0%BE%D1%80%D1%82%D0%B0 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q= HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=+++ HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /suggest?q=%D0%B0%D1%81%D1%82 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /suggest?q=%D1%84%D1%8B%D0%B5%D0%BA HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /suggest?q=%D0%BA%D0%B0%D1%81%D0%BF%D0%B5%D1%80 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /suggest?q=%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%BF HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /suggest?q=%D0%BC%D0%B4%D0%B0%D0%B5 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /suggest?q=%D1%81%D0%B5%D1%80%D0%B2 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /suggest?q=%D0%B0 HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /suggest?q= HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /suggest?q=%E2%98%83%3F%3F HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /suggest HTTP/1.1\" 404 -\n127.0.0.1 - - [26/Nov/2026 15:12:37] code 404, message Not Found\n127.0.0.1 - - [26/Nov/2026 15:12:37] \"GET /search?q=astra&q=linux HTTP/1.1\" 404 -\n",
+  "server_exit": 143,
+  "finished_at": "2026-11-26T12:12:37.306806+00:00"
+}

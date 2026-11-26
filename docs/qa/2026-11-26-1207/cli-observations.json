@@ -1,0 +1,150 @@
+{
+  "checked_head": "f4e5df38fe84da95470e3c95e1cf1777084bf7a2",
+  "commands": [
+    {
+      "command": [
+        "bash",
+        "scripts/install.sh"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Resolved 32 packages in 2ms\nChecked 31 packages in 9ms\n"
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/demo.sh",
+        "--smoke"
+      ],
+      "exit": 0,
+      "stdout": "Сценарий: сервер → винда → фыекф дштгч → astra linux\nHTTP/1.0 200 OK\nContent-Type: text/html; charset=utf-8\nContent-Length: 1329\n\n<!doctype html>\n<html lang=\"ru\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Умный поиск Softline</title>\n<style>\nbody {font: 18px/1.6 system-ui,sans-serif; max-width: 780px; margin: 8vh auto; padding: 24px;\n      color: #162b48; background: #f5f8fc}\nmain {background: white; padding: 32px; border-radius: 18px}\nh1 {line-height: 1.2} code {background: #edf2f8; padding: 3px 6px}\n</style>\n<main>\n<h1>Умный поиск товаров Softline</h1>\n<p>Прототип объяснимого поиска по каталогу программ и оборудования.</p>\n<p>Сейчас доступна стартовая страница проекта. Поиск и каталог подключаются следующим этапом.</p>\n<h2>Сценарий демонстрации</h2>\n<ol>\n<li>«сервер» — серверное оборудование.</li>\n<li>«винда», «антивирь», «фыекф дштгч» — понимание запроса и объяснение исправлений.</li>\n<li>«astra linux» — продукт, варианты лицензии и подтверждённые связи.</li>\n</ol>\n<p>Проверка проекта: <code>bash scripts/check.sh</code></p>\n</main>\n</html>\n\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/demo.sh",
+        "--port",
+        "not-a-port"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "usage: demo [-h] [--smoke] [--host HOST] [--port PORT]\ndemo: error: argument --port: invalid int value: 'not-a-port'\n"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "-m",
+        "search.build",
+        "tests/fixtures/feed_sample.xml"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1027-e2-a1/.venv/bin/python: No module named search.build\n"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "-m",
+        "search.eval",
+        "--split",
+        "test"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1027-e2-a1/.venv/bin/python: No module named search.eval\n"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "-m",
+        "search.bench"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1027-e2-a1/.venv/bin/python: No module named search.bench\n"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "-m",
+        "search.analytics"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1027-e2-a1/.venv/bin/python: No module named search.analytics\n"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "scripts/make_fixture.py",
+        "--validate",
+        "tests/fixtures/feed_sample.xml"
+      ],
+      "exit": 0,
+      "stdout": "(337, 2263)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "scripts/import_baseline.py",
+        "--help"
+      ],
+      "exit": 0,
+      "stdout": "usage: import_baseline.py [-h] --query QUERY --source-url SOURCE_URL\n                          --fetched-at FETCHED_AT --saved-by SAVED_BY\n                          [--cache CACHE] [--catalog CATALOG]\n                          path\n\nImport genuine manually saved HTML/JSON without making network requests.\n\npositional arguments:\n  path\n\noptions:\n  -h, --help            show this help message and exit\n  --query QUERY\n  --source-url SOURCE_URL\n  --fetched-at FETCHED_AT\n  --saved-by SAVED_BY\n  --cache CACHE\n  --catalog CATALOG     products.json for unique exact-name mapping\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-sync",
+        "python",
+        "scripts/capture_baseline.py",
+        "--help"
+      ],
+      "exit": 0,
+      "stdout": "usage: capture_baseline.py [-h] (--query QUERY | --queries QUERIES)\n                           [--cache CACHE] [--catalog CATALOG]\n\nRobots-gated, dated website baseline. Unavailable is never an empty result.\n\noptions:\n  -h, --help         show this help message and exit\n  --query QUERY\n  --queries QUERIES  frozen CSV; only split=test rows\n  --cache CACHE\n  --catalog CATALOG  products.json for unique exact-name mapping\n",
+      "stderr": ""
+    }
+  ],
+  "facts": {
+    "fixture_sha256": "33f98a92f94d4fa871f8dc2ee99bbfda8f709eef32926c0d96cf9b1c2c99f678",
+    "fixture_bytes": 4213999,
+    "fixture_offers": 2263,
+    "fixture_categories": 337,
+    "manifest_fixture_sha256": "33f98a92f94d4fa871f8dc2ee99bbfda8f709eef32926c0d96cf9b1c2c99f678",
+    "corpus_rows": 635,
+    "corpus_splits": {
+      "dev": 466,
+      "test": 169
+    },
+    "corpus_sha256": "c8f7c5f369a0f205c0f1249d47795555e2fd85c5c251f5383abcd9296884239c"
+  }
+}

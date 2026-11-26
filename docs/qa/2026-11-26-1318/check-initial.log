@@ -1,0 +1,39 @@
+All checks passed!
+============================= test session starts ==============================
+platform darwin -- Python 3.15.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1075-e2-a1
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 639 items
+
+tests/fixtures/baseline_imported/test_acquisition_audit.py ...           [  0%]
+tests/test_alias_data.py ..............................................  [  7%]
+tests/test_badges.py ................................................... [ 15%]
+........................................................                 [ 24%]
+tests/test_baseline_capture.py .......................................   [ 30%]
+tests/test_bench.py ........                                             [ 31%]
+tests/test_build.py .......                                              [ 32%]
+tests/test_catalog_audit.py ....                                         [ 33%]
+tests/test_challenge_corpus.py ..........                                [ 35%]
+tests/test_commercial_evidence.py .............................          [ 39%]
+tests/test_effect.py ..........................................          [ 46%]
+tests/test_eval_corpus.py ........................                       [ 49%]
+tests/test_feed.py ..........                                            [ 51%]
+tests/test_fixture_integrity.py ...........                              [ 53%]
+tests/test_fixture_tools.py .........                                    [ 54%]
+tests/test_index_fidelity.py ........                                    [ 55%]
+tests/test_metrics.py .................................................. [ 63%]
+..........................                                               [ 67%]
+tests/test_normalize.py ........                                         [ 69%]
+tests/test_normalize_invariants.py ...................................   [ 74%]
+tests/test_recommend.py ..............................                   [ 79%]
+tests/test_relation_data.py ......                                       [ 80%]
+tests/test_skeleton.py .........................                         [ 84%]
+tests/test_suggest.py ...................                                [ 87%]
+tests/test_suggest_snapshot_isolation.py ..........                      [ 88%]
+tests/test_understand.py ............................................... [ 95%]
+........................                                                 [ 99%]
+tests/test_web_ui.py ..                                                  [100%]
+
+============================= 639 passed in 20.05s =============================

@@ -34,9 +34,14 @@ def test_genuine_card_categories_and_variant_params_do_not_change_catalog(produc
     assert recommend("workplace audit", products, ["group:286676"], now=NOW) == expected
 
 
-def test_genuine_workplace_template_edits_leave_siblings_and_later_calls_unchanged(products):
+def test_genuine_workplace_template_edits_leave_siblings_and_later_calls_unchanged(
+    products, monkeypatch
+):
     path = ROOT / "knowledge/relations.yaml"
     persisted = path.read_bytes()
+    data = yaml.safe_load(persisted)
+    knowledge_before = deepcopy(data)
+    monkeypatch.setattr("search.recommend._load", lambda directory: data)
     cards = recommend("workplace audit", products, ["group:286676"], now=NOW)
     expected = deepcopy(cards)
     assert len(cards) >= 3
@@ -47,6 +52,7 @@ def test_genuine_workplace_template_edits_leave_siblings_and_later_calls_unchang
     cards[edited]["task_templates"][0]["entry_ids"].append("caller-edit")
     assert cards[:edited] + cards[edited + 1 :] == expected[:edited] + expected[edited + 1 :]
     assert recommend("workplace audit", products, ["group:286676"], now=NOW) == expected
+    assert data == knowledge_before
     assert path.read_bytes() == persisted
 
 
@@ -85,5 +91,19 @@ def test_nested_loaded_evidence_is_isolated(products, monkeypatch):
     assert cards
     cards[0]["provenance"]["audit_metadata"]["notes"].append("caller-edit")
     assert data == original
+    assert cards[1:] == expected[1:]
+    assert recommend("astra linux", products, ["group:121231"], now=NOW) == expected
+
+
+def test_synthetic_nested_badge_evidence_is_owned_by_each_card(products, monkeypatch):
+    """Inject a shared synthetic badge to check the card assembly boundary."""
+    badges = [{"conditions": {"notes": ["synthetic badge evidence"]}}]
+    before = deepcopy(badges)
+    monkeypatch.setattr("search.recommend.load_badges", lambda *args, **kwargs: badges)
+    cards = recommend("astra linux", products, ["group:121231"], now=NOW)
+    expected = deepcopy(cards)
+    assert len(cards) >= 3
+    cards[0]["badges"][0]["conditions"]["notes"].append("caller-edit")
+    assert badges == before
     assert cards[1:] == expected[1:]
     assert recommend("astra linux", products, ["group:121231"], now=NOW) == expected

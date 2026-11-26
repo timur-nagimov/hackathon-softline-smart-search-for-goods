@@ -97,3 +97,14 @@ regression verifies rejection rather than silently scoring a false zero.
 No missing genuine evidence was supplied by these controls. HTML selectors
 remain unverified against a genuine saved search page, and this audit does not
 close the website baseline cohort or screenshot acquisition gaps.
+
+## Handoff validation
+
+Merged `origin/main` at `4924966`, reviewed the complete two-file diff, and ran
+`bash scripts/check.sh`: ruff passed; pytest reported **717 passed, 8 failed**
+in 23.99 seconds. All failures are the strict cache-integrity cases above.
+No test was skipped, suppressed, or weakened. The lead assigned the application
+fix to **T-1093**, which owns the capture script. After that reviewed fix merges,
+merge main again, rerun this audit suite and the full check, and record the
+verified result here before submission. A1 remains blocked on that owner fix;
+A2 has concrete public-entry reproductions and explicitly synthetic controls.

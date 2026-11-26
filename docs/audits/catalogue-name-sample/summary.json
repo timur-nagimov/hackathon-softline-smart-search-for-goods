@@ -1,0 +1,23 @@
+{
+  "population": 12538,
+  "selected": 70,
+  "observed": 70,
+  "self_hit1": 69,
+  "self_recall4": 69,
+  "selected_collision_rows": 1,
+  "catalogue_exact_name_collision_groups": 584,
+  "catalogue_exact_name_collision_products": 1352,
+  "relevant_top4_card_count": 70,
+  "relevant_top4_count_distribution": {
+    "1": 70
+  },
+  "unknown_intent": 0,
+  "self_requirement_status_counts": {
+    "match": 2
+  },
+  "all_top4_requirement_status_counts": {
+    "match": 2,
+    "unknown": 6
+  },
+  "self_no_parsed_requirements": 67
+}

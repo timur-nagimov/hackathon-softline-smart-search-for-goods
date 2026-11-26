@@ -50,10 +50,13 @@ def test_a1_synthetic_transliteration_preserves_numeric_tokens(query):
         assert [token for token in result.split() if token[0].isdigit()] == expected
 
 
-@pytest.mark.parametrize("query", ["СЕРВЕРОВ NAS 12.03.004", "ЛИЦЕНЗИЯМИ SSD 2027"])
-def test_a1_synthetic_morphology_preserves_non_russian_tokens(query):
+@pytest.mark.parametrize(
+    ("query", "noun"),
+    [("СЕРВЕРОВ NAS 12.03.004", "сервер"), ("ЛИЦЕНЗИЯМИ SSD 2027", "лицензия")],
+)
+def test_a1_synthetic_morphology_preserves_non_russian_tokens(query, noun):
     result = lemmas(query).split()
-    assert result[0] in {"сервер", "лицензия"}
+    assert result[0] == noun
     assert result[1:] == normalize(query).split()[1:]
     assert lemma("NAS12") == "NAS12"
     assert lemma("12.03.004") == "12.03.004"

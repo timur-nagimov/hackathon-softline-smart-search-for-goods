@@ -101,8 +101,9 @@ Focused public-function/fixture entry point:
 uv run --offline --no-sync pytest -q tests/test_normalize_invariants.py
 ```
 
-Result: **35 passed**. The D1 one-shot above reproduces both failures. Final
-whole-project check and main-merge evidence are recorded with the submission.
+Result: **35 passed**. The D1 one-shot above reproduces both failures.
+`git fetch origin main` and `git merge origin/main` reported already up to date.
+`bash scripts/check.sh` passed ruff and all **629 tests**.
 
 Remaining integration work: the normalization owner must preserve attached
 version tokens and add the corresponding desired-result regression with the fix.

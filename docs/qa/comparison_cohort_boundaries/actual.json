@@ -14,10 +14,10 @@
         "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/.venv/bin/python",
         "-m",
         "search.compare_reports",
-        "comparable-reordered/SYNTHETIC before.json",
-        "comparable-reordered/SYNTHETIC after.json",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/docs/qa/comparison_cohort_boundaries/comparable-reordered/SYNTHETIC before.json",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/docs/qa/comparison_cohort_boundaries/comparable-reordered/SYNTHETIC after.json",
         "--output",
-        "comparable-reordered/comparison.md"
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/docs/qa/comparison_cohort_boundaries/comparable-reordered/comparison.md"
       ],
       "returncode": 0,
       "stdout": "",
@@ -213,10 +213,10 @@
         "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/.venv/bin/python",
         "-m",
         "search.compare_reports",
-        "coherent-split-move/SYNTHETIC before.json",
-        "coherent-split-move/SYNTHETIC after.json",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/docs/qa/comparison_cohort_boundaries/coherent-split-move/SYNTHETIC before.json",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/docs/qa/comparison_cohort_boundaries/coherent-split-move/SYNTHETIC after.json",
         "--output",
-        "coherent-split-move/comparison.md"
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/docs/qa/comparison_cohort_boundaries/coherent-split-move/comparison.md"
       ],
       "returncode": 1,
       "stdout": "",
@@ -243,10 +243,10 @@
         "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/.venv/bin/python",
         "-m",
         "search.compare_reports",
-        "corpus-substitution/SYNTHETIC before.json",
-        "corpus-substitution/SYNTHETIC after.json",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/docs/qa/comparison_cohort_boundaries/corpus-substitution/SYNTHETIC before.json",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/docs/qa/comparison_cohort_boundaries/corpus-substitution/SYNTHETIC after.json",
         "--output",
-        "corpus-substitution/comparison.md"
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/docs/qa/comparison_cohort_boundaries/corpus-substitution/comparison.md"
       ],
       "returncode": 1,
       "stdout": "",
@@ -273,10 +273,10 @@
         "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/.venv/bin/python",
         "-m",
         "search.compare_reports",
-        "equal-population-catalogue/SYNTHETIC before.json",
-        "equal-population-catalogue/SYNTHETIC after.json",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/docs/qa/comparison_cohort_boundaries/equal-population-catalogue/SYNTHETIC before.json",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/docs/qa/comparison_cohort_boundaries/equal-population-catalogue/SYNTHETIC after.json",
         "--output",
-        "equal-population-catalogue/comparison.md"
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/docs/qa/comparison_cohort_boundaries/equal-population-catalogue/comparison.md"
       ],
       "returncode": 1,
       "stdout": "",
@@ -303,10 +303,10 @@
         "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/.venv/bin/python",
         "-m",
         "search.compare_reports",
-        "source-snapshot-only/SYNTHETIC before.json",
-        "source-snapshot-only/SYNTHETIC after.json",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/docs/qa/comparison_cohort_boundaries/source-snapshot-only/SYNTHETIC before.json",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/docs/qa/comparison_cohort_boundaries/source-snapshot-only/SYNTHETIC after.json",
         "--output",
-        "source-snapshot-only/comparison.md"
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/docs/qa/comparison_cohort_boundaries/source-snapshot-only/comparison.md"
       ],
       "returncode": 1,
       "stdout": "",
@@ -333,10 +333,10 @@
         "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/.venv/bin/python",
         "-m",
         "search.compare_reports",
-        "delimiter-field-collision/SYNTHETIC before.json",
-        "delimiter-field-collision/SYNTHETIC after.json",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/docs/qa/comparison_cohort_boundaries/delimiter-field-collision/SYNTHETIC before.json",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/docs/qa/comparison_cohort_boundaries/delimiter-field-collision/SYNTHETIC after.json",
         "--output",
-        "delimiter-field-collision/comparison.md"
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/docs/qa/comparison_cohort_boundaries/delimiter-field-collision/comparison.md"
       ],
       "returncode": 1,
       "stdout": "",
@@ -363,10 +363,10 @@
         "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/.venv/bin/python",
         "-m",
         "search.compare_reports",
-        "omitted-per-query/SYNTHETIC before.json",
-        "omitted-per-query/SYNTHETIC after.json",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/docs/qa/comparison_cohort_boundaries/omitted-per-query/SYNTHETIC before.json",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/docs/qa/comparison_cohort_boundaries/omitted-per-query/SYNTHETIC after.json",
         "--output",
-        "omitted-per-query/comparison.md"
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/docs/qa/comparison_cohort_boundaries/omitted-per-query/comparison.md"
       ],
       "returncode": 1,
       "stdout": "",
@@ -393,10 +393,10 @@
         "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/.venv/bin/python",
         "-m",
         "search.compare_reports",
-        "omitted-aggregate/SYNTHETIC before.json",
-        "omitted-aggregate/SYNTHETIC after.json",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/docs/qa/comparison_cohort_boundaries/omitted-aggregate/SYNTHETIC before.json",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/docs/qa/comparison_cohort_boundaries/omitted-aggregate/SYNTHETIC after.json",
         "--output",
-        "omitted-aggregate/comparison.md"
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/docs/qa/comparison_cohort_boundaries/omitted-aggregate/comparison.md"
       ],
       "returncode": 1,
       "stdout": "",
@@ -423,10 +423,10 @@
         "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/.venv/bin/python",
         "-m",
         "search.compare_reports",
-        "omitted-denominator/SYNTHETIC before.json",
-        "omitted-denominator/SYNTHETIC after.json",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/docs/qa/comparison_cohort_boundaries/omitted-denominator/SYNTHETIC before.json",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/docs/qa/comparison_cohort_boundaries/omitted-denominator/SYNTHETIC after.json",
         "--output",
-        "omitted-denominator/comparison.md"
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/docs/qa/comparison_cohort_boundaries/omitted-denominator/comparison.md"
       ],
       "returncode": 1,
       "stdout": "",
@@ -453,10 +453,10 @@
         "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/.venv/bin/python",
         "-m",
         "search.compare_reports",
-        "omitted-coverage/SYNTHETIC before.json",
-        "omitted-coverage/SYNTHETIC after.json",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/docs/qa/comparison_cohort_boundaries/omitted-coverage/SYNTHETIC before.json",
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/docs/qa/comparison_cohort_boundaries/omitted-coverage/SYNTHETIC after.json",
         "--output",
-        "omitted-coverage/comparison.md"
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/docs/qa/comparison_cohort_boundaries/omitted-coverage/comparison.md"
       ],
       "returncode": 1,
       "stdout": "",

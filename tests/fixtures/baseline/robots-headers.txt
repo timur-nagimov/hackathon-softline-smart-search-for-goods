@@ -1,0 +1,10 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Thu, 26 Nov 2026 11:53:55 GMT
+Content-Type: text/plain; charset=utf-8
+Content-Length: 12107
+Connection: keep-alive
+Last-Modified: Mon, 22 Jun 2026 15:55:46 GMT
+ETag: "6a395b02-2f4b"
+Strict-Transport-Security: max-age=15768000
+Accept-Ranges: bytes

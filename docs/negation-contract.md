@@ -97,6 +97,49 @@ added optical evidence/tests without changing the runtime inputs. T-1325 owns
 independent final archive preservation in `docs/negation-response-evidence/`;
 producer originals remain available until its verified acknowledgement.
 
+### Closed corrected measurement
+
+The corrected capture exited successfully on tree `68e830f` with production code
+`82e54ce`. A separate streaming reader reopened every complete before/after
+response and verified all per-response, archive, source and runtime hashes.
+All **24 source controls pass**, using synthetic query clauses over genuine
+catalogue products; they are not observed customer queries or website results.
+
+Of **466 DEV response pairs, 465 are identical**. On
+`q-de9f8547da2e624e`, only `/understanding/sources` and `/results/0/sources`
+change: the unused alias provenance row is absent when the existing whole-name
+typo rule directly identifies the catalogue product. Ranking, scores, selected
+SKU, source price/URL and constraints are unchanged. Both complete bodies are
+retained. All official aggregate objects, counts, denominators and coverage
+objects are exactly equal, with no quality regression:
+
+| Metric | Before = after | Denominator |
+| --- | --- | --- |
+| Hit@1 | 0.9586956521739131 | 460 |
+| Recall@4 | 0.9652173913043478 | 460 |
+| nDCG@10 | 0.9671539574701183 | 457 |
+| MRR | 0.9615424430641821 | 460 |
+| Empty rate | 0.0 | 466 |
+| Four-card rate | 1.0 | 466 |
+| Intent accuracy | 0.924892703862661 | 466 |
+
+Frozen query/split/label files and all four original source hashes were checked
+unchanged before and after capture. No held-out measurement or tuning occurred.
+The closed original artifacts were announced independently to T-1325 and the
+lead in messages #3024/#3025, before consumer copying:
+
+| Artifact under `data/negation/` | Bytes | Original SHA-256 |
+| --- | ---: | --- |
+| before-dev.jsonl.gz | 16644716 | 9565004143216edea52aabc37341bf50854692e15ac578a16d8b7257d28edcc2 |
+| after-dev.jsonl.gz | 16644376 | 28340ad5b4645a80f8594220bb736f0e71cf49fcf91a8c11fda7be3f035f0a71 |
+| controls.json.gz | 1463429 | 23a44f0be8515733b2aa27b31c5f52c8cea9e75d4738fce3b5a65d82684430cd |
+| comparison.json | 110107 | bcdf113b9ae78e5e7d56500333e779f9d5c7ce52cecd39c0d4b0ff119219b485 |
+| capture.py | 6719 | 07ec805edc922436a316195de9a28d58d9aed5deefa8c864b2169fb55335c069 |
+| verify.py | 2054 | 92852c6a9b42618284d7a7c306c0587a4a1be212c8500b209a12c9400c5b6535 |
+| before_understand.py | 54537 | 517c62fc9ea81a1af23a158920b0399bb86410cd56634d2e3dfd59a1ec3c6997 |
+| before_rank.py | 32057 | f42fc2de5c704fbc2ad6fe90efbe56f1a7a83a282af64e774b6b715f1080d778 |
+| verified/expected.json | 364 | 9444f74211912a850e53b74d4190abfb0cd8c8513a84c8aa92dc89d28c4ae4fc |
+
 ## Reproduce the paired capture
 
 After the verified data handoff, retain reviewed baseline modules with

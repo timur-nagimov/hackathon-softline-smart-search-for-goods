@@ -1893,3 +1893,29 @@ canonical check passed.
 gap: T-1315 must reject present corrupt/missing-schema FTS at startup and update only the
 invalid-present-FTS timing assertions after this task merges. It must preserve the dated
 report and all other isolation/read-only/source assertions (lead #2902).
+
+## Resumed integration validation
+
+On 2026-11-26 UTC, attempt T-1302-e2-a3 resumed on `nagimov-timur-x`
+(R1001), checkout `/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1302-e2-a3`.
+The previous submission was refused after its runner check timed out; the earlier
+4,516-test success above remains evidence only for its original revision. Lead #3465
+cleared the global main gate and permitted integration and focused verification.
+
+- `git fetch origin main` and `git merge origin/main`: exit 0; integrated main
+  `c69a82b` in merge `7fa0302c8a33796a29aae878da8e496c5e05f4e9` without conflicts.
+- `uv run --offline --no-sync pytest -q tests/test_audit_index_readonly.py`:
+  exit 0, `12 passed, 1 warning in 12.11s`. The warning remains the existing
+  Starlette/httpx TestClient deprecation. These are the unchanged public-entry-point
+  regressions, including the recorded damaged-FTS behavior awaiting T-1315.
+- Runtime: Python 3.15.0, macOS 26.6.2 arm64, SQLite 3.54.1;
+  `uv 0.13.8 (3d97a6aad 2026-11-12 aarch64-apple-darwin)`.
+- A one-shot Python integrity check parsed the original fenced evidence JSON,
+  confirmed all 12 recorded `files_unchanged` flags and matched the exact current
+  test and fixture SHA-256 values to the original independent evidence above.
+- `git diff --check`: exit 0. Only the two assigned audit paths differ from main.
+  No test, source, frozen label or historical observation was changed.
+
+Full canonical validation on this integrated revision requires the lead's serial
+R1001 runner admission, requested in #3481; the focused result alone does not
+establish A2's full-check requirement.

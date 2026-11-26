@@ -1,0 +1,9 @@
+{
+  "revision": "4bd408a818fe3be4157c7591b8f8bf0658c4857a",
+  "receipt": "Normal Git objects on R1002, independently checked against lead #4302 and broker #4284-4291/#4304 pins",
+  "files": [
+    {"original_path": "src/search/families.py", "archive": "reviewed_source.py.txt", "bytes": 5030, "sha256": "9201ab4365e69c10d9243b8f3d803c48245f3441d02086a8d1e3d44632ef01d9"},
+    {"original_path": "tests/test_hardware_family_identity.py", "archive": "author_tests.py.txt", "bytes": 14595, "sha256": "48e93834b15e2599fdf8b4f33d9e0cccb58da5caf96d9ebca6065e5806b0a1b6"},
+    {"original_path": "docs/hardware-family-identity.md", "archive": "author_interface.md.txt", "bytes": 5342, "sha256": "edb98e9135099f10c7f282b555315944efe01d9a4186236bcb6ed854b10d1588"}
+  ]
+}

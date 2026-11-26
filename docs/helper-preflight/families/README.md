@@ -27,7 +27,7 @@ and the first `Тип продукта` for product type. Thus a plausible publi
 input can contain additional contradictory raw evidence even when the product's
 display vendor/type is well formed. A first-value-only interpretation must not
 silently promote such contradictory evidence to proof. This is a review
-expectation, not a finding about the unavailable helper.
+expectation, not by itself a finding about the helper.
 
 The adversarial review will compare the author's original tests before selecting
 new cases. Boundaries to examine include repeated raw vendor/model/series/type
@@ -44,6 +44,12 @@ The normal local origin had no published matching T-1377 branch. Lead-pinned
 lossless transfer of helper, original tests and documentation was requested in
 agflow message #3957. No helper was reconstructed or read from a live workspace.
 
-Execution and the final verdict await receipt and independent size/SHA-256
-verification of the exact source bytes. Canonical `bash scripts/check.sh` also
-requires actual-runner serial admission before eventual submission.
+On resumption, actual runner `10.211.59.139-vpn.dhcp.yndx.net` (R1002) has
+the exact Git object. All three archives in `manifest.json` were independently
+verified against the lead/broker pins (#4302, #4284–4291, #4304) before execution.
+The helper was read with normal `git show`; original tests/docs arrived as
+lossless base64 chunks. Helper: 5030 bytes, SHA-256
+`9201ab4365e69c10d9243b8f3d803c48245f3441d02086a8d1e3d44632ef01d9`.
+Original tests and interface docs remain inert `.txt` references for novelty and
+grammar review. No author workspace lifetime is required. Canonical
+`bash scripts/check.sh` requires actual-runner serial admission before submission.

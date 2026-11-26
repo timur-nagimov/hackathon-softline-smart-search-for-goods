@@ -107,9 +107,21 @@ that requirement explicitly. This was not a product failure or a relaxed check.
 ## Validation record
 
 - Focused run: 12 passed in 1.54s before the additional range assertions.
-- Final focused transcript run: pending.
+- Final focused transcript run on `6057ae1ea59cfacc1eb2f96c5ccdb97394310546`:
+  `HTTP_AUDIT_RECORD=1 PYTHONHASHSEED=0 uv run --offline --no-sync pytest -q tests/test_audit_http_cache.py`
+  exited 0; 12 passed, one existing deprecation warning, in 4.11s (Python 3.14.7).
+  Independent transcript verification checked revision/test/feed hashes, all 41 HTTP
+  objects, all 20 recorded whole search variant rows against source models or the
+  explicitly stated synthetic changes, and all recorded asset body hashes/lengths.
+  Status counts: 31 HTTP 200, two 206, three 404, four 422, one injected 500.
 - Canonical unfiltered `bash scripts/check.sh`: pending.
-- Merge of origin/main and final whole diff review: pending.
+- Merged origin/main `955b45e63fa8896894d4091d3faa5596225176c8` as
+  `6057ae1ea59cfacc1eb2f96c5ccdb97394310546`. Whole owned test/report diff reviewed;
+  only the two assigned paths differ from main. No production or shared wiring changes.
+- Restart continuity: the earlier check sessions and temporary logs did not survive.
+  The first launch in this checkout could not spawn pytest/ruff because dependencies
+  were absent. `bash scripts/install.sh` restored the committed lock successfully;
+  neither failed launch is represented as a passing check.
 
 The installed Starlette emits an existing httpx TestClient deprecation warning.
 The tests use the project's committed dependencies and do not suppress it.
@@ -119,9 +131,9 @@ The tests use the project's committed dependencies and do not suppress it.
 ```json
 {
   "metadata": {
-    "revision": "b5491838f1b46bcaf8de5e9c1a0713d51696821c",
-    "utc": "2026-11-26T19:45:22.005850+00:00",
-    "python": "3.15.0",
+    "revision": "6057ae1ea59cfacc1eb2f96c5ccdb97394310546",
+    "utc": "2026-11-26T20:07:46.790055+00:00",
+    "python": "3.14.7",
     "fastapi": "0.165.0",
     "starlette": "1.10.0",
     "httpx": "0.28.1",
@@ -1101,8 +1113,8 @@ The tests use the project's committed dependencies and do not suppress it.
         "content-type": "text/javascript; charset=utf-8",
         "accept-ranges": "bytes",
         "content-length": "26050",
-        "last-modified": "Thu, 26 Nov 2026 19:39:35 GMT",
-        "etag": "\"1674443e88ce8c96ab42b5e10e0311d1\""
+        "last-modified": "Thu, 26 Nov 2026 20:06:40 GMT",
+        "etag": "\"1d130f09b5d73da3f6b08fdd9c672931\""
       },
       "body": {
         "text": null,
@@ -1115,15 +1127,15 @@ The tests use the project's committed dependencies and do not suppress it.
       "path": "/app.js",
       "params": null,
       "request_headers": {
-        "If-None-Match": "\"1674443e88ce8c96ab42b5e10e0311d1\""
+        "If-None-Match": "\"1d130f09b5d73da3f6b08fdd9c672931\""
       },
       "status": 200,
       "headers": {
         "content-type": "text/javascript; charset=utf-8",
         "accept-ranges": "bytes",
         "content-length": "26050",
-        "last-modified": "Thu, 26 Nov 2026 19:39:35 GMT",
-        "etag": "\"1674443e88ce8c96ab42b5e10e0311d1\""
+        "last-modified": "Thu, 26 Nov 2026 20:06:40 GMT",
+        "etag": "\"1d130f09b5d73da3f6b08fdd9c672931\""
       },
       "body": {
         "text": null,
@@ -1143,8 +1155,8 @@ The tests use the project's committed dependencies and do not suppress it.
         "content-type": "text/javascript; charset=utf-8",
         "accept-ranges": "bytes",
         "content-length": "26050",
-        "last-modified": "Thu, 26 Nov 2026 19:39:35 GMT",
-        "etag": "\"1674443e88ce8c96ab42b5e10e0311d1\""
+        "last-modified": "Thu, 26 Nov 2026 20:06:40 GMT",
+        "etag": "\"1d130f09b5d73da3f6b08fdd9c672931\""
       },
       "body": {
         "text": null,
@@ -1157,15 +1169,15 @@ The tests use the project's committed dependencies and do not suppress it.
       "path": "/app.js",
       "params": null,
       "request_headers": {
-        "If-Modified-Since": "Thu, 26 Nov 2026 19:39:35 GMT"
+        "If-Modified-Since": "Thu, 26 Nov 2026 20:06:40 GMT"
       },
       "status": 200,
       "headers": {
         "content-type": "text/javascript; charset=utf-8",
         "accept-ranges": "bytes",
         "content-length": "26050",
-        "last-modified": "Thu, 26 Nov 2026 19:39:35 GMT",
-        "etag": "\"1674443e88ce8c96ab42b5e10e0311d1\""
+        "last-modified": "Thu, 26 Nov 2026 20:06:40 GMT",
+        "etag": "\"1d130f09b5d73da3f6b08fdd9c672931\""
       },
       "body": {
         "text": null,
@@ -1179,15 +1191,15 @@ The tests use the project's committed dependencies and do not suppress it.
       "params": null,
       "request_headers": {
         "Range": "bytes=2-8",
-        "If-Range": "\"1674443e88ce8c96ab42b5e10e0311d1\""
+        "If-Range": "\"1d130f09b5d73da3f6b08fdd9c672931\""
       },
       "status": 206,
       "headers": {
         "content-type": "text/javascript; charset=utf-8",
         "accept-ranges": "bytes",
         "content-length": "7",
-        "last-modified": "Thu, 26 Nov 2026 19:39:35 GMT",
-        "etag": "\"1674443e88ce8c96ab42b5e10e0311d1\"",
+        "last-modified": "Thu, 26 Nov 2026 20:06:40 GMT",
+        "etag": "\"1d130f09b5d73da3f6b08fdd9c672931\"",
         "content-range": "bytes 2-8/26050"
       },
       "body": {
@@ -1209,8 +1221,8 @@ The tests use the project's committed dependencies and do not suppress it.
         "content-type": "text/javascript; charset=utf-8",
         "accept-ranges": "bytes",
         "content-length": "26050",
-        "last-modified": "Thu, 26 Nov 2026 19:39:35 GMT",
-        "etag": "\"1674443e88ce8c96ab42b5e10e0311d1\""
+        "last-modified": "Thu, 26 Nov 2026 20:06:40 GMT",
+        "etag": "\"1d130f09b5d73da3f6b08fdd9c672931\""
       },
       "body": {
         "text": null,
@@ -1226,7 +1238,7 @@ The tests use the project's committed dependencies and do not suppress it.
         "sku": "517989"
       },
       "request_headers": {
-        "If-None-Match": "\"1674443e88ce8c96ab42b5e10e0311d1\""
+        "If-None-Match": "\"1d130f09b5d73da3f6b08fdd9c672931\""
       },
       "status": 200,
       "headers": {
@@ -1259,7 +1271,7 @@ The tests use the project's committed dependencies and do not suppress it.
         "q": "AnyDesk на 37 месяцев"
       },
       "request_headers": {
-        "If-None-Match": "\"1674443e88ce8c96ab42b5e10e0311d1\""
+        "If-None-Match": "\"1d130f09b5d73da3f6b08fdd9c672931\""
       },
       "status": 200,
       "headers": {
@@ -1304,7 +1316,7 @@ The tests use the project's committed dependencies and do not suppress it.
         "mode": "site"
       },
       "request_headers": {
-        "If-None-Match": "\"1674443e88ce8c96ab42b5e10e0311d1\""
+        "If-None-Match": "\"1d130f09b5d73da3f6b08fdd9c672931\""
       },
       "status": 200,
       "headers": {
@@ -1351,8 +1363,8 @@ The tests use the project's committed dependencies and do not suppress it.
         "content-type": "text/css; charset=utf-8",
         "accept-ranges": "bytes",
         "content-length": "4575",
-        "last-modified": "Thu, 26 Nov 2026 19:39:35 GMT",
-        "etag": "\"6942142d3cb779fda84a0b6cdf13da90\""
+        "last-modified": "Thu, 26 Nov 2026 20:06:40 GMT",
+        "etag": "\"f784cad8ec188e59e2732fcc40107d92\""
       },
       "body": {
         "text": null,
@@ -1365,15 +1377,15 @@ The tests use the project's committed dependencies and do not suppress it.
       "path": "/style.css",
       "params": null,
       "request_headers": {
-        "If-None-Match": "\"6942142d3cb779fda84a0b6cdf13da90\""
+        "If-None-Match": "\"f784cad8ec188e59e2732fcc40107d92\""
       },
       "status": 200,
       "headers": {
         "content-type": "text/css; charset=utf-8",
         "accept-ranges": "bytes",
         "content-length": "4575",
-        "last-modified": "Thu, 26 Nov 2026 19:39:35 GMT",
-        "etag": "\"6942142d3cb779fda84a0b6cdf13da90\""
+        "last-modified": "Thu, 26 Nov 2026 20:06:40 GMT",
+        "etag": "\"f784cad8ec188e59e2732fcc40107d92\""
       },
       "body": {
         "text": null,
@@ -1393,8 +1405,8 @@ The tests use the project's committed dependencies and do not suppress it.
         "content-type": "text/css; charset=utf-8",
         "accept-ranges": "bytes",
         "content-length": "4575",
-        "last-modified": "Thu, 26 Nov 2026 19:39:35 GMT",
-        "etag": "\"6942142d3cb779fda84a0b6cdf13da90\""
+        "last-modified": "Thu, 26 Nov 2026 20:06:40 GMT",
+        "etag": "\"f784cad8ec188e59e2732fcc40107d92\""
       },
       "body": {
         "text": null,
@@ -1407,15 +1419,15 @@ The tests use the project's committed dependencies and do not suppress it.
       "path": "/style.css",
       "params": null,
       "request_headers": {
-        "If-Modified-Since": "Thu, 26 Nov 2026 19:39:35 GMT"
+        "If-Modified-Since": "Thu, 26 Nov 2026 20:06:40 GMT"
       },
       "status": 200,
       "headers": {
         "content-type": "text/css; charset=utf-8",
         "accept-ranges": "bytes",
         "content-length": "4575",
-        "last-modified": "Thu, 26 Nov 2026 19:39:35 GMT",
-        "etag": "\"6942142d3cb779fda84a0b6cdf13da90\""
+        "last-modified": "Thu, 26 Nov 2026 20:06:40 GMT",
+        "etag": "\"f784cad8ec188e59e2732fcc40107d92\""
       },
       "body": {
         "text": null,
@@ -1429,15 +1441,15 @@ The tests use the project's committed dependencies and do not suppress it.
       "params": null,
       "request_headers": {
         "Range": "bytes=2-8",
-        "If-Range": "\"6942142d3cb779fda84a0b6cdf13da90\""
+        "If-Range": "\"f784cad8ec188e59e2732fcc40107d92\""
       },
       "status": 206,
       "headers": {
         "content-type": "text/css; charset=utf-8",
         "accept-ranges": "bytes",
         "content-length": "7",
-        "last-modified": "Thu, 26 Nov 2026 19:39:35 GMT",
-        "etag": "\"6942142d3cb779fda84a0b6cdf13da90\"",
+        "last-modified": "Thu, 26 Nov 2026 20:06:40 GMT",
+        "etag": "\"f784cad8ec188e59e2732fcc40107d92\"",
         "content-range": "bytes 2-8/4575"
       },
       "body": {
@@ -1459,8 +1471,8 @@ The tests use the project's committed dependencies and do not suppress it.
         "content-type": "text/css; charset=utf-8",
         "accept-ranges": "bytes",
         "content-length": "4575",
-        "last-modified": "Thu, 26 Nov 2026 19:39:35 GMT",
-        "etag": "\"6942142d3cb779fda84a0b6cdf13da90\""
+        "last-modified": "Thu, 26 Nov 2026 20:06:40 GMT",
+        "etag": "\"f784cad8ec188e59e2732fcc40107d92\""
       },
       "body": {
         "text": null,
@@ -1476,7 +1488,7 @@ The tests use the project's committed dependencies and do not suppress it.
         "sku": "517989"
       },
       "request_headers": {
-        "If-None-Match": "\"6942142d3cb779fda84a0b6cdf13da90\""
+        "If-None-Match": "\"f784cad8ec188e59e2732fcc40107d92\""
       },
       "status": 200,
       "headers": {
@@ -1509,7 +1521,7 @@ The tests use the project's committed dependencies and do not suppress it.
         "q": "AnyDesk на 37 месяцев"
       },
       "request_headers": {
-        "If-None-Match": "\"6942142d3cb779fda84a0b6cdf13da90\""
+        "If-None-Match": "\"f784cad8ec188e59e2732fcc40107d92\""
       },
       "status": 200,
       "headers": {
@@ -1554,7 +1566,7 @@ The tests use the project's committed dependencies and do not suppress it.
         "mode": "site"
       },
       "request_headers": {
-        "If-None-Match": "\"6942142d3cb779fda84a0b6cdf13da90\""
+        "If-None-Match": "\"f784cad8ec188e59e2732fcc40107d92\""
       },
       "status": 200,
       "headers": {

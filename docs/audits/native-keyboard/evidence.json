@@ -1,0 +1,1000 @@
+{
+  "date_utc": "2026-11-26T13:18:13Z",
+  "head": "e3afdfe4f11b262373e13b0d58c4f464b6ae800b",
+  "origin_main": "e72a99c8a2d21433cbd82163a62c9893c2c1eb55",
+  "os": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "python": "3.13.4",
+  "headless": false,
+  "interaction": "Playwright keyboard events; no physical keyboard claim",
+  "programmatic_selection": false,
+  "asset_sha256": {
+    "index.html": "3819943ced99be45ef92876909bb6ea9cb1f2892eea5db9bfa9ec95bffec8253",
+    "app.js": "f063b2db66416470e51a6bddb82abb058f6946844a71ccb5a64eb41f2e04690f",
+    "style.css": "7926c590a6989d9589643c98aff01b811a0d4306f58fbec984596510f5752e8e"
+  },
+  "fixture": {
+    "label": "SYNTHETIC only",
+    "variants": [
+      {
+        "sku": "synthetic-new",
+        "name": "Alpha SYNTHETIC new",
+        "price": null,
+        "url": "https://example.invalid/synthetic-new",
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Fixture",
+            "value": "synthetic-new",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "synthetic-renew",
+        "name": "Bravo SYNTHETIC renewal",
+        "price": 9876,
+        "url": "https://example.invalid/synthetic-renew",
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Fixture",
+            "value": "synthetic-renew",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "sku": "synthetic-team",
+        "name": "Charlie SYNTHETIC team",
+        "price": 12345,
+        "url": "https://example.invalid/synthetic-team",
+        "currency": "RUR",
+        "available": true,
+        "params": [
+          {
+            "name": "Fixture",
+            "value": "synthetic-team",
+            "unit": null
+          }
+        ]
+      }
+    ]
+  },
+  "screenreader": {
+    "validation": "unavailable",
+    "reason": "No isolated assistive-technology session or speech capture available. VoiceOver is an OS application on a shared macOS desktop; starting it would alter the user session. No global tool or setting enabled.",
+    "announcements_measured": false,
+    "dom_is_not_spoken_evidence": true
+  },
+  "attempts": [
+    {
+      "keys": [
+        "ArrowDown",
+        "Enter"
+      ],
+      "before": {
+        "index": 0,
+        "selected_sku": "synthetic-new",
+        "selected_option": "Alpha SYNTHETIC new",
+        "price": "Цена по запросу",
+        "link": "https://example.invalid/synthetic-new",
+        "details": "Fixture: synthetic-new\nSKU: synthetic-new · В наличии",
+        "focused": true
+      },
+      "steps": [
+        {
+          "key": "ArrowDown",
+          "card": {
+            "index": 0,
+            "selected_sku": "synthetic-new",
+            "selected_option": "Alpha SYNTHETIC new",
+            "price": "Цена по запросу",
+            "link": "https://example.invalid/synthetic-new",
+            "details": "Fixture: synthetic-new\nSKU: synthetic-new · В наличии",
+            "focused": true
+          }
+        },
+        {
+          "key": "Enter",
+          "card": {
+            "index": 0,
+            "selected_sku": "synthetic-new",
+            "selected_option": "Alpha SYNTHETIC new",
+            "price": "Цена по запросу",
+            "link": "https://example.invalid/synthetic-new",
+            "details": "Fixture: synthetic-new\nSKU: synthetic-new · В наличии",
+            "focused": true
+          }
+        }
+      ],
+      "after": {
+        "index": 0,
+        "selected_sku": "synthetic-new",
+        "selected_option": "Alpha SYNTHETIC new",
+        "price": "Цена по запросу",
+        "link": "https://example.invalid/synthetic-new",
+        "details": "Fixture: synthetic-new\nSKU: synthetic-new · В наличии",
+        "focused": true
+      },
+      "selection_changed": false,
+      "events": [
+        {
+          "type": "keydown",
+          "key": "ArrowDown",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        },
+        {
+          "type": "keyup",
+          "key": "ArrowDown",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        },
+        {
+          "type": "keydown",
+          "key": "Enter",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        },
+        {
+          "type": "keyup",
+          "key": "Enter",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "Space",
+        "ArrowDown",
+        "Enter"
+      ],
+      "before": {
+        "index": 0,
+        "selected_sku": "synthetic-new",
+        "selected_option": "Alpha SYNTHETIC new",
+        "price": "Цена по запросу",
+        "link": "https://example.invalid/synthetic-new",
+        "details": "Fixture: synthetic-new\nSKU: synthetic-new · В наличии",
+        "focused": true
+      },
+      "steps": [
+        {
+          "key": "Space",
+          "card": {
+            "index": 0,
+            "selected_sku": "synthetic-new",
+            "selected_option": "Alpha SYNTHETIC new",
+            "price": "Цена по запросу",
+            "link": "https://example.invalid/synthetic-new",
+            "details": "Fixture: synthetic-new\nSKU: synthetic-new · В наличии",
+            "focused": true
+          }
+        },
+        {
+          "key": "ArrowDown",
+          "card": {
+            "index": 0,
+            "selected_sku": "synthetic-new",
+            "selected_option": "Alpha SYNTHETIC new",
+            "price": "Цена по запросу",
+            "link": "https://example.invalid/synthetic-new",
+            "details": "Fixture: synthetic-new\nSKU: synthetic-new · В наличии",
+            "focused": true
+          }
+        },
+        {
+          "key": "Enter",
+          "card": {
+            "index": 0,
+            "selected_sku": "synthetic-new",
+            "selected_option": "Alpha SYNTHETIC new",
+            "price": "Цена по запросу",
+            "link": "https://example.invalid/synthetic-new",
+            "details": "Fixture: synthetic-new\nSKU: synthetic-new · В наличии",
+            "focused": true
+          }
+        }
+      ],
+      "after": {
+        "index": 0,
+        "selected_sku": "synthetic-new",
+        "selected_option": "Alpha SYNTHETIC new",
+        "price": "Цена по запросу",
+        "link": "https://example.invalid/synthetic-new",
+        "details": "Fixture: synthetic-new\nSKU: synthetic-new · В наличии",
+        "focused": true
+      },
+      "selection_changed": false,
+      "events": [
+        {
+          "type": "keydown",
+          "key": " ",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        },
+        {
+          "type": "keyup",
+          "key": " ",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        },
+        {
+          "type": "keydown",
+          "key": "ArrowDown",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        },
+        {
+          "type": "keyup",
+          "key": "ArrowDown",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        },
+        {
+          "type": "keydown",
+          "key": "Enter",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        },
+        {
+          "type": "keyup",
+          "key": "Enter",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "Alt+ArrowDown",
+        "End",
+        "Enter"
+      ],
+      "before": {
+        "index": 0,
+        "selected_sku": "synthetic-new",
+        "selected_option": "Alpha SYNTHETIC new",
+        "price": "Цена по запросу",
+        "link": "https://example.invalid/synthetic-new",
+        "details": "Fixture: synthetic-new\nSKU: synthetic-new · В наличии",
+        "focused": true
+      },
+      "steps": [
+        {
+          "key": "Alt+ArrowDown",
+          "card": {
+            "index": 0,
+            "selected_sku": "synthetic-new",
+            "selected_option": "Alpha SYNTHETIC new",
+            "price": "Цена по запросу",
+            "link": "https://example.invalid/synthetic-new",
+            "details": "Fixture: synthetic-new\nSKU: synthetic-new · В наличии",
+            "focused": true
+          }
+        },
+        {
+          "key": "End",
+          "card": {
+            "index": 0,
+            "selected_sku": "synthetic-new",
+            "selected_option": "Alpha SYNTHETIC new",
+            "price": "Цена по запросу",
+            "link": "https://example.invalid/synthetic-new",
+            "details": "Fixture: synthetic-new\nSKU: synthetic-new · В наличии",
+            "focused": true
+          }
+        },
+        {
+          "key": "Enter",
+          "card": {
+            "index": 0,
+            "selected_sku": "synthetic-new",
+            "selected_option": "Alpha SYNTHETIC new",
+            "price": "Цена по запросу",
+            "link": "https://example.invalid/synthetic-new",
+            "details": "Fixture: synthetic-new\nSKU: synthetic-new · В наличии",
+            "focused": true
+          }
+        }
+      ],
+      "after": {
+        "index": 0,
+        "selected_sku": "synthetic-new",
+        "selected_option": "Alpha SYNTHETIC new",
+        "price": "Цена по запросу",
+        "link": "https://example.invalid/synthetic-new",
+        "details": "Fixture: synthetic-new\nSKU: synthetic-new · В наличии",
+        "focused": true
+      },
+      "selection_changed": false,
+      "events": [
+        {
+          "type": "keydown",
+          "key": "Alt",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        },
+        {
+          "type": "keydown",
+          "key": "ArrowDown",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        },
+        {
+          "type": "keyup",
+          "key": "ArrowDown",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        },
+        {
+          "type": "keyup",
+          "key": "Alt",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        },
+        {
+          "type": "keydown",
+          "key": "End",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        },
+        {
+          "type": "keyup",
+          "key": "End",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        },
+        {
+          "type": "keydown",
+          "key": "Enter",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        },
+        {
+          "type": "keyup",
+          "key": "Enter",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "End",
+        "Enter"
+      ],
+      "before": {
+        "index": 0,
+        "selected_sku": "synthetic-new",
+        "selected_option": "Alpha SYNTHETIC new",
+        "price": "Цена по запросу",
+        "link": "https://example.invalid/synthetic-new",
+        "details": "Fixture: synthetic-new\nSKU: synthetic-new · В наличии",
+        "focused": true
+      },
+      "steps": [
+        {
+          "key": "End",
+          "card": {
+            "index": 0,
+            "selected_sku": "synthetic-new",
+            "selected_option": "Alpha SYNTHETIC new",
+            "price": "Цена по запросу",
+            "link": "https://example.invalid/synthetic-new",
+            "details": "Fixture: synthetic-new\nSKU: synthetic-new · В наличии",
+            "focused": true
+          }
+        },
+        {
+          "key": "Enter",
+          "card": {
+            "index": 0,
+            "selected_sku": "synthetic-new",
+            "selected_option": "Alpha SYNTHETIC new",
+            "price": "Цена по запросу",
+            "link": "https://example.invalid/synthetic-new",
+            "details": "Fixture: synthetic-new\nSKU: synthetic-new · В наличии",
+            "focused": true
+          }
+        }
+      ],
+      "after": {
+        "index": 0,
+        "selected_sku": "synthetic-new",
+        "selected_option": "Alpha SYNTHETIC new",
+        "price": "Цена по запросу",
+        "link": "https://example.invalid/synthetic-new",
+        "details": "Fixture: synthetic-new\nSKU: synthetic-new · В наличии",
+        "focused": true
+      },
+      "selection_changed": false,
+      "events": [
+        {
+          "type": "keydown",
+          "key": "End",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        },
+        {
+          "type": "keyup",
+          "key": "End",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        },
+        {
+          "type": "keydown",
+          "key": "Enter",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        },
+        {
+          "type": "keyup",
+          "key": "Enter",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "c",
+        "Enter"
+      ],
+      "before": {
+        "index": 0,
+        "selected_sku": "synthetic-new",
+        "selected_option": "Alpha SYNTHETIC new",
+        "price": "Цена по запросу",
+        "link": "https://example.invalid/synthetic-new",
+        "details": "Fixture: synthetic-new\nSKU: synthetic-new · В наличии",
+        "focused": true
+      },
+      "steps": [
+        {
+          "key": "c",
+          "card": {
+            "index": 2,
+            "selected_sku": "synthetic-team",
+            "selected_option": "Charlie SYNTHETIC team",
+            "price": "12 345 ₽",
+            "link": "https://example.invalid/synthetic-team",
+            "details": "Fixture: synthetic-team\nSKU: synthetic-team · В наличии",
+            "focused": true
+          }
+        },
+        {
+          "key": "Enter",
+          "card": {
+            "index": 2,
+            "selected_sku": "synthetic-team",
+            "selected_option": "Charlie SYNTHETIC team",
+            "price": "12 345 ₽",
+            "link": "https://example.invalid/synthetic-team",
+            "details": "Fixture: synthetic-team\nSKU: synthetic-team · В наличии",
+            "focused": true
+          }
+        }
+      ],
+      "after": {
+        "index": 2,
+        "selected_sku": "synthetic-team",
+        "selected_option": "Charlie SYNTHETIC team",
+        "price": "12 345 ₽",
+        "link": "https://example.invalid/synthetic-team",
+        "details": "Fixture: synthetic-team\nSKU: synthetic-team · В наличии",
+        "focused": true
+      },
+      "selection_changed": true,
+      "events": [
+        {
+          "type": "keydown",
+          "key": "c",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        },
+        {
+          "type": "input",
+          "key": null,
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "2"
+        },
+        {
+          "type": "change",
+          "key": null,
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "2"
+        },
+        {
+          "type": "keyup",
+          "key": "c",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "2"
+        },
+        {
+          "type": "keydown",
+          "key": "Enter",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "2"
+        },
+        {
+          "type": "keyup",
+          "key": "Enter",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "b",
+        "Enter"
+      ],
+      "before": {
+        "index": 0,
+        "selected_sku": "synthetic-new",
+        "selected_option": "Alpha SYNTHETIC new",
+        "price": "Цена по запросу",
+        "link": "https://example.invalid/synthetic-new",
+        "details": "Fixture: synthetic-new\nSKU: synthetic-new · В наличии",
+        "focused": true
+      },
+      "steps": [
+        {
+          "key": "b",
+          "card": {
+            "index": 1,
+            "selected_sku": "synthetic-renew",
+            "selected_option": "Bravo SYNTHETIC renewal",
+            "price": "9 876 ₽",
+            "link": "https://example.invalid/synthetic-renew",
+            "details": "Fixture: synthetic-renew\nSKU: synthetic-renew · В наличии",
+            "focused": true
+          }
+        },
+        {
+          "key": "Enter",
+          "card": {
+            "index": 1,
+            "selected_sku": "synthetic-renew",
+            "selected_option": "Bravo SYNTHETIC renewal",
+            "price": "9 876 ₽",
+            "link": "https://example.invalid/synthetic-renew",
+            "details": "Fixture: synthetic-renew\nSKU: synthetic-renew · В наличии",
+            "focused": true
+          }
+        }
+      ],
+      "after": {
+        "index": 1,
+        "selected_sku": "synthetic-renew",
+        "selected_option": "Bravo SYNTHETIC renewal",
+        "price": "9 876 ₽",
+        "link": "https://example.invalid/synthetic-renew",
+        "details": "Fixture: synthetic-renew\nSKU: synthetic-renew · В наличии",
+        "focused": true
+      },
+      "selection_changed": true,
+      "events": [
+        {
+          "type": "keydown",
+          "key": "b",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        },
+        {
+          "type": "input",
+          "key": null,
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "1"
+        },
+        {
+          "type": "change",
+          "key": null,
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "1"
+        },
+        {
+          "type": "keyup",
+          "key": "b",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "1"
+        },
+        {
+          "type": "keydown",
+          "key": "Enter",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "1"
+        },
+        {
+          "type": "keyup",
+          "key": "Enter",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "c",
+        "Enter",
+        "a",
+        "Enter"
+      ],
+      "before": {
+        "index": 0,
+        "selected_sku": "synthetic-new",
+        "selected_option": "Alpha SYNTHETIC new",
+        "price": "Цена по запросу",
+        "link": "https://example.invalid/synthetic-new",
+        "details": "Fixture: synthetic-new\nSKU: synthetic-new · В наличии",
+        "focused": true
+      },
+      "steps": [
+        {
+          "key": "c",
+          "card": {
+            "index": 2,
+            "selected_sku": "synthetic-team",
+            "selected_option": "Charlie SYNTHETIC team",
+            "price": "12 345 ₽",
+            "link": "https://example.invalid/synthetic-team",
+            "details": "Fixture: synthetic-team\nSKU: synthetic-team · В наличии",
+            "focused": true
+          }
+        },
+        {
+          "key": "Enter",
+          "card": {
+            "index": 2,
+            "selected_sku": "synthetic-team",
+            "selected_option": "Charlie SYNTHETIC team",
+            "price": "12 345 ₽",
+            "link": "https://example.invalid/synthetic-team",
+            "details": "Fixture: synthetic-team\nSKU: synthetic-team · В наличии",
+            "focused": true
+          }
+        },
+        {
+          "key": "a",
+          "card": {
+            "index": 2,
+            "selected_sku": "synthetic-team",
+            "selected_option": "Charlie SYNTHETIC team",
+            "price": "12 345 ₽",
+            "link": "https://example.invalid/synthetic-team",
+            "details": "Fixture: synthetic-team\nSKU: synthetic-team · В наличии",
+            "focused": true
+          }
+        },
+        {
+          "key": "Enter",
+          "card": {
+            "index": 2,
+            "selected_sku": "synthetic-team",
+            "selected_option": "Charlie SYNTHETIC team",
+            "price": "12 345 ₽",
+            "link": "https://example.invalid/synthetic-team",
+            "details": "Fixture: synthetic-team\nSKU: synthetic-team · В наличии",
+            "focused": true
+          }
+        }
+      ],
+      "after": {
+        "index": 2,
+        "selected_sku": "synthetic-team",
+        "selected_option": "Charlie SYNTHETIC team",
+        "price": "12 345 ₽",
+        "link": "https://example.invalid/synthetic-team",
+        "details": "Fixture: synthetic-team\nSKU: synthetic-team · В наличии",
+        "focused": true
+      },
+      "selection_changed": true,
+      "events": [
+        {
+          "type": "keydown",
+          "key": "c",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        },
+        {
+          "type": "input",
+          "key": null,
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "2"
+        },
+        {
+          "type": "change",
+          "key": null,
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "2"
+        },
+        {
+          "type": "keyup",
+          "key": "c",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "2"
+        },
+        {
+          "type": "keydown",
+          "key": "Enter",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "2"
+        },
+        {
+          "type": "keyup",
+          "key": "Enter",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "2"
+        },
+        {
+          "type": "keydown",
+          "key": "a",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "2"
+        },
+        {
+          "type": "keyup",
+          "key": "a",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "2"
+        },
+        {
+          "type": "keydown",
+          "key": "Enter",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "2"
+        },
+        {
+          "type": "keyup",
+          "key": "Enter",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "keys": [
+        "Space",
+        "ArrowDown",
+        "ArrowDown",
+        "Enter"
+      ],
+      "before": {
+        "index": 0,
+        "selected_sku": "synthetic-new",
+        "selected_option": "Alpha SYNTHETIC new",
+        "price": "Цена по запросу",
+        "link": "https://example.invalid/synthetic-new",
+        "details": "Fixture: synthetic-new\nSKU: synthetic-new · В наличии",
+        "focused": true
+      },
+      "steps": [
+        {
+          "key": "Space",
+          "card": {
+            "index": 0,
+            "selected_sku": "synthetic-new",
+            "selected_option": "Alpha SYNTHETIC new",
+            "price": "Цена по запросу",
+            "link": "https://example.invalid/synthetic-new",
+            "details": "Fixture: synthetic-new\nSKU: synthetic-new · В наличии",
+            "focused": true
+          }
+        },
+        {
+          "key": "ArrowDown",
+          "card": {
+            "index": 0,
+            "selected_sku": "synthetic-new",
+            "selected_option": "Alpha SYNTHETIC new",
+            "price": "Цена по запросу",
+            "link": "https://example.invalid/synthetic-new",
+            "details": "Fixture: synthetic-new\nSKU: synthetic-new · В наличии",
+            "focused": true
+          }
+        },
+        {
+          "key": "ArrowDown",
+          "card": {
+            "index": 0,
+            "selected_sku": "synthetic-new",
+            "selected_option": "Alpha SYNTHETIC new",
+            "price": "Цена по запросу",
+            "link": "https://example.invalid/synthetic-new",
+            "details": "Fixture: synthetic-new\nSKU: synthetic-new · В наличии",
+            "focused": true
+          }
+        },
+        {
+          "key": "Enter",
+          "card": {
+            "index": 0,
+            "selected_sku": "synthetic-new",
+            "selected_option": "Alpha SYNTHETIC new",
+            "price": "Цена по запросу",
+            "link": "https://example.invalid/synthetic-new",
+            "details": "Fixture: synthetic-new\nSKU: synthetic-new · В наличии",
+            "focused": true
+          }
+        }
+      ],
+      "after": {
+        "index": 0,
+        "selected_sku": "synthetic-new",
+        "selected_option": "Alpha SYNTHETIC new",
+        "price": "Цена по запросу",
+        "link": "https://example.invalid/synthetic-new",
+        "details": "Fixture: synthetic-new\nSKU: synthetic-new · В наличии",
+        "focused": true
+      },
+      "selection_changed": false,
+      "events": [
+        {
+          "type": "keydown",
+          "key": " ",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        },
+        {
+          "type": "keyup",
+          "key": " ",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        },
+        {
+          "type": "keydown",
+          "key": "ArrowDown",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        },
+        {
+          "type": "keyup",
+          "key": "ArrowDown",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        },
+        {
+          "type": "keydown",
+          "key": "ArrowDown",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        },
+        {
+          "type": "keyup",
+          "key": "ArrowDown",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        },
+        {
+          "type": "keydown",
+          "key": "Enter",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        },
+        {
+          "type": "keyup",
+          "key": "Enter",
+          "trusted": true,
+          "tag": "SELECT",
+          "value": "0"
+        }
+      ]
+    }
+  ],
+  "browser_closed": true,
+  "origin": "http://127.0.0.1:63540",
+  "browser": {
+    "name": "Chromium",
+    "version": "148.0.7778.96"
+  },
+  "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+  "visible_status_only": {
+    "loading": "Ищем «synthetic-slow»…",
+    "completed": "«synthetic-slow» · 4 продуктов",
+    "error": "Не удалось выполнить поиск (HTTP 503). Попробуйте ещё раз.",
+    "role": "status",
+    "aria_live": "polite",
+    "spoken_output": "NOT MEASURED"
+  },
+  "page_errors": [],
+  "native_selection_changed": true,
+  "server_closed": true,
+  "port_refuses_connection": true,
+  "requests": [
+    {
+      "path": "/search",
+      "query": "synthetic-keyboard"
+    },
+    {
+      "path": "/search",
+      "query": "synthetic-keyboard"
+    },
+    {
+      "path": "/search",
+      "query": "synthetic-keyboard"
+    },
+    {
+      "path": "/search",
+      "query": "synthetic-keyboard"
+    },
+    {
+      "path": "/search",
+      "query": "synthetic-keyboard"
+    },
+    {
+      "path": "/search",
+      "query": "synthetic-keyboard"
+    },
+    {
+      "path": "/search",
+      "query": "synthetic-keyboard"
+    },
+    {
+      "path": "/search",
+      "query": "synthetic-keyboard"
+    },
+    {
+      "path": "/search",
+      "query": "synthetic-slow"
+    },
+    {
+      "path": "/search",
+      "query": "synthetic-error"
+    }
+  ]
+}

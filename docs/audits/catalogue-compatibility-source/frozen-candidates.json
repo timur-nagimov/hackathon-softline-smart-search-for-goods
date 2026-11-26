@@ -1,0 +1,616 @@
+{
+  "task": "T-1263",
+  "frozen_at": "2026-11-26T17:56:56.737788+00:00",
+  "selection_rule": "One full workstation Astra SE 1.8 x86-64 SKU; CSP 5.0 perpetual workstation with Unix platform; first provided Standard 3 corporate and R7 corporate desktop sample SKUs. Chosen before vendor lookup, not chosen by price.",
+  "catalogue": {
+    "fixture_path": "tests/fixtures/feed_sample.xml",
+    "fixture_sha256": "33f98a92f94d4fa871f8dc2ee99bbfda8f709eef32926c0d96cf9b1c2c99f678",
+    "feed_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+    "catalogue_date": "2026-11-25 14:12",
+    "provenance_path": "tests/fixtures/feed_provenance.json",
+    "limitation": "Committed genuine sample; projection removes empty/placeholder fields. Full feed not present and not independently recopied; no full-feed measurement claimed."
+  },
+  "skus": {
+    "410137": {
+      "attributes": {
+        "id": "410137",
+        "group_id": "22268",
+        "available": "true"
+      },
+      "fields": [
+        {
+          "tag": "name",
+          "attributes": {},
+          "value": "КриптоПро CSP (бессрочная лицензия СКЗИ КриптоПро CSP 5.0), на одном рабочем месте"
+        },
+        {
+          "tag": "vendor",
+          "attributes": {},
+          "value": "КриптоПро"
+        },
+        {
+          "tag": "vendorUrl",
+          "attributes": {},
+          "value": "https://store.softline.ru/kripto-pro/"
+        },
+        {
+          "tag": "url",
+          "attributes": {},
+          "value": "https://store.softline.ru/kripto-pro/-410137/"
+        },
+        {
+          "tag": "price",
+          "attributes": {},
+          "value": "3700"
+        },
+        {
+          "tag": "currencyId",
+          "attributes": {},
+          "value": "RUR"
+        },
+        {
+          "tag": "categoryId",
+          "attributes": {},
+          "value": "687"
+        },
+        {
+          "tag": "picture",
+          "attributes": {},
+          "value": "https://img.softline.com/mcf/d49ffc5c73efa803ce946a44af21be99/ce8e763bfac8bce8ee02/scale-dec-168x168.png"
+        },
+        {
+          "tag": "delivery",
+          "attributes": {},
+          "value": "false"
+        },
+        {
+          "tag": "pickup",
+          "attributes": {},
+          "value": "false"
+        },
+        {
+          "tag": "description",
+          "attributes": {},
+          "value": "Язык интерфейса: английский, русский • Срок действия: бессрочная лицензия • Платформа: Apple Mac OS/Unix/Windows • Тип лицензии: полная версия • Тип клиента: юрлицо • Минимальная покупка: от 1 шт."
+        },
+        {
+          "tag": "group_id",
+          "attributes": {},
+          "value": "22268"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Способ доставки"
+          },
+          "value": "Электронный"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Срок действия"
+          },
+          "value": "бессрочная"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Тип лицензии"
+          },
+          "value": "Полная версия"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Тип организации"
+          },
+          "value": "Коммерческая"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Пользователь"
+          },
+          "value": "Юрлицо"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Язык интерфейса"
+          },
+          "value": "Английский"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Язык интерфейса"
+          },
+          "value": "Русский"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Тип продукта"
+          },
+          "value": "софт"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Тип поставки"
+          },
+          "value": "электронная"
+        }
+      ],
+      "product_key": "group:22268",
+      "product_name": "Программа КриптоПро CSP 5.0"
+    },
+    "267672": {
+      "attributes": {
+        "id": "267672",
+        "group_id": "222227",
+        "available": "false"
+      },
+      "fields": [
+        {
+          "tag": "name",
+          "attributes": {},
+          "value": "АО «Р7» «Р7-Офис» для юридических лиц (именные корпоративные лицензии), Профессиональный (Десктопная версия), лицензия"
+        },
+        {
+          "tag": "vendor",
+          "attributes": {},
+          "value": "АО «Р7»"
+        },
+        {
+          "tag": "vendorUrl",
+          "attributes": {},
+          "value": "https://store.softline.ru/novcommtech/"
+        },
+        {
+          "tag": "url",
+          "attributes": {},
+          "value": "https://store.softline.ru/novcommtech/r7dt1y001-267672/"
+        },
+        {
+          "tag": "price",
+          "attributes": {},
+          "value": "0.00"
+        },
+        {
+          "tag": "oldprice",
+          "attributes": {},
+          "value": "0.00"
+        },
+        {
+          "tag": "currencyId",
+          "attributes": {},
+          "value": "RUR"
+        },
+        {
+          "tag": "categoryId",
+          "attributes": {},
+          "value": "222323"
+        },
+        {
+          "tag": "picture",
+          "attributes": {},
+          "value": "https://img.softline.com/mcf/d6bd71e06ec823537898a4ab0ec3f1dd/8bb095df78c618bb1002/scale-dec-168x168.png"
+        },
+        {
+          "tag": "delivery",
+          "attributes": {},
+          "value": "false"
+        },
+        {
+          "tag": "pickup",
+          "attributes": {},
+          "value": "false"
+        },
+        {
+          "tag": "description",
+          "attributes": {},
+          "value": "Язык интерфейса: русский • Срок действия: 12 мес. • Тип лицензии: полная версия • Минимальная покупка: от 1 до 99 шт."
+        },
+        {
+          "tag": "sales_notes",
+          "attributes": {},
+          "value": "Кол-во от 1 до 99 шт. "
+        },
+        {
+          "tag": "group_id",
+          "attributes": {},
+          "value": "222227"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Срок действия"
+          },
+          "value": "12 мес."
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Способ доставки"
+          },
+          "value": "Электронный"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Тип лицензии"
+          },
+          "value": "Полная версия"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Тип организации"
+          },
+          "value": "Коммерческая"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Язык интерфейса"
+          },
+          "value": "Русский"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Тип продукта"
+          },
+          "value": "софт"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Тип поставки"
+          },
+          "value": "электронная"
+        }
+      ],
+      "product_key": "group:222227",
+      "product_name": "«Р7-Офис» для юридических лиц"
+    },
+    "420216": {
+      "attributes": {
+        "id": "420216",
+        "group_id": "344604",
+        "available": "false"
+      },
+      "fields": [
+        {
+          "tag": "name",
+          "attributes": {},
+          "value": "МойОфис Стандартный 3 (корпоративная лицензия на 1 год для коммерческих заказчиков), Лицензия Корпоративная на 1"
+        },
+        {
+          "tag": "vendor",
+          "attributes": {},
+          "value": "МойОфис"
+        },
+        {
+          "tag": "vendorUrl",
+          "attributes": {},
+          "value": "https://store.softline.ru/ncloudtech/"
+        },
+        {
+          "tag": "url",
+          "attributes": {},
+          "value": "https://store.softline.ru/ncloudtech/x3-std-nb-lnl-a-420216/"
+        },
+        {
+          "tag": "price",
+          "attributes": {},
+          "value": "0.00"
+        },
+        {
+          "tag": "oldprice",
+          "attributes": {},
+          "value": "0.00"
+        },
+        {
+          "tag": "currencyId",
+          "attributes": {},
+          "value": "RUR"
+        },
+        {
+          "tag": "categoryId",
+          "attributes": {},
+          "value": "222323"
+        },
+        {
+          "tag": "picture",
+          "attributes": {},
+          "value": "https://img.softline.com/mcf/15459bd621d86f9139efe4ea275d7bd1/496446464952f4964e02/scale-dec-168x168.png"
+        },
+        {
+          "tag": "delivery",
+          "attributes": {},
+          "value": "false"
+        },
+        {
+          "tag": "pickup",
+          "attributes": {},
+          "value": "false"
+        },
+        {
+          "tag": "description",
+          "attributes": {},
+          "value": "Срок действия: 12 мес. • Тип лицензии: полная версия • Тип клиента: юрлицо, нко • Минимальная покупка: от 1 шт."
+        },
+        {
+          "tag": "group_id",
+          "attributes": {},
+          "value": "344604"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Тип организации"
+          },
+          "value": "Коммерческая"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Пользователь"
+          },
+          "value": "Юрлицо"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Пользователь"
+          },
+          "value": "НКО"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Тип лицензии"
+          },
+          "value": "Полная версия"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Способ доставки"
+          },
+          "value": "Электронный"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Срок действия"
+          },
+          "value": "12 мес."
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Тип продукта"
+          },
+          "value": "софт"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Тип поставки"
+          },
+          "value": "электронная"
+        }
+      ],
+      "product_key": "group:344604",
+      "product_name": "МойОфис Стандартный 3"
+    },
+    "488094": {
+      "attributes": {
+        "id": "488094",
+        "group_id": "121231",
+        "available": "true"
+      },
+      "fields": [
+        {
+          "tag": "name",
+          "attributes": {},
+          "value": "Astra Linux Special Edition 1.8, х86-64, «Усиленный» («Воронеж»), РУСБ.10015-01 (ФСТЭК), способ передачи электронный,"
+        },
+        {
+          "tag": "vendor",
+          "attributes": {},
+          "value": "Группа Астра"
+        },
+        {
+          "tag": "vendorUrl",
+          "attributes": {},
+          "value": "https://store.softline.ru/astralinux/"
+        },
+        {
+          "tag": "vendorCode",
+          "attributes": {},
+          "value": "OS2001X8618DIG000WS01-PO12"
+        },
+        {
+          "tag": "url",
+          "attributes": {},
+          "value": "https://store.softline.ru/astralinux/os2001x8618dig000ws01-po12-488094/"
+        },
+        {
+          "tag": "price",
+          "attributes": {},
+          "value": "37700"
+        },
+        {
+          "tag": "currencyId",
+          "attributes": {},
+          "value": "RUR"
+        },
+        {
+          "tag": "categoryId",
+          "attributes": {},
+          "value": "222320"
+        },
+        {
+          "tag": "picture",
+          "attributes": {},
+          "value": "https://img.softline.com/mcf/499ac01dd028bf7333f09ee91be01323/620c95f917917620cd02/scale-dec-168x168.png"
+        },
+        {
+          "tag": "delivery",
+          "attributes": {},
+          "value": "false"
+        },
+        {
+          "tag": "pickup",
+          "attributes": {},
+          "value": "false"
+        },
+        {
+          "tag": "description",
+          "attributes": {},
+          "value": "Язык интерфейса: русская версия • Срок действия: бессрочная лицензия • Платформа: Linux • Тип лицензии: полная версия • Тип клиента: юрлицо • Минимальная покупка: от 1 шт."
+        },
+        {
+          "tag": "group_id",
+          "attributes": {},
+          "value": "121231"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Тип лицензии"
+          },
+          "value": "Полная версия"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Тип организации"
+          },
+          "value": "Коммерческая"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Пользователь"
+          },
+          "value": "Юрлицо"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Язык интерфейса"
+          },
+          "value": "Русская версия"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Номер записи в реестре отечественного ПО"
+          },
+          "value": "369"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Назначение"
+          },
+          "value": "Рабочая станция"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Сертификаты и стандарты"
+          },
+          "value": "ФСТЭК"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Срок действия"
+          },
+          "value": "бессрочная"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Совместимая архитектура/платформа"
+          },
+          "value": "x86-64"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Способ доставки"
+          },
+          "value": "Электронный"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Версия"
+          },
+          "value": "Воронеж"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Срок техподдержки"
+          },
+          "value": "12 мес."
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Тип техподдержки"
+          },
+          "value": "Привилегированная"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Размер организации"
+          },
+          "value": "Крупный бизнес"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Тип продукта"
+          },
+          "value": "софт"
+        },
+        {
+          "tag": "param",
+          "attributes": {
+            "name": "Тип поставки"
+          },
+          "value": "электронная"
+        }
+      ],
+      "product_key": "group:121231",
+      "product_name": "Astra Linux Special Edition"
+    }
+  },
+  "pairs": [
+    {
+      "id": "astra-csp",
+      "source_sku": "488094",
+      "target_sku": "410137"
+    },
+    {
+      "id": "astra-myoffice",
+      "source_sku": "488094",
+      "target_sku": "420216"
+    },
+    {
+      "id": "astra-r7",
+      "source_sku": "488094",
+      "target_sku": "267672"
+    }
+  ]
+}

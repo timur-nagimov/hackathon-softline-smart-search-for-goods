@@ -1,0 +1,274 @@
+"""Directed, sourced recommendations resolved exclusively against the catalogue."""
+
+import re
+from datetime import UTC, date, datetime
+
+import yaml
+
+from search import project_path
+from search.badges import _public_url, load_badges
+
+
+def _normalize(value):
+    return " ".join(re.findall(r"\w+", value.casefold().replace("ё", "е")))
+
+
+def _family_request(query, family):
+    """Recognize an explicit family with edition/version or OCR workflow qualifiers.
+
+    A leading family (optionally after a purchase verb) establishes intent;
+    arbitrary surrounding text and compatibility/support mentions do not.
+    """
+    query = re.sub(r"^(?:купить|нужен|нужна|нужно|ищу|лицензия на) ", "", query)
+    qualifiers = {
+        "pdf",
+        "ocr",
+        "standard",
+        "corporate",
+        "business",
+        "professional",
+        "enterprise",
+        "версия",
+        "лицензия",
+        "для",
+        "распознавания",
+        "сканирования",
+        "редактирования",
+        "документов",
+        "документы",
+        "текста",
+        "и",
+        "windows",
+        "mac",
+        "linux",
+    }
+    for name in (family, family.split(" ", 1)[-1]):
+        if not name:
+            continue
+        if query == name:
+            return True
+        if query.startswith(name + " "):
+            suffix = query[len(name) :].split()
+            if all(token.isdecimal() or token in qualifiers for token in suffix):
+                return True
+    return False
+
+
+def _load(directory):
+    try:
+        data = yaml.safe_load((directory / "relations.yaml").read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError, yaml.YAMLError):
+        return {}
+
+
+def _evidence(row, today):
+    try:
+        verified = date.fromisoformat(row.get("verified_on", ""))
+    except (TypeError, ValueError):
+        return False
+    return (
+        verified <= today
+        and _public_url(row.get("source_url"))
+        and all(
+            isinstance(row.get(k), str) and row[k].strip()
+            for k in ("reason", "caveat", "verified_by")
+        )
+        and row.get("direction") == "source_to_target"
+    )
+
+
+def _variant(product):
+    return min(
+        product.variants,
+        key=lambda v: (
+            not v.available,
+            v.price is None,
+            v.price if v.price is not None else float("inf"),
+            v.sku,
+        ),
+        default=None,
+    )
+
+
+def _compatible(row, source, target, today):
+    # Generic platform mentions cannot certify an entire product family. Require
+    # selected-SKU bindings and explicit version/platform values on both sides.
+    if (
+        row.get("compatibility_badge_eligible") is not True
+        or row.get("evidence_status") != "verified_matrix"
+        or not _public_url(row.get("matrix_url"))
+    ):
+        return False
+    try:
+        if date.fromisoformat(row.get("valid_until", "")) < today:
+            return False
+    except (ValueError, TypeError):
+        return False
+    for prefix, product in (("source", source), ("target", target)):
+        variant = _variant(product)
+        if variant is None or row.get(f"{prefix}_sku") != variant.sku:
+            return False
+        for field, parameter in (
+            ("version", "Версия"),
+            ("platform", "ОС"),
+            ("edition", "Редакция"),
+            ("architecture", "Архитектура"),
+        ):
+            value = row.get(f"{prefix}_{field}")
+            actual = [p["value"] for p in variant.params if p["name"] == parameter]
+            if not value or actual != [value]:
+                return False
+    return True
+
+
+def _card(product, row, templates, directory, now):
+    variant = _variant(product)
+    if variant is None:
+        return None
+    relation = row["type"]
+    reason = row["reason"]
+    if row.get("source_status") == "not_in_feed":
+        reason = f"{row['source_name']} отсутствует в каталоге. {reason}"
+    explanation = f"{reason} {row['caveat']}"
+    badges = load_badges(product, variant, directory, now=now)
+    if relation == "compatible_with":
+        badges.append(
+            {
+                "label": "Совместимость подтверждена для выбранной конфигурации",
+                "source": row["matrix_url"],
+                "date": row["verified_on"],
+                "conditions": dict(row),
+            }
+        )
+    return {
+        "product_key": product.product_key,
+        "name": product.name,
+        "section": "Альтернатива"
+        if relation == "alternative"
+        else "Совместимо / может понадобиться",
+        "explanation": explanation,
+        "reason": reason,
+        "caveat": row["caveat"],
+        "relation": relation,
+        "source": row["source_url"],
+        "date": row["verified_on"],
+        "verified_by": row["verified_by"],
+        "evidence_status": row["evidence_status"],
+        "compatibility_badge_eligible": relation == "compatible_with",
+        "category": row.get("category"),
+        "category_ids": product.category_ids,
+        "score": 1.0,
+        "score_components": {"sourced_relation": 1.0},
+        "variants": [v.to_dict() for v in product.variants],
+        "selected_sku": variant.sku,
+        "price": variant.price,
+        "url": variant.url,
+        "picture": variant.picture or product.picture,
+        "badges": badges,
+        "provenance": dict(row),
+        "task_templates": templates,
+    }
+
+
+def recommend(query, products, matched_keys, knowledge_dir="knowledge", *, now=None):
+    """Return deduplicated related cards, never inventing unavailable source products.
+
+    matched_keys are semantic identities selected by the caller, not its unrelated
+    fallback result keys. Templates describe planning workflows, not certification.
+    """
+    now = now or datetime.now(UTC)
+    if now.tzinfo is None:
+        raise ValueError("now must be timezone aware")
+    directory = project_path(knowledge_dir)
+    data = _load(directory)
+    catalog = {p.product_key: p for p in products}
+    matched = set(matched_keys) & catalog.keys()
+    normalized = _normalize(query)
+    # Only explicit leading product names establish identities here. Understanding
+    # owns aliases/typos and passes those identities through matched_keys.
+    if not matched and normalized:
+        matched = {
+            p.product_key
+            for p in products
+            if _normalize(p.name) == normalized or _normalize(p.name).startswith(normalized + " ")
+        }
+    rows = []
+    for row in data.get("entries", []):
+        if not isinstance(row, dict):
+            continue
+        source, target = row.get("source"), row.get("target")
+        if source in matched and source in catalog and target in catalog and target != source:
+            rows.append(row)
+    for row in data.get("unavailable_source_alternatives", []):
+        if not isinstance(row, dict) or row.get("source_status") != "not_in_feed":
+            continue
+        family = _normalize(row.get("source_name", ""))
+        # Keep explicit editions and task qualifiers without accepting incidental
+        # compatibility descriptions such as 'plugin for FineReader'.
+        family_short = family.split(" ", 1)[-1]
+        if _family_request(normalized, family) and row.get("target") in catalog:
+            if not any(
+                _normalize(p.name) == name or _normalize(p.name).startswith(name + " ")
+                for p in products
+                for name in (family, family_short)
+                if name
+            ):
+                rows.append(row)
+    cards, seen = [], set(matched)
+    for row in rows:
+        target = row["target"]
+        relation = row.get("type")
+        if target in seen or not _evidence(row, now.date()):
+            continue
+        if relation in {"alternative", "complements"}:
+            expected = {"alternative": "functional_alternative", "complements": "task_template"}
+            if row.get("evidence_status") != expected[relation]:
+                continue
+        elif relation == "compatible_with":
+            if not _compatible(row, catalog[row["source"]], catalog[target], now.date()):
+                continue
+        else:
+            continue
+        templates = [
+            dict(t)
+            for t in data.get("task_templates", [])
+            if isinstance(t, dict) and row.get("id") in t.get("entry_ids", [])
+        ]
+        card = _card(catalog[target], row, templates, directory, now)
+        if card:
+            cards.append(card)
+            seen.add(target)
+    # Honest category alternatives for a real, unavailable product without a
+    # curated replacement. Functional category IDs are kept separate from names.
+    for key in sorted(matched):
+        source = catalog[key]
+        if source.available or _variant(source) is None:
+            continue
+        for product in products:
+            if (
+                product.product_key in seen
+                or not product.available
+                or product.product_type != source.product_type
+                or not set(product.category_ids) & set(source.category_ids)
+            ):
+                continue
+            row = {
+                "type": "alternative",
+                "source": key,
+                "target": product.product_key,
+                "source_url": _variant(source).url if _variant(source) else "",
+                "verified_on": now.date().isoformat(),
+                "verified_by": "catalog",
+                "evidence_status": "catalog_category",
+                "category": source.category_ids,
+                "reason": f"{source.name} недоступен; вариант из той же бизнес-категории.",
+                "caveat": (
+                    "Проверьте функции, платформу и лицензию; эквивалентность не подтверждена."
+                ),
+            }
+            card = _card(product, row, [], directory, now)
+            if card:
+                cards.append(card)
+                seen.add(product.product_key)
+    return cards

@@ -8,19 +8,21 @@ import yaml
 
 from search import project_path
 from search.badges import _public_url, load_badges
+from search.understand import _entity_text, _purchase_text
 
 
 def _normalize(value):
     return " ".join(re.findall(r"\w+", value.casefold().replace("ё", "е")))
 
 
-def _family_request(query, family):
-    """Recognize an explicit family with edition/version or OCR workflow qualifiers.
+def _family_context(fragment):
+    # The query parser recognizes “for 10 users” and “on Windows”. Treat
+    # “for Windows” the same way; unrelated words still have to pass the family guard.
+    return _entity_text(re.sub(r"\bfor\b", "on", _purchase_text(fragment)))
 
-    A leading family (optionally after a purchase verb) establishes intent;
-    arbitrary surrounding text and compatibility/support mentions do not.
-    """
-    query = re.sub(r"^(?:купить|нужен|нужна|нужно|ищу|лицензия на) ", "", query)
+
+def _family_request(query, family):
+    """Allow purchase clauses around an explicit family, preserving its name and qualifiers."""
     qualifiers = {
         "pdf",
         "ocr",
@@ -46,12 +48,14 @@ def _family_request(query, family):
     for name in (family, family.split(" ", 1)[-1]):
         if not name:
             continue
-        if query == name:
+        before, found, after = f" {query} ".partition(f" {name} ")
+        if not found or _family_context(before) not in {
+            "", "купить", "нужен", "нужна", "нужно", "ищу", "лицензия на",
+        }:
+            continue
+        suffix = _family_context(after).split()
+        if all(token.isdecimal() or token in qualifiers for token in suffix):
             return True
-        if query.startswith(name + " "):
-            suffix = query[len(name) :].split()
-            if all(token.isdecimal() or token in qualifiers for token in suffix):
-                return True
     return False
 
 

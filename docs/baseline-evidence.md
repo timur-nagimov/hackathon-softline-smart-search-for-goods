@@ -6,7 +6,8 @@ On **2026-11-26 at 11:56:54 UTC**, the real capture command retrieved
 The dated record in `tests/fixtures/baseline/server-denied.json` retains the
 source, response headers, content hash and explicit `allowed: false` decision.
 `robots.txt` is the actual response; `robots-headers.txt` records an earlier
-direct robots request at 11:53:55 UTC on the same date.
+direct robots request at 11:53:55 UTC on the same date (header line endings
+normalized to LF for the committed text fixture).
 
 No `/search/` request was made. No result names, result counts, metrics or
 screenshot were fabricated. `docs/assets/server-before.png` is intentionally

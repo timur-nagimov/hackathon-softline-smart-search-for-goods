@@ -315,3 +315,21 @@ def test_a1_real_rank_cli_audits_all_frozen_cases_on_genuine_fixture(
     rendered = output.with_suffix(".md").read_text()
     assert "Selected-SKU field matching" in rendered
     assert all(case["id"] in rendered for case in cases)
+
+
+def test_a1_cli_rejects_wrong_full_source_before_rank_or_report(monkeypatch, tmp_path):
+    """Genuine fixture is insufficient full-source evidence; no measurement may run."""
+    from search import rank
+
+    def forbidden_measurement(*args, **kwargs):
+        pytest.fail("Ranking invoked before source verification")
+
+    monkeypatch.setattr(rank, "search", forbidden_measurement)
+    output = tmp_path / "rejected"
+    fixture = project_path("tests/fixtures/feed_sample.xml")
+    with pytest.raises(ValueError, match="source hash differs"):
+        audit.main([
+            "--feed", str(fixture), "--verify-source", str(fixture), "--output", str(output)
+        ])
+    assert not output.with_suffix(".json").exists()
+    assert not output.with_suffix(".md").exists()

@@ -487,18 +487,24 @@ def main(argv=None):
             2, "Dependency unavailable: merged search.rank required; no compliance score.\n"
         )
     path = args.feed or args.index or project_path("tests/fixtures/feed_sample.xml")
+    catalogue_hash = digest(path / "products.json" if path.is_dir() else path)
+    # Reject unverified full-source inputs before invoking ranking or emitting metrics.
+    verification = verify_source(args.verify_source, manifest) if args.verify_source else None
+    if verification:
+        expected = manifest["source"][
+            "index_products_sha256" if args.index else "sha256"
+        ]
+        if catalogue_hash != expected:
+            raise ValueError("Measured catalogue hash differs from frozen source provenance")
     products = parse_feed(path) if not args.index else load_products(path)
     report = run_audit(cases, products, manifest, rank.search, args.index)
     report["manifest_sha256"] = digest(MANIFEST)
     report["frozen_evidence_validation"] = validate_inspection(products, manifest)
-    verification_path = args.verify_source
-    report["raw_source_verification"] = (
-        verify_source(verification_path, manifest) if verification_path else None
-    )
+    report["raw_source_verification"] = verification
     report["catalogue"] = {
         "scope": "Provided source only; no claim about other catalogue snapshots",
         "path": str(path),
-        "sha256": digest(path / "products.json" if path.is_dir() else path),
+        "sha256": catalogue_hash,
         "products": len(products),
         "skus": sum(len(p.variants) for p in products),
     }

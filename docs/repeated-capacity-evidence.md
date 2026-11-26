@@ -64,6 +64,12 @@ The pair ran against the source snapshots recorded in `before.json` and
 additional audit tests at `20fd4dc`. That merge leaves the measured search
 implementation unchanged. The post-merge project check is recorded separately.
 
+Post-merge validation: `bash scripts/check.sh` passed ruff and **3,696 pytest
+tests** after merging `20fd4dc`. The existing FastAPI/Starlette deprecation warning
+remains unrelated to capacity validation. The whole task diff and owned-path
+list were reviewed, and `git diff --check` passed. No shared wiring change was
+needed outside the assigned paths.
+
 The complete raw gzip pair totals **33,467,713 bytes**, below the task's explicit
 50 MB evidence limit. `comparison.json` contains the two raw-file SHA-256 values;
 `compare.py` verifies them, checks the complete frozen rows and compares every

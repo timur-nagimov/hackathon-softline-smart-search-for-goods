@@ -1,5 +1,29 @@
 # Scoped retrieval exclusions
 
+## Corrected punctuation review capture
+
+The capture on `b63759f52a5dcf0e739c11dd7df49e20fe2ec1fc`
+(production repair `a7d2510`, merged main `b999d8d`) is closed. Against rejected
+`2405300` understanding on the same merged runtime, all 466 complete DEV response
+bodies and entire official evaluation objects are exactly equal. All 32 actual
+source controls pass, including genuine IRU SKU 68844 with all four negative
+markers in memory and fresh SQLite. The four independently supplied source
+hashes, all tracked inputs and the original historical nine artifacts matched
+before and after capture. The 87 focused regression tests and Ruff passed.
+
+The capture guard exited zero without a stop in 382.80 seconds, with peak process
+tree RSS 2,826,338,304 bytes under its 7,000,000,000-byte limit. The exact nine
+closed files total 35,770,752 bytes; their inert byte-identical payloads and full
+path/size/SHA manifest are in [the transfer directory](negation-punctuation-transfer/README.md).
+Independent expectations were sent before consumer copying (3396/3397).
+This later documentation/transport commit changes no source or tests. T-1345
+owns independent reconstruction and receipt; producer originals remain until
+that ACK. Historical S-1304 evidence below remains separate and immutable.
+
+The corrected final `scripts/check.sh` has **not run yet**. Resource scheduling
+3400/3402 holds it for explicit re-admission after the unchanged archive-test
+memory diagnostic; the historical check below is not a corrected-tree pass.
+
 `search.understand.understand` preserves the normalized original query and adds
 `constraints.excluded_entities` only when an explicit RU `не` / `без` or EN
 `not` / `without` clause resolves to supplied catalogue evidence. Positive

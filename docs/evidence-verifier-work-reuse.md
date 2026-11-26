@@ -56,6 +56,16 @@ The following medians cover five fresh processes per reader on macOS with CPytho
 
 The focused tests cover chunk and gzip-member boundaries, Unicode encodings, invalid documents, truncated or corrupt gzip trailers, and the calls through the verifier. The table measures the parsing phase on the small input only.
 
+## Retained response objects and verification digests
+
+At `1445414` the isolated historical test completed the parse of all 466 responses in 34.76 seconds. Process peak RSS at the end of parsing was 4,666,687,488 bytes. The guard then stopped the first canonical encode inside `response_hashes` at a sampled process-tree RSS of 5,502,615,552 bytes. The 62.477-second monitored run exited with code 75.
+
+The next revision shares equal string values while decoding each response and discards its string dictionary before reading the next one. Every JSON object and array still has its own mutable container. Internal verification sends the canonical UTF-8 chunks to SHA-256 and a level-9 gzip stream in the same pass. The gzip writer hashes its output, including the trailer. Public `encode` continues to return contiguous bytes for callers that require them.
+
+The first four different responses in source order produced 7,993,485 canonical bytes. With string sharing, the measured reachable size of their decoded Python objects fell from 25,377,664 to 13,807,546 bytes, counting each object identity once. In five alternating fresh CPython 3.12.12 processes per reader, median peak RSS for the parsing phase fell from 71,172,096 to 58,753,024 bytes. Median CPU time rose from 0.181 to 0.205 seconds and median elapsed time rose from 0.181 to 0.205 seconds. These samples cover four responses.
+
+The streamed digests for these four responses matched an independent whole-array `json.dumps` and single-write `gzip.GzipFile` reference. Raw SHA-256 was `ae64945c451e2426a9bd06969afede4bdc966217769d469db83f138f977f9b56`. The 195,739 compressed bytes had SHA-256 `e219be1febe3ecef1ae2acd956212b6941b718bb48bfd66ee29584327d5efaeb`.
+
 ## Reproduce the initial work counts
 
 Run from the repository root. The baseline is the verifier at `955b45e63fa8896894d4091d3faa5596225176c8` (script SHA-256 `2910c0abfae2c9c271cddbda1ba536a71628cb0a08d6a7c3cb4b61afa614ae90`). The measured verifier with reuse had script SHA-256 `aa7b7588bc4b8dd442bcabcbc5a9a3c34e21b849ee923a0bf3827a93bc2c7bf3`. This compact probe counts the full JSON and gzip operations and times the same verification path.

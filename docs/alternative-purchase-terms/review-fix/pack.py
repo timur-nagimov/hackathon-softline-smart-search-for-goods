@@ -14,34 +14,45 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def encode(value):
+def canonical_chunks(value):
+    """Yield the historical JSON encoding as bounded UTF-8 chunks."""
     encoder = json.JSONEncoder(ensure_ascii=False, sort_keys=True, allow_nan=False)
-    output = io.BytesIO()
     batch = []
     characters = 0
     chunk_size = 64 * 1024
     for fragment in encoder.iterencode(value):
-        if characters + len(fragment) > chunk_size:
-            output.write("".join(batch).encode())
+        if batch and characters + len(fragment) > chunk_size:
+            yield "".join(batch).encode()
             batch.clear()
             characters = 0
         # A long string token can itself span several UTF-8 writes.
         if len(fragment) > chunk_size:
             for offset in range(0, len(fragment), chunk_size):
-                output.write(fragment[offset:offset + chunk_size].encode())
+                yield fragment[offset:offset + chunk_size].encode()
         else:
             batch.append(fragment)
             characters += len(fragment)
-    output.write("".join(batch).encode())
+    if batch:
+        yield "".join(batch).encode()
+
+
+def encode(value):
+    output = io.BytesIO()
+    for chunk in canonical_chunks(value):
+        output.write(chunk)
     return output.getvalue()
 
 
-def compress(raw):
+def _gzip_writer(destination):
     """Match historical level-9 archives, including their portable OS=255 header."""
     # gzip.compress defaults changed in 3.15; its 3.12 mtime=0 fast path also
     # delegates the OS header byte to zlib. GzipFile pins that byte to 255.
+    return gzip.GzipFile(filename="", mode="wb", fileobj=destination, compresslevel=9, mtime=0)
+
+
+def compress(raw):
     buffer = io.BytesIO()
-    with gzip.GzipFile(filename="", mode="wb", fileobj=buffer, compresslevel=9, mtime=0) as out:
+    with _gzip_writer(buffer) as out:
         out.write(raw)
     return buffer.getvalue()
 
@@ -68,9 +79,24 @@ def changed_paths(left, right, path=""):
     return [path]
 
 
+class _DigestWriter:
+    def __init__(self):
+        self.digest = hashlib.sha256()
+
+    def write(self, data):
+        self.digest.update(data)
+        return len(data)
+
+
 def response_hashes(responses):
-    raw = encode(responses)
-    return sha(raw), sha(compress(raw))
+    raw = hashlib.sha256()
+    archive = _DigestWriter()
+    with _gzip_writer(archive) as out:
+        for chunk in canonical_chunks(responses):
+            raw.update(chunk)
+            out.write(chunk)
+    # Closing the stream writes the gzip trailer into the archive digest.
+    return raw.hexdigest(), archive.digest.hexdigest()
 
 
 _JSON_SPACE = " \t\r\n"
@@ -95,6 +121,29 @@ def read_responses(path, chunk_size=256 * 1024):
                 if first:
                     break
             raise ValueError("expected an array of responses")
+
+
+def _decode_response(element):
+    # Catalogue attributes recur across many variants in the same response.
+    strings = {}
+
+    def share_strings(container):
+        pending = [container]
+        while pending:
+            current = pending.pop()
+            entries = current.items() if isinstance(current, dict) else enumerate(current)
+            for key, value in entries:
+                if isinstance(value, str):
+                    current[key] = strings.setdefault(value, value)
+                elif isinstance(value, list):
+                    pending.append(value)
+                # The JSON decoder already called this hook for each nested dict.
+        return container
+
+    response = json.loads(element, object_hook=share_strings)
+    if isinstance(response, list):
+        share_strings(response)
+    return response
 
 
 def _read_array(chunk, chunks):
@@ -122,7 +171,7 @@ def _read_array(chunk, chunks):
                 element = "".join(parts)
                 # Only the empty array may end without an element.
                 if responses or token == "," or element.strip(_JSON_SPACE):
-                    responses.append(json.loads(element))
+                    responses.append(_decode_response(element))
                 parts.clear()
                 del element
                 start = mark.end()

@@ -11,6 +11,9 @@ bash scripts/check.sh
 The targeted run passed **96 tests**. No transport defect was observed in this
 matrix. No production files, frozen query labels, source inputs or existing
 indexes were edited. This audit makes no full-feed relevance or latency claim.
+After fetching and merging `origin/main` (already up to date), the full
+`bash scripts/check.sh` passed ruff and **3,015 tests** in 329.52 seconds, with the
+single TestClient deprecation warning described below.
 
 The test builds the genuine 348-product `tests/fixtures/feed_sample.xml` with
 `build_index`, then independently loads its products for direct public calls and

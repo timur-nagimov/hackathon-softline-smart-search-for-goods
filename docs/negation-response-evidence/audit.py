@@ -1,4 +1,4 @@
-"""Read closed scoped-negation observations without running search or loading a catalogue."""
+"""Read historical rejected S1304 (2405300) evidence; no corrected-final claim."""
 
 import argparse
 import gzip
@@ -9,6 +9,8 @@ from copy import deepcopy
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+EVIDENCE_STATUS = (
+    "historical rejected S1304 punctuation implementation 2405300; not corrected-final")
 
 
 def require(ok, reason):
@@ -29,6 +31,10 @@ def artifact_path(directory, name):
 def verify(directory=HERE, consume_pair=None):
     directory = Path(directory)
     expected = json.loads((HERE / "original-expectations.json").read_bytes())
+    allowed = {artifact_path(directory, name).relative_to(directory) for name in expected}
+    allowed.update(Path(name) for name in ("README.md", "audit.py", "original-expectations.json"))
+    require(all(p.relative_to(directory) in allowed
+                for p in directory.rglob("*") if p.is_file()), "extra artifact")
     require(sum(p.stat().st_size for p in directory.rglob("*") if p.is_file()) <= 50 * 2**20,
             "evidence exceeds 50 MiB")
     for name, record in expected.items():
@@ -39,7 +45,7 @@ def verify(directory=HERE, consume_pair=None):
     comparison = json.loads((directory / "comparison.json").read_bytes())
     require(comparison["seed"] == 0, "capture seed")
     require(comparison["application_revision"] == "68e830fa2dbeee8fa12361b780e533974e21f6b3"
-            and comparison["baseline_revision"] == "4b88025", "closed final revisions")
+            and comparison["baseline_revision"] == "4b88025", "historical capture revisions")
     require(comparison["expected_and_observed"]
             == json.loads((directory / "verified/expected.json").read_bytes()), "source identities")
     for arm, filename in (("understand", "before_understand.py"), ("rank", "before_rank.py")):
@@ -150,7 +156,8 @@ def main():
     parser.add_argument("directory", type=Path, nargs="?", default=HERE)
     args = parser.parse_args()
     try:
-        print(json.dumps(verify(args.directory), ensure_ascii=False, sort_keys=True))
+        print(json.dumps({"evidence_status": EVIDENCE_STATUS, **verify(args.directory)},
+                         ensure_ascii=False, sort_keys=True))
     except (ValueError, KeyError, TypeError, OSError, EOFError) as exc:
         parser.exit(1, f"Verification failed: {exc}\n")
 

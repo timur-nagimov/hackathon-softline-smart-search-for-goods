@@ -95,6 +95,37 @@ def test_standalone_entry_point_rejects_missing_corpus_from_unrelated_cwd(tmp_pa
     assert not completed.stdout
 
 
+def test_cli_identifies_rejected_historical_revision(monkeypatch, capsys):
+    audit = runpy.run_path(str(AUDIT))
+    monkeypatch.setattr(sys, "argv", [str(AUDIT)])
+    monkeypatch.setitem(audit["main"].__globals__, "verify", lambda directory: {"rows": 3})
+    audit["main"]()
+    result = json.loads(capsys.readouterr().out)
+    assert result["rows"] == 3
+    assert result["evidence_status"] == (
+        "historical rejected S1304 punctuation implementation 2405300; not corrected-final")
+
+
+def test_extra_artifact_fails_before_corpus_parsing(tmp_path):
+    (tmp_path / "unexpected.json").write_text("{}")
+    with pytest.raises(ValueError, match="extra artifact"):
+        runpy.run_path(str(AUDIT))["verify"](tmp_path)
+
+
+def test_all_nine_retained_original_bytes_match_independent_pins():
+    audit = runpy.run_path(str(AUDIT))
+    directory = AUDIT.parent
+    expected = json.loads((directory / "original-expectations.json").read_bytes())
+    assert len(expected) == 9
+    assert sum(row["bytes"] for row in expected.values()) == 34958359
+    for name, record in expected.items():
+        path = audit["artifact_path"](directory, name)
+        assert path.is_file() and not path.is_symlink()
+        assert path.stat().st_size == record["bytes"]
+        assert audit["file_digest"](path) == record["sha256"]
+    assert sum(p.stat().st_size for p in directory.rglob("*") if p.is_file()) < 50 * 2**20
+
+
 @pytest.mark.parametrize("arm", ("before", "after"))
 @pytest.mark.parametrize("fault", ("missing", "extra", "corrupt", "truncated", "body", "order"))
 def test_malformed_complete_arm_fails(miniature, arm, fault):

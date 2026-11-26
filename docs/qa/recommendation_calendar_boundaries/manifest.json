@@ -1,0 +1,23 @@
+{
+  "synthetic": true,
+  "product_baseline": "ab5141a4559901e5c89a83eb837e9988637c30d8",
+  "test_commit": "d4e27d060d38075ddb88e745d454cd364893cc18",
+  "hostname": "10.211.59.139-vpn.dhcp.yndx.net",
+  "python": "3.14.7",
+  "entry_point": "search.recommend.recommend",
+  "tests_passed": 28,
+  "actual_calls": 64,
+  "focused_command": "CALENDAR_AUDIT_OUTPUT=docs/qa/recommendation_calendar_boundaries/cases.json.gz .venv/bin/pytest -q tests/test_recommendation_calendar_boundaries.py",
+  "focused_result": "28 passed in 0.17s",
+  "lint_command": ".venv/bin/ruff check tests/test_recommendation_calendar_boundaries.py",
+  "lint_result": "All checks passed!",
+  "canonical_status": "Not run; explicit actual-runner serial admission pending.",
+  "sha256": {
+    "tests/test_recommendation_calendar_boundaries.py": "6f7e3e752e5be1a17a3b596f451f8ecb9239f747c4f7cca24da654b56464e49b",
+    "src/search/recommend.py": "f61109858d57eceb8444ed0552fbf7f45e48498e9901b31f7291f37d47d1ae93",
+    "src/search/badges.py": "becc54a2cfcfe1b68204efcd001297c0eadadf3611dd5715637f651f6df5bcb4",
+    "src/search/rank.py": "f42fc2de5c704fbc2ad6fe90efbe56f1a7a83a282af64e774b6b715f1080d778",
+    "src/search/understand.py": "517c62fc9ea81a1af23a158920b0399bb86410cd56634d2e3dfd59a1ec3c6997",
+    "docs/qa/recommendation_calendar_boundaries/cases.json.gz": "2a5d59e8ef95131696767d4c10bbcaef6577e393e7008aec0a21b65a6d184474"
+  }
+}

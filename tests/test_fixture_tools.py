@@ -11,9 +11,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = importlib.util.spec_from_file_location(
-    "make_fixture", ROOT / "scripts/make_fixture.py"
-)
+SPEC = importlib.util.spec_from_file_location("make_fixture", ROOT / "scripts/make_fixture.py")
 fixture_tools = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(fixture_tools)
 
@@ -67,9 +65,7 @@ def test_a1_repeat_coverage_and_provenance(tmp_path):
     assert len(original[0]) <= 5_000_000
     offers = ET.parse(output).findall(".//offer")
     assert [offer.get("id") for offer in offers] == [str(i) for i in range(7)]
-    assert all(
-        [p.text for p in offer.findall("param")] == ["RU", "EN"] for offer in offers
-    )
+    assert all([p.text for p in offer.findall("param")] == ["RU", "EN"] for offer in offers)
     assert first["selected_group_counts"]["121231"] == 2
     assert first["hardware_scope_counts"] == {
         "70824": 1,
@@ -86,9 +82,7 @@ def test_a1_size_failure_keeps_existing_output(tmp_path, monkeypatch):
     output = tmp_path / "fixture.xml"
     output.write_bytes(b"previous valid fixture")
     monkeypatch.setattr(fixture_tools, "MAX_BYTES", 10)
-    with pytest.raises(
-        ValueError, match=r"Required coverage is \d+ bytes.*no SKUs dropped"
-    ):
+    with pytest.raises(ValueError, match=r"Required coverage is \d+ bytes.*no SKUs dropped"):
         fixture_tools.generate(source, output, tmp_path / "fixture.json")
     assert output.read_bytes() == b"previous valid fixture"
 
@@ -98,9 +92,7 @@ def test_a1_vendor_and_category_scopes_are_not_limited_to_known_groups(tmp_path)
     tree = ET.parse(source)
     categories = tree.find(".//categories")
     ET.SubElement(categories, "category", id="1033", parentId="1").text = "Backup"
-    ET.SubElement(
-        categories, "category", id="future", parentId="1033"
-    ).text = "New product"
+    ET.SubElement(categories, "category", id="future", parentId="1033").text = "New product"
     offers = tree.find(".//offers")
     for identifier, category, vendor in [
         ("new-cyber", "future", "cyberprotect"),
@@ -111,12 +103,43 @@ def test_a1_vendor_and_category_scopes_are_not_limited_to_known_groups(tmp_path)
         ET.SubElement(offer, "categoryId").text = category
         ET.SubElement(offer, "vendorUrl").text = f"https://store.softline.ru/{vendor}/"
     tree.write(source, encoding="utf-8")
-    report = fixture_tools.generate(
-        source, tmp_path / "output.xml", tmp_path / "report.json"
-    )
+    report = fixture_tools.generate(source, tmp_path / "output.xml", tmp_path / "report.json")
     selected = {offer["id"]: offer["reasons"] for offer in report["offers"]}
     assert selected["new-cyber"] == ["organiser_cyber_category"]
     assert selected["new-mts"] == ["organiser_mts_vendor"]
+
+
+def test_projection_retains_meaningful_repeated_params_units_and_order(tmp_path):
+    source = synthetic_feed(tmp_path)
+    tree = ET.parse(source)
+    offer = tree.find(".//offer")
+    ET.SubElement(offer, "vendorCode")
+    ET.SubElement(offer, "param", name="Unknown").text = " ДРУГОЕ ИЛИ ОТСУТСТВУЕТ "
+    ET.SubElement(offer, "param", name="Unknown").text = "Не указано"
+    ET.SubElement(offer, "param", name="Unknown")
+    ET.SubElement(offer, "param", name="Capacity", unit="ГБ").text = "16"
+    ET.SubElement(offer, "param", name="Capacity", unit="ГБ").text = "32"
+    ET.SubElement(offer, "param", name="Remark").text = "другое или отсутствует?"
+    ET.SubElement(offer, "description").text = " Не указано "
+    tree.write(source, encoding="utf-8")
+    output = tmp_path / "output.xml"
+    report = fixture_tools.generate(source, output, tmp_path / "report.json")
+    parsed = ET.parse(output).find(".//offer")
+    assert parsed.findtext("vendorCode") is None
+    assert parsed.findtext("description") == " Не указано "
+    assert [(p.get("name"), p.text, p.get("unit")) for p in parsed.findall("param")] == [
+        ("Language", "RU", None),
+        ("Language", "EN", None),
+        ("Capacity", "16", "ГБ"),
+        ("Capacity", "32", "ГБ"),
+        ("Remark", "другое или отсутствует?", None),
+    ]
+    assert report["projection_counts"] == {
+        "dropped_empty_leaves": 2,
+        "dropped_empty_by_tag": {"param": 1, "vendorCode": 1},
+        "dropped_placeholder_params": 2,
+        "dropped_placeholder_by_value": {"другое или отсутствует": 1, "не указано": 1},
+    }
 
 
 @pytest.mark.parametrize(
@@ -161,6 +184,26 @@ def test_a1_real_fixture_manifest():
     offers = ET.parse(path).findall(".//offer")
     assert len(offers) == report["fixture_offers"]
     assert fixture_tools.TARGET_GROUPS <= report["selected_group_counts"].keys()
+    assert {key: report["selected_group_counts"][key] for key in fixture_tools.TARGET_GROUPS} == {
+        "121231": 803,
+        "391338": 1,
+        "3761": 31,
+        "22268": 42,
+        "306539": 11,
+        "173614": 48,
+        "173615": 450,
+        "442025": 6,
+        "444870": 56,
+        "46421": 472,
+        "414326": 1,
+        "447242": 1,
+        "447243": 1,
+        "437421": 6,
+        "165034": 1,
+    }
+    assert {"16940", "222227", "344604", "286676"} <= report["selected_group_counts"].keys()
+    assert report["selection_reason_counts"]["organiser_group"] == 1930
+    assert report["selection_reason_counts"]["root_stratum"] == 47
     assert report["source_offers"] == 136_040
     assert report["hardware_scope_counts"] == {
         "70824": 49,

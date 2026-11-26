@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Extract genuine offers without changing fields, with deterministic provenance.
 
-Only formatting whitespace is removed. Target groups and hardware scopes retain
-every SKU. Other query/recommendation families retain the first SKU per product;
-each populated root contributes its first offer in original feed order.
+Formatting whitespace, empty offer leaves and exact documented placeholder
+parameters are removed. Target groups and hardware scopes retain every SKU.
+Other query/recommendation families retain the first SKU per product; each
+populated root contributes its first offer in original feed order.
 """
 
 import argparse
@@ -21,6 +22,13 @@ SOURCE_URL = (
     "id=1l0PIJWQ6u7nwymZhp-A2tVTTkg7ugg2E&export=download&confirm=t"
 )
 MAX_BYTES = 5_000_000
+PLACEHOLDERS = {
+    "другое или отсутствует",
+    "не определено",
+    "не определен",
+    "не определена",
+    "не указано",
+}
 TARGET_GROUPS = {
     "121231",
     "391338",
@@ -40,6 +48,7 @@ TARGET_GROUPS = {
 }
 HARDWARE_SCOPES = {"86563", "87268", "70824", "98189"}
 RELATION_GROUPS = {
+    "222227",
     "344604",
     "399616",
     "286676",
@@ -77,9 +86,7 @@ def records(path):
             stack.append(element)
             if len(stack) == 1:
                 if element.tag != "yml_catalog":
-                    raise ValueError(
-                        "Expected yml_catalog XML, not an HTML/download error"
-                    )
+                    raise ValueError("Expected yml_catalog XML, not an HTML/download error")
                 yield "catalog", dict(element.attrib)
         else:
             if element.tag in {"category", "offer"}:
@@ -120,6 +127,18 @@ def compact(element):
     return ET.tostring(element, encoding="utf-8", short_empty_elements=True)
 
 
+def project_offer(offer, dropped_empty, dropped_placeholders):
+    """Omit unknown values only; retain meaningful repeated fields in source order."""
+    for child in list(offer):
+        value = (child.text or "").strip().casefold()
+        if child.tag == "param" and value in PLACEHOLDERS:
+            dropped_placeholders[value] += 1
+            offer.remove(child)
+        elif not len(child) and not value:
+            dropped_empty[child.tag] += 1
+            offer.remove(child)
+
+
 def atomic_write(path, data):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -145,6 +164,8 @@ def generate(source, output, provenance, source_url=SOURCE_URL, source_date=None
     catalog = {}
     metadata = []
     needed_categories = set()
+    dropped_empty = Counter()
+    dropped_placeholders = Counter()
 
     def ancestry(identifier):
         result = []
@@ -183,9 +204,7 @@ def generate(source, output, provenance, source_url=SOURCE_URL, source_date=None
             if scopes:
                 why.append("full_hardware_scope")
             name = categories.get(group, (None, "", b""))[1]
-            if (
-                FAMILIES.search(name) or group in RELATION_GROUPS
-            ) and group not in families_seen:
+            if (FAMILIES.search(name) or group in RELATION_GROUPS) and group not in families_seen:
                 why.append("query_or_relation_family")
                 families_seen.add(group)
             if root not in roots_seen:
@@ -194,6 +213,7 @@ def generate(source, output, provenance, source_url=SOURCE_URL, source_date=None
             if why:
                 needed_categories.update(path)
                 needed_categories.update(ancestry(group))
+                project_offer(element, dropped_empty, dropped_placeholders)
                 selected.append((element.get("id"), compact(element), why))
                 reasons.update(why)
                 if group:
@@ -210,9 +230,7 @@ def generate(source, output, provenance, source_url=SOURCE_URL, source_date=None
         + b"<shop>"
         + b"".join(metadata)
         + b"<categories>"
-        + b"".join(
-            value[2] for key, value in categories.items() if key in needed_categories
-        )
+        + b"".join(value[2] for key, value in categories.items() if key in needed_categories)
         + b"</categories><offers>"
         + b"".join(item[1] for item in selected)
         + b"</offers></shop></yml_catalog>\n"
@@ -244,7 +262,22 @@ def generate(source, output, provenance, source_url=SOURCE_URL, source_date=None
             "family_first_sku_per_group_regex": FAMILIES.pattern,
             "relation_groups_first_sku": sorted(RELATION_GROUPS),
             "stratification": "first offer per populated root, source order",
-            "serialization": "source order; selected offers' categories, groups and ancestors; formatting whitespace removed only",
+            "serialization": (
+                "source order; selected offers' categories, groups and ancestors; "
+                "formatting whitespace removed only"
+            ),
+            "projection": (
+                "selected offers only: omit empty leaf elements and param entries with "
+                "stripped casefold value in placeholder_values; preserve all other values, "
+                "attributes, repeated meaningful parameters, units and order; no DTD/entities"
+            ),
+            "placeholder_values": sorted(PLACEHOLDERS),
+        },
+        "projection_counts": {
+            "dropped_empty_leaves": sum(dropped_empty.values()),
+            "dropped_empty_by_tag": dict(sorted(dropped_empty.items())),
+            "dropped_placeholder_params": sum(dropped_placeholders.values()),
+            "dropped_placeholder_by_value": dict(sorted(dropped_placeholders.items())),
         },
         "selection_reason_counts": dict(sorted(reasons.items())),
         "selected_group_counts": dict(sorted(groups.items())),
@@ -253,18 +286,14 @@ def generate(source, output, provenance, source_url=SOURCE_URL, source_date=None
         "offers": [{"id": item[0], "reasons": item[2]} for item in selected],
     }
     atomic_write(output, xml)
-    atomic_write(
-        provenance, (json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode()
-    )
+    atomic_write(provenance, (json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode())
     return report
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, nargs="?", default=Path("data/feed.xml"))
-    parser.add_argument(
-        "--output", type=Path, default=Path("tests/fixtures/feed_sample.xml")
-    )
+    parser.add_argument("--output", type=Path, default=Path("tests/fixtures/feed_sample.xml"))
     parser.add_argument(
         "--provenance", type=Path, default=Path("tests/fixtures/feed_provenance.json")
     )
@@ -278,9 +307,7 @@ def main():
         report = generate(
             args.source, args.output, args.provenance, args.source_url, args.source_date
         )
-        print(
-            f"Selected {report['fixture_offers']} offers; {report['fixture_bytes']} bytes"
-        )
+        print(f"Selected {report['fixture_offers']} offers; {report['fixture_bytes']} bytes")
 
 
 if __name__ == "__main__":

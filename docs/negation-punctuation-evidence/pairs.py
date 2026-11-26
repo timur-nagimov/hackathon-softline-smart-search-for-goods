@@ -51,8 +51,6 @@ def _read_pairs(directory, comparison, consume_pair):
     require(len(changed_ids) == len(changes), "unobserved extra changed rows")
     return len(seen), changed_ids
 
-
-
 def read_pairs(directory, comparison, consume_pair=None):
     """Read every nested field of both arms; comparison must be authenticated separately."""
     try:

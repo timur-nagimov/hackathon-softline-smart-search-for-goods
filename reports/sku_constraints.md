@@ -8,7 +8,7 @@ Target product card within top10; product Hit@1 separately descriptive. Satisfie
 
 Scope: Provided source only; no claim about other catalogue snapshots
 Measured catalogue: 12538 products / 136040 SKUs; SHA-256 `f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab`.
-Code revision: `078ad9fac35c0433e9f482a49b624ebf4232ce6a`; rank SHA-256 `8f2c33924c1267f910d5dcf82bb4de06ae7926dd5a6c807e31efe6b585a96e0c`.
+Code revision: `bbca828521ce096c62828fe1f3c44a779cf98f7a`; rank SHA-256 `3ec731b1cfaad79207f5762854b7a97f22ab63d2829ceff12f176ccfc30dfa1a`.
 
 Audit outcome (including honest handling of unavailable requests):
 
@@ -67,7 +67,7 @@ Reproduce: `uv run python scripts/audit_sku_constraints.py --index data/refresh 
 
 ## Dated independent refresh
 
-Measured 2026-11-26T18:18:34.394518+00:00 on `078ad9fac35c0433e9f482a49b624ebf4232ce6a`.
+Measured 2026-11-26T18:19:37.953863+00:00 on `bbca828521ce096c62828fe1f3c44a779cf98f7a`.
 Baseline report commit `2123025` (2026-11-26 16:52:21 +03:00), measured code `2210dfb42e09ac3864369a1224faa8fc60869db4`. JSON SHA-256 `1790198bdc28bbd9f75c8757fb293e112ae9a48e5829826f4d1f3e7a2a06cadc`; Markdown SHA-256 `5aa8013d5c513948e5a90f7769d5bb75d640fe34a750fc839ca2ce075e9c5fdc`.
 
 | Dated measurement | SKU satisfied/violated/unverified | Handling satisfied/violated/unverified |

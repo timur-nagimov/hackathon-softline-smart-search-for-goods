@@ -4794,12 +4794,12 @@
     "products": 12538,
     "skus": 136040
   },
-  "revision": "078ad9fac35c0433e9f482a49b624ebf4232ce6a",
+  "revision": "bbca828521ce096c62828fe1f3c44a779cf98f7a",
   "audit_script_sha256": "6ffefcd44d703cea195f1fd3afecccb27956b8860b0772a1f896ce917c1ea094",
-  "rank_module_sha256": "8f2c33924c1267f910d5dcf82bb4de06ae7926dd5a6c807e31efe6b585a96e0c",
+  "rank_module_sha256": "3ec731b1cfaad79207f5762854b7a97f22ab63d2829ceff12f176ccfc30dfa1a",
   "command": "uv run python scripts/audit_sku_constraints.py --index data/refresh --verify-source data/refresh/feed.xml",
   "refresh": {
-    "measured_at_utc": "2026-11-26T18:18:34.394518+00:00",
+    "measured_at_utc": "2026-11-26T18:19:37.953863+00:00",
     "pythonhashseed": "0",
     "command": "PYTHONHASHSEED=0 uv run --offline --no-sync python tests/test_sku_constraint_refresh.py data/refresh data/refresh/feed.xml data/refresh/verification.json",
     "handoff": {
@@ -4831,7 +4831,7 @@
       "fts_rows": 12538
     },
     "module_sha256": {
-      "rank": "8f2c33924c1267f910d5dcf82bb4de06ae7926dd5a6c807e31efe6b585a96e0c",
+      "rank": "3ec731b1cfaad79207f5762854b7a97f22ab63d2829ceff12f176ccfc30dfa1a",
       "understand": "c4a9bba30171e04b656880b89f0b18212a157c550bcd5fb2fa7eff2d6fa9e27b",
       "normalize": "158ff1fe255339bbc3e517c82f772dc1cb66d99b15110d2efb1522f6041a224c",
       "build": "d4f0c3b44f76dd7c6c7c3301b0c5dd624936a34e811cd71c584ccb9c8e08c771"

@@ -1,7 +1,8 @@
 """Transparent financial scenarios; catalogue prices are a basket proxy, not orders.
 
 Run ``python -m search.effect --index data/index`` for deterministic readable JSON.
-The pure function accepts actual variant prices, once per SKU, never product minima.
+The catalogue adapter counts each SKU once, never product minima. The pure function
+accepts scalar price observations without identity deduplication.
 No traffic, order history, measured conversion or causal revenue uplift is inferred.
 """
 
@@ -14,6 +15,7 @@ from pathlib import Path
 from statistics import median
 
 from search import project_path
+from search.catalogue_prices import catalogue_price_population
 
 
 def _number(value: object, name: str, *, maximum: int | None = None) -> Decimal:
@@ -162,6 +164,31 @@ def effect_scenarios(
         }
 
 
+def catalogue_effect_scenarios(products) -> dict:
+    """Adapt catalogue SKU evidence to the unchanged scalar scenario model."""
+    population = catalogue_price_population(products)
+    result = effect_scenarios(population.prices)
+    diagnostics = population.diagnostics
+    result["catalogue_price_population"] = diagnostics
+    # None placeholders for conflicts must not be described as missing evidence.
+    result["prices"]["excluded_unknown_count"] = diagnostics["unknown_sku_count"]
+    result["prices"]["excluded_conflict_count"] = diagnostics["excluded_conflict_count"]
+    if not diagnostics["known_sku_count"] and diagnostics["excluded_conflict_count"]:
+        reason = "No positive nonconflicting catalogue SKU prices; basket proxy unavailable"
+        result["prices"]["unavailable_reason"] = reason
+        for scenario in result["scenarios"]:
+            scenario["unavailable_reason"] = reason
+    result["assumptions"]["price_unit"] = "RUB"
+    result["assumptions"]["sources"]["basket_proxy"] = (
+        "Arithmetic mean of positive nonconflicting catalogue SKU prices, once per SKU"
+    )
+    result["limitations"].append(
+        "Repeated SKU rows do not add weight; contradictory known price/currency "
+        "evidence excludes that SKU. Raw catalogue rows are preserved."
+    )
+    return result
+
+
 def main() -> None:
     from search.build import load_products
 
@@ -170,16 +197,12 @@ def main() -> None:
     args = parser.parse_args()
     try:
         products = load_products(args.index)
-        variants = [variant for product in products for variant in product.variants]
-        currencies = {v.currency for v in variants if v.price is not None}
-        if currencies - {"RUR", "RUB"}:
-            raise ValueError("CLI requires RUB/RUR prices; currency conversion is not modeled")
-        result = effect_scenarios(v.price for v in variants)
+        result = catalogue_effect_scenarios(products)
         result["input"] = {
             "index": str(args.index),
             "product_count": len(products),
             "price_population": "actual_catalog_variants_once_per_sku; no product minima",
-            "currency": "RUB" if currencies else None,
+            "currency": "RUB" if result["prices"]["known_count"] else None,
         }
     except (OSError, ValueError, TypeError) as exc:
         parser.error(str(exc))

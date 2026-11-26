@@ -1,0 +1,147 @@
+"""Protected streaming YML ingestion and lossless SKU grouping."""
+
+import math
+import re
+from pathlib import Path
+
+from lxml import etree
+
+from search.models import Category, Product, Variant
+
+COMPLETE_SERVER_CATEGORIES = frozenset({"86563", "87268"})
+
+
+def normalize_vendor(value: str) -> str:
+    """Clean spelling without substituting historical companies."""
+    value = " ".join(value.split()).strip('«»" ')
+    return re.sub(r"^Программы и лицензии\s+", "", value, flags=re.I)
+
+
+def _price(value: str | None) -> float | None:
+    if not value or not value.strip():
+        return None
+    number = float(value)
+    if not math.isfinite(number) or number < 0:
+        raise ValueError(f"Invalid catalogue price: {value!r}")
+    return number or None
+
+
+def category_path(category_id: str, categories: dict[str, Category]) -> list[str]:
+    result, seen = [], set()
+    while category_id:
+        if category_id in seen:
+            raise ValueError(f"Category cycle at {category_id}")
+        seen.add(category_id)
+        if category_id not in categories:
+            raise ValueError(f"Unknown category {category_id}")
+        category = categories[category_id]
+        result.append(category.name)
+        category_id = category.parent_id
+    return result[::-1]
+
+
+def _variant(offer) -> Variant:
+    fields = {}
+    for child in offer:
+        if not isinstance(child.tag, str):
+            raise ValueError("XML entities are not accepted")
+        if child.tag != "param":
+            fields.setdefault(child.tag, []).append(child.text or "")
+    params = [
+        {"name": p.get("name", ""), "value": p.text or "", "unit": p.get("unit")}
+        for p in offer.findall("param")
+    ]
+    sku, name, url = offer.get("id"), offer.findtext("name"), offer.findtext("url")
+    if not sku or not name or not url:
+        raise ValueError("Offer requires id, name and URL")
+    return Variant(
+        sku=sku,
+        name=name,
+        url=url,
+        price=_price(offer.findtext("price")),
+        oldprice=_price(offer.findtext("oldprice")),
+        currency=offer.findtext("currencyId") or "RUR",
+        available=offer.get("available", "false").lower() == "true",
+        params=params,
+        picture=offer.findtext("picture") or None,
+        vendor_code=offer.findtext("vendorCode") or None,
+        description=offer.findtext("description") or "",
+        raw_fields={"attributes": dict(offer.attrib), "fields": fields},
+    )
+
+
+def parse_feed(path: str | Path) -> list[Product]:
+    """Release XML subtrees while retaining all SKUs. Reject DTDs and entities."""
+    categories: dict[str, Category] = {}
+    products: dict[str, Product] = {}
+    context = etree.iterparse(
+        str(path),
+        events=("start", "end"),
+        resolve_entities=False,
+        no_network=True,
+        load_dtd=False,
+        huge_tree=False,
+    )
+    root = None
+    for event, element in context:
+        if root is None:
+            root = element
+            if root.tag != "yml_catalog":
+                raise ValueError("Expected yml_catalog")
+        if root.getroottree().docinfo.doctype:
+            raise ValueError("DTD declarations are not accepted")
+        if event != "end" or element.tag not in {"category", "offer"}:
+            continue
+        if element.tag == "category":
+            identity = element.get("id")
+            if not identity or identity in categories:
+                raise ValueError("Missing or duplicate category id")
+            categories[identity] = Category(identity, element.text or "", element.get("parentId"))
+        else:
+            variant = _variant(element)
+            kinds = [p["value"] for p in variant.params if p["name"] == "Тип продукта"]
+            kind = kinds[0] if kinds else "софт"
+            if kind not in {"софт", "электроника", "услуга"}:
+                raise ValueError(f"Unknown product type: {kind}")
+            group = element.get("group_id")
+            if kind == "софт" and not group:
+                raise ValueError("Software offer requires group_id")
+            key = f"group:{group}" if kind == "софт" else f"url:{variant.url}"
+            if kind == "софт" and group not in categories:
+                raise ValueError(f"Unknown software group {group}")
+            category_id = element.findtext("categoryId")
+            if kind == "софт" and category_id == group:
+                category_id = categories[group].parent_id
+            path_names = category_path(category_id, categories)
+            if key not in products:
+                raw_vendor = element.findtext("vendor") or ""
+                products[key] = Product(
+                    product_key=key,
+                    name=categories[group].name if kind == "софт" else variant.name,
+                    vendor=normalize_vendor(raw_vendor),
+                    vendor_url=element.findtext("vendorUrl") or None,
+                    category_path=path_names,
+                    product_type=kind,
+                    picture=variant.picture,
+                    description=variant.description,
+                    raw_fields={
+                        "vendor": raw_vendor,
+                        "catalog_date": root.get("date"),
+                        "group_id": group,
+                        "complete_server": kind == "электроника"
+                        and category_id in COMPLETE_SERVER_CATEGORIES,
+                    },
+                )
+            product = products[key]
+            if category_id not in product.category_ids:
+                product.category_ids.append(category_id)
+            product.variants.append(variant)
+            product.available |= variant.available
+            if variant.price is not None:
+                product.min_price = min(product.min_price or variant.price, variant.price)
+        element.clear()
+        while element.getprevious() is not None:
+            del element.getparent()[0]
+    if not products:
+        raise ValueError("Catalogue contains no offers")
+    return list(products.values())

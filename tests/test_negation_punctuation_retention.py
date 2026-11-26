@@ -73,6 +73,21 @@ def test_a2_changed_miniature_accepts_original_hash_change_schema(miniature):
         3, ["novel-0", "novel-2"])
 
 
+@pytest.mark.parametrize("kind", ["vendor", "product", "category"])
+def test_a1_control_checker_rejects_excluded_cards(kind):
+    target = "synthetic-forbidden"
+    exclusion = {"kind": kind, "target": (
+        {"product_keys": [target]} if kind == "category" else target)}
+    response = {"query": "synthetic query", "understanding": {
+        "constraints": {"excluded_entities": [exclusion]}}, "results": [
+            {"product_key": target if i == 0 else f"mock:{i}", "vendor": target,
+             "constraint_status": {}} for i in range(4)]}
+    row = {"backend": "memory", "query": response["query"],
+           "before": response, "after": response}
+    with pytest.raises(ValueError, match="excluded card"):
+        runpy.run_path(str(VERIFIER))["check_controls"]([row] * 32)
+
+
 @pytest.fixture(scope="module")
 def retained_result(tmp_path_factory):
     # An ordinary detached package copy exercises the public standalone entry point.

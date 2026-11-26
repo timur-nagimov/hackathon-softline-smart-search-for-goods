@@ -1,6 +1,7 @@
 # Independent analytics rendering audit — 2026-11-26
 
-Task T-1320, auditor A-1330. Observed production revision:
+Task T-1320, original auditor A-1330; canonical validation by A-1351.
+Observed production revision:
 `955b45e63fa8896894d4091d3faa5596225176c8`. Regression commit:
 `e87b3f5754d3dc909ace74965e2178387b75da63` (tests only; same production bytes).
 Fetching and merging `origin/main` after that commit returned “Already up to date.”
@@ -111,10 +112,21 @@ knowledge reports SPEC.md tests/fixtures` was empty after the audit tests.
 
 ## Canonical validation
 
-An unfiltered `bash scripts/check.sh` is awaiting the lead's scheduled slot under
-runner contention rule #3014. The targeted invocation above is not a full-suite
-pass. Message #3074 records A-1328 starting a canonical suite on this same
-`nagimov-timur` runner. This audit did not overlap that run; messages #3078 and
-#3079 request a completion notification and scheduling decision. Full canonical
-validation remains an external prerequisite to submission. No new full-catalogue
-benchmark was launched.
+The initial attempt deferred the full check under runner contention rule #3014.
+Lead messages #3161/#3162 subsequently granted the exclusive R1001 slot after
+the preceding run completed. On 2026-11-26, A-1351 fetched and merged
+`origin/main` at `d8dc7733d24b7b4d45601cdfde0d28ab91d967f9`, producing frozen
+check revision `b441a9eca01ed7f1ac76d054490bd0086e92c44b`.
+
+One unfiltered `bash scripts/check.sh` completed with **exit 0**: repository-wide
+ruff passed; **4806 tests passed in 416.26 seconds**, including all four dedicated
+analytics cases. The sole warning was the existing Starlette/httpx TestClient
+deprecation. The test file's Git blob was
+`d8a3567f0ebc118b067f834f8030a37ec19a0c70` throughout this run.
+
+`git diff 955b45e63fa8896894d4091d3faa5596225176c8 -- src data knowledge reports
+SPEC.md tests/fixtures` remained empty after integration and validation, so the
+source sizes and hashes above still describe the exercised production files.
+Only the owned test and this report differ from merged main. No full-catalogue
+benchmark was launched. The R1001 slot was released to the lead and queued tasks
+after observing process exit 0; this report update changes documentation only.

@@ -308,9 +308,9 @@ def measure_latency(products, index, knowledge, queries, count):
         for name in ("route_search", "route_suggest"):
             latency[name] = {"status": "unavailable", "reason": str(error), "p95_ms": None}
         return latency
-    with TestClient(
-        create_app(products=products, index_dir=index, knowledge_dir=knowledge)
-    ) as client:
+    # Use the deployed index-loading path. Injecting products makes the API's
+    # in-memory test mode deliberately ignore index_dir (and therefore FTS).
+    with TestClient(create_app(index_dir=index, knowledge_dir=knowledge)) as client:
 
         def request(route, query):
             response = client.get(route, params={"q": query})

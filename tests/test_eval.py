@@ -14,6 +14,7 @@ from search.baseline import WebsiteBaseline
 from search.eval import (
     corpus,
     evaluate_split,
+    measure_latency,
     read_queries,
     render_markdown,
     sample_latency,
@@ -374,6 +375,31 @@ def test_real_fixture_cli_twice_with_route_timings_and_report_roundtrip(tmp_path
     assert reports[0]["quality"] == reports[1]["quality"]
     assert reports[0]["quality_sha256"] == reports[1]["quality_sha256"]
     assert reports[0]["latency"]["measured_at"] != reports[1]["latency"]["measured_at"]
+
+
+def test_route_latency_uses_real_index_lifespan_not_injected_memory_mode(tmp_path, monkeypatch):
+    from search import project_path
+    from search.api import create_app
+    from search.build import build_index, load_products
+
+    index = tmp_path / "index"
+    build_index(project_path("tests/fixtures/feed_sample.xml"), index)
+    apps = []
+
+    def observe_factory(**kwargs):
+        assert "products" not in kwargs
+        app = create_app(**kwargs)
+        apps.append(app)
+        return app
+
+    monkeypatch.setattr("search.api.create_app", observe_factory)
+    products = load_products(index)
+    timing = measure_latency(products, index, project_path("knowledge"), ["AnyDesk"], 1)
+    assert apps[0].state.index == index
+    assert apps[0].state.catalog["fixture"] is False
+    assert apps[0].state.catalog["count"] == len(products)
+    assert timing["route_search"]["status"] == "measured"
+    assert timing["route_suggest"]["status"] == "measured"
 
 
 @pytest.mark.parametrize(

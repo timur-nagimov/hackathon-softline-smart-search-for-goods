@@ -61,6 +61,27 @@ def test_synthetic_unknown_constraints_are_not_proof():
     assert "требуют проверки" in card["explanation"]
 
 
+def test_synthetic_architecture_metadata_does_not_mask_explicit_sku_os():
+    architecture = [{"name": "Совместимая архитектура/платформа", "value": "x86-64", "unit": None}]
+    product = Product(
+        "synthetic:platform",
+        "Platform Tool",
+        variants=[
+            variant(
+                "windows",
+                name="Platform Tool Windows",
+                price=1,
+                available=True,
+                params=architecture,
+            ),
+            variant("linux", name="Platform Tool Linux", price=100, params=architecture),
+        ],
+    )
+    card = search("Platform Tool на Linux", [product])["results"][0]
+    assert card["selected_sku"] == "linux"
+    assert card["constraint_status"] == {"os": "match"}
+
+
 def test_synthetic_novel_accessory_query_overrides_generic_server_entity():
     products = [
         Product("synthetic:rack", "Сервер Rack", product_type="электроника"),

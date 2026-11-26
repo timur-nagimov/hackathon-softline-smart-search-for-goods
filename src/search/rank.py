@@ -207,6 +207,10 @@ def _constraint_status(variant: Variant, constraints: dict) -> dict[str, str]:
                 "РЕД ОС": r"ред ос",
             }
             known = [os for os, pattern in platforms.items() if re.search(pattern, values)]
+            if not known:
+                # A platform field may describe architecture (x86-64), not OS.
+                # It must not suppress an explicit OS in the SKU's own text.
+                known = [os for os, pattern in platforms.items() if re.search(pattern, text)]
             if known:
                 verdict = "match" if all(os in known for os in requested) else "conflict"
         status[key] = verdict

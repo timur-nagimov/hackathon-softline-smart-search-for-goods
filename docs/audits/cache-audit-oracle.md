@@ -45,4 +45,10 @@ empty and unknown-mapping tests remain intact.
 
 `uv run --offline --no-sync pytest tests/test_baseline_cache_integrity.py -q`:
 **23 passed**. `uv run --offline --no-sync ruff check tests/test_baseline_cache_integrity.py`:
-**all checks passed**. Full project validation is recorded in the task submission.
+**all checks passed**.
+
+After committing as `86b6026`, `git fetch origin main` and `git merge origin/main`
+reported already up to date. On that unchanged tree, `bash scripts/check.sh`
+exited **0**: ruff passed and **2,926 tests passed** in 313.92 seconds. One existing
+Starlette/httpx deprecation warning was emitted. Only this verification paragraph
+was added after the full check.

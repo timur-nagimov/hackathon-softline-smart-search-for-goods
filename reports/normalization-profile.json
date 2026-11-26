@@ -1,0 +1,565 @@
+{
+  "status": "measured_first_use_gain",
+  "scope": "In-process component only; not HTTP/headline evaluation and not an AC8 <50ms pass.",
+  "interface": "normalize(text: str) -> str and compact(text: str) -> str unchanged.",
+  "method": "Fresh process per arm, PYTHONHASHSEED=0, same ordered 38 T1214 queries; cold vocabulary via аст, unique queries then three repeated rounds. Separate profile clears resolver and match caches, retaining general immutable text reuse. No benchmark query prepopulation. Full 466 DEV search response captures use the same ordered frozen DEV queries; test queries/labels not evaluated.",
+  "catalogue": {
+    "products": 12538,
+    "variants": 136040,
+    "source_date": "2026-11-25",
+    "source": "SPEC-supplied Mindbox feed; lead handoff messages 2512/2515; consumer-owned dereferenced canonical files",
+    "expected_sha256": {
+      "feed.xml": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+      "products.json": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+      "search.sqlite3": "7b1ba7d9b205f2eeb2eca3c8065a0a1a2aeb2ceb66bb7c05dfc4a7de2dcb2e74",
+      "metadata.json": "b40d49c937f07c22336ff9ad55ba286a04481d3dcbf35cbc61c8c75668c6b62a"
+    },
+    "observed_sha256": {
+      "feed.xml": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+      "products.json": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+      "search.sqlite3": "7b1ba7d9b205f2eeb2eca3c8065a0a1a2aeb2ceb66bb7c05dfc4a7de2dcb2e74",
+      "metadata.json": "b40d49c937f07c22336ff9ad55ba286a04481d3dcbf35cbc61c8c75668c6b62a"
+    }
+  },
+  "environment": {
+    "python": "3.15.0",
+    "machine": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python_hash_seed": "0"
+  },
+  "measured_revision": "918e5ead677bab9479c373d7b20264daf85fe9d1",
+  "post_measurement_merge": {
+    "revision": "31dac54f4b200630c27e6c3b4d758591e9ecfb18",
+    "main": "695929d",
+    "measured_application_knowledge_corpus_and_harness_hashes_still_equal": true,
+    "changes": "Catalogue-name audit documents and tests only"
+  },
+  "source_sha256": {
+    "src/search/__init__.py": "792c044530a91f1c245b21a64e2ca7dc0426507a91bd6ec0f7002e55d4a55be4",
+    "src/search/analytics.py": "04c671f887a15c9c406f265aa580f8c32d978292ff3bb44d06a4246ec13a972b",
+    "src/search/api.py": "09fa8c33c69471a26336597361a578a164d763340acd7629b72b0c9304fd0bdd",
+    "src/search/audit_reachability.py": "fea4973c088fc41bc84d599958eaa3d251f5ac19872095521abec744a96b4f12",
+    "src/search/badges.py": "a339b1e1cbf20119cb04dcac5d3ecea53d5d460ee735d26fd06e1f90ca0fa05e",
+    "src/search/baseline.py": "109d9ec5a3e80828069022a400397c37ae488c97df12c0582258559491437eb4",
+    "src/search/baseline_cache.py": "20cf839d11d7ec0366bc3147a1b556b650b2b54d7db5875c9a606bccc364ffc4",
+    "src/search/bench.py": "a1e0b8b3aa0a815c4e072780a0c3e128b34a29c22ac08e6cfb45c39bc6b8b5b6",
+    "src/search/build.py": "d4f0c3b44f76dd7c6c7c3301b0c5dd624936a34e811cd71c584ccb9c8e08c771",
+    "src/search/catalog_audit.py": "76fb08ab95ef251ce9ba72d0cdf450b43e8d8ab645be6277b0c32f5466c420ab",
+    "src/search/compare_reports.py": "3aa701110bf293837a6a973dbb20ba6f16f3fca3e8fd504d11728119def09947",
+    "src/search/demo.py": "547cfcbac893c09c7056967eaeb4969108a81a7e1076c134460e6e31ed1bffca",
+    "src/search/effect.py": "d2f6e95db9cf317d03d78f69da7e1ed382485df78f49ea917a877ee604b26543",
+    "src/search/eval.py": "d0336af9497f6ebd5e0bcd1b535a0ef6e08fb3334da1159cb06c7fac5afb5524",
+    "src/search/event_analytics.py": "d0405ce27e0fcee7987fd12d9b89fc6cc0f241062e2f999ae117fcfaa0d279ee",
+    "src/search/events.py": "10e20b7548579752c5ada66068860b1d7c494db541f1eeeb55d80b819817d438",
+    "src/search/explore_knowledge.py": "e44cbd08cdbe2fbc9b8aea0f90f47c30e9bcaa8b26b24adff216190c88a9a775",
+    "src/search/export_session.py": "3bd410cd3211b174e50a4eba19de2364e8a8738e4774399abd9abd788b0d61c7",
+    "src/search/feed.py": "6034e18304f3235d949ca5c57e19ca2841c7fccfd48fcffcc827261ca3be64a0",
+    "src/search/inspect_product.py": "a819e91540fd4363bfc6ab1f71a0171695188681ca7fd3dcc352bb6cd6a22cd9",
+    "src/search/knowledge.py": "98182b1e838fd39218adf0818aebf86159af259fae8686f33d859be1c0ba04f7",
+    "src/search/metrics.py": "ab6b0ff3a6dd7df1f8c1084e3beb87137a4ca6c07db598ae1e5dec6d5eb63fcb",
+    "src/search/models.py": "c3723d587994b8188c6610137556f6d9ca17d0dfd57b8bd32f418af487d962db",
+    "src/search/normalize.py": "27b740cd84fce88af54eb72a23f1e286370df94c41d2f9f02d76c2aa77b9be48",
+    "src/search/operating_cost.py": "95a608fbf83332703cc1b256fa88365d4df80a316cc11fe3c8691871611ed4fc",
+    "src/search/rank.py": "8f2c33924c1267f910d5dcf82bb4de06ae7926dd5a6c807e31efe6b585a96e0c",
+    "src/search/recommend.py": "dabaf3d63380a83a11281f0a0e5bbf217dd998d36d84218aeb2dbd2ad7e23cce",
+    "src/search/suggest.py": "c82f755dce80659db8440a454c0986cf654daa7edc6c87aebaf013f41511dbf7",
+    "src/search/understand.py": "96b5a65d76054efbff9d6220f8411254deeb6589fe846baad986da3a7b6c52fd",
+    "src/search/validate_feed.py": "d002d66678eef6a18474a7dba1da462d3115ea298d7f549228a93272da027d9c",
+    "knowledge/aliases.yaml": "9ccb3701532c0864ff9ec465b3b7dcc0a46d486f950a27012579b3e8ba11dfbf",
+    "knowledge/intents.yaml": "0b3410e37848a08a01c09200bb1d0112a6c4139c608e0250115e0b5a4bfa6d92",
+    "knowledge/prices.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "knowledge/promos.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "knowledge/relations.yaml": "470745eaa3bd94439ae566027aa0950e7a5b85cf423f587140c1c26828c715d3",
+    "knowledge/sources.md": "895d7db3bc00e08b661c6cc455446cb7001088c444ec237c8627c2488beab17d",
+    "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1239-e2-a1/tests/test_normalization_work_reuse.py": "8f7232e46ecf2e87f75726fd5ba275fc61b1a4b37f211f7bba4717e13e8dae2d",
+    "data/eval/queries.csv": "c8f7c5f369a0f205c0f1249d47795555e2fd85c5c251f5383abcd9296884239c",
+    "data/normalization-profile/normalize_before.py": "158ff1fe255339bbc3e517c82f772dc1cb66d99b15110d2efb1522f6041a224c",
+    "data/normalization-profile/prior-report.json": "77021dd2eb168efa072c7bcb6292f4dccc428a92882cccb542bd082cbc498f12",
+    "data/normalization-profile/expected.json": "e890106d6ccf5c69d775e84f2d73753d35e5eedd6bae4f3d85feed94e3f13819",
+    "uv.lock": "586800279ba9475ea1276fdac4a231f1fcac5dffeb5718dc7ec0886235257ead"
+  },
+  "limits": {
+    "normalization_entries": 32768,
+    "compact_entries": 16384,
+    "max_input_characters": 512,
+    "long_inputs": "Computed unchanged without retention in either new cache.",
+    "string_subclasses": "Computed unchanged without caching; supports unhashable subclasses.",
+    "cache_keys": "Exact immutable input string content; no catalogue, knowledge, SKU or identity objects."
+  },
+  "parity": {
+    "suggest_full_payload_pairs_equal": 38,
+    "startup_payload_equal": true,
+    "dev_full_response_pairs_equal": 466,
+    "dev_canonical_json_lines_byte_equal": true,
+    "queries": [
+      "Microsoft 365 Business Standard",
+      "Microsoft 365 Персональный",
+      "Microsoft Office для дома и бизнеса 2024",
+      "Microsoft 365 Business Basic",
+      "КриптоПро CSP 5.0",
+      "Microsoft 365 Business Standard new license for 9 users",
+      "Microsoft 365 Business Premium",
+      "Microsoft Office 2021 для дома и бизнеса",
+      "Astra Linux 2024 Common edtion",
+      "Astra Linux version 1.8 Common edtion",
+      "КриптоПро CSP 6.0",
+      "ьшскщыщае 365 игыштуыы зкуьшгь",
+      "ьшскщыщае щаашсу 2021 для дома и бизнеса",
+      "Microsoft 365 бизнес стандарт новая лицензия на 7 пользователей",
+      "Microsoft 365 Personal new license for 3 users",
+      "Microsoft 365 Business Basic for 11 users",
+      "Microsoft Office для дома и бизнеса 2024 на 6 пользователей",
+      "КриптоПро CSP 5.0 на 7 пользователей",
+      "КриптоПро CSP 4.0 на 3 пользователей",
+      "Microsoft 365 Business Platinum",
+      "Microsoft 365 Personal Extra",
+      "Microsoft Office для дома и бизнеса 2022",
+      "Astra Linux 2023 Common edtion",
+      "AnyDesk Ultra Extra",
+      "MDaemon Alien Suite",
+      "ьшскщыщае 365 зукыщтфд туц дшсутыу ащк 3 гыукы",
+      "аст",
+      "фыек",
+      "каспер",
+      "криптоп",
+      "мдае",
+      "серв",
+      "а",
+      "m",
+      "kaspersjy",
+      "zzqx",
+      "max patrol vm",
+      "maxpatrol vm"
+    ]
+  },
+  "cache_initialization_experiment": {
+    "scope": "Separate source-text cache initialization after all query timings and project check; no query prepopulation",
+    "python_hash_seed": "0",
+    "python": "3.15.0",
+    "input_strings": 25076,
+    "unique_strings": 12921,
+    "arms": {
+      "before": {
+        "source_sha256": "158ff1fe255339bbc3e517c82f772dc1cb66d99b15110d2efb1522f6041a224c",
+        "initialization": {
+          "wall_ms": 111.762792,
+          "cpu_ms": 111.765
+        },
+        "repeated": [
+          {
+            "wall_ms": 110.694666,
+            "cpu_ms": 110.699
+          },
+          {
+            "wall_ms": 111.041209,
+            "cpu_ms": 111.042
+          },
+          {
+            "wall_ms": 110.586167,
+            "cpu_ms": 110.59
+          }
+        ],
+        "retained_bytes": 0,
+        "peak_bytes": 3521,
+        "cache_info": {}
+      },
+      "after": {
+        "source_sha256": "27b740cd84fce88af54eb72a23f1e286370df94c41d2f9f02d76c2aa77b9be48",
+        "initialization": {
+          "wall_ms": 53.378084,
+          "cpu_ms": 53.354
+        },
+        "repeated": [
+          {
+            "wall_ms": 7.165583,
+            "cpu_ms": 7.167
+          },
+          {
+            "wall_ms": 6.384333,
+            "cpu_ms": 6.385
+          },
+          {
+            "wall_ms": 5.760292,
+            "cpu_ms": 5.762
+          }
+        ],
+        "retained_bytes": 5150224,
+        "peak_bytes": 5152051,
+        "cache_info": {
+          "_normalize_cached": {
+            "hits": 25076,
+            "misses": 12921,
+            "maxsize": 32768,
+            "currsize": 12921
+          },
+          "_compact_cached": {
+            "hits": 12155,
+            "misses": 12921,
+            "maxsize": 16384,
+            "currsize": 12921
+          }
+        }
+      }
+    }
+  },
+  "memory_notes": "Isolated source-text allocation excludes strings already owned by the catalogue. Whole-process peak RSS is reported separately and increased; do not attribute its entire change to the new caches. Pre-check, unseeded/concurrent micro-experiment retained separately as preliminary and excluded from claims.",
+  "validation": {
+    "command": "bash scripts/check.sh",
+    "result": "Ruff passed; 3687 passed, 1 existing deprecation warning in 252.64s",
+    "focused": "71 passed, including 10 new controls; Unicode, attached versions, layout/directions, changed input, unhashable strings, cache saturation, large unique strings, disjoint catalogues and nested response/input mutation.",
+    "whole_owned_diff_reviewed": true
+  },
+  "reproduce": [
+    "PYTHONHASHSEED=0 uv run --offline --no-sync python tests/test_normalization_work_reuse.py --phase before",
+    "PYTHONHASHSEED=0 uv run --offline --no-sync python tests/test_normalization_work_reuse.py --phase after",
+    "Run against consumer-owned full feed/index and saved pre-change normalize_before.py plus prior-report.json/expected.json under data/normalization-profile; script retains full samples/profiles/payloads."
+  ],
+  "artifact_root": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1239-e2-a1/data/normalization-profile",
+  "artifact_sha256": {
+    "before.json": "bfd40f6cd935e602e89bbc852133d16b62bb1d36f912ed52fa6f80a51c56ed5d",
+    "after.json": "9f8e4af8a0fcae4bc789ef3c7e26515805a02277bf8829f6eb6cc6e663bc5764",
+    "before.prof": "e5f9e41777c019d8a4bc210a8c22693d07c0273012c656d8eaafa3d712384a42",
+    "after.prof": "ac19cda23a3e826178914243b99b8e068a51c8af3a988533dbaad3e0f62ca63f",
+    "before-dev.jsonl.gz": "eeae2b297ea14858b2d63a6d09a7125cd16858c81ed60ba87fb0e8d4c913ee05",
+    "after-dev.jsonl.gz": "2b768f33e6bffbfd20259e9b26b01a7712b0aacf85716202ebf14590ed1d8d4c",
+    "suggest-payload-pairs.json": "386f2c8e2f3d45a41b40ec1ac91a298f1eeca0113ca6c317750034221ccc463a",
+    "normalize_before.py": "158ff1fe255339bbc3e517c82f772dc1cb66d99b15110d2efb1522f6041a224c",
+    "normalize_after.py": "27b740cd84fce88af54eb72a23f1e286370df94c41d2f9f02d76c2aa77b9be48",
+    "test_normalization_work_reuse.py": "8f7232e46ecf2e87f75726fd5ba275fc61b1a4b37f211f7bba4717e13e8dae2d",
+    "expected.json": "e890106d6ccf5c69d775e84f2d73753d35e5eedd6bae4f3d85feed94e3f13819",
+    "prior-report.json": "77021dd2eb168efa072c7bcb6292f4dccc428a92882cccb542bd082cbc498f12",
+    "prior-T1149-audit.json": "745456975700527092a1abc66dc14083f4afb401287e96c11e35793338f51478",
+    "cache-initialization.json": "bc3b84b6faa909578e43b07ff7605a5d27404584b1dc2de3cc3afd03af295857",
+    "cache-initialization-preliminary.json": "0794df156d0ca88fb23e526b4fdd9ab76ae135d20d2effa06d771712cef3af21",
+    "check.log": "28fd7086b4503c44947beb56c5c61fd8e6b1242922a66ded33e0272b22516458",
+    "before.log": "85aa77bdf8805bba2e018124fe72f3748634ba28f2e1fdf257e5fa4fc48717a8",
+    "after.log": "e17a00f58b4cef1010cdd47f589a928271b921c32832ed42e9e99316109a492e"
+  },
+  "manifest_sha256": "e0b1feb93d8f455f4afc612bf92236c028d3e7072fd4559f726859bb2e2323d3",
+  "before": {
+    "active_normalization_sha256": "158ff1fe255339bbc3e517c82f772dc1cb66d99b15110d2efb1522f6041a224c",
+    "catalogue_load": {
+      "wall_ms": 3279.938416,
+      "cpu_ms": 3274.651
+    },
+    "cold_vocabulary": {
+      "wall_ms": 20652.52575,
+      "cpu_ms": 20639.509
+    },
+    "original_13_first_use": {
+      "samples": 13,
+      "wall_ms": {
+        "mean": 457.90870830769234,
+        "p50": 402.856542,
+        "p95": 798.286333,
+        "max": 798.286333
+      },
+      "cpu_ms": {
+        "mean": 457.74823076923076,
+        "p50": 401.946,
+        "p95": 797.909,
+        "max": 797.909
+      }
+    },
+    "novel_13_first_use": {
+      "samples": 13,
+      "wall_ms": {
+        "mean": 418.9624934615385,
+        "p50": 424.504167,
+        "p95": 851.89475,
+        "max": 851.89475
+      },
+      "cpu_ms": {
+        "mean": 417.6633846153846,
+        "p50": 424.464,
+        "p95": 836.178,
+        "max": 836.178
+      }
+    },
+    "all_38_first_use": {
+      "samples": 38,
+      "wall_ms": {
+        "mean": 370.7704715,
+        "p50": 402.48622950000004,
+        "p95": 851.89475,
+        "max": 985.168041
+      },
+      "cpu_ms": {
+        "mean": 370.2406315789474,
+        "p50": 401.9385,
+        "p95": 836.178,
+        "max": 984.878
+      }
+    },
+    "repeated_114": {
+      "samples": 114,
+      "wall_ms": {
+        "mean": 1.5903285789473685,
+        "p50": 0.17718699999999998,
+        "p95": 12.382083,
+        "max": 12.832375
+      },
+      "cpu_ms": {
+        "mean": 1.5904473684210527,
+        "p50": 0.1775,
+        "p95": 12.382,
+        "max": 12.832
+      }
+    },
+    "dev_466": {
+      "samples": 466,
+      "wall_ms": {
+        "mean": 530.5365852296137,
+        "p50": 398.465771,
+        "p95": 1136.436625,
+        "max": 1713.138334
+      },
+      "cpu_ms": {
+        "mean": 529.470008583691,
+        "p50": 397.255,
+        "p95": 1131.599,
+        "max": 1710.987
+      }
+    },
+    "instrumented_resolver_pass": {
+      "understand": {
+        "file": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1239-e2-a1/src/search/understand.py",
+        "line": 775,
+        "function": "understand",
+        "calls": 30,
+        "self_s": 0.000464666,
+        "cumulative_s": 31.273661582000003
+      },
+      "_family_member": {
+        "file": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1239-e2-a1/src/search/understand.py",
+        "line": 174,
+        "function": "_family_member",
+        "calls": 639438,
+        "self_s": 1.4986531650000001,
+        "cumulative_s": 12.804190369
+      },
+      "_match": {
+        "file": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1239-e2-a1/src/search/understand.py",
+        "line": 574,
+        "function": "_match",
+        "calls": 435036,
+        "self_s": 0.45250007600000003,
+        "cumulative_s": 10.977345908
+      },
+      "normalize": {
+        "file": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1239-e2-a1/data/normalization-profile/normalize_before.py",
+        "line": 49,
+        "function": "normalize",
+        "calls": 4548823,
+        "self_s": 3.4462377760000003,
+        "cumulative_s": 18.400989982000002
+      },
+      "_normalize": null,
+      "compact": {
+        "file": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1239-e2-a1/data/normalization-profile/normalize_before.py",
+        "line": 57,
+        "function": "compact",
+        "calls": 648597,
+        "self_s": 0.16639969100000002,
+        "cumulative_s": 1.9660800610000002
+      }
+    },
+    "actual_normalization_computations_in_instrumented_pass": 4548823,
+    "cache_initial": {},
+    "cache_after_startup": {},
+    "cache_after_first_use": {},
+    "cache_after_dev": {},
+    "source_text_retained_bytes": 0,
+    "peak_rss_bytes_after_startup": 2703425536,
+    "peak_rss_bytes_after_dev": 2703425536
+  },
+  "after": {
+    "active_normalization_sha256": "27b740cd84fce88af54eb72a23f1e286370df94c41d2f9f02d76c2aa77b9be48",
+    "catalogue_load": {
+      "wall_ms": 3418.645125,
+      "cpu_ms": 3412.646
+    },
+    "cold_vocabulary": {
+      "wall_ms": 7719.766292,
+      "cpu_ms": 7701.396
+    },
+    "original_13_first_use": {
+      "samples": 13,
+      "wall_ms": {
+        "mean": 163.01080123076923,
+        "p50": 135.910792,
+        "p95": 289.313333,
+        "max": 289.313333
+      },
+      "cpu_ms": {
+        "mean": 162.79423076923075,
+        "p50": 135.764,
+        "p95": 289.053,
+        "max": 289.053
+      }
+    },
+    "novel_13_first_use": {
+      "samples": 13,
+      "wall_ms": {
+        "mean": 140.96412507692307,
+        "p50": 134.450459,
+        "p95": 286.628125,
+        "max": 286.628125
+      },
+      "cpu_ms": {
+        "mean": 140.75338461538462,
+        "p50": 134.325,
+        "p95": 286.106,
+        "max": 286.106
+      }
+    },
+    "all_38_first_use": {
+      "samples": 38,
+      "wall_ms": {
+        "mean": 128.89506581578948,
+        "p50": 133.1744165,
+        "p95": 289.313333,
+        "max": 311.885291
+      },
+      "cpu_ms": {
+        "mean": 128.69931578947367,
+        "p50": 132.9975,
+        "p95": 289.053,
+        "max": 311.398
+      }
+    },
+    "repeated_114": {
+      "samples": 114,
+      "wall_ms": {
+        "mean": 1.2197163771929824,
+        "p50": 0.166708,
+        "p95": 13.238667,
+        "max": 13.664
+      },
+      "cpu_ms": {
+        "mean": 1.2178947368421054,
+        "p50": 0.1665,
+        "p95": 13.233,
+        "max": 13.637
+      }
+    },
+    "dev_466": {
+      "samples": 466,
+      "wall_ms": {
+        "mean": 308.57083100429185,
+        "p50": 210.758146,
+        "p95": 957.909375,
+        "max": 3398.438041
+      },
+      "cpu_ms": {
+        "mean": 300.4373175965665,
+        "p50": 207.9835,
+        "p95": 944.296,
+        "max": 1311.744
+      }
+    },
+    "instrumented_resolver_pass": {
+      "understand": {
+        "file": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1239-e2-a1/src/search/understand.py",
+        "line": 775,
+        "function": "understand",
+        "calls": 30,
+        "self_s": 0.00045725500000000005,
+        "cumulative_s": 13.858603002
+      },
+      "_family_member": {
+        "file": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1239-e2-a1/src/search/understand.py",
+        "line": 174,
+        "function": "_family_member",
+        "calls": 639438,
+        "self_s": 1.42244546,
+        "cumulative_s": 4.654733522
+      },
+      "_match": {
+        "file": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1239-e2-a1/src/search/understand.py",
+        "line": 574,
+        "function": "_match",
+        "calls": 435036,
+        "self_s": 0.444625663,
+        "cumulative_s": 6.434174346000001
+      },
+      "normalize": {
+        "file": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1239-e2-a1/src/search/normalize.py",
+        "line": 66,
+        "function": "normalize",
+        "calls": 3900226,
+        "self_s": 1.3564549240000001,
+        "cumulative_s": 1.542087736
+      },
+      "_normalize": null,
+      "compact": {
+        "file": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1239-e2-a1/src/search/normalize.py",
+        "line": 78,
+        "function": "compact",
+        "calls": 648597,
+        "self_s": 0.15611687100000002,
+        "cumulative_s": 0.18470884
+      }
+    },
+    "actual_normalization_computations_in_instrumented_pass": 0,
+    "cache_initial": {
+      "_normalize_cached": {
+        "hits": 0,
+        "misses": 0,
+        "maxsize": 32768,
+        "currsize": 0
+      },
+      "_compact_cached": {
+        "hits": 0,
+        "misses": 0,
+        "maxsize": 16384,
+        "currsize": 0
+      }
+    },
+    "cache_after_startup": {
+      "_normalize_cached": {
+        "hits": 5430042,
+        "misses": 26418,
+        "maxsize": 32768,
+        "currsize": 26418
+      },
+      "_compact_cached": {
+        "hits": 657447,
+        "misses": 13110,
+        "maxsize": 16384,
+        "currsize": 13110
+      }
+    },
+    "cache_after_first_use": {
+      "_normalize_cached": {
+        "hits": 9348039,
+        "misses": 26904,
+        "maxsize": 32768,
+        "currsize": 26904
+      },
+      "_compact_cached": {
+        "hits": 1308549,
+        "misses": 13287,
+        "maxsize": 16384,
+        "currsize": 13287
+      }
+    },
+    "cache_after_dev": {
+      "_normalize_cached": {
+        "hits": 52211793,
+        "misses": 35796,
+        "maxsize": 32768,
+        "currsize": 32768
+      },
+      "_compact_cached": {
+        "hits": 2655266,
+        "misses": 14709,
+        "maxsize": 16384,
+        "currsize": 14709
+      }
+    },
+    "source_text_retained_bytes": 5149984,
+    "peak_rss_bytes_after_startup": 2698461184,
+    "peak_rss_bytes_after_dev": 2854289408
+  },
+  "decision": "Keep bounded pure-text caching: first-use and cold CPU/wall costs fall with identical complete payloads and unchanged family/match checks. Original first-use p95 remains 289.313ms, above 50ms. Repeated-query p95 rises 12.382 to 13.239ms in this pair; no repeated-query gain claimed. Whole-process peak RSS rises 2703425536 to 2854289408 bytes."
+}

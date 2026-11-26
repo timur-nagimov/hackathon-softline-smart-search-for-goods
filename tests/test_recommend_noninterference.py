@@ -122,6 +122,15 @@ def synthetic_matrix(tmp_path):
     return products, row, tmp_path
 
 
+def test_genuine_sibling_cards_have_independent_template_evidence(products):
+    cards = recommend("workplace audit", products, ["group:286676"], now=NOW)
+    siblings = [c for c in cards if any(t["id"] == "workplace" for t in c["task_templates"])]
+    assert len(siblings) >= 2
+    before = deepcopy(siblings[1:])
+    siblings[0]["task_templates"][0]["entry_ids"].append("synthetic:caller-edit")
+    assert siblings[1:] == before
+
+
 def test_synthetic_valid_directed_matrix_does_not_create_inverse(synthetic_matrix):
     products, row, directory = synthetic_matrix
     path = directory / "relations.yaml"

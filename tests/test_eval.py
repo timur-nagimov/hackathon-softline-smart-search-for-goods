@@ -22,10 +22,19 @@ from search.metrics import METRICS
 
 
 def row(qid, **changes):
-    return {"query_id": qid, "query": qid, "expected_product_keys": "a",
-            "expected_category": "", "intent": "product", "phenomenon": "novel|typo",
-            "split": "test", "rationale": "Synthetic hand-calculated fixture",
-            "answerable": "true", "family": qid, **changes}
+    return {
+        "query_id": qid,
+        "query": qid,
+        "expected_product_keys": "a",
+        "expected_category": "",
+        "intent": "product",
+        "phenomenon": "novel|typo",
+        "split": "test",
+        "rationale": "Synthetic hand-calculated fixture",
+        "answerable": "true",
+        "family": qid,
+        **changes,
+    }
 
 
 class SyntheticLiteral:
@@ -34,29 +43,40 @@ class SyntheticLiteral:
 
 
 def response(keys, intent="product"):
-    return {"results": [{"product_key": key} for key in keys],
-            "understanding": {"intent": intent}}
+    return {"results": [{"product_key": key} for key in keys], "understanding": {"intent": intent}}
 
 
 def hand_calculated(tmp_path):
-    products = {key: {"category_ids": ["cat"] if key in "ab" else [], "category_path": []}
-                for key in "abxy"}
-    rows = [row("p"), row("c", expected_product_keys="", expected_category="cat"),
-            row("n", answerable="false", expected_product_keys="", intent="unknown",
-                phenomenon="no_answer")]
-    rankings = {"p": response(["x", "x", "a", "b", "y"]),
-                "c": response(["b", "a", "x", "y"]),
-                "n": response(["a", "b", "x", "y"], intent="unknown")}
-    return evaluate_split(rows, rankings, SyntheticLiteral(),
-                          WebsiteBaseline([tmp_path / "missing"], []), products)
+    products = {
+        key: {"category_ids": ["cat"] if key in "ab" else [], "category_path": []} for key in "abxy"
+    }
+    rows = [
+        row("p"),
+        row("c", expected_product_keys="", expected_category="cat"),
+        row(
+            "n",
+            answerable="false",
+            expected_product_keys="",
+            intent="unknown",
+            phenomenon="no_answer",
+        ),
+    ]
+    rankings = {
+        "p": response(["x", "x", "a", "b", "y"]),
+        "c": response(["b", "a", "x", "y"]),
+        "n": response(["a", "b", "x", "y"], intent="unknown"),
+    }
+    return evaluate_split(
+        rows, rankings, SyntheticLiteral(), WebsiteBaseline([tmp_path / "missing"], []), products
+    )
 
 
 def test_a1_hand_calculated_category_duplicates_no_answer_missing(tmp_path):
     report = hand_calculated(tmp_path)
     ours = report["systems"]["engine"]
-    assert ours["aggregate"]["hit_at_1"] == .5
+    assert ours["aggregate"]["hit_at_1"] == 0.5
     assert ours["aggregate"]["recall_at_4"] == 1
-    assert ours["aggregate"]["mrr"] == .75
+    assert ours["aggregate"]["mrr"] == 0.75
     assert ours["aggregate"]["ndcg_at_10"] == pytest.approx((1 / math.log2(3) + 1) / 2)
     assert ours["per_query"]["p"]["duplicate_count"] == 1
     assert ours["aggregate"]["denominators"]["hit_at_1"] == 2
@@ -72,8 +92,9 @@ def test_a1_hand_calculated_category_duplicates_no_answer_missing(tmp_path):
 
 def test_a1_fallback_is_excluded_but_four_displayed_counts(tmp_path):
     cards = [{"product_key": key, "relevant": False} for key in "abxy"]
-    result = evaluate_split([row("p")], {"p": {"results": cards}}, SyntheticLiteral(),
-                            WebsiteBaseline([], []), {})
+    result = evaluate_split(
+        [row("p")], {"p": {"results": cards}}, SyntheticLiteral(), WebsiteBaseline([], []), {}
+    )
     aggregate = result["systems"]["engine"]["aggregate"]
     assert aggregate["hit_at_1"] == 0
     assert aggregate["recall_at_4"] == 0
@@ -85,8 +106,7 @@ def test_a1_fallback_is_excluded_but_four_displayed_counts(tmp_path):
 def test_a3_identical_quality_and_failures(tmp_path):
     first, second = hand_calculated(tmp_path), hand_calculated(tmp_path)
     assert json.dumps(first, sort_keys=True) == json.dumps(second, sort_keys=True)
-    assert first["cases"][0]["systems"]["engine"]["failures"] == [
-        "hit_at_1", "ndcg_at_10", "mrr"]
+    assert first["cases"][0]["systems"]["engine"]["failures"] == ["hit_at_1", "ndcg_at_10", "mrr"]
     assert first["cases"][1]["systems"]["engine"]["results"][0]["product_key"] == "b"
     assert first["systems"]["engine"]["per_phenomenon"]["alias"]["counts"]["queries"] == 0
     assert first["systems"]["engine"]["per_phenomenon"]["alias"]["hit_at_1"] is None
@@ -95,16 +115,37 @@ def test_a3_identical_quality_and_failures(tmp_path):
 def test_a2_thresholds_and_report_labels(tmp_path):
     result = hand_calculated(tmp_path)
     checks = thresholds(result["systems"]["engine"]["aggregate"])
-    assert checks["hit_at_1"] == {"value": .5, "target": .8, "passed": False,
-                                  "denominator": 2, "coverage": 1}
-    report = {"quality": {"datasets": {
-        name: {"csv_sha256": "synthetic", "manifest_sha256": None, "population": 3,
-               "freeze": "custom_unfrozen", "splits": {"test": result}}
-        for name in ("v1", "challenge")}, "limitations": ["Synthetic fixture"], "artifacts": {}},
-        "latency": {"policy": "Synthetic timing test", **{
-            name: {"status": "unavailable", "p95_ms": None}
-            for name in ("engine_search", "engine_suggest", "route_search", "route_suggest")}},
-        "command": "synthetic only"}
+    assert checks["hit_at_1"] == {
+        "value": 0.5,
+        "target": 0.8,
+        "passed": False,
+        "denominator": 2,
+        "coverage": 1,
+    }
+    report = {
+        "quality": {
+            "datasets": {
+                name: {
+                    "csv_sha256": "synthetic",
+                    "manifest_sha256": None,
+                    "population": 3,
+                    "freeze": "custom_unfrozen",
+                    "splits": {"test": result},
+                }
+                for name in ("v1", "challenge")
+            },
+            "limitations": ["Synthetic fixture"],
+            "artifacts": {},
+        },
+        "latency": {
+            "policy": "Synthetic timing test",
+            **{
+                name: {"status": "unavailable", "p95_ms": None}
+                for name in ("engine_search", "engine_suggest", "route_search", "route_suggest")
+            },
+        },
+        "command": "synthetic only",
+    }
     rendered = render_markdown(report)
     assert "## v1" in rendered and "## challenge" in rendered
     assert "need >=100 actual test snapshots" in rendered
@@ -157,7 +198,58 @@ def test_real_frozen_populations_and_cli_help():
     assert sum(r["split"] == "test" for r in rows) == 169
     challenge, info = corpus(root / "data/eval/challenge.csv")
     assert len(challenge) == 70 and info["freeze"] == "verified"
-    output = subprocess.run([sys.executable, "-m", "search.eval", "--help"],
-                            capture_output=True, text=True, check=True).stdout
+    output = subprocess.run(
+        [sys.executable, "-m", "search.eval", "--help"], capture_output=True, text=True, check=True
+    ).stdout
     assert "--split" in output and "--index" in output and "--queries" in output
     assert "--baseline-cache" in output and "--latency-samples" in output
+
+
+@pytest.mark.parametrize(
+    ("count", "split", "same_snapshot", "unmapped", "status"),
+    [
+        (99, "test", False, False, "blocked"),
+        (100, "test", False, False, "supported"),
+        (100, "dev", False, False, "blocked"),
+        (100, "test", True, False, "blocked"),
+        (100, "test", False, True, "blocked"),
+    ],
+)
+def test_a2_website_claim_needs_100_distinct_mapped_test_snapshots(
+    count, split, same_snapshot, unmapped, status
+):
+    # Synthetic boundary test, not a source of published website measurements.
+    rows = [row(f"synthetic-{i}", split=split) for i in range(count)]
+
+    class SyntheticWebsite:
+        def evaluate_queries(self, population):
+            return (
+                {r["query_id"]: response(["x"]) for r in population},
+                {
+                    "per_query": {
+                        r["query_id"]: {"path": "same" if same_snapshot else r["query_id"]}
+                        for r in population
+                    },
+                    "statuses": {"ok": len(population)},
+                    "mapped_results": 0 if unmapped else len(population),
+                    "raw_results": len(population),
+                },
+            )
+
+    result = evaluate_split(
+        rows,
+        {r["query_id"]: response(["a"]) for r in rows},
+        SyntheticLiteral(),
+        SyntheticWebsite(),
+        {},
+    )
+    comparison = result["comparisons"]["website"]
+    assert comparison["status"] == status
+    assert comparison["superiority_established"] is (status == "supported")
+
+
+def test_a2_partial_metric_coverage_cannot_pass_threshold(tmp_path):
+    summary = hand_calculated(tmp_path)["systems"]["engine"]["aggregate"]
+    summary["metric_coverage"]["recall_at_4"] = 0.5
+    assert summary["recall_at_4"] == 1
+    assert thresholds(summary)["recall_at_4"]["passed"] is None

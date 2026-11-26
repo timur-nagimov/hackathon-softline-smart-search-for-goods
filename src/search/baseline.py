@@ -7,7 +7,7 @@ manual imports with acquisition records. Missing/denied evidence returns None.
 import hashlib
 import json
 from collections import Counter, defaultdict
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
@@ -25,16 +25,19 @@ def sha256(path):
 class LiteralBaseline:
     """Casefold substring of raw offer name; first matching XML offer wins.
 
-Do not flatten grouped products: interleaved SKUs can change the first matching
-offer order even when the order of first product appearances is preserved.
-"""
+    Do not flatten grouped products: interleaved SKUs can change the first matching
+    offer order even when the order of first product appearances is preserved.
+    """
 
     def __init__(self, feed, products):
         self.offers = []
         known = {p.product_key for p in products}
         context = etree.iterparse(
-            str(feed), events=("start", "end"), resolve_entities=False,
-            no_network=True, load_dtd=False,
+            str(feed),
+            events=("start", "end"),
+            resolve_entities=False,
+            no_network=True,
+            load_dtd=False,
         )
         root = None
         for event, element in context:
@@ -44,7 +47,8 @@ offer order even when the order of first product appearances is preserved.
                     raise ValueError("Expected yml_catalog")
             info = root.getroottree().docinfo
             if info.doctype and (
-                info.system_url != "shops.dtd" or info.public_id
+                info.system_url != "shops.dtd"
+                or info.public_id
                 or (info.internalDTD is not None and list(info.internalDTD.iterentities()))
             ):
                 raise ValueError("Only inert shops.dtd is accepted")
@@ -78,10 +82,10 @@ def _name(value):
 class WebsiteBaseline:
     """Newest valid observed snapshot per exact query, else newest unavailable.
 
-Name mapping is recomputed against the current catalogue; stored keys are never
-trusted. Unmapped names keep their original ranking positions as unknown keys.
-An observed empty page is different from an unavailable observation.
-"""
+    Name mapping is recomputed against the current catalogue; stored keys are never
+    trusted. Unmapped names keep their original ranking positions as unknown keys.
+    An observed empty page is different from an unavailable observation.
+    """
 
     def __init__(self, roots, products):
         self.by_name = defaultdict(set)
@@ -106,14 +110,19 @@ An observed empty page is different from an unavailable observation.
             stamp = datetime.fromisoformat(record["fetched_at"].replace("Z", "+00:00"))
             url = urlsplit(record["source_url"])
             if stamp.tzinfo is None or (
-                url.scheme != "https" or url.netloc != "store.softline.ru"
+                url.scheme != "https"
+                or url.netloc != "store.softline.ru"
                 or url.path != "/search/"
                 or parse_qs(url.query).get("query") != [record["query"]]
             ):
                 return "unavailable_provenance"
+            if not isinstance(record["status"], str):
+                return "unavailable_status"
             if record["status"] != "ok":
-                return record["status"] if record["status"].startswith("unavailable_") else (
-                    "unavailable_status"
+                return (
+                    record["status"]
+                    if record["status"].startswith("unavailable_")
+                    else ("unavailable_status")
                 )
             raw = (path.parent / record["raw_path"]).resolve()
             if not raw.is_relative_to(path.parent.resolve()) or sha256(raw) != record["sha256"]:
@@ -126,14 +135,15 @@ An observed empty page is different from an unavailable observation.
             ):
                 return "unavailable_provenance"
             if not isinstance(record["results"], list) or any(
-                not isinstance(card, dict) or not isinstance(card.get("name"), str)
+                not isinstance(card, dict)
+                or not isinstance(card.get("name"), str)
                 or not card["name"].strip()
                 or urlsplit(card.get("url", "")).scheme != "https"
                 or urlsplit(card.get("url", "")).netloc != "store.softline.ru"
                 for card in record["results"]
             ):
                 return "unavailable_parse"
-        except (KeyError, TypeError, ValueError, OSError):
+        except (AttributeError, KeyError, TypeError, ValueError, OSError):
             return "unavailable_provenance"
         return "ok"
 
@@ -144,13 +154,28 @@ An observed empty page is different from an unavailable observation.
         ]
         if not candidates:
             return None, {"status": "unavailable_missing", "mapped": 0, "results": 0}
-        candidates.sort(key=lambda item: (
-            item[0] == "ok", item[2].get("fetched_at", ""), str(item[1])
-        ))
+
+        def order(item):
+            try:
+                stamp = datetime.fromisoformat(item[2]["fetched_at"].replace("Z", "+00:00"))
+                stamp = stamp.astimezone(UTC) if stamp.tzinfo else datetime.min.replace(tzinfo=UTC)
+            except (AttributeError, KeyError, TypeError, ValueError):
+                stamp = datetime.min.replace(tzinfo=UTC)
+            return item[0] == "ok", stamp, str(item[1])
+
+        candidates.sort(key=order)
         status, path, record = candidates[-1]
-        evidence = {"status": status, "path": str(path), "cache_sha256": sha256(path),
-                    "fetched_at": record.get("fetched_at"), "source_url": record.get("source_url"),
-                    "provenance": record.get("provenance"), "mapped": 0, "results": 0}
+        evidence = {
+            "status": status,
+            "path": str(path),
+            "cache_sha256": sha256(path),
+            "fetched_at": record.get("fetched_at"),
+            "source_url": record.get("source_url"),
+            "provenance": record.get("provenance"),
+            "raw_sha256": record.get("sha256"),
+            "mapped": 0,
+            "results": 0,
+        }
         if status != "ok":
             return None, evidence
         cards = []
@@ -170,7 +195,9 @@ An observed empty page is different from an unavailable observation.
         rankings, evidence = {}, {}
         for row in rows:
             rankings[row["query_id"]], evidence[row["query_id"]] = self.observation(row["query"])
-        return rankings, {"per_query": evidence, "statuses": dict(Counter(
-            item["status"] for item in evidence.values()
-        )), "mapped_results": sum(item["mapped"] for item in evidence.values()),
-            "raw_results": sum(item["results"] for item in evidence.values())}
+        return rankings, {
+            "per_query": evidence,
+            "statuses": dict(Counter(item["status"] for item in evidence.values())),
+            "mapped_results": sum(item["mapped"] for item in evidence.values()),
+            "raw_results": sum(item["results"] for item in evidence.values()),
+        }

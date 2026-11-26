@@ -1,0 +1,482 @@
+{
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "platform": "macOS-26.3.1-arm64-arm-64bit-Mach-O",
+  "hostname": "10.211.59.139-vpn.dhcp.yndx.net",
+  "revision": "25b5c456da8d244531afc4c4dcb40ad24deefabe",
+  "source_sha256": {
+    "src/search/compare_reports.py": "3aa701110bf293837a6a973dbb20ba6f16f3fca3e8fd504d11728119def09947",
+    "src/search/metrics.py": "ab6b0ff3a6dd7df1f8c1084e3beb87137a4ca6c07db598ae1e5dec6d5eb63fcb",
+    "tests/test_comparison_cohort_boundaries.py": "9601a0bee83023b4872b68e6781d9f7b86dce7fce6b5ecf186199fae04ee5e48"
+  },
+  "cases": {
+    "comparable-reordered": {
+      "command": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/.venv/bin/python",
+        "-m",
+        "search.compare_reports",
+        "comparable-reordered/SYNTHETIC before.json",
+        "comparable-reordered/SYNTHETIC after.json",
+        "--output",
+        "comparable-reordered/comparison.md"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "input_bytes_unchanged": true,
+      "files": {
+        "SYNTHETIC after.json": {
+          "bytes": 31121,
+          "sha256": "81df6f10e46a1f52508d84f44786678fe7eb4586b283b7326e2d214cc2d2b2bd"
+        },
+        "SYNTHETIC before.json": {
+          "bytes": 15599,
+          "sha256": "485c8faca318e833dd0b1f3dffc218d52410df1c0110708cc07195d9fdf28ecf"
+        },
+        "comparison.md": {
+          "bytes": 4205,
+          "sha256": "a87f318164b70415dd24d8841c9a0fc59419656ca99b416524b9d981e5ff7b5d"
+        }
+      },
+      "metric_rows": {
+        "engine / hit_at_1": [
+          "0.000000",
+          "1.000000",
+          "+1.000000",
+          "2",
+          "2",
+          "measured"
+        ],
+        "engine / recall_at_4": [
+          "0.500000",
+          "1.000000",
+          "+0.500000",
+          "2",
+          "2",
+          "measured"
+        ],
+        "engine / ndcg_at_10": [
+          "0.315465",
+          "1.000000",
+          "+0.684535",
+          "2",
+          "2",
+          "measured"
+        ],
+        "engine / mrr": [
+          "0.250000",
+          "1.000000",
+          "+0.750000",
+          "2",
+          "2",
+          "measured"
+        ],
+        "engine / empty_rate": [
+          "0.500000",
+          "0.000000",
+          "-0.500000",
+          "2",
+          "2",
+          "measured"
+        ],
+        "engine / four_card_rate": [
+          "0.500000",
+          "1.000000",
+          "+0.500000",
+          "2",
+          "2",
+          "measured"
+        ],
+        "engine / intent_accuracy": [
+          "0.500000",
+          "1.000000",
+          "+0.500000",
+          "2",
+          "2",
+          "measured"
+        ],
+        "naive / hit_at_1": [
+          "0.000000",
+          "0.000000",
+          "+0.000000",
+          "2",
+          "2",
+          "measured"
+        ],
+        "naive / recall_at_4": [
+          "0.000000",
+          "0.000000",
+          "+0.000000",
+          "2",
+          "2",
+          "measured"
+        ],
+        "naive / ndcg_at_10": [
+          "0.000000",
+          "0.000000",
+          "+0.000000",
+          "2",
+          "2",
+          "measured"
+        ],
+        "naive / mrr": [
+          "0.000000",
+          "0.000000",
+          "+0.000000",
+          "2",
+          "2",
+          "measured"
+        ],
+        "naive / empty_rate": [
+          "1.000000",
+          "1.000000",
+          "+0.000000",
+          "2",
+          "2",
+          "measured"
+        ],
+        "naive / four_card_rate": [
+          "0.000000",
+          "0.000000",
+          "+0.000000",
+          "2",
+          "2",
+          "measured"
+        ],
+        "naive / intent_accuracy": [
+          "1.000000",
+          "1.000000",
+          "+0.000000",
+          "2",
+          "2",
+          "measured"
+        ],
+        "website / hit_at_1": [
+          "unavailable",
+          "unavailable",
+          "unavailable",
+          "0",
+          "0",
+          "unavailable"
+        ],
+        "website / recall_at_4": [
+          "unavailable",
+          "unavailable",
+          "unavailable",
+          "0",
+          "0",
+          "unavailable"
+        ],
+        "website / ndcg_at_10": [
+          "unavailable",
+          "unavailable",
+          "unavailable",
+          "0",
+          "0",
+          "unavailable"
+        ],
+        "website / mrr": [
+          "unavailable",
+          "unavailable",
+          "unavailable",
+          "0",
+          "0",
+          "unavailable"
+        ],
+        "website / empty_rate": [
+          "unavailable",
+          "unavailable",
+          "unavailable",
+          "0",
+          "0",
+          "unavailable"
+        ],
+        "website / four_card_rate": [
+          "unavailable",
+          "unavailable",
+          "unavailable",
+          "0",
+          "0",
+          "unavailable"
+        ],
+        "website / intent_accuracy": [
+          "unavailable",
+          "unavailable",
+          "unavailable",
+          "0",
+          "0",
+          "unavailable"
+        ]
+      }
+    },
+    "coherent-split-move": {
+      "command": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/.venv/bin/python",
+        "-m",
+        "search.compare_reports",
+        "coherent-split-move/SYNTHETIC before.json",
+        "coherent-split-move/SYNTHETIC after.json",
+        "--output",
+        "coherent-split-move/comparison.md"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "",
+      "input_bytes_unchanged": true,
+      "files": {
+        "SYNTHETIC after.json": {
+          "bytes": 31119,
+          "sha256": "01346508f724ee35be4cd328d3254c62d1d8165352d1f1d77e7a75a7bcd2be06"
+        },
+        "SYNTHETIC before.json": {
+          "bytes": 15599,
+          "sha256": "485c8faca318e833dd0b1f3dffc218d52410df1c0110708cc07195d9fdf28ecf"
+        },
+        "comparison.md": {
+          "bytes": 439,
+          "sha256": "2aaff589bc018e191c3028f9b7af86cc3b3125c8f2b891e0135163e038e00120"
+        }
+      },
+      "metric_rows": {}
+    },
+    "corpus-substitution": {
+      "command": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/.venv/bin/python",
+        "-m",
+        "search.compare_reports",
+        "corpus-substitution/SYNTHETIC before.json",
+        "corpus-substitution/SYNTHETIC after.json",
+        "--output",
+        "corpus-substitution/comparison.md"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "",
+      "input_bytes_unchanged": true,
+      "files": {
+        "SYNTHETIC after.json": {
+          "bytes": 31115,
+          "sha256": "bbab3e62e3b690bc4b1701512490127dbbfd120834a14318cb7b0943723ba01d"
+        },
+        "SYNTHETIC before.json": {
+          "bytes": 15599,
+          "sha256": "485c8faca318e833dd0b1f3dffc218d52410df1c0110708cc07195d9fdf28ecf"
+        },
+        "comparison.md": {
+          "bytes": 361,
+          "sha256": "12e3b8480978e1cdf6ce1e8f0b289da104a4e7649742a5e6f1c069d9f2e8a4eb"
+        }
+      },
+      "metric_rows": {}
+    },
+    "equal-population-catalogue": {
+      "command": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/.venv/bin/python",
+        "-m",
+        "search.compare_reports",
+        "equal-population-catalogue/SYNTHETIC before.json",
+        "equal-population-catalogue/SYNTHETIC after.json",
+        "--output",
+        "equal-population-catalogue/comparison.md"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "",
+      "input_bytes_unchanged": true,
+      "files": {
+        "SYNTHETIC after.json": {
+          "bytes": 31121,
+          "sha256": "977d1763900d3ad7572333980b3c852502723c2c902f2462cba10880de95e892"
+        },
+        "SYNTHETIC before.json": {
+          "bytes": 15599,
+          "sha256": "485c8faca318e833dd0b1f3dffc218d52410df1c0110708cc07195d9fdf28ecf"
+        },
+        "comparison.md": {
+          "bytes": 363,
+          "sha256": "0797b2673ec2c539741b005b99af412bdebc337b69dc7b2e2826c6cef58b8a88"
+        }
+      },
+      "metric_rows": {}
+    },
+    "source-snapshot-only": {
+      "command": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/.venv/bin/python",
+        "-m",
+        "search.compare_reports",
+        "source-snapshot-only/SYNTHETIC before.json",
+        "source-snapshot-only/SYNTHETIC after.json",
+        "--output",
+        "source-snapshot-only/comparison.md"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "",
+      "input_bytes_unchanged": true,
+      "files": {
+        "SYNTHETIC after.json": {
+          "bytes": 31121,
+          "sha256": "218f12295db4c0703b531f4684300189653ef32767292967589e0e83d73d59aa"
+        },
+        "SYNTHETIC before.json": {
+          "bytes": 15599,
+          "sha256": "485c8faca318e833dd0b1f3dffc218d52410df1c0110708cc07195d9fdf28ecf"
+        },
+        "comparison.md": {
+          "bytes": 346,
+          "sha256": "25972f0543be020f81f908ff31b709ed2fbf1e96972e0368eeeb1e86c38e5763"
+        }
+      },
+      "metric_rows": {}
+    },
+    "delimiter-field-collision": {
+      "command": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/.venv/bin/python",
+        "-m",
+        "search.compare_reports",
+        "delimiter-field-collision/SYNTHETIC before.json",
+        "delimiter-field-collision/SYNTHETIC after.json",
+        "--output",
+        "delimiter-field-collision/comparison.md"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "",
+      "input_bytes_unchanged": true,
+      "files": {
+        "SYNTHETIC after.json": {
+          "bytes": 31121,
+          "sha256": "eee41834a070b91d969f4b32dcbb172ad9e220225c852680b77c2da6a5361276"
+        },
+        "SYNTHETIC before.json": {
+          "bytes": 15599,
+          "sha256": "485c8faca318e833dd0b1f3dffc218d52410df1c0110708cc07195d9fdf28ecf"
+        },
+        "comparison.md": {
+          "bytes": 371,
+          "sha256": "9fed6068fbd270454ff7501f2bdc87155a68cf325826ee894adfebd6f57ef601"
+        }
+      },
+      "metric_rows": {}
+    },
+    "omitted-per-query": {
+      "command": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/.venv/bin/python",
+        "-m",
+        "search.compare_reports",
+        "omitted-per-query/SYNTHETIC before.json",
+        "omitted-per-query/SYNTHETIC after.json",
+        "--output",
+        "omitted-per-query/comparison.md"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "",
+      "input_bytes_unchanged": true,
+      "files": {
+        "SYNTHETIC after.json": {
+          "bytes": 31089,
+          "sha256": "fbfa7a25e6b88459102b1a1ce291a52029ee28a6424780f318a2b2d6f21a766e"
+        },
+        "SYNTHETIC before.json": {
+          "bytes": 15599,
+          "sha256": "485c8faca318e833dd0b1f3dffc218d52410df1c0110708cc07195d9fdf28ecf"
+        },
+        "comparison.md": {
+          "bytes": 335,
+          "sha256": "c1b350f5d7036fb0ad048cf9f94f8d2af568fc008df2e82c2e9875cd4b42e17a"
+        }
+      },
+      "metric_rows": {}
+    },
+    "omitted-aggregate": {
+      "command": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/.venv/bin/python",
+        "-m",
+        "search.compare_reports",
+        "omitted-aggregate/SYNTHETIC before.json",
+        "omitted-aggregate/SYNTHETIC after.json",
+        "--output",
+        "omitted-aggregate/comparison.md"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "",
+      "input_bytes_unchanged": true,
+      "files": {
+        "SYNTHETIC after.json": {
+          "bytes": 31091,
+          "sha256": "5fb29ca5936ff6cfdbae4bb90da9ad0994e4071d57cf9e08b21b513ee1a0e827"
+        },
+        "SYNTHETIC before.json": {
+          "bytes": 15599,
+          "sha256": "485c8faca318e833dd0b1f3dffc218d52410df1c0110708cc07195d9fdf28ecf"
+        },
+        "comparison.md": {
+          "bytes": 335,
+          "sha256": "c4ae744d386f0c5bf2c17dac86bdbdf4b76e08c34218859be99473f8ad0d1abc"
+        }
+      },
+      "metric_rows": {}
+    },
+    "omitted-denominator": {
+      "command": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/.venv/bin/python",
+        "-m",
+        "search.compare_reports",
+        "omitted-denominator/SYNTHETIC before.json",
+        "omitted-denominator/SYNTHETIC after.json",
+        "--output",
+        "omitted-denominator/comparison.md"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "",
+      "input_bytes_unchanged": true,
+      "files": {
+        "SYNTHETIC after.json": {
+          "bytes": 31091,
+          "sha256": "6be64a522610ff901817d3dd19ec482f56ee6b4b868531ed290b41dc41af64d3"
+        },
+        "SYNTHETIC before.json": {
+          "bytes": 15599,
+          "sha256": "485c8faca318e833dd0b1f3dffc218d52410df1c0110708cc07195d9fdf28ecf"
+        },
+        "comparison.md": {
+          "bytes": 335,
+          "sha256": "564ee0632e10700919a674167b716fc36ac62f488007e7906452e12aa4336cfe"
+        }
+      },
+      "metric_rows": {}
+    },
+    "omitted-coverage": {
+      "command": [
+        "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1388-e2-a1/.venv/bin/python",
+        "-m",
+        "search.compare_reports",
+        "omitted-coverage/SYNTHETIC before.json",
+        "omitted-coverage/SYNTHETIC after.json",
+        "--output",
+        "omitted-coverage/comparison.md"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "",
+      "input_bytes_unchanged": true,
+      "files": {
+        "SYNTHETIC after.json": {
+          "bytes": 31089,
+          "sha256": "2b726f837e36125ef55407c0adb1873694707d751ce1100b10351d60f697334a"
+        },
+        "SYNTHETIC before.json": {
+          "bytes": 15599,
+          "sha256": "485c8faca318e833dd0b1f3dffc218d52410df1c0110708cc07195d9fdf28ecf"
+        },
+        "comparison.md": {
+          "bytes": 335,
+          "sha256": "0feb1b0153373be8a86029aea913c4f319b38ce1a5068a390132a9ddd4b71e7e"
+        }
+      },
+      "metric_rows": {}
+    }
+  }
+}

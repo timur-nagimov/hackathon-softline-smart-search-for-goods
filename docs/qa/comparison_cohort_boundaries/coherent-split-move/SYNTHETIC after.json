@@ -1,0 +1,779 @@
+{
+  "quality_sha256": "3cb44b772279dcfff35079b045b78e5658bace598afca501644e4fa4f36734ba",
+  "quality": {
+    "datasets": {
+      "SYNTHETIC-cohort-boundaries": {
+        "splits": {
+          "dev": {
+            "systems": {
+              "website": {
+                "definitions": {
+                  "percentile95": "Nearest rank: sorted values[ceil(0.95*n)-1]; empty -> None.",
+                  "intent_accuracy": "Exact expected intent match; missing prediction is unavailable.",
+                  "unavailable": "Missing/None observation is excluded from every metric denominator.",
+                  "no_answer": "Excluded from relevance; included in observed cardinality and intent.",
+                  "aggregation": "Macro means; exclude None; overlapping tags do not duplicate aggregate rows.",
+                  "cardinality": "Empty/four-card rates and result counts use all deduplicated displayed cards.",
+                  "retrieval": "After deduplication remove explicit relevant:false cards; compress remaining ranks from 1. Hit@1 uses rank 1; Recall@4 ranks 1-4; nDCG@10 ranks 1-10; MRR all strict ranks. Unflagged cards remain eligible for label judgment; sections are ignored.",
+                  "deduplication": "First product_key occurrence wins before all rank cutoffs; preserve order.",
+                  "mrr": "Reciprocal first judged-relevant rank over all strict retrieved candidates.",
+                  "ndcg_at_10": "Binary gain / log2(rank+1); IDCG from labels or complete category catalogue.",
+                  "relevance": "Explicit acceptable keys take precedence; otherwise exact category membership.",
+                  "recall_at_4": "Binary success@4: any acceptable relevant product in top 4; not set recall."
+                },
+                "per_phenomenon": {
+                  "synthetic": {
+                    "metric_coverage": {
+                      "intent_accuracy": 0.0,
+                      "four_card_rate": 0.0,
+                      "empty_rate": 0.0,
+                      "mrr": 0.0,
+                      "ndcg_at_10": 0.0,
+                      "recall_at_4": 0.0,
+                      "hit_at_1": 0.0
+                    },
+                    "coverage": 0.0,
+                    "denominators": {
+                      "intent_accuracy": 0,
+                      "four_card_rate": 0,
+                      "empty_rate": 0,
+                      "mrr": 0,
+                      "ndcg_at_10": 0,
+                      "recall_at_4": 0,
+                      "hit_at_1": 0
+                    },
+                    "counts": {
+                      "answerable_observed": 0,
+                      "no_answer": 0,
+                      "answerable": 2,
+                      "unavailable": 2,
+                      "observed": 0,
+                      "queries": 2
+                    },
+                    "intent_accuracy": null,
+                    "four_card_rate": null,
+                    "empty_rate": null,
+                    "mrr": null,
+                    "ndcg_at_10": null,
+                    "recall_at_4": null,
+                    "hit_at_1": null
+                  },
+                  "delimiter": {
+                    "metric_coverage": {
+                      "intent_accuracy": 0.0,
+                      "four_card_rate": 0.0,
+                      "empty_rate": 0.0,
+                      "mrr": 0.0,
+                      "ndcg_at_10": 0.0,
+                      "recall_at_4": 0.0,
+                      "hit_at_1": 0.0
+                    },
+                    "coverage": 0.0,
+                    "denominators": {
+                      "intent_accuracy": 0,
+                      "four_card_rate": 0,
+                      "empty_rate": 0,
+                      "mrr": 0,
+                      "ndcg_at_10": 0,
+                      "recall_at_4": 0,
+                      "hit_at_1": 0
+                    },
+                    "counts": {
+                      "answerable_observed": 0,
+                      "no_answer": 0,
+                      "answerable": 1,
+                      "unavailable": 1,
+                      "observed": 0,
+                      "queries": 1
+                    },
+                    "intent_accuracy": null,
+                    "four_card_rate": null,
+                    "empty_rate": null,
+                    "mrr": null,
+                    "ndcg_at_10": null,
+                    "recall_at_4": null,
+                    "hit_at_1": null
+                  },
+                  "category": {
+                    "metric_coverage": {
+                      "intent_accuracy": 0.0,
+                      "four_card_rate": 0.0,
+                      "empty_rate": 0.0,
+                      "mrr": 0.0,
+                      "ndcg_at_10": 0.0,
+                      "recall_at_4": 0.0,
+                      "hit_at_1": 0.0
+                    },
+                    "coverage": 0.0,
+                    "denominators": {
+                      "intent_accuracy": 0,
+                      "four_card_rate": 0,
+                      "empty_rate": 0,
+                      "mrr": 0,
+                      "ndcg_at_10": 0,
+                      "recall_at_4": 0,
+                      "hit_at_1": 0
+                    },
+                    "counts": {
+                      "answerable_observed": 0,
+                      "no_answer": 0,
+                      "answerable": 1,
+                      "unavailable": 1,
+                      "observed": 0,
+                      "queries": 1
+                    },
+                    "intent_accuracy": null,
+                    "four_card_rate": null,
+                    "empty_rate": null,
+                    "mrr": null,
+                    "ndcg_at_10": null,
+                    "recall_at_4": null,
+                    "hit_at_1": null
+                  }
+                },
+                "aggregate": {
+                  "metric_coverage": {
+                    "intent_accuracy": 0.0,
+                    "four_card_rate": 0.0,
+                    "empty_rate": 0.0,
+                    "mrr": 0.0,
+                    "ndcg_at_10": 0.0,
+                    "recall_at_4": 0.0,
+                    "hit_at_1": 0.0
+                  },
+                  "coverage": 0.0,
+                  "denominators": {
+                    "intent_accuracy": 0,
+                    "four_card_rate": 0,
+                    "empty_rate": 0,
+                    "mrr": 0,
+                    "ndcg_at_10": 0,
+                    "recall_at_4": 0,
+                    "hit_at_1": 0
+                  },
+                  "counts": {
+                    "answerable_observed": 0,
+                    "no_answer": 0,
+                    "answerable": 2,
+                    "unavailable": 2,
+                    "observed": 0,
+                    "queries": 2
+                  },
+                  "intent_accuracy": null,
+                  "four_card_rate": null,
+                  "empty_rate": null,
+                  "mrr": null,
+                  "ndcg_at_10": null,
+                  "recall_at_4": null,
+                  "hit_at_1": null
+                },
+                "per_query": {
+                  "q:left|2": {
+                    "intent_accuracy": null,
+                    "four_card_rate": null,
+                    "empty_rate": null,
+                    "mrr": null,
+                    "ndcg_at_10": null,
+                    "recall_at_4": null,
+                    "hit_at_1": null,
+                    "duplicate_count": null,
+                    "raw_result_count": null,
+                    "result_count": null,
+                    "relevant_set_size": null,
+                    "target": null,
+                    "relevance_status": "unavailable",
+                    "phenomena": [
+                      "synthetic",
+                      "category"
+                    ],
+                    "expected_intent": "product",
+                    "observed": false,
+                    "answerable": true,
+                    "query_id": "q:left|2"
+                  },
+                  "q|left\n`1`": {
+                    "intent_accuracy": null,
+                    "four_card_rate": null,
+                    "empty_rate": null,
+                    "mrr": null,
+                    "ndcg_at_10": null,
+                    "recall_at_4": null,
+                    "hit_at_1": null,
+                    "duplicate_count": null,
+                    "raw_result_count": null,
+                    "result_count": null,
+                    "relevant_set_size": null,
+                    "target": null,
+                    "relevance_status": "unavailable",
+                    "phenomena": [
+                      "synthetic",
+                      "delimiter"
+                    ],
+                    "expected_intent": "product",
+                    "observed": false,
+                    "answerable": true,
+                    "query_id": "q|left\n`1`"
+                  }
+                }
+              },
+              "naive": {
+                "definitions": {
+                  "percentile95": "Nearest rank: sorted values[ceil(0.95*n)-1]; empty -> None.",
+                  "intent_accuracy": "Exact expected intent match; missing prediction is unavailable.",
+                  "unavailable": "Missing/None observation is excluded from every metric denominator.",
+                  "no_answer": "Excluded from relevance; included in observed cardinality and intent.",
+                  "aggregation": "Macro means; exclude None; overlapping tags do not duplicate aggregate rows.",
+                  "cardinality": "Empty/four-card rates and result counts use all deduplicated displayed cards.",
+                  "retrieval": "After deduplication remove explicit relevant:false cards; compress remaining ranks from 1. Hit@1 uses rank 1; Recall@4 ranks 1-4; nDCG@10 ranks 1-10; MRR all strict ranks. Unflagged cards remain eligible for label judgment; sections are ignored.",
+                  "deduplication": "First product_key occurrence wins before all rank cutoffs; preserve order.",
+                  "mrr": "Reciprocal first judged-relevant rank over all strict retrieved candidates.",
+                  "ndcg_at_10": "Binary gain / log2(rank+1); IDCG from labels or complete category catalogue.",
+                  "relevance": "Explicit acceptable keys take precedence; otherwise exact category membership.",
+                  "recall_at_4": "Binary success@4: any acceptable relevant product in top 4; not set recall."
+                },
+                "per_phenomenon": {
+                  "synthetic": {
+                    "metric_coverage": {
+                      "intent_accuracy": 1.0,
+                      "four_card_rate": 1.0,
+                      "empty_rate": 1.0,
+                      "mrr": 1.0,
+                      "ndcg_at_10": 1.0,
+                      "recall_at_4": 1.0,
+                      "hit_at_1": 1.0
+                    },
+                    "coverage": 1.0,
+                    "denominators": {
+                      "intent_accuracy": 2,
+                      "four_card_rate": 2,
+                      "empty_rate": 2,
+                      "mrr": 2,
+                      "ndcg_at_10": 2,
+                      "recall_at_4": 2,
+                      "hit_at_1": 2
+                    },
+                    "counts": {
+                      "answerable_observed": 2,
+                      "no_answer": 0,
+                      "answerable": 2,
+                      "unavailable": 0,
+                      "observed": 2,
+                      "queries": 2
+                    },
+                    "intent_accuracy": 1.0,
+                    "four_card_rate": 0.0,
+                    "empty_rate": 1.0,
+                    "mrr": 0.0,
+                    "ndcg_at_10": 0.0,
+                    "recall_at_4": 0.0,
+                    "hit_at_1": 0.0
+                  },
+                  "delimiter": {
+                    "metric_coverage": {
+                      "intent_accuracy": 1.0,
+                      "four_card_rate": 1.0,
+                      "empty_rate": 1.0,
+                      "mrr": 1.0,
+                      "ndcg_at_10": 1.0,
+                      "recall_at_4": 1.0,
+                      "hit_at_1": 1.0
+                    },
+                    "coverage": 1.0,
+                    "denominators": {
+                      "intent_accuracy": 1,
+                      "four_card_rate": 1,
+                      "empty_rate": 1,
+                      "mrr": 1,
+                      "ndcg_at_10": 1,
+                      "recall_at_4": 1,
+                      "hit_at_1": 1
+                    },
+                    "counts": {
+                      "answerable_observed": 1,
+                      "no_answer": 0,
+                      "answerable": 1,
+                      "unavailable": 0,
+                      "observed": 1,
+                      "queries": 1
+                    },
+                    "intent_accuracy": 1.0,
+                    "four_card_rate": 0.0,
+                    "empty_rate": 1.0,
+                    "mrr": 0.0,
+                    "ndcg_at_10": 0.0,
+                    "recall_at_4": 0.0,
+                    "hit_at_1": 0.0
+                  },
+                  "category": {
+                    "metric_coverage": {
+                      "intent_accuracy": 1.0,
+                      "four_card_rate": 1.0,
+                      "empty_rate": 1.0,
+                      "mrr": 1.0,
+                      "ndcg_at_10": 1.0,
+                      "recall_at_4": 1.0,
+                      "hit_at_1": 1.0
+                    },
+                    "coverage": 1.0,
+                    "denominators": {
+                      "intent_accuracy": 1,
+                      "four_card_rate": 1,
+                      "empty_rate": 1,
+                      "mrr": 1,
+                      "ndcg_at_10": 1,
+                      "recall_at_4": 1,
+                      "hit_at_1": 1
+                    },
+                    "counts": {
+                      "answerable_observed": 1,
+                      "no_answer": 0,
+                      "answerable": 1,
+                      "unavailable": 0,
+                      "observed": 1,
+                      "queries": 1
+                    },
+                    "intent_accuracy": 1.0,
+                    "four_card_rate": 0.0,
+                    "empty_rate": 1.0,
+                    "mrr": 0.0,
+                    "ndcg_at_10": 0.0,
+                    "recall_at_4": 0.0,
+                    "hit_at_1": 0.0
+                  }
+                },
+                "aggregate": {
+                  "metric_coverage": {
+                    "intent_accuracy": 1.0,
+                    "four_card_rate": 1.0,
+                    "empty_rate": 1.0,
+                    "mrr": 1.0,
+                    "ndcg_at_10": 1.0,
+                    "recall_at_4": 1.0,
+                    "hit_at_1": 1.0
+                  },
+                  "coverage": 1.0,
+                  "denominators": {
+                    "intent_accuracy": 2,
+                    "four_card_rate": 2,
+                    "empty_rate": 2,
+                    "mrr": 2,
+                    "ndcg_at_10": 2,
+                    "recall_at_4": 2,
+                    "hit_at_1": 2
+                  },
+                  "counts": {
+                    "answerable_observed": 2,
+                    "no_answer": 0,
+                    "answerable": 2,
+                    "unavailable": 0,
+                    "observed": 2,
+                    "queries": 2
+                  },
+                  "intent_accuracy": 1.0,
+                  "four_card_rate": 0.0,
+                  "empty_rate": 1.0,
+                  "mrr": 0.0,
+                  "ndcg_at_10": 0.0,
+                  "recall_at_4": 0.0,
+                  "hit_at_1": 0.0
+                },
+                "per_query": {
+                  "q:left|2": {
+                    "intent_accuracy": 1.0,
+                    "four_card_rate": 0.0,
+                    "empty_rate": 1.0,
+                    "mrr": 0.0,
+                    "ndcg_at_10": 0.0,
+                    "recall_at_4": 0.0,
+                    "hit_at_1": 0.0,
+                    "duplicate_count": 0,
+                    "raw_result_count": 0,
+                    "result_count": 0,
+                    "relevant_set_size": 1,
+                    "target": "category",
+                    "relevance_status": "available",
+                    "phenomena": [
+                      "synthetic",
+                      "category"
+                    ],
+                    "expected_intent": "product",
+                    "observed": true,
+                    "answerable": true,
+                    "query_id": "q:left|2"
+                  },
+                  "q|left\n`1`": {
+                    "intent_accuracy": 1.0,
+                    "four_card_rate": 0.0,
+                    "empty_rate": 1.0,
+                    "mrr": 0.0,
+                    "ndcg_at_10": 0.0,
+                    "recall_at_4": 0.0,
+                    "hit_at_1": 0.0,
+                    "duplicate_count": 0,
+                    "raw_result_count": 0,
+                    "result_count": 0,
+                    "relevant_set_size": 1,
+                    "target": "product_keys",
+                    "relevance_status": "available",
+                    "phenomena": [
+                      "synthetic",
+                      "delimiter"
+                    ],
+                    "expected_intent": "product",
+                    "observed": true,
+                    "answerable": true,
+                    "query_id": "q|left\n`1`"
+                  }
+                }
+              },
+              "engine": {
+                "definitions": {
+                  "percentile95": "Nearest rank: sorted values[ceil(0.95*n)-1]; empty -> None.",
+                  "intent_accuracy": "Exact expected intent match; missing prediction is unavailable.",
+                  "unavailable": "Missing/None observation is excluded from every metric denominator.",
+                  "no_answer": "Excluded from relevance; included in observed cardinality and intent.",
+                  "aggregation": "Macro means; exclude None; overlapping tags do not duplicate aggregate rows.",
+                  "cardinality": "Empty/four-card rates and result counts use all deduplicated displayed cards.",
+                  "retrieval": "After deduplication remove explicit relevant:false cards; compress remaining ranks from 1. Hit@1 uses rank 1; Recall@4 ranks 1-4; nDCG@10 ranks 1-10; MRR all strict ranks. Unflagged cards remain eligible for label judgment; sections are ignored.",
+                  "deduplication": "First product_key occurrence wins before all rank cutoffs; preserve order.",
+                  "mrr": "Reciprocal first judged-relevant rank over all strict retrieved candidates.",
+                  "ndcg_at_10": "Binary gain / log2(rank+1); IDCG from labels or complete category catalogue.",
+                  "relevance": "Explicit acceptable keys take precedence; otherwise exact category membership.",
+                  "recall_at_4": "Binary success@4: any acceptable relevant product in top 4; not set recall."
+                },
+                "per_phenomenon": {
+                  "synthetic": {
+                    "metric_coverage": {
+                      "intent_accuracy": 1.0,
+                      "four_card_rate": 1.0,
+                      "empty_rate": 1.0,
+                      "mrr": 1.0,
+                      "ndcg_at_10": 1.0,
+                      "recall_at_4": 1.0,
+                      "hit_at_1": 1.0
+                    },
+                    "coverage": 1.0,
+                    "denominators": {
+                      "intent_accuracy": 2,
+                      "four_card_rate": 2,
+                      "empty_rate": 2,
+                      "mrr": 2,
+                      "ndcg_at_10": 2,
+                      "recall_at_4": 2,
+                      "hit_at_1": 2
+                    },
+                    "counts": {
+                      "answerable_observed": 2,
+                      "no_answer": 0,
+                      "answerable": 2,
+                      "unavailable": 0,
+                      "observed": 2,
+                      "queries": 2
+                    },
+                    "intent_accuracy": 1.0,
+                    "four_card_rate": 1.0,
+                    "empty_rate": 0.0,
+                    "mrr": 1.0,
+                    "ndcg_at_10": 1.0,
+                    "recall_at_4": 1.0,
+                    "hit_at_1": 1.0
+                  },
+                  "delimiter": {
+                    "metric_coverage": {
+                      "intent_accuracy": 1.0,
+                      "four_card_rate": 1.0,
+                      "empty_rate": 1.0,
+                      "mrr": 1.0,
+                      "ndcg_at_10": 1.0,
+                      "recall_at_4": 1.0,
+                      "hit_at_1": 1.0
+                    },
+                    "coverage": 1.0,
+                    "denominators": {
+                      "intent_accuracy": 1,
+                      "four_card_rate": 1,
+                      "empty_rate": 1,
+                      "mrr": 1,
+                      "ndcg_at_10": 1,
+                      "recall_at_4": 1,
+                      "hit_at_1": 1
+                    },
+                    "counts": {
+                      "answerable_observed": 1,
+                      "no_answer": 0,
+                      "answerable": 1,
+                      "unavailable": 0,
+                      "observed": 1,
+                      "queries": 1
+                    },
+                    "intent_accuracy": 1.0,
+                    "four_card_rate": 1.0,
+                    "empty_rate": 0.0,
+                    "mrr": 1.0,
+                    "ndcg_at_10": 1.0,
+                    "recall_at_4": 1.0,
+                    "hit_at_1": 1.0
+                  },
+                  "category": {
+                    "metric_coverage": {
+                      "intent_accuracy": 1.0,
+                      "four_card_rate": 1.0,
+                      "empty_rate": 1.0,
+                      "mrr": 1.0,
+                      "ndcg_at_10": 1.0,
+                      "recall_at_4": 1.0,
+                      "hit_at_1": 1.0
+                    },
+                    "coverage": 1.0,
+                    "denominators": {
+                      "intent_accuracy": 1,
+                      "four_card_rate": 1,
+                      "empty_rate": 1,
+                      "mrr": 1,
+                      "ndcg_at_10": 1,
+                      "recall_at_4": 1,
+                      "hit_at_1": 1
+                    },
+                    "counts": {
+                      "answerable_observed": 1,
+                      "no_answer": 0,
+                      "answerable": 1,
+                      "unavailable": 0,
+                      "observed": 1,
+                      "queries": 1
+                    },
+                    "intent_accuracy": 1.0,
+                    "four_card_rate": 1.0,
+                    "empty_rate": 0.0,
+                    "mrr": 1.0,
+                    "ndcg_at_10": 1.0,
+                    "recall_at_4": 1.0,
+                    "hit_at_1": 1.0
+                  }
+                },
+                "aggregate": {
+                  "metric_coverage": {
+                    "intent_accuracy": 1.0,
+                    "four_card_rate": 1.0,
+                    "empty_rate": 1.0,
+                    "mrr": 1.0,
+                    "ndcg_at_10": 1.0,
+                    "recall_at_4": 1.0,
+                    "hit_at_1": 1.0
+                  },
+                  "coverage": 1.0,
+                  "denominators": {
+                    "intent_accuracy": 2,
+                    "four_card_rate": 2,
+                    "empty_rate": 2,
+                    "mrr": 2,
+                    "ndcg_at_10": 2,
+                    "recall_at_4": 2,
+                    "hit_at_1": 2
+                  },
+                  "counts": {
+                    "answerable_observed": 2,
+                    "no_answer": 0,
+                    "answerable": 2,
+                    "unavailable": 0,
+                    "observed": 2,
+                    "queries": 2
+                  },
+                  "intent_accuracy": 1.0,
+                  "four_card_rate": 1.0,
+                  "empty_rate": 0.0,
+                  "mrr": 1.0,
+                  "ndcg_at_10": 1.0,
+                  "recall_at_4": 1.0,
+                  "hit_at_1": 1.0
+                },
+                "per_query": {
+                  "q:left|2": {
+                    "intent_accuracy": 1.0,
+                    "four_card_rate": 1.0,
+                    "empty_rate": 0.0,
+                    "mrr": 1.0,
+                    "ndcg_at_10": 1.0,
+                    "recall_at_4": 1.0,
+                    "hit_at_1": 1.0,
+                    "duplicate_count": 0,
+                    "raw_result_count": 4,
+                    "result_count": 4,
+                    "relevant_set_size": 1,
+                    "target": "category",
+                    "relevance_status": "available",
+                    "phenomena": [
+                      "synthetic",
+                      "category"
+                    ],
+                    "expected_intent": "product",
+                    "observed": true,
+                    "answerable": true,
+                    "query_id": "q:left|2"
+                  },
+                  "q|left\n`1`": {
+                    "intent_accuracy": 1.0,
+                    "four_card_rate": 1.0,
+                    "empty_rate": 0.0,
+                    "mrr": 1.0,
+                    "ndcg_at_10": 1.0,
+                    "recall_at_4": 1.0,
+                    "hit_at_1": 1.0,
+                    "duplicate_count": 0,
+                    "raw_result_count": 4,
+                    "result_count": 4,
+                    "relevant_set_size": 1,
+                    "target": "product_keys",
+                    "relevance_status": "available",
+                    "phenomena": [
+                      "synthetic",
+                      "delimiter"
+                    ],
+                    "expected_intent": "product",
+                    "observed": true,
+                    "answerable": true,
+                    "query_id": "q|left\n`1`"
+                  }
+                }
+              }
+            },
+            "cases": [
+              {
+                "systems": {
+                  "website": {
+                    "results": null
+                  },
+                  "naive": {
+                    "results": []
+                  },
+                  "engine": {
+                    "results": [
+                      {
+                        "category_ids": [
+                          "cat|«suite»`"
+                        ],
+                        "name": "SYNTHETIC a",
+                        "product_key": "a"
+                      },
+                      {
+                        "category_ids": [
+                          "other"
+                        ],
+                        "name": "SYNTHETIC x",
+                        "product_key": "x"
+                      },
+                      {
+                        "category_ids": [
+                          "other"
+                        ],
+                        "name": "SYNTHETIC y",
+                        "product_key": "y"
+                      },
+                      {
+                        "category_ids": [
+                          "other"
+                        ],
+                        "name": "SYNTHETIC z",
+                        "product_key": "z"
+                      }
+                    ]
+                  }
+                },
+                "rationale": "gamma",
+                "family": "alpha|beta",
+                "answerable": "true",
+                "phenomenon": "synthetic|delimiter",
+                "intent": "product",
+                "expected_category": "",
+                "expected_product_keys": "a|a",
+                "query": "SYNTHETIC «suite|one», \"quoted\"\nline",
+                "query_id": "q|left\n`1`"
+              },
+              {
+                "systems": {
+                  "website": {
+                    "results": null
+                  },
+                  "naive": {
+                    "results": []
+                  },
+                  "engine": {
+                    "results": [
+                      {
+                        "category_ids": [
+                          "cat|«suite»`"
+                        ],
+                        "name": "SYNTHETIC a",
+                        "product_key": "a"
+                      },
+                      {
+                        "category_ids": [
+                          "other"
+                        ],
+                        "name": "SYNTHETIC x",
+                        "product_key": "x"
+                      },
+                      {
+                        "category_ids": [
+                          "other"
+                        ],
+                        "name": "SYNTHETIC y",
+                        "product_key": "y"
+                      },
+                      {
+                        "category_ids": [
+                          "other"
+                        ],
+                        "name": "SYNTHETIC z",
+                        "product_key": "z"
+                      }
+                    ]
+                  }
+                },
+                "rationale": "SYNTHETIC; no customer evidence",
+                "family": "delta",
+                "answerable": "true",
+                "phenomenon": "synthetic|category",
+                "intent": "product",
+                "expected_category": "cat|«suite»`",
+                "expected_product_keys": "",
+                "query": "SYNTHETIC category;two",
+                "query_id": "q:left|2"
+              }
+            ],
+            "population": 2
+          }
+        },
+        "metrics_contract": "SYNTHETIC binary control",
+        "split_counts": {
+          "dev": 2
+        },
+        "freeze": "SYNTHETIC unfrozen control",
+        "population": 2,
+        "manifest_sha256": null,
+        "csv_sha256": "1d971aba7402362e22bdcbdf580ce85719ab19bf226c21dedc831d551152164c"
+      }
+    },
+    "artifacts": {
+      "src/search/rank.py": {
+        "bytes": 31,
+        "sha256": "c6237d0685da31513a10214177e7c3ee69fff8c5597ec02316cb545705455689"
+      },
+      "src/search/metrics.py": {
+        "bytes": 13788,
+        "sha256": "ab6b0ff3a6dd7df1f8c1084e3beb87137a4ca6c07db598ae1e5dec6d5eb63fcb"
+      },
+      "products.json": {
+        "bytes": 317,
+        "sha256": "dd26d8bbd657103dcf9eedc16f0da17f571a53dbed9358219233a67eb2ecb56e"
+      }
+    },
+    "catalogue": {
+      "source_sha256": "563c502e0f381f51ef1ce39c0fcf6115024a5c9fb1aaa64ac4d03249b54ab99c",
+      "scope": "SYNTHETIC, no full-feed claim",
+      "variants": 0,
+      "products": 4
+    }
+  },
+  "schema_version": 1
+}

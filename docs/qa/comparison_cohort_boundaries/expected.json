@@ -1,0 +1,105 @@
+{
+  "notice": "SYNTHETIC controls; no catalogue/search/website quality claim",
+  "comparable-reordered": {
+    "returncode": 0,
+    "status": "comparable",
+    "population": 2,
+    "engine_before": [
+      0,
+      0.5,
+      0.31546487678572877,
+      0.25,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "engine_after": [
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "engine_deltas": [
+      1,
+      0.5,
+      0.6845351232142712,
+      0.75,
+      -0.5,
+      0.5,
+      0.5
+    ],
+    "metric_order": [
+      "hit_at_1",
+      "recall_at_4",
+      "ndcg_at_10",
+      "mrr",
+      "empty_rate",
+      "four_card_rate",
+      "intent_accuracy"
+    ],
+    "engine_denominators": [
+      2,
+      2
+    ],
+    "naive_deltas": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "website": "unavailable; zero denominators, no deltas"
+  },
+  "incompatible": {
+    "coherent-split-move": {
+      "returncode": 1,
+      "reason_contains": "query/cohort provenance differs: split_counts",
+      "quality_deltas": "absent"
+    },
+    "corpus-substitution": {
+      "returncode": 1,
+      "reason_contains": "Dataset cohorts differ",
+      "quality_deltas": "absent"
+    },
+    "equal-population-catalogue": {
+      "returncode": 1,
+      "reason_contains": "provenance differs: products.json",
+      "quality_deltas": "absent"
+    },
+    "source-snapshot-only": {
+      "returncode": 1,
+      "reason_contains": "Catalogue source/population/scope differs",
+      "quality_deltas": "absent"
+    },
+    "delimiter-field-collision": {
+      "returncode": 1,
+      "reason_contains": "query identities or labels differ",
+      "quality_deltas": "absent"
+    },
+    "omitted-per-query": {
+      "returncode": 1,
+      "reason_contains": "Invalid measured report: 'mrr'",
+      "quality_deltas": "absent"
+    },
+    "omitted-aggregate": {
+      "returncode": 1,
+      "reason_contains": "Invalid measured report: 'mrr'",
+      "quality_deltas": "absent"
+    },
+    "omitted-denominator": {
+      "returncode": 1,
+      "reason_contains": "Invalid measured report: 'mrr'",
+      "quality_deltas": "absent"
+    },
+    "omitted-coverage": {
+      "returncode": 1,
+      "reason_contains": "Invalid measured report: 'mrr'",
+      "quality_deltas": "absent"
+    }
+  }
+}

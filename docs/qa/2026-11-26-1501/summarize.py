@@ -51,6 +51,9 @@ def main():
     results["screens"] = rows
     results["checked_head"] = subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    results["source_hash_scope"] = (
+        "Summarizer head; capture-time heads are separately recorded in each browser JSON."
+    )
     results["source_hashes"] = {
         str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
         for pattern in ["src/search/*.py", "web/*", "knowledge/*.yaml", "knowledge/*.json"]

@@ -131,3 +131,18 @@ lead reset #5424 and the current T-1379 contract: merge current `origin/main`, r
 one plain `bash scripts/check.sh`, then submit for the hub's check and review.
 T-1236 still owns search integration, real full-catalogue HTTP/FTS behavior
 and the fixed 466 DEV quality comparison; this helper check does not certify those.
+
+### Submission check timeout, 2026-11-27
+
+After fetching and merging current `origin/main` (`b48db30`, already an ancestor),
+one plain `bash scripts/check.sh` on `7cf1f29` exited 0: Ruff passed and all
+5377 tests passed, including the 108 router tests, in 660.67 s. There was one
+Starlette/httpx dependency deprecation warning. The working tree was clean.
+
+Submission S-1336 was subsequently refused by the hub's R-1002 check because its
+600-second limit expired at 75%, after all router tests had passed. This is a
+suite runtime failure; the local pass does not establish compliance with that
+limit. No tests were skipped or weakened. The router-only suite historically
+took 0.83 s. Shared suite/runtime changes require separately assigned ownership;
+the lead was asked to arrange that fix or adjust the runner limit in message
+#5522. A successful hub check remains required before acceptance.

@@ -52,6 +52,47 @@ LONG_RUNNING_TESTS = (
     "test_a1_external_api_assets_and_sourced_aliases_match_checkout_control",
 )
 
+# Modules whose module-scoped catalogue, index or app fixtures cost about a
+# second or more to build (measured, docs/check-performance.md). Spread test by
+# test, every worker that ran one of their tests built those fixtures again;
+# scheduled whole, each module builds them once on one worker. Other modules
+# keep one unit per test.
+SHARED_SETUP_MODULES = frozenset({
+    "tests/test_agent_loop.py",
+    "tests/test_agent_tools_filters.py",
+    "tests/test_api.py",
+    "tests/test_api_query_transport.py",
+    "tests/test_audit_event_tail.py",
+    "tests/test_bench_provenance.py",
+    "tests/test_cli_index_diagnostics.py",
+    "tests/test_deployed_api_root_audit.py",
+    "tests/test_export_quantity_conditions.py",
+    "tests/test_family_diversity_audit.py",
+    "tests/test_fts_identity_boundaries.py",
+    "tests/test_hardware_optical_measurement_identity.py",
+    "tests/test_hardware_vendor_scope.py",
+    "tests/test_heap_settle.py",
+    "tests/test_inspect_product.py",
+    "tests/test_negation_retrieval.py",
+    "tests/test_office_alternatives.py",
+    "tests/test_official_queries.py",
+    "tests/test_project_root_boundaries.py",
+    "tests/test_rank_variant_identity.py",
+    "tests/test_rank_version_precision.py",
+    "tests/test_recommend.py",
+    "tests/test_recommend_alternative_terms.py",
+    "tests/test_recommend_purchase_clauses.py",
+    "tests/test_skeleton.py",
+    "tests/test_suggest_categories.py",
+    "tests/test_suggest_category_ranking.py",
+    "tests/test_unavailable_identity_retrieval.py",
+    "tests/test_understand.py",
+    "tests/test_understand_fractional_duration.py",
+    "tests/test_understand_scope_regressions.py",
+    "tests/test_web_quantity_conditions.py",
+    "tests/test_web_unavailable_identity.py",
+})
+
 _REVIEW_PAIR_INPUT = "verified_review_pair_directory"
 _CHILD_FLAG = "--verify-review-pair"
 
@@ -177,7 +218,10 @@ class RetainedArchiveScheduling(LoadScopeScheduling):
         # Group by the collected ID directly. xdist 3.8's marker grouping writes
         # pytest's former private _nodeid field, which pytest 9.2 no longer reads.
         # Leave all IDs intact and every other case independently schedulable.
-        return ARCHIVE_SCOPE if nodeid in RETAINED_ARCHIVE_TESTS else nodeid
+        if nodeid in RETAINED_ARCHIVE_TESTS:
+            return ARCHIVE_SCOPE
+        module = nodeid.split("::", 1)[0]
+        return module if module in SHARED_SETUP_MODULES else nodeid
 
     def schedule(self):
         if self.collection is None and self.registered_collections:
@@ -189,11 +233,12 @@ class RetainedArchiveScheduling(LoadScopeScheduling):
 
     def _assign_work_unit(self, node):
         if not self._ordered:
-            # Stable: the archive unit first, then measured long tests, then the rest.
+            # Stable: the archive unit first, then units holding measured long
+            # tests, then the rest (xdist has put larger units first).
             rank = {nodeid: index for index, nodeid in enumerate(LONG_RUNNING_TESTS)}
             ordered = sorted(self.workqueue.items(), key=lambda item: (
                 -1 if item[0] == ARCHIVE_SCOPE
-                else rank.get(item[0].split("[", 1)[0], len(rank))
+                else min(rank.get(nodeid.split("[", 1)[0], len(rank)) for nodeid in item[1])
             ))
             self.workqueue.clear()
             self.workqueue.update(ordered)
@@ -234,48 +279,6 @@ def pytest_sessionfinish(session):
     background = session.config.stash.get(_BACKGROUND, None)
     if background is not None:
         background.close()
-
-
-# FastAPI memoizes callable classification in process-wide LRU caches (4,096
-# entries each) keyed by the endpoint function itself. create_app's endpoints
-# are closures over their app, so every app a test built, with its catalogue
-# snapshot, stayed reachable: a worker held about 80 catalogues by the end, and
-# each full GC pass scanned them all.
-_FASTAPI_CALL_CACHES = (
-    "_is_gen_callable_cached", "_is_async_gen_callable_cached", "_is_coroutine_callable_cached",
-)
-
-
-@pytest.hookimpl(trylast=True)
-def pytest_runtest_teardown(item, nextitem):
-    # After the test's own fixtures (and a finished module's) are torn down.
-    # The caches are pure, so clearing them only costs a recomputation.
-    models = sys.modules.get("fastapi.dependencies.models")
-    for name in _FASTAPI_CALL_CACHES:
-        cache_clear = getattr(getattr(models, name, None), "cache_clear", None)
-        if cache_clear is not None:
-            cache_clear()
-
-
-# Tests allocate catalogue copies, apps and responses that live for one test.
-# At CPython's default young threshold (2,000) many survive into the old
-# generation and trigger full collections; ten times that lets most die by
-# reference counting first. A serial 923-test sample spent 19.1 s in GC with
-# the default and 6.3 s with this, for 40 MiB more peak RSS.
-GC_YOUNG_THRESHOLD = 20_000
-_PREVIOUS_GC_THRESHOLD = pytest.StashKey[tuple]()
-
-
-def pytest_configure(config):
-    threshold = gc.get_threshold()
-    config.stash[_PREVIOUS_GC_THRESHOLD] = threshold
-    gc.set_threshold(max(threshold[0], GC_YOUNG_THRESHOLD), *threshold[1:])
-
-
-def pytest_unconfigure(config):
-    previous = config.stash.get(_PREVIOUS_GC_THRESHOLD, None)
-    if previous is not None:
-        gc.set_threshold(*previous)
 
 
 def pytest_terminal_summary(terminalreporter):

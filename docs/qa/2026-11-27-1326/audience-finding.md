@@ -16,9 +16,11 @@ Reproduction from the documented demo, on both the fixture and full catalogue:
 `Р7-Офис для юридических лиц` returns the legal-entity family first, so a suitable
 family is present in this catalogue.
 
-See [full real HTTP responses](audience-probes.json), [probe output](audience-probes.log),
+See [real HTTP response projections](audience-probes.json), [probe output](audience-probes.log),
 the fixture `own-04` and full `own-04` screenshots, and the `task-01` screenshots.
 These are deliberately authored QA queries, not customer records.
+The projection preserves the top four cards, their selected SKU and source
+parameters; unrelated sibling SKU arrays and pictures are omitted.
 
 SPEC §0 prohibits unsuitable products and identifies the main buyer as a legal
 entity; F2/F4 require retaining and checking the requested purchase conditions.

@@ -70,3 +70,30 @@ cache acquisition entry point without transport, HTTP `/search?mode=site` throug
 TestClient, and `WebsiteBaseline`. The committed page fixtures are synthetic controls,
 never website quality measurements. They use the real #3210 instruction metadata to
 test its representation.
+
+## Completed verification (2026-11-27)
+
+At runtime/test revision `fd8042f`, after merging main `dbb1174`, the actual retained
+`сервер` HTTP response was imported and replayed offline. The original came from
+T-1036 archive member `authorized-A1355/2026-11-26/server.raw` in commit
+`d33dfab0e02ed418e8bced8eba137c35b9f3e71c`, relayed losslessly by the lead. The consumer
+independently verified its 807,390 bytes and SHA-256
+`55bcefd9687d846b642508f98d9d8001e49a92540f5b5eb4fd4f7d7e26f4e8f5` before import.
+An ordinary local copy remains under ignored `data/authorized-baseline-review/server.html`.
+
+Independent lxml extraction found 24 original product anchors. The first ten decoded
+names and complete URLs, including query and position parameters, matched in order
+through `import_authorized`, `validate_cached_record`, `Capture.get`, `WebsiteBaseline`,
+and HTTP `/search?mode=site` via TestClient. The first name was «Альт СП 10» and the
+tenth «ГосJava». Stored original bytes and SHA remained identical; HTTP 200, the declared
+collector and person:3210 authorization, `automated_authorized`, and
+`robots.allowed=false` survived. Socket connections, transport and rate limiting were
+forbidden during this one-shot check. Its local report is
+`data/authorized-baseline-review/actual-import-report.json`; no site request was made.
+
+The integrated baseline/parser/public-error checks passed 320 tests before the added
+authorized read-failure regression. The final authorization module passed all 87 tests,
+including generic public errors and recovery after a transient raw-file read failure.
+One unfiltered `bash scripts/check.sh` at `fd8042f` passed Ruff and all 5,686 tests in
+456.96 seconds, with three upstream Starlette/httpx deprecation warnings. Runtime and
+test files remained unchanged during the check; this verification record was added afterward.

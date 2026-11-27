@@ -6,7 +6,9 @@ import sys
 from pathlib import Path
 
 import pytest
+import yaml
 
+import search.agent_vocabulary as vocabulary_module
 from search.agent_vocabulary import build_vocabulary, load_vocabulary, prompt_text
 from search.build import build_index, load_products
 from search.models import Product, Variant
@@ -94,6 +96,19 @@ def test_a2_committed_full_catalogue_provenance_and_prompt(monkeypatch, tmp_path
     assert sum(row["product_count"] for row in data["vendors"]) == data["product_count"]
 
 
+def test_committed_snapshot_records_every_vendor_and_family_kind():
+    data = load_vocabulary()
+    kinds = {"software", "hardware", "service"}
+    for row in data["vendors"]:
+        assert row["kinds"] and set(row["kinds"]) <= kinds
+        assert all(isinstance(count, int) and count > 0 for count in row["kinds"].values())
+        assert sum(row["kinds"].values()) == row["product_count"]
+    assert all(row["kind"] in kinds for row in data["families"])
+    vendors = {row["name"]: row for row in data["vendors"]}
+    assert vendors["Бюрократ"]["kinds"] == {"hardware": 159}
+    assert vendors["МойОфис"]["kinds"] == {"software": 5}
+
+
 def _line(text, label):
     return next(line for line in text.splitlines() if line.startswith(label + ":"))
 
@@ -108,6 +123,90 @@ def test_committed_prompt_covers_b2b_software_and_hardware(monkeypatch, tmp_path
     assert "Kaspersky: " in _line(text, "families")
     assert _line(text, "categories hardware top")
     assert text == prompt_text(4000)
+
+
+def test_sourced_low_count_vendor_shares_space_with_catalogue_volume(monkeypatch, tmp_path):
+    directory = tmp_path / "knowledge"
+    directory.mkdir()
+
+    def record(target, *, status="catalog_documented", source="synthetic alias"):
+        return {"type": "alias", "source": source, "target": target,
+                "direction": "source_to_target", "source_url": "catalog",
+                "verified_on": "2026-11-27", "verified_by": "synthetic test",
+                "evidence_status": status, "scope": "Synthetic vendor label only",
+                "note": "Synthetic vocabulary; no real vendor claim"}
+
+    rows = [record("vendor:NamedTiny"), record("vendor:ProposedTiny", status="proposed"),
+            record("vendor:RackWorks000"), record("group:NamedTiny")]
+    (directory / "aliases.yaml").write_text(yaml.safe_dump({"schema_version": 1,
+                                                           "entries": rows}))
+    monkeypatch.setattr(vocabulary_module, "project_path", lambda path: tmp_path / path)
+    data = _built_mixed_catalogue()
+    data["vendors"].extend(
+        {"name": name, "product_count": count, "raw_spellings": [name],
+         "kinds": {"software": count}}
+        for name, count in [(f"Volume{i:03}", 100 - i) for i in range(80)]
+        + [("NamedTiny", 1), ("UnnamedTiny", 1), ("ProposedTiny", 1)]
+    )
+    text = prompt_text(700, vocabulary=data)
+    vendors = _line(text, "vendors")
+    assert len(text) <= 700
+    assert '"NamedTiny"' in vendors and '"Volume000"' in vendors
+    assert '"UnnamedTiny"' not in vendors and '"ProposedTiny"' not in vendors
+    assert "RackWorks" not in vendors
+    assert _line(text, "categories hardware top")
+    assert vocabulary_module._knowledge_vendor_counts(data)["NamedTiny"] == 1
+    reversed_data = {k: list(reversed(v)) if isinstance(v, list) else v
+                     for k, v in data.items()}
+    assert text == prompt_text(700, vocabulary=reversed_data)
+
+
+def test_sourced_vendor_raw_spelling_and_family_label_are_exact(monkeypatch):
+    data = {"vendors": [{"name": "Brand", "raw_spellings": ["Программы и лицензии Brand"]}]}
+    base = {"type": "alias", "evidence_status": "catalog_documented"}
+    monkeypatch.setattr(vocabulary_module, "load_knowledge", lambda _: [
+        {**base, "source": "alias", "target": "vendor:Программы и лицензии Brand"},
+        {**base, "source": "other alias", "target": "vendor:Программы и лицензии Brand"},
+        {**base, "source": "alias", "target": "family:Brand"},
+        {**base, "source": "alias", "target": "family:Brand Extended"},
+        {**base, "source": "alias", "target": "group:Brand"},
+    ])
+    assert vocabulary_module._knowledge_vendor_counts(data) == {"Brand": 2}
+
+
+def test_only_sourced_directed_recommendation_reasons_name_vendors(monkeypatch, tmp_path):
+    directory = tmp_path / "knowledge"
+    directory.mkdir()
+    base = {"type": "alternative", "source": "group:synthetic",
+            "target": "group:other", "direction": "source_to_target",
+            "source_url": "https://example.test/vendor", "verified_on": "2026-11-27",
+            "verified_by": "synthetic test", "evidence_status": "functional_alternative",
+            "reason": "Consider NamedTiny for documents."}
+    rows = [base, {**base, "reason": "Consider PrefixExtended."},
+            {**base, "reason": "ProposedTiny", "evidence_status": "proposed"},
+            {**base, "reason": "ReversedTiny", "direction": "target_to_source"},
+            {**base, "reason": "UndatedTiny", "verified_on": "unknown"},
+            {**base, "reason": "UnsourcedTiny", "source_url": ""},
+            {**base, "reason": "Consider something else.", "caveat": "CaveatTiny"}]
+    (directory / "relations.yaml").write_text(yaml.safe_dump({"schema_version": 1,
+                                                             "entries": rows}))
+    monkeypatch.setattr(vocabulary_module, "project_path", lambda path: tmp_path / path)
+    data = {"vendors": [{"name": name} for name in
+                        ("NamedTiny", "Prefix", "ProposedTiny", "ReversedTiny",
+                         "UndatedTiny", "UnsourcedTiny", "CaveatTiny")]}
+    assert vocabulary_module._knowledge_vendor_counts(data) == {"NamedTiny": 1}
+
+
+@pytest.mark.parametrize("budget", [1200, 2500, 3999, 4000, 4001, 8000])
+def test_typed_committed_prompt_budget_and_software_separation(budget):
+    text = prompt_text(budget)
+    assert len(text) <= budget
+    vendors = _line(text, "vendors")
+    assert '"Бюрократ"' not in vendors
+    assert _line(text, "categories hardware top")
+    if budget >= 4000:
+        for name in ("Kaspersky", "МойОфис", "Astra"):
+            assert f'"{name}"' in vendors
 
 
 def _mixed_vocabulary():

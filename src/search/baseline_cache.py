@@ -36,15 +36,19 @@ def validate_provenance(record):
         authorization = record.get("authorization")
         if (
             type(record.get("http_status")) is not int
-            or record["http_status"] != 200
+            or not 100 <= record["http_status"] <= 599
             or not isinstance(robots, dict)
             or type(robots.get("allowed")) is not bool
             or not isinstance(collector, str)
             or not collector.strip()
         ):
             raise ValueError(
-                "Authorized automation requires HTTP 200, collector and robots decision"
+                "Authorized automation requires a valid HTTP status, collector and robots decision"
             )
+        if record["http_status"] != 200 and (
+            record.get("status") == "ok" or record.get("results")
+        ):
+            raise ValueError("Non-200 authorized evidence cannot contain an available ranking")
         if (
             not isinstance(authorization, dict)
             or authorization.get("kind") != "user_instruction"
@@ -113,10 +117,11 @@ def validate_cached_record(record, *, query, day, folder):
         raise ValueError("Unavailable cached evidence cannot contain observed results")
     for index, row in enumerate(results):
         validate_cached_result(row, index)
-    if status == "ok":
+    authorized = record.get("provenance") == "automated_authorized"
+    if status == "ok" or authorized:
         validate_provenance(record)
     # Denials and persisted stops need no search original: no observation was made.
-    if status != "ok" and "raw_path" not in record and "sha256" not in record:
+    if status != "ok" and not authorized and "raw_path" not in record and "sha256" not in record:
         return
     raw_name, expected_hash = record.get("raw_path"), record.get("sha256")
     if not isinstance(raw_name, str) or not raw_name:

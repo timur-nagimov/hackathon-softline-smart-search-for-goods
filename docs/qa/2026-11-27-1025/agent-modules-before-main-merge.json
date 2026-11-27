@@ -1,0 +1,1710 @@
+{
+ "provider_env": {
+  "none": null,
+  "bogus": "LLMError: Unknown SEARCH_LLM_PROVIDER",
+  "openai-without-key": "LLMError: OpenAI-compatible provider requires URL, model and API key",
+  "replay": "ReplayProvider"
+ },
+ "parse": [
+  {
+   "query": "astra linux",
+   "provider": "none",
+   "fast_path": true,
+   "error": null,
+   "notes": [],
+   "latency_ms": 684.1,
+   "record": {
+    "intent": "product",
+    "kind": "software",
+    "category": "Российские операционные системы (Импортозамещение)",
+    "vendors_include": [
+     "Группа Астра"
+    ],
+    "vendors_exclude": [],
+    "family": "Astra Linux Special Edition",
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": "Astra Linux",
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "astra linux"
+    ],
+    "source": "rules",
+    "confidence": 1.0
+   }
+  },
+  {
+   "query": "astra linux",
+   "provider": "replay-empty",
+   "fast_path": true,
+   "error": null,
+   "notes": [],
+   "latency_ms": 56.6,
+   "record": {
+    "intent": "product",
+    "kind": "software",
+    "category": "Российские операционные системы (Импортозамещение)",
+    "vendors_include": [
+     "Группа Астра"
+    ],
+    "vendors_exclude": [],
+    "family": "Astra Linux Special Edition",
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": "Astra Linux",
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "astra linux"
+    ],
+    "source": "rules",
+    "confidence": 1.0
+   }
+  },
+  {
+   "query": "антивирус кроме Kaspersky",
+   "provider": "none",
+   "fast_path": false,
+   "error": null,
+   "notes": [
+    "LLM не подключена: запрос разобран правилами"
+   ],
+   "latency_ms": 2009.7,
+   "record": {
+    "intent": "category",
+    "kind": "software",
+    "category": "антивирус",
+    "vendors_include": [],
+    "vendors_exclude": [
+     "Лаборатория Касперского"
+    ],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "антивирус"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   }
+  },
+  {
+   "query": "антивирус кроме Kaspersky",
+   "provider": "replay-empty",
+   "fast_path": false,
+   "error": "LLMError: No recorded LLM response for this request",
+   "notes": [
+    "ответ LLM не использован: запрос разобран правилами"
+   ],
+   "latency_ms": 1350.1,
+   "record": {
+    "intent": "category",
+    "kind": "software",
+    "category": "антивирус",
+    "vendors_include": [],
+    "vendors_exclude": [
+     "Лаборатория Касперского"
+    ],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "антивирус"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   }
+  },
+  {
+   "query": "антивирус, не касперский",
+   "provider": "none",
+   "fast_path": false,
+   "error": null,
+   "notes": [
+    "LLM не подключена: запрос разобран правилами"
+   ],
+   "latency_ms": 1386.6,
+   "record": {
+    "intent": "category",
+    "kind": "software",
+    "category": "антивирус",
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "антивирус, не касперский"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   }
+  },
+  {
+   "query": "антивирус, не касперский",
+   "provider": "replay-empty",
+   "fast_path": false,
+   "error": "LLMError: No recorded LLM response for this request",
+   "notes": [
+    "ответ LLM не использован: запрос разобран правилами"
+   ],
+   "latency_ms": 1124.5,
+   "record": {
+    "intent": "category",
+    "kind": "software",
+    "category": "антивирус",
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "антивирус, не касперский"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   }
+  },
+  {
+   "query": "нужно защитить 10 ПК на Astra",
+   "provider": "none",
+   "fast_path": false,
+   "error": null,
+   "notes": [
+    "LLM не подключена: запрос разобран правилами"
+   ],
+   "latency_ms": 470.2,
+   "record": {
+    "intent": "task",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": 10,
+     "duration_months": null,
+     "os": "Astra Linux",
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "нужно защитить 10 ПК на Astra"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.3
+   }
+  },
+  {
+   "query": "нужно защитить 10 ПК на Astra",
+   "provider": "replay-empty",
+   "fast_path": false,
+   "error": "LLMError: No recorded LLM response for this request",
+   "notes": [
+    "ответ LLM не использован: запрос разобран правилами"
+   ],
+   "latency_ms": 80.8,
+   "record": {
+    "intent": "task",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": 10,
+     "duration_months": null,
+     "os": "Astra Linux",
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "нужно защитить 10 ПК на Astra"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.3
+   }
+  },
+  {
+   "query": "МойОфис или Р7-Офис",
+   "provider": "none",
+   "fast_path": false,
+   "error": null,
+   "notes": [
+    "LLM не подключена: запрос разобран правилами"
+   ],
+   "latency_ms": 314.0,
+   "record": {
+    "intent": "task",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "МойОфис или Р7-Офис"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.2
+   }
+  },
+  {
+   "query": "МойОфис или Р7-Офис",
+   "provider": "replay-empty",
+   "fast_path": false,
+   "error": "LLMError: No recorded LLM response for this request",
+   "notes": [
+    "ответ LLM не использован: запрос разобран правилами"
+   ],
+   "latency_ms": 225.9,
+   "record": {
+    "intent": "task",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "МойОфис или Р7-Офис"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.2
+   }
+  },
+  {
+   "query": "офис на 10 человек до 100000 руб",
+   "provider": "none",
+   "fast_path": false,
+   "error": null,
+   "notes": [
+    "LLM не подключена: запрос разобран правилами"
+   ],
+   "latency_ms": 129.8,
+   "record": {
+    "intent": "task",
+    "kind": "software",
+    "category": "офисный пакет",
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": 10,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": 100000
+    },
+    "segment": null,
+    "search_queries": [
+     "офис на 10 человек"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   }
+  },
+  {
+   "query": "офис на 10 человек до 100000 руб",
+   "provider": "replay-empty",
+   "fast_path": false,
+   "error": "LLMError: No recorded LLM response for this request",
+   "notes": [
+    "ответ LLM не использован: запрос разобран правилами"
+   ],
+   "latency_ms": 54.0,
+   "record": {
+    "intent": "task",
+    "kind": "software",
+    "category": "офисный пакет",
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": 10,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": 100000
+    },
+    "segment": null,
+    "search_queries": [
+     "офис на 10 человек"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   }
+  },
+  {
+   "query": "satra linux special edition",
+   "provider": "none",
+   "fast_path": false,
+   "error": null,
+   "notes": [
+    "LLM не подключена: запрос разобран правилами"
+   ],
+   "latency_ms": 396.5,
+   "record": {
+    "intent": "task",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": "special edition",
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": "Linux",
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "satra linux special edition"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.3
+   }
+  },
+  {
+   "query": "satra linux special edition",
+   "provider": "replay-empty",
+   "fast_path": false,
+   "error": "LLMError: No recorded LLM response for this request",
+   "notes": [
+    "ответ LLM не использован: запрос разобран правилами"
+   ],
+   "latency_ms": 113.9,
+   "record": {
+    "intent": "task",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": "special edition",
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": "Linux",
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "satra linux special edition"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.3
+   }
+  },
+  {
+   "query": "макс патрол epp",
+   "provider": "none",
+   "fast_path": false,
+   "error": null,
+   "notes": [
+    "LLM не подключена: запрос разобран правилами"
+   ],
+   "latency_ms": 291.6,
+   "record": {
+    "intent": "task",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "макс патрол epp"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.2
+   }
+  },
+  {
+   "query": "макс патрол epp",
+   "provider": "replay-empty",
+   "fast_path": false,
+   "error": "LLMError: No recorded LLM response for this request",
+   "notes": [
+    "ответ LLM не использован: запрос разобран правилами"
+   ],
+   "latency_ms": 154.0,
+   "record": {
+    "intent": "task",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "макс патрол epp"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.2
+   }
+  },
+  {
+   "query": "Microsoft Office 2019",
+   "provider": "none",
+   "fast_path": true,
+   "error": null,
+   "notes": [],
+   "latency_ms": 228.7,
+   "record": {
+    "intent": "product",
+    "kind": "software",
+    "category": "Офисные пакеты программ Microsoft Office",
+    "vendors_include": [
+     "Microsoft Corporation"
+    ],
+    "vendors_exclude": [],
+    "family": "Microsoft Office",
+    "edition": null,
+    "version": "2019",
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "Microsoft Office 2019"
+    ],
+    "source": "rules",
+    "confidence": 1.0
+   }
+  },
+  {
+   "query": "Microsoft Office 2019",
+   "provider": "replay-empty",
+   "fast_path": true,
+   "error": null,
+   "notes": [],
+   "latency_ms": 146.7,
+   "record": {
+    "intent": "product",
+    "kind": "software",
+    "category": "Офисные пакеты программ Microsoft Office",
+    "vendors_include": [
+     "Microsoft Corporation"
+    ],
+    "vendors_exclude": [],
+    "family": "Microsoft Office",
+    "edition": null,
+    "version": "2019",
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "Microsoft Office 2019"
+    ],
+    "source": "rules",
+    "confidence": 1.0
+   }
+  },
+  {
+   "query": "AnyDesk",
+   "provider": "none",
+   "fast_path": true,
+   "error": null,
+   "notes": [],
+   "latency_ms": 140.5,
+   "record": {
+    "intent": "product",
+    "kind": "software",
+    "category": "Другие решения удаленного доступа",
+    "vendors_include": [
+     "AnyDesk"
+    ],
+    "vendors_exclude": [],
+    "family": "AnyDesk",
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "AnyDesk"
+    ],
+    "source": "rules",
+    "confidence": 1.0
+   }
+  },
+  {
+   "query": "AnyDesk",
+   "provider": "replay-empty",
+   "fast_path": true,
+   "error": null,
+   "notes": [],
+   "latency_ms": 26.4,
+   "record": {
+    "intent": "product",
+    "kind": "software",
+    "category": "Другие решения удаленного доступа",
+    "vendors_include": [
+     "AnyDesk"
+    ],
+    "vendors_exclude": [],
+    "family": "AnyDesk",
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "AnyDesk"
+    ],
+    "source": "rules",
+    "confidence": 1.0
+   }
+  },
+  {
+   "query": "сервер",
+   "provider": "none",
+   "fast_path": false,
+   "error": null,
+   "notes": [
+    "LLM не подключена: запрос разобран правилами"
+   ],
+   "latency_ms": 188.6,
+   "record": {
+    "intent": "category",
+    "kind": "hardware",
+    "category": "сервер",
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "сервер"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   }
+  },
+  {
+   "query": "сервер",
+   "provider": "replay-empty",
+   "fast_path": false,
+   "error": "LLMError: No recorded LLM response for this request",
+   "notes": [
+    "ответ LLM не использован: запрос разобран правилами"
+   ],
+   "latency_ms": 136.7,
+   "record": {
+    "intent": "category",
+    "kind": "hardware",
+    "category": "сервер",
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "сервер"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   }
+  },
+  {
+   "query": "рецепт торта",
+   "provider": "none",
+   "fast_path": false,
+   "error": null,
+   "notes": [
+    "LLM не подключена: запрос разобран правилами"
+   ],
+   "latency_ms": 339.4,
+   "record": {
+    "intent": "task",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "рецепт торта"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.2
+   }
+  },
+  {
+   "query": "рецепт торта",
+   "provider": "replay-empty",
+   "fast_path": false,
+   "error": "LLMError: No recorded LLM response for this request",
+   "notes": [
+    "ответ LLM не использован: запрос разобран правилами"
+   ],
+   "latency_ms": 111.5,
+   "record": {
+    "intent": "task",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "рецепт торта"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.2
+   }
+  },
+  {
+   "query": "",
+   "provider": "none",
+   "fast_path": true,
+   "error": null,
+   "notes": [],
+   "latency_ms": 0.1,
+   "record": {
+    "intent": "nonsense",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [],
+    "source": "rules",
+    "confidence": 0.0
+   }
+  },
+  {
+   "query": "",
+   "provider": "replay-empty",
+   "fast_path": true,
+   "error": null,
+   "notes": [],
+   "latency_ms": 0.0,
+   "record": {
+    "intent": "nonsense",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [],
+    "source": "rules",
+    "confidence": 0.0
+   }
+  },
+  {
+   "query": "!!!",
+   "provider": "none",
+   "fast_path": true,
+   "error": null,
+   "notes": [],
+   "latency_ms": 151.4,
+   "record": {
+    "intent": "nonsense",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [],
+    "source": "rules",
+    "confidence": 0.0
+   }
+  },
+  {
+   "query": "!!!",
+   "provider": "replay-empty",
+   "fast_path": true,
+   "error": null,
+   "notes": [],
+   "latency_ms": 40.2,
+   "record": {
+    "intent": "nonsense",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [],
+    "source": "rules",
+    "confidence": 0.0
+   }
+  },
+  {
+   "query": "windows 10 pro",
+   "provider": "none",
+   "fast_path": false,
+   "error": null,
+   "notes": [
+    "LLM не подключена: запрос разобран правилами"
+   ],
+   "latency_ms": 175.5,
+   "record": {
+    "intent": "category",
+    "kind": "software",
+    "category": "операционная система Windows",
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": "Windows",
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "windows 10 pro"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   }
+  },
+  {
+   "query": "windows 10 pro",
+   "provider": "replay-empty",
+   "fast_path": false,
+   "error": "LLMError: No recorded LLM response for this request",
+   "notes": [
+    "ответ LLM не использован: запрос разобран правилами"
+   ],
+   "latency_ms": 48.7,
+   "record": {
+    "intent": "category",
+    "kind": "software",
+    "category": "операционная система Windows",
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": "Windows",
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "windows 10 pro"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   }
+  },
+  {
+   "query": "drweb",
+   "provider": "none",
+   "fast_path": false,
+   "error": null,
+   "notes": [
+    "LLM не подключена: запрос разобран правилами"
+   ],
+   "latency_ms": 365.3,
+   "record": {
+    "intent": "nonsense",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [],
+    "source": "rules_fallback",
+    "confidence": 0.0
+   }
+  },
+  {
+   "query": "drweb",
+   "provider": "replay-empty",
+   "fast_path": false,
+   "error": "LLMError: No recorded LLM response for this request",
+   "notes": [
+    "ответ LLM не использован: запрос разобран правилами"
+   ],
+   "latency_ms": 97.8,
+   "record": {
+    "intent": "nonsense",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [],
+    "source": "rules_fallback",
+    "confidence": 0.0
+   }
+  },
+  {
+   "query": "аналог teamviewer",
+   "provider": "none",
+   "fast_path": false,
+   "error": null,
+   "notes": [
+    "LLM не подключена: запрос разобран правилами"
+   ],
+   "latency_ms": 124.6,
+   "record": {
+    "intent": "product",
+    "kind": "software",
+    "category": "Другие решения удаленного доступа",
+    "vendors_include": [
+     "TeamViewer GmbH"
+    ],
+    "vendors_exclude": [],
+    "family": "TeamViewer",
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "аналог teamviewer"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   }
+  },
+  {
+   "query": "аналог teamviewer",
+   "provider": "replay-empty",
+   "fast_path": false,
+   "error": "LLMError: No recorded LLM response for this request",
+   "notes": [
+    "ответ LLM не использован: запрос разобран правилами"
+   ],
+   "latency_ms": 45.6,
+   "record": {
+    "intent": "product",
+    "kind": "software",
+    "category": "Другие решения удаленного доступа",
+    "vendors_include": [
+     "TeamViewer GmbH"
+    ],
+    "vendors_exclude": [],
+    "family": "TeamViewer",
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "аналог teamviewer"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   }
+  }
+ ],
+ "fallbacks": {
+  "llm_schema_errors_for_rules_record": [
+   "query: unexpected property",
+   "source: unexpected property",
+   "confidence: unexpected property"
+  ],
+  "timeout": {
+   "wall_s": 0.835,
+   "fast_path": false,
+   "error": "LLMError: provider did not answer within 0.5 s",
+   "notes": [
+    "ответ LLM не использован: запрос разобран правилами"
+   ],
+   "source": "rules_fallback",
+   "intent": "task"
+  },
+  "error": {
+   "wall_s": 0.083,
+   "fast_path": false,
+   "error": "RuntimeError: boom",
+   "notes": [
+    "ответ LLM не использован: запрос разобран правилами"
+   ],
+   "source": "rules_fallback",
+   "intent": "task"
+  },
+  "invalid": {
+   "wall_s": 0.116,
+   "fast_path": false,
+   "error": "LLMError: LLM output does not match the requested schema",
+   "notes": [
+    "ответ LLM не использован: запрос разобран правилами"
+   ],
+   "source": "rules_fallback",
+   "intent": "task"
+  },
+  "valid": {
+   "wall_s": 0.155,
+   "fast_path": false,
+   "error": "LLMError: LLM output does not match the requested schema",
+   "notes": [
+    "ответ LLM не использован: запрос разобран правилами"
+   ],
+   "source": "rules_fallback",
+   "intent": "task"
+  }
+ },
+ "tools": {
+  "search_antivirus_exclude_kaspersky": [
+   [
+    "group:437421",
+    "MaxPatrol Endpoint Protection Platform",
+    "Positive Technologies",
+    "По намерению"
+   ],
+   [
+    "group:164360",
+    "NetPolice для Traffic Inspector Next Generation",
+    "Смарт-Cофт",
+    "По намерению"
+   ],
+   [
+    "group:192868",
+    "Dr.Web Mobile Security Suite",
+    "Доктор Веб",
+    "По намерению"
+   ],
+   [
+    "group:193420",
+    "Dr.Web Security Space",
+    "Доктор Веб",
+    "По намерению"
+   ],
+   [
+    "group:196438",
+    "Dr.Web Katana",
+    "Доктор Веб",
+    "По намерению"
+   ],
+   [
+    "group:271197",
+    "Dr.Web Enterprise Security Suite",
+    "Доктор Веб",
+    "По намерению"
+   ]
+  ],
+  "search_antivirus_kind_hardware": [
+   [
+    "url:https://store.softline.ru/a-data/ad4s32008g22-sgn-539570/",
+    "Оперативная память ADATA Laptop DDR4 3200МГц 8GB CL22, AD4S32008G22-SGN",
+    "ADATA",
+    "Популярное в категории"
+   ],
+   [
+    "url:https://store.softline.ru/a-data/ad4s32008g22-sgn-541808/",
+    "Оперативная память ADATA Laptop DDR4 3200МГц 8GB CL22, AD4S32008G22-SGN",
+    "ADATA",
+    "Популярное в категории"
+   ],
+   [
+    "url:https://store.softline.ru/a-data/ad4u320016g22-sgn-375177/",
+    "Оперативная память ADATA Desktop DDR4 3200МГц 16GB, AD4U320016G22-SGN",
+    "ADATA",
+    "Популярное в категории"
+   ],
+   [
+    "url:https://store.softline.ru/a-data/ad4u32008g22-sgn-520659/",
+    "ADATA DDR4 DIMM 8GB 3200MHz 1*8GB 22-22-22 SINGLE TRAY",
+    "ADATA",
+    "Популярное в категории"
+   ]
+  ],
+  "search_limit_zero": [],
+  "get_product_ksos": {
+   "title": "Kaspersky Small Office Security",
+   "variants": 31
+  },
+  "get_product_unknown": {},
+  "select_sku_ksos_10_devices_24m": {
+   "product_key": "group:3761",
+   "sku": "503657",
+   "price": 1654.2,
+   "currency": "RUR",
+   "url": "https://store.softline.ru/kaspersky/kl4546randw-503657/",
+   "checks": {
+    "devices": "unknown",
+    "duration_months": "match",
+    "budget_rub": "match"
+   }
+  },
+  "select_sku_csp_v40": {
+   "product_key": "group:22268",
+   "sku": "365879",
+   "price": 1732.0,
+   "currency": "RUR",
+   "url": "https://store.softline.ru/kripto-pro/-365879/",
+   "checks": {
+    "os": "match"
+   }
+  },
+  "select_sku_unknown": {
+   "product_key": "group:nope",
+   "sku": null,
+   "price": null,
+   "currency": null,
+   "url": null,
+   "checks": {
+    "users": "unknown"
+   }
+  },
+  "analogs_office": [
+   [
+    "group:344604",
+    "МойОфис Стандартный 3",
+    "МойОфис",
+    "Альтернатива"
+   ],
+   [
+    "group:222227",
+    "«Р7-Офис» для юридических лиц",
+    "АО «Р7",
+    "Альтернатива"
+   ]
+  ],
+  "analogs_anydesk": [
+   [
+    "group:360667",
+    "RuDesktop",
+    "RuDesktop",
+    "Альтернатива"
+   ],
+   [
+    "group:33846",
+    "RMS Удаленный доступ 7.1",
+    "TektonIT",
+    "Альтернатива"
+   ]
+  ],
+  "cross_sell_astra": [
+   [
+    "group:344604",
+    "МойОфис Стандартный 3",
+    "МойОфис",
+    "Совместимо / может понадобиться"
+   ],
+   [
+    "group:222227",
+    "«Р7-Офис» для юридических лиц",
+    "АО «Р7",
+    "Совместимо / может понадобиться"
+   ],
+   [
+    "group:173614",
+    "Кибер Бэкап Стандартная редакция",
+    "Киберпротект",
+    "Совместимо / может понадобиться"
+   ],
+   [
+    "group:360667",
+    "RuDesktop",
+    "RuDesktop",
+    "Совместимо / может понадобиться"
+   ]
+  ],
+  "cross_sell_unknown": [],
+  "calls": [
+   [
+    "search_catalog",
+    6,
+    1210.0
+   ],
+   [
+    "search_catalog",
+    4,
+    27355.3
+   ],
+   [
+    "search_catalog",
+    0,
+    0.0
+   ],
+   [
+    "get_product",
+    1,
+    2.5
+   ],
+   [
+    "get_product",
+    0,
+    0.0
+   ],
+   [
+    "select_sku",
+    1,
+    10.8
+   ],
+   [
+    "select_sku",
+    1,
+    17.2
+   ],
+   [
+    "select_sku",
+    0,
+    0.0
+   ],
+   [
+    "find_analogs",
+    2,
+    333.9
+   ],
+   [
+    "find_analogs",
+    2,
+    255.2
+   ],
+   [
+    "cross_sell",
+    4,
+    61.9
+   ],
+   [
+    "cross_sell",
+    0,
+    0.0
+   ]
+  ]
+ },
+ "clarify": [
+  {
+   "query": "нужно защитить ПК",
+   "intent": "nonsense",
+   "questions": [],
+   "applied": {
+    "users": null,
+    "devices": 10,
+    "duration_months": null,
+    "os": "Astra Linux",
+    "license_type": null,
+    "budget_rub": null
+   }
+  },
+  {
+   "query": "офис для компании",
+   "intent": "category",
+   "questions": [
+    [
+     "os",
+     "Для какой операционной системы нужно решение?"
+    ],
+    [
+     "users",
+     "Сколько пользователей нужно обеспечить лицензиями?"
+    ]
+   ],
+   "applied": "ValueError: users: expected a positive integer"
+  },
+  {
+   "query": "офис на 10 человек на линуксе",
+   "intent": "task",
+   "questions": [
+    [
+     "budget",
+     "Каков максимальный бюджет в рублях?"
+    ]
+   ],
+   "applied": {
+    "users": 10,
+    "devices": null,
+    "duration_months": null,
+    "os": "Linux",
+    "license_type": null,
+    "budget_rub": null
+   }
+  },
+  {
+   "query": "astra linux",
+   "intent": "product",
+   "questions": [],
+   "applied": {
+    "users": null,
+    "devices": null,
+    "duration_months": null,
+    "os": "Astra Linux",
+    "license_type": null,
+    "budget_rub": null
+   }
+  }
+ ],
+ "bundle": [
+  {
+   "query": "нужно защитить 10 ПК на Astra",
+   "intent": "task",
+   "items": [
+    {
+     "role": "основа",
+     "product_key": "group:121231",
+     "title": "Astra Linux Special Edition",
+     "selected_sku": "517989",
+     "price": 5100.0,
+     "why_together": "Astra Linux — основа рабочего места, для которого подбираются приложения.",
+     "checks": {
+      "devices": "unknown",
+      "os": "match",
+      "edition": "match",
+      "license_type": "match"
+     }
+    },
+    {
+     "role": "СЗИ",
+     "product_key": "group:22268",
+     "title": "Программа КриптоПро CSP 5.0",
+     "selected_sku": "458217",
+     "price": 7500.0,
+     "why_together": "Если рабочему месту нужна электронная подпись, отдельно рассмотрите криптографическую защиту КриптоПро CSP.",
+     "checks": {
+      "devices": "unknown",
+      "os": "match",
+      "version": "match",
+      "license_type": "match"
+     }
+    },
+    {
+     "role": "удалённый доступ",
+     "product_key": "group:360667",
+     "title": "RuDesktop",
+     "selected_sku": "487234",
+     "price": 14000.0,
+     "why_together": "RuDesktop — кандидат для удаленной поддержки рабочего места.",
+     "checks": {
+      "devices": "unknown",
+      "os": "unknown",
+      "license_type": "unknown"
+     }
+    }
+   ]
+  },
+  {
+   "query": "рабочее место на astra linux",
+   "intent": "task",
+   "items": [
+    {
+     "role": "основа",
+     "product_key": "group:121231",
+     "title": "Astra Linux Special Edition",
+     "selected_sku": "517989",
+     "price": 5100.0,
+     "why_together": "Astra Linux — основа рабочего места, для которого подбираются приложения.",
+     "checks": {
+      "os": "match",
+      "edition": "match",
+      "license_type": "match"
+     }
+    },
+    {
+     "role": "СЗИ",
+     "product_key": "group:22268",
+     "title": "Программа КриптоПро CSP 5.0",
+     "selected_sku": "458217",
+     "price": 7500.0,
+     "why_together": "Если рабочему месту нужна электронная подпись, отдельно рассмотрите криптографическую защиту КриптоПро CSP.",
+     "checks": {
+      "os": "match",
+      "version": "match",
+      "license_type": "match"
+     }
+    },
+    {
+     "role": "удалённый доступ",
+     "product_key": "group:360667",
+     "title": "RuDesktop",
+     "selected_sku": "487234",
+     "price": 14000.0,
+     "why_together": "RuDesktop — кандидат для удаленной поддержки рабочего места.",
+     "checks": {
+      "os": "unknown",
+      "license_type": "unknown"
+     }
+    }
+   ]
+  },
+  {
+   "query": "электронная подпись",
+   "intent": "task",
+   "items": [
+    {
+     "role": "криптопровайдер",
+     "product_key": "group:22268",
+     "title": "Программа КриптоПро CSP 5.0",
+     "selected_sku": "411620",
+     "price": 1850.0,
+     "why_together": "КриптоПро CSP выполняет роль криптопровайдера в процессе электронной подписи.",
+     "checks": {
+      "version": "match",
+      "license_type": "match"
+     }
+    },
+    {
+     "role": "носитель ключа",
+     "product_key": "group:37267",
+     "title": "Рутокен ЭЦП (Rutoken)",
+     "selected_sku": "434393",
+     "price": 2185.0,
+     "why_together": "Рутокен ЭЦП — кандидат для хранения ключей подписи рядом с криптопровайдером.",
+     "checks": {
+      "license_type": "match"
+     }
+    }
+   ]
+  },
+  {
+   "query": "рецепт торта",
+   "intent": "task",
+   "items": []
+  }
+ ],
+ "profiles": {
+  "ids": [
+   "enterprise",
+   "gov",
+   "smb"
+  ],
+  "gov": {
+   "constraints": {
+    "users": null,
+    "devices": null,
+    "duration_months": null,
+    "os": null,
+    "license_type": null,
+    "budget_rub": null
+   },
+   "segment": "gov",
+   "order": [
+    "Kaspersky Small Office Security",
+    "Kaspersky Security для Microsoft Office 365",
+    "Dr.Web Mobile Security Suite",
+    "Dr.Web Security Space"
+   ]
+  },
+  "smb": {
+   "constraints": {
+    "users": 10,
+    "devices": null,
+    "duration_months": null,
+    "os": null,
+    "license_type": null,
+    "budget_rub": null
+   },
+   "segment": "smb",
+   "order": [
+    "Kaspersky Small Office Security",
+    "Dr.Web Mobile Security Suite",
+    "Dr.Web Security Space",
+    "Dr.Web Katana"
+   ]
+  },
+  "enterprise": {
+   "constraints": {
+    "users": 250,
+    "devices": null,
+    "duration_months": null,
+    "os": null,
+    "license_type": null,
+    "budget_rub": null
+   },
+   "segment": "enterprise",
+   "order": [
+    "Dr.Web Enterprise Security Suite",
+    "Kaspersky Small Office Security",
+    "MaxPatrol Endpoint Protection Platform",
+    "Kaspersky Security для Microsoft Office 365"
+   ]
+  },
+  "None": {
+   "constraints": {
+    "users": null,
+    "devices": null,
+    "duration_months": null,
+    "os": null,
+    "license_type": null,
+    "budget_rub": null
+   },
+   "segment": null,
+   "order": [
+    "Kaspersky Small Office Security",
+    "MaxPatrol Endpoint Protection Platform",
+    "Kaspersky Security для Microsoft Office 365",
+    "NetPolice для Traffic Inspector Next Generation"
+   ]
+  },
+  "unknown": "ValueError: unknown synthetic profile: 'unknown-profile'"
+ },
+ "telemetry": {
+  "malformed": "fast_path must be a boolean",
+  "snapshot": {
+   "requests": 4,
+   "fast_path_share": 0.5,
+   "cache_hits": 0,
+   "llm_calls": 2,
+   "prompt_tokens": 400,
+   "completion_tokens": 80,
+   "cost_rub_total": 0.08,
+   "cost_rub_per_query": 0.02,
+   "latency_p50_ms": 900.0,
+   "latency_p95_ms": 2500.0,
+   "agent_latency_p95_ms": 2500.0,
+   "retained_samples": 3,
+   "agent_retained_samples": 2,
+   "quantile_method": "nearest_rank",
+   "population": "actual_demo_requests",
+   "max_samples": 3
+  }
+ },
+ "catalogue_products": 12538,
+ "prepare_catalogue_s": 1.207,
+ "task_record_roundtrip": true
+}

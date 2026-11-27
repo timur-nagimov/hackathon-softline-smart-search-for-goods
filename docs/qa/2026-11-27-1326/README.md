@@ -177,7 +177,8 @@ Main then merged **T-1515** (ec8a5a7, `rank.py` base-SKU preference).
 SKUs too (`regress-t1515-observations.json`, 9 screens): product line-ups unchanged;
 AnyDesk now defaults to its base licence, while KSOS keeps a Cross-grade, Сканер-ВС
 moves to an upgrade and TeamViewer to the ServiceCamp add-on (new DEFECT). The check
-on this last merge is `check-a4-t1515.log`.
+on this last merge passed: Ruff clean, **9337 passed**, 3 upstream deprecation
+warnings, 473.25 s, exit 0 (`check-a4-t1515.log`).
 
 New uncovered defects on 4a01052–ec8a5a7 (details and steps in `docs/STATUS.md`): buyer
 eligibility (still), cross-grade/upgrade default SKUs, suggestions missing in-name words and a false layout fix for

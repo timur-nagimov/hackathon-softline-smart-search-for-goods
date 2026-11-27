@@ -35,9 +35,10 @@ def _number(value, decimals=2):
     return f"{amount:,.{places}f}".replace(",", "\u202f").replace(".", ",")
 
 
-def _money(value):
-    """Model estimates do not warrant kopeck precision."""
-    return "Недоступно" if value is None else _number(value, decimals=0) + " ₽"
+def _money(value, *, modelled=True):
+    """Round estimates to rubles; retain kopecks for observed catalogue prices."""
+    return "Недоступно" if value is None else _number(
+        value, decimals=0 if modelled else 2) + " ₽"
 
 
 def _percent(value):
@@ -372,7 +373,7 @@ def _financial_section(model):
         ("SKU только с неизвестной/нулевой ценой", prices["excluded_unknown_count"]),
         ("SKU исключено из-за конфликтов", prices["excluded_conflict_count"]),
         ("Средняя цена / прокси корзины, RUB", _money(prices["mean"])),
-        ("Медианная цена, RUB", _money(prices["median"])),
+        ("Медианная цена, RUB", _money(prices["median"], modelled=False)),
         ("Неудачных запросов в день (модель)", model["daily_failed_queries"])])
 
     body += _table([

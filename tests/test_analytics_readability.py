@@ -40,8 +40,10 @@ def test_a1_real_metrics_and_fixture_are_readable(inputs):
         text = cell.text_content()
         if re.fullmatch(r"[\d\s.,%₽/…—–+-]+", text):
             assert not re.search(r"\d\.\d", text), text
-        if "₽" in text:
+        if "₽" in text and cell.getparent()[0].text_content() != "Медианная цена, RUB":
             assert not re.search(r"\d,\d", text), text
+    median = document.xpath("//tr[td[1]='Медианная цена, RUB']/td[2]")
+    assert [cell.text_content() for cell in median] == ["66 168,90 ₽"]
 
 
 @pytest.mark.parametrize("value,target,passed", [

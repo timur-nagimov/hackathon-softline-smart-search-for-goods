@@ -55,7 +55,8 @@ Amounts are compared using their exact decimal representation, without monetary
 rounding or a tolerance that might hide contradictions. Model calculations retain
 the scalar function's Decimal arithmetic and finite JSON numeric outputs; HTML
 displays modelled money in whole rubles with grouped thousands. Other displayed
-decimals use a comma; genuine catalogue prices may retain kopecks. JSON details
+decimals use a comma. The observed median catalogue price retains kopecks;
+the basket-proxy mean and scenario revenue use whole rubles. JSON details
 retain exact numeric values without presentation rounding.
 The model still assumes traffic, recovery and conversion; it claims no measured
 orders, average order value, revenue uplift or causal effect.

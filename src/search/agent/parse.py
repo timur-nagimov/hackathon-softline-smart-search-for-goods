@@ -669,6 +669,9 @@ def _rules_record(
         slug = primary.get("semantic_category") or primary.get("name") or ""
         category = _CATEGORY_LABELS.get(slug, slug.replace("-", " ") or None)
         vendors = [e["vendor"] for e in entities if e["kind"] == "category" and e.get("vendor")]
+    elif primary is None and understanding.constraints.get("unavailable_identity"):
+        # A known family named with an edition or version the catalogue lacks is still a product.
+        intent = "product"
     elif residual and (vendors := _brand_vendors(residual, catalogue())):
         # A vocabulary brand label ('Kaspersky') names its catalogue vendor.
         intent = "product"

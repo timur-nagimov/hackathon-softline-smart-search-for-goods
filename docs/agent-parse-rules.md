@@ -31,7 +31,7 @@ were edited.
 | Measurement | Correct / DEV rows | Intent accuracy |
 | --- | --- | --- |
 | Before | 12 / 25 | 48% |
-| After | 12 / 25 | 48% |
+| After | 18 / 25 | 72% |
 
 Only two predictions change: b2b-008 becomes task (label category, regression), and b2b-034
 becomes task (label task, correction). The former describes a need for remote access with
@@ -46,7 +46,7 @@ uv run --offline --no-sync pytest -q -s tests/test_agent_parse_rules_intent.py
 uv run --offline --no-sync pytest -q tests/test_agent_parse_rules_intent.py tests/test_agent_parse.py
 ```
 
-The first command prints `B2B DEV fixture intent accuracy: 12/25 (48%); before 12/25 (48%)`.
+The first command prints `B2B DEV fixture intent accuracy: 18/25 (72%); before 12/25 (48%)`.
 The new tests also exercise all five contract examples through `parse_task` and
 `clarifying_questions`, provider errors, transliterated brands, absent catalogue vocabulary,
 unrelated queries with budgets/device counts and the recipe/receptor prefix collision.

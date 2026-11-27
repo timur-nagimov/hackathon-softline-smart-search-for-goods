@@ -43,7 +43,8 @@ SHA-256 `191d1905d2a7c7077b1e32a73e06c228ba31f916c5e7efd83146c8774d7a507b`.
 The author reported 18 passing and two strict short/zero-write failures before
 this repair. That historical result is separate from the successful replay below.
 
-The full `bash scripts/check.sh` has **not been run**. Lead message #4071 requires
+At that initial checkpoint, the full `bash scripts/check.sh` had **not been run**.
+Lead message #4071 required
 freezing completed bounded work and blocking for scheduling until explicit
 actual-runner serial admission is granted. Focused results are not a canonical
 suite pass or permission to publish. T-1221 owns later API integration after
@@ -55,8 +56,8 @@ The original oracle was recovered losslessly from agflow messages #4770–#4774
 (manifest #4769), decoded into the consumer-owned ignored path
 `data/event-append-completion-check/oracle/test_event_writer_boundaries.py`,
 and made read-only (mode `0444`). Its size and SHA-256 matched the author's pin
-above before use and after replay. The packet and decoded file remain in this
-checkout; neither depends on the producer's workspace. The oracle was unchanged.
+above before use and after replay. The packet and decoded file were retained in
+the a2 checkout; neither depended on the producer's workspace. The oracle was unchanged.
 
 On actual host `nagimov-timur-x`, in
 `/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1395-e2-a2`,
@@ -92,9 +93,84 @@ Input hashes were identical before and after the command:
 | `pyproject.toml` | `fcbcbe040a5597e9e1fc2699453f9a587463ac8b1ba7ef98da77d26fcac148aa` |
 | `uv.lock` | `586800279ba9475ea1276fdac4a231f1fcac5dffeb5718dc7ec0886235257ead` |
 
-Raw command/output/timestamps and before/after input pins are preserved in
+Raw command/output/timestamps and before/after input pins were retained in a2's
 `data/event-append-completion-check/focused-run.json` and `focused-pytest.txt`.
 This is bounded readiness evidence, not a full-suite pass or independent audit
 acceptance. Under the updated contract and lead #4786/#4801, full canonical,
 native validation and publication still require separate actual-runner admission
 and review. No install, full-feed work or full check was performed here.
+
+## Admitted author full check (2026-11-27)
+
+The a3 resumption began at clean
+`6573c83a384ed5750cc79b09605ec8341a1978b1`. Normal fetch and merge of
+`origin/main` were already up to date at the main pin above. Actual host was
+`nagimov-timur-x`, cwd
+`/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1395-e2-a3`,
+using the existing Python 3.15.0 environment. No source, test, configuration,
+environment or frozen evaluation input changed, and no install or focused replay
+was repeated. The a2 raw focused artifacts were not carried into this checkout
+and were unavailable at their old path; the committed result above remains the
+historical evidence. The exact original oracle was recovered directly from its
+immutable Git blob, verified as 8,947 bytes with its original hash, and stored
+read-only under the same consumer-owned ignored oracle path.
+
+The current contract and lead messages #4807–#4809 admitted exactly one author
+full check. The standard guard extracted from the committed appendix in
+`docs/evidence-verifier-peak-memory.md` was 4,842 bytes, SHA-256
+`2485ada3ab865a9f6803cf28e75bb925b8b1cfe1b90ed6ecc906fd07fad80ded`.
+Changing only the runner-union threshold from 8e9 to 10e9 produced the required
+4,843 bytes, SHA-256
+`73ae787e3d5e50d69c0bd89bd8c3e16f367cd6befb41d70664ed6129928bd8b1`.
+The job threshold remained 7e9 bytes and polling period 0.5 seconds.
+
+The complete numeric host preflight at 03:59:56.414932 UTC found runner root
+28926, no heavy jobs, and PID-deduplicated runner-tree RSS 1,254,506,496 bytes.
+The guard's immediate preflight at 04:00:12.618174 UTC independently found no
+heavy jobs and runner-tree RSS 1,340,850,176 bytes, below the 2e9 admission limit.
+The exact one-shot command was:
+
+```sh
+.venv/bin/python data/event-append-completion-check/guard.py \
+  author-a3-20261127T0400 bash scripts/check.sh
+```
+
+**PASS:** Ruff reported `All checks passed!`; pytest reported **5,289 passed,
+1 warning in 579.16s** (an upstream Starlette TestClient deprecation warning).
+The command exited 0; the guard did not fire. Start/finish were
+04:00:12.618631–04:10:06.769902 UTC, guard elapsed 594.156151 seconds.
+All tracked file hashes and HEAD matched before and after. The original ignored
+oracle hash also matched before and after, as did source, test and guard pins.
+
+There were 1,102 samples and 1,101 actual gaps: minimum 0.526244 seconds,
+median 0.536541, p95 0.542717, maximum **2.042096 seconds**, with **one gap over
+one second** (04:08:15.188903–04:08:17.230986 UTC). This late sample is preserved
+as a deviation for review; there was no retry. Sampled maxima were
+**5,657,853,952 bytes job RSS** and **6,931,464,192 bytes runner-union RSS**.
+These samples do not establish continuous memory bounds or a resource improvement.
+A separate full-host snapshot at 04:03:19.281503 UTC identified only this author
+guard/check/pytest as heavy jobs; no native/main overlap was observed in that
+snapshot. This is not continuous evidence of host isolation.
+
+The guard's terminal cleanup was empty. A separate complete numeric host snapshot
+at 04:10:12.114692 UTC confirmed all 181 seen job PIDs, their descendants,
+job process group 99121 and guard PID 99109 absent. Current raw evidence lives
+under `data/event-append-completion-check/author-a3-20261127T0400/`; the adjacent
+`terminal-a3.json` retains postflight rows, gap statistics, input equality and
+artifact hashes. Key SHA-256 pins are:
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `check.log` | `a2cc22042e34a74507e247848e90f981086bd78e1c52b2f96a7dffabf56dabbf` |
+| `memory.jsonl` | `2f967655599f9523aff246a158db9db292f9a76925af3f57e94224d188f95b1a` |
+| `result.json` | `995a129af211dd82a098444058dc134dafb64f6a3919e386e4338e81c050f7bc` |
+| `frozen-before.json` / `frozen-after.json` | `73bb2a78a44958a63b52366a854178d197b136603430e41b146fdf08c54a80cc` |
+| `cleanup.json` | `970d1cb253de6ecb5d89169515e527bd8ed2eb031b9a88f6ccb6865da41950f6` |
+| `terminal-a3.json` (adjacent) | `52cb7676f82224426bdf23ec3700deeeb4d7ad3cf60e82a47ad82c807bca0742` |
+
+A1 and A2 retain the unchanged 40-case focused result above; this full check also
+passed all 20 owned regressions through the public writer/builder/reader. This is
+author validation only. Publication remains blocked by the contract pending
+actual other-vendor reviews and new native placement/admission. There was no
+native validation, submission, push or main trigger. T-1221 still owns later API
+integration; this change makes no API or observed-demand claim.

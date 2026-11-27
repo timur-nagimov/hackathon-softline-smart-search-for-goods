@@ -19,7 +19,7 @@ REQUESTS = [
     ("/search", {"q": "kaspersky"}),
     ("/search", {"q": "ьшскщыщае"}),  # «microsoft» typed on the Russian layout
     ("/search", {"q": "Windows Server 2022 Standard на 16 ядер"}),
-    ("/search", {"q": "офис для дома на 5 пользователей", "context": "smallwindowsbusiness"}),
+    ("/search", {"q": "офис для дома на 5 пользователей", "context": "smb"}),
     ("/search", {"q": ""}),
     ("/suggest", {"q": "kas"}),
     ("/suggest", {"q": "антив"}),

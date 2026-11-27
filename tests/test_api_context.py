@@ -281,7 +281,9 @@ def test_a1_invalid_registry_fails_explicitly_without_changing_default(
 @pytest.mark.parametrize("value", [True, 0, -1, 2.5, "10", None])
 def test_a1_invalid_default_value_fails_only_that_profile(products, tmp_path, value):
     path = write_registry(
-        tmp_path / "agent_profiles.yaml", scenario("broken", users=value), scenario("fine", users=10)
+        tmp_path / "agent_profiles.yaml",
+        scenario("broken", users=value),
+        scenario("fine", users=10),
     )
     with TestClient(api.create_app(products=products, context_profiles_path=path)) as current:
         default = get(current)

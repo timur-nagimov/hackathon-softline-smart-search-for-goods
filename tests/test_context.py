@@ -6,8 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from search import project_path
-from search.context import apply_context
+from search.context import apply_context, load_profiles
 from search.feed import parse_feed
 from search.models import Product, Variant
 from search.rank import _constraint_status, search
@@ -279,16 +278,12 @@ def test_invalid_or_nonsynthetic_profiles_are_rejected(synthetic_products, inval
 
 
 def test_three_shipped_profiles_are_explicitly_synthetic(genuine_products):
-    profiles = json.loads(project_path("data/demo_context_profiles.json").read_text())
-    assert {p["id"] for p in profiles} == {
-        "smallwindowsbusiness",
-        "linuxprocurement",
-        "manageddevices",
-    }
+    profiles = load_profiles()
+    assert list(profiles) == ["gov", "smb", "enterprise"]
     response = search("антивирус", genuine_products)
-    for scenario in profiles:
+    for scenario in profiles.values():
         assert scenario["synthetic"] is True
-        assert "Синтетический" in scenario["label"]
+        assert "синтетика" in scenario["label"]
         contextual = apply_context(response, genuine_products, scenario)
         assert contextual["context"]["synthetic"] is True
         assert_original_cards_preserved(response, contextual)

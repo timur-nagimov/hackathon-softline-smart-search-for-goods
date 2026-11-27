@@ -12,8 +12,9 @@ Profiles must contain `schema_version: 1`, nonempty `id` and `label`, and
 Unknown fields, including histories, orders, margin or popularity, raise ValueError.
 OS values use the rank vocabulary: Windows, Linux, Astra Linux, macOS, Android,
 РЕД ОС. Multiple OS values mean all listed platforms, following rank semantics.
-The three profiles in `data/demo_context_profiles.json` are fictional procurement
-scenarios, not customer observations; the file is a JSON array of profile objects.
+The shipped profiles come from `search.context.load_profiles()`, which maps the agent's
+`knowledge/agent_profiles.yaml` (gov, smb, enterprise; see demo-context.md); they are
+fictional procurement scenarios, not customer observations.
 
 Explicit `understanding.constraints.os/users/devices` override the corresponding
 profile fields even when they agree. Context uses only missing preferences. It

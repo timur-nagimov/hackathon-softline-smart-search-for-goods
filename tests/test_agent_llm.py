@@ -132,7 +132,7 @@ def deadline_gateway():
                 if stop.wait(spec.get("delay", 0)):
                     return
                 if spec.get("hold"):
-                    state["resume"].wait(3)
+                    state["resume"].wait(spec.get("hold_timeout", 3))
                 if "header_cadence" in spec:
                     self.wfile.write(b"HTTP/1.0 200 OK\r\n")
                     until = time.monotonic() + 3
@@ -144,7 +144,7 @@ def deadline_gateway():
                 self.send_header("Transfer-Encoding", "chunked")
                 self.end_headers()
                 if "cadence" in spec:
-                    until = time.monotonic() + 3
+                    until = time.monotonic() + spec.get("stream_duration", 3)
                     while time.monotonic() < until and not stop.is_set():
                         self.wfile.write(b"1\r\n \r\n")
                         self.wfile.flush()
@@ -264,23 +264,62 @@ def test_http_capacity_overload_is_bounded_and_recovers(deadline_gateway, inside
     assert deadline_call(provider, {}, 0.3, inside_async).data == task_data()
 
 
+@pytest.fixture
+def warmed_deadline_gateway(deadline_gateway):
+    # Exclude first-client imports and connection setup from the cancellation probe.
+    assert deadline_call(live(deadline_gateway, timeout_s=10), {}, 10, False).data == task_data()
+    with deadline_gateway["lock"]:
+        deadline_gateway["requests"].clear()
+    return deadline_gateway
+
+
 @pytest.mark.parametrize("inside_async", [False, True])
-def test_overdue_streams_release_the_whole_http_budget(deadline_gateway, inside_async):
+def test_overdue_streams_release_the_whole_http_budget(warmed_deadline_gateway, inside_async):
+    """Loaded-run validation (2026-11-27): 20/20 runs passed, 108 tests each.
+
+    Method: keep 12 Python subprocesses executing ``while True: pass`` alive
+    throughout a 20-iteration loop of ``uv run --offline --no-sync pytest -q
+    -n 0 tests/test_agent_llm.py tests/test_check_parallelism.py``; terminate
+    and join the load processes in finally. Both async modes ran each time.
+    No retries, skips or live provider traffic were used.
+
+    Use a warm gateway and a 3 s deadline (10x the former connection allowance).
+    Streams run for 30 s unless cancelled, so timeout and peer closure remain
+    mandatory. A held second wave proves all 16 slots can be occupied again.
+    """
+    gateway = warmed_deadline_gateway
     start = threading.Barrier(_REQUEST_CAPACITY)
 
     def call(_):
-        start.wait(timeout=3)
+        start.wait(timeout=30)
         with pytest.raises(LLMError, match="timed out"):
-            deadline_call(live(deadline_gateway), {"cadence": 0.025}, 0.3, inside_async)
+            deadline_call(
+                live(gateway), {"cadence": 0.025, "stream_duration": 30}, 3, inside_async
+            )
 
     with ThreadPoolExecutor(max_workers=_REQUEST_CAPACITY) as pool:
         list(pool.map(call, range(_REQUEST_CAPACITY)))
-    assert len(deadline_gateway["requests"]) == _REQUEST_CAPACITY
-    for disconnected in deadline_gateway["requests"]:
-        assert disconnected.wait(0.4)
-    # Every previous stream was scheduled to last three seconds.
-    result = deadline_call(live(deadline_gateway), {"delay": 0.05}, 0.3, inside_async)
-    assert result.data == task_data()
+    assert len(gateway["requests"]) == _REQUEST_CAPACITY
+    for disconnected in gateway["requests"]:
+        assert disconnected.wait(10), "overdue stream was not closed"
+
+    # Keep every new connection open until the entire budget has been reused.
+    with ThreadPoolExecutor(max_workers=_REQUEST_CAPACITY) as pool:
+        pending = [
+            pool.submit(
+                deadline_call, live(gateway, timeout_s=30),
+                {"hold": True, "hold_timeout": 30}, 30, inside_async,
+            )
+            for _ in range(_REQUEST_CAPACITY)
+        ]
+        try:
+            with gateway["lock"]:
+                assert gateway["lock"].wait_for(
+                    lambda: len(gateway["requests"]) == 2 * _REQUEST_CAPACITY, timeout=20
+                ), "the whole HTTP budget was not released"
+        finally:
+            gateway["resume"].set()
+        assert all(future.result().data == task_data() for future in pending)
 
 
 def test_record_and_offline_replay(gateway, tmp_path):

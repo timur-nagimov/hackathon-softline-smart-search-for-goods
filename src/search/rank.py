@@ -13,6 +13,7 @@ from pathlib import Path
 from search.knowledge import evidence, load_knowledge
 from search.models import Product, Variant
 from search.normalize import compact, lemmas, normalize
+from search.router_scope import router_evidence
 from search.understand import is_excluded, positive_query, understand
 
 _POPULAR = "Популярное в категории"
@@ -526,6 +527,10 @@ def search(
                 if entity.get("product_type") == "электроника" and entity.get("vendor"):
                     reason += f" Вендор: «{entity['vendor']}»."
                 if entity.get("semantic_category") == "servers" and not _complete_server(product):
+                    relevant = False
+                if entity.get("semantic_category") == "routers" and not router_evidence(product)[
+                    "complete"
+                ]:
                     relevant = False
         elif not unavailable_identity and (not entities or accessory):
             # In-memory retrieval mirrors field priority, with token coverage to avoid

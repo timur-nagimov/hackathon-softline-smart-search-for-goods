@@ -1,0 +1,15 @@
+{
+  "source": "SPEC.md Google Drive URL via bash scripts/fetch_data.sh (validated before publication)",
+  "downloaded": "2026-11-27",
+  "catalog_date": "2026-11-25",
+  "validated": "12538 products, 136040 SKUs",
+  "expected_feed_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+  "expected_from": [
+    "docs/data-handoff.md:23",
+    "tests/fixtures/feed_provenance.json:4",
+    "data/eval/manifest.json:23"
+  ],
+  "observed_feed_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+  "matches": true,
+  "copy": "ordinary file data/feed.xml in this attempt's own checkout (ignored by git), not a symlink"
+}

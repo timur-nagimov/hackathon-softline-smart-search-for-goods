@@ -1,0 +1,79 @@
+agflow list_tasks, 2026-11-27 ~13:30 local (after main 5da6138), open statuses only.
+
+ready/claimed/blocked/submitted:
+T-1036 [submitted] p7 Import genuine site test responses and inspect server screenshot
+T-1155 [blocked] p8 Refresh final evaluation after reviewed search fixes
+T-1156 [blocked] p8 Regenerate analytics from final measured search
+T-1157 [blocked] p3 Synchronize final pitch and README with measured reports
+T-1205 [blocked] p7 Preserve selected currency in suggestion prices
+T-1217 [blocked] p7 Integrate optional synthetic context into the demo API
+T-1221 [blocked] p7 Record actual demo search events through the API
+T-1233 [blocked] p7 Enforce query exclusions across upsell and demo presentation
+T-1237 [blocked] p7 Keep functional Office alternatives when requested year is absent
+T-1244 [blocked] p2 Keep hardware configurations of one proven model out of separate top-four families
+T-1253 [blocked] p7 Bind compatibility certificates to the actual selected source SKU
+T-1266 [blocked] p8 Verify the final integrated search, upsell and evidence demo against current SPEC
+T-1269 [blocked] p7 Reduce remaining first-use suggestion resolution work without changing payloads
+T-1287 [blocked] p7 Resolve exact source SKU queries to their own product and offer
+T-1291 [blocked] p7 Label built fixture indexes with their verified catalogue scope
+T-1312 [ready] p9 Reject hard-linked knowledge export destinations before writing
+T-1315 [ready] p8 Reject corrupt present FTS indexes with a clear startup diagnostic
+T-1333 [ready] p9 Keep empty-userinfo URLs inert in saved session exports
+T-1346 [ready] p8 Give deserialized model instances independent nested ownership
+T-1350 [blocked] p7 Preserve compound year-and-month licence terms
+T-1357 [blocked] p7 Preserve licence-type negation in SKU selection
+T-1376 [ready] p8 Resolve exact catalogue SKU identities with an isolated lookup helper
+T-1397 [blocked] p7 Respect source platform exclusions in selected SKU and context claims
+T-1398 [blocked] p7 Remap cached site identities against the API catalogue snapshot
+T-1401 [blocked] p7 Reject non-Boolean stock evidence when loading a catalogue
+T-1405 [ready] p9 Preserve duplicate JSON-member detection in a pure decoding hook
+T-1406 [blocked] p7 Reject contradictory duplicate catalogue JSON members before public use
+T-1407 [ready] p9 Interpret positive and negative source release evidence conservatively
+T-1408 [blocked] p7 Respect source release and edition exclusions in SKU confirmations
+T-1412 [claimed] p7 Interpret explicit source edition exclusions conservatively
+T-1414 [ready] p9 Interpret positive and negative source licence terms conservatively
+T-1415 [blocked] p7 Respect source duration exclusions in selected SKU claims
+T-1416 [submitted] p7 Interpret source capacity exclusions with preserved range semantics
+T-1417 [blocked] p7 Respect excluded seat and device counts in selected SKU claims
+T-1419 [ready] p8 Preserve exact ordinary prices in suggestion display labels
+T-1420 [ready] p8 Preserve exact decimal savings in comparison badges
+T-1423 [claimed] p7 Reject unsupported monetary precision before XML catalogue import
+T-1434 [blocked] p7 Respect selected-SKU description contradictions in duration evidence
+T-1435 [blocked] p8 Keep unknown constraints out of exact-match card sections
+T-1440 [blocked] p7 Protect complete literal product names from query-negation markers
+T-1441 [blocked] p8 Resolve full aliases deterministically without promoting unsupported evidence
+T-1445 [ready] p8 Wrap long hashes in the product inspector HTML on narrow screens
+T-1457 [blocked] p1 Agent loop: strategy by intent, <=3 tool rounds, verifier, bundle, economics trace
+T-1458 [blocked] p1 Agent API and page: /agent with trace, 'Describe your task', profile switcher
+T-1459 [blocked] p1 Agent evaluation: agent vs rules on test, challenge and the B2B set
+T-1462 [blocked] p2 Fix 'satra linux special edition' and 'макс патрол epp' regressions
+T-1468 [blocked] p3 Record and replay the 15-query agent pitch through a one-shot CLI
+T-1482 [blocked] p7 Prioritize B2B software coverage in the compact agent catalogue prompt
+T-1483 [blocked] p7 Reject excluded product brands supplied under third-party vendors
+T-1487 [submitted] p7 Bound provider DNS stalls and accept valid optional response metadata
+T-1488 [blocked] p7 Correct Russian provider setup and support explicit project headers
+T-1492 [ready] p8 Register the agent vendor aliases and their catalogue provenance
+T-1493 [ready] p8 Preserve authorized non-200 site captures as unavailable evidence
+T-1497 [ready] p8 Keep profile defaults and sparse candidate metadata consistent
+T-1499 [submitted] p2 Preserve bounded positive platform evidence from selected SKU text
+T-1505 [ready] p9 Condense event append documentation to the current behavior contract
+T-1508 [submitted] p7 Refine complete-router title and device-type boundaries
+T-1512 [ready] p8 Align shared clarification payload typing with the actual question interface
+T-1513 [ready] p7 Reuse identity transliterations across query windows without changing matches
+T-1515 [blocked] p1 Prefer a base software SKU over add-ons on the public rules search
+T-1522 [claimed] p1 Demo check after 185 tasks (this task)
+T-1523 [claimed] p1 Review of T-1499
+T-1524 [ready] p1 Review of T-1487
+T-1525 [ready] p1 Review of T-1508
+
+working:
+T-1377 [working] p2 Derive conservative hardware model family evidence independently
+T-1436 [working] p2 Integrate the stacked understand.py identity fixes into main
+T-1453 [working] p1 Agent verifier: remove unsuitable candidates, collapse to 4 families (<=2 exact)
+T-1494 [working] p7 Cache successful parse responses by normalized request and catalogue snapshot
+T-1498 [working] p7 Isolate archive fixture instances and remove their scratch files
+T-1509 [working] p7 Make business analytics readable and diagnose invalid input paths
+T-1510 [working] p7 Expose business-agent reports through a composable HTTP router
+T-1511 [working] p7 Respect stated and negated constraints in clarification questions
+T-1519 [working] p1 Review of T-1036
+T-1520 [working] p1 Review of T-1416

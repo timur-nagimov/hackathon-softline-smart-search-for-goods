@@ -13,7 +13,7 @@ from pathlib import Path
 from search.knowledge import evidence, load_knowledge
 from search.models import Product, Variant
 from search.normalize import compact, lemmas, normalize
-from search.understand import understand
+from search.understand import is_excluded, positive_query, understand
 
 _POPULAR = "Популярное в категории"
 _EXACT = "Точное совпадение"
@@ -268,6 +268,8 @@ def _constraint_status(variant: Variant, constraints: dict) -> dict[str, str]:
     )
     text = normalize(" ".join([variant.name, variant.description]))
     for key, requested in constraints.items():
+        if key in {"unavailable_identity", "excluded_entities"}:
+            continue
         verdict = "unknown"
         if key in {"version", "year"}:
             values = _values(
@@ -442,12 +444,14 @@ def search(
         and row["target"].startswith("group:")
         and row["evidence_status"] == "catalog_documented"
     }
-    normalized = understanding.normalized
+    exclusions = understanding.constraints.get("excluded_entities", [])
+    retrieval_query = positive_query(query, exclusions)
+    normalized = normalize(retrieval_query)
     unavailable_identity = understanding.constraints.get("unavailable_identity")
     # Identity metadata gates retrieval; it is not unknown purchased-SKU evidence.
     constraints = {
         key: value for key, value in understanding.constraints.items()
-        if key != "unavailable_identity"
+        if key not in {"unavailable_identity", "excluded_entities"}
     }
     entities = understanding.entities
     # A novel parts query must not inherit the generic server entity from its suffix.
@@ -463,11 +467,13 @@ def search(
         entities = []
         understanding.entities = []
         understanding.intent = "hardware_category"
-    fts, fts_complete = ({}, set()) if unavailable_identity else _fts(query, index_dir)
+    fts, fts_complete = ({}, set()) if unavailable_identity else _fts(retrieval_query, index_dir)
     resolved = _resolved_entities(products, entities)
     tokens = _words(normalized) - _STOP
     scored = []
     for product in products:
+        if is_excluded(product, exclusions):
+            continue
         entity = resolved.get(product.product_key)
         mechanism = entity.get("mechanism", "exact") if entity else None
         components = {

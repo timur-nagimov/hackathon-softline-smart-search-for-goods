@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from search.agent import loop
 from search.agent.contracts import (
     TASK_RECORD_JSON_SCHEMA,
     Constraints,
@@ -14,6 +15,7 @@ from search.agent.contracts import (
     TaskRecord,
 )
 from search.agent.loop import agent_search
+from search.agent.parse import clear_response_cache
 from search.agent.tools import CatalogTools
 from search.agent.verify import _platform, verify
 from search.feed import parse_feed
@@ -24,6 +26,19 @@ from search.rank import _capacity
 @pytest.fixture(scope="module")
 def products():
     return parse_feed(Path(__file__).parent / "fixtures/feed_sample.xml")
+
+
+@pytest.fixture(autouse=True)
+def roomy(monkeypatch):
+    """Which cards are chosen must not depend on a loaded runner's clock: no budget cut.
+
+    Microsoft 365 Business Basic for 'нужны видеовстречи для компании' arrives only with
+    the broadened round; a cold or loaded worker used to run out of the 4 s budget first.
+    """
+    clear_response_cache()
+    monkeypatch.setattr(loop, "WALL_BUDGET_S", 60.0)
+    yield
+    clear_response_cache()
 
 
 class OfficeProvider:

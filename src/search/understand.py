@@ -188,9 +188,11 @@ def _entity_text(query: str) -> str:
 def _prefer_specific(candidates: list, query: str, recognized: list[str]) -> list:
     """A recognized longer name wins over its shorter organiser-preference prefix.
 
-    Only exact/separator matches qualify; fuzzy, transliteration and layout guesses
-    cannot suppress an exact name. Extra task words do not change this ordering.
+    Complete unedited catalogue names also qualify across mechanical script
+    conversion. A name mention never bypasses the subsequent qualification guards.
+    Typo and layout guesses keep their existing priority.
     """
+    from search.identity_candidates import candidate_identities
 
     def phrase(candidate: tuple) -> str:
         return normalize(candidate[4]["source"] if candidate[4] else candidate[3][0]["matched"])
@@ -200,6 +202,20 @@ def _prefer_specific(candidates: list, query: str, recognized: list[str]) -> lis
         for candidate in candidates
         if (match := _match(query, phrase(candidate))) and match[0] >= 95
     ]
+    # The helper sees only names already admitted by the ordinary matcher, not
+    # the full catalogue or unsourced aliases. It must confirm the complete name;
+    # a fuzzy first-token repair cannot displace a literal shorter identity.
+    identities = {
+        entity["product_key"]: {"product_key": entity["product_key"], "name": entity["name"]}
+        for _, _, label, entities, row in candidates
+        if row is None and label in {"exact", "normalization", "translit"}
+        for entity in entities if entity["kind"] == "product"
+    }
+    sourced = [
+        compact(transliterate(proposal["source_name"]))
+        for proposal in candidate_identities(query, identities.values())
+        if not proposal["evidence"]["correction"]
+    ]
     return [
         candidate
         for candidate in candidates
@@ -207,6 +223,11 @@ def _prefer_specific(candidates: list, query: str, recognized: list[str]) -> lis
             len(compact(longer)) > len(compact(phrase(candidate)))
             and compact(longer).startswith(compact(phrase(candidate)))
             for longer in reliable
+        )
+        and not any(
+            len(longer) > len(shorter := compact(transliterate(phrase(candidate))))
+            and longer.startswith(shorter)
+            for longer in sourced
         )
     ]
 

@@ -132,8 +132,10 @@ rows use `proposed`: catalogue identity evidence does not establish observed cus
 usage. Keyboard-layout errors and synthetic typos remain test inputs, resolved by the
 existing algorithms, rather than verified vocabulary rows. Vendor interpretation
 does not select an edition or override term, platform, licence or count requirements.
-Broad Latin Kaspersky matching and its typo/layout forms require parser precedence
-work in T-1705: a short vendor alias must not override a longer product typo.
+Broad Latin Kaspersky matching and its typo/layout forms require separate parser
+precedence work: a short vendor alias must not override a longer product typo.
+The composed query `drweb антивирус` also keeps the existing category order:
+the brand/category composition currently accepts literal catalogue names only.
 
 ## Agent catalogue vendor aliases (separate sidecar)
 

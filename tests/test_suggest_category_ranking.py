@@ -320,8 +320,7 @@ def test_a2_fixture_query_and_product_groups_match_pre_leaf_main(catalogue, pre_
     displaced_b2b = 0
     for query in queries:
         if query not in pre_leaf_outputs:
-            if query not in ANTIVIRUS_ADDITIONS:
-                continue
+            continue
         before = pre_leaf_outputs[query]
         protected += 1
         after = suggest(query, catalogue)
@@ -333,7 +332,8 @@ def test_a2_fixture_query_and_product_groups_match_pre_leaf_main(catalogue, pre_
                 assert B2B_ADDITIONS[query][2] == "typo", query
                 assert "typo" not in _mechanisms(after), query
                 displaced_b2b += 1
-            continue
+            if query not in ANTIVIRUS_ADDITIONS:
+                continue
         expected_queries = list(before["queries"])
         expected_products = without_labels(before["products"])
         allowed = INTENDED_ADDITIONS.get(query)

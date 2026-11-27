@@ -8,6 +8,7 @@ from search import project_path
 from search.agent.clarify import apply_answers
 from search.agent.contracts import Constraints
 from search.agent.llm import FakeProvider
+from search.agent.loop import agent_search
 from search.agent.parse import parse_task
 from search.agent.tools import CatalogTools, vendor_matches
 from search.agent.verify import verify
@@ -19,7 +20,7 @@ def products():
     return parse_feed(project_path("tests/fixtures/feed_sample.xml"))
 
 
-def provider(excluded, included=()):
+def provider(excluded, included=(), **fields):
     answer = {
         "intent": "task",
         "kind": "software",
@@ -33,7 +34,7 @@ def provider(excluded, included=()):
         "segment": None,
         "search_queries": ["антивирус"],
     }
-    return FakeProvider(lambda **kwargs: deepcopy(answer))
+    return FakeProvider(lambda **kwargs: deepcopy({**answer, **fields}))
 
 
 @pytest.mark.parametrize(
@@ -89,3 +90,55 @@ def test_exclusion_removes_include_alias_but_keeps_unrelated_vendor(products, in
     assert record.source == "llm"
     assert record.vendors_include == ["KasperskyLabs", "ESET"]
     assert any(vendor_matches(vendor, "Kaspersky") for vendor in record.vendors_exclude)
+
+
+@pytest.mark.parametrize("alias,canonical", [
+    ("altn", "MDaemon"),
+    ("Акронис Инфозащита", "Киберпротект"),
+    ("CryptoPro", "КриптоПро"),
+    ("каспер", "Лаборатория Касперского"),
+    ("webinargroup", "МТС Линк"),
+    ("webinarru", "МТС Линк"),
+    ("МТС", "МТС Линк"),
+])
+def test_alias_before_catalogue_spelling_keeps_both(products, alias, canonical):
+    record, _ = parse_task(
+        "Подберите программное обеспечение для компании",
+        products,
+        provider=provider([alias, canonical, canonical.upper()]),
+    )
+    assert record.source == "llm"
+    assert record.vendors_exclude == [alias, canonical]
+
+
+@pytest.mark.parametrize("query,excluded,search", [
+    ("Рабочее место на Astra Linux для 10 сотрудников, КриптоПро не предлагать",
+     ["CryptoPro", "КриптоПро"], "Astra Linux"),
+    ("Электронная подпись для бухгалтера, КриптоПро не предлагать",
+     ["CryptoPro", "КриптоПро"], "электронная подпись"),
+    ("Рабочее место на Astra Linux для 10 сотрудников, исключите продукты CryptoPro",
+     ["CryptoPro", "КриптоПро"], "Astra Linux"),
+    ("Резервное копирование и хранилище для офиса, Киберпротект не подходит",
+     ["Акронис Инфозащита", "Киберпротект"], "резервное копирование"),
+])
+def test_alias_first_exclusions_reach_final_cards_and_bundle(products, query, excluded, search):
+    def run(names):
+        return agent_search(
+            query, products,
+            provider=provider(names, category=None, search_queries=[search]),
+            answers={}, deterministic=True,
+        )
+
+    catalog = {p.product_key: p for p in products}
+    baseline = run([])
+    assert any(
+        vendor_matches(catalog[item["product_key"]].vendor, excluded[-1])
+        for item in baseline.bundle
+    )
+    result = run(excluded)
+    assert result.trace.understood.source == "llm"
+    assert result.trace.understood.vendors_exclude == excluded
+    assert result.bundle
+    keys = [card.product_key for card in result.cards]
+    keys.extend(item["product_key"] for item in result.bundle)
+    assert all(not vendor_matches(catalog[key].vendor, excluded[-1]) for key in keys)

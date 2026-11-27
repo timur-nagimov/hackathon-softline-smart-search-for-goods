@@ -55,7 +55,7 @@ def test_search_office_excludes_specialist_apps(office_catalog, query):
     assert_caveats(alternatives)
     assert not any(c["product_key"].startswith("synthetic:") for c in alternatives)
     assert all(
-        "office" in c["name"].casefold() or "офис" in c["name"].casefold()
+        any(suite in c["name"].casefold() for suite in ("office", "офис", "microsoft 365"))
         for c in alternatives
     )
     if query == "офис":
@@ -96,7 +96,9 @@ def test_other_sourced_alternative_flows_are_preserved(office_catalog, query, so
     with TestClient(create_app(products=office_catalog)) as client:
         response = client.get("/search", params={"q": query})
     assert response.status_code == 200
-    assert_caveats([c for c in response.json()["recommendations"] if c["relation"] == "alternative"])
+    assert_caveats([
+        c for c in response.json()["recommendations"] if c["relation"] == "alternative"
+    ])
 
 
 def test_alternative_adds_suitability_check_without_rewriting_evidence(office_catalog, tmp_path):

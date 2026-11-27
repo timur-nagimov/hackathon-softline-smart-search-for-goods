@@ -1,0 +1,110 @@
+[
+  {
+    "command": [
+      "uv",
+      "run",
+      "--offline",
+      "--no-sync",
+      "python",
+      "-m",
+      "search.inspect_product",
+      "--index",
+      "data/index",
+      "--product-key",
+      "missing"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Product inspection failed: Unknown product key: missing\n"
+  },
+  {
+    "command": [
+      "uv",
+      "run",
+      "--offline",
+      "--no-sync",
+      "python",
+      "-m",
+      "search.explore_knowledge",
+      "--type",
+      "wrong",
+      "--output",
+      "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1442-e2-a1/docs/qa/2026-11-27-0746/bad.html"
+    ],
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "usage: python -m search.explore_knowledge [-h] [--knowledge-dir KNOWLEDGE_DIR]\n                                          [--query QUERY]\n                                          [--type {alias,slang,former_name,successor,alternative,compatible_with,complements}]\n                                          --output OUTPUT\n                                          [--json-output JSON_OUTPUT]\npython -m search.explore_knowledge: error: argument --type: invalid choice: 'wrong' (choose from 'alias', 'slang', 'former_name', 'successor', 'alternative', 'compatible_with', 'complements')\n"
+  },
+  {
+    "command": [
+      "uv",
+      "run",
+      "--offline",
+      "--no-sync",
+      "python",
+      "-m",
+      "search.export_session",
+      "--index",
+      "data/index",
+      "--query",
+      "",
+      "--output",
+      "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1442-e2-a1/docs/qa/2026-11-27-0746/bad-session.html"
+    ],
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "export_session: each query must be nonempty text without NUL characters\n"
+  },
+  {
+    "command": [
+      "uv",
+      "run",
+      "--offline",
+      "--no-sync",
+      "python",
+      "-m",
+      "search.eval",
+      "--split",
+      "wrong"
+    ],
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "usage: python -m search.eval [-h] [--split {dev,test,all}] [--index INDEX]\n                             [--feed FEED] [--queries QUERIES]\n                             [--challenge CHALLENGE] [--knowledge KNOWLEDGE]\n                             [--baseline-cache BASELINE_CACHE]\n                             [--output OUTPUT] [--json-output JSON_OUTPUT]\n                             [--latency-samples LATENCY_SAMPLES]\npython -m search.eval: error: argument --split: invalid choice: 'wrong' (choose from 'dev', 'test', 'all')\n"
+  },
+  {
+    "command": [
+      "uv",
+      "run",
+      "--offline",
+      "--no-sync",
+      "python",
+      "-m",
+      "search.bench",
+      "--iterations",
+      "0"
+    ],
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "usage: python -m search.bench [-h] [--index INDEX]\n                              [--knowledge-dir KNOWLEDGE_DIR]\n                              [--iterations ITERATIONS] [--warmup WARMUP]\n                              [--output OUTPUT]\npython -m search.bench: error: --iterations and --warmup must be positive\n"
+  },
+  {
+    "command": [
+      "uv",
+      "run",
+      "--offline",
+      "--no-sync",
+      "python",
+      "-m",
+      "search.analytics",
+      "--index",
+      "data/index",
+      "--metrics",
+      "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1442-e2-a1/docs/qa/2026-11-27-0746/full-metrics.json",
+      "--output",
+      "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1442-e2-a1/docs/qa/2026-11-27-0746/mismatched-analytics.html"
+    ],
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "usage: python -m search.analytics [-h] [--index INDEX] [--metrics METRICS]\n                                  [--output OUTPUT]\n                                  [--source-population {unspecified,stratified_fixture,full_catalog,synthetic}]\npython -m search.analytics: error: Evaluator products.json SHA256 differs from report index\n"
+  }
+]

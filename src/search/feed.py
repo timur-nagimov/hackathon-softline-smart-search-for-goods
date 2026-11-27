@@ -29,9 +29,12 @@ def _price(value: str | None) -> int | float | None:
     if len(token) > 1024:
         raise ValueError(diagnostic)
     try:
-        with localcontext():
+        with localcontext() as context:
+            context.traps[InvalidOperation] = True
             source = Decimal(token)
     except InvalidOperation:
+        if not re.fullmatch(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?", token):
+            raise ValueError(f"could not convert catalogue price: {token[:80]!r}") from None
         raise ValueError(diagnostic) from None
     if not source.is_finite() or source < 0:
         raise ValueError(f"Invalid catalogue price: {token[:80]!r}")

@@ -2,9 +2,11 @@
 
 import hashlib
 import json
+import os
 import subprocess
 import sys
-from decimal import Decimal, getcontext, localcontext
+from decimal import Decimal, InvalidOperation, getcontext, localcontext
+from pathlib import Path
 
 import pytest
 
@@ -191,3 +193,61 @@ def test_a2_real_cli_exact_large_integer_and_fraction_roundtrip(tmp_path):
     (product,) = json.loads((output / "products.json").read_text(), parse_float=Decimal)
     assert product["min_price"] == Decimal("17.17")
     assert product["variants"][0]["oldprice"] == Decimal("20.20")
+
+
+@pytest.mark.parametrize("field", ["price", "oldprice"])
+def test_a3_malformed_token_keeps_conversion_diagnostic_and_output(tmp_path, field):
+    source = feed(tmp_path)
+    output = tmp_path / "index"
+    assert cli(source, output).returncode == 0
+    generation = (output / ".current").resolve()
+    snapshot = {p.name: p.read_bytes() for p in generation.iterdir()}
+    source = feed(tmp_path, **{field: "broken"})
+    before = source.read_bytes()
+    with localcontext() as context:
+        context.traps[InvalidOperation] = False
+        context.clear_flags()
+        with pytest.raises(ValueError, match=f"could not convert.*<{field}>.*SKU") as error:
+            parse_feed(source)
+        assert len(str(error.value)) < 200
+        assert not any(context.flags.values())
+        assert not context.traps[InvalidOperation]
+    result = cli(source, output)
+    assert result.returncode != 0
+    assert f"could not convert catalogue price: 'broken' in <{field}>" in result.stderr
+    assert "Unsupported catalogue monetary precision" not in result.stderr
+    assert not result.stdout
+    assert (output / ".current").resolve() == generation
+    assert {p.name: p.read_bytes() for p in generation.iterdir()} == snapshot
+    fresh = tmp_path / "fresh-index"
+    assert cli(source, fresh).returncode != 0
+    assert not fresh.exists()
+    assert source.read_bytes() == before
+
+
+@pytest.mark.parametrize("field", ["price", "oldprice"])
+@pytest.mark.parametrize("existing", [False, True], ids=["first-download", "refresh"])
+def test_a3_fetch_rejects_malformed_money_without_publication(tmp_path, field, existing):
+    source = feed(tmp_path)
+    destination = tmp_path / "published.xml"
+    good = source.read_bytes()
+    if existing:
+        destination.write_bytes(good)
+    source = feed(tmp_path, **{field: "broken"})
+    before = source.read_bytes()
+    script = Path(__file__).resolve().parents[1] / "scripts/fetch_data.sh"
+    result = subprocess.run(
+        ["bash", str(script), str(destination)],
+        env={**os.environ, "FEED_URL": source.as_uri()},
+        capture_output=True, text=True, timeout=20,
+    )
+    assert result.returncode != 0
+    assert f"could not convert catalogue price: 'broken' in <{field}>" in result.stderr
+    assert "Feed validation failed" in result.stderr and "Traceback" not in result.stderr
+    assert "Validated feed saved" not in result.stdout
+    if existing:
+        assert destination.read_bytes() == good
+    else:
+        assert not destination.exists()
+    assert not list(tmp_path.glob("*.download.*"))
+    assert source.read_bytes() == before

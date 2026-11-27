@@ -88,3 +88,29 @@ Fresh ignored artifacts and SHA-256/byte manifest remain under
 logs were unavailable and were not reconstructed. A1 parser/build protection
 and A2 dedicated numeric/raw preservation cases passed; the whole-project check
 remains failed pending repair and newly admitted validation. Publication remains held.
+
+Failed-run artifact SHA-256 pins (original bytes retained):
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| check.log | 24671 | 92a913a0ca3b4be7bf2f0c9f22b9751b852c603c474d5d13c831d54b4bb69bb4 |
+| memory.jsonl | 243001 | 7fefd9408af4a983fcee19490ab0847ed7245772f1af62a1a17022e536fc36b6 |
+| result.json | 27759 | 7fd95c4692160bbb4b1950985cc8042a25335ab1cfae19c6d25096109900b824 |
+| frozen-before.json / frozen-after.json | 204728 each | 7223b270fc73efa7e0c7df1df63332de8595d531b3dc4412c033b0f5429073f9 |
+| independent-cleanup.json | 2053 | 8b6dd12f229b6227050b39dd967e3a34c20b38dd7f42d3294c3f6fbb8eb0b31e |
+
+## Bounded diagnostic correction
+
+Under amended A3, malformed Decimal tokens now raise a concise `could not convert`
+ValueError with field/SKU context. Syntactically numeric values outside supported
+precision still raise the precision diagnostic. InvalidOperation is trapped only
+inside the local constructor context, including when the caller disables that trap;
+caller flags/traps stay unchanged. Existing tests and shared files were not edited.
+
+Owned Ruff passed. The dedicated suite plus unchanged fetch semantic validation and
+feed/XML boundary/nested-scalar suites passed **138 tests in 6.54s** after the parser
+and two parser/build controls were added. Four additional fetch controls then passed
+in the final dedicated suite: **67 passed in 1.70s**, with owned Ruff passing again.
+The new controls cover malformed price and oldprice through public parser, build CLI
+and actual fetch script, both first download and refresh; valid output/source bytes
+and temporary-file cleanup are checked. No whole-project retry has been run.

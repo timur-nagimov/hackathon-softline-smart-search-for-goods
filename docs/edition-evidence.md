@@ -172,3 +172,24 @@ all 109 helper cases, on Python 3.14.7 with three workers. Three existing
 Starlette deprecation warnings were reported. The complete three-file owned
 diff was reviewed; no existing assertions were changed, and `git diff --check`
 passed. T-1408 was notified of the quoted-title limitation in message #5935.
+
+## Timeout retry after S-1437
+
+The hub refused S-1437 solely because its full check exceeded 600 seconds;
+the reported output reached 85% without an assertion failure. Per rule #5975,
+`origin/main` at `4e671b7` was merged as `a560edf` for one submission retry.
+Locked installation passed. The first merged-main check (session 11508) was
+interrupted by a runner restart after 35%; no final result was recovered.
+Its session was unavailable and a process inspection found no surviving test
+processes before the replacement run began.
+
+The replacement unfiltered `bash scripts/check.sh` (session 80369) exited 0:
+Ruff and **6,984 tests passed in 800.70 s**, including all 109 helper cases,
+with three existing Starlette warnings on Python 3.14.7 and three workers.
+Output is retained in ignored `data/edition-evidence-check/restart/check.log`.
+The slowest test had 353.23 s setup and 348.13 s call phases in
+`test_original_complete_pair_retains_exact_historical_hashes`; the ranking
+property test took 104.87 s. No implementation, assertion or infrastructure
+changes followed the earlier successful review-correction validation.
+This local result exceeds the hub timeout; if the single retry times out,
+rule #5975 requires a clean-branch block naming performance owner T-1530.

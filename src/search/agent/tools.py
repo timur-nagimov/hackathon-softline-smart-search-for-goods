@@ -48,6 +48,28 @@ _NEEDS = (
     ),
 )
 _NEED_SECTION = "Альтернатива по назначению"
+_ADJACENT_SECTION = "Смежная категория"
+_NO_KNOWLEDGE_BASE = "Замену базы знаний в этом каталоге подтвердить не удалось"
+# These terms describe a capability in the product's own catalogue fields.
+# A broad category such as document software only supplies adjacent candidates.
+_CAPABILITY = {
+    "база знаний": re.compile(
+        r"\b(?:баз[а-я]*\s+знаний|управлен[а-я]*\s+знаниями|knowledge[ -]+(?:bases?|management)"
+        r"|wiki(?:s)?|вики)\b", re.I,
+    ),
+    "совместная работа": re.compile(
+        r"\b(?:(?:совместн|командн)[а-я]*\s+работ[а-я]*|коллабораци[а-я]*"
+        r"|collaboration|teamwork|groupware)\b", re.I,
+    ),
+    "документооборот": re.compile(
+        r"\b(?:документооборот[а-я]*|сэд|управлен[а-я]*\s+документами|document management)\b", re.I,
+    ),
+}
+_UNSUPPORTED = re.compile(
+    r"\b(?:без|нет|не|отсутств\w*|no|not|without|unsupported|false|disabled"
+    r"|интеграци\w*|integration|коннектор\w*|connector)\b",
+    re.I,
+)
 _LATIN = re.compile(r"[a-z]")
 # Edition, licence and request words: their absence from catalogue names never
 # means a named product is missing.
@@ -216,6 +238,30 @@ def _needs(query: str) -> list[tuple[str, tuple[str, ...], tuple[str, ...]]]:
     """The software needs the query states: 'для корпоративной базы знаний' -> база знаний."""
     text = lemmas(query)
     return [need for need in _need_phrases() if any(_contains_phrase(text, w) for w in need[1])]
+
+
+def _product_evidence(product: Product, label: str) -> str:
+    def fields():
+        yield product.name
+        yield product.description
+        for variant in product.variants:
+            yield variant.name
+            yield variant.description
+            for param in variant.params:
+                value = param.get("value")
+                if value and str(value).strip() != "0":
+                    yield f"{param.get('name', '')}: {value}"
+
+    pattern = _CAPABILITY[label]
+    for field in fields():
+        if not field or not pattern.search(field):
+            continue
+        field = re.sub(r"https?://\S+", "", field)
+        for clause in re.split(r"[.;!?\n•]+", field):
+            match = pattern.search(clause)
+            if match and not _UNSUPPORTED.search(clause):
+                return clause[max(0, match.start() - 60):match.end() + 60].strip()
+    return ""
 
 
 @lru_cache(maxsize=4096)
@@ -434,12 +480,7 @@ class CatalogTools:
         return names
 
     def _need_cards(self, query, needs, products, absent):
-        """Software of the needs' category leaves, ranked: category, name words, stock, price.
-
-        Each card names the need and its category. For an absent product it also says
-        that it is another product, with its vendor, and that equivalence is unconfirmed;
-        the loop then explains it as an analog (role_hint), not a match.
-        """
+        """For a missing product, put documented capabilities ahead of adjacent categories."""
         phrases = tuple(dict.fromkeys(c for _, _, categories in needs for c in categories))
         asked = {
             word for word in lemmas(query).split()
@@ -447,27 +488,37 @@ class CatalogTools:
         }
         ranked = []
         for product in products:
-            if product.product_type != _SOFTWARE or not product.category_path:
+            if product.product_type != _SOFTWARE:
                 continue
-            rank = _category_rank(product.category_path[-1], phrases)
-            if rank is not None:
+            leaf = product.category_path[-1] if product.category_path else ""
+            rank = _category_rank(leaf, phrases)
+            evidence = [_product_evidence(product, need[0]) for need in needs] if absent else []
+            confirmed = bool(evidence) and all(evidence)
+            if rank is not None or confirmed:
                 overlap = len(asked & set(lemmas(product.name).split()))
                 ranked.append((
-                    (rank, -overlap, not product.available, product.min_price is None,
+                    (not confirmed, rank if rank is not None else len(phrases),
+                     -overlap, not product.available, product.min_price is None,
                      product.product_key),
-                    product,
+                    product, evidence if confirmed else [],
                 ))
         label = ", ".join(label for label, _, _ in needs)
         cards = []
-        for _, product in sorted(ranked, key=lambda row: row[0]):
+        for _, product, evidence in sorted(ranked, key=lambda row: row[0]):
             variants, _ = _select_variants(product, {})
             variant = variants[0] if variants else None
-            leaf = product.category_path[-1]
+            leaf = product.category_path[-1] if product.category_path else ""
+            section = _NEED_SECTION
             if absent:
+                if evidence:
+                    finding = f"{section} «{label}». В каталоге указано: {_quoted(evidence)}."
+                else:
+                    section = _ADJACENT_SECTION
+                    finding = f"{section} «{leaf}». Соответствие задаче «{label}» не подтверждено."
                 reason = (
-                    f"{_quoted(absent)} в каталоге нет. Альтернатива по назначению «{label}»: "
+                    f"{_quoted(absent)} в каталоге нет. {finding} "
                     f"«{product.name}» — другой продукт, производитель {product.vendor}, "
-                    f"категория «{leaf}»; эквивалентность не подтверждена: сравните функции, "
+                    "эквивалентность не подтверждена: сравните функции, "
                     "платформу и условия лицензии."
                 )
             else:
@@ -476,7 +527,7 @@ class CatalogTools:
                     "Проверьте, что функции подходят для задачи."
                 )
             card = {
-                "product_key": product.product_key, "section": _NEED_SECTION, "score": 1.0,
+                "product_key": product.product_key, "section": section, "score": 1.0,
                 "explanation": reason, "relevant": True, "need": label,
                 "constraint_status": {}, "variants": [v.to_dict() for v in variants],
                 "selected_sku": variant.sku if variant else None,
@@ -577,7 +628,14 @@ class CatalogTools:
                 )}
             rest.append(card)
         parts = [f"{_quoted(absent)} в каталоге нет"] if absent else []
-        if needs:
+        if absent and needs:
+            confirmed = sum(card["section"] == _NEED_SECTION for card in alternatives)
+            parts.append(
+                f"подтверждено по назначению: {confirmed}, смежных: {len(alternatives) - confirmed}"
+            )
+            if not confirmed and any(need[0] == "база знаний" for need in needs):
+                parts.append(_NO_KNOWLEDGE_BASE)
+        elif needs:
             parts.append(
                 f"программные альтернативы по назначению «{label}»: {len(alternatives)}"
                 if alternatives else f"программ по назначению «{label}» в каталоге не найдено"

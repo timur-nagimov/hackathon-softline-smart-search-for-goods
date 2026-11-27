@@ -50,11 +50,20 @@ def main():
                or name == "scripts/demo.sh" for name in changed)
     for target in re.findall(r"\[[^\]]+\]\(([^)]+)\)", ledger):
         assert (ROOT / "docs" / target).exists(), target
+    checks = [json.loads((HERE / f"{name}.json").read_text())
+              for name in ("check-after-T1443", "check-after-T1347")]
+    for check in checks:
+        assert check["runs"] == 1 and not check["filtered"]
+        assert check["exit_code"] == 0 and check["ruff"] == "All checks passed!"
+        assert check["passed"] == check["collected"] > 0
+    final_check = checks[-1]
     result = {"requirements": len(rows), "statuses": dict(Counter(r[1].strip() for r in rows)),
               "screenshots": len(screenshots), "nonempty_searches": 144,
               "all_official_checks_pass": True, "all_demo_servers_reaped": True,
               "authored_paths_owned": True, "tracked_changed_paths": len(changed),
-              "canonical_check": "not run; waiting on T-1443 per lead#5525"}
+              "canonical_check": (f"exit {final_check['exit_code']}; {final_check['passed']} "
+                                  f"passed; {final_check['wall_seconds']:.3f}s wall at "
+                                  f"{final_check['head'][:7]}")}
     (HERE / "artifact-verification.json").write_text(json.dumps(result, indent=2) + "\n")
     print(result)
 

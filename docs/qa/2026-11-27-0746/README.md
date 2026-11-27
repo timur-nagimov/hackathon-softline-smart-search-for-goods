@@ -2,6 +2,8 @@
 
 Started from clean main `b48db30`. No product changes, tests, frozen labels,
 shared reports or knowledge were edited. The first checkpoint is `89b9d9e`.
+After T-1443 and then T-1347 merged, current main was merged in and checked
+again; see [Post-merge replay and canonical check](#post-merge-replay-and-canonical-check).
 The previous ledger is retained in [STATUS-before-T1442.txt](STATUS-before-T1442.txt).
 Only SPEC sections 0–7 are normative; appended research is reference material.
 
@@ -66,15 +68,19 @@ competing search widget, route or duplicate product service was found. The new
 context, events and compatibility helpers still await API assembly in open tasks;
 their merged presence is not claimed as a working shopper flow.
 
-Deduplication uses the live [open task board](task-board.txt). Observed failures
-already covered there include compound duration (T-1350/1374), licence negation
-(T-1357), query/vendor/product exclusions (T-1218/1436/1233), unknown/conflicting
-SKU claims (T-1433/1435 and source-evidence tasks), four-family hardware diversity
-(T-1244), absent-year functional Office alternatives (T-1237), source currency and
-display precision (T-1205/1419), selected compatibility proof (T-1253/1246), genuine
-site results and original server screenshot (T-1036), real event integration
-(T-1221), context integration (T-1217), and final measured reports/docs
-(T-1155/1156/1157/1275). They are intentionally excluded from new defect lines.
+Deduplication first used the [open task board](task-board.txt) at audit time and
+was repeated against the [post-T-1443 board](task-board-after-T1443.txt). In between,
+T-1218, T-1246, T-1275 and T-1433 were cancelled; every failure they covered still
+has an open owner. Observed failures covered on the current board include compound
+duration (T-1350/1374), licence negation (T-1357/1375), query/vendor/product
+exclusions including `кроме` and unresolved negative qualifiers (T-1436 stack,
+T-1233), unknown/conflicting SKU claims (T-1435 and source-evidence tasks),
+four-family hardware diversity (T-1244), absent-year functional Office alternatives
+(T-1237), source currency and display precision (T-1205/1419), selected
+compatibility proof (T-1253), genuine site results and original server screenshot
+(T-1036/1349), real event integration (T-1221), context integration (T-1217), and
+final measured reports/docs (T-1155/1156/1157). They are intentionally excluded
+from new defect lines.
 
 Examples independently reproduced through the real demo: `AnyDesk на 1 год
 6 месяцев` extracts 12 months; `КриптоПро CSP 5.0 без продления` requests renewal;
@@ -85,23 +91,57 @@ extracting 18 months, absent Common Edition retained as unavailable identity,
 Office 2021 retained as absent, and Dell server absence using honest fallback.
 Four distinct product keys do not establish four distinct hardware model families.
 
-One uncovered low-severity display defect was found after the initial replay:
-the standalone product evidence report is 603px wide in a390px viewport. Its
+One low-severity display defect was found after the initial replay: the
+standalone product evidence report is 603px wide in a390px viewport. Its
 unwrapped catalogue hash extends off screen. The main search UI and other
 standalone report pages did not overflow. [Focused observation](inspector-mobile.json)
 and [viewport screenshot](inspector-mobile-viewport.png) retain the actual clipped
-hash and paired desktop control (1280px document at1280px viewport). `search`
-and the open task board contained no current task covering inspector layout;
-Unicode, monetary and saved-session audits cover different behavior.
+hash and paired desktop control (1280px document at1280px viewport). Reproduce:
+build the fixture, run `uv run --offline --no-sync python -m search.inspect_product
+--index data/index --product-key group:22268 --format html --limit 6 --output
+data/csp-inspection.html`, then open that file at390px width. The lead created
+T-1445 from the blocked checkpoint report; it is open, so this defect is no longer
+listed as a new DEFECT.
 
-DEFECT: Low — standalone product evidence HTML overflows narrow screens: build the
-fixture, run `uv run --offline --no-sync python -m search.inspect_product --index
-data/index --product-key group:22268 --format html --limit 6 --output
-data/csp-inspection.html`, then open that file at390px width. The unwrapped
-products.json SHA256 is clipped and document width becomes603px. The1280px
-desktop control fits. Evidence: inspector-mobile.json and inspector-mobile-viewport.png.
+## Post-merge replay and canonical check
 
-The canonical full check is deferred until T-1443 merges, as lead rule #5525
-requires: current main's full suite exceeds the hub's 600-second timeout. No
-filtered check, skipped test or check-script edit was used to bypass that blocker.
-This audit is a reviewable checkpoint and is not yet submitted as complete.
+The second attempt ran on a different runner: 12 logical CPUs, 36 GiB, macOS
+26.6.2 arm64, Python 3.15.0 (the replay above used Python 3.14.7). It merged
+main after T-1443 (`1234d36`) and again after T-1347 (`12aa48a`), then installed
+the updated lock (pytest-xdist 3.8.0, execnet 2.1.2). [main-sync-after-T1443.log](main-sync-after-T1443.log)
+lists both merges. Neither touched `src/search`, `web` or `knowledge`; all 43 files
+in [runtime-file-hashes.json](runtime-file-hashes.json) still match. The browser
+replay and screenshots therefore still describe the code on merged main, and were
+not repeated.
+
+The documented path was repeated on this runner: [fixture build](build-fixture-after-T1443.log)
+(348 products, 2,263 variants, exit 0), then `bash scripts/demo.sh --smoke`
+([output](smoke-after-T1443.log), exit 0). Its landing page and `/search`/`/suggest`
+responses equal the recorded [smoke.log](smoke.log) apart from checkout paths.
+Without a built index the same smoke ([output](smoke-no-build-after-T1443.log))
+serves the in-memory fixture under the label «Демонстрационная выборка фида (не
+полный каталог)». `сервер` then leads with Микросервер DEPO Stream 1040C2X and
+three DEPO Storm 3470E2A configurations instead of four INFERIT RS108
+configurations. Both paths are designed (`docs/architecture.md`), labelled
+honestly and show the same one-model top four that T-1244 owns. No new defect.
+
+`bash scripts/check.sh` ran unfiltered once per merge; [record_check.py](record_check.py)
+summarises the logs:
+
+| Run | HEAD | Exit | Tests passed | Pytest s | Wall s | Margin to 600 s | Archive test s |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [after T-1443](check-after-T1443.json) | `1234d36` | 0 | 5271/5271 | 591.50 | 597.0 | 3.0 | 460.07 |
+| [after T-1347](check-after-T1347.json) | `12aa48a` | 0 | 5322/5322 | 360.21 | 361.0 | 239.0 | 257.30 |
+
+Ruff printed "All checks passed!" both times. Load averages sampled right after
+the runs were 13.03/23.77/18.37 and 10.50/25.25/26.41, with other agents working
+on the runner. T-1443 recorded 259.27 s wall and 162.74 s for the same archive test.
+That single test is the critical path and its time varies widely, so the hub's
+timeout margin is not dependable.
+
+DEFECT: Medium — canonical check can come within seconds of the hub's 600 s
+timeout: on the shared runner, merge current main, run `bash scripts/check.sh`
+while other agents are working and read the final pytest line and the slowest-40
+list. One run here took 597.0 s wall (3.0 s margin), with
+`tests/test_evidence_gzip_portability.py::test_original_complete_pair_retains_exact_historical_hashes`
+at 460.07 s. A second run took 361.0 s, with that test at 257.30 s. No open task covers check runtime.

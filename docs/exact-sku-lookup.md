@@ -122,3 +122,24 @@ T-1287's rank/API/selected-offer/memory–FTS/466 DEV integration remains extern
 The publication holds recorded during that run were superseded by lead rule
 #5424 and the updated task contract: merge current `origin/main`, run
 `bash scripts/check.sh` once, then submit for the hub's check and review.
+
+## Restart validation, 2026-11-27
+
+Attempt T-1376-e2-a3 fetched `origin/main` at
+`b48db3049e34558dcd76aeeca7901a9d6ebcee9e`; merging reported already up to date.
+After the documentation correction, one ordinary, unfiltered
+`bash scripts/check.sh` ran at `1743118a08e6ab111adde728ff49de52795736e9`.
+It exited 0: Ruff passed and **5,337 tests passed** in 748.55 s under Python
+3.15.0 and pytest 9.2.0, with one existing Starlette deprecation warning.
+All 68 helper tests passed within that run. No source or test changes were needed.
+
+- A1: genuine fixture SKUs `487941`/`487942` map to `group:121231`, `197905`
+  to `group:22268`, `3574` to `group:3655`, and `503657` to `group:3761`.
+  Novel whole identifiers resolve independently of catalogue order.
+- A2: absent, partial and longer constrained queries are rejected; cross-family
+  and contradictory duplicate evidence stays ambiguous. Bare family/year/version
+  controls remain conservative, caller data stays unchanged, and catalogue
+  mutations are read afresh.
+
+The whole owned diff was reviewed and `git diff origin/main --check` passed.
+T-1287 still owns the application integration described above.

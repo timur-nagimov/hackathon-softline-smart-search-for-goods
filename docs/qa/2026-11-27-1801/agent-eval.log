@@ -1,1 +1,11 @@
 Evaluating main/dev: 51 queries (none)
+  25/51 queries measured
+  50/51 queries measured
+Evaluating main/test: 169 queries (none)
+  25/169 queries measured
+  50/169 queries measured
+  75/169 queries measured
+  100/169 queries measured
+  125/169 queries measured
+  150/169 queries measured
+Evaluating challenge/test: 70 queries (none)

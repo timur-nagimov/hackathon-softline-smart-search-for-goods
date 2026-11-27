@@ -61,6 +61,22 @@ compound edition/renewal request override the preference. Add-on-only, unknown,
 sibling evidence and source immutability controls are included. The Node DOM
 test executes the unchanged real demo assets with the actual HTTP response.
 
+Paired frozen-corpus evaluation used the same committed fixture and current
+interpreter/knowledge for both arms: the original `rank.py` from main `98b5b25`
+and this implementation. `search.eval.corpus` verified the frozen query hash
+`c8f7c5f369a0f205c0f1249d47795555e2fd85c5c251f5383abcd9296884239c`.
+`search.metrics.evaluate` received every response and the product-key → JSON
+catalogue mapping. All aggregate dictionaries compared exactly equal before/after,
+including coverage and denominators; these displayed values are rounded only here.
+
+| Fixture population | Queries | Hit@1 before = after | Recall@4 before = after | Empty | Four cards |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Frozen dev | 466 | 0.350000 | 0.358696 | 0 | 1 |
+| Frozen test | 169 | 0.203593 | 0.203593 | 0 | 1 |
+
+This fixture omits many full-catalogue targets. Its absolute scores do not measure
+full-feed quality or establish SPEC headline thresholds. No labels/splits changed.
+
 The query interpreter already recognizes prefix forms such as
 `additional connection AnyDesk` and `Custom Namespace AnyDesk`. It currently
 treats some equivalent suffix forms as unavailable product identities, e.g.

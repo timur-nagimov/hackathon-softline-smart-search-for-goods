@@ -319,3 +319,63 @@ def test_t1499_a2_conditional_title_negatives_are_not_assertions(title):
 ])
 def test_t1499_a2_literal_parser_markers_stay_unknown(title):
     assert platform_status(["Linux"], [], selected_title=title) == "unknown"
+
+
+@pytest.mark.parametrize(("platform", "title"), [
+    ("Linux", "Orion Studio non-Linux"),
+    ("Linux", "Orion Studio no Linux"),
+    ("Linux", "Orion Studio нет Linux"),
+    ("Linux", "Orion Studio excluding Linux"),
+    ("Windows", "Orion Studio вместо Windows"),
+    ("Windows", "Orion Studio instead of Windows"),
+    ("Astra Linux", "Конкурент Astra Linux"),
+    ("Astra Linux", "Rival of Astra Linux"),
+    ("Linux", "Гайд Linux"),
+    ("Linux", "Учебник Linux"),
+    ("Windows", "Альтернатива для Windows"),
+    ("Windows", "Replacement for Windows"),
+    ("Android", "Эмулятор Android"),
+])
+def test_t1523_blocking_title_examples_are_not_platform_assertions(platform, title):
+    assert platform_status([platform], [], selected_title=title) == "unknown"
+    assert platform_status([platform], [title]) == "unknown"
+    assert platform_status([platform], [], title) == "unknown"
+    assert platform_status([platform], [f"{platform} not supported"],
+                           selected_title=title) == "conflict"
+
+
+@pytest.mark.parametrize("title", [
+    "Vega Client NON-macOS", "Vega Client non macOS", "Vega Client без-macOS",
+    "Vega Client исключая macOS", "Vega Client отсутствие macOS",
+    "Vega Client never macOS", "Vega Client without macOS",
+    "Vega Client замена macOS", "Vega Client аналог macOS",
+    "Vega Client alternative for macOS", "Vega Client substitute for macOS",
+    "Vega Client конкурентный аналог macOS", "Vega Client emulating macOS",
+    "Vega Client эмуляция macOS", "Vega Client учебное пособие macOS",
+    "Vega Client справочник macOS", "Vega Client документация macOS",
+    "Vega Client documentation macOS", "Vega Client handbook macOS",
+    "Vega Client discussion of macOS", "Vega Client обзор macOS",
+])
+def test_t1523_novel_ru_en_negation_substitution_and_topic_context(title):
+    assert platform_status(["macOS"], [], selected_title=title) == "unknown"
+
+
+@pytest.mark.parametrize("detached", [
+    "Не совместим", "Работа не гарантируется", "Без поддержки",
+    "Not compatible", "No guarantees", "Without support", "Unsupported",
+])
+def test_t1523_detached_description_uncertainty_cannot_be_discarded(detached):
+    description = f"Платформа: Linux • {detached}"
+    assert platform_status(["Linux"], [], description,
+                           selected_title="Orion Studio Linux") == "unknown"
+    assert platform_status(["Linux"], [], description) == "unknown"
+
+
+@pytest.mark.parametrize("attribute", [
+    "«не поддерживается»", '"not supported"', "тип неподдерживаемый",
+    "«Без поддержки»", "«Non-compatible»", "тип несовместимый",
+    "«Замена»", "«Replacement»", "«Учебник»", "«Emulator»",
+])
+def test_t1523_metadata_uncertainty_does_not_confirm_title(attribute):
+    assert platform_status(["Linux"], [],
+                           selected_title=f"Orion Studio Linux, {attribute}") == "unknown"

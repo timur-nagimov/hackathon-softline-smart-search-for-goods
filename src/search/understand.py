@@ -1234,7 +1234,8 @@ def _disjunction(
     normalized = normalize(query)
     literal_names = [p.name for p in products] + [row["source"] for row in rows]
     if any(re.search(r"\b(?:или|or)\b|/", name, re.IGNORECASE)
-           and (normalized == normalize(name) or _identity(normalized) == normalize(name))
+           and (normalize(_purchase_text(query.casefold())) == normalize(name)
+                or _identity(normalized) == normalize(name))
            for name in literal_names):
         return None
     if len(separators) != 1:

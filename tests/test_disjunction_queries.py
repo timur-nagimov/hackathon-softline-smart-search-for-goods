@@ -91,6 +91,22 @@ def test_a2_synthetic_literal_separator_beats_two_resolvable_halves(separator):
     assert response["relevant_count"] == 1
 
 
+def test_a2_synthetic_literal_year_and_purchase_clause_are_preserved():
+    products = [Product("synthetic:whole", "Nebula 2024 / Cobalt"),
+                Product("synthetic:left", "Nebula 2024"), Product("synthetic:right", "Cobalt")]
+    result = understand("Nebula 2024 / Cobalt на 5 пользователей", products)
+    assert [entity["product_key"] for entity in result.entities] == ["synthetic:whole"]
+    assert result.constraints == {"year": 2024, "users": 5}
+
+
+def test_a1_identical_choices_are_deduplicated(catalogue):
+    products, index = catalogue
+    response = search("AnyDesk/AnyDesk", products, index)
+    assert response["relevant_count"] == 1
+    assert response["results"][0]["product_key"] == "group:306539"
+    assert len({card["product_key"] for card in response["results"]}) >= 4
+
+
 def test_a2_frozen_interpretations_are_unchanged(catalogue, monkeypatch):
     products, _ = catalogue
     module = importlib.import_module("search.understand")

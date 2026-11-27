@@ -137,3 +137,16 @@ controls. A2 verifies repeated fields in either order without mutation,
 fractional/unknown/compound evidence, positive and negative perpetual terms,
 quantifiers and title fallback/veto behavior. Production selected-SKU integration
 and its API/catalogue evidence remain T-1415's responsibility.
+
+Submission `S-1337` was subsequently refused (`check_failed`): the hub's
+`bash scripts/check.sh` exceeded its 600-second limit at approximately 76%, in
+`tests/test_source_evidence_archive.py`. The runner excerpt reported no assertion
+failure before termination. This incomplete hub check is separate from the local
+5,392-test pass above and does not establish acceptance by the hub.
+
+Standing rule #5525 assigns the shared suite runtime repair to T-1443 and directs
+timeout-only submissions to stop retrying and block until that repair merges.
+No check configuration, shared code or tests were changed here. Resume by merging
+the T-1443 fix from `origin/main` and following the lead's revalidation/submission
+instructions; the current implementation and all 123 regression cases remain
+committed unchanged.

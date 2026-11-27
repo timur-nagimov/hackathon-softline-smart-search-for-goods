@@ -17,6 +17,7 @@ from search import project_path
 from search.badges import load_badges, selected_feed_badges
 from search.baseline_cache import validate_cached_record
 from search.build import load_products
+from search.context import apply_context
 from search.feed import parse_feed
 from search.models import Product
 from search.recommend import recommend
@@ -87,11 +88,13 @@ def create_app(
     knowledge_dir: str | Path = "knowledge",
     baseline_dir: str | Path | None = None,
     web_root: str | Path = "web",
+    context_profiles_path: str | Path = "data/demo_context_profiles.json",
 ) -> FastAPI:
     """Load once; explicit broken index choices fail instead of silently falling back."""
     knowledge = project_path(knowledge_dir)
     web = project_path(web_root).resolve()
     baseline = project_path(baseline_dir or os.environ.get("SEARCH_BASELINE_DIR", "data/baseline"))
+    profiles_path = project_path(context_profiles_path)
 
     @asynccontextmanager
     async def lifespan(app):
@@ -128,6 +131,24 @@ def create_app(
         app.state.search = search
         app.state.suggest = suggest
         app.state.index = index
+        # Pin the fictional scenarios once, independently of request/query state.
+        # Broken optional data must not change searches without a profile.
+        app.state.context_profiles = {}
+        app.state.context_profiles_error = False
+        try:
+            profiles = json.loads(profiles_path.read_text(encoding="utf-8"))
+            if not isinstance(profiles, list) or not profiles:
+                raise ValueError("Expected a nonempty profile array")
+            for profile in profiles:
+                profile_id = profile.get("id") if isinstance(profile, dict) else None
+                if (
+                    not isinstance(profile_id, str) or not profile_id.strip()
+                    or profile_id in app.state.context_profiles
+                ):
+                    raise ValueError("Expected unique nonempty profile IDs")
+                app.state.context_profiles[profile_id] = profile
+        except (OSError, UnicodeError, ValueError):
+            app.state.context_profiles_error = True
         suggest("а", snapshot, knowledge_dir=knowledge)
         yield
 
@@ -157,7 +178,20 @@ def create_app(
         return asset("style.css")
 
     @app.get("/search")
-    def search_endpoint(q: QueryText = "", mode: Literal["smart", "site"] = "smart"):
+    def search_endpoint(
+        q: QueryText = "",
+        mode: Literal["smart", "site"] = "smart",
+        context: QueryText | None = None,
+    ):
+        profile = None
+        if context is not None:
+            if mode != "smart":
+                raise HTTPException(400, "Демонстрационный профиль доступен только в умном поиске")
+            if app.state.context_profiles_error:
+                raise HTTPException(503, "Демонстрационные профили недоступны: ошибка файла данных")
+            profile = app.state.context_profiles.get(context)
+            if profile is None:
+                raise HTTPException(404, "Неизвестный демонстрационный профиль")
         if mode == "site":
             return _site_response(q, baseline)
         response = app.state.search(
@@ -182,6 +216,14 @@ def create_app(
             if variant is not None and not card.get("badges"):
                 card["badges"] = load_badges(product, variant, knowledge_dir=knowledge)
         response["catalog"] = app.state.catalog
+        if profile is not None:
+            try:
+                response = apply_context(response, app.state.products, profile)
+            except ValueError as error:
+                raise HTTPException(
+                    503, "Демонстрационный профиль недоступен: некорректные синтетические данные"
+                ) from error
+            response["context"]["notice"] = "Демонстрационный профиль, синтетические данные"
         return response
 
     @app.get("/suggest")

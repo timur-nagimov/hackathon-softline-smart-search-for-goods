@@ -59,6 +59,8 @@ def load_events(path):
     observations, repeated = {}, {}
     for number, line in enumerate(lines, 1):
         diagnostics["lines"] += 1
+        if not line.strip():
+            continue
         try:
             if not line.endswith(b"\n"):
                 raise ValueError("Incomplete line")

@@ -36,7 +36,8 @@ def _number(value, decimals=2):
 
 
 def _money(value):
-    return "Недоступно" if value is None else _number(value) + " ₽"
+    """Model estimates do not warrant kopeck precision."""
+    return "Недоступно" if value is None else _number(value, decimals=0) + " ₽"
 
 
 def _percent(value):
@@ -70,8 +71,24 @@ def _table(headers, rows):
     )
 
 
-def _metric(value):
-    return "Недоступно" if value is None else f"{value:,.2f}".replace(",", "\u202f")
+def _metric(value, decimals=2):
+    return ("Недоступно" if value is None else
+            f"{value:,.{decimals}f}".replace(",", "\u202f").replace(".", ","))
+
+
+def _threshold_row(name, threshold):
+    value, target = threshold.get("value"), threshold.get("target")
+    decimals = 2
+    # Show a real difference even when ordinary rounding would hide it.
+    if value is not None and target is not None and value != target:
+        decimals = max(2, -Decimal(str(value)).as_tuple().exponent,
+                       -Decimal(str(target)).as_tuple().exponent)
+        for places in range(2, decimals + 1):
+            if _metric(value, places) != _metric(target, places):
+                decimals = places
+                break
+    return (name, _metric(value, decimals), _metric(target, decimals),
+            {True: "Пройден", False: "Не пройден"}.get(threshold.get("passed"), "Недоступно"))
 
 
 def _splits(metrics):
@@ -228,9 +245,7 @@ def _failure_section(metrics, splits, failures):
                         "Размечено намерений", "Намерение недоступно", "Покрытие намерения"],
                        phenomena)
         body += _table(["Порог движка", "Измерено", "Цель", "Итог"], [
-            (name, _metric(threshold.get("value")), _metric(threshold.get("target")),
-             {True: "Пройден", False: "Не пройден"}.get(threshold.get("passed"),
-                                                        "Недоступно"))
+            _threshold_row(name, threshold)
             for name, threshold in data.get("thresholds", {}).items()])
         body += _details("Покрытие сайта, сравнения и пороги", {
             "website_evidence": data.get("website_evidence"),
@@ -489,6 +504,8 @@ def _business_section(report):
     if malformed:
         body += (f"<p>Нечитаемые строки лога: {_number(malformed)} (malformed lines). "
                  "Проверьте формат JSONL; использованы только валидные события.</p>")
+    if report is not None and report["status"] == "unavailable_no_events" and malformed:
+        body += "<p>В логе не найдено читаемых событий поиска.</p>"
     if report is None or (report["status"] == "unavailable_no_events" and not malformed):
         body += (
             "<p>Нет доступных событий поиска. Запишите JSONL: для каждого ответа поиска "
@@ -570,11 +587,16 @@ def main():
         parser.error(f"--events {args.events}: expected an existing JSONL file, "
                      "not a missing path or directory. Label synthetic events "
                      "context.source='fixture' or 'mock'.")
-    if args.events is not None and (
-        args.events.resolve() == args.output.resolve()
-        or (args.output.exists() and args.events.samefile(args.output))
-    ):
-        parser.error("--events and --output must be different files (input and output paths)")
+    inputs = [("--events", args.events), ("--metrics", args.metrics),
+              ("--index", args.index)]
+    if args.index.is_dir():
+        inputs.append(("--index", args.index / "products.json"))
+    for option, path in inputs:
+        if path is not None and (
+            path.resolve() == args.output.resolve()
+            or (path.exists() and args.output.exists() and path.samefile(args.output))
+        ):
+            parser.error(f"{option} and --output must be different files (input and output paths)")
     knowledge_dir = project_path(args.knowledge)
     if not knowledge_dir.is_dir():
         parser.error(f"--knowledge {args.knowledge}: expected an existing knowledge directory "

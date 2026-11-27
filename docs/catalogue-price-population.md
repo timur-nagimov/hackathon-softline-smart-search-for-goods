@@ -54,7 +54,9 @@ If all SKUs are unknown or excluded, revenue and basket proxy are unavailable
 Amounts are compared using their exact decimal representation, without monetary
 rounding or a tolerance that might hide contradictions. Model calculations retain
 the scalar function's Decimal arithmetic and finite JSON numeric outputs; HTML
-range formatting pads to two decimals without truncating further fractional digits.
+displays modelled money in whole rubles with grouped thousands. Other displayed
+decimals use a comma; genuine catalogue prices may retain kopecks. JSON details
+retain exact numeric values without presentation rounding.
 The model still assumes traffic, recovery and conversion; it claims no measured
 orders, average order value, revenue uplift or causal effect.
 

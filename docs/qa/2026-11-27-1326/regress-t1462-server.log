@@ -1,0 +1,136 @@
+warning: `VIRTUAL_ENV=/Users/nagimov-timur/.agflow/cache/uv/builds-v0/.tmpo6XyUH` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1622-e2-a4/.venv/lib/python3.15/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+Демо: http://127.0.0.1:49962/
+Сценарий: 0:00–0:35 → 4:10–5:00
+Все 15 запросов сценария проверяются через настоящий `/search` тестом
+`test_pitch_queries_through_real_http`: HTTP 200, четыре разных реальных продукта,
+выбранный SKU и объяснение. Восемь одиночных целей организаторов проверяются
+первыми; категории Киберпротект и МТС — отдельно. Область — genuine fixture
+2263 SKU, без вывода о полном каталоге, HTTP p95 или итоговых порогах качества.
+Перед выступлением сверить сценарий с итоговым отчётом.
+
+| Время | Запросы в порядке показа | Что показать и проверить |
+| --- | --- | --- |
+| 0:00–0:35 | `сервер` | Трудный 1: полноценное оборудование в top-4; переключить сайт/наш поиск. При отсутствии снимка показать unavailable, назвать T-1036. |
+| 0:35–1:15 | `astra linux`, `Microsoft Office для дома и бизнеса` | Организаторские 1–2: Astra Special Edition; Office 2024; дополнения с источниками и альтернативы МойОфис/Р7. |
+| 1:15–1:50 | `kaspersky small office security`, `крипто про csp 5.0` | Запросы 3–4: нужный продукт первым; CSP выбранный SKU версии 5.0 и его цена. |
+| 1:50–2:20 | `anydesk`, `кибер бэкап` | Запросы 5–6: AnyDesk; четыре продукта Киберпротект из категории 1033. |
+| 2:20–2:50 | `сканер-вс`, `мтс` | Запросы 7–8: Эшелон СКАНЕР-ВС; МТС Линк, объяснить прежнее название Webinar. |
+| 2:50–3:15 | `max patrol`, `365` | Запросы 9–10: MaxPatrol EPP и Microsoft 365 Family — предпочтения организаторов, не универсальное значение сокращений. |
+| 3:15–3:45 | `фыекф дштгч`, `мдаемон` | Трудные 2–3: раскладка и транслитерация, механизм в объяснении; подсказки при вводе. |
+| 3:45–4:10 | `антивирь`, `офис на 10 человек на линуксе` | Покажите, как поиск распознал жаргон в первом запросе и требования во втором — 10 пользователей и Linux. В первой карточке покажите цену выбранного SKU и прочитайте пояснение. Если хотя бы у одного из двух требований статус unknown, пригодность лицензии не подтверждена. |
+| 4:10–5:00 | Отчёт качества и аналитика | Реальные до/после, три наблюдения и чувствительность модели. Открыто назвать пробелы. |
+INFO:     Started server process [34484]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:49962 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50369 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50370 - "GET /search?q=astra+linux HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50372 - "GET /search?q=Microsoft+Office+%D0%B4%D0%BB%D1%8F+%D0%B4%D0%BE%D0%BC%D0%B0+%D0%B8+%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50378 - "GET /search?q=kaspersky+small+office+security HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50380 - "GET /search?q=%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE+%D0%BF%D1%80%D0%BE+csp+5.0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50382 - "GET /search?q=anydesk HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50383 - "GET /search?q=%D0%BA%D0%B8%D0%B1%D0%B5%D1%80+%D0%B1%D1%8D%D0%BA%D0%B0%D0%BF HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50386 - "GET /search?q=%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D0%B2%D1%81 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50396 - "GET /search?q=%D0%BC%D1%82%D1%81 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50405 - "GET /search?q=max+patrol HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50411 - "GET /search?q=365 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50412 - "GET /search?q=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50417 - "GET /search?q=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D1%8B HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50424 - "GET /search?q=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50434 - "GET /search?q=%D0%9F%D0%9E+%D0%B4%D0%BB%D1%8F+%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D0%B0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50442 - "GET /search?q=windows+server HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50443 - "GET /search?q=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D0%BD%D0%B0%D1%8F+%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50444 - "GET /search?q=%D0%B0%D0%BB%D1%8C%D1%82+%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50446 - "GET /search?q=%D0%BD%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50449 - "GET /search?q=%D0%BA%D0%BE%D0%BC%D0%BC%D1%83%D1%82%D0%B0%D1%82%D0%BE%D1%80 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50454 - "GET /search?q=%D1%81%D1%85%D0%B4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50465 - "GET /search?q=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%8C HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50470 - "GET /search?q=%D0%B2%D0%B8%D0%BD%D0%B4%D0%B0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50471 - "GET /search?q=%D0%BE%D1%84%D0%B8%D1%81 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50472 - "GET /search?q=%D0%BC%D0%B4%D0%B0%D0%B5%D0%BC%D0%BE%D0%BD HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50473 - "GET /search?q=%D0%B0%D1%81%D1%82%D1%80%D0%B0+%D0%BB%D0%B8%D0%BD%D1%83%D0%BA%D1%81 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50480 - "GET /search?q=%D1%84%D1%8B%D0%B5%D0%BA%D1%84+%D0%B4%D1%88%D1%82%D0%B3%D1%87 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50485 - "GET /search?q=%D0%BA%D0%B0%D1%81%D0%BF%D0%B5%D1%80 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50486 - "GET /search?q=%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE+%D0%BF%D1%80%D0%BE HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50487 - "GET /search?q=%D0%BC%D0%B0%D0%BA%D1%81+%D0%BF%D0%B0%D1%82%D1%80%D0%BE%D0%BB HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /search?q=%D0%BA%D0%B8%D0%B1%D0%B5%D1%80%D0%B1%D1%8D%D0%BA%D0%B0%D0%BF HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50495 - "GET /search?q=%D0%B0%D0%BD%D0%B8%D0%B4%D0%B5%D1%81%D0%BA HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50496 - "GET /search?q=%D0%BE%D1%84%D0%B8%D1%81+365 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50501 - "GET /search?q=%D1%807+%D0%BE%D1%84%D0%B8%D1%81 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50502 - "GET /search?q=%D0%BC%D0%BE%D0%B9+%D0%BE%D1%84%D0%B8%D1%81 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50503 - "GET /search?q=kaspersky+small+office+security+10+%D0%BF%D0%BA+%D0%BD%D0%B0+2+%D0%B3%D0%BE%D0%B4%D0%B0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50504 - "GET /search?q=%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE+%D0%BF%D1%80%D0%BE+csp+4.0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50513 - "GET /search?q=dr.web+%D0%BD%D0%B0+1+%D0%B3%D0%BE%D0%B4+5+%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50519 - "GET /search?q=%D0%BF%D1%80%D0%BE%D0%B4%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5+kaspersky+endpoint+security HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50520 - "GET /search?q=windows+11+pro HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50521 - "GET /search?q=satra+linux+special+edition HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50531 - "GET /search?q=%D0%BC%D0%B0%D0%BA%D1%81+%D0%BF%D0%B0%D1%82%D1%80%D0%BE%D0%BB+epp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50532 - "GET /search?q=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%83%D1%81+%D0%BA%D1%80%D0%BE%D0%BC%D0%B5+Kaspersky HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50572 - "GET /search?q=AnyDesk HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50573 - "GET /search?q=Microsoft+Office+2019 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50579 - "GET /search?q=%D0%BE%D1%84%D0%B8%D1%81+%D0%BD%D0%B0+10+%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA+%D0%BD%D0%B0+%D0%BB%D0%B8%D0%BD%D1%83%D0%BA%D1%81%D0%B5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50585 - "GET /search?q=%D0%BD%D1%83%D0%B6%D0%B5%D0%BD+%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%83%D1%81+%D0%B4%D0%BB%D1%8F+10+%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BE%D0%B2+%D0%BD%D0%B0+Astra HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50594 - "GET /search?q=%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%B8%D1%82%D1%8C+10+%D0%9F%D0%9A+%D0%BD%D0%B0+Astra HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50597 - "GET /search?q=%D0%9C%D0%BE%D0%B9%D0%9E%D1%84%D0%B8%D1%81+%D0%B8%D0%BB%D0%B8+%D0%A07-%D0%9E%D1%84%D0%B8%D1%81 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50606 - "GET /search?q=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%83%D1%81%2C+%D0%BD%D0%B5+%D0%BA%D0%B0%D1%81%D0%BF%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50646 - "GET /search?q=%D0%BE%D1%84%D0%B8%D1%81+%D0%BD%D0%B5+microsoft HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50727 - "GET /search?q=%D1%83%D0%B4%D0%B0%D0%BB%D1%91%D0%BD%D0%BD%D1%8B%D0%B9+%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF+%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BE+teamviewer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50789 - "GET /search?q=abbyy+finereader HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50813 - "GET /search?q=teamviewer HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50814 - "GET /search?q=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%83%D1%81+%D0%B1%D0%B5%D0%B7+Kaspersky+%D0%B4%D0%BB%D1%8F+10+%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BE%D0%B2+%D0%BD%D0%B0+Astra+Linux+%D0%BD%D0%B0+1+%D0%B3%D0%BE%D0%B4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51164 - "GET /search?q=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%83%D1%81+%D0%BD%D0%B5+Kaspersky+%D0%BD%D0%B0+10+%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D0%B5%D0%B9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51204 - "GET /search?q=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%83%D1%81+%D0%BA%D1%80%D0%BE%D0%BC%D0%B5+%D0%BA%D0%B0%D1%81%D0%BF%D0%B5%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE+%D0%B8+dr.web HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51222 - "GET /search?q=Kaspersky+Endpoint+Security%2C+%D0%BA%D1%80%D0%BE%D0%BC%D0%B5+%D1%82%D0%BE%D0%B3%D0%BE+%D0%BD%D1%83%D0%B6%D0%B5%D0%BD+Microsoft+Office+Word+2019+%D0%BD%D0%B0+2+%D0%B3%D0%BE%D0%B4%D0%B0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51242 - "GET /search?q=Kaspersky+Endpoint+Security+%D0%B1%D0%B5%D0%B7+%D0%BF%D1%80%D0%BE%D0%B4%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F+%D0%BD%D0%B0+50+%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D0%B5%D0%B9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51273 - "GET /search?q=%D0%BE%D1%84%D0%B8%D1%81+%D0%BA%D1%80%D0%BE%D0%BC%D0%B5+%D0%9C%D0%BE%D0%B9%D0%9E%D1%84%D0%B8%D1%81 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51287 - "GET /search?q=%D0%BD%D0%B5+%D0%BA%D0%B0%D1%81%D0%BF%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51321 - "GET /search?q=%D0%BA%D1%80%D0%BE%D0%BC%D0%B5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51344 - "GET /search?q=%D0%BF%D0%BE%D1%87%D1%82%D0%B0+%D0%B4%D0%BB%D1%8F+25+%D1%81%D0%BE%D1%82%D1%80%D1%83%D0%B4%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51345 - "GET /search?q=%D1%80%D0%B5%D0%B7%D0%B5%D1%80%D0%B2%D0%BD%D0%BE%D0%B5+%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B1%D0%B5%D0%B7+%D0%BE%D0%B1%D0%BB%D0%B0%D0%BA%D0%B0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51366 - "GET /search?q=%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%B0+%D1%80%D0%B0%D0%B1%D0%BE%D1%87%D0%B8%D1%85+%D0%BC%D0%B5%D1%81%D1%82+%D0%BA%D1%80%D0%BE%D0%BC%D0%B5+Dr.Web+%D0%BD%D0%B0+Linux HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51387 - "GET /search?q=%D0%BE%D1%84%D0%B8%D1%81+%D0%B4%D0%BB%D1%8F+%D0%BD%D0%B5%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%BE%D0%B9+%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D0%B8+%D0%BD%D0%B0+7+%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D0%B5%D0%B9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51396 - "GET /search?q=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80+%D1%81+%D0%B4%D0%B2%D1%83%D0%BC%D1%8F+%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%BE%D1%80%D0%B0%D0%BC%D0%B8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51400 - "GET /search?q=windows+10+enterprise+%D0%BD%D0%B0+12+%D0%BC%D0%B5%D1%81%D1%8F%D1%86%D0%B5%D0%B2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51401 - "GET /search?q=%D1%80%D0%B5%D0%B7%D0%B5%D1%80%D0%B2%D0%BD%D0%BE%D0%B5+%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B4%D0%BB%D1%8F+linux HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51402 - "GET /search?q=%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F+%D0%BF%D0%BE%D0%B4%D0%BF%D0%B8%D1%81%D1%8C+%D0%B4%D0%BB%D1%8F+%D0%98%D0%9F HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51403 - "GET /search?q=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80+%D0%B4%D0%BE+300000+%D1%80%D1%83%D0%B1%D0%BB%D0%B5%D0%B9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51404 - "GET /search?q=%D0%BD%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA+lenovo HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51406 - "GET /search?q=%D0%BA%D0%BE%D0%BC%D0%BC%D1%83%D1%82%D0%B0%D1%82%D0%BE%D1%80+24+%D0%BF%D0%BE%D1%80%D1%82%D0%B0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51411 - "GET /search?q=windows+10+pro HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51416 - "GET /search?q=%D0%A07+%D0%BE%D1%84%D0%B8%D1%81+%D0%B4%D0%BB%D1%8F+30+%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D0%B5%D0%B9+%D0%BD%D0%B0+%D0%B3%D0%BE%D0%B4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51417 - "GET /search?q=%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%9F%D1%80%D0%BE+CSP+5.0+%D0%B4%D0%BB%D1%8F+macOS HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51418 - "GET /search?q=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%83%D1%81+%D0%B1%D0%B5%D0%B7+%D0%BF%D1%80%D0%BE%D0%B4%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51440 - "GET /search?q=RuDesktop HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51441 - "GET /search?q=office+2024+%D0%BD%D0%B0+Mac HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51442 - "GET /search?q=%D0%9C%D0%A2%D0%A1+%D0%9B%D0%B8%D0%BD%D0%BA+%D0%92%D0%B5%D0%B1%D0%B8%D0%BD%D0%B0%D1%80%D1%8B HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51443 - "GET /search?q=qqzz+nonproduct+987 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51444 - "GET /search?q=%D1%80%D0%B5%D1%86%D0%B5%D0%BF%D1%82+%D1%82%D0%BE%D1%80%D1%82%D0%B0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51449 - "GET /search?q=qwertyzxcv HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51456 - "GET /search?q=12345 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51457 - "GET /search?q=%21%21%21 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51459 - "GET /search?q=%27+OR+1%3D1+-- HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51460 - "GET /search?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51462 - "GET /search?q=%F0%9F%99%82+%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%83%D1%81 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51463 - "GET /search?q=kasperski HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51468 - "GET /search?q=laptop HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51470 - "GET /search?q=Astra+Linux HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51476 - "GET /search?q=++%D0%BA%D0%B0%D1%81%D0%BF%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B9++ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51477 - "GET /search?q=%D0%B0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51478 - "GET /search?q=kasperskiy+endpoint+security HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51479 - "GET /search?q=drweb HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51481 - "GET /search?q=%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%B8%D0%B7%D0%B0%D1%82%D0%BE%D1%80 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51495 - "GET /search?q=%D1%80%D0%BE%D1%83%D1%82%D0%B5%D1%80+mikrotik HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51514 - "GET /search?q=microsoft+office+2016 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51515 - "GET /search?q=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%83%D1%81+%D0%B4%D0%BB%D1%8F+macOS HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51516 - "GET /search?q=%D0%BE%D1%84%D0%B8%D1%81+%D0%B4%D0%BB%D1%8F+%D0%BA%D0%BE%D0%BC%D0%BC%D0%B5%D1%80%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B9+%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8+%D0%BD%D0%B0+7+%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D0%B5%D0%B9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51518 - "GET /search?q=%D0%BE%D1%84%D0%B8%D1%81+%D0%B4%D0%BB%D1%8F+%D0%9E%D0%9E%D0%9E+%D0%BD%D0%B0+7+%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D0%B5%D0%B9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51524 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51524 - "GET /style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51525 - "GET /app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51525 - "GET /search?q=%D0%BC%D0%B0%D0%BA%D1%81+%D0%BF%D0%B0%D1%82%D1%80%D0%BE%D0%BB+epp&mode=smart HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [34484]

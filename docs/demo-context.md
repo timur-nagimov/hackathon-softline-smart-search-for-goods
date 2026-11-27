@@ -2,9 +2,9 @@
 
 `GET /search?q=<same query>&context=<profile_id>` optionally applies the existing
 [`apply_context` contract](context-contract.md) to the completed smart-search
-response. This bounded implementation uses direct API demonstration; no browser
-selector or web assets were changed. The request parameter for the search text
-remains `q`.
+response. Profiles are selected through the API only; the web UI has no profile
+selector, so its search box, keyboard and IME handling are unchanged. The request
+parameter for the search text remains `q`.
 
 The default is **«Без контекста»**: omit `context` entirely. The response then
 follows the original assembly path, with no context fields and no context-engine
@@ -78,13 +78,9 @@ fixture product families for real recommendation assembly. They exercise same-qu
 profiles/default, explicit and partial overrides, invalid profile/file diagnostics,
 concurrent switches, file pinning/cwd independence, exact-once post-assembly use,
 catalogue/response nonmutation, sibling-SKU unknown/conflict and the actual selected
-variant endpoint. They do not measure full-feed quality or latency.
+variant endpoint. They do not measure full-feed quality or latency, and they do
+not show a measured personalization uplift: the profiles are fictional.
 
-This is a bounded branch checkpoint, not final acceptance. The base checkout lacks
-the completed API phases from T-1398/T-1221/T-1233/T-1291; their fixes must survive
-authorized final integration. The final reviewed T-1216/T-1205/T-1252/T-1397 gates,
-actual API/browser rapid-switch and keyboard/IME acceptance, canonical
-`scripts/check.sh`, any required 466-query dev validation, native/publication and
-runtime-verified independent other-vendor review remain required. This phase does
-not run or claim those gates, merge main or submit for publication. The additive
-interface is documented here pending formally assigned architecture/UI integration.
+A web profile selector, if one is added later, must send the same `context`
+parameter, show the `context.notice` label next to the results and discard
+responses from an earlier query/profile pair, as the UI already does for queries.

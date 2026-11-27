@@ -17,6 +17,7 @@ from search import project_path
 from search.badges import load_badges, selected_feed_badges
 from search.baseline_cache import validate_cached_record
 from search.build import load_products
+from search.catalogue_scope import catalogue_scope
 from search.feed import parse_feed
 from search.models import Product
 from search.recommend import recommend
@@ -103,7 +104,7 @@ def create_app(
         if products is not None:
             snapshot = deepcopy(products)
             index = None
-            label, fixture = "Переданный снимок каталога", False
+            scope, fixture = catalogue_scope(snapshot), False
         elif chosen is not None or (default / "products.json").exists():
             path = project_path(chosen) if chosen is not None else default
             # Pin before loading JSON: the public directory's .current pointer
@@ -114,13 +115,13 @@ def create_app(
             # A JSON export is a supported snapshot; FTS is optional for in-memory rank.
             if not (index / "search.sqlite3").is_file():
                 index = None
-            label, fixture = f"Индекс: {path}", False
+            scope, fixture = catalogue_scope(snapshot, product_file=product_file), False
         else:
             snapshot = parse_feed(project_path("tests/fixtures/feed_sample.xml"))
             index = None
-            label, fixture = "Демонстрационная выборка фида (не полный каталог)", True
+            scope, fixture = catalogue_scope(snapshot, fallback=True), True
         app.state.products = snapshot
-        app.state.catalog = {"label": label, "fixture": fixture, "count": len(snapshot)}
+        app.state.catalog = {**scope, "fixture": fixture, "count": len(snapshot)}
         app.state.by_key = {p.product_key: p for p in snapshot}
         # Reuse the original interpretation when a shopper chooses another licence.
         app.state.query_constraints = {}

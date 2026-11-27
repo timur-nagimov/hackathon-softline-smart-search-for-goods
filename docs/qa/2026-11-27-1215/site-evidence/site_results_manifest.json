@@ -1,0 +1,3353 @@
+{
+  "collector": "agent:A-1355",
+  "authorization": {
+    "kind": "user_instruction",
+    "reference": "person:3210",
+    "authorized_by": "person:3210",
+    "scope": "https://store.softline.ru/search/"
+  },
+  "minimum_interval_seconds": 2.0,
+  "corpus_sha256": "c8f7c5f369a0f205c0f1249d47795555e2fd85c5c251f5383abcd9296884239c",
+  "products_sha256": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+  "products_count": 12538,
+  "import_cache": "data/baseline/authorized-A1355/authorized-imported",
+  "original_responses": [
+    {
+      "query_id": "q-01050842144cba87",
+      "query": "шерудзук dthcbz щзешьшяук lkz ,bpytcf",
+      "source_url": "https://store.softline.ru/search/?query=%D1%88%D0%B5%D1%80%D1%83%D0%B4%D0%B7%D1%83%D0%BA+dthcbz+%D1%89%D0%B7%D0%B5%D1%88%D1%8C%D1%88%D1%8F%D1%83%D0%BA+lkz+%2Cbpytcf",
+      "request_queued_at": "2026-11-26T20:58:11.551989+00:00",
+      "fetched_at": "2026-11-26T20:58:14.060996+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "86b9e699cc52ebe325fd44b108df25978bbd2ff54f6f8b29cf653e15f6bcc923",
+      "raw_size": 473198,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-01050842144cba87.html",
+      "observed_heading": "По запросу «шерудзук dthcbz щзешьшяук lkz ,bpytcf» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-01050842144cba87.html",
+      "snippet_sha256": "6d396d37dd4896b5cb6b4de2755fc6eccba33c475f647d368418dd223c237d0c"
+    },
+    {
+      "query_id": "q-03b5b6b171ca087b",
+      "query": "лицензия 3-Heights PDF to Image Converter",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F+3-Heights+PDF+to+Image+Converter",
+      "request_queued_at": "2026-11-26T20:59:37.130281+00:00",
+      "fetched_at": "2026-11-26T20:59:39.596183+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "12eb2426b0e99b26757ff6701567c6205e8911673b2a00638ba09fd5f78fa6cf",
+      "raw_size": 445780,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-03b5b6b171ca087b.html",
+      "observed_heading": "По запросу «лицензия 3-Heights PDF to Image Converter» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-03b5b6b171ca087b.html",
+      "snippet_sha256": "cf29db0386db198e20364d538c7f30e35615f578f062feec1bc88fdc5a667fad"
+    },
+    {
+      "query_id": "q-052cd2a94bb81f78",
+      "query": "цена Сборник типовых моделей процессов для организаций всех отраслей",
+      "source_url": "https://store.softline.ru/search/?query=%D1%86%D0%B5%D0%BD%D0%B0+%D0%A1%D0%B1%D0%BE%D1%80%D0%BD%D0%B8%D0%BA+%D1%82%D0%B8%D0%BF%D0%BE%D0%B2%D1%8B%D1%85+%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D0%B5%D0%B9+%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%BE%D0%B2+%D0%B4%D0%BB%D1%8F+%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B9+%D0%B2%D1%81%D0%B5%D1%85+%D0%BE%D1%82%D1%80%D0%B0%D1%81%D0%BB%D0%B5%D0%B9",
+      "request_queued_at": "2026-11-26T20:59:39.616069+00:00",
+      "fetched_at": "2026-11-26T20:59:43.449517+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "29672c041eb157aafc79337df9125d56a515a46ecfa1fcf828fd02baa06093aa",
+      "raw_size": 448218,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-052cd2a94bb81f78.html",
+      "observed_heading": "По запросу «цена Сборник типовых моделей процессов для организаций всех отраслей» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-052cd2a94bb81f78.html",
+      "snippet_sha256": "f20ab712b26162366e5080f6843aedcf3424234b2c57b951546bb19c39e9d6d0"
+    },
+    {
+      "query_id": "q-0691a2732d46341f",
+      "query": "лицензия Сборник типовых моделей процессов для организаций всех отраслей",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F+%D0%A1%D0%B1%D0%BE%D1%80%D0%BD%D0%B8%D0%BA+%D1%82%D0%B8%D0%BF%D0%BE%D0%B2%D1%8B%D1%85+%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D0%B5%D0%B9+%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%BE%D0%B2+%D0%B4%D0%BB%D1%8F+%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B9+%D0%B2%D1%81%D0%B5%D1%85+%D0%BE%D1%82%D1%80%D0%B0%D1%81%D0%BB%D0%B5%D0%B9",
+      "request_queued_at": "2026-11-26T20:59:44.129432+00:00",
+      "fetched_at": "2026-11-26T20:59:47.318924+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "d03d9ad83c9a5faaf4babb60397c92ec0162a556c4146b554db2b7064b6226ce",
+      "raw_size": 449190,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-0691a2732d46341f.html",
+      "observed_heading": "По запросу «лицензия Сборник типовых моделей процессов для организаций всех отраслей» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-0691a2732d46341f.html",
+      "snippet_sha256": "54a24bd3d41b79fdd444fbaf781733400a2eec87f9c8bd93e2db02bbff9f6e93"
+    },
+    {
+      "query_id": "q-070aee92e92367bd",
+      "query": "incelabel powerforms suite",
+      "source_url": "https://store.softline.ru/search/?query=incelabel+powerforms+suite",
+      "request_queued_at": "2026-11-26T20:59:47.337807+00:00",
+      "fetched_at": "2026-11-26T20:59:51.625943+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "83a85254f890b9d3fee0990ec0ff30ca351ab9d57dd85dc1591967cf3cb18d49",
+      "raw_size": 455265,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-070aee92e92367bd.html",
+      "observed_heading": "По запросу «incelabel powerforms suite» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-070aee92e92367bd.html",
+      "snippet_sha256": "9f1617e7fdb44756325553be835361eadcc06ef156878201c916d762cc431217"
+    },
+    {
+      "query_id": "q-073fb4d5628c8890",
+      "query": "ithelper versiya optimizer dlya biznesa",
+      "source_url": "https://store.softline.ru/search/?query=ithelper+versiya+optimizer+dlya+biznesa",
+      "request_queued_at": "2026-11-26T20:59:51.646632+00:00",
+      "fetched_at": "2026-11-26T20:59:55.101888+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "6931a02fedf93c9e5fd5db0017272a3d22ac33727b2420df7cf67e1da5ef4e2a",
+      "raw_size": 436719,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-073fb4d5628c8890.html",
+      "observed_heading": "По запросу «ithelper versiya optimizer dlya biznesa» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-073fb4d5628c8890.html",
+      "snippet_sha256": "e4834d67024080dd2e6d0b1614d4521e7ee2ce0c47497c6f517df0c9586a139e"
+    },
+    {
+      "query_id": "q-078bf68cf99feb8a",
+      "query": "10-tsrike lanstate",
+      "source_url": "https://store.softline.ru/search/?query=10-tsrike+lanstate",
+      "request_queued_at": "2026-11-26T20:59:55.121607+00:00",
+      "fetched_at": "2026-11-26T20:59:59.720974+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "99ea1be154680e5c8c34f150eb9f5e7f464da27eef9ee84244139df03fa15f27",
+      "raw_size": 458544,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-078bf68cf99feb8a.html",
+      "observed_heading": "По запросу «10-tsrike lanstate» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-078bf68cf99feb8a.html",
+      "snippet_sha256": "a8ac9746cb5d4358adf04c7aa8f144121eb9a9a930c2b70a981b6b1787111be4"
+    },
+    {
+      "query_id": "q-08b828188924bf64",
+      "query": "цена 3-Heights PDF to Image Converter",
+      "source_url": "https://store.softline.ru/search/?query=%D1%86%D0%B5%D0%BD%D0%B0+3-Heights+PDF+to+Image+Converter",
+      "request_queued_at": "2026-11-26T20:59:59.741393+00:00",
+      "fetched_at": "2026-11-26T21:00:04.541415+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "14f1714ac0b666f007c51aac72037b6341b275f5de562db3f98bdd4c3919b4b7",
+      "raw_size": 445568,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-08b828188924bf64.html",
+      "observed_heading": "По запросу «цена 3-Heights PDF to Image Converter» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-08b828188924bf64.html",
+      "snippet_sha256": "9052716e2e5f7fb9eba58615ec3c8a138c14833532d1ebfd311bb0a190c813e0"
+    },
+    {
+      "query_id": "q-09a614c5efeace8c",
+      "query": "купить Clearswift SECURE Email Gateway",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+Clearswift+SECURE+Email+Gateway",
+      "request_queued_at": "2026-11-26T21:00:04.560417+00:00",
+      "fetched_at": "2026-11-26T21:00:08.897892+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "8191c5fba021f4c6597019d6512db0fd919f11fdadb2d289370a1d1761e5cc53",
+      "raw_size": 445986,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-09a614c5efeace8c.html",
+      "observed_heading": "По запросу «купить Clearswift SECURE Email Gateway» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-09a614c5efeace8c.html",
+      "snippet_sha256": "18da1f52ec38186c245240a55301a0ac1b5c368398ccb363fe7b8d40459ae4e7"
+    },
+    {
+      "query_id": "q-0b1e708858c36529",
+      "query": "купить NiceLabel PowerForms Suite",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+NiceLabel+PowerForms+Suite",
+      "request_queued_at": "2026-11-26T21:00:08.916585+00:00",
+      "fetched_at": "2026-11-26T21:00:12.907028+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "5bc493f36ec665113249a8f66a71f09aa71518fe29007b02300ad9ab2b1a9457",
+      "raw_size": 437216,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-0b1e708858c36529.html",
+      "observed_heading": "По запросу «купить NiceLabel PowerForms Suite» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-0b1e708858c36529.html",
+      "snippet_sha256": "56cd8f97f85d2a9034cbe9ba2c7cba0a80785cfa4e846e1e56e5a5f949ceddf4"
+    },
+    {
+      "query_id": "q-0e4676dd17dad0ca",
+      "query": "ящрщ ьфтфпуутпшту сдщгввты",
+      "source_url": "https://store.softline.ru/search/?query=%D1%8F%D1%89%D1%80%D1%89+%D1%8C%D1%84%D1%82%D1%84%D0%BF%D1%83%D1%83%D1%82%D0%BF%D1%88%D1%82%D1%83+%D1%81%D0%B4%D1%89%D0%B3%D0%B2%D0%B2%D1%82%D1%8B",
+      "request_queued_at": "2026-11-26T21:00:15.886277+00:00",
+      "fetched_at": "2026-11-26T21:00:19.544988+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "3416a0e7f67a6fea7424c39773a913c020f881a19cd7fe5556ef5b55d28d9ac4",
+      "raw_size": 435825,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-0e4676dd17dad0ca.html",
+      "observed_heading": "По запросу «zoho manageengine clouddns» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-0e4676dd17dad0ca.html",
+      "snippet_sha256": "50738d27ffb12722c481049133025a6b1b513cf31079400a6433e860e41c3790"
+    },
+    {
+      "query_id": "q-0ea799b85186c735",
+      "query": "astra linux",
+      "source_url": "https://store.softline.ru/search/?query=astra+linux",
+      "request_queued_at": "2026-11-26T21:00:55.138724+00:00",
+      "fetched_at": "2026-11-26T21:00:57.966287+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "338f2db81e17268b5ff64a43c0b0897ee055f53ee9bb35535a2b1cdb8dd33d42",
+      "raw_size": 688598,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-0ea799b85186c735.html",
+      "observed_heading": "По запросу «astra linux» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-0ea799b85186c735.html",
+      "snippet_sha256": "006a08ea0da04d497640c7fbf5dd2e9d9c7b3a22bdf548bc2f6d9d064bdc28d1"
+    },
+    {
+      "query_id": "q-0f937284aca4de24",
+      "query": "лаьт сервер 11",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BB%D0%B0%D1%8C%D1%82+%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80+11",
+      "request_queued_at": "2026-11-26T21:00:58.692445+00:00",
+      "fetched_at": "2026-11-26T21:01:01.754970+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "ec50396877172c08542f1442de48ecfd9029df51e9a7cfc2021dd956e580083b",
+      "raw_size": 466684,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-0f937284aca4de24.html",
+      "observed_heading": "По запросу «лаьт сервер 11» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-0f937284aca4de24.html",
+      "snippet_sha256": "3a0991c411b60c8e43301298263bfe67d7c2772960e0ab213b2f50528ea6217f"
+    },
+    {
+      "query_id": "q-12f1fa513f6abd1d",
+      "query": "цена MaxPatrol Endpoint Protection Platform",
+      "source_url": "https://store.softline.ru/search/?query=%D1%86%D0%B5%D0%BD%D0%B0+MaxPatrol+Endpoint+Protection+Platform",
+      "request_queued_at": "2026-11-26T21:01:01.777240+00:00",
+      "fetched_at": "2026-11-26T21:01:05.389475+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "70f3c69ac07204a6a6640367245bedf1aee326b98ebc26e684e995cbace210d8",
+      "raw_size": 439389,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-12f1fa513f6abd1d.html",
+      "observed_heading": "По запросу «цена MaxPatrol Endpoint Protection Platform» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-12f1fa513f6abd1d.html",
+      "snippet_sha256": "da7a1a2f287ef2cf7758a123a060bdb554b8438d08ad389c2c52c374db4f1d8f"
+    },
+    {
+      "query_id": "q-1335bb5ed5462a5e",
+      "query": "лицензия 10-Strike LANState",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F+10-Strike+LANState",
+      "request_queued_at": "2026-11-26T21:01:05.414284+00:00",
+      "fetched_at": "2026-11-26T21:01:09.246174+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "b11c83a5968057669b063448a2a9fe3558badbf80ee8f820412260d3e88b93f6",
+      "raw_size": 449688,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-1335bb5ed5462a5e.html",
+      "observed_heading": "По запросу «лицензия 10-Strike LANState» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-1335bb5ed5462a5e.html",
+      "snippet_sha256": "d77cb4f6d4f8f478d99802d5759f313d0447b92507cf9094aebd5370f79b11f4"
+    },
+    {
+      "query_id": "q-148b3372772f536d",
+      "query": "Clearswift SECURE Email Gateway",
+      "source_url": "https://store.softline.ru/search/?query=Clearswift+SECURE+Email+Gateway",
+      "request_queued_at": "2026-11-26T21:01:09.268793+00:00",
+      "fetched_at": "2026-11-26T21:01:12.741421+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "97e05f5c669ba66db77c13a4fe2740290d661a0ad12850b51f4f8165ec8944d5",
+      "raw_size": 445435,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-148b3372772f536d.html",
+      "observed_heading": "По запросу «Clearswift SECURE Email Gateway» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-148b3372772f536d.html",
+      "snippet_sha256": "dc49a59710a0d1f608e084346b3143945d0924d7d9b6acb94d5f41b4dc408e96"
+    },
+    {
+      "query_id": "q-19045d26a6ab7dd5",
+      "query": "лицензия Clearswift SECURE Email Gateway",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F+Clearswift+SECURE+Email+Gateway",
+      "request_queued_at": "2026-11-26T21:01:12.763856+00:00",
+      "fetched_at": "2026-11-26T21:01:16.166992+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "45a90604c8cd1b450375c20bfea91a10e8286dd13b6658a5764edc4929fd8436",
+      "raw_size": 445926,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-19045d26a6ab7dd5.html",
+      "observed_heading": "По запросу «лицензия Clearswift SECURE Email Gateway» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-19045d26a6ab7dd5.html",
+      "snippet_sha256": "f03c7b32f1d1a9f9a89bbfe65efba7d928fa19b6b5882a969e36b52b2de451dc"
+    },
+    {
+      "query_id": "q-1ca44a5413a73eae",
+      "query": "fotomaster",
+      "source_url": "https://store.softline.ru/search/?query=fotomaster",
+      "request_queued_at": "2026-11-26T21:01:16.190253+00:00",
+      "fetched_at": "2026-11-26T21:01:19.701405+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "2a3f2b7c023f80acafa53c6ee89a9c1190dc0c541d73e3a42d23d353c75e38a0",
+      "raw_size": 434732,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-1ca44a5413a73eae.html",
+      "observed_heading": "По запросу «fotomaster» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-1ca44a5413a73eae.html",
+      "snippet_sha256": "ffdedc4b91f4842033ca6ca19e04bc759c484ff5fdc583534d4e58c740bc017d"
+    },
+    {
+      "query_id": "q-1ce24c4fdd74e2bb",
+      "query": "купить Навител Навигатор. Великобритания, Остров Мэн",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+%D0%9D%D0%B0%D0%B2%D0%B8%D1%82%D0%B5%D0%BB+%D0%9D%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80.+%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%B1%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D1%8F%2C+%D0%9E%D1%81%D1%82%D1%80%D0%BE%D0%B2+%D0%9C%D1%8D%D0%BD",
+      "request_queued_at": "2026-11-26T21:01:19.723201+00:00",
+      "fetched_at": "2026-11-26T21:01:23.804200+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "62d44d51845bb6d12ac9da6f701fa3525aae4209f95560e4aa6311387c563b85",
+      "raw_size": 456181,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-1ce24c4fdd74e2bb.html",
+      "observed_heading": "По запросу «купить Навител Навигатор. Великобритания, Остров Мэн» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-1ce24c4fdd74e2bb.html",
+      "snippet_sha256": "eaad6da83a8cbaa4e53ae53ab112b81b000aa2bab106a1f893144a5ead160395"
+    },
+    {
+      "query_id": "q-218f2935ba8db6a3",
+      "query": "10-Strike LANState",
+      "source_url": "https://store.softline.ru/search/?query=10-Strike+LANState",
+      "request_queued_at": "2026-11-26T21:01:23.826536+00:00",
+      "fetched_at": "2026-11-26T21:01:27.547362+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "73bbd4c37bbf4de53015f8d2ace246cfb11d29e7f819796497e546feb0dc0dac",
+      "raw_size": 448984,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-218f2935ba8db6a3.html",
+      "observed_heading": "По запросу «10-Strike LANState» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-218f2935ba8db6a3.html",
+      "snippet_sha256": "641194aed2fc0f7852b12da7df9a06e4d0e752113ad96af2d632f33a442a8c09"
+    },
+    {
+      "query_id": "q-23b6390307847d22",
+      "query": "imcrosurvey fieldgenius 2012",
+      "source_url": "https://store.softline.ru/search/?query=imcrosurvey+fieldgenius+2012",
+      "request_queued_at": "2026-11-26T21:01:30.931334+00:00",
+      "fetched_at": "2026-11-26T21:01:35.459951+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "11f6b7fed34b189b1d6eb836fc2f1135642973731815fa37a8e219699a4cf00e",
+      "raw_size": 455522,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-23b6390307847d22.html",
+      "observed_heading": "По запросу «imcrosurvey fieldgenius 2012» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-23b6390307847d22.html",
+      "snippet_sha256": "18e30e9ac4526810a0df792bbae0966da9d8bec72f5f700040365493583bea7d"
+    },
+    {
+      "query_id": "q-2bf23800406dc84b",
+      "query": "защита компьютеров от вирусов",
+      "source_url": "https://store.softline.ru/search/?query=%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%B0+%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BE%D0%B2+%D0%BE%D1%82+%D0%B2%D0%B8%D1%80%D1%83%D1%81%D0%BE%D0%B2",
+      "request_queued_at": "2026-11-26T21:01:35.483904+00:00",
+      "fetched_at": "2026-11-26T21:01:41.460096+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "29e276934f091265f00f417ec4b33be9ad7347f093986a79420ccb73ec4a18d2",
+      "raw_size": 667356,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-2bf23800406dc84b.html",
+      "observed_heading": "По запросу «защита компьютеров от вирусов» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-2bf23800406dc84b.html",
+      "snippet_sha256": "0ead49ef37d032f2a54e03135d4be933496ebeb8b3e663e3c0794644e5ca38d2"
+    },
+    {
+      "query_id": "q-2c4edf85ace2aebd",
+      "query": "цена NiceLabel PowerForms Suite",
+      "source_url": "https://store.softline.ru/search/?query=%D1%86%D0%B5%D0%BD%D0%B0+NiceLabel+PowerForms+Suite",
+      "request_queued_at": "2026-11-26T21:01:41.492631+00:00",
+      "fetched_at": "2026-11-26T21:01:44.801105+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "a470617be80144b7c7f3dadae77494954813d1014cd88798a41c761720929e54",
+      "raw_size": 437306,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-2c4edf85ace2aebd.html",
+      "observed_heading": "По запросу «цена NiceLabel PowerForms Suite» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-2c4edf85ace2aebd.html",
+      "snippet_sha256": "02bc9a3e8176ce15f32002135d3bb70e6f6e4e51310db0dec183b26a7edda157"
+    },
+    {
+      "query_id": "q-2c8a60567388e7d6",
+      "query": "3-Heights PDF to Image Converter",
+      "source_url": "https://store.softline.ru/search/?query=3-Heights+PDF+to+Image+Converter",
+      "request_queued_at": "2026-11-26T21:01:44.826913+00:00",
+      "fetched_at": "2026-11-26T21:01:48.972620+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "8b9f33be0632f17ab9f2f6d50c76301cc9847417040408fd7fdf39c1e52d59b7",
+      "raw_size": 445419,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-2c8a60567388e7d6.html",
+      "observed_heading": "По запросу «3-Heights PDF to Image Converter» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-2c8a60567388e7d6.html",
+      "snippet_sha256": "3a1d5ec0bd162bca7a5c59543652448efffc3271f425e29994672517a3e34096"
+    },
+    {
+      "query_id": "q-2e5cb2dcfb4a5c0a",
+      "query": "цена CSoft Spotlight Pro",
+      "source_url": "https://store.softline.ru/search/?query=%D1%86%D0%B5%D0%BD%D0%B0+CSoft+Spotlight+Pro",
+      "request_queued_at": "2026-11-26T21:01:49.027638+00:00",
+      "fetched_at": "2026-11-26T21:01:52.696956+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "2ce820c2bda7d8a4f80ef956acf9887e1d9c617254f15cbc9adef081c3a47486",
+      "raw_size": 435192,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-2e5cb2dcfb4a5c0a.html",
+      "observed_heading": "По запросу «цена CSoft Spotlight Pro» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-2e5cb2dcfb4a5c0a.html",
+      "snippet_sha256": "37e180212c1da00a9cbe900659078183cf31dd1b17f8ca332c902c0bc25748bc"
+    },
+    {
+      "query_id": "q-31a9cf6f7d642458",
+      "query": "miageprinter pro",
+      "source_url": "https://store.softline.ru/search/?query=miageprinter+pro",
+      "request_queued_at": "2026-11-26T21:01:52.719712+00:00",
+      "fetched_at": "2026-11-26T21:01:57.333223+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "a98dda1b028684bb57ac9b8d612067c373f332d1697c8d13f77bf941a3cb28d0",
+      "raw_size": 472407,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-31a9cf6f7d642458.html",
+      "observed_heading": "По запросу «miageprinter pro» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-31a9cf6f7d642458.html",
+      "snippet_sha256": "364ab71bd022cc784fb1bcd7029df17f4b8962e458c9f4df51174201b1b24371"
+    },
+    {
+      "query_id": "q-35f94a2e2474f820",
+      "query": "купить MaxPatrol Endpoint Protection Platform",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+MaxPatrol+Endpoint+Protection+Platform",
+      "request_queued_at": "2026-11-26T21:01:57.356519+00:00",
+      "fetched_at": "2026-11-26T21:02:01.029518+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "465c29abc2e3723360b59da9e682c186532af84217108c43622e3a877e64ff05",
+      "raw_size": 435795,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-35f94a2e2474f820.html",
+      "observed_heading": "По запросу «купить MaxPatrol Endpoint Protection Platform» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-35f94a2e2474f820.html",
+      "snippet_sha256": "4e4951c015ac24536db8b5bcd5ff2f51d9b678c69b2f53576c40550bc7d982c2"
+    },
+    {
+      "query_id": "q-35ff7d9b76104019",
+      "query": "fkmn-bydtcn cevv 7",
+      "source_url": "https://store.softline.ru/search/?query=fkmn-bydtcn+cevv+7",
+      "request_queued_at": "2026-11-26T21:02:01.052051+00:00",
+      "fetched_at": "2026-11-26T21:02:04.440017+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "4b4154cac9e6b636d2fe55ddf304c016f25302d0c5c1d1dbb8bb088ae4a8fcd4",
+      "raw_size": 433114,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-35ff7d9b76104019.html",
+      "observed_heading": "По запросу «альт-инвест сумм 7» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-35ff7d9b76104019.html",
+      "snippet_sha256": "2cba8044a638ab01aa0c6b46ec31acf3ecda59a714922dd9d8367a328b84ee10"
+    },
+    {
+      "query_id": "q-36dccae536f2db81",
+      "query": "альт сервер",
+      "source_url": "https://store.softline.ru/search/?query=%D0%B0%D0%BB%D1%8C%D1%82+%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80",
+      "request_queued_at": "2026-11-26T21:02:04.463210+00:00",
+      "fetched_at": "2026-11-26T21:02:09.044997+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "27a58aee38e1b7b5f07fd813e83411d208c41320a0b702e5674bc5c29211d22a",
+      "raw_size": 687784,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-36dccae536f2db81.html",
+      "observed_heading": "По запросу «альт сервер» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-36dccae536f2db81.html",
+      "snippet_sha256": "49d7f6475f4c63ea726f2e64b1fb601d9868481b1e301d8c8b78d91919234c71"
+    },
+    {
+      "query_id": "q-396604e9cc6001b7",
+      "query": "ivrtualmetric for vmware",
+      "source_url": "https://store.softline.ru/search/?query=ivrtualmetric+for+vmware",
+      "request_queued_at": "2026-11-26T21:02:09.078859+00:00",
+      "fetched_at": "2026-11-26T21:02:13.119274+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "6ed818ab2141c02efc8584a2c70e0f795d2a2c60b25788a51e2d24a3d902acb1",
+      "raw_size": 449138,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-396604e9cc6001b7.html",
+      "observed_heading": "По запросу «ivrtualmetric for vmware» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-396604e9cc6001b7.html",
+      "snippet_sha256": "5c56de6125e3f145041e5ad303fb50fbffafed9038dd8e91950812b483efa2a5"
+    },
+    {
+      "query_id": "q-3a23ed3c8980d8f2",
+      "query": "scoft spotlight pro",
+      "source_url": "https://store.softline.ru/search/?query=scoft+spotlight+pro",
+      "request_queued_at": "2026-11-26T21:02:13.143662+00:00",
+      "fetched_at": "2026-11-26T21:02:17.433809+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "bd88a1fc7ef83b5c01a183e4662586308c9c2040831911cf2b021fa35f484df1",
+      "raw_size": 470443,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-3a23ed3c8980d8f2.html",
+      "observed_heading": "По запросу «scoft spotlight pro» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-3a23ed3c8980d8f2.html",
+      "snippet_sha256": "1aa885faec4e9738aa3c2a0cc75bc2fdd8e9c868c898871658ac1d92da1391a7"
+    },
+    {
+      "query_id": "q-3b0c3bf45d4d1ef0",
+      "query": "тшсудфиуд зщцукащкьы ыгшеу",
+      "source_url": "https://store.softline.ru/search/?query=%D1%82%D1%88%D1%81%D1%83%D0%B4%D1%84%D0%B8%D1%83%D0%B4+%D0%B7%D1%89%D1%86%D1%83%D0%BA%D0%B0%D1%89%D0%BA%D1%8C%D1%8B+%D1%8B%D0%B3%D1%88%D0%B5%D1%83",
+      "request_queued_at": "2026-11-26T21:02:17.457469+00:00",
+      "fetched_at": "2026-11-26T21:02:20.718665+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "a3aa51bbbbea4b3998559511299bf73891125a21918a29a7ee44f11a8724da70",
+      "raw_size": 439059,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-3b0c3bf45d4d1ef0.html",
+      "observed_heading": "По запросу «nicelabel powerforms suite» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-3b0c3bf45d4d1ef0.html",
+      "snippet_sha256": "808d8fdf9a96213a0010e576e2046ee539d7a943d6c368cf4477d7b6365b3db5"
+    },
+    {
+      "query_id": "q-3b716bd313f45415",
+      "query": "лицензия Инфокрафт: Расчет квартплаты",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F+%D0%98%D0%BD%D1%84%D0%BE%D0%BA%D1%80%D0%B0%D1%84%D1%82%3A+%D0%A0%D0%B0%D1%81%D1%87%D0%B5%D1%82+%D0%BA%D0%B2%D0%B0%D1%80%D1%82%D0%BF%D0%BB%D0%B0%D1%82%D1%8B",
+      "request_queued_at": "2026-11-26T21:02:20.741552+00:00",
+      "fetched_at": "2026-11-26T21:02:24.078564+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "42a327210dff306e6fef426e2c580863d8941663b0d8bc11ae3e0d01deda9c7d",
+      "raw_size": 438370,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-3b716bd313f45415.html",
+      "observed_heading": "По запросу «лицензия Инфокрафт: Расчет квартплаты» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-3b716bd313f45415.html",
+      "snippet_sha256": "44ab10cd318f0b51286404187d1c686afb6852931406800f0928b2bb640fc64d"
+    },
+    {
+      "query_id": "q-3ede72acf99adfb6",
+      "query": "анвител навигатор. великобритания, остров мэн",
+      "source_url": "https://store.softline.ru/search/?query=%D0%B0%D0%BD%D0%B2%D0%B8%D1%82%D0%B5%D0%BB+%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80.+%D0%B2%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%B1%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D1%8F%2C+%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B2+%D0%BC%D1%8D%D0%BD",
+      "request_queued_at": "2026-11-26T21:02:24.873635+00:00",
+      "fetched_at": "2026-11-26T21:02:28.608425+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "be81053d7758492a564fc9b9fe8c4888d53ff420e116627868bdc3db60927452",
+      "raw_size": 460968,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-3ede72acf99adfb6.html",
+      "observed_heading": "По запросу «анвител навигатор. великобритания, остров мэн» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-3ede72acf99adfb6.html",
+      "snippet_sha256": "8d1dbc60d4e1ae2941c29972414a1a1441a9ba6169c37281d266f2e2d03c9b2d"
+    },
+    {
+      "query_id": "q-462c54cbdac594e3",
+      "query": "poen it licenseoptimizer",
+      "source_url": "https://store.softline.ru/search/?query=poen+it+licenseoptimizer",
+      "request_queued_at": "2026-11-26T21:02:31.611178+00:00",
+      "fetched_at": "2026-11-26T21:02:35.905045+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "84f30e8e238b122b8bb990fff86371670f544523ca74672d9de9e1984a59e382",
+      "raw_size": 464547,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-462c54cbdac594e3.html",
+      "observed_heading": "По запросу «poen it licenseoptimizer» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-462c54cbdac594e3.html",
+      "snippet_sha256": "54d6a81159fd61836f56663d08b7244abd33ee181a678650f41d3ddefaf6fe2b"
+    },
+    {
+      "query_id": "q-468b7a654649d48f",
+      "query": "лицензия Visual Paradigm Animated Explainer",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F+Visual+Paradigm+Animated+Explainer",
+      "request_queued_at": "2026-11-26T21:02:35.930364+00:00",
+      "fetched_at": "2026-11-26T21:02:39.273038+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "366e200a93b1457f8e7d530e93e62656bd72e30e4c9ba7cbaab316ecd4045aa7",
+      "raw_size": 434206,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-468b7a654649d48f.html",
+      "observed_heading": "По запросу «лицензия Visual Paradigm Animated Explainer» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-468b7a654649d48f.html",
+      "snippet_sha256": "ff8a837a04da719bb14587af752e92d329287ff6029aaa2cbd70b6578d5f6091"
+    },
+    {
+      "query_id": "q-4a1c78278b517bc9",
+      "query": "qzxvplm123",
+      "source_url": "https://store.softline.ru/search/?query=qzxvplm123",
+      "request_queued_at": "2026-11-26T21:02:42.123072+00:00",
+      "fetched_at": "2026-11-26T21:02:46.065339+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "f51fb036febfed362a0a977cdb8bb845ee0ac3155f943700177a2d9f97b45668",
+      "raw_size": 473939,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-4a1c78278b517bc9.html",
+      "observed_heading": "По запросу «qzxvplm123» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-4a1c78278b517bc9.html",
+      "snippet_sha256": "c13999fde5fb064c61ff7761f9f135c04e01d00c992044755a30e8f386c832ed"
+    },
+    {
+      "query_id": "q-4afbe38c208d8828",
+      "query": "щзут ше дшсутыущзешьшяук",
+      "source_url": "https://store.softline.ru/search/?query=%D1%89%D0%B7%D1%83%D1%82+%D1%88%D0%B5+%D0%B4%D1%88%D1%81%D1%83%D1%82%D1%8B%D1%83%D1%89%D0%B7%D0%B5%D1%88%D1%8C%D1%88%D1%8F%D1%83%D0%BA",
+      "request_queued_at": "2026-11-26T21:02:46.090964+00:00",
+      "fetched_at": "2026-11-26T21:02:49.390809+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "b41262a5922540b2984ee26b598b01e82405bce02b9eb0a056eb93a6186849ac",
+      "raw_size": 437075,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-4afbe38c208d8828.html",
+      "observed_heading": "По запросу «open it licenseoptimizer» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-4afbe38c208d8828.html",
+      "snippet_sha256": "d472cc530c086ef494ba29db3f9f6f73bbf1db5f26ac0e78917a63d4f99461d3"
+    },
+    {
+      "query_id": "q-4c186cb60dab7fc2",
+      "query": "VirtualMetric for VMware",
+      "source_url": "https://store.softline.ru/search/?query=VirtualMetric+for+VMware",
+      "request_queued_at": "2026-11-26T21:02:52.557980+00:00",
+      "fetched_at": "2026-11-26T21:02:56.017291+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "7032102f7c034b5f065feec6cb440d43f40bf89879e37c6dec4909dab88ab2cb",
+      "raw_size": 448859,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-4c186cb60dab7fc2.html",
+      "observed_heading": "По запросу «VirtualMetric for VMware» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-4c186cb60dab7fc2.html",
+      "snippet_sha256": "be6198c2e4c1346bfd9091b53b5a4b4ef3261bb3ba16722772d270b4614df33f"
+    },
+    {
+      "query_id": "q-50abf8303f0032b4",
+      "query": "afrstone total backup recovery server",
+      "source_url": "https://store.softline.ru/search/?query=afrstone+total+backup+recovery+server",
+      "request_queued_at": "2026-11-26T21:02:56.040846+00:00",
+      "fetched_at": "2026-11-26T21:03:00.383215+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "a8180809d5eb8e70f0e55acd544f27dd111a52bcc6d6ef7fa059747529e44b15",
+      "raw_size": 455465,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-50abf8303f0032b4.html",
+      "observed_heading": "По запросу «afrstone total backup recovery server» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-50abf8303f0032b4.html",
+      "snippet_sha256": "cf4128fadfdbc2a79fc9d40239ca986e7576d74e28ac9958f5d1d784c9bc92a4"
+    },
+    {
+      "query_id": "q-5114cfe9dd8ce85c",
+      "query": "купить ImagePrinter Pro",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+ImagePrinter+Pro",
+      "request_queued_at": "2026-11-26T21:03:00.406110+00:00",
+      "fetched_at": "2026-11-26T21:03:04.034808+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "3cbbc71e63009ebbc0f7d304a01310d2c7ed5416434c670407ebd81091389736",
+      "raw_size": 435935,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-5114cfe9dd8ce85c.html",
+      "observed_heading": "По запросу «купить ImagePrinter Pro» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-5114cfe9dd8ce85c.html",
+      "snippet_sha256": "1d2a378301cc5335e5cb4a3033d61a73efae80eed6ce2cc376c640544c01ae0f"
+    },
+    {
+      "query_id": "q-51fbdc12c6c7ca99",
+      "query": "ajnjvfcnth",
+      "source_url": "https://store.softline.ru/search/?query=ajnjvfcnth",
+      "request_queued_at": "2026-11-26T21:03:04.057110+00:00",
+      "fetched_at": "2026-11-26T21:03:07.519842+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "2da8ba972ca9c84263a601256ae3dc487460294957175e940c9747267bce3d4f",
+      "raw_size": 439452,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-51fbdc12c6c7ca99.html",
+      "observed_heading": "По запросу «фотомастер» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-51fbdc12c6c7ca99.html",
+      "snippet_sha256": "34d3deb55994dc4b027eb13ac195ed708ea5b5f5296a270047d4827b90d418f6"
+    },
+    {
+      "query_id": "q-54075fc106429b94",
+      "query": "лицензия ItHelper версия Optimizer для бизнеса",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F+ItHelper+%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F+Optimizer+%D0%B4%D0%BB%D1%8F+%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0",
+      "request_queued_at": "2026-11-26T21:03:07.545577+00:00",
+      "fetched_at": "2026-11-26T21:03:10.994821+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "05245526b83a2317820986fad9423324aca349d9a2b37e0e176a385da850de4d",
+      "raw_size": 438061,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-54075fc106429b94.html",
+      "observed_heading": "По запросу «лицензия ItHelper версия Optimizer для бизнеса» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-54075fc106429b94.html",
+      "snippet_sha256": "b20b0de27c52dfb45c82f379e35b69f7a28e2f0a10e1e24bcf07277dc7913046"
+    },
+    {
+      "query_id": "q-546f672b7893641a",
+      "query": "сыщае ызщедшпре зкщ",
+      "source_url": "https://store.softline.ru/search/?query=%D1%81%D1%8B%D1%89%D0%B0%D0%B5+%D1%8B%D0%B7%D1%89%D0%B5%D0%B4%D1%88%D0%BF%D1%80%D0%B5+%D0%B7%D0%BA%D1%89",
+      "request_queued_at": "2026-11-26T21:03:11.018490+00:00",
+      "fetched_at": "2026-11-26T21:03:14.671725+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "565c2a39466dfa078be48666fe27a0645d9da89202b7b2bf0a706584142d07f7",
+      "raw_size": 436086,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-546f672b7893641a.html",
+      "observed_heading": "По запросу «csoft spotlight pro» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-546f672b7893641a.html",
+      "snippet_sha256": "ae7d6cbdeb7cd3bbde94b2b1ff9ca075b242bd8820e37def68ae763e650c5d35"
+    },
+    {
+      "query_id": "q-551327d0a1c630ef",
+      "query": "amxpatrol endpoint protection platform",
+      "source_url": "https://store.softline.ru/search/?query=amxpatrol+endpoint+protection+platform",
+      "request_queued_at": "2026-11-26T21:03:14.694299+00:00",
+      "fetched_at": "2026-11-26T21:03:18.977102+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "e03d668313b31573fcf8beb7adc4a730140ab21c682c071875cb7f7f2b94be7d",
+      "raw_size": 463066,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-551327d0a1c630ef.html",
+      "observed_heading": "По запросу «amxpatrol endpoint protection platform» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-551327d0a1c630ef.html",
+      "snippet_sha256": "c32670620525ae61e245cce3b7528145ddcf5acf3627a2419c407b5f0b28f069"
+    },
+    {
+      "query_id": "q-56f3d9bc18201f8d",
+      "query": "купить CSoft Spotlight Pro",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+CSoft+Spotlight+Pro",
+      "request_queued_at": "2026-11-26T21:03:21.860326+00:00",
+      "fetched_at": "2026-11-26T21:03:25.484591+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "7fee97ca0b9f895709b39c0a6dc3558fef9fb7d18565f037cb0334113c8213e7",
+      "raw_size": 435556,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-56f3d9bc18201f8d.html",
+      "observed_heading": "По запросу «купить CSoft Spotlight Pro» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-56f3d9bc18201f8d.html",
+      "snippet_sha256": "6bc9a5fe4059055a4a804bbe93567ef52ef12efbc9481692afe06c676ce9c04c"
+    },
+    {
+      "query_id": "q-589ee39458ec1b54",
+      "query": "infokraft: raschet kvartplaty",
+      "source_url": "https://store.softline.ru/search/?query=infokraft%3A+raschet+kvartplaty",
+      "request_queued_at": "2026-11-26T21:03:25.513450+00:00",
+      "fetched_at": "2026-11-26T21:03:29.008228+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "f8a5856650ae26a0ee5f23da2a895d99c921316a140757a8f0e9d8afb1903186",
+      "raw_size": 432905,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-589ee39458ec1b54.html",
+      "observed_heading": "По запросу «infokraft: raschet kvartplaty» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-589ee39458ec1b54.html",
+      "snippet_sha256": "186e51890c37af7f1287ad775b67e905ebc757f5a94c11baa21bf967bd2efdf6"
+    },
+    {
+      "query_id": "q-5bcf06c3dfd3164e",
+      "query": "купить MicroSurvey FieldGenius 2012",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+MicroSurvey+FieldGenius+2012",
+      "request_queued_at": "2026-11-26T21:03:29.030417+00:00",
+      "fetched_at": "2026-11-26T21:03:32.480787+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "23ba5794db6baad90899b0eb7ef42ea3bb15aab7970133bd07707cef935e1a2a",
+      "raw_size": 433870,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-5bcf06c3dfd3164e.html",
+      "observed_heading": "По запросу «купить MicroSurvey FieldGenius 2012» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-5bcf06c3dfd3164e.html",
+      "snippet_sha256": "f4f7efbdc3669fdda6068ad667fd2a54ece058ca25a2a5e81eb4a5b70cbe0e3e"
+    },
+    {
+      "query_id": "q-5d48aad3b699c99b",
+      "query": "нитерактивные карты по географии. география россии. 8–9 классы",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BD%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B5+%D0%BA%D0%B0%D1%80%D1%82%D1%8B+%D0%BF%D0%BE+%D0%B3%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%B8.+%D0%B3%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F+%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B8.+8%E2%80%939+%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D1%8B",
+      "request_queued_at": "2026-11-26T21:03:32.503800+00:00",
+      "fetched_at": "2026-11-26T21:03:37.880913+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "49107aefc04edaf39e6b17208e63f35d22af33e615d06e416ae39646f6802c8d",
+      "raw_size": 467081,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-5d48aad3b699c99b.html",
+      "observed_heading": "По запросу «нитерактивные карты по географии. география россии. 8–9 классы» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-5d48aad3b699c99b.html",
+      "snippet_sha256": "64b31aa5171a8bc7d8e3a4ea5321623a9a25a5bdaea32d3b70c4b4cfe531c088"
+    },
+    {
+      "query_id": "q-5e0afd965ad369b5",
+      "query": "цена Norman Security for SMB",
+      "source_url": "https://store.softline.ru/search/?query=%D1%86%D0%B5%D0%BD%D0%B0+Norman+Security+for+SMB",
+      "request_queued_at": "2026-11-26T21:03:37.903938+00:00",
+      "fetched_at": "2026-11-26T21:03:41.202716+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "4053b4f870aa73405e6f9e87953e42367d393161c0baac2b1a018911c2b22dfc",
+      "raw_size": 433552,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-5e0afd965ad369b5.html",
+      "observed_heading": "По запросу «цена Norman Security for SMB» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-5e0afd965ad369b5.html",
+      "snippet_sha256": "059ac6dbd62b4ffa027dfeb3070166b03aae05d43e3269ab7ab7b470f46521da"
+    },
+    {
+      "query_id": "q-5eb96312b72345db",
+      "query": "3-ehights pdf to image converter",
+      "source_url": "https://store.softline.ru/search/?query=3-ehights+pdf+to+image+converter",
+      "request_queued_at": "2026-11-26T21:03:41.225170+00:00",
+      "fetched_at": "2026-11-26T21:03:45.922487+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "1be1649c842000a8c7efb9834ec4c166d1a4dc68db1477aa046f8539796a7684",
+      "raw_size": 454422,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-5eb96312b72345db.html",
+      "observed_heading": "По запросу «3-ehights pdf to image converter» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-5eb96312b72345db.html",
+      "snippet_sha256": "60f187c051643df0abc4f9d91b5f2256959a3b942d369c32071f6d4badf62979"
+    },
+    {
+      "query_id": "q-5f56bb04f40fcb6d",
+      "query": "купить Open iT LicenseOptimizer",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+Open+iT+LicenseOptimizer",
+      "request_queued_at": "2026-11-26T21:03:45.947604+00:00",
+      "fetched_at": "2026-11-26T21:03:49.293070+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "ed82c8aecc98dd9eaae16bff5d926ad02489d250635de486efc4be15957282be",
+      "raw_size": 436210,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-5f56bb04f40fcb6d.html",
+      "observed_heading": "По запросу «купить Open iT LicenseOptimizer» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-5f56bb04f40fcb6d.html",
+      "snippet_sha256": "5fe3402117983fdad84772681b20459c326b02768f11f9a5f4c0526768af3d37"
+    },
+    {
+      "query_id": "q-62d40b6368a2ae46",
+      "query": "цена ФотоМАСТЕР",
+      "source_url": "https://store.softline.ru/search/?query=%D1%86%D0%B5%D0%BD%D0%B0+%D0%A4%D0%BE%D1%82%D0%BE%D0%9C%D0%90%D0%A1%D0%A2%D0%95%D0%A0",
+      "request_queued_at": "2026-11-26T21:03:49.316598+00:00",
+      "fetched_at": "2026-11-26T21:03:52.828661+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "2391f3791f26bf4b95036b3f242f270e0e38cc7c7fcd9ccdf000bf123790c4dc",
+      "raw_size": 440082,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-62d40b6368a2ae46.html",
+      "observed_heading": "По запросу «цена ФотоМАСТЕР» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-62d40b6368a2ae46.html",
+      "snippet_sha256": "bd024c4ffd3e4e77fa7d854eb2ab32a793586e02ba4a4764c73668e4948e3780"
+    },
+    {
+      "query_id": "q-637109ed49bfcf19",
+      "query": "цена Навител Навигатор. Великобритания, Остров Мэн",
+      "source_url": "https://store.softline.ru/search/?query=%D1%86%D0%B5%D0%BD%D0%B0+%D0%9D%D0%B0%D0%B2%D0%B8%D1%82%D0%B5%D0%BB+%D0%9D%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80.+%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%B1%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D1%8F%2C+%D0%9E%D1%81%D1%82%D1%80%D0%BE%D0%B2+%D0%9C%D1%8D%D0%BD",
+      "request_queued_at": "2026-11-26T21:03:52.856594+00:00",
+      "fetched_at": "2026-11-26T21:03:56.776917+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "5890ce9f219cb8415f71f0607b80eaa0c2d70a2c3a58c5e79480cd24a2725023",
+      "raw_size": 456023,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-637109ed49bfcf19.html",
+      "observed_heading": "По запросу «цена Навител Навигатор. Великобритания, Остров Мэн» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-637109ed49bfcf19.html",
+      "snippet_sha256": "4dc408f98bbe68aa18f89ddf341fa4cf07ded4859749012d9ac6de127b7709e3"
+    },
+    {
+      "query_id": "q-641f511f1391d92b",
+      "query": "купить FarStone Total Backup Recovery Server",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+FarStone+Total+Backup+Recovery+Server",
+      "request_queued_at": "2026-11-26T21:03:56.800011+00:00",
+      "fetched_at": "2026-11-26T21:04:03.384012+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "e53c6cdc1fb832fd444844ed006689cdda67c3574b7d7271c2528f17075e6230",
+      "raw_size": 438865,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-641f511f1391d92b.html",
+      "observed_heading": "По запросу «купить FarStone Total Backup Recovery Server» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-641f511f1391d92b.html",
+      "snippet_sha256": "ab98954c89e1f4a555b2fa51a2984321e085e7a2371ce828f78bc6692cd3fd75"
+    },
+    {
+      "query_id": "q-64d492aef697b6dc",
+      "query": "Интерактивные карты по географии. География России. 8–9 классы",
+      "source_url": "https://store.softline.ru/search/?query=%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B5+%D0%BA%D0%B0%D1%80%D1%82%D1%8B+%D0%BF%D0%BE+%D0%B3%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%B8.+%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F+%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8.+8%E2%80%939+%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D1%8B",
+      "request_queued_at": "2026-11-26T21:04:03.407952+00:00",
+      "fetched_at": "2026-11-26T21:04:11.071662+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "87494a0fc331c484c09731fe3bff565c48edc4d7606256841858b7ad579762d8",
+      "raw_size": 447225,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-64d492aef697b6dc.html",
+      "observed_heading": "По запросу «Интерактивные карты по географии. География России. 8–9 классы» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-64d492aef697b6dc.html",
+      "snippet_sha256": "0f9b1633c06454720ea3236398b242f0eea284daa382c75cdcb5ab3fa7f61f34"
+    },
+    {
+      "query_id": "q-6587089774b70c33",
+      "query": "купить Альт-Инвест Сумм 7",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+%D0%90%D0%BB%D1%8C%D1%82-%D0%98%D0%BD%D0%B2%D0%B5%D1%81%D1%82+%D0%A1%D1%83%D0%BC%D0%BC+7",
+      "request_queued_at": "2026-11-26T21:04:11.097115+00:00",
+      "fetched_at": "2026-11-26T21:04:14.571826+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "bed5710f60bc09c500c01562b9a6771ed709cac1c016f4ec89c0a00adfc57d38",
+      "raw_size": 434489,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-6587089774b70c33.html",
+      "observed_heading": "По запросу «купить Альт-Инвест Сумм 7» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-6587089774b70c33.html",
+      "snippet_sha256": "80bf0e9a7c8b36cf2e25fa7930e9c91b65ad0b77b2dc77e5655b0929482403ee"
+    },
+    {
+      "query_id": "q-6b54aa4c0dca6804",
+      "query": "Astra Linux Special Edition новая лицензия",
+      "source_url": "https://store.softline.ru/search/?query=Astra+Linux+Special+Edition+%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F+%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F",
+      "request_queued_at": "2026-11-26T21:04:14.612135+00:00",
+      "fetched_at": "2026-11-26T21:04:19.405801+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "12f526a2d70fd42fa0af5094f558f0c94fd9a43fddb0906687f487ac98fe8850",
+      "raw_size": 543478,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-6b54aa4c0dca6804.html",
+      "observed_heading": "По запросу «Astra Linux Special Edition новая лицензия» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-6b54aa4c0dca6804.html",
+      "snippet_sha256": "77f808e289b9db8ee209b4ca49b1f8c3bef7d8ab7d3cbce09e88eddf0fa80411"
+    },
+    {
+      "query_id": "q-6b964be52431f9b7",
+      "query": "ьшскщыгкмун ашудвпутшгы 2012",
+      "source_url": "https://store.softline.ru/search/?query=%D1%8C%D1%88%D1%81%D0%BA%D1%89%D1%8B%D0%B3%D0%BA%D0%BC%D1%83%D0%BD+%D0%B0%D1%88%D1%83%D0%B4%D0%B2%D0%BF%D1%83%D1%82%D1%88%D0%B3%D1%8B+2012",
+      "request_queued_at": "2026-11-26T21:04:19.445784+00:00",
+      "fetched_at": "2026-11-26T21:04:22.592146+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "1e92fad2ac25ca6abce56cfa9262973dabd20f7bf61b0a4db140311334707daa",
+      "raw_size": 435007,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-6b964be52431f9b7.html",
+      "observed_heading": "По запросу «microsurvey fieldgenius 2012» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-6b964be52431f9b7.html",
+      "snippet_sha256": "f7448f78dcdc9a2a6d5d2c719a8210ae4f727ab40067378bce8b2e11acd6e15f"
+    },
+    {
+      "query_id": "q-6bf4f44190731409",
+      "query": "купить Сборник типовых моделей процессов для организаций всех отраслей",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+%D0%A1%D0%B1%D0%BE%D1%80%D0%BD%D0%B8%D0%BA+%D1%82%D0%B8%D0%BF%D0%BE%D0%B2%D1%8B%D1%85+%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D0%B5%D0%B9+%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%BE%D0%B2+%D0%B4%D0%BB%D1%8F+%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B9+%D0%B2%D1%81%D0%B5%D1%85+%D0%BE%D1%82%D1%80%D0%B0%D1%81%D0%BB%D0%B5%D0%B9",
+      "request_queued_at": "2026-11-26T21:04:22.634345+00:00",
+      "fetched_at": "2026-11-26T21:04:26.319446+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "130ff488262d3be2ccc16a8ceda57e37ecbeda334f3f1ecd04053457c389ded0",
+      "raw_size": 448472,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-6bf4f44190731409.html",
+      "observed_heading": "По запросу «купить Сборник типовых моделей процессов для организаций всех отраслей» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-6bf4f44190731409.html",
+      "snippet_sha256": "4eb7012b8b9fd780226e4a5b15464b878c784eae76dd25d3435ca82100538d3e"
+    },
+    {
+      "query_id": "q-6df7d64f6e2c5fcf",
+      "query": "цена ImagePrinter Pro",
+      "source_url": "https://store.softline.ru/search/?query=%D1%86%D0%B5%D0%BD%D0%B0+ImagePrinter+Pro",
+      "request_queued_at": "2026-11-26T21:04:26.357357+00:00",
+      "fetched_at": "2026-11-26T21:04:29.913751+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "3fe60ec90a2b3377dc49bfc905167a795b487e46478a1789209e26894428909e",
+      "raw_size": 435693,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-6df7d64f6e2c5fcf.html",
+      "observed_heading": "По запросу «цена ImagePrinter Pro» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-6df7d64f6e2c5fcf.html",
+      "snippet_sha256": "c93296fef15754675ac4ddeb27abe6f27b6862a7be81d1e2df5c50ab3dd0831c"
+    },
+    {
+      "query_id": "q-6ee2421f30a62736",
+      "query": "ozho manageengine clouddns",
+      "source_url": "https://store.softline.ru/search/?query=ozho+manageengine+clouddns",
+      "request_queued_at": "2026-11-26T21:04:29.957627+00:00",
+      "fetched_at": "2026-11-26T21:04:33.901241+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "c193a853968eb7d2f5c7ea0133ec797cf47b0ef0927f7319b1056c61f99e09bb",
+      "raw_size": 455236,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-6ee2421f30a62736.html",
+      "observed_heading": "По запросу «ozho manageengine clouddns» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-6ee2421f30a62736.html",
+      "snippet_sha256": "78ab60aa0d1076c586e4d286ada0b4c6568db0e3527e05f6dfff2789c803db42"
+    },
+    {
+      "query_id": "q-6f5d923bb84f2a35",
+      "query": "!!!???",
+      "source_url": "https://store.softline.ru/search/?query=%21%21%21%3F%3F%3F",
+      "request_queued_at": "2026-11-26T21:04:33.944373+00:00",
+      "fetched_at": "2026-11-26T21:04:37.955047+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "266a98b5ab8ae22adf9b16a272389f19222f9eb56d960b52628a94f56dad7845",
+      "raw_size": 476309,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-6f5d923bb84f2a35.html",
+      "observed_heading": "По запросу «!!!???» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-6f5d923bb84f2a35.html",
+      "snippet_sha256": "ccce12097bb9e4e92b69454c60086585d576e2355afa04196b8b7edf54aded89"
+    },
+    {
+      "query_id": "q-72a0e6d5174774f1",
+      "query": "лицензия Интерактивные карты по географии. География России. 8–9 классы",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F+%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B5+%D0%BA%D0%B0%D1%80%D1%82%D1%8B+%D0%BF%D0%BE+%D0%B3%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%B8.+%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F+%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8.+8%E2%80%939+%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D1%8B",
+      "request_queued_at": "2026-11-26T21:04:37.980489+00:00",
+      "fetched_at": "2026-11-26T21:04:45.301575+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "6bb34ca069860a151ed0cad98c06e13251f3b8018e6d76a8bc91116b215cb2d7",
+      "raw_size": 447664,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-72a0e6d5174774f1.html",
+      "observed_heading": "По запросу «лицензия Интерактивные карты по географии. География России. 8–9 классы» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-72a0e6d5174774f1.html",
+      "snippet_sha256": "474b3e771c3c8ce07c4a3f451de492eb0076803201f8000fb519783678114dbc"
+    },
+    {
+      "query_id": "q-73200d4dedf3dd97",
+      "query": "alt-invest summ 7",
+      "source_url": "https://store.softline.ru/search/?query=alt-invest+summ+7",
+      "request_queued_at": "2026-11-26T21:04:48.159780+00:00",
+      "fetched_at": "2026-11-26T21:04:51.630385+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "1e9e7fddb110dbae4d76bcae859f9a144e54438aec05f1208c3edcf9ce68d7e1",
+      "raw_size": 433401,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-73200d4dedf3dd97.html",
+      "observed_heading": "По запросу «alt-invest summ 7» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-73200d4dedf3dd97.html",
+      "snippet_sha256": "0e1d0b174f159406034d05250b2de20be254bdc0754ed10813e66d6ac5ad344d"
+    },
+    {
+      "query_id": "q-73a4534289d12f74",
+      "query": "точка доступа",
+      "source_url": "https://store.softline.ru/search/?query=%D1%82%D0%BE%D1%87%D0%BA%D0%B0+%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%D0%B0",
+      "request_queued_at": "2026-11-26T21:04:51.670895+00:00",
+      "fetched_at": "2026-11-26T21:04:55.980578+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "8803d8d6cc79e3211a1a2d12a691bc21ccb3f7ad73007114c2a8108ad20468c0",
+      "raw_size": 751075,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-73a4534289d12f74.html",
+      "observed_heading": "По запросу «точка доступа» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-73a4534289d12f74.html",
+      "snippet_sha256": "1846f7f0a16b4d370c1b7c5266bd08e7d0c7a53e0e3aa155a5c094d306fc3775"
+    },
+    {
+      "query_id": "q-74f5d900dba2642b",
+      "query": "цена Альт Сервер 11",
+      "source_url": "https://store.softline.ru/search/?query=%D1%86%D0%B5%D0%BD%D0%B0+%D0%90%D0%BB%D1%8C%D1%82+%D0%A1%D0%B5%D1%80%D0%B2%D0%B5%D1%80+11",
+      "request_queued_at": "2026-11-26T21:04:56.033302+00:00",
+      "fetched_at": "2026-11-26T21:05:00.370186+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "c0b4f4c23471a117c5af79b7d35a962873d1cf074abbe4b61d74fcf14b284008",
+      "raw_size": 591844,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-74f5d900dba2642b.html",
+      "observed_heading": "По запросу «цена Альт Сервер 11» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-74f5d900dba2642b.html",
+      "snippet_sha256": "c39d05ac233ecf2563b080da57e39decea8eefc9ee898629e7d3b649d74d3a21"
+    },
+    {
+      "query_id": "q-75eb8188dd691c34",
+      "query": "цена Open iT LicenseOptimizer",
+      "source_url": "https://store.softline.ru/search/?query=%D1%86%D0%B5%D0%BD%D0%B0+Open+iT+LicenseOptimizer",
+      "request_queued_at": "2026-11-26T21:05:00.412063+00:00",
+      "fetched_at": "2026-11-26T21:05:03.820826+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "9394054f47a4934e761467d2bd2263991ca6de110b3ad948deb12e062cbdbcb8",
+      "raw_size": 435812,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-75eb8188dd691c34.html",
+      "observed_heading": "По запросу «цена Open iT LicenseOptimizer» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-75eb8188dd691c34.html",
+      "snippet_sha256": "08a41e0169bcd63e795dd19b4313ba6c627fef33791b2bf5abba3c17b487ddac"
+    },
+    {
+      "query_id": "q-761db392f627ded7",
+      "query": "купить Visual Paradigm Animated Explainer",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+Visual+Paradigm+Animated+Explainer",
+      "request_queued_at": "2026-11-26T21:05:03.853884+00:00",
+      "fetched_at": "2026-11-26T21:05:07.527829+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "c7157013bb197972d948a7cea436ed586d1dbc37edba33f4a7de42e9aadf6253",
+      "raw_size": 434050,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-761db392f627ded7.html",
+      "observed_heading": "По запросу «купить Visual Paradigm Animated Explainer» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-761db392f627ded7.html",
+      "snippet_sha256": "8e261bd6e5a4dcd9e9dc4a76f6011deaf0b9c61e8e6bbcb5920dca526ffeb583"
+    },
+    {
+      "query_id": "q-767f31e3d800565b",
+      "query": "ьсвыз сдфыышс зфсл",
+      "source_url": "https://store.softline.ru/search/?query=%D1%8C%D1%81%D0%B2%D1%8B%D0%B7+%D1%81%D0%B4%D1%84%D1%8B%D1%8B%D1%88%D1%81+%D0%B7%D1%84%D1%81%D0%BB",
+      "request_queued_at": "2026-11-26T21:05:07.570869+00:00",
+      "fetched_at": "2026-11-26T21:05:10.856716+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "05950e44adec976dc88a230d3b24615d44250ffb71f0dad1c8d4f9f6b4c68235",
+      "raw_size": 436576,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-767f31e3d800565b.html",
+      "observed_heading": "По запросу «mcdsp classic pack» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-767f31e3d800565b.html",
+      "snippet_sha256": "ab8c0004bb0ffa7010527b39c654bf3affe5d1da50369d05e6447eb60e4d3a58"
+    },
+    {
+      "query_id": "q-789b19c6a50a7a3c",
+      "query": "cmdsp classic pack",
+      "source_url": "https://store.softline.ru/search/?query=cmdsp+classic+pack",
+      "request_queued_at": "2026-11-26T21:05:10.897136+00:00",
+      "fetched_at": "2026-11-26T21:05:14.915723+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "25ecb7e2d9aecb5a28267e7e96852ae2c26aa16e598c96d9977b4679298aebd9",
+      "raw_size": 448224,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-789b19c6a50a7a3c.html",
+      "observed_heading": "По запросу «cmdsp classic pack» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-789b19c6a50a7a3c.html",
+      "snippet_sha256": "9fb30db0d4cb9bf94e9e611d8314a0677a6c934131a7f135f7d20879e2849f65"
+    },
+    {
+      "query_id": "q-7a12363b5a4b00f3",
+      "query": "мшыгфд зфкфвшпь фтшьфеув учздфштук",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BC%D1%88%D1%8B%D0%B3%D1%84%D0%B4+%D0%B7%D1%84%D0%BA%D1%84%D0%B2%D1%88%D0%BF%D1%8C+%D1%84%D1%82%D1%88%D1%8C%D1%84%D0%B5%D1%83%D0%B2+%D1%83%D1%87%D0%B7%D0%B4%D1%84%D1%88%D1%82%D1%83%D0%BA",
+      "request_queued_at": "2026-11-26T21:05:14.951691+00:00",
+      "fetched_at": "2026-11-26T21:05:18.327990+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "977221ea28a6639a390da9b024a814982a8160010e579a977a5faf0900d3ba9a",
+      "raw_size": 435735,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-7a12363b5a4b00f3.html",
+      "observed_heading": "По запросу «visual paradigm animated explainer» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-7a12363b5a4b00f3.html",
+      "snippet_sha256": "b9291e470fd8769ba480df38ff70cab055ca1d07f853734c6db02bf9f22b83d0"
+    },
+    {
+      "query_id": "q-7bff1c104c4355b1",
+      "query": "Альт Сервер 11",
+      "source_url": "https://store.softline.ru/search/?query=%D0%90%D0%BB%D1%8C%D1%82+%D0%A1%D0%B5%D1%80%D0%B2%D0%B5%D1%80+11",
+      "request_queued_at": "2026-11-26T21:05:18.365198+00:00",
+      "fetched_at": "2026-11-26T21:05:22.743925+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "15e1a655a1fc094b747cc760944f667d2560e226cba0ea04174ed68514b6300b",
+      "raw_size": 606811,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-7bff1c104c4355b1.html",
+      "observed_heading": "По запросу «Альт Сервер 11» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-7bff1c104c4355b1.html",
+      "snippet_sha256": "febe31b17ebe2992467ecb1f07ddb34c3b1fd496123d2827bb71d7a0a961226e"
+    },
+    {
+      "query_id": "q-7c9624e96a6d1448",
+      "query": "купить Astra Linux Special Edition",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+Astra+Linux+Special+Edition",
+      "request_queued_at": "2026-11-26T21:05:22.785173+00:00",
+      "fetched_at": "2026-11-26T21:05:27.810473+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "05f3691f66a9be010c3333fc782fc6f075d8d70614e04a753cc6b8929f5d8068",
+      "raw_size": 604276,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-7c9624e96a6d1448.html",
+      "observed_heading": "По запросу «купить Astra Linux Special Edition» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-7c9624e96a6d1448.html",
+      "snippet_sha256": "22d2067e770e49ba712cb9fd474c01e8855644aba7759a797800547d2358c4cf"
+    },
+    {
+      "query_id": "q-7d94d60225d78956",
+      "query": "interaktivnye karty po geografii. geografiya rossii. 8–9 klassy",
+      "source_url": "https://store.softline.ru/search/?query=interaktivnye+karty+po+geografii.+geografiya+rossii.+8%E2%80%939+klassy",
+      "request_queued_at": "2026-11-26T21:05:27.836952+00:00",
+      "fetched_at": "2026-11-26T21:05:31.660564+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "00941ecc4ab732b1ce316d30a35e8dfcec945eeca5442212e6c4fa87897161c0",
+      "raw_size": 436850,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-7d94d60225d78956.html",
+      "observed_heading": "По запросу «interaktivnye karty po geografii. geografiya rossii. 8–9 klassy» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-7d94d60225d78956.html",
+      "snippet_sha256": "45779e75a3403fae755651fad564cc6ce9f65d002e63110003a7b33381287ac1"
+    },
+    {
+      "query_id": "q-7f28d0af3d0584ac",
+      "query": "NiceLabel PowerForms Suite",
+      "source_url": "https://store.softline.ru/search/?query=NiceLabel+PowerForms+Suite",
+      "request_queued_at": "2026-11-26T21:05:31.703025+00:00",
+      "fetched_at": "2026-11-26T21:05:34.986451+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "f1e05a434f7d1240f1ba7683da4316017bc6786f670626a31d3d9f1eb5577b4c",
+      "raw_size": 437241,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-7f28d0af3d0584ac.html",
+      "observed_heading": "По запросу «NiceLabel PowerForms Suite» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-7f28d0af3d0584ac.html",
+      "snippet_sha256": "ae9cab20bc99283b392a0caaf505ba9571d91332c11e3d49b87e1b9ac3ebca6f"
+    },
+    {
+      "query_id": "q-80efaa481bb34f66",
+      "query": "афкыещту ещефд ифслгз кусщмукн ыукмук",
+      "source_url": "https://store.softline.ru/search/?query=%D0%B0%D1%84%D0%BA%D1%8B%D0%B5%D1%89%D1%82%D1%83+%D0%B5%D1%89%D0%B5%D1%84%D0%B4+%D0%B8%D1%84%D1%81%D0%BB%D0%B3%D0%B7+%D0%BA%D1%83%D1%81%D1%89%D0%BC%D1%83%D0%BA%D0%BD+%D1%8B%D1%83%D0%BA%D0%BC%D1%83%D0%BA",
+      "request_queued_at": "2026-11-26T21:05:35.031767+00:00",
+      "fetched_at": "2026-11-26T21:05:38.384097+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "074b6449be5096e0fd80feef3a357d04efdd705dbf246e5f7c267ee3df6b49c3",
+      "raw_size": 440316,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-80efaa481bb34f66.html",
+      "observed_heading": "По запросу «farstone total backup recovery server» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-80efaa481bb34f66.html",
+      "snippet_sha256": "e12a0e0ac3728e295152364c76a5f9cf7ba74b8a488317bdbc1662f4a139f5b3"
+    },
+    {
+      "query_id": "q-843c9d04206bbc26",
+      "query": "лицензия ФотоМАСТЕР",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F+%D0%A4%D0%BE%D1%82%D0%BE%D0%9C%D0%90%D0%A1%D0%A2%D0%95%D0%A0",
+      "request_queued_at": "2026-11-26T21:05:38.423240+00:00",
+      "fetched_at": "2026-11-26T21:05:42.080277+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "ac35442aaa8dc9ef972c02ec949bd9bafb1d448881cbd340d4b370fdd5203307",
+      "raw_size": 440090,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-843c9d04206bbc26.html",
+      "observed_heading": "По запросу «лицензия ФотоМАСТЕР» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-843c9d04206bbc26.html",
+      "snippet_sha256": "6f523acb93d471308212f52d0b7dd17b0c34bb498a1cd2754320d7f13e21b614"
+    },
+    {
+      "query_id": "q-850ef294b6c30b01",
+      "query": "лицензия Open iT LicenseOptimizer",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F+Open+iT+LicenseOptimizer",
+      "request_queued_at": "2026-11-26T21:05:42.135025+00:00",
+      "fetched_at": "2026-11-26T21:05:45.442855+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "465fa15b94572e550406c6e21b275447ce967b620b548ba1c037a27bed175bbf",
+      "raw_size": 435876,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-850ef294b6c30b01.html",
+      "observed_heading": "По запросу «лицензия Open iT LicenseOptimizer» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-850ef294b6c30b01.html",
+      "snippet_sha256": "bc479cee16b3ef342d44ed7dc3124eb055c58225ab0d025ee893d05255247e4b"
+    },
+    {
+      "query_id": "q-8781e222da0980f9",
+      "query": "тщкьфт ыусгкшен ащк ыьи",
+      "source_url": "https://store.softline.ru/search/?query=%D1%82%D1%89%D0%BA%D1%8C%D1%84%D1%82+%D1%8B%D1%83%D1%81%D0%B3%D0%BA%D1%88%D0%B5%D0%BD+%D0%B0%D1%89%D0%BA+%D1%8B%D1%8C%D0%B8",
+      "request_queued_at": "2026-11-26T21:05:45.503453+00:00",
+      "fetched_at": "2026-11-26T21:05:48.785651+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "966da860f9a19bdb3728e744560c164731bb008ecbc419e4d0f734734a5e68d7",
+      "raw_size": 434413,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-8781e222da0980f9.html",
+      "observed_heading": "По запросу «norman security for smb» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-8781e222da0980f9.html",
+      "snippet_sha256": "2f2c1bfe68d6100af2906d33cef553381b2eb36d64a224cbbf92ae75b55398bf"
+    },
+    {
+      "query_id": "q-89ec9a372d9ad239",
+      "query": "коммутатор",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BA%D0%BE%D0%BC%D0%BC%D1%83%D1%82%D0%B0%D1%82%D0%BE%D1%80",
+      "request_queued_at": "2026-11-26T21:05:48.806969+00:00",
+      "fetched_at": "2026-11-26T21:05:52.744094+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "7e908ddb981d6f2c29f35f00f243ca00b0cd7c5237e34a9159fe8bf00817bac0",
+      "raw_size": 687661,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-89ec9a372d9ad239.html",
+      "observed_heading": "По запросу «коммутатор» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-89ec9a372d9ad239.html",
+      "snippet_sha256": "7edab298e0b696212496096b15076fe985d09c28fea20560e95cf043ef3d4f9d"
+    },
+    {
+      "query_id": "q-8baceb4b254f3b0b",
+      "query": "лаьт-инвест сумм 7",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BB%D0%B0%D1%8C%D1%82-%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82+%D1%81%D1%83%D0%BC%D0%BC+7",
+      "request_queued_at": "2026-11-26T21:05:55.564240+00:00",
+      "fetched_at": "2026-11-26T21:05:59.700636+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "0efae55282e0005df0be6404c369c4bd51c605495151e1e64c168d15cd55c7ef",
+      "raw_size": 458326,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-8baceb4b254f3b0b.html",
+      "observed_heading": "По запросу «лаьт-инвест сумм 7» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-8baceb4b254f3b0b.html",
+      "snippet_sha256": "be25bb7ea10d6842e592a290d6bcafc7b90558f7173605201170ba83dc5070e8"
+    },
+    {
+      "query_id": "q-8bc8413ed6a2fd10",
+      "query": "лицензия VirtualMetric for VMware",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F+VirtualMetric+for+VMware",
+      "request_queued_at": "2026-11-26T21:05:59.738258+00:00",
+      "fetched_at": "2026-11-26T21:06:03.025175+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "0171c80ca768195a1f1f46c194238fa14744f663f22b737cf983a2ce9fa05e5b",
+      "raw_size": 449872,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-8bc8413ed6a2fd10.html",
+      "observed_heading": "По запросу «лицензия VirtualMetric for VMware» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-8bc8413ed6a2fd10.html",
+      "snippet_sha256": "1f1c32c91e1597280c660a971dbfc84664df1f4aa2894b2beaa35a396ea2c0c1"
+    },
+    {
+      "query_id": "q-8dcfd131ba771e2f",
+      "query": "купить McDSP Classic Pack",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+McDSP+Classic+Pack",
+      "request_queued_at": "2026-11-26T21:06:03.065397+00:00",
+      "fetched_at": "2026-11-26T21:06:06.538488+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "028e2422c2ff7e4548a86bf8ef7e1cd6d3bf67b365ea8f5569e7a597fa57a51d",
+      "raw_size": 435531,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-8dcfd131ba771e2f.html",
+      "observed_heading": "По запросу «купить McDSP Classic Pack» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-8dcfd131ba771e2f.html",
+      "snippet_sha256": "148b530e955ade51922d9856fa8e9b7a9752a7f14553c753d212df0ffece0808"
+    },
+    {
+      "query_id": "q-8f179756df8f9e4f",
+      "query": "купить VirtualMetric for VMware",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+VirtualMetric+for+VMware",
+      "request_queued_at": "2026-11-26T21:06:06.575473+00:00",
+      "fetched_at": "2026-11-26T21:06:09.892859+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "c9e4148a7f943f77907281543a1bfabd0f62a84cbc0d844360bc76818a9d8f9e",
+      "raw_size": 449056,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-8f179756df8f9e4f.html",
+      "observed_heading": "По запросу «купить VirtualMetric for VMware» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-8f179756df8f9e4f.html",
+      "snippet_sha256": "683f6a957069681eae4eb314d6d3054e62fe32d2f5499c27b47f2da54ac9b7cd"
+    },
+    {
+      "query_id": "q-8f541b586f3f5eab",
+      "query": "tihelper версия optimizer для бизнеса",
+      "source_url": "https://store.softline.ru/search/?query=tihelper+%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F+optimizer+%D0%B4%D0%BB%D1%8F+%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0",
+      "request_queued_at": "2026-11-26T21:06:09.927946+00:00",
+      "fetched_at": "2026-11-26T21:06:14.218499+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "b7f13e84a8ca8de384336a0824fe41c672afbc006c11e2d7e19b49c70346bd61",
+      "raw_size": 468229,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-8f541b586f3f5eab.html",
+      "observed_heading": "По запросу «tihelper версия optimizer для бизнеса» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-8f541b586f3f5eab.html",
+      "snippet_sha256": "a95a18ebb2388eee543e1589d80e2cc88aadf7f534febcb8c743eaf536fbe0fd"
+    },
+    {
+      "query_id": "q-90f10985aa9fb51e",
+      "query": "лицензия CSoft Spotlight Pro",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F+CSoft+Spotlight+Pro",
+      "request_queued_at": "2026-11-26T21:06:14.266626+00:00",
+      "fetched_at": "2026-11-26T21:06:18.027837+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "4093ca6e73dd76a6027b75b4203fd4f364be7842794e41dd884fba56f8470fdc",
+      "raw_size": 435724,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-90f10985aa9fb51e.html",
+      "observed_heading": "По запросу «лицензия CSoft Spotlight Pro» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-90f10985aa9fb51e.html",
+      "snippet_sha256": "91eb57280193c2c3ab495b3bce166688d6b1fb305a602b55a8a5bc82b971c073"
+    },
+    {
+      "query_id": "q-9562d716a845d7ce",
+      "query": "цена Инфокрафт: Расчет квартплаты",
+      "source_url": "https://store.softline.ru/search/?query=%D1%86%D0%B5%D0%BD%D0%B0+%D0%98%D0%BD%D1%84%D0%BE%D0%BA%D1%80%D0%B0%D1%84%D1%82%3A+%D0%A0%D0%B0%D1%81%D1%87%D0%B5%D1%82+%D0%BA%D0%B2%D0%B0%D1%80%D1%82%D0%BF%D0%BB%D0%B0%D1%82%D1%8B",
+      "request_queued_at": "2026-11-26T21:06:18.071796+00:00",
+      "fetched_at": "2026-11-26T21:06:21.530248+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "328bf148ef494df96005f73d25f2b67e20e54fcdada00412f0be41a18bf08b88",
+      "raw_size": 438348,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-9562d716a845d7ce.html",
+      "observed_heading": "По запросу «цена Инфокрафт: Расчет квартплаты» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-9562d716a845d7ce.html",
+      "snippet_sha256": "11389e199dad87b188eedf988089aefba8f7b1fe7700499575f4153ae199f577"
+    },
+    {
+      "query_id": "q-968bda220232eae8",
+      "query": "сетевой коммутатор",
+      "source_url": "https://store.softline.ru/search/?query=%D1%81%D0%B5%D1%82%D0%B5%D0%B2%D0%BE%D0%B9+%D0%BA%D0%BE%D0%BC%D0%BC%D1%83%D1%82%D0%B0%D1%82%D0%BE%D1%80",
+      "request_queued_at": "2026-11-26T21:06:21.573686+00:00",
+      "fetched_at": "2026-11-26T21:06:25.542330+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "5ab37a3c3f7da1ec440610e316c48cea461c09e6d7e7f27ac36f88a8be8f37ff",
+      "raw_size": 697630,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-968bda220232eae8.html",
+      "observed_heading": "По запросу «сетевой коммутатор» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-968bda220232eae8.html",
+      "snippet_sha256": "90a380b3d91ef7f3d7bdf260c7fe1b7f804390deac2ab46a6e5f92b6f7d14952"
+    },
+    {
+      "query_id": "q-969f2e58611e1892",
+      "query": "цена Альт-Инвест Сумм 7",
+      "source_url": "https://store.softline.ru/search/?query=%D1%86%D0%B5%D0%BD%D0%B0+%D0%90%D0%BB%D1%8C%D1%82-%D0%98%D0%BD%D0%B2%D0%B5%D1%81%D1%82+%D0%A1%D1%83%D0%BC%D0%BC+7",
+      "request_queued_at": "2026-11-26T21:06:25.601666+00:00",
+      "fetched_at": "2026-11-26T21:06:28.904475+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "f9b7ff01109d9dc073442ef6d566256e63953141cb55854e7a08223bb720969c",
+      "raw_size": 434281,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-969f2e58611e1892.html",
+      "observed_heading": "По запросу «цена Альт-Инвест Сумм 7» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-969f2e58611e1892.html",
+      "snippet_sha256": "9e459eeb9b4cb39d6eafd5187d8aeb17e456674608975e343b306be868ed59a0"
+    },
+    {
+      "query_id": "q-98f977a2737c2b22",
+      "query": "цена Astra Linux Special Edition",
+      "source_url": "https://store.softline.ru/search/?query=%D1%86%D0%B5%D0%BD%D0%B0+Astra+Linux+Special+Edition",
+      "request_queued_at": "2026-11-26T21:06:28.961838+00:00",
+      "fetched_at": "2026-11-26T21:06:33.879948+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "cd56a1c1da6fd41a45fbecbd4d1b7ff25ef4e4c5922a198223f541a694232a46",
+      "raw_size": 605376,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-98f977a2737c2b22.html",
+      "observed_heading": "По запросу «цена Astra Linux Special Edition» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-98f977a2737c2b22.html",
+      "snippet_sha256": "6c231505b29438c157163fad3735c70beed884e15653f906adc7051993a3e286"
+    },
+    {
+      "query_id": "q-9978950dda28fe89",
+      "query": "ivsual paradigm animated explainer",
+      "source_url": "https://store.softline.ru/search/?query=ivsual+paradigm+animated+explainer",
+      "request_queued_at": "2026-11-26T21:06:33.945236+00:00",
+      "fetched_at": "2026-11-26T21:06:38.179201+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "0a7da15cb0915bbcab1887d4b8c1aa87763bed0bd4cbeff0c52e42dbcdb8169b",
+      "raw_size": 463060,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-9978950dda28fe89.html",
+      "observed_heading": "По запросу «ivsual paradigm animated explainer» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-9978950dda28fe89.html",
+      "snippet_sha256": "f80b29db9971857b0223afc96cc6b80b56c2ce4e68fa515446bfd27be17132c0"
+    },
+    {
+      "query_id": "q-99df2e7c44675358",
+      "query": "купить Zoho ManageEngine CloudDNS",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+Zoho+ManageEngine+CloudDNS",
+      "request_queued_at": "2026-11-26T21:06:38.237119+00:00",
+      "fetched_at": "2026-11-26T21:06:41.703119+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "141ba43409ef279bb2da49ccb818f5a0ad36ddfbc40c0fc8f5fe197c671f9e23",
+      "raw_size": 434314,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-99df2e7c44675358.html",
+      "observed_heading": "По запросу «купить Zoho ManageEngine CloudDNS» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-99df2e7c44675358.html",
+      "snippet_sha256": "99d415c43fada0f298851159bd7a5ffd0fe2dfc423565f2e5c6abbac28d4b189"
+    },
+    {
+      "query_id": "q-9ad9a38253404c23",
+      "query": "navitel navigator. velikobritaniya, ostrov men",
+      "source_url": "https://store.softline.ru/search/?query=navitel+navigator.+velikobritaniya%2C+ostrov+men",
+      "request_queued_at": "2026-11-26T21:06:41.760770+00:00",
+      "fetched_at": "2026-11-26T21:06:45.210661+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "00047d00d7fef0077a9170d3e7d4257a71aaffc0144a2de3154866b1516babc5",
+      "raw_size": 435264,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-9ad9a38253404c23.html",
+      "observed_heading": "По запросу «navitel navigator. velikobritaniya, ostrov men» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-9ad9a38253404c23.html",
+      "snippet_sha256": "7ce3f17df6844dc58171ba495e1fbbe1bb1f4e315c9075c6fe6788cfb31dcce5"
+    },
+    {
+      "query_id": "q-9b02d3477b4d7ea5",
+      "query": "c,jhybr nbgjds[ vjltktq ghjwtccjd lkz jhufybpfwbq dct[ jnhfcktq",
+      "source_url": "https://store.softline.ru/search/?query=c%2Cjhybr+nbgjds%5B+vjltktq+ghjwtccjd+lkz+jhufybpfwbq+dct%5B+jnhfcktq",
+      "request_queued_at": "2026-11-26T21:06:45.267732+00:00",
+      "fetched_at": "2026-11-26T21:06:49.399272+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "e5627a5f0e473cebc2d0a0cbe0430ed4ec7b264c3802d66f26cbac325c824592",
+      "raw_size": 445080,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-9b02d3477b4d7ea5.html",
+      "observed_heading": "По запросу «с?орник типовых моделей процессов для организаций всех отраслей» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-9b02d3477b4d7ea5.html",
+      "snippet_sha256": "70d0a2b440ee9fe2b4ee50c15864112d16c328751f285d535a94c27025a982de"
+    },
+    {
+      "query_id": "q-9ca688d1936fb7b0",
+      "query": "лицензия Альт Сервер 11",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F+%D0%90%D0%BB%D1%8C%D1%82+%D0%A1%D0%B5%D1%80%D0%B2%D0%B5%D1%80+11",
+      "request_queued_at": "2026-11-26T21:06:52.232082+00:00",
+      "fetched_at": "2026-11-26T21:06:56.483153+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "5c6aa12d8bf6d1a27bd0fbf51395530c04067ab9a1db953a36e94b275d899290",
+      "raw_size": 613035,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-9ca688d1936fb7b0.html",
+      "observed_heading": "По запросу «лицензия Альт Сервер 11» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-9ca688d1936fb7b0.html",
+      "snippet_sha256": "2d1b3a7c062f35663c68ded698c4854a51236f432fd444f882a794c680a15aa7"
+    },
+    {
+      "query_id": "q-9ee0bd3612fd5f5c",
+      "query": "шьфпузкштеук зкщ",
+      "source_url": "https://store.softline.ru/search/?query=%D1%88%D1%8C%D1%84%D0%BF%D1%83%D0%B7%D0%BA%D1%88%D1%82%D0%B5%D1%83%D0%BA+%D0%B7%D0%BA%D1%89",
+      "request_queued_at": "2026-11-26T21:06:56.550237+00:00",
+      "fetched_at": "2026-11-26T21:06:59.976902+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "30a2a5348fee3f0e3bd4e3a9706ffc4ae3405f5834d50d4794278965d1d743fc",
+      "raw_size": 437045,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-9ee0bd3612fd5f5c.html",
+      "observed_heading": "По запросу «imageprinter pro» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-9ee0bd3612fd5f5c.html",
+      "snippet_sha256": "f545b16a2bc458ec5c0ed9141e98167ab600836b7b74c5a2f3e57e0915c615b4"
+    },
+    {
+      "query_id": "q-a0b65e2ed7e889f2",
+      "query": "wifi роутер",
+      "source_url": "https://store.softline.ru/search/?query=wifi+%D1%80%D0%BE%D1%83%D1%82%D0%B5%D1%80",
+      "request_queued_at": "2026-11-26T21:07:00.023627+00:00",
+      "fetched_at": "2026-11-26T21:07:03.667003+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "5116034bcaf8e5066a1758f0684e190e4eeadf6f87161d2ee59e6871e35b7a1a",
+      "raw_size": 638400,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-a0b65e2ed7e889f2.html",
+      "observed_heading": "По запросу «wifi роутер» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-a0b65e2ed7e889f2.html",
+      "snippet_sha256": "76e4c4d4b0780fbf64617def77cb4d16cd574cb672da42534164f103935d588a"
+    },
+    {
+      "query_id": "q-a0d58e118eb61938",
+      "query": "3-рушпреы зва ещ шьфпу сщтмукеук",
+      "source_url": "https://store.softline.ru/search/?query=3-%D1%80%D1%83%D1%88%D0%BF%D1%80%D0%B5%D1%8B+%D0%B7%D0%B2%D0%B0+%D0%B5%D1%89+%D1%88%D1%8C%D1%84%D0%BF%D1%83+%D1%81%D1%89%D1%82%D0%BC%D1%83%D0%BA%D0%B5%D1%83%D0%BA",
+      "request_queued_at": "2026-11-26T21:07:03.725464+00:00",
+      "fetched_at": "2026-11-26T21:07:07.422632+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "95597cee40d4ad003a21ff268b5341107b47d2932c97388c6738755cefdba746",
+      "raw_size": 446775,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-a0d58e118eb61938.html",
+      "observed_heading": "По запросу «3-heights pdf to image converter» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-a0d58e118eb61938.html",
+      "snippet_sha256": "aec4cddee90b1b29f3a165fa7744e2b70dbcabdd4e4ab6716fce9d54ab51902c"
+    },
+    {
+      "query_id": "q-a61233d705811590",
+      "query": "лицензия Norman Security for SMB",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F+Norman+Security+for+SMB",
+      "request_queued_at": "2026-11-26T21:07:07.477865+00:00",
+      "fetched_at": "2026-11-26T21:07:10.893198+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "9428f8e2daf7057b5ebb9ceccceb4ed762224b65bd1c486130ad9fd6124791d0",
+      "raw_size": 433316,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-a61233d705811590.html",
+      "observed_heading": "По запросу «лицензия Norman Security for SMB» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-a61233d705811590.html",
+      "snippet_sha256": "d483762d848100626613a1f81c4953aa461b973a451fde702bf2d315c6fb6e1d"
+    },
+    {
+      "query_id": "q-a697b5f7bf295f70",
+      "query": "купить 10-Strike LANState",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+10-Strike+LANState",
+      "request_queued_at": "2026-11-26T21:07:10.952016+00:00",
+      "fetched_at": "2026-11-26T21:07:14.607277+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "292514beef92bcd5579ff2e899452e67d32c6ead2c17c6acdafd13db3ec66d22",
+      "raw_size": 449764,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-a697b5f7bf295f70.html",
+      "observed_heading": "По запросу «купить 10-Strike LANState» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-a697b5f7bf295f70.html",
+      "snippet_sha256": "e84e615763c726b326f93c575d5c7b4f8e31e3b619156dad6b8fd0d2c5d3936d"
+    },
+    {
+      "query_id": "q-a7ca7d17dfeff83f",
+      "query": "купить Norman Security for SMB",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+Norman+Security+for+SMB",
+      "request_queued_at": "2026-11-26T21:07:14.650773+00:00",
+      "fetched_at": "2026-11-26T21:07:18.059573+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "ff34d9e24665274c5690cf6e7546ad53d4a3155412d32af9cfbc87294a57401d",
+      "raw_size": 433160,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-a7ca7d17dfeff83f.html",
+      "observed_heading": "По запросу «купить Norman Security for SMB» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-a7ca7d17dfeff83f.html",
+      "snippet_sha256": "9f8b953912e78fe7259207aa268b70fe4ce11f6d03a652b1b3a2d13985881dd2"
+    },
+    {
+      "query_id": "q-aaed48e80b20362c",
+      "query": "цена Интерактивные карты по географии. География России. 8–9 классы",
+      "source_url": "https://store.softline.ru/search/?query=%D1%86%D0%B5%D0%BD%D0%B0+%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B5+%D0%BA%D0%B0%D1%80%D1%82%D1%8B+%D0%BF%D0%BE+%D0%B3%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%B8.+%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F+%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8.+8%E2%80%939+%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D1%8B",
+      "request_queued_at": "2026-11-26T21:07:18.118176+00:00",
+      "fetched_at": "2026-11-26T21:07:25.505454+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "dc14745c845be3b9c4c719409958ac8b82724c965441e1b1b05d9e286d611eac",
+      "raw_size": 446986,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-aaed48e80b20362c.html",
+      "observed_heading": "По запросу «цена Интерактивные карты по географии. География России. 8–9 классы» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-aaed48e80b20362c.html",
+      "snippet_sha256": "d80b8d3bc8c69a4f25651f5c194de8cc07dc90fcbedde46660cdabdb7f9b3a23"
+    },
+    {
+      "query_id": "q-ac911b15b8fce703",
+      "query": "ьфчзфекщд утвзщште зкщеусешщт здфеащкь",
+      "source_url": "https://store.softline.ru/search/?query=%D1%8C%D1%84%D1%87%D0%B7%D1%84%D0%B5%D0%BA%D1%89%D0%B4+%D1%83%D1%82%D0%B2%D0%B7%D1%89%D1%88%D1%82%D0%B5+%D0%B7%D0%BA%D1%89%D0%B5%D1%83%D1%81%D0%B5%D1%88%D1%89%D1%82+%D0%B7%D0%B4%D1%84%D0%B5%D0%B0%D1%89%D0%BA%D1%8C",
+      "request_queued_at": "2026-11-26T21:07:28.385227+00:00",
+      "fetched_at": "2026-11-26T21:07:32.072056+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "bba6dac694d9ad0f7bd4e778d46a9aefa454098b93e0bfb2d04fb05d2f6769ed",
+      "raw_size": 441725,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-ac911b15b8fce703.html",
+      "observed_heading": "По запросу «maxpatrol endpoint protection platform» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-ac911b15b8fce703.html",
+      "snippet_sha256": "7e45353fa44edbdf409986843c4775c864d32bf39d8c66f6eabb1bfb572d8812"
+    },
+    {
+      "query_id": "q-b2f73e815648a33d",
+      "query": "бсорник типовых моделей процессов для организаций всех отраслей",
+      "source_url": "https://store.softline.ru/search/?query=%D0%B1%D1%81%D0%BE%D1%80%D0%BD%D0%B8%D0%BA+%D1%82%D0%B8%D0%BF%D0%BE%D0%B2%D1%8B%D1%85+%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D0%B5%D0%B9+%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%BE%D0%B2+%D0%B4%D0%BB%D1%8F+%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B9+%D0%B2%D1%81%D0%B5%D1%85+%D0%BE%D1%82%D1%80%D0%B0%D1%81%D0%BB%D0%B5%D0%B9",
+      "request_queued_at": "2026-11-26T21:07:32.132476+00:00",
+      "fetched_at": "2026-11-26T21:07:36.470895+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "7cd66eb495523fc29ec56ef1b881b6903f11633ad4c3da492258ef2bdbed9b5a",
+      "raw_size": 472754,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-b2f73e815648a33d.html",
+      "observed_heading": "По запросу «бсорник типовых моделей процессов для организаций всех отраслей» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-b2f73e815648a33d.html",
+      "snippet_sha256": "ac0251a56fce8aa08c82c9855566e27c76c0ff091393b61f6e1a4a00a0b95881"
+    },
+    {
+      "query_id": "q-b36a6b554731b418",
+      "query": "лицензия Альт-Инвест Сумм 7",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F+%D0%90%D0%BB%D1%8C%D1%82-%D0%98%D0%BD%D0%B2%D0%B5%D1%81%D1%82+%D0%A1%D1%83%D0%BC%D0%BC+7",
+      "request_queued_at": "2026-11-26T21:07:36.527641+00:00",
+      "fetched_at": "2026-11-26T21:07:40.063178+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "54e84a82ec463a5a665a922dbd23fda284890f6835dfe9702edeb13f57349932",
+      "raw_size": 434887,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-b36a6b554731b418.html",
+      "observed_heading": "По запросу «лицензия Альт-Инвест Сумм 7» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-b36a6b554731b418.html",
+      "snippet_sha256": "232cf0dc774cdcab7a43c250c65e02dd8f98cacde5194684a3588c3871a21da6"
+    },
+    {
+      "query_id": "q-b36f73ad792ec1c7",
+      "query": "satra linux special edition",
+      "source_url": "https://store.softline.ru/search/?query=satra+linux+special+edition",
+      "request_queued_at": "2026-11-26T21:07:40.119696+00:00",
+      "fetched_at": "2026-11-26T21:07:44.386225+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "b6975844d7e53ec5fdc92a6603a8cfc040eac62d7842a235ac41bbeaf652167e",
+      "raw_size": 523834,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-b36f73ad792ec1c7.html",
+      "observed_heading": "По запросу «satra linux special edition» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-b36f73ad792ec1c7.html",
+      "snippet_sha256": "5f6eb65eee0512e5f37116721a41d7a427f03e230a7fb4742b7ceaf579d5d6d5"
+    },
+    {
+      "query_id": "q-b3f19cddd6856b3f",
+      "query": "офис на 10 человек на линуксе",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BE%D1%84%D0%B8%D1%81+%D0%BD%D0%B0+10+%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA+%D0%BD%D0%B0+%D0%BB%D0%B8%D0%BD%D1%83%D0%BA%D1%81%D0%B5",
+      "request_queued_at": "2026-11-26T21:07:44.413245+00:00",
+      "fetched_at": "2026-11-26T21:07:49.253716+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "25016c8d049981113dd871c379b8c57ff3c31252d9aea556bfc0fb0d759ec151",
+      "raw_size": 466000,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-b3f19cddd6856b3f.html",
+      "observed_heading": "По запросу «офис на 10 человек на линуксе» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-b3f19cddd6856b3f.html",
+      "snippet_sha256": "273af505b44f5bea76301ae35c719e4bbbbe3138d3d5da3c5c94d61975dd5c89"
+    },
+    {
+      "query_id": "q-bacc26cb4a228e82",
+      "query": "лицензия MaxPatrol Endpoint Protection Platform",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F+MaxPatrol+Endpoint+Protection+Platform",
+      "request_queued_at": "2026-11-26T21:07:49.312646+00:00",
+      "fetched_at": "2026-11-26T21:07:52.955596+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "03ae74b5af157c0877f54245a82ba8ef035e51d138ff5d24d7c3d24c160c0e23",
+      "raw_size": 439453,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-bacc26cb4a228e82.html",
+      "observed_heading": "По запросу «лицензия MaxPatrol Endpoint Protection Platform» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-bacc26cb4a228e82.html",
+      "snippet_sha256": "3aa0e1bf3761792c8cb812f95c2237580afe15c34a70bee3906ecbd93a1953f1"
+    },
+    {
+      "query_id": "q-bc24e97a811b51b5",
+      "query": "bynthfrnbdyst rfhns gj utjuhfabb. utjuhfabz hjccbb. 8–9 rkfccs",
+      "source_url": "https://store.softline.ru/search/?query=bynthfrnbdyst+rfhns+gj+utjuhfabb.+utjuhfabz+hjccbb.+8%E2%80%939+rkfccs",
+      "request_queued_at": "2026-11-26T21:07:52.988235+00:00",
+      "fetched_at": "2026-11-26T21:07:59.605251+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "12d76c5b83af9dca78db9ae6a32dd592354c72a244d1b5540c8c94e0769707d0",
+      "raw_size": 444169,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-bc24e97a811b51b5.html",
+      "observed_heading": "По запросу «интерактивные карты по географии/ география россии/ 8–9 классы» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-bc24e97a811b51b5.html",
+      "snippet_sha256": "70f45c7bdd95a3252211b01c181da7ca8fce836be8937841cdad3cd4b9c3c381"
+    },
+    {
+      "query_id": "q-be785ac57c834bfb",
+      "query": "купить Инфокрафт: Расчет квартплаты",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+%D0%98%D0%BD%D1%84%D0%BE%D0%BA%D1%80%D0%B0%D1%84%D1%82%3A+%D0%A0%D0%B0%D1%81%D1%87%D0%B5%D1%82+%D0%BA%D0%B2%D0%B0%D1%80%D1%82%D0%BF%D0%BB%D0%B0%D1%82%D1%8B",
+      "request_queued_at": "2026-11-26T21:07:59.662680+00:00",
+      "fetched_at": "2026-11-26T21:08:02.985041+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "cb24f2a2bc4571fee48e51d28006ba861667adef344b16b42224c01b8098350a",
+      "raw_size": 437822,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-be785ac57c834bfb.html",
+      "observed_heading": "По запросу «купить Инфокрафт: Расчет квартплаты» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-be785ac57c834bfb.html",
+      "snippet_sha256": "7eabcc49d740d17613ca714e47afe69f9b08cc55fedf1943864a2bc65c76958b"
+    },
+    {
+      "query_id": "q-c047867a6f92b9b9",
+      "query": "лицензия FarStone Total Backup Recovery Server",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F+FarStone+Total+Backup+Recovery+Server",
+      "request_queued_at": "2026-11-26T21:08:03.033817+00:00",
+      "fetched_at": "2026-11-26T21:08:06.277329+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "83eb78f4d9d6ae559676291509dcb6f02e39e37b13d20282f7bb2cfe9324bcea",
+      "raw_size": 438949,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-c047867a6f92b9b9.html",
+      "observed_heading": "По запросу «лицензия FarStone Total Backup Recovery Server» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-c047867a6f92b9b9.html",
+      "snippet_sha256": "a4da3fe7a4b17107b686fb6bc60ad7595b6b7ed6ad9beeeb67ea746525eddb81"
+    },
+    {
+      "query_id": "q-c04d07648f5e103d",
+      "query": "нифокрафт: расчет квартплаты",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BD%D0%B8%D1%84%D0%BE%D0%BA%D1%80%D0%B0%D1%84%D1%82%3A+%D1%80%D0%B0%D1%81%D1%87%D0%B5%D1%82+%D0%BA%D0%B2%D0%B0%D1%80%D1%82%D0%BF%D0%BB%D0%B0%D1%82%D1%8B",
+      "request_queued_at": "2026-11-26T21:08:06.337613+00:00",
+      "fetched_at": "2026-11-26T21:08:10.361586+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "9da628ad030dfdc2ffd9514fe697bc0515ecd5a93db2d9a491063a8d7117d497",
+      "raw_size": 461619,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-c04d07648f5e103d.html",
+      "observed_heading": "По запросу «нифокрафт: расчет квартплаты» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-c04d07648f5e103d.html",
+      "snippet_sha256": "d9d5e840e9537784e194d03ed8bbe1b159b59d159bcc9895d3ba0ee991b82d5c"
+    },
+    {
+      "query_id": "q-c1ab7748e21de69b",
+      "query": "цена Visual Paradigm Animated Explainer",
+      "source_url": "https://store.softline.ru/search/?query=%D1%86%D0%B5%D0%BD%D0%B0+Visual+Paradigm+Animated+Explainer",
+      "request_queued_at": "2026-11-26T21:08:10.422904+00:00",
+      "fetched_at": "2026-11-26T21:08:14.056878+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "0db9e54e37b2b97e32a73c69d2db2d46fb904e9cb1bfe038d390d114fe2ee813",
+      "raw_size": 433296,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-c1ab7748e21de69b.html",
+      "observed_heading": "По запросу «цена Visual Paradigm Animated Explainer» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-c1ab7748e21de69b.html",
+      "snippet_sha256": "334a9c5ee863bb5ff9840d736837bec671bae8eb1a9bf291b2c3a12566dacbca"
+    },
+    {
+      "query_id": "q-c1b1f64418f31d7a",
+      "query": "цена Zoho ManageEngine CloudDNS",
+      "source_url": "https://store.softline.ru/search/?query=%D1%86%D0%B5%D0%BD%D0%B0+Zoho+ManageEngine+CloudDNS",
+      "request_queued_at": "2026-11-26T21:08:14.113759+00:00",
+      "fetched_at": "2026-11-26T21:08:17.418695+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "24be94d31793310e7aa2d919b39187260761113f9abc53a89ca5318e235d7e91",
+      "raw_size": 434106,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-c1b1f64418f31d7a.html",
+      "observed_heading": "По запросу «цена Zoho ManageEngine CloudDNS» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-c1b1f64418f31d7a.html",
+      "snippet_sha256": "e0a877a68f44899260fd526e9e5d1827c1da8382443abdc5f0508eeb77b5bf63"
+    },
+    {
+      "query_id": "q-c2032caf492c9046",
+      "query": "лицензия MicroSurvey FieldGenius 2012",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F+MicroSurvey+FieldGenius+2012",
+      "request_queued_at": "2026-11-26T21:08:17.472974+00:00",
+      "fetched_at": "2026-11-26T21:08:20.802293+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "b4aebd6a5ba42bae07fa7650133809689b804b1169824bc6771f9cc23c2ad5f2",
+      "raw_size": 434144,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-c2032caf492c9046.html",
+      "observed_heading": "По запросу «лицензия MicroSurvey FieldGenius 2012» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-c2032caf492c9046.html",
+      "snippet_sha256": "f963d77e4327e43626b13c07d6d57ea43c102f4ef3a472e52affb7cb479ae917"
+    },
+    {
+      "query_id": "q-c2989fdc5ae95347",
+      "query": "антивирус",
+      "source_url": "https://store.softline.ru/search/?query=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%83%D1%81",
+      "request_queued_at": "2026-11-26T21:08:20.859298+00:00",
+      "fetched_at": "2026-11-26T21:08:25.366788+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "e323b9a0b69a109bd2af6bf251df826be5782d52bf745aa445a18860554fc1e5",
+      "raw_size": 706917,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-c2989fdc5ae95347.html",
+      "observed_heading": "По запросу «антивирус» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-c2989fdc5ae95347.html",
+      "snippet_sha256": "31328ea93ae7bb5b0a7faf48da2ed21075f06584b78074fb98f1a6ab467b3757"
+    },
+    {
+      "query_id": "q-c8bf5985b123518e",
+      "query": "цена McDSP Classic Pack",
+      "source_url": "https://store.softline.ru/search/?query=%D1%86%D0%B5%D0%BD%D0%B0+McDSP+Classic+Pack",
+      "request_queued_at": "2026-11-26T21:08:25.399998+00:00",
+      "fetched_at": "2026-11-26T21:08:28.768594+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "f8ec75e284616a3576b4906a584a25b244ac9f1af38988a4b564f58e7656c0e0",
+      "raw_size": 435973,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-c8bf5985b123518e.html",
+      "observed_heading": "По запросу «цена McDSP Classic Pack» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-c8bf5985b123518e.html",
+      "snippet_sha256": "7d434d9502ee795af0d23da0ec7601b2d914fba62d6e4cb62c12a4ded6f863a7"
+    },
+    {
+      "query_id": "q-c8f813b60225dcf2",
+      "query": "byajrhfan: hfcxtn rdfhngkfns",
+      "source_url": "https://store.softline.ru/search/?query=byajrhfan%3A+hfcxtn+rdfhngkfns",
+      "request_queued_at": "2026-11-26T21:08:28.825620+00:00",
+      "fetched_at": "2026-11-26T21:08:33.046663+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "5db1d1b1e9b8ff73b982e79544d52c1b42cd888e36dde1f261f078392b10e199",
+      "raw_size": 468599,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-c8f813b60225dcf2.html",
+      "observed_heading": "По запросу «byajrhfan: hfcxtn rdfhngkfns» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-c8f813b60225dcf2.html",
+      "snippet_sha256": "9c7a02a0291db393ad9c644fb0f1e302c52f883bf5396c4457aa05b38670b0af"
+    },
+    {
+      "query_id": "q-cb583b0737d984d7",
+      "query": "лицензия Zoho ManageEngine CloudDNS",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F+Zoho+ManageEngine+CloudDNS",
+      "request_queued_at": "2026-11-26T21:08:33.074940+00:00",
+      "fetched_at": "2026-11-26T21:08:36.779149+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "3e2334c6093981a11816f4f66d8f7a1058205fe8b64153b0c4cd4592be53a0ed",
+      "raw_size": 434418,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-cb583b0737d984d7.html",
+      "observed_heading": "По запросу «лицензия Zoho ManageEngine CloudDNS» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-cb583b0737d984d7.html",
+      "snippet_sha256": "4f16f9c5a86df0bd7fa18faa5c95b4108fa1cd43ee4ba8719dfd8674412f94ba"
+    },
+    {
+      "query_id": "q-cb780b2200f144c8",
+      "query": "антивирь",
+      "source_url": "https://store.softline.ru/search/?query=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%8C",
+      "request_queued_at": "2026-11-26T21:08:36.837961+00:00",
+      "fetched_at": "2026-11-26T21:08:40.615389+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "7eee22bb0ad4918de6fa1c4065abbaa8d94acc7edf4d3248f573b05a7583f631",
+      "raw_size": 579913,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-cb780b2200f144c8.html",
+      "observed_heading": "По запросу «антивирь» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-cb780b2200f144c8.html",
+      "snippet_sha256": "93c9748838ca18a475782bdff0a6bfb4d29387fe8b82228b8dc00ae58688383b"
+    },
+    {
+      "query_id": "q-cd76f970ddf31b47",
+      "query": "лицензия ImagePrinter Pro",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F+ImagePrinter+Pro",
+      "request_queued_at": "2026-11-26T21:08:40.675539+00:00",
+      "fetched_at": "2026-11-26T21:08:44.230873+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "7c294dd77ef1cfda354042a06455655dfa9985afeff7c8b1d799a95fa7d37e07",
+      "raw_size": 436029,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-cd76f970ddf31b47.html",
+      "observed_heading": "По запросу «лицензия ImagePrinter Pro» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-cd76f970ddf31b47.html",
+      "snippet_sha256": "efbba08654e12cd70bafb945620f46b3f920fdf89c566d6f406fa71913c511ab"
+    },
+    {
+      "query_id": "q-d2356c89be962211",
+      "query": "цена ItHelper версия Optimizer для бизнеса",
+      "source_url": "https://store.softline.ru/search/?query=%D1%86%D0%B5%D0%BD%D0%B0+ItHelper+%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F+Optimizer+%D0%B4%D0%BB%D1%8F+%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0",
+      "request_queued_at": "2026-11-26T21:08:44.288684+00:00",
+      "fetched_at": "2026-11-26T21:08:48.049722+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "ab04191d7d07feeeb217a712a84508c9fa60f4d52603611934de15b3434af0cd",
+      "raw_size": 438333,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-d2356c89be962211.html",
+      "observed_heading": "По запросу «цена ItHelper версия Optimizer для бизнеса» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-d2356c89be962211.html",
+      "snippet_sha256": "655beaed45e1cdccabad69ced04e5044f77ffbe9c0d93af8868af364d20e3557"
+    },
+    {
+      "query_id": "q-d3d46076c6087887",
+      "query": "сдуфкыцшае ыусгку уьфшд пфеуцфн",
+      "source_url": "https://store.softline.ru/search/?query=%D1%81%D0%B4%D1%83%D1%84%D0%BA%D1%8B%D1%86%D1%88%D0%B0%D0%B5+%D1%8B%D1%83%D1%81%D0%B3%D0%BA%D1%83+%D1%83%D1%8C%D1%84%D1%88%D0%B4+%D0%BF%D1%84%D0%B5%D1%83%D1%86%D1%84%D0%BD",
+      "request_queued_at": "2026-11-26T21:08:48.106792+00:00",
+      "fetched_at": "2026-11-26T21:08:51.878490+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "de6cfedfb776afd6d066eb1d221431a0593026aff5c06afc58f1acc3127d7dc8",
+      "raw_size": 447343,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-d3d46076c6087887.html",
+      "observed_heading": "По запросу «clearswift secure email gateway» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-d3d46076c6087887.html",
+      "snippet_sha256": "05f9766ad484d230f2988efff256d8b2a65495ffaf099023eaa3521aaa9d8344"
+    },
+    {
+      "query_id": "q-d4273e4d09fc2979",
+      "query": "фыекф дштгч",
+      "source_url": "https://store.softline.ru/search/?query=%D1%84%D1%8B%D0%B5%D0%BA%D1%84+%D0%B4%D1%88%D1%82%D0%B3%D1%87",
+      "request_queued_at": "2026-11-26T21:08:51.906794+00:00",
+      "fetched_at": "2026-11-26T21:08:56.715258+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "a03a1755eff825b663fc50c3cff2638b0fca05ea15312ce9a5024c312b1f9c40",
+      "raw_size": 690006,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-d4273e4d09fc2979.html",
+      "observed_heading": "По запросу «astra linux» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-d4273e4d09fc2979.html",
+      "snippet_sha256": "006a08ea0da04d497640c7fbf5dd2e9d9c7b3a22bdf548bc2f6d9d064bdc28d1"
+    },
+    {
+      "query_id": "q-d5d2253d26e68e50",
+      "query": "lcearswift secure email gateway",
+      "source_url": "https://store.softline.ru/search/?query=lcearswift+secure+email+gateway",
+      "request_queued_at": "2026-11-26T21:08:56.744696+00:00",
+      "fetched_at": "2026-11-26T21:09:01.139181+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "f9d07e1238a07b745e7d0835eaafed72ca9e7201e020fa881c37c5eee685ec81",
+      "raw_size": 460807,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-d5d2253d26e68e50.html",
+      "observed_heading": "По запросу «lcearswift secure email gateway» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-d5d2253d26e68e50.html",
+      "snippet_sha256": "9aca99d16a3de72c6153fb810d9a84a79c8ab2031c00b276a74e50f48c078102"
+    },
+    {
+      "query_id": "q-d6e5b2f6fc2308ad",
+      "query": "sbornik tipovykh modeley protsessov dlya organizatsiy vsekh otrasley",
+      "source_url": "https://store.softline.ru/search/?query=sbornik+tipovykh+modeley+protsessov+dlya+organizatsiy+vsekh+otrasley",
+      "request_queued_at": "2026-11-26T21:09:01.192719+00:00",
+      "fetched_at": "2026-11-26T21:09:04.524929+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "722edcc137a912b389de3b9bcd0b61e8ed979bf9dbae78a83f2a557eb5d6c641",
+      "raw_size": 437011,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-d6e5b2f6fc2308ad.html",
+      "observed_heading": "По запросу «sbornik tipovykh modeley protsessov dlya organizatsiy vsekh otrasley» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-d6e5b2f6fc2308ad.html",
+      "snippet_sha256": "77fb83eadaaa2b4dfb4a0c473f3633e711c414f42e094b5b69df5f28ee5e058c"
+    },
+    {
+      "query_id": "q-d8bdd27a9b565e92",
+      "query": "цена VirtualMetric for VMware",
+      "source_url": "https://store.softline.ru/search/?query=%D1%86%D0%B5%D0%BD%D0%B0+VirtualMetric+for+VMware",
+      "request_queued_at": "2026-11-26T21:09:04.578346+00:00",
+      "fetched_at": "2026-11-26T21:09:08.246142+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "4e5d24f18c4c03683e13cde0ad97afd6404d561895298c10d6af9805e5780524",
+      "raw_size": 449402,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-d8bdd27a9b565e92.html",
+      "observed_heading": "По запросу «цена VirtualMetric for VMware» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-d8bdd27a9b565e92.html",
+      "snippet_sha256": "087422543d695b707ff5fd40630be4367f20f89ad53222f0c1a784416b7437ca"
+    },
+    {
+      "query_id": "q-d919ae20bc8df895",
+      "query": "купить Интерактивные карты по географии. География России. 8–9 классы",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B5+%D0%BA%D0%B0%D1%80%D1%82%D1%8B+%D0%BF%D0%BE+%D0%B3%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%B8.+%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F+%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8.+8%E2%80%939+%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D1%8B",
+      "request_queued_at": "2026-11-26T21:09:08.277185+00:00",
+      "fetched_at": "2026-11-26T21:09:15.879100+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "0e88b990d9c826a358bcaea302f739f12422b91a27449bb0c7922cc658583141",
+      "raw_size": 447754,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-d919ae20bc8df895.html",
+      "observed_heading": "По запросу «купить Интерактивные карты по географии. География России. 8–9 классы» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-d919ae20bc8df895.html",
+      "snippet_sha256": "bb02f813beca6aa56a71d7ca87bcb03e2897f9b7d5aedca72bda11a639eef30f"
+    },
+    {
+      "query_id": "q-d9ad2ace018d2539",
+      "query": "цена 10-Strike LANState",
+      "source_url": "https://store.softline.ru/search/?query=%D1%86%D0%B5%D0%BD%D0%B0+10-Strike+LANState",
+      "request_queued_at": "2026-11-26T21:09:15.938751+00:00",
+      "fetched_at": "2026-11-26T21:09:19.655690+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "444bae6c8e1183e07ffdf9acd9552e3014ddf1b48164c466cf7273893728fb63",
+      "raw_size": 449260,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-d9ad2ace018d2539.html",
+      "observed_heading": "По запросу «цена 10-Strike LANState» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-d9ad2ace018d2539.html",
+      "snippet_sha256": "06bc8b1c1f6931fcebdf11f89a143a62719bee8f47738224e68c137aaaad55ca"
+    },
+    {
+      "query_id": "q-da1cb4f5f8296eca",
+      "query": "лицензия McDSP Classic Pack",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F+McDSP+Classic+Pack",
+      "request_queued_at": "2026-11-26T21:09:19.712434+00:00",
+      "fetched_at": "2026-11-26T21:09:23.122828+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "494a5ad1a5688941a0c34a0294731a3b6ab973bb6b1607dc91d9c29d05d48d38",
+      "raw_size": 436369,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-da1cb4f5f8296eca.html",
+      "observed_heading": "По запросу «лицензия McDSP Classic Pack» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-da1cb4f5f8296eca.html",
+      "snippet_sha256": "af3d87c74cd821c7317a18d96d51dd5199dba28ea2022db01d2513d36a87aa3d"
+    },
+    {
+      "query_id": "q-dc619cea645a8a8f",
+      "query": "10-ыекшлу дфтыефеу",
+      "source_url": "https://store.softline.ru/search/?query=10-%D1%8B%D0%B5%D0%BA%D1%88%D0%BB%D1%83+%D0%B4%D1%84%D1%82%D1%8B%D0%B5%D1%84%D0%B5%D1%83",
+      "request_queued_at": "2026-11-26T21:09:23.183010+00:00",
+      "fetched_at": "2026-11-26T21:09:26.944934+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "806d0dfa082d1b3abcad6e1b0ee26e5a15ad48a59866e493ac6b6f4c3f676091",
+      "raw_size": 449840,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-dc619cea645a8a8f.html",
+      "observed_heading": "По запросу «10-strike lanstate» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-dc619cea645a8a8f.html",
+      "snippet_sha256": "922fd2b12f4c597b50e2b61f260726bc761ad25c978adc7f80aee38617c31278"
+    },
+    {
+      "query_id": "q-dc7e607e3f7bf87f",
+      "query": "лицензия Astra Linux Special Edition",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F+Astra+Linux+Special+Edition",
+      "request_queued_at": "2026-11-26T21:09:27.000940+00:00",
+      "fetched_at": "2026-11-26T21:09:32.049556+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "50dc57d17c03955ea3caa7ed545c9bbe9823993fb54436da26f6f8a2d27c56c8",
+      "raw_size": 608760,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-dc7e607e3f7bf87f.html",
+      "observed_heading": "По запросу «лицензия Astra Linux Special Edition» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-dc7e607e3f7bf87f.html",
+      "snippet_sha256": "8f4e2ebba3c63a8278664ef35014bda19d32921a05f5e6e67b7ca3f141997d9b"
+    },
+    {
+      "query_id": "q-de12e5c870380a39",
+      "query": "купить 3-Heights PDF to Image Converter",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+3-Heights+PDF+to+Image+Converter",
+      "request_queued_at": "2026-11-26T21:09:32.112021+00:00",
+      "fetched_at": "2026-11-26T21:09:36.222037+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "06e702dc06c07c6024eef55db9cbca8aa4b7f723ea162681f1108887cf131f63",
+      "raw_size": 445502,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-de12e5c870380a39.html",
+      "observed_heading": "По запросу «купить 3-Heights PDF to Image Converter» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-de12e5c870380a39.html",
+      "snippet_sha256": "196edc299af9407c34b54e0dd4ae123df0207a9c934db88ff83f962cb61e08ca"
+    },
+    {
+      "query_id": "q-deb10ca9f4cf1b2c",
+      "query": "макс патрол",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BC%D0%B0%D0%BA%D1%81+%D0%BF%D0%B0%D1%82%D1%80%D0%BE%D0%BB",
+      "request_queued_at": "2026-11-26T21:09:36.244106+00:00",
+      "fetched_at": "2026-11-26T21:09:39.506382+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "6022e08550bad97057daad93017d90804714ab03c41a5b2b1f182071c64f5b14",
+      "raw_size": 433827,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-deb10ca9f4cf1b2c.html",
+      "observed_heading": "По запросу «макс патрол» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-deb10ca9f4cf1b2c.html",
+      "snippet_sha256": "bdee201acbc356ef028ee3fdebd719b61ab6b0a84909b843254e94f1dccf09ad"
+    },
+    {
+      "query_id": "q-dff3507a305b5040",
+      "query": "фыекф дштгч ызусшфд увшешщт",
+      "source_url": "https://store.softline.ru/search/?query=%D1%84%D1%8B%D0%B5%D0%BA%D1%84+%D0%B4%D1%88%D1%82%D0%B3%D1%87+%D1%8B%D0%B7%D1%83%D1%81%D1%88%D1%84%D0%B4+%D1%83%D0%B2%D1%88%D0%B5%D1%88%D1%89%D1%82",
+      "request_queued_at": "2026-11-26T21:09:39.528449+00:00",
+      "fetched_at": "2026-11-26T21:09:44.501354+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "bc33ca8241bfa0b42c703285e5f778ca90d320b82b83a78065964e3b397914a3",
+      "raw_size": 606610,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-dff3507a305b5040.html",
+      "observed_heading": "По запросу «astra linux special edition» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-dff3507a305b5040.html",
+      "snippet_sha256": "bc5d0c71c6253d582172c580dbef394fafdafb773a77679ffd7a6e35c5216eab"
+    },
+    {
+      "query_id": "q-e01278fe9a1a46b0",
+      "query": "Astra Linux Special Edition",
+      "source_url": "https://store.softline.ru/search/?query=Astra+Linux+Special+Edition",
+      "request_queued_at": "2026-11-26T21:09:44.559070+00:00",
+      "fetched_at": "2026-11-26T21:09:49.811898+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "44bf51bd04b639235513cb4d40b3fbd2560445885d38db5ac94418e34ad2ebcf",
+      "raw_size": 605050,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-e01278fe9a1a46b0.html",
+      "observed_heading": "По запросу «Astra Linux Special Edition» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-e01278fe9a1a46b0.html",
+      "snippet_sha256": "e39d008d1ce1b4ed1bfe117fb9d6e1be36652ac8c91cd4323df0e464e3991112"
+    },
+    {
+      "query_id": "q-e18dafcaa887c981",
+      "query": "цена FarStone Total Backup Recovery Server",
+      "source_url": "https://store.softline.ru/search/?query=%D1%86%D0%B5%D0%BD%D0%B0+FarStone+Total+Backup+Recovery+Server",
+      "request_queued_at": "2026-11-26T21:09:49.876113+00:00",
+      "fetched_at": "2026-11-26T21:09:53.150574+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "b92542044438d47904bf4b1271696a9498f7e4a15f2b3ecc46ab6853e5e576e9",
+      "raw_size": 438003,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-e18dafcaa887c981.html",
+      "observed_heading": "По запросу «цена FarStone Total Backup Recovery Server» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-e18dafcaa887c981.html",
+      "snippet_sha256": "8f04a8bc2c87d28cc9e1c7ee1798e6af405bfee0d677f1d994bc3f1df50d6424"
+    },
+    {
+      "query_id": "q-e33f23ea67d9cb44",
+      "query": "fkmn cthdth 11",
+      "source_url": "https://store.softline.ru/search/?query=fkmn+cthdth+11",
+      "request_queued_at": "2026-11-26T21:09:56.099914+00:00",
+      "fetched_at": "2026-11-26T21:09:59.975996+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "78ce4c976e0f92d2e600b4416947f8743178b41c2524c497e00c9b9a2e99902f",
+      "raw_size": 520401,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-e33f23ea67d9cb44.html",
+      "observed_heading": "По запросу «fkmn cthdth 11» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-e33f23ea67d9cb44.html",
+      "snippet_sha256": "b32acefe6c6a19ae87e24754aeec76bbf8b52ab287f0cc1ec5f8372d731f603b"
+    },
+    {
+      "query_id": "q-e44c08d5d92811a4",
+      "query": "купить ФотоМАСТЕР",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+%D0%A4%D0%BE%D1%82%D0%BE%D0%9C%D0%90%D0%A1%D0%A2%D0%95%D0%A0",
+      "request_queued_at": "2026-11-26T21:10:00.044519+00:00",
+      "fetched_at": "2026-11-26T21:10:03.660142+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "94d3e6c1cc115f02a877266715983c17f7a83dac96af9b3942fcf3fb686f00c8",
+      "raw_size": 436072,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-e44c08d5d92811a4.html",
+      "observed_heading": "По запросу «купить ФотоМАСТЕР» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-e44c08d5d92811a4.html",
+      "snippet_sha256": "4c8c1642f5cf66caad7b07e1d9fc2694a0f46d0632fd1124645aff7a83960b7b"
+    },
+    {
+      "query_id": "q-e4fc40c81945d702",
+      "query": "лицензия Навител Навигатор. Великобритания, Остров Мэн",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F+%D0%9D%D0%B0%D0%B2%D0%B8%D1%82%D0%B5%D0%BB+%D0%9D%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80.+%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%B1%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D1%8F%2C+%D0%9E%D1%81%D1%82%D1%80%D0%BE%D0%B2+%D0%9C%D1%8D%D0%BD",
+      "request_queued_at": "2026-11-26T21:10:03.714282+00:00",
+      "fetched_at": "2026-11-26T21:10:07.535326+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "09f91e4b0674b83b61f1189b2f9c95081ef8bad0c3a4348c938bd82d595ba3df",
+      "raw_size": 455893,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-e4fc40c81945d702.html",
+      "observed_heading": "По запросу «лицензия Навител Навигатор. Великобритания, Остров Мэн» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-e4fc40c81945d702.html",
+      "snippet_sha256": "55d089259edb192173fa97ad7095e0f9a3c9e449668fbd92485b87d8930dc0e7"
+    },
+    {
+      "query_id": "q-e5f0c97607d269bd",
+      "query": "onrman security for smb",
+      "source_url": "https://store.softline.ru/search/?query=onrman+security+for+smb",
+      "request_queued_at": "2026-11-26T21:10:07.594309+00:00",
+      "fetched_at": "2026-11-26T21:10:11.996405+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "623e68e656dc8dd30d6c8f975480bf4813a162f24789968a90f641f6937edc53",
+      "raw_size": 465742,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-e5f0c97607d269bd.html",
+      "observed_heading": "По запросу «onrman security for smb» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-e5f0c97607d269bd.html",
+      "snippet_sha256": "7e48b5aad91c39288d990da6e4ef1d2f29430d94a728441b7246e10a9bc41345"
+    },
+    {
+      "query_id": "q-e5f5bd13e85f1d56",
+      "query": "цена MicroSurvey FieldGenius 2012",
+      "source_url": "https://store.softline.ru/search/?query=%D1%86%D0%B5%D0%BD%D0%B0+MicroSurvey+FieldGenius+2012",
+      "request_queued_at": "2026-11-26T21:10:12.053922+00:00",
+      "fetched_at": "2026-11-26T21:10:15.436045+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "cfd09f1430b2937977406fa2124a6cf8ad8764982fd40124eb0547045b7775aa",
+      "raw_size": 433748,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-e5f5bd13e85f1d56.html",
+      "observed_heading": "По запросу «цена MicroSurvey FieldGenius 2012» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-e5f5bd13e85f1d56.html",
+      "snippet_sha256": "feb3b6c15d4bf68149f28285de42d0f4f2e7a141ecc673c65571fbf81ed8a277"
+    },
+    {
+      "query_id": "q-e66c28ff76e8664d",
+      "query": "мшкегфдьуекшс ащк мьцфку",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BC%D1%88%D0%BA%D0%B5%D0%B3%D1%84%D0%B4%D1%8C%D1%83%D0%B5%D0%BA%D1%88%D1%81+%D0%B0%D1%89%D0%BA+%D0%BC%D1%8C%D1%86%D1%84%D0%BA%D1%83",
+      "request_queued_at": "2026-11-26T21:10:15.491592+00:00",
+      "fetched_at": "2026-11-26T21:10:18.768807+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "8856c4e3bf80f82781976035fdf61aa34fd906205a36488fa78b0ba0e1e0c546",
+      "raw_size": 450259,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-e66c28ff76e8664d.html",
+      "observed_heading": "По запросу «virtualmetric for vmware» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-e66c28ff76e8664d.html",
+      "snippet_sha256": "525b62c79270d9f3c9f4028bb5c53aa6f849344047db02f8b48f91d1daf7c13c"
+    },
+    {
+      "query_id": "q-ea2d3191557b6e72",
+      "query": "лицензия NiceLabel PowerForms Suite",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F+NiceLabel+PowerForms+Suite",
+      "request_queued_at": "2026-11-26T21:10:21.660358+00:00",
+      "fetched_at": "2026-11-26T21:10:25.394885+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "62883ac3a8937486b8932b06909c15d7aee4e191152ab68026fbc6016b884c3e",
+      "raw_size": 437470,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-ea2d3191557b6e72.html",
+      "observed_heading": "По запросу «лицензия NiceLabel PowerForms Suite» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-ea2d3191557b6e72.html",
+      "snippet_sha256": "c3b32fede8649685932e7f59b9a46d5a7ebe6ca878e18fdaa1c353b0476388ab"
+    },
+    {
+      "query_id": "q-eaa9b10d6715dd89",
+      "query": "max patrol",
+      "source_url": "https://store.softline.ru/search/?query=max+patrol",
+      "request_queued_at": "2026-11-26T21:10:25.450077+00:00",
+      "fetched_at": "2026-11-26T21:10:28.872160+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "7f61a0883df62d63fbd1449951cce90488654333167d39e52907cae5a8edc197",
+      "raw_size": 433146,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-eaa9b10d6715dd89.html",
+      "observed_heading": "По запросу «max patrol» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-eaa9b10d6715dd89.html",
+      "snippet_sha256": "dcb7e5715716671abc130fea5d8363226becb61981c49c707e4e2f051db6efed"
+    },
+    {
+      "query_id": "q-ef74c3b648c99426",
+      "query": "alt server 11",
+      "source_url": "https://store.softline.ru/search/?query=alt+server+11",
+      "request_queued_at": "2026-11-26T21:10:28.925171+00:00",
+      "fetched_at": "2026-11-26T21:10:32.896545+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "4487e5bc7326239c7564fe98f99d766e3a1803a709d5c219391612ffc798eeb6",
+      "raw_size": 522106,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-ef74c3b648c99426.html",
+      "observed_heading": "По запросу «alt server 11» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-ef74c3b648c99426.html",
+      "snippet_sha256": "2ca2bf40db98a2f245e8d08f87bf665ad9b1ad20ff09207a904679d1a4d55f7e"
+    },
+    {
+      "query_id": "q-f15fa52172e5de93",
+      "query": "yfdbntk yfdbufnjh. dtkbrj,hbnfybz, jcnhjd v'y",
+      "source_url": "https://store.softline.ru/search/?query=yfdbntk+yfdbufnjh.+dtkbrj%2Chbnfybz%2C+jcnhjd+v%27y",
+      "request_queued_at": "2026-11-26T21:10:32.927260+00:00",
+      "fetched_at": "2026-11-26T21:10:37.359734+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "2f23be3dd77302978cdb42ab2b34903d149da783d03f79bd50ec62219a87aa1a",
+      "raw_size": 468386,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-f15fa52172e5de93.html",
+      "observed_heading": "По запросу «yfdbntk yfdbufnjh. dtkbrj,hbnfybz, jcnhjd v'y» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-f15fa52172e5de93.html",
+      "snippet_sha256": "10975ff4bf3b697d6977b5c1cea835737b220bc9af59aa785e9b4f53e3f9e0d1"
+    },
+    {
+      "query_id": "q-f24d9b988cee7126",
+      "query": "FarStone Total Backup Recovery Server",
+      "source_url": "https://store.softline.ru/search/?query=FarStone+Total+Backup+Recovery+Server",
+      "request_queued_at": "2026-11-26T21:10:37.459416+00:00",
+      "fetched_at": "2026-11-26T21:10:40.701568+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "f413f733c02880bffa0f70bf0ebe6fc4b7bb608b004bd322bb9e788ea7fd9bd6",
+      "raw_size": 438208,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-f24d9b988cee7126.html",
+      "observed_heading": "По запросу «FarStone Total Backup Recovery Server» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-f24d9b988cee7126.html",
+      "snippet_sha256": "2972595746ac4f99e015771dfb9289b1e4dc8445e94af98aec9cabfc41f5c6ce"
+    },
+    {
+      "query_id": "q-f31c21b57dac17e9",
+      "query": "офтомастер",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BE%D1%84%D1%82%D0%BE%D0%BC%D0%B0%D1%81%D1%82%D0%B5%D1%80",
+      "request_queued_at": "2026-11-26T21:10:43.659419+00:00",
+      "fetched_at": "2026-11-26T21:10:47.868075+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "e87aed364af5da9f3037823fbefedfd52685e0ed4136ae1b2748a3493f41865d",
+      "raw_size": 466742,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-f31c21b57dac17e9.html",
+      "observed_heading": "По запросу «офтомастер» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-f31c21b57dac17e9.html",
+      "snippet_sha256": "edfefc7388e8663e35c0653a71024b7704413b72ff2824a8baa09d156d3e984c"
+    },
+    {
+      "query_id": "q-f3edcd9858f11c14",
+      "query": "купить ItHelper версия Optimizer для бизнеса",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+ItHelper+%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F+Optimizer+%D0%B4%D0%BB%D1%8F+%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0",
+      "request_queued_at": "2026-11-26T21:10:47.891452+00:00",
+      "fetched_at": "2026-11-26T21:10:51.464812+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "368f6a7904f945ad059e7ae094f0d13c56f74ef280cf5555d45a299d6966120e",
+      "raw_size": 438383,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-f3edcd9858f11c14.html",
+      "observed_heading": "По запросу «купить ItHelper версия Optimizer для бизнеса» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-f3edcd9858f11c14.html",
+      "snippet_sha256": "e0dd36d58169016b13e0ed1c475b1f03cf75d469d072c8fb0796983f494f55cf"
+    },
+    {
+      "query_id": "q-f585ff574d9123bc",
+      "query": "Навител Навигатор. Великобритания, Остров Мэн",
+      "source_url": "https://store.softline.ru/search/?query=%D0%9D%D0%B0%D0%B2%D0%B8%D1%82%D0%B5%D0%BB+%D0%9D%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80.+%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%B1%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D1%8F%2C+%D0%9E%D1%81%D1%82%D1%80%D0%BE%D0%B2+%D0%9C%D1%8D%D0%BD",
+      "request_queued_at": "2026-11-26T21:10:51.521957+00:00",
+      "fetched_at": "2026-11-26T21:10:55.469230+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "451b3b8bfa7c3f89230b37043737ef0b89ec8dbac09c96037b1aacf74ab604cf",
+      "raw_size": 455312,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-f585ff574d9123bc.html",
+      "observed_heading": "По запросу «Навител Навигатор. Великобритания, Остров Мэн» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-f585ff574d9123bc.html",
+      "snippet_sha256": "f4cfe20df07c80a38c9160a3c6c9e99655f9ade2aca51ada013d1064c6c7fb39"
+    },
+    {
+      "query_id": "q-f7f4d025780ad53b",
+      "query": "купить Альт Сервер 11",
+      "source_url": "https://store.softline.ru/search/?query=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+%D0%90%D0%BB%D1%8C%D1%82+%D0%A1%D0%B5%D1%80%D0%B2%D0%B5%D1%80+11",
+      "request_queued_at": "2026-11-26T21:10:55.506946+00:00",
+      "fetched_at": "2026-11-26T21:10:59.695324+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "b9622acc2a2a0fed0fe1eb9792fdccc4e6176712da7de3295f05ed44352b4b58",
+      "raw_size": 586941,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-f7f4d025780ad53b.html",
+      "observed_heading": "По запросу «купить Альт Сервер 11» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-f7f4d025780ad53b.html",
+      "snippet_sha256": "7006423de4f5ae24769617e570a6f478c45a8939bcfc25f0984868e7528c3e84"
+    },
+    {
+      "query_id": "q-faa2a1bdca831afa",
+      "query": "астра линукс",
+      "source_url": "https://store.softline.ru/search/?query=%D0%B0%D1%81%D1%82%D1%80%D0%B0+%D0%BB%D0%B8%D0%BD%D1%83%D0%BA%D1%81",
+      "request_queued_at": "2026-11-26T21:10:59.756050+00:00",
+      "fetched_at": "2026-11-26T21:11:04.532653+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "8c06db56b3f9821af3dff405738e2f5b47f10e25f49b72a7c162044368b595da",
+      "raw_size": 574648,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-faa2a1bdca831afa.html",
+      "observed_heading": "По запросу «астра линукс» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-faa2a1bdca831afa.html",
+      "snippet_sha256": "d4df5b65fb4202d6d965b31fab94163a51f88bd9a4ced8ea4c50a3933c80ccbe"
+    },
+    {
+      "query_id": "q-fda9ace6f82149c9",
+      "query": "цена Clearswift SECURE Email Gateway",
+      "source_url": "https://store.softline.ru/search/?query=%D1%86%D0%B5%D0%BD%D0%B0+Clearswift+SECURE+Email+Gateway",
+      "request_queued_at": "2026-11-26T21:11:04.587443+00:00",
+      "fetched_at": "2026-11-26T21:11:08.173159+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 200,
+      "sha256": "5853c48f8e7bfc02a9e7599d0a32a15a58673fcd33ccb7cbea5aeaf80d1c613b",
+      "raw_size": 445196,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-fda9ace6f82149c9.html",
+      "observed_heading": "По запросу «цена Clearswift SECURE Email Gateway» найдено",
+      "snippet_path": "tests/fixtures/genuine_site/rankings/q-fda9ace6f82149c9.html",
+      "snippet_sha256": "1716faa3334d875d2ef7da7d6dafb8acd10ab21e9d2455149ca25fde49497812"
+    }
+  ],
+  "unavailable_redirects": [
+    {
+      "query_id": "q-0172003f0acaa732",
+      "query": "Инфокрафт: Расчет квартплаты",
+      "source_url": "https://store.softline.ru/search/?query=%D0%98%D0%BD%D1%84%D0%BE%D0%BA%D1%80%D0%B0%D1%84%D1%82%3A+%D0%A0%D0%B0%D1%81%D1%87%D0%B5%D1%82+%D0%BA%D0%B2%D0%B0%D1%80%D1%82%D0%BF%D0%BB%D0%B0%D1%82%D1%8B",
+      "request_queued_at": "2026-11-26T20:58:14.086209+00:00",
+      "fetched_at": "2026-11-26T20:58:16.975085+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 302,
+      "sha256": "42d222ecd5fef685b9c87cdab57a9977577e4b53da85ba4c6f7833c0fe426dd8",
+      "raw_size": 1214,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-0172003f0acaa732.html",
+      "location": "https://store.softline.ru/infocraft/infokraft-raschet-kvartplatyi/?exact_match_request=%D0%98%D0%BD%D1%84%D0%BE%D0%BA%D1%80%D0%B0%D1%84%D1%82%3A+%D0%A0%D0%B0%D1%81%D1%87%D0%B5%D1%82+%D0%BA%D0%B2%D0%B0%D1%80%D1%82%D0%BF%D0%BB%D0%B0%D1%82%D1%8B",
+      "reason": "exact_product_redirect"
+    },
+    {
+      "query_id": "q-0cacc7b359174e9b",
+      "query": "Сборник типовых моделей процессов для организаций всех отраслей",
+      "source_url": "https://store.softline.ru/search/?query=%D0%A1%D0%B1%D0%BE%D1%80%D0%BD%D0%B8%D0%BA+%D1%82%D0%B8%D0%BF%D0%BE%D0%B2%D1%8B%D1%85+%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D0%B5%D0%B9+%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%BE%D0%B2+%D0%B4%D0%BB%D1%8F+%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B9+%D0%B2%D1%81%D0%B5%D1%85+%D0%BE%D1%82%D1%80%D0%B0%D1%81%D0%BB%D0%B5%D0%B9",
+      "request_queued_at": "2026-11-26T21:00:12.926080+00:00",
+      "fetched_at": "2026-11-26T21:00:15.885891+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 302,
+      "sha256": "cc3b05c6e5dcbef5fb6d011845a3d35c43e0e4bfd311f5e00563e39693a3be68",
+      "raw_size": 1978,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-0cacc7b359174e9b.html",
+      "location": "https://store.softline.ru/tehnologii-upravleniya-i-razvitiya/-456108/?exact_match_request=%D0%A1%D0%B1%D0%BE%D1%80%D0%BD%D0%B8%D0%BA+%D1%82%D0%B8%D0%BF%D0%BE%D0%B2%D1%8B%D1%85+%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D0%B5%D0%B9+%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%BE%D0%B2+%D0%B4%D0%BB%D1%8F+%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B9+%D0%B2%D1%81%D0%B5%D1%85+%D0%BE%D1%82%D1%80%D0%B0%D1%81%D0%BB%D0%B5%D0%B9",
+      "reason": "exact_product_redirect"
+    },
+    {
+      "query_id": "q-231810a9d0b178f8",
+      "query": "MaxPatrol Endpoint Protection Platform",
+      "source_url": "https://store.softline.ru/search/?query=MaxPatrol+Endpoint+Protection+Platform",
+      "request_queued_at": "2026-11-26T21:01:27.569593+00:00",
+      "fetched_at": "2026-11-26T21:01:30.930951+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 302,
+      "sha256": "54154f5d3b7eefbfee4c494c19a7299e7bff4ac44ad803b63c7a08b58836870c",
+      "raw_size": 830,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-231810a9d0b178f8.html",
+      "location": "https://store.softline.ru/positive-technologies/maxpatrol-endpoint-protection-platform/?exact_match_request=MaxPatrol+Endpoint+Protection+Platform",
+      "reason": "exact_product_redirect"
+    },
+    {
+      "query_id": "q-42c7514d326e397e",
+      "query": "Norman Security for SMB",
+      "source_url": "https://store.softline.ru/search/?query=Norman+Security+for+SMB",
+      "request_queued_at": "2026-11-26T21:02:28.631547+00:00",
+      "fetched_at": "2026-11-26T21:02:31.610771+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 302,
+      "sha256": "c0a451995499567804ff186bbbda8e67777731a3c31c766af1a99d0e816a8f70",
+      "raw_size": 650,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-42c7514d326e397e.html",
+      "location": "https://store.softline.ru/norman/norman-security-for-smb/?exact_match_request=Norman+Security+for+SMB",
+      "reason": "exact_product_redirect"
+    },
+    {
+      "query_id": "q-4953a04d12ad3842",
+      "query": "ImagePrinter Pro",
+      "source_url": "https://store.softline.ru/search/?query=ImagePrinter+Pro",
+      "request_queued_at": "2026-11-26T21:02:39.296311+00:00",
+      "fetched_at": "2026-11-26T21:02:42.122669+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 302,
+      "sha256": "d59ade698c403e2077b6262a66d353f60eb7414cf9815c2396b9f2642a250225",
+      "raw_size": 618,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-4953a04d12ad3842.html",
+      "location": "https://store.softline.ru/codeindustry/imageprinter-pro/?exact_match_request=ImagePrinter+Pro",
+      "reason": "exact_product_redirect"
+    },
+    {
+      "query_id": "q-4b2f81b578a7779c",
+      "query": "Visual Paradigm Animated Explainer",
+      "source_url": "https://store.softline.ru/search/?query=Visual+Paradigm+Animated+Explainer",
+      "request_queued_at": "2026-11-26T21:02:49.415594+00:00",
+      "fetched_at": "2026-11-26T21:02:52.557569+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 302,
+      "sha256": "2381a3a2c72fb7faf6204a152da096ee0bd099eea2b0ea85c8734ef96f4698e9",
+      "raw_size": 770,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-4b2f81b578a7779c.html",
+      "location": "https://store.softline.ru/visual-paradigm/isual-paradigm-animated-explainer/?exact_match_request=Visual+Paradigm+Animated+Explainer",
+      "reason": "exact_product_redirect"
+    },
+    {
+      "query_id": "q-562d929e822b55fa",
+      "query": "Альт-Инвест Сумм 7",
+      "source_url": "https://store.softline.ru/search/?query=%D0%90%D0%BB%D1%8C%D1%82-%D0%98%D0%BD%D0%B2%D0%B5%D1%81%D1%82+%D0%A1%D1%83%D0%BC%D0%BC+7",
+      "request_queued_at": "2026-11-26T21:03:19.002210+00:00",
+      "fetched_at": "2026-11-26T21:03:21.859890+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 302,
+      "sha256": "de783e7ea0bf33157125494e4188ce896f1307c1351e2ebfcbc04038b8f88ed6",
+      "raw_size": 894,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-562d929e822b55fa.html",
+      "location": "https://store.softline.ru/alt-invest/alt-invest-summ/?exact_match_request=%D0%90%D0%BB%D1%8C%D1%82-%D0%98%D0%BD%D0%B2%D0%B5%D1%81%D1%82+%D0%A1%D1%83%D0%BC%D0%BC+7",
+      "reason": "exact_product_redirect"
+    },
+    {
+      "query_id": "q-72e6088677863c46",
+      "query": "CSoft Spotlight Pro",
+      "source_url": "https://store.softline.ru/search/?query=CSoft+Spotlight+Pro",
+      "request_queued_at": "2026-11-26T21:04:45.339145+00:00",
+      "fetched_at": "2026-11-26T21:04:48.157198+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 302,
+      "sha256": "4a5d31ef10fd091837c000395f12a1b4bb61072692e313667a8fa40ea64d4570",
+      "raw_size": 662,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-72e6088677863c46.html",
+      "location": "https://store.softline.ru/csoft-development/csoft-spotlight-pro/?exact_match_request=CSoft+Spotlight+Pro",
+      "reason": "exact_product_redirect"
+    },
+    {
+      "query_id": "q-8b20d53919cb8df6",
+      "query": "Open iT LicenseOptimizer",
+      "source_url": "https://store.softline.ru/search/?query=Open+iT+LicenseOptimizer",
+      "request_queued_at": "2026-11-26T21:05:52.775202+00:00",
+      "fetched_at": "2026-11-26T21:05:55.563887+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 302,
+      "sha256": "725756e201883cd595e0bf867bb2e602ed586838e7f2ef54ee51a9f2db093772",
+      "raw_size": 658,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-8b20d53919cb8df6.html",
+      "location": "https://store.softline.ru/openit/open-it-licenseoptimizer/?exact_match_request=Open+iT+LicenseOptimizer",
+      "reason": "exact_product_redirect"
+    },
+    {
+      "query_id": "q-9ba0b0bc45f5c604",
+      "query": "ФотоМАСТЕР",
+      "source_url": "https://store.softline.ru/search/?query=%D0%A4%D0%BE%D1%82%D0%BE%D0%9C%D0%90%D0%A1%D0%A2%D0%95%D0%A0",
+      "request_queued_at": "2026-11-26T21:06:49.452519+00:00",
+      "fetched_at": "2026-11-26T21:06:52.230529+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 302,
+      "sha256": "b79714d22948e45c52556e9c938fe246030084f3b93b54cf0704aeefa3470d65",
+      "raw_size": 770,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-9ba0b0bc45f5c604.html",
+      "location": "https://store.softline.ru/ams-software/fotomaster/?exact_match_request=%D0%A4%D0%BE%D1%82%D0%BE%D0%9C%D0%90%D0%A1%D0%A2%D0%95%D0%A0",
+      "reason": "exact_product_redirect"
+    },
+    {
+      "query_id": "q-ab541201e043cace",
+      "query": "McDSP Classic Pack",
+      "source_url": "https://store.softline.ru/search/?query=McDSP+Classic+Pack",
+      "request_queued_at": "2026-11-26T21:07:25.561532+00:00",
+      "fetched_at": "2026-11-26T21:07:28.383714+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 302,
+      "sha256": "60b4b5f1e957303f17796308b704af46850170c0db2580607a0232599122a18e",
+      "raw_size": 606,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-ab541201e043cace.html",
+      "location": "https://store.softline.ru/mcdsp/mcdsp-classic-pack/?exact_match_request=McDSP+Classic+Pack",
+      "reason": "exact_product_redirect"
+    },
+    {
+      "query_id": "q-e277581a8fd60aa4",
+      "query": "Zoho ManageEngine CloudDNS",
+      "source_url": "https://store.softline.ru/search/?query=Zoho+ManageEngine+CloudDNS",
+      "request_queued_at": "2026-11-26T21:09:53.171189+00:00",
+      "fetched_at": "2026-11-26T21:09:56.097810+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 302,
+      "sha256": "76eac29e244cab01777e242ff39035c7ecf65205282020bdbee2874c880bdc45",
+      "raw_size": 666,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-e277581a8fd60aa4.html",
+      "location": "https://store.softline.ru/zoho/zoho-manageengine-clouddns/?exact_match_request=Zoho+ManageEngine+CloudDNS",
+      "reason": "exact_product_redirect"
+    },
+    {
+      "query_id": "q-e901ff3a4e775af5",
+      "query": "MicroSurvey FieldGenius 2012",
+      "source_url": "https://store.softline.ru/search/?query=MicroSurvey+FieldGenius+2012",
+      "request_queued_at": "2026-11-26T21:10:18.826124+00:00",
+      "fetched_at": "2026-11-26T21:10:21.657892+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 302,
+      "sha256": "4aaf365b88bfe17057bbdde8b9d432d0873e9cf37933f46112f033b8e56162f1",
+      "raw_size": 710,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-e901ff3a4e775af5.html",
+      "location": "https://store.softline.ru/microsurvey/microsurvey-fieldgenius-2012/?exact_match_request=MicroSurvey+FieldGenius+2012",
+      "reason": "exact_product_redirect"
+    },
+    {
+      "query_id": "q-f25f6e40e3bcd731",
+      "query": "ItHelper версия Optimizer для бизнеса",
+      "source_url": "https://store.softline.ru/search/?query=ItHelper+%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F+Optimizer+%D0%B4%D0%BB%D1%8F+%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0",
+      "request_queued_at": "2026-11-26T21:10:40.752942+00:00",
+      "fetched_at": "2026-11-26T21:10:43.656438+00:00",
+      "saved_by": "agent:A-1355",
+      "http_status": 302,
+      "sha256": "00e972cebb17fa4457290de18b9dbd56855ea383bbc7b564a50c487663772ae1",
+      "raw_size": 1114,
+      "original_path": "data/baseline/authorized-A1355/cohort/q-f25f6e40e3bcd731.html",
+      "location": "https://store.softline.ru/softprogramm/ithelper-versiia-optimizer-dlia-biznesa/?exact_match_request=ItHelper+%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F+Optimizer+%D0%B4%D0%BB%D1%8F+%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0",
+      "reason": "exact_product_redirect"
+    }
+  ],
+  "available_distinct_test_queries": 155,
+  "mapped_rows": 541,
+  "unmapped_rows": 24,
+  "note": "Final authorized automated imports preserve actual robots disallow. Import raw SHA covers the complete original HTTP response bytes, also retained per query. Reviewed parser reproduced every row from complete original response bytes. Historical offline-import drafts remain unchanged under data/baseline/authorized-A1355.",
+  "mapping_audit": {
+    "salutejazz": [
+      "group:405419"
+    ],
+    "сетевое хранилище qnap 12 disks ts-1232pxu": [
+      "url:https://store.softline.ru/qnap/ts-1232pxu-rp-4g-335574/"
+    ],
+    "microsoft® modern wireless headset black for bsnss": [
+      "url:https://store.softline.ru/microsoft/8js-00013-358888/"
+    ],
+    "sberjazz": [
+      "group:340554"
+    ],
+    "пк sl 2487": [
+      "url:https://store.softline.ru/slcomputers/sl-2487-459534/"
+    ],
+    "3-heights image to pdf converter": [
+      "group:25316"
+    ],
+    "3-heights pdf to image converter": [
+      "group:25320"
+    ],
+    "3-heights pdf prep tool suite": [
+      "group:25312"
+    ],
+    "сборник типовых моделей процессов для организаций всех отраслей": [
+      "group:377158"
+    ],
+    "сборник стратегий развития организаций (для всех отраслей)": [
+      "group:440880"
+    ],
+    "nicelabel powerforms suite": [
+      "group:127446"
+    ],
+    "nicelabel designers": [
+      "group:127444"
+    ],
+    "nicelabel lms": [
+      "group:127445"
+    ],
+    "autodesk powershape": [
+      "group:289540"
+    ],
+    "autodesk powerinspect": [
+      "group:289393"
+    ],
+    "ithelper версия optimizer для бизнеса": [
+      "group:443561"
+    ],
+    "10-strike lanstate": [
+      "group:48016"
+    ],
+    "10-strike lanstate pro": [
+      "group:48060"
+    ],
+    "«10-страйк: полный набор программ администратора»": [
+      "group:48068"
+    ],
+    "lr-link dac 10gb sfp+, 5m": [
+      "url:https://store.softline.ru/lr-link/sfp-dac-5m-520286/"
+    ],
+    "clearswift secure encryption portal": [
+      "group:19859"
+    ],
+    "clearswift secure email gateway": [
+      "group:19458"
+    ],
+    "clearswift mobile personal message manager": [
+      "group:19882"
+    ],
+    "zoho manageengine clouddns": [
+      "group:441358"
+    ],
+    "программа криптопро csp 5.0": [
+      "group:22268"
+    ],
+    "astra linux special edition": [
+      "group:121231"
+    ],
+    "гис панорама мини": [
+      "group:5758"
+    ],
+    "профессиональная гис «панорама»": [
+      "group:5673"
+    ],
+    "granulex viewer": [
+      "group:413991"
+    ],
+    "astra cloud platform": [
+      "group:393657"
+    ],
+    "astra monitoring": [
+      "group:384577"
+    ],
+    "панорама gis webserver": [
+      "group:5729"
+    ],
+    "astra automation": [
+      "group:397827"
+    ],
+    "панорама гис оператор": [
+      "group:5742"
+    ],
+    "softalk mail server": [
+      "group:64356"
+    ],
+    "aggregate": [
+      "group:112605"
+    ],
+    "uranium backup": [
+      "group:54520"
+    ],
+    "teechart vcl/fmx": [
+      "group:20011"
+    ],
+    "indoor radioplanner": [
+      "group:299129"
+    ],
+    "maxpatrol endpoint protection platform": [
+      "group:437421"
+    ],
+    "фотомастер": [
+      "group:304406"
+    ],
+    "навител навигатор. великобритания, остров мэн": [
+      "group:308255"
+    ],
+    "навител навигатор. европа и россия": [
+      "group:307637"
+    ],
+    "навител навигатор. западная европа": [
+      "group:308258"
+    ],
+    "навител навигатор. европа": [
+      "group:307649"
+    ],
+    "microsurvey fieldgenius 2012": [
+      "group:48557"
+    ],
+    "infragistics asp.net 17.2": [
+      "group:14298"
+    ],
+    "infragistics wpf 17.2": [
+      "group:14344"
+    ],
+    "infragistics ignite ui 17.2": [
+      "group:14274"
+    ],
+    "infragistics windows forms 17.2": [
+      "group:14321"
+    ],
+    "dr.web desktop security suite": [
+      "group:4069"
+    ],
+    "kaspersky endpoint security для бизнеса стандартный": [
+      "group:3953"
+    ],
+    "kaspersky endpoint security cloud": [
+      "group:4052"
+    ],
+    "kaspersky total security для бизнеса": [
+      "group:3971"
+    ],
+    "kaspersky small office security": [
+      "group:3761"
+    ],
+    "kaspersky premium + who calls": [
+      "group:341274"
+    ],
+    "kaspersky security для почтовых серверов": [
+      "group:3707"
+    ],
+    "kaspersky standard": [
+      "group:341252"
+    ],
+    "kaspersky security для систем хранения данных": [
+      "group:3804"
+    ],
+    "kaspersky endpoint security для бизнеса расширенный плюс": [
+      "group:419620"
+    ],
+    "csoft spotlight pro": [
+      "group:57254"
+    ],
+    "imageprinter pro": [
+      "group:419167"
+    ],
+    "hp inc. color laserjet pro m454dw": [
+      "url:https://store.softline.ru/hp/w1y45a-423635/"
+    ],
+    "mailganer": [
+      "group:308172"
+    ],
+    "idprt assy: ik4 printhead 300 dpi": [
+      "url:https://store.softline.ru/idprt/101000092-494147/"
+    ],
+    "printstore pro": [
+      "group:114850"
+    ],
+    "альт-инвест сумм 7": [
+      "group:11554"
+    ],
+    "«альт домен»": [
+      "group:387995"
+    ],
+    "альт сервер 11": [
+      "group:408335"
+    ],
+    "альт домен 11": [
+      "group:408092"
+    ],
+    "гис сервер": [
+      "group:396089"
+    ],
+    "альт сп 10": [
+      "group:388019"
+    ],
+    "mdaemon messaging server": [
+      "group:16940"
+    ],
+    "security gateway for email servers": [
+      "group:17016"
+    ],
+    "altova diffdog 2026": [
+      "group:417845"
+    ],
+    "virtualmetric for bare metal": [
+      "group:106990"
+    ],
+    "virtualmetric for vmware": [
+      "group:107026"
+    ],
+    "virtualmetric for internet information server (iis)": [
+      "group:107008"
+    ],
+    "virtualmetric for hyper-v": [
+      "group:106999"
+    ],
+    "virtualmetric for sql": [
+      "group:107017"
+    ],
+    "csoft spotlight": [
+      "group:57098"
+    ],
+    "genarts silhouette": [
+      "group:240580"
+    ],
+    "сканер colortrac smartlf sg 36m": [
+      "url:https://store.softline.ru/colortrac/01j004-322032/"
+    ],
+    "сотбит: маркетплейс": [
+      "group:401439"
+    ],
+    "инфокрафт: расчет квартплаты": [
+      "group:52273"
+    ],
+    "навител навигатор. иберия": [
+      "group:308259"
+    ],
+    "навител навигатор. мальдивы": [
+      "group:313125"
+    ],
+    "open it licenseoptimizer": [
+      "group:47127"
+    ],
+    "open it licenseanalyzer": [
+      "group:47094"
+    ],
+    "eltima flash optimizer": [
+      "group:45441"
+    ],
+    "ithelper версия optimizer с gpt": [
+      "group:443536"
+    ],
+    "visual paradigm animated explainer": [
+      "group:365026"
+    ],
+    "idprt assy: iq4 203dpi iq4l printhead": [
+      "url:https://store.softline.ru/idprt/101000599-530025/"
+    ],
+    "idprt assy: ix6p printhead 300dpi": [
+      "url:https://store.softline.ru/idprt/100700430-494148/"
+    ],
+    "блок питания qtech qsw-m-6300-pwr 150w": [
+      "url:https://store.softline.ru/qtech/qsw-m-6300-pwr-435577/"
+    ],
+    "idprt assy: ix6p printhead 200dpi": [
+      "url:https://store.softline.ru/idprt/100700429-494149/"
+    ],
+    "idprt assy: ix4e, ix4p platen roller pn 510201683": [
+      "url:https://store.softline.ru/idprt/510201683-541854/"
+    ],
+    "farstone total backup recovery server": [
+      "group:21404"
+    ],
+    "farstone total backup recovery server for linux": [
+      "group:21432"
+    ],
+    "farstone total backup recovery workstation": [
+      "group:21399"
+    ],
+    "farstone total backup recovery storage edition": [
+      "group:21418"
+    ],
+    "farstone totalrecovery pro": [
+      "group:21413"
+    ],
+    "norman endpoint protection": [
+      "group:39340"
+    ],
+    "symantec endpoint protection": [
+      "group:3620"
+    ],
+    "symantec endpoint security enterprise": [
+      "group:262413"
+    ],
+    "f-secure elements endpoint protection": [
+      "group:280392"
+    ],
+    "интерактивные карты по географии. география россии. 8–9 классы": [
+      "group:195865"
+    ],
+    "интерактивные карты. история россии. 6-9 классы": [
+      "group:193598"
+    ],
+    "наглядная география. география россии. 8-9 классы": [
+      "group:195011"
+    ],
+    "интерактивные карты. начальный курс географии. 5–6 классы": [
+      "group:196257"
+    ],
+    "интерактивные карты. экономическая и социальная география мира. 10 класс": [
+      "group:196260"
+    ],
+    "norman security for smb": [
+      "group:39776"
+    ],
+    "3-heights document converter": [
+      "group:25351"
+    ],
+    "3-heights pdf to pdf/a converter": [
+      "group:25347"
+    ],
+    "3-heights pdf optimizer": [
+      "group:25324"
+    ],
+    "ald pro": [
+      "group:287015"
+    ],
+    "rubackup oneclick": [
+      "group:406074"
+    ],
+    "панорама гис конструктор": [
+      "group:5695"
+    ],
+    "tantor": [
+      "group:342351"
+    ],
+    "gis webservice special edition": [
+      "group:395695"
+    ],
+    "zoho manageengine ddi central": [
+      "group:383449"
+    ],
+    "zoho manageengine opmanager": [
+      "group:48775"
+    ],
+    "zoho manageengine servicedesk plus": [
+      "group:252513"
+    ],
+    "zoho manageengine cloud security plus": [
+      "group:244104"
+    ],
+    "gigaset desk600 black": [
+      "url:https://store.softline.ru/gigaset/s30350-h224-r101-489833/"
+    ],
+    "узел закрепления/ fixing assembly": [
+      "url:https://store.softline.ru/canon/fm2-h613-462234/"
+    ],
+    "датчик powercom (battery compesation kit)": [
+      "url:https://store.softline.ru/powercom/battery-compesation-kit-428494/"
+    ],
+    "вал переноса/ roller, transfer": [
+      "url:https://store.softline.ru/canon/fe2-r768-501084/"
+    ],
+    "gigaset da180 sys rus": [
+      "url:https://store.softline.ru/gigaset/s30054-s6535-s301-509112/"
+    ],
+    "точка доступа mikrotik rbmapl-2nd": [
+      "url:https://store.softline.ru/mikrotik/rbmapl-2nd-267842/"
+    ],
+    "точка доступа d-link dap-300p": [
+      "url:https://store.softline.ru/d-link/dap-300p-a1a-409428/"
+    ],
+    "точка доступа tp-link cpe220": [
+      "url:https://store.softline.ru/tp-link/cpe220-85945/"
+    ],
+    "точка доступа tp-link deco m4": [
+      "url:https://store.softline.ru/tp-link/deco-m4-2-pack-233435/"
+    ],
+    "точка доступа tp-link eap225-outdoor": [
+      "url:https://store.softline.ru/tp-link/eap225-outdoor-233445/"
+    ],
+    "точка доступа tp-link cpe210": [
+      "url:https://store.softline.ru/tp-link/cpe210-85944/"
+    ],
+    "точка доступа sofinet sfn320i-ap": [
+      "url:https://store.softline.ru/sofinet/sfn320i-ap-473129/"
+    ],
+    "точка доступа tp-link cpe510": [
+      "url:https://store.softline.ru/tp-link/cpe510-85943/"
+    ],
+    "точка доступа/ zyxel wi-fi 7 access point zyxel nebulaflex nwa30be, 802.11be (be5100), mu-mimo 2x2+2x2, fixed antennas, 1xlan 2.5ge, w/o support 802.1x and captive portal, only dc power (incl. psu)": [],
+    "точка доступа mikrotik capgi-5haxd2haxd&eg12-ea": [],
+    "госjava": [
+      "group:332565"
+    ],
+    "promt neural translation server": [
+      "group:286695"
+    ],
+    "contentreader pdf 16 standard": [
+      "group:433206"
+    ],
+    "mcdsp classic pack": [
+      "group:44742"
+    ],
+    "mcdsp retro pack": [
+      "group:44751"
+    ],
+    "mcdsp everything pack": [
+      "group:44770"
+    ],
+    "mcdsp emerald pack": [
+      "group:44732"
+    ],
+    "mcdsp live pack": [
+      "group:44760"
+    ],
+    "altium designer 2021": [
+      "group:41607"
+    ],
+    "clouden": [
+      "group:446661"
+    ],
+    "altova xmlspy 2026": [
+      "group:10914"
+    ],
+    "эшелон «сканер-вс»": [
+      "group:46421"
+    ],
+    "курс администрирование ос astra linux special edition 1.7": [],
+    "astra linux обучающие курсы": [],
+    "коммутатор origo os1105": [
+      "url:https://store.softline.ru/origo/os1105-a1a-515464/"
+    ],
+    "коммутатор d-link dgs-1100-05pd": [
+      "url:https://store.softline.ru/d-link/dgs-1100-05pdv2-a1a-376282/"
+    ],
+    "коммутатор tp-link tl-sg108e": [
+      "url:https://store.softline.ru/tp-link/tl-sg108e-85514/"
+    ],
+    "коммутатор d-link dgs-1100-10": [
+      "url:https://store.softline.ru/d-link/dgs-1100-10-me-a2a-409128/"
+    ],
+    "коммутатор tp-link tl-sf1024": [
+      "url:https://store.softline.ru/tp-link/tl-sf1024-85471/"
+    ],
+    "коммутатор d-link dgs-1250-28x": [
+      "url:https://store.softline.ru/d-link/dgs-1250-28x-a1a-409131/"
+    ],
+    "коммутатор sofinet sfn3600": [
+      "url:https://store.softline.ru/sofinet/sfn3600-24p6x-2ac-472934/",
+      "url:https://store.softline.ru/sofinet/sfn3600-24p6x-473123/",
+      "url:https://store.softline.ru/sofinet/sfn3600-24s4x-2ac-472941/",
+      "url:https://store.softline.ru/sofinet/sfn3600-24s4x-472942/",
+      "url:https://store.softline.ru/sofinet/sfn3600-24t6x-2ac-472939/",
+      "url:https://store.softline.ru/sofinet/sfn3600-24t6x-472940/",
+      "url:https://store.softline.ru/sofinet/sfn3600-48p6x-2ac-472937/",
+      "url:https://store.softline.ru/sofinet/sfn3600-48p6x-472938/",
+      "url:https://store.softline.ru/sofinet/sfn3600-48t6x-2ac-472935/",
+      "url:https://store.softline.ru/sofinet/sfn3600-48t6x-472936/"
+    ],
+    "коммутатор d-link dgs-1008a": [
+      "url:https://store.softline.ru/d-link/dgs-1008a-f1a-409126/"
+    ],
+    "коммутатор osnovo sw-72402/l2": [
+      "url:https://store.softline.ru/osnovo/sw-72402-l2-406509/"
+    ],
+    "коммутатор sofinet sfn3300": [
+      "url:https://store.softline.ru/sofinet/sfn3300-24p4x-2ac-472932/",
+      "url:https://store.softline.ru/sofinet/sfn3300-24p4x-472933/",
+      "url:https://store.softline.ru/sofinet/sfn3300-24t4x-2ac-472930/",
+      "url:https://store.softline.ru/sofinet/sfn3300-24t4x-472931/",
+      "url:https://store.softline.ru/sofinet/sfn3300-48p4x-2ac-472924/",
+      "url:https://store.softline.ru/sofinet/sfn3300-48p4x-2ac-h-472921/",
+      "url:https://store.softline.ru/sofinet/sfn3300-48p4x-472929/",
+      "url:https://store.softline.ru/sofinet/sfn3300-48t4x-2ac-472919/",
+      "url:https://store.softline.ru/sofinet/sfn3300-48t4x-472925/"
+    ],
+    "альт-инвест": [
+      "group:11536"
+    ],
+    "альт-финансы сумм 2": [
+      "group:11542"
+    ],
+    "скат dpi": [
+      "group:67280"
+    ],
+    "timberlake stamp": [
+      "group:17657"
+    ],
+    "ithelper версия optimizer": [
+      "group:443533"
+    ],
+    "tripwire file integrity manager": [
+      "group:184023"
+    ],
+    "коммутатор planet igs-5225-8p2s2x": [
+      "url:https://store.softline.ru/planet/igs-5225-8p2s2x-407058/"
+    ],
+    "коммутатор tp-link tl-sg3428xmp": [
+      "url:https://store.softline.ru/tp-link/sg3428xmp-502714/",
+      "url:https://store.softline.ru/tp-link/tl-sg3428xmp-368335/"
+    ],
+    "коммутатор d-link dgs-1510-28x": [
+      "url:https://store.softline.ru/d-link/dgs-1510-28x-a1a-124290/"
+    ],
+    "pixso presenti.ai": [
+      "group:437858"
+    ],
+    "imsi/design animationlab": [
+      "group:39920"
+    ],
+    "powerguide": [
+      "group:307349"
+    ],
+    "visual paradigm": [
+      "group:39023"
+    ],
+    "wi-fi роутер asus bd4": [
+      "url:https://store.softline.ru/asus/bd4-w-1-pk-491472/",
+      "url:https://store.softline.ru/asus/bd4-w-2-pk-491471/",
+      "url:https://store.softline.ru/asus/bd4-w-3-pk-491470/"
+    ],
+    "wi-fi роутер asus rt-ax1800u": [
+      "url:https://store.softline.ru/asus/90ig06p0-mo3530-535793/"
+    ],
+    "wi-fi роутер asus bt8": [
+      "url:https://store.softline.ru/asus/bt8-w-1-pk-491561/"
+    ],
+    "wi-fi роутер cudy wr1300e": [
+      "url:https://store.softline.ru/cudy/wr1300e-520208/"
+    ],
+    "wi-fi роутер asus bt10": [
+      "url:https://store.softline.ru/asus/bt10-w-2-pk-485730/"
+    ],
+    "wi-fi роутер cudy wr1300": [
+      "url:https://store.softline.ru/cudy/wr1300-519615/"
+    ],
+    "wi-fi роутер asus rt-be50": [
+      "url:https://store.softline.ru/asus/rt-be50-494479/"
+    ],
+    "сборник стратегий и бизнес-процессов «пищевая промышленность»": [
+      "group:440892"
+    ],
+    "сборник стратегий и бизнес-процессов «торговая компания»": [
+      "group:429575"
+    ],
+    "сборник стратегий и бизнес-процессов «промышленное предприятие»": [
+      "group:429552"
+    ],
+    "ноутбук iru office с1502 intel pentium g4600 (черный)": [
+      "url:https://store.softline.ru/iru/491028-125344/"
+    ],
+    "termidesk": [
+      "group:299975"
+    ],
+    "rupost": [],
+    "аналитическая платформа loginom": [
+      "group:172032"
+    ],
+    "софтлайн бизнес коммуникации": [
+      "group:440168"
+    ],
+    "sistrade print quality control": [
+      "group:49167"
+    ],
+    "sistrade print production management": [
+      "group:49062"
+    ],
+    "sistrade print equipment maintenance": [
+      "group:49146"
+    ],
+    "инфокрафт: формула жкх": [
+      "group:52263"
+    ],
+    "kisssoft shafts, bearings": [
+      "group:50959"
+    ],
+    "itworks: тарификация": [
+      "group:165721"
+    ],
+    "kaspersky anti-virus for xsp": [
+      "group:3667"
+    ],
+    "mdaemon antivirus": [
+      "group:367165"
+    ],
+    "usergate stream antivirus": [
+      "group:434609"
+    ],
+    "dr.web enterprise security suite": [
+      "group:271197"
+    ],
+    "dr.web «малый бизнес» сертифицированный фстэк россии (сертификат №3509)": [
+      "group:4062"
+    ],
+    "escan antivirus edition with cloud security for smb": [
+      "group:22498"
+    ],
+    "axigen business messaging 10.0": [
+      "group:22701"
+    ],
+    "bullguard antivirus": [
+      "group:250203"
+    ],
+    "egosecure antivirus": [
+      "group:132004"
+    ],
+    "кронштейн": [
+      "url:https://store.softline.ru/onkron/nws-sc24-540062/"
+    ],
+    "fanvil ehs адаптер": [
+      "url:https://store.softline.ru/fanvil/ehs20-480652/"
+    ],
+    "pantum bm5100fdn": [
+      "url:https://store.softline.ru/pantum/bm5100fdn-363870/"
+    ],
+    "redragon gainer 75170": [
+      "url:https://store.softline.ru/redragon/75170-350439/"
+    ],
+    "traffic inspector anti-virus powered by kaspersky": [
+      "group:34031"
+    ],
+    "traffic inspector anti-spam powered by kaspersky": [
+      "group:123659"
+    ],
+    "kaspersky antivirus for wingate 8": [
+      "group:65615"
+    ],
+    "shield antivirus": [
+      "group:69877"
+    ],
+    "clearswift secure web gateway": [
+      "group:19630"
+    ],
+    "clearswift mimesweeper for smtp": [
+      "group:19179"
+    ],
+    "max patrol vm": [],
+    "autodesk fusion 360": [
+      "group:9667"
+    ],
+    "apple iphone 16 128gb teal": [],
+    "genarts sapphire": [
+      "group:48280"
+    ],
+    "видеокарта gigabyte geforce rtx 3080 10 γб retail": [
+      "url:https://store.softline.ru/gigabyte/gv-n3080aorus-m-10gd-312869/",
+      "url:https://store.softline.ru/gigabyte/gv-n3080eagle-10gd-312864/",
+      "url:https://store.softline.ru/gigabyte/gv-n3080gaming-oc-10gd-300555/",
+      "url:https://store.softline.ru/gigabyte/gv-n3080vision-oc-10gd-312868/"
+    ],
+    "видеокарта aorus geforce rtx 3080 10 γб retail": [
+      "url:https://store.softline.ru/aorus/gv-n3080aorus-m-10gd-314845/"
+    ],
+    "материнская плата gigabyte am4 amd b550 b550m ds3h ac r2": [
+      "url:https://store.softline.ru/gigabyte/b550m-ds3h-ac-r2-493008/"
+    ],
+    "weeek": [
+      "group:252921"
+    ],
+    "autodesk inventor professional": [
+      "group:269013"
+    ],
+    "zoho manageengine log360": [
+      "group:244149"
+    ],
+    "escan internet security suite with cloud security for smb": [
+      "group:22442"
+    ],
+    "ибп systême electric smart-save smt 750va (smtse750rmi1u)": [
+      "url:https://store.softline.ru/systeme-electric/smtse750rmi1u-521497/",
+      "url:https://store.softline.ru/systeme-electric/smtse750rmi1u-526570/"
+    ],
+    "microsoft system center data protection manager": [
+      "group:175323"
+    ],
+    "altova mapforce 2026": [
+      "group:10963"
+    ],
+    "staffcop enterprise": [
+      "group:60259"
+    ],
+    "картридж/ pfi-3700y": [
+      "url:https://store.softline.ru/canon/6447c001-497232/"
+    ],
+    "o&o defrag 23": [
+      "group:7938"
+    ],
+    "mindmeister pro": [
+      "group:62815"
+    ],
+    "rodstar": [
+      "group:69136"
+    ],
+    "microsoft forefront identity manager": [
+      "group:2941"
+    ],
+    "статсофт академик аналист": [
+      "group:99281"
+    ]
+  },
+  "mapping_sqlite_sha256": "68f6deaae6e917a30c1e9ddffeb55a0606e08544b29d4f10b3d57925c89b04c6",
+  "frozen_test_count": 169,
+  "minimum_rows_per_response": 1,
+  "maximum_rows_per_response": 10,
+  "audit": "Every ordered row checked against original anchor bytes and unique exact case/whitespace-folded names in the independently hash-verified full index.",
+  "server_screenshot": {
+    "source_url": "https://store.softline.ru/search/?query=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80",
+    "final_url": "https://store.softline.ru/search/?query=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80",
+    "query": "сервер",
+    "collector": "agent:A-1355; Playwright Chromium live navigation",
+    "navigation_started_at": "2026-11-26T21:17:34.782453+00:00",
+    "captured_at": "2026-11-26T21:20:28.397277+00:00",
+    "http_status": 200,
+    "viewport": {
+      "width": 1440,
+      "height": 1600
+    },
+    "path": "docs/assets/server-before.png",
+    "sha256": "f125af8aea6e3715756f645b40856a43e9852a07112a3018711bf90ee4b122e8",
+    "size": 339242,
+    "observed_heading": "По запросу «сервер» найдено",
+    "dom_result_names": [
+      "Альт СП 10",
+      "РЕД Виртуализация",
+      "«Альт Домен»",
+      "Wondershare PDFelement",
+      "С-Терра Клиент",
+      "Кибер Бэкап Расширенная редакция",
+      "CryptExpert",
+      "Альт Сервер 11",
+      "Websio SharePoint Document Preview",
+      "ГосJava",
+      "ALD Pro",
+      "Globalsign DomainSSL",
+      "РОСА «ХРОМ»",
+      "CallShark",
+      "Microsoft SQL Server Enterprise Edition",
+      "CSoft TDMS",
+      "Microsoft SQL Server Standard Edition",
+      "Microsoft SQL Server CAL",
+      "КриптоПро Ключ",
+      "Microsoft SQL Server",
+      "PROMT Neural Translation Server",
+      "Комплекс «Сакура»",
+      "Archiware P5",
+      "Аналитическая платформа Loginom"
+    ],
+    "capture_note": "Actual live page; no DOM edits or saved-HTML replay. Only store.softline.ru and img.softline.com GETs permitted; all dispatched through the shared >=2-second limiter.",
+    "verified_path": "docs/assets/server-before-verified.png",
+    "visually_verified_by": "agent:A-1355",
+    "visually_verified_at": "2026-11-26T21:21:37.663422+00:00",
+    "browser_closed": true,
+    "visible_result_count": 389,
+    "visual_observation": "The actual Softline page shows query сервер in the search box and heading, Товары 389, and first row Альт СП 10, РЕД Виртуализация, «Альт Домен», Wondershare PDFelement. The second row shows С-Терра Клиент, Кибер Бэкап Расширенная редакция, CryptExpert, Альт Сервер 11. No physical server appears in these first eight visible cards. A cookie banner covers part of the third row. No visible captcha challenge. The original PNG was inspected with view_image and copied byte-identically; no DOM/image edits.",
+    "request_count": 87,
+    "response_status_counts": {
+      "200": 87,
+      "302": 2
+    }
+  },
+  "final_provenance": "automated_authorized",
+  "robots": {
+    "source_url": "https://store.softline.ru/robots.txt",
+    "fetched_at": "2026-11-26T20:55:15.664959+00:00",
+    "sha256": "37095455e0a2a30a6055b17aa8116509a0f80baa6452ca80b13a13c2d20c7ec1",
+    "raw_size": 12107,
+    "allowed": false,
+    "decision": "disallowed_search_user_authorized_override"
+  },
+  "mapping_replay": {
+    "verification_type": "exact_original_catalogue_projection",
+    "source_path": "data/index/products.json",
+    "sha256": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+    "products_count": 12538,
+    "projection_sha256": "1e2c432a705a87c5d33135d090c8b210b93803eabd5099b4605af66bda17ec19",
+    "method": "streamed product_key/name projection of hash-verified original products.json",
+    "historical_sqlite_reused": false
+  },
+  "full_response_parser_matches": 155,
+  "selector_validation": {
+    "result_full_response_matches": 155,
+    "genuine_empty_observed": false,
+    "empty_blocker": "No genuine empty page was observed in the captured cohort. qzxvplm123 and !!!??? each returned five actual AI-assisted product cards; synthetic empty controls do not establish genuine empty markup.",
+    "repair_task": "T-1347",
+    "initial_failure": "Global SmartCaptcha references caused unavailable_captcha; the real result-anchor selector was missing. Exact original and repro sent for repair."
+  },
+  "integrated_revision": "b196ff8398049ce12a8570684b2fd5612a4d6277"
+}

@@ -72,6 +72,31 @@ def _load_vendor_aliases(filename, modified, size, today):
     return rows
 
 
+def _vendor_graph(knowledge_dir):
+    rows = [r for r in load_knowledge(knowledge_dir)
+            if r["type"] in {"alias", "slang", "former_name"}
+            and r["target"].startswith("vendor:")]
+    rows.extend(_vendor_aliases(knowledge_dir))
+    graph = {}
+    for row in rows:
+        source = _vendor_key(row["source"])
+        target = _vendor_key(row["target"].split(":", 1)[1])
+        graph.setdefault(source, set()).add(target)
+        graph.setdefault(target, set()).add(source)
+    return graph
+
+
+def _vendor_equivalents(key, graph):
+    forms = {key}
+    pending = [key]
+    while pending:
+        for alias in graph.get(pending.pop(), ()):
+            if alias not in forms:
+                forms.add(alias)
+                pending.append(alias)
+    return forms
+
+
 def vendor_matches(
     vendor: str, requested: str, *, knowledge_dir="knowledge", vendor_url: str | None = None,
 ) -> bool:
@@ -83,21 +108,7 @@ def vendor_matches(
     """
     key = _vendor_key(normalize_vendor(vendor))
     expected = _vendor_key(normalize_vendor(requested))
-    if key == expected:
-        return True
-    forms = {key}
-    rows = [r for r in load_knowledge(knowledge_dir)
-            if r["type"] in {"alias", "slang", "former_name"}
-            and r["target"].startswith("vendor:")]
-    rows.extend(_vendor_aliases(knowledge_dir))
-    while True:
-        previous = set(forms)
-        for row in rows:
-            aliases = {_vendor_key(row["source"]), _vendor_key(row["target"].split(":", 1)[1])}
-            if forms & aliases:
-                forms.update(aliases)
-        if forms == previous:
-            return expected in forms
+    return key == expected or expected in _vendor_equivalents(key, _vendor_graph(knowledge_dir))
 
 
 def _traced(method):
@@ -114,6 +125,14 @@ def _traced(method):
             result = method(self, *args, **kwargs)
             return result
         finally:
+            if (
+                method.__name__ == "search_catalog" and snapshot.get("filters")
+                and isinstance(result, list) and len(result) < max(0, snapshot["limit"])
+            ):
+                snapshot["shortage"] = {
+                    "requested": snapshot["limit"], "returned": len(result),
+                    "note": "Недостаточно релевантных товаров с заданными фильтрами.",
+                }
             self.calls.append(ToolCall(
                 method.__name__, snapshot,
                 len(result) if isinstance(result, list) else int(
@@ -164,20 +183,51 @@ class CatalogTools:
             "checks": deepcopy(card.get("constraint_status", {})),
         }
 
+    def _category_candidates(self, query, products):
+        """Intersect an unambiguous sourced category with the eligible snapshot.
+
+        Exact product identities and compound/ambiguous requests stay with the
+        core interpreter. Resolve semantic membership through its shared helper,
+        so a mention of a laptop/server in an accessory cannot create a match.
+        """
+        normalized = normalize(query)
+        rows = [row for row in self.knowledge if normalize(row["source"]) == normalized]
+        if (
+            len(rows) != 1 or rows[0]["type"] not in {"alias", "slang"}
+            or not rows[0]["target"].startswith("category:")
+            or any(normalize(p.name) == normalized for p in products)
+        ):
+            return products
+        definitions = {}
+        for row in self.knowledge:
+            if row["target"].startswith("category:") and "product_type" in row:
+                previous = definitions.get(row["target"])
+                if previous is None or (previous.get("vendor") and not row.get("vendor")):
+                    definitions[row["target"]] = row
+        entities = _resolve(rows[0], products, definitions)
+        keys = {key for entity in entities for key in entity.get("product_keys", [])}
+        return [p for p in products if p.product_key in keys]
+
     @_traced
     def search_catalog(self, query, filters=None, limit=20):
         filters = filters or {}
         if limit <= 0:
             return []
-        eligible = set()
+        if not filters:
+            return [self._item(c) for c in search(
+                query, self.products, self.index_dir, self.knowledge_dir,
+                limit=max(4, limit),
+            )["results"][:limit]]
+        eligible = []
         vendor_allowed = {}
+        include = {_vendor_key(normalize_vendor(v)) for v in filters.get("vendors_include", [])}
+        exclude = {_vendor_key(normalize_vendor(v)) for v in filters.get("vendors_exclude", [])}
+        graph = _vendor_graph(self.knowledge_dir) if include or exclude else {}
         for product in self.products:
-            include = filters.get("vendors_include", [])
-            exclude = filters.get("vendors_exclude", [])
             if product.vendor not in vendor_allowed:
+                forms = _vendor_equivalents(_vendor_key(normalize_vendor(product.vendor)), graph)
                 vendor_allowed[product.vendor] = (
-                    (not include or any(self.vendor_matches(product.vendor, v) for v in include))
-                    and not any(self.vendor_matches(product.vendor, v) for v in exclude)
+                    (not include or bool(include & forms)) and not exclude & forms
                 )
             if not vendor_allowed[product.vendor]:
                 continue
@@ -188,21 +238,15 @@ class CatalogTools:
                 *product.category_ids, *product.category_path,
             )):
                 continue
-            eligible.add(product.product_key)
-        wanted = min(limit, len(eligible))
-        if not wanted:
+            eligible.append(product)
+        eligible = self._category_candidates(query, eligible)
+        if not eligible:
             return []
-        # Rank still sees the complete catalogue and filters apply to its output.
-        # Only serialize a bounded prefix, growing it if filters consume that
-        # prefix. In particular, an unfiltered call asks for exactly limit cards.
-        count = min(len(self.products), max(4, limit * (2 if filters else 1)))
-        while True:
-            cards = search(query, self.products, self.index_dir, self.knowledge_dir,
-                           limit=count)["results"]
-            selected = [c for c in cards if c["product_key"] in eligible]
-            if len(selected) >= wanted or len(cards) < count or count >= len(self.products):
-                return [self._item(c) for c in selected[:limit]]
-            count = min(len(self.products), count * 2)
+        # Filters define the retrieval universe, before interpretation and scoring.
+        # The core's four-card fallback remains for unfiltered callers only.
+        cards = search(query, eligible, self.index_dir, self.knowledge_dir,
+                       limit=max(4, limit * 2))["results"]
+        return [self._item(c) for c in cards if c.get("relevant")][:limit]
 
     @_traced
     def get_product(self, product_key):

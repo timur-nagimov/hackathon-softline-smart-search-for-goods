@@ -1,0 +1,45 @@
+{
+  "walks": {
+    "fixture": {
+      "screens": 116,
+      "flows": 90,
+      "suggestions": 11,
+      "page_errors": [],
+      "overflow": [
+        "fixture-087-own-27-xxxxxxxxxxxxxxxxxxxxxxxxxxxx.jpg"
+      ],
+      "server_reaped": true,
+      "listener_connect_errno": 61
+    },
+    "full": {
+      "screens": 118,
+      "flows": 92,
+      "suggestions": 11,
+      "page_errors": [],
+      "overflow": [
+        "full-087-own-27-xxxxxxxxxxxxxxxxxxxxxxxxxxxx.jpg",
+        "full-110-long-token-desktop.jpg",
+        "full-111-long-token-mobile.jpg"
+      ],
+      "server_reaped": true,
+      "listener_connect_errno": 61
+    }
+  },
+  "reports": {
+    "screens": 23,
+    "page_errors": [],
+    "overflow": []
+  },
+  "ledger": {
+    "rows": 114,
+    "working": 65,
+    "broken": 28,
+    "missing": 21
+  },
+  "site": {
+    "screens": 8,
+    "server_reaped": true,
+    "listener_connect_errno": 61
+  },
+  "images": 265
+}

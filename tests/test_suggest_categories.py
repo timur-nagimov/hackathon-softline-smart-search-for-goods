@@ -51,7 +51,8 @@ def test_a1_category_only_match_also_supplies_products(client, catalogue, query)
 
 @pytest.mark.parametrize(
     ("query", "category_id", "name"),
-    [("Ноут", "70824", "Ноутбуки"), ("Сканеры шт", "91872", "Сканеры штрихкодов")],
+    [("Ноут", "70824", "Ноутбуки"), ("Сканеры шт", "91872", "Сканеры штрихкодов"),
+     ("Антив", "650", "Антивирусы для организаций")],
 )
 def test_a2_other_fixture_leaves(client, catalogue, query, category_id, name):
     categories = client.get("/suggest", params={"q": query}).json()["categories"]
@@ -114,7 +115,8 @@ def test_a2_leaf_vocabulary_preserves_other_groups(catalogue, monkeypatch, query
 
 
 FIXTURE_BENCHMARK_QUERIES = (
-    *SUGGEST_QUERIES, "Принтеры и МФ", "Ghbynths", "Принтреы", "Ноут", "Сканеры шт", "qzxv"
+    *SUGGEST_QUERIES, "Принтеры и МФ", "Ghbynths", "Принтреы", "Ноут", "Антив",
+    "Сканеры шт", "qzxv"
 )
 
 
@@ -154,3 +156,67 @@ def test_a2_fixture_benchmark_rejects_one_slow_query(warmed_catalogue, monkeypat
     monkeypatch.setattr(module, "suggest", slow_suggest)
     with pytest.raises(AssertionError, match="'query': 'qzxv'"):
         test_a2_fixture_benchmark_p95(warmed_catalogue)
+
+
+@pytest.mark.parametrize('query', [
+    *SUGGEST_QUERIES, 'Принтеры и МФ', 'Ноут', 'Антив',
+    'принтер hp', 'защита касперского', 'veloxx', 'qzxv no such edition',
+    'maxpatrol v', 'max patrol siem', 'Microsoft 365 business premium',
+    'Office 2019', 'Астра линукс special edition', 'виндовс сервер',
+    'ghbynth hp', 'rfr cgbcfyysq', 'Kaspersjy Endpoint Security',
+    'Ideco NGFW', 'RedCheck сканер уязвимостей', 'Smoothwall firewall', 'континент vpn',
+])
+def test_a2_indexed_resolution_preserves_full_catalogue_payload(catalogue, monkeypatch, query):
+    vocab = module._vocabulary(catalogue, 'knowledge')
+    vocab.resolutions.clear()
+    indexed = suggest(query, catalogue)
+    # Reference path runs the unchanged shared parser over every fixture product,
+    # preserving the original suggest behavior without a cached query result.
+    monkeypatch.setattr(vocab.resolution_catalogue, 'select', lambda query: catalogue)
+    vocab.resolutions.clear()
+    assert suggest(query, catalogue) == indexed
+
+
+def test_a2_global_fuzzy_target_survives_candidate_index(tmp_path, monkeypatch):
+    products = [
+        Product(str(i), f'Unrelated appliance {i}', vendor='Unrelated') for i in range(100)
+    ] + [Product('target', 'Velox Enterprise Suite', vendor='Velox',
+                 variants=[Variant('sku', 'Velox Enterprise Suite', 'https://example.test/')])]
+    vocab = module._vocabulary(products, tmp_path)
+    assert not vocab.resolutions  # Vocabulary prewarm must not prefill query answers.
+    candidates = vocab.resolution_catalogue.select('Veloxx')
+    assert products[-1] in candidates
+    assert len(candidates) < len(products)
+    original = module.understand
+    calls = []
+
+    def observed(query, selected, directory):
+        calls.append((query, len(selected)))
+        return original(query, selected, directory)
+
+    monkeypatch.setattr(module, 'understand', observed)
+    payload = suggest('Veloxx', products, tmp_path)
+    assert calls == [('Veloxx', len(candidates))]
+    assert payload['products'][0]['product_key'] == 'target'
+    assert payload['products'][0]['mechanism'] == 'typo'
+
+
+@pytest.mark.parametrize('text', ['nebv', 'nebula', 'nbula', 'nebulaenterprize',
+                                  'ab', 'nebula2', 'x' * 80])
+def test_a2_batched_fuzzy_preserves_original_distances_order_and_limit(tmp_path, text):
+    vocab = module._vocabulary([], tmp_path)
+    terms = sorted(['nebula', 'nebulous', 'nebbula', 'nebuxa', 'nebulaenterprise',
+                    *('nebula' + chr(97 + i) for i in range(26))])
+    expected = []
+    if len(text) >= 4 and text.isalpha():
+        threshold = 1 if len(text) < 9 else 2
+        for term in terms:
+            if len(term) < len(text):
+                continue
+            distance = min(module.OSA.distance(text, term[:length], score_cutoff=threshold)
+                           for length in range(len(text) - threshold, len(text) + threshold + 1))
+            if distance <= threshold:
+                expected.append((distance, term))
+    assert vocab.fuzzy(text, terms) == [term for _, term in sorted(expected)[:24]]
+    assert vocab.fuzzy(text, terms) == [term for _, term in sorted(expected)[:24]]
+    assert not vocab.resolutions

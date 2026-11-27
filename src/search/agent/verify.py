@@ -9,7 +9,7 @@ import re
 from decimal import Decimal, InvalidOperation
 
 from search.agent.contracts import AgentCard, Provider, Rejection, TaskRecord
-from search.agent.tools import vendor_matches
+from search.agent.tools import context_conditions, vendor_matches
 from search.feed import normalize_vendor
 from search.normalize import lemmas, normalize
 from search.platform_evidence import platform_status
@@ -480,6 +480,15 @@ def _category_kind(record: TaskRecord) -> tuple[str | None, bool]:
         # kind, never permission to veto the catalogue's own classification.
         if kind != record.kind:
             return None, False
+        # A category the query names only in a context clause ('база знаний на
+        # сервере') is a condition of the request, not its object: it corroborates
+        # no kind, however the parse filed it.
+        mentions = [
+            entity for entity in understand(record.query, []).entities
+            if entity.get("name") == category.get("name")
+        ]
+        if mentions and context_conditions(record.query, mentions):
+            return None, False
         return kind, category.get("semantic_category") == "office-suites"
     return None, False
 
@@ -547,6 +556,23 @@ def _judge(record: TaskRecord, items: list[dict], provider: Provider) -> dict[st
     except Exception:
         # Provider/network/schema failure cannot invalidate deterministic checks.
         return {}
+
+
+def _sourced_upsell(item: dict) -> list[str]:
+    """The rules' reason, caveat, source link and date of an ordinary cross-sell upsell."""
+    explanation = str(item.get("explanation") or item.get("reason") or "").strip()
+    if (
+        item.get("section") == "Готовый комплект"
+        or item.get("relation") not in {"complements", "compatible_with"}
+        or not explanation
+    ):
+        return []
+    lines = [explanation]
+    if item.get("source"):
+        lines.append("Источник: " + str(item["source"]))
+    if item.get("date"):
+        lines.append("Проверено: " + str(item["date"]))
+    return lines
 
 
 def verify(
@@ -649,6 +675,10 @@ def verify(
                 "upsell": "Может понадобиться для задачи; совместимость требует проверки.",
             }[role]
         ]
+        sourced = _sourced_upsell(item) if role == "upsell" else []
+        if sourced:
+            # The rules' own explanation (reason and caveat) replaces the generic line.
+            reasons[:1] = sourced
         unknown = [_LABELS.get(name, name) for name, value in checks.items() if value == "unknown"]
         if unknown:
             reasons.append("Не проверены условия: " + ", ".join(unknown) + ".")

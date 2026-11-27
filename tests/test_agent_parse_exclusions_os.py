@@ -7,7 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from search import project_path
-from search.agent import parse
+from search.agent import loop, parse
 from search.agent.contracts import LLMResult
 from search.agent.parse import clear_response_cache, parse_task
 from search.api import create_app
@@ -86,6 +86,33 @@ def test_agent_search_returns_no_card_of_excluded_vendor(products, query, banned
             assert banned not in by_key[card["product_key"]].vendor.casefold()
 
 
+def test_public_drweb_exclusion_reaches_the_record_cards_and_protection_kit(products, monkeypatch):
+    monkeypatch.setattr(loop, "WALL_BUDGET_S", 60.0)
+    vendors = {p.product_key: p.vendor for p in products}
+    task = "нужно защитить 10 ПК на Astra Linux"
+    with TestClient(create_app(products=products)) as client:
+        def search(query):
+            response = client.get("/agent/search", params={"q": query})
+            assert response.status_code == 200, response.text
+            return response.json()
+
+        # The fixture can supply a Dr.Web-led kit until the buyer excludes that vendor.
+        ordinary = search(task)
+        assert "Доктор Веб" not in ordinary["trace"]["understood"]["vendors_exclude"]
+        assert any(vendors[item["product_key"]] == "Доктор Веб" for item in ordinary["bundle"])
+
+        antivirus = search("антивирус без Dr.Web")
+        protection = search(f"{task} без Dr.Web")
+        assert antivirus["cards"]
+        constraints = protection["trace"]["understood"]["constraints"]
+        assert (constraints["devices"], constraints["os"]) == (10, "Astra Linux")
+        for result in (antivirus, protection):
+            assert result["trace"]["llm_calls"] == 0
+            assert "Доктор Веб" in result["trace"]["understood"]["vendors_exclude"]
+            for item in [*result["cards"], *result["bundle"]]:
+                assert vendors[item["product_key"]] != "Доктор Веб"
+
+
 def recorded(query):
     for path in REPLAYS.glob("*.json"):
         stored = json.loads(path.read_text(encoding="utf-8"))
@@ -162,6 +189,16 @@ def test_adjacent_refusals_exclude_both_vendors(products, query):
         for card in result["cards"]:
             vendor = by_key[card["product_key"]].vendor.casefold()
             assert "каспер" not in vendor and "доктор веб" not in vendor
+
+
+def test_explicit_antivirus_platform_survives_a_migration_source(products):
+    migration = "перевести рабочие станции с Windows на российскую ОС"
+    answer = recorded(migration)["response"]["data"]
+    assert answer["constraints"]["os"] is None
+    query = migration + ", нужен антивирус для Linux"
+    record, meta = parse_task(query, products, provider=Replay(answer))
+    assert meta["error"] is None and record.source == "llm"
+    assert record.constraints.os == "Linux"
 
 
 def test_platform_after_preposition_keeps_os(products):

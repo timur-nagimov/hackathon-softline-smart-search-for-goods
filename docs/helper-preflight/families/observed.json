@@ -1,0 +1,435 @@
+{
+  "source_sha256": "9201ab4365e69c10d9243b8f3d803c48245f3441d02086a8d1e3d44632ef01d9",
+  "actual": {
+    "duplicate-identical-vendor": [
+      {
+        "key": "url:https://example.test/preflight/duplicate-vendor",
+        "proven": false,
+        "evidence": []
+      }
+    ],
+    "duplicate-identical-series": [
+      {
+        "key": "url:https://example.test/preflight/duplicate-series",
+        "proven": false,
+        "evidence": []
+      }
+    ],
+    "duplicate-identical-type": [
+      {
+        "key": "url:https://example.test/preflight/duplicate-type",
+        "proven": false,
+        "evidence": []
+      }
+    ],
+    "agreeing-repeated-model-aliases": [
+      {
+        "key": "hardware-family:[\"review works\",\"axis\",\"rv-12\"]",
+        "proven": true,
+        "evidence": [
+          {
+            "source": "каталог",
+            "review": "docs/audits/family-diversity/README.md#minimal-server-failure-witness",
+            "sku": "agreeing-model-aliases",
+            "url": "https://example.test/preflight/agreeing-model-aliases",
+            "vendor": {
+              "field": "vendor",
+              "value": "Review Works"
+            },
+            "model": {
+              "field": "name",
+              "value": "Rack-сервер Review Works Axis RV-12",
+              "identity": "rv-12"
+            },
+            "series": {
+              "field": "param:Серия сервера",
+              "value": "Axis"
+            },
+            "category": {
+              "field": "categoryId",
+              "value": "86563"
+            },
+            "product_type": {
+              "field": "param:Тип продукта",
+              "value": "электроника"
+            },
+            "explicit_models": [
+              {
+                "field": "param:Модель",
+                "value": "RV-12"
+              },
+              {
+                "field": "param:Модель сервера",
+                "value": "Axis RV-12"
+              },
+              {
+                "field": "param:Модель",
+                "value": "Review Works Axis RV-12"
+              }
+            ],
+            "inference": "Complete rack-server title and source server series identify the model; CPU, RAM and storage configuration do not define another family."
+          }
+        ]
+      }
+    ],
+    "late-conflicting-alias": [
+      {
+        "key": " original key with spaces ",
+        "proven": false,
+        "evidence": []
+      }
+    ],
+    "same-title-independent-vendor-boundaries": [
+      {
+        "key": "hardware-family:[\"north\",\"star ridge\",\"px9\"]",
+        "proven": true,
+        "evidence": [
+          {
+            "source": "каталог",
+            "review": "docs/audits/family-diversity/README.md#minimal-server-failure-witness",
+            "sku": "boundary-a",
+            "url": "https://example.test/preflight/boundary-a",
+            "vendor": {
+              "field": "vendor",
+              "value": "North"
+            },
+            "model": {
+              "field": "name",
+              "value": "Rack-сервер North Star Ridge PX9",
+              "identity": "px9"
+            },
+            "series": {
+              "field": "param:Серия сервера",
+              "value": "Star Ridge"
+            },
+            "category": {
+              "field": "categoryId",
+              "value": "86563"
+            },
+            "product_type": {
+              "field": "param:Тип продукта",
+              "value": "электроника"
+            },
+            "explicit_models": [],
+            "inference": "Complete rack-server title and source server series identify the model; CPU, RAM and storage configuration do not define another family."
+          }
+        ]
+      },
+      {
+        "key": "hardware-family:[\"north star\",\"ridge\",\"px9\"]",
+        "proven": true,
+        "evidence": [
+          {
+            "source": "каталог",
+            "review": "docs/audits/family-diversity/README.md#minimal-server-failure-witness",
+            "sku": "boundary-b",
+            "url": "https://example.test/preflight/boundary-b",
+            "vendor": {
+              "field": "vendor",
+              "value": "North Star"
+            },
+            "model": {
+              "field": "name",
+              "value": "Rack-сервер North Star Ridge PX9",
+              "identity": "px9"
+            },
+            "series": {
+              "field": "param:Серия сервера",
+              "value": "Ridge"
+            },
+            "category": {
+              "field": "categoryId",
+              "value": "86563"
+            },
+            "product_type": {
+              "field": "param:Тип продукта",
+              "value": "электроника"
+            },
+            "explicit_models": [],
+            "inference": "Complete rack-server title and source server series identify the model; CPU, RAM and storage configuration do not define another family."
+          }
+        ]
+      }
+    ],
+    "punctuation-distinguishes-models": [
+      {
+        "key": "hardware-family:[\"review works\",\"axis\",\"rv-12\"]",
+        "proven": true,
+        "evidence": [
+          {
+            "source": "каталог",
+            "review": "docs/audits/family-diversity/README.md#minimal-server-failure-witness",
+            "sku": "punctuation-0",
+            "url": "https://example.test/preflight/punctuation-0",
+            "vendor": {
+              "field": "vendor",
+              "value": "Review Works"
+            },
+            "model": {
+              "field": "name",
+              "value": "Rack-сервер Review Works Axis RV-12",
+              "identity": "rv-12"
+            },
+            "series": {
+              "field": "param:Серия сервера",
+              "value": "Axis"
+            },
+            "category": {
+              "field": "categoryId",
+              "value": "86563"
+            },
+            "product_type": {
+              "field": "param:Тип продукта",
+              "value": "электроника"
+            },
+            "explicit_models": [],
+            "inference": "Complete rack-server title and source server series identify the model; CPU, RAM and storage configuration do not define another family."
+          }
+        ]
+      },
+      {
+        "key": "hardware-family:[\"review works\",\"axis\",\"rv.12\"]",
+        "proven": true,
+        "evidence": [
+          {
+            "source": "каталог",
+            "review": "docs/audits/family-diversity/README.md#minimal-server-failure-witness",
+            "sku": "punctuation-1",
+            "url": "https://example.test/preflight/punctuation-1",
+            "vendor": {
+              "field": "vendor",
+              "value": "Review Works"
+            },
+            "model": {
+              "field": "name",
+              "value": "Rack-сервер Review Works Axis RV.12",
+              "identity": "rv.12"
+            },
+            "series": {
+              "field": "param:Серия сервера",
+              "value": "Axis"
+            },
+            "category": {
+              "field": "categoryId",
+              "value": "86563"
+            },
+            "product_type": {
+              "field": "param:Тип продукта",
+              "value": "электроника"
+            },
+            "explicit_models": [],
+            "inference": "Complete rack-server title and source server series identify the model; CPU, RAM and storage configuration do not define another family."
+          }
+        ]
+      },
+      {
+        "key": "hardware-family:[\"review works\",\"axis\",\"rv12\"]",
+        "proven": true,
+        "evidence": [
+          {
+            "source": "каталог",
+            "review": "docs/audits/family-diversity/README.md#minimal-server-failure-witness",
+            "sku": "punctuation-2",
+            "url": "https://example.test/preflight/punctuation-2",
+            "vendor": {
+              "field": "vendor",
+              "value": "Review Works"
+            },
+            "model": {
+              "field": "name",
+              "value": "Rack-сервер Review Works Axis RV12",
+              "identity": "rv12"
+            },
+            "series": {
+              "field": "param:Серия сервера",
+              "value": "Axis"
+            },
+            "category": {
+              "field": "categoryId",
+              "value": "86563"
+            },
+            "product_type": {
+              "field": "param:Тип продукта",
+              "value": "электроника"
+            },
+            "explicit_models": [],
+            "inference": "Complete rack-server title and source server series identify the model; CPU, RAM and storage configuration do not define another family."
+          }
+        ]
+      }
+    ],
+    "unicode-model-lookalikes": [
+      {
+        "key": "hardware-family:[\"review works\",\"axis\",\"ab12\"]",
+        "proven": true,
+        "evidence": [
+          {
+            "source": "каталог",
+            "review": "docs/audits/family-diversity/README.md#minimal-server-failure-witness",
+            "sku": "unicode-0",
+            "url": "https://example.test/preflight/unicode-0",
+            "vendor": {
+              "field": "vendor",
+              "value": "Review Works"
+            },
+            "model": {
+              "field": "name",
+              "value": "Rack-сервер Review Works Axis AB12",
+              "identity": "ab12"
+            },
+            "series": {
+              "field": "param:Серия сервера",
+              "value": "Axis"
+            },
+            "category": {
+              "field": "categoryId",
+              "value": "86563"
+            },
+            "product_type": {
+              "field": "param:Тип продукта",
+              "value": "электроника"
+            },
+            "explicit_models": [],
+            "inference": "Complete rack-server title and source server series identify the model; CPU, RAM and storage configuration do not define another family."
+          }
+        ]
+      },
+      {
+        "key": "url:https://example.test/preflight/unicode-1",
+        "proven": false,
+        "evidence": []
+      },
+      {
+        "key": "url:https://example.test/preflight/unicode-2",
+        "proven": false,
+        "evidence": []
+      }
+    ],
+    "unicode-and-regex-vendor-series": [
+      {
+        "key": "hardware-family:[\"рубеж (lab)+\",\"серия.2\",\"bx7\"]",
+        "proven": true,
+        "evidence": [
+          {
+            "source": "каталог",
+            "review": "docs/audits/family-diversity/README.md#minimal-server-failure-witness",
+            "sku": "unicode-vendor",
+            "url": "https://example.test/preflight/unicode-vendor",
+            "vendor": {
+              "field": "vendor",
+              "value": "Рубеж (Lab)+"
+            },
+            "model": {
+              "field": "name",
+              "value": "Rack-сервер Рубеж (Lab)+ Серия.2 BX7",
+              "identity": "bx7"
+            },
+            "series": {
+              "field": "param:Серия сервера",
+              "value": "Серия.2"
+            },
+            "category": {
+              "field": "categoryId",
+              "value": "86563"
+            },
+            "product_type": {
+              "field": "param:Тип продукта",
+              "value": "электроника"
+            },
+            "explicit_models": [],
+            "inference": "Complete rack-server title and source server series identify the model; CPU, RAM and storage configuration do not define another family."
+          }
+        ]
+      }
+    ],
+    "mixed-internally-consistent-models": [
+      {
+        "key": "url:https://example.test/preflight/mixed-first",
+        "proven": false,
+        "evidence": []
+      },
+      {
+        "key": "url:https://example.test/preflight/mixed-first",
+        "proven": false,
+        "evidence": []
+      }
+    ],
+    "proof-independent-of-unknown-twin": [
+      {
+        "key": "hardware-family:[\"review works\",\"axis\",\"rv-12\"]",
+        "proven": true,
+        "evidence": [
+          {
+            "source": "каталог",
+            "review": "docs/audits/family-diversity/README.md#minimal-server-failure-witness",
+            "sku": "proof-independent",
+            "url": "https://example.test/preflight/proof-independent",
+            "vendor": {
+              "field": "vendor",
+              "value": "Review Works"
+            },
+            "model": {
+              "field": "name",
+              "value": "Rack-сервер Review Works Axis RV-12",
+              "identity": "rv-12"
+            },
+            "series": {
+              "field": "param:Серия сервера",
+              "value": "Axis"
+            },
+            "category": {
+              "field": "categoryId",
+              "value": "86563"
+            },
+            "product_type": {
+              "field": "param:Тип продукта",
+              "value": "электроника"
+            },
+            "explicit_models": [],
+            "inference": "Complete rack-server title and source server series identify the model; CPU, RAM and storage configuration do not define another family."
+          }
+        ]
+      },
+      {
+        "key": "url:https://example.test/preflight/independent-unknown",
+        "proven": false,
+        "evidence": []
+      },
+      {
+        "key": "hardware-family:[\"review works\",\"axis\",\"rv-12\"]",
+        "proven": true,
+        "evidence": [
+          {
+            "source": "каталог",
+            "review": "docs/audits/family-diversity/README.md#minimal-server-failure-witness",
+            "sku": "proof-independent",
+            "url": "https://example.test/preflight/proof-independent",
+            "vendor": {
+              "field": "vendor",
+              "value": "Review Works"
+            },
+            "model": {
+              "field": "name",
+              "value": "Rack-сервер Review Works Axis RV-12",
+              "identity": "rv-12"
+            },
+            "series": {
+              "field": "param:Серия сервера",
+              "value": "Axis"
+            },
+            "category": {
+              "field": "categoryId",
+              "value": "86563"
+            },
+            "product_type": {
+              "field": "param:Тип продукта",
+              "value": "электроника"
+            },
+            "explicit_models": [],
+            "inference": "Complete rack-server title and source server series identify the model; CPU, RAM and storage configuration do not define another family."
+          }
+        ]
+      }
+    ]
+  }
+}

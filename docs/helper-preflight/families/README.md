@@ -53,3 +53,11 @@ lossless base64 chunks. Helper: 5030 bytes, SHA-256
 Original tests and interface docs remain inert `.txt` references for novelty and
 grammar review. No author workspace lifetime is required. Canonical
 `bash scripts/check.sh` requires actual-runner serial admission before submission.
+
+## Review artifacts
+
+See [report.md](report.md) for the dated verdict, novel boundary summary and
+verification scope. [cases.json](cases.json) freezes complete synthetic inputs
+and independently justified expected outputs; [observed.json](observed.json)
+records every actual output. `tests/test_preflight_families.py` verifies the
+archives and replays the original public helper with strict controls.

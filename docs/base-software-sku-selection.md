@@ -30,7 +30,8 @@ ordinary HTTP response fields. All 11 source variants remain selectable.
 ## Selection policy
 
 For software, read the selected SKU's title and licence/delivery-type parameters.
-Recognize explicit additional connections, users, devices, namespaces, upgrades
+Recognize explicit additional connections, users, devices, IP addresses, workplaces,
+licences, namespaces, upgrades
 and add-ons with general English/Russian commercial phrases. A title stating an
 add-on overrides a generic full-version parameter. Never borrow evidence from
 the product title, description or another variant. Technical-support metadata
@@ -41,9 +42,20 @@ precede the role preference. Among equally suitable variants, a plain request
 prefers an evidenced licence over an explicit add-on when both exist. Unknown
 offers retain unknown evidence. Without both base and add-on evidence, the
 existing commercial ordering remains. Explicit renewal uses the existing licence
-constraint evaluator and bypasses this default preference. Explicit add-on
+constraint evaluator before applying the same base preference among equally suitable
+offers. Explicit add-on
 requests prefer the corresponding role; generic `дополнение` accepts any explicit
 add-on role. Stock, known price, price and SKU remain the final tie breakers.
+
+Commercial query modifiers have their own positive/negative reading: `без`, `не`,
+`кроме`, `without` and `not` exclude the mentioned role rather than requesting it.
+Punctuation and contrastive conjunctions end that scope; `не только` / `not only`
+are not exclusions. Existing resolved product exclusions are removed first by
+`positive_query`; no product-identity or new/renewal grammar is replaced here.
+An excluded role loses to a non-excluded role after existing hard constraints.
+If the selected SKU cannot prove the requested add-on kind, or contains an
+excluded kind because no equally suitable offer avoids it, the explanation and
+section explicitly require verification.
 
 If an add-on is selected, the existing explanation field states that the SKU
 does not confirm a base licence. The rule neither creates a base SKU nor asserts
@@ -53,7 +65,7 @@ variant parameters, selected-SKU prices and URLs intact.
 ## Verification and limits
 
 `uv run --offline --no-sync pytest -q tests/test_base_software_sku_selection.py`
-passes 38 tests, covering A1 and A2. Source witnesses are independently read from
+passes 58 tests, covering A1 and A2. Source witnesses are independently read from
 the XML. Authored unseen families exercise titles and parameters, including
 fresh feed build → persisted FTS → HTTP. Genuine Astra/Office controls retain
 517991/473582. Individual version, capacity, platform and term constraints and a
@@ -105,3 +117,22 @@ unfiltered `bash scripts/check.sh` passed Ruff and **9280 tests**, with three
 existing Starlette deprecation warnings, in **522.23 s** (exit 0).
 The focused audit and base-selection files also passed all **108 tests** in
 23.86 s. The final changes after the full run only record these results here.
+
+## S-1602 review corrections
+
+Review T-1663 exposed missing additional-IP vocabulary and negated add-on mentions
+being read positively. Tests-first commit `29984e24` reproduced both blockers and
+the related follow-ups before the correction. Additional-IP SKU 519523 is now
+retained for all five reviewed explicit-IP forms across memory, persisted FTS and
+HTTP. Negated AnyDesk add-on forms keep base 402265 and its exact source price/URL.
+Six unseen English/Russian IP, workplace and additional-licence phrases exercise
+both source and query roles, negation and separate positive clauses.
+
+Plain `продление Сканер-ВС` now selects base renewal 487019 (7590), while explicit
+additional-IP renewal selects 519524 (576), with both repeated source licence-type
+parameters preserved. Review's example base renewal 486966 is a 256-asset offer
+at 276000; the unconstrained renewal request can use the cheaper base renewal.
+Dental4Windows 530679 remains selected when it is the only offer, with its
+additional-workplace role and unconfirmed base entitlement stated honestly.
+An unavailable AnyDesk user add-on is labelled as requiring verification.
+These are committed fixture observations, not newly acquired live prices.

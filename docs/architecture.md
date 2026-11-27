@@ -137,6 +137,44 @@ is required.
 are distinct directed relations in knowledge files. A former name does not relabel historical
 SKUs. Synthetic typo generation belongs in evaluation fixtures, not verified knowledge.
 
+### Explicit query exclusions
+
+`constraints.excluded_entities` is retrieval metadata resolved by the shared query
+interpreter against the same catalogue snapshot. Its entries are `{kind, target, matched}`:
+`product` targets an exact family key, `vendor` an actual catalogue vendor label, and
+`category` a snapshot-bound `{product_keys: [...]}` selector. `matched` preserves the raw
+negative clause. The complete grammar and source rules are in [negation-contract.md](negation-contract.md).
+Unknown negative names create no selector; `не только` / `not only` are nonexclusive.
+
+Consumers call `search.understand.is_excluded(product, excluded_entities)`; they must
+not reparse names, broaden category ancestors or apply fuzzy correction to negatives.
+`positive_query(query, excluded_entities)` removes only resolved raw negative spans
+when explicit positive names need matching. Other positive constraints remain intact.
+The original normalized query and the selectors stay visible in API understanding.
+
+Direct recommendations apply the helper to source identities and every target path:
+curated relations, absent-family alternatives and same-category fallback alternatives.
+Filtering an excluded source also prevents its relations from becoming context seeds.
+Allowed cards keep their own selected SKU, price, URL, relation evidence and observation
+dates. Exclusions do not establish compatibility or change certificate/badge guards.
+Only existing purchase-term constraints transfer to functional alternatives.
+
+The smart API checks assembled results and existing recommendations against its own
+catalogue snapshot before using relevant cards as recommendation seeds. Thus synthetic
+profile preferences or a contextual engine cannot override explicit query exclusions.
+An unknown assembled identity is omitted when exclusions are active because its source
+cannot establish compliance. The API's direct recommendation path enforces the same policy.
+No extra HTTP requests, remote lookups or excluded cards are used to fill four families;
+the minimum is conditional on four allowed catalogue families remaining. Site-mode
+observations retain their original recorded content and separate presentation contract.
+
+`GET /variant-badges` with `q` returns 404 for a family excluded by that query, whether
+the interpretation is cached or computed for a direct link. Without `q`, its original
+contract is unchanged. Both `excluded_entities` and `unavailable_identity` are omitted
+from SKU verdicts. The browser shows supported positive requirements under «Ограничения»
+and a separate «Исключено по запросу» line with Russian kind labels and the raw matched
+clause as literal text. Selector keys/objects never become displayed licence requirements.
+
 ## Search, cards and recommendations
 
 `search` returns `{query: str, understanding: dict, results: list[dict],

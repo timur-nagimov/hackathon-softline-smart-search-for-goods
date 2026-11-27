@@ -4,6 +4,7 @@ One-shot browser entry: python tests/test_negation_assembled_response.py --brows
 using an existing Playwright environment; no acquisition or lasting server.
 """
 
+import os
 import sys
 from copy import deepcopy
 from datetime import UTC, datetime
@@ -29,6 +30,7 @@ QUERIES = [
     "астра линукс без Microsoft", "astra linxu без Microsoft",
     "astra linux не только Microsoft", "офис без НеизвестныйВендор",
     "КриптоПро CSP 5.0 на 2 года без Microsoft",
+    "astra linux без МойОфис Стандартный 3",
 ]
 
 
@@ -75,6 +77,9 @@ def test_a1_a2_real_api_exclusions_positive_controls_and_selected_source(genuine
             assert KASPERSKY in antivirus
             assert not antivirus.intersection(c["product_key"] for c in cards)
             assert all(c["product_type"] == "электроника" for c in data["results"][:4])
+        elif query == "astra linux без МойОфис Стандартный 3":
+            assert constraints["excluded_entities"][0]["kind"] == "product"
+            assert MYOFFICE not in {c["product_key"] for c in cards}
         else:
             assert "excluded_entities" not in constraints
             if query.startswith("офис"):
@@ -100,6 +105,13 @@ def test_a2_direct_curated_targets_sources_and_absent_family_are_filtered(genuin
     assert recommend("FineReader без ContentReader PDF", genuine, [], now=NOW) == []
     assert recommend("FineReader", genuine, [], now=NOW)[0]["product_key"] == "group:433206"
     assert recommend("FineReader без НеизвестныйВендор", genuine, [], now=NOW) == []
+    windows = recommend("Windows 11 Pro", genuine, ["group:286676"], now=NOW)
+    assert KASPERSKY in {c["product_key"] for c in windows}
+    no_antivirus = recommend("Windows 11 Pro не антивирус", genuine,
+                             ["group:286676"], now=NOW)
+    antivirus = {p.product_key for p in genuine if "650" in p.category_ids}
+    assert no_antivirus == [c for c in windows if c["product_key"] not in antivirus]
+    assert no_antivirus
     assert genuine == before
 
 
@@ -183,6 +195,10 @@ def synthetic_products():
 
 def test_a1_a2_synthetic_category_fallback_and_purchase_terms(tmp_path):
     products = synthetic_products()
+    products[2].variants.append(Variant(
+        "cheap-short", "Amber Archive", "https://example.org/cheap-short", price=1,
+        available=True, params=[{"name": "Срок действия", "value": "12 мес.", "unit": None}],
+    ))
     (tmp_path / "relations.yaml").write_text(yaml.safe_dump({"entries": []}))
     baseline = recommend("Quartz Editor на 2 года", products, ["synthetic:0"], tmp_path, now=NOW)
     query = "Quartz Editor на 2 года without Southwind Labs"
@@ -193,6 +209,9 @@ def test_a1_a2_synthetic_category_fallback_and_purchase_terms(tmp_path):
         assert card["constraint_status"] == {"duration_months": "match"}
         assert card["date"] == "2026-11-26"
         assert card["provenance"]["catalog_observations"]["target"]["sku"] == card["selected_sku"]
+        if card["product_key"] == "synthetic:2":
+            assert (card["selected_sku"], card["price"], card["url"]) == (
+                "2", 102, "https://example.org/2")
     with TestClient(create_app(products=products, knowledge_dir=tmp_path)) as client:
         data = client.get("/search", params={"q": query}).json()
         assert len(data["results"]) == 4
@@ -201,15 +220,39 @@ def test_a1_a2_synthetic_category_fallback_and_purchase_terms(tmp_path):
             "synthetic:2", "synthetic:3", "synthetic:4"}
 
 
+@pytest.mark.parametrize("relation,status", [
+    ("complements", "task_template"), ("alternative", "functional_alternative"),
+])
+def test_a2_synthetic_curated_vendor_filter_retains_other_upsell(tmp_path, relation, status):
+    products = synthetic_products()
+    rows = [{
+        "id": f"synthetic-{target}", "source": "synthetic:0", "target": f"synthetic:{target}",
+        "direction": "source_to_target", "type": relation,
+        "reason": "SYNTHETIC business task", "caveat": "SYNTHETIC check required",
+        "source_url": "https://example.org/synthetic-evidence", "verified_on": "2026-11-26",
+        "verified_by": "SYNTHETIC test", "evidence_status": status,
+    } for target in (1, 2)]
+    (tmp_path / "relations.yaml").write_text(yaml.safe_dump({"entries": rows}))
+    normal = recommend("Quartz Editor", products, ["synthetic:0"], tmp_path, now=NOW)
+    excluded = recommend("Quartz Editor without Southwind Labs", products,
+                         ["synthetic:0"], tmp_path, now=NOW)
+    assert {c["product_key"] for c in normal} == {
+        "synthetic:1", "synthetic:2", "synthetic:3", "synthetic:4"}
+    assert excluded == [c for c in normal if c["product_key"] != "synthetic:1"]
+    assert next(c for c in excluded if c["product_key"] == "synthetic:2")["relation"] == relation
+
+
 def browser_check():
     """Genuine fixture → actual API → checkout app.js DOM, with no JSON rewriting."""
     from playwright.sync_api import expect, sync_playwright
     from test_web_site_observations import real_http
 
     products = parse_feed(project_path("tests/fixtures/feed_sample.xml"))
-    with TestClient(create_app(products=products)) as client, real_http(client) as origin:
+    app = create_app(products=products)
+    with TestClient(app) as client, real_http(client) as origin:
         with sync_playwright() as pw:
-            browser = pw.chromium.launch(headless=True)
+            browser = pw.chromium.launch(
+                headless=True, executable_path=os.environ.get("AUDIT_CHROMIUM_EXECUTABLE"))
             try:
                 page = browser.new_page()
                 errors, requests = [], []
@@ -224,25 +267,62 @@ def browser_check():
                         page.locator("#query").press("Enter")
                     data = received.value.json()
                     checked_cards(data, products)
+                    expect(page.locator("#status")).to_contain_text(query)
                     expected = list(dict.fromkeys(c["product_key"] for c in
                                                  data["results"] + data["recommendations"]))
                     expect(page.locator(".card[data-product-key]")).to_have_count(len(expected))
-                    assert page.locator(".card[data-product-key]").evaluate_all(
-                        "nodes => nodes.map(n => n.dataset.productKey)") == expected
+                    assert set(page.locator(".card[data-product-key]").evaluate_all(
+                        "nodes => nodes.map(n => n.dataset.productKey)")) == set(expected)
                     text = page.locator("#understanding").inner_text()
                     assert "excluded_entities" not in text and "product_keys" not in text
                     assert "[object Object]" not in text and "unavailable_identity" not in text
                     exclusions = data["understanding"]["constraints"].get("excluded_entities", [])
-                    expect(page.locator(".query-exclusions")).to_have_count(bool(exclusions))
+                    expect(page.locator(".query-exclusions")).to_have_count(1 if exclusions else 0)
                     for exclusion in exclusions:
                         assert exclusion["matched"] in text
+                        label = {"vendor": "вендор", "category": "категория",
+                                 "product": "продукт"}[exclusion["kind"]]
+                        assert f"Исключено по запросу: {label} —" in text
                     if query.startswith("КриптоПро"):
                         assert "Версия: 5.0" in text and "Срок, мес.: 24" in text
                     for card in data["results"]:
                         node = page.locator(f'.card[data-product-key="{card["product_key"]}"]')
                         assert node.locator(".product-link a").get_attribute("href") == card["url"]
+                # Real assembled engine responses with a labelled synthetic preference layer.
+                engine = app.state.search
+                all_cards = engine("офис", products, limit=len(products))["results"]
+                preferred = [c for c in all_cards
+                             if c["product_key"] in {MICROSOFT_OFFICE, KASPERSKY}]
+                assert len(preferred) == 2
+
+                def synthetic_profile(query, *args, **kwargs):
+                    data = engine(query, *args, **kwargs)
+                    data["results"] += deepcopy(preferred)
+                    data["recommendations"] = deepcopy(preferred)
+                    return data
+
+                app.state.search = synthetic_profile
+                contexts = [
+                    ("офис без Microsoft", MICROSOFT_OFFICE, KASPERSKY),
+                    ("сервер, не антивирус", KASPERSKY, MICROSOFT_OFFICE),
+                    ("офис не только Microsoft", None, MICROSOFT_OFFICE),
+                    ("офис без Microsoft", MICROSOFT_OFFICE, KASPERSKY),
+                ]
+                for query, forbidden, retained in contexts:
+                    page.locator("#query").fill(query)
+                    with page.expect_response("**/search?*") as received:
+                        page.locator("#query").press("Enter")
+                    data = received.value.json()
+                    expect(page.locator("#status")).to_contain_text(query)
+                    expected = {c["product_key"] for c in
+                                data["results"] + data["recommendations"]}
+                    expect(page.locator(".card[data-product-key]")).to_have_count(len(expected))
+                    keys = set(page.locator(".card[data-product-key]").evaluate_all(
+                        "nodes => nodes.map(n => n.dataset.productKey)"))
+                    assert keys == expected and forbidden not in keys and retained in keys
                 assert not errors, errors
-                assert sum("/search?" in url for url in requests) == len(QUERIES) + 1
+                searches = sum("/search?" in url for url in requests)
+                assert searches == len(QUERIES) + 1 + len(contexts)
                 assert not any("/variant-badges?" in url for url in requests)
             finally:
                 browser.close()

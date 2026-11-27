@@ -29,6 +29,7 @@ from search.agent.parse import clear_response_cache, prepare_catalogue, provider
 from search.build import load_products
 from search.eval import corpus
 from search.feed import normalize_vendor
+from search.heap import release_long_lived, settle_long_lived
 from search.metrics import evaluate, percentile95, safe_ratio
 from search.normalize import normalize
 from search.rank import _capacity, _constraint_status, search
@@ -59,6 +60,7 @@ LIMITATIONS = [
     "Main/challenge use metrics.py strict retrieval semantics; B2B also scores displayed top-4.",
     "None/fake/replay results do not establish actual live model quality or network latency.",
     "Warm in-process timings exclude imports, catalogue loading and first calls; no HTTP overhead.",
+    "The warmed catalogue heap is settled before measurement, matching application startup.",
     "Replay provider latency/tokens are recorded metadata, separate from measured offline latency.",
     "Zero configured token prices mean unconfigured accounting, not a free service.",
 ]
@@ -379,6 +381,12 @@ def _operations(traces):
     fast = [t["latency_ms"] for t in traces if t["fast_path"]]
     agent = [t["latency_ms"] for t in traces if not t["fast_path"]]
     provider_results = [r for t in traces for r in t.get("provider_results", [])]
+    price_in = float(os.environ.get("SEARCH_LLM_PRICE_IN_RUB_PER_1K", "0"))
+    price_out = float(os.environ.get("SEARCH_LLM_PRICE_OUT_RUB_PER_1K", "0"))
+    recorded_cost = sum(
+        (r["prompt_tokens"] * price_in + r["completion_tokens"] * price_out) / 1000
+        for r in provider_results
+    )
     return {
         "queries": len(traces),
         "fast_path_share": safe_ratio(len(fast), len(traces)),
@@ -393,7 +401,22 @@ def _operations(traces):
             [r["latency_ms"] for r in provider_results]
         ),
         "provider_errors": sum(t.get("provider_errors", 0) for t in traces),
+        "successful_provider_responses": len(provider_results),
+        "uncached_provider_responses": sum(not r["cached"] for r in provider_results),
+        "recorded_usage_cost_rub": recorded_cost,
+        "recorded_usage_cost_per_query_rub": safe_ratio(recorded_cost, len(traces)),
+        "token_prices_configured": bool(price_in or price_out),
     }
+
+
+def provider_mode(provider):
+    """A replay wrapper with a live inner provider can make network calls."""
+    if provider is None:
+        return "none"
+    if provider.name == "replay" and getattr(provider, "inner", None) is not None:
+        inner = provider_mode(provider.inner)
+        return inner + ("_record" if provider.record else "_readthrough")
+    return provider.name
 
 
 def _b2b_summary(records):
@@ -808,7 +831,7 @@ def main(argv=None):
     )
     raw_provider = get_provider()
     provider = ObservedProvider(raw_provider) if raw_provider else None
-    mode = raw_provider.name if raw_provider else "none"
+    mode = provider_mode(raw_provider)
     datasets = {}
     loaded = []
     for name, path in (("main", args.queries), ("challenge", args.challenge), ("b2b", args.b2b)):
@@ -827,28 +850,32 @@ def main(argv=None):
     search("astra linux", products, index_dir=index, knowledge_dir=args.knowledge)
     agent_search("astra linux", products, index_dir=index, knowledge_dir=args.knowledge)
     clear_response_cache()
-    for name, rows, info, evidence in loaded:
-        splits = {}
-        for split in ("dev", "test"):
-            if args.split != "all" and split != args.split:
-                continue
-            population = [r for r in rows if r["split"] == split]
-            if not population:
-                continue
-            print(
-                f"Evaluating {name}/{split}: {len(population)} queries ({mode})",
-                file=sys.stderr,
-                flush=True,
-            )
-            splits[split] = evaluate_population(
-                population,
-                products,
-                index=index,
-                knowledge=args.knowledge,
-                provider=provider,
-                evidence=evidence,
-            )
-        datasets[name] = {"provenance": info, "splits": splits}
+    settle_long_lived()
+    try:
+        for name, rows, info, evidence in loaded:
+            splits = {}
+            for split in ("dev", "test"):
+                if args.split != "all" and split != args.split:
+                    continue
+                population = [r for r in rows if r["split"] == split]
+                if not population:
+                    continue
+                print(
+                    f"Evaluating {name}/{split}: {len(population)} queries ({mode})",
+                    file=sys.stderr,
+                    flush=True,
+                )
+                splits[split] = evaluate_population(
+                    population,
+                    products,
+                    index=index,
+                    knowledge=args.knowledge,
+                    provider=provider,
+                    evidence=evidence,
+                )
+            datasets[name] = {"provenance": info, "splits": splits}
+    finally:
+        release_long_lived()
     revision = subprocess.run(
         ["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True
     ).stdout.strip()
@@ -878,7 +905,12 @@ def main(argv=None):
         ),
         "provider": {
             "mode": mode,
-            "live_model_evidence": mode not in {"none", "fake", "replay"},
+            "live_model_evidence": mode.startswith("openai")
+            and any(
+                s["systems"]["agent"]["operations"]["uncached_provider_responses"] > 0
+                for d in datasets.values()
+                for s in d["splits"].values()
+            ),
             "configured_mode": os.environ.get("SEARCH_LLM_PROVIDER", "none"),
             "prices_rub_per_1k": {
                 k: os.environ.get("SEARCH_LLM_PRICE_" + k + "_RUB_PER_1K", "0")

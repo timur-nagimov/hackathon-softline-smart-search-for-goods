@@ -222,7 +222,20 @@ def test_a1_operations_preserve_trace_economics_and_recorded_latency():
                 "completion_tokens": 50,
                 "cost_rub": 0.2,
                 "cache_hits": 1,
-                "provider_results": [{"latency_ms": 1700}, {"latency_ms": 1800}],
+                "provider_results": [
+                    {
+                        "latency_ms": 1700,
+                        "prompt_tokens": 100,
+                        "completion_tokens": 25,
+                        "cached": False,
+                    },
+                    {
+                        "latency_ms": 1800,
+                        "prompt_tokens": 100,
+                        "completion_tokens": 25,
+                        "cached": True,
+                    },
+                ],
                 "provider_errors": 1,
             },
         ]
@@ -513,3 +526,61 @@ def test_a3_provenance_rejects_wrong_hash_and_targets_are_measured(index):
     before = deepcopy(datasets)
     ev.target_status(datasets)
     assert datasets == before
+
+
+def test_a2_recording_wrapper_is_distinct_from_offline_replay(tmp_path):
+    from search.agent.llm import ReplayProvider
+
+    class Live:
+        name = "openai"
+        model = "private-model-uri"
+
+    assert ev.provider_mode(None) == "none"
+    assert ev.provider_mode(ReplayProvider(tmp_path)) == "replay"
+    assert ev.provider_mode(ReplayProvider(tmp_path, Live(), record=True)) == "openai_record"
+    assert ev.provider_mode(ReplayProvider(tmp_path, Live())) == "openai_readthrough"
+
+
+def test_a1_recorded_economics_are_separate_from_incremental_replay_cost(monkeypatch):
+    monkeypatch.setenv("SEARCH_LLM_PRICE_IN_RUB_PER_1K", "2")
+    monkeypatch.setenv("SEARCH_LLM_PRICE_OUT_RUB_PER_1K", "3")
+    trace = {
+        "fast_path": False,
+        "latency_ms": 1,
+        "cost_rub": 0,
+        "provider_results": [
+            {"latency_ms": 250, "prompt_tokens": 100, "completion_tokens": 20, "cached": True}
+        ],
+    }
+    measured = ev._operations([trace])
+    assert measured["cost_rub"] == 0
+    assert measured["recorded_usage_cost_rub"] == pytest.approx(0.26)
+    assert measured["recorded_usage_cost_per_query_rub"] == pytest.approx(0.26)
+    assert measured["observed_provider_latency_metadata"]["p95_ms"] == 250
+    assert measured["uncached_provider_responses"] == 0
+    assert measured["successful_provider_responses"] == 1
+
+
+def test_a3_latency_target_uses_raw_values():
+    result = {
+        "quality": {},
+        "per_query": {"x": {"trace": {"fast_path": True, "latency_ms": 999.6}}},
+    }
+    datasets = {"main": {"splits": {"test": {"systems": {"agent": result, "rules": result}}}}}
+    assert ev.target_status(datasets)["agent_fast_path_max_ms"]["status"] == "pass"
+
+
+def test_a3_cli_releases_settled_heap_on_measurement_failure(tmp_path, index, monkeypatch):
+    b2b = synthetic_set(tmp_path, load_products(index))
+    calls = []
+    monkeypatch.setattr(ev, "get_provider", lambda: None)
+    monkeypatch.setattr(ev, "settle_long_lived", lambda: calls.append("settle"))
+    monkeypatch.setattr(ev, "release_long_lived", lambda: calls.append("release"))
+
+    def fail(*args, **kwargs):
+        raise RuntimeError("synthetic measurement failure")
+
+    monkeypatch.setattr(ev, "evaluate_population", fail)
+    with pytest.raises(RuntimeError, match="synthetic measurement failure"):
+        ev.main(["--index", str(index), "--datasets", "b2b", "--b2b", str(b2b)])
+    assert calls == ["settle", "release"]

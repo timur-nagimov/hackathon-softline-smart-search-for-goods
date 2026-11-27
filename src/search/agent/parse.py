@@ -13,9 +13,9 @@ completion (SPEC F9.1):
   vendors, types, category paths, variant counts) and the prompt itself; the profile; the
   knowledge directory with its files' sizes and modification times; the provider's identity
   (``provider_identity``: endpoint and model, or the provider object, never a credential);
-  and the JSON schema. A change to any of them, an in-place product edit included, is
-  another key. Other product fields never reach the provider, and the rules reading them
-  run again on every request.
+  and the JSON schema. A change to any of them, including an in-place edit of those product
+  fields, is another key. Other product fields never reach the provider, and the rules that
+  read them run again on every request.
 - Only an answer that passed validation and became the returned record is stored, as JSON.
   Failures and rejected answers are not stored, so the next request asks the provider again.
 - A hit rebuilds the record and notes from the stored answer against the current rules, so

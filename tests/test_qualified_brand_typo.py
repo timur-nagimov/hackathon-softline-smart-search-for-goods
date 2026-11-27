@@ -1,12 +1,15 @@
 """Qualified identity parser controls; neutral catalogue and aliases are synthetic."""
 
+import json
 from pathlib import Path
 
 import pytest
 
 from search.feed import parse_feed
-from search.models import Product
+from search.models import Product, Variant
 from search.normalize import normalize
+from search.rank import search
+from search.suggest import suggest
 from search.understand import is_excluded, positive_query, understand
 
 
@@ -161,3 +164,62 @@ def test_a1_common_marker_with_multiclause_version_year(genuine, brand):
         "devices": 7, "duration_months": 24,
     }.items()
     assert result.constraints["unavailable_identity"]
+
+
+@pytest.mark.parametrize("platform", ["Windows 11 Pro", "Windows 10 Home", "Windows 11 Enterprise"])
+def test_integration_platform_release_is_not_a_product_plan(genuine, platform):
+    query = ("Kaspersky Small Office Security version 5.1 new license for 7 users "
+             f"on 2 years для {platform}")
+    result = understand(query, genuine)
+    assert result.normalized == normalize(query)
+    assert {e.get("product_key") for e in result.entities} == {"group:3761"}
+    assert result.constraints == {
+        "version": "5.1", "license_type": "new", "users": 7,
+        "duration_months": 24, "os": ["Windows"],
+    }
+
+
+@pytest.mark.parametrize("operator", ["AND", "OR"])
+@pytest.mark.parametrize("source", ["product", "alias"])
+def test_integration_complete_sourced_name_retains_operator_word(tmp_path, operator, source):
+    name = f"Violet Desk {operator}"
+    products = [Product("group:literal", name if source == "product" else "Orbit Tool"),
+                Product("group:short", "Violet Desk")]
+    if source == "alias":
+        (tmp_path / "aliases.yaml").write_text(json.dumps({"schema_version": 1, "entries": [{
+            "type": "alias", "source": name, "target": "group:literal",
+            "direction": "source_to_target", "source_url": "catalog",
+            "verified_on": "2026-11-26", "verified_by": "synthetic-test",
+            "evidence_status": "proposed", "scope": "Synthetic only", "note": "Literal name",
+        }]}), encoding="utf-8")
+    result = understand(name, products, tmp_path)
+    assert {e.get("product_key") for e in result.entities} == {"group:literal"}
+    assert result.constraints == {}
+
+
+@pytest.mark.parametrize("suffix", ["and", "or", "AND Unknown Plan", "OR Unknown Plan"])
+def test_integration_operator_noise_never_erases_unknown_plan(genuine, suffix):
+    query = "AnyDesk " + suffix
+    result = understand(query, genuine)
+    assert result.normalized == normalize(query)
+    assert result.entities == []
+    assert result.constraints == {"unavailable_identity": normalize(query)}
+
+
+@pytest.mark.parametrize("year", [2024, 2099])
+def test_integration_corrected_os_edition_preserves_selected_sku_year(year):
+    product = Product("group:121231", "Astra Linux Special Edition", variants=[Variant(
+        "synthetic:astra", "Astra Linux Special Edition", "https://example.test/astra",
+        params=[{"name": "Год", "value": "2024", "unit": None}],
+    )])
+    query = f"Astra Linux {year} Special edtion"
+    response = search(query, [product])
+    assert response["query"] == query
+    assert response["understanding"]["normalized"] == normalize(query)
+    assert response["understanding"]["constraints"] == {
+        "year": year, "edition": "special edition", "os": ["Astra Linux"],
+    }
+    card = response["results"][0]
+    assert card["product_key"] == product.product_key
+    assert card["constraint_status"]["year"] == ("match" if year == 2024 else "conflict")
+    assert bool(suggest(query, [product])["products"]) is (year == 2024)

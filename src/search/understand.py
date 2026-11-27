@@ -168,8 +168,13 @@ def _unavailable_identity(query: str) -> str:
 
 def _without_platform(query: str) -> str:
     """Remove platform clauses without discarding punctuation keyboard keys."""
+    windows_release = (
+        r"(?:\s+\d+(?:\.\d+)*)?"
+        r"(?:\s+(?:pro|home|enterprise|education)(?:\s+edition)?)?"
+    )
     platform = (
-        r"(?:astra linux|астра линукс|astra|астр[аеу]|linux|линукс\w*|windows|винд\w*|"
+        r"(?:astra linux|астра линукс|astra|астр[аеу]|linux|линукс\w*|"
+        rf"(?:windows|винд\w*){windows_release}|"
         r"macos|mac os|android|андроид\w*|ред ос)"
     )
     return re.sub(
@@ -487,6 +492,7 @@ def _qualified_families(
     rows: list[dict],
     definitions: dict,
     constraints: dict,
+    raw_query: str,
 ) -> tuple[list, bool]:
     """Keep explicit family labels/year before selecting any shorter identity.
 
@@ -536,6 +542,7 @@ def _qualified_families(
         return candidates, False
     requests = []
     longest_source = 0
+    operator_tail = re.search(r"\b(?:AND|OR)(?:\s+(?:AND|OR))*\s*$", raw_query)
     for row in rows:
         if row["type"] not in {"alias", "slang"} or not row["target"].startswith(
             ("family:", "group:")
@@ -565,6 +572,8 @@ def _qualified_families(
         )[0]
         qualifier = _family_label(_edition_context_tail(tail, constraints))
         year = constraints.get("year")
+        if group and operator_tail and qualifier == normalize(operator_tail[0]):
+            continue  # Raw uppercase FTS syntax is not a requested plan label.
         if not qualifier and not year:
             if group:
                 continue
@@ -593,8 +602,12 @@ def _qualified_families(
             observed = _family_label(suffix[0])
             if not _qualifier_match(qualifier, observed):
                 continue
-            if year and str(year) not in normalize(entity["name"]).split():
+            if year and str(year) not in normalize(entity["name"]).split() and not (
+                group and constraints.get("edition") and _constraints(normalize(family)).get("os")
+            ):
                 continue
+            # A matched OS edition need not date its group display name. Keep
+            # year in constraints for the existing selected-SKU evaluation.
             qualifier_correction |= not _contains(observed, qualifier)
             entity["matched"] = row["source"]
             entity["requested_identity"] = query
@@ -1456,7 +1469,7 @@ def _understand(
     # Prefer the most specific exact expression; corrections cannot override exact vocabulary.
     candidates = _prefer_specific(candidates, entity_text, recognized)
     candidates, qualified_family = _qualified_families(
-        candidates, entity_text, products, rows, definitions, result.constraints
+        candidates, entity_text, products, rows, definitions, result.constraints, query
     )
     candidates.sort(key=lambda candidate: (candidate[0], candidate[1]), reverse=True)
     if allow_layout and (not candidates or candidates[0][2] == "layout"):

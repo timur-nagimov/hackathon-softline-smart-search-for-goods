@@ -84,7 +84,7 @@ treats some equivalent suffix forms as unavailable product identities, e.g.
 was reported to the lead; this task does not bypass its identity guard.
 No full-feed quality, performance or current live-price claim is made here.
 
-## Full-check contract conflict
+## Audit expectation correction
 
 On the branch containing merged main `98b5b25`, unfiltered
 `bash scripts/check.sh` passed Ruff and finished with **9229 passed, 2 failed,
@@ -94,10 +94,8 @@ Its line 195 requires plain `AnyDesk` to have price **24586**, the additional-de
 offer's source price. The corrected base SKU has source price **37358**. The CSP
 assertions earlier in that test passed. No other test failed.
 
-Keeping the old AnyDesk price while selecting the base SKU would violate the
-task's exact source-price/URL requirement and SPEC F3/AC-18. Keeping the add-on
-would violate A1. The existing audit test is outside this task's owned paths and
-was preserved unchanged. The task instructions require declaring impossible when
-an existing test contradicts SPEC, rather than weakening/skipping/deleting it.
-The lead must arrange a separate correction of that stale audit oracle before
-this implementation can obtain a green full check and be submitted.
+The lead resolved this stale oracle in messages #6566/#6568 and assigned the
+audit test to this task. Only its AnyDesk expectation changes: both existing
+rank/API parametrizations independently parse raw fixture XML for base SKU
+402265, confirm its licence title and assert the selected SKU, source price and
+source URL. No replacement price is hardcoded. All other assertions remain.

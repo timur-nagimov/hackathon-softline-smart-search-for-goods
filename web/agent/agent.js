@@ -47,7 +47,16 @@
     el.append(title, node("p", data.price ? rub(Number(data.price)) : "Цена по запросу", "price"));
     el.append(node("p", `Выбранный SKU: ${data.selected_sku || "не выбран"}`, "sku"));
     for (const reason of data.reasons || []) el.append(node("p", reason));
-    if (kit) el.append(node("p", data.why_together || "Проверьте условия совместимости."));
+    if (kit) {
+      el.append(node("p", data.why_together || "Проверьте условия совместимости."));
+      if (data.caveat) el.append(node("p", data.caveat, "hint"));
+      if (data.applicability_limits) el.append(node("p", data.applicability_limits, "hint"));
+      if (data.source) {
+        const source = node("p", undefined, "hint");
+        source.append(safeLink(`Источник связи · ${data.date || "дата не указана"}`, data.source));
+        el.append(source);
+      }
+    }
     const checks = node("ul", undefined, "checks");
     for (const [key, value] of Object.entries(data.checks || {})) checks.append(node("li", `${fields[key] || key}: ${checkLabels[value] || value}`, value));
     if (!checks.childElementCount) checks.append(node("li", "Дополнительные условия не подтверждены."));

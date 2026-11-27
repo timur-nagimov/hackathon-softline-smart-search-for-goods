@@ -5,6 +5,9 @@ tests/test_agent_routes.py --browser (uses TestClient, never starts a server).
 """
 
 import json
+import subprocess
+import sys
+from urllib.parse import urlsplit
 
 import httpx
 import pytest
@@ -16,6 +19,7 @@ from search.agent import llm, parse, routes
 from search.agent.business import build_report
 from search.agent.contracts import TASK_RECORD_JSON_SCHEMA, LLMError, LLMResult
 from search.agent.routes import build_agent_router
+from search.agent.telemetry import AgentTelemetry
 from search.api import create_app
 from search.events import append_event, build_event
 from search.feed import parse_feed
@@ -316,7 +320,7 @@ def test_a5_exact_numeric_options_and_custom_answers(client):
     assert not result["clarifying_questions"]
     assert result["trace"]["understood"]["constraints"]["users"] == 17
     assert result["trace"]["understood"]["constraints"]["budget_rub"] == 123456
-    for value in (0, -1, "100+", "1.5"):
+    for value in (0, -1, "100+", "1.5", True):
         response = client.post("/agent/clarify", json={"q": "защита", "answers": {"users": value}})
         assert response.status_code == 422
 
@@ -328,3 +332,180 @@ def test_input_validation_and_native_navigation(client):
     assert client.get("/agent/search", params={"q": "x" * 1001}).status_code == 422
     assert client.post("/agent/clarify", json={"q": "\x00"}).status_code == 422
     assert client.post("/agent/clarify", json={"q": "офис", "extra": True}).status_code == 422
+
+
+def test_a3_a4_a5_dom_economics_questions_and_inert_text(client):
+    result = client.get("/agent/search", params={"q": "astra linux"}).json()
+    result["cards"][0]["title"] = '<img src=x onerror="alert(1)">'
+    result["cards"][0]["url"] = "javascript:alert(1)"
+    result["trace"].update(
+        cost_rub=0.1, latency_ms=-0.0, prompt_tokens=100, completion_tokens=20, cache_hits=1
+    )
+    stats = AgentTelemetry()
+    for _ in range(3):
+        stats.observe(result["trace"])
+    assert stats.snapshot()["cost_rub_total"] == 0.30000000000000004
+    # Cached completions retain tokens with zero incremental cost.
+    result["trace"]["cost_rub"] = 0
+    result["trace"]["notes"] = ["Режим провайдера: replay / кэш."]
+    questions = [
+        {"id": "users", "text": "Пользователи", "options": ["10", "100"]},
+        {"id": "budget", "text": "Бюджет", "options": ["50000", "200000", "500000"]},
+    ]
+    payload = {
+        "result": result,
+        "stats": stats.snapshot(),
+        "questions": questions,
+        "script": str(project_path("web/agent/agent.js")),
+    }
+    node_script = r"""
+const fs = require('fs'), vm = require('vm'), assert = require('assert/strict');
+const data = JSON.parse(fs.readFileSync(0, 'utf8'));
+class Element {
+  constructor(tag='div') { this.tagName=tag; this.children=[]; this.events={};
+    this.dataset={}; this.attributes={}; this.value=''; this.hidden=false; this._text=''; }
+  set textContent(value) { this._text=String(value); this.children=[]; }
+  get textContent() { return this._text + this.children.map(c=>c.textContent).join(''); }
+  set innerHTML(value) { throw Error('Dynamic markup must use textContent'); }
+  get childElementCount() { return this.children.length; }
+  append(...nodes) { this.children.push(...nodes); }
+  replaceChildren(...nodes) { this._text=''; this.children=nodes; }
+  setAttribute(k,v) { this.attributes[k]=String(v); }
+  addEventListener(k, fn) { this.events[k]=fn; }
+  querySelectorAll(tag) { return descendants(this).filter(e=>e.tagName===tag); }
+}
+const descendants = e => e.children.flatMap(c=>[c,...descendants(c)]);
+const ids = {}, get = id => ids[id] ||= new Element();
+const modes = [new Element('input'),new Element('input')];
+modes[0].value='search'; modes[1].value='task'; let mode=modes[0];
+global.document = {getElementById:get, createElement:tag=>new Element(tag),
+  querySelector:()=>mode, querySelectorAll:()=>modes};
+global.fetch = async url => ({ok:true, json:async()=>
+  url.includes('/stats') ? data.stats : url.includes('/profiles') ? {} : data.result});
+global.FormData = class { constructor(form) { return [['users','17'],['budget','123456']]; } };
+vm.runInThisContext(fs.readFileSync(data.script,'utf8'));
+const flush = () => new Promise(resolve=>setImmediate(resolve));
+const submit = async () => {
+  get('agent-form').events.submit({preventDefault(){}}); await flush();
+};
+const metric = (id,label) => get(id).children.find(
+  c=>c.children[0].textContent===label).children[1].textContent;
+(async()=>{
+  await flush();
+  assert.equal(metric('stats-metrics','Инкрементальная стоимость всего'),'0,30 ₽');
+  assert(!get('stats-metrics').textContent.includes('30000000000000004'));
+  assert(get('stats-samples').textContent.includes('Недавних наблюдений: 3'));
+  get('query').value='astra linux'; await submit();
+  assert.equal(get('cards').children.length,4);
+  assert(get('cards').textContent.includes('<img src=x onerror="alert(1)">'));
+  assert(!descendants(get('cards')).some(e=>e.tagName==='img'));
+  assert(!descendants(get('cards')).some(e=>e.href?.startsWith('javascript:')));
+  assert.equal(metric('trace-metrics','Задержка'),'0 мс');
+  assert.equal(metric('trace-metrics','Инкрементальная стоимость'),'0 ₽');
+  assert.equal(metric('trace-metrics','Токены вход / выход'),'100 / 20');
+  assert(get('notes').textContent.includes('replay / кэш'));
+  data.result.trace.cost_rub=0.000001; await submit();
+  assert.notEqual(metric('trace-metrics','Инкрементальная стоимость'),'0 ₽');
+  assert(!metric('trace-metrics','Инкрементальная стоимость').includes('000000000000000'));
+  data.result.clarifying_questions=data.questions;
+  mode=modes[1]; mode.events.change(); get('task').value='защита'; await submit();
+  const [users,budget] = get('questions').children;
+  const userButtons=users.querySelectorAll('button');
+  assert.equal(userButtons[1].textContent,'100');
+  const budgetButtons=budget.querySelectorAll('button');
+  assert.deepEqual(budgetButtons.map(e=>e.textContent.replaceAll('\u00a0',' ')),
+    ['До 50 000 ₽','До 200 000 ₽','До 500 000 ₽']);
+  budgetButtons[2].events.click();
+  assert.equal(budget.querySelectorAll('input')[0].value,'500000');
+  for (const group of [users,budget]) {
+    const input=group.querySelectorAll('input')[0];
+    assert.equal(input.type,'number'); assert.equal(input.min,'1');
+    assert.equal(input.step,'1');
+  }
+  assert(!get('questions').textContent.includes('100+'));
+  console.log('DOM: costs, negative zero, cached tokens, inert text, numeric caps pass');
+})().catch(e=>{console.error(e);process.exitCode=1;});
+"""
+    completed = subprocess.run(
+        ["node", "-e", node_script],
+        input=json.dumps(payload),
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    assert completed.returncode == 0, completed.stdout + completed.stderr
+
+
+def browser_check():
+    """Real HTTP via TestClient, real Chromium DOM, no mocked search responses."""
+    from playwright.sync_api import expect, sync_playwright
+
+    products = parse_feed(project_path("tests/fixtures/feed_sample.xml"))
+    with TestClient(app_for(products)) as client, sync_playwright() as pw:
+        browser = pw.chromium.launch(headless=True)
+        try:
+            for width in (320, 375, 1280):
+                page = browser.new_page(viewport={"width": width, "height": 900})
+                failures = []
+                page.on("pageerror", lambda error, failures=failures: failures.append(str(error)))
+
+                def serve(route):
+                    parsed = urlsplit(route.request.url)
+                    response = client.request(
+                        route.request.method,
+                        parsed.path + ("?" + parsed.query if parsed.query else ""),
+                        content=route.request.post_data,
+                        headers={"content-type": route.request.headers.get("content-type", "")},
+                    )
+                    route.fulfill(
+                        status=response.status_code,
+                        body=response.content,
+                        headers={"content-type": response.headers["content-type"]},
+                    )
+
+                page.route("**/*", serve)
+                page.goto("http://demo.test/")
+                with page.expect_navigation() as navigation:
+                    page.get_by_role("link", name="Агентский подбор", exact=True).click()
+                assert navigation.value.status == 200
+                page.locator("#query").fill("антивирус кроме Kaspersky")
+                page.get_by_role("button", name="Подобрать решение").click()
+                expect(page.locator("#cards .card")).to_have_count(4)
+                expect(page.locator("#status")).to_have_text("Подборка готова: 4 семейств.")
+                page.locator("#trace summary").click()
+                expect(page.locator("#understood")).to_contain_text("vendors_exclude")
+                expect(page.locator("#rejections")).to_contain_text("excluded_vendor")
+                expect(page.locator("#stats-samples")).to_contain_text("Недавних наблюдений:")
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.get_by_label("Опишите задачу", exact=True).first.check()
+                page.locator("#task").fill("нужна защита для офиса")
+                page.get_by_role("button", name="Подобрать решение").click()
+                expect(page.locator("#questions .question")).to_have_count(2)
+                page.get_by_role("button", name="Astra Linux", exact=True).click()
+                page.get_by_role("button", name="10", exact=True).click()
+                page.get_by_role("button", name="Показать подборку", exact=True).click()
+                expect(page.locator("#questions-panel")).to_be_hidden()
+                expect(page.locator("#cards .card").first).to_be_visible()
+                expect(page.locator("#understood")).to_contain_text('"users": 10')
+                expect(page.locator("#understood")).to_contain_text('"os": "Astra Linux"')
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                assert not failures, failures
+                if width == 1280:
+                    page.screenshot(
+                        path=str(project_path("docs/agent-page/demo-desktop.png")), full_page=True
+                    )
+                if width == 375:
+                    page.screenshot(
+                        path=str(project_path("docs/agent-page/demo-mobile.png")), full_page=True
+                    )
+                print(
+                    f"width={width}: native / -> /agent 200; four exclusion cards; "
+                    "trace, two questions, Astra/10 answers, no overflow or JS errors"
+                )
+                page.close()
+        finally:
+            browser.close()
+
+
+if __name__ == "__main__" and "--browser" in sys.argv:
+    browser_check()

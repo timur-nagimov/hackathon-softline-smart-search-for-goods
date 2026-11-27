@@ -7,7 +7,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import FileResponse
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 
 from search import project_path
 from search.agent import llm, loop, parse
@@ -24,7 +24,7 @@ class Clarification(BaseModel):
 
     q: str = Field(default="", max_length=1000, pattern=r"^[^\x00-\x08\x0b\x0c\x0e-\x1f]*$")
     profile: str | None = Field(default=None, max_length=1000)
-    answers: dict[str, str | int] | None = None
+    answers: dict[str, StrictStr | StrictInt] | None = None
 
 
 def build_agent_router(*, knowledge_dir: str | Path = "knowledge") -> APIRouter:

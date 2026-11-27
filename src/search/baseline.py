@@ -90,12 +90,67 @@ def _name(value):
     return " ".join(value.casefold().split())
 
 
+_NAMES = {}
+_EVIDENCE = {}
+
+
+def catalogue_name_map(products):
+    """Folded product name -> product keys; built once per loaded catalogue object."""
+    cached = _NAMES.get("last")
+    if cached is not None and cached[0] is products:
+        return cached[1]
+    by_name = defaultdict(set)
+    for product in products:
+        by_name[_name(product.name)].add(product.product_key)
+    _NAMES["last"] = (products, by_name)
+    return by_name
+
+
+class _Evidence:
+    """Committed evidence parsed once per snapshot of its three JSON files."""
+
+    def __init__(self, manifest, records, probes):
+        self.manifest = manifest
+        self.records = {row["query"]: row for row in records}
+        self.sources = {row["query"]: row for row in manifest["original_responses"]}
+        self.probes = {row["query"]: row for row in probes}
+        self.folded = defaultdict(list)
+        for query in (*self.sources, *self.probes):
+            if query not in self.folded[_name(query)]:
+                self.folded[_name(query)].append(query)
+
+    def captured_query(self, query):
+        """The recorded query for an exact or case/whitespace-folded match, else None."""
+        if query in self.sources or query in self.probes:
+            return query
+        found = self.folded.get(_name(query), [])
+        return found[0] if len(found) == 1 else None
+
+
+def _evidence():
+    fixtures = project_path("tests/fixtures/genuine_site")
+    paths = (project_path("docs/evidence/site_results_manifest.json"),
+             project_path("docs/evidence/site_results.json"), fixtures / "sources.json")
+    identity = []
+    for path in paths:
+        stat = path.stat()
+        identity.append((str(path), stat.st_mtime_ns, stat.st_size))
+    identity = tuple(identity)
+    cached = _EVIDENCE.get("last")
+    if cached is None or cached[0] != identity:
+        loaded = [json.loads(path.read_text(encoding="utf-8")) for path in paths]
+        _EVIDENCE["last"] = cached = (identity, _Evidence(*loaded))
+    return cached[1], fixtures
+
+
 def default_site_response(query, products):
     """Read committed source spans, without restoring caches or changing evidence.
 
     The returned shape is the API's site-mode response. Stored catalogue keys are
     deliberately ignored: only a unique exact name in ``products`` supplies a
     link/key. Source spans are attributed snippets, not full HTTP responses.
+    The lookup folds case and whitespace; ``baseline.captured_query`` names the
+    query as it was recorded.
     """
     result = {"query": query, "understanding": {}, "results": [], "recommendations": []}
     baseline = {
@@ -105,19 +160,16 @@ def default_site_response(query, products):
     }
     result["baseline"] = baseline
     try:
-        manifest = json.loads(project_path("docs/evidence/site_results_manifest.json").read_text(
-            encoding="utf-8"
-        ))
-        records = json.loads(project_path("docs/evidence/site_results.json").read_text(
-            encoding="utf-8"
-        ))
-        fixtures = project_path("tests/fixtures/genuine_site")
-        probes = json.loads((fixtures / "sources.json").read_text(encoding="utf-8"))
-        sources = manifest["original_responses"]
-        source = next((row for row in sources if row["query"] == query), None)
+        evidence, fixtures = _evidence()
+        manifest = evidence.manifest
+        captured = evidence.captured_query(query)
+        if captured is None:
+            return result
+        query = captured
+        source = evidence.sources.get(query)
         record = None
         if source is not None:
-            record = next(row for row in records if row["query"] == query)
+            record = evidence.records[query]
             validate_provenance(record)
             for field in ("source_url", "fetched_at", "sha256", "http_status"):
                 if record[field] != source[field]:
@@ -126,9 +178,7 @@ def default_site_response(query, products):
                 raise ValueError("Capture authorization disagrees with source attribution")
             snippet = project_path(source["snippet_path"])
         else:
-            source = next((row for row in probes if row["query"] == query), None)
-            if source is None:
-                return result
+            source = evidence.probes[query]
             # These initial probes predate the final structured imports. Their
             # collector and explicit authorization remain in the source metadata.
             if (source["saved_by"] != manifest["collector"]
@@ -170,11 +220,9 @@ def default_site_response(query, products):
             {"name": row["name"], "url": row["url"]} for row in record["results"]
         ]):
             raise ValueError("Observed rows disagree with final ranking")
-        by_name = defaultdict(set)
-        for product in products:
-            by_name[_name(product.name)].add(product.product_key)
+        by_name = catalogue_name_map(products)
         for row in rows:
-            keys = by_name[_name(row["name"])]
+            keys = by_name.get(_name(row["name"]), ())
             key = next(iter(keys)) if len(keys) == 1 else None
             result["results"].append({
                 "name": row["name"], "product_key": key,
@@ -184,7 +232,7 @@ def default_site_response(query, products):
             })
         baseline.update(status="available", reason="Сохранённая выдача сайта",
                         source=source["source_url"], date=source["fetched_at"],
-                        original_status="ok")
+                        original_status="ok", captured_query=query)
     except (OSError, UnicodeError, ValueError, TypeError, KeyError, StopIteration,
             AttributeError, RuntimeError, etree.LxmlError):
         result["results"] = []
@@ -202,9 +250,7 @@ class WebsiteBaseline:
     """
 
     def __init__(self, roots, products):
-        self.by_name = defaultdict(set)
-        for product in products:
-            self.by_name[_name(product.name)].add(product.product_key)
+        self.by_name = catalogue_name_map(products)
         self.records = defaultdict(list)
         for root in roots:
             root = Path(root)

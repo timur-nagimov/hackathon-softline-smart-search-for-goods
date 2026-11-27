@@ -11,8 +11,8 @@ A proven key is `hardware-family:` followed by the compact JSON encoding of
 trailing dots and hyphens are stripped from the title model token. Internal
 punctuation, numbers and model suffixes remain significant. A series prefixed
 with the same vendor (`DEPO Storm`) becomes `Storm` in the key; evidence retains
-the source series value. Tuple
-encoding avoids delimiter collisions. Callers should treat the key as opaque.
+the source series value. Tuple encoding avoids delimiter collisions. Callers
+should treat the key as opaque.
 Distinct independently proven vendors, series or models get different keys.
 
 ## Bounded evidence rule
@@ -37,8 +37,8 @@ The enabled grammar covers complete rack servers. It requires all of:
   Empty, generic or conflicting model fields and laptop-series fields reject
   proof. A parameter dict missing `name` or `value` also rejects proof without
   raising an exception or modifying the input. No explicit model parameter is
-  required when the complete title and
-  independent server-series field already corroborate the model identity.
+  required when the complete title and independent server-series field already
+  corroborate the model identity.
 - Every variant must agree with the product title/vendor and original category,
   SKU, URL and name fields. One conflicting variant rejects the entire Product.
 
@@ -96,11 +96,16 @@ Focused verification uses existing dependencies:
 .venv/bin/python -m pytest -q tests/test_hardware_family_identity.py
 ```
 
-The canonical `bash scripts/check.sh` remains mandatory before submission and
-requires actual-runner serial admission under the current resource rules.
+The canonical `bash scripts/check.sh` remains mandatory before submission.
 Focused helper tests alone do not certify product-wide four-family compliance.
 
 ## Current validation
+
+On 2026-11-27, after merging main at `5a4b03d`, the focused command
+`uv run --offline --no-sync pytest -q tests/test_hardware_family_identity.py`
+passed all **55 tests**, and owned-file Ruff passed. The full
+`bash scripts/check.sh` passed Ruff and **7,199 tests** in 605.56 seconds,
+with three warnings. No tests were skipped or weakened for this change.
 
 T-1529 extends the regression controls for trailing title punctuation, both
 `Storm` and `DEPO Storm` series spellings, distinct `3470E2A`/`3450G4` models,
@@ -112,4 +117,3 @@ families or of ranking integration.
 Run the commands above for current helper validation, and `bash scripts/check.sh`
 for the integrated checkout. Component validation does not replace T-1244's
 ranking, recommendation, API, top-four or full-catalogue/466-dev evidence.
-

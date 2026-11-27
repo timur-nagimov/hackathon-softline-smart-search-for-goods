@@ -8,8 +8,9 @@ import yaml
 
 from search import project_path
 from search.badges import _feed_observation_date, _public_url, load_badges
+from search.knowledge import load_knowledge
 from search.normalize import normalize
-from search.understand import _constraints, _entity_text, _purchase_text, understand
+from search.understand import _constraints, _entity_text, _purchase_text, is_excluded, understand
 
 
 def _normalize(value):
@@ -97,6 +98,36 @@ def _variant(product):
     )
 
 
+def _absent_identity_rows(query, understanding, products, directory, data, today):
+    """Resolve relation anchors without substituting the requested identity."""
+    identity = understanding.constraints.get("unavailable_identity")
+    if not identity:
+        return []
+    from search.alternative_family import resolve_alternative_families
+
+    snapshot = {"aliases": load_knowledge(directory), "relations": data}
+    catalog = {p.product_key: p for p in products}
+    exclusions = understanding.constraints.get("excluded_entities", [])
+    rows = []
+    for proposal in resolve_alternative_families(query, understanding, products, snapshot):
+        # The helper validates syntax; the consumer's clock also gates the alias
+        # observation. Relation dates pass through the existing _evidence gate.
+        alias = proposal["evidence"]["family_alias"]
+        if date.fromisoformat(alias["verified_on"]) > today or is_excluded(
+            catalog[proposal["target_product_key"]], exclusions
+        ):
+            continue
+        row = deepcopy(proposal["evidence"]["alternative"])
+        row["family_resolution"] = {
+            "requested_identity": identity,
+            "source_family": proposal["source_family"],
+            "source_product_keys": list(proposal["source_product_keys"]),
+            "evidence": deepcopy(proposal["evidence"]),
+        }
+        rows.append(row)
+    return rows
+
+
 def _compatible(row, source, target, today):
     # Generic platform mentions cannot certify an entire product family. Require
     # selected-SKU bindings and explicit version/platform values on both sides.
@@ -164,6 +195,14 @@ def _card(product, row, templates, directory, now, constraints):
     if row.get("source_status") == "not_in_feed":
         reason = f"{row['source_name']} отсутствует в каталоге. {reason}"
     explanation = f"{reason} {row['caveat']}"
+    if resolution := row.get("family_resolution"):
+        family = resolution["source_family"].split(":", 1)[1]
+        explanation = (
+            f"Запрошенный продукт «{resolution['requested_identity']}» в каталоге не найден. "
+            f"Связь относится к семейству «{family}»; "
+            "соответствие версии и редакции запроса не подтверждено. "
+            + explanation
+        )
     if status:
         labels = {
             "duration_months": "Срок действия",
@@ -241,15 +280,21 @@ def recommend(query, products, matched_keys, knowledge_dir="knowledge", *, now=N
     catalog = {p.product_key: p for p in products}
     matched = set(matched_keys) & catalog.keys()
     normalized = _normalize(query)
+    understanding = understand(query, products, directory)
+    unavailable = understanding.constraints.get("unavailable_identity")
+    if unavailable:
+        # A relation anchor passed by a caller cannot establish the absent
+        # requested release as a current catalogue match.
+        matched = set()
     # Purchase terms can transfer between functional alternatives; identity and
     # platform constraints describe the requested source, not its replacement.
     constraints = {
-        key: value for key, value in understand(query, products, directory).constraints.items()
+        key: value for key, value in understanding.constraints.items()
         if key in {"duration_months", "users", "devices", "license_type"}
     }
     # Only explicit leading product names establish identities here. Understanding
     # owns aliases/typos and passes those identities through matched_keys.
-    if not matched and normalized:
+    if not matched and normalized and not unavailable:
         matched = {
             p.product_key
             for p in products
@@ -262,6 +307,9 @@ def recommend(query, products, matched_keys, knowledge_dir="knowledge", *, now=N
         source, target = row.get("source"), row.get("target")
         if source in matched and source in catalog and target in catalog and target != source:
             rows.append(row)
+    rows.extend(_absent_identity_rows(
+        query, understanding, products, directory, data, now.date(),
+    ))
     for row in data.get("unavailable_source_alternatives", []):
         if not isinstance(row, dict) or row.get("source_status") != "not_in_feed":
             continue

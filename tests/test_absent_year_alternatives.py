@@ -219,3 +219,30 @@ def test_a2_recognized_family_without_sourced_alternative_stays_empty(genuine):
     query = "Microsoft 365 Imaginary Edition 2022"
     assert understand(query, genuine).constraints["unavailable_identity"]
     assert recommend(query, genuine, [], now=NOW) == []
+
+
+def test_a1_relation_anchor_cannot_override_unavailable_requested_release(genuine):
+    query = "Microsoft Office 2021 для дома и бизнеса"
+    cards = recommend(query, genuine, ["group:391338"], now=NOW)
+    assert {c["product_key"] for c in cards} == OFFICE_TARGETS
+    assert all(c["provenance"]["family_resolution"]["requested_identity"] == normalize(query)
+               for c in cards)
+
+
+@pytest.mark.parametrize("suffix,expected", [
+    ("без Microsoft", OFFICE_TARGETS),
+    ("без Р7-Офис", {"group:344604"}),
+    ("без офис", set()),
+])
+def test_a2_genuine_api_family_proposals_obey_resolved_exclusions(genuine, suffix, expected):
+    query = "Microsoft Office 2021 для дома и бизнеса " + suffix
+    with TestClient(create_app(products=genuine)) as client:
+        response = client.get("/search", params={"q": query})
+    response.raise_for_status()
+    payload = response.json()
+    assert payload["relevant_count"] == 0
+    exclusions = payload["understanding"]["constraints"]["excluded_entities"]
+    assert {c["product_key"] for c in payload["recommendations"]} == expected
+    catalog = {p.product_key: p for p in genuine}
+    assert all(not is_excluded(catalog[c["product_key"]], exclusions)
+               for c in payload["results"] + payload["recommendations"])

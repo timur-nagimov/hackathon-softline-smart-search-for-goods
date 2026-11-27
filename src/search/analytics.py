@@ -12,6 +12,7 @@ from html import escape
 from pathlib import Path
 
 from search import project_path
+from search.agent.business import build_report
 from search.build import load_products
 from search.catalog_audit import POPULATIONS, audit_catalog
 from search.effect import catalogue_effect_scenarios
@@ -348,7 +349,37 @@ def _financial_section(model):
     return body + _details("Формулы, источники допущений и ограничения", model)
 
 
-def render_report(products, metrics=None, *, source_population="unspecified", source_metadata=None):
+def _business_section(report):
+    body = (
+        "<p>Предложения требуют проверки человеком перед изменением словаря или каталога. "
+        "Синтетические события не являются клиентским трафиком. Деньги — сценарная "
+        "модель с допущениями, а не измеренные продажи.</p>")
+    if report is None or report["status"] == "unavailable_no_events":
+        body += (
+            "<p>Нет доступных событий поиска. Запишите JSONL: для каждого ответа поиска "
+            "создайте событие через search.events.build_event(query, response, elapsed_ms, "
+            "context={'source': 'observed_demo'}), затем search.events.append_event(path, event). "
+            "Для синтетических данных укажите context.source='fixture' или 'mock'. "
+            "Повторите python -m search.analytics --events events.jsonl "
+            "с теми же --index, --metrics и --output.</p>")
+    if report is not None:
+        body += _table(["Статус", "Значение"], [("Отчёт", report["status"])])
+        body += _details("Источники событий и диагностика загрузки", {
+            "source_counts": report["source_counts"], "diagnostics": report["diagnostics"]})
+        for key, title in (
+            ("analyst", "Аналитик неудачных поисков: кластеры"),
+            ("content_manager", "Контент-менеджер: алиасы и пробелы каталога"),
+            ("product_manager", "Продакт: отчёт о спросе"),
+            ("ecom", "E-com: деньги и допущения"),
+        ):
+            payload = json.dumps(report[key], ensure_ascii=False, indent=2, allow_nan=False)
+            body += f"<div id='business-{key}'><h3>{title}</h3><pre>{_text(payload)}</pre></div>"
+    # Preserve the original five sections and their anchors as a group.
+    return "<article id='business-agents'><h2>Агенты для бизнеса</h2>" + body + "</article>"
+
+
+def render_report(products, metrics=None, *, source_population="unspecified", source_metadata=None,
+                  business_report=None):
     """Render escaped HTML; missing evidence remains visibly unavailable."""
     audit = audit_catalog(products, source_population=source_population,
                           source_metadata=source_metadata)
@@ -380,9 +411,11 @@ def render_report(products, metrics=None, *, source_population="unspecified", so
         "<p>Наблюдения каталога, результаты размеченного корпуса и сценарные деньги "
         "имеют разные источники и знаменатели.</p></header><nav>"
         + " · ".join(f"<a href='#{key}'>{title}</a>" for key, title, _ in sections)
-        + "</nav><main>"
+        + " <span class='business-nav'> · "
+        "<a href='#business-agents'>Агенты для бизнеса</a></span></nav><main>"
         + "".join(f"<section id='{key}'><h2>{title}</h2>{body}</section>"
                   for key, title, body in sections)
+        + _business_section(business_report)
         + "</main></html>")
 
 
@@ -391,6 +424,8 @@ def main():
     parser.add_argument("--index", type=Path, default=project_path("data/index"))
     parser.add_argument("--metrics", type=Path, default=project_path("reports/metrics.json"))
     parser.add_argument("--output", type=Path, default=project_path("reports/analytics.html"))
+    parser.add_argument("--events", type=Path, help="Optional schema-v1 search events JSONL")
+    parser.add_argument("--knowledge", type=Path, default=project_path("knowledge"))
     parser.add_argument("--source-population", choices=POPULATIONS)
     args = parser.parse_args()
     try:
@@ -418,8 +453,10 @@ def main():
         metadata["analytics_metrics"] = {
             "path": str(args.metrics),
             "sha256": hashlib.sha256(args.metrics.read_bytes()).hexdigest()}
+        business = (build_report(args.events, products, knowledge_dir=args.knowledge)
+                    if args.events is not None and args.events.is_file() else None)
         output = render_report(products, metrics, source_population=population,
-                               source_metadata=metadata)
+                               source_metadata=metadata, business_report=business)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(output, encoding="utf-8")
     except (OSError, ValueError, KeyError, TypeError) as exc:

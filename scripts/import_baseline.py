@@ -88,7 +88,11 @@ def _import(path, *, query, source_url, fetched_at, root, products, provenance):
         raise ValueError("Source must be the exact Softline search URL for this query")
     path = Path(path)
     body = path.read_bytes()
-    if path.suffix == ".json":
+    if provenance["provenance"] == "automated_authorized" and provenance["http_status"] != 200:
+        # A failure body can contain product links or an empty-result marker.
+        # Neither is an observed ranking when the actual response was non-200.
+        status, results = f"unavailable_http_{provenance['http_status']}", []
+    elif path.suffix == ".json":
         data = json.loads(body)
         if not isinstance(data, list):
             raise ValueError("Saved JSON must be an ordered array of name/url objects")

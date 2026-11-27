@@ -4,6 +4,8 @@ import hashlib
 import json
 import math
 import os
+import re
+import socket
 import tempfile
 import threading
 import time
@@ -25,9 +27,14 @@ from search.agent.contracts import (
     validate_llm_record,
 )
 
-# Shared across provider instances: stalled OS resolvers cannot be cancelled.
-# No work queue, default executor, or non-daemon shutdown joins are used.
-_REQUEST_SLOTS = threading.BoundedSemaphore(4)
+# Process-wide budgets: 16 request workers/sockets, of which at most four may
+# connect (including uninterruptible OS DNS). Connected requests release the
+# connection budget immediately. No queued jobs, timer threads or executor joins.
+_REQUEST_CAPACITY = 16
+_REQUEST_SLOTS = threading.BoundedSemaphore(_REQUEST_CAPACITY)
+_CONNECT_SLOTS = threading.BoundedSemaphore(4)
+# Folder/project identifiers only: no whitespace, separators or header injection.
+_PROJECT = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
 
 
 def _remaining(deadline: float) -> float:
@@ -35,6 +42,61 @@ def _remaining(deadline: float) -> float:
     if remaining <= 0:
         raise TimeoutError
     return remaining
+
+
+class _RequestIO:
+    """Track HTTPX trace sockets so the waiting caller can interrupt overdue I/O."""
+
+    def __init__(self, deadline: float):
+        self.deadline = deadline
+        self.connect_reserved = True  # Reserved by the caller before starting a worker.
+        self.lock = threading.Lock()
+        self.sock = None
+        self.cancelled = False
+
+    def release_connect(self):
+        if self.connect_reserved:
+            self.connect_reserved = False
+            _CONNECT_SLOTS.release()
+
+    @staticmethod
+    def _shutdown(sock):
+        if sock is not None:
+            try:
+                # close() alone need not wake a concurrent recv(). The worker owns
+                # close via its Client context; shutdown interrupts reads and writes.
+                sock.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass  # The worker may already have closed this socket.
+
+    def cancel(self):
+        with self.lock:
+            self.cancelled = True
+            self._shutdown(self.sock)
+
+    def trace(self, event: str, info: dict):
+        # HTTPX's trace extension exposes connection streams, including the TLS
+        # stream after upgrade. No transport/pool private attributes are modified.
+        if event == "connection.connect_tcp.started":
+            if not self.connect_reserved:
+                if not _CONNECT_SLOTS.acquire(timeout=_remaining(self.deadline)):
+                    raise TimeoutError
+                self.connect_reserved = True
+            _remaining(self.deadline)
+        elif event in ("connection.connect_tcp.complete", "connection.start_tls.complete"):
+            with self.lock:
+                self.sock = info["return_value"].get_extra_info("socket")
+                if self.cancelled:
+                    self._shutdown(self.sock)
+            if event == "connection.connect_tcp.complete":
+                self.release_connect()
+        elif event == "connection.connect_tcp.failed":
+            self.release_connect()
+
+    def finish(self):
+        with self.lock:
+            self.sock = None
+        self.release_connect()
 
 
 def _json_object(content: str) -> Any:
@@ -94,16 +156,26 @@ class OpenAICompatibleProvider:
         price_out_rub_per_1k: float = 0.0,
         *,
         timeout_s: float = 3.0,
+        project: str | None = None,
     ):
+        # None sends no OpenAI-Project header; any explicit value must be an identifier.
+        if project is not None and (
+            not isinstance(project, str)
+            or not _PROJECT.fullmatch(project)
+            or (api_key and api_key in project)
+        ):
+            raise LLMError("Invalid LLM project: use a folder or project ID")
         self.url = url.rstrip("/") + "/chat/completions"
         self.model = model
+        self.project = project
         self._api_key = api_key
         self.timeout_s = _positive(timeout_s, "timeout")
         self.price_in_rub_per_1k = _positive(price_in_rub_per_1k, "input price", zero=True)
         self.price_out_rub_per_1k = _positive(price_out_rub_per_1k, "output price", zero=True)
 
     def _complete(
-        self, system: str, user: str, schema: dict, started: float, deadline: float
+        self, system: str, user: str, schema: dict, started: float, deadline: float,
+        io: _RequestIO,
     ) -> LLMResult:
         payload = {
             "model": self.model,
@@ -124,14 +196,18 @@ class OpenAICompatibleProvider:
                 },
             },
         }
+        headers = {"Authorization": "Bearer " + self._api_key}
+        if self.project is not None:
+            headers["OpenAI-Project"] = self.project
         try:
             with httpx.Client(timeout=_remaining(deadline), trust_env=False) as client:
                 for attempt in range(2):
                     response = client.post(
                         self.url,
                         json=payload,
-                        headers={"Authorization": "Bearer " + self._api_key},
+                        headers=headers,
                         timeout=_remaining(deadline),
+                        extensions={"trace": io.trace},
                     )
                     _remaining(deadline)
                     if attempt == 0 and response.status_code in (400, 422):
@@ -186,13 +262,17 @@ class OpenAICompatibleProvider:
         deadline = started + timeout
         if not _REQUEST_SLOTS.acquire(timeout=timeout):
             raise LLMError("LLM request timed out")
+        if not _CONNECT_SLOTS.acquire(timeout=max(0, deadline - time.monotonic())):
+            _REQUEST_SLOTS.release()
+            raise LLMError("LLM request timed out")
+        io = _RequestIO(deadline)
         future: Future[LLMResult] = Future()
 
         def run():
             try:
                 if future.set_running_or_notify_cancel():
                     try:
-                        result = self._complete(system, user, schema, started, deadline)
+                        result = self._complete(system, user, schema, started, deadline, io)
                     except LLMError as error:
                         future.set_exception(error)
                     except Exception:
@@ -200,20 +280,23 @@ class OpenAICompatibleProvider:
                     else:
                         future.set_result(result)
             finally:
+                io.finish()
                 _REQUEST_SLOTS.release()
 
         # A caller never joins a worker stuck in DNS, even inside an async app.
-        # At most four requests retain resources; saturation uses the same deadline.
+        # Admission and all HTTP attempts share the original absolute deadline.
         worker = threading.Thread(target=run, name="search-llm-request", daemon=True)
         try:
             worker.start()
         except RuntimeError:
+            io.finish()
             _REQUEST_SLOTS.release()
             raise LLMError("LLM request failed") from None
         try:
             return future.result(timeout=max(0, deadline - time.monotonic()))
         except TimeoutError:
             future.cancel()
+            io.cancel()
             raise LLMError("LLM request timed out") from None
 
 
@@ -334,6 +417,7 @@ def get_provider(env: Mapping[str, str] = os.environ) -> Provider | None:
         _positive(env.get("SEARCH_LLM_PRICE_IN_RUB_PER_1K", "0"), "input price", zero=True),
         _positive(env.get("SEARCH_LLM_PRICE_OUT_RUB_PER_1K", "0"), "output price", zero=True),
         timeout_s=_positive(env.get("SEARCH_LLM_TIMEOUT_S", "3"), "timeout"),
+        project=env.get("SEARCH_LLM_PROJECT") or None,
     )
     record = env.get("SEARCH_LLM_RECORD") == "1"
     if record or "SEARCH_LLM_REPLAY_DIR" in env:

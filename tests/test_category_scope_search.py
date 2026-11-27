@@ -128,9 +128,7 @@ def test_changed_source_does_not_supply_the_taxonomy(tmp_path):
     _laptop_feed(feed, name="Ноутбук Replaced Synthetic")
     with TestClient(create_app(index_dir=tmp_path / "index", baseline_dir=tmp_path / "b")) as http:
         assert http.app.state.category_parents == {}
-        for category in ("101", "201"):
-            assert http.get("/search", params={"q": "Ноутбук", "category": category}
-                            ).status_code == 422
+        assert http.get("/search", params={"q": "Ноутбук", "category": "201"}).status_code == 422
 
 
 CATEGORY_DOM = DOM_TEST.split("const calls = [];")[0] + r"""

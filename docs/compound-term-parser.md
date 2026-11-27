@@ -151,3 +151,30 @@ Lead message #5525 assigns shared check performance to T-1443 and directs tasks
 with this timeout-only rejection to wait for that fix without retrying or editing
 the check or other tests. Next: after T-1443 merges and the lead unblocks T-1374,
 merge current main and submit again, following the updated task instructions.
+
+## Validation after T-1443, 2026-11-27
+
+Attempt T-1374-e2-a5 fetched and merged main `71407ba` (the T-1443 check
+performance fix), producing merge commit `a0361f0`. `bash scripts/install.sh`
+installed the updated committed lock, including pytest-xdist 3.8.0 and execnet
+2.1.2. The focused public-helper command passed all 82 tests in 0.07 seconds.
+
+One unfiltered `bash scripts/check.sh` then exited 0: Ruff passed and **5,353
+tests passed in 418.29 seconds** using three workers. The existing Starlette
+TestClient/httpx deprecation appeared once per worker (three warnings). No tests,
+assertions or inputs were weakened, skipped or deleted. The helper source and
+its tests remain unchanged from the previously reviewed implementation.
+
+Nine additional one-shot assertions exercised `Nova CSP5.0 2024 13 users`
+prefixes and a separate device-count suffix. `for 7 years and 8 months` and
+`8months+7years` returned 92 months with exact original spans. OR, en-dash range,
+negative-month, split scientific-number and fractional-month compounds returned
+ambiguous results with complete bounded spans. Single-unit and nonterm inputs
+returned `None`. Source strings and surrounding identity/count numbers were
+preserved. The first shell heredoc invocation could not create a temporary file;
+the same assertions ran successfully with Python's `-c` argument.
+
+The entire three-file task diff was reviewed, and `git diff --check` passed.
+Only this validation record changed after the full check. A1 and A2 are verified
+through the public helper tests; T-1350 retains responsibility for parser/API
+integration, selected-SKU behavior and complete 466 DEV evidence.

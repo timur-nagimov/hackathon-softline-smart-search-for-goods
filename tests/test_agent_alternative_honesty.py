@@ -95,6 +95,8 @@ def test_an_alternative_quotes_its_own_catalogue_evidence(source, text):
     {"description": "Wiki: отключено"},
     {"params": [{"name": "База знаний", "value": "отключена", "unit": None}]},
     {"description": "Knowledge base: unavailable"},
+    {"description": "Вики: выключена"},
+    {"description": "Wiki: inactive"},
 ])
 def test_explicitly_unavailable_function_is_not_evidence(fields):
     product = synthetic_editor(**fields)

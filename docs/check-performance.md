@@ -579,6 +579,12 @@ collection. `src/`, `data/eval/` and the retained archive bytes are unchanged.
 These runs used the same runner and wrapper, with the unmodified
 `bash scripts/check.sh` and a clean tracked tree.
 
+The later **accepted T-1628 hub check took approximately 451 s**, against its
+amended **480 s** bound (T-1669's task contract). That accepted hub result is
+separate from the earlier local runs below. The contract does not supply its
+exact revision, test count or load average; those fields are unknown, so it
+cannot form a load-matched timing pair. T-1669 retains a **400 s** hub target.
+
 | Commit | Passed | Wall | Pytest | Tree CPU, user + sys | Largest RSS | Load, 1 min before → after |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `04630be3` | 9,281 | 518.60 s | 517.71 s | 1,100.5 + 75.9 = 1,176.4 s | 2,593 MiB | 31.8 → 20.6 (peaks of 38) |

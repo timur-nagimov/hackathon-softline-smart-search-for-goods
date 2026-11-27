@@ -54,17 +54,41 @@ The bounded grammar recognizes Russian new/primary/full licence adjective forms,
 licence-first forms, `продление`/`продлённая` inflections, and English new/full,
 license/licence plurals, renew/renewal/renewed/renewing. Matching is case insensitive
 on the original text, including `ё`; no casefold/normalization changes its offsets.
-Local RU `не`, `без`, `нет`, `кроме`, `исключая` and EN `not`, `no`, `without`,
-`except`, `excluding`, `neither` support bounded auxiliary words. Immediate
-`не нужна`/`is not required` suffixes also negate a type. Direct coordinated type
-lists inherit a negation through up to four of the same auxiliary/filler words
-used after a direct negator: English articles `a`, `an`, `the`, `any`, forms of
-`is`, `are`, `need`, `want`, `require`, and Russian forms of `нуж…`, `требу…`,
-`покупать`, `покупки`, `автоматическ…`. This also applies to shared-noun lists.
-For example, both `without new licences and any renewals` and
-`without the new licence or the renewal` exclude both types and return
-`license_type=None`, `ambiguous=True`. Punctuation, contrast words, unrelated
-words and opaque quoted identities stop that inheritance. `не только`/`not only`
+Local RU `не`, `без`, `нет`, `ни`, `кроме`, `исключая` and EN `not`, `no`, `nor`,
+`without`, `except`, `excluding`, `neither` support up to four auxiliary words:
+English `a`, `an`, `the`, `any`, forms of `is`, `are`, `need`, `want`, `require`,
+and Russian forms of `нуж…`, `требу…`, `покупать`, `покупки`, `автоматическ…`.
+Immediate `не нужна`/`is not required` suffixes also negate a type.
+
+Direct coordinated type lists (`и`, `или`, `ни`, `and`, `or`, `nor`, `/`) inherit
+a negation forward through up to four **noun-list fillers**: articles and
+determiners `a`, `an`, `the`, `any`, and adjectival/participle forms `needed`,
+`wanted`, `required`, `нужн(ый|ая|ую|ого|…)`, `требуем…`, `покупки`,
+`автоматическ…`. This also applies to shared-noun lists. For example, both
+`without new licences and any renewals` and `without the new licence or the renewal`
+exclude both types and return `license_type=None`, `ambiguous=True`.
+
+A finite predicate after the conjunction (`нужно`, `нужна`, `надо`, `требуется`,
+`need`, `want`, `requires`, …) is not list filler. It opens a fresh clause with
+its own polarity, so `не нужна новая лицензия и нужно продление` and
+`не требуется продление и требуется новая лицензия` return the affirmed type
+and exclude the other one, in either order.
+
+A negative predicate trailing a coordinated list is shared by every item. The
+suffix of one mention stops at the next mention, so the helper carries that
+negation backwards through each direct coordination. Thus
+`new licence and renewal are not required` and `продление и новая лицензия не нужны`
+exclude both types. An item with its own adjacent affirmative predicate keeps its
+polarity: `нужна новая лицензия и продление не нужно` returns `new` and excludes
+`renewal`. The bounded affirmative vocabulary is `need`, `want`, `require`, `buy`,
+`purchase`, `order`, `нужн(а|о|ы)`, `нужен`, `надо`, `требуется`, `хочу`, `хотим`,
+`купить`, `покупаем`, `заказать`. With an unrecognized verb the shared negation
+still applies, which is the conservative result: no invented positive.
+
+Punctuation, contrast words, unrelated words and opaque quoted identities stop
+inheritance in both directions. Lists that mix type mentions with other nouns
+(`new licence and support are not required`) or with history/information context
+(`renewal history`) are outside this coordination grammar. `не только`/`not only`
 do not supply an exclusion.
 
 Quoted multiword identities/context are opaque when their entire content is not
@@ -86,10 +110,16 @@ Verification uses deterministic synthetic cases through the public helper entry:
 
 The tests specify every field and independently locate expected phrase spans,
 including repeats, negative-only input, reordered clauses, disjunction, conflicting
-clauses, quoted identities, unknown input, and unchanged Unicode source strings.
+clauses, shared trailing negation, fresh affirmative clauses after a conjunction,
+quoted identities, unknown input, and unchanged Unicode source strings.
 These tests do not claim downstream SKU/API/FTS or full-catalogue verification.
 
-## Author verification on merged main
+## Historical author verification of revision bf3ad715
+
+This section records the check of the earlier A3 revision. The review T-1495 fix
+(shared trailing negation and fresh affirmative clauses) changed the helper and its
+tests afterwards, so the source and test SHA-256 values below describe bf3ad715,
+not the current files.
 
 On 2026-11-27, the unchanged A3 repair
 `bf3ad7158d4673e44efe7824f2f9e4f6e79f1933` was recovered and main

@@ -27,17 +27,31 @@ _FILLER = (
     r"нуж[а-яё]*|требу[а-яё]*|покупать|покупки|автоматическ[а-яё]*)"
 )
 _NEGATIVE_PREFIX = re.compile(
-    rf"\b(?:не|без|нет|кроме|исключая|not|no|without|excluding|except|neither)"
+    rf"\b(?:не|без|нет|ни|кроме|исключая|not|no|nor|without|excluding|except|neither)"
     rf"(?:\s+{_FILLER}){{0,4}}\s*$", re.IGNORECASE,
 )
 _NEGATIVE_SUFFIX = re.compile(
     r"^\s*(?:(?:is|are)\s+)?(?:not\s+(?:needed|required|wanted|allowed)|"
     r"не\s+(?:нуж[а-яё]*|требу[а-яё]*|подход[а-яё]*))\b", re.IGNORECASE,
 )
+# Noun-list fillers: articles, determiners and adjectival/participle forms. A
+# finite predicate ("нужно", "требуется", "need", "requires") is not one: after
+# a conjunction it opens a fresh clause with its own polarity.
+_LIST_FILLER = (
+    r"(?:a|an|the|any|needed|wanted|required|"
+    r"нужн(?:ый|ая|ое|ые|ого|ой|ую|ых|ому|ым|ыми)|требуем[а-яё]*|покупки|автоматическ[а-яё]*)"
+)
 # Prefixes are stripped before scope inheritance; allow the last filler to end
-# at the mention boundary. Share the bounded vocabulary with direct negation.
+# at the mention boundary.
 _COORDINATION = re.compile(
-    rf"\s*(?:и|или|ни|and|or|nor|/)(?:\s+{_FILLER}){{0,4}}\s*", re.IGNORECASE,
+    rf"\s*(?:и|или|ни|and|or|nor|/)(?:\s+{_LIST_FILLER}){{0,4}}\s*", re.IGNORECASE,
+)
+# An adjacent affirmative predicate gives an item its own clause, so a negative
+# predicate trailing a later coordinated item does not reach it.
+_AFFIRMATIVE_PREFIX = re.compile(
+    rf"\b(?:need|needs|want|wants|require|requires|buy|purchase|order|"
+    rf"нужн[аоы]|нужен|надо|требу(?:ется|ются)|хочу|хотим|купить|покупаем|заказать)"
+    rf"(?:\s+{_LIST_FILLER}){{0,4}}\s*$", re.IGNORECASE,
 )
 _BARE_NEW = re.compile(rf"\b(?P<new>{_NEW})\b", re.IGNORECASE)
 _QUOTES = re.compile(r'"[^"\n]*"|«[^»\n]*»|“[^”\n]*”|(?<!\w)\x27[^\x27\n]*\x27')
@@ -102,9 +116,8 @@ def parse_license_polarity(text: str) -> LicensePolarity:
                 elliptical.append(adjective)
                 break
     mentions = sorted([*mentions, *elliptical], key=lambda match: match.start())
-    positives: set[LicenseType] = set()
-    negatives: set[LicenseType] = set()
-    spans = []
+    # One record per mention; None marks history/information context.
+    records: list[dict | None] = []
     previous_end = 0
     previous_negative = False
     for index, mention in enumerate(mentions):
@@ -117,16 +130,35 @@ def parse_license_polarity(text: str) -> LicensePolarity:
             suffix = suffix[:boundary.start()]
         suffix = _unquote(suffix)
         if _CONTEXT_BEFORE.search(prefix) or _CONTEXT_AFTER.search(suffix):
+            records.append(None)
             previous_end, previous_negative = mention.end(), False
             continue
+        coordinated = not boundaries and bool(_COORDINATION.fullmatch(prefix))
+        trailing = bool(_NEGATIVE_SUFFIX.search(suffix))
         negative = bool(
-            _NEGATIVE_PREFIX.search(prefix) or _NEGATIVE_SUFFIX.search(suffix)
-            or (previous_negative and not boundaries and _COORDINATION.fullmatch(prefix))
+            _NEGATIVE_PREFIX.search(prefix) or trailing or (previous_negative and coordinated)
         )
-        kind: LicenseType = "new" if mention.lastgroup == "new" else "renewal"
-        (negatives if negative else positives).add(kind)
-        spans.append([mention.start(), mention.end()])
+        records.append({
+            "kind": "new" if mention.lastgroup == "new" else "renewal",
+            "negative": negative, "coordinated": coordinated, "trailing": trailing,
+            "affirmative": bool(_AFFIRMATIVE_PREFIX.search(prefix)),
+            "span": [mention.start(), mention.end()],
+        })
         previous_end, previous_negative = mention.end(), negative
+    # A trailing negative predicate shared by a coordinated list ("new licence and
+    # renewal are not required") also negates the earlier items. Suffixes stop at
+    # the next mention, so carry it back through each direct coordination.
+    for index in range(len(records) - 1, 0, -1):
+        later, earlier = records[index], records[index - 1]
+        if (later and earlier and later["trailing"] and later["coordinated"]
+                and not earlier["affirmative"]):
+            earlier["negative"] = earlier["trailing"] = True
+    positives: set[LicenseType] = set()
+    negatives: set[LicenseType] = set()
+    spans = []
+    for record in filter(None, records):
+        (negatives if record["negative"] else positives).add(record["kind"])
+        spans.append(record["span"])
     ambiguous = len(positives) > 1 or bool(positives & negatives) or len(negatives) > 1
     return {
         "license_type": next(iter(positives)) if positives and not ambiguous else None,

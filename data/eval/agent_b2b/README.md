@@ -1,4 +1,4 @@
-# Free-form B2B agent evaluation, v1.1
+# Free-form B2B agent evaluation, v2
 
 This is a new synthetic evaluation set, not observed customer demand. Its 60 queries cover
 negation (10), compound requirements and known defects (15), business tasks (15), absent
@@ -8,10 +8,12 @@ Neither agent nor rules search was invoked or its output inspected to select ori
 The six defect queries were supplied by the task contract; their prior failure descriptions are not new
 measurements. No quality or agent-over-rules improvement is claimed here.
 
-Revision 1.1 corrects the rejected S-1350 submission following review T-1471: Kaspersky-powered
+Version 2 corrects the rejected S-1350 submission following review T-1471: Kaspersky-powered
 families sold under other vendors are explicitly excluded, all labelled DEPO models are
 deduplicated, and misclassified DEPO workstations are excluded. Schema version 2 changes
-`deduplicate_model` from a nullable string to a nullable list of canonical model strings.
+`deduplicate_model` (nullable string) to `deduplicate_models` (nullable list of canonical strings).
+The exact submitted v1 CSV, README, catalogue labels and manifest remain under `v1/`.
+The active root manifest records the SHA-256 of that parent manifest and the correction rationale.
 The review disclosed rules output for dev query b2b-001 only; no test output was inspected.
 These are disclosed catalogue/rule corrections, not tuning on test results. All 60 authored
 id/query/category/intent values and the 25/35 split remain unchanged. A-1590 authored the
@@ -37,6 +39,9 @@ full catalogue for quality measurement. No invented fixture product or relabelle
 is substituted. Labels are conservative, non-exhaustive acceptable sets. An unlabelled
 family is unknown for hit/analog scoring, not automatically incorrect or unsuitable.
 Report this unknown count separately; independently apply all unsuitable rules to it.
+The manifest explicitly marks judgments partial and names broad rows b2b-010/032/058
+(scanners), b2b-038/046 (mail), b2b-049 (backup) and b2b-036 (NAS). Their lists are examples
+of acceptable families, not exhaustive relevance ground truth.
 
 `acceptable_product_keys` is a JSON list of alternatives for a correct exact family hit;
 `acceptable_analog_keys` is a disjoint JSON list of reasonable alternatives, requiring an
@@ -79,7 +84,7 @@ contract and its tests, without changing shared application/evaluation code.
   is allowed only when the sold SKU covers the stated quantity). Null imposes no constraint.
 - `budget_rub`: total selected licence cost in RUB, inclusive of the required quantity;
   unknown price, foreign currency or an unpriced quantity cannot satisfy a budget cap.
-- `deduplicate_model`: null or a nonempty list of canonical model strings. Match each
+- `deduplicate_models`: null or a nonempty list of canonical model strings. Match each
   string case-insensitively in the product name with whole-token boundaries and whitespace
   normalized. Collapse all matching configurations into one family per model before
   counting four results; distinct SKU URLs do not make distinct server model families.
@@ -89,17 +94,22 @@ contract and its tests, without changing shared application/evaluation code.
   claim for that identity. Do not apply its nonexistent version to honestly labelled
   replacements; those rows intentionally have no `required_version` constraint.
 
-Edition canonicalisation must recognize the catalogue's Russian wording, case-insensitively:
+`rule_evidence.json` records source catalogue identities for the five explicit exclusions,
+exact product-key membership of all six model groups, and the edition aliases below with
+genuine SKU names and URLs. Its catalogue hash matches this snapshot. Edition canonicalisation
+must recognize these source-witnessed terms case-insensitively:
 
 | Canonical edition | Selected-SKU evidence aliases |
 | --- | --- |
-| workstation | рабочее место; рабочем месте; рабочую станцию; рабочей станции |
-| server | на сервере; для сервера; серверная лицензия |
-| Home and Business | для дома и бизнеса; Home and Business |
-| Special Edition | Special Edition; специального назначения |
-| EPP | EPP; Endpoint Protection Platform |
+| workstation | рабочее место (411620); рабочем месте (410137) |
+| server | на сервере (25267) |
+| Home and Business | для дома и бизнеса (473582) |
+| Special Edition | Special Edition (482091) |
+| EPP | Endpoint Protection Platform (531243) |
 
 Aliases normalize evidence; they do not establish absent entitlement or compatibility.
+The Special Edition spelling witness is a support SKU, and the EPP witness a renewal;
+neither establishes a new base entitlement.
 Negated aliases and support/add-on wording cannot certify a base licence.
 
 Rules are strict and global. An unknown value is a failed suitability verification, not
@@ -115,7 +125,7 @@ eligible families in the snapshot. That is a product/catalogue limitation to exp
 `int(sha256(id UTF-8).hexdigest(), 16) % 100 < 40` selects dev, otherwise test.
 The explicit ID lists are sorted: 25 dev and 35 test queries. Hashing does not depend on row
 ordering or search output.
-The manifest records SHA-256 of queries.csv, README.md and catalogue_labels.json. It cannot
+The manifest records SHA-256 of queries.csv, README.md, catalogue_labels.json and rule_evidence.json. It cannot
 hash itself without a circular definition; its committed Git blob is the manifest's identity.
 
 Use only dev IDs for prompt, parser, rule or verifier tuning. Nobody tunes on test. Test

@@ -21,7 +21,7 @@ RULE_FIELDS = {
     "excluded_vendor_patterns", "exclude_product_keys", "required_product_type",
     "required_edition", "required_platform", "required_version", "base_licence_not_add_on",
     "license_type", "duration_months", "users", "devices", "budget_rub",
-    "deduplicate_model", "require_complete_server", "absent_identity",
+    "deduplicate_models", "require_complete_server", "absent_identity",
 }
 DEPO_MODELS = [
     "DEPO Storm 3470E2A", "DEPO Storm 3470G2A", "DEPO Storm 3470S2A",
@@ -64,7 +64,7 @@ def test_a1_schema_coverage_and_labels():
         assert set(rules) == RULE_FIELDS
         assert rules["base_licence_not_add_on"] is True
         assert isinstance(rules["require_complete_server"], bool)
-        models = rules["deduplicate_model"]
+        models = rules["deduplicate_models"]
         assert models is None or (
             isinstance(models, list) and models
             and all(isinstance(model, str) and model.strip() for model in models)
@@ -93,7 +93,7 @@ def test_a1_known_defects_have_specific_guards():
         "Office 2019": ("required_version", ["2019"]),
         "satra linux special edition": ("required_edition", ["Special Edition"]),
         "макс патрол epp": ("required_edition", ["EPP"]),
-        "сервер depo": ("deduplicate_model", DEPO_MODELS),
+        "сервер depo": ("deduplicate_models", DEPO_MODELS),
         "AnyDesk лицензия не дополнение": ("base_licence_not_add_on", True),
         "антивирус кроме Kaspersky": ("excluded_vendor_patterns", ["kaspersky|каспер"]),
     }
@@ -121,12 +121,12 @@ def test_a1_every_depo_configuration_collapses_to_its_model(query_id):
     row = next(row for row in rows if row["id"] == query_id)
     rules = json.loads(row["unsuitable_rules"])
     labels = json.loads((DATA / "catalogue_labels.json").read_text())
-    assert rules["deduplicate_model"] == DEPO_MODELS
+    assert rules["deduplicate_models"] == DEPO_MODELS
     grouped = Counter()
     family_by_key = {}
     for key in json.loads(row["acceptable_product_keys"]):
         name = " ".join(labels[key]["name"].split())
-        matches = [model for model in rules["deduplicate_model"]
+        matches = [model for model in rules["deduplicate_models"]
                    if re.search(r"(?<!\w)" + re.escape(model) + r"(?!\w)", name, re.I)]
         assert len(matches) == 1, name
         grouped[matches[0]] += 1
@@ -146,7 +146,7 @@ def test_a1_every_depo_configuration_collapses_to_its_model(query_id):
 def test_a1_split_and_file_hashes():
     rows, manifest = read_set()
     assert manifest["schema_version"] == 2
-    assert manifest["dataset_revision"] == "1.1"
+    assert manifest["dataset_revision"] == "2"
     assert manifest["rule_correction"]["review"] == "T-1471 / S-1350"
     assert manifest["split_algorithm"] == (
         "int(sha256(id UTF-8).hexdigest(), 16) % 100 < 40 => dev; else test"
@@ -156,9 +156,73 @@ def test_a1_split_and_file_hashes():
     assert manifest["splits"] == expected
     assert 0.35 <= len(expected["dev"]) / len(rows) <= 0.45
     assert manifest["frozen"] is True
-    assert set(manifest["files"]) == {"queries.csv", "README.md", "catalogue_labels.json"}
+    assert set(manifest["files"]) == {
+        "queries.csv", "README.md", "catalogue_labels.json", "rule_evidence.json",
+    }
     for filename, expected_hash in manifest["files"].items():
         assert hashlib.sha256((DATA / filename).read_bytes()).hexdigest() == expected_hash
+
+
+def test_a1_v1_bytes_parent_hash_and_authored_fields_are_preserved():
+    rows, manifest = read_set()
+    parent = DATA / manifest["parent"]["manifest"]
+    # Independently pinned from S-1350's committed manifest, not recomputed from v2.
+    parent_hash = "8482258c119651424a1a16176e044133593905f8692fa38eae3c5e68c2c4e92e"
+    assert hashlib.sha256(parent.read_bytes()).hexdigest() == parent_hash
+    assert manifest["parent"]["sha256"] == parent_hash
+    old = json.loads(parent.read_text())
+    for name, digest in old["files"].items():
+        assert hashlib.sha256((parent.parent / name).read_bytes()).hexdigest() == digest
+    with (parent.parent / "queries.csv").open(newline="", encoding="utf-8") as stream:
+        old_rows = list(csv.DictReader(stream))
+    unchanged = FIELDS - {"unsuitable_rules", "label_note"}
+    assert [{field: row[field] for field in unchanged} for row in rows] == [
+        {field: row[field] for field in unchanged} for row in old_rows
+    ]
+    assert manifest["splits"] == old["splits"]
+    assert manifest["label_author"] == old["label_author"] == "agflow A-1590 / T-1448"
+    assert manifest["rule_correction"]["author"] == "agflow A-1598 / T-1448"
+
+
+def test_a3_partial_judgments_and_source_witnessed_canonical_editions():
+    rows, manifest = read_set()
+    evidence = json.loads((DATA / "rule_evidence.json").read_text())
+    assert evidence["catalogue_sha256"] == manifest["catalogue"]["sha256"]
+    judgments = manifest["relevance_judgments"]
+    assert judgments["coverage"] == "partial"
+    assert judgments["unlabelled_family"] == "unknown"
+    assert set(judgments["broad_query_ids"]) == {
+        "b2b-010", "b2b-032", "b2b-058", "b2b-038", "b2b-046", "b2b-049", "b2b-036",
+    }
+    required = {edition for row in rows
+                for edition in json.loads(row["unsuitable_rules"])["required_edition"]}
+    assert set(evidence["edition_aliases"]) == required
+    for entry in evidence["edition_aliases"].values():
+        assert entry["aliases"] and entry["witnesses"]
+        for alias in entry["aliases"]:
+            assert any(alias.casefold() in witness["sku_name"].casefold()
+                       for witness in entry["witnesses"])
+        for witness in entry["witnesses"]:
+            assert witness["product_key"].startswith("group:") and witness["sku"]
+            assert witness["url"].startswith("https://store.softline.ru/")
+    labels = json.loads((DATA / "catalogue_labels.json").read_text())
+    assert set(evidence["model_family_groups"]) == set(DEPO_MODELS)
+    for model, keys in evidence["model_family_groups"].items():
+        assert set(keys) == {key for key, label in labels.items()
+                             if model.casefold() in label["name"].casefold()}
+        assert keys
+    negatives = evidence["excluded_products"]
+    assert set(negatives) == {
+        "group:34031", "group:65615", "group:123659",
+        "url:https://store.softline.ru/depo/depo-race-st918-535372/",
+        "url:https://store.softline.ru/depo/depo-race-st948-535373/",
+    }
+    for key, label in negatives.items():
+        assert label["name"] and label["vendor"] and label["example_sku"]
+        if key.startswith("group:"):
+            assert "kaspersky" in label["name"].casefold()
+        else:
+            assert "рабочая станция" in label["name"].casefold()
 
 
 def test_a1_label_keys_are_fixture_backed_or_explicitly_full_catalogue_only():

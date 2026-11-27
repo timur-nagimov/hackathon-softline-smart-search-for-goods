@@ -1,0 +1,144 @@
+{
+  "catalogue_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+  "excluded_products": {
+    "group:34031": {
+      "name": "Traffic Inspector Anti-Virus powered by Kaspersky",
+      "vendor": "Смарт-Cофт",
+      "product_type": "софт",
+      "example_sku": "37789",
+      "example_sku_name": "Смарт-Cофт Kaspersky Gate Antivirus для Traffic Inspector (лицензия Anti-Virus на 1 год ), 5 учетных записей",
+      "example_url": "https://store.softline.ru/smartsoft/-37789/"
+    },
+    "group:123659": {
+      "name": "Traffic Inspector Anti-Spam powered by Kaspersky",
+      "vendor": "Смарт-Cофт",
+      "product_type": "софт",
+      "example_sku": "37824",
+      "example_sku_name": "Смарт-Cофт Kaspersky Gate Antivirus для Traffic Inspector (лицензия Anti-Spam на 1 год), 5 учетных записей",
+      "example_url": "https://store.softline.ru/smartsoft/-37824/"
+    },
+    "group:65615": {
+      "name": "Kaspersky Antivirus for WinGate 8",
+      "vendor": "Qbik New Zealand Limited",
+      "product_type": "софт",
+      "example_sku": "63882",
+      "example_sku_name": "Qbik New Zealand Limited Kaspersky AntiVirus for WinGate 8.x (подписка на 1 год), 3 пользователя",
+      "example_url": "https://store.softline.ru/qbik/-63882/"
+    },
+    "url:https://store.softline.ru/depo/depo-race-st918-535372/": {
+      "name": "Рабочая станция DEPO Race ST918",
+      "vendor": "DEPO",
+      "product_type": "электроника",
+      "example_sku": "535372",
+      "example_sku_name": "Рабочая станция DEPO Race ST918",
+      "example_url": "https://store.softline.ru/depo/depo-race-st918-535372/"
+    },
+    "url:https://store.softline.ru/depo/depo-race-st948-535373/": {
+      "name": "Рабочая станция DEPO Race ST948",
+      "vendor": "DEPO",
+      "product_type": "электроника",
+      "example_sku": "535373",
+      "example_sku_name": "Рабочая станция DEPO Race ST948",
+      "example_url": "https://store.softline.ru/depo/depo-race-st948-535373/"
+    }
+  },
+  "model_family_groups": {
+    "DEPO Storm 3470E2A": [
+      "url:https://store.softline.ru/depo/3470e2a-6-467607/",
+      "url:https://store.softline.ru/depo/3470e2a-7-467608/",
+      "url:https://store.softline.ru/depo/3470e2a-8-467609/"
+    ],
+    "DEPO Storm 3470G2A": [
+      "url:https://store.softline.ru/depo/depo-storm-3470g2a-528224/"
+    ],
+    "DEPO Storm 3470S2A": [
+      "url:https://store.softline.ru/depo/3470s2a-1-438239/",
+      "url:https://store.softline.ru/depo/3470s2a-2-438240/",
+      "url:https://store.softline.ru/depo/3470s2a-3-438241/"
+    ],
+    "DEPO Storm 3470U1A": [
+      "url:https://store.softline.ru/depo/depo-storm-3470u1a-528223/"
+    ],
+    "DEPO Storm 3470Z1A": [
+      "url:https://store.softline.ru/depo/3470z1a-4-467610/",
+      "url:https://store.softline.ru/depo/depo-storm-3470z1a-528225/"
+    ],
+    "DEPO Stream 1040C2X": [
+      "url:https://store.softline.ru/depo/1040c2x-op-n3060-4gb3sl1-1dt240-cc-4glan-bkt-car1s-531625/"
+    ]
+  },
+  "edition_aliases": {
+    "workstation": {
+      "aliases": [
+        "рабочем месте",
+        "рабочее место"
+      ],
+      "witnesses": [
+        {
+          "product_key": "group:22268",
+          "sku": "410137",
+          "sku_name": "КриптоПро CSP (бессрочная лицензия СКЗИ КриптоПро CSP 5.0), на одном рабочем месте",
+          "url": "https://store.softline.ru/kripto-pro/-410137/"
+        },
+        {
+          "product_key": "group:22268",
+          "sku": "411620",
+          "sku_name": "КриптоПро CSP 5.0: годовая лицензия на 1 рабочее место",
+          "url": "https://store.softline.ru/kripto-pro/-411620/"
+        }
+      ]
+    },
+    "server": {
+      "aliases": [
+        "на сервере"
+      ],
+      "witnesses": [
+        {
+          "product_key": "group:22268",
+          "sku": "25267",
+          "sku_name": "КриптоПро CSP версии 4.0 (Номер ЕРРП: 515), Лицензия на право использования СКЗИ КриптоПро CSP версии 4.0 на сервере",
+          "url": "https://store.softline.ru/kripto-pro/-25267/"
+        }
+      ]
+    },
+    "Home and Business": {
+      "aliases": [
+        "для дома и бизнеса"
+      ],
+      "witnesses": [
+        {
+          "product_key": "group:391338",
+          "sku": "473582",
+          "sku_name": "Microsoft Office для дома и бизнеса 2024, Электронная лицензия на 1 ПК, бессрочная",
+          "url": "https://store.softline.ru/microsoft/ep2-06605-473582/"
+        }
+      ]
+    },
+    "Special Edition": {
+      "aliases": [
+        "Special Edition"
+      ],
+      "witnesses": [
+        {
+          "product_key": "group:121231",
+          "sku": "482091",
+          "sku_name": "Сертификат техподдержки на ОС «Astra Linux Special Edition» для 64-х разрядной платформы на базе п/а x86-64, вариант",
+          "url": "https://store.softline.ru/astralinux/tc1000x8600digsktws00-pr12-482091/"
+        }
+      ]
+    },
+    "EPP": {
+      "aliases": [
+        "Endpoint Protection Platform"
+      ],
+      "witnesses": [
+        {
+          "product_key": "group:437421",
+          "sku": "531243",
+          "sku_name": "Positive Technologies MaxPatrol Endpoint Protection Platform конфигурация Endpoint Protection, для обеспечения",
+          "url": "https://store.softline.ru/positive-technologies/pt-mxepp-ep-1-50-531243/"
+        }
+      ]
+    }
+  }
+}

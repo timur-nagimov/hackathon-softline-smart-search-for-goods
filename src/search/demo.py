@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 
 import uvicorn
 from fastapi.testclient import TestClient
@@ -15,14 +16,35 @@ def scenario_guide() -> str:
     pitch = project_path("docs/pitch.md")
     if not pitch.is_file():
         return f"Сценарий: см. docs/pitch.md (файл отсутствует: {pitch})."
-    lines = pitch.read_text(encoding="utf-8").splitlines()
+    lines = pitch.read_text(encoding="utf-8-sig").splitlines()
     heading = "## Сценарий на пять минут"
-    start = lines.index(heading) + 1
+    heading_index = next(
+        (
+            i for i, line in enumerate(lines)
+            if re.fullmatch(
+                r"##\s+Сценарий на (?:пять|5) минут", line.strip().lstrip("\ufeff").strip()
+            )
+        ),
+        None,
+    )
+    if heading_index is None:
+        return (
+            f"Сценарий: см. docs/pitch.md ({pitch}): "
+            f"ожидался заголовок «{heading}» (или «## Сценарий на 5 минут»)."
+        )
+    start = heading_index + 1
     end = next(
-        (i for i in range(start, len(lines)) if lines[i].startswith("## ")),
+        (i for i in range(start, len(lines)) if lines[i].strip().startswith("## ")),
         len(lines),
     )
-    return "Сценарий: пять минут (0–1 мин → 4–5 мин)\n" + "\n".join(lines[start:end]).strip()
+    scenario = lines[start:end]
+    timings = [
+        match[1].strip()
+        for line in scenario
+        if (match := re.match(r"\s*\|\s*(\d+:\d+\s*–\s*\d+:\d+)\s*\|", line))
+    ]
+    title = f"Сценарий: {timings[0]} → {timings[-1]}" if timings else "Сценарий:"
+    return title + "\n" + "\n".join(scenario).strip()
 
 
 def main(argv: list[str] | None = None) -> None:

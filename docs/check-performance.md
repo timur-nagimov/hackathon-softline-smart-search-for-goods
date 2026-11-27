@@ -707,7 +707,7 @@ assertion failure. This is accumulated check cost under contention, rather than
 evidence that T-1702's product fix must be reverted. T-1669's cancelled work
 identified additional module fixtures built on multiple workers; none of those
 groups had reached main. This change extends the existing scheduler list by
-49 measured modules, from 33 to 82. It changes no product code, test body,
+49 measured modules, from 33 to 82. It changes no product code, existing test body,
 fixture scope, check command, archive verification or worker count.
 
 ## Method and scope
@@ -740,3 +740,83 @@ paths and 200 synthetic cases. Exclusive file creation detects duplicate
 fixture setup or duplicate cases; exact filename sets detect omissions. It
 checks both values of a parametrized module fixture, one worker per module,
 and use of all three workers. The pre-existing scheduler controls remain intact.
+
+## Focused results
+
+Both runs passed all **2,479 tests**, with no skips or deselections. Mean load
+was similar, 22.99 before and 23.50 after. Total tree CPU fell **13.2%**, from
+431.94 to 375.06 s; wall time fell only **2.3%**, from 225.56 to 220.42 s.
+Whole-module scheduling can leave a longer final unit in this focused subset,
+so the CPU reduction is the stronger result. These are not full-suite timings
+or a guarantee against arbitrary runner contention.
+
+| Run | Wall | Tree CPU, user + system | Largest process RSS | Load start → end; mean [min, max] |
+| --- | ---: | ---: | ---: | --- |
+| Main scheduler, 33 groups | 225.56 s | 410.87 + 21.08 = 431.94 s | 491.5 MiB | 22.04 → 22.51; 22.99 [19.69, 27.20] |
+| Branch scheduler, 82 groups | 220.42 s | 355.72 + 19.33 = 375.06 s | 556.3 MiB | 20.96 → 25.88; 23.50 [20.53, 28.28] |
+
+Across the affected modules, module fixture builds fell **188 → 64**, and their
+setup CPU fell **68.98 → 23.86 s** (45.12 s saved). A build counts one fixture
+instance, including each parameter value; modules with multiple fixtures still
+have multiple builds. Each after-run fixture instance runs on one worker.
+The table records the measured saving for every newly grouped module; small
+CPU deltas include load and GC noise, while build counts establish reuse.
+
+| Module (`tests/test_…py`) | Fixture builds before → after | Setup CPU before → after | CPU saved |
+| --- | ---: | ---: | ---: |
+| agent_absent_product_alternatives | 6 → 2 | 0.61 → 0.26 s | 0.35 s |
+| agent_absent_product_server_regression | 3 → 1 | 0.81 → 0.20 s | 0.62 s |
+| agent_bundle | 3 → 1 | 0.70 → 0.16 s | 0.53 s |
+| agent_clarify | 3 → 1 | 0.81 → 0.24 s | 0.57 s |
+| agent_evaluate | 6 → 2 | 1.67 → 0.61 s | 1.06 s |
+| agent_parse | 3 → 1 | 0.76 → 0.28 s | 0.47 s |
+| agent_parse_cache_identity | 3 → 1 | 0.67 → 0.26 s | 0.41 s |
+| agent_parse_prompt | 3 → 1 | 0.73 → 0.27 s | 0.46 s |
+| agent_parse_rules_intent | 3 → 1 | 1.04 → 0.32 s | 0.73 s |
+| agent_profiles | 3 → 1 | 0.73 → 0.26 s | 0.46 s |
+| agent_routes | 3 → 1 | 0.81 → 0.23 s | 0.58 s |
+| agent_tools | 3 → 1 | 0.65 → 0.19 s | 0.46 s |
+| agent_verify | 6 → 2 | 0.76 → 0.24 s | 0.52 s |
+| agent_verify_kind | 3 → 1 | 0.95 → 0.28 s | 0.66 s |
+| analytics_readability | 3 → 1 | 1.48 → 0.60 s | 0.89 s |
+| api_concurrent_isolation | 3 → 1 | 2.72 → 1.04 s | 1.68 s |
+| api_corrupt_fts_startup | 3 → 1 | 0.37 → 0.12 s | 0.24 s |
+| api_site_default | 3 → 1 | 2.22 → 0.61 s | 1.61 s |
+| audit_request_values | 3 → 1 | 1.70 → 0.40 s | 1.30 s |
+| b2b_category_intents | 9 → 3 | 6.76 → 2.24 s | 4.52 s |
+| base_software_sku_selection | 3 → 1 | 2.75 → 0.80 s | 1.96 s |
+| bundle_declined_roles | 3 → 1 | 0.55 → 0.28 s | 0.27 s |
+| business_agent_routes | 3 → 1 | 1.40 → 0.30 s | 1.10 s |
+| context | 3 → 1 | 0.96 → 0.37 s | 0.60 s |
+| event_lf_framing | 3 → 1 | 0.85 → 0.30 s | 0.55 s |
+| events | 3 → 1 | 0.73 → 0.66 s | 0.07 s |
+| exact_sku_lookup | 3 → 1 | 0.68 → 0.23 s | 0.45 s |
+| export_session | 3 → 1 | 1.81 → 0.63 s | 1.19 s |
+| hardware_family_diversity | 3 → 1 | 3.16 → 1.03 s | 2.13 s |
+| identity_permutation_boundaries | 3 → 1 | 0.52 → 0.29 s | 0.23 s |
+| known_query_regressions | 12 → 4 | 6.22 → 2.19 s | 4.04 s |
+| model_boundary_audit | 3 → 1 | 0.68 → 0.24 s | 0.44 s |
+| office_application_year_identity | 6 → 2 | 1.66 → 0.38 s | 1.29 s |
+| price_availability_priority_audit | 6 → 2 | 0.76 → 0.21 s | 0.54 s |
+| qualified_brand_typo | 3 → 1 | 0.74 → 0.33 s | 0.41 s |
+| replay_name_sample | 3 → 1 | 1.82 → 0.56 s | 1.25 s |
+| router_intent | 8 → 3 | 3.57 → 1.43 s | 2.14 s |
+| sku_constraint_audit | 4 → 2 | 0.55 → 0.31 s | 0.24 s |
+| suggest | 2 → 1 | 0.51 → 0.34 s | 0.17 s |
+| suggest_generic_scope | 6 → 2 | 3.81 → 1.35 s | 2.46 s |
+| suggest_plan_identity | 3 → 1 | 0.55 → 0.29 s | 0.26 s |
+| transliterated_product_specificity | 6 → 2 | 0.86 → 0.28 s | 0.59 s |
+| understand_layout_punctuation | 3 → 1 | 0.67 → 0.29 s | 0.38 s |
+| understand_named_server_products | 3 → 1 | 0.93 → 0.17 s | 0.76 s |
+| understand_plan_identity | 3 → 1 | 0.87 → 0.28 s | 0.59 s |
+| understand_switch_identity | 3 → 1 | 1.17 → 0.23 s | 0.95 s |
+| unresolved_negative_identity | 3 → 1 | 2.06 → 0.66 s | 1.40 s |
+| variant_discount_selection | 3 → 1 | 0.61 → 0.29 s | 0.32 s |
+| web | 3 → 1 | 0.56 → 0.33 s | 0.23 s |
+
+`uv run --offline --no-sync pytest -q -n 0 tests/test_check_parallelism.py`
+passed **10 tests in 5.54 s**, including the 200-case integration control. An
+AST comparison against main confirms all 16 existing functions/classes and
+their decorators in that file are identical; only one test was added. No test
+function, parameter or assertion was removed, and no skip, xfail or slow-only
+marker was added. The focused before/after pass counts are identical.

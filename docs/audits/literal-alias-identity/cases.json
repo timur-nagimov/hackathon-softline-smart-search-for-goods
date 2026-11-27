@@ -1,0 +1,4355 @@
+{
+  "notice": "Synthetic adversarial records are not verified catalogue facts. Full inputs and compact observed public cards; no live vendor or full-feed proof.",
+  "cases": [
+    {
+      "input_sha256": "838b08c98889ffbc32e265bb0a6a7cf01de4ce7898f8d865d524002d4a32b2ab",
+      "test": "test_a1_preserved_complete_alias",
+      "query": "Всё кроме Beacon Suite",
+      "products": [
+        {
+          "product_key": "group:literal",
+          "name": "Orbit Tool",
+          "vendor": "",
+          "vendor_url": null,
+          "category_ids": [],
+          "category_path": [],
+          "product_type": "софт",
+          "variants": [],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "",
+          "raw_fields": {}
+        },
+        {
+          "product_key": "synthetic:beacon",
+          "name": "Beacon Suite",
+          "vendor": "",
+          "vendor_url": null,
+          "category_ids": [],
+          "category_path": [],
+          "product_type": "софт",
+          "variants": [],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      ],
+      "rows": [
+        {
+          "type": "alias",
+          "source": "Всё кроме Beacon Suite",
+          "target": "group:literal",
+          "direction": "source_to_target",
+          "source_url": "catalog",
+          "verified_on": "2026-11-26",
+          "verified_by": "synthetic-test",
+          "evidence_status": "proposed",
+          "scope": "Synthetic only",
+          "note": "Literal name"
+        }
+      ],
+      "expected": {
+        "identity": [
+          "group:literal"
+        ],
+        "excluded_entities": [],
+        "source": "Full original synthetic alias witness; conditional mapping, proposed evidence only"
+      },
+      "observed": {
+        "checkpoint": {
+          "parser": {
+            "query": "Всё кроме Beacon Suite",
+            "understanding": {
+              "normalized": "все кроме beacon suite",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "synthetic:beacon",
+                  "name": "Beacon Suite",
+                  "matched": "beacon suite",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            }
+          },
+          "memory": {
+            "query": "Всё кроме Beacon Suite",
+            "understanding": {
+              "normalized": "все кроме beacon suite",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "synthetic:beacon",
+                  "name": "Beacon Suite",
+                  "matched": "beacon suite",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "synthetic:beacon",
+                "name": "Beacon Suite",
+                "relevant": true,
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «beacon suite».",
+                "selected_sku": null,
+                "constraint_status": {},
+                "score": 100000.0,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:literal",
+                "name": "Orbit Tool",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": null,
+                "constraint_status": {},
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          },
+          "fts": {
+            "query": "Всё кроме Beacon Suite",
+            "understanding": {
+              "normalized": "все кроме beacon suite",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "synthetic:beacon",
+                  "name": "Beacon Suite",
+                  "matched": "beacon suite",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "synthetic:beacon",
+                "name": "Beacon Suite",
+                "relevant": true,
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «beacon suite».",
+                "selected_sku": null,
+                "constraint_status": {},
+                "score": 100000.00008186013,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 8.1860130060863e-05,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:literal",
+                "name": "Orbit Tool",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": null,
+                "constraint_status": {},
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          },
+          "http-memory": {
+            "query": "Всё кроме Beacon Suite",
+            "understanding": {
+              "normalized": "все кроме beacon suite",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "synthetic:beacon",
+                  "name": "Beacon Suite",
+                  "matched": "beacon suite",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "synthetic:beacon",
+                "name": "Beacon Suite",
+                "relevant": true,
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «beacon suite».",
+                "selected_sku": null,
+                "constraint_status": {},
+                "score": 100000.0,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:literal",
+                "name": "Orbit Tool",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": null,
+                "constraint_status": {},
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          },
+          "http-disk": {
+            "query": "Всё кроме Beacon Suite",
+            "understanding": {
+              "normalized": "все кроме beacon suite",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "synthetic:beacon",
+                  "name": "Beacon Suite",
+                  "matched": "beacon suite",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "synthetic:beacon",
+                "name": "Beacon Suite",
+                "relevant": true,
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «beacon suite».",
+                "selected_sku": null,
+                "constraint_status": {},
+                "score": 100000.00008186013,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 8.1860130060863e-05,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:literal",
+                "name": "Orbit Tool",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": null,
+                "constraint_status": {},
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          }
+        },
+        "baseline": {
+          "parser": {
+            "query": "Всё кроме Beacon Suite",
+            "understanding": {
+              "normalized": "все кроме beacon suite",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "synthetic:beacon",
+                  "name": "Beacon Suite",
+                  "matched": "beacon suite",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "input_sha256": "c4f21edf00ae71c70643f2d9ee6936da9064bf2bb897585349c5322a882cda63",
+      "test": "test_a1_preserved_complete_alias",
+      "query": "кроме Beacon Suite",
+      "products": [
+        {
+          "product_key": "group:literal",
+          "name": "Orbit Tool",
+          "vendor": "",
+          "vendor_url": null,
+          "category_ids": [],
+          "category_path": [],
+          "product_type": "софт",
+          "variants": [],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "",
+          "raw_fields": {}
+        },
+        {
+          "product_key": "synthetic:beacon",
+          "name": "Beacon Suite",
+          "vendor": "",
+          "vendor_url": null,
+          "category_ids": [],
+          "category_path": [],
+          "product_type": "софт",
+          "variants": [],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      ],
+      "rows": [
+        {
+          "type": "alias",
+          "source": "кроме Beacon Suite",
+          "target": "group:literal",
+          "direction": "source_to_target",
+          "source_url": "catalog",
+          "verified_on": "2026-11-26",
+          "verified_by": "synthetic-test",
+          "evidence_status": "proposed",
+          "scope": "Synthetic only",
+          "note": "Literal name"
+        }
+      ],
+      "expected": {
+        "identity": [
+          "group:literal"
+        ],
+        "excluded_entities": [],
+        "source": "Full original synthetic alias witness; conditional mapping, proposed evidence only"
+      },
+      "observed": {
+        "checkpoint": {
+          "parser": {
+            "query": "кроме Beacon Suite",
+            "understanding": {
+              "normalized": "кроме beacon suite",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "synthetic:beacon",
+                  "name": "Beacon Suite",
+                  "matched": "beacon suite",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            }
+          },
+          "memory": {
+            "query": "кроме Beacon Suite",
+            "understanding": {
+              "normalized": "кроме beacon suite",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "synthetic:beacon",
+                  "name": "Beacon Suite",
+                  "matched": "beacon suite",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "synthetic:beacon",
+                "name": "Beacon Suite",
+                "relevant": true,
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «beacon suite».",
+                "selected_sku": null,
+                "constraint_status": {},
+                "score": 100000.0,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:literal",
+                "name": "Orbit Tool",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": null,
+                "constraint_status": {},
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          },
+          "fts": {
+            "query": "кроме Beacon Suite",
+            "understanding": {
+              "normalized": "кроме beacon suite",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "synthetic:beacon",
+                  "name": "Beacon Suite",
+                  "matched": "beacon suite",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "synthetic:beacon",
+                "name": "Beacon Suite",
+                "relevant": true,
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «beacon suite».",
+                "selected_sku": null,
+                "constraint_status": {},
+                "score": 100000.00008137351,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 8.137351303775409e-05,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:literal",
+                "name": "Orbit Tool",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": null,
+                "constraint_status": {},
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          },
+          "http-memory": {
+            "query": "кроме Beacon Suite",
+            "understanding": {
+              "normalized": "кроме beacon suite",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "synthetic:beacon",
+                  "name": "Beacon Suite",
+                  "matched": "beacon suite",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "synthetic:beacon",
+                "name": "Beacon Suite",
+                "relevant": true,
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «beacon suite».",
+                "selected_sku": null,
+                "constraint_status": {},
+                "score": 100000.0,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:literal",
+                "name": "Orbit Tool",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": null,
+                "constraint_status": {},
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          },
+          "http-disk": {
+            "query": "кроме Beacon Suite",
+            "understanding": {
+              "normalized": "кроме beacon suite",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "synthetic:beacon",
+                  "name": "Beacon Suite",
+                  "matched": "beacon suite",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "synthetic:beacon",
+                "name": "Beacon Suite",
+                "relevant": true,
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «beacon suite».",
+                "selected_sku": null,
+                "constraint_status": {},
+                "score": 100000.00008137351,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 8.137351303775409e-05,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:literal",
+                "name": "Orbit Tool",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": null,
+                "constraint_status": {},
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          }
+        },
+        "baseline": {
+          "parser": {
+            "query": "кроме Beacon Suite",
+            "understanding": {
+              "normalized": "кроме beacon suite",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "synthetic:beacon",
+                  "name": "Beacon Suite",
+                  "matched": "beacon suite",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "input_sha256": "6de44f38c38baf4e31871bd7a0a46d4be56341824b74455058189da12c190c17",
+      "test": "test_a2_complete_literal_catalogue_name",
+      "query": "Studio кроме Lantern Pack",
+      "products": [
+        {
+          "product_key": "group:literal",
+          "name": "Studio кроме Lantern Pack",
+          "vendor": "Synthetic Audit",
+          "vendor_url": null,
+          "category_ids": [],
+          "category_path": [],
+          "product_type": "софт",
+          "variants": [
+            {
+              "sku": "group:literal:sku",
+              "name": "Studio кроме Lantern Pack",
+              "url": "https://synthetic.invalid/group:literal",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Срок действия",
+                  "value": "2 года",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "",
+          "raw_fields": {}
+        },
+        {
+          "product_key": "group:short",
+          "name": "Lantern Pack",
+          "vendor": "Synthetic Audit",
+          "vendor_url": null,
+          "category_ids": [],
+          "category_path": [],
+          "product_type": "софт",
+          "variants": [
+            {
+              "sku": "group:short:sku",
+              "name": "Lantern Pack",
+              "url": "https://synthetic.invalid/group:short",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Срок действия",
+                  "value": "2 года",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      ],
+      "rows": [],
+      "expected": {
+        "identity": [
+          "group:literal"
+        ],
+        "excluded_entities": []
+      },
+      "observed": {
+        "checkpoint": {
+          "parser": {
+            "query": "Studio кроме Lantern Pack",
+            "understanding": {
+              "normalized": "studio кроме lantern pack",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:literal",
+                  "name": "Studio кроме Lantern Pack",
+                  "matched": "studio кроме lantern pack",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            }
+          },
+          "memory": {
+            "query": "Studio кроме Lantern Pack",
+            "understanding": {
+              "normalized": "studio кроме lantern pack",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:literal",
+                  "name": "Studio кроме Lantern Pack",
+                  "matched": "studio кроме lantern pack",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:literal",
+                "name": "Studio кроме Lantern Pack",
+                "relevant": true,
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «studio кроме lantern pack».",
+                "selected_sku": "group:literal:sku",
+                "constraint_status": {},
+                "score": 100000.0,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:short",
+                "name": "Lantern Pack",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": "group:short:sku",
+                "constraint_status": {},
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          },
+          "fts": {
+            "query": "Studio кроме Lantern Pack",
+            "understanding": {
+              "normalized": "studio кроме lantern pack",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:literal",
+                  "name": "Studio кроме Lantern Pack",
+                  "matched": "studio кроме lantern pack",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:literal",
+                "name": "Studio кроме Lantern Pack",
+                "relevant": true,
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «studio кроме lantern pack».",
+                "selected_sku": "group:literal:sku",
+                "constraint_status": {},
+                "score": 100000.0001546561,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 0.00015465609756269022,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:short",
+                "name": "Lantern Pack",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": "group:short:sku",
+                "constraint_status": {},
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          },
+          "http-memory": {
+            "query": "Studio кроме Lantern Pack",
+            "understanding": {
+              "normalized": "studio кроме lantern pack",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:literal",
+                  "name": "Studio кроме Lantern Pack",
+                  "matched": "studio кроме lantern pack",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:literal",
+                "name": "Studio кроме Lantern Pack",
+                "relevant": true,
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «studio кроме lantern pack».",
+                "selected_sku": "group:literal:sku",
+                "constraint_status": {},
+                "score": 100000.0,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:short",
+                "name": "Lantern Pack",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": "group:short:sku",
+                "constraint_status": {},
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          },
+          "http-disk": {
+            "query": "Studio кроме Lantern Pack",
+            "understanding": {
+              "normalized": "studio кроме lantern pack",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:literal",
+                  "name": "Studio кроме Lantern Pack",
+                  "matched": "studio кроме lantern pack",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:literal",
+                "name": "Studio кроме Lantern Pack",
+                "relevant": true,
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «studio кроме lantern pack».",
+                "selected_sku": "group:literal:sku",
+                "constraint_status": {},
+                "score": 100000.0001546561,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 0.00015465609756269022,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:short",
+                "name": "Lantern Pack",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": "group:short:sku",
+                "constraint_status": {},
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          }
+        },
+        "baseline": {
+          "parser": {
+            "query": "Studio кроме Lantern Pack",
+            "understanding": {
+              "normalized": "studio кроме lantern pack",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:literal",
+                  "name": "Studio кроме Lantern Pack",
+                  "matched": "studio кроме lantern pack",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "input_sha256": "b2ccc131d738e85587aea1f50d152a873221f6b342363ffe82938bc803789b85",
+      "test": "test_a2_complete_literal_catalogue_name",
+      "query": "Archive без Quartz Kit",
+      "products": [
+        {
+          "product_key": "group:literal",
+          "name": "Archive без Quartz Kit",
+          "vendor": "Synthetic Audit",
+          "vendor_url": null,
+          "category_ids": [],
+          "category_path": [],
+          "product_type": "софт",
+          "variants": [
+            {
+              "sku": "group:literal:sku",
+              "name": "Archive без Quartz Kit",
+              "url": "https://synthetic.invalid/group:literal",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Срок действия",
+                  "value": "2 года",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "",
+          "raw_fields": {}
+        },
+        {
+          "product_key": "group:short",
+          "name": "Quartz Kit",
+          "vendor": "Synthetic Audit",
+          "vendor_url": null,
+          "category_ids": [],
+          "category_path": [],
+          "product_type": "софт",
+          "variants": [
+            {
+              "sku": "group:short:sku",
+              "name": "Quartz Kit",
+              "url": "https://synthetic.invalid/group:short",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Срок действия",
+                  "value": "2 года",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      ],
+      "rows": [],
+      "expected": {
+        "identity": [
+          "group:literal"
+        ],
+        "excluded_entities": []
+      },
+      "observed": {
+        "checkpoint": {
+          "parser": {
+            "query": "Archive без Quartz Kit",
+            "understanding": {
+              "normalized": "archive без quartz kit",
+              "intent": "unknown",
+              "entities": [],
+              "constraints": {
+                "excluded_entities": [
+                  {
+                    "kind": "product",
+                    "target": "group:short",
+                    "matched": "без Quartz Kit"
+                  }
+                ]
+              },
+              "mechanisms": [
+                "normalization"
+              ],
+              "sources": []
+            }
+          },
+          "memory": {
+            "query": "Archive без Quartz Kit",
+            "understanding": {
+              "normalized": "archive без quartz kit",
+              "intent": "unknown",
+              "entities": [],
+              "constraints": {
+                "excluded_entities": [
+                  {
+                    "kind": "product",
+                    "target": "group:short",
+                    "matched": "без Quartz Kit"
+                  }
+                ]
+              },
+              "mechanisms": [
+                "normalization"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:literal",
+                "name": "Archive без Quartz Kit",
+                "relevant": true,
+                "section": "По тексту",
+                "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания.",
+                "selected_sku": "group:literal:sku",
+                "constraint_status": {},
+                "score": 40.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 40.0,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          },
+          "fts": {
+            "query": "Archive без Quartz Kit",
+            "understanding": {
+              "normalized": "archive без quartz kit",
+              "intent": "unknown",
+              "entities": [],
+              "constraints": {
+                "excluded_entities": [
+                  {
+                    "kind": "product",
+                    "target": "group:short",
+                    "matched": "без Quartz Kit"
+                  }
+                ]
+              },
+              "mechanisms": [
+                "normalization"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:literal",
+                "name": "Archive без Quartz Kit",
+                "relevant": true,
+                "section": "По тексту",
+                "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания.",
+                "selected_sku": "group:literal:sku",
+                "constraint_status": {},
+                "score": 40.00003866424863,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 40.00003866424863,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          },
+          "http-memory": {
+            "query": "Archive без Quartz Kit",
+            "understanding": {
+              "normalized": "archive без quartz kit",
+              "intent": "unknown",
+              "entities": [],
+              "constraints": {
+                "excluded_entities": [
+                  {
+                    "kind": "product",
+                    "target": "group:short",
+                    "matched": "без Quartz Kit"
+                  }
+                ]
+              },
+              "mechanisms": [
+                "normalization"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:literal",
+                "name": "Archive без Quartz Kit",
+                "relevant": true,
+                "section": "По тексту",
+                "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания.",
+                "selected_sku": "group:literal:sku",
+                "constraint_status": {},
+                "score": 40.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 40.0,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          },
+          "http-disk": {
+            "query": "Archive без Quartz Kit",
+            "understanding": {
+              "normalized": "archive без quartz kit",
+              "intent": "unknown",
+              "entities": [],
+              "constraints": {
+                "excluded_entities": [
+                  {
+                    "kind": "product",
+                    "target": "group:short",
+                    "matched": "без Quartz Kit"
+                  }
+                ]
+              },
+              "mechanisms": [
+                "normalization"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:literal",
+                "name": "Archive без Quartz Kit",
+                "relevant": true,
+                "section": "По тексту",
+                "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания.",
+                "selected_sku": "group:literal:sku",
+                "constraint_status": {},
+                "score": 40.00003866424863,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 40.00003866424863,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          }
+        },
+        "baseline": {
+          "parser": {
+            "query": "Archive без Quartz Kit",
+            "understanding": {
+              "normalized": "archive без quartz kit",
+              "intent": "unknown",
+              "entities": [],
+              "constraints": {
+                "excluded_entities": [
+                  {
+                    "kind": "product",
+                    "target": "group:short",
+                    "matched": "без Quartz Kit"
+                  }
+                ]
+              },
+              "mechanisms": [
+                "normalization"
+              ],
+              "sources": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "input_sha256": "ecece865ac9154812d642f57db688ce11701997271e71ea8ee866e595d742376",
+      "test": "test_a2_complete_alias_with_real_negative_and_purchase",
+      "query": "Studio кроме Lantern Pack на 2 года кроме Quartz Kit",
+      "products": [
+        {
+          "product_key": "group:literal",
+          "name": "Orbit Tool",
+          "vendor": "Synthetic Audit",
+          "vendor_url": null,
+          "category_ids": [],
+          "category_path": [],
+          "product_type": "софт",
+          "variants": [
+            {
+              "sku": "group:literal:sku",
+              "name": "Orbit Tool",
+              "url": "https://synthetic.invalid/group:literal",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Срок действия",
+                  "value": "2 года",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "",
+          "raw_fields": {}
+        },
+        {
+          "product_key": "group:short",
+          "name": "Lantern Pack",
+          "vendor": "Synthetic Audit",
+          "vendor_url": null,
+          "category_ids": [],
+          "category_path": [],
+          "product_type": "софт",
+          "variants": [
+            {
+              "sku": "group:short:sku",
+              "name": "Lantern Pack",
+              "url": "https://synthetic.invalid/group:short",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Срок действия",
+                  "value": "2 года",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "",
+          "raw_fields": {}
+        },
+        {
+          "product_key": "group:excluded",
+          "name": "Quartz Kit",
+          "vendor": "Synthetic Audit",
+          "vendor_url": null,
+          "category_ids": [],
+          "category_path": [],
+          "product_type": "софт",
+          "variants": [
+            {
+              "sku": "group:excluded:sku",
+              "name": "Quartz Kit",
+              "url": "https://synthetic.invalid/group:excluded",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Срок действия",
+                  "value": "2 года",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      ],
+      "rows": [
+        {
+          "type": "alias",
+          "source": "Studio кроме Lantern Pack",
+          "target": "group:literal",
+          "direction": "source_to_target",
+          "source_url": "catalog",
+          "verified_on": "2026-11-26",
+          "verified_by": "synthetic-test",
+          "evidence_status": "proposed",
+          "scope": "Synthetic only",
+          "note": "Literal name"
+        }
+      ],
+      "expected": {
+        "identity": [
+          "group:literal"
+        ],
+        "duration_months": 24,
+        "excluded_targets": [
+          "group:excluded"
+        ],
+        "positive_query": "Studio кроме Lantern Pack на 2 года"
+      },
+      "observed": {
+        "checkpoint": {
+          "parser": {
+            "query": "Studio кроме Lantern Pack на 2 года кроме Quartz Kit",
+            "understanding": {
+              "normalized": "studio кроме lantern pack на 2 года кроме quartz kit",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:short",
+                  "name": "Lantern Pack",
+                  "matched": "lantern pack",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {
+                "duration_months": 24,
+                "excluded_entities": [
+                  {
+                    "kind": "product",
+                    "target": "group:excluded",
+                    "matched": "кроме Quartz Kit"
+                  }
+                ]
+              },
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            }
+          },
+          "memory": {
+            "query": "Studio кроме Lantern Pack на 2 года кроме Quartz Kit",
+            "understanding": {
+              "normalized": "studio кроме lantern pack на 2 года кроме quartz kit",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:short",
+                  "name": "Lantern Pack",
+                  "matched": "lantern pack",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {
+                "duration_months": 24,
+                "excluded_entities": [
+                  {
+                    "kind": "product",
+                    "target": "group:excluded",
+                    "matched": "кроме Quartz Kit"
+                  }
+                ]
+              },
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:short",
+                "name": "Lantern Pack",
+                "relevant": true,
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «lantern pack».",
+                "selected_sku": "group:short:sku",
+                "constraint_status": {
+                  "duration_months": "match"
+                },
+                "score": 100010.0,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 10,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:literal",
+                "name": "Orbit Tool",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": "group:literal:sku",
+                "constraint_status": {
+                  "duration_months": "unknown"
+                },
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          },
+          "fts": {
+            "query": "Studio кроме Lantern Pack на 2 года кроме Quartz Kit",
+            "understanding": {
+              "normalized": "studio кроме lantern pack на 2 года кроме quartz kit",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:short",
+                  "name": "Lantern Pack",
+                  "matched": "lantern pack",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {
+                "duration_months": 24,
+                "excluded_entities": [
+                  {
+                    "kind": "product",
+                    "target": "group:excluded",
+                    "matched": "кроме Quartz Kit"
+                  }
+                ]
+              },
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:short",
+                "name": "Lantern Pack",
+                "relevant": true,
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «lantern pack».",
+                "selected_sku": "group:short:sku",
+                "constraint_status": {
+                  "duration_months": "match"
+                },
+                "score": 100010.00008018191,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 8.018191088801101e-05,
+                  "intent": 0.0,
+                  "constraints": 10,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:literal",
+                "name": "Orbit Tool",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": "group:literal:sku",
+                "constraint_status": {
+                  "duration_months": "unknown"
+                },
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          },
+          "http-memory": {
+            "query": "Studio кроме Lantern Pack на 2 года кроме Quartz Kit",
+            "understanding": {
+              "normalized": "studio кроме lantern pack на 2 года кроме quartz kit",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:short",
+                  "name": "Lantern Pack",
+                  "matched": "lantern pack",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {
+                "duration_months": 24,
+                "excluded_entities": [
+                  {
+                    "kind": "product",
+                    "target": "group:excluded",
+                    "matched": "кроме Quartz Kit"
+                  }
+                ]
+              },
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:short",
+                "name": "Lantern Pack",
+                "relevant": true,
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «lantern pack».",
+                "selected_sku": "group:short:sku",
+                "constraint_status": {
+                  "duration_months": "match"
+                },
+                "score": 100010.0,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 10,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:literal",
+                "name": "Orbit Tool",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": "group:literal:sku",
+                "constraint_status": {
+                  "duration_months": "unknown"
+                },
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          },
+          "http-disk": {
+            "query": "Studio кроме Lantern Pack на 2 года кроме Quartz Kit",
+            "understanding": {
+              "normalized": "studio кроме lantern pack на 2 года кроме quartz kit",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:short",
+                  "name": "Lantern Pack",
+                  "matched": "lantern pack",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {
+                "duration_months": 24,
+                "excluded_entities": [
+                  {
+                    "kind": "product",
+                    "target": "group:excluded",
+                    "matched": "кроме Quartz Kit"
+                  }
+                ]
+              },
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:short",
+                "name": "Lantern Pack",
+                "relevant": true,
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «lantern pack».",
+                "selected_sku": "group:short:sku",
+                "constraint_status": {
+                  "duration_months": "match"
+                },
+                "score": 100010.00008018191,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 8.018191088801101e-05,
+                  "intent": 0.0,
+                  "constraints": 10,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:literal",
+                "name": "Orbit Tool",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": "group:literal:sku",
+                "constraint_status": {
+                  "duration_months": "unknown"
+                },
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          }
+        },
+        "baseline": {
+          "parser": {
+            "query": "Studio кроме Lantern Pack на 2 года кроме Quartz Kit",
+            "understanding": {
+              "normalized": "studio кроме lantern pack на 2 года кроме quartz kit",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:short",
+                  "name": "Lantern Pack",
+                  "matched": "lantern pack",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {
+                "duration_months": 24
+              },
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "input_sha256": "86c1cde233cdbaafae7afc4ed3c1a61e8042ca869f445c484771e2dd9cf968e7",
+      "test": "test_a2_full_catalogue_collision_precedes_alias",
+      "query": "Studio кроме Lantern Pack",
+      "products": [
+        {
+          "product_key": "group:literal",
+          "name": "Orbit Tool",
+          "vendor": "Synthetic Audit",
+          "vendor_url": null,
+          "category_ids": [],
+          "category_path": [],
+          "product_type": "софт",
+          "variants": [
+            {
+              "sku": "group:literal:sku",
+              "name": "Orbit Tool",
+              "url": "https://synthetic.invalid/group:literal",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Срок действия",
+                  "value": "2 года",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "",
+          "raw_fields": {}
+        },
+        {
+          "product_key": "group:collision",
+          "name": "Studio кроме Lantern Pack",
+          "vendor": "Synthetic Audit",
+          "vendor_url": null,
+          "category_ids": [],
+          "category_path": [],
+          "product_type": "софт",
+          "variants": [
+            {
+              "sku": "group:collision:sku",
+              "name": "Studio кроме Lantern Pack",
+              "url": "https://synthetic.invalid/group:collision",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Срок действия",
+                  "value": "2 года",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "",
+          "raw_fields": {}
+        },
+        {
+          "product_key": "group:short",
+          "name": "Lantern Pack",
+          "vendor": "Synthetic Audit",
+          "vendor_url": null,
+          "category_ids": [],
+          "category_path": [],
+          "product_type": "софт",
+          "variants": [
+            {
+              "sku": "group:short:sku",
+              "name": "Lantern Pack",
+              "url": "https://synthetic.invalid/group:short",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Срок действия",
+                  "value": "2 года",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      ],
+      "rows": [
+        {
+          "type": "alias",
+          "source": "Studio кроме Lantern Pack",
+          "target": "group:literal",
+          "direction": "source_to_target",
+          "source_url": "catalog",
+          "verified_on": "2026-11-26",
+          "verified_by": "synthetic-test",
+          "evidence_status": "proposed",
+          "scope": "Synthetic only",
+          "note": "Literal name"
+        }
+      ],
+      "expected": {
+        "identity": [
+          "group:collision"
+        ],
+        "excluded_entities": [],
+        "reason": "Full literal product wins over conflicting full alias; F3 exact > alias"
+      },
+      "observed": {
+        "checkpoint": {
+          "parser": {
+            "query": "Studio кроме Lantern Pack",
+            "understanding": {
+              "normalized": "studio кроме lantern pack",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:collision",
+                  "name": "Studio кроме Lantern Pack",
+                  "matched": "studio кроме lantern pack",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            }
+          },
+          "memory": {
+            "query": "Studio кроме Lantern Pack",
+            "understanding": {
+              "normalized": "studio кроме lantern pack",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:collision",
+                  "name": "Studio кроме Lantern Pack",
+                  "matched": "studio кроме lantern pack",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:collision",
+                "name": "Studio кроме Lantern Pack",
+                "relevant": true,
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «studio кроме lantern pack».",
+                "selected_sku": "group:collision:sku",
+                "constraint_status": {},
+                "score": 100000.0,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:literal",
+                "name": "Orbit Tool",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": "group:literal:sku",
+                "constraint_status": {},
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:short",
+                "name": "Lantern Pack",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": "group:short:sku",
+                "constraint_status": {},
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          },
+          "fts": {
+            "query": "Studio кроме Lantern Pack",
+            "understanding": {
+              "normalized": "studio кроме lantern pack",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:collision",
+                  "name": "Studio кроме Lantern Pack",
+                  "matched": "studio кроме lantern pack",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:collision",
+                "name": "Studio кроме Lantern Pack",
+                "relevant": true,
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «studio кроме lantern pack».",
+                "selected_sku": "group:collision:sku",
+                "constraint_status": {},
+                "score": 100000.00015714162,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 0.0001571416224586807,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:literal",
+                "name": "Orbit Tool",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": "group:literal:sku",
+                "constraint_status": {},
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:short",
+                "name": "Lantern Pack",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": "group:short:sku",
+                "constraint_status": {},
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          },
+          "http-memory": {
+            "query": "Studio кроме Lantern Pack",
+            "understanding": {
+              "normalized": "studio кроме lantern pack",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:collision",
+                  "name": "Studio кроме Lantern Pack",
+                  "matched": "studio кроме lantern pack",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:collision",
+                "name": "Studio кроме Lantern Pack",
+                "relevant": true,
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «studio кроме lantern pack».",
+                "selected_sku": "group:collision:sku",
+                "constraint_status": {},
+                "score": 100000.0,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:literal",
+                "name": "Orbit Tool",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": "group:literal:sku",
+                "constraint_status": {},
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:short",
+                "name": "Lantern Pack",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": "group:short:sku",
+                "constraint_status": {},
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          },
+          "http-disk": {
+            "query": "Studio кроме Lantern Pack",
+            "understanding": {
+              "normalized": "studio кроме lantern pack",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:collision",
+                  "name": "Studio кроме Lantern Pack",
+                  "matched": "studio кроме lantern pack",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:collision",
+                "name": "Studio кроме Lantern Pack",
+                "relevant": true,
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «studio кроме lantern pack».",
+                "selected_sku": "group:collision:sku",
+                "constraint_status": {},
+                "score": 100000.00015714162,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 0.0001571416224586807,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:literal",
+                "name": "Orbit Tool",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": "group:literal:sku",
+                "constraint_status": {},
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:short",
+                "name": "Lantern Pack",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": "group:short:sku",
+                "constraint_status": {},
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          }
+        },
+        "baseline": {
+          "parser": {
+            "query": "Studio кроме Lantern Pack",
+            "understanding": {
+              "normalized": "studio кроме lantern pack",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:collision",
+                  "name": "Studio кроме Lantern Pack",
+                  "matched": "studio кроме lantern pack",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "input_sha256": "67088a36bd2687b04fb1c16863e5043168a227d8a40a06a356269055f8aa3c53",
+      "test": "test_a2_ambiguous_complete_alias_never_silently_certifies_one_target",
+      "query": "Studio кроме Lantern Pack",
+      "products": [
+        {
+          "product_key": "group:first",
+          "name": "Orbit Tool",
+          "vendor": "Synthetic Audit",
+          "vendor_url": null,
+          "category_ids": [],
+          "category_path": [],
+          "product_type": "софт",
+          "variants": [
+            {
+              "sku": "group:first:sku",
+              "name": "Orbit Tool",
+              "url": "https://synthetic.invalid/group:first",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Срок действия",
+                  "value": "2 года",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "",
+          "raw_fields": {}
+        },
+        {
+          "product_key": "group:second",
+          "name": "Delta Tool",
+          "vendor": "Synthetic Audit",
+          "vendor_url": null,
+          "category_ids": [],
+          "category_path": [],
+          "product_type": "софт",
+          "variants": [
+            {
+              "sku": "group:second:sku",
+              "name": "Delta Tool",
+              "url": "https://synthetic.invalid/group:second",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Срок действия",
+                  "value": "2 года",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      ],
+      "rows": [
+        {
+          "type": "alias",
+          "source": "Studio кроме Lantern Pack",
+          "target": "group:first",
+          "direction": "source_to_target",
+          "source_url": "catalog",
+          "verified_on": "2026-11-26",
+          "verified_by": "synthetic-test",
+          "evidence_status": "proposed",
+          "scope": "Synthetic only",
+          "note": "Literal name"
+        },
+        {
+          "type": "alias",
+          "source": "Studio кроме Lantern Pack",
+          "target": "group:second",
+          "direction": "source_to_target",
+          "source_url": "catalog",
+          "verified_on": "2026-11-26",
+          "verified_by": "synthetic-test",
+          "evidence_status": "proposed",
+          "scope": "Synthetic only",
+          "note": "Literal name"
+        }
+      ],
+      "expected": {
+        "allowed_identity_sets": [
+          [],
+          [
+            "group:first",
+            "group:second"
+          ]
+        ],
+        "excluded_entities": [],
+        "reason": "No unique target asserted by conflicting equal-scope witnesses; owner policy needs explicit resolution"
+      },
+      "observed": {
+        "checkpoint": {
+          "parser": {
+            "query": "Studio кроме Lantern Pack",
+            "understanding": {
+              "normalized": "studio кроме lantern pack",
+              "intent": "product",
+              "entities": [
+                {
+                  "target": "group:first",
+                  "relation": "alias",
+                  "scope": "Synthetic only",
+                  "evidence_status": "proposed",
+                  "kind": "product",
+                  "product_key": "group:first",
+                  "name": "Orbit Tool",
+                  "matched": "Studio кроме Lantern Pack",
+                  "mechanism": "alias"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "alias"
+              ],
+              "sources": [
+                {
+                  "source": "каталог",
+                  "date": "2026-11-26",
+                  "verified_by": "synthetic-test",
+                  "relation": "alias",
+                  "from": "Studio кроме Lantern Pack",
+                  "to": "group:first",
+                  "scope": "Synthetic only",
+                  "evidence_status": "proposed",
+                  "note": "Literal name"
+                }
+              ]
+            }
+          },
+          "memory": {
+            "query": "Studio кроме Lantern Pack",
+            "understanding": {
+              "normalized": "studio кроме lantern pack",
+              "intent": "product",
+              "entities": [
+                {
+                  "target": "group:first",
+                  "relation": "alias",
+                  "scope": "Synthetic only",
+                  "evidence_status": "proposed",
+                  "kind": "product",
+                  "product_key": "group:first",
+                  "name": "Orbit Tool",
+                  "matched": "Studio кроме Lantern Pack",
+                  "mechanism": "alias"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "alias"
+              ],
+              "sources": [
+                {
+                  "source": "каталог",
+                  "date": "2026-11-26",
+                  "verified_by": "synthetic-test",
+                  "relation": "alias",
+                  "from": "Studio кроме Lantern Pack",
+                  "to": "group:first",
+                  "scope": "Synthetic only",
+                  "evidence_status": "proposed",
+                  "note": "Literal name"
+                }
+              ]
+            },
+            "results": [
+              {
+                "product_key": "group:first",
+                "name": "Orbit Tool",
+                "relevant": true,
+                "section": "Поиск по смыслу",
+                "explanation": "Найдено по алиасу «Studio кроме Lantern Pack». Предложенная интерпретация; область: Synthetic only",
+                "selected_sku": "group:first:sku",
+                "constraint_status": {},
+                "score": 80000.0,
+                "score_components": {
+                  "identity": 80000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:second",
+                "name": "Delta Tool",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": "group:second:sku",
+                "constraint_status": {},
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          },
+          "fts": {
+            "query": "Studio кроме Lantern Pack",
+            "understanding": {
+              "normalized": "studio кроме lantern pack",
+              "intent": "product",
+              "entities": [
+                {
+                  "target": "group:first",
+                  "relation": "alias",
+                  "scope": "Synthetic only",
+                  "evidence_status": "proposed",
+                  "kind": "product",
+                  "product_key": "group:first",
+                  "name": "Orbit Tool",
+                  "matched": "Studio кроме Lantern Pack",
+                  "mechanism": "alias"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "alias"
+              ],
+              "sources": [
+                {
+                  "source": "каталог",
+                  "date": "2026-11-26",
+                  "verified_by": "synthetic-test",
+                  "relation": "alias",
+                  "from": "Studio кроме Lantern Pack",
+                  "to": "group:first",
+                  "scope": "Synthetic only",
+                  "evidence_status": "proposed",
+                  "note": "Literal name"
+                }
+              ]
+            },
+            "results": [
+              {
+                "product_key": "group:first",
+                "name": "Orbit Tool",
+                "relevant": true,
+                "section": "Поиск по смыслу",
+                "explanation": "Найдено по алиасу «Studio кроме Lantern Pack». Предложенная интерпретация; область: Synthetic only",
+                "selected_sku": "group:first:sku",
+                "constraint_status": {},
+                "score": 80000.0001257135,
+                "score_components": {
+                  "identity": 80000.0,
+                  "full_text": 0.00012571349551517103,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:second",
+                "name": "Delta Tool",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": "group:second:sku",
+                "constraint_status": {},
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          },
+          "http-memory": {
+            "query": "Studio кроме Lantern Pack",
+            "understanding": {
+              "normalized": "studio кроме lantern pack",
+              "intent": "product",
+              "entities": [
+                {
+                  "target": "group:first",
+                  "relation": "alias",
+                  "scope": "Synthetic only",
+                  "evidence_status": "proposed",
+                  "kind": "product",
+                  "product_key": "group:first",
+                  "name": "Orbit Tool",
+                  "matched": "Studio кроме Lantern Pack",
+                  "mechanism": "alias"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "alias"
+              ],
+              "sources": [
+                {
+                  "source": "каталог",
+                  "date": "2026-11-26",
+                  "verified_by": "synthetic-test",
+                  "relation": "alias",
+                  "from": "Studio кроме Lantern Pack",
+                  "to": "group:first",
+                  "scope": "Synthetic only",
+                  "evidence_status": "proposed",
+                  "note": "Literal name"
+                }
+              ]
+            },
+            "results": [
+              {
+                "product_key": "group:first",
+                "name": "Orbit Tool",
+                "relevant": true,
+                "section": "Поиск по смыслу",
+                "explanation": "Найдено по алиасу «Studio кроме Lantern Pack». Предложенная интерпретация; область: Synthetic only",
+                "selected_sku": "group:first:sku",
+                "constraint_status": {},
+                "score": 80000.0,
+                "score_components": {
+                  "identity": 80000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:second",
+                "name": "Delta Tool",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": "group:second:sku",
+                "constraint_status": {},
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          },
+          "http-disk": {
+            "query": "Studio кроме Lantern Pack",
+            "understanding": {
+              "normalized": "studio кроме lantern pack",
+              "intent": "product",
+              "entities": [
+                {
+                  "target": "group:first",
+                  "relation": "alias",
+                  "scope": "Synthetic only",
+                  "evidence_status": "proposed",
+                  "kind": "product",
+                  "product_key": "group:first",
+                  "name": "Orbit Tool",
+                  "matched": "Studio кроме Lantern Pack",
+                  "mechanism": "alias"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "alias"
+              ],
+              "sources": [
+                {
+                  "source": "каталог",
+                  "date": "2026-11-26",
+                  "verified_by": "synthetic-test",
+                  "relation": "alias",
+                  "from": "Studio кроме Lantern Pack",
+                  "to": "group:first",
+                  "scope": "Synthetic only",
+                  "evidence_status": "proposed",
+                  "note": "Literal name"
+                }
+              ]
+            },
+            "results": [
+              {
+                "product_key": "group:first",
+                "name": "Orbit Tool",
+                "relevant": true,
+                "section": "Поиск по смыслу",
+                "explanation": "Найдено по алиасу «Studio кроме Lantern Pack». Предложенная интерпретация; область: Synthetic only",
+                "selected_sku": "group:first:sku",
+                "constraint_status": {},
+                "score": 80000.0001257135,
+                "score_components": {
+                  "identity": 80000.0,
+                  "full_text": 0.00012571349551517103,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:second",
+                "name": "Delta Tool",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": "group:second:sku",
+                "constraint_status": {},
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          }
+        },
+        "baseline": {
+          "parser": {
+            "query": "Studio кроме Lantern Pack",
+            "understanding": {
+              "normalized": "studio кроме lantern pack",
+              "intent": "product",
+              "entities": [
+                {
+                  "target": "group:first",
+                  "relation": "alias",
+                  "scope": "Synthetic only",
+                  "evidence_status": "proposed",
+                  "kind": "product",
+                  "product_key": "group:first",
+                  "name": "Orbit Tool",
+                  "matched": "Studio кроме Lantern Pack",
+                  "mechanism": "alias"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "alias"
+              ],
+              "sources": [
+                {
+                  "source": "каталог",
+                  "date": "2026-11-26",
+                  "verified_by": "synthetic-test",
+                  "relation": "alias",
+                  "from": "Studio кроме Lantern Pack",
+                  "to": "group:first",
+                  "scope": "Synthetic only",
+                  "evidence_status": "proposed",
+                  "note": "Literal name"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "input_sha256": "e118ac770a7af6edcc309cc439336c5837a77f71bd1db0225679e6998c656c10",
+      "test": "test_a2_ambiguous_complete_alias_never_silently_certifies_one_target",
+      "query": "Studio кроме Lantern Pack",
+      "products": [
+        {
+          "product_key": "group:first",
+          "name": "Orbit Tool",
+          "vendor": "Synthetic Audit",
+          "vendor_url": null,
+          "category_ids": [],
+          "category_path": [],
+          "product_type": "софт",
+          "variants": [
+            {
+              "sku": "group:first:sku",
+              "name": "Orbit Tool",
+              "url": "https://synthetic.invalid/group:first",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Срок действия",
+                  "value": "2 года",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "",
+          "raw_fields": {}
+        },
+        {
+          "product_key": "group:second",
+          "name": "Delta Tool",
+          "vendor": "Synthetic Audit",
+          "vendor_url": null,
+          "category_ids": [],
+          "category_path": [],
+          "product_type": "софт",
+          "variants": [
+            {
+              "sku": "group:second:sku",
+              "name": "Delta Tool",
+              "url": "https://synthetic.invalid/group:second",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Срок действия",
+                  "value": "2 года",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      ],
+      "rows": [
+        {
+          "type": "alias",
+          "source": "Studio кроме Lantern Pack",
+          "target": "group:second",
+          "direction": "source_to_target",
+          "source_url": "catalog",
+          "verified_on": "2026-11-26",
+          "verified_by": "synthetic-test",
+          "evidence_status": "proposed",
+          "scope": "Synthetic only",
+          "note": "Literal name"
+        },
+        {
+          "type": "alias",
+          "source": "Studio кроме Lantern Pack",
+          "target": "group:first",
+          "direction": "source_to_target",
+          "source_url": "catalog",
+          "verified_on": "2026-11-26",
+          "verified_by": "synthetic-test",
+          "evidence_status": "proposed",
+          "scope": "Synthetic only",
+          "note": "Literal name"
+        }
+      ],
+      "expected": {
+        "allowed_identity_sets": [
+          [],
+          [
+            "group:first",
+            "group:second"
+          ]
+        ],
+        "excluded_entities": [],
+        "reason": "No unique target asserted by conflicting equal-scope witnesses; owner policy needs explicit resolution"
+      },
+      "observed": {
+        "checkpoint": {
+          "parser": {
+            "query": "Studio кроме Lantern Pack",
+            "understanding": {
+              "normalized": "studio кроме lantern pack",
+              "intent": "product",
+              "entities": [
+                {
+                  "target": "group:second",
+                  "relation": "alias",
+                  "scope": "Synthetic only",
+                  "evidence_status": "proposed",
+                  "kind": "product",
+                  "product_key": "group:second",
+                  "name": "Delta Tool",
+                  "matched": "Studio кроме Lantern Pack",
+                  "mechanism": "alias"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "alias"
+              ],
+              "sources": [
+                {
+                  "source": "каталог",
+                  "date": "2026-11-26",
+                  "verified_by": "synthetic-test",
+                  "relation": "alias",
+                  "from": "Studio кроме Lantern Pack",
+                  "to": "group:second",
+                  "scope": "Synthetic only",
+                  "evidence_status": "proposed",
+                  "note": "Literal name"
+                }
+              ]
+            }
+          },
+          "memory": {
+            "query": "Studio кроме Lantern Pack",
+            "understanding": {
+              "normalized": "studio кроме lantern pack",
+              "intent": "product",
+              "entities": [
+                {
+                  "target": "group:second",
+                  "relation": "alias",
+                  "scope": "Synthetic only",
+                  "evidence_status": "proposed",
+                  "kind": "product",
+                  "product_key": "group:second",
+                  "name": "Delta Tool",
+                  "matched": "Studio кроме Lantern Pack",
+                  "mechanism": "alias"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "alias"
+              ],
+              "sources": [
+                {
+                  "source": "каталог",
+                  "date": "2026-11-26",
+                  "verified_by": "synthetic-test",
+                  "relation": "alias",
+                  "from": "Studio кроме Lantern Pack",
+                  "to": "group:second",
+                  "scope": "Synthetic only",
+                  "evidence_status": "proposed",
+                  "note": "Literal name"
+                }
+              ]
+            },
+            "results": [
+              {
+                "product_key": "group:second",
+                "name": "Delta Tool",
+                "relevant": true,
+                "section": "Поиск по смыслу",
+                "explanation": "Найдено по алиасу «Studio кроме Lantern Pack». Предложенная интерпретация; область: Synthetic only",
+                "selected_sku": "group:second:sku",
+                "constraint_status": {},
+                "score": 80000.0,
+                "score_components": {
+                  "identity": 80000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:first",
+                "name": "Orbit Tool",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": "group:first:sku",
+                "constraint_status": {},
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          },
+          "fts": {
+            "query": "Studio кроме Lantern Pack",
+            "understanding": {
+              "normalized": "studio кроме lantern pack",
+              "intent": "product",
+              "entities": [
+                {
+                  "target": "group:second",
+                  "relation": "alias",
+                  "scope": "Synthetic only",
+                  "evidence_status": "proposed",
+                  "kind": "product",
+                  "product_key": "group:second",
+                  "name": "Delta Tool",
+                  "matched": "Studio кроме Lantern Pack",
+                  "mechanism": "alias"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "alias"
+              ],
+              "sources": [
+                {
+                  "source": "каталог",
+                  "date": "2026-11-26",
+                  "verified_by": "synthetic-test",
+                  "relation": "alias",
+                  "from": "Studio кроме Lantern Pack",
+                  "to": "group:second",
+                  "scope": "Synthetic only",
+                  "evidence_status": "proposed",
+                  "note": "Literal name"
+                }
+              ]
+            },
+            "results": [
+              {
+                "product_key": "group:second",
+                "name": "Delta Tool",
+                "relevant": true,
+                "section": "Поиск по смыслу",
+                "explanation": "Найдено по алиасу «Studio кроме Lantern Pack». Предложенная интерпретация; область: Synthetic only",
+                "selected_sku": "group:second:sku",
+                "constraint_status": {},
+                "score": 80000.0001257135,
+                "score_components": {
+                  "identity": 80000.0,
+                  "full_text": 0.00012571349551517103,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:first",
+                "name": "Orbit Tool",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": "group:first:sku",
+                "constraint_status": {},
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          },
+          "http-memory": {
+            "query": "Studio кроме Lantern Pack",
+            "understanding": {
+              "normalized": "studio кроме lantern pack",
+              "intent": "product",
+              "entities": [
+                {
+                  "target": "group:second",
+                  "relation": "alias",
+                  "scope": "Synthetic only",
+                  "evidence_status": "proposed",
+                  "kind": "product",
+                  "product_key": "group:second",
+                  "name": "Delta Tool",
+                  "matched": "Studio кроме Lantern Pack",
+                  "mechanism": "alias"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "alias"
+              ],
+              "sources": [
+                {
+                  "source": "каталог",
+                  "date": "2026-11-26",
+                  "verified_by": "synthetic-test",
+                  "relation": "alias",
+                  "from": "Studio кроме Lantern Pack",
+                  "to": "group:second",
+                  "scope": "Synthetic only",
+                  "evidence_status": "proposed",
+                  "note": "Literal name"
+                }
+              ]
+            },
+            "results": [
+              {
+                "product_key": "group:second",
+                "name": "Delta Tool",
+                "relevant": true,
+                "section": "Поиск по смыслу",
+                "explanation": "Найдено по алиасу «Studio кроме Lantern Pack». Предложенная интерпретация; область: Synthetic only",
+                "selected_sku": "group:second:sku",
+                "constraint_status": {},
+                "score": 80000.0,
+                "score_components": {
+                  "identity": 80000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:first",
+                "name": "Orbit Tool",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": "group:first:sku",
+                "constraint_status": {},
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          },
+          "http-disk": {
+            "query": "Studio кроме Lantern Pack",
+            "understanding": {
+              "normalized": "studio кроме lantern pack",
+              "intent": "product",
+              "entities": [
+                {
+                  "target": "group:second",
+                  "relation": "alias",
+                  "scope": "Synthetic only",
+                  "evidence_status": "proposed",
+                  "kind": "product",
+                  "product_key": "group:second",
+                  "name": "Delta Tool",
+                  "matched": "Studio кроме Lantern Pack",
+                  "mechanism": "alias"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "alias"
+              ],
+              "sources": [
+                {
+                  "source": "каталог",
+                  "date": "2026-11-26",
+                  "verified_by": "synthetic-test",
+                  "relation": "alias",
+                  "from": "Studio кроме Lantern Pack",
+                  "to": "group:second",
+                  "scope": "Synthetic only",
+                  "evidence_status": "proposed",
+                  "note": "Literal name"
+                }
+              ]
+            },
+            "results": [
+              {
+                "product_key": "group:second",
+                "name": "Delta Tool",
+                "relevant": true,
+                "section": "Поиск по смыслу",
+                "explanation": "Найдено по алиасу «Studio кроме Lantern Pack». Предложенная интерпретация; область: Synthetic only",
+                "selected_sku": "group:second:sku",
+                "constraint_status": {},
+                "score": 80000.0001257135,
+                "score_components": {
+                  "identity": 80000.0,
+                  "full_text": 0.00012571349551517103,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:first",
+                "name": "Orbit Tool",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": "group:first:sku",
+                "constraint_status": {},
+                "score": 0.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          }
+        },
+        "baseline": {
+          "parser": {
+            "query": "Studio кроме Lantern Pack",
+            "understanding": {
+              "normalized": "studio кроме lantern pack",
+              "intent": "product",
+              "entities": [
+                {
+                  "target": "group:second",
+                  "relation": "alias",
+                  "scope": "Synthetic only",
+                  "evidence_status": "proposed",
+                  "kind": "product",
+                  "product_key": "group:second",
+                  "name": "Delta Tool",
+                  "matched": "Studio кроме Lantern Pack",
+                  "mechanism": "alias"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "alias"
+              ],
+              "sources": [
+                {
+                  "source": "каталог",
+                  "date": "2026-11-26",
+                  "verified_by": "synthetic-test",
+                  "relation": "alias",
+                  "from": "Studio кроме Lantern Pack",
+                  "to": "group:second",
+                  "scope": "Synthetic only",
+                  "evidence_status": "proposed",
+                  "note": "Literal name"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "input_sha256": "51bc6a61515facc2655f449b5c3e1fb42dd57a6bd8ca00d615c692fd0f71e3ec",
+      "test": "test_a2_documented_alias_scope_retains_explicit_other_year",
+      "query": "Microsoft Office для дома и бизнеса 2031",
+      "products": [
+        {
+          "product_key": "group:391338",
+          "name": "Microsoft Office 2024 для дома и бизнеса",
+          "vendor": "Microsoft Corporation",
+          "vendor_url": "https://store.softline.ru/microsoft/",
+          "category_ids": [
+            "1145"
+          ],
+          "category_path": [
+            "Офисные программы",
+            "Офисные пакеты программ Microsoft Office"
+          ],
+          "product_type": "софт",
+          "variants": [
+            {
+              "sku": "473582",
+              "name": "Microsoft Office для дома и бизнеса 2024, Электронная лицензия на 1 ПК, бессрочная",
+              "url": "https://store.softline.ru/microsoft/ep2-06605-473582/",
+              "price": 36584.0,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Способ доставки",
+                  "value": "Электронный",
+                  "unit": null
+                },
+                {
+                  "name": "Язык интерфейса",
+                  "value": "Русская версия",
+                  "unit": null
+                },
+                {
+                  "name": "Тип лицензии",
+                  "value": "Full",
+                  "unit": null
+                },
+                {
+                  "name": "Тип продукта",
+                  "value": "софт",
+                  "unit": null
+                },
+                {
+                  "name": "Тип поставки",
+                  "value": "электронная",
+                  "unit": null
+                }
+              ],
+              "picture": "https://img.softline.com/mcf/9750454e02f952df82b7e776ce69c4a1/c7e8967111894c7e8d01/scale-dec-168x168.jpg",
+              "vendor_code": "EP2-06605",
+              "description": "Язык интерфейса: русская версия • Платформа: Windows • Минимальная покупка: от 1 шт.",
+              "raw_fields": {
+                "attributes": {
+                  "id": "473582",
+                  "group_id": "391338",
+                  "available": "true"
+                },
+                "fields": {
+                  "name": [
+                    "Microsoft Office для дома и бизнеса 2024, Электронная лицензия на 1 ПК, бессрочная"
+                  ],
+                  "vendor": [
+                    "Программы и лицензии Microsoft Corporation"
+                  ],
+                  "vendorUrl": [
+                    "https://store.softline.ru/microsoft/"
+                  ],
+                  "vendorCode": [
+                    "EP2-06605"
+                  ],
+                  "url": [
+                    "https://store.softline.ru/microsoft/ep2-06605-473582/"
+                  ],
+                  "price": [
+                    "36584"
+                  ],
+                  "currencyId": [
+                    "RUR"
+                  ],
+                  "categoryId": [
+                    "1145"
+                  ],
+                  "picture": [
+                    "https://img.softline.com/mcf/9750454e02f952df82b7e776ce69c4a1/c7e8967111894c7e8d01/scale-dec-168x168.jpg"
+                  ],
+                  "delivery": [
+                    "false"
+                  ],
+                  "pickup": [
+                    "false"
+                  ],
+                  "description": [
+                    "Язык интерфейса: русская версия • Платформа: Windows • Минимальная покупка: от 1 шт."
+                  ],
+                  "group_id": [
+                    "391338"
+                  ]
+                }
+              }
+            }
+          ],
+          "min_price": 36584.0,
+          "available": true,
+          "picture": "https://img.softline.com/mcf/9750454e02f952df82b7e776ce69c4a1/c7e8967111894c7e8d01/scale-dec-168x168.jpg",
+          "description": "Язык интерфейса: русская версия • Платформа: Windows • Минимальная покупка: от 1 шт.",
+          "raw_fields": {
+            "vendor": "Программы и лицензии Microsoft Corporation",
+            "catalog_date": "2026-11-25 14:12",
+            "group_id": "391338",
+            "complete_server": false
+          }
+        }
+      ],
+      "rows": [
+        {
+          "id": "office-home-business",
+          "type": "alias",
+          "source": "Microsoft Office для дома и бизнеса",
+          "target": "group:391338",
+          "direction": "source_to_target",
+          "source_url": "catalog",
+          "verified_on": "2026-11-26",
+          "verified_by": "agent:A-1010",
+          "evidence_status": "catalog_documented",
+          "scope": "Organiser 2024 preference; preserve explicit other year.",
+          "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification.",
+          "mechanism": "alias"
+        }
+      ],
+      "expected": {
+        "year": 2031,
+        "excluded_entities": [],
+        "ranked_relevant": false,
+        "ranked_year_status": "conflict",
+        "attribution": "Secondary mixed b48 rank observation; parser preserves year"
+      },
+      "observed": {
+        "checkpoint": {
+          "parser": {
+            "query": "Microsoft Office для дома и бизнеса 2031",
+            "understanding": {
+              "normalized": "microsoft office для дома и бизнеса 2031",
+              "intent": "product",
+              "entities": [
+                {
+                  "target": "group:391338",
+                  "relation": "alias",
+                  "scope": "Organiser 2024 preference; preserve explicit other year.",
+                  "evidence_status": "catalog_documented",
+                  "kind": "product",
+                  "product_key": "group:391338",
+                  "name": "Microsoft Office 2024 для дома и бизнеса",
+                  "matched": "Microsoft Office для дома и бизнеса",
+                  "mechanism": "alias"
+                }
+              ],
+              "constraints": {
+                "year": 2031
+              },
+              "mechanisms": [
+                "normalization",
+                "alias"
+              ],
+              "sources": [
+                {
+                  "source": "каталог",
+                  "date": "2026-11-26",
+                  "verified_by": "agent:A-1010",
+                  "relation": "alias",
+                  "from": "Microsoft Office для дома и бизнеса",
+                  "to": "group:391338",
+                  "scope": "Organiser 2024 preference; preserve explicit other year.",
+                  "evidence_status": "catalog_documented",
+                  "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification."
+                }
+              ]
+            }
+          },
+          "memory": {
+            "query": "Microsoft Office для дома и бизнеса 2031",
+            "understanding": {
+              "normalized": "microsoft office для дома и бизнеса 2031",
+              "intent": "product",
+              "entities": [
+                {
+                  "target": "group:391338",
+                  "relation": "alias",
+                  "scope": "Organiser 2024 preference; preserve explicit other year.",
+                  "evidence_status": "catalog_documented",
+                  "kind": "product",
+                  "product_key": "group:391338",
+                  "name": "Microsoft Office 2024 для дома и бизнеса",
+                  "matched": "Microsoft Office для дома и бизнеса",
+                  "mechanism": "alias"
+                }
+              ],
+              "constraints": {
+                "year": 2031
+              },
+              "mechanisms": [
+                "normalization",
+                "alias"
+              ],
+              "sources": [
+                {
+                  "source": "каталог",
+                  "date": "2026-11-26",
+                  "verified_by": "agent:A-1010",
+                  "relation": "alias",
+                  "from": "Microsoft Office для дома и бизнеса",
+                  "to": "group:391338",
+                  "scope": "Organiser 2024 preference; preserve explicit other year.",
+                  "evidence_status": "catalog_documented",
+                  "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification."
+                }
+              ]
+            },
+            "results": [
+              {
+                "product_key": "group:391338",
+                "name": "Microsoft Office 2024 для дома и бизнеса",
+                "relevant": true,
+                "section": "Требует проверки ограничений",
+                "explanation": "Найдено по алиасу «Microsoft Office для дома и бизнеса». Ограничения требуют проверки: year (conflict).",
+                "selected_sku": "473582",
+                "constraint_status": {
+                  "year": "conflict"
+                },
+                "score": 79853.0,
+                "score_components": {
+                  "identity": 80000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": -150,
+                  "availability": 2.0,
+                  "known_price": 1.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          },
+          "fts": {
+            "query": "Microsoft Office для дома и бизнеса 2031",
+            "understanding": {
+              "normalized": "microsoft office для дома и бизнеса 2031",
+              "intent": "product",
+              "entities": [
+                {
+                  "target": "group:391338",
+                  "relation": "alias",
+                  "scope": "Organiser 2024 preference; preserve explicit other year.",
+                  "evidence_status": "catalog_documented",
+                  "kind": "product",
+                  "product_key": "group:391338",
+                  "name": "Microsoft Office 2024 для дома и бизнеса",
+                  "matched": "Microsoft Office для дома и бизнеса",
+                  "mechanism": "alias"
+                }
+              ],
+              "constraints": {
+                "year": 2031
+              },
+              "mechanisms": [
+                "normalization",
+                "alias"
+              ],
+              "sources": [
+                {
+                  "source": "каталог",
+                  "date": "2026-11-26",
+                  "verified_by": "agent:A-1010",
+                  "relation": "alias",
+                  "from": "Microsoft Office для дома и бизнеса",
+                  "to": "group:391338",
+                  "scope": "Organiser 2024 preference; preserve explicit other year.",
+                  "evidence_status": "catalog_documented",
+                  "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification."
+                }
+              ]
+            },
+            "results": [
+              {
+                "product_key": "group:391338",
+                "name": "Microsoft Office 2024 для дома и бизнеса",
+                "relevant": true,
+                "section": "Требует проверки ограничений",
+                "explanation": "Найдено по алиасу «Microsoft Office для дома и бизнеса». Ограничения требуют проверки: year (conflict).",
+                "selected_sku": "473582",
+                "constraint_status": {
+                  "year": "conflict"
+                },
+                "score": 79853.00020237471,
+                "score_components": {
+                  "identity": 80000.0,
+                  "full_text": 0.0002023747127664408,
+                  "intent": 0.0,
+                  "constraints": -150,
+                  "availability": 2.0,
+                  "known_price": 1.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          },
+          "http-memory": {
+            "query": "Microsoft Office для дома и бизнеса 2031",
+            "understanding": {
+              "normalized": "microsoft office для дома и бизнеса 2031",
+              "intent": "product",
+              "entities": [
+                {
+                  "target": "group:391338",
+                  "relation": "alias",
+                  "scope": "Organiser 2024 preference; preserve explicit other year.",
+                  "evidence_status": "catalog_documented",
+                  "kind": "product",
+                  "product_key": "group:391338",
+                  "name": "Microsoft Office 2024 для дома и бизнеса",
+                  "matched": "Microsoft Office для дома и бизнеса",
+                  "mechanism": "alias"
+                }
+              ],
+              "constraints": {
+                "year": 2031
+              },
+              "mechanisms": [
+                "normalization",
+                "alias"
+              ],
+              "sources": [
+                {
+                  "source": "каталог",
+                  "date": "2026-11-26",
+                  "verified_by": "agent:A-1010",
+                  "relation": "alias",
+                  "from": "Microsoft Office для дома и бизнеса",
+                  "to": "group:391338",
+                  "scope": "Organiser 2024 preference; preserve explicit other year.",
+                  "evidence_status": "catalog_documented",
+                  "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification."
+                }
+              ]
+            },
+            "results": [
+              {
+                "product_key": "group:391338",
+                "name": "Microsoft Office 2024 для дома и бизнеса",
+                "relevant": true,
+                "section": "Требует проверки ограничений",
+                "explanation": "Найдено по алиасу «Microsoft Office для дома и бизнеса». Ограничения требуют проверки: year (conflict).",
+                "selected_sku": "473582",
+                "constraint_status": {
+                  "year": "conflict"
+                },
+                "score": 79853.0,
+                "score_components": {
+                  "identity": 80000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": -150,
+                  "availability": 2.0,
+                  "known_price": 1.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          },
+          "http-disk": {
+            "query": "Microsoft Office для дома и бизнеса 2031",
+            "understanding": {
+              "normalized": "microsoft office для дома и бизнеса 2031",
+              "intent": "product",
+              "entities": [
+                {
+                  "target": "group:391338",
+                  "relation": "alias",
+                  "scope": "Organiser 2024 preference; preserve explicit other year.",
+                  "evidence_status": "catalog_documented",
+                  "kind": "product",
+                  "product_key": "group:391338",
+                  "name": "Microsoft Office 2024 для дома и бизнеса",
+                  "matched": "Microsoft Office для дома и бизнеса",
+                  "mechanism": "alias"
+                }
+              ],
+              "constraints": {
+                "year": 2031
+              },
+              "mechanisms": [
+                "normalization",
+                "alias"
+              ],
+              "sources": [
+                {
+                  "source": "каталог",
+                  "date": "2026-11-26",
+                  "verified_by": "agent:A-1010",
+                  "relation": "alias",
+                  "from": "Microsoft Office для дома и бизнеса",
+                  "to": "group:391338",
+                  "scope": "Organiser 2024 preference; preserve explicit other year.",
+                  "evidence_status": "catalog_documented",
+                  "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification."
+                }
+              ]
+            },
+            "results": [
+              {
+                "product_key": "group:391338",
+                "name": "Microsoft Office 2024 для дома и бизнеса",
+                "relevant": true,
+                "section": "Требует проверки ограничений",
+                "explanation": "Найдено по алиасу «Microsoft Office для дома и бизнеса». Ограничения требуют проверки: year (conflict).",
+                "selected_sku": "473582",
+                "constraint_status": {
+                  "year": "conflict"
+                },
+                "score": 79853.00020237471,
+                "score_components": {
+                  "identity": 80000.0,
+                  "full_text": 0.0002023747127664408,
+                  "intent": 0.0,
+                  "constraints": -150,
+                  "availability": 2.0,
+                  "known_price": 1.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          }
+        },
+        "baseline": {
+          "parser": {
+            "query": "Microsoft Office для дома и бизнеса 2031",
+            "understanding": {
+              "normalized": "microsoft office для дома и бизнеса 2031",
+              "intent": "product",
+              "entities": [
+                {
+                  "target": "group:391338",
+                  "relation": "alias",
+                  "scope": "Organiser 2024 preference; preserve explicit other year.",
+                  "evidence_status": "catalog_documented",
+                  "kind": "product",
+                  "product_key": "group:391338",
+                  "name": "Microsoft Office 2024 для дома и бизнеса",
+                  "matched": "Microsoft Office для дома и бизнеса",
+                  "mechanism": "alias"
+                }
+              ],
+              "constraints": {
+                "year": 2031
+              },
+              "mechanisms": [
+                "normalization",
+                "alias"
+              ],
+              "sources": [
+                {
+                  "source": "каталог",
+                  "date": "2026-11-26",
+                  "verified_by": "agent:A-1010",
+                  "relation": "alias",
+                  "from": "Microsoft Office для дома и бизнеса",
+                  "to": "group:391338",
+                  "scope": "Organiser 2024 preference; preserve explicit other year.",
+                  "evidence_status": "catalog_documented",
+                  "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification."
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "input_sha256": "12059f587e093d3df6001cb993b87489efb8cfa176790b7551ad38fd93c4744b",
+      "test": "test_a2_documented_complete_alias_beats_embedded_short_name",
+      "query": "Microsoft Office для дома и бизнеса",
+      "products": [
+        {
+          "product_key": "group:391338",
+          "name": "Microsoft Office 2024 для дома и бизнеса",
+          "vendor": "Microsoft Corporation",
+          "vendor_url": "https://store.softline.ru/microsoft/",
+          "category_ids": [
+            "1145"
+          ],
+          "category_path": [
+            "Офисные программы",
+            "Офисные пакеты программ Microsoft Office"
+          ],
+          "product_type": "софт",
+          "variants": [
+            {
+              "sku": "473582",
+              "name": "Microsoft Office для дома и бизнеса 2024, Электронная лицензия на 1 ПК, бессрочная",
+              "url": "https://store.softline.ru/microsoft/ep2-06605-473582/",
+              "price": 36584.0,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": true,
+              "params": [
+                {
+                  "name": "Способ доставки",
+                  "value": "Электронный",
+                  "unit": null
+                },
+                {
+                  "name": "Язык интерфейса",
+                  "value": "Русская версия",
+                  "unit": null
+                },
+                {
+                  "name": "Тип лицензии",
+                  "value": "Full",
+                  "unit": null
+                },
+                {
+                  "name": "Тип продукта",
+                  "value": "софт",
+                  "unit": null
+                },
+                {
+                  "name": "Тип поставки",
+                  "value": "электронная",
+                  "unit": null
+                }
+              ],
+              "picture": "https://img.softline.com/mcf/9750454e02f952df82b7e776ce69c4a1/c7e8967111894c7e8d01/scale-dec-168x168.jpg",
+              "vendor_code": "EP2-06605",
+              "description": "Язык интерфейса: русская версия • Платформа: Windows • Минимальная покупка: от 1 шт.",
+              "raw_fields": {
+                "attributes": {
+                  "id": "473582",
+                  "group_id": "391338",
+                  "available": "true"
+                },
+                "fields": {
+                  "name": [
+                    "Microsoft Office для дома и бизнеса 2024, Электронная лицензия на 1 ПК, бессрочная"
+                  ],
+                  "vendor": [
+                    "Программы и лицензии Microsoft Corporation"
+                  ],
+                  "vendorUrl": [
+                    "https://store.softline.ru/microsoft/"
+                  ],
+                  "vendorCode": [
+                    "EP2-06605"
+                  ],
+                  "url": [
+                    "https://store.softline.ru/microsoft/ep2-06605-473582/"
+                  ],
+                  "price": [
+                    "36584"
+                  ],
+                  "currencyId": [
+                    "RUR"
+                  ],
+                  "categoryId": [
+                    "1145"
+                  ],
+                  "picture": [
+                    "https://img.softline.com/mcf/9750454e02f952df82b7e776ce69c4a1/c7e8967111894c7e8d01/scale-dec-168x168.jpg"
+                  ],
+                  "delivery": [
+                    "false"
+                  ],
+                  "pickup": [
+                    "false"
+                  ],
+                  "description": [
+                    "Язык интерфейса: русская версия • Платформа: Windows • Минимальная покупка: от 1 шт."
+                  ],
+                  "group_id": [
+                    "391338"
+                  ]
+                }
+              }
+            }
+          ],
+          "min_price": 36584.0,
+          "available": true,
+          "picture": "https://img.softline.com/mcf/9750454e02f952df82b7e776ce69c4a1/c7e8967111894c7e8d01/scale-dec-168x168.jpg",
+          "description": "Язык интерфейса: русская версия • Платформа: Windows • Минимальная покупка: от 1 шт.",
+          "raw_fields": {
+            "vendor": "Программы и лицензии Microsoft Corporation",
+            "catalog_date": "2026-11-25 14:12",
+            "group_id": "391338",
+            "complete_server": false
+          }
+        },
+        {
+          "product_key": "group:synthetic-short-office",
+          "name": "Office",
+          "vendor": "Synthetic Audit",
+          "vendor_url": null,
+          "category_ids": [],
+          "category_path": [],
+          "product_type": "софт",
+          "variants": [
+            {
+              "sku": "group:synthetic-short-office:sku",
+              "name": "Office",
+              "url": "https://synthetic.invalid/group:synthetic-short-office",
+              "price": null,
+              "oldprice": null,
+              "currency": "RUR",
+              "available": false,
+              "params": [
+                {
+                  "name": "Срок действия",
+                  "value": "2 года",
+                  "unit": null
+                }
+              ],
+              "picture": null,
+              "vendor_code": null,
+              "description": "",
+              "raw_fields": {}
+            }
+          ],
+          "min_price": null,
+          "available": false,
+          "picture": null,
+          "description": "",
+          "raw_fields": {}
+        }
+      ],
+      "rows": [
+        {
+          "id": "office-home-business",
+          "type": "alias",
+          "source": "Microsoft Office для дома и бизнеса",
+          "target": "group:391338",
+          "direction": "source_to_target",
+          "source_url": "catalog",
+          "verified_on": "2026-11-26",
+          "verified_by": "agent:A-1010",
+          "evidence_status": "catalog_documented",
+          "scope": "Organiser 2024 preference; preserve explicit other year.",
+          "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification.",
+          "mechanism": "alias"
+        }
+      ],
+      "expected": {
+        "identity": [
+          "group:391338"
+        ],
+        "excluded_entities": [],
+        "source": "Genuine catalog_documented office-home-business row and fixture target; synthetic Office competitor"
+      },
+      "observed": {
+        "checkpoint": {
+          "parser": {
+            "query": "Microsoft Office для дома и бизнеса",
+            "understanding": {
+              "normalized": "microsoft office для дома и бизнеса",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:synthetic-short-office",
+                  "name": "Office",
+                  "matched": "office",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            }
+          },
+          "memory": {
+            "query": "Microsoft Office для дома и бизнеса",
+            "understanding": {
+              "normalized": "microsoft office для дома и бизнеса",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:synthetic-short-office",
+                  "name": "Office",
+                  "matched": "office",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:synthetic-short-office",
+                "name": "Office",
+                "relevant": true,
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «office».",
+                "selected_sku": "group:synthetic-short-office:sku",
+                "constraint_status": {},
+                "score": 100000.0,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:391338",
+                "name": "Microsoft Office 2024 для дома и бизнеса",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": "473582",
+                "constraint_status": {},
+                "score": 3.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 2.0,
+                  "known_price": 1.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          },
+          "fts": {
+            "query": "Microsoft Office для дома и бизнеса",
+            "understanding": {
+              "normalized": "microsoft office для дома и бизнеса",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:synthetic-short-office",
+                  "name": "Office",
+                  "matched": "office",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:synthetic-short-office",
+                "name": "Office",
+                "relevant": true,
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «office».",
+                "selected_sku": "group:synthetic-short-office:sku",
+                "constraint_status": {},
+                "score": 100000.00004150935,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 4.150934781078756e-05,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:391338",
+                "name": "Microsoft Office 2024 для дома и бизнеса",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": "473582",
+                "constraint_status": {},
+                "score": 3.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 2.0,
+                  "known_price": 1.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          },
+          "http-memory": {
+            "query": "Microsoft Office для дома и бизнеса",
+            "understanding": {
+              "normalized": "microsoft office для дома и бизнеса",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:synthetic-short-office",
+                  "name": "Office",
+                  "matched": "office",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:synthetic-short-office",
+                "name": "Office",
+                "relevant": true,
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «office».",
+                "selected_sku": "group:synthetic-short-office:sku",
+                "constraint_status": {},
+                "score": 100000.0,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:391338",
+                "name": "Microsoft Office 2024 для дома и бизнеса",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": "473582",
+                "constraint_status": {},
+                "score": 3.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 2.0,
+                  "known_price": 1.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          },
+          "http-disk": {
+            "query": "Microsoft Office для дома и бизнеса",
+            "understanding": {
+              "normalized": "microsoft office для дома и бизнеса",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:synthetic-short-office",
+                  "name": "Office",
+                  "matched": "office",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            },
+            "results": [
+              {
+                "product_key": "group:synthetic-short-office",
+                "name": "Office",
+                "relevant": true,
+                "section": "Точное совпадение",
+                "explanation": "Найдено по точному названию «office».",
+                "selected_sku": "group:synthetic-short-office:sku",
+                "constraint_status": {},
+                "score": 100000.00004150935,
+                "score_components": {
+                  "identity": 100000.0,
+                  "full_text": 4.150934781078756e-05,
+                  "intent": 0.0,
+                  "constraints": 0,
+                  "availability": 0.0,
+                  "known_price": 0.0
+                }
+              },
+              {
+                "product_key": "group:391338",
+                "name": "Microsoft Office 2024 для дома и бизнеса",
+                "relevant": false,
+                "section": "Популярное в категории",
+                "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет.",
+                "selected_sku": "473582",
+                "constraint_status": {},
+                "score": 3.0,
+                "score_components": {
+                  "identity": 0.0,
+                  "full_text": 0.0,
+                  "intent": 0.0,
+                  "constraints": 0.0,
+                  "availability": 2.0,
+                  "known_price": 1.0
+                }
+              }
+            ],
+            "relevant_count": 1
+          }
+        },
+        "baseline": {
+          "parser": {
+            "query": "Microsoft Office для дома и бизнеса",
+            "understanding": {
+              "normalized": "microsoft office для дома и бизнеса",
+              "intent": "product",
+              "entities": [
+                {
+                  "kind": "product",
+                  "product_key": "group:synthetic-short-office",
+                  "name": "Office",
+                  "matched": "office",
+                  "mechanism": "exact"
+                }
+              ],
+              "constraints": {},
+              "mechanisms": [
+                "normalization",
+                "exact"
+              ],
+              "sources": []
+            }
+          }
+        }
+      }
+    }
+  ]
+}

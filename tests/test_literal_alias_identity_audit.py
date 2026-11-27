@@ -1,8 +1,10 @@
 """Strict evidence-contract probes; invented products/aliases are synthetic only."""
 
 import json
+import os
 import sqlite3
 from copy import deepcopy
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -45,13 +47,16 @@ def entry(request, tmp_path):
         )
         before = deepcopy(products)
         if request.param == "parser":
-            response = {"query": query, "understanding": understand(query, products, root).to_dict()}
+            response = {
+                "query": query, "understanding": understand(query, products, root).to_dict()
+            }
         else:
             index = tmp_path / "index"
             if request.param in {"fts", "http-disk"}:
                 index.mkdir()
                 (index / "products.json").write_text(
-                    json.dumps([p.to_dict() for p in products], ensure_ascii=False), encoding="utf-8"
+                    json.dumps([p.to_dict() for p in products], ensure_ascii=False),
+                    encoding="utf-8",
                 )
                 with sqlite3.connect(index / "search.sqlite3") as db:
                     db.execute("CREATE VIRTUAL TABLE products_fts USING fts5("
@@ -76,6 +81,13 @@ def entry(request, tmp_path):
         assert products == before
         assert response["query"] == query
         assert response["understanding"]["normalized"] == normalize(query)
+        if destination := os.environ.get("LITERAL_ALIAS_AUDIT_OBSERVATIONS"):
+            with Path(destination).open("a", encoding="utf-8") as stream:
+                stream.write(json.dumps({
+                    "test": request.node.nodeid, "entry": request.param, "query": query,
+                    "products": [p.to_dict() for p in products], "rows": rows,
+                    "response": response,
+                }, ensure_ascii=False) + "\n")
         return response
     return run
 
@@ -172,3 +184,17 @@ def test_a2_documented_alias_scope_retains_explicit_other_year(entry):
         for card in response["results"]:
             assert not card["relevant"]
             assert card["constraint_status"]["year"] == "conflict"
+
+
+def test_a2_documented_complete_alias_beats_embedded_short_name(entry):
+    from search import project_path
+
+    row = next(r for r in load_knowledge() if r.get("id") == "office-home-business")
+    products = [p for p in parse_feed(project_path("tests/fixtures/feed_sample.xml"))
+                if p.product_key == "group:391338"]
+    assert len(products) == 1
+    # The target and alias are genuine fixture/knowledge records. Only this competing
+    # short product is invented; this is an interference control, not a feed claim.
+    products.append(product("group:synthetic-short-office", "Office"))
+    response = entry(row["source"], products, [row])
+    assert_identity(response, "group:391338", source=row)

@@ -33,6 +33,64 @@ def main():
         assert len(matches) == 1, prefix
         updates[prefix] = f"| {prefix} | {status} | {evidence} |"
 
+    quality = v1["systems"]["engine"]["aggregate"]
+    challenge_quality = challenge["systems"]["engine"]["aggregate"]
+    suggest_ms = bench["suggest"]["p95_ms"]
+    search_ms = bench["search"]["p95_ms"]
+    wider_suggest_ms = metrics["latency"]["engine_suggest"]["p95_ms"]
+    build_ok = build["elapsed_seconds"] < 600 and build["peak_rss_bytes"] < 2_000_000_000
+    build_evidence = (
+        f"E4: {build['products']:,} products/{build['variants']:,} SKUs, "
+        f"{build['elapsed_seconds']:.3f}s, peak RSS {build['peak_rss_bytes'] / 1e9:.3f}GB."
+    )
+    update("F1 index", "working" if build_ok else "broken", build_evidence)
+    update(
+        "F1 lxml.iterparse, full-feed memory <2GB, build <10 minutes",
+        "working" if build_ok else "broken",
+        build_evidence,
+    )
+    update(
+        "AC-14",
+        "working" if quality["hit_at_1"] >= 0.95 and quality["recall_at_4"] >= 0.95 else "broken",
+        f"E5: full v1/test Hit@1={quality['hit_at_1']:.6f}, Recall@4={quality['recall_at_4']:.6f}.",
+    )
+    update(
+        "AC-15",
+        "working" if challenge_quality["intent_accuracy"] >= 0.9 else "broken",
+        f"E5: challenge intent={challenge_quality['intent_accuracy']:.6f}; target 0.90. "
+        "Existing improvement task T-1626.",
+    )
+    update(
+        "AC-9",
+        "missing",
+        f"E5: full v1/test Hit@1={quality['hit_at_1']:.6f}, "
+        f"Recall@4={quality['recall_at_4']:.6f}, intent={quality['intent_accuracy']:.6f}, "
+        f"empty={quality['empty_rate']:.6f}, four-card={quality['four_card_rate']:.6f}. "
+        "Naive beaten; current default has no website cache, so superiority is unavailable. "
+        "Historical restored comparison is also gated by unmapped rows. T-1155/T-1157/T-1595.",
+    )
+    update(
+        "AC-17",
+        "broken" if search_ms >= 1000 else "missing",
+        f"E6: warmed rules search p95={search_ms:.3f}ms on shared loaded host. "
+        "Served agent path remains unavailable (/agent404): T-1458/T-1459. "
+        "GC performance is T-1603.",
+    )
+    update(
+        "F5 in-process full-index p95 <50ms",
+        "working" if max(suggest_ms, wider_suggest_ms) < 50 else "broken",
+        f"E5/E6: named warm workload p95={suggest_ms:.3f}ms; broader evaluator "
+        f"p95={wider_suggest_ms:.3f}ms. Imports/loading/first call excluded; shared loaded "
+        "runner. Full-index follow-up T-1564.",
+    )
+    update(
+        "AC-8",
+        "broken",
+        f"E2/E3/E6: six mandatory prefixes return products/categories; warm workload "
+        f"p95={suggest_ms:.3f}ms, broader evaluator p95={wider_suggest_ms:.3f}ms. "
+        "Category scope/selection remain T-1600/T-1620; latency T-1564.",
+    )
+
     update(
         "§1.3 optional explicitly synthetic category/segment/procurement context",
         "working",

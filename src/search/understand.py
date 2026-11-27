@@ -1206,12 +1206,90 @@ def understand(
     Cyrillic edition spellings retain mechanical transliteration, without equating plans.
     """
     positive, exclusions, sources = _scoped_negations(query, products, knowledge_dir)
-    result = _understand(positive, products, knowledge_dir)
+    result = _disjunction(positive, products, knowledge_dir) or _understand(
+        positive, products, knowledge_dir
+    )
     result.normalized = normalize(query)
     if exclusions:
         result.constraints["excluded_entities"] = exclusions
         result.sources.extend(source for source in sources if source not in result.sources)
     return result
+
+
+def _disjunction(
+    query: str, products: Sequence[Product], knowledge_dir: str | Path
+) -> QueryUnderstanding | None:
+    """Resolve two choices, protecting literal catalogue/alias separator spans.
+
+    Emit bounded concrete product selectors so ordinary ranking cannot expand a
+    broad family/vendor on one side and crowd the other choice out of the top four.
+    Unknown choices stay visible in the matched evidence used by card explanations.
+    """
+    separators = list(re.finditer(r"\b(?:или|or)\b|/", query, re.IGNORECASE))
+    if not separators:
+        return None
+    rows = load_knowledge(knowledge_dir)
+    # Normalization discards '/', so compare raw separator-bearing vocabulary
+    # before deciding whether punctuation is an operator.
+    normalized = normalize(query)
+    literal_names = [p.name for p in products] + [row["source"] for row in rows]
+    if any(re.search(r"\b(?:или|or)\b|/", name, re.IGNORECASE)
+           and (normalized == normalize(name) or _identity(normalized) == normalize(name))
+           for name in literal_names):
+        return None
+    if len(separators) != 1:
+        return None
+    separator = separators[0]
+    parts = [query[:separator.start()].strip(), query[separator.end():].strip()]
+    if not all(parts):
+        return None
+    understood = [_understand(part, products, knowledge_dir) for part in parts]
+    # Different licence requirements need separate per-choice SKU evaluation;
+    # the shared rank contract currently accepts one common constraint mapping.
+    constraints = [
+        {k: v for k, v in side.constraints.items()
+         if k != "unavailable_identity"
+         and (k != "os" or re.search(_PLATFORM_CLAUSE, normalize(part)))}
+        for part, side in zip(parts, understood, strict=True)
+    ]
+    if any(constraints[0][key] != constraints[1][key]
+           for key in constraints[0].keys() & constraints[1].keys()):
+        return None
+    preferred = {row["target"] for row in rows
+                 if row["evidence_status"] == "catalog_documented"}
+    choices = []
+    for part, side in zip(parts, understood, strict=True):
+        keys = {entity["product_key"] for entity in side.entities
+                if entity["kind"] == "product"}
+        vendors = {entity["vendor"] for entity in side.entities if entity["kind"] == "vendor"}
+        # An exact leading brand/family in catalogue names is sufficient for a
+        # broad choice (e.g. Kaspersky); incidental description mentions are not.
+        members = [] if side.constraints.get("unavailable_identity") else [
+            p for p in products if p.product_key in keys or p.vendor in vendors
+            or (not side.entities and (
+                normalize(p.name).startswith(normalize(part) + " ")
+                or _display_identity(p.name) == normalize(part)
+            ))
+        ]
+        members.sort(key=lambda p: (p.product_key not in preferred, not p.available,
+                                    p.min_price is None))
+        choices.append(members[:2])
+    if not any(choices):
+        return None
+    unknown = [part for part, members in zip(parts, choices, strict=True) if not members]
+    note = "" if not unknown else f"; часть запроса «{unknown[0]}» не распознана в каталоге"
+    entities = {}
+    for members in choices:
+        for product in members:
+            entities.setdefault(product.product_key, {
+                "kind": "product", "product_key": product.product_key,
+                "name": product.name, "matched": product.name + note, "mechanism": "exact",
+            })
+    return QueryUnderstanding(
+        normalized, intent="product", entities=list(entities.values()),
+        constraints={**constraints[0], **constraints[1]}, mechanisms=["exact"],
+        sources=[source for side in understood for source in side.sources],
+    )
 
 
 _NEGATION = re.compile(r"\b(?:(?:не|без|not|without)\s+|кроме(?:\s+|$))", re.IGNORECASE)

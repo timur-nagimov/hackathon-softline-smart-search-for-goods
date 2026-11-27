@@ -1,0 +1,111 @@
+{
+  "authorization": "owner #7257; lead #7259/#7261",
+  "status": "complete",
+  "git_revision": "78f491ecf9add87be3159707081087d02f32abcc",
+  "previous_manifest_sha256": "6f0834584f7b58b6d0c9d5edc1c6f02f8a36371fee40f2938c6302f3c0f8d4a6",
+  "preserved_completed_rows_sha256": [
+    "fef8ef1afd7d688c46754a526f6ab47d49561182ed011ee61b7aecc140b744e3",
+    "9432ab5364287d3e0a4dad2444de3036545145bd4d305d492a4c702ef87e21f9",
+    "1645ce01afd41d65e74b840bdf55da7540edd103f3673d44e37672ea73c155c8",
+    "d5649275952265a8a0e834b6b072c54d287ff7b87af0e204f49423b9f0eb8019",
+    "14d9587361e262b9d89a5f21143288ede0af328650220fce889bb7d0de0c2fcf",
+    "751731ae91f6840ecf853ff8e8a6f7ede73db93e65e950a312469387c229f61d",
+    "d98e2ffa6d2b6de44e3551f5ba55c02b91496d640d5ee6068aa691db54d0b2f0",
+    "5b509ee6536ac6a90c7f27ba89f77afafbd903bda04ef0491302e3af39515be5",
+    "54ca2406181d36c45cd5d19b06d52abd26750970e4da0295448124285c6e282f",
+    "e041652e16979d38ae1ebccfa92eaf28c07c43c287f5b6116d23b54d16d94867",
+    "85208a3bd67cda4b2e0ccd7db7c8c516e0ab4a6eff301471d10c2694f6ae496c",
+    "7e3fc20ae63770942bf32792b6adc2953c2e2cb8343221b79383c637170e3816",
+    "1d96831cb74861c274a29d2a49ee9731bbf950e368ec66a666b8db13c3e291c3"
+  ],
+  "preserved_response_sha256": {
+    "39bbe3b7c929911e16fddbd5f29dd78df182cdb3b9f7e25f92a397e452e8cda0": "fe96712bf60619ffae8e032f3b3e9db4d187b66d5f7309a3f1765ae0b58eb54a",
+    "824d421526ec51b337627a509eb4a3122d27c0b6c85f588d832df27ba1ee03cc": "c4fe8866979388251cd9191f0f9434ce043f480145b987a653c8a51ed92a1f19",
+    "10449b9eae6493cf9b39cac5d3eb135d3aa262997e9d6e8541339c942c0f33ef": "27fa20f688195999f25d09363578da3bfaee68d46f584429a5ce70e3423f27eb",
+    "2bd6f64ea1eb0eb855cc0a1eb29520c24e69054c5098db2cc27ce9ebc793988c": "1e5930a3923e8d510daf4d7105a7edd5a401fae6ae137aef6a735b869708ddb4",
+    "83b2fcdd82416267a1797f593a7ba5ebf6d4d353d9f23dc12ad7ded201b6dfea": "40ae0883f724161906c5e5cd890eb6089c0ec3ef5a292693dc062a6665e4486e",
+    "3d7bd5a18413f18079eaa1c8b13a881204af5faac36f241ea384e9fe866d3231": "ca3d3048a43366977c15bd9bd900d4f67b274486e44a3393cd269ed907804758",
+    "6dc14e6916b10c56e4f8722701ca8170e6218e7f4aa1bc3a84d06f773ad83c98": "0baf2e465fb0cc70726cb2f774ffd29ccfafbc56c4350df21a3a330c5c66218a",
+    "936694d5b73d47887e54d32f78d2b4426380ce726e6396390aa8f72da9737c42": "87130bb77b6ef4995c31d6fa9cb355010909a84ad16b1b9c33137bed7685a6cb",
+    "9b121c810674b15bddc2db2becdebb04858fc5b06e910aba807e1db5d4160721": "869c0991defc0e1dfb7ea631ad96dae54960fee92582f676ff64d4fe42e053a8",
+    "34871b6d945fa44d08902ec5cb32bb53e0da4b9fdb0d94a6e0f6ebca0ae5816a": "442425098e88a3648105daa0181876b9d77983734c6e67a0eefb024cedb273b5"
+  },
+  "events": [
+    {
+      "at": "2026-11-27T23:04:00.191324+00:00",
+      "query": "офис на 10 человек на линуксе",
+      "key": "5ed8718b6c40aef825c499e496cd1c02b24f24bbef870fee6cd1c61202dafdd9",
+      "kind": "parse",
+      "usage": {
+        "prompt_tokens": 3345,
+        "total_tokens": 3460,
+        "completion_tokens": 115,
+        "prompt_tokens_details": {
+          "cached_tokens": 1408
+        }
+      },
+      "http_latency_ms": 1735.4576250072569,
+      "latency_ms": 1808.856209012447,
+      "saved": true
+    },
+    {
+      "at": "2026-11-27T23:04:04.847238+00:00",
+      "query": "офис на 10 человек на линуксе",
+      "key": "79dfc338c4820c91cbf05eb04053b5948a59a43e0c8b3f0c0aff9f2f517eef2a",
+      "kind": "judge",
+      "usage": {
+        "prompt_tokens": 1798,
+        "total_tokens": 2534,
+        "completion_tokens": 736,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "http_latency_ms": 2243.3235829957994,
+      "latency_ms": 2246.793083992088,
+      "saved": true
+    },
+    {
+      "at": "2026-11-27T23:04:08.723313+00:00",
+      "query": "kaspersky или dr.web для 50 пользователей",
+      "key": "12acf47fb35b39f8de5e569400069d3216a01ede56b18fff3bee7887148c2ac4",
+      "kind": "parse",
+      "usage": {
+        "prompt_tokens": 3346,
+        "total_tokens": 3487,
+        "completion_tokens": 141,
+        "prompt_tokens_details": {
+          "cached_tokens": 1408
+        }
+      },
+      "http_latency_ms": 1635.3881249960978,
+      "latency_ms": 1638.718667003559,
+      "saved": true
+    },
+    {
+      "at": "2026-11-27T23:04:13.040046+00:00",
+      "query": "kaspersky или dr.web для 50 пользователей",
+      "key": "8a0461d9e4e58e55dfce4e68838b796c7a40693f846fd8c489d79dd160059146",
+      "kind": "judge",
+      "usage": {
+        "prompt_tokens": 461,
+        "total_tokens": 555,
+        "completion_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "http_latency_ms": 1163.9276249916293,
+      "latency_ms": 1167.2515829995973,
+      "saved": true
+    }
+  ],
+  "limits": {
+    "parse_ms": 3000,
+    "judge_ms": 6000,
+    "parse_output_tokens": 300,
+    "judge_output_tokens": 1500,
+    "reasoning_tokens": 0
+  },
+  "note": "Raw provider usage has no reasoning-token field: absence is not proof of no hidden reasoning. No credential headers retained. Only rows14–15 called live; all thirteen completed rows and ten response files preserved."
+}

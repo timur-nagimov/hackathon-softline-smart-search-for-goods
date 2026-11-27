@@ -1,53 +1,101 @@
-# Qwen pitch recording: partial, stopped at the three-second limit
+# Qwen pitch recording: all fifteen queries retained
 
-Owner #7257 (lead #7259/#7261) has resolved the second stop and authorized
-**only rows 14–15**. Preserve all thirteen completed rows and ten responses;
-parse stops above 3 s, judge above 6 s, positive reported reasoning tokens,
-parse above 300 output tokens, or judge above 1500 output tokens. The task
-and global budgets remain unchanged. The existing 3338 ms judge event below
-is historical evidence, not an active prohibition under this replacement rule.
-The new attempt restored its own regular-file catalogue copy and verified all
-four supplied hashes and SQLite integrity before preparing the guarded resume
-at the original `78f491ec` revision. No new live call has occurred at this point.
+The manifest is `complete=true`: fifteen usable rows and fourteen reviewed provider
+responses. Owner #7257 (lead #7259/#7261) authorized only the final two missing
+rows. That continuation completed with exit 0, preserving the thirteen completed
+rows and ten existing response files byte-for-byte. Notion row 13 still returns
+zero cards. This records the actual product behavior, including the disagreements
+below; it is not evidence that every search-quality or latency target passes.
 
-**A1 is not complete. Do not use this partial set as the final demo.** The initial run stopped under #7169/#7170 (exit 130). Owner #7193 authorized only its five unfinished rows. That continuation stopped automatically (exit 86) when row 13's judge took **3338.347 ms**, exceeding the replacement three-second limit. No further live calls or restart followed. A later offline-only settlement completed row 13 from the two retained responses and stopped before row 14's missing response, with no live provider and sockets/DNS blocked (exit 87). The manifest remains `complete=false`, with **13 completed rows and ten saved provider responses**. Rows 14–15 have no completed recording.
+UTC recording date: 2026-11-27T22:39:17.430163+00:00; final continuation
+2026-11-27T23:04:00–23:04:16 UTC. Runner R-1001, Codex. Original recording revision
+`78f491ecf9add87be3159707081087d02f32abcc` remains pinned in the manifest.
+Model: `gpt://b1gior9ks9q2nh5h1vgg/qwen3.6-35b-a3b/latest` in Yandex AI Studio;
+`SEARCH_LLM_REASONING_EFFORT=none` asserted, provider timeout 30 s. Authorization
+bearer succeeded at https://ai.api.cloud.yandex.net/v1; credentials stayed only
+in the environment and were never printed or committed.
 
-Owner #7193 authorized continuation of only rows 11–15, reusing the ten completed rows and all six saved responses. The old approximately-200-token stop was superseded: stop further live calls if any call exceeds 3 seconds, reported reasoning tokens exceed zero, parse output exceeds 300 tokens, or judge output exceeds 1500 tokens. The Qwen task cap remains 25 RUB including the partial run; the global cap is 300 RUB.
+Feed SHA-256: `27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148`.
+products.json SHA-256: `e586e9ed239698225a0d730032a5afd7b0d995e1406eccd6bf5ccd9514d202b8`.
+Full pinned catalogue: 12,538 products / 136,040 SKUs, date 2026-11-25 14:12.
+The consumer-owned regular-file copy from T-1681's completed generation matches
+all four supplied hashes, including SQLite
+`7b1ba7d9b205f2eeb2eca3c8065a0a1a2aeb2ceb66bb7c05dfc4a7de2dcb2e74`
+and metadata `5dc7266a413f44010e7b90d3736dcc68bada2f03009e6fd56507047b4ba29276`.
+SQLite integrity is ok; FTS contains 12,538 rows. Vocabulary content is unchanged;
+its products pin matches. There is no dependence on the producer workspace's lifetime.
 
-Continuation used a detached worktree at the original revision `78f491ec`, with a consumer-owned copy of the committed partial output directory. An ignored invocation guard forbade live requests for completed queries, verified their buyer outcomes, inspected raw usage without logging headers, and preserved the successful response before stopping. Offline controls verified completed-query denial, the exact parse/judge token boundaries, positive reasoning usage and a call over 3 seconds. The existing recorder/deterministic suite passed all 33 tests. The ten original manifest rows and six original response files remain unchanged; their hashes and the four new calls' raw usage/date/latency are preserved in `knowledge/agent_replay/pitch/continuation.json`.
+## Authorization and call evidence
 
-The consumer-owned full feed/index was restored from T-1681's completed flat generation. All four copied regular files matched the supplied SHA-256 manifest: feed `27eaec9e…cb148`, products `e586e9ed…202b8`, SQLite `7b1ba7d9b205f2eeb2eca3c8065a0a1a2aeb2ceb66bb7c05dfc4a7de2dcb2e74`, metadata `5dc7266a413f44010e7b90d3736dcc68bada2f03009e6fd56507047b4ba29276`. SQLite integrity was `ok`, FTS count 12,538, metadata 12,538 products / 136,040 SKUs. No dependency on the producer workspace remains.
+The initial recording stopped under #7169/#7170 after judge responses of 567/582
+output tokens exceeded the then-current approximately-200-token stop. They are
+schema-conforming relevance arrays, not separate reasoning text; that alone
+cannot prove absence of hidden reasoning. Owner #7193 authorized five missing
+rows with a replacement 3 s / parse 300 / judge 1500 output-token limit.
+That continuation saved four responses and stopped at row 13's judge:
+3338.347 ms (HTTP 3330.889 ms), 552 output tokens, exit 86. Offline-only settlement
+then finished row 13 without live calls. `continuation.json` preserves that event.
 
-UTC date: 2026-11-27T22:39:17.430163+00:00. Runner R-1001, Codex; recording revision `78f491ecf9add87be3159707081087d02f32abcc`. Model: `gpt://b1gior9ks9q2nh5h1vgg/qwen3.6-35b-a3b/latest`. `SEARCH_LLM_REASONING_EFFORT=none` was asserted before recording; provider timeout 30 s. Authorization bearer succeeded; credential stayed environment-only. Endpoint https://ai.api.cloud.yandex.net/v1.
+Owner #7257 explicitly resolved that second stop: parse stops above 3 s, judge
+above 6 s, positive reported reasoning tokens, parse above 300 output tokens,
+or judge above 1500 output tokens. Final calls (parse / judge) were:
 
-Feed SHA-256: `27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148`. products.json SHA-256: `e586e9ed239698225a0d730032a5afd7b0d995e1406eccd6bf5ccd9514d202b8`. Full pinned catalogue: 12,538 products / 136,040 SKUs, date 2026-11-25 14:12. Consumer-owned feed independently verified; local build took 44.65 s. Vocabulary contents unchanged; the existing pin matches.
+| Row | Provider latency, ms | Output tokens |
+| --- | --- | --- |
+| 14 | 1808.856 / 2246.793 | 115 / 736 |
+| 15 | 1638.719 / 1167.252 | 141 / 94 |
 
-## Stop evidence
-
-The 567- and 582-output-token responses exceeded the then-current owner threshold of about 200. Their measured provider latencies were 2065.68 and 2187.84 ms. Each saved response is a schema-conforming `items` array for 13 judge candidates, with `product_key`, `relevant` and a short `reason` per item. No separate chain-of-thought is present in the saved JSON. These fields do not establish whether hidden provider reasoning occurred. Owner #7193 later replaced that threshold as described above. Other saved calls took 1187–1941 ms with 108–134 output tokens.
-
-Continuation on 2026-11-27 UTC made four new calls: row-12 parse 2213.197 ms / 131 output tokens, judge 2038.625 ms / 364; row-13 parse 1966.065 ms / 107, judge **3338.347 ms / 552**. Its HTTP duration alone was 3330.889 ms. The guard saved that response then exited before any further live call. Raw usage omitted both top-level reasoning tokens and completion-token details; no positive reasoning count was reported, but absence is not proof that hidden reasoning was disabled. Row 11 settled entirely from the two original retained responses.
+All four passed. Raw usage contains no reasoning-token field; absence means
+no positive count was reported, not proof of no hidden reasoning. The ignored
+invocation guard forbade live calls for completed queries and retained keys,
+checked completed buyer outcomes, captured usage without credential headers,
+and saved each successful response before checking stop conditions.
+`final-continuation.json` retains raw usage/date/latency and hashes of all thirteen
+prior rows and ten prior responses. Boundary controls checked parse 3000/3001 ms,
+judge 6000/6001 ms, parse 300/301 tokens, judge 1500/1501 tokens and positive
+reasoning counts in both supported usage locations. No tracked CLI/provider changes.
 
 ## Spend across all live passes
 
-Configured RUB per 1K tokens: input 0.2; cached input 0.05; output 0.3. Usage-based successful spend sums EVERY saved live response, including the two row-11 responses written before interruption. It is not taken from legacy trace cost. Raw per-response counters, model, date and tariffs are preserved in `knowledge/agent_replay/pitch/accounting.json`.
+Tariffs per 1K tokens: input 0.2 RUB; cached input 0.05 RUB; output 0.3 RUB.
+Every saved live response is included, across all recording passes and interrupted
+queries. `accounting.json` retains exact Decimal calculations, model/date/tariffs
+and per-response counters. Formula:
+((input − cached input) × 0.2 + cached input × 0.05 + output × 0.3) / 1000.
 
-- `new_successful_cost_rub`: 4.9746
+- `new_successful_cost_rub`: 6.6680
 - `historical_successful_cost_rub`: 15.464
-- `total_successful_cost_rub`: 20.4386
+- `total_successful_cost_rub`: 22.1320
 
-Qwen successful live usage across the initial run and continuation: input 21759, provider-cached input 1408, output 2780 tokens; ten responses. Initial run: 2.8658 RUB; continuation: 8813 input / 0 cached / 1154 output, **2.1088 RUB**. Formula: ((input − cached input) × 0.2 + cached input × 0.05 + output × 0.3) / 1000. New spend is below the authorized 25 RUB cap. These are usage-derived successful-response charges, not a reconciled provider invoice. Previous in-flight or otherwise unreturned provider billing remains unknown.
+Qwen successful live usage: input 30709, provider-cached input 4224, output 3866
+tokens; fourteen responses. Initial Qwen run 2.8658 RUB + first continuation
+2.1088 RUB + final continuation 1.6934 RUB = **6.6680 RUB**. The last four calls
+used 8950 input / 2816 cached / 1086 output tokens. Historical YandexGPT
+15.464 RUB is separate; combined known successful spend is **22.1320 RUB**.
+Both are below 25 RUB. These are usage-derived successful-response costs,
+not a reconciled provider invoice. Prior in-flight or otherwise unreturned
+provider billing remains unknown. Global budget remains 300 RUB.
 
-The incomplete manifest contains these sums over **all `recording_passes` of its completed rows**, including settling passes:
+Sums over **all `recording_passes` of all fifteen manifest rows**, including
+settling passes:
 
-- `live_calls`: 6
-- `prompt_tokens`: 34538
-- `completion_tokens`: 4206
-- `cost_rub`: 2.9836
+- `live_calls`: 10
+- `prompt_tokens`: 52438
+- `completion_tokens`: 6378
+- `cost_rub`: 5.0994
 
-Those manifest sums cover rows 1–13. Their live-cost total omits the original interrupted row-11 responses (0.8961 RUB) and interrupted row-13 responses (1.0949 RUB), both later reused from disk. Thus 2.9836 + 0.8961 + 1.0949 = **4.9746 RUB** across every successful live call. Token counters also include disk-cache passes. Manifest totals alone are not total live spend for interrupted runs. First-pass latency below is separate; rows 11 and 13 have disk-cache first retained passes, since their original live queries never finished.
+Manifest cost 5.0994 RUB uses legacy trace pricing: it overprices the final
+parse calls' 2816 cached input tokens by 0.4224 RUB. It also omits original
+interrupted row-11 responses (0.8961 RUB) and row-13 responses (1.0949 RUB),
+which were later reused from disk. Thus **5.0994 − 0.4224 + 0.8961 + 1.0949
+= 6.6680 RUB**. Manifest token counters also include disk-cache passes and
+are not live usage totals. First-pass latency is separate below; rows 11 and 13
+retain disk-only first passes because their initial live queries never finished.
 
-## Per-query Qwen recording status
+## Per-query outcomes
+
+Up to four actual returned titles are listed, without filling missing cards.
+The model, catalogue hash and recording date above apply to every row.
 
 | # | Query | Path | First pass, ms | Returned top-4 titles |
 | --- | --- | --- | ---: | --- |
@@ -61,27 +109,86 @@ Those manifest sums cover rows 1–13. Their live-cost total omits the original 
 | 8 | мтс | llm | 3649.42 | МТС Линк Optimum 30; МТС Линк Стандарт; МТС Линк Про |
 | 9 | max patrol | rules_fast_path | 979.84 | MaxPatrol Endpoint Protection Platform |
 | 10 | 365 | rules_fast_path | 467.84 | Microsoft 365 Family (для семьи) |
-| 11 | антивирус кроме Kaspersky | llm, disk-only continuation | 10658.79 | MaxPatrol Endpoint Protection Platform; NetPolice для Traffic Inspector Next Generation; Dr.Web Mobile Security Suite; Dr.Web Security Space |
+| 11 | антивирус кроме Kaspersky | llm, disk-only settlement | 10658.79 | MaxPatrol Endpoint Protection Platform; NetPolice для Traffic Inspector Next Generation; Dr.Web Mobile Security Suite; Dr.Web Security Space |
 | 12 | нужно защитить 10 ПК на Astra Linux | llm | 14253.25 | Dr.Web Gateway Security Suite; Traffic Inspector Anti-Virus powered by Kaspersky; Kaspersky Endpoint Security для бизнеса Расширенный; UserGate Stream Antivirus |
 | 13 | Notion Enterprise для корпоративной базы знаний | llm, disk-only settlement | 2906.19 | No cards returned |
-| 14 | офис на 10 человек на линуксе | not completed | — | not recorded; no live outcome claimed |
-| 15 | kaspersky или dr.web для 50 пользователей | not completed | — | not recorded; no live outcome claimed |
+| 14 | офис на 10 человек на линуксе | llm | 6565.44 | МойОфис Стандартный 3; МойОфис Стандартный. Сертифицированный; «Р7-Офис» для юридических лиц |
+| 15 | kaspersky или dr.web для 50 пользователей | llm | 6404.88 | Dr.Web Desktop Security Suite |
 
 ## Catalogue absence and disagreements
 
-Row 13 Notion Enterprise: `absent` in the pinned full feed; matching_keys=[], confirmed_keys=[], aliases=[], alias_error=null. This metadata check completed before the queries. The live query did not finish before the latency stop; offline-only settlement from its retained parse and judge returns zero cards. The judge rejects all 12 candidates. Draft disagreement: «Агент не вернул карточек для демонстрации.» The recorded judge prompt contains users=250 even though the parse returned null and the query names no count: the trace explicitly labels this as the synthetic enterprise profile's demonstration assumption, not the buyer's stated size.
+Notion Enterprise row 13 is `absent` in this pinned full feed:
+matching_keys=[], confirmed_keys=[], aliases=[], alias_error=null. The check
+covered family, vendor, SKU names and sourced aliases. This is catalogue-snapshot
+absence, not a market claim. Its judge rejected all twelve candidates; zero cards
+are retained. The judge prompt uses users=250 although the query has no count:
+the trace labels it as the synthetic enterprise profile's demonstration assumption,
+not the buyer's input.
 
-Rows 6 and 8 used LLM, while the draft expects the fast path. Row 6 returns four Cyber Backup editions as analogs with explicit non-equivalence warnings. Row 8 returns three MTS families. Rows 2, 3, 5, 9 and 10 return one card; rows 4 and 7 return two. Row 1 returns Astra plus MyOffice, R7 and RuDesktop with OS compatibility unknown on upsells, rather than a verified security/backup kit. Rows 1, 5 and 7 exceed 1 s; row 6 exceeds 4 s. Row 11 has no draft difference reported. Row 12 builds a three-item conditional bundle (Dr.Web Desktop Security Suite, CSP 5.0, СКАНЕР-ВС), all requiring configuration checks; Desktop's selected SKU has an explicit platform caveat and no compatibility badge. Its first search card is a gateway suite. The recorded judge's claims about other products supporting Astra are model judgments, not independently verified evidence; three top cards retain unknown constraints. Row 12's 14.25 s query latency exceeds the pitch's four-second expectation, although both new provider calls were below three seconds. These are individual observations, not p95. No Qwen result is claimed for rows 14–15. Historical YandexGPT disagreements below are not Qwen results.
+Rows 6 and 8 use LLM although the draft expects the fast path. Row 6 returns
+four Cyber Backup editions as analogs with non-equivalence warnings; row 8 returns
+three MTS families. Rows 2, 3, 5, 9 and 10 have one card; rows 4 and 7 have two.
+Row 1 offers Astra plus MyOffice, R7 and RuDesktop with unknown compatibility
+on upsells, rather than a verified security/backup kit. Rows 1, 5 and 7 exceed
+1 s; row 6 exceeds 4 s. Expected organizer top-1 identities match.
+
+Row 11 excludes Kaspersky and has no automated draft difference, but gateway/mobile
+security products still require review for the intended endpoint need.
+Row 12 returns a gateway suite first, with three other security families and
+unknown constraints. Its conditional bundle is Dr.Web Desktop Security Suite,
+CSP 5.0 and СКАНЕР-ВС; Desktop retains a platform caveat and no compatibility
+badge. Judge claims about Astra support are model judgments, not independently
+verified SKU evidence. The 14.25 s first pass exceeds the four-second expectation.
+
+Row 14 recognizes users=10 and Linux, returns MyOffice Standard 3, certified
+MyOffice and R7 Office, and rejects VoIP hardware. All three cards retain
+users/os=unknown with explicit compatibility warnings. This is three cards,
+not four verified solutions. The conditional Astra/CSP/RuDesktop bundle is not
+a verified ten-seat office kit. Its parse emits the unexplained search string
+`Moyis Office` and leaves kind/category null. First-pass latency is 6.57 s.
+
+Row 15 recognizes comparison and users=50, rejects Hexamail, but returns only
+Dr.Web Desktop Security Suite, SKU 279381, users=match. There is no Kaspersky
+comparison partner. First pass is 6.40 s, exceeding four seconds. These are
+individual observations, not p95 evidence. Historical outcomes below are separate.
+
+Automated draft differences in the committed manifest:
+
+- 6, `кибер бэкап`: Путь отличается от ожидаемого: быстрый.
+- 8, `мтс`: Путь отличается от ожидаемого: быстрый.
+- 13, `Notion Enterprise для корпоративной базы знаний`: Агент не вернул карточек для демонстрации.
+- 15, `kaspersky или dr.web для 50 пользователей`: Ожидалось сравнение хотя бы двух семейств.
 
 ## Replay and review
 
-Initial live command: `uv run --offline --no-sync python scripts/record_agent_demo.py --mode record --index data/index --out-dir data/agent-demo-replay-qwen` with the external env file loaded and timeout 30. The authorized continuation invoked the same real CLI at `78f491ec`, through ignored `data/resume_pitch_guarded.py`, with the copied existing out-dir. No tracked CLI/provider changes or provenance edits. Its guard stopped after four new responses. Offline-only settlement used the same CLI record path with a provider that exits on any cache miss, and no credential environment or network.
+Initial CLI: `uv run --offline --no-sync python scripts/record_agent_demo.py --mode record --index data/index --out-dir data/agent-demo-replay-qwen`.
+Both authorized continuations used the real CLI at detached revision `78f491ec`
+with the copied existing out-dir and ignored invocation guards. Only missing
+rows used live calls. No manifest provenance was rewritten.
 
-Offline command: `uv run --offline --no-sync python data/replay_pitch_offline.py data/recording-revision knowledge/agent_replay/pitch`. The wrapper deletes all SEARCH_LLM_* and blocks socket connect/connect_ex/create_connection/DNS before invoking the real CLI. The first post-continuation replay printed all 15 JSON outcomes and exited 1: row 13 needed its completed manifest entry; rows 14–15 need missing responses. Final replay after offline settlement again printed all 15 outcomes and exited 1, with **no mismatch for rows 1–13** and missing-response messages only for rows 14–15. Their missing keys are `5ed8718b6c40aef825c499e496cd1c02b24f24bbef870fee6cd1c61202dafdd9`, `04ef95b39961fcae683d1ebffa3df4af3b008c703db1387728662e2e97922dc1`, and `12acf47fb35b39f8de5e569400069d3216a01ede56b18fff3bee7887148c2ac4`. Missing files and stderr remain under ignored data/.
+Independent replay command:
+`uv run --offline --no-sync python data/replay_pitch_offline.py data/recording-revision knowledge/agent_replay/pitch`.
+The wrapper deletes every SEARCH_LLM_* variable and blocks socket connect,
+connect_ex, create_connection and DNS before running the actual CLI in replay mode.
+Final replay exited 0, printed fifteen JSON outcomes and produced empty stderr:
+no missing-response message or buyer-outcome mismatch. The retained
+revision is essential for historical behavior; current-main compatibility must
+be checked separately, without re-recording completed queries.
 
-Reviewed every saved request and response: five approved query parses (Cyber Backup, MTS, exclusion, Astra task, Notion), five relevance judgments over public catalogue candidates; shared system prompts, vocabulary sample and schemas reviewed. No customer data. Raw continuation usage/date/latency contains no headers. Exact-key and authorization-marker scans are clear across all 13 JSON files, without printing the credential. This is the task recording, not the owner’s separate model-benchmark recordings.
+All fourteen requests/responses were reviewed: seven approved query parses and
+seven judgments over public catalogue candidates. The four new requests reuse
+the previously reviewed system prompts and JSON schemas byte-for-byte. No
+customer queries or private data were included. Judge claims remain recorded
+model outputs, not promoted to verified compatibility evidence. Exact-key and
+authorization-marker scanning passed across all eighteen JSON files without
+printing the credential. These are task recordings,
+not the owner's separate model-benchmark recordings.
 
-33 offline recording/deterministic tests passed before the continuation. Focused pitch suite: **6 passed, 1 failed** at the unchanged A1 `manifest.complete` assertion; no assertion was weakened. Added controls verify original rows/response bytes and raw continuation usage/stop accounting. Ruff and git diff --check pass. Full check is deferred because A1 is blocked by the owner latency stop; no completed submission is claimed.
+The existing recorder/deterministic suite passes 33 tests; all nine focused
+pitch tests pass, including unchanged completeness/publicity/accounting checks,
+thirteen-row/ten-response preservation and replacement-limit/cached-usage checks.
+The novel unrecorded query control refuses live access. Current-main replay and
+full check results will be added after merging main and verification.
 
 ---
 

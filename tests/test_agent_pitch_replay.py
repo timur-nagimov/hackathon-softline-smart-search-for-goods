@@ -177,11 +177,64 @@ def test_a3_continuation_retains_raw_usage_and_stops_on_owner_latency_limit():
             + usage["completion_tokens"] * prices["output"]
         ) / 1000
     assert cost == Decimal(accounting["continuation_successful_cost_rub"])
-    assert Decimal(accounting["initial_qwen_successful_cost_rub"]) + cost == Decimal(
-        accounting["new_successful_cost_rub"]
-    )
+    assert (
+        Decimal(accounting["initial_qwen_successful_cost_rub"])
+        + cost
+        + Decimal(accounting["final_continuation_successful_cost_rub"])
+    ) == Decimal(accounting["new_successful_cost_rub"])
     stop = continuation["stop"]
     assert stop["limit_ms"] == 3000
     assert stop["latency_ms"] > stop["limit_ms"]
     assert stop["exit_code"] == 86
     assert events[-1]["key"] == stop["key"]
+
+
+def test_a1_final_continuation_preserves_thirteen_rows_and_ten_responses(manifest):
+    final = json.loads((PITCH / "final-continuation.json").read_text())
+    assert final["status"] == "complete"
+    assert final["git_revision"] == manifest["git_revision"]
+    assert len(final["preserved_completed_rows_sha256"]) == 13
+    for row, expected in zip(
+        manifest["queries"][:13], final["preserved_completed_rows_sha256"], strict=True
+    ):
+        assert hashlib.sha256(
+            json.dumps(row, ensure_ascii=False, sort_keys=True).encode()
+        ).hexdigest() == expected
+    assert len(final["preserved_response_sha256"]) == 10
+    for key, expected in final["preserved_response_sha256"].items():
+        path = PITCH / "responses" / f"{key}.json"
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == expected
+    assert manifest["queries"][12]["result"]["cards"] == []
+
+
+def test_a3_final_calls_obey_replacement_limits_and_account_for_cached_input(manifest):
+    final = json.loads((PITCH / "final-continuation.json").read_text())
+    accounting = json.loads((PITCH / "accounting.json").read_text())
+    assert final["limits"] == {
+        "parse_ms": 3000, "judge_ms": 6000, "parse_output_tokens": 300,
+        "judge_output_tokens": 1500, "reasoning_tokens": 0,
+    }
+    assert len(final["events"]) == 4
+    allowed = set(manifest["inputs"][13:])
+    prices = {k: Decimal(v) for k, v in accounting["tariffs_rub_per_1k"].items()}
+    cost = Decimal(0)
+    for event in final["events"]:
+        assert event["query"] in allowed
+        kind = event["kind"]
+        assert event["latency_ms"] <= final["limits"][f"{kind}_ms"]
+        assert event["http_latency_ms"] <= final["limits"][f"{kind}_ms"]
+        usage = event["usage"]
+        assert usage.get("reasoning_tokens", 0) == 0
+        assert (usage.get("completion_tokens_details") or {}).get("reasoning_tokens", 0) == 0
+        assert usage["completion_tokens"] <= final["limits"][f"{kind}_output_tokens"]
+        stored = json.loads((PITCH / "responses" / f"{event['key']}.json").read_text())
+        cached = usage["prompt_tokens_details"]["cached_tokens"]
+        assert stored["response"]["cached_tokens"] == cached
+        for key in ("prompt_tokens", "completion_tokens"):
+            assert stored["response"][key] == usage[key]
+        cost += (
+            (usage["prompt_tokens"] - cached) * prices["input"]
+            + cached * prices["cached_input"]
+            + usage["completion_tokens"] * prices["output"]
+        ) / 1000
+    assert cost == Decimal(accounting["final_continuation_successful_cost_rub"])

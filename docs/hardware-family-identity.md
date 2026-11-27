@@ -7,8 +7,11 @@ Unconfirmed evidence returns the exact input `product_key`, `False`, and `[]`.
 This preserves the existing hardware URL and software group contracts.
 
 A proven key is `hardware-family:` followed by the compact JSON encoding of
-`[vendor, server_series, complete_model]`. Only case and whitespace are normalized.
-Punctuation, hyphens, numbers and model suffixes remain significant. Tuple
+`[vendor, server_series, complete_model]`. Case and whitespace are normalized;
+trailing dots and hyphens are stripped from the title model token. Internal
+punctuation, numbers and model suffixes remain significant. A series prefixed
+with the same vendor (`DEPO Storm`) becomes `Storm` in the key; evidence retains
+the source series value. Tuple
 encoding avoids delimiter collisions. Callers should treat the key as opaque.
 Distinct independently proven vendors, series or models get different keys.
 
@@ -23,13 +26,18 @@ The enabled grammar covers complete rack servers. It requires all of:
 - A complete title of exactly `Rack-сервер <vendor> <server series> <model>`.
   The vendor and series boundaries come from their independent source fields.
   The final model is one 3–40 character ASCII alphanumeric/dot/hyphen token
-  containing both letters and digits. Extra title text is not stripped.
+  containing both letters and digits after trailing dots/hyphens are removed.
+  The remaining model must still have at least three characters. Extra title
+  text is not stripped.
 - Exactly one `Серия сервера` parameter and one `Тип продукта=электроника`
-  parameter per variant. Generic `Storm` or a CPU series alone is insufficient.
+  parameter per variant. The series may include the same vendor prefix.
+  Generic `Storm` or a CPU series alone is insufficient.
 - Every explicit `Модель` / `Модель сервера` parameter, if present, must agree
   with the title model, optionally prefixed with the same series and vendor.
   Empty, generic or conflicting model fields and laptop-series fields reject
-  proof. No explicit model parameter is required when the complete title and
+  proof. A parameter dict missing `name` or `value` also rejects proof without
+  raising an exception or modifying the input. No explicit model parameter is
+  required when the complete title and
   independent server-series field already corroborate the model identity.
 - Every variant must agree with the product title/vendor and original category,
   SKU, URL and name fields. One conflicting variant rejects the entire Product.
@@ -41,6 +49,11 @@ URL similarity, SKU, vendor article, CPU, memory and disk configuration never
 establish a model. Missing original fields remain unconfirmed. Other title
 grammars, laptops, storage systems, model-only fields, microservers and software
 remain unconfirmed even if a later source review could prove their identities.
+In particular, INFERIT titles with vendor `Инферит` and no server-series
+parameter remain unproven: the helper neither transliterates the vendor nor
+invents the missing series. Supermicro `SuperServer 621P-TRT` also remains
+unproven because it does not match the complete rack-server title grammar.
+The `-TRT` suffix is significant model text, not trailing punctuation.
 No broad alias, transliteration or fuzzy model matching is attempted.
 
 ## Source witness and regression evidence
@@ -87,62 +100,16 @@ The canonical `bash scripts/check.sh` remains mandatory before submission and
 requires actual-runner serial admission under the current resource rules.
 Focused helper tests alone do not certify product-wide four-family compliance.
 
-## Author validation, 2026-11-27
+## Current validation
 
-Recovered implementation commit `4bd408a818fe3be4157c7591b8f8bf0658c4857a`
-was merged normally with green main
-`b48db3049e34558dcd76aeeca7901a9d6ebcee9e`. The clean validation HEAD was
-`38462555026dc54b8a41f1b259bd06a0e9df1623`. Source and tests were unchanged:
+T-1529 extends the regression controls for trailing title punctuation, both
+`Storm` and `DEPO Storm` series spellings, distinct `3470E2A`/`3450G4` models,
+internal model punctuation, malformed parameter dictionaries and the unsupported
+INFERIT/Supermicro shapes above. Tests also check source evidence and unchanged
+input snapshots. These are synthetic controls, not proof of other catalogue
+families or of ranking integration.
 
-| File | SHA-256 |
-| --- | --- |
-| `src/search/families.py` | `9201ab4365e69c10d9243b8f3d803c48245f3441d02086a8d1e3d44632ef01d9` |
-| `tests/test_hardware_family_identity.py` | `48e93834b15e2599fdf8b4f33d9e0cccb58da5caf96d9ebca6065e5806b0a1b6` |
+Run the commands above for current helper validation, and `bash scripts/check.sh`
+for the integrated checkout. Component validation does not replace T-1244's
+ranking, recommendation, API, top-four or full-catalogue/466-dev evidence.
 
-The previous 41 focused passes and owned Ruff pass were preserved without
-repeating them. One admitted, unfiltered `bash scripts/check.sh` ran through
-the existing environment on actual R1001, hostname `nagimov-timur-x`, checkout
-`T-1377-e2-a2`, Python 3.15.0 and uv 0.13.8. Ruff passed and **5,310 tests
-passed**, including all 41 hardware-family controls, in 578.93 s, with one
-FastAPI/Starlette TestClient dependency deprecation warning. Both A1 and A2
-therefore passed on the integrated tree through the production parser and
-helper test entry points. No dependencies, catalogue, frozen labels, check
-configuration or application source changed during validation.
-
-The exact guard from [T-1427](evidence-verifier-peak-memory.md#guardpy), with
-only its union threshold changed from 8,000,000,000 to 10,000,000,000 bytes,
-was 4,843 bytes, SHA-256
-`73ae787e3d5e50d69c0bd89bd8c3e16f367cd6befb41d70664ed6129928bd8b1`.
-It ran `bash scripts/check.sh` once with a 7,000,000,000-byte job threshold,
-10,000,000,000-byte PID-deduplicated runner-union threshold, and configured
-0.5 s polling. Fresh whole-host preflight found no heavy jobs; runner root
-28926 had 1,226,375,168 bytes RSS, and the guard's launch preflight measured
-1,308,344,320 bytes. Root had confirmed predecessor T-1412 terminal cleanup.
-
-The run started at 02:49:26.576302 UTC and finished at 02:59:18.860472 UTC;
-guard exit was 0, external elapsed time 592.399520 s, and no guard threshold
-fired. Across 1,099 snapshots, sampled peaks were 5,713,379,328 bytes for the
-job and 6,952,763,392 bytes for the runner union. Actual snapshot gaps were
-minimum 0.526536 s, median 0.536557 s, p95 0.542926 s, p99 0.579618 s,
-maximum 2.040741 s; **one gap exceeded 1 s**. These observations establish
-sampled peaks only, without a continuous memory-bound claim.
-
-All 1,637 tracked file hashes and HEAD matched before, after and at independent
-cleanup. A fresh whole-host numeric process snapshot at 02:59:24.215749 UTC
-confirmed all 174 observed job PIDs, their descendants and process group 76135,
-plus guard PID/process group 76131, were absent. The guard session exited 0.
-Full snapshots, gaps, hashes and cleanup records remain in the owned ignored
-directory `data/hardware-family-check/canonical/`:
-
-| Evidence file | SHA-256 |
-| --- | --- |
-| `check.log` | `f99ec8fc0d52928998a1905a6334d3324c1c0515c77d30f4fa17f62c8e2a037a` |
-| `memory.jsonl` | `56b4de87e7f311470703a8a709e9e1bc4adcc4acec15974c1b6dc4c711d1cd57` |
-| `frozen-before.json` and `frozen-after.json` | `6c2ae912618ea1be1bfd225a9036e8f4646977c90feabf38c875d70f5646cba7` |
-| `result.json` | `5ec2711d49d2dee547d692a53a77c82aee2ee449905b08cf501615372d57b21e` |
-| `cleanup-final.json` | `a5ba37f857165143ecfd269495562232bbcb10c88e1171992bfd8f398aba009f` |
-
-The contract permits this documentation-only evidence addition after the pass.
-Submission remains held pending actual other-vendor review and new native
-validation placement. This component check does not replace T-1244's ranking,
-recommendation, API, top-four or full-catalogue/466-dev integration evidence.

@@ -67,7 +67,8 @@ _CAPABILITY = {
 }
 _UNSUPPORTED = re.compile(
     r"\b(?:без|нет|не|отсутств\w*|no|not|without|unsupported|false|disabled"
-    r"|интеграци\w*|integration|коннектор\w*|connector)\b",
+    r"|интеграци\w*|integration|коннектор\w*|connector|экспорт\w*|импорт\w*"
+    r"|справк\w*|поддержк[иа]\s+производителя|доступ\s+к|справочн\w*|ссылк\w*|help|faq)\b",
     re.I,
 )
 _LATIN = re.compile(r"[a-z]")
@@ -240,28 +241,42 @@ def _needs(query: str) -> list[tuple[str, tuple[str, ...], tuple[str, ...]]]:
     return [need for need in _need_phrases() if any(_contains_phrase(text, w) for w in need[1])]
 
 
-def _product_evidence(product: Product, label: str) -> str:
-    def fields():
-        yield product.name
-        yield product.description
-        for variant in product.variants:
-            yield variant.name
-            yield variant.description
-            for param in variant.params:
-                value = param.get("value")
-                if value and str(value).strip() != "0":
-                    yield f"{param.get('name', '')}: {value}"
-
+def _capability_quote(fields, label: str) -> str | None:
+    """Return a quoted clause, an empty string for missing evidence, or None for a denial."""
     pattern = _CAPABILITY[label]
-    for field in fields():
+    quote = ""
+    for field in fields:
         if not field or not pattern.search(field):
             continue
-        field = re.sub(r"https?://\S+", "", field)
-        for clause in re.split(r"[.;!?\n•]+", field):
+        for clause in re.split(r"[;!?\n•]+|\.\s+", field):
             match = pattern.search(clause)
-            if match and not _UNSUPPORTED.search(clause):
-                return clause[max(0, match.start() - 60):match.end() + 60].strip()
-    return ""
+            if not match or re.search(r"https?://|www\.", clause, re.I):
+                continue
+            if _UNSUPPORTED.search(clause) or re.search(r":\s*0\s*$", clause):
+                return None
+            if not quote:
+                quote = clause[max(0, match.start() - 60):match.end() + 60].strip()
+    return quote
+
+
+def _product_evidence(product: Product, label: str) -> str:
+    # Feed ingestion copies the first SKU description onto the family. The final
+    # verifier can pick another SKU, so variant-specific proof must hold for all.
+    description = product.description
+    if product.variants and product.variants[0].description == description:
+        description = ""
+    family = _capability_quote((product.name, description), label)
+    if family is None:
+        return ""
+    quote = family
+    for variant in product.variants:
+        parameters = (f"{p.get('name', '')}: {p['value']}" for p in variant.params
+                      if p.get("value") is not None)
+        source = _capability_quote((variant.name, variant.description, *parameters), label)
+        if source is None or not (family or source):
+            return ""
+        quote = quote or source
+    return quote
 
 
 @lru_cache(maxsize=4096)
@@ -492,7 +507,7 @@ class CatalogTools:
                 continue
             leaf = product.category_path[-1] if product.category_path else ""
             rank = _category_rank(leaf, phrases)
-            evidence = [_product_evidence(product, need[0]) for need in needs] if absent else []
+            evidence = [_product_evidence(product, need[0]) for need in needs]
             confirmed = bool(evidence) and all(evidence)
             if rank is not None or confirmed:
                 overlap = len(asked & set(lemmas(product.name).split()))
@@ -508,13 +523,12 @@ class CatalogTools:
             variants, _ = _select_variants(product, {})
             variant = variants[0] if variants else None
             leaf = product.category_path[-1] if product.category_path else ""
-            section = _NEED_SECTION
+            section = _NEED_SECTION if evidence else _ADJACENT_SECTION
+            if evidence:
+                finding = f"{section} «{label}». В каталоге указано: {_quoted(evidence)}."
+            else:
+                finding = f"{section} «{leaf}». Соответствие задаче «{label}» не подтверждено."
             if absent:
-                if evidence:
-                    finding = f"{section} «{label}». В каталоге указано: {_quoted(evidence)}."
-                else:
-                    section = _ADJACENT_SECTION
-                    finding = f"{section} «{leaf}». Соответствие задаче «{label}» не подтверждено."
                 reason = (
                     f"{_quoted(absent)} в каталоге нет. {finding} "
                     f"«{product.name}» — другой продукт, производитель {product.vendor}, "
@@ -522,10 +536,7 @@ class CatalogTools:
                     "платформу и условия лицензии."
                 )
             else:
-                reason = (
-                    f"Подобрано по назначению «{label}»: категория каталога «{leaf}». "
-                    "Проверьте, что функции подходят для задачи."
-                )
+                reason = finding
             card = {
                 "product_key": product.product_key, "section": section, "score": 1.0,
                 "explanation": reason, "relevant": True, "need": label,
@@ -628,18 +639,20 @@ class CatalogTools:
                 )}
             rest.append(card)
         parts = [f"{_quoted(absent)} в каталоге нет"] if absent else []
-        if absent and needs:
+        if needs:
             confirmed = sum(card["section"] == _NEED_SECTION for card in alternatives)
             parts.append(
                 f"подтверждено по назначению: {confirmed}, смежных: {len(alternatives) - confirmed}"
             )
-            if not confirmed and any(need[0] == "база знаний" for need in needs):
+            if (
+                not confirmed
+                and any(need[0] == "база знаний" for need in needs)
+                and not any(
+                    _NO_KNOWLEDGE_BASE in call.args.get("alternatives", {}).get("note", "")
+                    for call in self.calls
+                )
+            ):
                 parts.append(_NO_KNOWLEDGE_BASE)
-        elif needs:
-            parts.append(
-                f"программные альтернативы по назначению «{label}»: {len(alternatives)}"
-                if alternatives else f"программ по назначению «{label}» в каталоге не найдено"
-            )
         if held:
             parts.append(f"{why}; найденное по ним не предлагается: {set_aside}")
         if removed:

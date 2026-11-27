@@ -156,3 +156,45 @@ def test_a2_fixture_benchmark_rejects_one_slow_query(warmed_catalogue, monkeypat
     monkeypatch.setattr(module, "suggest", slow_suggest)
     with pytest.raises(AssertionError, match="'query': 'qzxv'"):
         test_a2_fixture_benchmark_p95(warmed_catalogue)
+
+
+@pytest.mark.parametrize('query', [
+    *SUGGEST_QUERIES, 'Принтеры и МФ', 'Ноут', 'Антив',
+    'принтер hp', 'защита касперского', 'veloxx', 'qzxv no such edition',
+    'maxpatrol v', 'max patrol siem', 'Microsoft 365 business premium',
+    'Office 2019', 'Астра линукс special edition', 'виндовс сервер',
+    'ghbynth hp', 'rfr cgbcfyysq', 'Kaspersjy Endpoint Security',
+])
+def test_a2_indexed_resolution_preserves_full_catalogue_payload(catalogue, monkeypatch, query):
+    vocab = module._vocabulary(catalogue, 'knowledge')
+    vocab.resolutions.clear()
+    indexed = suggest(query, catalogue)
+    # Reference path runs the unchanged shared parser over every fixture product,
+    # preserving the original suggest behavior without a cached query result.
+    monkeypatch.setattr(vocab.resolution_catalogue, 'select', lambda query: catalogue)
+    vocab.resolutions.clear()
+    assert suggest(query, catalogue) == indexed
+
+
+def test_a2_global_fuzzy_target_survives_candidate_index(tmp_path, monkeypatch):
+    products = [
+        Product(str(i), f'Unrelated appliance {i}', vendor='Unrelated') for i in range(100)
+    ] + [Product('target', 'Velox Enterprise Suite', vendor='Velox',
+                 variants=[Variant('sku', 'Velox Enterprise Suite', 'https://example.test/')])]
+    vocab = module._vocabulary(products, tmp_path)
+    assert not vocab.resolutions  # Vocabulary prewarm must not prefill query answers.
+    candidates = vocab.resolution_catalogue.select('Veloxx')
+    assert products[-1] in candidates
+    assert len(candidates) < len(products)
+    original = module.understand
+    calls = []
+
+    def observed(query, selected, directory):
+        calls.append((query, len(selected)))
+        return original(query, selected, directory)
+
+    monkeypatch.setattr(module, 'understand', observed)
+    payload = suggest('Veloxx', products, tmp_path)
+    assert calls == [('Veloxx', len(candidates))]
+    assert payload['products'][0]['product_key'] == 'target'
+    assert payload['products'][0]['mechanism'] == 'typo'

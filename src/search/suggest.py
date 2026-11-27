@@ -7,15 +7,25 @@ from collections.abc import Sequence
 from copy import deepcopy
 from pathlib import Path
 
+from rapidfuzz import fuzz, process
 from rapidfuzz.distance import OSA
 
 from search import project_path
 from search.knowledge import load_knowledge
 from search.models import Product
-from search.normalize import compact, correct_layout, normalize, transliterate
+from search.normalize import compact, correct_layout, lemmas, normalize, transliterate
 from search.price_labels import decimal_price_text
 from search.rank import _select_variants
-from search.understand import _constraints, _entity_text, _identity, understand
+from search.understand import (
+    _constraints,
+    _english_category_terms,
+    _entity_text,
+    _family_suffix,
+    _identity,
+    _match,
+    _resolve,
+    understand,
+)
 
 _CACHE: OrderedDict = OrderedDict()
 _LABELS = {
@@ -37,6 +47,86 @@ def clear_cache() -> None:
     _CACHE.clear()
 
 
+def _spans(text):
+    words = text.split()
+    return {" ".join(words[start:end]) for start in range(len(words))
+            for end in range(start + 1, len(words) + 1)}
+
+
+class _ResolutionCatalogue:
+    """Catalogue-side candidate index; the shared parser still decides identity.
+
+    Keep global fuzzy winners and complete sourced target memberships, rather
+    than treating a literal prefix shortlist as the whole catalogue. Ordering of
+    selected products is the original feed ordering, including tied candidates.
+    """
+
+    def __init__(self, products, rows):
+        self.products = products
+        self.positions = {p.product_key: i for i, p in enumerate(products)}
+        self.forms = {}
+        self.fuzzy = {}
+        self.anchors = set()
+        vendors = {}
+        for product in products:
+            key = product.product_key
+            for phrase in (product.name, product.vendor):
+                if not phrase:
+                    continue
+                text = normalize(phrase)
+                self.fuzzy.setdefault(text, set()).add(key)
+                for form in (text, compact(text), lemmas(text), transliterate(text)):
+                    self.forms.setdefault(form, set()).add(key)
+            if product.vendor:
+                vendors.setdefault(product.vendor, key)
+        definitions = {}
+        for row in rows:
+            if row['target'].startswith('category:') and 'product_type' in row:
+                old = definitions.get(row['target'])
+                if old is None or (old.get('vendor') and not row.get('vendor')):
+                    definitions[row['target']] = row
+        self.rows = []
+        for row in _english_category_terms(rows, definitions):
+            keys = set()
+            for entity in _resolve(row, products, definitions):
+                keys.update(entity.get('product_keys', []))
+                if entity.get('product_key'):
+                    keys.add(entity['product_key'])
+                if entity.get('vendor') in vendors:
+                    keys.add(vendors[entity['vendor']])
+            source = normalize(row['source'])
+            self.rows.append((source, keys))
+            if row['type'] in {'alias', 'slang'}:
+                self.fuzzy.setdefault(source, set()).update(keys)
+            if not row['target'].startswith('category:'):
+                # Family availability/qualification is global evidence even when
+                # a different spelling of its source was typed.
+                self.anchors.update(keys)
+
+    def select(self, query):
+        forms = {normalize(query)}
+        for direction in ('ru_to_en', 'en_to_ru'):
+            forms.add(normalize(correct_layout(query, direction)))
+        forms.update(transliterate(form) for form in tuple(forms))
+        keys = set(self.anchors)
+        for form in forms:
+            for view in (form, lemmas(form), transliterate(form)):
+                for span in _spans(view):
+                    keys.update(self.forms.get(span, ()))
+                    keys.update(self.forms.get(compact(span), ()))
+            identity = _identity(_entity_text(form))
+            if len(identity) >= 5 and any(c.isalpha() for c in identity):
+                matches = process.extract(identity, self.fuzzy.keys(), scorer=fuzz.ratio,
+                                          score_cutoff=84, limit=3)
+                for phrase, score, _ in matches:
+                    if matches[0][1] - score <= 3:
+                        keys.update(self.fuzzy[phrase])
+            for source, members in self.rows:
+                if _match(_entity_text(form), source) or _family_suffix(form, source):
+                    keys.update(members)
+        return [self.products[i] for i in sorted(self.positions[key] for key in keys)]
+
+
 class _Vocabulary:
     def __init__(self, products, directory):
         self.products = products  # Retain identity for the lifetime of the cache key.
@@ -50,7 +140,9 @@ class _Vocabulary:
                 vendors.setdefault(p.vendor, []).append(p.product_key)
         for vendor, keys in vendors.items():
             self.add(vendor, keys, "exact", 2)
-        for row in load_knowledge(directory):
+        rows = load_knowledge(directory)
+        self.resolution_catalogue = _ResolutionCatalogue(products, rows)
+        for row in rows:
             if row["type"] not in {"alias", "slang", "former_name", "successor"}:
                 continue
             resolved = understand(row["source"], products, directory)
@@ -163,7 +255,8 @@ class _Vocabulary:
     def resolve(self, query, directory):
         """Cache complete identity evidence within this catalogue/knowledge snapshot."""
         if query not in self.resolutions:
-            self.resolutions[query] = understand(query, self.products, directory)
+            candidates = self.resolution_catalogue.select(query)
+            self.resolutions[query] = understand(query, candidates, directory)
             if len(self.resolutions) > 256:
                 self.resolutions.popitem(last=False)
         self.resolutions.move_to_end(query)

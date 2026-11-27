@@ -40,7 +40,7 @@ Twelve own check queries, outside dev and test, are also recorded. The final pro
 «ноутбук для бухгалтера до 70 тысяч рублей» a task. The owner's failing example
 «антивирус кроме касперского на 10 компов под астру» now parses as intent `category`, with
 Kaspersky excluded, devices 10 and os Astra Linux. The model reads «10 компов» itself; the
-rules alone find no count there.
+rules on main at the time of recording found no count there.
 
 ## What changed in the prompt
 

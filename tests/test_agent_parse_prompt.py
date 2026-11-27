@@ -354,9 +354,8 @@ def test_contract_query_is_a_category_without_kaspersky_on_ten_astra_computers(p
     assert not any(kaspersky.search(query) for query in record.search_queries)
     assert record.constraints.devices == 10
     assert re.search("astra", record.constraints.os or "", re.IGNORECASE)
-    # The model read 'на 10 компов' itself: the rules alone find no device count there.
+    # The model's own answer reads 'на 10 компов', not only the rules merged into it.
     assert meta["llm"].data["constraints"]["devices"] == 10
-    assert parse_task(CONTRACT_QUERY, products)[0].constraints.devices is None
 
 
 @pytest.mark.parametrize("query", list(OWN_QUERIES))

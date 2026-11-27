@@ -111,7 +111,7 @@ def cycle():
 gc.collect()
 baseline_frozen = gc.get_freeze_count()
 report = []
-for _ in range(2):
+for _ in range(int(sys.argv[2])):
     ok, serving, app_ref, refs = cycle()
     gc.collect()
     report.append({
@@ -128,9 +128,9 @@ print(json.dumps(report))
 """
 
 
-def _lifespan_probe(*flags):
+def _lifespan_probe(cycles, *flags):
     result = subprocess.run(
-        [sys.executable, "-c", _LIFESPAN_PROBE, FIXTURE, *flags],
+        [sys.executable, "-c", _LIFESPAN_PROBE, FIXTURE, str(cycles), *flags],
         capture_output=True, text=True, timeout=300, cwd=project_path("."),
     )
     assert result.returncode == 0, result.stderr[-4000:]
@@ -139,7 +139,7 @@ def _lifespan_probe(*flags):
 
 def test_a3_two_lifespans_free_app_and_snapshot_in_a_subprocess():
     state = gc.isenabled(), gc.get_threshold(), gc.get_freeze_count()
-    cycles = _lifespan_probe()
+    cycles = _lifespan_probe(2)
     assert len(cycles) == 2
     for cycle in cycles:
         assert cycle["ok"]
@@ -154,12 +154,14 @@ def test_a3_two_lifespans_free_app_and_snapshot_in_a_subprocess():
 
 def test_a3_probe_detects_frozen_or_cached_retention():
     # Controls: the same probe sees the leak when either shutdown step is missing.
-    for cycle in _lifespan_probe("without-release"):
-        assert cycle["app_alive"] and cycle["snapshot_alive"] == cycle["snapshot_objects"]
-        assert cycle["frozen_after"] > cycle["snapshot_objects"]
-    for cycle in _lifespan_probe("without-suggest-clear"):
-        assert not cycle["app_alive"] and cycle["frozen_after"] == 0
-        assert cycle["snapshot_alive"] == cycle["snapshot_objects"]
+    [frozen] = _lifespan_probe(1, "without-release")
+    assert frozen["ok"] and frozen["app_alive"]
+    assert frozen["snapshot_objects"] > 0
+    assert frozen["snapshot_alive"] == frozen["snapshot_objects"]
+    assert frozen["frozen_after"] > frozen["snapshot_objects"]
+    [cached] = _lifespan_probe(1, "without-suggest-clear")
+    assert cached["ok"] and not cached["app_alive"] and cached["frozen_after"] == 0
+    assert cached["snapshot_alive"] == cached["snapshot_objects"] > 0
 
 
 def test_nested_settles_stay_frozen_until_the_last_release(products):

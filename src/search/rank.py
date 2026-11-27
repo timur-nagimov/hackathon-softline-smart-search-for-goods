@@ -10,6 +10,16 @@ from collections.abc import Sequence
 from functools import lru_cache
 from pathlib import Path
 
+from search.buyer_eligibility import (
+    ORDER,
+    PREFERRED,
+    RESTRICTED,
+    BuyerRequest,
+    assess,
+    buyer_request,
+    eligibility,
+    sku_evidence,
+)
 from search.families import hardware_family_identity
 from search.knowledge import evidence, load_knowledge
 from search.models import Product, Variant
@@ -423,8 +433,9 @@ def _offer_role_matches(requested: frozenset[str], roles: frozenset[str]) -> boo
 
 
 def _select_variants(
-    product: Product, constraints: dict, query: str = ""
+    product: Product, constraints: dict, query: str = "", buyer: BuyerRequest | None = None
 ) -> tuple[list[Variant], dict]:
+    """Order SKUs; with a buyer, licences that buyer may use precede restricted editions."""
     evaluated = [(v, _constraint_status(v, constraints)) for v in product.variants]
     offers = {
         v.sku: _software_offer_evidence(v.name, _values(v, r"тип лиценз|license type|тип поставки"))
@@ -453,8 +464,11 @@ def _select_variants(
             role_order = int(not _offer_role_matches(requested, roles))
         elif prefer_base:
             role_order = 0 if base else 2 if roles else 1
+        # Who may buy the licence outranks seat, term and commerce, never the identity.
+        buyer_order = ORDER[eligibility(sku_evidence(variant, product), buyer)] if buyer else 1
         return (
             identity_conflicts,
+            buyer_order,
             conflicts,
             unknown,
             _offer_role_matches(excluded, roles),
@@ -557,7 +571,19 @@ def search(
 ) -> dict:
     """Return unique real cards; relevance is established before fallback padding."""
     products = list({p.product_key: p for p in products}.values())
+    # SPEC §0: without buyer words the buyer is a commercial legal entity.
+    buyer = buyer_request(query)
     understanding = understand(query, products, knowledge_dir)
+    interpreted = query
+    if buyer.explicit and buyer.residual and (
+        understanding.constraints.get("unavailable_identity") or not understanding.entities
+    ):
+        # Buyer words ('для вуза', 'для дома') choose an edition, not a product identity:
+        # read the identity without them and let eligibility order the editions.
+        reduced = understand(buyer.residual, products, knowledge_dir)
+        if reduced.entities or not understanding.entities:
+            reduced.normalized = understanding.normalized
+            understanding, interpreted = reduced, buyer.residual
     # The sourced catalogue vocabulary identifies preferred storefront products.
     # Use those documented group identities within broad vendor/family scopes;
     # proposed vocabulary is not evidence of merchandising preference.
@@ -569,7 +595,7 @@ def search(
         and row["evidence_status"] == "catalog_documented"
     }
     exclusions = understanding.constraints.get("excluded_entities", [])
-    retrieval_query = positive_query(query, exclusions)
+    retrieval_query = positive_query(interpreted, exclusions)
     normalized = normalize(retrieval_query)
     unavailable_identity = understanding.constraints.get("unavailable_identity")
     # Identity metadata gates retrieval; it is not unknown purchased-SKU evidence.
@@ -707,7 +733,7 @@ def search(
             if unavailable_identity:
                 reason += f" Запрошенный продукт «{unavailable_identity}» в каталоге не найден."
         variants, status = (
-            _select_variants(product, constraints, retrieval_query)
+            _select_variants(product, constraints, retrieval_query, buyer)
             if relevant
             else (
                 sorted(
@@ -775,6 +801,19 @@ def search(
                 )
                 if "conflict" in status.values():
                     section = "Требует проверки ограничений"
+            # Order and label editions by who may buy them; never drop a matched product.
+            # Both bounds stay below the gap between identity tiers.
+            buyer_verdict = assess(selected, product, buyer)
+            if buyer_verdict["status"] == PREFERRED:
+                components["buyer_eligibility"] = 500.0
+                reason += " " + buyer_verdict["note"]
+            elif buyer_verdict["status"] == RESTRICTED:
+                components["buyer_eligibility"] = -1000.0
+                reason += (
+                    f" {buyer_verdict['note']} Ранжируется после подходящих покупателю лицензий."
+                )
+        else:
+            buyer_verdict = None
         # The fallback policy also favours purchasable, priced catalogue entries.
         # It is deterministic availability curation, never a sales-popularity score.
         components["availability"] = 2.0 if selected and selected.available else 0.0
@@ -806,6 +845,7 @@ def search(
                     "price": selected.price if selected else None,
                     "url": selected.url if selected else None,
                     "picture": (selected.picture if selected else None) or product.picture,
+                    "buyer_eligibility": buyer_verdict,
                     "badges": [],
                     "sources": (
                         understanding.sources + [curated[product.product_key]]
@@ -870,6 +910,14 @@ def search(
     count = max(4, limit) if query else max(0, limit)
     results = [item[3] for item in scored[:count]]
     for card in results:
+        if card["buyer_eligibility"] is None:
+            # Fallback filler is not ranked by buyer, but a restriction is still shown.
+            selected = next(
+                (v for v in card["variants"] if v.sku == card["selected_sku"]), None
+            )
+            card["buyer_eligibility"] = assess(selected, catalog[card["product_key"]], buyer)
+            if card["buyer_eligibility"]["status"] == RESTRICTED:
+                card["explanation"] += " " + card["buyer_eligibility"]["note"]
         card["variants"] = [v.to_dict() for v in card["variants"]]
         if shortage and card["relevant"]:
             card["explanation"] += (
@@ -879,6 +927,7 @@ def search(
     return {
         "query": query,
         "understanding": understanding.to_dict(),
+        "buyer": buyer.to_dict(),
         "results": results,
         "recommendations": [],
         "relevant_count": sum(item[0] for item in scored),

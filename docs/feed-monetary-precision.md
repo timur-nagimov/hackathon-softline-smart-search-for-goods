@@ -41,3 +41,50 @@ The new monetary suite initially passed 61 tests. The existing feed/XML suites e
 the genuine fixture, SKU/group/category/availability preservation and XML entity/scalar
 boundaries. These are focused checks, not full-feed measurement or a canonical full check.
 Full `bash scripts/check.sh` and submission require separate actual-runner serial admission.
+
+## Author canonical attempt, 2026-11-27
+
+Normal merge of main `b48db3049e34558dcd76aeeca7901a9d6ebcee9e` produced frozen
+HEAD `981c4a823678715dd152ecb608d596b49f5fc23e`. All three owned files were
+byte-identical to ready `552976e`; no install or focused repeat was run.
+
+The ONE admitted unfiltered `bash scripts/check.sh` ran on actual R1002
+`10.211.59.139-vpn.dhcp.yndx.net`, from this task checkout,
+02:19:03.064061Z–02:28:51.730954Z. Ruff passed; pytest reported **2 failed,
+5,328 passed, 1 upstream deprecation warning in 576.65s**. External wall time
+was 588.667261459s. Command exit 1, guard wrapper exit 75, no memory guard stop.
+This is **not a passing full check**. All 61 dedicated monetary tests passed.
+
+Both failures are unchanged fetch-data semantic validation cases
+`test_a2_invalid_fixture_never_publishes[nonnumeric-refresh]` and
+`[nonnumeric-first-download]`. They require `could not convert` for
+`<price>broken</price>`; Decimal parsing instead reports unsupported monetary
+precision. Rejection remains effective, but diagnostic compatibility needs repair.
+No automatic retry followed the failure; lead #4646 authorizes bounded repair and
+focused checks separately, with a new full-check admission still required.
+
+Fresh preflight at 02:18:54.449779Z found no heavy host process or predecessor
+job/PGID; deduplicated runner roots 3074+27403 used 671,219,712 bytes RSS. The
+approved guard repeated preflight at 02:19:03.063628Z: root 27403,
+755,777,536 bytes, no heavy process. Guard: 4,842 bytes, SHA-256
+`2485ada3ab865a9f6803cf28e75bb925b8b1cfe1b90ed6ecc906fd07fad80ded`,
+extracted from the committed memory-verifier report appendix.
+
+Configured polling: 0.5s; 1,070 snapshots, 1,069 observed gaps. Gap seconds:
+minimum 0.536966500, median 0.546225416, nearest-rank p95 0.552254083,
+p99 0.593024000, maximum 3.245683875; **one gap exceeded 1s**. Sampled
+maxima: job 5,710,790,656 bytes, runner union 6,335,512,576 bytes, below
+7,000,000,000/8,000,000,000-byte guards. Samples establish no continuous RSS bound.
+
+All 1,636 tracked hashes and HEAD matched before/after and were independently
+reconfirmed before this documentation edit. Guard cleanup was empty. Independent
+numeric process check at 02:29:28.665247Z found no seen job PID, guard PID 3088 or
+check PGID 3093. The first broad command filter matched its verifier itself; that
+snapshot is preserved and numeric PID/PGID verification corrected the false match.
+No process was killed or restarted.
+
+Fresh ignored artifacts and SHA-256/byte manifest remain under
+`data/feed-monetary-precision-check/a2-preparation/`. Previous-checkout ignored
+logs were unavailable and were not reconstructed. A1 parser/build protection
+and A2 dedicated numeric/raw preservation cases passed; the whole-project check
+remains failed pending repair and newly admitted validation. Publication remains held.

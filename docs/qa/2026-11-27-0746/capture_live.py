@@ -25,8 +25,8 @@ ROOT = HERE.parents[2]
 
 def main():
     global HERE
-    if os.environ.get("QA_CLEAN") == "1":
-        HERE = HERE / "clean"
+    if os.environ.get("QA_FULL") == "1":
+        HERE = HERE / "full"
         HERE.mkdir(exist_ok=True)
     with socket.socket() as reservation:
         reservation.bind(("127.0.0.1", 0))
@@ -37,8 +37,8 @@ def main():
             ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
         ).strip(),
         "started_at": datetime.now(timezone.utc).isoformat(),
-        "population": ("clean genuine fixture" if os.environ.get("QA_CLEAN")
-                       else "committed genuine fixture, built by documented CLI"),
+        "population": ("own full index built from independently hash-verified feed"
+                       if os.environ.get("QA_FULL") else "committed genuine fixture"),
         "command": ["bash", "scripts/demo.sh", "--host", "127.0.0.1", "--port", str(port)],
         "external_images": "blocked by QA browser to verify offline placeholder behavior",
         "screenshots": [], "flows": [], "http_edges": [], "page_errors": [],

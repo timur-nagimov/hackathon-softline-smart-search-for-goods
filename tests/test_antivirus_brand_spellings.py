@@ -15,7 +15,7 @@ from search.feed import parse_feed
 
 ALIAS_IDS = {
     "drweb-brand", "drweb-merged", "drweb-cyrillic", "drweb-russian-name",
-    "kaspersky-brand", "kaspersky-russian-name", "kaspersky-genitive",
+    "kaspersky-russian-name", "kaspersky-genitive",
 }
 
 
@@ -35,13 +35,11 @@ def client(products, tmp_path_factory):
 @pytest.mark.parametrize("query,vendor", [
     ("drweb", "Доктор Веб"), ("др веб", "Доктор Веб"),
     ("доктор веб", "Доктор Веб"), ("dr.web на 1 год", "Доктор Веб"),
-    ("вкцуи", "Доктор Веб"), ("kasperski", "Лаборатория Касперского"),
-    ("касперски", "Лаборатория Касперского"),
+    ("вкцуи", "Доктор Веб"),
     ("касперский антивирус", "Лаборатория Касперского"),
-    # Additional case/separator and layout controls. The short-name adjacent
-    # transposition regression (drwbe) is retained in T-1705's acceptance contract.
+    # Additional case/separator control. Kaspersky Latin/translit/layout and
+    # short-name transpositions are retained in T-1705's parser scope.
     ("ДР—ВЕБ!", "Доктор Веб"),
-    ("лфызукылн", "Лаборатория Касперского"),
 ])
 def test_a1_brand_is_first_relevant_card(client, products, query, vendor):
     response = client.get("/search", params={"q": query})
@@ -75,6 +73,17 @@ def test_a2_excluded_brand_is_absent(client, products, query, vendor):
     assert all(by_key[c["product_key"]].vendor != vendor for c in body["results"])
 
 
+@pytest.mark.parametrize("query,expected", [
+    ("kaspersky small ofice security", "Kaspersky Small Office Security"),
+    ("Kaspersky Endpoint Security", "Kaspersky Endpoint Security Cloud"),
+])
+def test_a2_longer_product_names_keep_priority(client, query, expected):
+    response = client.get("/search", params={"q": query})
+    assert response.status_code == 200
+    first = response.json()["results"][0]
+    assert first["relevant"] and first["name"] == expected
+
+
 def _other_frozen_queries():
     for name in ("queries.csv", "challenge.csv"):
         with project_path(f"data/eval/{name}").open() as stream:
@@ -87,10 +96,10 @@ def _other_frozen_queries():
 
 
 def _compare_queries(client, products, tmp_path, rows):
-    """Compare complete public responses with and without exactly our seven rows."""
+    """Compare complete public responses with and without exactly our new rows."""
     knowledge = tmp_path / "previous-knowledge"
     shutil.copytree(project_path("knowledge"), knowledge)
-    aliases_path = knowledge / "aliases.yaml"
+    aliases_path = knowledge / "intents.yaml"
     document = yaml.safe_load(aliases_path.read_text())
     assert ALIAS_IDS <= {row["id"] for row in document["entries"]}
     document["entries"] = [r for r in document["entries"] if r["id"] not in ALIAS_IDS]

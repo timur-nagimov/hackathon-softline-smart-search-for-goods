@@ -121,14 +121,19 @@ identities described below. No fresh website observation or full-feed check is c
 
 The rules rows `drweb-brand`, `drweb-merged`, `drweb-cyrillic`, `drweb-russian-name`
 map `Dr.Web`, `drweb`, `др веб`, `доктор веб` to `vendor:Доктор Веб`.
-Rows `kaspersky-brand`, `kaspersky-russian-name`, `kaspersky-genitive` map
-`Kaspersky`, `касперский`, `касперского` to `vendor:Лаборатория Касперского`.
+Rows `kaspersky-russian-name`, `kaspersky-genitive` map
+`касперский`, `касперского` to `vendor:Лаборатория Касперского`.
+These six directed alias records live in `intents.yaml`, loaded by the same
+runtime vocabulary loader, so the frozen challenge's `aliases.yaml` source stays
+byte-identical. Existing category intent records retain their category scopes.
 The Russian surname forms are interpretations of the canonical vendor surname;
-merged and Cyrillic spellings are agent-designed query interpretations. All seven
+merged and Cyrillic spellings are agent-designed query interpretations. All six
 rows use `proposed`: catalogue identity evidence does not establish observed customer
 usage. Keyboard-layout errors and synthetic typos remain test inputs, resolved by the
 existing algorithms, rather than verified vocabulary rows. Vendor interpretation
 does not select an edition or override term, platform, licence or count requirements.
+Broad Latin Kaspersky matching and its typo/layout forms require parser precedence
+work in T-1705: a short vendor alias must not override a longer product typo.
 
 ## Agent catalogue vendor aliases (separate sidecar)
 

@@ -146,6 +146,8 @@ class _Vocabulary:
         self.by_key = {p.product_key: p for p in products}
         self.entries: dict[str, list[dict]] = {}
         self.resolutions: OrderedDict = OrderedDict()
+        self.fuzzy_prefixes = {}
+        self.fuzzy_lengths = {}
         vendors: dict[str, list[str]] = {}
         for p in products:
             self.add(p.name, [p.product_key], "exact", 0)
@@ -252,18 +254,32 @@ class _Vocabulary:
     def fuzzy(self, text, terms=None):
         if len(text) < 4 or not text.isalpha():
             return []
+        terms = self.terms if terms is None else terms
+        if id(terms) not in self.fuzzy_lengths:
+            self.fuzzy_lengths[id(terms)] = (terms, max(map(len, terms), default=0))
+        if len(text) > self.fuzzy_lengths[id(terms)][1]:
+            return []
         threshold = 1 if len(text) < 9 else 2
-        matches = []
-        for term in self.terms if terms is None else terms:
-            if len(term) < len(text):
-                continue
-            distance = min(
-                OSA.distance(text, term[:length], score_cutoff=threshold)
-                for length in range(max(1, len(text) - threshold), len(text) + threshold + 1)
-            )
-            if distance <= threshold:
-                matches.append((distance, term))
-        return [term for _, term in sorted(matches)[:24]]
+        matches = {}
+        for length in range(max(1, len(text) - threshold), len(text) + threshold + 1):
+            key = (id(terms), length)
+            if key not in self.fuzzy_prefixes:
+                prefixes = {}
+                for term in terms:
+                    prefixes.setdefault(term[:length], []).append(term)
+                # Retain the terms reference alongside its identity cache key.
+                self.fuzzy_prefixes[key] = (terms, prefixes)
+            _, prefixes = self.fuzzy_prefixes[key]
+            # Batch scoring uses the same OSA distance/cutoff as the original
+            # scan. Catalogue prefixes are reused across unrelated new inputs;
+            # no query answers or measured query strings are prefilled.
+            for prefix, distance, _ in process.extract_iter(
+                text, prefixes.keys(), scorer=OSA.distance, score_cutoff=threshold
+            ):
+                for term in prefixes[prefix]:
+                    if len(term) >= len(text):
+                        matches[term] = min(matches.get(term, threshold + 1), distance)
+        return [term for term in sorted(matches, key=lambda term: (matches[term], term))[:24]]
 
     def resolve(self, query, directory):
         """Cache complete identity evidence within this catalogue/knowledge snapshot."""

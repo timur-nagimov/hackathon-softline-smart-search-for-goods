@@ -54,12 +54,14 @@ for number in range(1, 20):
     assert any(row[0] == f"| AC-{number}" for row in rows)
 
 changed = subprocess.check_output(
-    ["git", "diff", "--name-only", "origin/main"], cwd=ROOT, text=True
-).splitlines()
+    ["git", "diff", "--name-only", "-z", "origin/main"], cwd=ROOT, text=True
+).rstrip("\0").split("\0")
 untracked = subprocess.check_output(
-    ["git", "ls-files", "--others", "--exclude-standard"], cwd=ROOT, text=True
-).splitlines()
+    ["git", "ls-files", "--others", "--exclude-standard", "-z"], cwd=ROOT, text=True
+).rstrip("\0").split("\0")
 for path in changed + untracked:
+    if not path:
+        continue
     assert path == "docs/STATUS.md" or path == "scripts/demo.sh" or path.startswith("docs/qa/")
 
 result = {

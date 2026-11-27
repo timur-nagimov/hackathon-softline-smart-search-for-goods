@@ -45,7 +45,11 @@ def assert_caveats(cards):
         assert card["caveat"] in card["explanation"]
 
 
-@pytest.mark.parametrize("query", ["офис", "Microsoft Office 2019", "офис 2019"])
+@pytest.mark.parametrize("query", [
+    "офис", "Microsoft Office 2019", "офис 2019", "Microsoft Office Standard 2019",
+    "microsoft office", "office 365", "microsoft 365", "microsoft office 2021",
+    "microsoft 365 корпоративный", "Microsoft 365 Business Basic", "word 2021", "excel",
+])
 def test_search_office_excludes_specialist_apps(office_catalog, query):
     before = deepcopy(office_catalog)
     with TestClient(create_app(products=office_catalog)) as client:
@@ -64,7 +68,12 @@ def test_search_office_excludes_specialist_apps(office_catalog, query):
     assert office_catalog == before
 
 
-@pytest.mark.parametrize("name", ["Microsoft Office 2024 для дома и бизнеса", "WPS Office"])
+@pytest.mark.parametrize("name", [
+    "Microsoft Office 2024 для дома и бизнеса", "WPS Office",
+    "Microsoft 365 корпоративный (Enterprise)",
+    "Облачная платформа Microsoft 365 Business Basic",
+    "Microsoft Office LTSC Professional Plus 2024",
+])
 def test_unsourced_office_fallback_keeps_suites(office_catalog, tmp_path, name):
     products = deepcopy(office_catalog)
     source = next(p for p in products if p.product_key == "group:161788")
@@ -78,6 +87,28 @@ def test_unsourced_office_fallback_keeps_suites(office_catalog, tmp_path, name):
     assert "synthetic:suite" in {c["product_key"] for c in cards}
     assert not any(c["product_key"].startswith("synthetic:Microsoft") for c in cards)
     assert_caveats(cards)
+
+
+@pytest.mark.parametrize("source_key", [
+    "group:65743", "group:65824", "group:107777", "group:162037", "group:162090",
+])
+def test_each_office_category_source_cannot_bypass_function_guard(
+    office_catalog, tmp_path, source_key,
+):
+    source = next(p for p in office_catalog if p.product_key == source_key)
+    cards = recommend(source.name, office_catalog, [source_key], tmp_path, now=NOW)
+    assert_caveats(cards)
+    assert not any(c["product_key"].startswith("synthetic:") for c in cards)
+    assert all(c["evidence_status"] == "catalog_category" for c in cards)
+
+
+def test_office_category_guard_does_not_require_a_known_source_name(office_catalog, tmp_path):
+    products = deepcopy(office_catalog)
+    source = next(p for p in products if p.product_key == "group:161788")
+    source.name = "Synthetic unfamiliar product name"
+    cards = recommend(source.name, products, [source.product_key], tmp_path, now=NOW)
+    assert_caveats(cards)
+    assert not any(c["product_key"].startswith("synthetic:") for c in cards)
 
 
 @pytest.mark.parametrize(

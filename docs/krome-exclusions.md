@@ -1,4 +1,38 @@
-# Кроме exclusions: bounded parser checkpoint
+# Stacked parser integration: T-1436
+
+The resumed integration merged `origin/main` at `c8bad43` without conflicts
+(merge commit `27088d2`). This brings the reviewed identity-candidate and
+router-scope helpers into the ordinary package. `bash scripts/install.sh`
+installed the committed lock. No helper overlays or package-path injections
+exist in the resumed workspace; historical overlay commands below describe
+the predecessor phase only.
+
+Commit `e08fe74` aligns exactly twenty failing unavailable-identity spelling
+cases with the architecture contract: raw query and normalized query retain
+the submitted typo, while interpreted identity uses the sourced corrected
+brand. Each affected case now also compares the complete constraints mapping,
+including requested edition, year and purchase requirements. All original
+cases and fallback-card assertions remain. The two affected parameterized
+tests pass all 80 cases (`340 deselected`, 3.32 seconds); scoped Ruff passes.
+
+The initial ordinary-import integration run covered the six acceptance files
+plus unavailable-identity retrieval: **705 passed, 22 failed, 62 errors**.
+Twenty failures were the spelling assertions now aligned. The remaining two
+are the exact alias-precedence failures documented below; neither test changed.
+The 62 setup errors all require the missing original SCAD source witness at
+`docs/audits/dev-quality-20261126/scad-source-products.json`, SHA-256
+`eb141708edd8a0c694cb6c577ed4a9438102bfd6564eb9aefeddbcd1d80d935b`.
+The original object `61def6f4dc17cd70ca83d8b1b418df609a607bdb` is also absent.
+Missing custody and both failing alias node IDs were reported to the lead;
+no source reconstruction or test relaxation was attempted.
+
+Additional public-search probes verify the exact contract query
+`Independent Utility without neubla Ledger Basic Edition` returns Utility
+with no Basic edition constraint, and an uppercase `КРОМЕ` query excludes the
+separate exact Ledger identity while retaining Utility. Both use explicitly
+synthetic products. The canonical full check is recorded separately below.
+
+## Historical bounded checkpoint
 
 Interface: `understand`, `is_excluded` and `positive_query` keep their signatures.
 Explicit Russian `кроме` uses the existing sourced product/vendor/category
@@ -8,8 +42,8 @@ qualifiers or invent an exclusion. Exact complete catalogue/source names
 containing the literal word `кроме` protect that occurrence from query syntax.
 There is no query, group, vendor or year whitelist in the implementation.
 
-This is a bounded **incomplete** checkpoint, not acceptance or publication.
-The lead's contract requires a blocked handoff after focused verification.
+This was a bounded **incomplete** checkpoint, not acceptance or publication.
+The predecessor contract required a blocked handoff after focused verification.
 No current-main merge, full suite, install, feed/DEV evaluation, benchmark,
 native push or submission is admitted in this phase.
 

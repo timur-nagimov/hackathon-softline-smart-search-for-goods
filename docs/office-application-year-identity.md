@@ -1,5 +1,9 @@
 # Office application historical year identity: bounded checkpoint
 
+This predecessor report records its original phase. See
+[the T-1436 integration checkpoint](krome-exclusions.md) for current merged
+helpers, corrected spelling assertions and remaining integration failures.
+
 Interface: `understand(query, products, knowledge_dir)` is unchanged. A complete
 primary SKU title can now prove a historical year identity despite a newer group
 display name. Product entities may add `identity_sku: {sku, name, source}`, pointing

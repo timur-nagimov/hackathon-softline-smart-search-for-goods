@@ -1,5 +1,9 @@
 # Longer sourced product identities: bounded parser checkpoint
 
+This predecessor report records its original phase. See
+[the T-1436 integration checkpoint](krome-exclusions.md) for current merged
+helpers and the missing original SCAD witness reported on resume.
+
 The parser now chooses `group:33800` for `scad kristall` and `group:33818`
 for `scad dekor`, just as for their native catalogue names. Exact `SCAD` still
 chooses `group:254115`. A second genuine family demonstrates the same mechanism:

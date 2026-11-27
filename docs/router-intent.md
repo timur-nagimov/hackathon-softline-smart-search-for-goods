@@ -1,5 +1,9 @@
 # Complete-router semantic integration
 
+The dependency custody and bounded verification below record the predecessor
+phase. See [the T-1436 integration checkpoint](krome-exclusions.md) for current
+ordinary imports and merged helper dependencies.
+
 Interface: `category:routers` is an additive knowledge category with
 `product_type: электроника`. `understand()` resolves its `product_keys` using
 `search.router_scope.router_evidence(product)["complete"]`; ranking rechecks the

@@ -221,13 +221,14 @@ def test_a1_exact_title_takes_fast_path_without_any_llm_call(products, catalog, 
             assert_fast_path(result, catalog, title)
             timings.append(
                 (
+                    result.trace.latency_ms,
                     round(result.trace.latency_ms),
                     [(c.tool, round(c.latency_ms)) for c in result.trace.tool_calls],
                 )
             )
             if result.trace.latency_ms < 1000:
                 break
-        assert min(latency for latency, _ in timings) < 1000, timings
+        assert min(latency for latency, _, _ in timings) < 1000, timings
     # The rules fast path asks neither the parser's nor the judge's LLM.
     assert provider.calls == []
 

@@ -3,10 +3,25 @@
 import re
 import unicodedata
 from collections.abc import Iterable, Mapping
+from functools import lru_cache
 
 from rapidfuzz.distance import DamerauLevenshtein
 
 from search.normalize import normalize, transliterate
+
+_DIRECTIONS = ("ru_to_en", "en_to_ru")
+# Forms depend only on an immutable token string, so reuse can never be stale.
+# Both dimensions are bounded: unusually long tokens are computed without retention.
+_MAX_CACHED_TOKEN_LENGTH = 64
+_TOKEN_FORMS_CACHE_SIZE = 32768
+
+
+def _token_forms(token: str) -> tuple[str, str, str]:
+    """Return the token and its transliteration in both directions."""
+    return (token, *(transliterate(token, direction) for direction in _DIRECTIONS))
+
+
+_token_forms_cached = lru_cache(maxsize=_TOKEN_FORMS_CACHE_SIZE)(_token_forms)
 
 
 def _query_tokens(query: str) -> list[tuple[str, int, int]]:
@@ -43,18 +58,43 @@ def _query_tokens(query: str) -> list[tuple[str, int, int]]:
     ]
 
 
-def _match(words: list[str], expected: list[str]) -> tuple[str, dict, str | None] | None:
+def _forms(
+    words: list[str], known: dict[str, tuple[str, str, str]]
+) -> tuple[list[str], list[str], list[str]]:
+    """Columns of untransformed, ru_to_en and en_to_ru token forms.
+
+    ``known`` lives for one request, so each unique query or identity token is
+    transliterated at most once per call however many windows compare it.
+    """
+    columns: tuple[list[str], list[str], list[str]] = ([], [], [])
+    for word in words:
+        forms = known.get(word)
+        if forms is None:
+            forms = known[word] = (
+                _token_forms_cached(word) if len(word) <= _MAX_CACHED_TOKEN_LENGTH
+                else _token_forms(word)
+            )
+        for column, form in zip(columns, forms, strict=True):
+            column.append(form)
+    return columns
+
+
+def _match(
+    window: tuple[list[str], ...], source: tuple[list[str], ...]
+) -> tuple[str, dict, str | None] | None:
+    """Compare one query window with one source; index 0 holds untransformed tokens."""
+    words, expected = window[0], source[0]
     if words == expected:
         return "exact", {}, None
     forms = [(None, words, expected)] + [
-        (direction, [transliterate(word, direction) for word in words],
-         [transliterate(word, direction) for word in expected])
-        for direction in ("ru_to_en", "en_to_ru")
+        (direction, window[index], source[index])
+        for index, direction in enumerate(_DIRECTIONS, start=1)
     ]
     for direction, left, right in forms[1:]:
         if left == right:
             return "translit", {}, direction
-    # Only the initial brand token may change. Numbers, editions and plan tokens
+    # Only the first token position may change, and only when it is alphabetic.
+    # This is positional, not a brand detector: numbers, editions and plan tokens
     # after it must match mechanically; single-token names never receive edits.
     if len(words) < 2:
         return None
@@ -112,6 +152,14 @@ def candidate_identities(query: str, identities: Iterable[Mapping]) -> list[dict
     if not isinstance(query, str):
         raise TypeError("query must be a string")
     tokens = _query_tokens(query)
+    known: dict[str, tuple[str, str, str]] = {}
+    query_forms = _forms([token[0] for token in tokens], known)
+    # Every match needs equal anchor tokens in one form: the sole token of a
+    # single-token source, otherwise the second token (only the first is edited).
+    positions: tuple[dict[str, list[int]], ...] = ({}, {}, {})
+    for index_by_form, column in zip(positions, query_forms, strict=True):
+        for position, form in enumerate(column):
+            index_by_form.setdefault(form, []).append(position)
     proposals = []
     for record in identities:
         if not isinstance(record, Mapping):
@@ -132,12 +180,24 @@ def candidate_identities(query: str, identities: Iterable[Mapping]) -> list[dict
             ("alias", alias) for alias in aliases
         ]]:
             expected = normalize(source).split()
-            for index in range(len(tokens) - len(expected) + 1):
-                span = tokens[index:index + len(expected)]
-                words = [token[0] for token in span]
-                match = _match(words, expected)
+            size = len(expected)
+            if size > len(tokens):
+                continue
+            source_forms = _forms(expected, known)
+            anchor = 0 if size == 1 else 1
+            starts = sorted({
+                position - anchor
+                for index_by_form, column in zip(positions, source_forms, strict=True)
+                for position in index_by_form.get(column[anchor], ())
+                if anchor <= position <= len(tokens) - size + anchor
+            })
+            for index in starts:
+                span = tokens[index:index + size]
+                window = tuple(column[index:index + size] for column in query_forms)
+                match = _match(window, source_forms)
                 if match is None:
                     continue
+                words = window[0]
                 mechanism, correction, direction = match
                 start, end = span[0][1], span[-1][2]
                 matched = query[start:end]
@@ -155,7 +215,7 @@ def candidate_identities(query: str, identities: Iterable[Mapping]) -> list[dict
                     "evidence": {
                         "normalized_query": " ".join(words),
                         "normalized_identity": " ".join(expected),
-                        "identity_tokens": len(expected),
+                        "identity_tokens": size,
                         "identity_characters": sum(map(len, expected)),
                         "transliteration_direction": direction,
                         "correction": correction,

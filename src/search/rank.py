@@ -234,7 +234,12 @@ def _duration_status(variant: Variant, requested: int) -> str:
         for p in variant.params
         if normalize(p["name"]) == "срок действия"
     ]
-    return duration_status(requested, values, identity_title=variant.name)
+    status = duration_status(requested, values, identity_title=variant.name)
+    # A selected SKU's description can contradict its purchased period, but it
+    # cannot supply entitlement missing from the ordered fields/title above.
+    if status == "match" and duration_status(requested, [variant.description]) == "conflict":
+        return "conflict"
+    return status
 
 
 def _constraint_status(variant: Variant, constraints: dict) -> dict[str, str]:

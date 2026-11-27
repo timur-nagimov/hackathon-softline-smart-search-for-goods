@@ -197,6 +197,17 @@ class Recordings:
             raise LLMError("The prompt or schema differs from the recording")
         return LLMResult(**{**stored["response"], "cached": True})
 
+    def prices_for(self, query: str):
+        """Prefer the recorded tariff; only frozen YandexGPT revisions default to 0.8."""
+        stored = self.by_user.get(USER_PREFIX + query, {})
+        prices = stored.get("token_prices_rub_per_1k")
+        if prices is not None:
+            return prices["input"], prices["output"], prices.get("cached")
+        if (self.sha256 in REVISIONS.values()
+                and stored.get("response", {}).get("model") == "gpt://<folder-id>/yandexgpt-5.1"):
+            return HISTORICAL_PRICES
+        raise ValueError("Recording has no tariff metadata; select --current-prices explicitly")
+
 
 @contextlib.contextmanager
 def sending(prompt: str):
@@ -219,7 +230,7 @@ def p95(values: list[float]) -> float:
 
 def measure(
     products: list[Product], provider, queries: list[tuple[str, dict]], timeout_s=3.0,
-    *, prices=HISTORICAL_PRICES,
+    *, prices=None,
 ):
     """Parse each query once; return per-query rows and the summary of one revision."""
     clear_response_cache()
@@ -227,6 +238,10 @@ def measure(
     for query, expected in queries:
         record, meta = parse_task(query, products, provider=provider, timeout_s=timeout_s)
         llm = meta["llm"]
+        tariff = prices
+        if llm is not None and tariff is None:
+            tariff = provider.prices_for(query)
+        recorded_cost = 0.0 if llm is None else cost_rub(replace(llm, cached=False), *tariff)
         checks = {
             name: field_ok(name, expected.get(name), record) for name in FIELDS if name in expected
         }
@@ -242,7 +257,11 @@ def measure(
                 "tokens": None if llm is None else [llm.prompt_tokens, llm.completion_tokens],
                 "cached_tokens": 0 if llm is None else llm.cached_tokens,
                 # Estimate the original calls' cost even when measuring a recording.
-                "cost_rub": 0.0 if llm is None else cost_rub(replace(llm, cached=False), *prices),
+                "cost_rub": recorded_cost,
+                "recorded_usage_cost_rub": recorded_cost,
+                "incremental_provider_cost_rub": (
+                    0.0 if llm is None else cost_rub(llm, *tariff)
+                ),
                 "record": record.to_dict(),
             }
         )
@@ -258,6 +277,10 @@ def measure(
         "errors": sum(row["error"] is not None for row in results),
         "p95_latency_ms": p95([row["latency_ms"] for row in calls]),
         "cost_rub": sum(row["cost_rub"] for row in results),
+        "recorded_usage_cost_rub": sum(row["recorded_usage_cost_rub"] for row in results),
+        "incremental_provider_cost_rub": sum(
+            row["incremental_provider_cost_rub"] for row in results
+        ),
         "tokens": tokens,
     }
     return results, summary
@@ -500,6 +523,57 @@ def test_record_command_uses_configured_prices(
     assert len(summaries) == 2
     assert all(summary["cost_rub"] == pytest.approx(expected_cost) for summary in summaries)
     assert len(list(tmp_path.glob("*.json"))) == 2
+    for path in tmp_path.glob("*.json"):
+        stored = json.loads(path.read_text())
+        assert stored["token_prices_rub_per_1k"] == {
+            "input": 0.2, "output": 0.3,
+            "cached": 0.2 if cached_price is None else float(cached_price),
+        }
+    # A later process/environment must reproduce the tariff recorded with the usage.
+    for name in ("IN", "OUT", "CACHED"):
+        monkeypatch.setenv(f"SEARCH_LLM_PRICE_{name}_RUB_PER_1K", "0.8")
+    assert main(["measure", str(tmp_path)]) == 0
+    measured = [json.loads(line.split(" ", 1)[1])
+                for line in capsys.readouterr().out.splitlines()
+                if line.startswith(("dev {", "own {"))]
+    assert measured == summaries
+    assert all(s["recorded_usage_cost_rub"] == pytest.approx(expected_cost) for s in measured)
+    assert all(s["incremental_provider_cost_rub"] == 0 for s in measured)
+    assert main(["measure", str(tmp_path), "--current-prices"]) == 0
+    selected = [json.loads(line.split(" ", 1)[1])
+                for line in capsys.readouterr().out.splitlines()
+                if line.startswith(("dev {", "own {"))]
+    assert all(s["cost_rub"] == pytest.approx(0.88) for s in selected)
+
+
+@pytest.mark.parametrize("changed_prompt", [False, True])
+def test_future_revision_requires_recorded_or_explicit_tariff(
+    tmp_path, products, offline, changed_prompt
+):
+    original = Recordings(REPLAYS / FINAL)
+    query, expected = own_queries()[0]
+    stored = json.loads(json.dumps(original.by_user[USER_PREFIX + query]))
+    if changed_prompt:
+        stored["request"]["system"] = "Future Qwen instructions.\n" + original.prompt
+    stored["response"].update(
+        model="qwen3.6-35b", prompt_tokens=1000, completion_tokens=100, cached_tokens=800
+    )
+    path = tmp_path / "authored.json"
+    path.write_text(json.dumps(stored))
+    recordings = Recordings(tmp_path)
+    with sending(recordings.prompt):
+        with pytest.raises(ValueError, match="no tariff metadata"):
+            measure(products, recordings, [(query, expected)])
+        _, selected = measure(products, recordings, [(query, expected)], prices=(0.2, 0.3, 0.05))
+    assert selected["cost_rub"] == pytest.approx(0.11)
+    stored["token_prices_rub_per_1k"] = {"input": 0.2, "output": 0.3, "cached": 0.05}
+    path.write_text(json.dumps(stored))
+    recordings = Recordings(tmp_path)
+    with sending(recordings.prompt):
+        _, recorded = measure(products, recordings, [(query, expected)])
+    assert recorded == selected
+    assert recorded["recorded_usage_cost_rub"] == pytest.approx(0.11)
+    assert recorded["incremental_provider_cost_rub"] == 0
 
 
 def main(argv: list[str]) -> int:
@@ -508,6 +582,10 @@ def main(argv: list[str]) -> int:
     options.add_argument("mode", choices=["record", "measure", "rules"])
     options.add_argument("directory", type=Path, nargs="?")
     options.add_argument(
+        "--current-prices", action="store_true",
+        help="explicitly price usage with SEARCH_LLM_PRICE_* instead of recorded tariffs",
+    )
+    options.add_argument(
         "--via-proxy",
         action="store_true",
         help="record through the *_proxy environment variables (the runner sandbox's only egress)",
@@ -515,7 +593,17 @@ def main(argv: list[str]) -> int:
     arguments = options.parse_args(argv)
     products = parse_feed(FIXTURE)
     queries = dev_queries() + own_queries()
-    prices = HISTORICAL_PRICES
+    prices = None
+    if arguments.current_prices:
+        if not all(os.environ.get(name) is not None for name in (
+            "SEARCH_LLM_PRICE_IN_RUB_PER_1K", "SEARCH_LLM_PRICE_OUT_RUB_PER_1K"
+        )):
+            options.error("--current-prices requires configured input and output tariffs")
+        prices = (
+            os.environ["SEARCH_LLM_PRICE_IN_RUB_PER_1K"],
+            os.environ["SEARCH_LLM_PRICE_OUT_RUB_PER_1K"],
+            os.environ.get("SEARCH_LLM_PRICE_CACHED_RUB_PER_1K"),
+        )
     if arguments.via_proxy:
         # The provider ignores proxy variables by design; this recording process alone lets
         # httpx use them. TLS to the endpoint stays end-to-end and verified.
@@ -556,7 +644,14 @@ def main(argv: list[str]) -> int:
         # The model URI names the operator's cloud folder; it is not committed.
         for path in directory.glob("*.json"):
             text = path.read_text(encoding="utf-8")
-            path.write_text(re.sub(r"gpt://[^/\"]+/", "gpt://<folder-id>/", text), "utf-8")
+            stored = json.loads(re.sub(r"gpt://[^/\"]+/", "gpt://<folder-id>/", text))
+            stored["token_prices_rub_per_1k"] = {
+                "input": float(prices[0]), "output": float(prices[1]),
+                "cached": float(prices[0] if prices[2] is None else prices[2]),
+            }
+            path.write_text(json.dumps(stored, ensure_ascii=False, indent=2) + "\n", "utf-8")
+        # The final offline pass reads back exactly the tariff saved with each answer.
+        prices = None
     prompt, provider = parse._SYSTEM_PROMPT, None
     if arguments.mode != "rules":
         provider = Recordings(arguments.directory.resolve())

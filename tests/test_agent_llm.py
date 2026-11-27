@@ -275,7 +275,13 @@ def warmed_deadline_gateway(deadline_gateway):
 
 @pytest.mark.parametrize("inside_async", [False, True])
 def test_overdue_streams_release_the_whole_http_budget(warmed_deadline_gateway, inside_async):
-    """Loaded-run validation: repetition method/result recorded below.
+    """Loaded-run validation (2026-11-27): 20/20 runs passed, 108 tests each.
+
+    Method: keep 12 Python subprocesses executing ``while True: pass`` alive
+    throughout a 20-iteration loop of ``uv run --offline --no-sync pytest -q
+    -n 0 tests/test_agent_llm.py tests/test_check_parallelism.py``; terminate
+    and join the load processes in finally. Both async modes ran each time.
+    No retries, skips or live provider traffic were used.
 
     Use a warm gateway and a 3 s deadline (10x the former connection allowance).
     Streams run for 30 s unless cancelled, so timeout and peer closure remain

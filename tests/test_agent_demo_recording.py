@@ -7,6 +7,7 @@ factory. Nothing in these tests is, or may be described as, a recorded YandexGPT
 import importlib
 import json
 import os
+import re
 import socket
 
 import pytest
@@ -219,6 +220,32 @@ def test_replay_without_a_recording_names_every_query(demo_files, capsys, networ
     assert all(f"«{query}»" in captured.err for query in QUERIES)
     assert not out.exists()
     assert not network
+
+
+def test_guide_commands_and_links_match_the_cli(demo):
+    guide_path = project_path("docs/agent-demo-replay.md")
+    guide = guide_path.read_text(encoding="utf-8")
+    command = "python scripts/record_agent_demo.py"
+    commands = [line for line in guide.splitlines() if command in line]
+    assert len(commands) == 6
+    modes = {re.search(r"--mode (\S+)", line).group(1) for line in commands}
+    assert modes == {"dry-run", "record", "replay"}
+    # Every documented command reads its key from the environment, never from an argument.
+    assert all("KEY" not in line.split("record_agent_demo.py")[1] for line in commands)
+    defaults = demo.options(["--mode", "dry-run"])
+    assert defaults.out_dir == project_path("data/agent-demo-replay")
+    assert defaults.index == project_path("data/index")
+    assert "`data/agent-demo-replay`" in guide and "`data/index`" in guide
+    for target in re.findall(r"\]\(([^)\s]+)\)", guide):
+        if target.startswith("http"):
+            continue
+        name, _, anchor = target.partition("#")
+        linked = (guide_path.parent / name).resolve()
+        assert linked.is_file(), target
+        if anchor:
+            headings = re.findall(r"^#+ (.+)$", linked.read_text(encoding="utf-8"), re.M)
+            slugs = {re.sub(r"[^\w-]", "", h.strip().lower().replace(" ", "-")) for h in headings}
+            assert anchor in slugs, target
 
 
 def test_pitch_replacement_binds_family_to_row_13_and_flags_an_exact_card(demo):

@@ -1,0 +1,1412 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Business agents</title><style>
+body{font:16px system-ui;max-width:1000px;margin:auto;padding:1rem;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px system-ui}section{border-top:1px solid #aaa;padding:1rem 0}
+</style></head><body><h1>Business agents</h1>
+<p>Local observations and proposals for human review. Financial scenarios are assumptions, not measured sales.</p>
+<section id="status"><h2>status</h2><pre>&quot;available&quot;</pre></section>
+<section id="source_counts"><h2>source_counts</h2><pre>[
+  {
+    &quot;value&quot;: &quot;mock&quot;,
+    &quot;count&quot;: 12
+  }
+]</pre></section>
+<section id="diagnostics"><h2>diagnostics</h2><pre>{
+  &quot;input_status&quot;: &quot;available&quot;,
+  &quot;lines&quot;: 12,
+  &quot;malformed_lines&quot;: 0,
+  &quot;duplicate_events&quot;: 0,
+  &quot;conflicting_event_ids&quot;: 0,
+  &quot;conflicting_event_lines&quot;: 0,
+  &quot;conflicts&quot;: [],
+  &quot;issues&quot;: []
+}</pre></section>
+<section id="analyst"><h2>Failed-search analyst</h2><pre>{
+  &quot;clusters&quot;: [
+    {
+      &quot;id&quot;: &quot;cluster-1&quot;,
+      &quot;source&quot;: &quot;mock&quot;,
+      &quot;intent&quot;: &quot;software_category&quot;,
+      &quot;normalized_identity&quot;: [
+        &quot;windowsserver202216ядер&quot;
+      ],
+      &quot;count&quot;: 1,
+      &quot;examples&quot;: [
+        {
+          &quot;value&quot;: &quot;Windows server 2022 16 ядер&quot;,
+          &quot;count&quot;: 1
+        }
+      ],
+      &quot;reasons&quot;: [
+        {
+          &quot;value&quot;: &quot;weak_constraint_evidence&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;cluster-2&quot;,
+      &quot;source&quot;: &quot;mock&quot;,
+      &quot;intent&quot;: &quot;unknown&quot;,
+      &quot;normalized_identity&quot;: [
+        &quot;почтадля25сотрудников&quot;
+      ],
+      &quot;count&quot;: 1,
+      &quot;examples&quot;: [
+        {
+          &quot;value&quot;: &quot;почта для 25 сотрудников&quot;,
+          &quot;count&quot;: 1
+        }
+      ],
+      &quot;reasons&quot;: [
+        {
+          &quot;value&quot;: &quot;zero_relevant&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;cluster-3&quot;,
+      &quot;source&quot;: &quot;mock&quot;,
+      &quot;intent&quot;: &quot;unknown&quot;,
+      &quot;normalized_identity&quot;: [
+        &quot;р7офисдля30пользователейнагод&quot;
+      ],
+      &quot;count&quot;: 1,
+      &quot;examples&quot;: [
+        {
+          &quot;value&quot;: &quot;Р7 офис для 30 пользователей на год&quot;,
+          &quot;count&quot;: 1
+        }
+      ],
+      &quot;reasons&quot;: [
+        {
+          &quot;value&quot;: &quot;zero_relevant&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;cluster-4&quot;,
+      &quot;source&quot;: &quot;mock&quot;,
+      &quot;intent&quot;: &quot;unknown&quot;,
+      &quot;normalized_identity&quot;: [
+        &quot;электроннаяподписьдляип&quot;
+      ],
+      &quot;count&quot;: 1,
+      &quot;examples&quot;: [
+        {
+          &quot;value&quot;: &quot;электронная подпись для ИП&quot;,
+          &quot;count&quot;: 1
+        }
+      ],
+      &quot;reasons&quot;: [
+        {
+          &quot;value&quot;: &quot;zero_relevant&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    }
+  ],
+  &quot;limitations&quot;: &quot;Schema-v1 events do not record exact sections, scores or clicks. No click-free or no-exact-card claim is inferred. Relevance is engine evidence, not human quality judgment.&quot;
+}</pre></section>
+<section id="content_manager"><h2>Content manager</h2><pre>{
+  &quot;alias_proposals&quot;: [],
+  &quot;catalogue_gaps&quot;: [
+    {
+      &quot;cluster_id&quot;: &quot;cluster-1&quot;,
+      &quot;source&quot;: &quot;mock&quot;,
+      &quot;count&quot;: 1,
+      &quot;queries&quot;: [
+        {
+          &quot;value&quot;: &quot;Windows server 2022 16 ядер&quot;,
+          &quot;count&quot;: 1
+        }
+      ],
+      &quot;missing_targets&quot;: [],
+      &quot;status&quot;: &quot;proposal, needs human check&quot;,
+      &quot;reason&quot;: &quot;Observed missing identity or no sufficiently similar catalogue/alias term. A review signal, not proof of catalogue absence.&quot;
+    },
+    {
+      &quot;cluster_id&quot;: &quot;cluster-2&quot;,
+      &quot;source&quot;: &quot;mock&quot;,
+      &quot;count&quot;: 1,
+      &quot;queries&quot;: [
+        {
+          &quot;value&quot;: &quot;почта для 25 сотрудников&quot;,
+          &quot;count&quot;: 1
+        }
+      ],
+      &quot;missing_targets&quot;: [],
+      &quot;status&quot;: &quot;proposal, needs human check&quot;,
+      &quot;reason&quot;: &quot;Observed missing identity or no sufficiently similar catalogue/alias term. A review signal, not proof of catalogue absence.&quot;
+    },
+    {
+      &quot;cluster_id&quot;: &quot;cluster-3&quot;,
+      &quot;source&quot;: &quot;mock&quot;,
+      &quot;count&quot;: 1,
+      &quot;queries&quot;: [
+        {
+          &quot;value&quot;: &quot;Р7 офис для 30 пользователей на год&quot;,
+          &quot;count&quot;: 1
+        }
+      ],
+      &quot;missing_targets&quot;: [
+        &quot;р7 офис на год&quot;
+      ],
+      &quot;status&quot;: &quot;proposal, needs human check&quot;,
+      &quot;reason&quot;: &quot;Observed missing identity or no sufficiently similar catalogue/alias term. A review signal, not proof of catalogue absence.&quot;
+    },
+    {
+      &quot;cluster_id&quot;: &quot;cluster-4&quot;,
+      &quot;source&quot;: &quot;mock&quot;,
+      &quot;count&quot;: 1,
+      &quot;queries&quot;: [
+        {
+          &quot;value&quot;: &quot;электронная подпись для ИП&quot;,
+          &quot;count&quot;: 1
+        }
+      ],
+      &quot;missing_targets&quot;: [],
+      &quot;status&quot;: &quot;proposal, needs human check&quot;,
+      &quot;reason&quot;: &quot;Observed missing identity or no sufficiently similar catalogue/alias term. A review signal, not proof of catalogue absence.&quot;
+    }
+  ]
+}</pre></section>
+<section id="product_manager"><h2>Product manager</h2><pre>{
+  &quot;mock&quot;: {
+    &quot;event_count&quot;: 12,
+    &quot;intents&quot;: [
+      {
+        &quot;value&quot;: &quot;unknown&quot;,
+        &quot;count&quot;: 8
+      },
+      {
+        &quot;value&quot;: &quot;product&quot;,
+        &quot;count&quot;: 2
+      },
+      {
+        &quot;value&quot;: &quot;software_category&quot;,
+        &quot;count&quot;: 2
+      }
+    ],
+    &quot;categories&quot;: [
+      {
+        &quot;value&quot;: &quot;Антивирусы и безопасность&quot;,
+        &quot;count&quot;: 4
+      },
+      {
+        &quot;value&quot;: &quot;Операционные системы&quot;,
+        &quot;count&quot;: 3
+      },
+      {
+        &quot;value&quot;: &quot;Антивирусы для организаций&quot;,
+        &quot;count&quot;: 2
+      },
+      {
+        &quot;value&quot;: &quot;Программы для защиты информации&quot;,
+        &quot;count&quot;: 2
+      },
+      {
+        &quot;value&quot;: &quot;Российские операционные системы (Импортозамещение)&quot;,
+        &quot;count&quot;: 2
+      },
+      {
+        &quot;value&quot;: &quot;Аксессуары к компьютерной технике&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Антивирусы для дома&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Док-станции для ноутбуков&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Защита данных на смартфоне&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Защита информации для смартфонов&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Колонки&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Операционные системы Windows&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Программное обеспечение для контроля персонала&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Программное обеспечение для работы с документами&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Программное обеспечение для работы с файлами и дисками&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Программное обеспечение для резервного копирования&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Программы для виртуализации&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Программы для смартфонов&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Программы для удаленного доступа&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Российские решения удаленного доступа (Импортозамещение)&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Серверное ПО&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Серверы и опции&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Сеть и интернет&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Системные программы&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Системы автоматизации&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Стойки серверные&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Управление бизнесом, CRM/ERP&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Фото-, видео-, аудиотехника&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Шасси и платформы&quot;,
+        &quot;count&quot;: 1
+      }
+    ],
+    &quot;vendors&quot;: [
+      {
+        &quot;value&quot;: &quot;Доктор Веб&quot;,
+        &quot;count&quot;: 2
+      },
+      {
+        &quot;value&quot;: &quot;Лаборатория Касперского&quot;,
+        &quot;count&quot;: 2
+      },
+      {
+        &quot;value&quot;: &quot;AGG Software&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;AIC&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;ASUS&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Advosol&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Altova&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;DEPO&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;DocShell&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Hexamail&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Microsoft Corporation&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Netwin Ltd.&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;ORIGO&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;PRO32&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Positive Technologies&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;SUPERMICRO&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;SVEN&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;SignalCOM&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;TektonIT&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;UserGate&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;АЛТЭКС-СОФТ&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Актив&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Группа Астра&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Инсайдер&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Код безопасности&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;КриптоПро&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Лаборатория 50&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;ООО «НИИ СОКБ ЦР&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;ООО «ЭвриТег&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;РЕД СОФТ&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Хайстекс&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;value&quot;: &quot;Центр безопасности информации (ЦБИ)&quot;,
+        &quot;count&quot;: 1
+      }
+    ],
+    &quot;by_day&quot;: [
+      {
+        &quot;day&quot;: &quot;2026-11-27&quot;,
+        &quot;event_count&quot;: 12,
+        &quot;intents&quot;: [
+          {
+            &quot;value&quot;: &quot;unknown&quot;,
+            &quot;count&quot;: 8
+          },
+          {
+            &quot;value&quot;: &quot;product&quot;,
+            &quot;count&quot;: 2
+          },
+          {
+            &quot;value&quot;: &quot;software_category&quot;,
+            &quot;count&quot;: 2
+          }
+        ],
+        &quot;categories&quot;: [
+          {
+            &quot;value&quot;: &quot;Антивирусы и безопасность&quot;,
+            &quot;count&quot;: 4
+          },
+          {
+            &quot;value&quot;: &quot;Операционные системы&quot;,
+            &quot;count&quot;: 3
+          },
+          {
+            &quot;value&quot;: &quot;Антивирусы для организаций&quot;,
+            &quot;count&quot;: 2
+          },
+          {
+            &quot;value&quot;: &quot;Программы для защиты информации&quot;,
+            &quot;count&quot;: 2
+          },
+          {
+            &quot;value&quot;: &quot;Российские операционные системы (Импортозамещение)&quot;,
+            &quot;count&quot;: 2
+          },
+          {
+            &quot;value&quot;: &quot;Аксессуары к компьютерной технике&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Антивирусы для дома&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Док-станции для ноутбуков&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Защита данных на смартфоне&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Защита информации для смартфонов&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Колонки&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Операционные системы Windows&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Программное обеспечение для контроля персонала&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Программное обеспечение для работы с документами&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Программное обеспечение для работы с файлами и дисками&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Программное обеспечение для резервного копирования&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Программы для виртуализации&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Программы для смартфонов&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Программы для удаленного доступа&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Российские решения удаленного доступа (Импортозамещение)&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Серверное ПО&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Серверы и опции&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Сеть и интернет&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Системные программы&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Системы автоматизации&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Стойки серверные&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Управление бизнесом, CRM/ERP&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Фото-, видео-, аудиотехника&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Шасси и платформы&quot;,
+            &quot;count&quot;: 1
+          }
+        ],
+        &quot;vendors&quot;: [
+          {
+            &quot;value&quot;: &quot;Доктор Веб&quot;,
+            &quot;count&quot;: 2
+          },
+          {
+            &quot;value&quot;: &quot;Лаборатория Касперского&quot;,
+            &quot;count&quot;: 2
+          },
+          {
+            &quot;value&quot;: &quot;AGG Software&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;AIC&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;ASUS&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Advosol&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Altova&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;DEPO&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;DocShell&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Hexamail&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Microsoft Corporation&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Netwin Ltd.&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;ORIGO&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;PRO32&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Positive Technologies&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;SUPERMICRO&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;SVEN&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;SignalCOM&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;TektonIT&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;UserGate&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;АЛТЭКС-СОФТ&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Актив&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Группа Астра&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Инсайдер&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Код безопасности&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;КриптоПро&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Лаборатория 50&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;ООО «НИИ СОКБ ЦР&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;ООО «ЭвриТег&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;РЕД СОФТ&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Хайстекс&quot;,
+            &quot;count&quot;: 1
+          },
+          {
+            &quot;value&quot;: &quot;Центр безопасности информации (ЦБИ)&quot;,
+            &quot;count&quot;: 1
+          }
+        ]
+      }
+    ],
+    &quot;interpretation&quot;: &quot;Local query counts, not customer demand or popularity. Categories/vendors are inferred from relevant displayed families only; unresolved queries are not assigned a category/vendor. No events on an unlisted day does not prove zero traffic.&quot;
+  }
+}</pre></section>
+<section id="ecom"><h2>E-com money estimate</h2><pre>{
+  &quot;baseline_model&quot;: {
+    &quot;kind&quot;: &quot;financial_scenario_model&quot;,
+    &quot;assumptions&quot;: {
+      &quot;searches_per_day&quot;: 500.0,
+      &quot;failure_rate&quot;: 0.4,
+      &quot;conversion_range&quot;: [
+        0.05,
+        0.1
+      ],
+      &quot;recovery_rates&quot;: [
+        0.1,
+        0.25,
+        0.5
+      ],
+      &quot;days&quot;: 30,
+      &quot;sources&quot;: {
+        &quot;searches_per_day&quot;: &quot;SPEC §0 / F6 defaults; caller-configurable assumption&quot;,
+        &quot;failure_rate&quot;: &quot;SPEC §0 / F6 default; caller-configurable assumption&quot;,
+        &quot;conversion_range&quot;: &quot;SPEC §0 / F6 defaults; assumed for recovered searches&quot;,
+        &quot;recovery_rates&quot;: &quot;Scenario assumptions; not observed recovery rates&quot;,
+        &quot;days&quot;: &quot;Caller-configurable modeling horizon&quot;,
+        &quot;basket_proxy&quot;: &quot;Arithmetic mean of positive nonconflicting catalogue SKU prices, once per SKU&quot;
+      },
+      &quot;basket_proxy&quot;: &quot;mean_positive_catalog_variant_price&quot;,
+      &quot;recovery_is_assumed&quot;: true,
+      &quot;measured_order_data_available&quot;: false,
+      &quot;causal_uplift_claimed&quot;: false,
+      &quot;price_unit&quot;: &quot;RUB&quot;,
+      &quot;formulas&quot;: {
+        &quot;daily_failed_queries&quot;: &quot;searches_per_day * failure_rate&quot;,
+        &quot;daily_recovered_queries&quot;: &quot;daily_failed_queries * recovery_rate&quot;,
+        &quot;daily_modeled_incremental_orders&quot;: &quot;daily_recovered_queries * conversion_range&quot;,
+        &quot;daily_modeled_incremental_revenue&quot;: &quot;daily_modeled_incremental_orders * basket_proxy&quot;,
+        &quot;period&quot;: &quot;daily * days&quot;
+      }
+    },
+    &quot;prices&quot;: {
+      &quot;total_count&quot;: 136040,
+      &quot;known_count&quot;: 55771,
+      &quot;excluded_unknown_count&quot;: 80269,
+      &quot;mean&quot;: 404346.8391133385,
+      &quot;median&quot;: 63100.0,
+      &quot;basket_proxy&quot;: 404346.8391133385,
+      &quot;unavailable_reason&quot;: null,
+      &quot;excluded_conflict_count&quot;: 0
+    },
+    &quot;daily_failed_queries&quot;: 200.0,
+    &quot;scenarios&quot;: [
+      {
+        &quot;recovery_rate&quot;: 0.1,
+        &quot;daily_recovered_queries&quot;: 20.0,
+        &quot;modeled_incremental_orders&quot;: {
+          &quot;daily&quot;: {
+            &quot;low&quot;: 1.0,
+            &quot;high&quot;: 2.0
+          },
+          &quot;period&quot;: {
+            &quot;low&quot;: 30.0,
+            &quot;high&quot;: 60.0
+          }
+        },
+        &quot;modeled_incremental_revenue&quot;: {
+          &quot;daily&quot;: {
+            &quot;low&quot;: 404346.8391133385,
+            &quot;high&quot;: 808693.678226677
+          },
+          &quot;period&quot;: {
+            &quot;low&quot;: 12130405.173400154,
+            &quot;high&quot;: 24260810.34680031
+          }
+        },
+        &quot;unavailable_reason&quot;: null
+      },
+      {
+        &quot;recovery_rate&quot;: 0.25,
+        &quot;daily_recovered_queries&quot;: 50.0,
+        &quot;modeled_incremental_orders&quot;: {
+          &quot;daily&quot;: {
+            &quot;low&quot;: 2.5,
+            &quot;high&quot;: 5.0
+          },
+          &quot;period&quot;: {
+            &quot;low&quot;: 75.0,
+            &quot;high&quot;: 150.0
+          }
+        },
+        &quot;modeled_incremental_revenue&quot;: {
+          &quot;daily&quot;: {
+            &quot;low&quot;: 1010867.0977833462,
+            &quot;high&quot;: 2021734.1955666924
+          },
+          &quot;period&quot;: {
+            &quot;low&quot;: 30326012.933500387,
+            &quot;high&quot;: 60652025.86700077
+          }
+        },
+        &quot;unavailable_reason&quot;: null
+      },
+      {
+        &quot;recovery_rate&quot;: 0.5,
+        &quot;daily_recovered_queries&quot;: 100.0,
+        &quot;modeled_incremental_orders&quot;: {
+          &quot;daily&quot;: {
+            &quot;low&quot;: 5.0,
+            &quot;high&quot;: 10.0
+          },
+          &quot;period&quot;: {
+            &quot;low&quot;: 150.0,
+            &quot;high&quot;: 300.0
+          }
+        },
+        &quot;modeled_incremental_revenue&quot;: {
+          &quot;daily&quot;: {
+            &quot;low&quot;: 2021734.1955666924,
+            &quot;high&quot;: 4043468.391133385
+          },
+          &quot;period&quot;: {
+            &quot;low&quot;: 60652025.86700077,
+            &quot;high&quot;: 121304051.73400155
+          }
+        },
+        &quot;unavailable_reason&quot;: null
+      }
+    ],
+    &quot;limitations&quot;: [
+      &quot;Scenario model, not a measurement or causal revenue uplift claim.&quot;,
+      &quot;Catalogue basket proxy is not measured average order value; unknown prices excluded&quot;,
+      &quot;No order or traffic logs used; conversion and recovery are assumptions.&quot;,
+      &quot;Known catalogue prices may not represent actual baskets or license quantities.&quot;,
+      &quot;Revenue is gross modeled value, not profit; costs, taxes and repeats unmodeled.&quot;,
+      &quot;Repeated SKU rows do not add weight; contradictory known price/currency evidence excludes that SKU. Raw catalogue rows are preserved.&quot;
+    ],
+    &quot;catalogue_price_population&quot;: {
+      &quot;identity&quot;: &quot;exact SKU across all catalogue products&quot;,
+      &quot;raw_row_count&quot;: 136040,
+      &quot;raw_known_row_count&quot;: 55771,
+      &quot;raw_unknown_row_count&quot;: 80269,
+      &quot;unique_sku_count&quot;: 136040,
+      &quot;duplicate_row_count&quot;: 0,
+      &quot;known_sku_count&quot;: 55771,
+      &quot;unknown_sku_count&quot;: 80269,
+      &quot;excluded_conflict_count&quot;: 0,
+      &quot;conflicts&quot;: [],
+      &quot;observed_known_currencies&quot;: [
+        &quot;RUR&quot;
+      ],
+      &quot;currency_policy&quot;: &quot;RUB and RUR are aliases; no FX; conflicting SKUs excluded&quot;,
+      &quot;unknown_policy&quot;: &quot;Missing/zero rows stay unknown; known evidence is counted once&quot;,
+      &quot;denominator&quot;: &quot;unique_sku_count = known + unknown + excluded conflicts&quot;
+    }
+  },
+  &quot;top_cluster_scenarios&quot;: [
+    {
+      &quot;cluster_id&quot;: &quot;cluster-1&quot;,
+      &quot;source&quot;: &quot;mock&quot;,
+      &quot;assumed_share_of_failures&quot;: 0.25,
+      &quot;model&quot;: {
+        &quot;kind&quot;: &quot;financial_scenario_model&quot;,
+        &quot;assumptions&quot;: {
+          &quot;searches_per_day&quot;: 500.0,
+          &quot;failure_rate&quot;: 0.1,
+          &quot;conversion_range&quot;: [
+            0.05,
+            0.1
+          ],
+          &quot;recovery_rates&quot;: [
+            0.1,
+            0.25,
+            0.5
+          ],
+          &quot;days&quot;: 30,
+          &quot;sources&quot;: {
+            &quot;searches_per_day&quot;: &quot;SPEC §0 / F6 defaults; caller-configurable assumption&quot;,
+            &quot;failure_rate&quot;: &quot;SPEC §0 / F6 default; caller-configurable assumption&quot;,
+            &quot;conversion_range&quot;: &quot;SPEC §0 / F6 defaults; assumed for recovered searches&quot;,
+            &quot;recovery_rates&quot;: &quot;Scenario assumptions; not observed recovery rates&quot;,
+            &quot;days&quot;: &quot;Caller-configurable modeling horizon&quot;,
+            &quot;basket_proxy&quot;: &quot;Arithmetic mean of supplied positive actual variant prices&quot;
+          },
+          &quot;basket_proxy&quot;: &quot;mean_positive_catalog_variant_price&quot;,
+          &quot;recovery_is_assumed&quot;: true,
+          &quot;measured_order_data_available&quot;: false,
+          &quot;causal_uplift_claimed&quot;: false,
+          &quot;price_unit&quot;: &quot;RUB&quot;,
+          &quot;formulas&quot;: {
+            &quot;daily_failed_queries&quot;: &quot;searches_per_day * failure_rate&quot;,
+            &quot;daily_recovered_queries&quot;: &quot;daily_failed_queries * recovery_rate&quot;,
+            &quot;daily_modeled_incremental_orders&quot;: &quot;daily_recovered_queries * conversion_range&quot;,
+            &quot;daily_modeled_incremental_revenue&quot;: &quot;daily_modeled_incremental_orders * basket_proxy&quot;,
+            &quot;period&quot;: &quot;daily * days&quot;
+          }
+        },
+        &quot;prices&quot;: {
+          &quot;total_count&quot;: 136040,
+          &quot;known_count&quot;: 55771,
+          &quot;excluded_unknown_count&quot;: 80269,
+          &quot;mean&quot;: 404346.8391133385,
+          &quot;median&quot;: 63100.0,
+          &quot;basket_proxy&quot;: 404346.8391133385,
+          &quot;unavailable_reason&quot;: null
+        },
+        &quot;daily_failed_queries&quot;: 50.0,
+        &quot;scenarios&quot;: [
+          {
+            &quot;recovery_rate&quot;: 0.1,
+            &quot;daily_recovered_queries&quot;: 5.0,
+            &quot;modeled_incremental_orders&quot;: {
+              &quot;daily&quot;: {
+                &quot;low&quot;: 0.25,
+                &quot;high&quot;: 0.5
+              },
+              &quot;period&quot;: {
+                &quot;low&quot;: 7.5,
+                &quot;high&quot;: 15.0
+              }
+            },
+            &quot;modeled_incremental_revenue&quot;: {
+              &quot;daily&quot;: {
+                &quot;low&quot;: 101086.70977833463,
+                &quot;high&quot;: 202173.41955666925
+              },
+              &quot;period&quot;: {
+                &quot;low&quot;: 3032601.2933500386,
+                &quot;high&quot;: 6065202.586700077
+              }
+            },
+            &quot;unavailable_reason&quot;: null
+          },
+          {
+            &quot;recovery_rate&quot;: 0.25,
+            &quot;daily_recovered_queries&quot;: 12.5,
+            &quot;modeled_incremental_orders&quot;: {
+              &quot;daily&quot;: {
+                &quot;low&quot;: 0.625,
+                &quot;high&quot;: 1.25
+              },
+              &quot;period&quot;: {
+                &quot;low&quot;: 18.75,
+                &quot;high&quot;: 37.5
+              }
+            },
+            &quot;modeled_incremental_revenue&quot;: {
+              &quot;daily&quot;: {
+                &quot;low&quot;: 252716.77444583655,
+                &quot;high&quot;: 505433.5488916731
+              },
+              &quot;period&quot;: {
+                &quot;low&quot;: 7581503.233375097,
+                &quot;high&quot;: 15163006.466750193
+              }
+            },
+            &quot;unavailable_reason&quot;: null
+          },
+          {
+            &quot;recovery_rate&quot;: 0.5,
+            &quot;daily_recovered_queries&quot;: 25.0,
+            &quot;modeled_incremental_orders&quot;: {
+              &quot;daily&quot;: {
+                &quot;low&quot;: 1.25,
+                &quot;high&quot;: 2.5
+              },
+              &quot;period&quot;: {
+                &quot;low&quot;: 37.5,
+                &quot;high&quot;: 75.0
+              }
+            },
+            &quot;modeled_incremental_revenue&quot;: {
+              &quot;daily&quot;: {
+                &quot;low&quot;: 505433.5488916731,
+                &quot;high&quot;: 1010867.0977833462
+              },
+              &quot;period&quot;: {
+                &quot;low&quot;: 15163006.466750193,
+                &quot;high&quot;: 30326012.933500387
+              }
+            },
+            &quot;unavailable_reason&quot;: null
+          }
+        ],
+        &quot;limitations&quot;: [
+          &quot;Scenario model, not a measurement or causal revenue uplift claim.&quot;,
+          &quot;Catalogue basket proxy is not measured average order value; unknown prices excluded&quot;,
+          &quot;No order or traffic logs used; conversion and recovery are assumptions.&quot;,
+          &quot;Known catalogue prices may not represent actual baskets or license quantities.&quot;,
+          &quot;Revenue is gross modeled value, not profit; costs, taxes and repeats unmodeled.&quot;
+        ]
+      }
+    },
+    {
+      &quot;cluster_id&quot;: &quot;cluster-2&quot;,
+      &quot;source&quot;: &quot;mock&quot;,
+      &quot;assumed_share_of_failures&quot;: 0.25,
+      &quot;model&quot;: {
+        &quot;kind&quot;: &quot;financial_scenario_model&quot;,
+        &quot;assumptions&quot;: {
+          &quot;searches_per_day&quot;: 500.0,
+          &quot;failure_rate&quot;: 0.1,
+          &quot;conversion_range&quot;: [
+            0.05,
+            0.1
+          ],
+          &quot;recovery_rates&quot;: [
+            0.1,
+            0.25,
+            0.5
+          ],
+          &quot;days&quot;: 30,
+          &quot;sources&quot;: {
+            &quot;searches_per_day&quot;: &quot;SPEC §0 / F6 defaults; caller-configurable assumption&quot;,
+            &quot;failure_rate&quot;: &quot;SPEC §0 / F6 default; caller-configurable assumption&quot;,
+            &quot;conversion_range&quot;: &quot;SPEC §0 / F6 defaults; assumed for recovered searches&quot;,
+            &quot;recovery_rates&quot;: &quot;Scenario assumptions; not observed recovery rates&quot;,
+            &quot;days&quot;: &quot;Caller-configurable modeling horizon&quot;,
+            &quot;basket_proxy&quot;: &quot;Arithmetic mean of supplied positive actual variant prices&quot;
+          },
+          &quot;basket_proxy&quot;: &quot;mean_positive_catalog_variant_price&quot;,
+          &quot;recovery_is_assumed&quot;: true,
+          &quot;measured_order_data_available&quot;: false,
+          &quot;causal_uplift_claimed&quot;: false,
+          &quot;price_unit&quot;: &quot;RUB&quot;,
+          &quot;formulas&quot;: {
+            &quot;daily_failed_queries&quot;: &quot;searches_per_day * failure_rate&quot;,
+            &quot;daily_recovered_queries&quot;: &quot;daily_failed_queries * recovery_rate&quot;,
+            &quot;daily_modeled_incremental_orders&quot;: &quot;daily_recovered_queries * conversion_range&quot;,
+            &quot;daily_modeled_incremental_revenue&quot;: &quot;daily_modeled_incremental_orders * basket_proxy&quot;,
+            &quot;period&quot;: &quot;daily * days&quot;
+          }
+        },
+        &quot;prices&quot;: {
+          &quot;total_count&quot;: 136040,
+          &quot;known_count&quot;: 55771,
+          &quot;excluded_unknown_count&quot;: 80269,
+          &quot;mean&quot;: 404346.8391133385,
+          &quot;median&quot;: 63100.0,
+          &quot;basket_proxy&quot;: 404346.8391133385,
+          &quot;unavailable_reason&quot;: null
+        },
+        &quot;daily_failed_queries&quot;: 50.0,
+        &quot;scenarios&quot;: [
+          {
+            &quot;recovery_rate&quot;: 0.1,
+            &quot;daily_recovered_queries&quot;: 5.0,
+            &quot;modeled_incremental_orders&quot;: {
+              &quot;daily&quot;: {
+                &quot;low&quot;: 0.25,
+                &quot;high&quot;: 0.5
+              },
+              &quot;period&quot;: {
+                &quot;low&quot;: 7.5,
+                &quot;high&quot;: 15.0
+              }
+            },
+            &quot;modeled_incremental_revenue&quot;: {
+              &quot;daily&quot;: {
+                &quot;low&quot;: 101086.70977833463,
+                &quot;high&quot;: 202173.41955666925
+              },
+              &quot;period&quot;: {
+                &quot;low&quot;: 3032601.2933500386,
+                &quot;high&quot;: 6065202.586700077
+              }
+            },
+            &quot;unavailable_reason&quot;: null
+          },
+          {
+            &quot;recovery_rate&quot;: 0.25,
+            &quot;daily_recovered_queries&quot;: 12.5,
+            &quot;modeled_incremental_orders&quot;: {
+              &quot;daily&quot;: {
+                &quot;low&quot;: 0.625,
+                &quot;high&quot;: 1.25
+              },
+              &quot;period&quot;: {
+                &quot;low&quot;: 18.75,
+                &quot;high&quot;: 37.5
+              }
+            },
+            &quot;modeled_incremental_revenue&quot;: {
+              &quot;daily&quot;: {
+                &quot;low&quot;: 252716.77444583655,
+                &quot;high&quot;: 505433.5488916731
+              },
+              &quot;period&quot;: {
+                &quot;low&quot;: 7581503.233375097,
+                &quot;high&quot;: 15163006.466750193
+              }
+            },
+            &quot;unavailable_reason&quot;: null
+          },
+          {
+            &quot;recovery_rate&quot;: 0.5,
+            &quot;daily_recovered_queries&quot;: 25.0,
+            &quot;modeled_incremental_orders&quot;: {
+              &quot;daily&quot;: {
+                &quot;low&quot;: 1.25,
+                &quot;high&quot;: 2.5
+              },
+              &quot;period&quot;: {
+                &quot;low&quot;: 37.5,
+                &quot;high&quot;: 75.0
+              }
+            },
+            &quot;modeled_incremental_revenue&quot;: {
+              &quot;daily&quot;: {
+                &quot;low&quot;: 505433.5488916731,
+                &quot;high&quot;: 1010867.0977833462
+              },
+              &quot;period&quot;: {
+                &quot;low&quot;: 15163006.466750193,
+                &quot;high&quot;: 30326012.933500387
+              }
+            },
+            &quot;unavailable_reason&quot;: null
+          }
+        ],
+        &quot;limitations&quot;: [
+          &quot;Scenario model, not a measurement or causal revenue uplift claim.&quot;,
+          &quot;Catalogue basket proxy is not measured average order value; unknown prices excluded&quot;,
+          &quot;No order or traffic logs used; conversion and recovery are assumptions.&quot;,
+          &quot;Known catalogue prices may not represent actual baskets or license quantities.&quot;,
+          &quot;Revenue is gross modeled value, not profit; costs, taxes and repeats unmodeled.&quot;
+        ]
+      }
+    },
+    {
+      &quot;cluster_id&quot;: &quot;cluster-3&quot;,
+      &quot;source&quot;: &quot;mock&quot;,
+      &quot;assumed_share_of_failures&quot;: 0.25,
+      &quot;model&quot;: {
+        &quot;kind&quot;: &quot;financial_scenario_model&quot;,
+        &quot;assumptions&quot;: {
+          &quot;searches_per_day&quot;: 500.0,
+          &quot;failure_rate&quot;: 0.1,
+          &quot;conversion_range&quot;: [
+            0.05,
+            0.1
+          ],
+          &quot;recovery_rates&quot;: [
+            0.1,
+            0.25,
+            0.5
+          ],
+          &quot;days&quot;: 30,
+          &quot;sources&quot;: {
+            &quot;searches_per_day&quot;: &quot;SPEC §0 / F6 defaults; caller-configurable assumption&quot;,
+            &quot;failure_rate&quot;: &quot;SPEC §0 / F6 default; caller-configurable assumption&quot;,
+            &quot;conversion_range&quot;: &quot;SPEC §0 / F6 defaults; assumed for recovered searches&quot;,
+            &quot;recovery_rates&quot;: &quot;Scenario assumptions; not observed recovery rates&quot;,
+            &quot;days&quot;: &quot;Caller-configurable modeling horizon&quot;,
+            &quot;basket_proxy&quot;: &quot;Arithmetic mean of supplied positive actual variant prices&quot;
+          },
+          &quot;basket_proxy&quot;: &quot;mean_positive_catalog_variant_price&quot;,
+          &quot;recovery_is_assumed&quot;: true,
+          &quot;measured_order_data_available&quot;: false,
+          &quot;causal_uplift_claimed&quot;: false,
+          &quot;price_unit&quot;: &quot;RUB&quot;,
+          &quot;formulas&quot;: {
+            &quot;daily_failed_queries&quot;: &quot;searches_per_day * failure_rate&quot;,
+            &quot;daily_recovered_queries&quot;: &quot;daily_failed_queries * recovery_rate&quot;,
+            &quot;daily_modeled_incremental_orders&quot;: &quot;daily_recovered_queries * conversion_range&quot;,
+            &quot;daily_modeled_incremental_revenue&quot;: &quot;daily_modeled_incremental_orders * basket_proxy&quot;,
+            &quot;period&quot;: &quot;daily * days&quot;
+          }
+        },
+        &quot;prices&quot;: {
+          &quot;total_count&quot;: 136040,
+          &quot;known_count&quot;: 55771,
+          &quot;excluded_unknown_count&quot;: 80269,
+          &quot;mean&quot;: 404346.8391133385,
+          &quot;median&quot;: 63100.0,
+          &quot;basket_proxy&quot;: 404346.8391133385,
+          &quot;unavailable_reason&quot;: null
+        },
+        &quot;daily_failed_queries&quot;: 50.0,
+        &quot;scenarios&quot;: [
+          {
+            &quot;recovery_rate&quot;: 0.1,
+            &quot;daily_recovered_queries&quot;: 5.0,
+            &quot;modeled_incremental_orders&quot;: {
+              &quot;daily&quot;: {
+                &quot;low&quot;: 0.25,
+                &quot;high&quot;: 0.5
+              },
+              &quot;period&quot;: {
+                &quot;low&quot;: 7.5,
+                &quot;high&quot;: 15.0
+              }
+            },
+            &quot;modeled_incremental_revenue&quot;: {
+              &quot;daily&quot;: {
+                &quot;low&quot;: 101086.70977833463,
+                &quot;high&quot;: 202173.41955666925
+              },
+              &quot;period&quot;: {
+                &quot;low&quot;: 3032601.2933500386,
+                &quot;high&quot;: 6065202.586700077
+              }
+            },
+            &quot;unavailable_reason&quot;: null
+          },
+          {
+            &quot;recovery_rate&quot;: 0.25,
+            &quot;daily_recovered_queries&quot;: 12.5,
+            &quot;modeled_incremental_orders&quot;: {
+              &quot;daily&quot;: {
+                &quot;low&quot;: 0.625,
+                &quot;high&quot;: 1.25
+              },
+              &quot;period&quot;: {
+                &quot;low&quot;: 18.75,
+                &quot;high&quot;: 37.5
+              }
+            },
+            &quot;modeled_incremental_revenue&quot;: {
+              &quot;daily&quot;: {
+                &quot;low&quot;: 252716.77444583655,
+                &quot;high&quot;: 505433.5488916731
+              },
+              &quot;period&quot;: {
+                &quot;low&quot;: 7581503.233375097,
+                &quot;high&quot;: 15163006.466750193
+              }
+            },
+            &quot;unavailable_reason&quot;: null
+          },
+          {
+            &quot;recovery_rate&quot;: 0.5,
+            &quot;daily_recovered_queries&quot;: 25.0,
+            &quot;modeled_incremental_orders&quot;: {
+              &quot;daily&quot;: {
+                &quot;low&quot;: 1.25,
+                &quot;high&quot;: 2.5
+              },
+              &quot;period&quot;: {
+                &quot;low&quot;: 37.5,
+                &quot;high&quot;: 75.0
+              }
+            },
+            &quot;modeled_incremental_revenue&quot;: {
+              &quot;daily&quot;: {
+                &quot;low&quot;: 505433.5488916731,
+                &quot;high&quot;: 1010867.0977833462
+              },
+              &quot;period&quot;: {
+                &quot;low&quot;: 15163006.466750193,
+                &quot;high&quot;: 30326012.933500387
+              }
+            },
+            &quot;unavailable_reason&quot;: null
+          }
+        ],
+        &quot;limitations&quot;: [
+          &quot;Scenario model, not a measurement or causal revenue uplift claim.&quot;,
+          &quot;Catalogue basket proxy is not measured average order value; unknown prices excluded&quot;,
+          &quot;No order or traffic logs used; conversion and recovery are assumptions.&quot;,
+          &quot;Known catalogue prices may not represent actual baskets or license quantities.&quot;,
+          &quot;Revenue is gross modeled value, not profit; costs, taxes and repeats unmodeled.&quot;
+        ]
+      }
+    },
+    {
+      &quot;cluster_id&quot;: &quot;cluster-4&quot;,
+      &quot;source&quot;: &quot;mock&quot;,
+      &quot;assumed_share_of_failures&quot;: 0.25,
+      &quot;model&quot;: {
+        &quot;kind&quot;: &quot;financial_scenario_model&quot;,
+        &quot;assumptions&quot;: {
+          &quot;searches_per_day&quot;: 500.0,
+          &quot;failure_rate&quot;: 0.1,
+          &quot;conversion_range&quot;: [
+            0.05,
+            0.1
+          ],
+          &quot;recovery_rates&quot;: [
+            0.1,
+            0.25,
+            0.5
+          ],
+          &quot;days&quot;: 30,
+          &quot;sources&quot;: {
+            &quot;searches_per_day&quot;: &quot;SPEC §0 / F6 defaults; caller-configurable assumption&quot;,
+            &quot;failure_rate&quot;: &quot;SPEC §0 / F6 default; caller-configurable assumption&quot;,
+            &quot;conversion_range&quot;: &quot;SPEC §0 / F6 defaults; assumed for recovered searches&quot;,
+            &quot;recovery_rates&quot;: &quot;Scenario assumptions; not observed recovery rates&quot;,
+            &quot;days&quot;: &quot;Caller-configurable modeling horizon&quot;,
+            &quot;basket_proxy&quot;: &quot;Arithmetic mean of supplied positive actual variant prices&quot;
+          },
+          &quot;basket_proxy&quot;: &quot;mean_positive_catalog_variant_price&quot;,
+          &quot;recovery_is_assumed&quot;: true,
+          &quot;measured_order_data_available&quot;: false,
+          &quot;causal_uplift_claimed&quot;: false,
+          &quot;price_unit&quot;: &quot;RUB&quot;,
+          &quot;formulas&quot;: {
+            &quot;daily_failed_queries&quot;: &quot;searches_per_day * failure_rate&quot;,
+            &quot;daily_recovered_queries&quot;: &quot;daily_failed_queries * recovery_rate&quot;,
+            &quot;daily_modeled_incremental_orders&quot;: &quot;daily_recovered_queries * conversion_range&quot;,
+            &quot;daily_modeled_incremental_revenue&quot;: &quot;daily_modeled_incremental_orders * basket_proxy&quot;,
+            &quot;period&quot;: &quot;daily * days&quot;
+          }
+        },
+        &quot;prices&quot;: {
+          &quot;total_count&quot;: 136040,
+          &quot;known_count&quot;: 55771,
+          &quot;excluded_unknown_count&quot;: 80269,
+          &quot;mean&quot;: 404346.8391133385,
+          &quot;median&quot;: 63100.0,
+          &quot;basket_proxy&quot;: 404346.8391133385,
+          &quot;unavailable_reason&quot;: null
+        },
+        &quot;daily_failed_queries&quot;: 50.0,
+        &quot;scenarios&quot;: [
+          {
+            &quot;recovery_rate&quot;: 0.1,
+            &quot;daily_recovered_queries&quot;: 5.0,
+            &quot;modeled_incremental_orders&quot;: {
+              &quot;daily&quot;: {
+                &quot;low&quot;: 0.25,
+                &quot;high&quot;: 0.5
+              },
+              &quot;period&quot;: {
+                &quot;low&quot;: 7.5,
+                &quot;high&quot;: 15.0
+              }
+            },
+            &quot;modeled_incremental_revenue&quot;: {
+              &quot;daily&quot;: {
+                &quot;low&quot;: 101086.70977833463,
+                &quot;high&quot;: 202173.41955666925
+              },
+              &quot;period&quot;: {
+                &quot;low&quot;: 3032601.2933500386,
+                &quot;high&quot;: 6065202.586700077
+              }
+            },
+            &quot;unavailable_reason&quot;: null
+          },
+          {
+            &quot;recovery_rate&quot;: 0.25,
+            &quot;daily_recovered_queries&quot;: 12.5,
+            &quot;modeled_incremental_orders&quot;: {
+              &quot;daily&quot;: {
+                &quot;low&quot;: 0.625,
+                &quot;high&quot;: 1.25
+              },
+              &quot;period&quot;: {
+                &quot;low&quot;: 18.75,
+                &quot;high&quot;: 37.5
+              }
+            },
+            &quot;modeled_incremental_revenue&quot;: {
+              &quot;daily&quot;: {
+                &quot;low&quot;: 252716.77444583655,
+                &quot;high&quot;: 505433.5488916731
+              },
+              &quot;period&quot;: {
+                &quot;low&quot;: 7581503.233375097,
+                &quot;high&quot;: 15163006.466750193
+              }
+            },
+            &quot;unavailable_reason&quot;: null
+          },
+          {
+            &quot;recovery_rate&quot;: 0.5,
+            &quot;daily_recovered_queries&quot;: 25.0,
+            &quot;modeled_incremental_orders&quot;: {
+              &quot;daily&quot;: {
+                &quot;low&quot;: 1.25,
+                &quot;high&quot;: 2.5
+              },
+              &quot;period&quot;: {
+                &quot;low&quot;: 37.5,
+                &quot;high&quot;: 75.0
+              }
+            },
+            &quot;modeled_incremental_revenue&quot;: {
+              &quot;daily&quot;: {
+                &quot;low&quot;: 505433.5488916731,
+                &quot;high&quot;: 1010867.0977833462
+              },
+              &quot;period&quot;: {
+                &quot;low&quot;: 15163006.466750193,
+                &quot;high&quot;: 30326012.933500387
+              }
+            },
+            &quot;unavailable_reason&quot;: null
+          }
+        ],
+        &quot;limitations&quot;: [
+          &quot;Scenario model, not a measurement or causal revenue uplift claim.&quot;,
+          &quot;Catalogue basket proxy is not measured average order value; unknown prices excluded&quot;,
+          &quot;No order or traffic logs used; conversion and recovery are assumptions.&quot;,
+          &quot;Known catalogue prices may not represent actual baskets or license quantities.&quot;,
+          &quot;Revenue is gross modeled value, not profit; costs, taxes and repeats unmodeled.&quot;
+        ]
+      }
+    }
+  ],
+  &quot;allocation_assumption&quot;: &quot;Within each source, assume the observed failed cluster shares represent the model&#x27;s 40% failures. Sources are independent alternative scenarios: never add them. Synthetic counts are not traffic. Recovery/conversion and 500 searches/day remain assumptions. Fixing an alias is not demonstrated to recover a search or produce a sale.&quot;
+}</pre></section>
+</body></html>

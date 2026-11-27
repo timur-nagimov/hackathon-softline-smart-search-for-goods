@@ -43,3 +43,30 @@ the first attempt's screenshot hashes are historical and not a second manifest
 for the final files.
 
 The independent [buyer eligibility finding](audience-finding.md) is the new defect.
+
+Final main merge: `5788f9c` (merge commit recorded in the ledger). It includes
+T-1582 Office alternative filtering, T-1419 suggestion price precision, T-1420
+decimal savings, and T-1602 warmed catalogue-load tests. The full walk/evaluation
+remain pinned to their original revisions; `capture_post_merge.py` starts the real
+demo again to check the changed Office and suggestion flows, plus explicit
+commercial-organisation and ООО requests. The final unfiltered check is
+`check-final.log`.
+
+`reports.sh` successfully generated the evaluation, normal and mock-event analytics,
+business report and warm benchmark. Missing event files and invalid indexes now
+correctly exit 2 with a diagnostic and produce no HTML. The report capture driver
+records these absent files instead of trying to navigate to them; 20 actual report
+screens were captured, with no page exceptions or horizontal overflow. The
+published older analytics page still lacks its business section (T-1156).
+
+Current warm benchmark p95: suggest 14.998 ms, search 882.432 ms. The broader
+evaluator measured suggest 52.163 ms, engine search 5116.586 ms and HTTP search
+3769.597 ms. Loading, imports and first calls are excluded; all GC pauses remain
+included. These are loaded shared-runner measurements, not an isolated-capacity
+claim or a reason to retune frozen data.
+
+Completed evidence: 317 screenshots (125 fixture, 125 full, 47 post-merge, 20 reports),
+218 search flows, plus API edge/profile observations. All three managed demo
+processes were reaped and their ports refused connections. `verify_artifacts.py`
+checks every final screenshot hash, the 114-row ledger and the independently pinned
+feed hash. The first interrupted walk's old hashes are explicitly excluded.

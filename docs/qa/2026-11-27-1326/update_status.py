@@ -37,6 +37,8 @@ def main():
     challenge_quality = challenge["systems"]["engine"]["aggregate"]
     suggest_ms = bench["suggest"]["p95_ms"]
     search_ms = bench["search"]["p95_ms"]
+    wider_search_ms = metrics["latency"]["engine_search"]["p95_ms"]
+    http_search_ms = metrics["latency"]["route_search"]["p95_ms"]
     wider_suggest_ms = metrics["latency"]["engine_suggest"]["p95_ms"]
     build_ok = build["elapsed_seconds"] < 600 and build["peak_rss_bytes"] < 2_000_000_000
     build_evidence = (
@@ -71,8 +73,9 @@ def main():
     )
     update(
         "AC-17",
-        "broken" if search_ms >= 1000 else "missing",
+        "broken" if max(search_ms, wider_search_ms, http_search_ms) >= 1000 else "missing",
         f"E6: warmed rules search p95={search_ms:.3f}ms on shared loaded host. "
+        f"Broader evaluator={wider_search_ms:.3f}ms, HTTP={http_search_ms:.3f}ms. "
         "Served agent path remains unavailable (/agent404): T-1458/T-1459. "
         "GC performance is T-1603.",
     )
@@ -182,11 +185,41 @@ def main():
         "CLI. Missing website cache is reported unavailable; comparisons remain incomplete.",
     )
     update(
+        "F6 analytics",
+        "missing",
+        "E5/E7: fresh generated analytics has all five sections; its current website "
+        "comparison has no observations under the default cache path. The checked-in "
+        "report is older; final refresh remains T-1155/T-1156.",
+    )
+    update(
+        "AC-11",
+        "working",
+        "E1/E2/E3/E15: scripts/demo.sh serves the page, search, suggestions and the "
+        "same-query toggle. Default site cache is absent (T-1595). Historical restored-cache "
+        "toggle evidence remains explicitly historical in E9.",
+    )
+    update(
         "F7 demo",
         "broken",
         "E1/E2/E3: page/API, cards, reasons, stock labels and toggle operate. Selected "
         "category still loses scope (T-1620), long tokens overflow (T-1621), site default "
         "remains unavailable (T-1595).",
+    )
+    update(
+        "F4 recommendations",
+        "broken",
+        "E3/E15: sourced complements and alternatives operate. T-1582 is merged and "
+        "post-merge Office paraphrases no longer offer Project/Visio; caveats render. "
+        "Recommendation exclusions and selected-source certificate binding remain T-1233/T-1253. "
+        "Academic eligibility is the new E14 defect.",
+    )
+    update(
+        "F4 unavailable-product same-business-category alternatives and Astra ≥3/≥2 "
+        "categories with reason/source/date",
+        "working",
+        "E3/E15: Astra has sourced cross-category complements; post-merge Office "
+        "paraphrases offer functional suites with suitability caveats (T-1582 merged). "
+        "Buyer eligibility and source-SKU proof are separate broken obligations.",
     )
     update(
         "F5 suggestions",
@@ -230,6 +263,10 @@ def main():
 Demo check **T-1622**, 2026-11-27. Started from clean main **49c03e6** and merged
 origin/main before validation. Audited revision at publication: **{head[:12]}**.
 Normative scope: [SPEC §§0–7](../SPEC.md); appended source research is reference material.
+The complete fixture/full walks and metrics were taken before the final main merge;
+E15 rechecks the merged Office/suggestion changes through the actual demo. E10 is
+the unfiltered check on that merged branch. No earlier measurement is relabelled
+as a run of the later code revision.
 
 **working** means observed within the stated scope; **broken** means observed behavior
 contradicts the requirement; **missing** means unavailable through the product (including
@@ -295,9 +332,12 @@ establish a served user flow. |
 captures and cleanup evidence. Existing owners T-1620/T-1621 cover those defects. Historical \
 auxiliary inspector evidence is separately labelled below. |
 | E14 | [New buyer-eligibility finding](qa/2026-11-27-1326/audience-finding.md), \
-[full real HTTP source SKU responses](qa/2026-11-27-1326/audience-probes.json), \
+[real HTTP selected-SKU projections](qa/2026-11-27-1326/audience-probes.json), \
 and fixture/full own-04 screenshots: a company office task ranks an academic-only \
 Р7 licence first; an eligible legal-entity family exists. No open task covers this. |
+| E15 | [Post-merge real demo walk](qa/2026-11-27-1326/post-merge-observations.json) \
+and post-merge-*.jpg recheck Office alternatives, suitability caveats, exact suggestion \
+price labels and explicit commercial-buyer inputs after merging main 5788f9c. |
 
 ## Every normative requirement
 """
@@ -316,16 +356,19 @@ and fixture/full own-04 screenshots: a company office task ranks an academic-onl
 - T-1565 adjusts suggestion precedence; clicking a category still loses its scope
   (T-1620), and long unbroken queries still overflow (T-1621).
 - T-1589 shows one stock status for the selected SKU; T-1584 improves money text.
-  Broader precision and exact selected-price display remain T-1615/T-1614/T-1419.
+  Broader precision and exact selected-price display remain T-1615/T-1614.
 - T-1588 excludes optional bundle roles the buyer already owns or does not want.
   This remains library behavior until T-1457/T-1458 expose the agent flow.
+- Final merge 5788f9c includes T-1582 Office-suite alternative filtering, T-1419
+  exact ordinary suggestion prices, T-1420 decimal savings, and T-1602 bounded
+  warmed catalogue tests. E15 rechecks changed served flows; E10 validates all tests.
 
 Open-task coverage: parser/negation T-1436; version T-1578; disjunction T-1579;
 category vocabulary T-1581; spelling T-1558; replacements T-1549; hardware model
 families T-1244/T-1617/T-1618 and vendor hardware T-1559; base SKU T-1515;
 licence evidence T-1350/T-1357/T-1397/T-1408/T-1415/T-1417/T-1434/T-1435;
-recommendation exclusions T-1233 and source binding T-1253; Office alternatives
-T-1582; raw labels T-1583; event logging T-1221; baseline T-1595/T-1398;
+recommendation exclusions T-1233 and source binding T-1253; raw labels T-1583;
+event logging T-1221; baseline T-1595/T-1398;
 catalogue label T-1291; content proposals T-1585; suggestions T-1564/T-1600;
 paste T-1575; category selection T-1620; wrapping T-1621; unknown-platform
 verifier T-1625; challenge intent T-1626; final reports/pitch T-1155/T-1156/T-1157;
@@ -335,9 +378,9 @@ These remain recorded as broken/missing where appropriate, but are excluded from
 new DEFECT lines because they already have open owners.
 
 DEFECT: Business office requests rank an academic-only licence as suitable. Start
-the documented demo, search «офис для небольшой компании на 7 пользователей»;
+the documented demo, search «офис для коммерческой организации на 7 пользователей»;
 first result is group:222293, selected SKU267744, relevant:true, source parameter
-«Тип организации: Академическая». The available legal-entity family ranks below it.
+«Тип организации: Академическая». A legal-entity family exists below it.
 Also reproduces for «офис на 10 человек на линуксе»; see E14. Buyer eligibility
 is neither retained nor checked. No open task covers this condition.
 """

@@ -1,0 +1,39 @@
+{
+  "fixture": {
+    "screens": 125,
+    "flows": 97,
+    "server_reaped": true,
+    "listener_connect_errno": 61,
+    "page_errors": []
+  },
+  "full": {
+    "screens": 125,
+    "flows": 97,
+    "server_reaped": true,
+    "listener_connect_errno": 61,
+    "page_errors": []
+  },
+  "post-merge": {
+    "screens": 47,
+    "flows": 24,
+    "server_reaped": true,
+    "listener_connect_errno": 61,
+    "page_errors": []
+  },
+  "reports": {
+    "screens": 20,
+    "errors": []
+  },
+  "ledger": {
+    "working": 65,
+    "broken": 29,
+    "missing": 20,
+    "rows": 114
+  },
+  "feed": {
+    "sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+    "independently_expected": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+    "expected_source": "docs/data-handoff.md",
+    "regular_consumer_owned_file": true
+  }
+}

@@ -42,6 +42,7 @@ PAGES = [
 
 def main():
     report = []
+    unavailable = []
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(
             headless=True,
@@ -75,6 +76,11 @@ def main():
             )
 
         for name, path, anchors in PAGES:
+            if not path.is_file():
+                unavailable.append(
+                    {"name": name, "reason": "CLI emitted a diagnostic; no HTML file produced."}
+                )
+                continue
             page.set_viewport_size({"width": 1280, "height": 900})
             page.goto(path.as_uri())
             capture(
@@ -97,7 +103,12 @@ def main():
             capture(f"{name}-mobile")
         browser.close()
     (HERE / "report-observations.json").write_text(
-        json.dumps({"screens": report, "page_errors": errors}, ensure_ascii=False, indent=1) + "\n"
+        json.dumps(
+            {"screens": report, "page_errors": errors, "unavailable_files": unavailable},
+            ensure_ascii=False,
+            indent=1,
+        )
+        + "\n"
     )
     print(
         json.dumps(

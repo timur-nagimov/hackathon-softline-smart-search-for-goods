@@ -2,7 +2,7 @@
 
 Reproduction from the documented demo, on both the fixture and full catalogue:
 
-1. Search `офис для небольшой компании на 7 пользователей`.
+1. Search `офис для коммерческой организации на 7 пользователей`.
 2. The first result is `«Р7-Офис» для высших образовательных учреждений`,
    `product_key=group:222293`, selected SKU `267744`, section `По намерению`,
    `relevant=true`.
@@ -15,6 +15,12 @@ Reproduction from the documented demo, on both the fixture and full catalogue:
 `офис для бизнеса` includes it in the top four. The control
 `Р7-Офис для юридических лиц` returns the legal-entity family first, so a suitable
 family is present in this catalogue.
+
+The explicit commercial-organisation query and `офис для ООО на 7 пользователей`
+were rechecked after the final main merge in the
+[post-merge real browser walk](post-merge-observations.json), with own-01/own-02
+screenshots. The earlier fixture/full walk used
+`офис для небольшой компании на 7 пользователей` and produced the same first SKU.
 
 See [real HTTP response projections](audience-probes.json), [probe output](audience-probes.log),
 the fixture `own-04` and full `own-04` screenshots, and the `task-01` screenshots.

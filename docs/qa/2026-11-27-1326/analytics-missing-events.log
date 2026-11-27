@@ -1,0 +1,6 @@
+usage: python -m search.analytics [-h] [--index INDEX] [--metrics METRICS]
+                                  [--output OUTPUT] [--events EVENTS]
+                                  [--knowledge KNOWLEDGE]
+                                  [--source-population {unspecified,stratified_fixture,full_catalog,synthetic}]
+python -m search.analytics: error: --events docs/qa/2026-11-27-1326/no-such-events.jsonl: expected an existing JSONL file, not a missing path or directory. Label synthetic events context.source='fixture' or 'mock'.
+exit=2 seconds=1

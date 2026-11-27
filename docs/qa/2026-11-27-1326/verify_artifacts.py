@@ -15,7 +15,7 @@ def digest(path):
 
 def main():
     reports = {}
-    for scope in ("fixture", "full"):
+    for scope in ("fixture", "full", "post-merge"):
         report = json.loads((HERE / f"{scope}-observations.json").read_text())
         assert report["server_reaped"] and report["listener_connect_errno"] != 0
         assert not report["page_errors"]

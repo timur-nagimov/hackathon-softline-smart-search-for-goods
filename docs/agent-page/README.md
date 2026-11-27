@@ -57,6 +57,7 @@ not calculate or substitute a modeled uncached estimate. Hosting costs are exclu
 
 ```sh
 uv run --offline --no-sync pytest -n 0 tests/test_agent_routes.py
+uv run --offline --no-sync pytest -n 0 tests/test_agent_architecture_doc.py tests/test_agent_architecture_contracts.py
 bash scripts/check.sh
 ```
 
@@ -91,3 +92,12 @@ category and can return Office candidates with unknown OS metadata after the Ast
 answer. This is visible in the evidence and was reported to the lead in #6427 for
 the parser/loop owners; this page renders the returned result without altering it.
 Unknown checks remain explicit in each card and the trace.
+
+Validation refreshed on 2026-11-27 after recovering the prior merge and merging
+`origin/main` at `2d09da8`: the 11 route/DOM tests and 13 architecture tests passed
+in 14.93 s. The full `bash scripts/check.sh` passed Ruff and all 8,678 tests in
+574.81 s. A fresh Chromium run using the installed headless-shell build 1248
+passed the three viewport flows above and regenerated both screenshots. Additional
+real HTTP queries (`сервер`, `офис на 23 пользователя`, `антивирус не Kaspersky`)
+each returned four distinct families without questions; telemetry counted exactly
+three observations. These checks used the fixture catalogue and no live provider.

@@ -4,13 +4,16 @@ import json
 import subprocess
 import sys
 from datetime import UTC, datetime
+from pathlib import Path
 
 import pytest
 import yaml
 
-from search.agent.business import PROPOSAL, build_report, main, render_html
+from search.agent.business import PROPOSAL, _match, _vocabulary, build_report, main, render_html
 from search.effect import catalogue_effect_scenarios
 from search.events import append_event, build_event
+from search.feed import parse_feed
+from search.knowledge import load_knowledge
 from search.models import Product, Variant
 
 
@@ -215,3 +218,110 @@ def test_cli_refuses_to_overwrite_event_evidence(tmp_path, catalogue, capsys):
     assert caught.value.code == 2
     assert "Input and output paths" in capsys.readouterr().err
     assert path.read_bytes() == original
+
+
+@pytest.mark.parametrize("family", ["entra", "astra"])
+def test_a3_committed_family_records_resolve_through_real_cli(tmp_path, family):
+    if family == "entra":
+        products = [Product("group:entra", "Microsoft Entra ID P1", vendor="Microsoft")]
+        queries = ["Azure AD", "Azure Active Directory", "Microsoft Entra ID P1"]
+        expected = {"group:entra"}
+        target = "family:Microsoft Entra ID"
+    else:
+        products = parse_feed(Path(__file__).parent / "fixtures/feed_sample.xml")
+        queries = ["astra linux", "астра линукс", "астра-линукс"]
+        expected = {"group:121231"}
+        target = "family:Astra Linux"
+    records = [row for row in load_knowledge() if row["target"] == target]
+    assert records and all("product_keys" not in row for row in records)
+    path, index, out = [tmp_path / name for name in ("events.jsonl", "products.json", "out")]
+    for query in queries:
+        record(path, query)
+    index.write_text(json.dumps([p.to_dict() for p in products]), encoding="utf-8")
+    result = subprocess.run(
+        [sys.executable, "-m", "search.agent.business", "--events", str(path),
+         "--index", str(index), "--out", str(out)], capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+    report = json.loads((out / "business_agents.json").read_text())
+    clusters = report["analyst"]["clusters"]
+    assert len(clusters) == 1 and clusters[0]["count"] == 3
+    assert set(clusters[0]["normalized_identity"]) == expected
+    assert report["content_manager"]["catalogue_gaps"] == []
+    proposals = report["content_manager"]["alias_proposals"]
+    assert {p["query_term"] for p in proposals} == set(queries)
+    for proposal in proposals:
+        assert proposal["status"] == PROPOSAL and proposal["rationale"]
+        assert set(proposal["target_product_keys"]) == expected
+    sourced = [proof for proposal in proposals for proof in proposal["evidence"]
+               if proof.get("to") == target]
+    assert sourced
+    assert all(proof["scope"] and proof["evidence_status"] and proof["date"]
+               for proof in sourced)
+    assert 'id="analyst"' in (out / "business_agents.html").read_text()
+
+
+def test_a3_family_membership_excludes_mentions_support_and_unrelated_editions(tmp_path):
+    products = [
+        Product("group:basic", "Microsoft 365 Business Basic", "Microsoft"),
+        Product("group:standard", "Microsoft 365 Business Standard", "Microsoft"),
+        Product("group:mention", "Connector for Microsoft Entra ID", "Other"),
+        Product("group:support", "Microsoft Entra ID support", "Microsoft"),
+        Product("group:lookalike", "Microsoft Entra IDentity", "Microsoft"),
+    ]
+    vocabulary = _vocabulary(products, "knowledge")
+    assert "azuread" not in vocabulary and "azureactivedirectory" not in vocabulary
+    match = _match("Office 365 Business Essentials", vocabulary)
+    assert match["target_product_keys"] == ["group:basic"]
+    assert match["evidence"][0]["relation"] == "former_name"
+    path = tmp_path / "events.jsonl"
+    record(path, "Azure AD")
+    report = build_report(path, products)
+    assert report["content_manager"]["alias_proposals"] == []
+    assert len(report["content_manager"]["catalogue_gaps"]) == 1
+
+
+def test_a3_former_names_preserve_literal_identity_and_do_not_expand_other_plans():
+    products = [Product("group:entra", "Microsoft Entra ID P1", "Microsoft")]
+    vocabulary = _vocabulary(products, "knowledge")
+    assert _match("Azure AD B2C", vocabulary) is None
+    assert _match("Azure AD", vocabulary)["target_product_keys"] == ["group:entra"]
+    products.append(Product("group:old", "Azure AD", "Microsoft"))
+    assert _match("Azure AD", _vocabulary(products, "knowledge"))[
+        "target_product_keys"] == ["group:old"]
+    # A successor relationship is not an identity alias.
+    assert _match("Kaspersky Internet Security", _vocabulary(
+        [Product("group:new", "Kaspersky Standard")], "knowledge")) is None
+
+
+def test_family_explicit_keys_only_narrow_actual_membership(tmp_path):
+    knowledge = tmp_path / "knowledge"
+    knowledge.mkdir()
+    row = next(row for row in load_knowledge() if row["source"] == "Azure AD")
+    row["product_keys"] = ["group:p1", "group:unrelated", "group:missing"]
+    (knowledge / "aliases.yaml").write_text(yaml.safe_dump(
+        {"schema_version": 1, "entries": [row]}), encoding="utf-8")
+    products = [Product("group:p1", "Microsoft Entra ID P1"),
+                Product("group:p2", "Microsoft Entra ID P2"),
+                Product("group:unrelated", "Unrelated product")]
+    match = _match("Azure AD", _vocabulary(products, knowledge))
+    assert match["target_product_keys"] == ["group:p1"]
+    assert match["evidence"][0]["scope"] == row["scope"]
+    assert match["evidence"][0]["to"] == row["target"]
+
+
+@pytest.mark.parametrize(("query", "title"), [
+    ("Azure AD B2C", "Microsoft Entra ID P1"),
+    ("Office 365 Business Essentials", "Microsoft 365 Business Standard"),
+    ("Azure AD", "Connector for Microsoft Entra ID"),
+])
+def test_a3_cli_does_not_invent_scoped_family_members(tmp_path, query, title):
+    path, index, out = [tmp_path / name for name in ("events.jsonl", "products.json", "out")]
+    record(path, query)
+    index.write_text(json.dumps([Product("group:other", title).to_dict()]))
+    result = subprocess.run(
+        [sys.executable, "-m", "search.agent.business", "--events", str(path),
+         "--index", str(index), "--out", str(out)], capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+    report = json.loads((out / "business_agents.json").read_text())
+    assert report["content_manager"]["alias_proposals"] == []
+    assert len(report["content_manager"]["catalogue_gaps"]) == 1

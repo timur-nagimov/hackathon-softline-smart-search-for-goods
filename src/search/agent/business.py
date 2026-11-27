@@ -19,6 +19,7 @@ from search.effect import catalogue_effect_scenarios, effect_scenarios
 from search.event_analytics import load_events
 from search.knowledge import evidence, load_knowledge
 from search.normalize import compact
+from search.understand import _family_member
 
 PROPOSAL = "proposal, needs human check"
 SECTIONS = {
@@ -45,6 +46,7 @@ def _vocabulary(products, knowledge_dir):
             terms[term]["evidence"].append({"label": label, **proof})
 
     keys = {p.product_key for p in products}
+    catalogue_names = {compact(p.name) for p in products}
     for product in products:
         add(product.name, [product.product_key], {"source": "catalogue title"})
         add(product.vendor, [product.product_key], {"source": "catalogue vendor"})
@@ -57,7 +59,16 @@ def _vocabulary(products, knowledge_dir):
             resolved = {p.product_key for p in products
                         if compact(p.vendor) == compact(target[7:])}
         elif target.startswith("family:"):
-            resolved = set(row.get("product_keys", [])) & keys
+            resolved = {p.product_key for p in products if _family_member(p, target[7:])}
+            if "product_keys" in row:
+                resolved &= set(row["product_keys"])
+            # The canonical family spelling and its sourced aliases share the
+            # same identity, even when catalogue titles append edition labels.
+            if compact(target[7:]) not in catalogue_names:
+                add(target[7:], resolved, evidence(row))
+        # Surviving literal catalogue identities outrank historical renames.
+        if compact(row["source"]) in catalogue_names:
+            continue
         add(row["source"], resolved, evidence(row))
     return dict(terms)
 
@@ -66,13 +77,18 @@ def _match(query, vocabulary):
     term = compact(query)
     if not term or not vocabulary:
         return None
+    # Historical names are directed whole identities, not fuzzy prefixes for
+    # other plans (e.g. Azure AD B2C). Keep the committed scope in the evidence.
+    choices = sorted(label for label, entry in vocabulary.items()
+                     if label == term or any(proof.get("relation") != "former_name"
+                                             for proof in entry["evidence"]))
     # Full-string similarity avoids promoting a short shared token to an identity.
-    best = process.extractOne(term, sorted(vocabulary), scorer=fuzz.ratio, score_cutoff=72)
+    best = process.extractOne(term, choices, scorer=fuzz.ratio, score_cutoff=72)
     method = "full_string_ratio"
     if best is None and len(term) >= 10:
         # Feed titles often append long edition names. A qualified query can be a
         # fuzzy prefix of one, but short generic words must not unlock this path.
-        choices = sorted(label for label in vocabulary if len(label) >= len(term))
+        choices = [label for label in choices if len(label) >= len(term)]
         best = process.extractOne(term, choices, scorer=fuzz.partial_ratio, score_cutoff=90)
         method = "qualified_query_partial_ratio"
     if best is None:

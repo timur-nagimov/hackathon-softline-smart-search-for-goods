@@ -1399,7 +1399,8 @@ def _disjunction(
             # another condition there makes it a condition of this choice.
             if set(normalize(outside).split()) - _STOP:
                 continue
-            count = _constraints(normalize(match[0]))
+            count = {key: value for key, value in _constraints(normalize(match[0])).items()
+                     if key in {"users", "devices"}}
             if any(key in shared_counts and shared_counts[key] != value
                    for key, value in count.items()):
                 return None

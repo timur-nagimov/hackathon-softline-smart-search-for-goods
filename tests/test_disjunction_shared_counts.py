@@ -97,6 +97,7 @@ def test_a2_vendor_choices_preserve_users_and_report_real_capacity_conflicts(cli
     ("Для 12 устройств нужны AnyDesk или TeamViewer", {"devices": 12}),
     ("AnyDesk / TeamViewer на 6 компьютеров", {"devices": 6}),
     ("For 9 devices AnyDesk or TeamViewer", {"devices": 9}),
+    ("AnyDesk or TeamViewer for 2024 users", {"users": 2024}),
     ("На 8 пользователей AnyDesk или TeamViewer для 12 устройств",
      {"users": 8, "devices": 12}),
 ])

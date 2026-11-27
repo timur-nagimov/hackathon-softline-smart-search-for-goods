@@ -202,16 +202,34 @@ def _run_diagnostic_suite(suite, marker):
     return result
 
 
-def test_failure_diagnostics_are_ignored_and_replaced_per_run(tmp_path):
+@pytest.mark.parametrize("foreign_git_environment", [False, True])
+def test_failure_diagnostics_are_ignored_and_replaced_per_run(
+    tmp_path, monkeypatch, foreign_git_environment,
+):
+    if foreign_git_environment:
+        monkeypatch.setenv("GIT_DIR", str(tmp_path / "foreign-repository"))
+        monkeypatch.setenv("GIT_WORK_TREE", str(tmp_path / "foreign-worktree"))
+        monkeypatch.setenv("GIT_INDEX_FILE", str(tmp_path / "foreign-index"))
+    # A runner may itself use a temporary index or worktree. This checkout's
+    # cleanliness must be measured with its own Git state and ignore rules.
+    git_env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    git_env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+
+    def git(*args):
+        result = subprocess.run(
+            ["git", *args], cwd=suite, env=git_env, capture_output=True,
+        )
+        assert result.returncode == 0, result.stderr.decode(errors="replace")
+        return result.stdout
+
     suite = _diagnostic_suite(tmp_path)
     for args in (["init", "-q"], ["add", "."]):
-        subprocess.run(["git", *args], cwd=suite, check=True, capture_output=True)
-    subprocess.run(
-        ["git", "-c", "user.name=Fixture Test", "-c", "user.email=fixture@example.invalid",
-         "-c", "commit.gpgsign=false", "commit", "-qm", "Track mini suite"],
-        cwd=suite, check=True, capture_output=True,
+        git(*args)
+    git(
+        "-c", "user.name=Fixture Test", "-c", "user.email=fixture@example.invalid",
+        "-c", "commit.gpgsign=false", "commit", "-qm", "Track mini suite",
     )
-    baseline = subprocess.check_output(["git", "status", "--porcelain"], cwd=suite)
+    baseline = git("status", "--porcelain")
     assert baseline == b""
     log = suite / "data/check-diagnostics/archive-fixture-subprocess-failure.log"
     for marker in ("first diagnostic run", "second diagnostic run"):
@@ -221,9 +239,8 @@ def test_failure_diagnostics_are_ignored_and_replaced_per_run(tmp_path):
         assert marker in content
         assert content.count("tests/test_diagnostic.py::test_failing_lifecycle:") == 1
         assert len(content) < 2000
-        assert subprocess.check_output(["git", "status", "--porcelain"], cwd=suite) == baseline
-        subprocess.run(["git", "check-ignore", str(log)], cwd=suite, check=True,
-                       capture_output=True)
+        assert git("status", "--porcelain") == baseline
+        git("check-ignore", str(log))
     assert "first diagnostic run" not in content
     # A successful run clears an earlier failure as well.
     (suite / "tests/test_diagnostic.py").write_text("def test_pass():\n    pass\n")

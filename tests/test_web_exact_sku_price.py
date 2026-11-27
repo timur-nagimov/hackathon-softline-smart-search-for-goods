@@ -107,8 +107,15 @@ def test_a1_exact_selected_price_on_initial_render_and_sku_switch(amount, curren
         assert Decimal(digits.replace(" ", "").replace(",", ".")) == Decimal(str(card["price"]))
 
 
-def test_a1_computed_savings_keep_two_decimals_without_subtraction_artifacts():
-    rendered, card = render_price(19.8, "CHF", oldprice=19.9)
+@pytest.mark.parametrize("amount,oldprice,currency,expected_price,expected_saving", [
+    (19.8, 19.9, "CHF", "19,8 CHF", "Прежняя цена: 19,9 CHF · Экономия: 0,1 CHF"),
+    (3100, 4200, "RUR", "3 100 ₽", "Прежняя цена: 4 200 ₽ · Экономия: 1 100 ₽"),
+    (731.125, 800, "CHF", "731,125 CHF", "Прежняя цена: 800 CHF · Экономия: 68,88 CHF"),
+])
+def test_a1_computed_savings_preserve_existing_format(
+    amount, oldprice, currency, expected_price, expected_saving,
+):
+    rendered, card = render_price(amount, currency, oldprice=oldprice)
     assert card["badges"][0]["evidence_status"] == "feed"
-    assert rendered["initial"] == "19,8 CHF"
-    assert rendered["savings"] == ["Прежняя цена: 19,9 CHF · Экономия: 0,10 CHF"]
+    assert rendered["initial"] == expected_price
+    assert rendered["savings"] == [expected_saving]

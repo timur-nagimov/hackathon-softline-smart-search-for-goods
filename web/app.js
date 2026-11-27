@@ -39,7 +39,7 @@
     ? `${new Intl.NumberFormat('ru-RU', options).format(value)} ${['RUR', 'RUB'].includes(currency) ? '₽' : currency}`
     : 'Цена по запросу';
   // Preserve source JSON numbers, including tiny/large amounts without exponents.
-  // Computed savings use two decimal places to hide subtraction artifacts.
+  // Computed savings keep the existing two-fractional-digit rounding limit.
   const skuPrice = (value, currency) => price(value, currency, {maximumSignificantDigits: 17});
   const absentNotes = new Set(['', '-', '–', '—', 'n/a', 'другое или отсутствует',
     'не определено', 'не определен', 'не определена', 'не указано']);
@@ -234,7 +234,7 @@
       const c = badge.conditions;
       if (badge.evidence_status === 'feed' && c && Number.isFinite(c.price)
           && Number.isFinite(c.oldprice) && c.oldprice > c.price && c.price > 0) {
-        badgeNode.append(el('span', `Прежняя цена: ${skuPrice(c.oldprice, currency)} · Экономия: ${price(c.oldprice - c.price, currency, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`, 'saving'));
+        badgeNode.append(el('span', `Прежняя цена: ${skuPrice(c.oldprice, currency)} · Экономия: ${price(c.oldprice - c.price, currency)}`, 'saving'));
       }
       evidence(badgeNode, badge); target.append(badgeNode); return badgeNode;
     }

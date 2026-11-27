@@ -119,3 +119,16 @@ including generic public errors and recovery after a transient raw-file read fai
 One unfiltered `bash scripts/check.sh` at `fd8042f` passed Ruff and all 5,686 tests in
 456.96 seconds, with three upstream Starlette/httpx deprecation warnings. Runtime and
 test files remained unchanged during the check; this verification record was added afterward.
+
+## Non-200 extension verification (2026-11-27, T-1493)
+
+At merged runtime/test revision `3ada564` (main `b6e8d23`), one unfiltered
+`bash scripts/check.sh` passed Ruff and all 7,168 tests in 346.13 seconds, with
+three upstream Starlette/httpx deprecation warnings. The authorized provenance module
+passed 180 cases; the focused importer/baseline/cache/public-error/API/evaluation run
+passed 435 cases before the main merge. Controls include original synthetic
+403/429/503 bodies with product links, captcha and empty-result markers, HTTP 200
+success/captcha behavior, status boundaries, promotion attempts, missing/malformed
+authorization, and byte/query/URL tampering. Every failure remains unavailable through
+the real replay/evaluation/API entry points. No acquisition was performed. Only this
+documentation record was added after the full check.

@@ -221,3 +221,31 @@ def test_http_search_context_and_explicit_variant_selection(backend, direct_sele
             "product_key": products[1].product_key, "sku": unsupported.sku, "q": query,
         }).status_code == 404
     assert products == before
+
+
+@pytest.mark.parametrize(("fields", "expected_linux"), [
+    (("Windows; Linux не поддерживается",), "conflict"),
+    (("Windows; Unsupported: Linux",), "conflict"),
+    (("Windows; Исключен Linux",), "conflict"),
+    (("Windows", "Linux?"), "unknown"),
+    (("Windows", "Linux", "Linux support is unconfirmed"), "unknown"),
+    (("Windows", "Linux compatibility pending"), "unknown"),
+])
+def test_http_search_same_sku_preserves_source_and_platform_polarity(
+    backend, fields, expected_linux
+):
+    products = catalogue(fields)
+    before = deepcopy(products)
+    selected = products[0].variants[0]
+    index = backend(products)
+    app = create_app(index_dir=index) if index else create_app(products=products)
+    with TestClient(app) as client:
+        for platform, expected in (("Linux", expected_linux), ("Windows", "match")):
+            response = client.get("/search", params={"q": f"антивирус на {platform}"})
+            assert response.status_code == 200
+            result = response.json()
+            assert result["understanding"]["constraints"]["os"] == [platform]
+            card = target_card(result)
+            assert card["constraint_status"]["os"] == expected
+            assert_bound(card, selected)
+    assert products == before

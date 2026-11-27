@@ -70,6 +70,28 @@ _PRODUCER = re.compile(r"(?<!powered )\bby\b")
 _JUDGE_FIELDS = ("product_key", "title", "vendor", "category", "section", "role_hint", "checks")
 
 
+_GENERIC_UPSELL = "Может понадобиться для задачи; совместимость требует проверки."
+_KIT_SECTION = "Готовый комплект"
+
+
+def _sourced_upsell(item: dict) -> list[str]:
+    """The rules' sourced reason, caveat, source and date of an ordinary upsell, else []."""
+    reason = str(item.get("reason") or "").strip()
+    if (
+        item.get("role_hint") != "upsell"
+        or item.get("section") == _KIT_SECTION
+        or item.get("relation") not in {"complements", "compatible_with"}
+        or not reason
+    ):
+        return []
+    lines = [reason]
+    if item.get("source"):
+        lines.append("Источник: " + str(item["source"]))
+    if item.get("date"):
+        lines.append("Проверено: " + str(item["date"]))
+    return lines
+
+
 def _category(item: dict) -> str:
     value = item.get("category", item.get("category_path", ""))
     return " ".join(str(part) for part in value) if isinstance(value, list) else str(value or "")
@@ -655,9 +677,11 @@ def verify(
             {
                 "exact": "Совпадение по семейству или категории запроса.",
                 "analog": "Альтернатива: проверьте пригодность для вашей задачи.",
-                "upsell": "Может понадобиться для задачи; совместимость требует проверки.",
+                "upsell": _GENERIC_UPSELL,
             }[role]
         ]
+        if role == "upsell":
+            reasons[:1] = _sourced_upsell(item) or reasons
         unknown = [_LABELS.get(name, name) for name, value in checks.items() if value == "unknown"]
         if unknown:
             reasons.append("Не проверены условия: " + ", ".join(unknown) + ".")

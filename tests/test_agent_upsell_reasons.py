@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from search.agent import loop
+from search.agent import loop, verify
 from search.agent.contracts import AgentCard
 from search.agent.tools import CatalogTools
 from search.build import build_index
@@ -33,7 +33,7 @@ def test_a1_agent_upsell_matches_rules_recommendation(world, query, sku):
     ).to_dict()
     cards = [c for c in result["cards"] if c["selected_sku"] == sku]
     assert cards and cards[0]["role"] == "upsell"
-    assert loop._GENERIC_UPSELL not in cards[0]["reasons"]
+    assert verify._GENERIC_UPSELL not in cards[0]["reasons"]
     text = " ".join(cards[0]["reasons"])
     anchors = [
         c["product_key"] for c in CatalogTools(products, index_dir=index).search_catalog(
@@ -48,17 +48,24 @@ def test_a1_agent_upsell_matches_rules_recommendation(world, query, sku):
     assert "Проверено: " + str(rec["date"]) in text
 
 
+def _item(**extra):
+    return {"product_key": "k", "title": "T", "role_hint": "upsell", **extra}
+
+
 def test_a2_sourced_record_replaces_only_the_generic_line():
-    card = AgentCard(
-        "k", "upsell", "T", reasons=[loop._GENERIC_UPSELL, "Не проверены условия: версия."]
-    )
-    loop._sourced_upsell(
-        card, {"source": "https://x.test", "date": "2026-01-02"}, "Причина. Осторожно."
-    )
-    assert card.reasons == [
-        "Причина. Осторожно.", "Источник: https://x.test", "Проверено: 2026-01-02",
-        "Не проверены условия: версия.",
-    ]
+    lines = verify._sourced_upsell(_item(
+        reason="Причина. Осторожно.", relation="complements",
+        source="https://x.test", date="2026-01-02"))
+    assert lines == ["Причина. Осторожно.", "Источник: https://x.test", "Проверено: 2026-01-02"]
+
+
+@pytest.mark.parametrize("extra", [
+    {"relation": "analog"}, {"relation": None}, {"section": "Готовый комплект"},
+    {"role_hint": "analog"}, {"reason": ""},
+])
+def test_a2_unsourced_or_kit_items_keep_generic(extra):
+    base = {"reason": "R", "relation": "complements", **extra}
+    assert verify._sourced_upsell(_item(**base)) == []
 
 
 def test_a2_upsell_without_record_keeps_generic_caveat(world):

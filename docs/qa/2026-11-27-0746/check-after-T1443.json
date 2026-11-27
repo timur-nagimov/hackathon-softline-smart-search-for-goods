@@ -1,0 +1,60 @@
+{
+  "command": "bash scripts/check.sh",
+  "runs": 1,
+  "filtered": false,
+  "head": "1234d3639acd78099f8ed857842c9d382631e190",
+  "origin_main": "71407ba (Merge T-1443)",
+  "start_utc": "2026-11-27T08:36:53Z",
+  "end_utc": "2026-11-27T08:46:50Z",
+  "exit_code": 0,
+  "ruff": "All checks passed!",
+  "workers": 3,
+  "collected": 5271,
+  "passed": 5271,
+  "warnings": 3,
+  "pytest_seconds": 591.5,
+  "wall_seconds": 597.0,
+  "hub_timeout_seconds": 600,
+  "margin_seconds": 3.0,
+  "t1443_reported_wall_seconds": 259.27,
+  "archive_test_seconds": 460.07,
+  "t1443_archive_test_seconds": 162.74,
+  "slowest_5": [
+    {
+      "seconds": 460.07,
+      "phase": "call",
+      "test": "tests/test_evidence_gzip_portability.py::test_original_complete_pair_retains_exact_historical_hashes"
+    },
+    {
+      "seconds": 106.74,
+      "phase": "call",
+      "test": "tests/test_recommend_alternative_terms.py::test_a3_review_pair_reconstructs_both_complete_artifacts"
+    },
+    {
+      "seconds": 98.84,
+      "phase": "call",
+      "test": "tests/test_ranking_properties.py::test_all_corpus_and_seeded_random_queries_have_four_honest_cards"
+    },
+    {
+      "seconds": 23.3,
+      "phase": "setup",
+      "test": "tests/test_negation_punctuation_retention.py::test_a1_complete_retained_official_evaluations_and_source_controls"
+    },
+    {
+      "seconds": 21.41,
+      "phase": "call",
+      "test": "tests/test_optical_evidence_retention.py::test_original_capture_is_complete_and_byte_exact"
+    }
+  ],
+  "load_average_sampled_after_run": [
+    13.03,
+    23.77,
+    18.37
+  ],
+  "machine": {
+    "logical_cpus": 12,
+    "memory_bytes": 38654705664,
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.15.0"
+  }
+}

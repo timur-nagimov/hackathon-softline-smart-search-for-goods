@@ -1,128 +1,180 @@
 # Agent versus rules evaluation
 
-Provider: **openai_record**. Git: `a2439e2f1d82ad2acc480f544c0a9ee7987e78a2`.
+Provider: **openai_record**. Git: `fdadf0f662e72bb8c7fa368278430d56114943f0`.
 Verified full catalogue: **True**.
+Timing order: alternating: odd queries agent/rules, even queries rules/agent.
+Intent mapping: `{"category_and_comparison": "hardware_category for hardware; else software_category", "vendor_only_product": "vendor if vendors_include nonempty and family/category empty", "nonsense": "unknown", "other": "unchanged; mapping is prediction-only, independent of expected labels"}`.
+Main dev sampling, when requested, is recorded in provenance with the exact selected IDs. The frozen challenge source has test rows only; diagnostic examples come from dev, never relabelled challenge rows.
 
 Reproduce:
 
 ```sh
-uv run --offline --no-sync python -m search.agent.evaluate --index data/index --feed data/feed.xml --split all --main-split test --final --out reports/agent_metrics
+uv run --offline --no-sync python -m search.agent.evaluate --index data/index --feed data/feed.xml --split all --main-dev-per-phenomenon 3 --final --out reports/agent_metrics
 ```
 
 | Dataset/split | System | N | Hit@1 | Recall@4 | Intent | Unsuitable | Unknown top4 |
 |---|---|---:|---:|---:|---:|---:|---:|
-| main/test | agent | 169 | 0.6946107784431138 | 0.6946107784431138 | 0.7988165680473372 | n/a | n/a |
+| main/dev | agent | 51 | 0.5833333333333334 | 0.5833333333333334 | 0.8431372549019608 | n/a | n/a |
+| main/dev | rules | 51 | 0.9166666666666666 | 0.9375 | 0.7450980392156863 | n/a | n/a |
+| main/test | agent | 169 | 0.688622754491018 | 0.688622754491018 | 0.7988165680473372 | n/a | n/a |
 | main/test | rules | 169 | 0.9760479041916168 | 0.9760479041916168 | 0.9704142011834319 | n/a | n/a |
-| challenge/test | agent | 70 | 0.6612903225806451 | 0.6935483870967742 | 0.7857142857142857 | n/a | n/a |
-| challenge/test | rules | 70 | 0.9032258064516129 | 0.9032258064516129 | 0.8857142857142857 | n/a | n/a |
-| b2b/dev | agent | 25 | 0.3 | 0.3 | 0.68 | 40 | 42 |
-| b2b/dev | rules | 25 | 0.15 | 0.35 | 0.2 | 77 | 89 |
-| b2b/test | agent | 35 | 0.2413793103448276 | 0.3103448275862069 | 0.6571428571428571 | 55 | 63 |
-| b2b/test | rules | 35 | 0.20689655172413793 | 0.2413793103448276 | 0.2 | 114 | 124 |
+| challenge/test | agent | 70 | 0.6774193548387096 | 0.7258064516129032 | 0.8 | n/a | n/a |
+| challenge/test | rules | 70 | 0.9193548387096774 | 0.9193548387096774 | 0.9 | n/a | n/a |
+| b2b/dev | agent | 25 | 0.3 | 0.3 | 0.92 | 57 | 57 |
+| b2b/dev | rules | 25 | 0.2 | 0.4 | 0.24 | 77 | 88 |
+| b2b/test | agent | 35 | 0.27586206896551724 | 0.3448275862068966 | 0.7714285714285715 | 52 | 68 |
+| b2b/test | rules | 35 | 0.2413793103448276 | 0.27586206896551724 | 0.22857142857142856 | 112 | 123 |
 
 B2B label metrics are lower bounds; unknown labels receive no credit.
 
-B2B dev paired comparison: `{"metric": "suitable exact-or-analog success@4 on displayed cards", "population": 25, "shared_judged_population": 11, "shared_judged_ids": ["b2b-008", "b2b-013", "b2b-016", "b2b-017", "b2b-020", "b2b-026", "b2b-031", "b2b-043", "b2b-048", "b2b-055", "b2b-059"], "shared_judged_coverage": 0.44, "agent_shared_accuracy": 0.36363636363636365, "rules_shared_accuracy": 0.2727272727272727, "agent_minus_rules_lower": -0.24, "agent_minus_rules_upper": 0.52, "status": "indeterminate"}`.
+B2B dev paired comparison: `{"metric": "suitable exact-or-analog success@4 on displayed cards", "population": 25, "shared_judged_population": 8, "shared_judged_ids": ["b2b-008", "b2b-016", "b2b-017", "b2b-020", "b2b-026", "b2b-031", "b2b-055", "b2b-059"], "shared_judged_coverage": 0.32, "agent_shared_accuracy": 0.5, "rules_shared_accuracy": 0.375, "agent_minus_rules_lower": -0.28, "agent_minus_rules_upper": 0.56, "status": "indeterminate"}`.
 
-agent B2B coverage/shortages: `{"queries": 25, "displayed_top4_cards": 63, "unsuitable_count": 40, "conflicting_cards": 36, "unknown_requirement_cards": 20, "violations_by_rule": {"base_licence": 21, "excluded_vendor": 1, "edition:Special Edition": 3, "edition:workstation": 1, "version:5.0": 2, "duration_months": 4, "license_type": 5, "devices": 9, "users": 7, "platform:Linux": 8, "product_type": 5, "platform:Astra Linux": 4, "absent_exact_claim": 2, "analog_disclosure": 2}, "unlabelled_top4": 42, "unjudged_top1": 5, "judgment_coverage_top4": 0.3333333333333333, "judgment_coverage_top1": 0.8, "displayed_hit_at_1_lower": 0.12, "displayed_hit_at_1_upper": 0.32, "suitable_success_at_4_lower": 0.2, "suitable_success_at_4_upper": 0.64, "analog_success_at_4": 0.0, "shortage_queries": 23, "four_distinct_verified_rate": 0.08}`.
+agent B2B coverage/shortages: `{"queries": 25, "displayed_top4_cards": 81, "unsuitable_count": 57, "conflicting_cards": 52, "unknown_requirement_cards": 22, "violations_by_rule": {"base_licence": 28, "excluded_vendor": 1, "edition:Special Edition": 3, "product_type": 11, "edition:EPP": 3, "edition:workstation": 1, "version:5.0": 2, "duration_months": 7, "license_type": 5, "devices": 9, "users": 8, "platform:Linux": 8, "platform:Astra Linux": 4, "absent_exact_claim": 5, "analog_disclosure": 4}, "unlabelled_top4": 57, "unjudged_top1": 2, "judgment_coverage_top4": 0.2962962962962963, "judgment_coverage_top1": 0.92, "displayed_hit_at_1_lower": 0.16, "displayed_hit_at_1_upper": 0.24, "suitable_success_at_4_lower": 0.2, "suitable_success_at_4_upper": 0.68, "analog_success_at_4": 0.0, "shortage_queries": 24, "four_distinct_verified_rate": 0.04, "comparison_pairs": {"queries": 5, "judged_pairs": 4, "unknown_pairs": 1, "both_named_families_shown": 2, "both_named_families_sku_verified": 2}}`.
 
-rules B2B coverage/shortages: `{"queries": 25, "displayed_top4_cards": 100, "unsuitable_count": 77, "conflicting_cards": 70, "unknown_requirement_cards": 35, "violations_by_rule": {"base_licence": 64, "product_type": 6, "edition:Special Edition": 3, "edition:EPP": 4, "edition:workstation": 4, "version:5.0": 8, "duration_months": 15, "license_type": 8, "devices": 12, "users": 8, "platform:Linux": 8, "platform:Astra Linux": 4, "analog_disclosure": 1}, "unlabelled_top4": 89, "unjudged_top1": 7, "judgment_coverage_top4": 0.11, "judgment_coverage_top1": 0.72, "displayed_hit_at_1_lower": 0.04, "displayed_hit_at_1_upper": 0.32, "suitable_success_at_4_lower": 0.12, "suitable_success_at_4_upper": 0.44, "analog_success_at_4": 0.0, "shortage_queries": 21, "four_distinct_verified_rate": 0.16}`.
+rules B2B coverage/shortages: `{"queries": 25, "displayed_top4_cards": 100, "unsuitable_count": 77, "conflicting_cards": 68, "unknown_requirement_cards": 34, "violations_by_rule": {"base_licence": 62, "product_type": 6, "edition:Special Edition": 3, "edition:EPP": 3, "edition:workstation": 4, "version:5.0": 8, "duration_months": 15, "license_type": 8, "devices": 12, "users": 8, "platform:Linux": 8, "platform:Astra Linux": 4, "analog_disclosure": 1}, "unlabelled_top4": 88, "unjudged_top1": 7, "judgment_coverage_top4": 0.12, "judgment_coverage_top1": 0.72, "displayed_hit_at_1_lower": 0.04, "displayed_hit_at_1_upper": 0.32, "suitable_success_at_4_lower": 0.12, "suitable_success_at_4_upper": 0.48, "analog_success_at_4": 0.0, "shortage_queries": 21, "four_distinct_verified_rate": 0.16, "comparison_pairs": {"queries": 5, "judged_pairs": 4, "unknown_pairs": 1, "both_named_families_shown": 1, "both_named_families_sku_verified": 1}}`.
 
-B2B test paired comparison: `{"metric": "suitable exact-or-analog success@4 on displayed cards", "population": 35, "shared_judged_population": 22, "shared_judged_ids": ["b2b-002", "b2b-003", "b2b-004", "b2b-006", "b2b-007", "b2b-009", "b2b-010", "b2b-014", "b2b-015", "b2b-018", "b2b-021", "b2b-025", "b2b-029", "b2b-030", "b2b-038", "b2b-039", "b2b-040", "b2b-042", "b2b-052", "b2b-053", "b2b-057", "b2b-058"], "shared_judged_coverage": 0.6285714285714286, "agent_shared_accuracy": 0.45454545454545453, "rules_shared_accuracy": 0.13636363636363635, "agent_minus_rules_lower": -0.05714285714285714, "agent_minus_rules_upper": 0.5142857142857142, "status": "indeterminate"}`.
+B2B test paired comparison: `{"metric": "suitable exact-or-analog success@4 on displayed cards", "population": 35, "shared_judged_population": 21, "shared_judged_ids": ["b2b-002", "b2b-003", "b2b-004", "b2b-006", "b2b-007", "b2b-009", "b2b-011", "b2b-014", "b2b-015", "b2b-018", "b2b-021", "b2b-025", "b2b-029", "b2b-038", "b2b-039", "b2b-040", "b2b-042", "b2b-052", "b2b-053", "b2b-057", "b2b-058"], "shared_judged_coverage": 0.6, "agent_shared_accuracy": 0.5714285714285714, "rules_shared_accuracy": 0.23809523809523808, "agent_minus_rules_lower": -0.05714285714285714, "agent_minus_rules_upper": 0.5428571428571428, "status": "indeterminate"}`.
 
-agent B2B coverage/shortages: `{"queries": 35, "displayed_top4_cards": 95, "unsuitable_count": 55, "conflicting_cards": 44, "unknown_requirement_cards": 16, "violations_by_rule": {"product_type": 13, "excluded_vendor": 1, "excluded_product_key": 3, "base_licence": 21, "complete_server": 6, "license_type": 7, "version:2019": 3, "edition:Home and Business": 3, "version:2024": 2, "users": 2, "platform:Linux": 2, "absent_exact_claim": 6, "analog_disclosure": 4, "edition:server": 2, "version:4.0": 1}, "unlabelled_top4": 63, "unjudged_top1": 7, "judgment_coverage_top4": 0.3368421052631579, "judgment_coverage_top1": 0.8, "displayed_hit_at_1_lower": 0.11428571428571428, "displayed_hit_at_1_upper": 0.3142857142857143, "suitable_success_at_4_lower": 0.2857142857142857, "suitable_success_at_4_upper": 0.6285714285714286, "analog_success_at_4": 0.02857142857142857, "shortage_queries": 34, "four_distinct_verified_rate": 0.02857142857142857}`.
+agent B2B coverage/shortages: `{"queries": 35, "displayed_top4_cards": 100, "unsuitable_count": 52, "conflicting_cards": 39, "unknown_requirement_cards": 19, "violations_by_rule": {"product_type": 13, "excluded_vendor": 1, "excluded_product_key": 3, "complete_server": 6, "license_type": 8, "base_licence": 19, "version:2019": 1, "edition:Home and Business": 3, "version:2024": 2, "users": 2, "platform:Linux": 2, "absent_exact_claim": 6, "analog_disclosure": 3, "edition:server": 2, "version:4.0": 1}, "unlabelled_top4": 68, "unjudged_top1": 7, "judgment_coverage_top4": 0.32, "judgment_coverage_top1": 0.8, "displayed_hit_at_1_lower": 0.2, "displayed_hit_at_1_upper": 0.4, "suitable_success_at_4_lower": 0.34285714285714286, "suitable_success_at_4_upper": 0.6857142857142857, "analog_success_at_4": 0.02857142857142857, "shortage_queries": 33, "four_distinct_verified_rate": 0.05714285714285714, "comparison_pairs": {"queries": 5, "judged_pairs": 3, "unknown_pairs": 2, "both_named_families_shown": 1, "both_named_families_sku_verified": 1}}`.
 
-rules B2B coverage/shortages: `{"queries": 35, "displayed_top4_cards": 140, "unsuitable_count": 114, "conflicting_cards": 105, "unknown_requirement_cards": 21, "violations_by_rule": {"product_type": 27, "base_licence": 73, "excluded_product_key": 2, "license_type": 13, "version:2019": 1, "complete_server": 4, "distinct_family": 1, "edition:Home and Business": 3, "version:2024": 2, "duration_months": 4, "users": 4, "platform:Linux": 3, "analog_disclosure": 5, "edition:server": 4, "version:4.0": 4}, "unlabelled_top4": 124, "unjudged_top1": 5, "judgment_coverage_top4": 0.11428571428571428, "judgment_coverage_top1": 0.8571428571428571, "displayed_hit_at_1_lower": 0.08571428571428572, "displayed_hit_at_1_upper": 0.22857142857142856, "suitable_success_at_4_lower": 0.11428571428571428, "suitable_success_at_4_upper": 0.34285714285714286, "analog_success_at_4": 0.0, "shortage_queries": 32, "four_distinct_verified_rate": 0.08571428571428572}`.
+rules B2B coverage/shortages: `{"queries": 35, "displayed_top4_cards": 140, "unsuitable_count": 112, "conflicting_cards": 103, "unknown_requirement_cards": 21, "violations_by_rule": {"product_type": 27, "base_licence": 71, "excluded_product_key": 2, "license_type": 13, "version:2019": 1, "complete_server": 4, "distinct_family": 1, "edition:Home and Business": 3, "version:2024": 2, "duration_months": 4, "users": 4, "platform:Linux": 3, "analog_disclosure": 5, "edition:server": 4, "version:4.0": 4}, "unlabelled_top4": 123, "unjudged_top1": 5, "judgment_coverage_top4": 0.12142857142857143, "judgment_coverage_top1": 0.8571428571428571, "displayed_hit_at_1_lower": 0.11428571428571428, "displayed_hit_at_1_upper": 0.2571428571428571, "suitable_success_at_4_lower": 0.14285714285714285, "suitable_success_at_4_upper": 0.4, "analog_success_at_4": 0.0, "shortage_queries": 32, "four_distinct_verified_rate": 0.08571428571428572, "comparison_pairs": {"queries": 5, "judged_pairs": 3, "unknown_pairs": 2, "both_named_families_shown": 0, "both_named_families_sku_verified": 0}}`.
 
 ## Targets
 
 | Target | Status | Measured |
 |---|---|---|
-| main_test_agent_hit_at_1 | fail | 0.6946107784431138 |
-| main_test_agent_recall_at_4 | fail | 0.6946107784431138 |
-| challenge_agent_intent_accuracy | fail | 0.7857142857142857 |
+| main_test_agent_hit_at_1 | fail | 0.688622754491018 |
+| main_test_agent_recall_at_4 | fail | 0.688622754491018 |
+| challenge_agent_intent_accuracy | fail | 0.8 |
 | main_test_rules_hit_at_1 | pass | 0.9760479041916168 |
 | main_test_rules_recall_at_4 | pass | 0.9760479041916168 |
-| challenge_rules_intent_accuracy | fail | 0.8857142857142857 |
+| challenge_rules_intent_accuracy | pass | 0.9 |
 | b2b_dev_agent_better_than_rules | indeterminate | suitable exact-or-analog success@4 on displayed cards |
-| b2b_dev_agent_unsuitable_zero | fail | 40 |
+| b2b_dev_agent_unsuitable_zero | fail | 57 |
 | b2b_dev_rules_unsuitable_zero | fail | 77 |
 | b2b_test_agent_better_than_rules | indeterminate | suitable exact-or-analog success@4 on displayed cards |
-| b2b_test_agent_unsuitable_zero | fail | 55 |
-| b2b_test_rules_unsuitable_zero | fail | 114 |
-| agent_fast_path_max_ms | fail | 5237.288916003308 |
-| agent_agent_path_p95_ms | fail | 9459.856665998814 |
-| rules_fast_path_max_ms | fail | 13761.431040999014 |
+| b2b_test_agent_unsuitable_zero | fail | 52 |
+| b2b_test_rules_unsuitable_zero | fail | 112 |
+| agent_fast_path_max_ms | fail | 6563.889416996972 |
+| agent_agent_path_p95_ms | fail | 7107.254791990272 |
+| rules_fast_path_max_ms | fail | 8005.136625011801 |
 | rules_agent_path_p95_ms | unavailable | None |
 
 ## Latency and economics
 
-main/test/agent: `{"queries": 169, "fast_path_share": 0.6035502958579881, "fast_path": {"samples": 102, "p50_ms": 597.148417000426, "p95_ms": 2263.016167009482, "max_ms": 5237.288916003308}, "agent_path": {"samples": 67, "p50_ms": 3264.790125002037, "p95_ms": 4604.101916003856, "max_ms": 5338.25595799135}, "llm_calls": 66, "prompt_tokens": 193527, "completion_tokens": 7399, "cost_rub": 160.7408, "cache_hits": 0, "cost_per_query_rub": 0.9511289940828402, "observed_provider_latency_metadata": {"samples": 66, "p50_ms": 1958.7401659955503, "p95_ms": 2490.165833994979, "max_ms": 2759.2854170070495}, "provider_errors": 6, "successful_provider_responses": 66, "uncached_provider_responses": 66, "recorded_usage_cost_rub": 160.7408, "recorded_usage_cost_per_query_rub": 0.9511289940828402, "token_prices_configured": true}`.
+main/dev/agent: `{"queries": 51, "fast_path_share": 0.37254901960784315, "fast_path": {"samples": 19, "p50_ms": 645.0048749975394, "p95_ms": 6563.889416996972, "max_ms": 6563.889416996972}, "agent_path": {"samples": 32, "p50_ms": 3596.0800830071094, "p95_ms": 4643.7381249998, "max_ms": 4743.337749998318}, "llm_calls": 33, "prompt_tokens": 96625, "completion_tokens": 3735, "cost_rub": 80.288, "cache_hits": 0, "cost_per_query_rub": 1.5742745098039215, "observed_provider_latency_metadata": {"samples": 33, "p50_ms": 1875.7555000047432, "p95_ms": 2255.8137500018347, "max_ms": 2281.195999996271}, "provider_errors": 5, "successful_provider_responses": 33, "uncached_provider_responses": 33, "recorded_usage_cost_rub": 80.288, "recorded_usage_cost_per_query_rub": 1.5742745098039215, "token_prices_configured": true}`.
 
-main/test/rules: `{"queries": 169, "fast_path_share": 1.0, "fast_path": {"samples": 169, "p50_ms": 319.4246250059223, "p95_ms": 1050.671125005465, "max_ms": 5054.211333001149}, "agent_path": {"samples": 0, "p50_ms": null, "p95_ms": null, "max_ms": null}, "llm_calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "cost_rub": 0, "cache_hits": 0, "cost_per_query_rub": 0.0, "observed_provider_latency_metadata": {"samples": 0, "p50_ms": null, "p95_ms": null, "max_ms": null}, "provider_errors": 0, "successful_provider_responses": 0, "uncached_provider_responses": 0, "recorded_usage_cost_rub": 0, "recorded_usage_cost_per_query_rub": 0.0, "token_prices_configured": true}`.
+main/dev/rules: `{"queries": 51, "fast_path_share": 1.0, "fast_path": {"samples": 51, "p50_ms": 401.4951249992009, "p95_ms": 884.6200830012094, "max_ms": 955.8964169991668}, "agent_path": {"samples": 0, "p50_ms": null, "p95_ms": null, "max_ms": null}, "llm_calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "cost_rub": 0, "cache_hits": 0, "cost_per_query_rub": 0.0, "observed_provider_latency_metadata": {"samples": 0, "p50_ms": null, "p95_ms": null, "max_ms": null}, "provider_errors": 0, "successful_provider_responses": 0, "uncached_provider_responses": 0, "recorded_usage_cost_rub": 0, "recorded_usage_cost_per_query_rub": 0.0, "token_prices_configured": true}`.
 
-challenge/test/agent: `{"queries": 70, "fast_path_share": 0.05714285714285714, "fast_path": {"samples": 4, "p50_ms": 1047.2466249921126, "p95_ms": 1766.871749990969, "max_ms": 1766.871749990969}, "agent_path": {"samples": 66, "p50_ms": 4420.941624994157, "p95_ms": 22704.70000000205, "max_ms": 31255.340167001123}, "llm_calls": 51, "prompt_tokens": 153678, "completion_tokens": 6598, "cost_rub": 128.2208, "cache_hits": 0, "cost_per_query_rub": 1.8317257142857142, "observed_provider_latency_metadata": {"samples": 51, "p50_ms": 2132.5716669962276, "p95_ms": 2702.1372500021243, "max_ms": 2894.3113329878543}, "provider_errors": 11, "successful_provider_responses": 51, "uncached_provider_responses": 51, "recorded_usage_cost_rub": 128.2208, "recorded_usage_cost_per_query_rub": 1.8317257142857142, "token_prices_configured": true}`.
+main/test/agent: `{"queries": 169, "fast_path_share": 0.6035502958579881, "fast_path": {"samples": 102, "p50_ms": 546.9330839987379, "p95_ms": 1566.0404999944149, "max_ms": 3969.6752080053557}, "agent_path": {"samples": 67, "p50_ms": 3200.430958997458, "p95_ms": 4622.611625003628, "max_ms": 5819.687583993073}, "llm_calls": 69, "prompt_tokens": 202549, "completion_tokens": 7724, "cost_rub": 168.2184, "cache_hits": 0, "cost_per_query_rub": 0.9953751479289941, "observed_provider_latency_metadata": {"samples": 69, "p50_ms": 1895.0648329919204, "p95_ms": 2355.1502080081264, "max_ms": 2773.9140829944517}, "provider_errors": 1, "successful_provider_responses": 69, "uncached_provider_responses": 69, "recorded_usage_cost_rub": 168.2184, "recorded_usage_cost_per_query_rub": 0.9953751479289941, "token_prices_configured": true}`.
 
-challenge/test/rules: `{"queries": 70, "fast_path_share": 1.0, "fast_path": {"samples": 70, "p50_ms": 657.2238329972606, "p95_ms": 9772.48712501023, "max_ms": 13761.431040999014}, "agent_path": {"samples": 0, "p50_ms": null, "p95_ms": null, "max_ms": null}, "llm_calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "cost_rub": 0, "cache_hits": 0, "cost_per_query_rub": 0.0, "observed_provider_latency_metadata": {"samples": 0, "p50_ms": null, "p95_ms": null, "max_ms": null}, "provider_errors": 0, "successful_provider_responses": 0, "uncached_provider_responses": 0, "recorded_usage_cost_rub": 0, "recorded_usage_cost_per_query_rub": 0.0, "token_prices_configured": true}`.
+main/test/rules: `{"queries": 169, "fast_path_share": 1.0, "fast_path": {"samples": 169, "p50_ms": 379.9646249972284, "p95_ms": 1806.5480830118759, "max_ms": 3298.303500007023}, "agent_path": {"samples": 0, "p50_ms": null, "p95_ms": null, "max_ms": null}, "llm_calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "cost_rub": 0, "cache_hits": 0, "cost_per_query_rub": 0.0, "observed_provider_latency_metadata": {"samples": 0, "p50_ms": null, "p95_ms": null, "max_ms": null}, "provider_errors": 0, "successful_provider_responses": 0, "uncached_provider_responses": 0, "recorded_usage_cost_rub": 0, "recorded_usage_cost_per_query_rub": 0.0, "token_prices_configured": true}`.
 
-b2b/dev/agent: `{"queries": 25, "fast_path_share": 0.0, "fast_path": {"samples": 0, "p50_ms": null, "p95_ms": null, "max_ms": null}, "agent_path": {"samples": 25, "p50_ms": 4216.632583003957, "p95_ms": 6334.4755839934805, "max_ms": 9803.961375000654}, "llm_calls": 22, "prompt_tokens": 66233, "completion_tokens": 2762, "cost_rub": 50.1888, "cache_hits": 2, "cost_per_query_rub": 2.007552, "observed_provider_latency_metadata": {"samples": 22, "p50_ms": 1955.4547500010813, "p95_ms": 2216.5010000026086, "max_ms": 2384.740541994688}, "provider_errors": 3, "successful_provider_responses": 22, "uncached_provider_responses": 20, "recorded_usage_cost_rub": 55.196, "recorded_usage_cost_per_query_rub": 2.20784, "token_prices_configured": true}`.
+challenge/test/agent: `{"queries": 70, "fast_path_share": 0.05714285714285714, "fast_path": {"samples": 4, "p50_ms": 413.4851250128122, "p95_ms": 896.0187079937896, "max_ms": 896.0187079937896}, "agent_path": {"samples": 66, "p50_ms": 3914.0844170033233, "p95_ms": 10272.888207997312, "max_ms": 12820.554332996835}, "llm_calls": 60, "prompt_tokens": 180791, "completion_tokens": 7778, "cost_rub": 150.8552, "cache_hits": 0, "cost_per_query_rub": 2.1550742857142855, "observed_provider_latency_metadata": {"samples": 60, "p50_ms": 1929.6652079938212, "p95_ms": 2270.3277909895405, "max_ms": 2490.5640840006527}, "provider_errors": 2, "successful_provider_responses": 60, "uncached_provider_responses": 60, "recorded_usage_cost_rub": 150.8552, "recorded_usage_cost_per_query_rub": 2.1550742857142855, "token_prices_configured": true}`.
 
-b2b/dev/rules: `{"queries": 25, "fast_path_share": 1.0, "fast_path": {"samples": 25, "p50_ms": 813.699042002554, "p95_ms": 4989.685542008374, "max_ms": 4998.860332998447}, "agent_path": {"samples": 0, "p50_ms": null, "p95_ms": null, "max_ms": null}, "llm_calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "cost_rub": 0, "cache_hits": 0, "cost_per_query_rub": 0.0, "observed_provider_latency_metadata": {"samples": 0, "p50_ms": null, "p95_ms": null, "max_ms": null}, "provider_errors": 0, "successful_provider_responses": 0, "uncached_provider_responses": 0, "recorded_usage_cost_rub": 0, "recorded_usage_cost_per_query_rub": 0.0, "token_prices_configured": true}`.
+challenge/test/rules: `{"queries": 70, "fast_path_share": 1.0, "fast_path": {"samples": 70, "p50_ms": 491.8002920021536, "p95_ms": 5285.8010420022765, "max_ms": 5735.0302080012625}, "agent_path": {"samples": 0, "p50_ms": null, "p95_ms": null, "max_ms": null}, "llm_calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "cost_rub": 0, "cache_hits": 0, "cost_per_query_rub": 0.0, "observed_provider_latency_metadata": {"samples": 0, "p50_ms": null, "p95_ms": null, "max_ms": null}, "provider_errors": 0, "successful_provider_responses": 0, "uncached_provider_responses": 0, "recorded_usage_cost_rub": 0, "recorded_usage_cost_per_query_rub": 0.0, "token_prices_configured": true}`.
 
-b2b/test/agent: `{"queries": 35, "fast_path_share": 0.02857142857142857, "fast_path": {"samples": 1, "p50_ms": 2256.701374994009, "p95_ms": 2256.701374994009, "max_ms": 2256.701374994009}, "agent_path": {"samples": 34, "p50_ms": 3899.705667005037, "p95_ms": 14036.174667009618, "max_ms": 14642.812208010582}, "llm_calls": 24, "prompt_tokens": 72249, "completion_tokens": 2972, "cost_rub": 60.1768, "cache_hits": 0, "cost_per_query_rub": 1.719337142857143, "observed_provider_latency_metadata": {"samples": 24, "p50_ms": 1879.4584999996005, "p95_ms": 2353.200999990804, "max_ms": 2679.9598750076257}, "provider_errors": 5, "successful_provider_responses": 24, "uncached_provider_responses": 24, "recorded_usage_cost_rub": 60.1768, "recorded_usage_cost_per_query_rub": 1.719337142857143, "token_prices_configured": true}`.
+b2b/dev/agent: `{"queries": 25, "fast_path_share": 0.0, "fast_path": {"samples": 0, "p50_ms": null, "p95_ms": null, "max_ms": null}, "agent_path": {"samples": 25, "p50_ms": 3894.226666991017, "p95_ms": 5741.678542006412, "max_ms": 6642.627666005865}, "llm_calls": 26, "prompt_tokens": 70370, "completion_tokens": 3073, "cost_rub": 53.7472, "cache_hits": 2, "cost_per_query_rub": 2.149888, "observed_provider_latency_metadata": {"samples": 26, "p50_ms": 1793.169124997803, "p95_ms": 2036.8927500094287, "max_ms": 2111.653790998389}, "provider_errors": 1, "successful_provider_responses": 26, "uncached_provider_responses": 24, "recorded_usage_cost_rub": 58.754400000000004, "recorded_usage_cost_per_query_rub": 2.3501760000000003, "token_prices_configured": true}`.
 
-b2b/test/rules: `{"queries": 35, "fast_path_share": 1.0, "fast_path": {"samples": 35, "p50_ms": 593.1711250013905, "p95_ms": 7095.008000003872, "max_ms": 7352.876750010182}, "agent_path": {"samples": 0, "p50_ms": null, "p95_ms": null, "max_ms": null}, "llm_calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "cost_rub": 0, "cache_hits": 0, "cost_per_query_rub": 0.0, "observed_provider_latency_metadata": {"samples": 0, "p50_ms": null, "p95_ms": null, "max_ms": null}, "provider_errors": 0, "successful_provider_responses": 0, "uncached_provider_responses": 0, "recorded_usage_cost_rub": 0, "recorded_usage_cost_per_query_rub": 0.0, "token_prices_configured": true}`.
+b2b/dev/rules: `{"queries": 25, "fast_path_share": 1.0, "fast_path": {"samples": 25, "p50_ms": 593.5874169954332, "p95_ms": 6669.522915995913, "max_ms": 8005.136625011801}, "agent_path": {"samples": 0, "p50_ms": null, "p95_ms": null, "max_ms": null}, "llm_calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "cost_rub": 0, "cache_hits": 0, "cost_per_query_rub": 0.0, "observed_provider_latency_metadata": {"samples": 0, "p50_ms": null, "p95_ms": null, "max_ms": null}, "provider_errors": 0, "successful_provider_responses": 0, "uncached_provider_responses": 0, "recorded_usage_cost_rub": 0, "recorded_usage_cost_per_query_rub": 0.0, "token_prices_configured": true}`.
+
+b2b/test/agent: `{"queries": 35, "fast_path_share": 0.02857142857142857, "fast_path": {"samples": 1, "p50_ms": 1112.5452919950476, "p95_ms": 1112.5452919950476, "max_ms": 1112.5452919950476}, "agent_path": {"samples": 34, "p50_ms": 3849.3258329981472, "p95_ms": 7611.197707999963, "max_ms": 7800.544792000437}, "llm_calls": 24, "prompt_tokens": 72243, "completion_tokens": 2969, "cost_rub": 60.1696, "cache_hits": 0, "cost_per_query_rub": 1.7191314285714288, "observed_provider_latency_metadata": {"samples": 24, "p50_ms": 1813.6953329958487, "p95_ms": 1916.9629170064582, "max_ms": 1960.9744589979528}, "provider_errors": 10, "successful_provider_responses": 24, "uncached_provider_responses": 24, "recorded_usage_cost_rub": 60.1696, "recorded_usage_cost_per_query_rub": 1.7191314285714288, "token_prices_configured": true}`.
+
+b2b/test/rules: `{"queries": 35, "fast_path_share": 1.0, "fast_path": {"samples": 35, "p50_ms": 472.18770800100174, "p95_ms": 3888.956250011688, "max_ms": 3949.787000005017}, "agent_path": {"samples": 0, "p50_ms": null, "p95_ms": null, "max_ms": null}, "llm_calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "cost_rub": 0, "cache_hits": 0, "cost_per_query_rub": 0.0, "observed_provider_latency_metadata": {"samples": 0, "p50_ms": null, "p95_ms": null, "max_ms": null}, "provider_errors": 0, "successful_provider_responses": 0, "uncached_provider_responses": 0, "recorded_usage_cost_rub": 0, "recorded_usage_cost_per_query_rub": 0.0, "token_prices_configured": true}`.
 
 ## Reproducible dev shortfalls (never tuning examples from test)
 
-- b2b/agent/b2b-001: антивирус кроме Kaspersky — base_licence; search.agent.verify/tools: enforce SKU guards.
-- b2b/agent/b2b-008: не TeamViewer нужен удалённый доступ — base_licence, excluded_vendor; search.agent.verify/tools: enforce SKU guards.
-- b2b/agent/b2b-012: satra linux special edition — base_licence, edition:Special Edition; search.agent.verify/tools: enforce SKU guards.
-- b2b/agent/b2b-013: макс патрол epp — base_licence; search.agent.verify/tools: enforce SKU guards.
-- b2b/agent/b2b-016: КриптоПро CSP 5.0 новая лицензия на рабочее место — edition:workstation, version:5.0; search.agent.verify/tools: enforce SKU guards.
-- b2b/agent/b2b-017: КриптоПро CSP 5.0 продление на год — duration_months, license_type, version:5.0; search.agent.verify/tools: enforce SKU guards.
-- b2b/agent/b2b-019: Касперский small office новая лицензия на 10 ПК на год — base_licence, devices, license_type; search.agent.verify/tools: enforce SKU guards.
-- b2b/agent/b2b-020: Dr.Web для 10 компьютеров на два года продление — devices, duration_months; search.agent.verify/tools: enforce SKU guards.
-- b2b/agent/b2b-023: Р7 офис для Linux на 20 сотрудников на год — duration_months, platform:Linux, product_type, users; search.agent.verify/tools: enforce SKU guards.
-- b2b/agent/b2b-026: нужно защитить 10 ПК на Astra — base_licence, devices, platform:Astra Linux; search.agent.verify/tools: enforce SKU guards.
-- b2b/agent/b2b-027: офис на 10 человек на линуксе — base_licence, platform:Linux, product_type, users; search.agent.verify/tools: enforce SKU guards.
-- b2b/agent/b2b-031: нужны видеовстречи для компании — product_type; search.agent.verify/tools: enforce SKU guards.
-- b2b/agent/b2b-032: ищем уязвимости в корпоративной сети — product_type; search.agent.verify/tools: enforce SKU guards.
-- b2b/agent/b2b-034: перевести рабочие станции с Windows на российскую ОС — base_licence; search.agent.verify/tools: enforce SKU guards.
-- b2b/agent/b2b-036: хранить резервные копии на отдельном устройстве — label/intent miss; search.agent.parse/loop: inspect dev intent and family retrieval.
-- b2b/agent/b2b-043: Astra Linux Special Edition 2099 чем заменить — base_licence; search.agent.verify/tools: enforce SKU guards.
-- b2b/agent/b2b-048: МойОфис 2099 что купить вместо него — label/intent miss; search.agent.parse/loop: inspect dev intent and family retrieval.
-- b2b/agent/b2b-050: ContentReader PDF 2099 нужен аналог для OCR — absent_exact_claim, analog_disclosure, base_licence; search.agent.verify/tools: enforce SKU guards.
-- b2b/agent/b2b-051: сравнить МойОфис и Р7 для компании — base_licence; search.agent.verify/tools: enforce SKU guards.
-- b2b/agent/b2b-054: Касперский или Dr.Web для защиты офиса — label/intent miss; search.agent.parse/loop: inspect dev intent and family retrieval.
-- b2b/agent/b2b-055: Office 2024 или Microsoft 365 для бизнеса — label/intent miss; search.agent.parse/loop: inspect dev intent and family retrieval.
-- b2b/agent/b2b-056: Кибер Бэкап или Veeam для резервного копирования — base_licence; search.agent.verify/tools: enforce SKU guards.
-- b2b/agent/b2b-059: RMS или RuDesktop для администраторов — label/intent miss; search.agent.parse/loop: inspect dev intent and family retrieval.
-- b2b/rules/b2b-001: антивирус кроме Kaspersky — base_licence; search.rank/understand: enforce SKU guards; retrieve family.
-- b2b/rules/b2b-008: не TeamViewer нужен удалённый доступ — product_type; search.rank/understand: enforce SKU guards; retrieve family.
-- b2b/rules/b2b-012: satra linux special edition — base_licence, edition:Special Edition; search.rank/understand: enforce SKU guards; retrieve family.
-- b2b/rules/b2b-013: макс патрол epp — base_licence, edition:EPP; search.rank/understand: enforce SKU guards; retrieve family.
-- b2b/rules/b2b-016: КриптоПро CSP 5.0 новая лицензия на рабочее место — base_licence, edition:workstation, version:5.0; search.rank/understand: enforce SKU guards; retrieve family.
-- b2b/rules/b2b-017: КриптоПро CSP 5.0 продление на год — base_licence, duration_months, license_type, version:5.0; search.rank/understand: enforce SKU guards; retrieve family.
-- b2b/rules/b2b-019: Касперский small office новая лицензия на 10 ПК на год — devices, duration_months; search.rank/understand: enforce SKU guards; retrieve family.
-- b2b/rules/b2b-020: Dr.Web для 10 компьютеров на два года продление — base_licence, devices, duration_months, license_type; search.rank/understand: enforce SKU guards; retrieve family.
-- b2b/rules/b2b-023: Р7 офис для Linux на 20 сотрудников на год — base_licence, duration_months, platform:Linux, users; search.rank/understand: enforce SKU guards; retrieve family.
-- b2b/rules/b2b-026: нужно защитить 10 ПК на Astra — base_licence, devices, platform:Astra Linux; search.rank/understand: enforce SKU guards; retrieve family.
-- b2b/rules/b2b-027: офис на 10 человек на линуксе — base_licence, platform:Linux, users; search.rank/understand: enforce SKU guards; retrieve family.
-- b2b/rules/b2b-031: нужны видеовстречи для компании — base_licence; search.rank/understand: enforce SKU guards; retrieve family.
-- b2b/rules/b2b-032: ищем уязвимости в корпоративной сети — product_type; search.rank/understand: enforce SKU guards; retrieve family.
-- b2b/rules/b2b-034: перевести рабочие станции с Windows на российскую ОС — base_licence; search.rank/understand: enforce SKU guards; retrieve family.
-- b2b/rules/b2b-036: хранить резервные копии на отдельном устройстве — label/intent miss; search.rank/understand: enforce SKU guards; retrieve family.
-- b2b/rules/b2b-043: Astra Linux Special Edition 2099 чем заменить — base_licence; search.rank/understand: enforce SKU guards; retrieve family.
-- b2b/rules/b2b-046: MDaemon 2099 предложите другой почтовый сервер — base_licence; search.rank/understand: enforce SKU guards; retrieve family.
-- b2b/rules/b2b-047: Р7 Офис 2099 нужна альтернатива — base_licence; search.rank/understand: enforce SKU guards; retrieve family.
-- b2b/rules/b2b-048: МойОфис 2099 что купить вместо него — base_licence; search.rank/understand: enforce SKU guards; retrieve family.
-- b2b/rules/b2b-050: ContentReader PDF 2099 нужен аналог для OCR — base_licence; search.rank/understand: enforce SKU guards; retrieve family.
-- b2b/rules/b2b-051: сравнить МойОфис и Р7 для компании — base_licence; search.rank/understand: enforce SKU guards; retrieve family.
-- b2b/rules/b2b-054: Касперский или Dr.Web для защиты офиса — label/intent miss; search.rank/understand: enforce SKU guards; retrieve family.
-- b2b/rules/b2b-055: Office 2024 или Microsoft 365 для бизнеса — label/intent miss; search.rank/understand: enforce SKU guards; retrieve family.
-- b2b/rules/b2b-056: Кибер Бэкап или Veeam для резервного копирования — analog_disclosure, base_licence; search.rank/understand: enforce SKU guards; retrieve family.
-- b2b/rules/b2b-059: RMS или RuDesktop для администраторов — label/intent miss; search.rank/understand: enforce SKU guards; retrieve family.
+- main/agent/q-02c23a1151e3fb09: rb,th ,'rfg hfcibhtyyfz htlfrwbz — live_llm_nonsense_overrides_rules_recognition; raw=nonsense, mapped=unknown, expected=product; 2416.25 ms; guards=none; search.agent.parse/loop: preserve recognized rules identity/layout evidence before accepting a live LLM nonsense verdict.
+- main/agent/q-050058a13be076d3: 4еуфь зые ьщмук — live_llm_nonsense_overrides_rules_recognition; raw=nonsense, mapped=unknown, expected=product; 1916.78 ms; guards=none; search.agent.parse/loop: preserve recognized rules identity/layout evidence before accepting a live LLM nonsense verdict.
+- main/agent/q-05946525e4f79a7d: kadofis layt — live_llm_nonsense_overrides_rules_recognition; raw=nonsense, mapped=unknown, expected=product; 1904.38 ms; guards=none; search.agent.parse/loop: preserve recognized rules identity/layout evidence before accepting a live LLM nonsense verdict.
+- main/agent/q-063c9b0b19a3db0d: vjqjabc cnfylfhnysq 3 — live_llm_nonsense_overrides_rules_recognition; raw=nonsense, mapped=unknown, expected=product; 2876.44 ms; guards=none; search.agent.parse/loop: preserve recognized rules identity/layout evidence before accepting a live LLM nonsense verdict.
+- main/agent/q-097db5f5dc3a5364: kaspersky small office security — latency_overrun; raw=product, mapped=product, expected=product; 1091.73 ms; guards=none; search.agent.loop/tools/search.rank: bound warm tool execution within the wall budget.
+- main/agent/q-0a27897719d94abd: InterCall EventConnect Plus — latency_overrun; raw=product, mapped=product, expected=product; 6563.89 ms; guards=none; search.agent.loop/tools/search.rank: bound warm tool execution within the wall budget.
+- main/agent/q-0cb5176f05bd0f45: «псрутмонитор» — live_llm_nonsense_overrides_rules_recognition; raw=nonsense, mapped=unknown, expected=product; 2119.57 ms; guards=none; search.agent.parse/loop: preserve recognized rules identity/layout evidence before accepting a live LLM nonsense verdict.
+- main/agent/q-11782ef028585c87: emssage-pro — label_lower_bound_miss; raw=product, mapped=product, expected=product; 3750.61 ms; guards=none; search.agent.parse/loop: inspect dev intent and family retrieval.
+- main/agent/q-132b694c74a223ba: икбер бэкап старт — label_lower_bound_miss; raw=product, mapped=product, expected=product; 4743.34 ms; guards=none; search.agent.parse/loop: inspect dev intent and family retrieval.
+- main/agent/q-19a8ba06e8664481: «r7-ofis» dlya yuridicheskikh lits — label_lower_bound_miss; raw=product, mapped=product, expected=product; 4118.46 ms; guards=none; search.agent.parse/loop: inspect dev intent and family retrieval.
+- main/agent/q-1a924997972ca54a: Microsoft Office 2024 для дома и бизнеса — latency_overrun; raw=product, mapped=product, expected=product; 1503.70 ms; guards=none; search.agent.loop/tools/search.rank: bound warm tool execution within the wall budget.
+- main/agent/q-1e5ef27f8a3d7b82: винда — intent_miss; raw=category, mapped=software_category, expected=product; 3755.50 ms; guards=none; search.agent.parse/loop: inspect dev intent and family retrieval.
+- main/agent/q-225c81f4a7d20a79: ноутбук для работы — intent_miss; raw=category, mapped=hardware_category, expected=task; 3549.94 ms; guards=none; search.agent.parse/loop: inspect dev intent and family retrieval.
+- main/agent/q-2a682801fc6698ab: нужно хранить резервные копии на сетевом диске — label_lower_bound_miss; raw=task, mapped=task, expected=task; 4643.74 ms; guards=none; search.agent.parse/loop: inspect dev intent and family retrieval.
+- main/agent/q-3f21779ea9907ddf: серверная лицензия — label_lower_bound_miss; raw=category, mapped=software_category, expected=software_category; 3431.26 ms; guards=none; search.agent.parse/loop: inspect dev intent and family retrieval.
+- main/agent/q-42a83f511fbc808a: мой офис — latency_overrun; raw=product, mapped=product, expected=product; 1640.50 ms; guards=none; search.agent.loop/tools/search.rank: bound warm tool execution within the wall budget.
+- main/agent/q-4338e0419ce90e66: резервное копирование — intent_miss; raw=category, mapped=software_category, expected=task; 4587.61 ms; guards=none; search.agent.parse/loop: inspect dev intent and family retrieval.
+- main/agent/q-48dffc067abb8af0: офис 365 — latency_overrun; raw=product, mapped=product, expected=product; 1167.10 ms; guards=none; search.agent.loop/tools/search.rank: bound warm tool execution within the wall budget.
+- main/agent/q-6db2ad34fbb190fd: каспер — latency_overrun; raw=product, mapped=product, expected=product; 4375.34 ms; guards=none; search.agent.loop/tools/search.rank: bound warm tool execution within the wall budget.
+- main/agent/q-7c2a02d1abb9074e: windows server — label_lower_bound_miss; raw=product, mapped=product, expected=product; 3756.85 ms; guards=none; search.agent.parse/loop: inspect dev intent and family retrieval.
+- main/agent/q-8dc6b2cbd2f2b8f7: продление AnyDesk — label_lower_bound_miss; raw=product, mapped=product, expected=product; 841.43 ms; guards=none; search.agent.parse/loop: inspect dev intent and family retrieval.
+- main/agent/q-9ef4488faf05b706: кибер бэкап — label_lower_bound_miss; raw=product, mapped=product, expected=product; 3511.39 ms; guards=none; search.agent.parse/loop: inspect dev intent and family retrieval.
+- main/agent/q-d33c8ed4d25c5434: Акронис-Инфозащита — label_lower_bound_miss; raw=product, mapped=product, expected=product; 3596.08 ms; guards=none; search.agent.parse/loop: inspect dev intent and family retrieval.
+- main/agent/q-da0ef5dcf6c62181: Webinar — label_lower_bound_miss; raw=product, mapped=product, expected=product; 3794.15 ms; guards=none; search.agent.parse/loop: inspect dev intent and family retrieval.
+- main/agent/q-e69fac8c12800259: офис — label_lower_bound_miss; raw=category, mapped=software_category, expected=software_category; 3754.38 ms; guards=none; search.agent.parse/loop: inspect dev intent and family retrieval.
+- main/agent/q-e7bd6113b0f9bc1e: кибербэкап — label_lower_bound_miss; raw=product, mapped=product, expected=product; 3785.99 ms; guards=none; search.agent.parse/loop: inspect dev intent and family retrieval.
+- main/agent/q-fd894732cb323d00: Webinar.ru — label_lower_bound_miss; raw=product, mapped=product, expected=product; 3978.59 ms; guards=none; search.agent.parse/loop: inspect dev intent and family retrieval.
+- main/rules/q-1e5ef27f8a3d7b82: винда — intent_miss; raw=software_category, mapped=software_category, expected=product; 220.68 ms; guards=none; search.rank/understand: enforce SKU guards; retrieve family.
+- main/rules/q-225c81f4a7d20a79: ноутбук для работы — intent_miss; raw=hardware_category, mapped=hardware_category, expected=task; 276.48 ms; guards=none; search.rank/understand: enforce SKU guards; retrieve family.
+- main/rules/q-2a682801fc6698ab: нужно хранить резервные копии на сетевом диске — intent_miss; raw=unknown, mapped=unknown, expected=task; 887.80 ms; guards=none; search.rank/understand: enforce SKU guards; retrieve family.
+- main/rules/q-3f21779ea9907ddf: серверная лицензия — label_lower_bound_miss; raw=software_category, mapped=software_category, expected=software_category; 955.90 ms; guards=none; search.rank/understand: enforce SKU guards; retrieve family.
+- main/rules/q-4338e0419ce90e66: резервное копирование — intent_miss; raw=software_category, mapped=software_category, expected=task; 679.71 ms; guards=none; search.rank/understand: enforce SKU guards; retrieve family.
+- main/rules/q-6db2ad34fbb190fd: каспер — intent_miss; raw=vendor, mapped=vendor, expected=product; 308.49 ms; guards=none; search.rank/understand: enforce SKU guards; retrieve family.
+- main/rules/q-7c2a02d1abb9074e: windows server — intent_miss; raw=software_category, mapped=software_category, expected=product; 298.48 ms; guards=none; search.rank/understand: enforce SKU guards; retrieve family.
+- main/rules/q-883c0915e7c7ed07: крипто про — intent_miss; raw=vendor, mapped=vendor, expected=product; 444.62 ms; guards=none; search.rank/understand: enforce SKU guards; retrieve family.
+- main/rules/q-9ef4488faf05b706: кибер бэкап — intent_miss; raw=software_category, mapped=software_category, expected=product; 325.25 ms; guards=none; search.rank/understand: enforce SKU guards; retrieve family.
+- main/rules/q-cfa9f4cd56c6acf1: МТС Линк — intent_miss; raw=vendor, mapped=vendor, expected=product; 190.14 ms; guards=none; search.rank/understand: enforce SKU guards; retrieve family.
+- main/rules/q-d33c8ed4d25c5434: Акронис-Инфозащита — intent_miss; raw=vendor, mapped=vendor, expected=product; 337.30 ms; guards=none; search.rank/understand: enforce SKU guards; retrieve family.
+- main/rules/q-da0ef5dcf6c62181: Webinar — intent_miss; raw=vendor, mapped=vendor, expected=product; 245.03 ms; guards=none; search.rank/understand: enforce SKU guards; retrieve family.
+- main/rules/q-e69fac8c12800259: офис — label_lower_bound_miss; raw=software_category, mapped=software_category, expected=software_category; 371.07 ms; guards=none; search.rank/understand: enforce SKU guards; retrieve family.
+- main/rules/q-e7bd6113b0f9bc1e: кибербэкап — intent_miss; raw=software_category, mapped=software_category, expected=product; 344.63 ms; guards=none; search.rank/understand: enforce SKU guards; retrieve family.
+- main/rules/q-fd894732cb323d00: Webinar.ru — intent_miss; raw=vendor, mapped=vendor, expected=product; 459.17 ms; guards=none; search.rank/understand: enforce SKU guards; retrieve family.
+- b2b/agent/b2b-001: антивирус кроме Kaspersky — sku_guard_failure; raw=category, mapped=software_category, expected=software_category; 5734.22 ms; guards=base_licence; search.agent.verify/tools: enforce SKU guards.
+- b2b/agent/b2b-008: не TeamViewer нужен удалённый доступ — sku_guard_failure; raw=task, mapped=task, expected=software_category; 6642.63 ms; guards=excluded_vendor; search.agent.verify/tools: enforce SKU guards.
+- b2b/agent/b2b-012: satra linux special edition — sku_guard_failure; raw=product, mapped=product, expected=product; 5224.72 ms; guards=base_licence,edition:Special Edition; search.agent.verify/tools: enforce SKU guards.
+- b2b/agent/b2b-013: макс патрол epp — sku_guard_failure; raw=product, mapped=product, expected=product; 5512.04 ms; guards=base_licence,edition:EPP,product_type; search.agent.verify/tools: enforce SKU guards.
+- b2b/agent/b2b-016: КриптоПро CSP 5.0 новая лицензия на рабочее место — sku_guard_failure; raw=product, mapped=product, expected=product; 3726.36 ms; guards=edition:workstation,version:5.0; search.agent.verify/tools: enforce SKU guards.
+- b2b/agent/b2b-017: КриптоПро CSP 5.0 продление на год — sku_guard_failure; raw=product, mapped=product, expected=product; 3766.09 ms; guards=duration_months,license_type,version:5.0; search.agent.verify/tools: enforce SKU guards.
+- b2b/agent/b2b-019: Касперский small office новая лицензия на 10 ПК на год — sku_guard_failure; raw=product, mapped=product, expected=product; 5741.68 ms; guards=base_licence,devices,license_type; search.agent.verify/tools: enforce SKU guards.
+- b2b/agent/b2b-020: Dr.Web для 10 компьютеров на два года продление — sku_guard_failure; raw=product, mapped=product, expected=product; 5023.14 ms; guards=devices,duration_months,license_type; search.agent.verify/tools: enforce SKU guards.
+- b2b/agent/b2b-023: Р7 офис для Linux на 20 сотрудников на год — sku_guard_failure; raw=product, mapped=product, expected=product; 4697.65 ms; guards=base_licence,duration_months,platform:Linux,product_type,users; search.agent.verify/tools: enforce SKU guards.
+- b2b/agent/b2b-026: нужно защитить 10 ПК на Astra — sku_guard_failure; raw=task, mapped=task, expected=task; 4127.14 ms; guards=base_licence,devices,platform:Astra Linux; search.agent.verify/tools: enforce SKU guards.
+- b2b/agent/b2b-027: офис на 10 человек на линуксе — sku_guard_failure; raw=category, mapped=software_category, expected=task; 3756.34 ms; guards=base_licence,platform:Linux,product_type,users; search.agent.verify/tools: enforce SKU guards.
+- b2b/agent/b2b-031: нужны видеовстречи для компании — sku_guard_failure; raw=task, mapped=task, expected=task; 3722.22 ms; guards=product_type; search.agent.verify/tools: enforce SKU guards.
+- b2b/agent/b2b-032: ищем уязвимости в корпоративной сети — sku_guard_failure; raw=task, mapped=task, expected=task; 3894.23 ms; guards=base_licence,product_type; search.agent.verify/tools: enforce SKU guards.
+- b2b/agent/b2b-034: перевести рабочие станции с Windows на российскую ОС — sku_guard_failure; raw=task, mapped=task, expected=task; 3923.54 ms; guards=base_licence; search.agent.verify/tools: enforce SKU guards.
+- b2b/agent/b2b-036: хранить резервные копии на отдельном устройстве — label_lower_bound_miss; raw=task, mapped=task, expected=task; 3800.24 ms; guards=none; search.agent.parse/loop: inspect dev intent and family retrieval.
+- b2b/agent/b2b-043: Astra Linux Special Edition 2099 чем заменить — sku_guard_failure; raw=product, mapped=product, expected=product; 5223.76 ms; guards=absent_exact_claim,analog_disclosure,base_licence; search.agent.verify/tools: enforce SKU guards.
+- b2b/agent/b2b-046: MDaemon 2099 предложите другой почтовый сервер — sku_guard_failure; raw=product, mapped=product, expected=product; 3801.80 ms; guards=absent_exact_claim,analog_disclosure,base_licence,product_type; search.agent.verify/tools: enforce SKU guards.
+- b2b/agent/b2b-047: Р7 Офис 2099 нужна альтернатива — sku_guard_failure; raw=product, mapped=product, expected=product; 3576.74 ms; guards=absent_exact_claim,base_licence; search.agent.verify/tools: enforce SKU guards.
+- b2b/agent/b2b-048: МойОфис 2099 что купить вместо него — sku_guard_failure; raw=product, mapped=product, expected=product; 4187.51 ms; guards=base_licence; search.agent.verify/tools: enforce SKU guards.
+- b2b/agent/b2b-050: ContentReader PDF 2099 нужен аналог для OCR — sku_guard_failure; raw=product, mapped=product, expected=product; 4186.68 ms; guards=absent_exact_claim,analog_disclosure; search.agent.verify/tools: enforce SKU guards.
+- b2b/agent/b2b-051: сравнить МойОфис и Р7 для компании — sku_guard_failure; raw=comparison, mapped=software_category, expected=software_category; 3466.33 ms; guards=base_licence; search.agent.verify/tools: enforce SKU guards.
+- b2b/agent/b2b-054: Касперский или Dr.Web для защиты офиса — label_lower_bound_miss; raw=comparison, mapped=software_category, expected=software_category; 3496.83 ms; guards=none; search.agent.parse/loop: inspect dev intent and family retrieval.
+- b2b/agent/b2b-056: Кибер Бэкап или Veeam для резервного копирования — sku_guard_failure; raw=comparison, mapped=software_category, expected=software_category; 3678.06 ms; guards=base_licence; search.agent.verify/tools: enforce SKU guards.
+- b2b/agent/b2b-059: RMS или RuDesktop для администраторов — label_lower_bound_miss; raw=comparison, mapped=software_category, expected=software_category; 3733.39 ms; guards=none; search.agent.parse/loop: inspect dev intent and family retrieval.
+- b2b/rules/b2b-001: антивирус кроме Kaspersky — sku_guard_failure; raw=software_category, mapped=software_category, expected=software_category; 6669.52 ms; guards=base_licence; search.rank/understand: enforce SKU guards; retrieve family.
+- b2b/rules/b2b-008: не TeamViewer нужен удалённый доступ — sku_guard_failure; raw=unknown, mapped=unknown, expected=software_category; 8005.14 ms; guards=product_type; search.rank/understand: enforce SKU guards; retrieve family.
+- b2b/rules/b2b-012: satra linux special edition — sku_guard_failure; raw=product, mapped=product, expected=product; 5644.27 ms; guards=base_licence,edition:Special Edition; search.rank/understand: enforce SKU guards; retrieve family.
+- b2b/rules/b2b-013: макс патрол epp — sku_guard_failure; raw=product, mapped=product, expected=product; 1695.50 ms; guards=base_licence,edition:EPP; search.rank/understand: enforce SKU guards; retrieve family.
+- b2b/rules/b2b-016: КриптоПро CSP 5.0 новая лицензия на рабочее место — sku_guard_failure; raw=unknown, mapped=unknown, expected=product; 313.15 ms; guards=base_licence,edition:workstation,version:5.0; search.rank/understand: enforce SKU guards; retrieve family.
+- b2b/rules/b2b-017: КриптоПро CSP 5.0 продление на год — sku_guard_failure; raw=unknown, mapped=unknown, expected=product; 455.08 ms; guards=base_licence,duration_months,license_type,version:5.0; search.rank/understand: enforce SKU guards; retrieve family.
+- b2b/rules/b2b-019: Касперский small office новая лицензия на 10 ПК на год — sku_guard_failure; raw=task, mapped=task, expected=product; 456.73 ms; guards=devices,duration_months; search.rank/understand: enforce SKU guards; retrieve family.
+- b2b/rules/b2b-020: Dr.Web для 10 компьютеров на два года продление — sku_guard_failure; raw=unknown, mapped=unknown, expected=product; 883.28 ms; guards=base_licence,devices,duration_months,license_type; search.rank/understand: enforce SKU guards; retrieve family.
+- b2b/rules/b2b-023: Р7 офис для Linux на 20 сотрудников на год — sku_guard_failure; raw=unknown, mapped=unknown, expected=product; 593.59 ms; guards=base_licence,duration_months,platform:Linux,users; search.rank/understand: enforce SKU guards; retrieve family.
+- b2b/rules/b2b-026: нужно защитить 10 ПК на Astra — sku_guard_failure; raw=unknown, mapped=unknown, expected=task; 655.72 ms; guards=base_licence,devices,platform:Astra Linux; search.rank/understand: enforce SKU guards; retrieve family.
+- b2b/rules/b2b-027: офис на 10 человек на линуксе — sku_guard_failure; raw=task, mapped=task, expected=task; 266.10 ms; guards=base_licence,platform:Linux,users; search.rank/understand: enforce SKU guards; retrieve family.
+- b2b/rules/b2b-031: нужны видеовстречи для компании — sku_guard_failure; raw=unknown, mapped=unknown, expected=task; 632.03 ms; guards=base_licence; search.rank/understand: enforce SKU guards; retrieve family.
+- b2b/rules/b2b-032: ищем уязвимости в корпоративной сети — sku_guard_failure; raw=unknown, mapped=unknown, expected=task; 449.46 ms; guards=product_type; search.rank/understand: enforce SKU guards; retrieve family.
+- b2b/rules/b2b-034: перевести рабочие станции с Windows на российскую ОС — sku_guard_failure; raw=software_category, mapped=software_category, expected=task; 344.89 ms; guards=base_licence; search.rank/understand: enforce SKU guards; retrieve family.
+- b2b/rules/b2b-036: хранить резервные копии на отдельном устройстве — intent_miss; raw=unknown, mapped=unknown, expected=task; 474.38 ms; guards=none; search.rank/understand: enforce SKU guards; retrieve family.
+- b2b/rules/b2b-043: Astra Linux Special Edition 2099 чем заменить — sku_guard_failure; raw=unknown, mapped=unknown, expected=product; 2261.81 ms; guards=base_licence; search.rank/understand: enforce SKU guards; retrieve family.
+- b2b/rules/b2b-046: MDaemon 2099 предложите другой почтовый сервер — sku_guard_failure; raw=unknown, mapped=unknown, expected=product; 787.63 ms; guards=base_licence; search.rank/understand: enforce SKU guards; retrieve family.
+- b2b/rules/b2b-047: Р7 Офис 2099 нужна альтернатива — sku_guard_failure; raw=unknown, mapped=unknown, expected=product; 704.73 ms; guards=base_licence; search.rank/understand: enforce SKU guards; retrieve family.
+- b2b/rules/b2b-048: МойОфис 2099 что купить вместо него — sku_guard_failure; raw=unknown, mapped=unknown, expected=product; 597.75 ms; guards=base_licence; search.rank/understand: enforce SKU guards; retrieve family.
+- b2b/rules/b2b-050: ContentReader PDF 2099 нужен аналог для OCR — sku_guard_failure; raw=unknown, mapped=unknown, expected=product; 868.25 ms; guards=base_licence; search.rank/understand: enforce SKU guards; retrieve family.
+- b2b/rules/b2b-051: сравнить МойОфис и Р7 для компании — sku_guard_failure; raw=vendor, mapped=vendor, expected=software_category; 354.99 ms; guards=base_licence; search.rank/understand: enforce SKU guards; retrieve family.
+- b2b/rules/b2b-054: Касперский или Dr.Web для защиты офиса — label_lower_bound_miss; raw=software_category, mapped=software_category, expected=software_category; 360.92 ms; guards=none; search.rank/understand: enforce SKU guards; retrieve family.
+- b2b/rules/b2b-055: Office 2024 или Microsoft 365 для бизнеса — intent_miss; raw=product, mapped=product, expected=software_category; 545.30 ms; guards=none; search.rank/understand: enforce SKU guards; retrieve family.
+- b2b/rules/b2b-056: Кибер Бэкап или Veeam для резервного копирования — sku_guard_failure; raw=software_category, mapped=software_category, expected=software_category; 353.02 ms; guards=analog_disclosure,base_licence; search.rank/understand: enforce SKU guards; retrieve family.
+- b2b/rules/b2b-059: RMS или RuDesktop для администраторов — intent_miss; raw=product, mapped=product, expected=software_category; 201.15 ms; guards=none; search.rank/understand: enforce SKU guards; retrieve family.
 
 ## Provenance
 
@@ -300,7 +352,7 @@ b2b/test/rules: `{"queries": 35, "fast_path_share": 1.0, "fast_path": {"samples"
     "agent_vocabulary.json": "0c62ac7ad6f02c152cec1289f30594451bbbb3dae4f8bcc8a8ce97c01fd194ee",
     "aliases.yaml": "9ccb3701532c0864ff9ec465b3b7dcc0a46d486f950a27012579b3e8ba11dfbf",
     "bundle_templates.yaml": "6fef8992ac540db3aa886b96781ac91a82a097f857e7b174aea0a40c205a811e",
-    "intents.yaml": "e6c3d5c8c53d2d1bff8be79381c24fbb62b967751df3524f9b6fd1531218589d",
+    "intents.yaml": "3258d5f54a00311df62911a4e4409af8ca539a38695663b86748a8274055df9e",
     "prices.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
     "promos.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
     "relations.yaml": "470745eaa3bd94439ae566027aa0950e7a5b85cf423f587140c1c26828c715d3",
@@ -317,7 +369,65 @@ b2b/test/rules: `{"queries": 35, "fast_path_share": 1.0, "fast_path": {"samples"
         "dev": 466,
         "test": 169
       },
-      "metrics_contract": "Expected keys are acceptable relevant products, not a requirement to retrieve all for broad intents; no-answer rows excluded from relevance metrics but included in fallback/intent checks. Product labels do not assert SKU version/term/seat suitability."
+      "metrics_contract": "Expected keys are acceptable relevant products, not a requirement to retrieve all for broad intents; no-answer rows excluded from relevance metrics but included in fallback/intent checks. Product labels do not assert SKU version/term/seat suitability.",
+      "dev_sampling": {
+        "rule": "first query IDs per exact phenomenon; outcome-independent",
+        "per_phenomenon": 3,
+        "available_population": 466,
+        "selected_query_ids": [
+          "q-000a8cc8bb37fc02",
+          "q-0156e5c55475f98e",
+          "q-021988f7375e4f05",
+          "q-02c23a1151e3fb09",
+          "q-0358e75ba76967df",
+          "q-050058a13be076d3",
+          "q-05946525e4f79a7d",
+          "q-05ec0e802be01645",
+          "q-063c9b0b19a3db0d",
+          "q-097db5f5dc3a5364",
+          "q-0a27897719d94abd",
+          "q-0cb5176f05bd0f45",
+          "q-0d61723b6e52176f",
+          "q-11782ef028585c87",
+          "q-132b694c74a223ba",
+          "q-19a8ba06e8664481",
+          "q-1a924997972ca54a",
+          "q-1c90523adf1319fd",
+          "q-1e5ef27f8a3d7b82",
+          "q-225c81f4a7d20a79",
+          "q-22f3722e01219919",
+          "q-2a682801fc6698ab",
+          "q-3bf68961646007a3",
+          "q-3f21779ea9907ddf",
+          "q-42a83f511fbc808a",
+          "q-4338e0419ce90e66",
+          "q-48dffc067abb8af0",
+          "q-4a82232e20392a2c",
+          "q-4c1a35524b78330e",
+          "q-4e47eb5525df25f9",
+          "q-53c015059f7f9ef8",
+          "q-5ff0f6176af4d548",
+          "q-6db2ad34fbb190fd",
+          "q-7046ebeaf064a62b",
+          "q-7c2a02d1abb9074e",
+          "q-7fc5d474f911bee8",
+          "q-84bb0bea1233a3a9",
+          "q-883c0915e7c7ed07",
+          "q-8dc6b2cbd2f2b8f7",
+          "q-945271ea41d7a043",
+          "q-97fd7489bc991909",
+          "q-98f5cacdb4b8c7a2",
+          "q-9ef4488faf05b706",
+          "q-ada350235840fbe9",
+          "q-cfa9f4cd56c6acf1",
+          "q-d33c8ed4d25c5434",
+          "q-da0ef5dcf6c62181",
+          "q-e69fac8c12800259",
+          "q-e7bd6113b0f9bc1e",
+          "q-ebdc7b124db54585",
+          "q-fd894732cb323d00"
+        ]
+      }
     },
     "challenge": {
       "path": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1459-e2-a5/data/eval/challenge.csv",
@@ -380,3 +490,6 @@ b2b/test/rules: `{"queries": 35, "fast_path_share": 1.0, "fast_path": {"samples"
 - The warmed catalogue heap is settled before measurement, matching application startup.
 - Replay provider latency/tokens are recorded metadata, separate from measured offline latency.
 - Zero configured token prices mean unconfigured accounting, not a free service.
+- Intent scoring maps comparison to the legacy category labels and vendor-only product records to vendor; raw and mapped predictions are retained for every query.
+- System order alternates per query; the second system can benefit from shared query caches.
+- Comparison pair presence is separate from relevance/SKU suitability; unresolved named sides remain unknown rather than receiving credit.

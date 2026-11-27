@@ -50,3 +50,65 @@ and merged (already up to date at 0cc3553). No full check, install or publicatio
 was performed. Lead messages #4411/#4416 reserve actual R1002 for earlier tasks;
 resume only after separate serial admission, then merge current main and run
 the required guarded full check before submission.
+
+## Author canonical validation (A-1483)
+
+Recovered final fix `360274358d83095d1dae1c049f5ba24106cff57f`, then normally
+merged main `b48db3049e34558dcd76aeeca7901a9d6ebcee9e` into frozen integrated
+HEAD `6dfb5b9b88a3f07c9f83a11fedb9210f92086d73`. Whole owned diff reviewed;
+no product source or test changes were needed. The earlier admission-pending
+paragraphs above describe the preceding attempt, not the terminal state below.
+
+Actual host was `nagimov-timur-x` (R1001), checkout
+`/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1420-e2-a2`.
+The existing Python 3.15.0 environment was used without installation or environment
+changes. Under admission #4624/#4631, the host-wide preflight found no heavy job;
+predecessor 60805/60809/60817 were absent. PID-deduplicated runner root 28926 had
+1,198,473,216 bytes RSS at readiness and 1,282,277,376 at guard launch, below 2 GB.
+
+Exactly one unfiltered `bash scripts/check.sh` ran in session 77865 from
+2026-11-27 02:21:04.620595 to 02:30:58.524743 UTC. Ruff passed; pytest reported
+**5,308 passed, one dependency deprecation warning, in 580.05 seconds**.
+A1 and A2 were exercised through `badges_for_variant` and `load_badges` by all
+39 dedicated precision regressions, alongside the existing 107 badge tests.
+No focused repeat, full-feed measurement, retry or publication occurred.
+
+The exact 4,843-byte committed-document guard was extracted with only the union
+limit changed from 8e9 to 10e9 bytes. It used 7e9 job / 10e9 runner-union limits
+and 0.5-second polling. Guard/check exits were zero with no memory stop.
+Across 1,101 snapshots and 593.904816417 seconds monitored wall time, sampled
+maxima were 5,686,411,264 job bytes and 6,899,384,320 union bytes. Actual gaps
+were minimum 0.526247834, median 0.536626583, nearest-rank p95 0.547576167,
+p99 0.580007458 and maximum 2.205799375 seconds; exactly one exceeded one second.
+This scheduling gap was reported in progress and #4649. These sampled maxima
+do not establish continuous memory bounds or exclude unobserved peaks.
+
+All 1,636 tracked-file hashes and HEAD matched before/after. Guard cleanup and
+an independent host process scan at 02:31:32.292511 UTC found all 179 seen job
+PIDs, descendants, job PGID 65904 and guard PID 65895 absent. Only this evidence
+document changes after the validated revision. No shared wiring was changed.
+
+Frozen SHA-256 pins:
+
+| File | SHA-256 |
+| --- | --- |
+| `src/search/badges.py` | `e541089dd0ca42094e15d970958f4bb0d0b481c778b873d3bbdd06c7a1480a02` |
+| `tests/test_badge_savings_precision.py` | `e4c43a7ef3d3bdd767817c3e83380de2c19ac53f61c26ac9ab85e688cd77ac3d` |
+| This document before validation | `54dc31854e4605aa189adb6987cabf046b611289df7376ab725d6a241fa5295e` |
+
+Original logs remain in owned ignored `data/badge-savings-precision-check/`.
+`manifest.json` records every artifact's byte count and SHA-256; key records:
+
+| Record | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `guard.py` | 4843 | `73ae787e3d5e50d69c0bd89bd8c3e16f367cd6befb41d70664ed6129928bd8b1` |
+| `canonical/check.log` | 16963 | `92c591e38605a3c1d2fb1bc317d8b4866636f44412ce0b3e82b1d17e060ce1ca` |
+| `canonical/memory.jsonl` | 286889 | `89a7df2790134aeb2b45c566a829c6aa33defebe0c762bb941e7d72e8715877e` |
+| `canonical/result.json` | 28685 | `14c879f165418e6341429cb84b6772733c0a31df7702a4d023a34eec8d86f8f4` |
+| `canonical/frozen-before.json` and identical `frozen-after.json` | 204728 each | `f1c5c8673fecc2ff9b82203223eacfd138c6fa3bddc0b2ab318247ce90d22118` |
+| `canonical/cleanup.json` | 2083 | `c48c27bf4e7244167add90cc11c74f3570cc86d5610d46eb7341d2c3f209f9b2` |
+| `independent-cleanup.json` | 132 | `31af49bc25b4ab70764b48e17e0910cf83078ca4c725af258d37745b0250b0a2` |
+
+Publication remains blocked by the formal contract: actual Claude T-1429 account
+review, this task's verified other-vendor review and new resource placement are
+still required. No submit/native push/main-trigger is authorized at this stage.

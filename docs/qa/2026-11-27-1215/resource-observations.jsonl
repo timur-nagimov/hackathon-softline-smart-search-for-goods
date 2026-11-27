@@ -1,0 +1,3 @@
+{"time": "Fri Nov 27 15:47:20 2026", "load": [40.4423828125, 39.5029296875, 37.109375], "stage": "eval and final check"}
+{"time": "Fri Nov 27 15:57:01 2026", "load": [35.37548828125, 35.01416015625, 36.10595703125], "stage": "HTTP latency after final suite completed"}
+{"time": "Fri Nov 27 16:08:03 2026", "load": [65.32373046875, 58.55517578125, 47.2451171875], "stage": "all QA commands finished"}

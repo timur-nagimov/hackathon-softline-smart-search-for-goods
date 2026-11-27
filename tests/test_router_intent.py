@@ -295,28 +295,30 @@ def suggestion_client(suggestion_catalogue):
 def test_layout_prefix_with_one_remaining_letter_does_not_narrow_to_routers(
     query, http, suggestion_catalogue, suggestion_client,
 ):
-    # Independent pre-router main oracle, checked with its original knowledge.
-    # These preserve the prior groups; they do not claim backup relevance.
+    # A Cyrillic backup prefix must not invent a Latin layout/router scope.
     if http:
         response = suggestion_client.get("/suggest", params={"q": query})
         assert response.status_code == 200
         result = response.json()
     else:
         result = suggest(query, suggestion_catalogue)
-    assert [entry["query"] for entry in result["queries"]] == [
-        "RuDesktop", "Retrospect for Windows", "RMS Удаленный доступ 7.1",
-        "Red Hat High Availability", "Rack-сервер DEPO Storm 3470E2A",
-        "Rack-сервер DEPO Storm 3470G2A", "Rack-сервер DEPO Storm 3470S2A",
-        "Rack-сервер DEPO Storm 3470U1A",
-    ]
-    assert [entry["product_key"] for entry in result["products"]] == [
-        "group:360667", "group:158326", "group:33846", "group:5201",
-        "url:https://store.softline.ru/depo/3470e2a-6-467607/",
-        "url:https://store.softline.ru/depo/3470e2a-7-467608/",
-        "url:https://store.softline.ru/depo/3470e2a-8-467609/",
-        "url:https://store.softline.ru/depo/depo-storm-3470g2a-528224/",
-    ]
-    assert all(entry["mechanism"] == "layout" for entry in result["queries"])
+    assert all(entry["mechanism"] != "layout"
+               for group in ("queries", "products") for entry in result[group])
+    if query == "Бэкэ":
+        assert result == {"queries": [], "categories": [], "products": []}
+        return
+    expected = {p.product_key: p for p in suggestion_catalogue
+                if p.name.startswith("Кибер Бэкап")}
+    assert len(expected) == 4
+    assert {entry["product_key"] for entry in result["products"]} == set(expected)
+    assert {entry["query"] for entry in result["queries"]} == {
+        p.name for p in expected.values()
+    }
+    for entry in result["products"]:
+        source = expected[entry["product_key"]]
+        assert entry["name"] == source.name
+        assert entry["url"] in {v.url for v in source.variants}
+        assert entry["mechanism"] == "exact"
 
 
 @pytest.mark.parametrize("query", ["router", "routers", "маршрутизатор", "роутер", "hjenth"])

@@ -12,7 +12,7 @@ from search import project_path
 from search.agent.contracts import TaskRecord
 from search.badges import _feed_observation_date, _public_url, load_badges
 from search.normalize import lemmas, normalize
-from search.rank import _constraint_status, _entity_match
+from search.rank import _capacity, _constraint_status, _entity_match
 from search.recommend import recommend
 from search.understand import (
     _constraints,
@@ -205,7 +205,10 @@ def _consumer(product, variant):
 
 
 def _units(variant):
-    """("each", 1) for a licence per workstation, ("tier", n, unit) for n hosts, or None."""
+    """("each", 1) for a licence per workstation, ("tier", n, unit) for n hosts, or None.
+
+    ``_select`` also uses ("pack", n) for a fixed pack of at least n, more than requested.
+    """
     title = normalize(variant.name)
     if re.search(_EACH, title):
         return ("each", 1)
@@ -249,6 +252,10 @@ def _count_note(record, status, units, price):
     if units and units[0] == "each":
         total = f" — около {count * price:,.0f} ₽".replace(",", " ") if price is not None else ""
         return f" Лицензия на одно рабочее место: для {wanted} нужно {count} шт.{total}."
+    if units and units[0] == "pack":
+        return (f" Лицензия рассчитана на большее число, чем нужно для {wanted} "
+                f"(от {_genitive(units[1], key)}): подходящего SKU на меньшее число нет, "
+                "лишние места оплачиваются.")
     if units and units[0] == "tier":
         unit = "IP-адресов" if units[2] == "ip" else units[2].replace("ip ", "IP-")
         size = f"без ограничения {unit}" if units[1] == float("inf") else f"на {units[1]} {unit}"
@@ -338,7 +345,8 @@ def _select(product, record, *, identity=False, workplace=False, role=None, home
 
     Returns (variant, checks, units, listed): ``units`` from ``_units``; ``listed`` when
     only the role's source, not the catalogue, names the requested OS. ``home`` False
-    skips home editions. With a requested quantity, licences proven to cover it rank first.
+    skips home editions. With a requested quantity, licences proven to cover it rank first;
+    a fixed pack larger than the request (the smallest one) only when nothing else is eligible.
     """
     constraints = {
         key: value for key, value in record.constraints.to_dict().items()
@@ -389,9 +397,17 @@ def _select(product, record, *, identity=False, workplace=False, role=None, home
         listed = False
         if status.get("os") == "conflict" and role and _source_lists(variant, constraints, role):
             status["os"], listed = "unknown", True
+        pack = None
+        if count is not None and status.get(key) == "conflict":
+            capacity = _capacity(variant, key)
+            # A fixed pack bigger than the request covers it at extra cost: a last resort.
+            if capacity and count < capacity[0] <= capacity[1]:
+                status[key], pack = "unknown", ("pack", capacity[0])
         if "conflict" in status.values():
             continue
-        units = _units(variant) if count is not None and status.get(key) == "unknown" else None
+        units = pack or (
+            _units(variant) if count is not None and status.get(key) == "unknown" else None
+        )
         if units and units[0] == "tier" and units[1] < count:
             continue  # Too few hosts: a tier is not bought several times over.
         if (record.constraints.budget_rub is not None and variant.price is not None
@@ -400,6 +416,7 @@ def _select(product, record, *, identity=False, workplace=False, role=None, home
         unproven = count is not None and status.get(key) != "match" and units is None
         eligible.append((variant, status, units, listed, unproven))
     eligible.sort(key=lambda item: (
+        item[2][1] if item[2] and item[2][0] == "pack" else 0,
         list(item[1].values()).count("unknown"), item[4], item[0].price is None,
         item[0].price if item[0].price is not None else float("inf"), item[0].sku,
     ))

@@ -270,6 +270,39 @@ def test_workplace_without_antivirus_stays_without_it(products, query):
     assert "защита" not in {card["role"] for card in kit}
 
 
+@pytest.mark.parametrize("devices,wanted", [(5, "5 устройств"), (1, "1 устройства")])
+def test_fewer_pcs_get_the_ten_pc_pack_with_its_excess_stated(products, catalog, devices,
+                                                               wanted):
+    # The fixture's only Dr.Web licence is the 10-PC pack: it covers fewer PCs at extra cost.
+    query = f"нужно защитить {devices} ПК на Astra Linux"
+    kit = build_bundle(task(query), [], products)
+    first = kit[0]
+    assert (first["role"], first["product_key"], first["selected_sku"]) == ("защита", DRWEB,
+                                                                            "5317")
+    assert first["checks"]["devices"] == "unknown"
+    assert (f"Лицензия рассчитана на большее число, чем нужно для {wanted} "
+            "(от 10 устройств): подходящего SKU на меньшее число нет") in first["caveat"]
+    csp = next(card for card in kit if card["role"] == "СЗИ")
+    assert f"нужно {devices} шт." in csp["caveat"]
+    scanner = next(card for card in kit if card["role"] == "сканер уязвимостей")
+    covered = {5: "на 8 IP адресов", 1: "на 1 IP адрес"}[devices]
+    assert covered in variant_of(catalog, SCANNER, scanner["selected_sku"]).name
+
+
+def test_five_pc_task_through_the_agent_gets_the_kit_and_cards(products, catalog):
+    result = agent_search("нужно защитить 5 ПК на Astra Linux", products, provider=None)
+    assert result.trace.understood.constraints.devices == 5
+    assert result.bundle and result.bundle[0]["product_key"] == DRWEB
+    assert "от 10 устройств" in result.bundle[0]["caveat"]
+    # Before, no antivirus SKU fitted 5 PCs: no kit, and no cards either.
+    assert DRWEB in {card.product_key for card in result.cards}
+    for card in result.cards:
+        assert card.checks.get("os") != "conflict"
+        if card.selected_sku is not None:
+            variant = variant_of(catalog, card.product_key, card.selected_sku)
+            assert not home_edition(catalog[card.product_key], variant)
+
+
 def test_kit_without_its_antivirus_is_not_offered(products):
     # The fixture's other Astra antivirus (KESB) has only distribution media.
     for excluded in ("Dr.Web", "Доктор Веб"):
@@ -402,6 +435,46 @@ def test_host_tiers_cover_the_requested_devices(synthetic):
     # Without a count, the unproven cheapest licence stays a candidate; add-ons never are.
     record = task("Synthetic task", category="remote_access")
     assert build_bundle(record, [], [product], path)[0]["selected_sku"] == "unknown"
+
+
+def test_a_larger_fixed_pack_is_the_last_resort_with_its_excess_stated(synthetic):
+    product, _, path, _ = synthetic
+    product.variants = [
+        offer("p3", "Synthetic Antivirus лицензия на 3 ПК", 30),
+        offer("p10", "Synthetic Antivirus лицензия на 10 ПК", 100),
+        offer("p25", "Synthetic Antivirus лицензия на 25 ПК", 250),
+        # Disjoint evidence (title 10, field 25) proves no capacity at all.
+        offer("odd", "Synthetic Antivirus лицензия на 10 ПК", 1,
+              params=[{"name": "Количество устройств", "value": "25", "unit": None}]),
+    ]
+
+    def chosen(devices=None, users=None, budget=None):
+        record = task("Synthetic task", category="remote_access",
+                      constraints=Constraints(devices=devices, users=users, budget_rub=budget))
+        kit = build_bundle(record, [], [product], path)
+        return kit[0] if kit else None
+
+    assert chosen(3)["selected_sku"] == "p3" and chosen(3)["checks"]["devices"] == "match"
+    assert chosen(10)["selected_sku"] == "p10"
+    # No exact pack: the smallest pack that covers the request, with the excess stated.
+    card = chosen(5)
+    assert card["selected_sku"] == "p10" and card["checks"]["devices"] == "unknown"
+    assert ("Лицензия рассчитана на большее число, чем нужно для 5 устройств "
+            "(от 10 устройств)") in card["caveat"]
+    assert chosen(11)["selected_sku"] == "p25"
+    assert chosen(26) is None  # A pack smaller than the request is never offered.
+    # A pack is bought once: the budget counts its price, not one per device.
+    assert chosen(5, budget=120)["selected_sku"] == "p10"
+    assert chosen(5, budget=90) is None
+    # Any licence that does not overshoot wins over a larger pack.
+    product.variants.append(offer("plain", "Synthetic Antivirus лицензия", 500))
+    card = chosen(5)
+    assert card["selected_sku"] == "plain"
+    assert "Число устройств в SKU не указано" in card["caveat"]
+    product.variants = [offer("u50", "Synthetic Office лицензия на 50 пользователей", 900)]
+    card = chosen(users=10)
+    assert card["selected_sku"] == "u50"
+    assert "нужно для 10 пользователей (от 50 пользователей)" in card["caveat"]
 
 
 def test_per_workstation_licence_quantity_and_unknown_capacity_are_stated(synthetic):

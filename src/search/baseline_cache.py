@@ -8,6 +8,7 @@ from urllib.parse import parse_qs, urlsplit
 
 SITE = "https://store.softline.ru"
 AUTHORIZED_SCOPE = SITE + "/search/"
+PUBLIC_CACHE_ERROR_REASON = "Недостоверный снимок"
 
 
 def digest(value):

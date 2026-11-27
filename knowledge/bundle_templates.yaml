@@ -1,0 +1,118 @@
+schema_version: 1
+templates:
+  - id: workplace
+    title: Рабочее место на Astra Linux
+    trigger_categories: [operating_system, office-suites, workplace]
+    applicability_limits: "Для рабочего места Astra, не для произвольного сервера. Компоненты — кандидаты; проверяйте SKU, ОС, редакцию, архитектуру, права и количество пользователей. Уже приобретенные компоненты не нужны повторно."
+    roles:
+      - role: основа
+        product_keys: ['group:121231']
+        why_together: "Astra Linux — основа рабочего места, для которого подбираются приложения."
+        source: https://astralinux.ru/os/astra-linux-desktop/
+        date: '2026-11-26'
+        compatibility: check_required
+        caveat: "Выберите настольную лицензию и нужный уровень защиты; семейство содержит также серверные SKU."
+      - role: СЗИ
+        product_keys: ['group:22268']
+        why_together: "Если рабочему месту нужна электронная подпись, отдельно рассмотрите криптографическую защиту КриптоПро CSP."
+        source: https://cryptopro.ru/products/csp
+        date: '2026-11-26'
+        compatibility: check_required
+        caveat: "Только условная роль СКЗИ для подписи, не универсальная СЗИ от НСД и не VPN. Проверьте CSP 5.0, сборку, обновление Astra и сертификат точной конфигурации; исторические SKU 4.0 не равнозначны 5.0."
+      - role: офис
+        product_keys: ['group:344604', 'group:222227']
+        why_together: "Для документов и таблиц рассмотрите один офисный пакет: МойОфис или Р7-Офис."
+        source: https://support.myoffice.ru/docs/getting-started/system-requirements/
+        date: '2026-11-26'
+        compatibility: check_required
+        caveat: "Это альтернативные кандидаты одной роли, не две обязательные покупки. Для Р7 источник https://r7-office.ru/; проверьте точные версии, форматы, макросы и режимы защиты Astra."
+      - role: резервное копирование
+        product_keys: ['group:173614']
+        why_together: "Резервное копирование помогает спланировать восстановление данных рабочего места после сбоя."
+        source: https://cyberprotect.ru/products/
+        date: '2026-11-26'
+        compatibility: check_required
+        caveat: "Проверьте агент под версию Astra, защищаемую нагрузку, права и тест восстановления."
+      - role: удалённый доступ
+        product_keys: ['group:360667']
+        why_together: "RuDesktop — кандидат для удаленной поддержки рабочего места."
+        source: https://rudesktop.ru/
+        date: '2026-11-26'
+        compatibility: check_required
+        caveat: "Проверьте ОС обоих концов, версии клиента, аудит и конкурентные подключения; пользователи не равны сеансам."
+  - id: signing
+    title: Электронная подпись — CSP и носитель ключа
+    trigger_categories: [electronic_signature, cryptography, signature_token]
+    applicability_limits: "Для подписи при отсутствии нужных прав и носителя. Сертификат подписи не включен автоматически; CSP не заменяет VPN."
+    roles:
+      - role: криптопровайдер
+        product_keys: ['group:22268']
+        why_together: "КриптоПро CSP выполняет роль криптопровайдера в процессе электронной подписи."
+        source: https://cryptopro.ru/products/csp
+        date: '2026-11-26'
+        compatibility: check_required
+        caveat: "Согласуйте версию CSP, ОС и права; семейство 5.0 содержит также исторические SKU 4.0."
+      - role: носитель ключа
+        product_keys: ['group:37267']
+        why_together: "Рутокен ЭЦП — кандидат для хранения ключей подписи рядом с криптопровайдером."
+        source: https://cryptopro.ru/products/equipment/usbtokens/rutoken
+        date: '2026-11-26'
+        compatibility: check_required
+        caveat: "Проверьте точную модель, драйвер, CSP и ОС. Покупка токена не означает наличие сертификата или лицензии CSP."
+  - id: remote_access
+    title: Удаленная поддержка малого офиса
+    trigger_categories: [remote-access, remote_access]
+    applicability_limits: "Защиту подбирайте под ОС управляемых компьютеров. KSOS здесь кандидат для Windows/macOS, не для Astra. Не обещается интеграция с RuDesktop."
+    roles:
+      - role: удалённый доступ
+        product_keys: ['group:360667']
+        why_together: "RuDesktop обеспечивает роль удаленной поддержки в плане оснащения офиса."
+        source: https://rudesktop.ru/
+        date: '2026-11-26'
+        compatibility: check_required
+        caveat: "Уточните ОС, доступ без оператора, сеансы, свой сервер и единицы лицензирования."
+      - role: защита
+        product_keys: ['group:3761']
+        why_together: "Защиту управляемых компьютеров малого офиса нужно спланировать отдельно от удаленного доступа."
+        source: https://www.kaspersky.ru/small-business-security/small-office-security
+        date: '2026-11-26'
+        compatibility: check_required
+        caveat: "Проверьте поддерживаемую Windows/macOS, число устройств, новую лицензию или продление; для Astra пропустите эту роль."
+  - id: backup_storage
+    title: Резервное копирование и хранилище
+    trigger_categories: [cyber-backup, backup, storage]
+    applicability_limits: "Хранилище — отдельная роль, не замена резервному копированию. Не добавляйте его, если подходящее целевое хранилище уже есть."
+    roles:
+      - role: резервное копирование
+        product_keys: ['group:173614']
+        why_together: "Кибер Бэкап — кандидат для создания резервных копий защищаемых нагрузок."
+        source: https://cyberprotect.ru/products/
+        date: '2026-11-26'
+        compatibility: check_required
+        caveat: "Проверьте нагрузку, агенты, ОС, объем и лицензию."
+      - role: хранилище
+        product_keys: ['group:412674']
+        why_together: "Для резервных копий требуется спланировать целевое хранилище достаточной емкости."
+        source: https://cyberprotect.ru/products/
+        date: '2026-11-26'
+        compatibility: check_required
+        caveat: "Проверьте протоколы, емкость, размещение и восстановление; общий вендор не подтверждает совместимость пары."
+  - id: vulnerability_protection
+    title: Поиск уязвимостей и защита рабочих мест
+    trigger_categories: [vulnerability_scanner, endpoint_protection]
+    applicability_limits: "Сканирование и защита — разные задачи. Не обещается автоматическая интеграция; продление EPP требует уже имеющихся прав."
+    roles:
+      - role: сканер уязвимостей
+        product_keys: ['group:46421']
+        why_together: "СКАНЕР-ВС — кандидат для выявления уязвимостей перед планированием мер защиты."
+        source: https://npo-echelon.ru/scaner_vs/
+        date: '2026-11-26'
+        compatibility: check_required
+        caveat: "Проверьте область сканирования, ОС, число узлов и права; сканер не заменяет EPP."
+      - role: защита
+        product_keys: ['group:437421']
+        why_together: "MaxPatrol EPP решает отдельную задачу защиты конечных точек после оценки уязвимостей."
+        source: https://ptsecurity.com/products/epp/
+        date: '2026-11-26'
+        compatibility: check_required
+        caveat: "Проверьте ОС, агенты, политики и лицензию: SKU в fixture являются продлениями, не новыми лицензиями."

@@ -40,11 +40,23 @@ def category_path(category_id: str, categories: dict[str, Category]) -> list[str
     return result[::-1]
 
 
+def _check_scalar(element) -> None:
+    """Reject child markup rather than losing it through text/findtext reads."""
+    if len(element):
+        owner = element if element.tag == "category" else element.getparent()
+        parameter = f" name={element.get('name')!r}" if element.tag == "param" else ""
+        raise ValueError(
+            f"Nested XML markup in scalar <{element.tag}>{parameter} "
+            f"in {owner.tag} id={owner.get('id')!r}; expected literal or CDATA text"
+        )
+
+
 def _variant(offer) -> Variant:
     fields = {}
     for child in offer:
         if not isinstance(child.tag, str):
             raise ValueError("XML entities are not accepted")
+        _check_scalar(child)
         if child.tag != "param":
             fields.setdefault(child.tag, []).append(child.text or "")
     params = [
@@ -95,9 +107,18 @@ def parse_feed(path: str | Path) -> list[Product]:
             or (info.internalDTD is not None and list(info.internalDTD.iterentities()))
         ):
             raise ValueError("Only the inert standard shops.dtd declaration is accepted")
+        if event == "start":
+            parent = element.getparent()
+            if parent is not None and (
+                parent.tag == "category"
+                or (parent.getparent() is not None and parent.getparent().tag == "offer")
+            ):
+                # Reject before a nested category/offer can be consumed and cleared.
+                _check_scalar(parent)
         if event != "end" or element.tag not in {"category", "offer"}:
             continue
         if element.tag == "category":
+            _check_scalar(element)
             identity = element.get("id")
             if not identity or identity in categories:
                 raise ValueError("Missing or duplicate category id")

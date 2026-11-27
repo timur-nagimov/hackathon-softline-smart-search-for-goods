@@ -1,0 +1,97 @@
+{
+  "tested_revision": "507c90e9cfb62410381adad36f5e8bb443b3787d",
+  "hostname": "nagimov-timur-x",
+  "python": "Python 3.15.0",
+  "configured_poll_seconds": 0.5,
+  "job_limit_bytes": 7000000000,
+  "union_limit_bytes": 10000000000,
+  "rss_description": "sampled RSS maxima; OS scheduling and ps latency do not provide continuous bounds",
+  "stages": {
+    "export": {
+      "terminal": {
+        "name": "export",
+        "command": [
+          "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1345-e2-a2/.venv/bin/python",
+          "-B",
+          "-E",
+          "-S",
+          "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1345-e2-a2/data/negation-punctuation-staging/committed-export/docs/negation-punctuation-evidence/verify.py"
+        ],
+        "exit": 0,
+        "stop": null,
+        "elapsed": 8.300945541999681,
+        "inputs_unchanged": true,
+        "peak_job": 537739264,
+        "peak_union": 2006204416,
+        "samples": 15,
+        "remaining_child_pids": []
+      },
+      "snapshot_gaps_seconds": {
+        "min": 0.5163280830001895,
+        "max": 0.5246027920002234,
+        "mean": 0.5233768779285778,
+        "over_one_second": 0
+      },
+      "evidence": {
+        "export.log": {
+          "bytes": 261,
+          "sha256": "20ea258ebdac8ac2f5457ca62d43b6326bbe6db3e3ebe7f14985e284d4c061c0"
+        },
+        "export-terminal.json": {
+          "bytes": 553,
+          "sha256": "4b9a4c77c743f64a08f61debcf6fd9c04300fecfddc74e33860d60d6275f6883"
+        },
+        "export-samples.json": {
+          "bytes": 1071,
+          "sha256": "371d3c5664f17f88ce6367cc23d229099dbd4056a63cac3cea1af71cc0e300af"
+        },
+        "export-inputs.json": {
+          "bytes": 197030,
+          "sha256": "c0fb7bb4108a83bf33c8c930c5abff5a91aa71a910710f6a03e28315a38a0b6e"
+        }
+      }
+    },
+    "check": {
+      "terminal": {
+        "name": "check",
+        "command": [
+          "bash",
+          "scripts/check.sh"
+        ],
+        "exit": 0,
+        "stop": null,
+        "elapsed": 569.0449732500001,
+        "inputs_unchanged": true,
+        "peak_job": 6497239040,
+        "peak_union": 7701725184,
+        "samples": 1081,
+        "remaining_child_pids": []
+      },
+      "snapshot_gaps_seconds": {
+        "min": 0.513944292000815,
+        "max": 2.0636155840002175,
+        "mean": 0.5259840727240738,
+        "over_one_second": 1
+      },
+      "evidence": {
+        "check.log": {
+          "bytes": 16403,
+          "sha256": "4ec69abfdb359e45a30b74f356d472bf1a98e250b55cc890c31e21bea9e3f171"
+        },
+        "check-terminal.json": {
+          "bytes": 268,
+          "sha256": "5fbeb8f1db9b8410bf79420f59858fcbecbe3e13878ddcfd20decacdbdc04259"
+        },
+        "check-samples.json": {
+          "bytes": 78033,
+          "sha256": "1159456164c98adfa39d224c204d732bbe93fe3ccedfdede925d4c50fbb5b80b"
+        },
+        "check-inputs.json": {
+          "bytes": 197030,
+          "sha256": "c0fb7bb4108a83bf33c8c930c5abff5a91aa71a910710f6a03e28315a38a0b6e"
+        }
+      }
+    }
+  },
+  "monitor_sha256": "9913950a13811042a840022df3bacd59e6df105e6a168b5f7e9c3164bebf505e"
+}

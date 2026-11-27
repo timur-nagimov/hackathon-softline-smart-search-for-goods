@@ -9,7 +9,14 @@ import yaml
 from search import project_path
 from search.badges import _feed_observation_date, _public_url, load_badges
 from search.normalize import normalize
-from search.understand import _constraints, _entity_text, _purchase_text, understand
+from search.understand import (
+    _constraints,
+    _entity_text,
+    _purchase_text,
+    is_excluded,
+    positive_query,
+    understand,
+)
 
 
 def _normalize(value):
@@ -239,12 +246,17 @@ def recommend(query, products, matched_keys, knowledge_dir="knowledge", *, now=N
     directory = project_path(knowledge_dir)
     data = _load(directory)
     catalog = {p.product_key: p for p in products}
-    matched = set(matched_keys) & catalog.keys()
-    normalized = _normalize(query)
+    interpretation = understand(query, products, directory)
+    exclusions = interpretation.constraints.get("excluded_entities", [])
+    matched = {
+        key for key in matched_keys
+        if key in catalog and not is_excluded(catalog[key], exclusions)
+    }
+    normalized = _normalize(positive_query(query, exclusions))
     # Purchase terms can transfer between functional alternatives; identity and
     # platform constraints describe the requested source, not its replacement.
     constraints = {
-        key: value for key, value in understand(query, products, directory).constraints.items()
+        key: value for key, value in interpretation.constraints.items()
         if key in {"duration_months", "users", "devices", "license_type"}
     }
     # Only explicit leading product names establish identities here. Understanding
@@ -253,7 +265,9 @@ def recommend(query, products, matched_keys, knowledge_dir="knowledge", *, now=N
         matched = {
             p.product_key
             for p in products
-            if _normalize(p.name) == normalized or _normalize(p.name).startswith(normalized + " ")
+            if not is_excluded(p, exclusions)
+            and (_normalize(p.name) == normalized
+                 or _normalize(p.name).startswith(normalized + " "))
         }
     rows = []
     for row in data.get("entries", []):
@@ -281,7 +295,8 @@ def recommend(query, products, matched_keys, knowledge_dir="knowledge", *, now=N
     for row in rows:
         target = row["target"]
         relation = row.get("type")
-        if target in seen or not _evidence(row, now.date()):
+        if (target in seen or is_excluded(catalog[target], exclusions)
+                or not _evidence(row, now.date())):
             continue
         if relation in {"alternative", "complements"}:
             expected = {"alternative": "functional_alternative", "complements": "task_template"}
@@ -310,6 +325,7 @@ def recommend(query, products, matched_keys, knowledge_dir="knowledge", *, now=N
         for product in products:
             if (
                 product.product_key in seen
+                or is_excluded(product, exclusions)
                 or not product.available
                 or product.product_type != source.product_type
                 or not set(product.category_ids) & set(source.category_ids)

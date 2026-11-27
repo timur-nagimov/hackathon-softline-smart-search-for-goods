@@ -363,8 +363,13 @@
         const u = data.understanding, box = $('understanding'); box.hidden = false;
         box.append(el('p', `Поняли запрос: ${u.normalized || q} · Намерение: ${intents[u.intent] || u.intent || 'не определено'}`));
         // Retrieval identity metadata is not a licence/SKU requirement.
-        const constraints = Object.entries(u.constraints || {}).filter(([key]) => key !== 'unavailable_identity');
-        if (constraints.length) box.append(el('p', `Ограничения: ${constraints.map(([k,v]) => `${constraintLabels[k] || k}: ${constraintValue(v)}`).join('; ')}`));
+        const constraints = Object.entries(u.constraints || {}).filter(([key]) => Object.hasOwn(constraintLabels, key));
+        if (constraints.length) box.append(el('p', `Ограничения: ${constraints.map(([k,v]) => `${constraintLabels[k]}: ${constraintValue(v)}`).join('; ')}`));
+        const exclusionLabels = {product: 'продукт', vendor: 'вендор', category: 'категория'};
+        const exclusions = (u.constraints?.excluded_entities || [])
+          .filter(row => Object.hasOwn(exclusionLabels, row.kind) && typeof row.matched === 'string')
+          .map(row => `${exclusionLabels[row.kind]} — «${row.matched}»`);
+        if (exclusions.length) box.append(el('p', `Исключено по запросу: ${exclusions.join('; ')}`, 'query-exclusions'));
         if (u.mechanisms?.length) box.append(el('p', `Механизмы: ${u.mechanisms.map(value => mechanismLabels[value] || value).join(', ')}`));
         (u.sources || []).forEach(source => evidence(box, source));
       }

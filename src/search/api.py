@@ -20,6 +20,7 @@ from search.build import load_products
 from search.feed import parse_feed
 from search.models import Product
 from search.recommend import recommend
+from search.understand import is_excluded
 
 QueryText = Annotated[str, Query(max_length=1000, pattern=r"^[^\x00-\x08\x0b\x0c\x0e-\x1f]*$")]
 
@@ -163,6 +164,16 @@ def create_app(
         response = app.state.search(
             q, app.state.products, index_dir=app.state.index, knowledge_dir=knowledge
         )
+        exclusions = response["understanding"]["constraints"].get("excluded_entities", [])
+        # Apply the catalogue-resolved policy after any engine/context assembly too.
+        # Unknown card identities cannot establish that an exclusion is respected.
+        if exclusions:
+            for field in ("results", "recommendations"):
+                response[field] = [
+                    card for card in response.get(field, [])
+                    if (product := app.state.by_key.get(card.get("product_key"))) is not None
+                    and not is_excluded(product, exclusions)
+                ]
         recent = app.state.query_constraints
         with app.state.constraints_lock:
             recent.pop(q, None)
@@ -208,8 +219,11 @@ def create_app(
             if constraints is None:
                 # Direct links and evicted queries use the same interpreter as search.
                 constraints = understand(q, app.state.products, knowledge).constraints
+            if is_excluded(product, constraints.get("excluded_entities", [])):
+                raise HTTPException(404, "Product excluded by query")
             sku_constraints = {
-                key: value for key, value in constraints.items() if key != "unavailable_identity"
+                key: value for key, value in constraints.items()
+                if key not in {"unavailable_identity", "excluded_entities"}
             }
             result.update(query=q, constraint_status=_constraint_status(variant, sku_constraints))
         return result

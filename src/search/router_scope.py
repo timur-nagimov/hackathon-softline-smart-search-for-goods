@@ -1,9 +1,16 @@
-"""Conservative source evidence for complete physical routers; no query interpretation."""
+"""Conservative source evidence for routers and their requested expansion modules."""
 
 import re
 import unicodedata
 
 from search.models import Product
+
+_EXPANSION = re.compile(r"\b(?:модул\w*|плат[ауы]\w*|карт[ауы]\w*|modules?|cards?|boards?)\b")
+_FOR_ROUTER = re.compile(r"\b(?:для|for)\s+(?:маршрутизатор\w*|роутер\w*|routers?)\b")
+_NON_MODULE = re.compile(
+    r"\b(?:support|maintenance|services?|software|firmware|licen[cs]\w*|"
+    r"поддерж\w*|техподдерж\w*|услуг\w*|программ\w*|лиценз\w*|подписк\w*)\b"
+)
 
 _ROUTER = re.compile(r"\b(?:routers?|маршрутизатор\w*|роутер\w*)\b")
 _ACCESSORY = re.compile(
@@ -63,6 +70,48 @@ _COUNT_DETAIL = re.compile(
 def _normal(value: str) -> str:
     value = unicodedata.normalize("NFKC", value).casefold().replace("ё", "е")
     return " ".join(re.sub(r"[^\w]+", " ", value).split())
+
+
+def router_module_scope(query: str, products: list[Product]) -> dict | None:
+    """Resolve a module FOR a router, retaining the router only as context.
+
+    Called by ranking only for unresolved/hardware requests. Explicit product
+    identities remain the interpreter's responsibility. An empty resolved scope
+    is intentional: unrelated routers must not become text matches in its place.
+    Membership uses original titles, never descriptions or router ancestry.
+    """
+    normalized = _normal(query)
+    head = _EXPANSION.search(normalized)
+    context = _FOR_ROUTER.search(normalized)
+    if not head or not context or head.end() > context.start():
+        return None
+
+    def member(product: Product) -> bool:
+        if _normal(product.product_type) != "электроника":
+            return False
+        titles = [product.name]
+        for variant in product.variants:
+            titles.append(variant.name)
+            titles.extend(variant.raw_fields.get("fields", {}).get("name", []))
+            for param in variant.params:
+                key, value = _normal(param["name"]), _normal(param["value"])
+                if key == "тип продукта" and value != "электроника":
+                    return False
+                if key == "тип поставки" and value != "физическая":
+                    return False
+        return all(
+            _EXPANSION.search(_normal(title))
+            and _FOR_ROUTER.search(_normal(title))
+            and not _NON_MODULE.search(_normal(title))
+            for title in titles
+        )
+
+    return {
+        "kind": "category", "semantic_category": "router-modules",
+        "name": "Модули расширения для маршрутизаторов",
+        "product_type": "электроника", "matched": query, "mechanism": "morphology",
+        "product_keys": [p.product_key for p in products if member(p)],
+    }
 
 
 def _title_identity(title: str) -> str:

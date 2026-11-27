@@ -278,6 +278,17 @@ def _set_aside(entities, stems, owners) -> list[str] | None:
     return list(dict.fromkeys(held))
 
 
+def context_conditions(query: str, entities: list[dict]) -> list[str] | None:
+    """The context clauses holding every mention of ``entities`` in ``query``, or None.
+
+    'база знаний на сервере' names the servers category only in 'на сервере': a
+    condition of the request, not its object. None when an entity is the request's
+    object (mentioned outside a single clause, or not found among the query's words).
+    """
+    words = normalize(query).split()
+    return _set_aside(entities, [lemma(word) for word in words], _context_clauses(words))
+
+
 def _traced(method):
     parameters = signature(method)
 

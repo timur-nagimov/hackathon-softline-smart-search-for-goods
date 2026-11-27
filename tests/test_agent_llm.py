@@ -1,0 +1,265 @@
+"""All gateway traffic is synthetic and confined to a local HTTP server."""
+
+import asyncio
+import hashlib
+import json
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+import pytest
+
+from search.agent.contracts import TASK_RECORD_JSON_SCHEMA, LLMError, Provider, TaskRecord
+from search.agent.llm import (
+    FakeProvider,
+    OpenAICompatibleProvider,
+    ReplayProvider,
+    cost_rub,
+    get_provider,
+)
+
+SECRET = "synthetic-api-key-never-persist"
+SCHEMA = TASK_RECORD_JSON_SCHEMA
+REQUEST = {"system": "Parse the shopping request", "user": "офис для школы", "schema": SCHEMA}
+
+
+def task_data():
+    data = TaskRecord(query=REQUEST["user"], intent="task", search_queries=["офис"]).to_dict()
+    for key in ("query", "source", "confidence"):
+        del data[key]
+    return data
+
+
+def envelope(data=None):
+    return {
+        "choices": [
+            {
+                "message": {"content": json.dumps(task_data() if data is None else data)},
+                "finish_reason": "stop",
+            }
+        ],
+        "usage": {"prompt_tokens": 123, "completion_tokens": 45},
+    }
+
+
+@pytest.fixture
+def gateway():
+    state = {"requests": [], "mode": "valid"}
+
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+        def do_POST(self):
+            payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            state["requests"].append((self.path, self.headers["Authorization"], payload))
+            mode = state["mode"]
+            if mode == "delay":
+                time.sleep(5)
+            if mode == "fallback" and payload["response_format"]["type"] == "json_schema":
+                status, body = 400, {"error": "response_format json_schema unsupported"}
+            elif mode == "500":
+                status, body = 500, {"error": SECRET}
+            elif mode == "400":
+                status, body = 400, {"error": "invalid model " + SECRET}
+            else:
+                status, body = 200, envelope()
+                if mode == "invalid":
+                    body = envelope({"intent": SECRET})
+                elif mode == "echo":
+                    data = task_data()
+                    data["family"] = SECRET
+                    body = envelope(data)
+                elif mode == "truncated":
+                    body["choices"][0]["finish_reason"] = "length"
+                elif mode == "usage":
+                    body["usage"]["prompt_tokens"] = -1
+            encoded = (SECRET if mode == "text" else json.dumps(body)).encode()
+            try:
+                self.send_response(status)
+                self.send_header("Content-Length", str(len(encoded)))
+                self.end_headers()
+                self.wfile.write(encoded)
+            except (BrokenPipeError, ConnectionResetError):
+                pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=server.serve_forever, kwargs={"poll_interval": 0.01})
+    thread.start()
+    state["url"] = f"http://127.0.0.1:{server.server_port}/v1"
+    yield state
+    server.shutdown()
+    server.server_close()
+    thread.join()
+
+
+def live(gateway, **kwargs):
+    return OpenAICompatibleProvider(gateway["url"], "synthetic-model", SECRET, **kwargs)
+
+
+def test_record_and_offline_replay(gateway, tmp_path):
+    provider = live(gateway)
+    assert isinstance(provider, Provider)
+    recording = ReplayProvider(tmp_path, provider, record=True)
+    result = recording.complete_json(**REQUEST, timeout_s=1)
+    assert result.data == task_data()
+    assert (result.prompt_tokens, result.completion_tokens) == (123, 45)
+    assert result.model == "synthetic-model" and not result.cached
+    assert 0 < result.latency_ms < 1500
+    path, authorization, payload = gateway["requests"][0]
+    assert path == "/v1/chat/completions" and authorization == "Bearer " + SECRET
+    assert [m["role"] for m in payload["messages"]] == ["system", "user"]
+    assert payload["messages"][1]["content"] == REQUEST["user"]
+    assert payload["response_format"]["json_schema"]["schema"] == SCHEMA
+    files = list(tmp_path.glob("*.json"))
+    assert len(files) == 1
+    canonical = json.dumps(REQUEST, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    assert files[0].stem == hashlib.sha256(canonical.encode()).hexdigest()
+    assert SECRET not in files[0].read_text()
+    assert json.loads(files[0].read_text())["request"] == REQUEST
+    gateway["requests"].clear()
+    cached = ReplayProvider(tmp_path).complete_json(**REQUEST, timeout_s=1)
+    assert cached.cached and cached.data == result.data
+    assert cached.prompt_tokens == result.prompt_tokens
+    assert gateway["requests"] == []
+    assert cost_rub(result, 2, 4) == pytest.approx(0.426)
+    assert cost_rub(cached, 2, 4) == 0
+
+
+@pytest.mark.parametrize(
+    "mode", ["500", "400", "delay", "text", "invalid", "echo", "truncated", "usage"]
+)
+def test_errors_are_bounded_and_secret_free(gateway, tmp_path, mode):
+    gateway["mode"] = mode
+    provider = ReplayProvider(tmp_path, live(gateway), record=True)
+    started = time.monotonic()
+    with pytest.raises(LLMError) as caught:
+        provider.complete_json(**REQUEST, timeout_s=0.5)
+    assert time.monotonic() - started < 1.0
+    assert SECRET not in str(caught.value)
+    assert not list(tmp_path.iterdir())
+
+
+def test_format_fallback(gateway):
+    gateway["mode"] = "fallback"
+    assert live(gateway).complete_json(**REQUEST, timeout_s=1).data == task_data()
+    assert len(gateway["requests"]) == 2
+    payload = gateway["requests"][1][2]
+    assert payload["response_format"] == {"type": "json_object"}
+    assert (
+        json.dumps(SCHEMA, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+        in (payload["messages"][0]["content"])
+    )
+
+
+def test_synchronous_protocol_inside_async_loop(gateway):
+    async def caller():
+        return live(gateway).complete_json(**REQUEST, timeout_s=1)
+
+    assert asyncio.run(caller()).data == task_data()
+
+
+def test_fake_and_arbitrary_contract_schema(tmp_path):
+    fake = FakeProvider({REQUEST["user"]: task_data()})
+    assert isinstance(fake, Provider)
+    result = fake.complete_json(**REQUEST, timeout_s=1)
+    result.data["search_queries"].clear()
+    assert fake.complete_json(**REQUEST, timeout_s=1).data["search_queries"] == ["офис"]
+    callback = FakeProvider(lambda **kwargs: {"answer": kwargs["user"]})
+    schema = {
+        "type": "object",
+        "properties": {"answer": {"type": "string"}},
+        "required": ["answer"],
+        "additionalProperties": False,
+    }
+    assert callback.complete_json(system="", user="мдаемон", schema=schema).data == {
+        "answer": "мдаемон"
+    }
+    with pytest.raises(LLMError):
+        FakeProvider({}).complete_json(**REQUEST)
+    with pytest.raises(LLMError):
+        FakeProvider({REQUEST["user"]: {}}).complete_json(**REQUEST)
+    with pytest.raises(LLMError):
+        ReplayProvider(tmp_path).complete_json(**REQUEST)
+
+
+def test_replay_key_changes_and_corruption(tmp_path):
+    provider = ReplayProvider(tmp_path, FakeProvider({REQUEST["user"]: task_data()}), True)
+    provider.complete_json(**REQUEST)
+    # Canonicalization ignores insertion order, but every request field affects identity.
+    reordered = dict(reversed(list(SCHEMA.items())))
+    assert ReplayProvider(tmp_path).complete_json(**{**REQUEST, "schema": reordered}).cached
+    for field, value in (("system", "another"), ("user", "школа"), ("schema", {})):
+        with pytest.raises(LLMError):
+            ReplayProvider(tmp_path).complete_json(**{**REQUEST, field: value})
+    path = next(tmp_path.glob("*.json"))
+    stored = json.loads(path.read_text())
+    stored["response"]["data"]["intent"] = "invalid"
+    path.write_text(json.dumps(stored))
+    with pytest.raises(LLMError):
+        ReplayProvider(tmp_path).complete_json(**REQUEST)
+    path.write_text("not json")
+    with pytest.raises(LLMError):
+        ReplayProvider(tmp_path).complete_json(**REQUEST)
+
+
+def test_request_secret_is_never_recorded(gateway, tmp_path):
+    provider = ReplayProvider(tmp_path, live(gateway), True)
+    with pytest.raises(LLMError):
+        provider.complete_json(**{**REQUEST, "user": SECRET})
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_factory_is_opt_in_and_offline(monkeypatch, tmp_path):
+    def forbidden(*args, **kwargs):
+        raise AssertionError("factory must not construct an HTTP client")
+
+    monkeypatch.setattr("httpx.AsyncClient", forbidden)
+    assert get_provider({}) is None
+    assert get_provider({"SEARCH_LLM_PROVIDER": "none", "SEARCH_LLM_TIMEOUT_S": "oops"}) is None
+    env = {
+        "SEARCH_LLM_PROVIDER": "openai",
+        "SEARCH_LLM_URL": "http://localhost/v1/",
+        "SEARCH_LLM_MODEL": "synthetic-model",
+        "SEARCH_LLM_API_KEY": SECRET,
+        "SEARCH_LLM_TIMEOUT_S": "0.5",
+        "SEARCH_LLM_PRICE_IN_RUB_PER_1K": "2",
+        "SEARCH_LLM_PRICE_OUT_RUB_PER_1K": "4",
+    }
+    provider = get_provider(env)
+    assert isinstance(provider, OpenAICompatibleProvider)
+    assert provider.timeout_s == 0.5 and provider.price_in_rub_per_1k == 2
+    wrapped = get_provider({**env, "SEARCH_LLM_REPLAY_DIR": str(tmp_path)})
+    assert isinstance(wrapped, ReplayProvider) and not wrapped.record
+    assert isinstance(wrapped.inner, OpenAICompatibleProvider)
+    recording = get_provider({**env, "SEARCH_LLM_RECORD": "1"})
+    assert isinstance(recording, ReplayProvider) and recording.record
+    offline = get_provider(
+        {"SEARCH_LLM_PROVIDER": "replay", "SEARCH_LLM_REPLAY_DIR": str(tmp_path)}
+    )
+    assert isinstance(offline, ReplayProvider) and offline.inner is None
+    assert not list(tmp_path.iterdir())
+
+
+@pytest.mark.parametrize(
+    "setting,value",
+    [
+        ("SEARCH_LLM_PROVIDER", "other"),
+        ("SEARCH_LLM_TIMEOUT_S", "nan"),
+        ("SEARCH_LLM_TIMEOUT_S", "0"),
+        ("SEARCH_LLM_PRICE_IN_RUB_PER_1K", "-1"),
+        ("SEARCH_LLM_PRICE_OUT_RUB_PER_1K", SECRET),
+        ("SEARCH_LLM_MODEL", ""),
+    ],
+)
+def test_configuration_errors_do_not_leak(setting, value):
+    env = {
+        "SEARCH_LLM_PROVIDER": "openai",
+        "SEARCH_LLM_URL": "http://localhost/v1",
+        "SEARCH_LLM_MODEL": "synthetic",
+        "SEARCH_LLM_API_KEY": SECRET,
+        setting: value,
+    }
+    with pytest.raises(LLMError) as caught:
+        get_provider(env)
+    assert SECRET not in str(caught.value)

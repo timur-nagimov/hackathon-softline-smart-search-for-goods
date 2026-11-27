@@ -113,6 +113,23 @@ concurrency and transport regressions. The connection-close observer runs in
 the SQLite-owning thread; the issued-query observer excludes SQLite's internal
 configuration reads from the application-query bound assertion.
 
+The subsequent unfiltered `bash scripts/check.sh` passed at `87cd700`: Ruff
+passed and **7,209 tests passed in 568.72s**, with three existing Starlette/httpx
+warnings. Only this validation record changed after the run. The complete
+three-owned-file diff against merged main was reviewed; `git diff --check`
+passed. No tests were skipped, deselected, deleted or weakened to obtain that
+result. No shared wiring changes are needed.
+
+A1 evidence: all 17 corrupt-file/schema/ranking controls reject actual
+lifespan before application state/routes, preserve the complete pinned FTS
+path and chained cause, and leave source manifests unchanged.
+
+A2 evidence: all seven valid-mode/quoted-text/empty/pinning controls retain
+real HTTP responses and unchanged manifests. The genuine read-only mode still
+preserves SKU prices/URLs and performs exactly one startup validation and one
+actual-data ranking probe across repeated requests. JSON-only and injected
+products do not open SQLite. The 186-test focused run and full check above pass.
+
 ## Original integration evidence
 
 Read the original T-1302 narrative and diagnostic evidence directly from

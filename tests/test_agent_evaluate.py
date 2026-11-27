@@ -442,7 +442,10 @@ def test_a2_v2_freeze_and_archive_rejected_on_tampering(tmp_path, index):
         ev.load_b2b(p)
 
 
-def test_a3_final_cli_includes_main_test_challenge_and_b2b(tmp_path, index, monkeypatch):
+@pytest.mark.parametrize("main_split", [None, "test"])
+def test_a3_final_cli_includes_main_test_challenge_and_b2b(
+    tmp_path, index, monkeypatch, main_split
+):
     products = load_products(index)
     b2b = synthetic_set(tmp_path, products)
     fields = [
@@ -482,6 +485,12 @@ def test_a3_final_cli_includes_main_test_challenge_and_b2b(tmp_path, index, monk
                 )
             )
     monkeypatch.setattr(ev, "get_provider", lambda: None)
+    # An invalid dev input must never be executed when selecting main test only.
+    if main_split:
+        with (tmp_path / "main.csv").open("a", newline="") as stream:
+            csv.DictWriter(stream, fieldnames=fields).writerow(
+                dict(query_id="own-dev", query="dev sentinel", split="dev", answerable="false")
+            )
     out = tmp_path / "final"
     ev.main(
         [
@@ -498,15 +507,25 @@ def test_a3_final_cli_includes_main_test_challenge_and_b2b(tmp_path, index, monk
             str(tmp_path / "challenge.csv"),
             "--b2b",
             str(b2b),
+            *(["--main-split", main_split] if main_split else []),
         ]
     )
     report = json.loads(out.with_suffix(".json").read_text())
     assert report["final"] and report["provider"]["mode"] == "none"
     for dataset in ("main", "challenge"):
         assert report["datasets"][dataset]["splits"]["test"]["population"] == 1
+    assert set(report["datasets"]["main"]["splits"]) == {"test"}
+    assert report["datasets"]["b2b"]["splits"]["dev"]["population"] == 4
     assert report["target_status"]["main_test_agent_hit_at_1"]["status"] in {"pass", "fail"}
     assert report["target_status"]["challenge_agent_intent_accuracy"]["status"] in {"pass", "fail"}
     assert report["catalogue"]["verified_full_catalogue"] is False
+
+
+@pytest.mark.parametrize("main_split", ["test", "all"])
+def test_a2_main_split_override_cannot_bypass_final(main_split):
+    with pytest.raises(SystemExit) as error:
+        ev.main(["--index", "missing", "--main-split", main_split])
+    assert error.value.code == 2
 
 
 def test_a3_provenance_rejects_wrong_hash_and_targets_are_measured(index):

@@ -3,6 +3,8 @@
 Dev: python -m search.agent.evaluate --index data/index
 Final: add --split all --final --feed data/feed.xml. Provider settings come from
 SEARCH_LLM_*. A none/fake/replay run is explicitly not a live model measurement.
+Use --main-split test with --split all to measure main test and both B2B splits
+without repeating the larger main dev population.
 """
 
 import argparse
@@ -806,6 +808,9 @@ def main(argv=None):
     parser.add_argument("--index", type=Path, required=True)
     parser.add_argument("--out", type=Path, default=Path("reports/agent_metrics"))
     parser.add_argument("--split", choices=("dev", "test", "all"), default="dev")
+    parser.add_argument(
+        "--main-split", choices=("dev", "test", "all"), help="Override --split for main only"
+    )
     parser.add_argument("--final", action="store_true")
     parser.add_argument("--queries", type=Path, default=project_path("data/eval/queries.csv"))
     parser.add_argument("--challenge", type=Path, default=project_path("data/eval/challenge.csv"))
@@ -821,7 +826,7 @@ def main(argv=None):
     parser.add_argument("--expected-feed-sha256", default=FEED_SHA256)
     parser.add_argument("--expected-hashes", type=Path)
     args = parser.parse_args(argv)
-    if args.split in {"test", "all"} and not args.final:
+    if (args.split in {"test", "all"} or args.main_split in {"test", "all"}) and not args.final:
         parser.error("test/all splits are frozen; --final is required (never tune on test)")
     # Pin a single generation before reading any canonical file.
     index = (args.index / "products.json").resolve(strict=True).parent
@@ -854,8 +859,9 @@ def main(argv=None):
     try:
         for name, rows, info, evidence in loaded:
             splits = {}
+            selected_split = (args.main_split or args.split) if name == "main" else args.split
             for split in ("dev", "test"):
-                if args.split != "all" and split != args.split:
+                if selected_split != "all" and split != selected_split:
                     continue
                 population = [r for r in rows if r["split"] == split]
                 if not population:

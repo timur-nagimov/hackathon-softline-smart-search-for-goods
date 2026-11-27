@@ -59,11 +59,13 @@ def _failures(splits):
     for dataset, split, data in sorted(splits, key=lambda s: (s[1] != "test", s[0] != "v1")):
         for case in data.get("cases", []):
             qid = case["query_id"]
+            # Local IDs belong to the original dataset/split, before display escaping.
+            identity = (dataset, split, qid, case["query"])
             records = {s: data["systems"].get(s, {}).get("per_query", {}).get(qid, {})
                        for s in SYSTEMS}
             failed = _failure_kinds(case, records)
-            if qid not in seen and failed:
-                seen.add(qid)
+            if identity not in seen and failed:
+                seen.add(identity)
                 failures.append((dataset, split, case, records))
     # Reserve examples for each measured failure kind and split before phenomena,
     # so the display limit cannot hide all intent-only errors behind relevance misses.

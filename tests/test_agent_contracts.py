@@ -1,9 +1,11 @@
 import copy
 import json
+from typing import get_args, get_origin, get_type_hints, is_typeddict
 
 import pytest
 
 from search.agent import contracts
+from search.agent.clarify import clarifying_questions
 from search.agent.contracts import (
     INTENTS,
     KINDS,
@@ -114,7 +116,7 @@ def agent_result() -> AgentResult:
         AgentCard("kaspersky-free", "analog", "Аналог", checks={"vendor": "conflict"}),
     ]
     bundle = [{"product_key": "drweb-ess", "sku": "LBW-AC-12M-10-A3", "qty": 1}]
-    return AgentResult(QUERY, "smb", cards, bundle, ["Нужна ли защита почты?"], trace)
+    return AgentResult(QUERY, "smb", cards, bundle, clarifying_questions(record), trace)
 
 
 def test_public_constants_match_the_contract():
@@ -270,13 +272,40 @@ def test_agent_result_to_dict_is_json_serializable():
 
 def test_agent_result_with_fast_path_defaults_serialises():
     trace = AgentTrace(understood=TaskRecord(query="asdfgh", intent="nonsense"), fast_path=True)
+    # Older callers may still supply a string question for serialization at runtime.
     result = AgentResult("asdfgh", None, [], [], ["Что вы ищете?"], trace)
 
     data = json.loads(json.dumps(result.to_dict()))
+    assert data["clarifying_questions"] == ["Что вы ищете?"]
     assert data["profile"] is None
     assert data["trace"]["rounds"] == 0
     assert data["trace"]["tool_calls"] == [] and data["trace"]["notes"] == []
     assert trace.to_dict() == data["trace"]
+
+
+def test_agent_result_preserves_typed_questions_from_clarify():
+    field_type = get_type_hints(AgentResult)["clarifying_questions"]
+    assert get_origin(field_type) is list
+    question_type, = get_args(field_type)
+    assert is_typeddict(question_type)
+    fields = {"id": str, "text": str, "options": list[str]}
+    assert get_type_hints(question_type) == fields
+    assert question_type.__required_keys__ == fields.keys()
+
+    record = TaskRecord("Нужна защита офиса", "task")
+    questions = clarifying_questions(record)
+    result = AgentResult(record.query, None, [], [], questions, AgentTrace(record, False))
+    data = result.to_dict()
+    restored = json.loads(json.dumps(data, ensure_ascii=False, allow_nan=False))
+    assert restored["clarifying_questions"] == questions
+    assert questions
+    for question in questions:
+        assert question.keys() == fields.keys()
+        assert isinstance(question["id"], str) and isinstance(question["text"], str)
+        assert isinstance(question["options"], list) and question["options"]
+        assert all(isinstance(option, str) for option in question["options"])
+    data["clarifying_questions"][0]["options"].clear()
+    assert questions[0]["options"]
 
 
 def test_cards_and_rejections_reject_unknown_codes():

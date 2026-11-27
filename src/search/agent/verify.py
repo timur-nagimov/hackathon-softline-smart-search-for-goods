@@ -12,6 +12,8 @@ from search.agent.contracts import AgentCard, Provider, Rejection, TaskRecord
 from search.agent.tools import vendor_matches
 from search.feed import normalize_vendor
 from search.normalize import lemmas, normalize
+from search.platform_evidence import platform_status
+from search.understand import _constraints
 
 _LABELS = {
     "edition": "редакция",
@@ -218,10 +220,64 @@ def _checks(record: TaskRecord, item: dict) -> dict[str, str]:
             checks.setdefault(name, "unknown")
     if record.constraints.budget_rub is not None and checks.get("budget_rub") != "conflict":
         checks["budget_rub"] = _budget(item, record.constraints.budget_rub)
+    if record.constraints.os is not None and checks.get("os") != "conflict":
+        platform = _platform(record.constraints.os, item)
+        # Core/select_sku match checks already carry selected-source evidence.
+        # Fresh explicit contradictions still override an upstream match.
+        if platform != "unknown" or checks.get("os") != "match":
+            checks["os"] = platform
     return {
         name: value if value in {"match", "conflict", "unknown"} else "unknown"
         for name, value in checks.items()
     }
+
+
+def _platform(requested: str, item: dict) -> str:
+    """Assess source assertions without borrowing a sibling SKU's metadata."""
+    names = _constraints(normalize(requested)).get("os", [])
+    selected = item.get("sku", item.get("selected_sku"))
+    variants = item.get("variants") or []
+    variant = next((v for v in variants if str(v.get("sku")) == str(selected)), None)
+    source = variant if variant is not None else item
+    fields = [
+        str(param.get("value") or "") for param in source.get("params") or []
+        if re.search(r"операцион|совместим.*(?:ос|систем)|платформ|^ос$",
+                     normalize(str(param.get("name") or "")))
+    ]
+    # Product descriptions aggregate variants. Only a selected description can
+    # prove support when variants are supplied; its title has the same scope.
+    description = str(source.get("description") or "") if variant or not variants else ""
+    title = _title(source)
+
+    def status(platforms):
+        return platform_status(platforms, fields, description, selected_title=title)
+
+    result = status(names)
+    known = {os for os in ("Windows", "macOS", "Linux", "Astra Linux", "Android", "РЕД ОС")
+             if status([os]) == "match"}
+    source_mentions = any(_constraints(normalize(text)).get("os")
+                          for text in [*fields, description, title])
+    if result == "unknown" and not known and not fields and not source_mentions:
+        # A category can supply bounded platform wording, but cannot override
+        # a selected SKU's explicit platform assertions.
+        category = _category(item)
+        result = platform_status(names, [], selected_title=category)
+        known = {os for os in ("Windows", "macOS", "Linux", "Astra Linux", "Android", "РЕД ОС")
+                 if platform_status([os], [], selected_title=category) == "match"}
+    related = set(names)
+    if related & {"Linux", "Astra Linux"}:
+        related.update({"Linux", "Astra Linux"})
+    # Rich feed platform lists include version/edition suffixes outside the
+    # helper's assertion grammar. Their OS names can disprove suitability for
+    # an unrelated OS, but can never establish positive compatibility.
+    mentioned = set()
+    for text in [*fields, description, title, _category(item)]:
+        text = re.sub(r"\bastralinux\b", "astra linux", text, flags=re.IGNORECASE)
+        mentioned.update(_constraints(normalize(text)).get("os", []))
+    other = known | mentioned
+    if result == "unknown" and names and other and not related & other:
+        return "conflict"
+    return result
 
 
 def _addon_mentions(text: str):
@@ -341,11 +397,15 @@ def verify(
     if max_cards < 0 or max_exact < 0:
         raise ValueError("max_cards and max_exact must be nonnegative")
     remaining, rejected, families, keys = [], [], set(), set()
-    for item in candidates:
+    evaluated = [(item, _checks(record, item)) for item in candidates]
+    if record.constraints.os:
+        # Prefer a proven configuration before family deduplication as well as
+        # before the card limit. Stable sorting preserves retrieval tie order.
+        evaluated.sort(key=lambda row: row[1].get("os") != "match")
+    for item, checks in evaluated:
         key = item["product_key"]
         vendor = str(item.get("vendor") or "")
         vendor_url = item.get("vendor_url")
-        checks = _checks(record, item)
         exact = _exact(record, item)
         code, reason = None, None
         excluded = any(
@@ -364,6 +424,8 @@ def verify(
                 if value == "conflict":
                     code = _CODES.get(name, "constraint_conflict")
                     reason = "Не выполнено условие: " + _LABELS.get(name, name) + "."
+                    if name == "os" and record.constraints.os:
+                        reason = "Несоответствие платформы: " + record.constraints.os + "."
                     break
         if code is None and _addon(record, item):
             code = "addon_not_base"
@@ -397,7 +459,10 @@ def verify(
         if len(cards) >= max_cards:
             continue
         role = "upsell" if item.get("role_hint") == "upsell" else "analog"
-        if exact and exact_count < max_exact:
+        unconfirmed_os = record.constraints.os and checks.get("os") != "match"
+        if unconfirmed_os:
+            role = "analog"
+        if exact and not unconfirmed_os and exact_count < max_exact:
             role = "exact"
             exact_count += 1
         reasons = [
@@ -410,6 +475,9 @@ def verify(
         unknown = [_LABELS.get(name, name) for name, value in checks.items() if value == "unknown"]
         if unknown:
             reasons.append("Не проверены условия: " + ", ".join(unknown) + ".")
+        if unconfirmed_os:
+            reasons.append("Совместимость с " + record.constraints.os + " не подтверждена; "
+                           "совместимость требует проверки.")
         sku = item.get("sku", item.get("selected_sku"))
         price = item.get("price")
         cards.append(

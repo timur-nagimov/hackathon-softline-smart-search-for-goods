@@ -1,10 +1,12 @@
-"""Import genuine manually saved HTML/JSON without making network requests."""
+"""Import saved HTML/ordered JSON offline, retaining declared acquisition provenance."""
 
 import argparse
 import json
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
+
+from search.baseline_cache import validate_provenance
 
 try:
     from scripts.capture_baseline import (
@@ -29,9 +31,53 @@ except ModuleNotFoundError:
 
 
 def import_saved(path, *, query, source_url, fetched_at, saved_by, root=CACHE, products=()):
+    """Import a genuine manual save; this remains the default import mode."""
+    provenance = {
+        "http_status": None,
+        "provenance": "manual_import",
+        "saved_by": saved_by,
+        "robots": {
+            "allowed": None,
+            "decision": "offline_manual_import_no_request",
+            "source_url": SITE + "/robots.txt",
+        },
+    }
+    validate_provenance(provenance)
+    return _import(
+        path, query=query, source_url=source_url, fetched_at=fetched_at,
+        root=root, products=products, provenance=provenance,
+    )
+
+
+def import_authorized(
+    path, *, query, source_url, fetched_at, collector, robots, authorization,
+    http_status, root=CACHE, products=(),
+):
+    """Import an explicitly authorized original HTML capture without a request.
+
+    Caller supplies the actual HTTP/robots metadata and the user instruction.
+    These are declarations, not independently verified access permission.
+    """
+    if Path(path).suffix.lower() == ".json":
+        raise ValueError("Authorized automation requires original HTML, not a JSON transcription")
+    provenance = {
+        "http_status": http_status,
+        "provenance": "automated_authorized",
+        "collector": collector,
+        "robots": robots,
+        "authorization": authorization,
+    }
+    validate_provenance(provenance)
+    return _import(
+        path, query=query, source_url=source_url, fetched_at=fetched_at,
+        root=root, products=products, provenance=provenance,
+    )
+
+
+def _import(path, *, query, source_url, fetched_at, root, products, provenance):
     date = datetime.fromisoformat(fetched_at.replace("Z", "+00:00"))
-    if date.tzinfo is None or not saved_by.strip():
-        raise ValueError("Timezone-aware capture date and saved_by required")
+    if date.tzinfo is None:
+        raise ValueError("Timezone-aware capture date required")
     url = urlsplit(source_url)
     if (
         url.scheme != "https"
@@ -73,16 +119,9 @@ def import_saved(path, *, query, source_url, fetched_at, saved_by, root=CACHE, p
         "source_url": source_url,
         "status": status,
         "results": results,
-        "http_status": None,
-        "provenance": "manual_import",
-        "saved_by": saved_by,
+        **provenance,
         "raw_path": raw_name,
         "sha256": digest(body),
-        "robots": {
-            "allowed": None,
-            "decision": "offline_manual_import_no_request",
-            "source_url": SITE + "/robots.txt",
-        },
     }
     write_json(target, record)
     return record

@@ -58,6 +58,7 @@ from search.agent.contracts import (
     validate_llm_record,
 )
 from search.agent.llm import OpenAICompatibleProvider, ReplayProvider
+from search.agent.tools import vendor_matches
 from search.agent_vocabulary import build_vocabulary, prompt_text
 from search.feed import normalize_vendor
 from search.models import Product, QueryUnderstanding
@@ -757,6 +758,7 @@ def _llm_record(
     catalogue: _Catalogue,
     segment: str | None,
     notes: list[str],
+    knowledge_dir: str | Path,
 ) -> TaskRecord:
     """The validated LLM answer, with the rules' explicit numbers and missing facts merged."""
     explicit = rules.constraints.to_dict()
@@ -770,15 +772,30 @@ def _llm_record(
     for name in ("os", "license_type"):
         if constraints[name] is None:
             constraints[name] = explicit[name]
-    excluded = _with_catalogue_names(data["vendors_exclude"], catalogue) or rules.vendors_exclude
-    banned = {vendor.casefold() for vendor in excluded}
+    # Deduplicate identities before expanding: each supported catalogue spelling stays
+    # in its established order, even when it names the same vendor as the LLM label.
+    labels: list[str] = []
+    for vendor in data["vendors_exclude"]:
+        if not any(vendor_matches(vendor, seen, knowledge_dir=knowledge_dir) for seen in labels):
+            labels.append(vendor)
+    excluded = _with_catalogue_names(labels, catalogue)
+    for vendor in rules.vendors_exclude:
+        if not any(vendor_matches(vendor, seen, knowledge_dir=knowledge_dir) for seen in excluded):
+            excluded.append(vendor)
+            notes.append(f"vendors_exclude: сохранено исключение из правил — {vendor}")
     included = _with_catalogue_names(data["vendors_include"], catalogue)
     queries = list(dict.fromkeys(q.strip() for q in data["search_queries"] if q.strip()))
     return TaskRecord.from_dict(
         {
             **data,
             "query": query,
-            "vendors_include": [vendor for vendor in included if vendor.casefold() not in banned],
+            "vendors_include": [
+                vendor for vendor in included
+                if not any(
+                    vendor_matches(vendor, banned, knowledge_dir=knowledge_dir)
+                    for banned in excluded
+                )
+            ],
             "vendors_exclude": excluded,
             "constraints": constraints,
             "segment": data["segment"] or segment,
@@ -865,7 +882,9 @@ def parse_task(
         notes: list[str] = []
         segment = _segment(profile)
         try:
-            record = _llm_record(query, result.data, fallback, catalogue(), segment, notes)
+            record = _llm_record(
+                query, result.data, fallback, catalogue(), segment, notes, knowledge_dir
+            )
         except ValueError as error:
             meta["error"] = f"invalid LLM record: {error}"
             return None

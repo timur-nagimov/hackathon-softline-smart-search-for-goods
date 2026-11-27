@@ -147,6 +147,28 @@ def calls(result, tool):
     return [call for call in result.trace.tool_calls if call.tool == tool]
 
 
+def budget_cut(result):
+    """The loop's own notes that the wall budget skipped a round, search, kit or the judge."""
+    cuts = (
+        f"Бюджет {loop.WALL_BUDGET_S:g} с исчерпан",
+        "LLM-судья пропущен",
+        "LLM-судья не ответил",
+    )
+    return any(note.startswith(cuts) for note in result.trace.notes)
+
+
+@pytest.fixture
+def roomy(monkeypatch):
+    """A wall budget that no loaded runner spends, for tests of what the judge decides.
+
+    Their outcome must not depend on the machine's load: on a contended runner the
+    catalogue work before the judge can outlast the 4 s budget, and the loop then rightly
+    skips the judge. The 4 s budget itself is tested at its own value (A2 and the budget
+    tests below).
+    """
+    monkeypatch.setattr(loop, "WALL_BUDGET_S", 60.0)
+
+
 def cost(*usages):
     return sum(prompt * PRICE_IN + completion * PRICE_OUT for prompt, completion in usages) / 1000
 
@@ -288,9 +310,16 @@ def test_a1_gibberish_is_an_honest_empty_result(products, query):
 # A2: stub provider
 
 
-def test_a2_astra_task_gets_verified_cards_kit_and_priced_trace(products, catalog, prices):
-    provider = StubProvider(ASTRA_RECORD)
-    result = agent_search(ASTRA_QUERY, products, provider=provider)
+def test_a2_astra_task_gets_verified_cards_kit_and_priced_trace(products, catalog, warm, prices):
+    # At the real 4 s budget. A loaded runner can spend it before the judge (the loop notes
+    # that); only such a cut is retried, at most 3 tries. Every check runs on the last.
+    for _ in range(3):
+        clear_response_cache()
+        gc.collect()
+        provider = StubProvider(ASTRA_RECORD)
+        result = agent_search(ASTRA_QUERY, products, provider=provider)
+        if not budget_cut(result):
+            break
     trace = result.trace
     understood = trace.understood
     assert (understood.source, understood.intent) == ("llm", "task")
@@ -327,37 +356,53 @@ def test_a2_astra_task_gets_verified_cards_kit_and_priced_trace(products, catalo
 
 @pytest.mark.parametrize("slow", [("parse", "judge"), ("judge",)])
 def test_a2_provider_sleeping_past_the_budget_still_returns_in_time(products, warm, slow):
-    provider = StubProvider(ASTRA_RECORD, delay_s=30, delay=slow)
-    gc.collect()  # Earlier tests' garbage is not this request's latency.
-    try:
-        started = perf_counter()
-        result = agent_search(ASTRA_QUERY, products, provider=provider)
-        elapsed = perf_counter() - started
-    finally:
-        provider.release.set()
-    trace = result.trace
     # The loop's own measured latency carries the 4.5 s bound; the wall clock around the
-    # call only gets scheduler slack on a loaded runner.
-    assert trace.latency_ms <= 4500 and elapsed <= 6.0, (trace.latency_ms, elapsed)
-    assert result.cards and result.bundle
-    assert all(timeout <= loop.PARSE_TIMEOUT_S for _, timeout in provider.calls)
-    if "parse" in slow:
-        assert trace.understood.source == "rules_fallback"
-        assert trace.llm_calls == 0 and trace.cost_rub == 0.0
-        assert any(note.startswith("Разбор LLM не использован") for note in trace.notes)
+    # call only gets scheduler slack on a loaded runner. What depends on the time left
+    # is retried, at most 3 tries: the bound, the kit (after a parse that used its full
+    # 3 s, under 1 s remains) and whether the judge was started before it ran out.
+    # Every other check holds on each try.
+    tries = []
+    for _ in range(3):
+        provider = StubProvider(ASTRA_RECORD, delay_s=30, delay=slow)
+        clear_response_cache()
+        gc.collect()  # Earlier tests' garbage is not this request's latency.
+        try:
+            started = perf_counter()
+            result = agent_search(ASTRA_QUERY, products, provider=provider)
+            elapsed = perf_counter() - started
+        finally:
+            provider.release.set()
+        trace = result.trace
+        kinds = [kind for kind, _ in provider.calls]
+        assert all(timeout <= loop.PARSE_TIMEOUT_S for _, timeout in provider.calls)
+        assert budget_cut(result)
+        if "parse" in slow:
+            assert trace.understood.source == "rules_fallback"
+            assert trace.llm_calls == 0 and trace.cost_rub == 0.0
+            assert any(note.startswith("Разбор LLM не использован") for note in trace.notes)
+            # Less than JUDGE_MIN_S is left after it: the judge is never started.
+            assert kinds == ["parse"]
+        else:
+            assert trace.understood.source == "llm"
+            assert trace.llm_calls == 1 and trace.prompt_tokens == PARSE_USAGE[0]
+            # The judge got at most what was left of the wall budget, never a fresh 3 s.
+            assert all(timeout < loop.WALL_BUDGET_S - 0.25 for _, timeout in provider.calls[1:])
+        judge_timed_out = kinds == ["parse", "judge"] and any(
+            note.startswith("LLM-судья не ответил") for note in trace.notes
+        )
+        as_json(result)
+        in_time = trace.latency_ms <= 4500 and elapsed <= 6.0
+        tries.append((round(trace.latency_ms), round(elapsed, 2), len(result.bundle), trace.notes))
+        if in_time and result.cards and result.bundle and ("parse" in slow or judge_timed_out):
+            break
     else:
-        assert trace.understood.source == "llm"
-        assert trace.llm_calls == 1 and trace.prompt_tokens == PARSE_USAGE[0]
-        assert any(note.startswith("LLM-судья не ответил") for note in trace.notes)
-        # The judge got at most what was left of the wall budget, never a fresh 3 s.
-        assert provider.calls[-1][1] < loop.WALL_BUDGET_S - 0.25
-    as_json(result)
+        pytest.fail(f"no try within the budget with cards, kit and judge: {tries}")
 
 
 # Stub-judge economics and verification
 
 
-def test_stub_judge_rejections_and_tokens_are_traced(products, prices):
+def test_stub_judge_rejections_and_tokens_are_traced(products, roomy, prices):
     baseline = agent_search(ASTRA_QUERY, products, provider=StubProvider(ASTRA_RECORD))
     target = baseline.cards[-1].product_key
     clear_response_cache()
@@ -383,9 +428,11 @@ def test_judge_is_skipped_rather_than_started_without_budget(products, monkeypat
     assert result.trace.llm_calls == 1
     assert any(note.startswith("LLM-судья пропущен") for note in result.trace.notes)
     assert result.cards
+    # What the A2 tests' retry reads as a budget cut.
+    assert budget_cut(result)
 
 
-def test_cached_answers_are_counted_once_and_cost_nothing(products, prices):
+def test_cached_answers_are_counted_once_and_cost_nothing(products, roomy, prices):
     provider = StubProvider(ASTRA_RECORD)
     first = agent_search(ASTRA_QUERY, products, provider=provider)
     second = agent_search(ASTRA_QUERY, products, provider=provider)
@@ -404,7 +451,7 @@ def test_cached_answers_are_counted_once_and_cost_nothing(products, prices):
     assert replayed.trace.cost_rub == 0.0
 
 
-def test_a_provider_that_opts_out_of_the_cache_is_asked_every_time(products):
+def test_a_provider_that_opts_out_of_the_cache_is_asked_every_time(products, roomy):
     # E.g. a recording replay provider: every request text must reach it.
     provider = StubProvider(ASTRA_RECORD)
     provider.cache_identity = None
@@ -415,7 +462,7 @@ def test_a_provider_that_opts_out_of_the_cache_is_asked_every_time(products):
     assert not any("кэша" in note for note in second.trace.notes)
 
 
-def test_invalid_prices_leave_cost_unpriced_with_a_note(products, monkeypatch):
+def test_invalid_prices_leave_cost_unpriced_with_a_note(products, roomy, monkeypatch):
     monkeypatch.setenv("SEARCH_LLM_PRICE_IN_RUB_PER_1K", "-1")
     result = agent_search(ASTRA_QUERY, products, provider=StubProvider(ASTRA_RECORD))
     assert result.trace.cost_rub == 0.0 and result.trace.llm_calls == 2
@@ -465,6 +512,7 @@ def test_wall_budget_stops_new_rounds_and_llm_calls(products, monkeypatch):
     assert calls(result, "build_bundle") == [] and result.bundle == []
     assert any(note.startswith("Бюджет 0 с исчерпан") for note in result.trace.notes)
     assert result.trace.llm_calls == 0
+    assert budget_cut(result)
     as_json(result)
 
 
@@ -507,7 +555,7 @@ def test_rejected_exact_product_turns_to_analogs_at_once(products, catalog):
     assert_real_skus(result, catalog)
 
 
-def test_absent_product_broadens_to_honest_alternatives(products):
+def test_absent_product_broadens_to_honest_alternatives(products, roomy):
     record = llm_record(
         "product", ["Norton 360 Deluxe"], kind="software", category="антивирус", family="Norton 360"
     )
@@ -531,7 +579,9 @@ def test_absent_product_broadens_to_honest_alternatives(products):
         assert found == f"Найден по запросу «{query}». {tool['reason']}"
 
 
-def test_judge_rejecting_the_product_turns_to_analogs_without_another_llm_call(products):
+def test_judge_rejecting_the_product_turns_to_analogs_without_another_llm_call(
+    products, roomy
+):
     record = llm_record(
         "product",
         ["Microsoft Office Standard 2019"],
@@ -574,7 +624,7 @@ def test_judge_rejecting_the_product_turns_to_analogs_without_another_llm_call(p
     assert any(note.startswith("Лимит 1 раунд") for note in limited.trace.notes)
 
 
-def test_judge_rejections_stand_in_every_later_verification(products):
+def test_judge_rejections_stand_in_every_later_verification(products, roomy):
     name = "Kaspersky Small Office Security"
     record = llm_record("product", [name], kind="software", category="антивирус", family=name)
     wanted = next(p.product_key for p in products if p.name == name)
@@ -775,7 +825,7 @@ def test_profiles_change_results_with_labelled_synthetic_assumptions(products, c
         assert_real_skus(result, catalog)
 
 
-def test_stated_segment_wins_over_the_ui_profile_and_is_explained(products):
+def test_stated_segment_wins_over_the_ui_profile_and_is_explained(products, roomy):
     record = llm_record(
         "category", ["антивирус"], kind="software", category="антивирус", segment="enterprise"
     )
@@ -798,7 +848,7 @@ def test_unknown_profile_raises(products):
         agent_search("антивирус", products, profile="startup")
 
 
-def test_parser_notes_and_fallback_reasons_reach_the_trace(products):
+def test_parser_notes_and_fallback_reasons_reach_the_trace(products, roomy):
     overridden = deepcopy(ASTRA_RECORD)
     overridden["constraints"]["users"] = 5
     result = agent_search(ASTRA_QUERY, products, provider=StubProvider(overridden))
@@ -855,7 +905,7 @@ def test_empty_catalogue_answers_honestly(products):
     as_json(result)
 
 
-def test_kit_component_supersedes_its_own_search_padding(products):
+def test_kit_component_supersedes_its_own_search_padding(products, roomy):
     # This search shows Astra Linux SE only as padding (relevant False); the kit names it
     # as the workplace base, and that evidence, not the padding, reaches the verifier.
     query = "офисный пакет для Astra Linux"

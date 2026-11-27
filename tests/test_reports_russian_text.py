@@ -68,6 +68,18 @@ ALLOWED = {
     "four_card_rate",
     "relevant",
     "false",
+    "products",
+    "variant_rows",
+    "large_families",
+    "unknown_price_variants",
+    "raw_zero_price_variants",
+    "all_unknown_price_products",
+    "truncated_name_proxy",
+    "duplicate_raw_names",
+    "duplicate_display_names",
+    "repeated_skus",
+    "category_anomalies",
+    "missing_descriptions",
 }
 
 
@@ -182,6 +194,10 @@ def test_a1_both_clis_show_russian_overviews_and_missing_cluster_dash(tmp_path, 
         document = assert_russian(path.read_text())
         assert document.xpath("//td[text()='—']")
         assert "предложение, нужна проверка человеком" in " ".join(visible_nodes(document))
+    document = html.fromstring(output.read_text())
+    assert document.xpath(
+        "//code[text()='unknown_price_variants']/@title"
+    ) == ["Варианты без известной цены"]
     # Both views retain exact evidence and do not mutate their arguments.
     snapshot = deepcopy((products, metrics, report))
     render_report(products, metrics, business_report=report)

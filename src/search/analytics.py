@@ -267,12 +267,19 @@ def _details(label, value):
             f"<pre>{escape(payload, quote=True)}</pre></details>")
 
 
-def _table(headers, rows):
+def _table(headers, rows, *, code_columns=()):
+    def cell(index, value):
+        if index in code_columns:
+            # Stable diagnostic identifiers remain usable by report consumers;
+            # their Russian descriptions are available beside them and on hover.
+            return f"<code title='{_text(value)}'>{escape(str(value), quote=True)}</code>"
+        return _text(_cell(value))
+
     return (
         "<div class='scroll'><table><thead><tr>"
         + "".join(f"<th>{_text(h)}</th>" for h in headers)
         + "</tr></thead><tbody>"
-        + "".join("<tr>" + "".join(f"<td>{_text(_cell(c))}</td>" for c in row) + "</tr>"
+        + "".join("<tr>" + "".join(f"<td>{cell(i, c)}</td>" for i, c in enumerate(row)) + "</tr>"
                   for row in rows)
         + "</tbody></table></div>"
     )
@@ -366,7 +373,7 @@ def _catalog_section(audit):
         (r["name"], r["products"], r["variant_rows"]) for r in audit["counts"]["by_type"]])
     body += _table(["Диагностика", "Число", "Знаменатель", "Единица", "Определение"], [
         (key, m["count"], m["denominator"], m["unit"], m["definition"])
-        for key, m in audit["diagnostics"].items()])
+        for key, m in audit["diagnostics"].items()], code_columns=(0, 3))
     body += (
         "<p>DEPO Race ST918: рабочая станция в исходной ветке «Серверы и опции → "
         "Rack-серверы». Членство в этой ветке само по себе не доказывает, что товар — "

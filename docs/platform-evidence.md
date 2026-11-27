@@ -1,6 +1,6 @@
 # Supplied source platform evidence
 
-`search.platform_evidence.platform_status(requested, fields, fallback_text='')`
+`search.platform_evidence.platform_status(requested, fields, fallback_text='', *, selected_title='')`
 returns the string `match`, `conflict` or `unknown`. It is a pure helper: no I/O,
 catalogue lookup, query interpretation, certificate lookup or entitlement inference.
 T-1397 owns integration into ranking, context and API consumers.
@@ -10,6 +10,10 @@ parameter values as an ordered list of strings. Preserve repeated parameters;
 do not join values or convert parameters to a dictionary. The helper reads these
 sequences without changing their order, content or strings. Reordering fields or
 requested names produces the same result; no last-field-wins rule applies.
+Pass the original selected description in `fallback_text` and the original
+selected SKU name in the optional `selected_title` keyword. Do not concatenate
+them, use the product's aggregated description, or borrow another SKU's title.
+The three positional arguments remain supported unchanged.
 
 Canonical names are `Windows`, `Linux`, `Astra Linux`, `macOS`, `Android`, `РЕД ОС`.
 Names are case insensitive in source strings, with Unicode NFKC, whitespace and
@@ -42,7 +46,7 @@ Use the original selected SKU's text, never aggregate sibling SKU evidence.
 ## Bounded syntax
 
 The parser accepts complete clauses, rather than extracting a name from arbitrary
-prose. Semicolons, newlines, periods, exclamation marks and `but`/`но`/`однако` separate
+prose. Semicolons, bullets, newlines, periods, exclamation marks and `but`/`но`/`однако` separate
 clauses. Dots inside numeric versions stay intact. A predicate applies to the
 whole comma/slash/plus/ampersand/and/or/и/или list in its clause. Use a semicolon
 for independently polarized lists. Optional numeric versions and x86, x86-64,
@@ -54,6 +58,7 @@ Accepted forms (OS means a recognized name or list):
 | Form | Examples |
 | --- | --- |
 | Bare OS field, optional label | `Windows; Linux`, `ОС: Android / macOS` |
+| Explicit platform label, also in descriptions | `Платформа Astra Linux`, `Платформа:Linux`, `Platform: macOS` |
 | Positive prefix | `Supports Linux`, `Supported platforms: Android`, `Compatible with Astra Linux`, `Works on Linux`, `Поддерживает РЕД ОС`, `Совместимо с Астра Линукс`, `Работает на Windows` |
 | Positive suffix | `Windows supported`, `Linux is supported`, `Linux, macOS поддерживаются` |
 | Platform preposition | `for Linux`, `on Windows`, `для Android`, `под РЕД ОС`, `на macOS` |
@@ -63,7 +68,7 @@ Accepted forms (OS means a recognized name or list):
 
 An additive pair without an explicit support predicate is accepted only in a
 platform field. Incomplete `not only Linux`/`не только Linux` is unknown, never
-negative evidence. Quoted strings (straight, curly, guillemet or backtick quotes)
+negative evidence. In OS fields and descriptions, quoted strings (straight, curly, guillemet or backtick quotes)
 make all platform mentions in that supplied string unresolved, including quoted
 lists crossing clause separators. Quotation is not treated as a support assertion.
 
@@ -81,6 +86,158 @@ clause such as `Linux; support unknown` or `Linux. Not supported` cannot silentl
 confirm Linux. Negation separated into a different field is also unresolved.
 This is intentionally a small assertion grammar, not a universal natural-language
 parser. Unsupported grammar may lose recall; it must not create confirmation.
+
+## Selected title syntax (T-1499)
+
+Only `selected_title` enables title parsing. A title may contain an optional
+identity prefix of one to eight word/version tokens, followed by an optional
+`for`/`on`/`для`/`под`/`на` preposition and a platform list. Prefixes containing
+assertions, conditionals, negation, exclusion, substitution, competition, topic,
+reference or migration wording are unresolved in both Russian and English.
+The lexical categories use general word stems, independently of product names.
+Internal word hyphens are allowed; dangling hyphens such as `non-` cannot be an
+identity word. A platform at the beginning can itself be the selected identity.
+The whole remainder must match these bounded SKU attributes:
+
+- Numeric versions/architectures and an optional Special/Common/Professional/
+  Enterprise/Standard/Home/Business Edition with numeric version.
+- Optional numeric Russian user/device/computer/term clauses and renewal marker.
+- Optional comma-separated architecture, quoted edition label, workstation/server
+  role, licence type, or numeric purchase clause (optionally marked `для МСП`).
+
+This recognizes `Synthetic Nimbus на Linux`, `Platform Tool Linux` and
+`MaxPatrol VM 2.0 Linux на 15 пользователей на 2 года продление`, as well as unseen
+identities/platforms such as `Orion Studio for macOS`. It does not recognize
+`Linux utility`, `Guide to Linux`, conditional support, or arbitrary surrounding
+prose. Whole unquoted negative assertions after a title identity still veto.
+Question marks, including fullwidth marks, keep title evidence unresolved.
+
+Quotes around metadata such as `macOS 14, «Premium»` do not quote the platform;
+`"macOS" 14` and `Orion Studio Linux, «Windows»` remain unresolved. Only the
+original selected title is interpreted this way. The same identity/platform text
+passed as description remains unknown unless it is an explicit platform clause.
+Quoted attributes and licence-type values with uncertainty wording also remain
+unresolved: `Linux, «не поддерживается»`, `Linux, "not supported"` and
+`Linux, тип неподдерживаемый` cannot confirm the platform.
+
+When a selected title is supplied, unrelated non-platform description clauses
+(for example interface language and delivery terms) are ignored. Platform
+mentions retain their own positive/negative/unknown status; detached support
+assertions and negation/substitution/topic wording remain unresolved, including
+`Не совместим`, `Работа не гарантируется` and `Без поддержки`. Bullets separate actual feed attributes, so
+`Платформа: Linux` is read independently of language, term and client fields.
+Informative OS fields still block all title/description positives; architecture
+alone does not. Explicit requested negatives from any source always veto.
+
+The exact fixture title for SKU `517991` starts `Astra Linux Special Edition 1.8`
+and has the unrelated quoted edition `«Орел»`: it confirms Astra Linux. SKU
+`531861` starts `ALSE` and confirms no Astra identity. Both have architecture
+`x86-64` and a bullet description `Платформа: Linux`; generic Linux never proves
+Astra Linux, and the sibling title never supplies evidence. These IDs appear only
+in fixture tests/documentation, never as parser conditions.
+
+Focused validation: `uv run --offline --no-sync pytest -q
+tests/test_platform_evidence.py` passed **224 tests** (the original 98 controls
+unchanged plus 126 new cases); owned-path ruff passed. Tests cover every
+canonical platform, exact source strings via the real feed parser, explicit
+negation vetoes, field precedence, source separation, quoted/questioned/
+conditional titles, detached assertions, scope, ordering and input preservation.
+Literal internal-marker syntax in titles is unresolved, including fullwidth
+spellings after normalization, and cannot be mistaken for parsed platform IDs.
+T-1397 owns caller wiring and complete integration validation.
+
+### T-1499 merged-main validation
+
+This is the first submission's validation, not evidence that the later review
+blockers were absent. S-1419 was returned by T-1523 despite this passing suite.
+
+Implementation `7b56000` and the title-marker guard `3eb886f` were checked after
+merging `origin/main` `e44e020` via `b461270`. One unfiltered
+`bash scripts/check.sh` on `3eb886f` exited **0**: Ruff passed and **6,332 tests
+passed** with three existing Starlette deprecation warnings in **500.11s**.
+The focused helper check passed **157 tests in 0.65s**. The complete diff against
+main was reviewed; only the helper, its tests and this document changed, with
+all original helper tests preserved. No shared wiring or frozen inputs changed.
+The full-check log is retained locally at `.pytest_cache/T-1499-check.log`.
+T-1397 must separately wire the new keyword and check rank/context/API behavior.
+
+### T-1523 review repair
+
+The original title prefix accepted negation and unrelated-topic words as product
+identity. Exact review cases such as `non-Linux`, `no Linux`, `нет Linux`,
+`excluding Linux`, `вместо Windows`, `instead of Windows`, `Конкурент Astra Linux`,
+`Rival of Astra Linux`, `Гайд Linux`, `Учебник Linux`, `Альтернатива для Windows`,
+`Replacement for Windows` and `Эмулятор Android` now return `unknown`. These
+phrases do not establish source incompatibility, so they are not upgraded to
+`conflict`; a separate explicit negative still wins. No product/title whitelist
+or new interface argument was introduced.
+
+Shared RU/EN semantic categories now guard title identities, comma attributes
+and detached description clauses. New tests cover all review reproductions,
+fresh exclusion/substitution/reference/competition/emulation word forms,
+positive hyphenated identities and six-platform compositions. The original
+157 tests remain unchanged. The first 51 review regressions reproduced **46
+failures and 5 passes** before the repair; the repaired suite passes **224 tests
+in 1.31s**, with owned-path Ruff and `git diff --check` passing.
+
+Conservative recall remains intentional: titles outside the bounded grammar
+(including `(лицензия)` or `Astra Linux SE` suffixes) remain unresolved, and an
+unresolved mention can block a same-platform description positive. Comma-list
+negation still applies to the entire list, including in titles; for example
+`Orion Studio Linux, Windows не поддерживается` conflicts for both platforms.
+The negative-title scan is designed for short feed SKU names and can grow
+quadratically on long synthetic inputs. T-1397 was informed of these retained
+nonblocking limitations; no caller or catalogue changes were made here.
+
+After repair commit `445b615`, `origin/main` `4933de8` was merged via `4fdf60d`.
+One unfiltered `bash scripts/check.sh` on `4fdf60d` exited **0**: Ruff passed and
+**6,872 tests passed**, with three existing Starlette deprecation warnings, in
+**657.95s**. This is the actual measured pytest duration; it does not promise
+completion within the hub's separate 600-second limit. The local log is
+`.pytest_cache/T-1499-review-check.log`. The whole final three-file diff was read,
+`git diff --check` passed, and no original test or shared wiring was changed.
+
+### Recovery after runner restart
+
+S-1443 was refused after the hub check received SIGKILL at 41% of 7,001 tests;
+Ruff had passed and no assertion failure was reported. Lead message #6002
+confirmed the R-1002 restart caused the kill and directed a main merge, focused
+acceptance check and resubmission, without another local full run. This restart
+does not count as the single retry allowed for an ordinary timeout-only refusal.
+
+After merging `origin/main` `91f651d`, the focused public-helper suite passed
+**224 tests in 0.45s**; owned-path Ruff and `git diff --check` passed. The helper
+and tests remain unchanged from repair `445b615`; only main merges and validation
+documentation changed since the green 6,872-test full run recorded above.
+
+S-1449 subsequently hit the hub's 600-second timeout at 49% of 7,058 tests,
+without reported assertion failures. For the single ordinary retry allowed by
+standing rules #5975/#5996, `origin/main` `ecc52b0` was merged via `d892f1c`.
+The unchanged helper passed **224 focused tests in 1.18s**; owned-path Ruff and
+`git diff --check` passed. No additional local full run was made. If this retry
+also times out, the task must block on check-performance task T-1530 with a clean
+branch; the earlier restart kill remains excluded from this retry count.
+
+### Resumed validation after T-1530
+
+T-1530 merged and the task resumed under lead message #6033. Current
+`origin/main` was merged without conflicts at `e32d564`. The helper and tests
+remain byte-identical to review repair `445b615`; the original 98 controls and
+the complete pre-review 157-test source remain unchanged. The complete diff
+against main was read and contains only the three owned files.
+
+`uv run --offline --no-sync pytest -q tests/test_platform_evidence.py` passed
+**224 tests in 0.93s**. Owned-path Ruff and `git diff --check` passed. Six fresh
+one-shot public-helper probes also passed: an unseen Cyrillic product title on
+РЕД ОС and an explicit macOS description label matched; an explicit РЕД ОС
+exclusion conflicted; reference wording, a fullwidth platform question and
+Windows-only evidence for a Linux request stayed unknown.
+
+One unfiltered `bash scripts/check.sh` at `e32d564` exited **0**: Ruff passed and
+**7,343 tests passed in 407.13s**, with three existing Starlette deprecation
+warnings. The local log is `.pytest_cache/T-1499-resumed-check.log`. No server
+was started. The following commit records validation only; T-1397 still owns
+selected-SKU rank/context/API wiring and complete integration validation.
 
 ## Examples and checks
 

@@ -33,6 +33,13 @@ Absent optional fields receive the defaults shown in code. Unknown top-level fie
 errors; preserve additional feed data explicitly in `raw_fields` rather than discarding it.
 Lists and mappings have independent default factories.
 
+`from_dict()` gives each deserialized model instance independent nested lists and dictionaries,
+including Product's nested Variants and their `params` and `raw_fields`. Mutating one instance's
+nested containers never affects the input mapping or another instance reconstructed from it.
+This guarantee also applies to the other models' `from_dict()` methods and is pinned by
+`test_reconstructions_own_nested_input_and_sibling_containers` in
+[`tests/test_models_deserialization_ownership.py`](../tests/test_models_deserialization_ownership.py).
+
 | Model | Fields and semantics |
 | --- | --- |
 | Category | `id: str`, `name: str`, `parent_id: str \| None = None` |

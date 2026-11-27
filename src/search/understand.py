@@ -1221,12 +1221,14 @@ def _leading_name(product: Product, words: list[str]) -> bool:
 
 
 def _software_brand_scope(selected: list, candidates: list, query: str,
-                          products: Sequence[Product]) -> list:
+                          products: Sequence[Product], definitions: dict) -> list:
     """Rank a separately named brand's category members first, then the other members.
 
     The brand is literal catalogue text outside the category phrase: a vendor form,
     the leading words of member names, or a product name containing the whole
-    request. A product so named outside the scope follows as its own exact identity.
+    request. An explicitly enumerated scope (sourced keys or feed category) is not
+    exhaustive, so a product so named outside it follows as its own exact identity;
+    a semantic category's rule already decided that product is another kind.
     Spelling corrections and vocabulary aliases are no stronger evidence than the
     category phrase itself, so they keep its order. Vendor-specific categories and
     hardware keep their own scope rules.
@@ -1276,8 +1278,12 @@ def _software_brand_scope(selected: list, candidates: list, query: str,
                     break
             else:
                 position += 1
+    row = category[4] or {}
+    scope = {**definitions.get(row.get("target"), {}), **row}
+    enumerated = bool(scope.get("product_keys") or scope.get("category_id"))
     identity = _identity(query)
-    named = [p for p in products if _contains(_content_words(p.name), identity)]
+    named = [p for p in (products if enumerated else map(by_key.get, members))
+             if _contains(_content_words(p.name), identity)]
     if inside := {p.product_key for p in named if p.product_key in members}:
         brands.setdefault(identity, set()).update(inside)
     # One entity per brand that adds members: a vendor and its own name prefix
@@ -1783,7 +1789,9 @@ def _understand(
             e["kind"] == "category" and e.get("vendor") for e in selected[0][3]
         ):
             selected = _named_before_generic(top, identity, products, rows, definitions) or selected
-        selected = _software_brand_scope(selected, scope_candidates, entity_text, products)
+        selected = _software_brand_scope(
+            selected, scope_candidates, entity_text, products, definitions
+        )
         # Keep an exact historical product first and the directed rename as separate evidence.
         selected.extend(
             c

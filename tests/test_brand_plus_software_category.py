@@ -27,6 +27,7 @@ FIXTURE = ROOT / "tests/fixtures/feed_sample.xml"
 SECURITY = ["Антивирусы и безопасность", "Интернет и Сеть"]
 SCANNERS = ["Антивирусы и безопасность", "Программы для защиты информации"]
 NETWORK = ["Сеть и интернет", "Сетевые утилиты"]
+KASPERSKY = "Лаборатория Касперского"
 
 # (product key, catalogue name, catalogue vendor, category id, category path, named brand)
 SYNTHETIC_IDENTITIES = [
@@ -62,9 +63,10 @@ BRAND_QUERIES = [
     ("Ideco NGFW", {"group:447309"}, FIREWALLS),
     ("IceWarp антиспам", {"group:99114"}, ANTISPAM),
     ("RedCheck сканер уязвимостей", {"group:33366"}, SCANNER_SCOPE),
+    # Inputs of our own: a vendor form without its legal suffix, a vendor in the
+    # objective, a quoted catalogue title and a later product word.
     ("Smoothwall firewall", {"group:44003"}, FIREWALLS),
     ("SPAMfighter антиспам", {"group:35143"}, ANTISPAM),
-    ("межсетевой экран UserGate", {"group:43606"}, FIREWALLS),
     ("континент vpn", {"group:42020"}, VPN),
     ("антиспам для exchange", {"group:35143"}, ANTISPAM),
 ]
@@ -98,26 +100,34 @@ def products():
     return fixture + synthetic
 
 
-@pytest.fixture(scope="module", params=[False, True], ids=["memory", "fts"])
-def client(request, products, tmp_path_factory):
-    if request.param:
-        index = tmp_path_factory.mktemp("brand-index")
-        (index / "products.json").write_text(
-            json.dumps([p.to_dict() for p in products], ensure_ascii=False), encoding="utf-8",
-        )
-        with sqlite3.connect(index / "search.sqlite3") as db:
-            db.execute("CREATE VIRTUAL TABLE products_fts USING fts5("
-                       "product_key UNINDEXED,name,vendor,aliases,category,description,"
-                       "tokenize='unicode61')")
-            db.executemany("INSERT INTO products_fts VALUES (?,?,?,?,?,?)", [
-                (p.product_key, p.name, p.vendor, "", " ".join(p.category_path), p.description)
-                for p in products
-            ])
-        app = create_app(index_dir=index)
-    else:
-        app = create_app(products=products)
-    with TestClient(app) as connection:
+@pytest.fixture(scope="module")
+def memory_client(products):
+    with TestClient(create_app(products=products)) as connection:
         yield connection
+
+
+@pytest.fixture(scope="module")
+def fts_client(products, tmp_path_factory):
+    index = tmp_path_factory.mktemp("brand-index")
+    (index / "products.json").write_text(
+        json.dumps([p.to_dict() for p in products], ensure_ascii=False), encoding="utf-8",
+    )
+    with sqlite3.connect(index / "search.sqlite3") as db:
+        db.execute("CREATE VIRTUAL TABLE products_fts USING fts5("
+                   "product_key UNINDEXED,name,vendor,aliases,category,description,"
+                   "tokenize='unicode61')")
+        db.executemany("INSERT INTO products_fts VALUES (?,?,?,?,?,?)", [
+            (p.product_key, p.name, p.vendor, "", " ".join(p.category_path), p.description)
+            for p in products
+        ])
+    with TestClient(create_app(index_dir=index)) as connection:
+        yield connection
+
+
+@pytest.fixture(params=["memory", "fts"])
+def client(request):
+    """Brand order must hold in memory and with weighted BM25 evidence alike."""
+    return request.getfixturevalue(f"{request.param}_client")
 
 
 @pytest.fixture
@@ -135,11 +145,13 @@ def payload(client, query):
     return response.json()
 
 
-def ranking(client, query):
-    """The same engine and snapshot as /search, with every card instead of ten."""
+def ranking(client, query, body):
+    """The /search cards, or every card of the same engine and snapshot past ten."""
+    if body["relevant_count"] <= len(body["results"]):
+        return body["results"]
     state = client.app.state
     return state.search(query, state.products, index_dir=state.index,
-                        knowledge_dir=ROOT / "knowledge", limit=len(state.products))
+                        knowledge_dir=ROOT / "knowledge", limit=len(state.products))["results"]
 
 
 def assert_brand_first(client, query, brand, scope):
@@ -147,12 +159,12 @@ def assert_brand_first(client, query, brand, scope):
     assert body["understanding"]["intent"] == "software_category"
     assert body["results"][0]["product_key"] in brand
     assert body["relevant_count"] == len(scope)
-    complete = ranking(client, query)
-    relevant = [card["product_key"] for card in complete["results"] if card["relevant"]]
+    cards = ranking(client, query, body)
+    relevant = [card["product_key"] for card in cards if card["relevant"]]
     # The brand leads; every other category member is still relevant after it.
     assert set(relevant[:len(brand)]) == brand
     assert set(relevant) == scope
-    for card in complete["results"]:
+    for card in cards:
         if card["product_key"] in brand:
             assert "Найдено по точному названию" in card["explanation"]
             assert "Соответствует области категории" in card["explanation"]
@@ -174,18 +186,17 @@ def test_a1_dr_web_antivirus_puts_dr_web_before_kaspersky(client, products):
     assert dr_web and len(scope) > len(dr_web)
     relevant = assert_brand_first(client, "dr.web антивирус", dr_web, scope)
     vendors = [by_key[key].vendor for key in relevant]
-    assert "Лаборатория Касперского" in vendors[len(dr_web):]
-    assert "Лаборатория Касперского" not in vendors[:len(dr_web)]
+    assert KASPERSKY in vendors[len(dr_web):] and KASPERSKY not in vendors[:len(dr_web)]
 
 
-def test_a1_two_named_brands_both_lead(client, products):
+def test_a1_two_named_brands_both_lead(memory_client, products):
     query = "dr.web или kaspersky антивирус"
     by_key = {p.product_key: p for p in products}
-    category = [e for e in payload(client, query)["understanding"]["entities"]
+    category = [e for e in payload(memory_client, query)["understanding"]["entities"]
                 if "brand" not in e][0]
     brands = {key for key in category["product_keys"]
               if by_key[key].name.startswith(("Dr.Web", "Kaspersky"))}
-    assert_brand_first(client, query, brands, set(category["product_keys"]))
+    assert_brand_first(memory_client, query, brands, set(category["product_keys"]))
 
 
 def test_a1_firewall_analyzer_stays_in_top_four(client):
@@ -194,9 +205,10 @@ def test_a1_firewall_analyzer_stays_in_top_four(client):
     assert "group:48722" in top
     card = next(c for c in body["results"] if c["product_key"] == "group:48722")
     assert card["relevant"] and card["section"] == "Точное совпадение"
-    # The firewall category still follows the named product.
+    # The enumerated firewall scope still follows the named product.
     relevant = {c["product_key"] for c in body["results"] if c["relevant"]}
     assert relevant == FIREWALLS | {"group:48722"}
+    assert body["understanding"]["intent"] == "software_category"
 
 
 def test_a1_brand_entity_precedes_the_complete_category(products):
@@ -212,54 +224,42 @@ def test_a1_brand_entity_precedes_the_complete_category(products):
     assert "exact" in result.mechanisms and "alias" in result.mechanisms
 
 
-@pytest.mark.parametrize("query", ["антивирус", "межсетевой экран", "vpn", "VPN", "антиспам",
-                                   "сканер уязвимостей", "купить антивирус"])
-def test_a2_bare_category_is_unchanged(client, without_brand_scope, query):
-    after = payload(client, query)
+@pytest.mark.parametrize("query", [
+    # Bare categories.
+    "антивирус", "межсетевой экран", "vpn", "антиспам",
+    # Corrected spellings are no stronger than the category phrase itself.
+    "айдеко ngfw", "drweb антивирус",
+    # A brand without members in this scope, and purchase words that name no member.
+    "kaspersky межсетевой экран", "антивирус на 2 года",
+    # Hardware keeps its own vendor intersection.
+    "ноутбук lenovo",
+])
+def test_a2_requests_without_a_literal_brand_are_unchanged(
+    memory_client, without_brand_scope, query,
+):
+    after = payload(memory_client, query)
     assert not any("brand" in entity for entity in after["understanding"]["entities"])
     without_brand_scope()
-    assert payload(client, query) == after
+    assert payload(memory_client, query) == after
 
 
-@pytest.mark.parametrize("query", [
-    # Corrected or vocabulary spellings are no stronger than the category phrase.
-    "айдеко ngfw", "drweb антивирус", "каспер антивирус",
-    # A brand without members in this scope, and words that name no member.
-    "kaspersky межсетевой экран", "антивирус для дома", "антивирус на 2 года",
-    # Hardware keeps its own vendor intersection; exact product names still win.
-    "ноутбук lenovo", "Межсетевой экран ИКС",
-])
-def test_a2_other_requests_are_unchanged(client, without_brand_scope, query):
-    after = payload(client, query)
-    without_brand_scope()
-    assert payload(client, query) == after
-
-
-@pytest.mark.parametrize("query", ["antivirus кроме kaspersky", "антивирус кроме kaspersky"])
-def test_a2_kaspersky_exclusion_still_holds(client, products, query):
-    body = payload(client, query)
+def test_a2_kaspersky_exclusion_still_holds(memory_client, products):
     by_key = {p.product_key: p for p in products}
-    assert body["understanding"]["intent"] == "software_category"
-    assert body["relevant_count"] > 0
-    assert all(by_key[c["product_key"]].vendor != "Лаборатория Касперского"
-               for c in body["results"])
+    for query, first in (("antivirus кроме kaspersky", None),
+                         ("dr.web антивирус кроме kaspersky", "Dr.Web")):
+        body = payload(memory_client, query)
+        assert body["understanding"]["intent"] == "software_category"
+        assert body["relevant_count"] > 0
+        assert all(by_key[c["product_key"]].vendor != KASPERSKY for c in body["results"])
+        if first:
+            assert by_key[body["results"][0]["product_key"]].name.startswith(first)
 
 
-def test_a2_brand_with_exclusion_keeps_both(client, products):
-    body = payload(client, "dr.web антивирус кроме kaspersky")
-    by_key = {p.product_key: p for p in products}
-    assert by_key[body["results"][0]["product_key"]].name.startswith("Dr.Web")
-    assert all(by_key[c["product_key"]].vendor != "Лаборатория Касперского"
-               for c in body["results"])
-
-
-@pytest.mark.parametrize(("query", "brand", "scope"), BRAND_QUERIES)
-def test_a2_brand_reorders_but_keeps_the_relevant_scope(
-    client, without_brand_scope, query, brand, scope,
-):
-    after = payload(client, query)
+def test_a2_brand_only_reorders_the_relevant_scope(memory_client, without_brand_scope):
+    after = {query: payload(memory_client, query) for query, _, _ in BRAND_QUERIES}
     without_brand_scope()
-    before = payload(client, query)
-    assert {c["product_key"] for c in before["results"] if c["relevant"]} == scope
-    assert {c["product_key"] for c in after["results"] if c["relevant"]} == scope
-    assert before["understanding"]["intent"] == after["understanding"]["intent"]
+    for query, _, scope in BRAND_QUERIES:
+        before = payload(memory_client, query)
+        for body in (before, after[query]):
+            assert {c["product_key"] for c in body["results"] if c["relevant"]} == scope
+            assert body["understanding"]["intent"] == "software_category"

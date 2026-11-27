@@ -10,6 +10,7 @@ import pytest
 from lxml import html
 
 from search.agent.business import PROPOSAL, build_report
+from search.event_analytics import load_events
 from search.events import append_event, build_event
 from search.feed import parse_feed
 
@@ -71,7 +72,14 @@ def test_a1_cli_four_business_outputs_and_escaped_text(tmp_path, inputs):
     for key in ("analyst", "content_manager", "product_manager", "ecom"):
         group = doc.get_element_by_id(f"business-{key}")
         assert group.xpath("./h3")
-        assert json.loads(group.xpath("./pre")[0].text_content()) == expected[key]
+        assert group.xpath(".//table/tbody/tr")
+        assert not group.xpath("./pre|.//details[@open]")
+        assert json.loads(group.xpath("./details/pre")[0].text_content()) == expected[key]
+        assert doc.xpath(f"//a[@href='#business-{key}']")
+    clusters = doc.get_element_by_id("business-analyst").xpath(".//tbody/tr")
+    assert len(clusters) == len(expected["analyst"]["clusters"])
+    assert PROPOSAL in doc.get_element_by_id("business-content_manager").text_content()
+    assert "fixture" in doc.get_element_by_id("business-product_manager").text_content()
     assert "проверки человеком" in doc.get_element_by_id("business-agents").text_content()
     assert expected["ecom"]["baseline_model"]["assumptions"]["searches_per_day"] == 500
     assert PAYLOAD not in output and "&lt;script&gt;" in output
@@ -80,16 +88,30 @@ def test_a1_cli_four_business_outputs_and_escaped_text(tmp_path, inputs):
     assert run_report(tmp_path, [*command, "--events", str(events)])[0] == first
 
 
-@pytest.mark.parametrize("mode", ["omitted", "missing", "empty", "invalid"])
+@pytest.mark.parametrize("mode", ["omitted", "missing", "directory", "empty", "invalid"])
 def test_a2_unavailable_events_show_recording_instructions(tmp_path, inputs, mode):
     _, command = inputs
     events = tmp_path / "events.jsonl"
     if mode in {"empty", "invalid"}:
         events.write_text("broken\n" if mode == "invalid" else "", encoding="utf-8")
+    if mode == "directory":
+        events.mkdir()
     if mode != "omitted":
         command = [*command, "--events", str(events)]
+    if mode in {"missing", "directory"}:
+        result = subprocess.run(command, cwd=tmp_path, capture_output=True, text=True)
+        assert result.returncode != 0
+        assert "--events" in result.stderr and str(events) in result.stderr
+        assert "JSONL file" in result.stderr
+        assert "Traceback" not in result.stderr
+        assert not (tmp_path / "analytics.html").exists()
+        return
     _, doc = run_report(tmp_path, command)
     group = doc.get_element_by_id("business-agents").text_content()
+    if mode == "invalid":
+        assert "Нечитаемые строки лога: 1" in group
+        assert "Запишите JSONL" not in group
+        return
     for instruction in ("Нет доступных событий", "JSONL", "search.events.build_event",
                         "search.events.append_event", "--events events.jsonl", "fixture"):
         assert instruction in group
@@ -107,5 +129,66 @@ def test_partial_events_keep_valid_observations_and_diagnostics(tmp_path, inputs
     group = doc.get_element_by_id("business-agents").text_content()
     assert "partial" in group and '"malformed_lines": 1' in group
     demand = json.loads(doc.get_element_by_id("business-product_manager").xpath(
-        "./pre")[0].text_content())
+        "./details/pre")[0].text_content())
     assert demand["fixture"]["event_count"] == 1
+    assert "Данные неполные" in group and "валидные уникальные" in group
+
+
+@pytest.mark.parametrize("mode", ["missing", "file"])
+def test_a2_invalid_knowledge_directory_names_configured_path(tmp_path, inputs, mode):
+    products, command = inputs
+    events = tmp_path / "events.jsonl"
+    record(events, products[0].name)
+    knowledge = tmp_path / "typo-knowledge"
+    if mode == "file":
+        knowledge.write_text("not a directory", encoding="utf-8")
+    result = subprocess.run([*command, "--events", str(events), "--knowledge", str(knowledge)],
+                            cwd=tmp_path, capture_output=True, text=True)
+    assert result.returncode != 0
+    assert "--knowledge" in result.stderr and str(knowledge) in result.stderr
+    assert "knowledge directory" in result.stderr
+    assert "Traceback" not in result.stderr
+    assert not (tmp_path / "analytics.html").exists()
+
+
+def test_a1_large_ecom_payload_is_collapsed_and_overviews_are_bounded(tmp_path, inputs):
+    products, command = inputs
+    events = tmp_path / "events.jsonl"
+    # Distinct failures exercise the ten allocated models and a >20KB raw e-com output.
+    for number in range(30):
+        record(events, f"synthetic missing identity {number:04d} {PAYLOAD}")
+    expected = build_report(events, products)
+    assert len(json.dumps(expected["ecom"], ensure_ascii=False)) > 20000
+    _, doc = run_report(tmp_path, [*command, "--events", str(events)])
+    business = doc.get_element_by_id("business-agents")
+    assert not business.xpath(".//pre[not(ancestor::details)]|.//details[@open]")
+    for key in ("analyst", "content_manager", "product_manager", "ecom"):
+        group = doc.get_element_by_id(f"business-{key}")
+        assert json.loads(group.xpath("./details/pre")[0].text_content()) == expected[key]
+        for table in group.xpath(".//table"):
+            assert len(table.xpath("./tbody/tr")) <= 20
+    ecom = doc.get_element_by_id("business-ecom")
+    assert "Показано 18 из 33" in ecom.text_content()
+    assert ecom.xpath(".//td[text()='Базовый сценарий']")
+    assert ecom.xpath(".//td[text()='fixture']")
+    assert not doc.xpath("//script|//img|//iframe|//*[@onerror]")
+
+
+def test_a2_committed_synthetic_log_validates_and_reproduces_cli(tmp_path, inputs):
+    products, command = inputs
+    events = ROOT / "tests/fixtures/business_demo/events.jsonl"
+    records, diagnostics = load_events(events)
+    assert diagnostics["input_status"] == "available"
+    assert diagnostics["lines"] == len(records) > 0
+    assert not any(diagnostics[key] for key in (
+        "malformed_lines", "duplicate_events", "conflicting_event_ids"))
+    assert {r["context"]["source"] for r in records} == {"fixture", "mock"}
+    expected = build_report(events, products)
+    assert expected["analyst"]["clusters"]
+    assert expected["content_manager"]["alias_proposals"]
+    assert expected["content_manager"]["catalogue_gaps"]
+    assert set(expected["product_manager"]) == {"fixture", "mock"}
+    _, doc = run_report(tmp_path, [*command, "--events", str(events)])
+    for key in ("analyst", "content_manager", "product_manager", "ecom"):
+        assert json.loads(doc.get_element_by_id(f"business-{key}").xpath(
+            "./details/pre")[0].text_content()) == expected[key]

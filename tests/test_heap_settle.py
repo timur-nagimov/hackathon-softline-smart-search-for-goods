@@ -185,8 +185,8 @@ def test_gc_pauses_observes_collections_without_preventing_them():
         gc.collect(0)
         gc.collect()
     assert len(gc.callbacks) == before
-    assert [generation for generation, _ in pauses] == [0, 2]
-    assert all(ms >= 0 for _, ms in pauses)
+    assert [generation for generation, _, _ in pauses] == [0, 2]
+    assert all(wall >= 0 and cpu >= 0 for _, wall, cpu in pauses)
 
 
 def test_measurement_reports_trace_latencies_and_gc_pauses(products):
@@ -201,6 +201,28 @@ def test_measurement_reports_trace_latencies_and_gc_pauses(products):
     assert report["gc_enabled"] and report["gc_threshold"] == threshold
     assert report["latency_ms"]["max"] == max(measured)
     assert report["latency_ms"]["p95"] == max(measured)  # Nearest rank of four calls.
-    assert len(report["gc_pause_ms_per_call"]) == 4
+    assert report["cpu_ms"]["max"] == max(report["cpu_ms_per_call"])
+    assert len(report["cpu_ms_per_call"]) == len(report["gc_pause_ms_per_call"]) == 4
     assert set(report["gc"]) == {"0", "1", "2"}
+    assert all(
+        {"collections", "total_ms", "max_ms", "cpu_total_ms", "cpu_max_ms"} == set(stats)
+        for stats in report["gc"].values()
+    )
     assert not any(_untracked(products))
+
+
+def test_measurement_cli_on_a_built_fixture_index(tmp_path):
+    from search.build import build_index
+
+    build_index(project_path(FIXTURE), tmp_path / "index")
+    result = subprocess.run(
+        [sys.executable, "-m", "search.heap", "--index", str(tmp_path / "index"),
+         "--calls", "2", "--warm", "1"],
+        capture_output=True, text=True, timeout=300, cwd=project_path("."),
+    )
+    assert result.returncode == 0, result.stderr[-4000:]
+    report = json.loads(result.stdout)
+    assert report["settled"] and report["calls"] == 2 and len(report["latencies_ms"]) == 2
+    assert report["filters"] == {"vendors_exclude": ["Kaspersky"]}
+    assert report["products"] == len(parse_feed(project_path(FIXTURE)))
+    assert report["gc_enabled"] and len(report["load_average_before"]) == 3

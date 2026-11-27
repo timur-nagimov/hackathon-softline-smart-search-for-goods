@@ -35,24 +35,28 @@ queries.
 
 ## Modules and contracts
 
-Package `src/search/agent/`. Data shapes (task record, tool arguments, trace) are fixed by T-1447;
-the function names below are the intended public surface and the owner of each task must match
-T-1447's contracts if they differ.
+Data shapes (task record, tool arguments, trace) are fixed by T-1447. **Merged** rows describe
+exports present in this checkout; **Planned** rows describe the formal feature-task objective,
+not an implemented API. Planned integration remains with those feature owners. Module names are
+fully qualified; most live under `src/search/agent/`, with vocabulary in `src/search/agent_vocabulary.py`.
+Signatures omit annotations for readability. The flow above describes the target architecture.
 
-| Module | Task | Public functions / types | Role |
-| --- | --- | --- | --- |
-| `contracts` | T-1447 | `TaskRecord`, `ToolCall`, `ToolResult`, `AgentTrace`, `AgentResult` (JSON via `to_dict`/`from_dict`) | Shared schemas: strict task-record JSON schema, tool API, trace |
-| `llm` | T-1450 | `LLMProvider.complete_json(prompt, schema)`, `get_provider()`, record/replay and fake providers | Provider from `SEARCH_LLM_*` env (endpoint, model, key); replay in `knowledge/agent_replay/`; token and cost accounting |
-| `parse` | T-1451 | `parse_query(query, context) -> TaskRecord` | Fast-path check, LLM parse with ~3 s timeout and cache, rules fallback |
-| `tools` | T-1452 | `search_catalog`, `get_product`, `select_sku`, `find_analogs`, `cross_sell` | Deterministic wrappers over the core |
-| `verify` | T-1453 | `verify(task, candidates) -> VerifiedSelection` | Judge plus SKU checks; drops unsuitable; 4 distinct families |
-| `clarify` | T-1454 | `next_question(task, answers)`, `needs_clarification(task)` | 'Describe the task' mode, at most 2 questions |
-| `bundle` | T-1455 | `build_bundle(task, selection) -> Bundle` | Ready-made bundles, 'why together', promo badges |
-| `profiles` | T-1456 | `PROFILES`, `apply_profile(task, profile)` | Synthetic gov/import substitution, SMB, enterprise profiles, always labelled synthetic |
-| `loop` | T-1457 | `run_agent(query, profile=None, answers=None) -> AgentResult` | Orchestrates parse, tools (≤ 3 rounds), verify, bundle; records the trace |
-| routes/UI | T-1458 | API routes under `search/api.py`, `web/` | Agent trace, economics, profile switch, 'Describe the task' panel |
-| `evaluate` | T-1459 | `python -m search.eval` agent mode; free B2B set dev/frozen test | AC-14..AC-17 metrics, agent vs rules, zero unsuitable in top 4 |
-| `business` | T-1449 | `failed_search_report`, `synonym_proposals`, `demand_report`, `money_estimate` | Business agents shown on the analytics page |
+| Module | Task | Status | Public functions / types | Role |
+| --- | --- | --- | --- | --- |
+| `search.agent.contracts` | T-1447 | Merged | `Constraints`, `TaskRecord`, `TASK_RECORD_JSON_SCHEMA`, `validate_llm_record`, `Provider.complete_json(*, system, user, schema, timeout_s)`, `LLMResult`, `LLMError`, `ToolCall`, `Rejection`, `AgentCard`, `AgentTrace`, `AgentResult` | Strict task-record JSON and provider protocol. TaskRecord/Constraints support to_dict/from_dict; cards, calls, rejections, trace and result support to_dict. Provider returns LLMResult or raises LLMError. |
+| `search.agent.llm` | T-1450 | Merged | `OpenAICompatibleProvider`, `ReplayProvider`, `FakeProvider`, `get_provider(env=os.environ)`, `cost_rub(result, price_in, price_out)` | Implements contracts.Provider. Env modes are openai/replay/none; gateway and env details: [agent-llm.md](agent-llm.md). No config returns None and opens no socket. Replay uses knowledge/agent_replay/; recording is explicit, never part of check.sh. Cached/replay cost is zero incremental provider cost, not evidence of free live inference. |
+| `search.agent.parse` | T-1451 | Merged | `parse_task(query, products, knowledge_dir='knowledge', *, provider=None, profile=None, timeout_s=3.0)`, `prepare_catalogue(products)`, `system_prompt(products)` | Returns (TaskRecord, meta): fast_path, llm, error, latency_ms, notes. Confident rules skip LLM; no provider/error/timeout falls back to rules. Scoped vocabulary and cache; startup can prepare the actual snapshot. |
+| `search.agent.tools` | T-1452 | Merged | `CatalogTools`, `CatalogTools.search_catalog`, `CatalogTools.get_product`, `CatalogTools.select_sku`, `CatalogTools.find_analogs`, `CatalogTools.cross_sell`, `vendor_matches(vendor, requested, *, knowledge_dir='knowledge', vendor_url=None)` | Deterministic core wrappers; methods return JSON-compatible dictionaries/lists and append contracts.ToolCall to calls. Shared source-grounded vendor matching; helper calls do not enter the trace. |
+| `search.agent.verify` | T-1453 | Planned | `verify(record, candidates, *, provider=None, max_cards=4, max_exact=2)` | Intended return: (list of AgentCard, list of Rejection); judge plus SKU/vendor checks, at most 4 distinct families, at most 2 exact, no irrelevant padding. |
+| `search.agent.clarify` | T-1454 | Planned | `clarifying_questions(record, profile=None)`, `apply_answers(record, answers)` | 'Describe the task': 0–2 questions for task/category; validated answers produce a new TaskRecord. |
+| `search.agent.bundle` | T-1455 | Merged | `build_bundle(record, anchor_keys, products, knowledge_dir='knowledge', *, limit=5)` | Returns a list of real catalogue kit dictionaries with why_together, source, selected SKU, checks and eligible badges. Unknown compatibility is labelled for checking; absent roles are skipped. |
+| `search.agent.profiles` | T-1456 | Merged | `PROFILES`, `ProfiledTaskRecord`, `load_profiles()`, `apply_profile(record, profile_id)`, `profile_bias(candidates, profile_id)` | Synthetic gov/SMB/enterprise defaults never override explicit query values. Instance-local profile_defaults carries labelled assumptions; serialized TaskRecord schema is unchanged. Stable suitability-preserving ordering adds profile_reason. |
+| `search.agent.loop` | T-1457 | Planned | `agent_search(query, products, *, index_dir=None, knowledge_dir='knowledge', provider=None, profile=None, answers=None, max_rounds=3)` | Intended return: AgentResult. Composes parse, profiles, clarify, CatalogTools, verify and bundle; ≤3 rounds and 4 s wall budget. Trace preserves assumptions, parser notes, all LLM calls/tokens/cache/cost; rules fast path makes no judge call. |
+| `search.agent.routes` | T-1458 | Planned | `build_agent_router()` | Intended API/UI integration: /agent, /agent/search, /agent/clarify, /agent/profiles, /agent/stats and web/agent/ assets; wiring into search.api belongs to T-1458. One AgentTelemetry per app, observed once per completed request; synthetic profiles, trace, kits and economics visible. |
+| `search.agent.evaluate` | T-1459 | Planned | CLI: python -m search.agent.evaluate --index INDEX --out reports/agent_metrics | Agent vs rules on frozen main/challenge/B2B sets; unsuitable-in-top-4, latency and economics, provider mode and provenance. Test split requires --final; partial judgments remain explicit. |
+| `search.agent.business` | T-1449 | Merged | `build_report(events_path, products, *, knowledge_dir='knowledge')`, `render_html(report)`, `main(argv=None)` | Offline report sections: failed searches, human-review synonym proposals/catalogue gaps, demand and modeled money effect. CLI: python -m search.agent.business --events PATH --index DIR --out reports/business_agents. No LLM calls. |
+| `search.agent.telemetry` | T-1466 | Merged | `AgentTelemetry`, `AgentTelemetry.observe(trace)`, `AgentTelemetry.snapshot()` | Bounded per-app actual-request aggregates: fast-path share, cache, tokens, incremental cost and recent p50/p95 with sample counts; evaluation is not customer demand. |
+| `search.agent_vocabulary` | T-1460 | Merged | `build_vocabulary(products, *, source)`, `load_vocabulary(path=None)`, `prompt_text(max_chars=4000, *, vocabulary=None)` | Deterministic catalogue vocabulary, provenance and bounded prompt sample. Build from the caller's snapshot; counts describe the catalogue, never demand. |
 
 ## Latency and economics
 

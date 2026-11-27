@@ -34,6 +34,20 @@ def pytest_xdist_make_scheduler(config, log):
     return None
 
 
+def pytest_terminal_summary(terminalreporter):
+    # Runner tails can omit the first traceback. Retain only these synthetic
+    # child diagnostics, never the complete inherited environment.
+    for report in terminalreporter.stats.get("failed", []):
+        for name, detail in report.user_properties:
+            if name == "archive_child_diagnostic":
+                path = Path(__file__).resolve().parents[1] / (
+                    "docs/archive-fixture-subprocess-failure.log"
+                )
+                with path.open("a") as stream:
+                    stream.write(f"\n{report.nodeid}\n{detail}\n")
+                terminalreporter.write_line(f"{report.nodeid}:\n{detail[-1800:]}")
+
+
 class _ExactByteCompressor:
     """Keep one compression result, comparing actual bytes before every reuse.
 

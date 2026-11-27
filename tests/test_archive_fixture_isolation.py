@@ -48,9 +48,10 @@ def test_two_nested_snapshots_isolate_producers_and_consumers(response_snapshot)
     assert second() == (expected_b, expected_b)
 
 
-def _run_lifecycle(tmp_path, *, mode="pass", override=None):
+def _run_lifecycle(tmp_path, *, request, mode="pass", override=None):
     suite = tmp_path / "suite"
     suite.mkdir()
+    (suite / "pytest.ini").write_text("[pytest]\n")
     (suite / "conftest.py").write_text(f'''
 import runpy
 from pathlib import Path
@@ -106,32 +107,52 @@ def test_consumer(consumer):
     else:
         env.pop("SEARCH_PROJECT_ROOT", None)
     result = subprocess.run(
-        [sys.executable, "-m", "pytest", "-q", "--basetemp", str(tmp_path / "scratch"),
-         str(suite)], env=env, capture_output=True, text=True, timeout=30,
+        [sys.executable, "-m", "pytest", "-q", "-c", str(suite / "pytest.ini"),
+         "--confcutdir", str(suite), "--basetemp", str(tmp_path / "scratch"), str(suite)],
+        cwd=suite, env=env, capture_output=True, text=True, timeout=30,
     )
+    request.node.user_properties.append((
+        "archive_child_diagnostic",
+        f"command: {result.args!r}\ncwd: {suite}\n"
+        f"SEARCH_PROJECT_ROOT: {env.get('SEARCH_PROJECT_ROOT', '<unset>')}\n"
+        f"PYTEST_ADDOPTS: {env.get('PYTEST_ADDOPTS', '<unset>')}\n"
+        f"exitcode: {result.returncode}\nstdout:\n{result.stdout}\nstderr:\n{result.stderr}",
+    ))
     assert not list((tmp_path / "scratch").rglob("archive-fixture-*"))
     return result
 
 
 @pytest.mark.parametrize("mode", ["pass", "fail", "setup-error"])
-def test_scratch_lives_until_teardown_and_is_removed_on_failure(tmp_path, mode):
-    result = _run_lifecycle(tmp_path, mode=mode)
+def test_scratch_lives_until_teardown_and_is_removed_on_failure(tmp_path, mode, request):
+    result = _run_lifecycle(tmp_path, request=request, mode=mode)
     assert result.returncode == (0 if mode == "pass" else 1), result.stdout + result.stderr
-    assert (tmp_path / "witness").read_text() == "alive"
+    assert (tmp_path / "witness").read_text() == "alive", result.stdout + result.stderr
     if mode == "fail":
-        assert "intentional lifecycle failure" in result.stdout
+        assert "intentional lifecycle failure" in result.stdout, result.stdout + result.stderr
     elif mode == "setup-error":
-        assert "zip() argument 2 is shorter" in result.stdout
+        assert "zip() argument 2 is shorter" in result.stdout, result.stdout + result.stderr
 
 
-def test_different_project_root_fails_before_loading_archive(tmp_path):
-    result = _run_lifecycle(tmp_path, override=tmp_path / "different-root")
+def test_different_project_root_fails_before_loading_archive(tmp_path, request):
+    result = _run_lifecycle(tmp_path, request=request, override=tmp_path / "different-root")
     assert result.returncode == 1, result.stdout + result.stderr
-    assert "requires SEARCH_PROJECT_ROOT to resolve to the checkout" in result.stdout
+    assert "requires SEARCH_PROJECT_ROOT to resolve to the checkout" in result.stdout, (
+        result.stdout + result.stderr
+    )
     assert not (tmp_path / "witness").exists()
 
 
-def test_explicit_checkout_root_uses_consistent_archive_source(tmp_path):
-    result = _run_lifecycle(tmp_path, override=SOURCE.resolve().parents[1])
+def test_explicit_checkout_root_uses_consistent_archive_source(tmp_path, request):
+    result = _run_lifecycle(tmp_path, request=request, override=SOURCE.resolve().parents[1])
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert (tmp_path / "witness").read_text() == "alive"
+
+
+def test_lifecycle_ignores_parent_pytest_configuration(tmp_path, request):
+    (tmp_path / "pytest.ini").write_text("[pytest]\naddopts = --archive-parent-option\n")
+    (tmp_path / "conftest.py").write_text(
+        "raise RuntimeError('archive lifecycle must not load parent conftest')\n"
+    )
+    result = _run_lifecycle(tmp_path, request=request)
     assert result.returncode == 0, result.stdout + result.stderr
     assert (tmp_path / "witness").read_text() == "alive"

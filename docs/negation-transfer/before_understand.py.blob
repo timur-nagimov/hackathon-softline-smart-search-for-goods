@@ -1,0 +1,1245 @@
+"""Offline, evidence-preserving query interpretation over the supplied catalogue."""
+
+import re
+import unicodedata
+from collections.abc import Sequence
+from fractions import Fraction
+from functools import lru_cache
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+from rapidfuzz import fuzz, process
+from rapidfuzz.distance import DamerauLevenshtein
+
+from search.knowledge import evidence, load_knowledge, mechanism
+from search.models import Product, QueryUnderstanding
+from search.normalize import compact, correct_layout, lemmas, normalize, transliterate
+
+_COUNT = (
+    r"(\d+)\s+(пользовател\w*|человек\w*|сотрудник\w*|users?\b|компьютер\w*|"
+    r"устройств\w*|пк\b|devices?\b|узл\w*)"
+)
+# Capture the complete number-like span, including malformed decimal syntax, so
+# neither version extraction nor a retry at its numeric suffix can invent a term.
+# Exponent markers and signs remain in that span across repetitions/whitespace;
+# the separate decimal validator alone decides whether the term is supported.
+_TERM = (
+    r"(?<![\w.,/⁄+\-−])(?:на\s*)?"
+    r"((?:[+\-−/⁄]+\s*)?(?:[.,]+\s*)?\d+"
+    r"(?:\s*[.,/⁄+\-−](?:\s*\d+)?)*"
+    r"(?:\s*e[\d.,/⁄+\-−e]*(?:\s+[\d.,/⁄+\-−e]+)*)?)\s*"
+    r"(год(?:а|у|ов|ом|ами|ах)?|лет|месяц(?:а|ы|ев|у|ем|ами|ах)?|мес|years?|months?)\b"
+)
+# Inspect optical dimensions before normalization separates model/unit tokens and
+# discards range dashes. The unit licenses the whole numeric range, not just its
+# last endpoint. This view is only for constraints; identity/display text is kept.
+_OPTICAL_NUMBER = r"\d+(?:[.,]\d+)?"
+_OPTICAL_UNIT = r"(?:mm|мм|nm|нм)\b"
+# NFKC maps the nonbreaking hyphen to U+2010, not ASCII '-'. Keep
+# Unicode hyphens/dashes and tilde range notation inside the unit-bound span.
+_OPTICAL_RANGE = r"[-‐‑‒–—―−~∼〜]"
+_OPTICAL_MEASUREMENT = (
+    rf"(?<![\d.,]){_OPTICAL_NUMBER}\s*"
+    rf"(?:{_OPTICAL_UNIT}\s*)?"
+    rf"(?:{_OPTICAL_RANGE}\s*{_OPTICAL_NUMBER}\s*)?{_OPTICAL_UNIT}"
+)
+_VERSION_MARKER = r"\b(?:версия|версии|version)\s*"
+_LICENSE_NOUN = r"(?:лиценз\w*|license)"
+_NEW_LICENSE = rf"\b(?:новая|новую|новой|первичная|new)\s+{_LICENSE_NOUN}\b"
+_RENEWAL = r"(?:продлен\w*|renewal|renew)"
+# Both Cyrillic е and э transliterate to e; neither spelling aliases an edition label.
+_EDITION_MARKER = r"(?:edition|[еэ]дитион)"
+_EDITION = rf"\b\w+ {_EDITION_MARKER}\b"
+_STOP = {"купить", "нужен", "нужна", "нужны", "для", "на", "в", "с", "и", "лицензия"}
+_LEGAL = {
+    "ооо",
+    "ао",
+    "зао",
+    "пао",
+    "оао",
+    "ltd",
+    "limited",
+    "inc",
+    "corporation",
+    "corp",
+    "llc",
+    "программы",
+    "и",
+    "лицензии",
+}
+
+
+def _vendor_key(name: str) -> str:
+    return "".join(word for word in normalize(name).split() if word not in _LEGAL)
+
+
+def _constraints(query: str, *, term_query: str | None = None) -> dict:
+    result = {}
+    # An edition is an identity requirement even when it is absent from the catalogue.
+    edition_text = _entity_text(query)
+    if match := re.search(_EDITION, edition_text):
+        result["edition"] = transliterate(match[0])
+    for match in re.finditer(_EDITION, query):
+        if not _contains(edition_text, match[0]):
+            result["os_edition"] = transliterate(match[0])
+    # Normalization discards signs and malformed separators. Inspect raw purchase
+    # syntax first; only the remaining text can supply a product version/year.
+    numeric_text = unicodedata.normalize("NFKC", term_query if term_query is not None else query)
+    numeric_text = numeric_text.casefold()
+    version_text = re.sub(_TERM, " ", numeric_text)
+    version_text = re.sub(
+        _OPTICAL_MEASUREMENT,
+        # Explicit version syntax remains authoritative even next to a unit.
+        lambda match: match[0] if re.search(
+            rf"{_VERSION_MARKER}$", version_text[:match.start()]
+        ) else " ",
+        version_text,
+    )
+    version_text = normalize(version_text)
+    if match := re.search(r"(?<!\w)\d+\.\d+(?:\.\d+)*(?!\w)", version_text):
+        result["version"] = match[0]
+    elif match := re.search(r"\b(?:версия|версии|version)\s+(\d+)\b", version_text):
+        result["version"] = match[1]
+    if match := re.search(r"\b(20\d{2})\b", version_text):
+        result["year"] = int(match[1])
+    if (match := re.search(_TERM, numeric_text)) and re.fullmatch(r"\d+(?:[.,]\d+)?", match[1]):
+        months = Fraction(match[1].replace(",", ".")) * (
+            1 if match[2].startswith(("ме", "month")) else 12
+        )
+        if months > 0 and months.denominator == 1:
+            result["duration_months"] = months.numerator
+    for match in re.finditer(_COUNT, query):
+        key = "users" if match[2].startswith(("польз", "человек", "сотруд", "user")) else "devices"
+        result[key] = int(match[1])
+    os_patterns = {
+        "Astra Linux": r"\b(?:astra|астра|астре|астру)\b",
+        "Linux": r"\b(?:linux|линукс\w*)\b",
+        "Windows": r"\b(?:windows|винд\w*)\b",
+        "macOS": r"\b(?:macos|mac os)\b",
+        "Android": r"\b(?:android|андроид\w*)\b",
+        "РЕД ОС": r"\bред ос\b",
+    }
+    operating_systems = [os for os, pattern in os_patterns.items() if re.search(pattern, query)]
+    if "Astra Linux" in operating_systems and "Linux" in operating_systems:
+        operating_systems.remove("Linux")
+    if operating_systems:
+        result["os"] = operating_systems
+    if re.search(rf"\b{_RENEWAL}\b", query):
+        result["license_type"] = "renewal"
+    elif re.search(_NEW_LICENSE, query):
+        result["license_type"] = "new"
+    return result
+
+
+def _purchase_text(query: str) -> str:
+    """Remove recognized purchase spans before locating a family or its labels."""
+    preposition = r"(?:(?:for|on|under|для|на)\s+)?"
+    text = re.sub(rf"\b{preposition}{_COUNT}", " ", query)
+    text = re.sub(rf"\b{preposition}{_TERM}", " ", text)
+    # Remove the complete clauses recognized by _constraints, including the noun;
+    # a leftover 'license'/'лицензии' is not an additional requested edition.
+    text = re.sub(_NEW_LICENSE, " ", text)
+    text = re.sub(
+        rf"\b(?:{_LICENSE_NOUN}\s+{_RENEWAL}|{_RENEWAL}(?:\s+{_LICENSE_NOUN})?)\b",
+        " ",
+        text,
+    )
+    text = re.sub(r"\b(?:новая|новую|новой|первичная|new)\b", " ", text)
+    return text
+
+
+def _identity(query: str) -> str:
+    """Remove purchase qualifiers, retaining unknown edition/plan identifiers."""
+    text = _purchase_text(query)
+    text = re.sub(r"\b(?:версия|версии|version)\s+\d+(?:\.\d+)*\b", " ", text)
+    text = re.sub(r"\b(?:20\d{2}|\d+\.\d+(?:\.\d+)*)\b", " ", text)
+    return " ".join(word for word in text.split() if word not in _STOP)
+
+
+def _without_version_marker(query: str) -> str:
+    """Keep the identity number while removing its already parsed syntax word."""
+    return re.sub(r"\b(?:версия|версии|version)\s+(?=\d)", "", query)
+
+
+def _unavailable_identity(query: str) -> str:
+    return normalize(_without_version_marker(_purchase_text(query)))
+
+
+def _without_platform(query: str) -> str:
+    """Remove platform clauses without discarding punctuation keyboard keys."""
+    platform = (
+        r"(?:astra linux|астра линукс|astra|астр[аеу]|linux|линукс\w*|windows|винд\w*|"
+        r"macos|mac os|android|андроид\w*|ред ос)"
+    )
+    return re.sub(
+        rf"\b(?:на|под|для|on|under)\s+{platform}\b(?: \w+ {_EDITION_MARKER}\b)?",
+        " ",
+        query,
+    )
+
+
+@lru_cache(maxsize=65536)
+def _entity_text(query: str) -> str:
+    """An explicit platform requirement is not another requested product identity."""
+    return normalize(_without_platform(query))
+
+
+def _prefer_specific(candidates: list, query: str, recognized: list[str]) -> list:
+    """A recognized longer name wins over its shorter organiser-preference prefix.
+
+    Only exact/separator matches qualify; fuzzy, transliteration and layout guesses
+    cannot suppress an exact name. Extra task words do not change this ordering.
+    """
+
+    def phrase(candidate: tuple) -> str:
+        return normalize(candidate[4]["source"] if candidate[4] else candidate[3][0]["matched"])
+
+    reliable = recognized + [
+        phrase(candidate)
+        for candidate in candidates
+        if (match := _match(query, phrase(candidate))) and match[0] >= 95
+    ]
+    return [
+        candidate
+        for candidate in candidates
+        if not any(
+            len(compact(longer)) > len(compact(phrase(candidate)))
+            and compact(longer).startswith(compact(phrase(candidate)))
+            for longer in reliable
+        )
+    ]
+
+
+def _contains(text: str, phrase: str) -> bool:
+    return bool(phrase) and f" {phrase} " in f" {text} "
+
+
+def _family_member(product: Product, family: str) -> bool:
+    """A family starts the identity, optionally after a catalogue display descriptor.
+
+    A mention inside another product's name is compatibility evidence, not identity.
+    Exact catalogue-name lookup remains independent of this expansion rule.
+    """
+    name = normalize(product.name)
+    name = re.sub(r"^(?:операционная система|облачная платформа|программа|по) ", "", name)
+    phrase = normalize(family)
+    # Sources may omit the vendor (Windows Server vs Microsoft Windows Server).
+    vendor = " ".join(word for word in normalize(product.vendor).split() if word not in _LEGAL)
+    if vendor and not _contains(phrase, vendor) and name.startswith(vendor + " "):
+        name = name[len(vendor) + 1 :]
+    words = name.split()
+    family_key = compact(phrase)
+    starts_family = any(
+        family_key == "".join(words[:end]) for end in range(1, len(words) + 1)
+    )
+    return starts_family and not re.search(
+        r"\bsupport\b|поддерж\w*|сопровожд\w*|\bcompatible\b|совместим\w*|"
+        r"\bconnector\b|коннектор\w*|\bintegration\b|интеграц\w*",
+        name,
+    )
+
+
+def _source_prefix(query: str, phrase: str) -> bool:
+    """Complete only a multiword source's final token, after at least three letters."""
+    words = _identity(query).split()
+    source_words = phrase.split()
+    return (
+        len(words) >= 2
+        and len(words) == len(source_words)
+        and words[:-1] == source_words[:-1]
+        and len(words[-1]) >= 3
+        and source_words[-1].startswith(words[-1])
+    )
+
+
+def _display_identity(text: str) -> str:
+    """Ignore catalogue presentation words, retaining the product's own labels."""
+    return re.sub(
+        r"^(?:операционная система|облачная платформа|программа|по) ", "", normalize(text)
+    )
+
+
+def _family_suffix(text: str, source: str) -> tuple[str, str] | None:
+    """Locate a whole family prefix, including separator/transliteration/typo repair."""
+    words = _display_identity(_purchase_text(text)).split()
+    while words and words[0] in _STOP:
+        words.pop(0)
+    for end in range(1, len(words) + 1):
+        prefix = " ".join(words[:end])
+        if compact(prefix) == compact(source):
+            return " ".join(words[end:]), "normalization"
+        if compact(transliterate(prefix)) == compact(transliterate(source)):
+            return " ".join(words[end:]), "translit"
+        # Repair the family spelling only. Unknown plan labels never enter fuzzy
+        # whole-query expansion, where the longer family name could hide a conflict.
+        if (
+            len(compact(source)) >= 8
+            and len(prefix.split()) == len(source.split())
+            and re.findall(r"\d+", prefix) == re.findall(r"\d+", source)
+            and fuzz.ratio(prefix, source) >= 84
+        ):
+            return " ".join(words[end:]), "typo"
+    return None
+
+
+def _qualifier_match(requested: str, observed: str) -> bool:
+    """A complete requested label may omit a trailing catalogue display translation."""
+    if not requested:
+        return True
+    if _contains(observed, requested):
+        return True
+    left, right = requested.split(), observed.split()
+    # Only cross-script mechanical spelling repair is allowed here. Require every
+    # label token and its digits; a shared family prefix cannot inflate the score.
+    if (
+        len(left) <= len(right)
+        and all(
+            a == b
+            or (
+                bool(re.search("[а-я]", a)) != bool(re.search("[а-я]", b))
+                and re.findall(r"\d+", a) == re.findall(r"\d+", b)
+                and fuzz.ratio(transliterate(a), transliterate(b)) >= 70
+            )
+            for a, b in zip(left, right, strict=False)
+        )
+        and fuzz.ratio(transliterate(requested), transliterate(" ".join(right[: len(left)]))) >= 80
+    ):
+        return True
+    # A mixed-layout display label can survive a corrected family prefix (e.g.
+    # an English plan name followed by Russian words typed on Latin keys). Each
+    # remaining token must validate against the actual label; dropping a keyboard
+    # stop word alone cannot turn an unknown suffix into an existing plan.
+    stop = _STOP | {transliterate(word) for word in _STOP}
+    repaired = []
+    for word in left:
+        forms = [
+            normalize(correct_layout(word, direction)) for direction in ("ru_to_en", "en_to_ru")
+        ]
+        if any(form in stop for form in forms):
+            continue
+        repaired.append((word, forms))
+    if not repaired or len(repaired) > len(right):
+        return False
+    used_layout = False
+    for (word, forms), expected in zip(repaired, right, strict=False):
+        if transliterate(word) == transliterate(expected):
+            continue
+        if not any(
+            re.findall(r"\d+", form) == re.findall(r"\d+", expected)
+            and fuzz.ratio(transliterate(form), transliterate(expected)) >= 84
+            for form in forms
+        ):
+            return False
+        used_layout = True
+    return used_layout
+
+
+def _family_label(text: str) -> str:
+    words = _identity(text).split()
+    stop = {"for", "on", "under"}
+    translit_stop = {transliterate(word) for word in _STOP}
+    if any(word in translit_stop and len(word) > 1 for word in words):
+        stop |= translit_stop
+    return " ".join(word for word in words if word not in stop)
+
+
+def _edition_context_tail(text: str, preserved_constraints: dict) -> str:
+    """Remove parsed number spans for syntax matching, never from the request.
+
+    A year or purchased release before the edition label does not invalidate the
+    known family. Unparsed numbers and unrelated words still block correction.
+    """
+    constraints = {**preserved_constraints, **_constraints(text)}
+    text = _without_version_marker(text)
+    for key in ("version", "year"):
+        if (value := constraints.get(key)) is not None:
+            text = re.sub(rf"(?<![\w.]){re.escape(str(value))}(?![\w.])", " ", text)
+    return normalize(text)
+
+
+def _correct_edition_marker(
+    query: str, rows: list[dict], products: Sequence[Product], preserved_constraints: dict,
+) -> str:
+    """Repair one marker edit only after a sourced prefix and a separate label.
+
+    This corrects syntax, never the requested edition label. Ordinary words and
+    unrecognized product prefixes cannot acquire an edition constraint this way.
+    """
+    words = query.split()
+    constraints = {**_constraints(query), **preserved_constraints}
+    for index in range(2, len(words)):
+        word = words[index]
+        if re.fullmatch(_EDITION_MARKER, word):
+            continue
+        markers = [
+            marker
+            for marker in ("edition", "едитион", "эдитион")
+            if len(word) >= 6 and DamerauLevenshtein.distance(word, marker) == 1
+        ]
+        if not markers or not words[index - 1].isalpha():
+            continue
+        # Literal catalogue evidence wins even when its spelling resembles a
+        # marker typo. Repair syntax only when it does not replace a real name.
+        year = constraints.get("year")
+        if any(
+            _identity(_display_identity(product.name)) == _identity(_display_identity(query))
+            and (not year or str(year) in normalize(product.name).split())
+            for product in products
+        ):
+            return query
+        prefix = " ".join(words[: index - 1])
+        prefixes = [prefix]
+        # Product labels can themselves contain prepositions. Inspect every
+        # later clause; a sourced OS prefix must validate the selected context.
+        for platform in re.finditer(r"\b(?:на|под|для|on|under)\s+", prefix):
+            context = prefix[platform.end() :]
+            if _constraints(context).get("os"):
+                prefixes.append(context)
+        if any(
+            row["type"] in {"alias", "slang"}
+            and row["target"].startswith(("family:", "group:"))
+            and any(
+                (match := _family_suffix(context, normalize(row["source"])))
+                and not _edition_context_tail(match[0], constraints)
+                for context in prefixes
+            )
+            for row in rows
+        ):
+            words[index] = markers[0]
+    return " ".join(words)
+
+
+def _qualified_families(
+    candidates: list,
+    query: str,
+    products: Sequence[Product],
+    rows: list[dict],
+    definitions: dict,
+    constraints: dict,
+) -> tuple[list, bool]:
+    """Keep explicit family labels/year before selecting any shorter identity.
+
+    Family vocabulary comes from sourced aliases; labels come from the request and
+    real catalogue names. No plan translation or new equivalence is asserted.
+    """
+    # A complete literal catalogue identity keeps priority, including support
+    # products and historical plans which intentionally are not family members.
+    if any(
+        row is None
+        and label in {"exact", "normalization"}
+        and _identity(_display_identity(entities[0]["name"])) == _identity(_display_identity(query))
+        and (
+            not constraints.get("year")
+            or str(constraints["year"]) in normalize(entities[0]["name"]).split()
+        )
+        for _, _, label, entities, row in candidates
+        if entities[0]["kind"] == "product"
+    ):
+        return candidates, False
+    # A fully matched sourced group alias proves the identity even when its
+    # abbreviation differs from the catalogue display label. Purchase spans may
+    # be removed, but extra unknown labels and contradictory named years may not.
+    if any(
+        row
+        and row["type"] in {"alias", "slang"}
+        and row["target"].startswith("group:")
+        and compact(transliterate(_family_label(query)))
+        == compact(transliterate(_family_label(normalize(row["source"]))))
+        and (
+            not constraints.get("year")
+            or not re.search(r"\b20\d{2}\b", normalize(entities[0]["name"]))
+            or str(constraints["year"]) in normalize(entities[0]["name"]).split()
+        )
+        for _, _, _, entities, row in candidates
+    ):
+        return candidates, False
+    if any(
+        row["type"] in {"former_name", "successor"} and _identity(query) == normalize(row["source"])
+        for row in rows
+    ):
+        # A directed historical plan name is already a more specific sourced
+        # interpretation than the current family's shared prefix.
+        return candidates, False
+    requests = []
+    longest_source = 0
+    for row in rows:
+        if row["type"] not in {"alias", "slang"} or not row["target"].startswith("family:"):
+            continue
+        source = normalize(row["source"])
+        if not (request := _family_suffix(query, source)):
+            continue
+        tail, correction = request
+        family = row["target"].split(":", 1)[1]
+        # OS editions/platform clauses already have their own explicit guard.
+        if _constraints(normalize(family)).get("os"):
+            continue
+        longest_source = max(longest_source, len(compact(source)))
+        # Purchase/platform clauses are already extracted independently. A task
+        # clause is not an edition. Retain other 'для/for' phrases even when no
+        # catalogue member has their words: the requested edition may be absent.
+        tail = re.split(
+            r"\b(?:для (?:отдел\w*|задач\w*)|for (?:department|task)\b)", tail, maxsplit=1
+        )[0]
+        qualifier = _family_label(_edition_context_tail(tail, constraints))
+        year = constraints.get("year")
+        if not qualifier and not year:
+            # A complete specific sourced family (e.g. a named plan) may itself
+            # be absent. Keep available complete families at their original tier;
+            # shorter generic aliases must not reinterpret their display labels.
+            if _resolve(row, products, definitions) or not any(
+                other["type"] in {"alias", "slang"}
+                and other["target"].startswith("family:")
+                and len(compact(other["source"])) < len(compact(source))
+                and (prefix := _family_suffix(source, normalize(other["source"])))
+                and prefix[0]
+                for other in rows
+            ):
+                continue
+        entities = []
+        qualifier_correction = False
+        for entity in _resolve(row, products, definitions):
+            if constraints.get("edition") and not _contains(
+                transliterate(normalize(entity["name"])), constraints["edition"]
+            ):
+                continue
+            suffix = _family_suffix(entity["name"], normalize(family))
+            if not suffix:
+                continue
+            observed = _family_label(suffix[0])
+            if not _qualifier_match(qualifier, observed):
+                continue
+            if year and str(year) not in normalize(entity["name"]).split():
+                continue
+            qualifier_correction |= not _contains(observed, qualifier)
+            entity["matched"] = row["source"]
+            entity["requested_identity"] = query
+            entities.append(entity)
+        if qualifier_correction and correction == "normalization":
+            correction = "translit"
+        requests.append((len(compact(source)), correction, entities, row))
+    if not requests:
+        return candidates, False
+    # A longer sourced family retains its specificity over a generic family alias.
+    requests = [request for request in requests if request[0] == longest_source]
+    if not requests:
+        return candidates, False
+    allowed = {entity["product_key"] for _, _, entities, _ in requests for entity in entities}
+    if not allowed:
+        constraints["unavailable_identity"] = _unavailable_identity(query)
+    narrowed = []
+    for score, length, label, entities, row in candidates:
+        if row and row["target"].startswith("family:"):
+            continue  # Reassemble narrowed family evidence, including label correction.
+        entities = [entity for entity in entities if entity.get("product_key") in allowed]
+        if entities:
+            narrowed.append((score, length, label, entities, row))
+    for length, correction, entities, row in requests:
+        if entities:
+            label = mechanism(row) if correction == "normalization" else correction
+            narrowed.append((100, length, label, entities, row))
+    return narrowed, True
+
+
+def _layout_query(
+    query: str, products: Sequence[Product], rows: list[dict], *, preserve_native: bool
+) -> str | None:
+    """Convert raw keyboard keys, then validate against exact/separator vocabulary."""
+    normalized = normalize(query)
+    names = {normalize(p.name) for p in products}
+    names.update(normalize(p.vendor) for p in products if p.vendor)
+
+    def recognized(text: str) -> bool:
+        entity_text = _entity_text(text)
+        identity = _identity(entity_text)
+        phrases = names | {
+            normalize(row["source"])
+            for row in rows
+            if (
+                row["type"] not in {"former_name", "successor"}
+                or identity == normalize(row["source"])
+            )
+            and (not row["source"].isdigit() or identity == row["source"])
+        }
+        return any(
+            text == phrase or ((match := _match(text, phrase)) and match[0] >= 95)
+            for phrase in phrases
+        )
+
+    def convert(text: str, direction: str) -> str:
+        # A native preposition may precede an OS typed with the wrong keyboard.
+        # Preserve that syntax only when the converted following clause proves
+        # an actual platform; otherwise convert the complete raw keyboard text.
+        for match in re.finditer(r"\b(?:на|под|для|on|under)\s+", text):
+            suffix = normalize(correct_layout(text[match.end() :], direction))
+            clause = normalize(match[0] + suffix)
+            if _entity_text(clause) != clause:
+                return normalize(
+                    correct_layout(text[: match.start()], direction) + match[0] + suffix
+                )
+        return normalize(correct_layout(text, direction))
+
+    if preserve_native and recognized(normalized):
+        return None
+    for direction in ("ru_to_en", "en_to_ru"):
+        corrected = convert(query, direction)
+        if corrected != normalized and recognized(corrected):
+            return corrected
+        # A punctuation key may be decoration rather than a letter. Validate the
+        # stripped interpretation separately and return its complete query, so
+        # platform and edition guards never receive the rejected raw spelling.
+        corrected = convert(normalized, direction)
+        corrected_entity = normalize(correct_layout(_entity_text(normalized), direction))
+        if corrected != normalized and (recognized(corrected) or recognized(corrected_entity)):
+            return corrected
+    return None
+
+
+@lru_cache(maxsize=256)
+def _joined_spans(query: str) -> set[str]:
+    words = query.split()
+    return {
+        "".join(words[start:end])
+        for start in range(len(words))
+        for end in range(start + 1, len(words) + 1)
+    }
+
+
+@lru_cache(maxsize=256)
+def _query_forms(query: str) -> tuple:
+    return (
+        _joined_spans(query),
+        lemmas(query),
+        [normalize(correct_layout(query, direction)) for direction in ("ru_to_en", "en_to_ru")],
+        transliterate(query),
+    )
+
+
+@lru_cache(maxsize=65536)
+def _match(query: str, phrase: str) -> tuple[int, str] | None:
+    if _contains(query, phrase):
+        return (100, "exact")
+    joined, morphology, layouts, translit = _query_forms(query)
+    # Joining applies to whole token spans, never arbitrary substrings.
+    if phrase.replace(" ", "") in joined:
+        return (95, "normalization")
+    if _contains(morphology, lemmas(phrase)):
+        return (90, "morphology")
+    for layout in layouts:
+        if _contains(layout, phrase):
+            return (85, "layout")
+    if _contains(translit, transliterate(phrase)):
+        return (80, "translit")
+    return None
+
+
+def _semantic_member(slug: str, product: Product) -> bool:
+    """Require a product identity; raw ancestor labels are not semantic membership."""
+    name = normalize(product.name)
+    leaf = normalize(product.category_path[-1]) if product.category_path else ""
+    patterns = {
+        "servers": (
+            r"^(?:(?:rack|tower|стоечный|напольный) )?"
+            r"(?:сервер|микросервер|server|microserver|superserver)\b"
+        ),
+        "notebooks": r"^(?:ноутбук|notebook|laptop)\b",
+        "windows-os": (
+            r"^(?:операционная система )?(?:microsoft )?windows"
+            r"(?:$| (?:\d+\b|server\b|multipoint\b|e[35]\b))"
+        ),
+        "office-suites": (
+            r"^(?:облачная платформа )?"
+            r"(?:microsoft (?:office|365)\b|мойофис\b|р7 офис\b)"
+        ),
+        "server-software": r"сервер|\bserver\b",
+        "remote-access": r"^(?:удален\w* доступ|remote|anydesk|teamviewer|rudesktop|rms)\b",
+    }
+    exclusions = {
+        "servers": (
+            r"шасси|опци\w*|комплект|процессор|память|блок питания|рейк|chassis|"
+            r"\boptions?\b|рабочая станция|workstation"
+        ),
+        "windows-os": r"\bcal\b|remote desktop services|rights management|external connector",
+        "office-suites": (
+            r"security|audit|control management|outlook|publisher|word|excel|"
+            r"powerpoint|access|почта|mail"
+        ),
+        "antivirus": r"services|услуг|safe kids|password|менеджер паролей",
+    }
+    if slug in exclusions and re.search(exclusions[slug], name):
+        return False
+    if slug == "network-switches":
+        # A complete switch may start with its vendor/model rather than the
+        # equipment noun. Component/service nouns anywhere in the title or its
+        # functional leaf remain contrary evidence, even after the word Switch.
+        # Broad ancestors and compatibility descriptions never prove identity.
+        if re.search(
+            r"\b(?:support|maintenance|services?|software|licen[cs]es?|subscriptions?|"
+            r"transceivers?|adapters?|cables?|modules?|routers?|antennas?|"
+            r"kits?|fans?|blowers?|brackets?|rails?|chassis|cards?|boards?|"
+            r"assembl(?:y|ies)|parts?|accessor(?:y|ies)|batter(?:y|ies)|psus?|"
+            r"поддерж\w*|услуг\w*|лиценз\w*|продлен\w*|программ\w*|"
+            r"модул\w*|адаптер\w*|кабел\w*|трансивер\w*|маршрутизатор\w*|"
+            r"антенн\w*|креплен\w*|вентилятор\w*|комплект\w*|набор\w*|"
+            r"аксессуар\w*|сопутствующ\w*|запчаст\w*|зип)\b|"
+            r"\b(?:power suppl(?:y|ies)|rack ears?|access points?|wireless bridges?|"
+            r"блок\w* питания|запасн\w* част\w*|точк\w* доступа)\b",
+            name + " " + leaf,
+        ):
+            return False
+        # Hyphen normalization makes Switch-compatible an ordinary token pair.
+        # Check this adjectival use before either leading or trailing noun paths;
+        # otherwise an access point can masquerade as a switch after its vendor.
+        if re.search(r"\b(?:switch|коммутатор\w*) (?:compatib\w*|совместим\w*)\b", name):
+            return False
+        vendor = normalize(product.vendor)
+        title = name[len(vendor) + 1 :] if vendor and name.startswith(vendor + " ") else name
+        if re.match(r"(?:коммутатор|switch)\b", title):
+            return True
+        # English catalogue titles put Switch after vendor/model descriptors.
+        # Russian equipment identities lead with Коммутатор; a later mention
+        # can instead describe a telephone accessory or an audio/video hub.
+        identity = re.search(r"\bswitch\b", title)
+        # Noninitial nouns need a known vendor prefix. Prepositions before the
+        # noun identify something *for* a switch, not the switch.
+        return title != name and identity is not None and not re.search(
+            r"\b(?:for|with|compatible|для|под|совместим\w*)\b", title[: identity.start()]
+        )
+    if slug == "antivirus":
+        # Only the functional leaf, never the broad 'Антивирусы и безопасность' ancestor.
+        return bool(
+            re.fullmatch(r"антивирусы?(?: для .+)?", leaf)
+            or re.search(
+                r"\b(?:антивирус\w*|antivirus|anti virus|endpoint security|endpoint protection|"
+                r"small office security)\b",
+                name,
+            )
+        )
+    return bool(re.search(patterns[slug], name)) if slug in patterns else True
+
+
+def _category_members(slug: str, scope: dict, products: Sequence[Product]) -> list[Product]:
+    # Semantic scopes are not feed IDs. Explicit feed IDs remain separate filters.
+    semantic_categories = {
+        "servers",
+        "notebooks",
+        "network-switches",
+        "antivirus",
+        "windows-os",
+        "office-suites",
+        "server-software",
+        "remote-access",
+    }
+    members = []
+    for product in products:
+        if scope.get("product_type") and product.product_type != scope["product_type"]:
+            continue
+        if scope.get("vendor") and _vendor_key(scope["vendor"]) != _vendor_key(product.vendor):
+            continue
+        if scope.get("category_id") and scope["category_id"] not in product.category_ids:
+            continue
+        if scope.get("product_keys") and product.product_key not in scope["product_keys"]:
+            continue
+        if not _semantic_member(slug, product):
+            continue
+        # Unrecognised semantic categories require explicit catalogue hints.
+        if (
+            slug not in semantic_categories
+            and not scope.get("category_id")
+            and not scope.get("product_keys")
+        ):
+            continue
+        members.append(product)
+    return members
+
+
+def _resolve(row: dict, products: Sequence[Product], definitions: dict) -> list[dict]:
+    target = row["target"]
+    namespace, name = target.split(":", 1)
+    common = {
+        "target": target,
+        "relation": row["type"],
+        "scope": row["scope"],
+        "evidence_status": row["evidence_status"],
+    }
+    if namespace == "group":
+        return [
+            dict(common, kind="product", product_key=p.product_key, name=p.name)
+            for p in products
+            if p.product_key == target
+        ]
+    if namespace == "family":
+        return [
+            dict(common, kind="product", product_key=p.product_key, name=p.name, family=name)
+            for p in products
+            if _family_member(p, name)
+        ]
+    if namespace == "vendor":
+        vendors = dict.fromkeys(
+            p.vendor for p in products if _vendor_key(p.vendor) == _vendor_key(name)
+        )
+        return [dict(common, kind="vendor", vendor=vendor, name=vendor) for vendor in vendors]
+    scope = {**definitions.get(target, {}), **row}
+    if scope.get("vendor") and not any(
+        _vendor_key(p.vendor) == _vendor_key(scope["vendor"]) for p in products
+    ):
+        # Canonical vendor labels can differ from the feed. Infer only from a unique
+        # vendor of the exact named software family, retaining the supplied scope evidence.
+        vendors = {
+            p.vendor
+            for p in products
+            if p.vendor
+            and p.product_type == scope.get("product_type")
+            and _contains(normalize(p.name), normalize(row["source"]))
+        }
+        if len(vendors) == 1:
+            scope["vendor"] = vendors.pop()
+    members = _category_members(name, scope, products)
+    if name == "server-software" and row.get("vendor"):
+        # A vendor's named server OS is narrower than the shared server-software target.
+        members = [p for p in members if _family_member(p, row["source"])]
+        # Windows Server licences for clients/accessories are not the operating system.
+        if _contains(normalize(row["source"]), "windows"):
+            members = [p for p in members if _semantic_member("windows-os", p)]
+    entity = dict(
+        common,
+        kind="category",
+        name=name,
+        semantic_category=name,
+        product_type=scope.get("product_type"),
+        product_keys=[p.product_key for p in members],
+        category_ids=list(dict.fromkeys(c for p in members for c in p.category_ids)),
+    )
+    for field in ("category_id", "vendor"):
+        if field in scope:
+            entity[field] = scope[field]
+    return [entity]
+
+
+def _vendor_forms(product: Product) -> set[str]:
+    """Source names and a corroborated catalogue vendor-page slug, never substrings."""
+    names = {normalize(product.vendor), normalize(product.raw_fields.get("vendor", ""))}
+    names |= {" ".join(word for word in name.split() if word not in _LEGAL)
+              for name in tuple(names)}
+    if product.vendor_url:
+        url = urlsplit(product.vendor_url)
+        slug = normalize(unquote(url.path.rstrip("/").rsplit("/", 1)[-1]))
+        # The URL alone cannot invent an alias: its complete token span must
+        # also occur in a supplied vendor name (Dell -> Dell Technologies).
+        if url.scheme in {"http", "https"} and url.netloc and any(
+            _contains(transliterate(name), transliterate(slug)) for name in names
+        ):
+            names.add(slug)
+    return names - {""}
+
+
+def _separate_mentions(query: str, category: str, vendor: str) -> bool:
+    """The category and vendor need independent token spans, including joined names."""
+    words = query.split()
+
+    def spans(phrase):
+        matches = []
+        for start in range(len(words)):
+            for end in range(start + 1, len(words) + 1):
+                if not _match(" ".join(words[start:end]), phrase):
+                    continue
+                if end > start + 1 and (
+                    _match(" ".join(words[start + 1:end]), phrase)
+                    or _match(" ".join(words[start:end - 1]), phrase)
+                ):
+                    break
+                matches.append((start, end))
+                break
+        return matches
+
+    return any(left_end <= right_start or right_end <= left_start
+               for left_start, left_end in spans(category)
+               for right_start, right_end in spans(vendor))
+
+
+def _hardware_vendor_scope(selected: list, candidates: list, query: str,
+                           products: Sequence[Product]) -> list:
+    """Combine a complete-equipment category and an independently sourced vendor."""
+    if not selected or any(
+        e["kind"] not in {"vendor", "category"}
+        or (e["kind"] == "category" and e.get("product_type") != "электроника")
+        for e in selected[0][3]
+    ):
+        return selected
+    hardware = [c for c in candidates if all(
+        e["kind"] == "category" and e.get("product_type") == "электроника" for e in c[3]
+    )]
+    if not hardware:
+        return selected
+    category = max(hardware, key=lambda c: (c[0], c[1]))
+    category_phrase = normalize(category[3][0]["matched"])
+    vendors = [c for c in candidates if all(e["kind"] == "vendor" for e in c[3])
+               and not _match(category_phrase, normalize(c[3][0]["matched"]))]
+    forms = {}
+    sources = set()
+    for product in products:
+        source = (product.vendor, product.vendor_url, product.raw_fields.get("vendor", ""))
+        if product.vendor and source not in sources:
+            sources.add(source)
+            forms.setdefault(product.vendor, set()).update(_vendor_forms(product))
+    for vendor, phrases in forms.items():
+        for phrase in sorted(phrases):
+            if not _match(category_phrase, phrase) and (match := _match(query, phrase)):
+                score, label = match
+                vendors.append((score, len(phrase), label, [{
+                    "kind": "vendor", "vendor": vendor, "name": vendor, "matched": phrase,
+                }], None))
+    vendors = [c for c in vendors if _separate_mentions(
+        query, category_phrase, normalize(c[3][0]["matched"]))]
+    if not vendors:
+        return selected
+    best = max((c[0], c[1]) for c in vendors)
+    vendors = [c for c in vendors if (c[0], c[1]) == best]
+    by_key = {p.product_key: p for p in products}
+    scoped = []
+    seen = set()
+    for candidate in vendors:
+        for vendor in candidate[3]:
+            for entity in category[3]:
+                key = (entity.get("target"), vendor["vendor"])
+                if key in seen or (entity.get("vendor") and entity["vendor"] != vendor["vendor"]):
+                    continue
+                seen.add(key)
+                members = [by_key[k] for k in entity["product_keys"]
+                           if by_key[k].vendor == vendor["vendor"]]
+                scoped.append({**entity, "vendor": vendor["vendor"],
+                               "product_keys": [p.product_key for p in members],
+                               "category_ids": list(dict.fromkeys(
+                                   c for p in members for c in p.category_ids))})
+    if not scoped:
+        return selected
+    # Retain both mechanisms and any curated alias provenance without adding a
+    # standalone vendor entity that could widen an empty category intersection.
+    return [(*category[:3], scoped, category[4]),
+            *((c[0], c[1], c[2], [], c[4]) for c in vendors)]
+
+
+def understand(
+    query: str, products: Sequence[Product], knowledge_dir: str | Path = "knowledge"
+) -> QueryUnderstanding:
+    """Interpret query without changing products, SKU names or license requirements.
+
+    constraints.edition retains a normalized '<label> edition' identity. An absent
+    explicit edition yields no substituted product entity and never triggers fuzzy repair.
+    An edition inside a platform clause is retained separately as constraints.os_edition.
+    Cyrillic edition spellings retain mechanical transliteration, without equating plans.
+    """
+    return _understand(query, products, knowledge_dir)
+
+
+def _understand(
+    query: str,
+    products: Sequence[Product],
+    knowledge_dir: str | Path,
+    *,
+    allow_layout: bool = True,
+    preserved_constraints: dict | None = None,
+) -> QueryUnderstanding:
+    normalized = normalize(query)
+    rows = load_knowledge(knowledge_dir) if query.strip() else []
+    interpreted = _correct_edition_marker(normalized, rows, products, preserved_constraints or {})
+    result = QueryUnderstanding(
+        normalized,
+        constraints={
+            **_constraints(interpreted, term_query=query), **(preserved_constraints or {}),
+        },
+    )
+    if interpreted != normalized:
+        result.mechanisms.append("typo")
+    if query != normalized:
+        result.mechanisms.append("normalization")
+    if any(transliterate(match[0]) != match[0] for match in re.finditer(_EDITION, normalized)):
+        result.mechanisms.append("translit")
+    if not query.strip():
+        return result
+    definitions = {}
+    recognized = []
+    for row in rows:
+        if row["target"].startswith("category:") and "product_type" in row:
+            previous = definitions.get(row["target"])
+            # A vendor-specific expression must not narrow every expression for the category.
+            if previous is None or (previous.get("vendor") and not row.get("vendor")):
+                definitions[row["target"]] = row
+    entity_text = _entity_text(interpreted)
+    identity = _identity(entity_text)
+    edition = result.constraints.get("edition")
+    # A candidate stores priority, phrase length, mechanism, entities and optional provenance.
+    candidates = []
+    for product in products:
+        phrase = normalize(product.name)
+        if edition and not _contains(transliterate(phrase), edition):
+            continue
+        # A platform clause inside a catalogue name belongs to that identity, even
+        # with purchase qualifiers. Other products still match platform-free text,
+        # so an OS requirement does not become a request for the OS itself.
+        product_text = normalized if _entity_text(phrase) != phrase else entity_text
+        if match := _match(product_text, phrase):
+            score, label = match
+            if label == "layout" and not allow_layout:
+                continue
+            candidates.append(
+                (
+                    score
+                    + (10 if label == "exact" else 0)
+                    + (8 if compact(identity) == compact(phrase) else 0),
+                    len(phrase),
+                    label,
+                    [
+                        {
+                            "kind": "product",
+                            "product_key": product.product_key,
+                            "name": product.name,
+                            "matched": phrase,
+                        }
+                    ],
+                    None,
+                )
+            )
+    for vendor in dict.fromkeys(p.vendor for p in products if p.vendor):
+        if match := _match(entity_text, normalize(vendor)):
+            score, label = match
+            if label == "layout" and not allow_layout:
+                continue
+            candidates.append(
+                (
+                    score,
+                    len(normalize(vendor)),
+                    label,
+                    [
+                        {
+                            "kind": "vendor",
+                            "vendor": vendor,
+                            "name": vendor,
+                            "matched": vendor,
+                        }
+                    ],
+                    None,
+                )
+            )
+    for row in rows:
+        phrase = normalize(row["source"])
+        match = _match(entity_text, phrase)
+        if (
+            not match
+            and row["target"].startswith("category:")
+            and row.get("vendor")
+            and _source_prefix(entity_text, phrase)
+        ):
+            # A specific multiword source completion wins over an incidental exact
+            # vendor token (e.g. SER in 'windows ser'), but not an exact product name.
+            match = (100, "prefix")
+        if not match:
+            continue
+        score, label = match
+        if label == "layout" and not allow_layout:
+            continue
+        # Company/plan history only applies to its full name, not longer conflicting plans.
+        if row["type"] in {"former_name", "successor"} and identity != phrase:
+            continue
+        if phrase.isdigit() and identity != phrase:
+            continue
+        if score >= 95:
+            recognized.append(phrase)
+        entities = _resolve(row, products, definitions)
+        if edition:
+            entities = [
+                entity
+                for entity in entities
+                if entity["kind"] != "product" or _contains(transliterate(entity["name"]), edition)
+            ]
+            # Unknown explicit editions also suppress shorter aliases and vendor matches.
+            if not entities:
+                recognized.append(identity)
+        if not entities:
+            continue
+        if compact(identity) == compact(phrase):
+            score += 8
+        if label == "exact" and row["target"].startswith("category:"):
+            scope = definitions.get(row["target"], {})
+            if scope.get("category_id") or scope.get("product_keys"):
+                # Explicit vendor/category acceptance scope outranks coincidental product names.
+                score += 20
+        label = mechanism(row) if label == "exact" else label
+        for entity in entities:
+            entity["matched"] = row["source"]
+        candidates.append((score, len(phrase), label, entities, row))
+    scope_candidates = candidates
+    # Prefer the most specific exact expression; corrections cannot override exact vocabulary.
+    candidates = _prefer_specific(candidates, entity_text, recognized)
+    candidates, qualified_family = _qualified_families(
+        candidates, entity_text, products, rows, definitions, result.constraints
+    )
+    candidates.sort(key=lambda candidate: (candidate[0], candidate[1]), reverse=True)
+    if allow_layout and (not candidates or candidates[0][2] == "layout"):
+        if corrected_query := _layout_query(
+            _without_version_marker(_without_platform(_purchase_text(query.casefold()))),
+            products, rows, preserve_native=not candidates
+        ):
+            # Punctuation can be a Cyrillic letter key (e.g. comma -> б). Keep
+            # that evidence until conversion; the public payload stays normalized.
+            # Reinterpret the complete corrected query before selecting entities, so
+            # edition guards, platform clauses and specificity all see the same text.
+            corrected = _understand(
+                corrected_query,
+                products,
+                knowledge_dir,
+                allow_layout=False,
+                preserved_constraints=result.constraints,
+            )
+            result.intent = corrected.intent
+            result.entities = corrected.entities
+            result.sources = corrected.sources
+            for entity in result.entities:
+                entity["mechanism"] = "layout"
+            for key, value in corrected.constraints.items():
+                result.constraints.setdefault(key, value)
+            result.mechanisms.append("layout")
+            return result
+    if candidates:
+        top = candidates[0]
+        selected = _hardware_vendor_scope([top], scope_candidates, entity_text, products)
+        if not edition and not any(
+            e["kind"] == "category" and e.get("vendor") for e in selected[0][3]
+        ):
+            selected = _named_before_generic(top, identity, products, rows, definitions) or selected
+        # Keep an exact historical product first and the directed rename as separate evidence.
+        selected.extend(
+            c
+            for c in candidates[1:]
+            if c[4]
+            and c[4]["type"] in {"former_name", "successor"}
+            and identity == normalize(c[4]["source"])
+        )
+    else:
+        # An explicit known family missing from the catalogue is not a spelling error.
+        selected = (
+            []
+            if recognized or edition or qualified_family
+            else _fuzzy(identity, products, rows, definitions)
+        )
+    if edition and not selected and any(
+        row["type"] in {"alias", "slang"}
+        and row["target"].startswith(("family:", "group:"))
+        and (request := _family_suffix(entity_text, normalize(row["source"])))
+        and re.search(_EDITION, request[0])
+        for row in rows
+    ):
+        result.constraints["unavailable_identity"] = _unavailable_identity(entity_text)
+    seen = set()
+    for _, _, label, entities, row in selected:
+        if row:
+            source = evidence(row)
+            if source not in result.sources:
+                result.sources.append(source)
+        for entity in entities:
+            if row and row["type"] == "successor":
+                entity["kind"] = "successor"
+            entity["mechanism"] = "typo" if interpreted != normalized else label
+            key = (
+                entity["kind"],
+                entity.get("product_key"),
+                entity.get("vendor"),
+                entity.get("semantic_category"),
+            )
+            if key not in seen:
+                result.entities.append(entity)
+                seen.add(key)
+        if label not in result.mechanisms:
+            result.mechanisms.append(label)
+    primary = next((e for e in result.entities if e["kind"] != "successor"), None)
+    if primary:
+        if primary["kind"] == "category":
+            result.intent = (
+                "hardware_category"
+                if primary.get("product_type") == "электроника"
+                else "software_category"
+            )
+        else:
+            result.intent = primary["kind"]
+    if result.intent == "software_category" and (
+        "users" in result.constraints or "devices" in result.constraints
+    ):
+        result.intent = "task"
+    return result
+
+
+def _named_before_generic(
+    candidate: tuple,
+    identity: str,
+    products: Sequence[Product],
+    rows: list[dict],
+    definitions: dict,
+) -> list:
+    """A category token inside a near-complete product name is weaker evidence.
+
+    Only generic hardware sources admit this repair. Exact products, vendors and
+    specific software scopes keep priority, as do whole-query category requests.
+    Use the existing whole-name typo threshold, never fuzzy substring matching.
+    """
+    row = candidate[4]
+    if (
+        not row
+        or row.get("vendor")
+        or not all(
+            entity["kind"] == "category" and entity.get("product_type") == "электроника"
+            for entity in candidate[3]
+        )
+    ):
+        return []
+    source = normalize(row["source"])
+    source_identity = _identity(source)
+    if len(compact(identity)) <= len(compact(source_identity)):
+        return []
+    return [
+        match
+        for match in _fuzzy(identity, products, rows, definitions)
+        if match[4] is None
+        and all(entity["kind"] == "product" for entity in match[3])
+        and len(compact(match[3][0]["matched"])) > len(compact(source_identity))
+        and _match(match[3][0]["matched"], source_identity)
+    ]
+
+
+def _fuzzy(identity: str, products: Sequence[Product], rows: list[dict], definitions: dict) -> list:
+    """Thresholded spelling candidates from real names, vendors and directed aliases."""
+    if len(identity) < 5 or not any(char.isalpha() for char in identity):
+        return []
+    vocabulary = {}
+    for product in products:
+        vocabulary.setdefault(normalize(product.name), []).append((product, None))
+        if product.vendor:
+            vocabulary.setdefault(normalize(product.vendor), []).append((None, product.vendor))
+    for row in rows:
+        if row["type"] in {"alias", "slang"}:
+            vocabulary.setdefault(normalize(row["source"]), []).append((None, row))
+    matches = process.extract(
+        identity, vocabulary.keys(), scorer=fuzz.ratio, score_cutoff=84, limit=3
+    )
+    selected = []
+    for phrase, score, _ in matches:
+        if matches[0][1] - score > 3:
+            continue
+        for product, reference in vocabulary[phrase]:
+            row = reference if isinstance(reference, dict) else None
+            if product:
+                entities = [
+                    {
+                        "kind": "product",
+                        "product_key": product.product_key,
+                        "name": product.name,
+                        "matched": phrase,
+                    }
+                ]
+            elif row:
+                entities = _resolve(row, products, definitions)
+            else:
+                entities = [
+                    {"kind": "vendor", "vendor": reference, "name": reference, "matched": phrase}
+                ]
+            if entities:
+                selected.append((score, len(phrase), "typo", entities, row))
+    return selected

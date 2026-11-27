@@ -1,0 +1,114 @@
+"""Leaf-category suggestions through HTTP and the in-process entry point."""
+
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+import search.suggest as module
+from search.api import create_app
+from search.bench import SUGGEST_QUERIES, measure
+from search.feed import parse_feed
+from search.models import Product, Variant
+from search.suggest import suggest
+
+
+@pytest.fixture(scope="module")
+def catalogue():
+    return parse_feed(Path(__file__).parent / "fixtures/feed_sample.xml")
+
+
+@pytest.fixture(scope="module")
+def client(catalogue, tmp_path_factory):
+    with TestClient(
+        create_app(products=catalogue, baseline_dir=tmp_path_factory.mktemp("category-baseline"))
+    ) as client:
+        yield client
+
+
+@pytest.mark.parametrize("query", ["Принтеры и МФ", "Ghbynths", "Принтреы", "П"])
+def test_a1_printers_http_prefix_layout_typo_and_first_letter(client, catalogue, query):
+    response = client.get("/suggest", params={"q": query})
+    assert response.status_code == 200
+    expected = {
+        p.product_key for p in catalogue
+        if "93995" in p.category_ids and any(v.price is not None for v in p.variants)
+    }
+    assert len(expected) >= 1
+    assert {"category_id": "93995", "name": "Принтеры и МФУ", "count": len(expected)} in (
+        response.json()["categories"]
+    )
+
+
+@pytest.mark.parametrize(
+    ("query", "category_id", "name"),
+    [("Ноут", "70824", "Ноутбуки"), ("Сканеры шт", "91872", "Сканеры штрихкодов")],
+)
+def test_a2_other_fixture_leaves(client, catalogue, query, category_id, name):
+    categories = client.get("/suggest", params={"q": query}).json()["categories"]
+    count = len({
+        p.product_key for p in catalogue
+        if category_id in p.category_ids and any(v.price is not None for v in p.variants)
+    })
+    assert {"category_id": category_id, "name": name, "count": count} in categories
+    assert not client.get("/suggest", params={"q": "qzxv"}).json()["categories"]
+
+
+def test_a2_counts_distinct_priced_members_not_skus_or_ancestry(tmp_path):
+    # Synthetic: two priced families, one unpriced family, one with no SKUs.
+    def product(key, prices, ids=None, path=None):
+        return Product(
+            key, "Unrelated " + key, category_ids=ids or ["leaf"],
+            category_path=path or ["Ancestor", "Widgets"],
+            variants=[Variant(f"{key}-{i}", key, "https://example.test/", price=price)
+                      for i, price in enumerate(prices)],
+        )
+
+    products = [product("one", [2, 3]), product("two", [4]), product("unknown", [None]),
+                product("empty", []), product("elsewhere", [5], ["other"], ["Other leaf"])]
+    assert suggest("Widge", products, tmp_path)["categories"] == [
+        {"category_id": "leaf", "name": "Widgets", "count": 2}
+    ]
+    assert not suggest("Ancestor", products, tmp_path)["categories"]
+    assert not suggest("Widgets", products[4:], tmp_path)["categories"]
+    assert suggest("Widge", products[2:4], tmp_path)["categories"][0]["count"] == 0
+    result = suggest("Widge", products, tmp_path)
+    result["categories"][0]["count"] = 100
+    assert suggest("Widge", products, tmp_path)["categories"][0]["count"] == 2
+    assert not any(suggest("Widge", products, tmp_path, limit=0).values())
+
+
+def test_a2_multiple_category_ids_use_first_offers_path(tmp_path):
+    # Grouped feeds retain the first offer's path and all offer category IDs.
+    products = [
+        Product("one", "One", category_ids=["a", "b"], category_path=["Alpha"],
+                variants=[Variant("one", "One", "https://example.test/one", price=1)]),
+        Product("two", "Two", category_ids=["b"], category_path=["Beta"],
+                variants=[Variant("two", "Two", "https://example.test/two", price=2)]),
+    ]
+    assert suggest("Alph", products, tmp_path)["categories"] == [
+        {"category_id": "a", "name": "Alpha", "count": 1}
+    ]
+    assert suggest("Beta", products, tmp_path)["categories"] == [
+        {"category_id": "b", "name": "Beta", "count": 2}
+    ]
+
+
+@pytest.mark.parametrize("query", SUGGEST_QUERIES)
+def test_a2_leaf_vocabulary_preserves_other_groups(catalogue, monkeypatch, query):
+    with_categories = suggest(query, catalogue)
+    vocab = module._vocabulary(catalogue, "knowledge")
+    monkeypatch.setattr(vocab, "leaf_terms", [])
+    without_categories = suggest(query, catalogue)
+    for group in ("queries", "products"):
+        assert with_categories[group] == without_categories[group]
+
+
+def test_a2_fixture_benchmark_p95(catalogue):
+    queries = (
+        *SUGGEST_QUERIES, "Принтеры и МФ", "Ghbynths", "Принтреы", "Ноут", "Сканеры шт", "qzxv"
+    )
+    result = measure(lambda q: suggest(q, catalogue), queries, iterations=10, warmup=2)
+    assert result["p95_ms"] < 50, result
+    assert all(stats["p95_ms"] < 50 for stats in result["per_query"].values()), result
+    print(f"Fixture suggest p95: {result['p95_ms']:.3f} ms ({result['samples']} calls)")

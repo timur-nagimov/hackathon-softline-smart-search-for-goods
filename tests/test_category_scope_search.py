@@ -95,6 +95,44 @@ def test_virtual_server_category_and_distinct_same_named_branches(tmp_path):
             assert [c["product_key"] for c in scoped["results"]] == [expected.product_key]
 
 
+def _laptop_feed(path, name="Ноутбук Synthetic Review"):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        '<yml_catalog><shop><categories><category id="101">Электроника</category>'
+        '<category id="201" parentId="101">Ноутбуки</category></categories><offers>'
+        f'<offer id="SYN-LAPTOP-1" group_id="201" available="true"><name>{name}</name>'
+        "<url>https://example.org/synthetic/laptop</url><categoryId>201</categoryId>"
+        "<price>90000</price><vendor>Synthetic</vendor></offer></offers></shop></yml_catalog>",
+        encoding="utf-8",
+    )
+
+
+def test_parent_scope_uses_verified_source_outside_the_index_directory(tmp_path):
+    feed = tmp_path / "source" / "catalog.xml"
+    _laptop_feed(feed)
+    build_index(feed, tmp_path / "index")
+    with TestClient(create_app(index_dir=tmp_path / "index", baseline_dir=tmp_path / "b")) as http:
+        for category in ("201", "101"):
+            response = http.get("/search", params={"q": "Ноутбук", "category": category})
+            assert response.status_code == 200
+            scoped = response.json()
+            assert scoped["category"] == category
+            assert [c["product_key"] for c in scoped["results"]] == ["group:201"]
+        assert http.get("/search", params={"q": "Ноутбук", "category": "999"}).status_code == 422
+
+
+def test_changed_source_does_not_supply_the_taxonomy(tmp_path):
+    feed = tmp_path / "source" / "catalog.xml"
+    _laptop_feed(feed)
+    build_index(feed, tmp_path / "index")
+    _laptop_feed(feed, name="Ноутбук Replaced Synthetic")
+    with TestClient(create_app(index_dir=tmp_path / "index", baseline_dir=tmp_path / "b")) as http:
+        assert http.app.state.category_parents == {}
+        for category in ("101", "201"):
+            assert http.get("/search", params={"q": "Ноутбук", "category": category}
+                            ).status_code == 422
+
+
 CATEGORY_DOM = DOM_TEST.split("const calls = [];")[0] + r"""
 // The shared DOM implements the input, form and timer. Add support for the dynamically
 // inserted chip and keyboard scrolling used by the real suggestion list.

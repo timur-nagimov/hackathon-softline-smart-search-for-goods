@@ -68,9 +68,12 @@ def _index_category_parents(generation, input_dir):
     paths = [input_dir.parent / "feed.xml", project_path("data/feed.xml"),
              project_path("tests/fixtures/feed_sample.xml")]
     if isinstance(metadata.get("source"), str):
-        name = Path(metadata["source"]).name
-        if name.endswith(".xml"):
-            paths.insert(0, input_dir.parent / name)
+        recorded = Path(metadata["source"])
+        if recorded.name.endswith(".xml"):
+            paths.insert(0, input_dir.parent / recorded.name)
+            # The build recorded where its feed lived; the digest below proves it is the same file.
+            if recorded.is_absolute():
+                paths.insert(0, recorded)
     for path in dict.fromkeys(paths):
         if path.is_file() and path.stat().st_size == metadata.get("source_bytes"):
             with path.open("rb") as stream:

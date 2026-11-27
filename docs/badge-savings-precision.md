@@ -109,6 +109,30 @@ Original logs remain in owned ignored `data/badge-savings-precision-check/`.
 | `canonical/cleanup.json` | 2083 | `c48c27bf4e7244167add90cc11c74f3570cc86d5610d46eb7341d2c3f209f9b2` |
 | `independent-cleanup.json` | 132 | `31af49bc25b4ab70764b48e17e0910cf83078ca4c725af258d37745b0250b0a2` |
 
-Publication remains blocked by the formal contract: actual Claude T-1429 account
-review, this task's verified other-vendor review and new resource placement are
-still required. No submit/native push/main-trigger is authorized at this stage.
+Publication was blocked at that historical stage. Those gates were subsequently
+lifted by #5424/#5456; the current contract requires merging main, the full check
+and normal submission.
+
+## Current-main validation (A-1773, 2026-11-27)
+
+Recovered handoff merge `56f9d6698f4216bd8e8ff8745f54094afc8112ca` and merged
+current main `2983d868d49e66791e5e55ec730d0e8b3af5c96d` cleanly into
+`4dd208e1aadfe3cd68a739d7791b026e162c0fba`.
+Reviewed the complete task diff: only the three owned source, test and documentation
+files differ from main. No additional implementation or shared wiring was needed.
+
+The initial check stopped before collection because the existing environment
+lacked pytest-xdist. `bash scripts/install.sh` successfully synced the committed
+lock. The subsequent unfiltered `bash scripts/check.sh` exited zero: global Ruff
+passed and **8,337 tests passed, three warnings, in 539.44 seconds** with three
+workers on Python 3.14.7 / pytest 9.2.0. No tests were excluded or weakened.
+
+A1 evidence: the dedicated public-entry regressions verify exact numeric savings
+8325252.9 and fixed-point labels, preserving source, date, store and conditions.
+A2 evidence: the same full run covers fractional, tiny/subnormal, large integer,
+RUR/RUB/USD, eligibility rejection, precision boundary, context and nonmutation
+controls, including the file adapter's byte-preservation test. Only this evidence
+document changes after the validated revision. The full log is retained in
+`data/badge-savings-precision-check/current-check.log`, SHA-256
+`a6b9fb1bc5c1d95eac3012d785ad8dc32f07b18cd381f4cc258c384923aed84e`.
+The three warnings are repeated third-party Starlette/httpx deprecations.

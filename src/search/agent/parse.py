@@ -11,9 +11,8 @@ import re
 import threading
 import time
 from collections import Counter
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from decimal import Decimal
-from functools import cached_property
 from math import isfinite
 from pathlib import Path
 from typing import Any
@@ -134,40 +133,52 @@ enterprise (крупная компания) или null, если запрос 
 """
 
 
+def _projection(products: Sequence[Product]) -> tuple[tuple[Any, ...], ...]:
+    """Every product value the cached prompt, vendor names and word index are built from.
+
+    Copied into immutable tuples, so an in-place edit of a product or of its category list
+    changes the next projection but never the stored one. About 20 ms on the full catalogue.
+    """
+    return tuple(
+        (
+            p.name,
+            p.vendor,
+            p.raw_fields.get("vendor", p.vendor),
+            p.product_type,
+            tuple(p.category_path),
+            len(p.variants),
+        )
+        for p in products
+    )
+
+
 class _Catalogue:
-    """Lookups over one product snapshot. Vocabulary work is lazy: never on the fast path."""
+    """The LLM prompt, vendor names and word index of one catalogue content.
 
-    def __init__(self, products: Sequence[Product]) -> None:
-        self.snapshot = tuple(products)
-        self.by_key = {product.product_key: product for product in self.snapshot}
+    Only derived values are kept, never the products, so nothing here follows later edits.
+    """
 
-    @cached_property
-    def vocabulary(self) -> dict[str, Any]:
-        return build_vocabulary(list(self.snapshot), source={})
-
-    @cached_property
-    def system_prompt(self) -> str:
-        return _SYSTEM_PROMPT + prompt_text(_PROMPT_VOCABULARY_CHARS, vocabulary=self.vocabulary)
-
-    @cached_property
-    def vendor_names(self) -> dict[str, list[str]]:
-        """Vocabulary label or raw spelling (compact key) -> actual Product.vendor values."""
-        names: dict[str, list[str]] = {}
-        for row in self.vocabulary["vendors"]:
+    def __init__(self, products: Sequence[Product], projection: tuple[tuple[Any, ...], ...]):
+        self.projection = projection
+        vocabulary = build_vocabulary(list(products), source={})
+        # Variant parameter statistics are left out of the prompt: keeping them fresh would
+        # need a scan of every parameter on each query, and the instructions above already
+        # define license_type and os. All remaining sections derive from the projection.
+        rendered = {**vocabulary, "license_types": [], "os_values": []}
+        self.system_prompt = _SYSTEM_PROMPT + prompt_text(
+            _PROMPT_VOCABULARY_CHARS, vocabulary=rendered
+        )
+        # Vocabulary label or raw spelling (compact key) -> actual Product.vendor values.
+        self.vendor_names: dict[str, list[str]] = {}
+        for row in vocabulary["vendors"]:
             actual = sorted({normalize_vendor(raw) for raw in row["raw_spellings"]} - {""})
             for spelling in (row["name"], *row["raw_spellings"]):
                 if actual and (key := compact(spelling)):
-                    known = names.setdefault(key, [])
+                    known = self.vendor_names.setdefault(key, [])
                     known += [vendor for vendor in actual if vendor not in known]
-        return names
-
-    @cached_property
-    def stems(self) -> frozenset[str]:
-        """Word stems of names, vendors and categories: is a query word in the catalogue?"""
-        return frozenset(
-            _stems(
-                "\n".join(f"{p.name} {p.vendor} {' '.join(p.category_path)}" for p in self.snapshot)
-            )
+        # Word stems of names, vendors and categories: is a query word in the catalogue?
+        self.stems = frozenset(
+            _stems("\n".join(f"{row[0]} {row[1]} {' '.join(row[4])}" for row in projection))
         )
 
 
@@ -175,10 +186,11 @@ _catalogue_cache: list[_Catalogue] = []
 
 
 def _catalogue(products: Sequence[Product]) -> _Catalogue:
-    """One cached snapshot; another list, or a changed one, gets a fresh catalogue."""
+    """Reuse the one cached catalogue only while the products' content is unchanged."""
+    projection = _projection(products)
     cached = _catalogue_cache[0] if _catalogue_cache else None
-    if cached is None or cached.snapshot != tuple(products):
-        cached = _Catalogue(products)
+    if cached is None or cached.projection != projection:
+        cached = _Catalogue(products, projection)
         _catalogue_cache[:] = [cached]
     return cached
 
@@ -191,12 +203,11 @@ def system_prompt(products: Sequence[Product]) -> str:
 def prepare_catalogue(products: Sequence[Product]) -> None:
     """Build the vocabulary prompt and word index now, e.g. at startup.
 
-    Otherwise the first query that needs them pays for it (about a second on the full
-    catalogue). Queries on the rules fast path never need them.
+    Otherwise the first query that needs them pays for it (1–2 s on the full catalogue).
+    Later queries only compare the products' projection (milliseconds) and rebuild after an
+    edit. Queries on the rules fast path never need them.
     """
-    catalogue = _catalogue(products)
-    for name in ("system_prompt", "vendor_names", "stems"):
-        getattr(catalogue, name)
+    _catalogue(products)
 
 
 def _stems(text: str) -> set[str]:
@@ -304,12 +315,14 @@ def _rules_record(
     query: str,
     understanding: QueryUnderstanding,
     positive: str,
-    catalogue: _Catalogue,
+    products: Sequence[Product],
+    catalogue: Callable[[], _Catalogue],
     *,
     budget: int | None,
     segment: str | None,
     fast_path: bool,
 ) -> TaskRecord:
+    """The rules' record. ``catalogue`` is only called when nothing named was recognized."""
     entities = [e for e in understanding.entities if e["kind"] != "successor"]
     primary = entities[0] if entities else None
     constraints = _rules_constraints(understanding.constraints, budget)
@@ -317,12 +330,16 @@ def _rules_record(
     kind = category = family = None
     vendors: list[str] = []
     confidence = 0.5
+    residual = _residual(normalize(positive))
+    words = _stems(positive) - _GENERIC_STEMS
     if primary and primary["kind"] == "product":
         intent = "product"
+        keys = {e.get("product_key") for e in entities if e["kind"] == "product"}
+        by_key = {p.product_key: p for p in products if p.product_key in keys}
         named = [
-            catalogue.by_key[e["product_key"]]
+            by_key[e["product_key"]]
             for e in entities
-            if e["kind"] == "product" and e.get("product_key") in catalogue.by_key
+            if e["kind"] == "product" and e.get("product_key") in by_key
         ]
         vendors = [p.vendor for p in named]
         kinds = {_KINDS.get(p.product_type) for p in named}
@@ -342,18 +359,18 @@ def _rules_record(
         slug = primary.get("semantic_category") or primary.get("name") or ""
         category = _CATEGORY_LABELS.get(slug, slug.replace("-", " ") or None)
         vendors = [e["vendor"] for e in entities if e["kind"] == "category" and e.get("vendor")]
-    elif vendors := catalogue.vendor_names.get(_residual(normalize(positive)), []):
+    elif residual and (vendors := catalogue().vendor_names.get(residual, [])):
         # A vocabulary brand label ('Kaspersky') names its catalogue vendor.
         intent = "product"
     elif any(value is not None for value in constraints.values()) or excluded:
         intent, confidence = "task", 0.3
-    elif (_stems(positive) - _GENERIC_STEMS) & catalogue.stems:
+    elif words and words & catalogue().stems:
         # Words the catalogue uses but the rules cannot resolve: a need, not nonsense.
         intent, confidence = "task", 0.2
     else:
         intent = "nonsense"
     if intent == "product" and vendors and kind is None:
-        kinds = {_KINDS.get(p.product_type) for p in catalogue.snapshot if p.vendor in vendors}
+        kinds = {_KINDS.get(p.product_type) for p in products if p.vendor in vendors}
         kind = kinds.pop() if len(kinds) == 1 else None
     edition = understanding.constraints.get("edition")
     version = understanding.constraints.get("version") or understanding.constraints.get("year")
@@ -469,7 +486,6 @@ def parse_task(
     if not (isinstance(timeout_s, int | float) and isfinite(timeout_s) and timeout_s > 0):
         raise ValueError(f"timeout_s must be a positive number of seconds: {timeout_s!r}")
     started = time.perf_counter()
-    catalogue = _catalogue(products)
     budget, text = _budget(query)
     text = _EXCEPT.sub("без ", text)
     understanding = understand(text, products, knowledge_dir)
@@ -481,6 +497,13 @@ def parse_task(
         "latency_ms": 0.0,
         "notes": [],
     }
+    checked: list[_Catalogue] = []
+
+    def catalogue() -> _Catalogue:
+        # Checked against the products at most once per call, and only when needed.
+        if not checked:
+            checked.append(_catalogue(products))
+        return checked[0]
 
     def finish(record: TaskRecord) -> tuple[TaskRecord, dict[str, Any]]:
         meta["latency_ms"] = (time.perf_counter() - started) * 1000
@@ -491,6 +514,7 @@ def parse_task(
             query,
             understanding,
             positive,
+            products,
             catalogue,
             budget=budget,
             segment=_segment(profile),
@@ -508,7 +532,7 @@ def parse_task(
     try:
         result = _call(
             provider,
-            system=catalogue.system_prompt,
+            system=catalogue().system_prompt,
             user=f"Запрос покупателя: {query.strip()[:_MAX_QUERY_CHARS]}",
             timeout_s=timeout_s,
         )
@@ -522,7 +546,7 @@ def parse_task(
             notes: list[str] = []
             try:
                 record = _llm_record(
-                    query, result.data, fallback, catalogue, _segment(profile), notes
+                    query, result.data, fallback, catalogue(), _segment(profile), notes
                 )
             except ValueError as error:
                 meta["error"] = f"invalid LLM record: {error}"

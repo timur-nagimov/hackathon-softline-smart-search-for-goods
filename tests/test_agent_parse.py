@@ -17,7 +17,7 @@ from search.agent.contracts import (
 )
 from search.agent.parse import parse_task, prepare_catalogue, system_prompt
 from search.feed import parse_feed
-from search.models import Product
+from search.models import Product, Variant
 
 ASTRA_QUERY = "нужно защитить 10 ПК на Astra кроме Kaspersky"
 NO_CONSTRAINTS = {
@@ -263,11 +263,121 @@ def forbidden_vocabulary(*args, **kwargs):
     raise AssertionError("vocabulary built during a query")
 
 
-def test_fast_path_does_no_vocabulary_work(products, monkeypatch):
+@pytest.mark.parametrize("query", ["Adobe InCopy", "Kaspersky Small Office Security на 1 год", ""])
+def test_fast_path_does_no_catalogue_work(products, monkeypatch, query):
     monkeypatch.setattr(parse, "_catalogue_cache", [])
     monkeypatch.setattr(parse, "build_vocabulary", forbidden_vocabulary)
-    record, meta = parse_task("Adobe InCopy", list(products))
+    monkeypatch.setattr(parse, "_projection", forbidden_vocabulary)
+    record, meta = parse_task(query, list(products))
     assert meta["fast_path"] is True and record.source == "rules"
+
+
+def kvazar_variant(sku: str, licence: str) -> Variant:
+    return Variant(
+        sku=sku,
+        name=f"Квазар {sku}",
+        url=f"https://example.test/{sku}",
+        params=[{"name": "Тип лицензии", "value": licence, "unit": None}],
+    )
+
+
+@pytest.mark.parametrize(
+    "edit",
+    [
+        lambda ps: setattr(ps[0], "vendor", "Новый Вендор"),
+        lambda ps: ps[0].category_path.__setitem__(slice(None), ["Новая Категория"]),
+        lambda ps: ps[1].category_path.append("Квантовые архивы"),
+        lambda ps: setattr(ps[1], "name", "Квазар Облако"),
+        lambda ps: setattr(ps[0], "product_type", "электроника"),
+        lambda ps: ps[0].raw_fields.__setitem__("vendor", "Квазар Холдинг"),
+        lambda ps: ps[0].variants.append(kvazar_variant("Q-1", "Подписка")),
+        lambda ps: ps.append(
+            Product(product_key="group:900003", name="Квант Монитор", vendor="Квант Лаб")
+        ),
+    ],
+    ids=[
+        "vendor",
+        "category-list",
+        "category-append",
+        "name",
+        "product-type",
+        "raw-vendor",
+        "variant",
+        "new-product",
+    ],
+)
+def test_in_place_catalogue_edits_never_leave_a_stale_prompt(monkeypatch, edit):
+    """Review T-1491: edits to the same list or Product objects rebuild the cached parts."""
+
+    def observe(ps):
+        provider = StubProvider(llm_record(vendors_exclude=[], constraints={"os": None}))
+        parse_task("Квазар Холдинг для бэкапа", ps, provider=provider)
+        answers = [parse_task(q, ps)[0].to_dict() for q in ("Квазар Софт", "Квазар Холдинг")]
+        return provider.calls[0]["system"], system_prompt(ps), answers
+
+    ps = novel_catalogue()
+    prepare_catalogue(ps)
+    before = observe(ps)
+    edit(ps)
+    after = observe(ps)
+    monkeypatch.setattr(parse, "_catalogue_cache", [])
+    cold = observe(copy.deepcopy(ps))
+    assert after != before  # the edit is visible to a fresh build...
+    assert after == cold  # ...and the reused catalogue shows exactly that
+
+
+def test_review_scenario_vendor_and_category_edit_reaches_record_and_prompt():
+    ps = [
+        Product(
+            "group:900001",
+            "Квазар Бэкап Сервер",
+            vendor="Квазар Софт",
+            category_path=["Квантовые утилиты"],
+        )
+    ]
+    prepare_catalogue(ps)
+    assert parse_task("Квазар Софт", ps)[0].vendors_include == ["Квазар Софт"]
+    ps[0].vendor = "Новый Вендор"
+    ps[0].category_path[:] = ["Новая Категория"]
+    record, _ = parse_task("Квазар Софт", ps)
+    assert record.vendors_include == [] and record.intent == "task"
+    catalogue = system_prompt(ps).split("Каталог магазина:\n")[1]
+    assert "Новый Вендор" in catalogue and "Новая Категория" in catalogue
+    assert "Квазар Софт" not in catalogue and "Квантовые утилиты" not in catalogue
+
+
+def test_variant_parameters_are_not_in_the_prompt_so_their_edits_cannot_go_stale(monkeypatch):
+    ps = novel_catalogue()
+    ps[0].variants.append(kvazar_variant("Q-1", "Продление"))
+    prepare_catalogue(ps)
+    ps[0].variants[0].params[0]["value"] = "Полная версия"
+    prompt = system_prompt(ps)
+    monkeypatch.setattr(parse, "_catalogue_cache", [])
+    assert prompt == system_prompt(copy.deepcopy(ps))
+    for value in ("license_types", "os_values", "Продление", "Полная версия"):
+        assert value not in prompt
+
+
+def test_unchanged_catalogue_reuses_one_build(products, monkeypatch):
+    builds = []
+    real = parse.build_vocabulary
+
+    def counted(*args, **kwargs):
+        builds.append(1)
+        return real(*args, **kwargs)
+
+    monkeypatch.setattr(parse, "_catalogue_cache", [])
+    monkeypatch.setattr(parse, "build_vocabulary", counted)
+    ps = novel_catalogue()
+    prepare_catalogue(ps)
+    for query in ("чем защитить кванты", "Квазар Софт", "qzxvplm123"):
+        parse_task(query, ps, provider=StubProvider(llm_record()))
+    assert len(builds) == 1
+    ps[1].name = "Квазар Облако"
+    parse_task("чем защитить кванты", ps, provider=StubProvider(llm_record()))
+    parse_task("Квазар Софт", ps)
+    assert len(builds) == 2
+    assert len(parse._catalogue_cache) == 1
 
 
 def test_prepared_catalogue_spares_every_query_the_vocabulary_work(products, monkeypatch):

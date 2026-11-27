@@ -1,0 +1,41 @@
+E501 Line too long (126 > 100)
+  --> docs/qa/2026-11-27-1801/capture_agent.py:41:101
+   |
+39 | ]
+40 | PROFILE_QUERY = "антивирус"
+41 | TASKS = ["Нужна защита для офиса", "офис на 10 человек на линуксе", "нужно резервное копирование для филиала", "рецепт торта"]
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+E501 Line too long (191 > 100)
+   --> docs/qa/2026-11-27-1801/capture_agent.py:125:101
+    |
+123 | …
+124 | …Подбираем')")
+125 | …: page.locator("#task" if path.endswith("clarify") else "#query").input_value(), "body": pending.value.json()})
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+126 | …
+    |
+
+E501 Line too long (111 > 100)
+   --> docs/qa/2026-11-27-1801/capture_agent.py:199:101
+    |
+197 |                          "/agent/search?q=%01", "/agent/stats", "/agent/profiles"]:
+198 |                 response = page.request.get(base + path)
+199 |                 report["http_edges"].append({"path": path, "status": response.status, "body": response.json()})
+    |                                                                                                     ^^^^^^^^^^^
+200 |             for body in [{"q": ""}, {"q": "антивирус", "answers": {"users": -1}},
+201 |                          {"q": "антивирус", "answers": {"users": "no"}},
+    |
+
+E501 Line too long (111 > 100)
+   --> docs/qa/2026-11-27-1801/capture_agent.py:204:101
+    |
+202 |                          {"q": "антивирус", "unexpected": 1}]:
+203 |                 response = page.request.post(base + "/agent/clarify", data=body)
+204 |                 report["http_edges"].append({"post": body, "status": response.status, "body": response.json()})
+    |                                                                                                     ^^^^^^^^^^^
+205 |             page.set_viewport_size({"width": 390, "height": 844})
+206 |             capture("mobile-after-task")
+    |
+
+Found 4 errors.

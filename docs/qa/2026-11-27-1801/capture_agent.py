@@ -20,6 +20,10 @@ SHELL = (
     / "chrome-headless-shell-mac-arm64/chrome-headless-shell"
 )
 SEARCHES = [
+    "офис до 1000 рублей",
+    "сервер до 1 рубля",
+    "Zoom",
+    "электронная подпись для ИП",
     "Notion Enterprise",
     "Notion Enterprise на сервере",
     "нужно защитить 10 ПК на Astra Linux",
@@ -34,7 +38,12 @@ SEARCHES = [
     "x" * 1000,
 ]
 PROFILE_QUERY = "антивирус"
-TASKS = ["Нужна защита для офиса", "офис на 10 человек на линуксе", "нужно резервное копирование для филиала", "рецепт торта"]
+TASKS = [
+    "Нужна защита для офиса",
+    "офис на 10 человек на линуксе",
+    "нужно резервное копирование для филиала",
+    "рецепт торта",
+]
 
 
 def main():
@@ -54,12 +63,18 @@ def main():
         env["SEARCH_BUSINESS_EVENTS"] = str(HERE / "audit-events.jsonl")
     command = ["bash", "scripts/demo.sh", "--host", "127.0.0.1", "--port", str(port)]
     head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    report = {"checked_head": head, "entry_point": "bash scripts/demo.sh",
-              "llm": "none (SEARCH_LLM_* unset)", "screenshots": [], "runs": [],
-              "page_errors": []}
+    report = {
+        "checked_head": head,
+        "entry_point": "bash scripts/demo.sh",
+        "llm": "none (SEARCH_LLM_* unset)",
+        "screenshots": [],
+        "runs": [],
+        "page_errors": [],
+    }
     log = (HERE / f"{prefix}-agent-server.log").open("w")
-    server = subprocess.Popen(command, cwd=ROOT, env=env, stdout=log, stderr=log,
-                              start_new_session=True)
+    server = subprocess.Popen(
+        command, cwd=ROOT, env=env, stdout=log, stderr=log, start_new_session=True
+    )
     try:
         for _ in range(960):
             if server.poll() is not None:
@@ -74,35 +89,46 @@ def main():
             raise RuntimeError("Demo server did not become ready")
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(
-                headless=True, executable_path=str(SHELL),
+                headless=True,
+                executable_path=str(SHELL),
                 args=["--no-sandbox", "--single-process", "--no-zygote"],
             )
             page = browser.new_page(viewport={"width": 1280, "height": 900})
             page.set_default_timeout(180000)
             page.on("pageerror", lambda error: report["page_errors"].append(str(error)))
-            page.route("**/*", lambda route: (
-                route.continue_() if urlsplit(route.request.url).hostname == "127.0.0.1"
-                else route.abort()
-            ))
+            page.route(
+                "**/*",
+                lambda route: (
+                    route.continue_()
+                    if urlsplit(route.request.url).hostname == "127.0.0.1"
+                    else route.abort()
+                ),
+            )
 
             def capture(label, **extra):
                 filename = f"{prefix}-agent-{len(report['screenshots']) + 1:02d}-{label}.jpg"
-                page.screenshot(path=str(HERE / filename), full_page=True, type="jpeg",
-                                quality=55)
-                report["screenshots"].append({
-                    "file": filename, "url": page.url.replace(base, ""),
-                    "horizontal_overflow": page.evaluate(
-                        "document.documentElement.scrollWidth > window.innerWidth"),
-                    "sha256": hashlib.sha256((HERE / filename).read_bytes()).hexdigest(),
-                } | extra)
+                page.screenshot(path=str(HERE / filename), full_page=True, type="jpeg", quality=55)
+                report["screenshots"].append(
+                    {
+                        "file": filename,
+                        "url": page.url.replace(base, ""),
+                        "horizontal_overflow": page.evaluate(
+                            "document.documentElement.scrollWidth > window.innerWidth"
+                        ),
+                        "sha256": hashlib.sha256((HERE / filename).read_bytes()).hexdigest(),
+                    }
+                    | extra
+                )
 
             def state():
                 return {
                     "status": page.locator("#status").inner_text(),
                     "cards": [
-                        {"role": c.locator(".role").inner_text(),
-                         "title": c.locator("h3").inner_text(),
-                         "checks": c.locator(".checks li").all_inner_texts()}
+                        {
+                            "role": c.locator(".role").inner_text(),
+                            "title": c.locator("h3").inner_text(),
+                            "checks": c.locator(".checks li").all_inner_texts(),
+                        }
                         for c in page.locator("#cards .card").all()
                     ],
                     "bundle": page.locator("#bundle .card h3").all_inner_texts(),
@@ -117,8 +143,17 @@ def main():
                 ) as pending:
                     page.locator("#submit").click()
                 page.wait_for_function(
-                    "!document.querySelector('#status').textContent.startsWith('Подбираем')")
-                report.setdefault("responses", []).append({"path": path, "query": page.locator("#task" if path.endswith("clarify") else "#query").input_value(), "body": pending.value.json()})
+                    "!document.querySelector('#status').textContent.startsWith('Подбираем')"
+                )
+                report.setdefault("responses", []).append(
+                    {
+                        "path": path,
+                        "query": page.locator(
+                            "#task" if path.endswith("clarify") else "#query"
+                        ).input_value(),
+                        "body": pending.value.json(),
+                    }
+                )
                 return pending.value.status
 
             def slug(text):
@@ -138,14 +173,19 @@ def main():
             page.locator("#trace summary").click()
             capture("trace-open", understood=page.locator("#understood").inner_text()[:400])
             values = page.locator("#profile option").evaluate_all(
-                "options => options.map(option => option.value)")
+                "options => options.map(option => option.value)"
+            )
             for value in values:
                 page.locator("#profile").select_option(value)
                 page.locator("#query").fill(PROFILE_QUERY)
                 status = submit("/agent/search")
-                run = {"mode": "search", "query": PROFILE_QUERY, "profile": value,
-                       "http_status": status,
-                       "profile_note": page.locator("#profile-note").inner_text()} | state()
+                run = {
+                    "mode": "search",
+                    "query": PROFILE_QUERY,
+                    "profile": value,
+                    "http_status": status,
+                    "profile_note": page.locator("#profile-note").inner_text(),
+                } | state()
                 report["runs"].append(run)
                 capture(f"profile-{value or 'none'}", profile=value)
             page.locator("#profile").select_option("")
@@ -164,8 +204,8 @@ def main():
                     ):
                         page.locator('#answers-form button[type="submit"]').click()
                     page.wait_for_function(
-                        "!document.querySelector('#status').textContent"
-                        ".startsWith('Подбираем')")
+                        "!document.querySelector('#status').textContent.startsWith('Подбираем')"
+                    )
                     report["runs"].append({"mode": "task-answered", "query": task} | state())
                     capture(f"task-{number}-answered", query=task)
                 elif page.locator("#questions-panel").is_visible():
@@ -174,8 +214,8 @@ def main():
                     ):
                         page.locator("#skip").click()
                     page.wait_for_function(
-                        "!document.querySelector('#status').textContent"
-                        ".startsWith('Подбираем')")
+                        "!document.querySelector('#status').textContent.startsWith('Подбираем')"
+                    )
                     report["runs"].append({"mode": "task-skipped", "query": task} | state())
                     capture(f"task-{number}-skipped", query=task)
             # Error/recovery and invalid API inputs through the served page.
@@ -189,22 +229,37 @@ def main():
             submit("/agent/search")
             capture("transport-recovered")
             report["http_edges"] = []
-            for path in ["/agent/search", "/agent/search?q=astra&profile=unknown",
-                         "/agent/search?q=%01", "/agent/stats", "/agent/profiles"]:
+            for path in [
+                "/agent/search",
+                "/agent/search?q=astra&profile=unknown",
+                "/agent/search?q=%01",
+                "/agent/stats",
+                "/agent/profiles",
+            ]:
                 response = page.request.get(base + path)
-                report["http_edges"].append({"path": path, "status": response.status, "body": response.json()})
-            for body in [{"q": ""}, {"q": "антивирус", "answers": {"users": -1}},
-                         {"q": "антивирус", "answers": {"users": "no"}},
-                         {"q": "антивирус", "unexpected": 1}]:
+                report["http_edges"].append(
+                    {"path": path, "status": response.status, "body": response.json()}
+                )
+            for body in [
+                {"q": ""},
+                {"q": "антивирус", "answers": {"users": -1}},
+                {"q": "антивирус", "answers": {"users": "no"}},
+                {"q": "антивирус", "unexpected": 1},
+            ]:
                 response = page.request.post(base + "/agent/clarify", data=body)
-                report["http_edges"].append({"post": body, "status": response.status, "body": response.json()})
+                report["http_edges"].append(
+                    {"post": body, "status": response.status, "body": response.json()}
+                )
             page.set_viewport_size({"width": 390, "height": 844})
             capture("mobile-after-task")
             page.set_viewport_size({"width": 1280, "height": 900})
             with page.expect_navigation() as navigation:
                 page.get_by_role("link", name="Агенты для бизнеса").click()
-            capture("business-link", status=navigation.value.status,
-                    body=page.locator("body").inner_text()[:300])
+            capture(
+                "business-link",
+                status=navigation.value.status,
+                body=page.locator("body").inner_text()[:300],
+            )
             browser.close()
     finally:
         os.killpg(server.pid, signal.SIGTERM)
@@ -214,12 +269,22 @@ def main():
         with socket.socket() as probe:
             report["listener_connect_errno"] = probe.connect_ex(("127.0.0.1", port))
         (HERE / f"{prefix}-agent-observations.json").write_text(
-            json.dumps(report, ensure_ascii=False, indent=1) + "\n")
-    print(json.dumps({k: report[k] for k in ("checked_head", "server_reaped",
-                                              "listener_connect_errno", "page_errors")}
-                     | {"screens": len(report["screenshots"]), "runs": len(report["runs"]),
-                        "overflow": [s["file"] for s in report["screenshots"]
-                                     if s["horizontal_overflow"]]}, ensure_ascii=False))
+            json.dumps(report, ensure_ascii=False, indent=1) + "\n"
+        )
+    print(
+        json.dumps(
+            {
+                k: report[k]
+                for k in ("checked_head", "server_reaped", "listener_connect_errno", "page_errors")
+            }
+            | {
+                "screens": len(report["screenshots"]),
+                "runs": len(report["runs"]),
+                "overflow": [s["file"] for s in report["screenshots"] if s["horizontal_overflow"]],
+            },
+            ensure_ascii=False,
+        )
+    )
 
 
 if __name__ == "__main__":

@@ -1,0 +1,8 @@
+{
+  "actual_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+  "independently_expected_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+  "expected_source": "docs/data-handoff.md",
+  "consumer_owned_regular_file": true,
+  "acquired": "2026-11-27",
+  "command": "bash scripts/fetch_data.sh"
+}

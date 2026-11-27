@@ -128,11 +128,11 @@ def _field_matches(name: str, pattern: str) -> bool:
 
 
 def _values(variant: Variant, pattern: str) -> str:
-    return " ".join(
+    return " ".join([
         normalize(p["value"] + " " + (p.get("unit") or ""))
         for p in variant.params
         if _field_matches(p["name"], pattern)
-    )
+    ])
 
 
 def _sku_identity_title(name: str) -> str:
@@ -465,14 +465,16 @@ def _variant_evidence(
 
     def order(item: tuple) -> tuple:
         variant, status = item
-        # Version, year and edition define identity; do not trade them for stock or price.
-        identity_conflicts = sum(
-            {"match": 0, "conflict": 1, "unknown": 2}[status[k]]
-            for k in ("version", "year", "edition")
-            if k in status
-        )
-        conflicts = list(status.values()).count("conflict")
-        unknown = list(status.values()).count("unknown")
+        identity_conflicts = conflicts = unknown = 0
+        if status:
+            # Version, year and edition define identity; do not trade them for stock or price.
+            identity_conflicts = sum(
+                {"match": 0, "conflict": 1, "unknown": 2}[status[k]]
+                for k in ("version", "year", "edition")
+                if k in status
+            )
+            verdicts = list(status.values())
+            conflicts, unknown = verdicts.count("conflict"), verdicts.count("unknown")
         roles, base = offers.get(variant.sku, (frozenset(), False))
         role_order = 0
         if requested and offers:

@@ -1,8 +1,13 @@
 """Parse agent: rules fast path, validated LLM record and rules fallback (stub providers)."""
 
 import copy
+import datetime
+import gc
 import json
+import random
+import shutil
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
@@ -15,7 +20,14 @@ from search.agent.contracts import (
     Provider,
     TaskRecord,
 )
-from search.agent.parse import parse_task, prepare_catalogue, system_prompt
+from search.agent.llm import FakeProvider, OpenAICompatibleProvider, ReplayProvider, cost_rub
+from search.agent.parse import (
+    clear_response_cache,
+    parse_task,
+    prepare_catalogue,
+    provider_identity,
+    system_prompt,
+)
 from search.feed import parse_feed
 from search.models import Product, Variant
 
@@ -590,3 +602,605 @@ def test_profile_only_fills_segment(products):
 def test_invalid_timeout_is_rejected(products, timeout_s):
     with pytest.raises(ValueError, match="timeout_s"):
         parse_task(ASTRA_QUERY, products, timeout_s=timeout_s)
+
+
+# T-1494 A1: successful answers are cached by normalized request.
+
+CACHE_NOTE = "ответ LLM взят из кэша: новый вызов модели не понадобился"
+
+
+@pytest.fixture
+def responses(monkeypatch) -> parse._ResponseCache:
+    """A private, empty response cache with the default limits: the test sees only its own."""
+    cache = parse._ResponseCache()
+    monkeypatch.setattr(parse, "_responses", cache)
+    return cache
+
+
+class EchoProvider(StubProvider):
+    """Answers with the request's own text as the first search query, to tell answers apart."""
+
+    def complete_json(self, *, system, user, schema, timeout_s):
+        self.data = llm_record(search_queries=[user.removeprefix("Запрос покупателя: ")])
+        return super().complete_json(system=system, user=user, schema=schema, timeout_s=timeout_s)
+
+
+def test_repeated_request_is_answered_from_the_cache(products, responses):
+    provider = StubProvider(llm_record())
+    first, first_meta = parse_task(ASTRA_QUERY, products, provider=provider)
+    # Only letter case, a no-break space, a tab and extra spaces differ.
+    variant = "  НУЖНО защитить 10 пк на\tASTRA  кроме kaspersky "
+    second, second_meta = parse_task(variant, products, provider=provider)
+    assert len(provider.calls) == 1
+    assert first.source == second.source == "llm"
+    assert second.query == variant
+    assert {**second.to_dict(), "query": ASTRA_QUERY} == first.to_dict()
+    assert_valid(second)
+    assert first_meta["llm"].cached is False
+    hit = second_meta["llm"]
+    assert isinstance(hit, LLMResult) and hit.cached is True
+    # The modeled usage stays inspectable, but the hit costs nothing new.
+    assert (hit.model, hit.prompt_tokens, hit.completion_tokens) == ("stub-model", 420, 80)
+    assert hit.data == first_meta["llm"].data and hit.data is not first_meta["llm"].data
+    assert cost_rub(first_meta["llm"], 1.0, 2.0) == pytest.approx(0.58)
+    assert cost_rub(hit, 1.0, 2.0) == 0.0
+    assert second_meta["fast_path"] is False and second_meta["error"] is None
+    assert CACHE_NOTE in second_meta["notes"] and CACHE_NOTE not in first_meta["notes"]
+    assert len(responses) == 1
+
+
+def test_cache_hits_return_independent_records_meta_and_notes(products, responses):
+    provider = StubProvider(llm_record(constraints={"devices": 5}))
+    query = "нужно защитить 10 ПК на Astra на 1 год"
+    first, first_meta = parse_task(query, products, provider=provider)
+    expected_record = first.to_dict()
+    expected_data = copy.deepcopy(first_meta["llm"].data)
+    assert first_meta["notes"] == ["devices: в запросе 10, LLM предложила 5"]
+    # Spoil everything the first call returned.
+    first.vendors_exclude.append("Доктор Веб")
+    first.search_queries[:] = ["испорчено"]
+    first.constraints.devices = 99
+    first_meta["llm"].data["category"] = "испорчено"
+    first_meta["llm"].data["search_queries"].append("испорчено")
+    first_meta["notes"].append("испорчено")
+    second, second_meta = parse_task(query, products, provider=provider)
+    assert second.to_dict() == expected_record
+    assert second_meta["llm"].data == expected_data
+    assert second_meta["notes"] == ["devices: в запросе 10, LLM предложила 5", CACHE_NOTE]
+    # Spoiling a hit leaves the next hit alone as well.
+    second.vendors_exclude.clear()
+    second.constraints.os = "Windows"
+    second_meta["llm"].data["constraints"]["os"] = "Windows"
+    second_meta["notes"].clear()
+    third, third_meta = parse_task(query, products, provider=provider)
+    assert len(provider.calls) == 1
+    assert third.to_dict() == expected_record
+    assert third_meta["llm"].data == expected_data
+    assert third_meta["notes"] == ["devices: в запросе 10, LLM предложила 5", CACHE_NOTE]
+    assert third is not second and third.search_queries is not second.search_queries
+    assert third_meta is not second_meta and third_meta["llm"] is not second_meta["llm"]
+
+
+def forbidden_cache_key(*args, **kwargs):
+    raise AssertionError("response cache consulted on the rules fast path")
+
+
+def test_rules_fast_path_never_reaches_the_provider_or_the_cache(products, responses, monkeypatch):
+    provider = StubProvider(llm_record())
+    parse_task(ASTRA_QUERY, products, provider=provider)
+    monkeypatch.setattr(parse, "_response_key", forbidden_cache_key)
+    for _ in range(2):
+        for query in (
+            "Kaspersky Small Office Security",
+            "МойОфис Стандартный 3",
+            "Microsoft Office 2021",
+            "Kaspersky Small Office Security для 10 ПК на 1 год",
+            "?!",
+        ):
+            record, meta = parse_task(query, products, provider=provider)
+            assert meta["fast_path"] is True and meta["llm"] is None
+            assert record.source == "rules"
+    assert len(provider.calls) == 1 and len(responses) == 1
+
+
+# T-1494 A2: a changed request never reuses an answer.
+
+
+@pytest.mark.parametrize(
+    "variant",
+    [
+        "антивирус для 10 ПК на Astra",  # the exclusion is gone
+        "антивирус для 10 ПК на Astra кроме Dr.Web",  # another vendor excluded
+        "антивирус для 10 ПК на Astra без Kaspersky",  # another negation wording
+        "антивирус для 100 ПК на Astra кроме Kaspersky",  # another number
+        "антивирус для 1 0 ПК на Astra кроме Kaspersky",  # spacing inside a number
+        "антивирус для １０ ПК на Astra кроме Kaspersky",  # full-width digits are kept
+        "антивирус для 10 ПК на Astra кроме Kaspersky до 50 000 руб",  # a budget
+        "антивирус для 10 ПК на Astra кроме Kaspersky на 2 года",  # a term
+        "антивирус для 10 ПК на Astra, кроме Kaspersky",  # punctuation
+        "антивирус для 10 ПК на Astra кроме Kaspersky?",
+    ],
+)
+def test_changed_query_text_never_reuses_an_answer(products, responses, variant):
+    base = "антивирус для 10 ПК на Astra кроме Kaspersky"
+    provider = EchoProvider()
+    assert parse_task(base, products, provider=provider)[0].search_queries == [base]
+    record, meta = parse_task(variant, products, provider=provider)
+    assert len(provider.calls) == 2 and meta["llm"].cached is False
+    assert record.search_queries == [variant]
+    # Both answers are kept apart and each is reused for its own request.
+    assert parse_task(base.upper(), products, provider=provider)[0].search_queries == [base]
+    assert parse_task(variant, products, provider=provider)[0].search_queries == [variant]
+    assert len(provider.calls) == 2
+
+
+def test_profile_is_part_of_the_cached_request(products, responses):
+    provider = StubProvider(llm_record())
+    query = "антивирус для 10 ПК"
+    profiles = [
+        None,
+        {"segment": "smb"},
+        {"segment": "gov"},
+        {"segment": "gov", "users": 5},
+        {"segment": "smb", "history": ["Astra Linux"]},
+    ]
+    for profile in profiles:
+        parse_task(query, products, provider=provider, profile=profile)
+    assert len(provider.calls) == len(profiles)
+    for profile in profiles:
+        record, meta = parse_task(query, products, provider=provider, profile=profile)
+        assert meta["llm"].cached is True
+        assert record.segment == (profile or {}).get("segment")
+    # Key order does not matter: the same profile is the same request.
+    parse_task(query, products, provider=provider, profile={"users": 5, "segment": "gov"})
+    assert len(provider.calls) == len(profiles)
+    # A profile JSON cannot express is never cached, but still answered.
+    unusual = {"segment": "gov", "since": datetime.date(2026, 1, 1)}
+    for _ in range(2):
+        record, meta = parse_task(query, products, provider=provider, profile=unusual)
+        assert record.source == "llm" and record.segment == "gov"
+    assert len(provider.calls) == len(profiles) + 2
+
+
+def test_unseen_query_and_profile_combinations_each_ask_once(products, responses):
+    queries = [
+        "антивирус для 10 ПК",
+        "Антивирус  для 10 пк",  # the same request after normalization
+        "антивирус для 12 ПК",
+        "антивирус без Kaspersky для 10 ПК",
+    ]
+    profiles = [
+        None,
+        {"segment": "smb"},
+        {"segment": "gov"},
+        {"segment": "gov", "users": 5},
+        {"users": 5, "segment": "gov"},  # the same profile
+    ]
+    order = [(query, profile) for query in queries for profile in profiles]
+    random.Random(1494).shuffle(order)
+    provider = EchoProvider()
+    for query, profile in order + order:
+        record, _ = parse_task(query, products, provider=provider, profile=profile)
+        assert record.query == query
+        assert record.search_queries[0].casefold().split() == query.casefold().split()
+        assert record.segment == (profile or {}).get("segment")
+    distinct = {
+        (" ".join(query.casefold().split()), json.dumps(profile, sort_keys=True))
+        for query, profile in order
+    }
+    assert len(distinct) == 12
+    assert len(provider.calls) == len(distinct)
+
+
+def test_another_provider_never_reuses_an_answer(products, responses):
+    first = StubProvider(llm_record(category="антивирус"))
+    second = StubProvider(llm_record(category="средство защиты"))  # same name and model
+    assert parse_task(ASTRA_QUERY, products, provider=first)[0].category == "антивирус"
+    assert parse_task(ASTRA_QUERY, products, provider=second)[0].category == "средство защиты"
+    assert (len(first.calls), len(second.calls)) == (1, 1)
+    # The same object reconfigured in place is another provider as well.
+    second.model = "stub-model-2"
+    second.data = llm_record(category="защита рабочих станций")
+    assert parse_task(ASTRA_QUERY, products, provider=second)[0].category == (
+        "защита рабочих станций"
+    )
+    assert len(second.calls) == 2
+    assert parse_task(ASTRA_QUERY, products, provider=first)[0].category == "антивирус"
+    assert len(first.calls) == 1
+
+
+def test_a_provider_created_after_another_was_freed_gets_its_own_answers(products, responses):
+    for index in range(20):
+        provider = StubProvider(llm_record(category=f"категория {index}"))
+        record, meta = parse_task(ASTRA_QUERY, products, provider=provider)
+        assert len(provider.calls) == 1 and meta["llm"].cached is False
+        assert record.category == f"категория {index}"
+        del provider, meta
+        gc.collect()
+
+
+def test_a_dead_providers_serial_never_passes_to_an_object_at_its_address(monkeypatch):
+    monkeypatch.setattr(parse, "_provider_serials", {})
+    stale = StubProvider()
+    serial = provider_identity(stale)[1]
+    assert provider_identity(stale)[1] == serial
+    reference = parse._provider_serials[id(stale)][0]
+    del stale
+    gc.collect()
+    assert reference() is None  # only a weak reference was kept
+    newcomer = StubProvider()
+    parse._provider_serials[id(newcomer)] = (reference, serial)  # as if it took the address
+    assert provider_identity(newcomer)[1] not in {serial, None}
+
+
+def endpoint_provider(url="https://llm.example.test/v1", model="yandexgpt-lite", key="sk-1"):
+    """A real OpenAI-compatible provider whose network call is replaced by a counter."""
+    provider = OpenAICompatibleProvider(url, model, key)
+    provider.asked = []
+
+    def complete_json(*, system, user, schema, timeout_s=None):
+        provider.asked.append(user)
+        return LLMResult(llm_record(), model, 300, 40, 25.0, False)
+
+    provider.complete_json = complete_json
+    return provider
+
+
+def test_endpoint_providers_share_answers_by_configuration_without_credentials(
+    products, responses
+):
+    first = endpoint_provider(key="sk-secret-one")
+    rebuilt = endpoint_provider(url="https://llm.example.test/v1/", key="sk-secret-two")
+    for provider in (first, rebuilt):
+        record, meta = parse_task(ASTRA_QUERY, products, provider=provider)
+        assert record.source == "llm"
+    # Rebuilt from the same endpoint and model settings: one completion, whatever the key.
+    assert (len(first.asked), len(rebuilt.asked)) == (1, 0)
+    assert meta["llm"].cached is True and meta["llm"].prompt_tokens == 300
+    for other in (endpoint_provider(model="gigachat"), endpoint_provider(url="https://b.test/v1")):
+        parse_task(ASTRA_QUERY, products, provider=other)
+        assert len(other.asked) == 1
+    for provider in (first, rebuilt):
+        assert "sk-secret" not in repr(provider_identity(provider))
+    assert "sk-secret" not in repr(responses._entries)
+    assert "sk-secret" not in repr(parse._provider_serials)
+
+
+def test_replay_and_fake_providers_are_told_apart(products, responses, tmp_path):
+    asked = []
+
+    def answer(*, system, user, schema):
+        asked.append(user)
+        return llm_record()
+
+    fake = FakeProvider(answer)
+    for provider in (ReplayProvider(tmp_path, inner=fake), ReplayProvider(tmp_path, inner=fake)):
+        assert parse_task(ASTRA_QUERY, products, provider=provider)[0].source == "llm"
+    assert len(asked) == 1  # a replay provider rebuilt with the same settings shares
+    for provider in (fake, FakeProvider(answer), ReplayProvider(tmp_path / "other", inner=fake)):
+        assert parse_task(ASTRA_QUERY, products, provider=provider)[0].source == "llm"
+    assert len(asked) == 4
+    assert provider_identity(ReplayProvider(tmp_path)) != provider_identity(
+        ReplayProvider(tmp_path, inner=fake)
+    )
+
+
+def test_recording_reaches_the_provider_for_every_text_so_replay_finds_it(
+    products, responses, tmp_path
+):
+    asked = []
+
+    def answer(*, system, user, schema):
+        asked.append(user)
+        return llm_record()
+
+    recording = ReplayProvider(tmp_path, inner=FakeProvider(answer), record=True)
+    assert provider_identity(recording) is None
+    texts = [ASTRA_QUERY, ASTRA_QUERY.upper()]
+    for query in texts * 2:
+        assert parse_task(query, products, provider=recording)[0].source == "llm"
+    assert len(asked) == 2 and len(responses) == 0  # the second round came from the files
+    assert len(list(tmp_path.glob("*.json"))) == 2
+    # Offline, each recorded text is found on its own, then shared through the cache.
+    for query in reversed(texts):
+        clear_response_cache()
+        record, meta = parse_task(query, products, provider=ReplayProvider(tmp_path))
+        assert record.source == "llm" and meta["llm"].cached is True and meta["error"] is None
+
+
+class SlottedProvider:
+    """A provider without weak references: it cannot be told apart safely, so no caching."""
+
+    __slots__ = ("calls",)
+    name = "slotted"
+    model = "slotted-model"
+
+    def __init__(self):
+        self.calls = 0
+
+    def complete_json(self, *, system, user, schema, timeout_s):
+        self.calls += 1
+        return LLMResult(llm_record(), self.model, 1, 1, 1.0, False)
+
+
+class Tally:
+    """A per-request delegating wrapper, as an agent loop may build to count completions."""
+
+    def __init__(self, inner, identity):
+        self.inner, self.name, self.model = inner, inner.name, inner.model
+        self.cache_identity = identity
+        self.results = []
+
+    def complete_json(self, **kwargs):
+        self.results.append(self.inner.complete_json(**kwargs))
+        return self.results[-1]
+
+
+def test_cache_identity_lets_wrappers_share_and_unknown_identities_never_cache(
+    products, responses
+):
+    slotted = SlottedProvider()
+    for _ in range(2):
+        assert parse_task(ASTRA_QUERY, products, provider=slotted)[0].source == "llm"
+    assert slotted.calls == 2 and len(responses) == 0
+    inner = StubProvider(llm_record())
+    for _ in range(3):
+        wrapper = Tally(inner, provider_identity(inner))
+        record, meta = parse_task(ASTRA_QUERY, products, provider=wrapper)
+        assert record.source == "llm"
+    assert len(inner.calls) == 1 and meta["llm"].cached is True
+    parse_task(ASTRA_QUERY, products, provider=inner)  # the wrapped provider itself shares
+    assert len(inner.calls) == 1
+    for unusable in (["list"], ("object", object()), "not a tuple"):
+        for _ in range(2):
+            parse_task(ASTRA_QUERY, products, provider=Tally(inner, unusable))
+    assert len(inner.calls) == 7
+
+
+def test_subset_catalogue_never_reuses_the_full_catalogues_answer(products, responses):
+    subset = [product for product in products if "Касперск" not in product.vendor]
+    assert 0 < len(subset) < len(products)
+    provider = StubProvider(llm_record())
+    full_record, _ = parse_task(ASTRA_QUERY, products, provider=provider)
+    subset_record, meta = parse_task(ASTRA_QUERY, subset, provider=provider)
+    assert len(provider.calls) == 2 and meta["llm"].cached is False
+    assert provider.calls[1]["system"] != provider.calls[0]["system"]
+    assert full_record.vendors_exclude == ["Kaspersky", "Лаборатория Касперского"]
+    assert subset_record.vendors_exclude == ["Kaspersky"]
+    # Each catalogue keeps its own answer, read against its own vendor names.
+    for catalogue, record in [(products, full_record), (subset, subset_record)] * 2:
+        hit, meta = parse_task(ASTRA_QUERY, catalogue, provider=provider)
+        assert meta["llm"].cached is True and hit == record
+    assert len(provider.calls) == 2
+
+
+@pytest.mark.parametrize(
+    "edit",
+    [
+        lambda ps: setattr(ps[0], "vendor", "Новый Вендор"),
+        lambda ps: ps[0].category_path.__setitem__(slice(None), ["Новая Категория"]),
+        lambda ps: ps[1].category_path.append("Квантовые архивы"),
+        lambda ps: setattr(ps[1], "name", "Квазар Облако"),
+        lambda ps: setattr(ps[0], "product_type", "электроника"),
+        lambda ps: ps[0].raw_fields.__setitem__("vendor", "Квазар Холдинг"),
+        lambda ps: ps[0].variants.append(kvazar_variant("Q-1", "Подписка")),
+        lambda ps: ps.append(
+            Product(product_key="group:900003", name="Квант Монитор", vendor="Квант Лаб")
+        ),
+        lambda ps: ps.pop(),
+    ],
+    ids=[
+        "vendor",
+        "category-list",
+        "category-append",
+        "name",
+        "product-type",
+        "raw-vendor",
+        "variant",
+        "new-product",
+        "removed-product",
+    ],
+)
+def test_in_place_catalogue_edits_never_reuse_an_answer(responses, edit):
+    ps = novel_catalogue()
+    provider = StubProvider(llm_record(vendors_exclude=[], constraints={"os": None}))
+    query = "чем защитить кванты от сбоев"
+    for _ in range(2):
+        parse_task(query, ps, provider=provider)
+    assert len(provider.calls) == 1
+    edit(ps)
+    record, meta = parse_task(query, ps, provider=provider)
+    assert len(provider.calls) == 2 and meta["llm"].cached is False
+    assert provider.calls[1]["system"] == system_prompt(ps)
+    assert parse_task(query, ps, provider=provider)[1]["llm"].cached is True
+    assert len(provider.calls) == 2
+
+
+def test_hit_after_an_edit_the_prompt_never_sees_equals_a_fresh_answer(responses):
+    """Variant parameters never reach the provider; the rules reading them always run again."""
+    ps = novel_catalogue()
+    ps[0].variants.append(kvazar_variant("Q-1", "Продление"))
+    answer = llm_record(vendors_exclude=[], constraints={"os": None})
+    query = "Квазар Бэкап Сервер для кванты на 2 года"
+    provider = StubProvider(answer)
+    parse_task(query, ps, provider=provider)
+    ps[0].variants[0].params[0]["value"] = "Полная версия"
+    hit, meta = parse_task(query, ps, provider=provider)
+    assert len(provider.calls) == 1 and meta["llm"].cached is True
+    clear_response_cache()
+    cold, cold_meta = parse_task(query, copy.deepcopy(ps), provider=StubProvider(answer))
+    assert cold_meta["llm"].cached is False
+    assert hit == cold
+
+
+def test_knowledge_source_is_part_of_the_cached_request(products, responses, tmp_path):
+    knowledge = tmp_path / "knowledge"
+    shutil.copytree(
+        project_path("knowledge"), knowledge, ignore=shutil.ignore_patterns("agent_replay")
+    )
+    provider = StubProvider(llm_record())
+    parse_task(ASTRA_QUERY, products, provider=provider)
+    parse_task(ASTRA_QUERY, products, str(knowledge), provider=provider)
+    assert len(provider.calls) == 2
+    parse_task(ASTRA_QUERY, products, knowledge, provider=provider)  # the same directory
+    assert len(provider.calls) == 2
+    with (knowledge / "aliases.yaml").open("a", encoding="utf-8") as stream:
+        stream.write("\n# edited\n")
+    parse_task(ASTRA_QUERY, products, knowledge, provider=provider)
+    assert len(provider.calls) == 3
+
+
+def repair(provider: StubProvider) -> None:
+    provider.data, provider.error, provider.answer, provider.delay = llm_record(), None, None, 0
+
+
+@pytest.mark.parametrize(
+    "broken",
+    [
+        {"error": LLMError("LLM request timed out")},
+        {"error": RuntimeError("socket closed")},
+        {"data": llm_record(constraints={"devices": "ten"})},
+        {"data": llm_record(vendors_include=["Kaspersky"])},  # included and excluded at once
+        {"data": {"intent": "task"}},
+        {"answer": llm_record()},  # a dict, not an LLMResult
+        {"data": llm_record(), "delay": 0.6},  # past the deadline
+    ],
+    ids=["llm-error", "crash", "bad-value", "clash", "incomplete", "wrong-type", "hung"],
+)
+def test_failed_or_rejected_answers_are_asked_again(products, responses, broken):
+    provider = StubProvider(**broken)
+    record, meta = parse_task(ASTRA_QUERY, products, provider=provider, timeout_s=0.1)
+    assert record.source == "rules_fallback" and meta["error"]
+    assert len(responses) == 0
+    repair(provider)
+    record, meta = parse_task(ASTRA_QUERY, products, provider=provider, timeout_s=0.1)
+    assert len(provider.calls) == 2
+    assert record.source == "llm" and meta["llm"].cached is False
+    record, meta = parse_task(ASTRA_QUERY, products, provider=provider, timeout_s=0.1)
+    assert len(provider.calls) == 2 and meta["llm"].cached is True
+
+
+def test_a_kept_answer_that_no_longer_merges_is_dropped_and_asked_again(
+    products, responses, monkeypatch
+):
+    provider = StubProvider(llm_record())
+    parse_task(ASTRA_QUERY, products, provider=provider)
+    real = parse._llm_record
+    failures = []
+
+    def failing(*args, **kwargs):
+        if failures:
+            raise failures.pop()
+        return real(*args, **kwargs)
+
+    monkeypatch.setattr(parse, "_llm_record", failing)
+    # The kept answer fails; the provider's new answer replaces it.
+    failures[:] = [ValueError("record rejected")]
+    record, meta = parse_task(ASTRA_QUERY, products, provider=provider)
+    assert len(provider.calls) == 2 and record.source == "llm"
+    assert meta["llm"].cached is False and meta["error"] is None
+    assert CACHE_NOTE not in meta["notes"]
+    assert parse_task(ASTRA_QUERY, products, provider=provider)[1]["llm"].cached is True
+    # Both fail: the rules answer, and no failing answer is left for the next request.
+    failures[:] = [ValueError("record rejected")] * 2
+    record, meta = parse_task(ASTRA_QUERY, products, provider=provider)
+    assert len(provider.calls) == 3 and record.source == "rules_fallback"
+    assert meta["error"] == "invalid LLM record: record rejected"
+    assert len(responses) == 0
+    record, meta = parse_task(ASTRA_QUERY, products, provider=provider)
+    assert len(provider.calls) == 4 and record.source == "llm"
+
+
+# T-1494 A2: documented bounds and expiry.
+
+
+def test_documented_limits_are_the_defaults():
+    cache = parse._ResponseCache()
+    assert (cache.max_entries, cache.max_bytes, cache.max_entry_bytes) == (256, 1 << 20, 16 << 10)
+    assert cache.ttl_s == 3600.0
+    for phrase in ("one hour", "256", "1 MiB", "16 KiB", "least recently used"):
+        assert phrase in parse.__doc__
+    assert (parse._responses.max_entries, parse._responses.ttl_s) == (256, 3600.0)
+
+
+def test_cache_keeps_at_most_its_entry_limit():
+    cache = parse._ResponseCache()
+    result = LLMResult(llm_record(), "m", 1, 1, 1.0, False)
+    for index in range(300):
+        cache.put(f"key-{index}", result)
+    assert len(cache) == 256
+    assert cache.get("key-43") is None and cache.get("key-44") is not None
+    assert 0 < cache.bytes <= cache.max_bytes
+
+
+def test_least_recently_used_answer_is_evicted_first(products, monkeypatch):
+    cache = parse._ResponseCache(max_entries=2)
+    monkeypatch.setattr(parse, "_responses", cache)
+    provider = StubProvider(llm_record())
+
+    def ask(devices):
+        return parse_task(f"антивирус для {devices} ПК", products, provider=provider)[1]
+
+    ask(10), ask(20)
+    assert ask(10)["llm"].cached is True  # 20 is now the least recently used
+    ask(30)
+    assert len(cache) == 2 and len(provider.calls) == 3
+    assert ask(10)["llm"].cached is True
+    assert ask(20)["llm"].cached is False
+    assert len(provider.calls) == 4
+
+
+def test_answers_expire_an_hour_after_the_provider_gave_them(products, monkeypatch):
+    now = [1000.0]
+    cache = parse._ResponseCache(clock=lambda: now[0])
+    monkeypatch.setattr(parse, "_responses", cache)
+    provider = StubProvider(llm_record())
+    parse_task(ASTRA_QUERY, products, provider=provider)
+    now[0] += 3599
+    assert parse_task(ASTRA_QUERY, products, provider=provider)[1]["llm"].cached is True
+    now[0] += 1  # hits never extend the hour
+    assert parse_task(ASTRA_QUERY, products, provider=provider)[1]["llm"].cached is False
+    assert len(provider.calls) == 2
+    assert parse_task(ASTRA_QUERY, products, provider=provider)[1]["llm"].cached is True
+    # Expired answers are also swept when a new one is stored.
+    parse_task("антивирус для 10 ПК", products, provider=provider)
+    now[0] += 7200
+    parse_task("антивирус для 20 ПК", products, provider=provider)
+    assert len(cache) == 1
+
+
+def test_cache_memory_is_bounded(products, monkeypatch):
+    cache = parse._ResponseCache(max_bytes=4096)
+    monkeypatch.setattr(parse, "_responses", cache)
+    provider = StubProvider(llm_record())
+    for devices in range(2, 12):
+        parse_task(f"антивирус для {devices} ПК", products, provider=provider)
+        assert cache.bytes <= 4096
+    assert 0 < len(cache) < 10
+    # An answer above the per-answer limit is used but never kept.
+    small = parse._ResponseCache(max_entry_bytes=600)
+    monkeypatch.setattr(parse, "_responses", small)
+    for _ in range(2):
+        record, meta = parse_task(ASTRA_QUERY, products, provider=provider)
+        assert record.source == "llm" and meta["llm"].cached is False
+    assert len(small) == 0 and small.bytes == 0
+
+
+def test_clear_response_cache_forgets_every_answer(products, responses):
+    provider = StubProvider(llm_record())
+    parse_task(ASTRA_QUERY, products, provider=provider)
+    clear_response_cache()
+    assert len(responses) == 0 and responses.bytes == 0
+    assert parse_task(ASTRA_QUERY, products, provider=provider)[1]["llm"].cached is False
+    assert len(provider.calls) == 2
+
+
+def test_concurrent_requests_share_one_consistent_cache(products, responses):
+    provider = StubProvider(llm_record())
+    queries = [ASTRA_QUERY, ASTRA_QUERY.upper()] * 6
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        answers = list(pool.map(lambda q: parse_task(q, products, provider=provider), queries))
+    records = {json.dumps({**r.to_dict(), "query": None}, sort_keys=True) for r, _ in answers}
+    assert len(records) == 1
+    assert all(record.source == "llm" for record, _ in answers)
+    assert 1 <= len(provider.calls) <= len(queries) and len(responses) == 1

@@ -372,11 +372,12 @@ def provider_identity(provider: Provider) -> tuple[Any, ...] | None:
     """A credential-free value, equal only for providers whose answers are interchangeable.
 
     The OpenAI-compatible provider is identified by endpoint and model, so one rebuilt from
-    the same SEARCH_LLM_* settings shares cached answers; a replay provider by its directory,
-    record mode and inner provider. Any other provider is identified by the object itself.
-    A provider may declare ``cache_identity``: a tuple of strings and numbers, for example a
-    delegating wrapper made per request setting ``provider_identity(inner)``. None means its
-    answers are never cached.
+    the same SEARCH_LLM_* settings shares cached answers; a replay provider by its directory
+    and inner provider. A recording replay provider gets None, so every request text reaches
+    it and is recorded for the offline demo. Any other provider is identified by the object
+    itself. A provider may declare ``cache_identity``: a tuple of strings and numbers, for
+    example a delegating wrapper made per request setting ``provider_identity(inner)``. None
+    means its answers are never cached.
     """
     custom = getattr(provider, "cache_identity", None)
     if custom is not None:
@@ -389,9 +390,9 @@ def provider_identity(provider: Provider) -> tuple[Any, ...] | None:
         return ("openai", provider.url, model)
     if kind is ReplayProvider:
         inner = None if provider.inner is None else provider_identity(provider.inner)
-        if provider.inner is not None and inner is None:
+        if provider.record or (provider.inner is not None and inner is None):
             return None
-        return ("replay", str(provider.replay_dir), bool(provider.record), inner, model)
+        return ("replay", str(provider.replay_dir), inner, model)
     serial = _object_serial(provider)
     if serial is None:
         return None

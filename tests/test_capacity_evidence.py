@@ -2,6 +2,7 @@
 
 from copy import deepcopy
 from itertools import permutations
+from pathlib import Path
 
 import pytest
 
@@ -302,3 +303,103 @@ def test_a3_missing_values_do_not_erase_negative_parameter_names(kind, value):
     assert capacity_status(23, kind=kind, title=f"23 {kind}", params=[
         param(value, name=f"Unsupported {kind}"),
     ]) == "unknown"
+
+
+@pytest.mark.parametrize("kind,count,title", [
+    ("devices", 10, "Доктор Веб Комплексная защита, без компонентов на 1 год на 10 ПК"),
+    ("devices", 10, "Лицензия на 10 ПК без НДС"),
+    ("users", 5, "Лицензия для 5 пользователей без ограничения срока"),
+    ("users", 5, "Лицензия без привязки к оборудованию на 5 пользователей"),
+    ("users", 25, "Office 2021 for 25 users without media"),
+    ("users", 23, "License without installation media for 23 users"),
+    ("devices", 17, "License not for resale for 17 devices"),
+    ("users", 29, "Лицензия не для перепродажи на 29 пользователей"),
+])
+@pytest.mark.parametrize("source", ["title", "description"])
+def test_a1_unrelated_exclusion_objects_preserve_positive_capacity(kind, count, title, source):
+    fields = {source: title}
+    assert capacity_status(count, kind=kind, **fields) == "match"
+    assert capacity_status(count + 1, kind=kind, **fields) == "conflict"
+
+
+@pytest.mark.parametrize("name", [
+    "Пользователи без учета администраторов", "Users without administrators",
+])
+def test_a2_parameter_qualifiers_do_not_negate_the_field_value(name):
+    fields = {"params": [param("25", name=name), param("не определено")],
+              "title": "25 users"}
+    original = deepcopy(fields)
+    for ordered in permutations(fields["params"]):
+        assert capacity_status(25, kind="users", **{**fields, "params": ordered}) == "match"
+        assert capacity_status(29, kind="users", **{**fields, "params": ordered}) == "conflict"
+    assert fields == original
+
+
+@pytest.mark.parametrize("text", [
+    "Unsupported package for 23 users", "23 users unsupported package",
+    "License not suitable for 23 users", "23 users without",
+])
+def test_a2_unresolved_exclusion_scope_does_not_invent_a_conflict(text):
+    assert capacity_status(23, kind="users", title=text) == "unknown"
+    assert capacity_status(23, kind="users", title=text, params=[param("23")]) == "unknown"
+
+
+@pytest.mark.parametrize("text", [
+    "not for 23 users", "без 23 пользователей", "23 users not supported",
+    "Лицензия без поддержки на 23 пользователя", "without support for 23 users",
+])
+def test_a1_exclusions_attached_to_capacity_still_override_positive_evidence(text):
+    assert capacity_status(23, kind="users", title=text, params=[param("23")]) == "conflict"
+
+
+@pytest.mark.parametrize("title", [
+    "Нетология: курс для 10 пользователей",
+    "Неограниченная по сроку лицензия на 10 пользователей",
+])
+def test_a1_russian_words_starting_with_ne_do_not_mark_capacity_uncertain(title):
+    assert capacity_status(10, kind="users", title=title) == "match"
+    assert capacity_status(11, kind="users", title=title) == "conflict"
+
+
+@pytest.mark.parametrize("value", ["Некоммерческая организация", "Нерезидент"])
+def test_a3_nonnumeric_customer_class_does_not_suppress_title_proof(value):
+    assert capacity_status(10, kind="users", title="на 10 пользователей", params=[
+        param(value, name="Пользователь"),
+    ]) == "match"
+
+
+@pytest.mark.parametrize("marketing", [
+    "Более 1000 пользователей по всему миру используют продукт",
+    "More than 1000 users worldwide use this product",
+])
+def test_a2_worldwide_adoption_is_not_an_additional_sku_capacity(marketing):
+    description = f"Лицензия на 50 пользователей. {marketing}"
+    assert capacity_status(50, kind="users", description=description) == "match"
+    assert capacity_status(51, kind="users", description=description) == "conflict"
+    assert capacity_status(1000, kind="users", description=marketing) == "unknown"
+    assert capacity_status(50, kind="users", description=marketing, title="50 users") == "match"
+
+
+def test_a1_genuine_sample_capacity_ranges_preserve_all_previous_verdicts():
+    from search.feed import parse_feed
+    from search.rank import _capacity
+
+    products = parse_feed(Path(__file__).parent / "fixtures" / "feed_sample.xml")
+    offers = [variant for product in products for variant in product.variants]
+    assert len(offers) == 2263
+    checked_drweb = False
+    for variant in offers:
+        for kind in ("users", "devices"):
+            bounds = _capacity(variant, kind)
+            for count in (1, 5, 10, 13, 25, 50, 100, 500):
+                expected = ("unknown" if bounds is None else
+                            "match" if bounds[0] <= count <= bounds[1] else "conflict")
+                actual = capacity_status(count, kind=kind, params=variant.params,
+                                         title=variant.name, description=variant.description)
+                assert actual == expected, (variant.sku, variant.name, kind, count, bounds, actual)
+            if variant.name == (
+                "Доктор Веб Комплексная защита, без компонентов на 1 год на 10 ПК"
+            ) and kind == "devices":
+                assert bounds == (10, 10)
+                checked_drweb = True
+    assert checked_drweb

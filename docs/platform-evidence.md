@@ -218,6 +218,27 @@ The unchanged helper passed **224 focused tests in 1.18s**; owned-path Ruff and
 also times out, the task must block on check-performance task T-1530 with a clean
 branch; the earlier restart kill remains excluded from this retry count.
 
+### Resumed validation after T-1530
+
+T-1530 merged and the task resumed under lead message #6033. Current
+`origin/main` was merged without conflicts at `e32d564`. The helper and tests
+remain byte-identical to review repair `445b615`; the original 98 controls and
+the complete pre-review 157-test source remain unchanged. The complete diff
+against main was read and contains only the three owned files.
+
+`uv run --offline --no-sync pytest -q tests/test_platform_evidence.py` passed
+**224 tests in 0.93s**. Owned-path Ruff and `git diff --check` passed. Six fresh
+one-shot public-helper probes also passed: an unseen Cyrillic product title on
+РЕД ОС and an explicit macOS description label matched; an explicit РЕД ОС
+exclusion conflicted; reference wording, a fullwidth platform question and
+Windows-only evidence for a Linux request stayed unknown.
+
+One unfiltered `bash scripts/check.sh` at `e32d564` exited **0**: Ruff passed and
+**7,343 tests passed in 407.13s**, with three existing Starlette deprecation
+warnings. The local log is `.pytest_cache/T-1499-resumed-check.log`. No server
+was started. The following commit records validation only; T-1397 still owns
+selected-SKU rank/context/API wiring and complete integration validation.
+
 ## Examples and checks
 
 | Requested | Fields | Result |

@@ -2,6 +2,7 @@
 
 import math
 import re
+from decimal import Decimal, InvalidOperation, localcontext
 from pathlib import Path
 
 from lxml import etree
@@ -17,13 +18,54 @@ def normalize_vendor(value: str) -> str:
     return re.sub(r"^Программы и лицензии\s+", "", value, flags=re.I)
 
 
-def _price(value: str | None) -> float | None:
+def _price(value: str | None) -> int | float | None:
+    """Accept only numbers whose JSON decimal spelling preserves source value."""
     if not value or not value.strip():
         return None
-    number = float(value)
-    if not math.isfinite(number) or number < 0:
-        raise ValueError(f"Invalid catalogue price: {value!r}")
-    return number or None
+    token = value.strip()
+    diagnostic = f"Unsupported catalogue monetary precision: {token[:80]!r}"
+    # Bound coefficient parsing and integer expansion, independently of the
+    # process Decimal context. Even finite Decimal exponents can be enormous.
+    if len(token) > 1024:
+        raise ValueError(diagnostic)
+    # Decimal removes underscores even where float and monetary syntax reject
+    # them. Validate the original token before Decimal can normalize it.
+    if not re.fullmatch(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?", token):
+        if re.fullmatch(r"[+-]?(?:inf(?:inity)?|s?nan\d*)", token, flags=re.I):
+            raise ValueError(f"Invalid catalogue price: {token[:80]!r}")
+        raise ValueError(f"could not convert catalogue price: {token[:80]!r}")
+    try:
+        with localcontext() as context:
+            context.traps[InvalidOperation] = True
+            source = Decimal(token)
+    except InvalidOperation:
+        raise ValueError(diagnostic) from None
+    if not source.is_finite() or source < 0:
+        raise ValueError(f"Invalid catalogue price: {token[:80]!r}")
+    if source.is_zero():
+        return None
+    if not -324 <= source.adjusted() <= 308:
+        raise ValueError(diagnostic)
+    number = float(source)
+    if not math.isfinite(number) or number == 0:
+        raise ValueError(diagnostic)
+    if source == source.to_integral_value():
+        return int(source)
+    if Decimal(str(number)) != source:
+        raise ValueError(diagnostic)
+    return number
+
+
+def _monetary_field(offer, name: str) -> int | float | None:
+    # Preserve first-field semantics and raw repetitions, but validate every
+    # occurrence so unsupported evidence cannot hide behind a valid first one.
+    values = []
+    for child in offer.findall(name):
+        try:
+            values.append(_price(child.text))
+        except ValueError as error:
+            raise ValueError(f"{error} in <{name}> for SKU {offer.get('id')!r}") from None
+    return values[0] if values else None
 
 
 def category_path(category_id: str, categories: dict[str, Category]) -> list[str]:
@@ -70,8 +112,8 @@ def _variant(offer) -> Variant:
         sku=sku,
         name=name,
         url=url,
-        price=_price(offer.findtext("price")),
-        oldprice=_price(offer.findtext("oldprice")),
+        price=_monetary_field(offer, "price"),
+        oldprice=_monetary_field(offer, "oldprice"),
         currency=offer.findtext("currencyId") or "RUR",
         available=offer.get("available", "false").lower() == "true",
         params=params,

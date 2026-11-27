@@ -9,9 +9,9 @@ import re
 from decimal import Decimal, InvalidOperation
 
 from search.agent.contracts import AgentCard, Provider, Rejection, TaskRecord
-from search.agent.tools import vendor_matches
+from search.agent.tools import _context_clauses, _set_aside, vendor_matches
 from search.feed import normalize_vendor
-from search.normalize import lemmas, normalize
+from search.normalize import lemma, lemmas, normalize
 from search.platform_evidence import platform_status
 from search.understand import _constraints, understand
 
@@ -467,6 +467,15 @@ def _category_kind(record: TaskRecord) -> tuple[str | None, bool]:
     Use the primary category only: 'сервер для офиса' asks for server hardware.
     """
     if record.intent not in {"category", "task"} or record.kind not in {"software", "hardware"}:
+        return None, False
+    words = normalize(record.query).split()
+    entities = understand(record.query, []).entities
+    if entities and _set_aside(
+        entities, [lemma(word) for word in words], _context_clauses(words),
+    ):
+        # The parser can copy a deployment condition into category/kind. Like
+        # retrieval, check its role in the original request before using it to
+        # veto alternatives: software 'на сервере' does not ask to buy a server.
         return None, False
     for text in (record.category, record.query):
         if not text:

@@ -25,12 +25,34 @@ from search.monetary_json import _loads_products
 FTS_WEIGHTS = (0.0, 10.0, 5.0, 3.0, 2.0, 1.0)
 
 
+def _decode_rows(payload: str):
+    """Decode products.json once when the monetary guard could not change or reject it.
+
+    _loads_products defers every float token, checks monetary precision and then
+    walks the whole tree to restore floats. A token that is already the shortest
+    repr of its float, as json.dump writes every float in build_index, passes that
+    check and restores to the same float, so such payloads decode straight to floats.
+    Any other float token falls back to the guarded decoder and its exact errors.
+    """
+    shortest = True
+
+    def parse_float(token: str) -> float:
+        nonlocal shortest
+        number = float(token)
+        shortest = shortest and repr(number) == token
+        return number
+
+    rows = json.loads(payload, parse_float=parse_float)
+    return rows if shortest else _loads_products(payload)
+
+
 def load_products(path: str | Path) -> list[Product]:
     path = Path(path)
     if path.is_dir():
         path = path / "products.json"
     with path.open(encoding="utf-8") as stream:
-        return [Product.from_dict(row) for row in _loads_products(stream.read())]
+        # The rows were just decoded and are never shared, so products adopt them uncopied.
+        return [Product._from_owned_dict(row) for row in _decode_rows(stream.read())]
 
 
 def _aliases(path: Path) -> tuple[dict[str, list[str]], dict]:

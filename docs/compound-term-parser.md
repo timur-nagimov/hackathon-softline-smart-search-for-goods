@@ -48,6 +48,12 @@ version numbers remain outside those regions. Python's integer-string conversion
 limit is respected: an oversized recognized numeric region is rejected whole if
 exact conversion raises `ValueError`; no process setting is changed.
 
+Locally introduced numeric chains stay together before validation: `на 1 2 года
+и 6 месяцев` is rejected with the complete purchase span, and `from 2 to 3 years
+and 7 months` retains both range bounds. Range/conjunction words can connect
+quantities before a unit. A new purchase/range introducer starts its own local
+region, preserving an unrelated version or year immediately before it.
+
 Validation uses the public helper directly in
 `tests/test_compound_term_parser.py`, with independently computed original-offset
 and rational-arithmetic expectations, product-prefix controls, reversed/decimal
@@ -178,3 +184,19 @@ The entire three-file task diff was reviewed, and `git diff --check` passed.
 Only this validation record changed after the full check. A1 and A2 are verified
 through the public helper tests; T-1350 retains responsibility for parser/API
 integration, selected-SKU behavior and complete 466 DEV evidence.
+
+## Review correction for S-1362 / T-1481
+
+Review identified that selecting only the last numeric token accepted the suffix
+of `на 1 2 года и 6 месяцев` and truncated the rejected spans of `from 2 to 3
+years and 7 months` and `от 2 до 3 лет и 7 месяцев`. The lexer now retains a
+connected local numeric chain before decimal validation. Purchase and opening
+range introducers reset the chain; range/conjunction continuations retain its
+first bound. This preserves outside version/year numbers without allowing the
+last quantity of an introduced malformed run to become a positive duration.
+
+The focused suite now has 118 cases: the original 82 remain intact, plus 30
+rejected-chain cases across plain, product/count-prefixed and adjacent
+version/year-prefixed input, and six positive preservation controls. Before the
+fix, the first 20 new rejection cases failed. After the fix, all 118 passed in
+0.07 seconds, and focused Ruff checks passed.

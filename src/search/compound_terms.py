@@ -27,6 +27,7 @@ _NUMBER = re.compile(
     re.IGNORECASE,
 )
 _BARE_INTRO = re.compile(rf"\b(?:{_INTRO})\s*$", re.IGNORECASE)
+_CONTINUATIONS = {"до", "to", "through", "until", "по", "и", "and", "или", "or", "либо"}
 _DECIMAL = re.compile(r"[0-9]+(?:[.,][0-9]+)?")
 _LINK = re.compile(
     rf"\s*(?:(?:и|and|или|or|либо|{_RANGE_WORD}|на|for|on)\s*|[&{_SIGNS}]\s*)*",
@@ -48,17 +49,28 @@ def _parts(text: str) -> list[_Part]:
     parts = []
     lower = 0
     for unit in _UNIT.finditer(text):
-        # Each inter-unit slice is scanned once. Searching complete tokens rather
-        # than retrying an end-anchored regex prevents malformed suffix extraction.
+        # Retain a whole locally introduced numeric chain, including malformed
+        # whitespace-separated quantities and both bounds of a word range.
+        # A new purchase/range introducer resets the chain so an outside
+        # version/year before 'на/for/from/от' never joins the duration.
         region = text[lower:unit.start()]
         number = None
+        start = number_start = 0
+        introduced = False
         for candidate in _NUMBER.finditer(region):
-            if candidate.end() == len(region):
-                number = candidate
-        if number is not None:
-            start = lower + number.start()
-            number_start = lower + number.start("number")
-            value = number["number"]
+            prefix = region[candidate.start():candidate.start("number")].strip().lower()
+            connected = (number is not None and number.end() == candidate.start()
+                         and (prefix in _CONTINUATIONS or (not prefix and introduced)))
+            if not connected:
+                start, number_start = candidate.start(), candidate.start("number")
+                introduced = bool(prefix)
+            else:
+                introduced = True
+            number = candidate
+        if number is not None and number.end() == len(region):
+            value = region[number_start:number.end("number")]
+            start += lower
+            number_start += lower
         else:
             intro = _BARE_INTRO.search(region)
             start = lower + intro.start() if intro else unit.start()

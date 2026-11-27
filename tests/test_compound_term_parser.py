@@ -110,3 +110,35 @@ def test_a2_long_unsupported_numeric_regions_are_rejected_whole(value):
     term = f"{value}years and 6 months"
     text = f"Quartz CSP5.0 {term} 9 users"
     assert parse_compound_duration(text) == expected(text, [term], None)
+
+
+@pytest.mark.parametrize("term", [
+    "на 1 2 года и 6 месяцев",
+    "from 2 to 3 years and 7 months",
+    "от 2 до 3 лет и 7 месяцев",
+    "for 4 5 6 years and 8 months",
+    "на\u00a02\u202f3 года и 4 месяца",
+    "between 2 and 3 years and 7 months",
+    "между 2 и 3 годами и 7 месяцами",
+    "на 1 год и 2 3 месяца",
+    "for 2 to 3 months and 1 year",
+    "2 to 3 years and 7 months",
+])
+@pytest.mark.parametrize("prefix", [
+    "", "Nova CSP5.0 2024 13 users ", "Nova CSP 5.0 2024 ",
+])
+def test_a2_local_numeric_chains_never_extract_a_suffix(term, prefix):
+    text = prefix + term + " для 17 устройств v03.009.07"
+    original = text[:]
+    assert parse_compound_duration(text) == expected(text, [term], None)
+    assert text == original
+
+
+@pytest.mark.parametrize("prefix", [
+    "Nova CSP 5.0 2024 ", "Nova CSP5.0 2024 13 users ",
+    "İß ﬃ CSP5.0 2024 ",
+])
+@pytest.mark.parametrize("term", ["на 2 года и 3 месяца", "2years+3months"])
+def test_a1_local_chain_detection_preserves_outside_version_and_year(prefix, term):
+    text = prefix + term + " для 17 устройств"
+    assert parse_compound_duration(text) == expected(text, [term], 27)

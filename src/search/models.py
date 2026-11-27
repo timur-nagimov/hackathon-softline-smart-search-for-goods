@@ -1,5 +1,6 @@
 """JSON contracts shared by feed, query understanding, ranking and API code."""
 
+from copy import deepcopy
 from dataclasses import asdict, dataclass, field
 from math import isfinite
 from typing import Any, Self, TypedDict
@@ -32,7 +33,7 @@ class Category:
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> Self:
-        return cls(**data)
+        return cls(**deepcopy(data))
 
 
 @dataclass
@@ -59,7 +60,7 @@ class Variant:
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> Self:
-        return cls(**data)
+        return cls(**deepcopy(data))
 
 
 @dataclass
@@ -86,7 +87,10 @@ class Product:
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> Self:
-        return cls(**{**data, "variants": [Variant.from_dict(v) for v in data.get("variants", [])]})
+        # Each variant owns its copy; do not also copy its tree with the product fields.
+        fields = deepcopy({key: value for key, value in data.items() if key != "variants"})
+        fields["variants"] = [Variant.from_dict(v) for v in data.get("variants", [])]
+        return cls(**fields)
 
 
 @dataclass
@@ -103,4 +107,4 @@ class QueryUnderstanding:
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> Self:
-        return cls(**data)
+        return cls(**deepcopy(data))

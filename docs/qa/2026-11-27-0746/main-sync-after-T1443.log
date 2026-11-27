@@ -1,0 +1,63 @@
+1234d36 Merge remote-tracking branch 'origin/main' into agflow/T-1442-e2-demo-check-after-155-tasks
+71407ba Merge T-1443: Fix main: bring bash scripts/check.sh under the hub's 600 s timeout
+8f406d5 Record passing check timings, memory and unchanged test coverage
+7f1d93f Use three workers and group archives through the xdist scheduler hook
+fd46214 Keep full archive checks on one worker to bound aggregate memory
+1958e57 Run offline checks with four pytest workers and preserve command controls
+1dfb3fa Add locked pytest-xdist development dependency
+ AGENTS.md                       |   5 +-
+ docs/check-performance.md       | 180 ++++++++++++++++++++++++++++++++++++++++
+ pyproject.toml                  |   6 +-
+ scripts/check.sh                |   5 +-
+ tests/conftest.py               |  28 +++++++
+ tests/test_check_parallelism.py | 107 ++++++++++++++++++++++++
+ uv.lock                         |  24 ++++++
+ 7 files changed, 352 insertions(+), 3 deletions(-)
+files=43 changed=[] missing=[]
+
+12aa48a Merge remote-tracking branch 'origin/main' into agflow/T-1442-e2-demo-check-after-155-tasks
+fccfcd5 Merge T-1347: Parse genuine site results without global CAPTCHA false positives
+20d8576 docs: record current-main full parser validation
+bbc07dd Merge remote-tracking branch 'origin/main' into agflow/T-1347-e2-parse-genuine-site-results-without-globa
+7e3ca0e docs: record corrected full-body proof and main integration
+a0444ea Merge remote-tracking branch 'origin/main' into agflow/T-1347-e2-parse-genuine-site-results-without-globa
+6765d8b docs: record corrected parser canonical check
+92db90c Merge remote-tracking branch 'origin/main' into agflow/T-1347-e2-parse-genuine-site-results-without-globa
+35b55ae fix: separate challenge visibility from result eligibility
+efce2ee test: reproduce challenge visibility and metadata batch failures
+7487a49 docs: record canonical parser repair validation
+09fae34 Merge remote-tracking branch 'origin/main' into agflow/T-1347-e2-parse-genuine-site-results-without-globa
+7ceeeb9 test: retain attributed genuine result and privacy fragments
+01d559b test: cover ordered decoded names and document source provenance
+3eaeadb fix: parse visible site cards without global CAPTCHA false positives
+af93d56 test: reproduce CAPTCHA context and genuine selector failures
+ docs/site-parser-repair.md                         | 128 +++++++++++
+ scripts/capture_baseline.py                        |  68 ++++--
+ .../server-first-eleven-anchors.html               |  66 ++++++
+ .../site_parser_20261126/server-fragments.json     |  36 ++++
+ tests/test_genuine_baseline_parser.py              | 235 +++++++++++++++++++++
+ 5 files changed, 521 insertions(+), 12 deletions(-)
+files=43 changed=[] missing=[]
+f503c8c Merge remote-tracking branch 'origin/main' into agflow/T-1442-e2-demo-check-after-155-tasks
+b4cad61 Merge T-1465: Make agent search discoverable from the main demo page
+c51496b Merge T-1367: Keep cached baseline IO exception details out of public responses
+d57a601 Merge T-1446: Update SPEC.md, AGENTS.md and architecture for the agentic search layer (owner #5587)
+54af473 Merge T-1396: Parse positive and negative source platform evidence conservatively
+43d633c Merge T-1447: Agent contracts: task record, provider protocol, cards and trace (src/search/agent/contracts.py)
+ SPEC.md                                     |  80 ++++-
+ docs/agent-architecture.md                  |  60 ++++
+ docs/baseline-public-error-details.md       | 244 +++++++++++++++
+ docs/platform-evidence.md                   | 276 ++++++++++++++++
+ src/search/agent/__init__.py                |   1 +
+ src/search/agent/contracts.py               | 370 ++++++++++++++++++++++
+ src/search/api.py                           |   7 +-
+ src/search/baseline.py                      |  10 +-
+ src/search/baseline_cache.py                |   2 +-
+ src/search/platform_evidence.py             | 137 ++++++++
+ tests/test_agent_contracts.py               | 467 ++++++++++++++++++++++++++++
+ tests/test_agent_navigation.py              |  95 ++++++
+ tests/test_baseline_public_error_details.py | 175 +++++++++++
+ tests/test_platform_evidence.py             | 177 +++++++++++
+ web/index.html                              |   2 +-
+ 15 files changed, 2090 insertions(+), 13 deletions(-)
+files=43 changed=['src/search/api.py', 'src/search/baseline.py', 'src/search/baseline_cache.py', 'web/index.html'] missing=[]

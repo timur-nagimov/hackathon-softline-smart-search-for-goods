@@ -165,9 +165,9 @@ class _Catalogue:
     def stems(self) -> frozenset[str]:
         """Word stems of names, vendors and categories: is a query word in the catalogue?"""
         return frozenset(
-            stem
-            for p in self.snapshot
-            for stem in _stems(f"{p.name} {p.vendor} {' '.join(p.category_path)}")
+            _stems(
+                "\n".join(f"{p.name} {p.vendor} {' '.join(p.category_path)}" for p in self.snapshot)
+            )
         )
 
 
@@ -184,11 +184,19 @@ def _catalogue(products: Sequence[Product]) -> _Catalogue:
 
 
 def system_prompt(products: Sequence[Product]) -> str:
-    """The Russian system prompt sent to the provider for this catalogue.
-
-    Calling it once at startup keeps the vocabulary work out of the first LLM query.
-    """
+    """The Russian system prompt sent to the provider for this catalogue."""
     return _catalogue(products).system_prompt
+
+
+def prepare_catalogue(products: Sequence[Product]) -> None:
+    """Build the vocabulary prompt and word index now, e.g. at startup.
+
+    Otherwise the first query that needs them pays for it (about a second on the full
+    catalogue). Queries on the rules fast path never need them.
+    """
+    catalogue = _catalogue(products)
+    for name in ("system_prompt", "vendor_names", "stems"):
+        getattr(catalogue, name)
 
 
 def _stems(text: str) -> set[str]:

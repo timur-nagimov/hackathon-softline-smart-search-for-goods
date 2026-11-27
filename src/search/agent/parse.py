@@ -121,6 +121,11 @@ _NEED = re.compile(
     r"\b(?:нужн\w*|нужен|защитить|защищ\w*|подобра\w*|обеспеч\w*|перевести|"
     r"рабоч(?:ее|ие|их|его)\s+мест\w*|need|protect|choose)\b", re.I,
 )
+# Renewing, replacing or buying a named product: the query is about that product.
+_PRODUCT_ACTION = re.compile(
+    r"(?:замен\w*|заменить|аналог\w*|альтернатив\w*|вместо|друго\w+|продл\w*|"
+    r"нов\w+\s+лицензи\w*|купить|что\s+купить)", re.I,
+)
 _DOMAIN = re.compile(
     r"\b(?:пк|компьютер\w*|устройств\w*|рабоч\w*\s+(?:станци\w*|мест\w*)|"
     r"лицензи\w*|софт|программ\w*|оборудован\w*|ос|pcs?|computers?|software|hardware)\b",
@@ -669,8 +674,12 @@ def _rules_record(
         slug = primary.get("semantic_category") or primary.get("name") or ""
         category = _CATEGORY_LABELS.get(slug, slug.replace("-", " ") or None)
         vendors = [e["vendor"] for e in entities if e["kind"] == "category" and e.get("vendor")]
-    elif primary is None and understanding.constraints.get("unavailable_identity"):
-        # A known family named with an edition or version the catalogue lacks is still a product.
+    elif (
+        primary is None
+        and understanding.constraints.get("unavailable_identity")
+        and _PRODUCT_ACTION.search(positive)
+    ):
+        # A known family with an edition or version the catalogue lacks, to renew or replace.
         intent = "product"
     elif residual and (vendors := _brand_vendors(residual, catalogue())):
         # A vocabulary brand label ('Kaspersky') names its catalogue vendor.

@@ -11,6 +11,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from search.models import Product
+from search.monetary_json import _loads_products
 
 
 def _invalid_constant(value):
@@ -63,7 +64,8 @@ def inspect_product(index: str | Path, product_key: str) -> dict:
     if path.is_dir():
         path /= "products.json"
     payload = path.read_bytes()
-    rows = json.loads(payload, parse_constant=_invalid_constant, object_pairs_hook=_unique_fields)
+    rows = _loads_products(payload, parse_constant=_invalid_constant,
+                           object_pairs_hook=_unique_fields)
     if not isinstance(rows, list):
         raise ValueError("Index must be a JSON array of products")
     keys, selected = set(), None

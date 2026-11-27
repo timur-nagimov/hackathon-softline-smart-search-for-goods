@@ -1,0 +1,1 @@
+{'requirements': 114, 'statuses': {'working': 67, 'broken': 18, 'missing': 29}, 'screenshots': 229, 'nonempty_searches': 154, 'all_official_checks_pass': True, 'all_demo_servers_reaped': True, 'authored_paths_owned': True, 'tracked_changed_paths': 309, 'canonical_check': 'exit 0; 5496 passed; 471.127s wall at f503c8c'}

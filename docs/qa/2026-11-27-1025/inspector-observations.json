@@ -1,0 +1,14 @@
+[
+ {
+  "file": "inspector-390.jpg",
+  "viewport": 390,
+  "document_width": 390,
+  "sha256": "293c5dff512ba702b846743a591086e4b18b26e1a9a26870716a6e73ac626e6c"
+ },
+ {
+  "file": "inspector-1280.jpg",
+  "viewport": 1280,
+  "document_width": 1280,
+  "sha256": "b6f6f872eb28bcb401593460bb70141159568f4a29318f59ed4c0542f2c1c8e8"
+ }
+]

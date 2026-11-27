@@ -215,15 +215,18 @@ Whole owned source/report diff and every structured case were reviewed. All 56
 recorded source/custody/log pins were reverified, and all 44 pinned tracked
 source/knowledge/shared/fixture files compared byte-for-byte to `b48db30`.
 
-A1 evidence: complete exact original source/product/alias records, exclusions,
-selection and conditional expected-priority rationale recorded; independently
-reproduced all five checkpoint paths and original baseline parser.
+A1 evidence under the amended contract: `cases.json` contains all ten exact minimal
+queries/catalogue rows, evidence status, expected selection/exclusions and all 50
+ordinary current-main observations. Each discrepancy has T-1440/T-1441 ownership;
+the table above identifies every failing path. Historical original and checkpoint
+parser results remain separately attributed.
 
-A2 evidence: novel literal names, genuine source-scope, ambiguity/row reversal,
-qualifier/exclusion combinations and exact full-name collision exercised through
-real entry paths. Strict minimal discrepancies retained; runtime correctness is
-incomplete. Lead #5420 assigned dedicated successors for literal `без` first,
-then alias coverage/ambiguity. Reports #5418/#5421 contain concrete repair inputs.
+A2 evidence under the amended contract: the active test module retains five full
+literal-name collision controls, five complete literal `кроме` product controls,
+and one genuine explicit-year preservation control (11 total). Full original red
+assertions remain byte-identical in report material for the fix tasks. The final
+canonical check confirms the active test outcome; this research task does not
+claim that the separately reported production discrepancies have been repaired.
 
 No shared, production, knowledge, frozen or original-test files changed; no wiring
 line was necessary. The earlier bounded phase ran no full suite, install, main
@@ -238,7 +241,11 @@ The first canonical check started before the contract amendment and was interrup
 when the active test scope changed: 1203 passed, then KeyboardInterrupt after
 77.45 s. This is an **incomplete** run, not a passing canonical check. Its log is
 retained as `canonical-check.log`. The final canonical check runs after the
-amended research split; its result is recorded below when complete.
+amended research split: **ruff PASS; 5280 tests PASS, one existing deprecation
+warning, 653.18 s**, exit 0. Its complete log is `final-canonical-check.log`.
+The active audit file contributes 11 passing controls. Origin/main was fetched
+and merged before this check (already up to date at `b48db30`). No filtered
+replacement or second completed canonical run was used.
 
 gap: Dedicated parser successor must protect complete literal `без` identities without erasing independent exclusions.
 gap: Subsequent parser successor must resolve full alias coverage and evidence ambiguity while preserving literal full-name priority and hard qualifiers.

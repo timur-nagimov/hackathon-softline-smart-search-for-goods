@@ -225,6 +225,45 @@
     "data/literal-alias-identity/checkpoint-recorded.log": {
       "bytes": 28909,
       "sha256": "edcf4dfdd0bed4aa669284fd9c81d88c2cd01625b3ba2c26518ac880c5361a2e"
+    },
+    "data/literal-alias-identity/current-main-cases.log": {
+      "bytes": 32670,
+      "sha256": "54f07bba7175aab39d10a35d310e22aa532ebcc1c6bea198bbe19aa4f64a1276"
+    },
+    "data/literal-alias-identity/canonical-check.log": {
+      "bytes": 5253,
+      "sha256": "892beda67f05d994dcd748785e78ac36a7fa6906a58eede5600b1f9189e56115"
+    },
+    "data/literal-alias-identity/final-canonical-check.log": {
+      "bytes": 16879,
+      "sha256": "58cc8b119a147686f60ddbe9616045f05a6bfca76c3bd8aa7b560b749c96678f"
+    }
+  },
+  "final_check": {
+    "command": "bash scripts/check.sh",
+    "exit_code": 0,
+    "passed": 5280,
+    "warnings": 1,
+    "seconds": 653.18,
+    "active_audit_passed": 11,
+    "main_merged": "b48db3049e34558dcd76aeeca7901a9d6ebcee9e"
+  },
+  "audit_artifacts": {
+    "docs/audits/literal-alias-identity/cases.json": {
+      "bytes": 275283,
+      "sha256": "7d3732e5b9961a682f63f3392ee41e67be369a7be05316e15e4e9a74625f63b5"
+    },
+    "docs/audits/literal-alias-identity/regression_cases.py": {
+      "bytes": 9713,
+      "sha256": "920834a580826b808295d63f24a25de920185c9f53c72269e668bb80cd279341"
+    },
+    "docs/audits/literal-alias-identity/run.py": {
+      "bytes": 352,
+      "sha256": "8c48848b30f33d2644b543825bf899ad37bf69c2a965539fa94f913566b764ba"
+    },
+    "tests/test_literal_alias_identity_audit.py": {
+      "bytes": 6208,
+      "sha256": "1c73d6ae886480bd5e7398e4e66f80c1746fec5a59ff6cf34aa97a5c03524d34"
     }
   }
 }

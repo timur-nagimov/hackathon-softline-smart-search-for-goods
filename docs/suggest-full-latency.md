@@ -138,6 +138,15 @@ knowledge hashes and captured payloads; this report contains the reviewable resu
 
 ## Validation
 
+Resumed attempt T-1564-e2-a3 merged main `195c3464` (including T-1712's CPU-time
+gate fix) as `f8ce536b`. The measured `suggest.py`, `knowledge/aliases.yaml`, and
+`knowledge/intents.yaml` are unchanged from measurement revision `356fb087`.
+The ignored feed, index and raw logs described below belonged to the measurement
+attempt's checkout; they were not transferred to this resumed checkout. The
+committed results and reproduction scripts remain available here. Per lead #7088,
+this resume does not rebuild the feed or duplicate the previous local full check;
+the submission runner performs the final full check.
+
 `uv run --offline --no-sync pytest -q tests/test_suggest_categories.py tests/test_suggest.py`:
 47 passed (9.93 s). All existing benchmark queries retain their existing payload
 regressions; this task does not modify `suggest.py`, so A2's optimization equivalence

@@ -411,13 +411,22 @@ def _latencies(values):
     }
 
 
+def _configured_prices():
+    prices = {k: os.environ.get(f"SEARCH_LLM_PRICE_{k}_RUB_PER_1K", "0")
+              for k in ("IN", "OUT")}
+    prices["CACHED"] = os.environ.get("SEARCH_LLM_PRICE_CACHED_RUB_PER_1K", prices["IN"])
+    # Use the provider's validator even for fake/replay runs and empty measurements.
+    cost_rub(LLMResult({}, "validation", 0, 0, 0, True),
+             prices["IN"], prices["OUT"], prices["CACHED"])
+    return prices
+
+
 def _operations(traces):
     fast = [t["latency_ms"] for t in traces if t["fast_path"]]
     agent = [t["latency_ms"] for t in traces if not t["fast_path"]]
     provider_results = [r for t in traces for r in t.get("provider_results", [])]
-    price_in = float(os.environ.get("SEARCH_LLM_PRICE_IN_RUB_PER_1K", "0"))
-    price_out = float(os.environ.get("SEARCH_LLM_PRICE_OUT_RUB_PER_1K", "0"))
-    price_cached = os.environ.get("SEARCH_LLM_PRICE_CACHED_RUB_PER_1K")
+    prices = _configured_prices()
+    price_in, price_out, price_cached = (float(prices[k]) for k in ("IN", "OUT", "CACHED"))
     recorded_cost = sum(
         cost_rub(
             LLMResult(
@@ -990,6 +999,7 @@ def main(argv=None):
         parser.error("--main-dev-per-phenomenon must be positive")
     if args.out is None:
         args.out = Path("reports/agent_metrics" if args.final else "data/agent_metrics_dev")
+    prices = _configured_prices()
     # Pin a single generation before reading any canonical file.
     index = (args.index / "products.json").resolve(strict=True).parent
     products = load_products(index)
@@ -1104,10 +1114,7 @@ def main(argv=None):
                 for s in d["splits"].values()
             ),
             "configured_mode": os.environ.get("SEARCH_LLM_PROVIDER", "none"),
-            "prices_rub_per_1k": {
-                k: os.environ.get("SEARCH_LLM_PRICE_" + k + "_RUB_PER_1K", "0")
-                for k in ("IN", "OUT")
-            },
+            "prices_rub_per_1k": prices,
         },
         "machine": {"platform": platform.platform(), "python": platform.python_version()},
         "catalogue": provenance,

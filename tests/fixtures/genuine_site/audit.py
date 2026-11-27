@@ -4,11 +4,11 @@ import csv
 import hashlib
 import json
 import re
-import sqlite3
 from collections import defaultdict
 from pathlib import Path
 from urllib.parse import urljoin
 
+from catalogue_projection import product_names, provenance
 from lxml import html
 
 ROOT = Path("data/baseline/authorized-A1355")
@@ -25,13 +25,10 @@ def sha(raw):
 def main():
     with Path("data/site-mapping/products.json").open("rb") as stream:
         assert hashlib.file_digest(stream, "sha256").hexdigest() == EXPECTED_PRODUCTS
-    sqlite = Path("data/site-mapping/search.sqlite3")
-    with sqlite.open("rb") as stream:
-        assert hashlib.file_digest(stream, "sha256").hexdigest() == EXPECTED_SQLITE
     by_name = defaultdict(set)
-    with sqlite3.connect(sqlite.resolve().as_uri() + "?mode=ro", uri=True) as connection:
-        for key, name in connection.execute("SELECT product_key,name FROM products_fts"):
-            by_name[" ".join(name.casefold().split())].add(key)
+    products = product_names()
+    for product in products:
+        by_name[" ".join(product["name"].casefold().split())].add(product["product_key"])
     records = json.loads((OUTPUT / "site_results.json").read_text())
     manifest = json.loads((OUTPUT / "site_results_manifest.json").read_text())
     sources = {s["query"]: s for s in manifest["original_responses"]}
@@ -83,13 +80,17 @@ def main():
         )
     manifest["mapping_audit"] = observed_names
     manifest["mapping_sqlite_sha256"] = EXPECTED_SQLITE
+    manifest["mapping_replay"] = provenance(products)
+    assert excluded == manifest["unavailable_redirects"], "Acquisition exclusions changed"
     manifest["unavailable_redirects"] = excluded
     manifest["frozen_test_count"] = len(cohort)
     manifest["minimum_rows_per_response"] = min(len(r["results"]) for r in records)
     manifest["maximum_rows_per_response"] = max(len(r["results"]) for r in records)
     manifest["audit"] = (
         "Every ordered row checked against original anchor bytes and unique exact "
-        "case/whitespace-folded names in the independently hash-verified full index."
+        "case/whitespace-folded names in the independently hash-verified full catalogue JSON. "
+        "mapping_sqlite_sha256 identifies the historical acquisition index; mapping_replay "
+        "identifies the current audit source."
     )
     (OUTPUT / "site_results_manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
@@ -100,7 +101,7 @@ def main():
     )}
     source_snapshot["note"] = (
         "Authorized automated source acquisition; original anchor spans, not complete pages. "
-        "Final runtime imports await reviewed parser and authorized provenance dependencies."
+        "Final original-HTTP imports and runtime replay are recorded in site_results_manifest.json."
     )
     (FIXTURES / "cohort_sources.json").write_text(
         json.dumps(source_snapshot, ensure_ascii=False, indent=2) + "\n"

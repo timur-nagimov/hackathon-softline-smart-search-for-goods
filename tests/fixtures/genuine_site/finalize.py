@@ -5,10 +5,11 @@ Historical draft imports remain unchanged. No requests are made here.
 
 import hashlib
 import json
-import sqlite3
 import subprocess
 import sys
 from pathlib import Path
+
+from catalogue_projection import product_names, provenance
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from scripts.capture_baseline import parse_results, robots_policy  # noqa: E402
@@ -30,13 +31,7 @@ def main():
     records = json.loads((draft / "site_results.json").read_text())
     manifest = json.loads((draft / "site_results_manifest.json").read_text())
     sources = {s["query"]: s for s in manifest["original_responses"]}
-    sqlite = Path("data/site-mapping/search.sqlite3")
-    with sqlite.open("rb") as stream:
-        assert hashlib.file_digest(stream, "sha256").hexdigest() == EXPECTED_SQLITE
-    with sqlite3.connect(sqlite.resolve().as_uri() + "?mode=ro", uri=True) as connection:
-        products = [{"product_key": key, "name": name} for key, name in connection.execute(
-            "SELECT product_key,name FROM products_fts"
-        )]
+    products = product_names()
     robots_meta = json.loads((ROOT / "2026-11-26/robots.metadata.json").read_text())
     robots_raw = (ROOT / "2026-11-26/robots.raw").read_bytes()
     assert hashlib.sha256(robots_raw).hexdigest() == robots_meta["sha256"]
@@ -51,8 +46,11 @@ def main():
     final = []
     for record in records:
         source = sources[record["query"]]
+        assert source["http_status"] == 200
         raw = Path(source["original_path"]).read_bytes()
         assert hashlib.sha256(raw).hexdigest() == source["sha256"]
+        assert source["http_status"] == 200
+        assert len(raw) == source["raw_size"]
         assert robots_policy(robots_raw.decode(), source["source_url"])[0] is False
         status, parsed = parse_results(raw)
         expected = [{"name": r["name"], "url": r["url"]} for r in record["results"]]
@@ -92,6 +90,7 @@ def main():
         authorization=authorization,
         robots=robots,
         mapping_sqlite_sha256=EXPECTED_SQLITE,
+        mapping_replay=provenance(products),
         full_response_parser_matches=len(final),
         selector_validation={
             "result_full_response_matches": len(final),

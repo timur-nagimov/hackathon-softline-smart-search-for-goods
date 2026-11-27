@@ -1,15 +1,14 @@
 """Replay all final original-byte captures through the real product entry points.
 
 Offline one-shot check. Requires the retained ignored cache and reviewed
-T-1347/T-1349 integration; uses only a small SQLite name/key projection.
+T-1347/T-1349 integration; uses only a small name/key projection.
 """
 
-import hashlib
 import json
-import sqlite3
 from pathlib import Path
 from types import SimpleNamespace
 
+from catalogue_projection import product_names, provenance
 from fastapi.testclient import TestClient
 
 from search.api import create_app
@@ -21,14 +20,9 @@ def main():
     records = json.loads((output / "site_results.json").read_text())
     manifest_path = output / "site_results_manifest.json"
     manifest = json.loads(manifest_path.read_text())
-    sqlite = Path("data/site-mapping/search.sqlite3")
-    with sqlite.open("rb") as stream:
-        observed = hashlib.file_digest(stream, "sha256").hexdigest()
-        assert observed == manifest["mapping_sqlite_sha256"]
-    with sqlite3.connect(sqlite.resolve().as_uri() + "?mode=ro", uri=True) as connection:
-        products = [SimpleNamespace(product_key=key, name=name) for key, name in connection.execute(
-            "SELECT product_key,name FROM products_fts"
-        )]
+    projection = product_names()
+    assert manifest["mapping_replay"] == provenance(projection)
+    products = [SimpleNamespace(**product) for product in projection]
     cache = Path(manifest["import_cache"])
     baseline = WebsiteBaseline([cache], products)
     with TestClient(create_app(products=[], baseline_dir=cache)) as client:

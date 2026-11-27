@@ -2,12 +2,14 @@
 
 import csv
 import hashlib
+import io
 import json
 import struct
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import parse_qs, urljoin, urlsplit
 
+import pytest
 from lxml import html
 
 FIXTURES = Path(__file__).parent / "fixtures/genuine_site"
@@ -262,3 +264,88 @@ def test_lossless_acquisition_transport_keeps_historical_drafts_explicit():
     assert manifest["authorization_reference"] == "person:3210"
     counts = manifest["available_rankings"], manifest["excluded_exact_product_redirects"]
     assert counts == (155, 14)
+
+
+def test_current_projection_preserves_historical_mapping_provenance():
+    manifest = json.loads(
+        (FIXTURES.parents[2] / "docs/evidence/site_results_manifest.json").read_text()
+    )
+    current = manifest["mapping_replay"]
+    assert current["verification_type"] == "exact_original_catalogue_projection"
+    assert current["sha256"] == manifest["products_sha256"]
+    assert current["products_count"] == manifest["products_count"] == 12538
+    assert len(current["projection_sha256"]) == 64
+    assert current["historical_sqlite_reused"] is False
+    assert manifest["runtime_replay"]["api_available_queries"] == 155
+    assert manifest["runtime_replay"]["website_baseline_ok_queries"] == 155
+    assert manifest["runtime_replay"]["network_requests"] == 0
+
+
+def test_catalogue_projection_streams_escaped_names_and_refuses_bad_hash(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(FIXTURES))
+    from catalogue_projection import iter_product_names, product_names, provenance
+
+    products = [
+        {"product_key": "group:one", "name": 'Продукт { [ \\"', "variants": [1, 2]},
+        {"product_key": "group:two", "name": "One name"},
+        {"product_key": "group:three", "name": "One name"},
+    ]
+    expected = [{k: p[k] for k in ("product_key", "name")} for p in products]
+    for chunk_size in (1, 7, 65536):
+        assert list(iter_product_names(io.StringIO(json.dumps(products)), chunk_size)) == expected
+    digest = provenance(expected)["projection_sha256"]
+    assert digest == provenance(expected.copy())["projection_sha256"]
+    assert digest != provenance(expected[::-1])["projection_sha256"]
+    for raw in ('{}', '[', '[{"product_key": "x"', '[{},]', '[] trailing'):
+        with pytest.raises((ValueError, KeyError)):
+            list(iter_product_names(io.StringIO(raw), 1))
+    path = tmp_path / "products.json"
+    path.write_text(json.dumps(products))
+    with pytest.raises(ValueError, match="SHA-256 mismatch"):
+        product_names(path)
+
+
+def test_committed_archive_restores_original_pages_and_real_parser(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(FIXTURES))
+    monkeypatch.syspath_prepend(str(FIXTURES.parents[2]))
+    from restore import restore
+
+    from scripts.capture_baseline import parse_results
+
+    archive = FIXTURES.parents[2] / "docs/evidence/site-acquisition-20261126.blob"
+    destination = tmp_path / "baseline"
+    assert restore(archive, destination) == 823
+    root = destination / "authorized-A1355"
+    draft = json.loads((root / "draft/site_results.json").read_text())
+    manifest = json.loads((root / "draft/site_results_manifest.json").read_text())
+    final = json.loads((FIXTURES.parents[2] / "docs/evidence/site_results.json").read_text())
+    assert [(r["query"], r["results"]) for r in draft] == [
+        (r["query"], r["results"]) for r in final
+    ]
+    for source, record in zip(manifest["original_responses"], draft, strict=True):
+        raw = (root / "cohort" / Path(source["original_path"]).name).read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == source["sha256"]
+        assert len(raw) == source["raw_size"]
+        status, results = parse_results(raw)
+        assert status == "ok"
+        assert [{k: row[k] for k in ("name", "url")} for row in results] == [
+            {k: row[k] for k in ("name", "url")} for row in record["results"]
+        ]
+    final_manifest = json.loads(
+        (FIXTURES.parents[2] / "docs/evidence/site_results_manifest.json").read_text()
+    )
+    assert final_manifest["unavailable_redirects"] == manifest["unavailable_redirects"]
+    retained = root / "2026-11-26/server.raw"
+    assert len(retained.read_bytes()) == 807390
+    assert hashlib.sha256(retained.read_bytes()).hexdigest() == (
+        "55bcefd9687d846b642508f98d9d8001e49a92540f5b5eb4fd4f7d7e26f4e8f5"
+    )
+    retained.write_bytes(b"changed evidence")
+    with pytest.raises(ValueError, match="Preserve changed acquisition evidence"):
+        restore(archive, destination)
+    assert retained.read_bytes() == b"changed evidence"
+    damaged = tmp_path / "damaged.blob"
+    damaged.write_bytes(b"not the original archive")
+    with pytest.raises(ValueError, match="SHA-256 mismatch"):
+        restore(damaged, tmp_path / "absent")
+    assert not (tmp_path / "absent").exists()

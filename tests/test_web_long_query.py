@@ -46,6 +46,11 @@ class Element {
     return this.children.flatMap(n => [ ...(n.className === 'card' ? [n] : []),
       ...n.querySelectorAll(selector)]);
   }
+  focus() { global.document.activeElement = this; }
+  blur() {
+    if (global.document.activeElement === this) global.document.activeElement = null;
+    this.fire('blur');
+  }
   setSelectionRange(start, end) { this.selectionStart = start; this.selectionEnd = end; }
   async fire(kind, properties = {}) {
     const event = {defaultPrevented: false,
@@ -89,27 +94,40 @@ const announce = node => {
   assert.equal(node.hidden, false);
 };
 (async () => {
-  assert.equal(input.attrs.maxlength, '1000');
+  assert.equal(input.attrs.maxlength, undefined);
   assert.equal(input.attrs['aria-describedby'], 'query-notice');
   announce(notice); announce(status);
   if (data.scenario === 'paste') {
     input.value = data.before;
     input.setSelectionRange(...data.selection);
+    const card = new Element(); card.className = 'card';
+    nodes.results.append(card); status.textContent = 'прежний статус'; notice.textContent = '';
     const event = await input.fire('paste', {
       clipboardData: {getData: type => {
         assert.equal(type, 'text/plain'); return data.paste;
       }}
     });
-    assert.equal(event.defaultPrevented, true);
+    assert.equal(event.defaultPrevented, data.intercepted);
+    if (!event.defaultPrevented) { input.value = data.expected; await input.fire('input'); }
     assert.equal(input.value, data.expected);
-    assert.equal(notice.textContent, 'Запрос сокращён до 1000 символов');
+    assert.equal(Array.from(input.value).length, data.length);
+    assert.equal(notice.textContent, data.notice ? 'Запрос сокращён до 1000 символов' : '');
     assert.equal(input.selectionStart, input.selectionEnd);
     assert.ok(input.selectionEnd <= input.value.length);
-    await submit();
-    assert.ok(nodes.results.querySelectorAll('.card').length >= 4, status.textContent);
-    assert.equal(notice.textContent, 'Запрос сокращён до 1000 символов');
-    assert.ok(!status.textContent.includes('422'));
-    assert.deepEqual(calls, [['/search', data.expected]]);
+    if (data.unchanged) {
+      assert.equal(status.textContent, 'прежний статус');
+      assert.equal(nodes.results.children.length, 1);
+      assert.equal(timer, null);
+    } else {
+      assert.notEqual(status.textContent, 'прежний статус');
+      assert.equal(nodes.results.children.length, 0);
+      if (data.caret !== undefined) assert.equal(input.selectionStart, data.caret);
+      await submit();
+      assert.ok(nodes.results.querySelectorAll('.card').length >= 4, status.textContent);
+      assert.equal(notice.textContent, data.notice ? 'Запрос сокращён до 1000 символов' : '');
+      assert.ok(!status.textContent.includes('422'));
+      assert.deepEqual(calls, [['/search', data.expected.trim()]]);
+    }
   } else if (data.scenario === 'programmatic') {
     input.value = 'я'.repeat(1500);
     await submit();
@@ -146,7 +164,7 @@ def api():
         yield client
 
 
-def run_dom(api, queries, **scenario):
+def run_dom(api, queries, extra_script="", **scenario):
     node = shutil.which("node")
     assert node is not None, (
         "Node.js is required to execute app.js DOM acceptance tests; install Node.js "
@@ -162,7 +180,7 @@ def run_dom(api, queries, **scenario):
         [node, "-e", DOM_TEST],
         input=json.dumps({
             "elements": Elements(project_path("web/index.html").read_text()).elements,
-            "script": project_path("web/app.js").read_text(),
+            "script": project_path("web/app.js").read_text() + "\n" + extra_script,
             "responses": responses, **scenario,
         }),
         text=True, capture_output=True, timeout=30, check=False,
@@ -170,17 +188,42 @@ def run_dom(api, queries, **scenario):
     assert result.returncode == 0, result.stdout + result.stderr
 
 
-@pytest.mark.parametrize(("before", "selection", "paste", "expected"), [
-    ("", [0, 0], "я" * 1500, "я" * 1000),
-    ("старый запрос", [0, 13], "я" * 1500, "я" * 1000),
-    ("сервер", [3, 3], "я" * 1500, "сер" + "я" * 997),
-    ("", [0, 0], "😀" * 1500, "😀" * 1000),
+@pytest.mark.parametrize(("before", "selection", "paste", "expected", "notice"), [
+    ("", [0, 0], "я" * 1500, "я" * 1000, True),
+    ("старый запрос", [0, 13], "я" * 1500, "я" * 1000, True),
+    ("сервер", [3, 3], "я" * 1500, "сер" + "я" * 994 + "вер", True),
+    ("начало |конец", [8, 8], "ж" * 1200, "начало |" + "ж" * 987 + "конец", True),
+    ("", [0, 0], "😀" * 800 + "😀" * 700, "😀" * 1000, True),
+    ("", [0, 0], "😀" * 800, "😀" * 800, False),
+    ("", [0, 0], "Windows\nServer" + "x" * 1000, "Windows Server" + "x" * 986, True),
+    ("", [0, 0], "Windows\r\nServer", "Windows Server", False),
+    ("а" * 999, [999, 999], "x ", "а" * 999 + "x", False),
+    ("а" * 998, [998, 998], "x  \n ", "а" * 998 + "x ", False),
 ])
-def test_a1_long_paste_is_announced_and_search_returns_results(
-    api, before, selection, paste, expected,
+def test_a1_long_paste_keeps_user_text_and_notifies_only_on_real_cuts(
+    api, before, selection, paste, expected, notice,
 ):
-    run_dom(api, [("/search", expected)], scenario="paste", before=before,
-            selection=selection, paste=paste, expected=expected)
+    run_dom(api, [("/search", expected.strip())], scenario="paste", before=before,
+            selection=selection, paste=paste, expected=expected, notice=notice,
+            length=len(expected), intercepted=("\n" in paste or "\r" in paste
+                         or selection[0] + len(paste) + len(before) - selection[1] > 1000))
+
+
+def test_a1_paste_that_changes_nothing_is_silent(api):
+    query = "а" * 1000
+    run_dom(api, [], scenario="paste", before=query, selection=[1000, 1000], paste="x",
+            expected=query, notice=False, length=1000, unchanged=True,
+            intercepted=True)
+
+
+def test_a2_focus_assertion_fails_when_code_blurs_the_input(api):
+    query = "я" * 1000
+    scenario = {"scenario": "paste", "before": "", "selection": [0, 0], "paste": query,
+                "expected": query, "notice": False, "length": 1000, "intercepted": False}
+    run_dom(api, [("/search", query)], **scenario)
+    with pytest.raises(AssertionError):
+        run_dom(api, [("/search", query)], **scenario,
+                extra_script="input.addEventListener('paste', () => input.blur());")
 
 
 def test_a1_programmatic_input_is_bounded_before_submission(api):

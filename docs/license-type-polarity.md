@@ -19,7 +19,8 @@ produce a relevant or matching SKU. Disjunction must not become renewal-only.
 ## Bounded implementation phase
 
 HUMAN4939/4961 allows only the licence-query part of `understand.py`, this doc,
-and `tests/test_license_type_polarity.py`. `rank.py` currently belongs to T-1397.
+and `tests/test_license_type_polarity.py`. `rank.py` remains outside this phase's
+ownership (T-1397 initially; T-1408 after standing update 5020).
 The source-entitlement repair for A3 and rank enforcement of the additive keys
 remain required later; they are not implemented or certified by parser tests.
 The final reviewed prerequisites are T-1232, T-1350, T-1375. There is no helper

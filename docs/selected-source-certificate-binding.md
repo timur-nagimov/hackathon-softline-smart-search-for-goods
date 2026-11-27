@@ -295,3 +295,96 @@ checks, 466-query DEV if required, canonical check, actual other-vendor review,
 actual Claude T-1429/account review, original ownership restoration and new native
 placement/admission remain gates. The current contract requires handoff and block;
 no submit or main/native trigger is authorized.
+
+## Attempt A9 original audit custody and branch replay
+
+On 2026-11-27, the bounded replay phase recovered the three original T-1246
+files from historical messages #2873, #2889 and #2890–#2892. Base/runtime was
+exact clean `cc5f7700ebf83298f83540532be4a0f4a187f1e0`; this phase changes only
+this document and owned ignored evidence. Actual executor was Codex/OpenAI,
+Python 3.14.7 on R-1002, hostname `10.211.59.139-vpn.dhcp.yndx.net`.
+
+Files were decoded losslessly into
+`data/selected-source-binding-check/audit-a9/original/`, preserving the original
+relative layout, and made read-only. Both scripts were read before execution.
+The lead independently acknowledged all original and helper pins in #5276,
+against its separate recovery of the historical payloads.
+
+| Original file | Bytes | SHA-256 |
+| --- | --- | --- |
+| `tests/test_selected_sku_compatibility_audit.py` | 9698 | `811f434bab2f9168b206e8285df69cfd66f20d4ebd7feff1d4d3fe1f3d68e7a7` |
+| `docs/audits/selected-sku-compatibility/replay.py` | 9263 | `acbfe884016b462c4909df67cf4e6fa8564fdd11bd6f89be86da6e4bfb2506f2` |
+| `docs/audits/selected-sku-compatibility/observations.json` | 128069 | `c94b0d149574c2eff294af6aaecc105f1e3e2944bfcac74b8c8dd0be0f2b72a1` |
+
+The exact original baseline and scope helper blobs listed in A8 were recovered
+again into `audit-a9/overlay/search/`, hash-verified and made read-only. The
+mirrored root resolves `tests/fixtures`, `knowledge` and `src` to the current
+checkout's unchanged originals. Required saved-report input hashes matched:
+
+| Input | SHA-256 |
+| --- | --- |
+| `tests/fixtures/feed_sample.xml` | `33f98a92f94d4fa871f8dc2ee99bbfda8f709eef32926c0d96cf9b1c2c99f678` |
+| `tests/fixtures/feed_provenance.json` | `c5c4e8cf36b2669fb99302ee0e4b603e889c206bd60f9edb9d290a99c2a4bfd5` |
+| `knowledge/relations.yaml` | `470745eaa3bd94439ae566027aa0950e7a5b85cf423f587140c1c26828c715d3` |
+
+One audit process ran, with existing offline dependencies, without changing the
+oracle, assertions or saved observations. The driver command was:
+
+```sh
+.venv/bin/python data/selected-source-binding-check/audit-a9/run_audit.py
+```
+
+It launched exactly this Python code with `.venv/bin/python -B -c`, setting
+`PYTHONHASHSEED=0` and `PYTHONDONTWRITEBYTECODE=1`:
+
+```python
+import inspect, json, pathlib, search, pytest
+root = pathlib.Path("data/selected-source-binding-check/audit-a9").resolve()
+search.__path__.insert(0, str(root / "overlay/search"))
+import search.api, search.baseline, search.catalogue_scope, search.recommend
+print(json.dumps({"runtime_modules": {m.__name__: inspect.getfile(m) for m in (search.api, search.baseline, search.catalogue_scope, search.recommend)}}), flush=True)
+raise SystemExit(pytest.main(["-q", str(root / "original/tests/test_selected_sku_compatibility_audit.py")]))
+```
+
+Result: **23 passed, 2 warnings in 1.48 seconds**, exit 0. Process elapsed time
+was 4.354 seconds; UTC interval was `2026-11-27T06:48:33.452478+00:00` through
+`2026-11-27T06:48:38.244341+00:00` including final hash verification. Warnings
+were pytest's already-imported anyio assertion-rewrite warning and the existing
+Starlette/httpx deprecation warning. Runtime module paths confirmed the tracked
+API/recommendation modules and the two exact helper overlays. No server remained.
+
+Evidence A1: the unchanged original actual-API src2/version2 regression passes;
+the src1/version1 positive matrix control remains non-vacuous and passes. Invalid
+target platform/version, reversed endpoints and missing matrix controls pass.
+
+Evidence A2: unchanged missing-observation and unsupported-scope oracle controls
+pass. Genuine fixture observations retain truthful source/date/caveat and actual
+selected endpoints; the saved ledger remains 12 unknown cases and does not
+establish any genuine selected-SKU certification. The historical original focused
+22-pass/1-fail and full 3475-pass/1-fail results remain historical evidence of the
+defect. A8's four combined controls and the older 82/4563/5328 results were not
+rerun or reclassified as current integrated acceptance.
+
+All 1,641 frozen tracked and custody files have equal before/after hashes,
+including runtime modules, all knowledge/fixtures, original audit bytes and helper
+overlays. API/recommendation/binding-test SHA-256 remain the A8 values above.
+Retained evidence is under ignored `data/selected-source-binding-check/audit-a9/`:
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `custody.json` | `b426c1d5db0e19b20036883c70a2f2bbe3b3516a2ea9e609ee3b0843bcdcbf64` |
+| `frozen-before.json`, `frozen-after.json` (202226 bytes each) | `3b176c6d5039a848d286204dad618be5559a6fa2d2ba148cf15dd3cb1314a6c8` |
+| `stdout.txt` (1637 bytes) | `394d8f162cb8d016c385a779d6d61d1d47f9b758cd066b09124a716be465d89b` |
+| `result.json` (1288 bytes) | `49a2047b7edbb71ed4cee95b556c94a43063953c667d2ab29ac95f1a14f8c201` |
+| `run_audit.py` (2351 bytes) | `1f3e1d59ebcb5e334dc35b2d59471608ca416efc714c78da7a3e04226beda567` |
+
+`stderr.txt` is empty. This is author branch evidence with original independent
+oracle bytes and diagnostic helper overlays. The helper prerequisites still need
+reviewed integration before the tracked API imports independently. No source/test
+edits, observation overwrite, installation, full suite, main merge, feed/DEV run,
+submission or native publication occurred. Whole phase diff and whitespace were
+reviewed. The contract requires handoff and block after this evidence commit.
+Current-main unchanged strict/public API/FTS/SKU checks, 466-query DEV if required,
+canonical check, all prerequisite integration/signoffs, actual other-vendor and
+actual-Claude/account reviews, original ownership restoration and new native
+placement/clearance remain external gates.

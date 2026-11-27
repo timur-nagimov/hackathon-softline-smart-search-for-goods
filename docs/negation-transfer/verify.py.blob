@@ -1,0 +1,45 @@
+"""Reopen closed complete artifacts and verify their independent manifest."""
+import gzip
+import hashlib
+import json
+from pathlib import Path
+
+root = Path('data/negation')
+report = json.loads((root / 'comparison.json').read_text())
+
+
+def digest(path):
+    with path.open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+for name, expected in report['files'].items():
+    path = root / name
+    assert path.stat().st_size == expected['bytes'] and digest(path) == expected['sha256']
+for name, expected in report['expected_and_observed'].items():
+    assert digest(root / 'verified' / name) == expected
+for name, expected in report['runtime_inputs'].items():
+    assert digest(Path(name)) == expected
+records = {r['query_id']: r for r in report['response_sha256']}
+changed = []
+with gzip.open(root / 'before-dev.jsonl.gz', 'rt') as left, \
+        gzip.open(root / 'after-dev.jsonl.gz', 'rt') as right:
+    count = 0
+    for a, b in zip(left, right, strict=True):
+        pair = {'before': json.loads(a), 'after': json.loads(b)}
+        assert pair['before']['query_id'] == pair['after']['query_id']
+        key = pair['before']['query_id']
+        for arm, value in pair.items():
+            raw = json.dumps(value['response'], ensure_ascii=False, sort_keys=True, allow_nan=False)
+            assert hashlib.sha256(raw.encode()).hexdigest() == records[key][arm]
+        if pair['before']['response'] != pair['after']['response']:
+            changed.append(key)
+        count += 1
+assert count == len(records) == report['dev_pairs'] == 466
+assert changed == [c['query_id'] for c in report['changes']]
+assert report['metrics']['before'] == report['metrics']['after']
+with gzip.open(root / 'controls.json.gz', 'rt') as stream:
+    controls = json.load(stream)
+assert len(controls) == report['controls_count'] == 24
+assert all(c['after']['understanding']['constraints']['excluded_entities'] for c in controls)
+print(f'Verified all466 complete paired bodies, {len(changed)} changed,24 controls, all source/runtime/file SHA')

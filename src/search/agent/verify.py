@@ -57,6 +57,11 @@ _PLATFORM = re.compile(
 _NEGATIONS = {"без", "не", "кроме", "исключая", "without", "no", "not", "except", "excluding"}
 _INCLUDED_BEFORE = {"с", "со", "включая", "вкл", "плюс", "with", "including", "incl", "plus"}
 _INCLUDED_AFTER = {"included", "включена", "включено", "включен"}
+_BRAND_REFERENCE = re.compile(r"\b(?:compatible\w*|совместим\w*|integration|интеграц\w*)\b")
+_BRAND_CONTEXT = re.compile(
+    r"\b(?:for|для|without|без|compatible\w*|совместим\w*|integration|интеграц\w*)\b"
+)
+_ENGINE = re.compile(r"\bpowered by\b")
 # Enough for a relevance judgement within the 3 s budget; SKU lists, scores
 # and sources stay out of the prompt.
 _JUDGE_FIELDS = ("product_key", "title", "vendor", "category", "section", "role_hint", "checks")
@@ -69,6 +74,40 @@ def _category(item: dict) -> str:
 
 def _title(item: dict) -> str:
     return str(item.get("title", item.get("name", "")))
+
+
+def _offered_titles(item: dict):
+    yield _title(item)
+    selected = item.get("sku", item.get("selected_sku"))
+    if selected is not None:
+        for variant in item.get("variants") or []:
+            if str(variant.get("sku")) == str(selected):
+                yield _title(variant)
+
+
+def _excluded_brand(item: dict, excluded: list[str]) -> bool:
+    """Identify the offered brand/engine, never a mere integration target.
+
+    Only leading names and explicit 'powered by' clauses carry identity here.
+    Compare complete token prefixes through the shared sourced alias resolver;
+    do not invent vendor equivalences or infer identity from a substring, URL,
+    description, or an unselected SKU. This does not certify compatibility.
+    """
+    for title in _offered_titles(item):
+        text = normalize(title)
+        context = _BRAND_CONTEXT.search(text)
+        identity = text[: context.start()].strip() if context else text
+        starts = [0, *(m.end() for m in _ENGINE.finditer(identity))]
+        for start in starts:
+            words = identity[start:].split()
+            for end in range(1, len(words) + 1):
+                # 'Kaspersky-compatible backup' uses the brand as a target,
+                # whereas 'Kaspersky Antivirus for WinGate' names the base.
+                if end == len(words) and context and _BRAND_REFERENCE.match(text, context.start()):
+                    continue
+                if any(vendor_matches(" ".join(words[:end]), name) for name in excluded):
+                    return True
+    return False
 
 
 def _family(item: dict, vendor: str) -> str:
@@ -271,6 +310,9 @@ def verify(
         )
         if excluded or (record.vendors_include and not included and exact):
             code, reason = "excluded_vendor", "Производитель исключён условиями запроса."
+        elif record.vendors_exclude and _excluded_brand(item, record.vendors_exclude):
+            code = "excluded_vendor"
+            reason = "Бренд базового продукта или движка исключён условиями запроса."
         else:
             for name, value in checks.items():
                 if value == "conflict":

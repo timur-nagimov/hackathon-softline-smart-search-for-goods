@@ -113,9 +113,7 @@ def test_a1_third_party_catalogue_engines_are_excluded(tools, excluded, role):
     # Genuine 2026-11-25 catalogue rows, not fabricated vendor relationships.
     keys = ["group:34031", "group:65615", "group:123659"]
     items = [{**tools.get_product(key), "role_hint": role} for key in keys]
-    assert [i["vendor"] for i in items] == [
-        "Смарт-Cофт", "Qbik New Zealand Limited", "Смарт-Cофт"
-    ]
+    assert [i["vendor"] for i in items] == ["Смарт-Cофт", "Qbik New Zealand Limited", "Смарт-Cофт"]
     before = deepcopy(items)
     cards, rejected = verify(TaskRecord("защита", "task", vendors_exclude=[excluded]), items)
     assert not cards
@@ -162,8 +160,9 @@ def test_a2_brand_references_do_not_certify_producer_or_compatibility(title, ven
     item = candidate("backup", title, vendor, role_hint="upsell")
     baseline = verify(TaskRecord("бэкап", "task", constraints=Constraints(os="Linux")), [item])
     result = verify(
-        TaskRecord("бэкап", "task", vendors_exclude=["Kaspersky"],
-                   constraints=Constraints(os="Linux")),
+        TaskRecord(
+            "бэкап", "task", vendors_exclude=["Kaspersky"], constraints=Constraints(os="Linux")
+        ),
         [item],
     )
     assert result == baseline
@@ -177,7 +176,9 @@ def test_a2_brand_references_do_not_certify_producer_or_compatibility(title, ven
 def test_a2_only_selected_sku_title_contributes_engine_identity():
     record = TaskRecord("защита", "task", vendors_exclude=["Kaspersky"])
     item = candidate(
-        "suite", "Independent Shield", selected_sku="engine",
+        "suite",
+        "Independent Shield",
+        selected_sku="engine",
         variants=[
             {"sku": "engine", "name": "Independent Shield powered by Kaspersky"},
             {"sku": "standalone", "name": "Independent Shield Standalone"},

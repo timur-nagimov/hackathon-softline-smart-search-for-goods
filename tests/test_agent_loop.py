@@ -353,6 +353,22 @@ def test_invalid_prices_leave_cost_unpriced_with_a_note(products, monkeypatch):
     assert any(note.startswith("Цены SEARCH_LLM_PRICE_*") for note in result.trace.notes)
 
 
+def test_time_before_the_provider_call_shrinks_its_timeout(products, monkeypatch):
+    # E.g. a cold catalogue snapshot: nobody called prepare_catalogue at startup.
+    parse_task = loop.parse_task
+
+    def cold_parse(*args, **kwargs):
+        threading.Event().wait(1.0)
+        return parse_task(*args, **kwargs)
+
+    monkeypatch.setattr(loop, "parse_task", cold_parse)
+    provider = StubProvider(ASTRA_RECORD)
+    result = agent_search(ASTRA_QUERY, products, provider=provider)
+    assert provider.calls[0][0] == "parse"
+    assert provider.calls[0][1] <= loop.WALL_BUDGET_S - 1.0 - loop._ROUND_MIN_S
+    assert result.trace.understood.source == "llm"
+
+
 def test_wall_budget_stops_new_rounds_and_llm_calls(products, monkeypatch):
     monkeypatch.setattr(loop, "WALL_BUDGET_S", 0.0)
     provider = StubProvider(ASTRA_RECORD)

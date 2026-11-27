@@ -57,24 +57,7 @@ _KIT_SECTION = "Готовый комплект"
 _GROUPS = ("primary", "analog", "upsell")
 _YEAR = re.compile(r"(?:19|20)\d{2}")
 # Words that open the qualifier a broader query drops: 'на 10 пользователей', 'для Astra Linux'.
-_QUALIFIERS = {
-    "на",
-    "для",
-    "под",
-    "с",
-    "со",
-    "до",
-    "от",
-    "по",
-    "в",
-    "во",
-    "без",
-    "for",
-    "with",
-    "on",
-    "under",
-    "without",
-}
+_QUALIFIERS = frozenset("на для под с со до от по в во без for with on under without".split())
 _SUGGESTION = (
     "Уточните запрос: назовите товар, категорию или задачу, например «антивирус для Astra "
     "Linux на 10 ПК» или «Kaspersky Small Office Security»."
@@ -460,6 +443,7 @@ def _product(run: _Run, max_rounds: int) -> None:
         run.add(run.search(query), "primary")
     run.reveal_exclusions()
     run.check(best=True)
+    seeds: list[str] = []
     if not run.exact():
         # Relevant matches, even rejected ones, are what was meant: their analogs follow.
         seeds = [
@@ -478,7 +462,7 @@ def _product(run: _Run, max_rounds: int) -> None:
                 run.add(run.tools.find_analogs(key), "analog", "analog")
         else:
             run.notes.append(f"«{name}» в каталоге не найден: поиск не дал точных совпадений.")
-    anchors = run.exact() or sorted(run.expanded)
+    anchors = run.exact() or seeds
     if anchors and len(run.cards) < _MAX_CARDS:
         run.add(run.tools.cross_sell(anchors), "upsell", "upsell")
     run.check()

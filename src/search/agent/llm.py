@@ -137,7 +137,15 @@ class OpenAICompatibleProvider:
                         return result
         except (TimeoutError, httpx.TimeoutException):
             raise LLMError("LLM request timed out") from None
-        except (httpx.HTTPError, ValueError, TypeError, KeyError, IndexError):
+        except (
+            httpx.HTTPError,
+            httpx.InvalidURL,
+            ValueError,
+            TypeError,
+            KeyError,
+            IndexError,
+            AttributeError,
+        ):
             raise LLMError("LLM request failed or returned invalid JSON") from None
         raise LLMError("LLM request failed")
 
@@ -182,6 +190,15 @@ class ReplayProvider:
                     raise LLMError("Replay request does not match its key")
                 result = LLMResult(**stored["response"])
                 _validate(result.data, schema)
+                if (
+                    not isinstance(result.model, str)
+                    or not result.model
+                    or type(result.latency_ms) not in (int, float)
+                    or not math.isfinite(result.latency_ms)
+                    or result.latency_ms < 0
+                    or type(result.cached) is not bool
+                ):
+                    raise LLMError("Invalid replay metadata")
                 if any(
                     type(n) is not int or n < 0
                     for n in (result.prompt_tokens, result.completion_tokens)

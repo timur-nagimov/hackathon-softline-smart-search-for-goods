@@ -224,4 +224,3 @@ guarded unfiltered `bash scripts/check.sh`; it was prohibited in this bounded
 phase and is not claimed passed. No fullsuite/feed/DEV/install/native/pub run.
 gap: Complete T-1397's retained canonical/DEV/no-regression gates and actual
 other-vendor review with runtime vendor verification. This report grants none.
-

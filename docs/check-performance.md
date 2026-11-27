@@ -103,3 +103,78 @@ worker processes run, and proves both archive-shaped probes share one process.
 It also checks offline/no-sync flags and argument forwarding. The unchanged
 `tests/test_skeleton.py` controls still prove Ruff failures, assertion failures and
 empty collection produce nonzero exits, even with plugin autoload disabled.
+
+## Final acceptance run
+
+Measured from a clean tracked working tree at `7f1d93f`, after fetching and merging
+`origin/main` (`b48db30`, already up to date). The only subsequent change is this
+results documentation. Command: **`time bash scripts/check.sh`**; exit status **0**.
+Ruff passed, followed by **5,271 passed** (all **5,269** original tests plus two new
+command regressions). The existing Starlette warning appeared once per worker.
+
+| Measurement | Main serial baseline | Final three-worker check |
+| --- | ---: | ---: |
+| Passed tests | 5,269 | 5,271 |
+| Pytest duration | 633.48 s | 258.62 s |
+| Command wall time | 645.82 s | 259.270 s |
+| Sampled process-tree peak RSS | 5,479,712 KiB / 5.23 GiB | 7,335,792 KiB / 7.00 GiB |
+| Exit status | 0 | 0 |
+
+The final wall time leaves **140.73 s** below the 400 s target and **340.73 s** below
+the hub timeout. The outer sampler reported 259.50 s including its final poll;
+the table uses the shell `time` result for the acceptance command. The baseline
+wall measurement includes command startup and its final sample poll.
+
+Integrity review: `git diff --name-status origin/main -- tests` lists only the new
+`tests/conftest.py` and `tests/test_check_parallelism.py`. Every existing test file
+is byte-identical to main, so no original function, assertion or parameter count
+was removed or changed. The scheduler does not alter node IDs or filter collection.
+No skip, xfail or deselection is added. `src/` and frozen `data/eval/` are unchanged.
+The focused distributed command controls passed **29 tests** before the full run.
+No existing fixture scopes, verifier implementation or retained historical bytes
+were changed, and no external feed/index or worker workspace is needed by this fix.
+
+### After: 40 slowest test phases
+
+```text
+162.74s call     tests/test_evidence_gzip_portability.py::test_original_complete_pair_retains_exact_historical_hashes
+88.66s call     tests/test_recommend_alternative_terms.py::test_a3_review_pair_reconstructs_both_complete_artifacts
+34.35s call     tests/test_ranking_properties.py::test_all_corpus_and_seeded_random_queries_have_four_honest_cards
+9.59s setup    tests/test_negation_punctuation_retention.py::test_a1_complete_retained_official_evaluations_and_source_controls
+8.68s call     tests/test_optical_range_review_retention.py::test_a1_offline_export_replays_all_corrected_bodies_and_official_metrics
+8.59s call     tests/test_optical_evidence_retention.py::test_original_capture_is_complete_and_byte_exact
+5.67s call     tests/test_eval.py::test_real_fixture_cli_twice_with_route_timings_and_report_roundtrip
+4.16s call     tests/test_deployed_api_root_audit.py::test_a1_external_api_assets_and_sourced_aliases_match_checkout_control
+3.84s call     tests/test_deployed_api_root_audit.py::test_a2_same_root_fixture_fallback_is_labelled_and_smoke_exits
+3.66s call     tests/test_bench_provenance.py::test_a2_isolated_semantic_dependency_changes
+2.45s call     tests/test_export_quantity_conditions.py::test_a1_genuine_cli_quantity_terms_and_complete_payload
+2.07s call     tests/test_deployed_api_root_audit.py::test_a2_missing_asset_returns_404_without_cwd_substitution[style.css-/style.css]
+2.06s call     tests/test_deployed_api_root_audit.py::test_a2_missing_asset_returns_404_without_cwd_substitution[index.html-/]
+2.05s call     tests/test_deployed_api_root_audit.py::test_a2_missing_asset_returns_404_without_cwd_substitution[app.js-/app.js]
+1.80s call     tests/test_recommend_observation_dates.py::test_real_search_preserves_catalogue_observations[Stimulsoft PDF Forms-group:378725]
+1.78s call     tests/test_api_concurrent_isolation.py::test_a1_overlapping_searches_retain_serial_identity_and_sku[edition-term]
+1.77s call     tests/test_documentation.py::test_pitch_queries_through_real_http
+1.72s setup    tests/test_family_diversity_audit.py::test_a1_sixteen_actual_top4_responses_join_original_xml
+1.71s setup    tests/test_web_unavailable_identity.py::test_a1_absent_identity_stays_in_api_with_honest_fallback[0]
+1.66s call     tests/test_export_session.py::test_a2_bad_sqlite_and_mismatched_catalogue_fail
+1.56s call     tests/test_export_session.py::test_a1_cli_matches_assembled_search_and_hashes
+1.53s call     tests/test_web_site_observations.py::test_a1_a2_integrity_valid_order_duplicates_denial_and_no_genuine_coverage
+1.51s call     tests/test_eval.py::test_route_latency_uses_real_index_lifespan_not_injected_memory_mode
+1.48s call     tests/test_audit_report_oracle.py::test_a1_a2_comparison_cli_valid_and_rehashed_denominator_error_preserve_inputs
+1.42s setup    tests/test_deployed_api_root_audit.py::test_a1_external_api_assets_and_sourced_aliases_match_checkout_control
+1.41s call     tests/test_build.py::test_a3_failed_first_publication_can_be_retried
+1.41s setup    tests/test_deployed_api_root_audit.py::test_a2_wrong_root_or_index_never_uses_cwd_catalogue[file]
+1.39s setup    tests/test_family_diversity_audit.py::test_a1_laptop_distinctness_has_explicit_source_series
+1.37s call     tests/test_deployed_api_root_audit.py::test_a2_invalid_selected_root_knowledge_does_not_use_valid_cwd_copy
+1.36s call     tests/test_cli_index_diagnostics.py::test_a2_genuine_fixture_outputs[json-directory-bench]
+1.32s call     tests/test_skeleton.py::test_smoke_prints_real_landing_and_api_without_binding_socket
+1.30s setup    tests/test_suggest_plan_identity.py::test_a1_genuine_translated_plan_and_display_prefix[Microsoft 365 Personal-group:283494]
+1.27s call     tests/test_deployed_api_root_audit.py::test_a2_wrong_root_or_index_never_uses_cwd_catalogue[corrupt-index]
+1.27s call     tests/test_deployed_api_root_audit.py::test_a2_wrong_root_or_index_never_uses_cwd_catalogue[missing]
+1.27s call     tests/test_deployed_api_root_audit.py::test_a2_explicit_missing_index_fails_even_with_valid_default
+1.27s call     tests/test_deployed_api_root_audit.py::test_a2_wrong_root_or_index_never_uses_cwd_catalogue[file]
+1.26s call     tests/test_deployed_api_root_audit.py::test_a2_wrong_root_or_index_never_uses_cwd_catalogue[missing-index]
+1.26s call     tests/test_understand_fractional_duration.py::test_a2_invalid_or_nonintegral_terms_are_unparsed[http-sqlite-1,01]
+1.26s call     tests/test_deployed_api_root_audit.py::test_a2_wrong_root_or_index_never_uses_cwd_catalogue[empty]
+1.25s call     tests/test_replay_name_sample.py::test_a1_unrelated_cwd_copied_real_index_and_new_observations
+```

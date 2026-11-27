@@ -35,7 +35,11 @@ PAGES = [
         ],
     ),
     ("analytics-missing-events", HERE / "analytics-missing-events.html", ["business-agents"]),
-    ("business-standalone", HERE / "business/business_agents.html", []),
+    (
+        "business-standalone",
+        HERE / "business/business_agents.html",
+        ["analyst", "content_manager", "product_manager", "ecom"],
+    ),
     ("analytics-published", ROOT / "reports/analytics.html", ["business-agents"]),
 ]
 SCREEN_PREFIX = "report"

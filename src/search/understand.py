@@ -12,6 +12,7 @@ from rapidfuzz import fuzz, process
 from rapidfuzz.distance import DamerauLevenshtein
 
 from search.knowledge import evidence, load_knowledge, mechanism
+from search.license_polarity import parse_license_polarity
 from search.models import Product, QueryUnderstanding
 from search.normalize import compact, correct_layout, lemmas, normalize, transliterate
 
@@ -124,10 +125,16 @@ def _constraints(query: str, *, term_query: str | None = None) -> dict:
         operating_systems.remove("Linux")
     if operating_systems:
         result["os"] = operating_systems
-    if re.search(rf"\b{_RENEWAL}\b", query):
-        result["license_type"] = "renewal"
-    elif re.search(_NEW_LICENSE, query):
-        result["license_type"] = "new"
+    # Clause boundaries and opaque quotes must survive normalization. The raw
+    # query here has already had resolved product/vendor/category exclusions
+    # removed; their names cannot become licence purchase requirements.
+    polarity = parse_license_polarity(term_query if term_query is not None else query)
+    if polarity["license_type"] is not None:
+        result["license_type"] = polarity["license_type"]
+    if polarity["excluded_license_types"]:
+        result["excluded_license_types"] = polarity["excluded_license_types"]
+    if polarity["ambiguous"]:
+        result["license_type_ambiguous"] = True
     return result
 
 

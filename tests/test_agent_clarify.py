@@ -1,11 +1,16 @@
 """Synthetic customer tasks exercise the public clarification entry points."""
 
 import json
+import subprocess
+import sys
 
 import pytest
 
+from search import project_path
 from search.agent.clarify import apply_answers, clarifying_questions
 from search.agent.contracts import Constraints, TaskRecord
+from search.agent.parse import parse_task
+from search.feed import parse_feed
 
 
 def task(**kwargs):
@@ -188,3 +193,89 @@ def test_question_options_are_independent_per_call():
     first = clarifying_questions(task())
     first[0]["options"].clear()
     assert clarifying_questions(task())[0]["options"]
+
+
+@pytest.fixture(scope="module")
+def catalogue():
+    return parse_feed(project_path("tests/fixtures/feed_sample.xml"))
+
+
+@pytest.mark.parametrize(
+    "requirement, expected",
+    [
+        ("на 10 лицензий", ["os", "budget"]),
+        ("для 20 рабочих мест", ["os", "budget"]),
+        ("на 15 компов", ["os", "budget"]),
+        ("для 10 серверов", ["os", "budget"]),
+        ("на 1 000 пользователей", ["os", "budget"]),
+        ("для мака", ["users", "budget"]),
+        ("версии 10", ["os", "users"]),
+        ("на 0 рабочих мест", ["os", "users"]),
+        ("на -3 лицензии", ["os", "users"]),
+        ("на 5–10 пользователей", ["os", "users"]),
+        ("для 2.5 устройств", ["os", "devices"]),
+        ("на 10 или 25 рабочих мест", ["os", "users"]),
+        ("от 5 до 10 лицензий", ["os", "users"]),
+        ("без 5 лицензий и 10 пользователей", ["os", "users"]),
+    ],
+)
+def test_offline_parse_clarifies_only_missing_requirements(catalogue, requirement, expected):
+    record, _ = parse_task(f"Нужен антивирус {requirement}", catalogue, provider=None)
+    assert ids(record) == expected
+
+
+@pytest.mark.parametrize(
+    "requirement, needs_os",
+    [
+        ("без Windows", True),
+        ("без Windows 11 и Linux", True),
+        ("кроме Linux", True),
+        ("не для Windows", True),
+        ("without Windows", True),
+        ("except Linux", True),
+        ("not for Windows", True),
+        ("для Linux, кроме Windows", False),
+        ("без Windows, нужен macOS", False),
+        ("для мака без Windows", False),
+    ],
+)
+def test_offline_parse_distinguishes_excluded_and_requested_os(catalogue, requirement, needs_os):
+    record, _ = parse_task(f"Нужен антивирус {requirement}", catalogue, provider=None)
+    assert ids(record) == (["os", "users"] if needs_os else ["users", "budget"])
+
+
+def test_excluded_parsed_os_allows_a_different_clarification_answer():
+    record = TaskRecord("Нужен антивирус, кроме Linux", "task", constraints=Constraints(os="Linux"))
+    assert "os" in ids(record)
+    assert "os" not in ids(apply_answers(record, {"os": "Windows"}))
+
+
+@pytest.mark.parametrize(
+    "requirement, field, option, typed",
+    [("до 10 пользователей", "users", "10", 10), ("без Windows", "os", "Windows", "Windows")],
+)
+def test_chosen_option_resolves_ambiguous_query(catalogue, requirement, field, option, typed):
+    record, _ = parse_task(f"Нужен антивирус {requirement}", catalogue, provider=None)
+    original = record.to_dict()
+    offered = {q["id"]: q["options"] for q in clarifying_questions(record)}
+    assert option in offered[field]
+
+    updated = apply_answers(record, {field: option})
+    assert field not in ids(updated)
+    expected_constraints = {**original["constraints"], field: typed}
+    assert updated.to_dict() == {**original, "constraints": expected_constraints}
+    assert record.to_dict() == original
+    assert field in ids(record)
+
+
+def test_long_customer_requirements_reach_the_final_constraints_within_timeout():
+    program = """
+from search.agent.clarify import clarifying_questions
+from search.agent.contracts import TaskRecord
+inventory = "Инвентарные номера: " + " ".join(str(i) for i in range(20000, 27000)) + ". "
+request = "Нужен антивирус для мака на 15 компов до 50000 руб."
+record = TaskRecord(inventory + request, "task")
+assert len(record.query) > 40000
+assert clarifying_questions(record) == []
+"""
+    subprocess.run([sys.executable, "-c", program], timeout=10, check=True)

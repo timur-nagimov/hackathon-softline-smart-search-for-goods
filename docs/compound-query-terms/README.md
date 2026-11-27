@@ -62,12 +62,18 @@ explicitly; there is no substitute parser.
 | A2 | Dedicated tests cover reversed RU/EN order, inflections, compact syntax, decimal comma/dot, Unicode whitespace, additive plus, OR/ranges, signs, scientific/malformed/fractional spans, multiple compounds, CSP5.0/03.009.07, edition/year/users/devices/OS/new licences, layout, unknown/no-term inputs and original source immutability. Unicode length-changing normalization and rejected exponent year2027 preserve native year2024. Final merged-runtime acceptance remains unverified. |
 | A3 | Not verified: no fullfeed/index acquisition, fixed466DEV capture, official aggregate comparison or portable closed response evidence was authorized/performed. No projected bodies or heldout tuning were substituted. |
 
-`baseline.txt` preserves the first real dedicated run on the unchanged parser:
+`baseline.txt.gz` preserves the first real dedicated run on the unchanged parser:
 **29 failed, 23 passed in7.04s**. `diagnostic-first.txt` preserves the first
 integration result: **52 passed in0.49s**. After ten new offset/numeric-boundary
 tests, `diagnostic-final.txt` records **62 passed in0.59s**. Logs retain the
 existing FastAPI/Starlette TestClient deprecation warning. These are tiny
 diagnostics, not performance measurements.
+
+The original baseline contains pytest-emitted trailing spaces. A final
+`git diff --check origin/main` caught them; the baseline was then retained
+losslessly as gzip, with its original uncompressed SHA-256 in the evidence
+manifest. Its decompressed bytes were verified equal before removing the plain
+copy; the original is also retained in tests-first Git commit `3b1a960`.
 
 Owned Ruff check passed:
 

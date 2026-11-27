@@ -113,3 +113,65 @@ def test_a2_order_duplicates_and_input_bytes():
 @pytest.mark.parametrize("requested", [[], ["FreeBSD"], ["linux"], ["Linux", "Plan9"]])
 def test_a2_invalid_or_unknown_requested_platforms(requested):
     assert platform_status(requested, ["Linux; FreeBSD; Plan9"]) == "unknown"
+
+
+@pytest.mark.parametrize("mark", ["?", "？"])
+@pytest.mark.parametrize(
+    "clause",
+    [
+        "Linux",
+        "Linux is supported",
+        "Linux поддерживается",
+        "Linux not supported",
+        "Linux не поддерживается",
+        "Supports not only Linux but also Windows",
+        "Windows supported; Linux is supported",
+        "Linux supported; Linux",
+    ],
+)
+def test_a3_question_fields_stay_unresolved(clause, mark):
+    assert platform_status(["Linux"], [clause + mark]) == "unknown"
+
+
+@pytest.mark.parametrize(
+    "platform", ["Windows", "Linux", "Astra Linux", "macOS", "Android", "РЕД ОС"]
+)
+def test_a3_question_platform_controls(platform):
+    assert platform_status([platform], [f"{platform}?"]) == "unknown"
+    assert platform_status([platform], [f"{platform} supported"]) == "match"
+    assert platform_status([platform], [f"{platform} not supported"]) == "conflict"
+
+
+@pytest.mark.parametrize("fields", [[], ["x86-64"]])
+@pytest.mark.parametrize(
+    "fallback",
+    [
+        "Supported platforms: Linux?",
+        "Supported platforms: Linux？",
+        "Linux is supported?",
+        "Linux поддерживается?",
+        "Linux not supported?",
+        "for Linux?",
+    ],
+)
+def test_a3_question_fallback_stays_unresolved(fields, fallback):
+    assert platform_status(["Linux"], fields, fallback) == "unknown"
+    assert platform_status(["Linux"], ["Linux not supported"], fallback) == "conflict"
+
+
+def test_a3_question_repetitions_scopes_order_and_input_bytes():
+    fields = ["Linux", "Linux поддерживается？", "Windows supported; Android?"]
+    requested = ["Linux", "Windows"]
+    original = [field.encode() for field in fields], [name.encode() for name in requested]
+    for order in permutations(fields):
+        assert platform_status(requested, order, "Supported: Linux") == "unknown"
+        assert platform_status(list(reversed(requested)), order) == "unknown"
+        assert platform_status(["Windows"], order) == "match"
+        assert platform_status(["Android"], order) == "unknown"
+    for order in permutations(["Linux not supported", "Linux?"]):
+        assert platform_status(["Linux"], order) == "conflict"
+    for order in permutations(["Linux", "Linux?"]):
+        assert platform_status(["Linux"], order) == "unknown"
+    assert platform_status(["Linux"], ["Linux?; Windows not supported"]) == "unknown"
+    assert platform_status(["Windows"], ["Linux?; Windows not supported"]) == "conflict"
+    assert ([field.encode() for field in fields], [name.encode() for name in requested]) == original

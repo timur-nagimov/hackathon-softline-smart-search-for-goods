@@ -30,7 +30,7 @@ _NEGATIVE_AFTER = (
     r"не\s+поддерживается|не\s+поддерживаются|исключены?"
 )
 _CLAUSES = re.compile(
-    r"[;\n!?]+|(?<!\d)\.|\.(?!\d)|\b(?:but|но|однако)\b(?!\s+(?:also|и)\b)"
+    r"[;\n!]+|(?<!\d)\.|\.(?!\d)|\b(?:but|но|однако)\b(?!\s+(?:also|и)\b)"
 )
 _QUOTES = re.compile(r"[\"'«»“”‘’`]")
 _ARCHITECTURE = re.compile(r"(?:x86(?:-64)?|x64|32-bit|64-bit|\s|/|,)+")
@@ -53,7 +53,8 @@ def _canonical(name: str) -> str:
 
 def _polarity(clause: str, *, bare: bool) -> str:
     """Only whole supported templates assert evidence; leftovers stay unknown."""
-    if _QUOTES.search(clause):
+    # Retain question punctuation: asking about support is not asserting it.
+    if "?" in clause or _QUOTES.search(clause):
         return "unknown"
     # A complete not-only pair is additive. An incomplete pair stays unresolved.
     if re.search(r"\b(?:not\s+only|не\s+только)\b", clause):

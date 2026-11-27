@@ -42,7 +42,7 @@ Use the original selected SKU's text, never aggregate sibling SKU evidence.
 ## Bounded syntax
 
 The parser accepts complete clauses, rather than extracting a name from arbitrary
-prose. Semicolons, newlines, sentence punctuation and `but`/`но`/`однако` separate
+prose. Semicolons, newlines, periods, exclamation marks and `but`/`но`/`однако` separate
 clauses. Dots inside numeric versions stay intact. A predicate applies to the
 whole comma/slash/plus/ampersand/and/or/и/или list in its clause. Use a semicolon
 for independently polarized lists. Optional numeric versions and x86, x86-64,
@@ -66,6 +66,13 @@ platform field. Incomplete `not only Linux`/`не только Linux` is unknown
 negative evidence. Quoted strings (straight, curly, guillemet or backtick quotes)
 make all platform mentions in that supplied string unresolved, including quoted
 lists crossing clause separators. Quotation is not treated as a support assertion.
+
+Question marks remain in their clause: `Linux?`, `Linux is supported?` and
+`Linux не поддерживается?` are unresolved questions, not positive or negative
+assertions. Unicode NFKC also makes fullwidth `？` unresolved. A repeated field
+asking about a requested OS prevents confirmation even alongside an assertive
+positive field. An independent assertive negative still returns `conflict`.
+Independent clauses about other platforms retain their own polarity.
 
 Unrecognized words and constructions stay unknown: future/planned/conditional
 support, double negatives, nested parentheses, mixed predicates within a comma
@@ -98,7 +105,11 @@ the independent T-1387 oracle. Run with existing dependencies:
 These verdicts assess supplied platform assertions only. They do not certify
 compatibility, selected product relevance, licence rights, price or stock.
 
-## Canonical validation, 2026-11-27 UTC
+## Historical canonical validation, 2026-11-27 UTC
+
+This evidence describes the implementation before the question-punctuation
+repair below. S-1330 was rejected by T-1426 despite the passing suite; this is
+not full-check evidence for the corrected implementation.
 
 Implementation commit `4dd30cbdabdae3ea589a576f4b3481961535b88d` was retained
 unchanged and merged with `origin/main` at
@@ -150,3 +161,25 @@ fallback precedence, permutations and caller-input preservation. The complete
 check passed without weakening the independent oracle or changing frozen data.
 The post-check commit adds only this validation record; T-1397 still owns
 consumer integration. No shared imports or wiring were changed.
+
+## Question-punctuation repair after S-1330 rejection
+
+T-1426 found that treating `?` as a clause separator turned support questions
+into positive assertions. The new regression first reproduced this defect:
+`Linux?` returned `match` and the focused test failed. The repair retains `?`
+inside the clause and explicitly marks question-bearing clauses unresolved
+before evaluating either positive or negative support templates.
+
+The focused suite now contains the original 63 controls and 35 new cases for
+A3: RU/EN questions, repeated positive plus question fields, fallback questions,
+negative questions, fullwidth punctuation, six platforms, mixed assertive
+clauses, field/request permutations and caller byte preservation. Assertive
+`Linux` still matches, and unambiguous `Linux not supported` still conflicts.
+No existing test, independent oracle or frozen label was weakened or changed.
+`.venv/bin/python -B -m pytest -q tests/test_platform_evidence.py` passed all
+98 tests in 0.05s. Owned-path `ruff check` and `git diff --check` also passed.
+
+The earlier full-check and native submission results remain historical. The
+amended objective revokes full-check/publication admission after this source
+change; the corrected implementation needs a new admitted full check before
+resubmission. Only bounded helper tests and owned-path lint run during repair.

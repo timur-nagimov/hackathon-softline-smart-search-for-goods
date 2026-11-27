@@ -51,7 +51,8 @@ def test_a1_category_only_match_also_supplies_products(client, catalogue, query)
 
 @pytest.mark.parametrize(
     ("query", "category_id", "name"),
-    [("Ноут", "70824", "Ноутбуки"), ("Сканеры шт", "91872", "Сканеры штрихкодов")],
+    [("Ноут", "70824", "Ноутбуки"), ("Сканеры шт", "91872", "Сканеры штрихкодов"),
+     ("Антив", "650", "Антивирусы для организаций")],
 )
 def test_a2_other_fixture_leaves(client, catalogue, query, category_id, name):
     categories = client.get("/suggest", params={"q": query}).json()["categories"]
@@ -114,7 +115,8 @@ def test_a2_leaf_vocabulary_preserves_other_groups(catalogue, monkeypatch, query
 
 
 FIXTURE_BENCHMARK_QUERIES = (
-    *SUGGEST_QUERIES, "Принтеры и МФ", "Ghbynths", "Принтреы", "Ноут", "Сканеры шт", "qzxv"
+    *SUGGEST_QUERIES, "Принтеры и МФ", "Ghbynths", "Принтреы", "Ноут", "Антив",
+    "Сканеры шт", "qzxv"
 )
 
 

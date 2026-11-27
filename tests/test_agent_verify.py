@@ -107,6 +107,184 @@ def test_a1_real_catalogue_search_excludes_russian_kaspersky_vendor(tools):
     assert len({c.product_key for c in cards}) == len(cards)
 
 
+@pytest.mark.parametrize("excluded", ["Kaspersky", "Лаборатория Касперского", "Касперский"])
+@pytest.mark.parametrize("role", ["exact", "analog", "upsell"])
+def test_a1_third_party_catalogue_engines_are_excluded(tools, excluded, role):
+    # Genuine 2026-11-25 catalogue rows, not fabricated vendor relationships.
+    keys = ["group:34031", "group:65615", "group:123659"]
+    items = [{**tools.get_product(key), "role_hint": role} for key in keys]
+    assert [i["vendor"] for i in items] == ["Смарт-Cофт", "Qbik New Zealand Limited", "Смарт-Cофт"]
+    before = deepcopy(items)
+    cards, rejected = verify(TaskRecord("защита", "task", vendors_exclude=[excluded]), items)
+    assert not cards
+    assert [(r.product_key, r.reason_code) for r in rejected] == [
+        (key, "excluded_vendor") for key in keys
+    ]
+    assert all("бренд" in r.reason.casefold() for r in rejected)
+    assert items == before
+
+
+@pytest.mark.parametrize(
+    "title,excluded",
+    [
+        ("NewShield powered by Dr.Web", "Доктор Веб"),
+        ("NewShield POWERED BY Лаборатория Касперского Enterprise", "Kaspersky"),
+        ("Dr.Web NewShield", "Доктор Веб"),
+        ("Northwind Shield powered by Contoso Labs", "Contoso Labs"),
+    ],
+)
+def test_a2_novel_engine_and_leading_brand_use_shared_vendor_identity(title, excluded):
+    item = candidate("novel", title, "Independent Supplier")
+    cards, rejected = verify(TaskRecord("защита", "task", vendors_exclude=[excluded]), [item])
+    assert not cards
+    assert rejected[0].reason_code == "excluded_vendor"
+    assert "бренд" in rejected[0].reason.casefold()
+
+
+@pytest.mark.parametrize(
+    "title,vendor",
+    [
+        ("KasperskyLabs Backup", "KasperskyLabs"),
+        ("Backup powered by KasperskyLabs", "Other"),
+        ("Backup for Kaspersky", "Other"),
+        ("Backup compatible with Kaspersky", "Other"),
+        ("Бэкап для Лаборатории Касперского", "Other"),
+        ("Бэкап, совместимый с Kaspersky", "Other"),
+        ("Kaspersky-compatible Backup", "Other"),
+        ("Backup for Gateway powered by Kaspersky", "Other"),
+        ("Connector integration with Gateway powered by Kaspersky", "Other"),
+        ("Backup with Kaspersky integration", "Other"),
+    ],
+)
+def test_a2_brand_references_do_not_certify_producer_or_compatibility(title, vendor):
+    item = candidate("backup", title, vendor, role_hint="upsell")
+    baseline = verify(TaskRecord("бэкап", "task", constraints=Constraints(os="Linux")), [item])
+    result = verify(
+        TaskRecord(
+            "бэкап", "task", vendors_exclude=["Kaspersky"], constraints=Constraints(os="Linux")
+        ),
+        [item],
+    )
+    assert result == baseline
+    cards, rejected = result
+    assert not rejected and len(cards) == 1
+    assert cards[0].checks == {"os": "unknown"}
+    assert "Не проверены условия" in " ".join(cards[0].reasons)
+    assert "совместимость требует проверки" in " ".join(cards[0].reasons)
+
+
+@pytest.mark.parametrize(
+    "title,excluded",
+    [
+        ("Kaspersky Endpoint-compatible Backup", "Kaspersky"),
+        ("Kaspersky Endpoint Security-compatible Backup", "Kaspersky"),
+        ("Kaspersky Endpoint Security совместимый бэкап", "Kaspersky"),
+        ("Kaspersky Security Center integration connector", "Kaspersky"),
+        ("Microsoft Exchange compatible mail server", "Microsoft"),
+        ("Microsoft Exchange совместимый почтовый сервер", "Microsoft"),
+        ("Dr.Web Enterprise Security integration connector", "Доктор Веб"),
+        ("Contoso Business Suite-compatible Backup", "Contoso"),
+    ],
+)
+def test_a2_complete_product_names_can_be_compatibility_targets(title, excluded):
+    item = candidate("reference", title, "Independent Supplier", role_hint="upsell")
+    before = deepcopy(item)
+    baseline = verify(TaskRecord("бэкап", "task", constraints=Constraints(os="Linux")), [item])
+    result = verify(
+        TaskRecord(
+            "бэкап", "task", vendors_exclude=[excluded], constraints=Constraints(os="Linux")
+        ),
+        [item],
+    )
+    assert result == baseline
+    assert not result[1] and result[0][0].checks == {"os": "unknown"}
+    assert item == before
+
+
+def test_a2_real_paragon_producer_attribution_overrides_leading_platform_brand(tools):
+    items = tools.search_catalog("Microsoft NTFS for Linux by Paragon Software", limit=4)
+    item = next(i for i in items if i["product_key"] == "group:5601")
+    assert item["title"] == "Microsoft NTFS for Linux by Paragon Software"
+    assert item["vendor"] == "Paragon Software Group"
+    item["role_hint"] = "analog"
+    before = deepcopy(item)
+    baseline = verify(TaskRecord("файловая система", "task"), [item])
+    result = verify(TaskRecord("файловая система", "task", vendors_exclude=["Microsoft"]), [item])
+    assert result == baseline
+    assert not result[1] and result[0][0].role == "analog"
+    assert item == before
+
+
+@pytest.mark.parametrize(
+    "excluded,engines",
+    [
+        ("Kaspersky", {"group:34031", "group:65615", "group:123659"}),
+        ("Microsoft", set()),
+        ("Доктор Веб", set()),
+    ],
+)
+def test_a2_fixture_brand_sweep_adds_only_documented_third_party_engines(tools, excluded, engines):
+    items = [tools.get_product(key) for key in tools.catalog]
+    expected = engines | {
+        item["product_key"] for item in items if vendor_matches(item["vendor"], excluded)
+    }
+    _, rejected = verify(TaskRecord("каталог", "task", vendors_exclude=[excluded]), items)
+    assert {r.product_key for r in rejected if r.reason_code == "excluded_vendor"} == expected
+
+
+@pytest.mark.parametrize(
+    "title,excluded",
+    [
+        ("Contoso Filesystem for Linux by Independent Supplier", "Contoso"),
+        ("Microsoft NTFS for Linux by Доктор Веб", "Microsoft"),
+    ],
+)
+def test_a2_explicit_catalogue_producer_corroborates_reference_identity(title, excluded):
+    vendor = "Dr.Web" if "Доктор Веб" in title else "Independent Supplier Group"
+    item = candidate("filesystem", title, vendor)
+    assert verify(TaskRecord("файловая система", "task", vendors_exclude=[excluded]), [item]) == (
+        verify(TaskRecord("файловая система", "task"), [item])
+    )
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "Shield by Independent Supplier powered by Kaspersky",
+        "Microsoft NTFS for Linux by Independent Supplier powered by Kaspersky",
+        "Shield powered by Kaspersky compatible with Linux",
+        "Traffic Inspector Anti-Virus на базе Kaspersky",
+        "Traffic Inspector for Windows powered by Kaspersky",
+    ],
+)
+def test_a2_explicit_engine_survives_producer_and_platform_context(title):
+    item = candidate("engine", title, "Independent Supplier")
+    cards, rejected = verify(TaskRecord("защита", "task", vendors_exclude=["Kaspersky"]), [item])
+    assert not cards and rejected[0].reason_code == "excluded_vendor"
+
+
+def test_a2_only_selected_sku_title_contributes_engine_identity():
+    record = TaskRecord("защита", "task", vendors_exclude=["Kaspersky"])
+    item = candidate(
+        "suite",
+        "Independent Shield",
+        selected_sku="engine",
+        variants=[
+            {"sku": "engine", "name": "Independent Shield powered by Kaspersky"},
+            {"sku": "standalone", "name": "Independent Shield Standalone"},
+        ],
+    )
+    before = deepcopy(item)
+    cards, rejected = verify(record, [item])
+    assert not cards and rejected[0].reason_code == "excluded_vendor"
+    assert item == before
+    item["selected_sku"] = "standalone"
+    cards, rejected = verify(record, [item])
+    assert not rejected and cards[0].selected_sku == "standalone"
+    item.pop("selected_sku")
+    assert not verify(record, [item])[1]
+
+
 def test_core_padding_is_rejected_as_irrelevant_never_shown(tools):
     items = tools.search_catalog("qzxvplm123", limit=4)
     assert items and all(i["relevant"] is False for i in items)

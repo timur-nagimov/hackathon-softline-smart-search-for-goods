@@ -385,7 +385,8 @@ def _software_offer_evidence(title: str, license_values: str) -> tuple[frozenset
     addons = frozenset(
         role for role, pattern in _SOFTWARE_ADDONS.items() if re.search(pattern, text)
     )
-    base = not addons and not re.search(r"\b(?:продлен\w*|renewal|renew)\b", text) and bool(re.search(
+    renewal = re.search(r"\b(?:продлен\w*|renewal|renew)\b", text)
+    base = not addons and not renewal and bool(re.search(
         r"\b(?:лицензи(?:я|и|ю|й|ей)|licen[cs]e|полная версия|full version)\b",
         text,
     ))

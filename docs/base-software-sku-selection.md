@@ -1,5 +1,39 @@
 # Base software offers on public rules search
 
+## Cross-grade, update and special-programme extension (T-1682)
+
+SKU-local role evidence now includes Cross-grade/Crossgrade, competitive upgrade,
+Russian обновление/перекрестное обновление, migration and ServiceCamp. A generic
+full-version parameter cannot override those title cues. Renewal wording does
+not establish a new base licence. Explicit renewal constraints still select
+renewals before commercial role ordering; explicit updates and cross-grades
+select their respective offers. No production rule uses SKU identifiers.
+
+For unresolved software queries only, rank retries identity recognition after
+removing these bounded commercial modifiers or «на новое рабочее место».
+The residual must resolve to a catalogue software identity. A lexical brand
+residual must occur entirely in the product's own name and have a matching
+requested offer role in that family. Unknown edition words remain protected;
+original version, platform, term and other constraints survive. The workplace
+phrase adds a new-licence constraint. The original query still determines role
+polarity and selection. This is private rank wiring; parser and API interfaces
+are unchanged.
+
+The committed fixture selects KSOS 503607 (full licence), Scanner 537495
+(«Основная лицензия»), CryptoPro CSP 5.0 base 411620; explicit updates select
+Scanner 487069 and CSP 197894. AnyDesk retains base 402265. Tests derive expected
+offers, prices and URLs from XML titles rather than hardcoding ranking targets.
+The TeamViewer fixture has only Business 11; a separate HTTP control reads the
+genuine retained QA excerpt in `docs/qa/2026-11-26-1337/ranked-observations.json`,
+including ServiceCamp and the base Business licence 272986.
+
+The full feed was copied to an ordinary consumer-owned ignored `data/feed.xml`
+and verified against independently supplied SHA-256
+`27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148`.
+This does not change the frozen evaluation corpus or assert full-feed metrics.
+Dedicated regression coverage lives in `tests/test_base_sku_crossgrade_upgrade.py`;
+the existing 58 T-1515 tests also remain required.
+
 `search.rank.search` keeps its public signature and card fields. Its existing
 `_select_variants` accepts an optional query string, while two-argument callers
 remain valid. SKU-local `_software_offer_evidence(title, license_values)` returns

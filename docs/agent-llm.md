@@ -21,7 +21,9 @@ if provider is not None:
 ```
 
 The live provider POSTs to `SEARCH_LLM_URL` with `/chat/completions` appended,
-using bearer authentication and system/user messages. It first requests strict
+using bearer authentication and system/user messages. When `SEARCH_LLM_PROJECT`
+is set, every attempt also sends its value as the `OpenAI-Project` header;
+otherwise no such header is sent. It first requests strict
 `json_schema`; a 400/422 explicitly mentioning `response_format` or `json_schema`
 allows one retry with `json_object`. Both requests include the schema in the
 system prompt. One deadline covers both attempts, connection and body reads.
@@ -38,11 +40,18 @@ Use schemas in that vocabulary.
 | `SEARCH_LLM_URL` | Required base URL for `openai`, including `/v1` if needed |
 | `SEARCH_LLM_MODEL` | Required model name/URI for `openai` |
 | `SEARCH_LLM_API_KEY` | Required bearer credential for `openai` |
+| `SEARCH_LLM_PROJECT` | Optional `OpenAI-Project` header for `openai`; unset or empty sends none |
 | `SEARCH_LLM_TIMEOUT_S` | Positive seconds, default `3` |
 | `SEARCH_LLM_PRICE_IN_RUB_PER_1K` | Nonnegative input price, default `0` |
 | `SEARCH_LLM_PRICE_OUT_RUB_PER_1K` | Nonnegative output price, default `0` |
 | `SEARCH_LLM_REPLAY_DIR` | Default `knowledge/agent_replay` |
 | `SEARCH_LLM_RECORD` | `1` enables recording; otherwise no writes |
+
+`SEARCH_LLM_PROJECT` is a folder or project identifier: 1–128 ASCII letters,
+digits, `_`, `.` or `-`, starting with a letter or digit. Whitespace, line
+breaks, other characters or a value containing the API key fail with `LLMError`
+before any client is created; the message names neither the value nor the key.
+The `none` and `replay` providers ignore it, as they send no requests.
 
 An explicitly set replay directory with `openai` wraps the live provider in a
 read-through replay provider. `SEARCH_LLM_RECORD=1` also creates this wrapper
@@ -53,22 +62,59 @@ through `search.project_path`, independently of cwd.
 
 ## YandexGPT
 
-For Yandex AI Studio's OpenAI-compatible endpoint, replace the two placeholders
-with a folder ID and an API key authorized for that folder:
+For Yandex AI Studio's OpenAI-compatible endpoint, replace the placeholders
+with a folder ID and an API key for that folder. An API key created in AI Studio
+comes with a service account holding the `ai.languageModels.user` role and the
+`yc.ai.foundationModels.execute` scope that chat completions need:
 
 ```bash
 export SEARCH_LLM_PROVIDER=openai
 export SEARCH_LLM_URL=https://ai.api.cloud.yandex.net/v1
-export SEARCH_LLM_MODEL='gpt://<folder-id>/yandexgpt-5-lite'
+export SEARCH_LLM_MODEL='gpt://<folder-id>/yandexgpt-5.1'
+export SEARCH_LLM_PROJECT='<folder-id>'
 export SEARCH_LLM_API_KEY='<yandex-api-key>'
 export SEARCH_LLM_TIMEOUT_S=3
 export SEARCH_LLM_REPLAY_DIR=knowledge/agent_replay
 export SEARCH_LLM_RECORD=1
 ```
 
-The folder is part of the model URI. Model access must be enabled for that
-account. See [Yandex's API setup](https://aistudio.yandex.ru/en/docs/ai-studio/quickstart/)
-and [model URI example](https://aistudio.yandex.ru/en/docs/ai-studio/operations/generation/create-prompt).
+Use the same folder ID in the model URI and in `SEARCH_LLM_PROJECT`. The
+official chat-completions example sends it as `OpenAI-Project: <folder_ID>`,
+and the authentication page asks for the folder ID wherever an example uses
+that header or the SDK's `project` parameter.
+`yandexgpt-5.1` is YandexGPT Pro 5.1, listed without a deprecation notice in the
+model table and used by the official structured-output chat-completions
+example. Do not use the earlier example model, YandexGPT Lite 5
+(`gpt://<folder-id>/yandexgpt-5-lite`): it was deprecated and decommissioned
+on 2026-11-15. Yandex suggests DeepSeek V4.1 Flash (`deepseek-v4.1-flash`) or,
+for speed, Qwen3.6 35B (`qwen3.6-35b-a3b`) as replacements. SPEC F9 asks for
+a Russian model at the pitch, so this example stays on YandexGPT. The 3-second
+timeout is this project's budget, not a measured Yandex latency.
+
+These points were verified on 2026-11-27 against the official documentation
+only. No authenticated call was made, and these questions remain open:
+
+- Authorization scheme. This provider sends `Authorization: Bearer <key>`,
+  which is what the OpenAI SDK sends for its `api_key`. The authentication page
+  tells OpenAI SDK users to pass the API key as `api_key` and let the SDK form
+  the header, and the official Python examples do that. The same page and the
+  official curl examples checked use `Authorization: Api-Key <key>` for API
+  keys and show `Bearer` only with IAM tokens. Check this first if the first
+  authenticated call returns 401 or 403.
+- Whether a request without `OpenAI-Project` is rejected is unverified.
+  The official examples always send it, so set it.
+- The English model page still lists YandexGPT Lite 5 with its deprecation
+  date, while the Russian page has already removed it. The deprecations page
+  is the source for dates.
+
+Official sources checked on 2026-11-27:
+[model table and lifecycle](https://aistudio.yandex.ru/docs/ru/ai-studio/concepts/generation/models.html)
+([English](https://aistudio.yandex.ru/docs/en/ai-studio/concepts/generation/models.html)),
+[deprecations](https://aistudio.yandex.ru/ru/docs/ai-studio/release-notes/deprecations),
+[structured chat-completions request](https://aistudio.yandex.ru/docs/ru/ai-studio/operations/generation/completions-structured.html)
+([English](https://aistudio.yandex.ru/docs/en/ai-studio/operations/generation/completions-structured.html)),
+[API authentication](https://aistudio.yandex.ru/ru/docs/ai-studio/api-ref/authentication)
+and [quick start](https://aistudio.yandex.ru/docs/en/ai-studio/quickstart/).
 
 ## GigaChat through an OpenAI-compatible gateway
 
@@ -123,10 +169,11 @@ keys sorted recursively, Unicode unescaped, separators `,` and `:` without
 whitespace. Each pretty JSON file contains `request` and `response`, the latter
 being the complete `LLMResult` dataclass. Writes use an atomic replacement.
 Replay validates the request and response before returning `cached=True`.
-A missing or corrupt recording raises `LLMError`. Model/credentials do not
-participate in the key; use different directories to isolate model experiments.
+A missing or corrupt recording raises `LLMError`. Model, project and credentials
+do not participate in the key; use different directories to isolate model experiments.
 Review recorded shopping text before committing; neither headers nor API keys
-are stored. A live result or recording containing the configured credential is
+are stored. The `model` field keeps the configured model name, so a Yandex
+recording contains the folder ID from its model URI; review that too. A live result or recording containing the configured credential is
 rejected rather than persisted.
 
 `cost_rub(result, price_in, price_out)` computes input tokens × input price / 1000

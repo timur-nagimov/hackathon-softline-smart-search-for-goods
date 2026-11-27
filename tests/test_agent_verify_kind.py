@@ -15,7 +15,7 @@ from search.agent.contracts import (
 )
 from search.agent.loop import agent_search
 from search.agent.tools import CatalogTools
-from search.agent.verify import verify
+from search.agent.verify import _platform, verify
 from search.feed import parse_feed
 from search.models import Product, Variant
 from search.rank import _capacity
@@ -98,7 +98,8 @@ def test_a1_agent_search_returns_office_software_with_selected_seat_evidence(
 
 
 @pytest.mark.parametrize("role", [None, "analog", "upsell"])
-def test_a1_real_hardware_is_rejected_before_permissive_judge(products, role):
+@pytest.mark.parametrize("with_kind", [False, True])
+def test_a1_real_hardware_is_rejected_before_permissive_judge(products, role, with_kind):
     tools = CatalogTools(products)
     hardware = [
         p for p in products if p.product_type == "электроника"
@@ -112,6 +113,10 @@ def test_a1_real_hardware_is_rejected_before_permissive_judge(products, role):
     items.append(tools._item({"product_key": office.product_key}))
     for item in items:
         item["role_hint"] = role
+        if not with_kind:
+            # loop._kit currently supplies catalogue identity/category but no
+            # kind, unlike the same product arriving from search_catalog.
+            item.pop("kind")
     before = deepcopy(items)
     provider = OfficeProvider()
     cards, rejected = verify(
@@ -265,3 +270,20 @@ def test_review_unknown_category_does_not_make_llm_kind_a_veto():
     item = {"product_key": "solution", "title": "Workflow", "kind": "software"}
     cards, rejected = verify(record, [item])
     assert len(cards) == 1 and not rejected
+
+
+@pytest.mark.parametrize("title", [
+    "Microsoft Office Standard for Mac 2021",
+    "Office для macOS",
+])
+def test_review_explicit_mac_title_conflicts_with_linux(title):
+    assert _platform("Linux", {"title": title}) == "conflict"
+
+
+@pytest.mark.parametrize("title", [
+    "Office migration from Mac to Linux",
+    "Office for Mac planned",
+    "Office for Mac?",
+])
+def test_review_incidental_or_uncertain_mac_title_does_not_prove_platform(title):
+    assert _platform("Linux", {"title": title}) == "unknown"

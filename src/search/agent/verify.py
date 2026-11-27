@@ -347,6 +347,11 @@ def _platform(requested: str, item: dict, *, infer_mismatch: bool = True) -> str
     result = status(names)
     known = {os for os in ("Windows", "macOS", "Linux", "Astra Linux", "Android", "РЕД ОС")
              if status([os]) == "match"}
+    if not lists:
+        # Apply the same bounded title grammar to exclusion evidence. In
+        # particular, 'for Mac' proves a different OS even though the shared
+        # constraint parser only recognises the canonical macOS spelling.
+        known.update(os for os in _OS_PATTERNS if _titled([os], title))
     source_mentions = any(_constraints(normalize(text)).get("os")
                           for text in [*fields, description, title])
     if result == "unknown" and not known and not fields and not source_mentions:
@@ -479,6 +484,20 @@ def _category_kind(record: TaskRecord) -> tuple[str | None, bool]:
     return None, False
 
 
+def _candidate_kind(item: dict) -> str | None:
+    if item.get("kind") is not None:
+        return item["kind"]
+    # The shared catalogue contract fixes software keys as group:<id> and
+    # hardware keys as url:<offer-url>. Kit cards retain these identities even
+    # when they omit kind; arbitrary legacy keys still supply no type evidence.
+    key = item["product_key"]
+    if key.startswith("group:"):
+        return "software"
+    if key.startswith("url:"):
+        return "hardware"
+    return None
+
+
 def _judge(record: TaskRecord, items: list[dict], provider: Provider) -> dict[str, str]:
     """Accept only a complete, unambiguous batch; malformed answers change nothing."""
     try:
@@ -579,8 +598,8 @@ def verify(
         if (
             code is None
             and required_kind is not None
-            and item.get("kind") in {"software", "hardware"}
-            and item["kind"] != required_kind
+            and _candidate_kind(item) in {"software", "hardware"}
+            and _candidate_kind(item) != required_kind
             and (office or item.get("role_hint") != "upsell")
         ):
             # Hardware is not an office-suite alternative, even under an upsell

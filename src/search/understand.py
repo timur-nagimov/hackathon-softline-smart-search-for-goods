@@ -14,6 +14,7 @@ from rapidfuzz.distance import DamerauLevenshtein
 from search.knowledge import evidence, load_knowledge, mechanism
 from search.models import Product, QueryUnderstanding
 from search.normalize import compact, correct_layout, lemmas, normalize, transliterate
+from search.router_scope import router_evidence
 
 _COUNT = (
     r"(\d+)\s+(пользовател\w*|человек\w*|сотрудник\w*|users?\b|компьютер\w*|"
@@ -50,6 +51,15 @@ _RENEWAL = r"(?:продлен\w*|renewal|renew)"
 # Both Cyrillic е and э transliterate to e; neither spelling aliases an edition label.
 _EDITION_MARKER = r"(?:edition|[еэ]дитион)"
 _EDITION = rf"\b\w+ {_EDITION_MARKER}\b"
+_PLATFORM = (
+    r"(?:astra linux|астра линукс|astra|астр[аеу]|linux|линукс\w*|"
+    r"(?:windows|винд\w*)(?:\s+\d+(?:\.\d+)*)?"
+    r"(?:\s+(?:pro|home|enterprise|education)(?:\s+edition)?)?|"
+    r"macos|mac os|android|андроид\w*|ред ос)"
+)
+_PLATFORM_CLAUSE = (
+    rf"\b(?:на|под|для|on|under)\s+{_PLATFORM}\b(?: \w+ {_EDITION_MARKER}\b)?"
+)
 _STOP = {"купить", "нужен", "нужна", "нужны", "для", "на", "в", "с", "и", "лицензия"}
 _LEGAL = {
     "ооо",
@@ -167,15 +177,7 @@ def _unavailable_identity(query: str) -> str:
 
 def _without_platform(query: str) -> str:
     """Remove platform clauses without discarding punctuation keyboard keys."""
-    platform = (
-        r"(?:astra linux|астра линукс|astra|астр[аеу]|linux|линукс\w*|windows|винд\w*|"
-        r"macos|mac os|android|андроид\w*|ред ос)"
-    )
-    return re.sub(
-        rf"\b(?:на|под|для|on|under)\s+{platform}\b(?: \w+ {_EDITION_MARKER}\b)?",
-        " ",
-        query,
-    )
+    return re.sub(_PLATFORM_CLAUSE, " ", query)
 
 
 @lru_cache(maxsize=65536)
@@ -187,9 +189,11 @@ def _entity_text(query: str) -> str:
 def _prefer_specific(candidates: list, query: str, recognized: list[str]) -> list:
     """A recognized longer name wins over its shorter organiser-preference prefix.
 
-    Only exact/separator matches qualify; fuzzy, transliteration and layout guesses
-    cannot suppress an exact name. Extra task words do not change this ordering.
+    Complete unedited catalogue names also qualify across mechanical script
+    conversion. A name mention never bypasses the subsequent qualification guards.
+    Typo and layout guesses keep their existing priority.
     """
+    from search.identity_candidates import candidate_identities
 
     def phrase(candidate: tuple) -> str:
         return normalize(candidate[4]["source"] if candidate[4] else candidate[3][0]["matched"])
@@ -199,13 +203,58 @@ def _prefer_specific(candidates: list, query: str, recognized: list[str]) -> lis
         for candidate in candidates
         if (match := _match(query, phrase(candidate))) and match[0] >= 95
     ]
+    # A complete sourced literal-кроме alias already protected that token from
+    # negation syntax. Its embedded shorter product cannot replace that identity.
+    # Keep full literal catalogue-name collisions and unrelated alias rules intact.
+    literal_aliases = [
+        phrase(candidate)
+        for candidate in candidates
+        if candidate[4] and candidate[4]["type"] in {"alias", "slang"}
+        and candidate[4]["target"].startswith("group:")
+        and "кроме" in phrase(candidate).split()
+        and phrase(candidate) == query
+    ]
+    # The helper sees only names already admitted by the ordinary matcher, not
+    # the full catalogue or unsourced aliases. It must confirm the complete name;
+    # a fuzzy first-token repair cannot displace a literal shorter identity.
+    identities = {
+        entity["product_key"]: {"product_key": entity["product_key"], "name": entity["name"]}
+        for _, _, label, entities, row in candidates
+        if row is None and label in {"exact", "normalization", "translit"}
+        for entity in entities if entity["kind"] == "product"
+    }
+    sourced = {
+        compact(transliterate(proposal["source_name"]))
+        for proposal in candidate_identities(query, identities.values())
+        if not proposal["evidence"]["correction"]
+    }
+    # Retain the displaced prefix's priority. Otherwise an incidental exact
+    # category token inside the longer name can win after its short name leaves.
+    priorities = {
+        longer: max((candidate[0] for candidate in candidates
+                     if len(longer) > len(shorter := compact(transliterate(phrase(candidate))))
+                     and longer.startswith(shorter)), default=0)
+        for longer in sourced
+    }
     return [
-        candidate
+        (max(candidate[0], priorities.get(compact(transliterate(phrase(candidate))), 0)),
+         *candidate[1:])
+        if candidate[4] is None and candidate[3][0]["kind"] == "product" else candidate
         for candidate in candidates
         if not any(
             len(compact(longer)) > len(compact(phrase(candidate)))
             and compact(longer).startswith(compact(phrase(candidate)))
             for longer in reliable
+        )
+        and not any(
+            len(longer) > len(shorter := compact(transliterate(phrase(candidate))))
+            and longer.startswith(shorter)
+            for longer in sourced
+        )
+        and not (
+            candidate[4] is None and candidate[3][0]["kind"] == "product"
+            and any(len(longer) > len(phrase(candidate)) and _contains(longer, phrase(candidate))
+                    for longer in literal_aliases)
         )
     ]
 
@@ -257,6 +306,29 @@ def _display_identity(text: str) -> str:
     return re.sub(
         r"^(?:операционная система|облачная платформа|программа|по) ", "", normalize(text)
     )
+
+
+def _sourced_year_identity(product: Product, query: str, year: int) -> dict | None:
+    """A complete primary SKU title can retain a historical group identity.
+
+    Group display names can name a later release. Neither a support mention nor
+    a number in licensing/compatibility prose proves the requested identity.
+    """
+    identity = _identity(_display_identity(query))
+    if set(re.findall(r"(?<![\w.])20\d{2}(?![\w.])", query)) != {str(year)}:
+        return None
+    if not identity or not set(identity.split()) <= set(
+        _identity(_display_identity(product.name)).split()
+    ):
+        return None
+    for variant in product.variants:
+        primary = re.split(r"[（(]", variant.name, maxsplit=1)[0].strip()
+        if (
+            set(re.findall(r"(?<![\w.])20\d{2}(?![\w.])", normalize(primary))) == {str(year)}
+            and _identity(_display_identity(primary)) == identity
+        ):
+            return {"sku": variant.sku, "name": primary, "source": "каталог"}
+    return None
 
 
 def _family_suffix(text: str, source: str) -> tuple[str, str] | None:
@@ -416,6 +488,7 @@ def _qualified_families(
     rows: list[dict],
     definitions: dict,
     constraints: dict,
+    raw_query: str,
 ) -> tuple[list, bool]:
     """Keep explicit family labels/year before selecting any shorter identity.
 
@@ -427,11 +500,14 @@ def _qualified_families(
     if any(
         row is None
         and label in {"exact", "normalization"}
-        and _identity(_display_identity(entities[0]["name"])) == _identity(_display_identity(query))
-        and (
-            not constraints.get("year")
-            or str(constraints["year"]) in normalize(entities[0]["name"]).split()
-        )
+        and (entities[0].get("identity_sku") or (
+            _identity(_display_identity(entities[0]["name"]))
+            == _identity(_display_identity(query))
+            and (
+                not constraints.get("year")
+                or str(constraints["year"]) in normalize(entities[0]["name"]).split()
+            )
+        ))
         for _, _, label, entities, row in candidates
         if entities[0]["kind"] == "product"
     ):
@@ -462,16 +538,26 @@ def _qualified_families(
         return candidates, False
     requests = []
     longest_source = 0
+    operator_tail = re.search(r"\b(?:AND|OR)(?:\s+(?:AND|OR))*\s*$", raw_query)
     for row in rows:
-        if row["type"] not in {"alias", "slang"} or not row["target"].startswith("family:"):
+        if row["type"] not in {"alias", "slang"} or not row["target"].startswith(
+            ("family:", "group:")
+        ):
             continue
         source = normalize(row["source"])
         if not (request := _family_suffix(query, source)):
             continue
         tail, correction = request
-        family = row["target"].split(":", 1)[1]
+        group = row["target"].startswith("group:")
+        family = source if group else row["target"].split(":", 1)[1]
+        if group and not any(
+            _family_suffix(entity["name"], source)
+            for entity in _resolve(row, products, definitions)
+        ):
+            # Abbreviations remain explicit aliases, not invented name prefixes.
+            continue
         # OS editions/platform clauses already have their own explicit guard.
-        if _constraints(normalize(family)).get("os"):
+        if not group and _constraints(normalize(family)).get("os"):
             continue
         longest_source = max(longest_source, len(compact(source)))
         # Purchase/platform clauses are already extracted independently. A task
@@ -482,7 +568,11 @@ def _qualified_families(
         )[0]
         qualifier = _family_label(_edition_context_tail(tail, constraints))
         year = constraints.get("year")
+        if group and operator_tail and qualifier == normalize(operator_tail[0]):
+            continue  # Raw uppercase FTS syntax is not a requested plan label.
         if not qualifier and not year:
+            if group:
+                continue
             # A complete specific sourced family (e.g. a named plan) may itself
             # be absent. Keep available complete families at their original tier;
             # shorter generic aliases must not reinterpret their display labels.
@@ -508,8 +598,12 @@ def _qualified_families(
             observed = _family_label(suffix[0])
             if not _qualifier_match(qualifier, observed):
                 continue
-            if year and str(year) not in normalize(entity["name"]).split():
+            if year and str(year) not in normalize(entity["name"]).split() and not (
+                group and constraints.get("edition") and _constraints(normalize(family)).get("os")
+            ):
                 continue
+            # A matched OS edition need not date its group display name. Keep
+            # year in constraints for the existing selected-SKU evaluation.
             qualifier_correction |= not _contains(observed, qualifier)
             entity["matched"] = row["source"]
             entity["requested_identity"] = query
@@ -538,6 +632,72 @@ def _qualified_families(
             label = mechanism(row) if correction == "normalization" else correction
             narrowed.append((100, length, label, entities, row))
     return narrowed, True
+
+
+def _identity_brand_repair(
+    query: str, products: Sequence[Product], rows: list[dict], definitions: dict,
+) -> tuple[str, dict] | None:
+    """Use complete supplied-name proposals to repair only a leading brand.
+
+    The untouched suffix still passes through the ordinary qualification guards.
+    Proposals inside later clauses never rewrite another requested identity.
+    """
+    from search.identity_candidates import candidate_identities
+
+    text = _entity_text(query)
+    # Reuse the existing vocabulary shortlist and source-prefix resolver. The
+    # helper receives those identities rather than scanning the full catalogue.
+    shortlisted = {
+        entity["product_key"]
+        for candidate in _fuzzy(_identity(text), products, rows, definitions)
+        for entity in candidate[3] if entity["kind"] == "product"
+    }
+    aliases = {}
+    for row in rows:
+        if row["type"] not in {"alias", "slang"} or not row["target"].startswith(
+            ("family:", "group:")
+        ) or not _family_suffix(text, normalize(row["source"])):
+            continue
+        for entity in _resolve(row, products, definitions):
+            key = entity["product_key"]
+            shortlisted.add(key)
+            aliases.setdefault(key, []).append(row["source"])
+    identities = [
+        {"product_key": product.product_key, "name": product.name,
+         "aliases": aliases.get(product.product_key, [])}
+        for product in products if product.product_key in shortlisted
+    ]
+    proposals = [
+        proposal for proposal in candidate_identities(text, identities)
+        if all(word in _STOP for word in text[:proposal["start"]].split())
+    ]
+    # A complete unedited identity keeps priority over every typo proposal.
+    if any(
+        not proposal["evidence"]["correction"]
+        and _family_label(text) == _family_label(normalize(proposal["source_name"]))
+        for proposal in proposals
+    ):
+        return None
+    for proposal in proposals:
+        if proposal["mechanism"] != "typo":
+            continue
+        start = proposal["start"]
+        end = text.index(" ", start) if " " in text[start:] else len(text)
+        # Preserve every token after the initial brand, including unknown labels,
+        # years and version syntax. Mechanical script conversion is the helper's.
+        brand = normalize(proposal["source_name"]).split()[0]
+        if query[:end] == text[:end]:
+            corrected = query[:start] + brand + query[end:]
+            proposal["sources"] = [
+                evidence(row) for row in rows
+                if row["type"] in {"alias", "slang"}
+                and row["target"].startswith(("family:", "group:"))
+                and _family_suffix(corrected, normalize(row["source"]))
+                and any(entity.get("product_key") == proposal["product_key"]
+                        for entity in _resolve(row, products, definitions))
+            ]
+            return corrected, proposal
+    return None
 
 
 def _layout_query(
@@ -634,6 +794,8 @@ def _match(query: str, phrase: str) -> tuple[int, str] | None:
 
 def _semantic_member(slug: str, product: Product) -> bool:
     """Require a product identity; raw ancestor labels are not semantic membership."""
+    if slug == "routers":
+        return router_evidence(product)["complete"]
     name = normalize(product.name)
     leaf = normalize(product.category_path[-1]) if product.category_path else ""
     patterns = {
@@ -723,6 +885,7 @@ def _category_members(slug: str, scope: dict, products: Sequence[Product]) -> li
         "servers",
         "notebooks",
         "network-switches",
+        "routers",
         "antivirus",
         "windows-os",
         "office-suites",
@@ -937,7 +1100,7 @@ def understand(
     return result
 
 
-_NEGATION = re.compile(r"\b(?:не|без|not|without)\s+", re.IGNORECASE)
+_NEGATION = re.compile(r"\b(?:(?:не|без|not|without)\s+|кроме(?:\s+|$))", re.IGNORECASE)
 
 
 def is_excluded(product: Product, excluded_entities: list[dict]) -> bool:
@@ -959,8 +1122,26 @@ def is_excluded(product: Product, excluded_entities: list[dict]) -> bool:
 
 def positive_query(query: str, excluded_entities: list[dict]) -> str:
     """Remove exactly resolved negative spans, preserving raw positive syntax."""
+    spans = []
     for entity in excluded_entities:
-        query = query.replace(entity["matched"], " ")
+        span = entity.get("raw_span")
+        if not isinstance(span, dict):
+            continue
+        start, end = span.get("start"), span.get("end")
+        if (type(start) is int and type(end) is int and 0 <= start < end <= len(query)
+                and query[start:end] == entity["matched"]):
+            spans.append((start, end))
+    merged = []
+    for start, end in sorted(spans):
+        if merged and start < merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(end, merged[-1][1]))
+        else:
+            merged.append((start, end))
+    for start, end in reversed(merged):
+        query = query[:start] + " " + query[end:]
+    for entity in excluded_entities:
+        if "raw_span" not in entity:
+            query = query.replace(entity["matched"], " ")
     return query
 
 
@@ -1025,10 +1206,38 @@ def _scoped_negations(query: str, products: Sequence[Product], knowledge_dir: st
             target = (entity["product_key"] if kind == "product" else entity["vendor"]
                       if kind == "vendor" else {"product_keys": entity["product_keys"]})
             add(row["source"], kind, target, evidence(row))
-    exclusions, sources = [], []
-    for marker in markers:
-        tail = query[marker.end():]
-        if re.match(r"(?:только|only)\b", tail, re.IGNORECASE):
+    # A literal word inside a complete sourced name is not query syntax. Check
+    # exact normalized token context only; fuzzy/translit repair cannot protect
+    # (or create) an exclusion marker. This also covers names beginning with кроме.
+    literal_names = [phrase.split() for phrase in vocabulary if "кроме" in phrase.split()]
+    literal_names.extend(normalize(row["source"]).split() for row in rows
+                         if "кроме" in normalize(row["source"]).split()
+                         and _resolve(row, products, definitions))
+
+    def literal_krome(marker):
+        if marker[0].strip().casefold() != "кроме":
+            return False
+        before = normalize(query[:marker.start()]).split()
+        after = normalize(query[marker.end():]).split()
+        for words in literal_names:
+            for position, word in enumerate(words):
+                if word != "кроме":
+                    continue
+                left, right = words[:position], words[position + 1:]
+                if (not left or before[-len(left):] == left) and after[:len(right)] == right:
+                    return True
+        return False
+
+    protected_markers = [marker for marker in markers if literal_krome(marker)]
+    markers = [marker for marker in markers if marker not in protected_markers]
+    exclusions, sources, scoped_spans = [], [], []
+    for number, marker in enumerate(markers):
+        next_marker = markers[number + 1].start() if number + 1 < len(markers) else len(query)
+        tail = query[marker.end():next_marker]
+        if re.match(r"(?:только|only)\b", tail, re.IGNORECASE) or (
+            marker[0].strip().casefold() == "кроме"
+            and re.match(r"(?:того|этого)\b", tail, re.IGNORECASE)
+        ):
             continue
         best = None
         # Catalogue punctuation belongs to the identity too. Resolve complete
@@ -1039,8 +1248,42 @@ def _scoped_negations(query: str, products: Sequence[Product], knowledge_dir: st
             phrase = normalize(clause[:end.end()])
             if phrase in vocabulary:
                 best = (end.end(), vocabulary[phrase])
+        # Polarity does not depend on resolving a catalogue selector. Unknown
+        # negative names and their qualifiers cannot describe the positive item.
+        # Resolve complete known names first so their own punctuation stays intact;
+        # only then find an explicit clause boundary, preserving decimal commas.
+        suffix_start = marker.end() + (best[0] if best else 0)
+        boundary_start = suffix_start
+        if best and query[suffix_start - 1] in ",;":
+            boundary_start -= 1  # A resolved raw span may include its final delimiter.
+        boundary = re.search(
+            r"(?<!\d),|,(?!\d)|[;\n]|\b(?:but|а|но)\b",
+            query[boundary_start:next_marker], re.IGNORECASE,
+        )
+        scope_end = boundary_start + boundary.end() if boundary else next_marker
+        # A following purchase/platform clause constrains the positive request,
+        # even without a delimiter. Complete sourced names above take priority;
+        # their internal purchase-looking words never split the selector. Edition,
+        # version and year alone remain qualifiers of the negative identity.
+        purchase = (
+            rf"\b(?:(?:for|on|under|для|на)\s+)?"
+            rf"(?:{_COUNT}|{_TERM}|{_NEW_LICENSE}|"
+            rf"(?:{_LICENSE_NOUN}\s+)?{_RENEWAL}\b)"
+        )
+        for clause_pattern in (purchase, _PLATFORM_CLAUSE):
+            for clause_match in re.finditer(
+                clause_pattern, query[suffix_start:scope_end], re.IGNORECASE,
+            ):
+                # 'без продления' negates the noun itself, not the purchase;
+                # only a clause following an identity can end its negative scope.
+                if (best or clause_match.start() > 0) and _constraints(
+                    normalize(clause_match[0]), term_query=clause_match[0],
+                ):
+                    scope_end = suffix_start + clause_match.start()
+                    break
+        scoped_spans.append((marker.start(), scope_end))
         if best is None:
-            continue
+            continue  # No fuzzy repair or invented exclusion for unknown names.
         length, selectors = best
         priority = max(item[0] for item in selectors)
         matched = query[marker.start():marker.end() + length]
@@ -1048,11 +1291,19 @@ def _scoped_negations(query: str, products: Sequence[Product], knowledge_dir: st
             if weight != priority:
                 continue
             exclusion = {"kind": kind, "target": target, "matched": matched}
+            if marker[0].strip().casefold() == "кроме" and any(
+                query.startswith(matched, protected.start()) for protected in protected_markers
+            ):
+                # The same bytes can also occur inside a protected literal name.
+                # Retrieval receives the original raw offsets only in this case.
+                exclusion["raw_span"] = {"start": marker.start(), "end": marker.end() + length}
             if exclusion not in exclusions:
                 exclusions.append(exclusion)
             if source and source not in sources:
                 sources.append(source)
-    return positive_query(query, exclusions), exclusions, sources
+    for start, end in reversed(scoped_spans):
+        query = query[:start] + " " + query[end:]
+    return query, exclusions, sources
 
 
 def _understand(
@@ -1061,7 +1312,9 @@ def _understand(
     knowledge_dir: str | Path,
     *,
     allow_layout: bool = True,
+    allow_brand: bool = True,
     preserved_constraints: dict | None = None,
+    term_query: str | None = None,
 ) -> QueryUnderstanding:
     normalized = normalize(query)
     rows = load_knowledge(knowledge_dir) if query.strip() else []
@@ -1069,7 +1322,8 @@ def _understand(
     result = QueryUnderstanding(
         normalized,
         constraints={
-            **_constraints(interpreted, term_query=query), **(preserved_constraints or {}),
+            **_constraints(interpreted, term_query=query if term_query is None else term_query),
+            **(preserved_constraints or {}),
         },
     )
     if interpreted != normalized:
@@ -1089,6 +1343,36 @@ def _understand(
             if previous is None or (previous.get("vendor") and not row.get("vendor")):
                 definitions[row["target"]] = row
     rows = _english_category_terms(rows, definitions)
+    if allow_brand and (repair := _identity_brand_repair(interpreted, products, rows, definitions)):
+        corrected_query, proposal = repair
+        corrected = _understand(
+            corrected_query, products, knowledge_dir, allow_layout=allow_layout,
+            allow_brand=False,
+            term_query=query if term_query is None else term_query,
+            # Raw numeric syntax was parsed before normalization. Recompute OS
+            # identity from the corrected brand while retaining those raw values.
+            preserved_constraints={key: value for key, value in result.constraints.items()
+                                   if key != "os"},
+        )
+        if proposal["source_kind"] == "name" and _family_label(
+            _edition_context_tail(_entity_text(corrected_query), corrected.constraints)
+        ) != _family_label(_edition_context_tail(
+            normalize(proposal["source_name"]), corrected.constraints
+        )):
+            # A full-name span cannot prove a trailing unknown plan or label.
+            corrected.entities = []
+            corrected.intent = "unknown"
+            corrected.constraints["unavailable_identity"] = _unavailable_identity(corrected_query)
+        corrected.normalized = normalized
+        corrected.sources.extend(source for source in proposal["sources"]
+                                 if source not in corrected.sources)
+        corrected.mechanisms = list(dict.fromkeys([*result.mechanisms, "typo",
+                                                   *corrected.mechanisms]))
+        for entity in corrected.entities:
+            if entity.get("product_key") == proposal["product_key"]:
+                entity["mechanism"] = "typo"
+                entity["identity_correction"] = proposal
+        return corrected
     entity_text = _entity_text(interpreted)
     identity = _identity(entity_text)
     edition = result.constraints.get("edition")
@@ -1102,7 +1386,12 @@ def _understand(
         # with purchase qualifiers. Other products still match platform-free text,
         # so an OS requirement does not become a request for the OS itself.
         product_text = normalized if _entity_text(phrase) != phrase else entity_text
-        if match := _match(product_text, phrase):
+        year_identity = (
+            _sourced_year_identity(product, product_text, result.constraints["year"])
+            if result.constraints.get("year") else None
+        )
+        match = (100, "exact") if year_identity else _match(product_text, phrase)
+        if match:
             score, label = match
             if label == "layout" and not allow_layout:
                 continue
@@ -1118,7 +1407,10 @@ def _understand(
                             "kind": "product",
                             "product_key": product.product_key,
                             "name": product.name,
-                            "matched": phrase,
+                            "matched": (
+                                normalize(year_identity["name"]) if year_identity else phrase
+                            ),
+                            **({"identity_sku": year_identity} if year_identity else {}),
                         }
                     ],
                     None,
@@ -1196,7 +1488,7 @@ def _understand(
     # Prefer the most specific exact expression; corrections cannot override exact vocabulary.
     candidates = _prefer_specific(candidates, entity_text, recognized)
     candidates, qualified_family = _qualified_families(
-        candidates, entity_text, products, rows, definitions, result.constraints
+        candidates, entity_text, products, rows, definitions, result.constraints, query
     )
     candidates.sort(key=lambda candidate: (candidate[0], candidate[1]), reverse=True)
     if allow_layout and (not candidates or candidates[0][2] == "layout"):
@@ -1214,6 +1506,7 @@ def _understand(
                 knowledge_dir,
                 allow_layout=False,
                 preserved_constraints=result.constraints,
+                term_query=term_query,
             )
             result.intent = corrected.intent
             result.entities = corrected.entities

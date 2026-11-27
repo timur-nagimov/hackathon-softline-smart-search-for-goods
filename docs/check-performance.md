@@ -178,3 +178,230 @@ were changed, and no external feed/index or worker workspace is needed by this f
 1.26s call     tests/test_deployed_api_root_audit.py::test_a2_wrong_root_or_index_never_uses_cwd_catalogue[empty]
 1.25s call     tests/test_replay_name_sample.py::test_a1_unrelated_cwd_copied_real_index_and_new_observations
 ```
+
+# T-1530: archive verification off the critical path
+
+Hub checks were again timing out at the 600 s limit (T-1509, T-1454, T-1436),
+because the suite grew past the T-1443 budget. This section starts from a current
+main run and changes only check orchestration, shared fixtures and the one
+historical-hash test body. Product code and frozen evaluation data are unchanged.
+
+## Measurement
+
+All runs use the unfiltered acceptance command, `bash scripts/check.sh`, on runner
+R-1001 (macOS arm64, 12 CPUs, 36 GiB RAM, Python 3.15.0, pytest 9.2.0, xdist 3.8.0).
+The runner is shared with other agents, whose concurrent checks change the load.
+The two runs below therefore differ by load as well as by code. The structural
+change is clearest in the archive group's own phases.
+
+The sandbox forbids `ps`, so peak RSS comes from a small libproc sampler. Every
+0.25 s it lists all processes, follows parent links from the measured command to
+all of its recursive descendants, and sums `proc_pidinfo(PROC_PIDTASKINFO)`
+resident sizes. That covers the controller, workers, the background verifier and
+CLI children. As in the T-1443 method, shared pages may be counted more than once
+and a peak shorter than the sampling interval can be missed.
+
+| Measurement | Baseline, main `d8244eb` | After, branch on main `b6e8d23` |
+| --- | ---: | ---: |
+| Collected (`pytest --collect-only -q`) | 6,883 | 7,081 (main `b6e8d23`: 7,075, plus 6 new) |
+| Passed | 6,883 | 7,081 |
+| Pytest duration | 471.69 s | 255.84 s |
+| Command wall time | 472.70 s | 256.65 s |
+| Sampled process-tree peak RSS | 4,052,368 KiB / 3.86 GiB | 5,659,680 KiB / 5.40 GiB |
+| Workers | 3 | 3 |
+| Exit status | 0 | 0 |
+
+Before the merge of main `b6e8d23`, the same change also passed 6,889 tests in
+351.96 s at 4.43 GiB, measured on a more heavily loaded runner.
+On that same load, `bash scripts/check.sh -n 4` passed 6,889 in 290.59 s at
+6,520,320 KiB (6.22 GiB) peak. Three workers remain the default, because AGENTS.md
+documents a three-worker bound; raising it requires a curation change there.
+
+## What took the time
+
+In the baseline, one worker ran the grouped archive unit first. Its
+`verified_review_pair` setup ran the complete `pack.verify`, which took 193.93 s.
+The historical-hash test then took a further 203.33 s: it encoded each complete
+1.3 GB body in pure Python, recompressed one of them, and wrote and compared a
+1.3 GB on-disk cache key. Together with the second consumer (18.40 s), that worker
+was busy for about 415 s, while the other two workers ran everything else.
+Profiling the parts separately on the runner gave: `read_responses` 55-64 s;
+`response_hashes` 51-55 s; each `encode` about 45 s; level-9 compression 8 s.
+Unpickling the snapshot took 9.1 s with cyclic GC and 1.7 s without it.
+
+## Changes
+
+1. **Background verifier.** Under `--dist loadgroup`, the controller gives every
+   worker the path of one private temporary directory. Once collection includes
+   an archive test, the controller starts one child, which runs the unmodified
+   `pack.verify` on the checkout's directory. The child writes the snapshot with
+   the existing per-response pickle format, then atomically publishes the response
+   count. Before starting the child, the controller takes an exclusive `flock` that
+   only the child inherits. The worker's `verified_review_pair` takes a shared lock,
+   so it waits exactly until the child exits, however the child ends. It then
+   serves a fresh-object reader of the published snapshot. If the child failed,
+   both consumers fail in setup and show the child's traceback. The fixture's
+   project-root check still runs first. Plain `pytest`, `-n 0` and other
+   distribution modes keep the in-process verification and its scratch files.
+   At session end, the controller stops a still-running child and removes the
+   directory.
+2. **Archive hold and long-test order.** `RetainedArchiveScheduling` still groups
+   both archive consumers on one worker. While the child runs, the archive unit
+   stays first in the queue but is not handed out unless it is the only unit left;
+   the next request after the child exits receives it. On first assignment, the
+   queue is stably ordered as follows: the archive unit, then `LONG_RUNNING_TESTS`
+   (the measured longest tests, matched by function for parametrized IDs), then
+   collection order. Node IDs and collection are unchanged.
+3. **Streaming historical digests.**
+   `test_original_complete_pair_retains_exact_historical_hashes` keeps its length
+   assertion and both literal hashes. It now obtains them from the verifier's
+   streaming `response_hashes` rather than materializing and recompressing 1.3 GB.
+   A body whose members are the very same objects as an already digested body
+   (the reader preserves identity within each verified pair) reuses that digest,
+   just as `pack.verify` itself reuses the base hashes for an empty delta. New
+   `test_streaming_digests_equal_materialized_encoding_and_archive` proves that
+   streamed digests equal `sha(encode(body))` and `sha(compress(encode(body)))` on
+   a 466-response Unicode payload. That payload spans many 64 KiB chunks and
+   contains string tokens longer than one chunk.
+4. **Cyclic GC paused while decoding.** Verification (child or in-process) and every
+   snapshot read run with `gc.disable()`, restoring the previous state afterwards.
+   The decoded bodies are acyclic, so reference counting frees them as before.
+
+New controls in `tests/test_check_parallelism.py` cover the following: the
+scheduler's order; the hold and its release; holding nothing when the archive is
+the last unit; and not starting a child without collected archive tests. Through
+the real `scripts/check.sh` in a copied project, they also cover these points:
+one controller child verifies exactly once, never on a worker; probes run on all
+three workers during verification; the archive unit is requested only afterwards;
+each consumer reads its own fresh copy; a failing verifier errors both consumers
+with its traceback; and the temporary directory is removed. With the hold
+disabled, the integration control fails.
+
+## Integrity review
+
+`git diff origin/main -- tests` changes three files:
+
+- `tests/conftest.py`: the background verifier, the scheduler order and hold,
+  and the GC pause.
+- `tests/test_check_parallelism.py`: six new tests only. The two existing tests
+  are unchanged.
+- `tests/test_evidence_gzip_portability.py`: the historical test streams its
+  digests (same assertions and literals), and one new control is added.
+
+No test is deleted, skipped, xfailed or deselected, and no node ID changes.
+Collection rises from 7,075 to 7,081. `src/`, `data/eval/` and the retained archive
+bytes are unchanged.
+
+## Remaining slow phases in files this task does not own
+
+From the after run, each phase is listed with its time. These were not edited.
+
+- `tests/test_eval.py`: real fixture CLI round trip 7.41 s; route latency 2.25 s.
+- `tests/test_bench_provenance.py`: isolated semantic dependency 5.35 s; built CLI
+  hashes 1.87 s; JSON-only knowledge 1.80 s.
+- `tests/test_deployed_api_root_audit.py`: external API assets 5.27 s; same-root
+  fallback 4.39 s; three missing-asset cases at 2.63-2.84 s each.
+- `tests/test_recommend_alternative_terms.py`: a3 second archive consumer 4.14 s,
+  mostly the snapshot read.
+- `tests/test_export_quantity_conditions.py`: genuine CLI 3.52 s.
+- `tests/test_agent_llm.py`: stalled DNS deadline, 3.01 s per case. That is
+  wall-clock waiting, not CPU.
+- `tests/test_documentation.py`: pitch queries over HTTP 2.75 s.
+- `tests/test_family_diversity_audit.py`: two setups at 2.28-2.43 s.
+
+The per-file totals at four workers on the loaded runner were 40.3 s for
+`test_deployed_api_root_audit.py`, 34.4 s for `test_understand_fractional_duration.py`,
+26.3 s for `test_api_query_transport.py`, 23.6 s for
+`test_unavailable_identity_retrieval.py` and 23.2 s for `test_cli_index_diagnostics.py`.
+Most remaining time is spread across thousands of short tests rather than a few
+long ones.
+
+### Before: 40 slowest test phases (main `d8244eb`)
+
+```text
+203.33s call     tests/test_evidence_gzip_portability.py::test_original_complete_pair_retains_exact_historical_hashes
+193.93s setup    tests/test_evidence_gzip_portability.py::test_original_complete_pair_retains_exact_historical_hashes
+98.83s call     tests/test_ranking_properties.py::test_all_corpus_and_seeded_random_queries_have_four_honest_cards
+22.79s call     tests/test_optical_range_review_retention.py::test_a1_offline_export_replays_all_corrected_bodies_and_official_metrics
+21.03s call     tests/test_optical_evidence_retention.py::test_original_capture_is_complete_and_byte_exact
+20.93s setup    tests/test_negation_punctuation_retention.py::test_a1_complete_retained_official_evaluations_and_source_controls
+18.40s call     tests/test_recommend_alternative_terms.py::test_a3_review_pair_reconstructs_both_complete_artifacts
+18.04s call     tests/test_genuine_site_evidence.py::test_committed_archive_restores_original_pages_and_real_parser
+10.73s call     tests/test_eval.py::test_real_fixture_cli_twice_with_route_timings_and_report_roundtrip
+7.74s call     tests/test_bench_provenance.py::test_a2_isolated_semantic_dependency_changes
+6.42s call     tests/test_recommend_observation_dates.py::test_real_search_preserves_catalogue_observations[Stimulsoft PDF Forms-group:378725]
+5.88s call     tests/test_deployed_api_root_audit.py::test_a2_same_root_fixture_fallback_is_labelled_and_smoke_exits
+5.57s call     tests/test_export_quantity_conditions.py::test_a1_genuine_cli_quantity_terms_and_complete_payload
+5.51s call     tests/test_deployed_api_root_audit.py::test_a1_external_api_assets_and_sourced_aliases_match_checkout_control
+4.10s setup    tests/test_family_diversity_audit.py::test_a1_laptop_distinctness_has_explicit_source_series
+4.01s call     tests/test_cli_index_diagnostics.py::test_a2_genuine_fixture_outputs[json-file-bench]
+3.97s setup    tests/test_family_diversity_audit.py::test_a1_sixteen_actual_top4_responses_join_original_xml
+3.91s setup    tests/test_rank_version_precision.py::test_genuine_csp_selects_requested_precision_in_memory_and_built_fts[5-True]
+3.91s call     tests/test_audit_report_oracle.py::test_a1_a2_comparison_cli_valid_and_rehashed_denominator_error_preserve_inputs
+3.89s call     tests/test_index_fidelity.py::test_a1_every_genuine_offer_survives_public_build_and_persistence
+3.86s call     tests/test_project_root_boundaries.py::test_a2_explicit_index_bypasses_invalid_default_root[False-bench]
+3.81s call     tests/test_export_session.py::test_a2_bad_sqlite_and_mismatched_catalogue_fail
+3.79s call     tests/test_understand_layout_punctuation.py::test_a2_existing_native_catalog_identity
+3.69s call     tests/test_eval.py::test_route_latency_uses_real_index_lifespan_not_injected_memory_mode
+3.66s call     tests/test_skeleton.py::test_smoke_prints_real_landing_and_api_without_binding_socket
+3.64s setup    tests/test_understand_fractional_duration.py::test_a1_a2_genuine_public_search[http-memory-AnyDesk \u043d\u0430 1,5 \u0433\u043e\u0434\u0430-18-None-group:306539]
+3.59s call     tests/test_recommend_alternative_terms.py::test_a4_genuine_http_and_direct_share_original_interpretation[\u0446\u0448\u0442\u0432\u0449\u0446\u044b 10 \u0430\u0449\u043a 2 \u043d\u0443\u0444\u043a\u044b-24]
+3.54s call     tests/test_unavailable_identity_retrieval.py::test_a1_genuine_absent_identity_survives_retrieval[memory- new license for 7 users on 2 years-microsfot 365 Business Premium]
+3.48s call     tests/test_recommend_purchase_clauses.py::test_incidental_or_negated_search_does_not_create_the_alternative[ABBYY FineReader plugin \u0434\u043b\u044f 10 \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u0435\u0439]
+3.36s call     tests/test_documentation.py::test_pitch_queries_through_real_http
+3.29s call     tests/test_build.py::test_a3_failed_first_publication_can_be_retried
+3.28s call     tests/test_project_root_boundaries.py::test_a2_bench_explicit_relative_knowledge_is_rooted_at_project[knowledge]
+3.27s call     tests/test_project_root_boundaries.py::test_a2_explicit_index_bypasses_invalid_default_root[True-bench]
+3.22s call     tests/test_web_variant_option_labels.py::test_public_search_preserves_the_distinct_offers_behind_colliding_names
+3.14s call     tests/test_deployed_api_root_audit.py::test_a2_missing_asset_returns_404_without_cwd_substitution[style.css-/style.css]
+3.02s call     tests/test_agent_llm.py::test_stalled_dns_obeys_public_deadline[False]
+3.02s call     tests/test_recommend_noninterference.py::test_genuine_returned_card_edits_do_not_change_catalog_or_later_calls[categories]
+3.01s call     tests/test_agent_llm.py::test_stalled_dns_obeys_public_deadline[True]
+3.01s call     tests/test_independent_fetch_publication.py::test_a1_a2_public_fetch_preserves_inputs[truncated-success-1-Premature end of data]
+3.00s call     tests/test_project_root_boundaries.py::test_a1_public_consumers_use_alternate_default_index[bench]
+```
+
+### After: 40 slowest test phases (branch on main `b6e8d23`)
+
+```text
+64.34s call     tests/test_evidence_gzip_portability.py::test_original_complete_pair_retains_exact_historical_hashes
+32.16s call     tests/test_ranking_properties.py::test_all_corpus_and_seeded_random_queries_have_four_honest_cards
+11.12s call     tests/test_optical_range_review_retention.py::test_a1_offline_export_replays_all_corrected_bodies_and_official_metrics
+11.07s call     tests/test_optical_evidence_retention.py::test_original_capture_is_complete_and_byte_exact
+9.81s setup    tests/test_negation_punctuation_retention.py::test_a1_complete_retained_official_evaluations_and_source_controls
+8.55s call     tests/test_genuine_site_evidence.py::test_committed_archive_restores_original_pages_and_real_parser
+7.41s call     tests/test_eval.py::test_real_fixture_cli_twice_with_route_timings_and_report_roundtrip
+5.35s call     tests/test_bench_provenance.py::test_a2_isolated_semantic_dependency_changes
+5.27s call     tests/test_deployed_api_root_audit.py::test_a1_external_api_assets_and_sourced_aliases_match_checkout_control
+4.39s call     tests/test_deployed_api_root_audit.py::test_a2_same_root_fixture_fallback_is_labelled_and_smoke_exits
+4.14s call     tests/test_recommend_alternative_terms.py::test_a3_review_pair_reconstructs_both_complete_artifacts
+3.52s call     tests/test_export_quantity_conditions.py::test_a1_genuine_cli_quantity_terms_and_complete_payload
+3.01s call     tests/test_agent_llm.py::test_stalled_dns_obeys_public_deadline[True]
+3.01s call     tests/test_agent_llm.py::test_stalled_dns_obeys_public_deadline[False]
+2.84s call     tests/test_deployed_api_root_audit.py::test_a2_missing_asset_returns_404_without_cwd_substitution[app.js-/app.js]
+2.75s call     tests/test_documentation.py::test_pitch_queries_through_real_http
+2.70s call     tests/test_deployed_api_root_audit.py::test_a2_missing_asset_returns_404_without_cwd_substitution[style.css-/style.css]
+2.63s call     tests/test_deployed_api_root_audit.py::test_a2_missing_asset_returns_404_without_cwd_substitution[index.html-/]
+2.43s setup    tests/test_family_diversity_audit.py::test_a1_sixteen_actual_top4_responses_join_original_xml
+2.39s call     tests/test_export_session.py::test_a2_bad_sqlite_and_mismatched_catalogue_fail
+2.31s call     tests/test_build.py::test_a3_failed_first_publication_can_be_retried
+2.28s setup    tests/test_family_diversity_audit.py::test_a1_laptop_distinctness_has_explicit_source_series
+2.27s call     tests/test_api_concurrent_isolation.py::test_a1_overlapping_searches_retain_serial_identity_and_sku[edition-term]
+2.25s call     tests/test_eval.py::test_route_latency_uses_real_index_lifespan_not_injected_memory_mode
+2.12s call     tests/test_effect.py::test_cli_on_genuine_fixture_index_is_deterministic
+2.02s setup    tests/test_hardware_optical_measurement_identity.py::test_a1_original_camera_public_search[sqlite-451723]
+1.96s call     tests/test_documentation.py::test_real_fixture_documented_entry_commands
+1.92s call     tests/test_independent_fetch_publication.py::test_a1_a2_public_fetch_preserves_inputs[complete-exit22-22-None]
+1.90s call     tests/test_index_fidelity.py::test_a1_every_genuine_offer_survives_public_build_and_persistence
+1.89s call     tests/test_cli_index_diagnostics.py::test_a2_genuine_fixture_outputs[built-bench]
+1.87s call     tests/test_bench_provenance.py::test_a1_built_fixture_cli_hashes_and_samples
+1.87s call     tests/test_cli_index_diagnostics.py::test_a2_genuine_fixture_outputs[json-directory-bench]
+1.85s call     tests/test_export_session.py::test_a1_cli_matches_assembled_search_and_hashes
+1.80s call     tests/test_bench_provenance.py::test_a2_json_only_and_absent_optional_knowledge
+1.75s call     tests/test_agent_vocabulary.py::test_a1_fixture_cli_determinism_and_counts
+1.71s call     tests/test_independent_fetch_publication.py::test_a1_a2_public_fetch_preserves_inputs[partial-sigterm-143-None]
+1.68s setup    tests/test_deployed_api_root_audit.py::test_a2_wrong_root_or_index_never_uses_cwd_catalogue[missing]
+1.66s call     tests/test_recommend_observation_dates.py::test_real_search_preserves_catalogue_observations[Adobe Acrobat Standard-group:437]
+1.65s call     tests/test_audit_report_oracle.py::test_a1_a2_comparison_cli_valid_and_rehashed_denominator_error_preserve_inputs
+1.62s call     tests/test_index_failure_isolation.py::test_a1_a2_cli_rejects_novel_corruption_and_recovers[category_cycle-Category cycle at]
+```

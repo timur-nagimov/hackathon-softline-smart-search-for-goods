@@ -109,3 +109,88 @@ copies of forum posts or vendor documentation are redistributed.
 Validation entry point: `uv run pytest tests/test_alias_data.py` (offline, no app imports).
 Tests validate this data interface, not runtime ranking or full-feed membership. Consumers must
 verify family resolution, constraint extraction and explanatory ranking through their own entry points.
+
+## Agent catalogue vendor aliases (separate sidecar)
+
+[agent_vendor_aliases.yaml](agent_vendor_aliases.yaml) has its own `schema_version: 1` and
+`entries` list for agent vendor identity matching. This section supplements the register;
+the `aliases.yaml` / `intents.yaml` contract and historical consultation dates above remain unchanged.
+Both rows have `type: alias`, `direction: source_to_target` and
+`evidence_status: catalog_documented`. Here that status records review of the committed
+[fixture](../tests/fixtures/feed_sample.xml), with its existing
+[feed provenance](../tests/fixtures/feed_provenance.json), rather than a fresh website visit
+or independent full-feed verification. The URLs below are the fixture's `vendorUrl` values.
+
+| `id` | `source` → `target` | `source_url` | `product_key` | `sku` |
+| --- | --- | --- | --- | --- |
+| `kaspersky-catalog-vendor` | `Kaspersky` → `vendor:Лаборатория Касперского` | https://store.softline.ru/kaspersky/ | `group:3761` | `503646` |
+| `drweb-catalog-vendor` | `Dr.Web` → `vendor:Доктор Веб` | https://store.softline.ru/drweb/ | `group:4062` | `5314` |
+
+For each row, `catalog_reference: tests/fixtures/feed_sample.xml` and
+`catalog_date: '2026-11-25 14:12'` identify the fixture and its catalogue timestamp, also
+recorded as `source_date` in the provenance JSON. `verified_on: '2026-11-27'` dates the local
+evidence review; `verified_by` is `agent:A-1617 (committed fixture vendor, vendorUrl and product brand review)`.
+It does not update the 2026-11-26 website consultation dates above.
+
+SKU `503646` has raw `vendor` = `«Лаборатория Касперского»` (outer guillemets removed by
+catalogue vendor normalization) and a Kaspersky Small Office Security title. SKU `5314`
+has `vendor` = `Доктор Веб` and a Dr.Web «Малый бизнес» title. These are identity evidence
+references, not instructions to select these particular SKUs for every vendor query.
+The Kaspersky row additionally has `morphological_forms: ['Касперский']`: the core Russian
+lemma corroborates the complete surname token `Касперского` in the canonical vendor.
+This is morphology evidence, not observed customer slang. Each row's `scope` and `note`
+retain the exact catalogue boundary and supporting explanation.
+
+The stored evidence is directed from `source` to `target`; the agent's `vendor_matches`
+helper can compare either complete vendor form within that identity scope. Substrings,
+an arbitrary matching URL, or extra company-name words do not establish another pair:
+`Независимый Касперский Консалтинг` is not this Kaspersky vendor. These records establish
+neither universal legal/product equivalence, current availability, licence entitlement,
+nor equivalence of editions, versions, platforms or SKU conditions. They do not promote
+the separate proposed `каспер` slang entry to verified customer vocabulary.
+
+Read-only verification from the checkout root (offline; checks both pairs, local links,
+fixture hash/rows/dates, documented fields and a non-pair through the real helper):
+
+```bash
+uv run --offline --no-sync python - <<'PY'
+import hashlib
+import json
+import re
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+import yaml
+from search.agent.tools import vendor_matches
+from search.feed import normalize_vendor
+
+register = Path('knowledge/sources.md')
+section = register.read_text().split('## Agent catalogue vendor aliases (separate sidecar)', 1)[1]
+for link in re.findall(r'\]\(([^)]+)\)', section):
+    assert (register.parent / link).is_file(), link
+data = yaml.safe_load(Path('knowledge/agent_vendor_aliases.yaml').read_text())
+provenance = json.loads(Path('tests/fixtures/feed_provenance.json').read_text())
+fixture = Path('tests/fixtures/feed_sample.xml')
+assert hashlib.sha256(fixture.read_bytes()).hexdigest() == provenance['fixture_sha256']
+root = ET.parse(fixture).getroot()
+assert data['schema_version'] == 1 and len(data['entries']) == 2
+for row in data['entries']:
+    offer = root.find(f".//offer[@id='{row['sku']}']")
+    assert offer is not None
+    assert row['target'] == 'vendor:' + normalize_vendor(offer.findtext('vendor'))
+    assert row['source_url'] == offer.findtext('vendorUrl')
+    assert row['product_key'] == 'group:' + offer.get('group_id')
+    assert row['catalog_reference'] == str(fixture)
+    assert row['catalog_date'] == root.get('date') == provenance['source_date']
+    assert row['direction'] == 'source_to_target'
+    assert row['evidence_status'] == 'catalog_documented'
+    for field in ('id', 'source', 'target', 'source_url', 'product_key', 'sku',
+                  'catalog_date', 'verified_on', 'verified_by'):
+        assert row[field] in section, field
+    assert vendor_matches(offer.findtext('vendor'), row['source'])
+    print(row['source'], '->', row['target'], row['sku'], row['catalog_date'])
+assert not vendor_matches('Независимый Касперский Консалтинг', 'Kaspersky')
+assert not vendor_matches('Unknown Vendor', 'Dr.Web', vendor_url='https://store.softline.ru/drweb/')
+print('Local links, provenance, both pairs and non-pair limitations verified')
+PY
+```

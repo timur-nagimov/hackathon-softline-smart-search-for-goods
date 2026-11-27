@@ -1,0 +1,5623 @@
+{
+ "checked_head": "56b558fe6e6c957b0fae273df0c4694f3b0e95c2",
+ "entry_point": "bash scripts/demo.sh",
+ "llm": "none (SEARCH_LLM_* unset)",
+ "screenshots": [
+  {
+   "file": "fixture-agent-01-landing.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "6d2dbae22e2556ebee61f58e14e2f718919d91b065b788e96e914fbcb2bd889f",
+   "profiles": [
+    "Без профиля",
+    "Госсектор / импортозамещение (синтетика)",
+    "Малый бизнес (синтетика)",
+    "Крупная компания (синтетика)"
+   ]
+  },
+  {
+   "file": "fixture-agent-02-empty-submit.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "2e7c847bdafe08c87270cda2f7554c7b084cecf30e05cda26406706bed9b80f9",
+   "status": "Введите товар или опишите задачу."
+  },
+  {
+   "file": "fixture-agent-03-search-notion-enterprise.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "471978d55610167a828a780353c0fec17759da913f4bd77d1f88f22e750019dc",
+   "query": "Notion Enterprise"
+  },
+  {
+   "file": "fixture-agent-04-search-notion-enterprise-на-сер.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "a05b06a1383754f878bd054d105657a1bc9bcaec1853987c248d521ef2daee1d",
+   "query": "Notion Enterprise на сервере"
+  },
+  {
+   "file": "fixture-agent-05-search-нужно-защитить-10-пк-на.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "74502070b3d3d89384561e2b1acb6cff7d237698e4aa6483e953757098ec0356",
+   "query": "нужно защитить 10 ПК на Astra Linux"
+  },
+  {
+   "file": "fixture-agent-06-search-офис-на-10-человек-на-ли.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "05dcf2e25c70959b3cba67d9fc85ebfa9b9cfe3bffb0d92d5286c6ee1d0b8338",
+   "query": "офис на 10 человек на линуксе"
+  },
+  {
+   "file": "fixture-agent-07-search-kaspersky-или-dr-web-для.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "ce34e18e0a8c10144f71e91281d7e4ec81a433bfa654c0ac1066b992a5bcd035",
+   "query": "kaspersky или dr.web для 50 пользователей"
+  },
+  {
+   "file": "fixture-agent-08-search-межсетевой-экран-для-фил.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "fa6b971cc64591bd351b28835ceb0b8aa0e5334d9404f89f62b24eb3b77a1b69",
+   "query": "межсетевой экран для филиала"
+  },
+  {
+   "file": "fixture-agent-09-search-антивирус-кроме-kaspersk.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "5cbbdd8debbc8690be6d22bb03e2e3e35396eab7d01456cda31a17f449452330",
+   "query": "антивирус кроме Kaspersky"
+  },
+  {
+   "file": "fixture-agent-10-search-сервер.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "b98df9b1bfedf6071026a1651abe3c56d9d785e082742a9f5034d769696f529a",
+   "query": "сервер"
+  },
+  {
+   "file": "fixture-agent-11-search-офис-для-коммерческой-ор.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "a3a7258e71eaa6e4cf7fb14bb06059c99ff4cfa77de33eba92e22b2f226013bb",
+   "query": "офис для коммерческой организации на 7 пользователей"
+  },
+  {
+   "file": "fixture-agent-12-search-qwertyzxcv.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "466c0574321f4b49c7dc3efa3863b9a095922d12d57b12b91d9ff9fe456dab87",
+   "query": "qwertyzxcv"
+  },
+  {
+   "file": "fixture-agent-13-search-astra-linux-и-мойофис.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "813fa4fcdf8a500a31b865f0c741f8be748209db976af930ad756db75e95434f",
+   "query": "astra linux и мойофис"
+  },
+  {
+   "file": "fixture-agent-14-search-xxxxxxxxxxxxxxxxxxxxxxxx.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "4dd57372ffb29df0e0620ee7b4c9b9f750f2da013d5ac5ad2f6e26ba63f34357",
+   "query": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "file": "fixture-agent-15-trace-open.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "93afab1658cd073c4489cb772668665b1da5ccbcba8ef4e5cb105d459d75b434",
+   "understood": "{\n  \"query\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "file": "fixture-agent-16-profile-none.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "25bd2af62f6293c21151c59ddc4c4d34d42f56a70fef428f76a3023b81366e8f",
+   "profile": ""
+  },
+  {
+   "file": "fixture-agent-17-profile-gov.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "d6a8e903d50a524adc1d3837ae9c08f3ce0be5780f4b8bc6bd15df9ce0165b5d",
+   "profile": "gov"
+  },
+  {
+   "file": "fixture-agent-18-profile-smb.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "820cae2a666e00e40d145a51a1723cd5ad88f65088bdc330cb04e6aefa2ded55",
+   "profile": "smb"
+  },
+  {
+   "file": "fixture-agent-19-profile-enterprise.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "a7450c1aa645fbfa3f595a246a02ca2a9ac9795e2677d87d17f731a83988c16b",
+   "profile": "enterprise"
+  },
+  {
+   "file": "fixture-agent-20-task-1-questions.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "2e30fcda5e0d63711fa4d099776cbf9670d0c11abc6484e0b720396183a91a71",
+   "query": "Нужна защита для офиса"
+  },
+  {
+   "file": "fixture-agent-21-task-1-answered.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "813f1806fd47fe10cad83da94db5e4ef77703e4410a1e9d79c161fb888a95ccf",
+   "query": "Нужна защита для офиса"
+  },
+  {
+   "file": "fixture-agent-22-task-2-questions.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "9875aaa0eebec6ec91053050838ae1dba42514a31bf688ea5e672e0ba72a19d6",
+   "query": "офис на 10 человек на линуксе"
+  },
+  {
+   "file": "fixture-agent-23-task-2-skipped.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "b3e57214c19cf85858ce985a727b058d3b58c38b2319800227377d3c0013f087",
+   "query": "офис на 10 человек на линуксе"
+  },
+  {
+   "file": "fixture-agent-24-task-3-questions.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "1494b146fe2b120cf91a016ac553df6958a99e3bb7fa2b50c4fd08e2c0585d6d",
+   "query": "нужно резервное копирование для филиала"
+  },
+  {
+   "file": "fixture-agent-25-task-3-skipped.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "4c1a66a373c4a5877aa0ca9f46b8c50c9a735d61981edba2eb5e58a9e927eb16",
+   "query": "нужно резервное копирование для филиала"
+  },
+  {
+   "file": "fixture-agent-26-task-4-questions.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "6b34ac0c9537bdd852455e9fe96618ef3c506e6797f46a28de5f36d66df3a9db",
+   "query": "рецепт торта"
+  },
+  {
+   "file": "fixture-agent-27-mobile-after-task.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "b18311a4a665b169c70e42f94d5123926d5bc0d56ffb16cdecf746cc0e6ba66d"
+  },
+  {
+   "file": "fixture-agent-28-business-link.jpg",
+   "url": "/agent/business",
+   "horizontal_overflow": false,
+   "sha256": "46f447c3be09168db8e20b84f66cbeb25436cb5e5c4c98dc4c1474aa7e2d955c",
+   "status": 503,
+   "body": "Business agents unavailable\n\nNo events log configured.\n\nRecord local schema-v1 JSONL with search.events.build_event and search.events.append_event, then configure events_path in build_business_router. Use context.source='observed_demo' for manual demo observations; label synthetic records 'fixture' "
+  }
+ ],
+ "runs": [
+  {
+   "mode": "search",
+   "query": "Notion Enterprise",
+   "http_status": 200,
+   "status": "Подборка готова: 0 семейств.",
+   "cards": [],
+   "bundle": [],
+   "questions": [],
+   "trace": "",
+   "rejected": 12
+  },
+  {
+   "mode": "search",
+   "query": "Notion Enterprise на сервере",
+   "http_status": 200,
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "Сервер INFERIT RS108 R1G2D24/2x4216/2x16GB/2x240GB/9361-8i/2x800W",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Точное",
+     "title": "Сервер INFERIT RS108 R1G3D32/2x4314/2x16GB/2x1TB/9361-8i/4x1GbE/2x1200W",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Сервер INFERIT RS110 R1G2D24/2x4216/4x32GB/2x960GB/6x1.8ТB/9361-8i/2x800W",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Rack-сервер DEPO Storm 3470U1A",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [],
+   "trace": "",
+   "rejected": 18
+  },
+  {
+   "mode": "search",
+   "query": "нужно защитить 10 ПК на Astra Linux",
+   "http_status": 200,
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Допродажа",
+     "title": "Astra Linux Special Edition",
+     "checks": [
+      "Устройства: нужно проверить",
+      "ОС: подтверждено",
+      "Редакция: подтверждено",
+      "Тип лицензии: подтверждено"
+     ]
+    },
+    {
+     "role": "Допродажа",
+     "title": "Программа КриптоПро CSP 5.0",
+     "checks": [
+      "Устройства: нужно проверить",
+      "ОС: подтверждено",
+      "Версия: подтверждено",
+      "Тип лицензии: подтверждено"
+     ]
+    },
+    {
+     "role": "Допродажа",
+     "title": "RuDesktop",
+     "checks": [
+      "Устройства: нужно проверить",
+      "ОС: нужно проверить",
+      "Тип лицензии: нужно проверить"
+     ]
+    },
+    {
+     "role": "Допродажа",
+     "title": "МойОфис Стандартный 3",
+     "checks": [
+      "Устройства: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    }
+   ],
+   "bundle": [
+    "Astra Linux Special Edition",
+    "Программа КриптоПро CSP 5.0",
+    "RuDesktop"
+   ],
+   "questions": [],
+   "trace": "",
+   "rejected": 11
+  },
+  {
+   "mode": "search",
+   "query": "офис на 10 человек на линуксе",
+   "http_status": 200,
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Аналог",
+     "title": "«Р7-Офис» для высших образовательных учреждений",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "«Р7-Офис» для юридических лиц",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Microsoft Office Standard 2019",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Microsoft Office Professional Plus 2021",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    }
+   ],
+   "bundle": [
+    "Astra Linux Special Edition",
+    "Программа КриптоПро CSP 5.0",
+    "RuDesktop"
+   ],
+   "questions": [],
+   "trace": "",
+   "rejected": 1
+  },
+  {
+   "mode": "search",
+   "query": "kaspersky или dr.web для 50 пользователей",
+   "http_status": 200,
+   "status": "Подборка готова: 0 семейств.",
+   "cards": [],
+   "bundle": [],
+   "questions": [],
+   "trace": "",
+   "rejected": 12
+  },
+  {
+   "mode": "search",
+   "query": "межсетевой экран для филиала",
+   "http_status": 200,
+   "status": "Подборка готова: 2 семейств.",
+   "cards": [
+    {
+     "role": "Аналог",
+     "title": "Traffic Inspector Anti-Spam powered by Kaspersky",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Traffic Inspector Anti-Virus powered by Kaspersky",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [],
+   "trace": "",
+   "rejected": 11
+  },
+  {
+   "mode": "search",
+   "query": "антивирус кроме Kaspersky",
+   "http_status": 200,
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "MaxPatrol Endpoint Protection Platform",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Точное",
+     "title": "Dr.Web Mobile Security Suite",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Dr.Web Security Space",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Dr.Web Katana",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [],
+   "trace": "",
+   "rejected": 6
+  },
+  {
+   "mode": "search",
+   "query": "сервер",
+   "http_status": 200,
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "Сервер INFERIT RS108 R1G2D24/2x4216/2x16GB/2x240GB/9361-8i/2x800W",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Точное",
+     "title": "Сервер INFERIT RS108 R1G3D32/2x4314/2x16GB/2x1TB/9361-8i/4x1GbE/2x1200W",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Сервер INFERIT RS110 R1G2D24/2x4216/4x32GB/2x960GB/6x1.8ТB/9361-8i/2x800W",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Rack-сервер DEPO Storm 3470U1A",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [],
+   "trace": "",
+   "rejected": 2
+  },
+  {
+   "mode": "search",
+   "query": "офис для коммерческой организации на 7 пользователей",
+   "http_status": 200,
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "Microsoft Office 2024 для дома и учёбы",
+     "checks": [
+      "Пользователи: нужно проверить"
+     ]
+    },
+    {
+     "role": "Точное",
+     "title": "Microsoft Office 2024 для дома и бизнеса",
+     "checks": [
+      "Пользователи: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "«Р7-Офис» для высших образовательных учреждений",
+     "checks": [
+      "Пользователи: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "«Р7-Офис» для юридических лиц",
+     "checks": [
+      "Пользователи: нужно проверить"
+     ]
+    }
+   ],
+   "bundle": [
+    "Astra Linux Special Edition",
+    "Программа КриптоПро CSP 5.0",
+    "RuDesktop"
+   ],
+   "questions": [],
+   "trace": "",
+   "rejected": 1
+  },
+  {
+   "mode": "search",
+   "query": "qwertyzxcv",
+   "http_status": 200,
+   "status": "Подборка готова: 0 семейств.",
+   "cards": [],
+   "bundle": [],
+   "questions": [],
+   "trace": "",
+   "rejected": 1
+  },
+  {
+   "mode": "search",
+   "query": "astra linux и мойофис",
+   "http_status": 200,
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Допродажа",
+     "title": "Astra Linux Special Edition",
+     "checks": [
+      "ОС: подтверждено",
+      "Редакция: подтверждено",
+      "Тип лицензии: подтверждено"
+     ]
+    },
+    {
+     "role": "Допродажа",
+     "title": "Программа КриптоПро CSP 5.0",
+     "checks": [
+      "ОС: подтверждено",
+      "Версия: подтверждено",
+      "Тип лицензии: подтверждено"
+     ]
+    },
+    {
+     "role": "Допродажа",
+     "title": "RuDesktop",
+     "checks": [
+      "ОС: нужно проверить",
+      "Тип лицензии: нужно проверить"
+     ]
+    },
+    {
+     "role": "Допродажа",
+     "title": "МойОфис Стандартный 3",
+     "checks": [
+      "ОС: нужно проверить"
+     ]
+    }
+   ],
+   "bundle": [
+    "Astra Linux Special Edition",
+    "Программа КриптоПро CSP 5.0",
+    "RuDesktop"
+   ],
+   "questions": [],
+   "trace": "",
+   "rejected": 18
+  },
+  {
+   "mode": "search",
+   "query": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "http_status": 200,
+   "status": "Подборка готова: 0 семейств.",
+   "cards": [],
+   "bundle": [],
+   "questions": [],
+   "trace": "",
+   "rejected": 1
+  },
+  {
+   "mode": "search",
+   "query": "антивирус",
+   "profile": "",
+   "http_status": 200,
+   "profile_note": "Профили — допущения для демонстрации, не история клиента.",
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "Kaspersky Small Office Security",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Точное",
+     "title": "MaxPatrol Endpoint Protection Platform",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Kaspersky Security для Microsoft Office 365",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Dr.Web Mobile Security Suite",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [],
+   "trace": "Быстрый путь Нет Раунды 1 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 17,2 мс",
+   "rejected": 1
+  },
+  {
+   "mode": "search",
+   "query": "антивирус",
+   "profile": "gov",
+   "http_status": 200,
+   "profile_note": "Синтетический B2B-профиль: российское ПО и ОС; реестр и ФСТЭК только по свидетельствам кандидата.",
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "Kaspersky Small Office Security",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Точное",
+     "title": "Kaspersky Security для Microsoft Office 365",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Dr.Web Mobile Security Suite",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Dr.Web Security Space",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [],
+   "trace": "Быстрый путь Нет Раунды 1 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 25,3 мс",
+   "rejected": 1
+  },
+  {
+   "mode": "search",
+   "query": "антивирус",
+   "profile": "smb",
+   "http_status": 200,
+   "profile_note": "Синтетический B2B-профиль: 5–25 пользователей, ограниченный бюджет, простые лицензии.",
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "Kaspersky Small Office Security",
+     "checks": [
+      "Пользователи: подтверждено"
+     ]
+    },
+    {
+     "role": "Точное",
+     "title": "Dr.Web Katana",
+     "checks": [
+      "Пользователи: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "MaxPatrol Endpoint Protection Platform",
+     "checks": [
+      "Пользователи: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Dr.Web Enterprise Security Suite",
+     "checks": [
+      "Пользователи: нужно проверить"
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [],
+   "trace": "Быстрый путь Нет Раунды 1 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 49,3 мс",
+   "rejected": 2
+  },
+  {
+   "mode": "search",
+   "query": "антивирус",
+   "profile": "enterprise",
+   "http_status": 200,
+   "profile_note": "Синтетический B2B-профиль: много пользователей, серверные и корпоративные редакции, поддержка.",
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "Dr.Web Enterprise Security Suite",
+     "checks": [
+      "Пользователи: нужно проверить"
+     ]
+    },
+    {
+     "role": "Точное",
+     "title": "Kaspersky Small Office Security",
+     "checks": [
+      "Пользователи: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "MaxPatrol Endpoint Protection Platform",
+     "checks": [
+      "Пользователи: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Kaspersky Security для Microsoft Office 365",
+     "checks": [
+      "Пользователи: нужно проверить"
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [],
+   "trace": "Быстрый путь Нет Раунды 1 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 46,8 мс",
+   "rejected": 2
+  },
+  {
+   "mode": "task",
+   "query": "Нужна защита для офиса",
+   "http_status": 200,
+   "status": "Предварительная подборка готова. Уточните условия.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "Microsoft 365 Family (для семьи)",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Точное",
+     "title": "Microsoft Office 2024 для дома и бизнеса",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Microsoft 365 Personal (Персональный)",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Microsoft Office 2024 для дома и учёбы",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [
+    "Для какой операционной системы нужно решение?",
+    "Сколько пользователей нужно обеспечить лицензиями?"
+   ],
+   "trace": "Быстрый путь Нет Раунды 1 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 38,5 мс",
+   "rejected": 1
+  },
+  {
+   "mode": "task-answered",
+   "query": "Нужна защита для офиса",
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "Microsoft Office 2024 для дома и бизнеса",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: подтверждено"
+     ]
+    },
+    {
+     "role": "Точное",
+     "title": "Microsoft Office 2024 для дома и учёбы",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: подтверждено"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "МойОфис Стандартный. Сертифицированный",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: подтверждено"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Microsoft Office Standard 2019",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    }
+   ],
+   "bundle": [
+    "Microsoft Windows 11 Pro (Профессиональная)",
+    "Microsoft Office 2024 для дома и бизнеса",
+    "Kaspersky Small Office Security",
+    "Кибер Бэкап Стандартная редакция"
+   ],
+   "questions": [],
+   "trace": "Быстрый путь Нет Раунды 1 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 79,9 мс",
+   "rejected": 2
+  },
+  {
+   "mode": "task",
+   "query": "офис на 10 человек на линуксе",
+   "http_status": 200,
+   "status": "Предварительная подборка готова. Уточните условия.",
+   "cards": [
+    {
+     "role": "Аналог",
+     "title": "«Р7-Офис» для высших образовательных учреждений",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "«Р7-Офис» для юридических лиц",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Microsoft Office Standard 2019",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Microsoft Office Professional Plus 2021",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    }
+   ],
+   "bundle": [
+    "Astra Linux Special Edition",
+    "Программа КриптоПро CSP 5.0",
+    "RuDesktop"
+   ],
+   "questions": [
+    "Каков максимальный бюджет в рублях?"
+   ],
+   "trace": "Быстрый путь Нет Раунды 1 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 72,9 мс",
+   "rejected": 1
+  },
+  {
+   "mode": "task-skipped",
+   "query": "офис на 10 человек на линуксе",
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Аналог",
+     "title": "«Р7-Офис» для высших образовательных учреждений",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "«Р7-Офис» для юридических лиц",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Microsoft Office Standard 2019",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Microsoft Office Professional Plus 2021",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    }
+   ],
+   "bundle": [
+    "Astra Linux Special Edition",
+    "Программа КриптоПро CSP 5.0",
+    "RuDesktop"
+   ],
+   "questions": [],
+   "trace": "Быстрый путь Нет Раунды 1 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 70,5 мс",
+   "rejected": 1
+  },
+  {
+   "mode": "task",
+   "query": "нужно резервное копирование для филиала",
+   "http_status": 200,
+   "status": "Предварительная подборка готова. Уточните условия.",
+   "cards": [
+    {
+     "role": "Аналог",
+     "title": "Кибер Бэкап Стандартная редакция",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Кибер Бэкап Расширенная редакция",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Кибер Бэкап Облачный",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Кибер Бэкап Старт",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    }
+   ],
+   "bundle": [
+    "Кибер Бэкап Стандартная редакция",
+    "Кибер Хранилище"
+   ],
+   "questions": [
+    "Для какой операционной системы нужно решение?",
+    "Сколько пользователей нужно обеспечить лицензиями?"
+   ],
+   "trace": "Быстрый путь Нет Раунды 1 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 91,1 мс",
+   "rejected": 7
+  },
+  {
+   "mode": "task-skipped",
+   "query": "нужно резервное копирование для филиала",
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Аналог",
+     "title": "Кибер Бэкап Стандартная редакция",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Кибер Бэкап Расширенная редакция",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Кибер Бэкап Облачный",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Кибер Бэкап Старт",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    }
+   ],
+   "bundle": [
+    "Кибер Бэкап Стандартная редакция",
+    "Кибер Хранилище"
+   ],
+   "questions": [],
+   "trace": "Быстрый путь Нет Раунды 1 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 91,9 мс",
+   "rejected": 7
+  },
+  {
+   "mode": "task",
+   "query": "рецепт торта",
+   "http_status": 200,
+   "status": "Подборка готова: 0 семейств.",
+   "cards": [],
+   "bundle": [],
+   "questions": [],
+   "trace": "Быстрый путь Нет Раунды 0 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 9,6 мс",
+   "rejected": 1
+  }
+ ],
+ "page_errors": [],
+ "responses": [
+  {
+   "path": "/agent/search",
+   "query": "Notion Enterprise",
+   "body": {
+    "query": "Notion Enterprise",
+    "profile": null,
+    "cards": [],
+    "bundle": [],
+    "clarifying_questions": [],
+    "trace": {
+     "understood": {
+      "query": "Notion Enterprise",
+      "intent": "task",
+      "kind": null,
+      "category": null,
+      "vendors_include": [],
+      "vendors_exclude": [],
+      "family": null,
+      "edition": null,
+      "version": null,
+      "constraints": {
+       "users": null,
+       "devices": null,
+       "duration_months": null,
+       "os": null,
+       "license_type": null,
+       "budget_rub": null
+      },
+      "segment": null,
+      "search_queries": [
+       "Notion Enterprise"
+      ],
+      "source": "rules_fallback",
+      "confidence": 0.2
+     },
+     "fast_path": false,
+     "rounds": 2,
+     "tool_calls": [
+      {
+       "tool": "search_catalog",
+       "args": {
+        "query": "Notion Enterprise",
+        "filters": {},
+        "limit": 12,
+        "alternatives": {
+         "absent": [
+          "Notion Enterprise"
+         ],
+         "need": null,
+         "alternatives": 0,
+         "context": [],
+         "context_removed": 0,
+         "hardware_removed": 0,
+         "note": "«Notion Enterprise» в каталоге нет."
+        }
+       },
+       "result_count": 12,
+       "latency_ms": 108.15354199439753
+      },
+      {
+       "tool": "verify",
+       "args": {
+        "candidates": 12,
+        "judge": false
+       },
+       "result_count": 0,
+       "latency_ms": 0.9906670020427555
+      },
+      {
+       "tool": "build_bundle",
+       "args": {
+        "anchor_keys": [],
+        "limit": 5
+       },
+       "result_count": 0,
+       "latency_ms": 8.186749997548759
+      },
+      {
+       "tool": "search_catalog",
+       "args": {
+        "query": "Notion",
+        "filters": {},
+        "limit": 12,
+        "alternatives": {
+         "absent": [
+          "Notion"
+         ],
+         "need": null,
+         "alternatives": 0,
+         "context": [],
+         "context_removed": 0,
+         "hardware_removed": 0,
+         "note": "«Notion» в каталоге нет."
+        }
+       },
+       "result_count": 12,
+       "latency_ms": 67.61354199261405
+      }
+     ],
+     "rejected": [
+      {
+       "product_key": "group:121231",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:123659",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:124091",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:165034",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:165644",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:16940",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:17067",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:17104",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:171992",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:173614",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:173615",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:173707",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      }
+     ],
+     "llm_calls": 0,
+     "prompt_tokens": 0,
+     "completion_tokens": 0,
+     "cost_rub": 0.0,
+     "cache_hits": 0,
+     "latency_ms": 199.2142499948386,
+     "notes": [
+      "LLM не подключена: запрос разобран правилами",
+      "Готовый комплект под эту задачу не собран: нет подходящего шаблона.",
+      "Раунд 2: найдено меньше 4 разных семейств, расширенные запросы ['Notion'] (новых кандидатов: 0).",
+      "Подходящих товаров не найдено: лучше пустая выдача, чем неподходящие карточки. Уточните запрос: назовите товар, категорию или задачу, например «антивирус для Astra Linux на 10 ПК» или «Kaspersky Small Office Security».",
+      "Режим провайдера: правила / offline.",
+      "Стоимость в trace.cost_rub — инкрементальная стоимость вызовов по настроенному тарифу, не фактический счёт. Кэш/replay = 0 ₽ даже с токенами; это не означает бесплатный live inference."
+     ]
+    }
+   }
+  },
+  {
+   "path": "/agent/search",
+   "query": "Notion Enterprise на сервере",
+   "body": {
+    "query": "Notion Enterprise на сервере",
+    "profile": null,
+    "cards": [
+     {
+      "product_key": "url:https://store.softline.ru/inferit/ifs-00908-542027/",
+      "role": "exact",
+      "title": "Сервер INFERIT RS108 R1G2D24/2x4216/2x16GB/2x240GB/9361-8i/2x800W",
+      "selected_sku": "542027",
+      "price": "1100488",
+      "url": "https://store.softline.ru/inferit/ifs-00908-542027/",
+      "reasons": [
+       "Совпадение по семейству или категории запроса."
+      ],
+      "checks": {}
+     },
+     {
+      "product_key": "url:https://store.softline.ru/inferit/ifs-00886-542031/",
+      "role": "exact",
+      "title": "Сервер INFERIT RS108 R1G3D32/2x4314/2x16GB/2x1TB/9361-8i/4x1GbE/2x1200W",
+      "selected_sku": "542031",
+      "price": "1408450",
+      "url": "https://store.softline.ru/inferit/ifs-00886-542031/",
+      "reasons": [
+       "Совпадение по семейству или категории запроса."
+      ],
+      "checks": {}
+     },
+     {
+      "product_key": "url:https://store.softline.ru/inferit/ifs-00911-542028/",
+      "role": "analog",
+      "title": "Сервер INFERIT RS110 R1G2D24/2x4216/4x32GB/2x960GB/6x1.8ТB/9361-8i/2x800W",
+      "selected_sku": "542028",
+      "price": "1642757",
+      "url": "https://store.softline.ru/inferit/ifs-00911-542028/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи."
+      ],
+      "checks": {}
+     },
+     {
+      "product_key": "url:https://store.softline.ru/depo/depo-storm-3470u1a-528223/",
+      "role": "analog",
+      "title": "Rack-сервер DEPO Storm 3470U1A",
+      "selected_sku": "528223",
+      "price": "1649850",
+      "url": "https://store.softline.ru/depo/depo-storm-3470u1a-528223/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи."
+      ],
+      "checks": {}
+     }
+    ],
+    "bundle": [],
+    "clarifying_questions": [],
+    "trace": {
+     "understood": {
+      "query": "Notion Enterprise на сервере",
+      "intent": "category",
+      "kind": "hardware",
+      "category": "сервер",
+      "vendors_include": [],
+      "vendors_exclude": [],
+      "family": null,
+      "edition": null,
+      "version": null,
+      "constraints": {
+       "users": null,
+       "devices": null,
+       "duration_months": null,
+       "os": null,
+       "license_type": null,
+       "budget_rub": null
+      },
+      "segment": null,
+      "search_queries": [
+       "Notion Enterprise на сервере"
+      ],
+      "source": "rules_fallback",
+      "confidence": 0.5
+     },
+     "fast_path": false,
+     "rounds": 2,
+     "tool_calls": [
+      {
+       "tool": "search_catalog",
+       "args": {
+        "query": "Notion Enterprise на сервере",
+        "filters": {},
+        "limit": 12,
+        "alternatives": {
+         "absent": [
+          "Notion Enterprise"
+         ],
+         "need": null,
+         "alternatives": 0,
+         "context": [
+          "на сервере"
+         ],
+         "context_removed": 12,
+         "hardware_removed": 0,
+         "note": "«Notion Enterprise» в каталоге нет; «на сервере» — условие запроса, а не запрошенный товар; найденное по ним не предлагается: 12."
+        }
+       },
+       "result_count": 12,
+       "latency_ms": 8.14820900268387
+      },
+      {
+       "tool": "verify",
+       "args": {
+        "candidates": 12,
+        "judge": false
+       },
+       "result_count": 0,
+       "latency_ms": 1.6380839952034876
+      },
+      {
+       "tool": "search_catalog",
+       "args": {
+        "query": "Notion Enterprise",
+        "filters": {},
+        "limit": 12,
+        "alternatives": {
+         "absent": [
+          "Notion Enterprise"
+         ],
+         "need": null,
+         "alternatives": 0,
+         "context": [],
+         "context_removed": 0,
+         "hardware_removed": 0,
+         "note": "«Notion Enterprise» в каталоге нет."
+        }
+       },
+       "result_count": 12,
+       "latency_ms": 61.536833003629
+      },
+      {
+       "tool": "search_catalog",
+       "args": {
+        "query": "сервер",
+        "filters": {},
+        "limit": 12
+       },
+       "result_count": 12,
+       "latency_ms": 8.624792011687532
+      },
+      {
+       "tool": "verify",
+       "args": {
+        "candidates": 28,
+        "judge": false
+       },
+       "result_count": 4,
+       "latency_ms": 1.6275840025627986
+      }
+     ],
+     "rejected": [
+      {
+       "product_key": "url:https://store.softline.ru/depo/1040c2x-op-n3060-4gb3sl1-1dt240-cc-4glan-bkt-car1s-531625/",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "url:https://store.softline.ru/depo/3470z1a-4-467610/",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "url:https://store.softline.ru/inferit/ifs-00909-542026/",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "url:https://store.softline.ru/inferit/ifs-00910-542030/",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:121231",
+       "reason_code": "irrelevant",
+       "reason": "Тип товара не соответствует типу, указанному в задаче."
+      },
+      {
+       "product_key": "group:123659",
+       "reason_code": "irrelevant",
+       "reason": "Тип товара не соответствует типу, указанному в задаче."
+      },
+      {
+       "product_key": "url:https://store.softline.ru/inferit/ifs-00912-542029/",
+       "reason_code": "duplicate_family",
+       "reason": "Другая конфигурация уже выбранного семейства."
+      },
+      {
+       "product_key": "group:124091",
+       "reason_code": "irrelevant",
+       "reason": "Тип товара не соответствует типу, указанному в задаче."
+      },
+      {
+       "product_key": "group:165034",
+       "reason_code": "irrelevant",
+       "reason": "Тип товара не соответствует типу, указанному в задаче."
+      },
+      {
+       "product_key": "url:https://store.softline.ru/inferit/ifs-00888-542032/",
+       "reason_code": "duplicate_family",
+       "reason": "Другая конфигурация уже выбранного семейства."
+      },
+      {
+       "product_key": "group:165644",
+       "reason_code": "irrelevant",
+       "reason": "Тип товара не соответствует типу, указанному в задаче."
+      },
+      {
+       "product_key": "group:16940",
+       "reason_code": "irrelevant",
+       "reason": "Тип товара не соответствует типу, указанному в задаче."
+      },
+      {
+       "product_key": "group:17067",
+       "reason_code": "irrelevant",
+       "reason": "Тип товара не соответствует типу, указанному в задаче."
+      },
+      {
+       "product_key": "group:17104",
+       "reason_code": "irrelevant",
+       "reason": "Тип товара не соответствует типу, указанному в задаче."
+      },
+      {
+       "product_key": "group:171992",
+       "reason_code": "irrelevant",
+       "reason": "Тип товара не соответствует типу, указанному в задаче."
+      },
+      {
+       "product_key": "group:173614",
+       "reason_code": "irrelevant",
+       "reason": "Тип товара не соответствует типу, указанному в задаче."
+      },
+      {
+       "product_key": "group:173615",
+       "reason_code": "irrelevant",
+       "reason": "Тип товара не соответствует типу, указанному в задаче."
+      },
+      {
+       "product_key": "group:173707",
+       "reason_code": "irrelevant",
+       "reason": "Тип товара не соответствует типу, указанному в задаче."
+      }
+     ],
+     "llm_calls": 0,
+     "prompt_tokens": 0,
+     "completion_tokens": 0,
+     "cost_rub": 0.0,
+     "cache_hits": 0,
+     "latency_ms": 91.20137499121483,
+     "notes": [
+      "LLM не подключена: запрос разобран правилами",
+      "Раунд 2: найдено меньше 4 разных семейств, расширенные запросы ['Notion Enterprise', 'сервер'] (новых кандидатов: 24).",
+      "Режим провайдера: правила / offline.",
+      "Стоимость в trace.cost_rub — инкрементальная стоимость вызовов по настроенному тарифу, не фактический счёт. Кэш/replay = 0 ₽ даже с токенами; это не означает бесплатный live inference."
+     ]
+    }
+   }
+  },
+  {
+   "path": "/agent/search",
+   "query": "нужно защитить 10 ПК на Astra Linux",
+   "body": {
+    "query": "нужно защитить 10 ПК на Astra Linux",
+    "profile": null,
+    "cards": [
+     {
+      "product_key": "group:121231",
+      "role": "upsell",
+      "title": "Astra Linux Special Edition",
+      "selected_sku": "517989",
+      "price": "5100",
+      "url": "https://store.softline.ru/astralinux/os2200x8618digsktws02-bs12msp-517989/",
+      "reasons": [
+       "Может понадобиться для задачи; совместимость требует проверки.",
+       "Не проверены условия: число устройств.",
+       "Из готового комплекта: Astra Linux — основа рабочего места, для которого подбираются приложения."
+      ],
+      "checks": {
+       "devices": "unknown",
+       "os": "match",
+       "edition": "match",
+       "license_type": "match"
+      }
+     },
+     {
+      "product_key": "group:22268",
+      "role": "upsell",
+      "title": "Программа КриптоПро CSP 5.0",
+      "selected_sku": "458217",
+      "price": "7500",
+      "url": "https://store.softline.ru/kripto-pro/-458217/",
+      "reasons": [
+       "Может понадобиться для задачи; совместимость требует проверки.",
+       "Не проверены условия: число устройств.",
+       "Из готового комплекта: Если рабочему месту нужна электронная подпись, отдельно рассмотрите криптографическую защиту КриптоПро CSP."
+      ],
+      "checks": {
+       "devices": "unknown",
+       "os": "match",
+       "version": "match",
+       "license_type": "match"
+      }
+     },
+     {
+      "product_key": "group:360667",
+      "role": "upsell",
+      "title": "RuDesktop",
+      "selected_sku": "487234",
+      "price": "14000",
+      "url": "https://store.softline.ru/peredovietechnologii/lrd2501-487234/",
+      "reasons": [
+       "Может понадобиться для задачи; совместимость требует проверки.",
+       "Не проверены условия: число устройств, операционная система, новая лицензия или продление.",
+       "Совместимость с Astra Linux не подтверждена; совместимость требует проверки.",
+       "Из готового комплекта: RuDesktop — кандидат для удаленной поддержки рабочего места."
+      ],
+      "checks": {
+       "devices": "unknown",
+       "os": "unknown",
+       "license_type": "unknown"
+      }
+     },
+     {
+      "product_key": "group:344604",
+      "role": "upsell",
+      "title": "МойОфис Стандартный 3",
+      "selected_sku": "420216",
+      "price": null,
+      "url": "https://store.softline.ru/ncloudtech/x3-std-nb-lnl-a-420216/",
+      "reasons": [
+       "Может понадобиться для задачи; совместимость требует проверки.",
+       "Не проверены условия: число устройств, операционная система.",
+       "Совместимость с Astra Linux не подтверждена; совместимость требует проверки."
+      ],
+      "checks": {
+       "devices": "unknown",
+       "os": "unknown"
+      }
+     }
+    ],
+    "bundle": [
+     {
+      "product_key": "group:121231",
+      "title": "Astra Linux Special Edition",
+      "role": "основа",
+      "why_together": "Astra Linux — основа рабочего места, для которого подбираются приложения.",
+      "source": "https://astralinux.ru/os/astra-linux-desktop/",
+      "date": "2026-11-26",
+      "selected_sku": "517989",
+      "price": 5100,
+      "url": "https://store.softline.ru/astralinux/os2200x8618digsktws02-bs12msp-517989/",
+      "badges": [
+       {
+        "label": "Акция",
+        "source": "https://store.softline.ru/astralinux/os2200x8618digsktws02-bs12msp-517989/",
+        "date": "2026-11-25",
+        "conditions": {
+         "sku": "517989",
+         "price": 5100,
+         "oldprice": 6150
+        },
+        "evidence_status": "feed"
+       }
+      ],
+      "checks": {
+       "devices": "unknown",
+       "os": "match",
+       "edition": "match",
+       "license_type": "match"
+      },
+      "compatibility": "check_required",
+      "caveat": "Выберите настольную лицензию и нужный уровень защиты; семейство содержит также серверные SKU. Совместимость выбранной конфигурации требует проверки. Нет подтверждения условий: devices.",
+      "compatibility_badge_eligible": false,
+      "template_id": "workplace",
+      "template_title": "Рабочее место на Astra Linux",
+      "applicability_limits": "Для рабочего места Astra, не для произвольного сервера. Компоненты — кандидаты; проверяйте SKU, ОС, редакцию, архитектуру, права и количество пользователей. Уже приобретенные компоненты не нужны повторно.",
+      "section": "Может понадобиться для задачи"
+     },
+     {
+      "product_key": "group:22268",
+      "title": "Программа КриптоПро CSP 5.0",
+      "role": "СЗИ",
+      "why_together": "Если рабочему месту нужна электронная подпись, отдельно рассмотрите криптографическую защиту КриптоПро CSP.",
+      "source": "https://cryptopro.ru/products/csp",
+      "date": "2026-11-26",
+      "selected_sku": "458217",
+      "price": 7500,
+      "url": "https://store.softline.ru/kripto-pro/-458217/",
+      "badges": [],
+      "checks": {
+       "devices": "unknown",
+       "os": "match",
+       "version": "match",
+       "license_type": "match"
+      },
+      "compatibility": "check_required",
+      "caveat": "Только условная роль СКЗИ для подписи, не универсальная СЗИ от НСД и не VPN. Проверьте CSP 5.0, сборку, обновление Astra и сертификат точной конфигурации; исторические SKU 4.0 не равнозначны 5.0. Совместимость выбранной конфигурации требует проверки. Нет подтверждения условий: devices.",
+      "compatibility_badge_eligible": false,
+      "template_id": "workplace",
+      "template_title": "Рабочее место на Astra Linux",
+      "applicability_limits": "Для рабочего места Astra, не для произвольного сервера. Компоненты — кандидаты; проверяйте SKU, ОС, редакцию, архитектуру, права и количество пользователей. Уже приобретенные компоненты не нужны повторно.",
+      "section": "Может понадобиться для задачи"
+     },
+     {
+      "product_key": "group:360667",
+      "title": "RuDesktop",
+      "role": "удалённый доступ",
+      "why_together": "RuDesktop — кандидат для удаленной поддержки рабочего места.",
+      "source": "https://rudesktop.ru/",
+      "date": "2026-11-26",
+      "selected_sku": "487234",
+      "price": 14000,
+      "url": "https://store.softline.ru/peredovietechnologii/lrd2501-487234/",
+      "badges": [],
+      "checks": {
+       "devices": "unknown",
+       "os": "unknown",
+       "license_type": "unknown"
+      },
+      "compatibility": "check_required",
+      "caveat": "Проверьте ОС обоих концов, версии клиента, аудит и конкурентные подключения; пользователи не равны сеансам. Совместимость выбранной конфигурации требует проверки. Нет подтверждения условий: devices, os, license_type.",
+      "compatibility_badge_eligible": false,
+      "template_id": "workplace",
+      "template_title": "Рабочее место на Astra Linux",
+      "applicability_limits": "Для рабочего места Astra, не для произвольного сервера. Компоненты — кандидаты; проверяйте SKU, ОС, редакцию, архитектуру, права и количество пользователей. Уже приобретенные компоненты не нужны повторно.",
+      "section": "Может понадобиться для задачи"
+     }
+    ],
+    "clarifying_questions": [],
+    "trace": {
+     "understood": {
+      "query": "нужно защитить 10 ПК на Astra Linux",
+      "intent": "task",
+      "kind": null,
+      "category": null,
+      "vendors_include": [],
+      "vendors_exclude": [],
+      "family": null,
+      "edition": null,
+      "version": null,
+      "constraints": {
+       "users": null,
+       "devices": 10,
+       "duration_months": null,
+       "os": "Astra Linux",
+       "license_type": null,
+       "budget_rub": null
+      },
+      "segment": null,
+      "search_queries": [
+       "нужно защитить 10 ПК на Astra Linux"
+      ],
+      "source": "rules_fallback",
+      "confidence": 0.3
+     },
+     "fast_path": false,
+     "rounds": 3,
+     "tool_calls": [
+      {
+       "tool": "search_catalog",
+       "args": {
+        "query": "нужно защитить 10 ПК на Astra Linux",
+        "filters": {},
+        "limit": 12
+       },
+       "result_count": 12,
+       "latency_ms": 67.32666699099354
+      },
+      {
+       "tool": "verify",
+       "args": {
+        "candidates": 12,
+        "judge": false
+       },
+       "result_count": 0,
+       "latency_ms": 13.001917002839036
+      },
+      {
+       "tool": "build_bundle",
+       "args": {
+        "anchor_keys": [],
+        "limit": 5
+       },
+       "result_count": 3,
+       "latency_ms": 38.32687498652376
+      },
+      {
+       "tool": "get_product",
+       "args": {
+        "product_key": "group:121231"
+       },
+       "result_count": 1,
+       "latency_ms": 12.039708002703264
+      },
+      {
+       "tool": "get_product",
+       "args": {
+        "product_key": "group:22268"
+       },
+       "result_count": 1,
+       "latency_ms": 0.22208299196790904
+      },
+      {
+       "tool": "get_product",
+       "args": {
+        "product_key": "group:360667"
+       },
+       "result_count": 1,
+       "latency_ms": 0.0473749969387427
+      },
+      {
+       "tool": "verify",
+       "args": {
+        "candidates": 14,
+        "judge": false
+       },
+       "result_count": 3,
+       "latency_ms": 6.445250008255243
+      },
+      {
+       "tool": "search_catalog",
+       "args": {
+        "query": "нужно защитить 10 ПК",
+        "filters": {},
+        "limit": 12
+       },
+       "result_count": 12,
+       "latency_ms": 62.377541995374486
+      },
+      {
+       "tool": "find_analogs",
+       "args": {
+        "product_key": "group:121231",
+        "limit": 4
+       },
+       "result_count": 0,
+       "latency_ms": 15.660374992876314
+      },
+      {
+       "tool": "find_analogs",
+       "args": {
+        "product_key": "group:22268",
+        "limit": 4
+       },
+       "result_count": 0,
+       "latency_ms": 13.675333000719547
+      },
+      {
+       "tool": "search_catalog",
+       "args": {
+        "query": "нужно защитить 10",
+        "filters": {},
+        "limit": 12
+       },
+       "result_count": 12,
+       "latency_ms": 79.53758299117908
+      },
+      {
+       "tool": "find_analogs",
+       "args": {
+        "product_key": "group:360667",
+        "limit": 4
+       },
+       "result_count": 0,
+       "latency_ms": 14.394833007827401
+      },
+      {
+       "tool": "cross_sell",
+       "args": {
+        "product_keys": [
+         "group:121231",
+         "group:22268"
+        ],
+        "limit": 4
+       },
+       "result_count": 4,
+       "latency_ms": 11.51949999621138
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:344604",
+        "constraints": {
+         "devices": 10,
+         "os": "Astra Linux"
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.781541999662295
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:222227",
+        "constraints": {
+         "devices": 10,
+         "os": "Astra Linux"
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.7475409986218438
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:173614",
+        "constraints": {
+         "devices": 10,
+         "os": "Astra Linux"
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 6.13491699914448
+      },
+      {
+       "tool": "verify",
+       "args": {
+        "candidates": 16,
+        "judge": false
+       },
+       "result_count": 4,
+       "latency_ms": 6.749541003955528
+      }
+     ],
+     "rejected": [
+      {
+       "product_key": "group:123659",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:124091",
+       "reason_code": "wrong_platform",
+       "reason": "Несоответствие платформы: Astra Linux."
+      },
+      {
+       "product_key": "group:165034",
+       "reason_code": "wrong_platform",
+       "reason": "Несоответствие платформы: Astra Linux."
+      },
+      {
+       "product_key": "group:165644",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:16940",
+       "reason_code": "wrong_platform",
+       "reason": "Несоответствие платформы: Astra Linux."
+      },
+      {
+       "product_key": "group:17067",
+       "reason_code": "wrong_platform",
+       "reason": "Несоответствие платформы: Astra Linux."
+      },
+      {
+       "product_key": "group:17104",
+       "reason_code": "wrong_platform",
+       "reason": "Несоответствие платформы: Astra Linux."
+      },
+      {
+       "product_key": "group:171992",
+       "reason_code": "wrong_platform",
+       "reason": "Несоответствие платформы: Astra Linux."
+      },
+      {
+       "product_key": "group:173615",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:173707",
+       "reason_code": "wrong_platform",
+       "reason": "Несоответствие платформы: Astra Linux."
+      },
+      {
+       "product_key": "group:173614",
+       "reason_code": "wrong_platform",
+       "reason": "Несоответствие платформы: Astra Linux."
+      }
+     ],
+     "llm_calls": 0,
+     "prompt_tokens": 0,
+     "completion_tokens": 0,
+     "cost_rub": 0.0,
+     "cache_hits": 0,
+     "latency_ms": 372.9332499933662,
+     "notes": [
+      "LLM не подключена: запрос разобран правилами",
+      "Готовый комплект: 3 поз. (основа, СЗИ, удалённый доступ); совместимость требует проверки.",
+      "Раунд 2: найдено меньше 4 разных семейств, расширенные запросы ['нужно защитить 10 ПК']; аналоги прошедших проверку (новых кандидатов: 0).",
+      "Раунд 3: найдено меньше 4 разных семейств, расширенные запросы ['нужно защитить 10']; аналоги прошедших проверку; допродажа к прошедшим проверку (новых кандидатов: 3).",
+      "Режим провайдера: правила / offline.",
+      "Стоимость в trace.cost_rub — инкрементальная стоимость вызовов по настроенному тарифу, не фактический счёт. Кэш/replay = 0 ₽ даже с токенами; это не означает бесплатный live inference."
+     ]
+    }
+   }
+  },
+  {
+   "path": "/agent/search",
+   "query": "офис на 10 человек на линуксе",
+   "body": {
+    "query": "офис на 10 человек на линуксе",
+    "profile": null,
+    "cards": [
+     {
+      "product_key": "group:222293",
+      "role": "analog",
+      "title": "«Р7-Офис» для высших образовательных учреждений",
+      "selected_sku": "267744",
+      "price": null,
+      "url": "https://store.softline.ru/novcommtech/r7ds1y001e-267744/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи.",
+       "Не проверены условия: число пользователей, операционная система.",
+       "Совместимость с Linux не подтверждена; совместимость требует проверки."
+      ],
+      "checks": {
+       "users": "unknown",
+       "os": "unknown"
+      }
+     },
+     {
+      "product_key": "group:222227",
+      "role": "analog",
+      "title": "«Р7-Офис» для юридических лиц",
+      "selected_sku": "267672",
+      "price": null,
+      "url": "https://store.softline.ru/novcommtech/r7dt1y001-267672/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи.",
+       "Не проверены условия: число пользователей, операционная система.",
+       "Совместимость с Linux не подтверждена; совместимость требует проверки."
+      ],
+      "checks": {
+       "users": "unknown",
+       "os": "unknown"
+      }
+     },
+     {
+      "product_key": "group:161788",
+      "role": "analog",
+      "title": "Microsoft Office Standard 2019",
+      "selected_sku": "3040",
+      "price": null,
+      "url": "https://store.softline.ru/microsoft/021-05426-3040/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи.",
+       "Не проверены условия: число пользователей, операционная система.",
+       "Совместимость с Linux не подтверждена; совместимость требует проверки."
+      ],
+      "checks": {
+       "users": "unknown",
+       "os": "unknown"
+      }
+     },
+     {
+      "product_key": "group:161807",
+      "role": "analog",
+      "title": "Microsoft Office Professional Plus 2021",
+      "selected_sku": "2962",
+      "price": null,
+      "url": "https://store.softline.ru/microsoft/269-05499-2962/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи.",
+       "Не проверены условия: число пользователей, операционная система.",
+       "Совместимость с Linux не подтверждена; совместимость требует проверки."
+      ],
+      "checks": {
+       "users": "unknown",
+       "os": "unknown"
+      }
+     }
+    ],
+    "bundle": [
+     {
+      "product_key": "group:121231",
+      "title": "Astra Linux Special Edition",
+      "role": "основа",
+      "why_together": "Astra Linux — основа рабочего места, для которого подбираются приложения.",
+      "source": "https://astralinux.ru/os/astra-linux-desktop/",
+      "date": "2026-11-26",
+      "selected_sku": "517989",
+      "price": 5100,
+      "url": "https://store.softline.ru/astralinux/os2200x8618digsktws02-bs12msp-517989/",
+      "badges": [
+       {
+        "label": "Акция",
+        "source": "https://store.softline.ru/astralinux/os2200x8618digsktws02-bs12msp-517989/",
+        "date": "2026-11-25",
+        "conditions": {
+         "sku": "517989",
+         "price": 5100,
+         "oldprice": 6150
+        },
+        "evidence_status": "feed"
+       }
+      ],
+      "checks": {
+       "users": "unknown",
+       "os": "match",
+       "edition": "match",
+       "license_type": "match"
+      },
+      "compatibility": "check_required",
+      "caveat": "Выберите настольную лицензию и нужный уровень защиты; семейство содержит также серверные SKU. Совместимость выбранной конфигурации требует проверки. Нет подтверждения условий: users.",
+      "compatibility_badge_eligible": false,
+      "template_id": "workplace",
+      "template_title": "Рабочее место на Astra Linux",
+      "applicability_limits": "Для рабочего места Astra, не для произвольного сервера. Компоненты — кандидаты; проверяйте SKU, ОС, редакцию, архитектуру, права и количество пользователей. Уже приобретенные компоненты не нужны повторно.",
+      "section": "Может понадобиться для задачи"
+     },
+     {
+      "product_key": "group:22268",
+      "title": "Программа КриптоПро CSP 5.0",
+      "role": "СЗИ",
+      "why_together": "Если рабочему месту нужна электронная подпись, отдельно рассмотрите криптографическую защиту КриптоПро CSP.",
+      "source": "https://cryptopro.ru/products/csp",
+      "date": "2026-11-26",
+      "selected_sku": "458217",
+      "price": 7500,
+      "url": "https://store.softline.ru/kripto-pro/-458217/",
+      "badges": [],
+      "checks": {
+       "users": "unknown",
+       "os": "match",
+       "version": "match",
+       "license_type": "match"
+      },
+      "compatibility": "check_required",
+      "caveat": "Только условная роль СКЗИ для подписи, не универсальная СЗИ от НСД и не VPN. Проверьте CSP 5.0, сборку, обновление Astra и сертификат точной конфигурации; исторические SKU 4.0 не равнозначны 5.0. Совместимость выбранной конфигурации требует проверки. Нет подтверждения условий: users.",
+      "compatibility_badge_eligible": false,
+      "template_id": "workplace",
+      "template_title": "Рабочее место на Astra Linux",
+      "applicability_limits": "Для рабочего места Astra, не для произвольного сервера. Компоненты — кандидаты; проверяйте SKU, ОС, редакцию, архитектуру, права и количество пользователей. Уже приобретенные компоненты не нужны повторно.",
+      "section": "Может понадобиться для задачи"
+     },
+     {
+      "product_key": "group:360667",
+      "title": "RuDesktop",
+      "role": "удалённый доступ",
+      "why_together": "RuDesktop — кандидат для удаленной поддержки рабочего места.",
+      "source": "https://rudesktop.ru/",
+      "date": "2026-11-26",
+      "selected_sku": "487234",
+      "price": 14000,
+      "url": "https://store.softline.ru/peredovietechnologii/lrd2501-487234/",
+      "badges": [],
+      "checks": {
+       "users": "unknown",
+       "os": "unknown",
+       "license_type": "unknown"
+      },
+      "compatibility": "check_required",
+      "caveat": "Проверьте ОС обоих концов, версии клиента, аудит и конкурентные подключения; пользователи не равны сеансам. Совместимость выбранной конфигурации требует проверки. Нет подтверждения условий: users, os, license_type.",
+      "compatibility_badge_eligible": false,
+      "template_id": "workplace",
+      "template_title": "Рабочее место на Astra Linux",
+      "applicability_limits": "Для рабочего места Astra, не для произвольного сервера. Компоненты — кандидаты; проверяйте SKU, ОС, редакцию, архитектуру, права и количество пользователей. Уже приобретенные компоненты не нужны повторно.",
+      "section": "Может понадобиться для задачи"
+     }
+    ],
+    "clarifying_questions": [],
+    "trace": {
+     "understood": {
+      "query": "офис на 10 человек на линуксе",
+      "intent": "task",
+      "kind": "software",
+      "category": "офисный пакет",
+      "vendors_include": [],
+      "vendors_exclude": [],
+      "family": null,
+      "edition": null,
+      "version": null,
+      "constraints": {
+       "users": 10,
+       "devices": null,
+       "duration_months": null,
+       "os": "Linux",
+       "license_type": null,
+       "budget_rub": null
+      },
+      "segment": null,
+      "search_queries": [
+       "офис на 10 человек на линуксе"
+      ],
+      "source": "rules_fallback",
+      "confidence": 0.5
+     },
+     "fast_path": false,
+     "rounds": 1,
+     "tool_calls": [
+      {
+       "tool": "search_catalog",
+       "args": {
+        "query": "офис на 10 человек на линуксе",
+        "filters": {},
+        "limit": 12
+       },
+       "result_count": 12,
+       "latency_ms": 11.666332997265272
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:222293",
+        "constraints": {
+         "users": 10,
+         "os": "Linux"
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 3.6548750067595392
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:222227",
+        "constraints": {
+         "users": 10,
+         "os": "Linux"
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.7894170014187694
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:161788",
+        "constraints": {
+         "users": 10,
+         "os": "Linux"
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.8545829952927306
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:161807",
+        "constraints": {
+         "users": 10,
+         "os": "Linux"
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 2.056208992144093
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:162056",
+        "constraints": {
+         "users": 10,
+         "os": "Linux"
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.9237499946029857
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:169704",
+        "constraints": {
+         "users": 10,
+         "os": "Linux"
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 2.5129580026259646
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:24300",
+        "constraints": {
+         "users": 10,
+         "os": "Linux"
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.8487909983377904
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:284105",
+        "constraints": {
+         "users": 10,
+         "os": "Linux"
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 2.0524999999906868
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:344604",
+        "constraints": {
+         "users": 10,
+         "os": "Linux"
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.220291989739053
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:65743",
+        "constraints": {
+         "users": 10,
+         "os": "Linux"
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.8707499984884635
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:65824",
+        "constraints": {
+         "users": 10,
+         "os": "Linux"
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.7018329963320866
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:330399",
+        "constraints": {
+         "users": 10,
+         "os": "Linux"
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.48958399950061
+      },
+      {
+       "tool": "verify",
+       "args": {
+        "candidates": 12,
+        "judge": false
+       },
+       "result_count": 4,
+       "latency_ms": 11.05495799856726
+      },
+      {
+       "tool": "build_bundle",
+       "args": {
+        "anchor_keys": [
+         "group:222293",
+         "group:222227",
+         "group:161788",
+         "group:161807"
+        ],
+        "limit": 5
+       },
+       "result_count": 3,
+       "latency_ms": 42.68258300726302
+      }
+     ],
+     "rejected": [
+      {
+       "product_key": "group:330399",
+       "reason_code": "constraint_conflict",
+       "reason": "Не выполнено условие: число пользователей."
+      }
+     ],
+     "llm_calls": 0,
+     "prompt_tokens": 0,
+     "completion_tokens": 0,
+     "cost_rub": 0.0,
+     "cache_hits": 0,
+     "latency_ms": 97.26195799885318,
+     "notes": [
+      "LLM не подключена: запрос разобран правилами",
+      "Готовый комплект: 3 поз. (основа, СЗИ, удалённый доступ); совместимость требует проверки.",
+      "Режим провайдера: правила / offline.",
+      "Стоимость в trace.cost_rub — инкрементальная стоимость вызовов по настроенному тарифу, не фактический счёт. Кэш/replay = 0 ₽ даже с токенами; это не означает бесплатный live inference."
+     ]
+    }
+   }
+  },
+  {
+   "path": "/agent/search",
+   "query": "kaspersky или dr.web для 50 пользователей",
+   "body": {
+    "query": "kaspersky или dr.web для 50 пользователей",
+    "profile": null,
+    "cards": [],
+    "bundle": [],
+    "clarifying_questions": [],
+    "trace": {
+     "understood": {
+      "query": "kaspersky или dr.web для 50 пользователей",
+      "intent": "task",
+      "kind": null,
+      "category": null,
+      "vendors_include": [],
+      "vendors_exclude": [],
+      "family": null,
+      "edition": null,
+      "version": null,
+      "constraints": {
+       "users": 50,
+       "devices": null,
+       "duration_months": null,
+       "os": null,
+       "license_type": null,
+       "budget_rub": null
+      },
+      "segment": null,
+      "search_queries": [
+       "kaspersky или dr.web для 50 пользователей"
+      ],
+      "source": "rules_fallback",
+      "confidence": 0.2
+     },
+     "fast_path": false,
+     "rounds": 3,
+     "tool_calls": [
+      {
+       "tool": "search_catalog",
+       "args": {
+        "query": "kaspersky или dr.web для 50 пользователей",
+        "filters": {},
+        "limit": 12
+       },
+       "result_count": 12,
+       "latency_ms": 66.79474998963997
+      },
+      {
+       "tool": "verify",
+       "args": {
+        "candidates": 12,
+        "judge": false
+       },
+       "result_count": 0,
+       "latency_ms": 0.21262500376906246
+      },
+      {
+       "tool": "build_bundle",
+       "args": {
+        "anchor_keys": [],
+        "limit": 5
+       },
+       "result_count": 0,
+       "latency_ms": 8.818792004603893
+      },
+      {
+       "tool": "search_catalog",
+       "args": {
+        "query": "kaspersky или dr.web",
+        "filters": {},
+        "limit": 12
+       },
+       "result_count": 12,
+       "latency_ms": 69.88716700288933
+      },
+      {
+       "tool": "search_catalog",
+       "args": {
+        "query": "kaspersky или",
+        "filters": {},
+        "limit": 12
+       },
+       "result_count": 12,
+       "latency_ms": 105.27050000382587
+      }
+     ],
+     "rejected": [
+      {
+       "product_key": "group:121231",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:123659",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:124091",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:165034",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:165644",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:16940",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:17067",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:17104",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:171992",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:173614",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:173615",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:173707",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      }
+     ],
+     "llm_calls": 0,
+     "prompt_tokens": 0,
+     "completion_tokens": 0,
+     "cost_rub": 0.0,
+     "cache_hits": 0,
+     "latency_ms": 278.35608398891054,
+     "notes": [
+      "LLM не подключена: запрос разобран правилами",
+      "Готовый комплект под эту задачу не собран: нет подходящего шаблона.",
+      "Раунд 2: найдено меньше 4 разных семейств, расширенные запросы ['kaspersky или dr.web'] (новых кандидатов: 0).",
+      "Раунд 3: найдено меньше 4 разных семейств, расширенные запросы ['kaspersky или'] (новых кандидатов: 0).",
+      "Подходящих товаров не найдено: лучше пустая выдача, чем неподходящие карточки. Уточните запрос: назовите товар, категорию или задачу, например «антивирус для Astra Linux на 10 ПК» или «Kaspersky Small Office Security».",
+      "Режим провайдера: правила / offline.",
+      "Стоимость в trace.cost_rub — инкрементальная стоимость вызовов по настроенному тарифу, не фактический счёт. Кэш/replay = 0 ₽ даже с токенами; это не означает бесплатный live inference."
+     ]
+    }
+   }
+  },
+  {
+   "path": "/agent/search",
+   "query": "межсетевой экран для филиала",
+   "body": {
+    "query": "межсетевой экран для филиала",
+    "profile": null,
+    "cards": [
+     {
+      "product_key": "group:123659",
+      "role": "analog",
+      "title": "Traffic Inspector Anti-Spam powered by Kaspersky",
+      "selected_sku": "37824",
+      "price": "4753",
+      "url": "https://store.softline.ru/smartsoft/-37824/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи."
+      ],
+      "checks": {}
+     },
+     {
+      "product_key": "group:34031",
+      "role": "analog",
+      "title": "Traffic Inspector Anti-Virus powered by Kaspersky",
+      "selected_sku": "37789",
+      "price": "6695",
+      "url": "https://store.softline.ru/smartsoft/-37789/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи."
+      ],
+      "checks": {}
+     }
+    ],
+    "bundle": [],
+    "clarifying_questions": [],
+    "trace": {
+     "understood": {
+      "query": "межсетевой экран для филиала",
+      "intent": "category",
+      "kind": "software",
+      "category": "firewalls",
+      "vendors_include": [],
+      "vendors_exclude": [],
+      "family": null,
+      "edition": null,
+      "version": null,
+      "constraints": {
+       "users": null,
+       "devices": null,
+       "duration_months": null,
+       "os": null,
+       "license_type": null,
+       "budget_rub": null
+      },
+      "segment": null,
+      "search_queries": [
+       "межсетевой экран для филиала"
+      ],
+      "source": "rules_fallback",
+      "confidence": 0.5
+     },
+     "fast_path": false,
+     "rounds": 3,
+     "tool_calls": [
+      {
+       "tool": "search_catalog",
+       "args": {
+        "query": "межсетевой экран для филиала",
+        "filters": {},
+        "limit": 12
+       },
+       "result_count": 12,
+       "latency_ms": 64.35674999374896
+      },
+      {
+       "tool": "verify",
+       "args": {
+        "candidates": 12,
+        "judge": false
+       },
+       "result_count": 0,
+       "latency_ms": 1.9099590135738254
+      },
+      {
+       "tool": "search_catalog",
+       "args": {
+        "query": "межсетевой экран",
+        "filters": {},
+        "limit": 12
+       },
+       "result_count": 12,
+       "latency_ms": 60.47033400682267
+      },
+      {
+       "tool": "search_catalog",
+       "args": {
+        "query": "firewalls",
+        "filters": {},
+        "limit": 12
+       },
+       "result_count": 12,
+       "latency_ms": 69.83420799952
+      },
+      {
+       "tool": "search_catalog",
+       "args": {
+        "query": "межсетевой",
+        "filters": {},
+        "limit": 12
+       },
+       "result_count": 12,
+       "latency_ms": 88.58554199105129
+      },
+      {
+       "tool": "verify",
+       "args": {
+        "candidates": 13,
+        "judge": false
+       },
+       "result_count": 2,
+       "latency_ms": 1.6233329952228814
+      }
+     ],
+     "rejected": [
+      {
+       "product_key": "group:121231",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:124091",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:165034",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:165644",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:16940",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:17067",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:17104",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:171992",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:173614",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:173615",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:173707",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      }
+     ],
+     "llm_calls": 0,
+     "prompt_tokens": 0,
+     "completion_tokens": 0,
+     "cost_rub": 0.0,
+     "cache_hits": 0,
+     "latency_ms": 304.9557910126168,
+     "notes": [
+      "LLM не подключена: запрос разобран правилами",
+      "Раунд 2: найдено меньше 4 разных семейств, расширенные запросы ['межсетевой экран', 'firewalls'] (новых кандидатов: 0).",
+      "Раунд 3: найдено меньше 4 разных семейств, расширенные запросы ['межсетевой'] (новых кандидатов: 2).",
+      "Режим провайдера: правила / offline.",
+      "Стоимость в trace.cost_rub — инкрементальная стоимость вызовов по настроенному тарифу, не фактический счёт. Кэш/replay = 0 ₽ даже с токенами; это не означает бесплатный live inference."
+     ]
+    }
+   }
+  },
+  {
+   "path": "/agent/search",
+   "query": "антивирус кроме Kaspersky",
+   "body": {
+    "query": "антивирус кроме Kaspersky",
+    "profile": null,
+    "cards": [
+     {
+      "product_key": "group:437421",
+      "role": "exact",
+      "title": "MaxPatrol Endpoint Protection Platform",
+      "selected_sku": "531245",
+      "price": "1360",
+      "url": "https://store.softline.ru/positive-technologies/pt-mxepp-ep-101-249-531245/",
+      "reasons": [
+       "Совпадение по семейству или категории запроса."
+      ],
+      "checks": {}
+     },
+     {
+      "product_key": "group:192868",
+      "role": "exact",
+      "title": "Dr.Web Mobile Security Suite",
+      "selected_sku": "456079",
+      "price": "3367.45",
+      "url": "https://store.softline.ru/drweb/lbm-bc-12m-5-a3-456079/",
+      "reasons": [
+       "Совпадение по семейству или категории запроса."
+      ],
+      "checks": {}
+     },
+     {
+      "product_key": "group:193420",
+      "role": "analog",
+      "title": "Dr.Web Security Space",
+      "selected_sku": "231538",
+      "price": "1724",
+      "url": "https://store.softline.ru/drweb/lhw-bk-12m-1-a3-231538/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи."
+      ],
+      "checks": {}
+     },
+     {
+      "product_key": "group:196438",
+      "role": "analog",
+      "title": "Dr.Web Katana",
+      "selected_sku": "332465",
+      "price": "690",
+      "url": "https://store.softline.ru/drweb/lhw-kk-12m-1-a3-332465/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи."
+      ],
+      "checks": {}
+     }
+    ],
+    "bundle": [],
+    "clarifying_questions": [],
+    "trace": {
+     "understood": {
+      "query": "антивирус кроме Kaspersky",
+      "intent": "category",
+      "kind": "software",
+      "category": "антивирус",
+      "vendors_include": [],
+      "vendors_exclude": [
+       "Лаборатория Касперского"
+      ],
+      "family": null,
+      "edition": null,
+      "version": null,
+      "constraints": {
+       "users": null,
+       "devices": null,
+       "duration_months": null,
+       "os": null,
+       "license_type": null,
+       "budget_rub": null
+      },
+      "segment": null,
+      "search_queries": [
+       "антивирус"
+      ],
+      "source": "rules_fallback",
+      "confidence": 0.5
+     },
+     "fast_path": false,
+     "rounds": 1,
+     "tool_calls": [
+      {
+       "tool": "search_catalog",
+       "args": {
+        "query": "антивирус",
+        "filters": {
+         "vendors_exclude": [
+          "Лаборатория Касперского"
+         ]
+        },
+        "limit": 12
+       },
+       "result_count": 12,
+       "latency_ms": 5.231041999650188
+      },
+      {
+       "tool": "search_catalog",
+       "args": {
+        "query": "антивирус",
+        "filters": null,
+        "limit": 12
+       },
+       "result_count": 12,
+       "latency_ms": 7.701541995629668
+      },
+      {
+       "tool": "verify",
+       "args": {
+        "candidates": 17,
+        "judge": false
+       },
+       "result_count": 4,
+       "latency_ms": 63.17616600426845
+      }
+     ],
+     "rejected": [
+      {
+       "product_key": "group:3761",
+       "reason_code": "excluded_vendor",
+       "reason": "Производитель исключён условиями запроса."
+      },
+      {
+       "product_key": "group:124091",
+       "reason_code": "excluded_vendor",
+       "reason": "Производитель исключён условиями запроса."
+      },
+      {
+       "product_key": "group:341252",
+       "reason_code": "excluded_vendor",
+       "reason": "Производитель исключён условиями запроса."
+      },
+      {
+       "product_key": "group:341263",
+       "reason_code": "excluded_vendor",
+       "reason": "Производитель исключён условиями запроса."
+      },
+      {
+       "product_key": "group:341274",
+       "reason_code": "excluded_vendor",
+       "reason": "Производитель исключён условиями запроса."
+      },
+      {
+       "product_key": "group:34031",
+       "reason_code": "excluded_vendor",
+       "reason": "Бренд базового продукта или движка исключён условиями запроса."
+      }
+     ],
+     "llm_calls": 0,
+     "prompt_tokens": 0,
+     "completion_tokens": 0,
+     "cost_rub": 0.0,
+     "cache_hits": 0,
+     "latency_ms": 164.03191599238198,
+     "notes": [
+      "LLM не подключена: запрос разобран правилами",
+      "Исключены производители: Лаборатория Касперского; их товары отклоняет проверка.",
+      "Режим провайдера: правила / offline.",
+      "Стоимость в trace.cost_rub — инкрементальная стоимость вызовов по настроенному тарифу, не фактический счёт. Кэш/replay = 0 ₽ даже с токенами; это не означает бесплатный live inference."
+     ]
+    }
+   }
+  },
+  {
+   "path": "/agent/search",
+   "query": "сервер",
+   "body": {
+    "query": "сервер",
+    "profile": null,
+    "cards": [
+     {
+      "product_key": "url:https://store.softline.ru/inferit/ifs-00908-542027/",
+      "role": "exact",
+      "title": "Сервер INFERIT RS108 R1G2D24/2x4216/2x16GB/2x240GB/9361-8i/2x800W",
+      "selected_sku": "542027",
+      "price": "1100488",
+      "url": "https://store.softline.ru/inferit/ifs-00908-542027/",
+      "reasons": [
+       "Совпадение по семейству или категории запроса."
+      ],
+      "checks": {}
+     },
+     {
+      "product_key": "url:https://store.softline.ru/inferit/ifs-00886-542031/",
+      "role": "exact",
+      "title": "Сервер INFERIT RS108 R1G3D32/2x4314/2x16GB/2x1TB/9361-8i/4x1GbE/2x1200W",
+      "selected_sku": "542031",
+      "price": "1408450",
+      "url": "https://store.softline.ru/inferit/ifs-00886-542031/",
+      "reasons": [
+       "Совпадение по семейству или категории запроса."
+      ],
+      "checks": {}
+     },
+     {
+      "product_key": "url:https://store.softline.ru/inferit/ifs-00911-542028/",
+      "role": "analog",
+      "title": "Сервер INFERIT RS110 R1G2D24/2x4216/4x32GB/2x960GB/6x1.8ТB/9361-8i/2x800W",
+      "selected_sku": "542028",
+      "price": "1642757",
+      "url": "https://store.softline.ru/inferit/ifs-00911-542028/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи."
+      ],
+      "checks": {}
+     },
+     {
+      "product_key": "url:https://store.softline.ru/depo/depo-storm-3470u1a-528223/",
+      "role": "analog",
+      "title": "Rack-сервер DEPO Storm 3470U1A",
+      "selected_sku": "528223",
+      "price": "1649850",
+      "url": "https://store.softline.ru/depo/depo-storm-3470u1a-528223/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи."
+      ],
+      "checks": {}
+     }
+    ],
+    "bundle": [],
+    "clarifying_questions": [],
+    "trace": {
+     "understood": {
+      "query": "сервер",
+      "intent": "category",
+      "kind": "hardware",
+      "category": "сервер",
+      "vendors_include": [],
+      "vendors_exclude": [],
+      "family": null,
+      "edition": null,
+      "version": null,
+      "constraints": {
+       "users": null,
+       "devices": null,
+       "duration_months": null,
+       "os": null,
+       "license_type": null,
+       "budget_rub": null
+      },
+      "segment": null,
+      "search_queries": [
+       "сервер"
+      ],
+      "source": "rules_fallback",
+      "confidence": 0.5
+     },
+     "fast_path": false,
+     "rounds": 1,
+     "tool_calls": [
+      {
+       "tool": "search_catalog",
+       "args": {
+        "query": "сервер",
+        "filters": {},
+        "limit": 12
+       },
+       "result_count": 12,
+       "latency_ms": 8.729084001970477
+      },
+      {
+       "tool": "verify",
+       "args": {
+        "candidates": 12,
+        "judge": false
+       },
+       "result_count": 4,
+       "latency_ms": 1.1880829988513142
+      }
+     ],
+     "rejected": [
+      {
+       "product_key": "url:https://store.softline.ru/inferit/ifs-00912-542029/",
+       "reason_code": "duplicate_family",
+       "reason": "Другая конфигурация уже выбранного семейства."
+      },
+      {
+       "product_key": "url:https://store.softline.ru/inferit/ifs-00888-542032/",
+       "reason_code": "duplicate_family",
+       "reason": "Другая конфигурация уже выбранного семейства."
+      }
+     ],
+     "llm_calls": 0,
+     "prompt_tokens": 0,
+     "completion_tokens": 0,
+     "cost_rub": 0.0,
+     "cache_hits": 0,
+     "latency_ms": 16.825624988996424,
+     "notes": [
+      "LLM не подключена: запрос разобран правилами",
+      "Режим провайдера: правила / offline.",
+      "Стоимость в trace.cost_rub — инкрементальная стоимость вызовов по настроенному тарифу, не фактический счёт. Кэш/replay = 0 ₽ даже с токенами; это не означает бесплатный live inference."
+     ]
+    }
+   }
+  },
+  {
+   "path": "/agent/search",
+   "query": "офис для коммерческой организации на 7 пользователей",
+   "body": {
+    "query": "офис для коммерческой организации на 7 пользователей",
+    "profile": null,
+    "cards": [
+     {
+      "product_key": "group:391335",
+      "role": "exact",
+      "title": "Microsoft Office 2024 для дома и учёбы",
+      "selected_sku": "473568",
+      "price": "16547",
+      "url": "https://store.softline.ru/microsoft/ep2-06797-473568/",
+      "reasons": [
+       "Совпадение по семейству или категории запроса.",
+       "Не проверены условия: число пользователей."
+      ],
+      "checks": {
+       "users": "unknown"
+      }
+     },
+     {
+      "product_key": "group:391338",
+      "role": "exact",
+      "title": "Microsoft Office 2024 для дома и бизнеса",
+      "selected_sku": "473582",
+      "price": "36584",
+      "url": "https://store.softline.ru/microsoft/ep2-06605-473582/",
+      "reasons": [
+       "Совпадение по семейству или категории запроса.",
+       "Не проверены условия: число пользователей."
+      ],
+      "checks": {
+       "users": "unknown"
+      }
+     },
+     {
+      "product_key": "group:222293",
+      "role": "analog",
+      "title": "«Р7-Офис» для высших образовательных учреждений",
+      "selected_sku": "267744",
+      "price": null,
+      "url": "https://store.softline.ru/novcommtech/r7ds1y001e-267744/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи.",
+       "Не проверены условия: число пользователей."
+      ],
+      "checks": {
+       "users": "unknown"
+      }
+     },
+     {
+      "product_key": "group:222227",
+      "role": "analog",
+      "title": "«Р7-Офис» для юридических лиц",
+      "selected_sku": "267672",
+      "price": null,
+      "url": "https://store.softline.ru/novcommtech/r7dt1y001-267672/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи.",
+       "Не проверены условия: число пользователей."
+      ],
+      "checks": {
+       "users": "unknown"
+      }
+     }
+    ],
+    "bundle": [
+     {
+      "product_key": "group:121231",
+      "title": "Astra Linux Special Edition",
+      "role": "основа",
+      "why_together": "Astra Linux — основа рабочего места, для которого подбираются приложения.",
+      "source": "https://astralinux.ru/os/astra-linux-desktop/",
+      "date": "2026-11-26",
+      "selected_sku": "517989",
+      "price": 5100,
+      "url": "https://store.softline.ru/astralinux/os2200x8618digsktws02-bs12msp-517989/",
+      "badges": [
+       {
+        "label": "Акция",
+        "source": "https://store.softline.ru/astralinux/os2200x8618digsktws02-bs12msp-517989/",
+        "date": "2026-11-25",
+        "conditions": {
+         "sku": "517989",
+         "price": 5100,
+         "oldprice": 6150
+        },
+        "evidence_status": "feed"
+       }
+      ],
+      "checks": {
+       "users": "unknown",
+       "os": "match",
+       "edition": "match",
+       "license_type": "match"
+      },
+      "compatibility": "check_required",
+      "caveat": "Выберите настольную лицензию и нужный уровень защиты; семейство содержит также серверные SKU. Совместимость выбранной конфигурации требует проверки. Нет подтверждения условий: users.",
+      "compatibility_badge_eligible": false,
+      "template_id": "workplace",
+      "template_title": "Рабочее место на Astra Linux",
+      "applicability_limits": "Для рабочего места Astra, не для произвольного сервера. Компоненты — кандидаты; проверяйте SKU, ОС, редакцию, архитектуру, права и количество пользователей. Уже приобретенные компоненты не нужны повторно.",
+      "section": "Может понадобиться для задачи"
+     },
+     {
+      "product_key": "group:22268",
+      "title": "Программа КриптоПро CSP 5.0",
+      "role": "СЗИ",
+      "why_together": "Если рабочему месту нужна электронная подпись, отдельно рассмотрите криптографическую защиту КриптоПро CSP.",
+      "source": "https://cryptopro.ru/products/csp",
+      "date": "2026-11-26",
+      "selected_sku": "458217",
+      "price": 7500,
+      "url": "https://store.softline.ru/kripto-pro/-458217/",
+      "badges": [],
+      "checks": {
+       "users": "unknown",
+       "os": "match",
+       "version": "match",
+       "license_type": "match"
+      },
+      "compatibility": "check_required",
+      "caveat": "Только условная роль СКЗИ для подписи, не универсальная СЗИ от НСД и не VPN. Проверьте CSP 5.0, сборку, обновление Astra и сертификат точной конфигурации; исторические SKU 4.0 не равнозначны 5.0. Совместимость выбранной конфигурации требует проверки. Нет подтверждения условий: users.",
+      "compatibility_badge_eligible": false,
+      "template_id": "workplace",
+      "template_title": "Рабочее место на Astra Linux",
+      "applicability_limits": "Для рабочего места Astra, не для произвольного сервера. Компоненты — кандидаты; проверяйте SKU, ОС, редакцию, архитектуру, права и количество пользователей. Уже приобретенные компоненты не нужны повторно.",
+      "section": "Может понадобиться для задачи"
+     },
+     {
+      "product_key": "group:360667",
+      "title": "RuDesktop",
+      "role": "удалённый доступ",
+      "why_together": "RuDesktop — кандидат для удаленной поддержки рабочего места.",
+      "source": "https://rudesktop.ru/",
+      "date": "2026-11-26",
+      "selected_sku": "487234",
+      "price": 14000,
+      "url": "https://store.softline.ru/peredovietechnologii/lrd2501-487234/",
+      "badges": [],
+      "checks": {
+       "users": "unknown",
+       "os": "unknown",
+       "license_type": "unknown"
+      },
+      "compatibility": "check_required",
+      "caveat": "Проверьте ОС обоих концов, версии клиента, аудит и конкурентные подключения; пользователи не равны сеансам. Совместимость выбранной конфигурации требует проверки. Нет подтверждения условий: users, os, license_type.",
+      "compatibility_badge_eligible": false,
+      "template_id": "workplace",
+      "template_title": "Рабочее место на Astra Linux",
+      "applicability_limits": "Для рабочего места Astra, не для произвольного сервера. Компоненты — кандидаты; проверяйте SKU, ОС, редакцию, архитектуру, права и количество пользователей. Уже приобретенные компоненты не нужны повторно.",
+      "section": "Может понадобиться для задачи"
+     }
+    ],
+    "clarifying_questions": [],
+    "trace": {
+     "understood": {
+      "query": "офис для коммерческой организации на 7 пользователей",
+      "intent": "task",
+      "kind": "software",
+      "category": "офисный пакет",
+      "vendors_include": [],
+      "vendors_exclude": [],
+      "family": null,
+      "edition": null,
+      "version": null,
+      "constraints": {
+       "users": 7,
+       "devices": null,
+       "duration_months": null,
+       "os": null,
+       "license_type": null,
+       "budget_rub": null
+      },
+      "segment": null,
+      "search_queries": [
+       "офис для коммерческой организации на 7 пользователей"
+      ],
+      "source": "rules_fallback",
+      "confidence": 0.5
+     },
+     "fast_path": false,
+     "rounds": 1,
+     "tool_calls": [
+      {
+       "tool": "search_catalog",
+       "args": {
+        "query": "офис для коммерческой организации на 7 пользователей",
+        "filters": {},
+        "limit": 12
+       },
+       "result_count": 12,
+       "latency_ms": 8.62337498983834
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:222293",
+        "constraints": {
+         "users": 7
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.9218329980503768
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:222227",
+        "constraints": {
+         "users": 7
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.5410829946631566
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:391335",
+        "constraints": {
+         "users": 7
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 2.286250004544854
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:391338",
+        "constraints": {
+         "users": 7
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 2.205166994826868
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:414853",
+        "constraints": {
+         "users": 7
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 2.099417004501447
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:161788",
+        "constraints": {
+         "users": 7
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.5050410002004355
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:161807",
+        "constraints": {
+         "users": 7
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.6002089978428558
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:162056",
+        "constraints": {
+         "users": 7
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.7008750000968575
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:169704",
+        "constraints": {
+         "users": 7
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.4252499968279153
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:24300",
+        "constraints": {
+         "users": 7
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.7605839966563508
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:284105",
+        "constraints": {
+         "users": 7
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.5041250007925555
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:3170",
+        "constraints": {
+         "users": 7
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.932750004925765
+      },
+      {
+       "tool": "verify",
+       "args": {
+        "candidates": 12,
+        "judge": false
+       },
+       "result_count": 4,
+       "latency_ms": 3.9089580095605925
+      },
+      {
+       "tool": "build_bundle",
+       "args": {
+        "anchor_keys": [
+         "group:391335",
+         "group:391338",
+         "group:222293",
+         "group:222227"
+        ],
+        "limit": 5
+       },
+       "result_count": 3,
+       "latency_ms": 37.48949999862816
+      }
+     ],
+     "rejected": [],
+     "llm_calls": 0,
+     "prompt_tokens": 0,
+     "completion_tokens": 0,
+     "cost_rub": 0.0,
+     "cache_hits": 0,
+     "latency_ms": 80.33379200787749,
+     "notes": [
+      "LLM не подключена: запрос разобран правилами",
+      "Готовый комплект: 3 поз. (основа, СЗИ, удалённый доступ); совместимость требует проверки.",
+      "Режим провайдера: правила / offline.",
+      "Стоимость в trace.cost_rub — инкрементальная стоимость вызовов по настроенному тарифу, не фактический счёт. Кэш/replay = 0 ₽ даже с токенами; это не означает бесплатный live inference."
+     ]
+    }
+   }
+  },
+  {
+   "path": "/agent/search",
+   "query": "qwertyzxcv",
+   "body": {
+    "query": "qwertyzxcv",
+    "profile": null,
+    "cards": [],
+    "bundle": [],
+    "clarifying_questions": [],
+    "trace": {
+     "understood": {
+      "query": "qwertyzxcv",
+      "intent": "nonsense",
+      "kind": null,
+      "category": null,
+      "vendors_include": [],
+      "vendors_exclude": [],
+      "family": null,
+      "edition": null,
+      "version": null,
+      "constraints": {
+       "users": null,
+       "devices": null,
+       "duration_months": null,
+       "os": null,
+       "license_type": null,
+       "budget_rub": null
+      },
+      "segment": null,
+      "search_queries": [],
+      "source": "rules_fallback",
+      "confidence": 0.0
+     },
+     "fast_path": false,
+     "rounds": 0,
+     "tool_calls": [],
+     "rejected": [],
+     "llm_calls": 0,
+     "prompt_tokens": 0,
+     "completion_tokens": 0,
+     "cost_rub": 0.0,
+     "cache_hits": 0,
+     "latency_ms": 11.062250006943941,
+     "notes": [
+      "LLM не подключена: запрос разобран правилами",
+      "Запрос не похож на товар, категорию или задачу: карточки не подставлены.",
+      "Уточните запрос: назовите товар, категорию или задачу, например «антивирус для Astra Linux на 10 ПК» или «Kaspersky Small Office Security».",
+      "Режим провайдера: правила / offline.",
+      "Стоимость в trace.cost_rub — инкрементальная стоимость вызовов по настроенному тарифу, не фактический счёт. Кэш/replay = 0 ₽ даже с токенами; это не означает бесплатный live inference."
+     ]
+    }
+   }
+  },
+  {
+   "path": "/agent/search",
+   "query": "astra linux и мойофис",
+   "body": {
+    "query": "astra linux и мойофис",
+    "profile": null,
+    "cards": [
+     {
+      "product_key": "group:121231",
+      "role": "upsell",
+      "title": "Astra Linux Special Edition",
+      "selected_sku": "517989",
+      "price": "5100",
+      "url": "https://store.softline.ru/astralinux/os2200x8618digsktws02-bs12msp-517989/",
+      "reasons": [
+       "Может понадобиться для задачи; совместимость требует проверки.",
+       "Из готового комплекта: Astra Linux — основа рабочего места, для которого подбираются приложения."
+      ],
+      "checks": {
+       "os": "match",
+       "edition": "match",
+       "license_type": "match"
+      }
+     },
+     {
+      "product_key": "group:22268",
+      "role": "upsell",
+      "title": "Программа КриптоПро CSP 5.0",
+      "selected_sku": "458217",
+      "price": "7500",
+      "url": "https://store.softline.ru/kripto-pro/-458217/",
+      "reasons": [
+       "Может понадобиться для задачи; совместимость требует проверки.",
+       "Из готового комплекта: Если рабочему месту нужна электронная подпись, отдельно рассмотрите криптографическую защиту КриптоПро CSP."
+      ],
+      "checks": {
+       "os": "match",
+       "version": "match",
+       "license_type": "match"
+      }
+     },
+     {
+      "product_key": "group:360667",
+      "role": "upsell",
+      "title": "RuDesktop",
+      "selected_sku": "487234",
+      "price": "14000",
+      "url": "https://store.softline.ru/peredovietechnologii/lrd2501-487234/",
+      "reasons": [
+       "Может понадобиться для задачи; совместимость требует проверки.",
+       "Не проверены условия: операционная система, новая лицензия или продление.",
+       "Совместимость с Astra Linux не подтверждена; совместимость требует проверки.",
+       "Из готового комплекта: RuDesktop — кандидат для удаленной поддержки рабочего места."
+      ],
+      "checks": {
+       "os": "unknown",
+       "license_type": "unknown"
+      }
+     },
+     {
+      "product_key": "group:344604",
+      "role": "upsell",
+      "title": "МойОфис Стандартный 3",
+      "selected_sku": "420216",
+      "price": null,
+      "url": "https://store.softline.ru/ncloudtech/x3-std-nb-lnl-a-420216/",
+      "reasons": [
+       "Может понадобиться для задачи; совместимость требует проверки.",
+       "Не проверены условия: операционная система.",
+       "Совместимость с Astra Linux не подтверждена; совместимость требует проверки."
+      ],
+      "checks": {
+       "os": "unknown"
+      }
+     }
+    ],
+    "bundle": [
+     {
+      "product_key": "group:121231",
+      "title": "Astra Linux Special Edition",
+      "role": "основа",
+      "why_together": "Astra Linux — основа рабочего места, для которого подбираются приложения.",
+      "source": "https://astralinux.ru/os/astra-linux-desktop/",
+      "date": "2026-11-26",
+      "selected_sku": "517989",
+      "price": 5100,
+      "url": "https://store.softline.ru/astralinux/os2200x8618digsktws02-bs12msp-517989/",
+      "badges": [
+       {
+        "label": "Акция",
+        "source": "https://store.softline.ru/astralinux/os2200x8618digsktws02-bs12msp-517989/",
+        "date": "2026-11-25",
+        "conditions": {
+         "sku": "517989",
+         "price": 5100,
+         "oldprice": 6150
+        },
+        "evidence_status": "feed"
+       }
+      ],
+      "checks": {
+       "os": "match",
+       "edition": "match",
+       "license_type": "match"
+      },
+      "compatibility": "check_required",
+      "caveat": "Выберите настольную лицензию и нужный уровень защиты; семейство содержит также серверные SKU. Совместимость выбранной конфигурации требует проверки.",
+      "compatibility_badge_eligible": false,
+      "template_id": "workplace",
+      "template_title": "Рабочее место на Astra Linux",
+      "applicability_limits": "Для рабочего места Astra, не для произвольного сервера. Компоненты — кандидаты; проверяйте SKU, ОС, редакцию, архитектуру, права и количество пользователей. Уже приобретенные компоненты не нужны повторно.",
+      "section": "Может понадобиться для задачи"
+     },
+     {
+      "product_key": "group:22268",
+      "title": "Программа КриптоПро CSP 5.0",
+      "role": "СЗИ",
+      "why_together": "Если рабочему месту нужна электронная подпись, отдельно рассмотрите криптографическую защиту КриптоПро CSP.",
+      "source": "https://cryptopro.ru/products/csp",
+      "date": "2026-11-26",
+      "selected_sku": "458217",
+      "price": 7500,
+      "url": "https://store.softline.ru/kripto-pro/-458217/",
+      "badges": [],
+      "checks": {
+       "os": "match",
+       "version": "match",
+       "license_type": "match"
+      },
+      "compatibility": "check_required",
+      "caveat": "Только условная роль СКЗИ для подписи, не универсальная СЗИ от НСД и не VPN. Проверьте CSP 5.0, сборку, обновление Astra и сертификат точной конфигурации; исторические SKU 4.0 не равнозначны 5.0. Совместимость выбранной конфигурации требует проверки.",
+      "compatibility_badge_eligible": false,
+      "template_id": "workplace",
+      "template_title": "Рабочее место на Astra Linux",
+      "applicability_limits": "Для рабочего места Astra, не для произвольного сервера. Компоненты — кандидаты; проверяйте SKU, ОС, редакцию, архитектуру, права и количество пользователей. Уже приобретенные компоненты не нужны повторно.",
+      "section": "Может понадобиться для задачи"
+     },
+     {
+      "product_key": "group:360667",
+      "title": "RuDesktop",
+      "role": "удалённый доступ",
+      "why_together": "RuDesktop — кандидат для удаленной поддержки рабочего места.",
+      "source": "https://rudesktop.ru/",
+      "date": "2026-11-26",
+      "selected_sku": "487234",
+      "price": 14000,
+      "url": "https://store.softline.ru/peredovietechnologii/lrd2501-487234/",
+      "badges": [],
+      "checks": {
+       "os": "unknown",
+       "license_type": "unknown"
+      },
+      "compatibility": "check_required",
+      "caveat": "Проверьте ОС обоих концов, версии клиента, аудит и конкурентные подключения; пользователи не равны сеансам. Совместимость выбранной конфигурации требует проверки. Нет подтверждения условий: os, license_type.",
+      "compatibility_badge_eligible": false,
+      "template_id": "workplace",
+      "template_title": "Рабочее место на Astra Linux",
+      "applicability_limits": "Для рабочего места Astra, не для произвольного сервера. Компоненты — кандидаты; проверяйте SKU, ОС, редакцию, архитектуру, права и количество пользователей. Уже приобретенные компоненты не нужны повторно.",
+      "section": "Может понадобиться для задачи"
+     }
+    ],
+    "clarifying_questions": [],
+    "trace": {
+     "understood": {
+      "query": "astra linux и мойофис",
+      "intent": "task",
+      "kind": null,
+      "category": null,
+      "vendors_include": [],
+      "vendors_exclude": [],
+      "family": null,
+      "edition": null,
+      "version": null,
+      "constraints": {
+       "users": null,
+       "devices": null,
+       "duration_months": null,
+       "os": "Astra Linux",
+       "license_type": null,
+       "budget_rub": null
+      },
+      "segment": null,
+      "search_queries": [
+       "astra linux и мойофис"
+      ],
+      "source": "rules_fallback",
+      "confidence": 0.2
+     },
+     "fast_path": false,
+     "rounds": 3,
+     "tool_calls": [
+      {
+       "tool": "search_catalog",
+       "args": {
+        "query": "astra linux и мойофис",
+        "filters": {},
+        "limit": 12
+       },
+       "result_count": 12,
+       "latency_ms": 62.23295899690129
+      },
+      {
+       "tool": "verify",
+       "args": {
+        "candidates": 12,
+        "judge": false
+       },
+       "result_count": 0,
+       "latency_ms": 5.8874160022241995
+      },
+      {
+       "tool": "build_bundle",
+       "args": {
+        "anchor_keys": [],
+        "limit": 5
+       },
+       "result_count": 3,
+       "latency_ms": 23.8906250015134
+      },
+      {
+       "tool": "get_product",
+       "args": {
+        "product_key": "group:121231"
+       },
+       "result_count": 1,
+       "latency_ms": 11.037500007660128
+      },
+      {
+       "tool": "get_product",
+       "args": {
+        "product_key": "group:22268"
+       },
+       "result_count": 1,
+       "latency_ms": 0.20716700237244368
+      },
+      {
+       "tool": "get_product",
+       "args": {
+        "product_key": "group:360667"
+       },
+       "result_count": 1,
+       "latency_ms": 0.012542004697024822
+      },
+      {
+       "tool": "verify",
+       "args": {
+        "candidates": 14,
+        "judge": false
+       },
+       "result_count": 3,
+       "latency_ms": 5.756832993938588
+      },
+      {
+       "tool": "search_catalog",
+       "args": {
+        "query": "astra linux и",
+        "filters": {},
+        "limit": 12
+       },
+       "result_count": 12,
+       "latency_ms": 74.16483300039545
+      },
+      {
+       "tool": "find_analogs",
+       "args": {
+        "product_key": "group:121231",
+        "limit": 4
+       },
+       "result_count": 0,
+       "latency_ms": 14.850916995783336
+      },
+      {
+       "tool": "find_analogs",
+       "args": {
+        "product_key": "group:22268",
+        "limit": 4
+       },
+       "result_count": 0,
+       "latency_ms": 11.871874987264164
+      },
+      {
+       "tool": "verify",
+       "args": {
+        "candidates": 21,
+        "judge": false
+       },
+       "result_count": 3,
+       "latency_ms": 11.513666991959326
+      },
+      {
+       "tool": "search_catalog",
+       "args": {
+        "query": "astra linux",
+        "filters": {},
+        "limit": 12
+       },
+       "result_count": 12,
+       "latency_ms": 73.47454100090545
+      },
+      {
+       "tool": "find_analogs",
+       "args": {
+        "product_key": "group:360667",
+        "limit": 4
+       },
+       "result_count": 0,
+       "latency_ms": 11.964249992161058
+      },
+      {
+       "tool": "cross_sell",
+       "args": {
+        "product_keys": [
+         "group:121231",
+         "group:22268"
+        ],
+        "limit": 4
+       },
+       "result_count": 4,
+       "latency_ms": 11.81745799840428
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:344604",
+        "constraints": {
+         "os": "Astra Linux"
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.3487079995684326
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:222227",
+        "constraints": {
+         "os": "Astra Linux"
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.6197079967241734
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:173614",
+        "constraints": {
+         "os": "Astra Linux"
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 4.116500000236556
+      },
+      {
+       "tool": "verify",
+       "args": {
+        "candidates": 23,
+        "judge": false
+       },
+       "result_count": 4,
+       "latency_ms": 10.426291992189363
+      }
+     ],
+     "rejected": [
+      {
+       "product_key": "group:123659",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:124091",
+       "reason_code": "wrong_platform",
+       "reason": "Несоответствие платформы: Astra Linux."
+      },
+      {
+       "product_key": "group:165034",
+       "reason_code": "wrong_platform",
+       "reason": "Несоответствие платформы: Astra Linux."
+      },
+      {
+       "product_key": "group:165644",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:16940",
+       "reason_code": "wrong_platform",
+       "reason": "Несоответствие платформы: Astra Linux."
+      },
+      {
+       "product_key": "group:17067",
+       "reason_code": "wrong_platform",
+       "reason": "Несоответствие платформы: Astra Linux."
+      },
+      {
+       "product_key": "group:17104",
+       "reason_code": "wrong_platform",
+       "reason": "Несоответствие платформы: Astra Linux."
+      },
+      {
+       "product_key": "group:171992",
+       "reason_code": "wrong_platform",
+       "reason": "Несоответствие платформы: Astra Linux."
+      },
+      {
+       "product_key": "group:173615",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:173707",
+       "reason_code": "wrong_platform",
+       "reason": "Несоответствие платформы: Astra Linux."
+      },
+      {
+       "product_key": "group:387995",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:388019",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:407730",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:408092",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:408335",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:409900",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:442768",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:173614",
+       "reason_code": "wrong_platform",
+       "reason": "Несоответствие платформы: Astra Linux."
+      }
+     ],
+     "llm_calls": 0,
+     "prompt_tokens": 0,
+     "completion_tokens": 0,
+     "cost_rub": 0.0,
+     "cache_hits": 0,
+     "latency_ms": 351.9686249928782,
+     "notes": [
+      "LLM не подключена: запрос разобран правилами",
+      "Готовый комплект: 3 поз. (основа, СЗИ, удалённый доступ); совместимость требует проверки.",
+      "Раунд 2: найдено меньше 4 разных семейств, расширенные запросы ['astra linux и']; аналоги прошедших проверку (новых кандидатов: 7).",
+      "Раунд 3: найдено меньше 4 разных семейств, расширенные запросы ['astra linux']; аналоги прошедших проверку; допродажа к прошедшим проверку (новых кандидатов: 3).",
+      "Режим провайдера: правила / offline.",
+      "Стоимость в trace.cost_rub — инкрементальная стоимость вызовов по настроенному тарифу, не фактический счёт. Кэш/replay = 0 ₽ даже с токенами; это не означает бесплатный live inference."
+     ]
+    }
+   }
+  },
+  {
+   "path": "/agent/search",
+   "query": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "body": {
+    "query": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "profile": null,
+    "cards": [],
+    "bundle": [],
+    "clarifying_questions": [],
+    "trace": {
+     "understood": {
+      "query": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "intent": "nonsense",
+      "kind": null,
+      "category": null,
+      "vendors_include": [],
+      "vendors_exclude": [],
+      "family": null,
+      "edition": null,
+      "version": null,
+      "constraints": {
+       "users": null,
+       "devices": null,
+       "duration_months": null,
+       "os": null,
+       "license_type": null,
+       "budget_rub": null
+      },
+      "segment": null,
+      "search_queries": [],
+      "source": "rules_fallback",
+      "confidence": 0.0
+     },
+     "fast_path": false,
+     "rounds": 0,
+     "tool_calls": [],
+     "rejected": [],
+     "llm_calls": 0,
+     "prompt_tokens": 0,
+     "completion_tokens": 0,
+     "cost_rub": 0.0,
+     "cache_hits": 0,
+     "latency_ms": 127.43358299485408,
+     "notes": [
+      "LLM не подключена: запрос разобран правилами",
+      "Запрос не похож на товар, категорию или задачу: карточки не подставлены.",
+      "Уточните запрос: назовите товар, категорию или задачу, например «антивирус для Astra Linux на 10 ПК» или «Kaspersky Small Office Security».",
+      "Режим провайдера: правила / offline.",
+      "Стоимость в trace.cost_rub — инкрементальная стоимость вызовов по настроенному тарифу, не фактический счёт. Кэш/replay = 0 ₽ даже с токенами; это не означает бесплатный live inference."
+     ]
+    }
+   }
+  },
+  {
+   "path": "/agent/search",
+   "query": "антивирус",
+   "body": {
+    "query": "антивирус",
+    "profile": null,
+    "cards": [
+     {
+      "product_key": "group:3761",
+      "role": "exact",
+      "title": "Kaspersky Small Office Security",
+      "selected_sku": "503646",
+      "price": "991.8",
+      "url": "https://store.softline.ru/kaspersky/kl4546ranfw-503646/",
+      "reasons": [
+       "Совпадение по семейству или категории запроса."
+      ],
+      "checks": {}
+     },
+     {
+      "product_key": "group:437421",
+      "role": "exact",
+      "title": "MaxPatrol Endpoint Protection Platform",
+      "selected_sku": "531245",
+      "price": "1360",
+      "url": "https://store.softline.ru/positive-technologies/pt-mxepp-ep-101-249-531245/",
+      "reasons": [
+       "Совпадение по семейству или категории запроса."
+      ],
+      "checks": {}
+     },
+     {
+      "product_key": "group:124091",
+      "role": "analog",
+      "title": "Kaspersky Security для Microsoft Office 365",
+      "selected_sku": "130063",
+      "price": "2829.6",
+      "url": "https://store.softline.ru/kaspersky/kl4312rakfs-130063/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи."
+      ],
+      "checks": {}
+     },
+     {
+      "product_key": "group:192868",
+      "role": "analog",
+      "title": "Dr.Web Mobile Security Suite",
+      "selected_sku": "456079",
+      "price": "3367.45",
+      "url": "https://store.softline.ru/drweb/lbm-bc-12m-5-a3-456079/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи."
+      ],
+      "checks": {}
+     }
+    ],
+    "bundle": [],
+    "clarifying_questions": [],
+    "trace": {
+     "understood": {
+      "query": "антивирус",
+      "intent": "category",
+      "kind": "software",
+      "category": "антивирус",
+      "vendors_include": [],
+      "vendors_exclude": [],
+      "family": null,
+      "edition": null,
+      "version": null,
+      "constraints": {
+       "users": null,
+       "devices": null,
+       "duration_months": null,
+       "os": null,
+       "license_type": null,
+       "budget_rub": null
+      },
+      "segment": null,
+      "search_queries": [
+       "антивирус"
+      ],
+      "source": "rules_fallback",
+      "confidence": 0.5
+     },
+     "fast_path": false,
+     "rounds": 1,
+     "tool_calls": [
+      {
+       "tool": "search_catalog",
+       "args": {
+        "query": "антивирус",
+        "filters": {},
+        "limit": 12
+       },
+       "result_count": 12,
+       "latency_ms": 9.711332997540012
+      },
+      {
+       "tool": "verify",
+       "args": {
+        "candidates": 12,
+        "judge": false
+       },
+       "result_count": 4,
+       "latency_ms": 1.4267499936977401
+      }
+     ],
+     "rejected": [],
+     "llm_calls": 0,
+     "prompt_tokens": 0,
+     "completion_tokens": 0,
+     "cost_rub": 0.0,
+     "cache_hits": 0,
+     "latency_ms": 17.188082987559028,
+     "notes": [
+      "LLM не подключена: запрос разобран правилами",
+      "Режим провайдера: правила / offline.",
+      "Стоимость в trace.cost_rub — инкрементальная стоимость вызовов по настроенному тарифу, не фактический счёт. Кэш/replay = 0 ₽ даже с токенами; это не означает бесплатный live inference."
+     ]
+    }
+   }
+  },
+  {
+   "path": "/agent/search",
+   "query": "антивирус",
+   "body": {
+    "query": "антивирус",
+    "profile": "gov",
+    "cards": [
+     {
+      "product_key": "group:3761",
+      "role": "exact",
+      "title": "Kaspersky Small Office Security",
+      "selected_sku": "503646",
+      "price": "991.8",
+      "url": "https://store.softline.ru/kaspersky/kl4546ranfw-503646/",
+      "reasons": [
+       "Совпадение по семейству или категории запроса.",
+       "Синтетическое предпочтение профиля: вендор из поля vendor каталога; страна, реестр и сертификат не подразумеваются."
+      ],
+      "checks": {}
+     },
+     {
+      "product_key": "group:124091",
+      "role": "exact",
+      "title": "Kaspersky Security для Microsoft Office 365",
+      "selected_sku": "130063",
+      "price": "2829.6",
+      "url": "https://store.softline.ru/kaspersky/kl4312rakfs-130063/",
+      "reasons": [
+       "Совпадение по семейству или категории запроса.",
+       "Синтетическое предпочтение профиля: вендор из поля vendor каталога; страна, реестр и сертификат не подразумеваются."
+      ],
+      "checks": {}
+     },
+     {
+      "product_key": "group:192868",
+      "role": "analog",
+      "title": "Dr.Web Mobile Security Suite",
+      "selected_sku": "456079",
+      "price": "3367.45",
+      "url": "https://store.softline.ru/drweb/lbm-bc-12m-5-a3-456079/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи.",
+       "Синтетическое предпочтение профиля: вендор из поля vendor каталога; страна, реестр и сертификат не подразумеваются."
+      ],
+      "checks": {}
+     },
+     {
+      "product_key": "group:193420",
+      "role": "analog",
+      "title": "Dr.Web Security Space",
+      "selected_sku": "231538",
+      "price": "1724",
+      "url": "https://store.softline.ru/drweb/lhw-bk-12m-1-a3-231538/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи.",
+       "Синтетическое предпочтение профиля: вендор из поля vendor каталога; страна, реестр и сертификат не подразумеваются."
+      ],
+      "checks": {}
+     }
+    ],
+    "bundle": [],
+    "clarifying_questions": [],
+    "trace": {
+     "understood": {
+      "query": "антивирус",
+      "intent": "category",
+      "kind": "software",
+      "category": "антивирус",
+      "vendors_include": [],
+      "vendors_exclude": [],
+      "family": null,
+      "edition": null,
+      "version": null,
+      "constraints": {
+       "users": null,
+       "devices": null,
+       "duration_months": null,
+       "os": null,
+       "license_type": null,
+       "budget_rub": null
+      },
+      "segment": "gov",
+      "search_queries": [
+       "антивирус"
+      ],
+      "source": "rules_fallback",
+      "confidence": 0.5
+     },
+     "fast_path": false,
+     "rounds": 1,
+     "tool_calls": [
+      {
+       "tool": "search_catalog",
+       "args": {
+        "query": "антивирус",
+        "filters": {},
+        "limit": 12
+       },
+       "result_count": 12,
+       "latency_ms": 10.105416993610561
+      },
+      {
+       "tool": "verify",
+       "args": {
+        "candidates": 12,
+        "judge": false
+       },
+       "result_count": 4,
+       "latency_ms": 1.1988750047748908
+      }
+     ],
+     "rejected": [],
+     "llm_calls": 0,
+     "prompt_tokens": 0,
+     "completion_tokens": 0,
+     "cost_rub": 0.0,
+     "cache_hits": 0,
+     "latency_ms": 25.274416999309324,
+     "notes": [
+      "LLM не подключена: запрос разобран правилами",
+      "Синтетическое допущение профиля gov: segment = gov. Сегмент задан синтетическим профилем, не историей клиента.",
+      "Порядок карточек учитывает синтетический профиль gov (демонстрация, не история клиента); проверки товаров он не отменяет.",
+      "Синтетический профиль gov учтён для «Kaspersky Small Office Security»: Синтетическое предпочтение профиля: вендор из поля vendor каталога; страна, реестр и сертификат не подразумеваются.",
+      "Синтетический профиль gov учтён для «Kaspersky Security для Microsoft Office 365»: Синтетическое предпочтение профиля: вендор из поля vendor каталога; страна, реестр и сертификат не подразумеваются.",
+      "Синтетический профиль gov учтён для «Dr.Web Mobile Security Suite»: Синтетическое предпочтение профиля: вендор из поля vendor каталога; страна, реестр и сертификат не подразумеваются.",
+      "Синтетический профиль gov учтён для «Dr.Web Security Space»: Синтетическое предпочтение профиля: вендор из поля vendor каталога; страна, реестр и сертификат не подразумеваются.",
+      "Режим провайдера: правила / offline.",
+      "Стоимость в trace.cost_rub — инкрементальная стоимость вызовов по настроенному тарифу, не фактический счёт. Кэш/replay = 0 ₽ даже с токенами; это не означает бесплатный live inference."
+     ]
+    }
+   }
+  },
+  {
+   "path": "/agent/search",
+   "query": "антивирус",
+   "body": {
+    "query": "антивирус",
+    "profile": "smb",
+    "cards": [
+     {
+      "product_key": "group:3761",
+      "role": "exact",
+      "title": "Kaspersky Small Office Security",
+      "selected_sku": "503644",
+      "price": "1105.2",
+      "url": "https://store.softline.ru/kaspersky/kl4546rakfw-503644/",
+      "reasons": [
+       "Совпадение по семейству или категории запроса.",
+       "Синтетический профиль малого бизнеса предпочитает явно обозначенные небольшие офисные лицензии. Синтетический профиль малого бизнеса предпочитает указанную ёмкость 5–25 пользователей. Синтетическое предпочтение малого бизнеса учитывает указанную цену предложения."
+      ],
+      "checks": {
+       "users": "match"
+      }
+     },
+     {
+      "product_key": "group:196438",
+      "role": "exact",
+      "title": "Dr.Web Katana",
+      "selected_sku": "332465",
+      "price": "690",
+      "url": "https://store.softline.ru/drweb/lhw-kk-12m-1-a3-332465/",
+      "reasons": [
+       "Совпадение по семейству или категории запроса.",
+       "Не проверены условия: число пользователей.",
+       "Синтетическое предпочтение малого бизнеса учитывает указанную цену предложения."
+      ],
+      "checks": {
+       "users": "unknown"
+      }
+     },
+     {
+      "product_key": "group:437421",
+      "role": "analog",
+      "title": "MaxPatrol Endpoint Protection Platform",
+      "selected_sku": "531245",
+      "price": "1360",
+      "url": "https://store.softline.ru/positive-technologies/pt-mxepp-ep-101-249-531245/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи.",
+       "Не проверены условия: число пользователей.",
+       "Синтетическое предпочтение малого бизнеса учитывает указанную цену предложения."
+      ],
+      "checks": {
+       "users": "unknown"
+      }
+     },
+     {
+      "product_key": "group:271197",
+      "role": "analog",
+      "title": "Dr.Web Enterprise Security Suite",
+      "selected_sku": "532989",
+      "price": "1450",
+      "url": "https://store.softline.ru/drweb/box-wsfull-532989/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи.",
+       "Не проверены условия: число пользователей.",
+       "Синтетическое предпочтение малого бизнеса учитывает указанную цену предложения."
+      ],
+      "checks": {
+       "users": "unknown"
+      }
+     }
+    ],
+    "bundle": [],
+    "clarifying_questions": [],
+    "trace": {
+     "understood": {
+      "query": "антивирус",
+      "intent": "category",
+      "kind": "software",
+      "category": "антивирус",
+      "vendors_include": [],
+      "vendors_exclude": [],
+      "family": null,
+      "edition": null,
+      "version": null,
+      "constraints": {
+       "users": 10,
+       "devices": null,
+       "duration_months": null,
+       "os": null,
+       "license_type": null,
+       "budget_rub": null
+      },
+      "segment": "smb",
+      "search_queries": [
+       "антивирус"
+      ],
+      "source": "rules_fallback",
+      "confidence": 0.5
+     },
+     "fast_path": false,
+     "rounds": 1,
+     "tool_calls": [
+      {
+       "tool": "search_catalog",
+       "args": {
+        "query": "антивирус",
+        "filters": {},
+        "limit": 12
+       },
+       "result_count": 12,
+       "latency_ms": 8.129666995955631
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:3761",
+        "constraints": {
+         "users": 10
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 4.690165995270945
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:192868",
+        "constraints": {
+         "users": 10
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.9747079932130873
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:286521",
+        "constraints": {
+         "users": 10
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.3462500064633787
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:196438",
+        "constraints": {
+         "users": 10
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.26937500317581
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:437421",
+        "constraints": {
+         "users": 10
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.8669169949134812
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:271197",
+        "constraints": {
+         "users": 10
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.590083003975451
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:193420",
+        "constraints": {
+         "users": 10
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.4101250126259401
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:341252",
+        "constraints": {
+         "users": 10
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.3654580106958747
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:124091",
+        "constraints": {
+         "users": 10
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 2.230291996966116
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:341263",
+        "constraints": {
+         "users": 10
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.7660419980529696
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:341274",
+        "constraints": {
+         "users": 10
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.4875420019961894
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:34031",
+        "constraints": {
+         "users": 10
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 2.825000003213063
+      },
+      {
+       "tool": "verify",
+       "args": {
+        "candidates": 12,
+        "judge": false
+       },
+       "result_count": 4,
+       "latency_ms": 1.1864589905599132
+      }
+     ],
+     "rejected": [
+      {
+       "product_key": "group:192868",
+       "reason_code": "constraint_conflict",
+       "reason": "Не выполнено условие: число пользователей."
+      },
+      {
+       "product_key": "group:286521",
+       "reason_code": "constraint_conflict",
+       "reason": "Не выполнено условие: число пользователей."
+      }
+     ],
+     "llm_calls": 0,
+     "prompt_tokens": 0,
+     "completion_tokens": 0,
+     "cost_rub": 0.0,
+     "cache_hits": 0,
+     "latency_ms": 49.31345900695305,
+     "notes": [
+      "LLM не подключена: запрос разобран правилами",
+      "Синтетическое допущение профиля smb: segment = smb. Сегмент задан синтетическим профилем, не историей клиента.",
+      "Синтетическое допущение профиля smb: constraints.users = 10. 10 пользователей — демонстрационное допущение внутри диапазона 5–25, не история клиента.",
+      "Порядок карточек учитывает синтетический профиль smb (демонстрация, не история клиента); проверки товаров он не отменяет.",
+      "Синтетический профиль smb учтён для «Kaspersky Small Office Security»: Синтетический профиль малого бизнеса предпочитает явно обозначенные небольшие офисные лицензии. Синтетический профиль малого бизнеса предпочитает указанную ёмкость 5–25 пользователей. Синтетическое предпочтение малого бизнеса учитывает указанную цену предложения.",
+      "Синтетический профиль smb учтён для «Dr.Web Katana»: Синтетическое предпочтение малого бизнеса учитывает указанную цену предложения.",
+      "Синтетический профиль smb учтён для «MaxPatrol Endpoint Protection Platform»: Синтетическое предпочтение малого бизнеса учитывает указанную цену предложения.",
+      "Синтетический профиль smb учтён для «Dr.Web Enterprise Security Suite»: Синтетическое предпочтение малого бизнеса учитывает указанную цену предложения.",
+      "Режим провайдера: правила / offline.",
+      "Стоимость в trace.cost_rub — инкрементальная стоимость вызовов по настроенному тарифу, не фактический счёт. Кэш/replay = 0 ₽ даже с токенами; это не означает бесплатный live inference."
+     ]
+    }
+   }
+  },
+  {
+   "path": "/agent/search",
+   "query": "антивирус",
+   "body": {
+    "query": "антивирус",
+    "profile": "enterprise",
+    "cards": [
+     {
+      "product_key": "group:271197",
+      "role": "exact",
+      "title": "Dr.Web Enterprise Security Suite",
+      "selected_sku": "532989",
+      "price": "1450",
+      "url": "https://store.softline.ru/drweb/box-wsfull-532989/",
+      "reasons": [
+       "Совпадение по семейству или категории запроса.",
+       "Не проверены условия: число пользователей.",
+       "Синтетический профиль крупной компании предпочитает корпоративную редакцию, сервер или поддержку."
+      ],
+      "checks": {
+       "users": "unknown"
+      }
+     },
+     {
+      "product_key": "group:3761",
+      "role": "exact",
+      "title": "Kaspersky Small Office Security",
+      "selected_sku": "503623",
+      "price": "28949.4",
+      "url": "https://store.softline.ru/kaspersky/kl4546rcpfr-503623/",
+      "reasons": [
+       "Совпадение по семейству или категории запроса.",
+       "Не проверены условия: число пользователей."
+      ],
+      "checks": {
+       "users": "unknown"
+      }
+     },
+     {
+      "product_key": "group:437421",
+      "role": "analog",
+      "title": "MaxPatrol Endpoint Protection Platform",
+      "selected_sku": "531245",
+      "price": "1360",
+      "url": "https://store.softline.ru/positive-technologies/pt-mxepp-ep-101-249-531245/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи.",
+       "Не проверены условия: число пользователей."
+      ],
+      "checks": {
+       "users": "unknown"
+      }
+     },
+     {
+      "product_key": "group:124091",
+      "role": "analog",
+      "title": "Kaspersky Security для Microsoft Office 365",
+      "selected_sku": "130063",
+      "price": "2829.6",
+      "url": "https://store.softline.ru/kaspersky/kl4312rakfs-130063/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи.",
+       "Не проверены условия: число пользователей."
+      ],
+      "checks": {
+       "users": "unknown"
+      }
+     }
+    ],
+    "bundle": [],
+    "clarifying_questions": [],
+    "trace": {
+     "understood": {
+      "query": "антивирус",
+      "intent": "category",
+      "kind": "software",
+      "category": "антивирус",
+      "vendors_include": [],
+      "vendors_exclude": [],
+      "family": null,
+      "edition": null,
+      "version": null,
+      "constraints": {
+       "users": 250,
+       "devices": null,
+       "duration_months": null,
+       "os": null,
+       "license_type": null,
+       "budget_rub": null
+      },
+      "segment": "enterprise",
+      "search_queries": [
+       "антивирус"
+      ],
+      "source": "rules_fallback",
+      "confidence": 0.5
+     },
+     "fast_path": false,
+     "rounds": 1,
+     "tool_calls": [
+      {
+       "tool": "search_catalog",
+       "args": {
+        "query": "антивирус",
+        "filters": {},
+        "limit": 12
+       },
+       "result_count": 12,
+       "latency_ms": 9.946791993570514
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:271197",
+        "constraints": {
+         "users": 250
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.5109999949345365
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:3761",
+        "constraints": {
+         "users": 250
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 3.712000005180016
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:437421",
+        "constraints": {
+         "users": 250
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.7666250059846789
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:124091",
+        "constraints": {
+         "users": 250
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.6007499943953007
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:192868",
+        "constraints": {
+         "users": 250
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.3185420102672651
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:193420",
+        "constraints": {
+         "users": 250
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.1180419969605282
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:196438",
+        "constraints": {
+         "users": 250
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 0.9691669984022155
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:286521",
+        "constraints": {
+         "users": 250
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.3870000111637637
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:34031",
+        "constraints": {
+         "users": 250
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.8875420064432546
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:341252",
+        "constraints": {
+         "users": 250
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.145375004853122
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:341263",
+        "constraints": {
+         "users": 250
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.213750001625158
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:341274",
+        "constraints": {
+         "users": 250
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.3411669933702797
+      },
+      {
+       "tool": "verify",
+       "args": {
+        "candidates": 12,
+        "judge": false
+       },
+       "result_count": 4,
+       "latency_ms": 1.1608749919105321
+      }
+     ],
+     "rejected": [
+      {
+       "product_key": "group:192868",
+       "reason_code": "constraint_conflict",
+       "reason": "Не выполнено условие: число пользователей."
+      },
+      {
+       "product_key": "group:286521",
+       "reason_code": "constraint_conflict",
+       "reason": "Не выполнено условие: число пользователей."
+      }
+     ],
+     "llm_calls": 0,
+     "prompt_tokens": 0,
+     "completion_tokens": 0,
+     "cost_rub": 0.0,
+     "cache_hits": 0,
+     "latency_ms": 46.816499991109595,
+     "notes": [
+      "LLM не подключена: запрос разобран правилами",
+      "Синтетическое допущение профиля enterprise: segment = enterprise. Сегмент задан синтетическим профилем, не историей клиента.",
+      "Синтетическое допущение профиля enterprise: constraints.users = 250. 250 пользователей — демонстрационное допущение, не размер реального клиента.",
+      "Порядок карточек учитывает синтетический профиль enterprise (демонстрация, не история клиента); проверки товаров он не отменяет.",
+      "Синтетический профиль enterprise учтён для «Dr.Web Enterprise Security Suite»: Синтетический профиль крупной компании предпочитает корпоративную редакцию, сервер или поддержку.",
+      "Режим провайдера: правила / offline.",
+      "Стоимость в trace.cost_rub — инкрементальная стоимость вызовов по настроенному тарифу, не фактический счёт. Кэш/replay = 0 ₽ даже с токенами; это не означает бесплатный live inference."
+     ]
+    }
+   }
+  },
+  {
+   "path": "/agent/clarify",
+   "query": "Нужна защита для офиса",
+   "body": {
+    "query": "Нужна защита для офиса",
+    "profile": null,
+    "cards": [
+     {
+      "product_key": "group:165034",
+      "role": "exact",
+      "title": "Microsoft 365 Family (для семьи)",
+      "selected_sku": "195981",
+      "price": "11250",
+      "url": "https://store.softline.ru/microsoft/6gq-00084-195981/",
+      "reasons": [
+       "Совпадение по семейству или категории запроса."
+      ],
+      "checks": {}
+     },
+     {
+      "product_key": "group:391338",
+      "role": "exact",
+      "title": "Microsoft Office 2024 для дома и бизнеса",
+      "selected_sku": "473582",
+      "price": "36584",
+      "url": "https://store.softline.ru/microsoft/ep2-06605-473582/",
+      "reasons": [
+       "Совпадение по семейству или категории запроса."
+      ],
+      "checks": {}
+     },
+     {
+      "product_key": "group:283494",
+      "role": "analog",
+      "title": "Microsoft 365 Personal (Персональный)",
+      "selected_sku": "195982",
+      "price": "9105",
+      "url": "https://store.softline.ru/microsoft/qq2-00004-195982/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи."
+      ],
+      "checks": {}
+     },
+     {
+      "product_key": "group:391335",
+      "role": "analog",
+      "title": "Microsoft Office 2024 для дома и учёбы",
+      "selected_sku": "473568",
+      "price": "16547",
+      "url": "https://store.softline.ru/microsoft/ep2-06797-473568/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи."
+      ],
+      "checks": {}
+     }
+    ],
+    "bundle": [],
+    "clarifying_questions": [
+     {
+      "id": "os",
+      "text": "Для какой операционной системы нужно решение?",
+      "options": [
+       "Windows",
+       "Astra Linux",
+       "РЕД ОС",
+       "Альт"
+      ]
+     },
+     {
+      "id": "users",
+      "text": "Сколько пользователей нужно обеспечить лицензиями?",
+      "options": [
+       "5",
+       "10",
+       "25",
+       "50",
+       "100"
+      ]
+     }
+    ],
+    "trace": {
+     "understood": {
+      "query": "Нужна защита для офиса",
+      "intent": "task",
+      "kind": "software",
+      "category": "офисный пакет",
+      "vendors_include": [],
+      "vendors_exclude": [],
+      "family": null,
+      "edition": null,
+      "version": null,
+      "constraints": {
+       "users": null,
+       "devices": null,
+       "duration_months": null,
+       "os": null,
+       "license_type": null,
+       "budget_rub": null
+      },
+      "segment": null,
+      "search_queries": [
+       "Нужна защита для офиса"
+      ],
+      "source": "rules_fallback",
+      "confidence": 0.5
+     },
+     "fast_path": false,
+     "rounds": 1,
+     "tool_calls": [
+      {
+       "tool": "search_catalog",
+       "args": {
+        "query": "Нужна защита для офиса",
+        "filters": {},
+        "limit": 12
+       },
+       "result_count": 12,
+       "latency_ms": 7.161458997870795
+      },
+      {
+       "tool": "verify",
+       "args": {
+        "candidates": 12,
+        "judge": false
+       },
+       "result_count": 4,
+       "latency_ms": 2.9342500056372955
+      },
+      {
+       "tool": "build_bundle",
+       "args": {
+        "anchor_keys": [
+         "group:165034",
+         "group:391338",
+         "group:283494",
+         "group:391335"
+        ],
+        "limit": 5
+       },
+       "result_count": 0,
+       "latency_ms": 18.2871669967426
+      }
+     ],
+     "rejected": [],
+     "llm_calls": 0,
+     "prompt_tokens": 0,
+     "completion_tokens": 0,
+     "cost_rub": 0.0,
+     "cache_hits": 0,
+     "latency_ms": 38.471624997328036,
+     "notes": [
+      "LLM не подключена: запрос разобран правилами",
+      "Готовый комплект под эту задачу не собран: нет подходящего шаблона.",
+      "Режим провайдера: правила / offline.",
+      "Стоимость в trace.cost_rub — инкрементальная стоимость вызовов по настроенному тарифу, не фактический счёт. Кэш/replay = 0 ₽ даже с токенами; это не означает бесплатный live inference."
+     ]
+    }
+   }
+  },
+  {
+   "path": "/agent/clarify",
+   "query": "офис на 10 человек на линуксе",
+   "body": {
+    "query": "офис на 10 человек на линуксе",
+    "profile": null,
+    "cards": [
+     {
+      "product_key": "group:222293",
+      "role": "analog",
+      "title": "«Р7-Офис» для высших образовательных учреждений",
+      "selected_sku": "267744",
+      "price": null,
+      "url": "https://store.softline.ru/novcommtech/r7ds1y001e-267744/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи.",
+       "Не проверены условия: число пользователей, операционная система.",
+       "Совместимость с Linux не подтверждена; совместимость требует проверки."
+      ],
+      "checks": {
+       "users": "unknown",
+       "os": "unknown"
+      }
+     },
+     {
+      "product_key": "group:222227",
+      "role": "analog",
+      "title": "«Р7-Офис» для юридических лиц",
+      "selected_sku": "267672",
+      "price": null,
+      "url": "https://store.softline.ru/novcommtech/r7dt1y001-267672/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи.",
+       "Не проверены условия: число пользователей, операционная система.",
+       "Совместимость с Linux не подтверждена; совместимость требует проверки."
+      ],
+      "checks": {
+       "users": "unknown",
+       "os": "unknown"
+      }
+     },
+     {
+      "product_key": "group:161788",
+      "role": "analog",
+      "title": "Microsoft Office Standard 2019",
+      "selected_sku": "3040",
+      "price": null,
+      "url": "https://store.softline.ru/microsoft/021-05426-3040/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи.",
+       "Не проверены условия: число пользователей, операционная система.",
+       "Совместимость с Linux не подтверждена; совместимость требует проверки."
+      ],
+      "checks": {
+       "users": "unknown",
+       "os": "unknown"
+      }
+     },
+     {
+      "product_key": "group:161807",
+      "role": "analog",
+      "title": "Microsoft Office Professional Plus 2021",
+      "selected_sku": "2962",
+      "price": null,
+      "url": "https://store.softline.ru/microsoft/269-05499-2962/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи.",
+       "Не проверены условия: число пользователей, операционная система.",
+       "Совместимость с Linux не подтверждена; совместимость требует проверки."
+      ],
+      "checks": {
+       "users": "unknown",
+       "os": "unknown"
+      }
+     }
+    ],
+    "bundle": [
+     {
+      "product_key": "group:121231",
+      "title": "Astra Linux Special Edition",
+      "role": "основа",
+      "why_together": "Astra Linux — основа рабочего места, для которого подбираются приложения.",
+      "source": "https://astralinux.ru/os/astra-linux-desktop/",
+      "date": "2026-11-26",
+      "selected_sku": "517989",
+      "price": 5100,
+      "url": "https://store.softline.ru/astralinux/os2200x8618digsktws02-bs12msp-517989/",
+      "badges": [
+       {
+        "label": "Акция",
+        "source": "https://store.softline.ru/astralinux/os2200x8618digsktws02-bs12msp-517989/",
+        "date": "2026-11-25",
+        "conditions": {
+         "sku": "517989",
+         "price": 5100,
+         "oldprice": 6150
+        },
+        "evidence_status": "feed"
+       }
+      ],
+      "checks": {
+       "users": "unknown",
+       "os": "match",
+       "edition": "match",
+       "license_type": "match"
+      },
+      "compatibility": "check_required",
+      "caveat": "Выберите настольную лицензию и нужный уровень защиты; семейство содержит также серверные SKU. Совместимость выбранной конфигурации требует проверки. Нет подтверждения условий: users.",
+      "compatibility_badge_eligible": false,
+      "template_id": "workplace",
+      "template_title": "Рабочее место на Astra Linux",
+      "applicability_limits": "Для рабочего места Astra, не для произвольного сервера. Компоненты — кандидаты; проверяйте SKU, ОС, редакцию, архитектуру, права и количество пользователей. Уже приобретенные компоненты не нужны повторно.",
+      "section": "Может понадобиться для задачи"
+     },
+     {
+      "product_key": "group:22268",
+      "title": "Программа КриптоПро CSP 5.0",
+      "role": "СЗИ",
+      "why_together": "Если рабочему месту нужна электронная подпись, отдельно рассмотрите криптографическую защиту КриптоПро CSP.",
+      "source": "https://cryptopro.ru/products/csp",
+      "date": "2026-11-26",
+      "selected_sku": "458217",
+      "price": 7500,
+      "url": "https://store.softline.ru/kripto-pro/-458217/",
+      "badges": [],
+      "checks": {
+       "users": "unknown",
+       "os": "match",
+       "version": "match",
+       "license_type": "match"
+      },
+      "compatibility": "check_required",
+      "caveat": "Только условная роль СКЗИ для подписи, не универсальная СЗИ от НСД и не VPN. Проверьте CSP 5.0, сборку, обновление Astra и сертификат точной конфигурации; исторические SKU 4.0 не равнозначны 5.0. Совместимость выбранной конфигурации требует проверки. Нет подтверждения условий: users.",
+      "compatibility_badge_eligible": false,
+      "template_id": "workplace",
+      "template_title": "Рабочее место на Astra Linux",
+      "applicability_limits": "Для рабочего места Astra, не для произвольного сервера. Компоненты — кандидаты; проверяйте SKU, ОС, редакцию, архитектуру, права и количество пользователей. Уже приобретенные компоненты не нужны повторно.",
+      "section": "Может понадобиться для задачи"
+     },
+     {
+      "product_key": "group:360667",
+      "title": "RuDesktop",
+      "role": "удалённый доступ",
+      "why_together": "RuDesktop — кандидат для удаленной поддержки рабочего места.",
+      "source": "https://rudesktop.ru/",
+      "date": "2026-11-26",
+      "selected_sku": "487234",
+      "price": 14000,
+      "url": "https://store.softline.ru/peredovietechnologii/lrd2501-487234/",
+      "badges": [],
+      "checks": {
+       "users": "unknown",
+       "os": "unknown",
+       "license_type": "unknown"
+      },
+      "compatibility": "check_required",
+      "caveat": "Проверьте ОС обоих концов, версии клиента, аудит и конкурентные подключения; пользователи не равны сеансам. Совместимость выбранной конфигурации требует проверки. Нет подтверждения условий: users, os, license_type.",
+      "compatibility_badge_eligible": false,
+      "template_id": "workplace",
+      "template_title": "Рабочее место на Astra Linux",
+      "applicability_limits": "Для рабочего места Astra, не для произвольного сервера. Компоненты — кандидаты; проверяйте SKU, ОС, редакцию, архитектуру, права и количество пользователей. Уже приобретенные компоненты не нужны повторно.",
+      "section": "Может понадобиться для задачи"
+     }
+    ],
+    "clarifying_questions": [
+     {
+      "id": "budget",
+      "text": "Каков максимальный бюджет в рублях?",
+      "options": [
+       "50000",
+       "200000",
+       "500000"
+      ]
+     }
+    ],
+    "trace": {
+     "understood": {
+      "query": "офис на 10 человек на линуксе",
+      "intent": "task",
+      "kind": "software",
+      "category": "офисный пакет",
+      "vendors_include": [],
+      "vendors_exclude": [],
+      "family": null,
+      "edition": null,
+      "version": null,
+      "constraints": {
+       "users": 10,
+       "devices": null,
+       "duration_months": null,
+       "os": "Linux",
+       "license_type": null,
+       "budget_rub": null
+      },
+      "segment": null,
+      "search_queries": [
+       "офис на 10 человек на линуксе"
+      ],
+      "source": "rules_fallback",
+      "confidence": 0.5
+     },
+     "fast_path": false,
+     "rounds": 1,
+     "tool_calls": [
+      {
+       "tool": "search_catalog",
+       "args": {
+        "query": "офис на 10 человек на линуксе",
+        "filters": {},
+        "limit": 12
+       },
+       "result_count": 12,
+       "latency_ms": 6.907375005539507
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:222293",
+        "constraints": {
+         "users": 10,
+         "os": "Linux"
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 2.3688329965807498
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:222227",
+        "constraints": {
+         "users": 10,
+         "os": "Linux"
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.650667007197626
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:161788",
+        "constraints": {
+         "users": 10,
+         "os": "Linux"
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.3935839961050078
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:161807",
+        "constraints": {
+         "users": 10,
+         "os": "Linux"
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.5729169972473755
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:162056",
+        "constraints": {
+         "users": 10,
+         "os": "Linux"
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.5055419935379177
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:169704",
+        "constraints": {
+         "users": 10,
+         "os": "Linux"
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.4744579966645688
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:24300",
+        "constraints": {
+         "users": 10,
+         "os": "Linux"
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.7890000017359853
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:284105",
+        "constraints": {
+         "users": 10,
+         "os": "Linux"
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.3872499985154718
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:344604",
+        "constraints": {
+         "users": 10,
+         "os": "Linux"
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.2454579991754144
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:65743",
+        "constraints": {
+         "users": 10,
+         "os": "Linux"
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.7145419988082722
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:65824",
+        "constraints": {
+         "users": 10,
+         "os": "Linux"
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.4338329929159954
+      },
+      {
+       "tool": "select_sku",
+       "args": {
+        "product_key": "group:330399",
+        "constraints": {
+         "users": 10,
+         "os": "Linux"
+        }
+       },
+       "result_count": 1,
+       "latency_ms": 1.4437920035561547
+      },
+      {
+       "tool": "verify",
+       "args": {
+        "candidates": 12,
+        "judge": false
+       },
+       "result_count": 4,
+       "latency_ms": 7.80091701017227
+      },
+      {
+       "tool": "build_bundle",
+       "args": {
+        "anchor_keys": [
+         "group:222293",
+         "group:222227",
+         "group:161788",
+         "group:161807"
+        ],
+        "limit": 5
+       },
+       "result_count": 3,
+       "latency_ms": 34.31037500558887
+      }
+     ],
+     "rejected": [
+      {
+       "product_key": "group:330399",
+       "reason_code": "constraint_conflict",
+       "reason": "Не выполнено условие: число пользователей."
+      }
+     ],
+     "llm_calls": 0,
+     "prompt_tokens": 0,
+     "completion_tokens": 0,
+     "cost_rub": 0.0,
+     "cache_hits": 0,
+     "latency_ms": 72.85083300666884,
+     "notes": [
+      "LLM не подключена: запрос разобран правилами",
+      "Готовый комплект: 3 поз. (основа, СЗИ, удалённый доступ); совместимость требует проверки.",
+      "Режим провайдера: правила / offline.",
+      "Стоимость в trace.cost_rub — инкрементальная стоимость вызовов по настроенному тарифу, не фактический счёт. Кэш/replay = 0 ₽ даже с токенами; это не означает бесплатный live inference."
+     ]
+    }
+   }
+  },
+  {
+   "path": "/agent/clarify",
+   "query": "нужно резервное копирование для филиала",
+   "body": {
+    "query": "нужно резервное копирование для филиала",
+    "profile": null,
+    "cards": [
+     {
+      "product_key": "group:173614",
+      "role": "analog",
+      "title": "Кибер Бэкап Стандартная редакция",
+      "selected_sku": "530623",
+      "price": "284",
+      "url": "https://store.softline.ru/cyberprotect/epcscnv-s-530623/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи."
+      ],
+      "checks": {}
+     },
+     {
+      "product_key": "group:173615",
+      "role": "analog",
+      "title": "Кибер Бэкап Расширенная редакция",
+      "selected_sku": "530285",
+      "price": "155",
+      "url": "https://store.softline.ru/cyberprotect/eapp5mbcnv-s-530285/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи."
+      ],
+      "checks": {}
+     },
+     {
+      "product_key": "group:442025",
+      "role": "analog",
+      "title": "Кибер Бэкап Облачный",
+      "selected_sku": "536461",
+      "price": "4",
+      "url": "https://store.softline.ru/cyberprotect/spgbs1-536461/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи."
+      ],
+      "checks": {}
+     },
+     {
+      "product_key": "group:444870",
+      "role": "analog",
+      "title": "Кибер Бэкап Старт",
+      "selected_sku": "539763",
+      "price": "1370",
+      "url": "https://store.softline.ru/cyberprotect/bss1pc0gb-1y-sub-539763/",
+      "reasons": [
+       "Альтернатива: проверьте пригодность для вашей задачи."
+      ],
+      "checks": {}
+     }
+    ],
+    "bundle": [
+     {
+      "product_key": "group:173614",
+      "title": "Кибер Бэкап Стандартная редакция",
+      "role": "резервное копирование",
+      "why_together": "Кибер Бэкап — кандидат для создания резервных копий защищаемых нагрузок.",
+      "source": "https://cyberprotect.ru/products/",
+      "date": "2026-11-26",
+      "selected_sku": "421471",
+      "price": 9066,
+      "url": "https://store.softline.ru/cyberprotect/pcs16nl-421471/",
+      "badges": [],
+      "checks": {
+       "license_type": "match"
+      },
+      "compatibility": "check_required",
+      "caveat": "Проверьте нагрузку, агенты, ОС, объем и лицензию. Совместимость выбранной конфигурации требует проверки.",
+      "compatibility_badge_eligible": false,
+      "template_id": "backup_storage",
+      "template_title": "Резервное копирование и хранилище",
+      "applicability_limits": "Хранилище — отдельная роль, не замена резервному копированию. Не добавляйте его, если подходящее целевое хранилище уже есть.",
+      "section": "Может понадобиться для задачи"
+     },
+     {
+      "product_key": "group:412674",
+      "title": "Кибер Хранилище",
+      "role": "хранилище",
+      "why_together": "Для резервных копий требуется спланировать целевое хранилище достаточной емкости.",
+      "source": "https://cyberprotect.ru/products/",
+      "date": "2026-11-26",
+      "selected_sku": "500230",
+      "price": 15008,
+      "url": "https://store.softline.ru/cyberprotect/cst1tbnl-500230/",
+      "badges": [],
+      "checks": {
+       "license_type": "match"
+      },
+      "compatibility": "check_required",
+      "caveat": "Проверьте протоколы, емкость, размещение и восстановление; общий вендор не подтверждает совместимость пары. Совместимость выбранной конфигурации требует проверки.",
+      "compatibility_badge_eligible": false,
+      "template_id": "backup_storage",
+      "template_title": "Резервное копирование и хранилище",
+      "applicability_limits": "Хранилище — отдельная роль, не замена резервному копированию. Не добавляйте его, если подходящее целевое хранилище уже есть.",
+      "section": "Может понадобиться для задачи"
+     }
+    ],
+    "clarifying_questions": [
+     {
+      "id": "os",
+      "text": "Для какой операционной системы нужно решение?",
+      "options": [
+       "Windows",
+       "Astra Linux",
+       "РЕД ОС",
+       "Альт"
+      ]
+     },
+     {
+      "id": "users",
+      "text": "Сколько пользователей нужно обеспечить лицензиями?",
+      "options": [
+       "5",
+       "10",
+       "25",
+       "50",
+       "100"
+      ]
+     }
+    ],
+    "trace": {
+     "understood": {
+      "query": "нужно резервное копирование для филиала",
+      "intent": "task",
+      "kind": "software",
+      "category": "backup",
+      "vendors_include": [],
+      "vendors_exclude": [],
+      "family": null,
+      "edition": null,
+      "version": null,
+      "constraints": {
+       "users": null,
+       "devices": null,
+       "duration_months": null,
+       "os": null,
+       "license_type": null,
+       "budget_rub": null
+      },
+      "segment": null,
+      "search_queries": [
+       "нужно резервное копирование для филиала"
+      ],
+      "source": "rules_fallback",
+      "confidence": 0.5
+     },
+     "fast_path": false,
+     "rounds": 1,
+     "tool_calls": [
+      {
+       "tool": "search_catalog",
+       "args": {
+        "query": "нужно резервное копирование для филиала",
+        "filters": {},
+        "limit": 12
+       },
+       "result_count": 12,
+       "latency_ms": 61.61200000497047
+      },
+      {
+       "tool": "verify",
+       "args": {
+        "candidates": 12,
+        "judge": false
+       },
+       "result_count": 4,
+       "latency_ms": 3.7600409996230155
+      },
+      {
+       "tool": "build_bundle",
+       "args": {
+        "anchor_keys": [
+         "group:173614",
+         "group:173615",
+         "group:442025",
+         "group:444870"
+        ],
+        "limit": 5
+       },
+       "result_count": 2,
+       "latency_ms": 17.490582991740666
+      }
+     ],
+     "rejected": [
+      {
+       "product_key": "group:121231",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:123659",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:124091",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:165034",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:165644",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:16940",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      },
+      {
+       "product_key": "group:17067",
+       "reason_code": "irrelevant",
+       "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+      }
+     ],
+     "llm_calls": 0,
+     "prompt_tokens": 0,
+     "completion_tokens": 0,
+     "cost_rub": 0.0,
+     "cache_hits": 0,
+     "latency_ms": 91.13579100812785,
+     "notes": [
+      "LLM не подключена: запрос разобран правилами",
+      "Готовый комплект: 2 поз. (резервное копирование, хранилище); совместимость требует проверки.",
+      "Режим провайдера: правила / offline.",
+      "Стоимость в trace.cost_rub — инкрементальная стоимость вызовов по настроенному тарифу, не фактический счёт. Кэш/replay = 0 ₽ даже с токенами; это не означает бесплатный live inference."
+     ]
+    }
+   }
+  },
+  {
+   "path": "/agent/clarify",
+   "query": "рецепт торта",
+   "body": {
+    "query": "рецепт торта",
+    "profile": null,
+    "cards": [],
+    "bundle": [],
+    "clarifying_questions": [],
+    "trace": {
+     "understood": {
+      "query": "рецепт торта",
+      "intent": "nonsense",
+      "kind": null,
+      "category": null,
+      "vendors_include": [],
+      "vendors_exclude": [],
+      "family": null,
+      "edition": null,
+      "version": null,
+      "constraints": {
+       "users": null,
+       "devices": null,
+       "duration_months": null,
+       "os": null,
+       "license_type": null,
+       "budget_rub": null
+      },
+      "segment": null,
+      "search_queries": [],
+      "source": "rules_fallback",
+      "confidence": 0.0
+     },
+     "fast_path": false,
+     "rounds": 0,
+     "tool_calls": [],
+     "rejected": [],
+     "llm_calls": 0,
+     "prompt_tokens": 0,
+     "completion_tokens": 0,
+     "cost_rub": 0.0,
+     "cache_hits": 0,
+     "latency_ms": 9.62283299304545,
+     "notes": [
+      "LLM не подключена: запрос разобран правилами",
+      "Запрос не похож на товар, категорию или задачу: карточки не подставлены.",
+      "Уточните запрос: назовите товар, категорию или задачу, например «антивирус для Astra Linux на 10 ПК» или «Kaspersky Small Office Security».",
+      "Режим провайдера: правила / offline.",
+      "Стоимость в trace.cost_rub — инкрементальная стоимость вызовов по настроенному тарифу, не фактический счёт. Кэш/replay = 0 ₽ даже с токенами; это не означает бесплатный live inference."
+     ]
+    }
+   }
+  }
+ ],
+ "server_reaped": true,
+ "listener_connect_errno": 61
+}

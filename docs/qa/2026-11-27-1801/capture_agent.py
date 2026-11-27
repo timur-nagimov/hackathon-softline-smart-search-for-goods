@@ -178,6 +178,26 @@ def main():
                         ".startsWith('Подбираем')")
                     report["runs"].append({"mode": "task-skipped", "query": task} | state())
                     capture(f"task-{number}-skipped", query=task)
+            # Error/recovery and invalid API inputs through the served page.
+            page.locator('input[name="mode"][value="search"]').check()
+            page.route("**/agent/search?*", lambda route: route.abort())
+            page.locator("#query").fill("astra linux")
+            page.locator("#submit").click()
+            page.wait_for_function("document.querySelector('#status').dataset.error === 'true'")
+            capture("transport-error", status=page.locator("#status").inner_text())
+            page.unroute("**/agent/search?*")
+            submit("/agent/search")
+            capture("transport-recovered")
+            report["http_edges"] = []
+            for path in ["/agent/search", "/agent/search?q=astra&profile=unknown",
+                         "/agent/search?q=%01", "/agent/stats", "/agent/profiles"]:
+                response = page.request.get(base + path)
+                report["http_edges"].append({"path": path, "status": response.status, "body": response.json()})
+            for body in [{"q": ""}, {"q": "антивирус", "answers": {"users": -1}},
+                         {"q": "антивирус", "answers": {"users": "no"}},
+                         {"q": "антивирус", "unexpected": 1}]:
+                response = page.request.post(base + "/agent/clarify", data=body)
+                report["http_edges"].append({"post": body, "status": response.status, "body": response.json()})
             page.set_viewport_size({"width": 390, "height": 844})
             capture("mobile-after-task")
             page.set_viewport_size({"width": 1280, "height": 900})

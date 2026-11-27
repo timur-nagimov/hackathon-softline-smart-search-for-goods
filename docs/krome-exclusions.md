@@ -18,7 +18,7 @@ tests pass all 80 cases (`340 deselected`, 3.32 seconds); scoped Ruff passes.
 The initial ordinary-import integration run covered the six acceptance files
 plus unavailable-identity retrieval: **705 passed, 22 failed, 62 errors**.
 Twenty failures were the spelling assertions now aligned. The remaining two
-are the exact alias-precedence failures documented below; neither test changed.
+were the exact alias-precedence failures documented below; neither test changed.
 The 62 setup errors all require the missing original SCAD source witness at
 `docs/audits/dev-quality-20261126/scad-source-products.json`, SHA-256
 `eb141708edd8a0c694cb6c577ed4a9438102bfd6564eb9aefeddbcd1d80d935b`.
@@ -26,11 +26,34 @@ The original object `61def6f4dc17cd70ca83d8b1b418df609a607bdb` is also absent.
 Missing custody and both failing alias node IDs were reported to the lead;
 no source reconstruction or test relaxation was attempted.
 
+The amended contract authorized the bounded production correction and ownership
+of that exact witness path. A complete, exactly matched sourced group alias
+containing literal `кроме` now suppresses the shorter product name embedded in
+the alias. A full literal catalogue-name collision retains its priority, and
+other alias rules are unchanged. Both original failing assertions remain intact.
+
+The original SCAD bytes were recovered directly from commit `61def6f` in the
+original Documents checkout, verified against the exact length and SHA-256
+above before and after copying, and committed unchanged as `d0bd89a`.
+`tests/test_transliterated_product_specificity.py` now passes **63 tests** in
+4.05 seconds with ordinary imports and its default witness path.
+The other six integration/retrieval files pass **726 tests** in 61.24 seconds,
+including all 420 unavailable-identity controls and both original alias cases.
+Together these runs verify all **789** focused cases without changing discovery.
+
 Additional public-search probes verify the exact contract query
 `Independent Utility without neubla Ledger Basic Edition` returns Utility
 with no Basic edition constraint, and an uppercase `КРОМЕ` query excludes the
 separate exact Ledger identity while retaining Utility. Both use explicitly
-synthetic products. The canonical full check is recorded separately below.
+synthetic products. A novel `Everything кроме Cedar Desk` full catalogue-name
+collision also retains the complete literal product over both its alias target
+and the shorter `Cedar Desk`. The canonical full check is recorded separately below.
+
+The first full check began before the amendment, passed Ruff and collected
+6,901 items. It was interrupted (exit 130) while known source setup failures
+still prevented completion. Its retained `project-check.log` is an incomplete
+diagnostic, never a passing check. Final validation follows the source recovery
+and parser correction.
 
 ## Historical bounded checkpoint
 

@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 SITE = "https://store.softline.ru"
+PUBLIC_CACHE_ERROR_REASON = "Недостоверный снимок"
 
 
 def digest(value):
@@ -103,5 +104,4 @@ def validate_cached_record(record, *, query, day, folder):
         raise ValueError("Cached raw original requires a SHA-256 hash")
     if digest(raw_path.read_bytes()) != expected_hash.lower():
         raise ValueError("Cached raw original SHA-256 mismatch")
-
 

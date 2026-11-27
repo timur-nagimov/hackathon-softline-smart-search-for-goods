@@ -24,6 +24,7 @@ from search.understand import (
     _identity,
     _match,
     _resolve,
+    _vendor_forms,
     understand,
 )
 
@@ -65,16 +66,21 @@ class _ResolutionCatalogue:
         self.products = products
         self.positions = {p.product_key: i for i, p in enumerate(products)}
         self.forms = {}
+        self.words = {}
         self.fuzzy = {}
         self.anchors = set()
         vendors = {}
         for product in products:
             key = product.product_key
+            for word in normalize(product.name).split():
+                self.words.setdefault(word, set()).add(key)
             for phrase in (product.name, product.vendor):
+                if phrase:
+                    self.fuzzy.setdefault(normalize(phrase), set()).add(key)
+            for phrase in (product.name, product.vendor, *_vendor_forms(product)):
                 if not phrase:
                     continue
                 text = normalize(phrase)
-                self.fuzzy.setdefault(text, set()).add(key)
                 for form in (text, compact(text), lemmas(text), transliterate(text)):
                     self.forms.setdefault(form, set()).add(key)
             if product.vendor:
@@ -115,6 +121,13 @@ class _ResolutionCatalogue:
                     keys.update(self.forms.get(span, ()))
                     keys.update(self.forms.get(compact(span), ()))
             identity = _identity(_entity_text(form))
+            # The parser also recognizes whole requested identities inside a
+            # longer catalogue title and historical SKU years. A word intersection
+            # retains those names even when no complete title occurs in the query.
+            words = identity.split()
+            if words:
+                members = [self.words.get(word, set()) for word in words]
+                keys.update(set.intersection(*members))
             if len(identity) >= 5 and any(c.isalpha() for c in identity):
                 matches = process.extract(identity, self.fuzzy.keys(), scorer=fuzz.ratio,
                                           score_cutoff=84, limit=3)

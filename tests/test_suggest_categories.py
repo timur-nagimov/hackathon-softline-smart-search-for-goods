@@ -164,6 +164,7 @@ def test_a2_fixture_benchmark_rejects_one_slow_query(warmed_catalogue, monkeypat
     'maxpatrol v', 'max patrol siem', 'Microsoft 365 business premium',
     'Office 2019', 'Астра линукс special edition', 'виндовс сервер',
     'ghbynth hp', 'rfr cgbcfyysq', 'Kaspersjy Endpoint Security',
+    'Ideco NGFW', 'RedCheck сканер уязвимостей', 'Smoothwall firewall', 'континент vpn',
 ])
 def test_a2_indexed_resolution_preserves_full_catalogue_payload(catalogue, monkeypatch, query):
     vocab = module._vocabulary(catalogue, 'knowledge')

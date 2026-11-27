@@ -86,3 +86,55 @@ tests exercise both acceptance criteria, original attached negatives, new RU/EN
 clauses, major/dotted/year rules, title contradictions/fallback, malformed input,
 order invariance and caller evidence preservation. Integration tests belong to
 the integration owner; this helper's tests call its public entry point directly.
+
+## Author canonical check, 2026-11-27
+
+On actual R1001 (`nagimov-timur-x`), attempt T-1407-e2-a3 recovered clean
+`55deee72bdf63d6c69c634324946702f56607453` and normally merged green
+`origin/main` `b48db3049e34558dcd76aeeca7901a9d6ebcee9e` into frozen check HEAD
+`12e657ddc4e179a097030c96b0219f17894208c2`. Python was 3.15.0 on macOS 26.6.2
+arm64. Source/test hashes remained respectively
+`55fe21788d7c00824d26db5a55ef0afc15b070d6c3b0cb5cf1ac7ac3ba3d1054` and
+`5113ea7b99760ad93e9347e617b9ba1861b484fbf82efd7a73744022605c2340`.
+
+After lead-relayed predecessor cleanup, the independent 03:03:21.853911Z
+physical-runner preflight found root 28926, no heavy jobs, and PID-deduplicated
+idle RSS 1,234,583,552 B. The single unfiltered `bash scripts/check.sh` passed
+Ruff and **5,408 tests in 577.90 s**, exit 0, with one dependency deprecation
+warning. A1 evidence: the included public-helper tests reject attached RU/EN
+negatives and retain sole-positive version/year controls. A2 evidence: those
+tests cover contradictory repeats, exclusion over title, major/exact dotted/year
+semantics, unknown text, order invariance and nonmutation. The prior 139-test
+focused run was not repeated separately.
+
+The exact 4,843-byte R1001 guard SHA-256 was
+`73ae787e3d5e50d69c0bd89bd8c3e16f367cd6befb41d70664ed6129928bd8b1`;
+only the standard guard's runner-union threshold changed from 8e9 to 10e9 B.
+The job threshold was 7e9 B. Start was 03:03:34.360978Z, terminal
+03:13:26.673705Z, external elapsed 592.279023 s; no guard stop occurred.
+With polling configured at 0.5 s, 1,098 snapshots had actual gaps min 0.526003,
+median 0.536604, p95 0.553015, p99 0.580281, max **2.131728 s**. One gap exceeded
+1 s, at elapsed 487.544924–489.676652 s. Sampled maxima were 5,982,961,664 B
+for the job and 7,225,982,976 B for the runner union. These samples establish
+no continuous memory bound; the delayed snapshot is retained without a retry.
+
+All 1,637 tracked file hashes and HEAD were equal before/after. Guard cleanup
+and an independent all-host numeric process snapshot at 03:13:33.558723Z found
+all 171 seen job PIDs, their descendants, job PGID 81079, and guard PID/PGID
+81075 absent. Full logs, snapshots, freezes, guard and cleanup records remain
+under ignored `data/release-evidence-check/`; its `SHA256SUMS` hash is
+`1f1303a54184b01821ee7c7f97a8d7e4ad9b29236a303e32efe443073698f334`.
+
+| Retained artifact | SHA-256 |
+| --- | --- |
+| `canonical/check.log` | `e58db8da529274a91af783678225d9bdf495b03efbc96e181b1bb59d8efb69c4` |
+| `canonical/memory.jsonl` | `67d127075a80298885f9da42fd4813ddf405a610ee404ed75af7ffbbd232c71b` |
+| `canonical/result.json` | `e848d05fb1624bf76d733c2dd94a01d2c61e845cc4a2f30971a1c23177a2947e` |
+| `canonical/frozen-before.json`, `canonical/frozen-after.json` | `df72ed17e4dd6c1355df7f33610e068ffdc87ff8c8df31d66db94f0aa846872d` |
+| `canonical/cleanup.json` | `1f20291fb1852e0d7568f0d0b1d0a60f6fd380b6cccf8adf7cbecec615ed08e0` |
+| `external-cleanup.json` | `be9d8a426458b9d6ded2f4df34ce2d3393c92c20c65a4e0ade5e8be39d841037` |
+
+This author check covers the pure helper. T-1408 integration, T-1403's unchanged
+strict public oracle and full-feed evaluation remain external. Publication is
+held pending actual Claude T-1429/account-capacity review, this task's actual
+other-vendor review and new explicit native-validation placement.

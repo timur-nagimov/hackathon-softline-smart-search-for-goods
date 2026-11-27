@@ -13,6 +13,8 @@ from urllib.parse import parse_qs, urlsplit
 
 from lxml import etree
 
+from search.baseline_cache import PUBLIC_CACHE_ERROR_REASON
+
 
 def sha256(path):
     digest = hashlib.sha256()
@@ -170,10 +172,14 @@ class WebsiteBaseline:
 
         candidates.sort(key=order)
         status, path, record = candidates[-1]
+        try:
+            cache_hash = sha256(path)
+        except (OSError, UnicodeError, RuntimeError):
+            status, cache_hash = "unavailable_provenance", None
         evidence = {
             "status": status,
             "path": str(path),
-            "cache_sha256": sha256(path),
+            "cache_sha256": cache_hash,
             "fetched_at": record.get("fetched_at"),
             "source_url": record.get("source_url"),
             "provenance": record.get("provenance"),
@@ -181,6 +187,8 @@ class WebsiteBaseline:
             "mapped": 0,
             "results": 0,
         }
+        if status == "unavailable_provenance":
+            evidence["reason"] = PUBLIC_CACHE_ERROR_REASON
         if status != "ok":
             return None, evidence
         cards = []

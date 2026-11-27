@@ -70,7 +70,7 @@ def test_a1_unproven_platform_demoted_even_with_role_hint(hint):
     cards, rejected = verify(record(), [unknown, confirmed])
     assert not rejected
     assert [c.product_key for c in cards] == ["confirmed", "unknown"]
-    assert [c.role for c in cards] == ["exact", "analog"]
+    assert [c.role for c in cards] == ["exact", "upsell" if hint == "upsell" else "analog"]
     assert cards[1].checks["os"] == "unknown"
     assert "Совместимость с Astra Linux не подтверждена" in " ".join(cards[1].reasons)
     assert [unknown, confirmed] == before

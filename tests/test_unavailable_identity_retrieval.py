@@ -52,7 +52,17 @@ def assert_unavailable(response, identity):
 def test_a1_genuine_absent_identity_survives_retrieval(entry, query, purchase):
     products, index = entry
     response = search(query + purchase, products, index)
-    assert_unavailable(response, query)
+    if query == "microsfot 365 Business Premium":
+        # The raw spelling stays visible; interpreted identity uses the sourced brand.
+        assert response["query"] == query + purchase
+        assert response["understanding"]["normalized"] == normalize(query + purchase)
+        assert_unavailable(response, "Microsoft 365 Business Premium")
+        assert response["understanding"]["constraints"] == {
+            "unavailable_identity": "microsoft 365 business premium",
+            **({"license_type": "new", "users": 7, "duration_months": 24} if purchase else {}),
+        }
+    else:
+        assert_unavailable(response, query)
     if purchase:
         assert response["understanding"]["constraints"].items() >= {
             "license_type": "new", "users": 7, "duration_months": 24,
@@ -151,6 +161,7 @@ def neutral(request, tmp_path):
 def test_a1_a3_novel_sourced_family(neutral, fts, suffix, form):
     products, index, knowledge = neutral
     family = products[0].name.removesuffix(" Basic Edition")
+    sourced_family = family
     if form == "typo":
         family = family[1] + family[0] + family[2:]
     elif form == "translit":
@@ -158,7 +169,17 @@ def test_a1_a3_novel_sourced_family(neutral, fts, suffix, form):
     identity = f"{family} {suffix}"
     query = correct_layout(identity, "en_to_ru") if form == "layout" else identity
     response = search(query, products, index if fts else None, knowledge)
-    assert_unavailable(response, identity.replace("Edtion", "edition"))
+    if form == "typo":
+        expected_identity = normalize(f"{sourced_family} {suffix.replace('Edtion', 'edition')}")
+        assert response["query"] == query
+        assert response["understanding"]["normalized"] == normalize(query)
+        assert_unavailable(response, expected_identity)
+        assert response["understanding"]["constraints"] == {
+            "unavailable_identity": expected_identity,
+            **({"year": 2021} if suffix.startswith("2021") else {"edition": "pro edition"}),
+        }
+    else:
+        assert_unavailable(response, identity.replace("Edtion", "edition"))
 
 
 @pytest.mark.parametrize("suffix", ["Basic Edition", "Legacy 2019", "", "2024"])

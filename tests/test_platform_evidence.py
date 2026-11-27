@@ -251,7 +251,64 @@ def test_t1499_a2_title_and_description_are_separate_and_inputs_survive():
                            selected_title="Orion Studio for") == "unknown"
     assert platform_status(["Linux"], fields, "Orion Studio Linux") == "unknown"
     assert platform_status(["Linux"], fields, selected_title="Orion Studio Linux") == "match"
-    assert platform_status(["Linux"], ["Windows"], selected_title="Orion Studio Windows") == "unknown"
+    assert platform_status(["Linux"], ["Windows"],
+                           selected_title="Orion Studio Windows") == "unknown"
     assert platform_status(["Linux"], fields, "Linux?",
                            selected_title="Orion Studio Linux") == "unknown"
     assert fields == original
+
+
+@pytest.mark.parametrize(
+    "platform", ["Windows", "Linux", "Astra Linux", "macOS", "Android", "РЕД ОС"]
+)
+def test_t1499_a1_title_platforms_and_negation(platform):
+    title = f"Orion Studio for {platform}"
+    assert platform_status([platform], [], selected_title=title) == "match"
+    assert platform_status([platform], [], selected_title=f"{title} not supported") == "conflict"
+    assert platform_status([platform], [],
+                           selected_title=f"Orion Studio unsupported {platform}") == "conflict"
+    assert platform_status([platform], [], selected_title=f"{title} not supported?") == "unknown"
+    assert platform_status([platform], [],
+                           selected_title=f'Orion Studio for "{platform}"') == "unknown"
+
+
+@pytest.mark.parametrize("description", [
+    "Платформа:Linux", "Платформа Linux", "Platform: Linux", "Operating system: Linux",
+])
+def test_t1499_a1_explicit_description_labels_work_without_title(description):
+    assert platform_status(["Linux"], [], description) == "match"
+
+
+def test_t1499_a2_requested_scopes_and_field_order():
+    title = "Orion Studio Linux / macOS"
+    fields = ["x86-64", "", "x64"]
+    original = fields.copy()
+    for order in permutations(fields):
+        assert platform_status(["Linux", "macOS"], order, selected_title=title) == "match"
+        assert platform_status(["macOS", "Linux"], order, selected_title=title) == "match"
+        assert platform_status(["Astra Linux"], order, selected_title=title) == "unknown"
+        assert platform_status(["Windows"], order, selected_title=title) == "unknown"
+    assert fields == original
+
+
+@pytest.mark.parametrize("description", ["not supported", "support unknown", "Supports FreeBSD"])
+def test_t1499_a2_detached_description_assertions_stay_unresolved(description):
+    assert platform_status(["Linux"], [], description,
+                           selected_title="Orion Studio Linux") == "unknown"
+
+
+def test_t1499_a2_title_platform_quotes_and_edition_quotes_have_distinct_scope():
+    assert platform_status(["macOS"], [], selected_title='macOS 14, «Premium»') == "match"
+    assert platform_status(["macOS"], [], selected_title='"macOS" 14, «Premium»') == "unknown"
+    assert platform_status(["Linux"], [],
+                           selected_title='Orion Studio Linux, «Windows»') == "unknown"
+    assert platform_status(["Linux"], ["Linux not supported"],
+                           selected_title='Orion Studio Linux, «Premium»') == "conflict"
+
+
+@pytest.mark.parametrize("title", [
+    "Orion Studio if Linux not supported", "Orion Studio если Linux не поддерживается",
+    "Orion Studio not unsupported Linux", "Guide to unsupported Linux",
+])
+def test_t1499_a2_conditional_title_negatives_are_not_assertions(title):
+    assert platform_status(["Linux"], [], selected_title=title) == "unknown"

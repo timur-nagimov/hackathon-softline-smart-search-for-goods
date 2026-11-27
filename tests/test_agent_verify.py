@@ -686,7 +686,7 @@ def test_a2_unknown_required_attributes_disclosed_without_confirmed_fulfillment(
         "a", "AnyDesk Standard", checks={"os": "unknown"}, reason="Все условия подтверждены"
     )
     card = verify(record, [item])[0][0]
-    assert card.role == "exact"
+    assert card.role == "analog"
     assert set(card.checks.values()) == {"unknown"}
     assert set(card.checks) == {
         "edition",

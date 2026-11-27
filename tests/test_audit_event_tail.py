@@ -134,10 +134,10 @@ def test_malformed_neighbors_keep_exact_physical_line_numbers(responses, tmp_pat
     )
     events, actual = load_events(path)
     assert events == [good, other]
-    assert actual == diagnostics(9, malformed=[1, 3, 4, 5, 6, 9], duplicates=[8])
+    assert actual == diagnostics(9, malformed=[1, 3, 4, 6, 9], duplicates=[8])
     result, report = cli(path, tmp_path)
     assert result.returncode == 1
-    assert result.stdout == "partial: 2 valid events; 6 malformed lines; 0 conflicting event IDs\n"
+    assert result.stdout == "partial: 2 valid events; 5 malformed lines; 0 conflicting event IDs\n"
     assert report["sources"]["fixture"]["event_count"] == 2
 
 

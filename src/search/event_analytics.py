@@ -60,9 +60,12 @@ def load_events(path):
     for number, line in enumerate(lines, 1):
         diagnostics["lines"] += 1
         try:
+            text = line.decode("utf-8")
+            if not text.strip():
+                continue
             if not line.endswith(b"\n"):
                 raise ValueError("Incomplete line")
-            event = json.loads(line.decode("utf-8"), object_pairs_hook=_unique_object)
+            event = json.loads(text, object_pairs_hook=_unique_object)
             validate_event(event)
         except (ValueError, TypeError, UnicodeError, RecursionError):
             diagnostics["malformed_lines"] += 1

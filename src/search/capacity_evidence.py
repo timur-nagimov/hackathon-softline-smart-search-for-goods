@@ -31,7 +31,8 @@ _EXCLUSION = re.compile(
     r"не(?=\s|\d|$)|not(?=\s|\d|$)|no(?=\s|\d|$))"
 )
 _UNCERTAIN = re.compile(
-    r"(?<!\w)(?:не\w*|not\w*|unknown\w*|uncertain\w*|неизвест\w*|"
+    r"(?<!\w)(?:не(?=\W|\d|$)|не(?:извест|подтвержден|ясн|поддерж|определен|указан)\w*|"
+    r"not\w*|unknown\w*|uncertain\w*|"
     r"возможно|maybe|perhaps|unsupported\w*|except\w*|исключ\w*|без\w*|"
     r"cannot\w*|can['’]t|doesn['’]t|unconfirmed\w*|unverified\w*|unclear\w*|unavailable\w*)"
 )
@@ -42,6 +43,17 @@ _MISSING_VALUE = re.compile(
 )
 # Punctuation inside an assertion (e.g. 'users; от 7 до 17') is retained.
 _BREAK = re.compile(r"[;\n!?•|()]|[.,](?!\d)|(?<!\w)(?:но|однако|but|however)\b")
+# Only grammatical links may connect an exclusion to its capacity assertion.
+# An intervening object ('without media for ...') has its own scope.
+_LINK = re.compile(
+    r"[\W_]*(?:(?:на|для|for|of|to|on|количество|к-во|число|number|count|"
+    r"support|поддержки)\b[\W_]*)*"
+)
+_EXCLUSION_PREPOSITION = re.compile(r"без|without|except|кроме|not\s+for|не\s*для")
+_EXCLUSION_PREDICATE = re.compile(
+    r"unsupported|excluded|исключ\w*|not\s+(?:supported|available|allowed)|"
+    r"не\s*(?:поддерж\w*|предназнач\w*|допуска\w*)"
+)
 
 
 @dataclass(frozen=True)
@@ -82,12 +94,51 @@ def _polarity(text: str) -> str:
     return "positive"
 
 
-def _context(text: str, assertion: _Assertion) -> str:
+def _context(text: str, assertion: _Assertion) -> tuple[str, int, int]:
     before = list(_BREAK.finditer(text, 0, assertion.start))
     after = _BREAK.search(text, assertion.end)
     start = before[-1].end() if before else 0
     end = after.end() if after else len(text)
-    return text[start:end]
+    return text[start:end], assertion.start - start, assertion.end - start
+
+
+def _scoped_polarity(text: str, start: int, end: int, kind: str) -> str:
+    """Attach a negative marker to this assertion, not every count in a clause."""
+    text = _NOT_ONLY.sub(lambda match: " " * len(match[0]), text)
+    polarity = _polarity(text)
+    if polarity != "excluded":
+        return polarity
+    unresolved = False
+    for marker in _EXCLUSION.finditer(text):
+        if marker.start() < end and start < marker.end():
+            return "excluded"
+        if marker.end() <= start:
+            gap = text[marker.end():start]
+            if _LINK.fullmatch(gap):
+                return "excluded"
+            if (_EXCLUSION_PREPOSITION.fullmatch(marker[0])
+                    and re.search(r"\b(?:на|для|for|on)\s*$", gap)):
+                continue
+        else:
+            gap = text[end:marker.start()]
+            tail = text[marker.end():].strip()
+            if _LINK.fullmatch(gap) and _EXCLUSION_PREDICATE.fullmatch(marker[0]):
+                # A trailing noun ('unsupported package') has unresolved scope;
+                # a complete predicate ('users not supported') names this count.
+                if not re.search(r"\w", tail) or re.match(r"(?:на|для|on|for)\b", tail):
+                    return "excluded"
+            if (_LINK.fullmatch(gap) and _EXCLUSION_PREPOSITION.fullmatch(marker[0])
+                    and re.match(r"[^\W\d_]", tail)
+                    and not re.search(_TITLE_UNITS[kind], tail)):
+                continue
+        unresolved = True
+    return "unknown" if unresolved else "positive"
+
+
+def _field_polarity(name: str, kind: str) -> str:
+    field = re.search(rf"(?:{_FIELDS[kind]})\w*", name)
+    assert field is not None  # Caller has already checked this dimension.
+    return _scoped_polarity(name, field.start(), field.end(), kind)
 
 
 def _text_assertions(text: str, kind: str) -> list[_Assertion]:
@@ -163,11 +214,13 @@ def capacity_status(
         if unit and not re.fullmatch(rf"(?:{units}|шт)\.?", unit):
             continue
         if (_MISSING_VALUE.fullmatch(value.replace("ё", "е"))
-                and _polarity(name) == "positive"):
+                and _field_polarity(name, kind) == "positive"):
             continue
         parse_value = _NOT_ONLY.sub(" ", value).strip()
         match = re.fullmatch(value_pattern, parse_value)
-        polarity = _polarity(name + ": " + value)
+        polarities = (_field_polarity(name, kind), _polarity(value))
+        polarity = ("excluded" if "excluded" in polarities else
+                    "unknown" if "unknown" in polarities else "positive")
         if match:
             item = _assertion(match, upper="до" in name.split())
             if item:
@@ -183,11 +236,19 @@ def capacity_status(
             else:
                 uncertain = True
 
-    for raw in (title, description):
+    for source, raw in (("title", title), ("description", description)):
         text = raw.casefold().replace("ё", "е")
         assertions = _text_assertions(text, kind)
         for item in assertions:
-            remember(item, _polarity(_context(text, item)))
+            context, start, end = _context(text, item)
+            polarity = _scoped_polarity(context, start, end, kind)
+            # A worldwide adoption count is not the selected licence's capacity.
+            # Negative/uncertain assertions still retain their original verdict.
+            if (source == "description" and polarity == "positive"
+                    and re.search(r"\b(?:по всему миру|worldwide)\b", context)
+                    and re.search(r"\b(?:более|свыше|over|more\s+than)\s*$", context[:start])):
+                continue
+            remember(item, polarity)
         # Unrecognized compact/negative syntax must not silently fall through
         # to another positive source. Dimension guards still apply.
         boundaries = [0, *(match.end() for match in _BREAK.finditer(text)), len(text)]

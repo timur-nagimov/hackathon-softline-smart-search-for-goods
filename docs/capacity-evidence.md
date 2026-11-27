@@ -42,6 +42,21 @@ Repeated assertions, title-versus-parameter contradictions and source order
 cannot suppress an explicit exclusion. Negative parameter names and values
 receive the same checks after the dimension and unit guards.
 
+An exclusion must attach to the capacity assertion through a direct prefix,
+grammatical link or complete trailing predicate. `10 ПК без НДС`, `25 users
+without media` and `без компонентов на 1 год на 10 ПК` retain their positive
+capacity: the preposition has a separate object. The same rule applies to a
+parameter such as `Пользователи без учета администраторов = 25`. An unresolved
+scope such as `unsupported package for 23 users` yields `unknown`, never an
+invented exclusion. This bounded grammar uses no SKU/vendor exceptions.
+
+Russian uncertainty markers name negative or uncertain forms rather than every
+word starting with `не`. Names such as `Нетология` and customer classes such as
+`Некоммерческая организация` do not suppress independent capacity proof. In
+descriptions, qualified worldwide-adoption counts (`Более 1000 пользователей
+по всему миру`, `More than 1000 users worldwide`) do not assert SKU capacity;
+actual licence counts and negative/uncertain assertions remain independent.
+
 Clause punctuation and contrast words bound negation. Punctuation inside an
 assertion remains part of the assertion, preserving legacy description forms
 such as `users; от 7 до 17`. A separate `not 13 users; 19 users` clause rejects
@@ -56,7 +71,7 @@ Unrecognized capacity forms remain unknown; the helper never interprets the
 buyer's query, consults a vendor allowlist or infers a positive count from the
 complement of an exclusion. It has no runtime dependency on `rank`.
 
-T-1416 adds only this helper, its synthetic tests and this document. T-1417 owns
+T-1416 adds only this helper, its tests and this document. T-1417 owns
 integration into the shared ranking/SKU validator after duration integration.
 No ranking, API, context, parser, models or original catalogue files change here.
 
@@ -86,11 +101,33 @@ source correction, with every test retained unchanged,
 `uv run --offline --no-sync pytest -q tests/test_capacity_evidence.py` reported
 **388 passed in 0.16s**. Scoped Ruff on the helper and its tests passed.
 
-These focused results establish only the helper behavior. The historical full
-check below predates this repair. Consumer T-1417 must replay its unchanged
-265-case diagnostic and the strict/public-SKU integration controls. Current-main,
-canonical, account/actual-other-vendor review and native/publication gates remain
-outstanding; no full suite, feed, DEV, install or publication ran for this repair.
+These focused results establish the helper behavior. T-1417 subsequently reported
+its unchanged 265-case consumer replay passing (message #5226). After the earlier
+holds were lifted (#5424/#5441), main `e44e020` was merged as `b431663` and
+`bash scripts/install.sh` installed the committed lock. One unfiltered
+`bash scripts/check.sh` passed Ruff and **6,661 tests in 519.90s**, with three
+copies of the existing Starlette/httpx deprecation warning. That full check
+includes the placeholder repair, but predates the exclusion-scope repair below.
+T-1417 remains responsible for runtime integration.
+
+## Exclusion-scope review repair
+
+Review T-1520 found clause-wide exclusion scope incorrectly rejected the genuine
+Dr.Web SKU `Доктор Веб Комплексная защита, без компонентов на 1 год на 10 ПК`.
+The helper now scopes each exclusion to an assertion as described above.
+All previous 388 tests remain unchanged, with 34 new cases covering the review
+examples, novel RU/EN modifiers, unclear versus explicit negation, customer-class
+metadata and worldwide marketing counts. One case parses every original offer
+from the committed `tests/fixtures/feed_sample.xml` and compares 36,208
+variant/dimension/count verdicts to the existing range reader, explicitly checking
+the Dr.Web 10-device range. No catalogue fixture is modified.
+
+Focused validation: `uv run --offline --no-sync pytest -q
+tests/test_capacity_evidence.py` passed **422 cases in 7.41s**; scoped Ruff passed.
+The original 388 assertions remain intact. The new tests first produced 29
+failures against the previous helper; after scoping, two original quantity-field
+controls exposed a missing `К-во` grammatical link, which was corrected without
+changing the tests.
 
 ## Historical canonical author check (before placeholder repair)
 
@@ -131,6 +168,6 @@ A1 covers excluded RU/EN title counts and unsupported description ranges,
 alongside ordinary positive/range/unit controls. A2 covers repeated evidence,
 unknown forms, numeric boundaries, source ordering and nonmutation. Their
 322 synthetic helper cases passed in the canonical suite. This author check
-does not establish catalogue/API integration or retrieval metrics. Publication
-still requires the separately assigned review and native-validation placement;
-T-1417 remains the runtime integration owner.
+does not establish catalogue/API integration or retrieval metrics. The historical
+publication holds were subsequently waived; T-1417 remains the runtime integration
+owner.

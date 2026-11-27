@@ -116,7 +116,7 @@ After correction `1f569898` and clean merge `2eba2f46` of main `c2c1453`,
 unfiltered `bash scripts/check.sh` passed Ruff and **9280 tests**, with three
 existing Starlette deprecation warnings, in **522.23 s** (exit 0).
 The focused audit and base-selection files also passed all **108 tests** in
-23.86 s. The final changes after the full run only record these results here.
+23.86 s. Only result documentation changed between that run and submission S-1602.
 
 ## S-1602 review corrections
 
@@ -136,3 +136,16 @@ Dental4Windows 530679 remains selected when it is the only offer, with its
 additional-workplace role and unconfirmed base entitlement stated honestly.
 An unavailable AnyDesk user add-on is labelled as requiring verification.
 These are committed fixture observations, not newly acquired live prices.
+
+After fix `97438f95` and clean merge `4e22b920` of main `e1a6b24a`, unfiltered
+`bash scripts/check.sh` passed Ruff and **9303 tests**, with three existing
+Starlette deprecation warnings, in **567.27 s** (exit 0). The final dedicated
+selection file passed **58 tests** in 22.44 s. Both blockers are checked against
+independently parsed XML prices and URLs in all three search backends.
+
+The paired frozen-fixture comparison was repeated against main `e1a6b24a` with
+the same verified source/query hashes listed above. All official aggregate
+dictionaries remained exactly equal for **466 dev + 169 test queries**, including
+coverage and denominators. Top selected SKUs changed on 16 dev queries and zero
+test queries. This remains fixture-only evidence, not a full-feed headline claim.
+Only this validation documentation changed after the full check.

@@ -154,7 +154,7 @@ def test_a1_four_suitable_distinct_models_precede_other_families(entry, catalogs
     assert len(cards) == 4 and all(c["relevant"] for c in cards)
     assert sum(c["name"] == "Rack-сервер DEPO Storm 3470E2A" for c in cards) == 1
     if "Depo" in query:
-        assert all(c["vendor"] == "DEPO" for c in cards)
+        assert all(c["vendor"] == "DEPO" for c in response["results"])
     assert response["family_diversity"]["shortage"] is False
     assert_source_cards(response["results"], products)
 
@@ -184,6 +184,25 @@ def test_a2_unproven_models_and_software_groups_stay_distinct(catalogs):
     response = search("unmatched synthetic request", products)
     assert {c["product_key"] for c in response["results"]} == {p.product_key for p in products}
     assert all("family_identity" not in c for c in response["results"])
+
+
+def test_a2_rank_existing_sku_constraints_precede_configuration_and_commerce(catalogs):
+    """Synthetic term/price mutations on copies, never changes to original source rows."""
+    products = deepcopy(catalogs["genuine"][0])
+    for product in products:
+        variant = product.variants[0]
+        if variant.sku == "531625":
+            continue
+        variant.params.append({"name": "Срок действия", "value": "2 года"
+                               if variant.sku == "467609" else "1 год", "unit": None})
+        variant.price = 10000 if variant.sku == "467609" else 1
+        variant.available = variant.sku != "467609"
+    response = search("сервер Depo Xeon Silver на 2 года", products)
+    card, = [c for c in response["results"] if c["name"] == "Rack-сервер DEPO Storm 3470E2A"]
+    assert card["selected_sku"] == "467609"
+    assert card["constraint_status"] == {"duration_months": "match"}
+    assert card["price"] == 10000
+    assert_source_cards(response["results"], products)
 
 
 def relations(tmp_path, products, targets):
@@ -246,3 +265,21 @@ def test_a2_recommendation_exclusion_does_not_consume_other_family(catalogs, tmp
     assert cards
     assert all("DEPO" not in c["name"] for c in cards)
     assert_source_cards(cards, products)
+
+
+def test_a2_unavailable_hardware_category_alternatives_exclude_matched_family(catalogs, tmp_path):
+    """Synthetic stock change exercises the production category-alternative branch."""
+    products = deepcopy(catalogs["synthetic"][0])
+    source = next(p for p in products if p.variants[0].sku == "467607")
+    source.available = source.variants[0].available = False
+    before = deepcopy(products)
+    cards = recommend("сервер", products, [source.product_key], tmp_path, now=NOW)
+    assert len(cards) == 3
+    assert all(c["name"] != source.name for c in cards)
+    assert all(c["relation"] == "alternative" and c["evidence_status"] == "catalog_category"
+               and not c["compatibility_badge_eligible"] for c in cards)
+    assert_source_cards(cards, products)
+    expected = deepcopy(cards)
+    cards[0]["family_identity"]["evidence"][0]["vendor"]["value"] = "caller mutation"
+    assert recommend("сервер", products, [source.product_key], tmp_path, now=NOW) == expected
+    assert products == before

@@ -743,10 +743,10 @@ def search(
         relevant and all(v == "match" for v in card["constraint_status"].values())
         for relevant, _, _, card in scored
     )
-    # When model deduplication reveals a hardware shortage, unrelated fallback
-    # cards cannot supply the missing suitable families or satisfy a vendor scope.
+    # Unrelated fallback cards cannot supply suitable hardware families or
+    # satisfy a vendor scope, even after four suitable models were found.
     shortage = suppressed and understanding.intent == "hardware_category" and suitable_families < 4
-    if shortage:
+    if suppressed and understanding.intent == "hardware_category":
         scored = [item for item in scored if item[0]]
     count = max(4, limit) if query else max(0, limit)
     results = [item[3] for item in scored[:count]]

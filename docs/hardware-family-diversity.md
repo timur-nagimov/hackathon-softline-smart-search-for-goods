@@ -30,9 +30,10 @@ The chosen cards retain their original scores and source-selected variants.
 configurations were suppressed, additive `family_diversity` metadata reports
 `suppressed_configurations`, `suitable_family_count` (all existing constraint
 verdicts match), and `shortage`. If this reveals fewer than four suitable families
-for a hardware-category request, unrelated fallback cards are omitted and each
-remaining explanation states the confirmed count. Existing honestly labelled
-fallback behavior otherwise continues. Missing source proof remains ambiguity;
+for a hardware-category request, each remaining explanation states the confirmed
+count. Hardware-category responses affected by deduplication omit unrelated
+fallback cards, including out-of-vendor cards after four suitable families.
+Other existing honestly labelled fallback behavior continues. Missing source proof remains ambiguity;
 an unconfirmed key is not a claim that its model is independently distinct.
 
 Recommendations exclude matched families as well as matched product keys.
@@ -72,6 +73,30 @@ tracked source is recreated. Reproduce using the installed environment:
 The Ruff first-party override accounts for the prerequisite module's absence
 from the tracked tree; it changes no lint selection or application settings.
 Once the reviewed helper is assembled, ordinary pytest/Ruff imports apply.
+
+Author checkpoint: **34 new controls passed** in 0.84 s. An adjacent focused run
+of `tests/test_rank.py`, `tests/test_recommend_response_isolation.py` and
+`tests/test_recommend_observation_dates.py` passed **68 controls** in 4.24 s.
+The combined run before the final category-alternative control passed 101 tests
+in 4.85 s. Scoped Ruff and `git diff --check` passed. The environment reports an
+existing Starlette TestClient/httpx deprecation warning; no installation occurred.
+
+Ignored `data/hardware-family-integration-check/paired-bodies.json` retains 108
+complete tiny before/after search/HTTP/recommendation bodies, including variants,
+using baseline `b48db3049e34558dcd76aeeca7901a9d6ebcee9e` and the same underlying
+source rows. Its SHA-256 is
+`ab8bab9621b085416601c97cc9d0ed7e4e0bbcb7313e034850a0c701dc141357`.
+`manifest.json` pins runtime, helper, genuine fixture and audit hashes;
+`archive.py` records the one-shot procedure and `final-archive/` retains the tiny
+generated feeds and fresh indices. These files remain consumer-owned local
+evidence; they are not a full-feed custody handoff or frozen DEV archive.
+
+In indexed HTTP, the four genuine rows change from four configuration cards to
+two family cards; an explicit `Xeon Gold` request keeps 467608 and an explicit
+467609 request keeps 467609. Labelled synthetic `сервер Depo` returns four DEPO
+families, with one Storm card and no other-vendor filler. Both original and final
+responses are retained, including known baseline scope/configuration behavior.
+No aggregate catalogue-quality improvement is claimed from these examples.
 
 ## Mandatory remaining gates
 

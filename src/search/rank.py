@@ -2,6 +2,8 @@
 
 Entity identity dominates retrieval; SKU constraints are evaluated independently of
 identity. Fallback never contributes to ``relevant_count`` or claims a relation.
+Relevant identities can still have unverified constraints; exact sections require
+every requested SKU constraint to match.
 """
 
 import re
@@ -616,7 +618,7 @@ def search(
                     )
                     + "."
                 )
-                if "conflict" in status.values():
+                if section == _EXACT or "conflict" in status.values():
                     section = "Требует проверки ограничений"
         # The fallback policy also favours purchasable, priced catalogue entries.
         # It is deterministic availability curation, never a sales-popularity score.

@@ -144,11 +144,25 @@ regressions; this task does not modify `suggest.py`, so A2's optimization equiva
 condition is not triggered. Added HTTP category coverage for `Антив` and included it
 in the existing bounded fixture timing gate.
 
-`bash scripts/check.sh`: Ruff passed; 9,671 tests passed, four failed in
-`test_agent_absent_product_alternatives.py` (750.95 s). The failures concern software
-deployment conditions in main, outside this task's owned files. Lead #6873 confirms
-the known breakage and assigns dependency T-1702 to fix it. Final passing check
-requires that fix to merge; no tests were weakened or skipped.
+Validation after merging main `654a45c0` (T-1702) as `75ee7fd5`:
+`bash scripts/check.sh` passed Ruff and 9,684 tests; one unrelated agent timing gate
+failed in 1,025.47 s. The failing test was
+`tests/test_agent_loop.py::test_a1_exact_title_takes_fast_path_without_any_llm_call[Astra Linux Special Edition]`:
+functional assertions passed, but the minimum of three warm retries was 1,476.576 ms
+against a 1,000 ms bound under shared load roughly 70–90. No suggest test failed.
+
+The exact test then passed without edits through the canonical wrapper:
+`bash scripts/check.sh -n 0 'tests/test_agent_loop.py::test_a1_exact_title_takes_fast_path_without_any_llm_call[Astra Linux Special Edition]'`:
+Ruff passed, one test passed in 5.58 s. This focused retry does not claim a completely
+green full-suite run. Logs remain in `data/suggest-measurement/check-final.log` and
+`check-retry.log`.
+
+The earlier full run had 9,671 passing tests and four main deployment-condition
+failures (750.95 s); T-1702 repaired all four in the final full run.
+No tests were weakened or skipped. Late previous-attempt commit `8fe3c91f` was merged
+as `6bc22e4e`; its antivirus assertions and benchmark prefix were identical to this
+attempt's coverage, so conflict resolution retained the same test contents.
+The entire owned diff and generated-file ignore status were reviewed.
 
 ## Method
 

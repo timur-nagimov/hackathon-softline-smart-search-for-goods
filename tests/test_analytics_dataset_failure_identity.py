@@ -131,7 +131,7 @@ def test_a2_mixed_observation_and_intent_controls_keep_eligibility_and_coverage(
     assert engine["denominators"]["hit_at_1"] == 4
     intent_article, = [a for a in articles if a.xpath("./h4")[0].text == "intent-only"]
     assert "Ошибка намерения" in intent_article.text_content()
-    assert "1.00" in intent_article.text_content()
+    assert "1,00" in intent_article.text_content()
     miss_article, = [a for a in articles if a.xpath("./h4")[0].text == "missing-prediction-miss"]
     assert "Ошибка намерения" not in miss_article.text_content()
 

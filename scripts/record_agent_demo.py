@@ -597,6 +597,7 @@ def execute(args, pitch, by_query, queries, out, inner):
                 {
                     "query": query,
                     "path": route,
+                    "live_calls": sum(record["live_calls"] for record in passes),
                     "llm_calls": trace["llm_calls"],
                     "cache_hits": trace["cache_hits"],
                     "cards": selections(result)[0],
@@ -619,7 +620,7 @@ def execute(args, pitch, by_query, queries, out, inner):
         manifest["complete"] = successful
         write_manifest(path, manifest)
     if not recording and successful and not previous.get("complete"):
-        raise ValueError("Запись прервана до завершения. Продолжите record на R-1001.")
+        raise ValueError("Запись прервана до завершения. Продолжите её командой record.")
     return 0 if successful else 1
 
 

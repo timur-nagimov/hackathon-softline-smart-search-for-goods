@@ -336,6 +336,10 @@ def test_record_three_novel_queries_marks_rules_and_cached_llm(
     assert [row["usable"] for row in rows] == [True, True, True]
     assert [row["path"] for row in rows] == ["rules_fast_path", "llm", "llm"]
     assert [line["path"] for line in printed] == ["rules_fast_path", "llm", "llm"]
+    assert [line["live_calls"] for line in printed] == [
+        sum(p["live_calls"] for p in row["recording_passes"]) for row in rows
+    ]
+    assert printed[0]["live_calls"] == 0 and all(line["live_calls"] > 0 for line in printed[1:])
 
     # Rules answered the first query: no model request, response or cost is attributed to it.
     fast = rows[0]
@@ -407,6 +411,7 @@ def test_replay_matches_the_recording_without_a_provider_or_network(
         (row["query"], row["path"]) for row in rows
     ]
     assert [line["cards"] for line in printed] == [[["group:2", SKU, "exact"]]] * 3
+    assert [line["live_calls"] for line in printed] == [0, 0, 0]
     assert manifest.read_bytes() == original
     assert {file: file.read_bytes() for file in (out / "responses").iterdir()} == files
     assert len(recorded.calls) == calls

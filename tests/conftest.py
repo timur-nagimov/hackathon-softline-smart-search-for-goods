@@ -9,8 +9,6 @@ from tempfile import TemporaryDirectory
 import pytest
 from xdist.scheduler import LoadScopeScheduling
 
-from search import project_path
-
 # The serial profile records 259 s and most of the suite's 5.23 GiB peak here.
 # Schedule both complete historical checks on one worker.
 RETAINED_ARCHIVE_TESTS = frozenset({
@@ -119,6 +117,8 @@ def response_snapshot(tmp_path):
 
 @pytest.fixture(scope="session")
 def verified_review_pair(tmp_path_factory):
+    from search import project_path
+
     # Run the unmodified verifier once, including retained bytes, manifests,
     # complete response hashes, delta completeness and official metrics.
     directory = Path(__file__).resolve().parents[1] / "docs/alternative-purchase-terms/review-fix"

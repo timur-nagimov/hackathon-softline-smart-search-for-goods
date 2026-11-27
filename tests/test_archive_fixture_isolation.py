@@ -54,6 +54,7 @@ def _run_lifecycle(tmp_path, *, mode="pass", override=None):
     (suite / "conftest.py").write_text(f'''
 import runpy
 from pathlib import Path
+from search import project_path
 
 namespace = runpy.run_path({str(SOURCE)!r})
 globals().update({{k: v for k, v in namespace.items() if not k.startswith("__")}})

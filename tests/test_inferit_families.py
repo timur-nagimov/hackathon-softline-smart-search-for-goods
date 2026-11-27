@@ -135,6 +135,17 @@ def test_a1_multiple_variants_must_agree(offers):
     assert not hardware_family_identity(product)["proven"]
 
 
+def test_a1_unseen_configuration_retains_platform_but_conflicting_model_does_not(offers):
+    product = deepcopy(offers["542027"])
+    expected = hardware_family_identity(product)["key"]
+    # Synthetic CPU/RAM/storage changes, without adding fictitious catalogue rows.
+    _title(product, product.name.partition("/")[0] + "/new-cpu/new-ram/new-storage")
+    assert hardware_family_identity(product)["key"] == expected
+    product.variants[0].params.append({"name": "Модель сервера", "value": "RS212 R1G3D32",
+                                       "unit": None})
+    assert not hardware_family_identity(product)["proven"]
+
+
 @pytest.mark.parametrize("query", ["сервер", "ноутбук", "сервер INFERIT", "ноутбук Lenovo"])
 def test_a2_http_four_distinct_relevant_models_preserve_original_offers(products, query):
     index = os.environ.get("T1617_INDEX")
@@ -148,6 +159,7 @@ def test_a2_http_four_distinct_relevant_models_preserve_original_offers(products
     cards = response.json()["results"][:4]
     assert len(cards) == 4
     identities = []
+    source_identities = []
     for card in cards:
         assert card["relevant"]
         product = by_key[card["product_key"]]
@@ -156,5 +168,17 @@ def test_a2_http_four_distinct_relevant_models_preserve_original_offers(products
         assert card["price"] == variant.price
         assert card["url"] == variant.url
         assert card["variants"] == before[product.product_key]["variants"]
+        # Independent duplicate witnesses, not just agreement with our own key.
+        if product.vendor == "Инферит":
+            source_identities.append((product.vendor, variant.name.partition("/")[0]))
+        elif product.category_ids == ["70824"]:
+            source_identities.append((product.vendor, variant.vendor_code, variant.name,
+                                      repr(variant.params)))
+        else:
+            source_identities.append((product.vendor, variant.name))
     assert len(set(identities)) == 4
+    assert len(set(source_identities)) == 4
     assert {p.product_key: p.to_dict() for p in catalogue} == before
+    print({"population": "full index" if index else "committed fixture", "query": query,
+           "top4": [{k: c[k] for k in ("selected_sku", "name", "price", "url", "relevant")}
+                    for c in cards]})

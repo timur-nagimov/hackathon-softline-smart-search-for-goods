@@ -4,7 +4,8 @@ import hashlib
 import html
 import json
 import os
-from contextlib import asynccontextmanager
+import sqlite3
+from contextlib import asynccontextmanager, closing
 from copy import deepcopy
 from pathlib import Path
 from threading import Lock
@@ -24,6 +25,27 @@ from search.recommend import recommend
 QueryText = Annotated[str, Query(max_length=1000, pattern=r"^[^\x00-\x08\x0b\x0c\x0e-\x1f]*$")]
 
 _RECENT_QUERY_LIMIT = 128
+
+
+def _validate_fts_index(path: Path) -> None:
+    """Probe the pinned retrieval schema once, without creating or repairing files."""
+    try:
+        if path.is_dir():
+            raise IsADirectoryError("expected a SQLite file, found a directory")
+        with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
+            db.execute(
+                "SELECT product_key,name,vendor,aliases,category,description "
+                "FROM products_fts LIMIT 1"
+            ).fetchone()
+            # Preparing and executing MATCH/BM25 also opens the FTS index, unlike
+            # inspecting sqlite_schema alone. Keep this startup probe bounded.
+            db.execute(
+                "SELECT product_key,bm25(products_fts,0,10,5,3,2,1) "
+                "FROM products_fts WHERE products_fts MATCH ? LIMIT 1",
+                ('"startup"',),
+            ).fetchone()
+    except (OSError, sqlite3.Error) as error:
+        raise ValueError(f"Invalid FTS index {path}: {error}") from error
 
 
 def _site_response(query: str, root: Path) -> dict:
@@ -112,7 +134,10 @@ def create_app(
             snapshot = load_products(product_file)
             index = product_file.parent
             # A JSON export is a supported snapshot; FTS is optional for in-memory rank.
-            if not (index / "search.sqlite3").is_file():
+            fts_path = index / "search.sqlite3"
+            if fts_path.exists() or fts_path.is_symlink():
+                _validate_fts_index(fts_path)
+            else:
                 index = None
             label, fixture = f"Индекс: {path}", False
         else:

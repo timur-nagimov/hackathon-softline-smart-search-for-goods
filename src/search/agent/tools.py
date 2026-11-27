@@ -1,8 +1,9 @@
 """JSON catalogue tools over the existing retrieval, SKU and evidence paths."""
 
+import re
 from copy import deepcopy
 from datetime import date
-from functools import lru_cache, wraps
+from functools import cache, lru_cache, wraps
 from inspect import signature
 from pathlib import Path
 from time import perf_counter
@@ -20,6 +21,48 @@ from search.recommend import recommend
 from search.understand import _constraints, _family_member, _resolve, _vendor_key
 
 _KINDS = {"софт": "software", "электроника": "hardware", "услуга": "service"}
+_SOFTWARE, _HARDWARE = "софт", "электроника"
+# A need a buyer states for software, the words that state it and the catalogue
+# category leaves whose software serves it, best first. A need is software only:
+# it never turns a missing product into hardware.
+_NEEDS = (
+    (
+        "база знаний",
+        ("база знаний", "управление знаниями", "knowledge base", "knowledge management",
+         "вики", "wiki", "корпоративный портал", "интранет", "intranet"),
+        ("документооборот", "работа с документами", "поиск документов",
+         "управление проектами", "управление в организации"),
+    ),
+    (
+        "совместная работа",
+        ("совместная работа", "командная работа", "коллаборация", "collaboration",
+         "teamwork", "groupware"),
+        ("коммуникации", "онлайн общения", "коммуникационная платформа",
+         "управление проектами", "работа с документами", "документооборот"),
+    ),
+    (
+        "документооборот",
+        ("документооборот", "сэд", "управление документами", "работа с документами",
+         "document management"),
+        ("документооборот", "работа с документами", "поиск документов"),
+    ),
+)
+_NEED_SECTION = "Альтернатива по назначению"
+_LATIN = re.compile(r"[a-z]")
+# Edition, licence and request words: their absence from catalogue names never
+# means a named product is missing.
+_GENERIC = frozenset(
+    "a an and app apps basic best buy business cheap cloud corporate desktop edition "
+    "enterprise for free home key license licence need new of online plan plans plus "
+    "premium pro server software standard subscription suite team teams the to tool "
+    "tools user users version with year years".split()
+)
+# Request words that say nothing about which alternative serves the need better.
+_REQUEST_WORDS = frozenset("для под или без нужный нужно надо нужен нужна хотеть купить".split())
+# Category leaf words too broad to show that a query names a hardware category.
+_BROAD_CATEGORY_WORDS = frozenset(
+    "система оборудование решение опция аксессуар комплектующие другой прочий данные".split()
+)
 
 
 def _vendor_aliases(knowledge_dir):
@@ -111,6 +154,57 @@ def vendor_matches(
     return key == expected or expected in _vendor_equivalents(key, _vendor_graph(knowledge_dir))
 
 
+@cache
+def _need_phrases():
+    """Each need with its stating words and category leaves as lemma phrases."""
+    return tuple(
+        (label, tuple(lemmas(w) for w in words), tuple(lemmas(c) for c in categories))
+        for label, words, categories in _NEEDS
+    )
+
+
+def _contains_phrase(text: str, phrase: str) -> bool:
+    return f" {phrase} " in f" {text} "
+
+
+def _needs(query: str) -> list[tuple[str, tuple[str, ...], tuple[str, ...]]]:
+    """The software needs the query states: 'для корпоративной базы знаний' -> база знаний."""
+    text = lemmas(query)
+    return [need for need in _need_phrases() if any(_contains_phrase(text, w) for w in need[1])]
+
+
+@lru_cache(maxsize=4096)
+def _category_rank(leaf: str, phrases: tuple[str, ...]) -> int | None:
+    text = lemmas(leaf)
+    return next((rank for rank, phrase in enumerate(phrases) if _contains_phrase(text, phrase)),
+                None)
+
+
+@lru_cache(maxsize=4096)
+def _category_words(leaf: str) -> frozenset[str]:
+    """Distinctive words of a category leaf: 'Сетевые адаптеры' -> сетевой, адаптер."""
+    return frozenset(
+        w for w in lemmas(leaf).split() if len(w) > 3 and w not in _BROAD_CATEGORY_WORDS
+    )
+
+
+def _one_edit(word: str, other: str) -> bool:
+    """Whether two different words are one insertion, deletion or substitution apart."""
+    if len(word) > len(other):
+        word, other = other, word
+    if len(other) - len(word) > 1:
+        return False
+    for index, (a, b) in enumerate(zip(word, other, strict=False)):
+        if a != b:
+            tail = word[index + 1:] if len(word) == len(other) else word[index:]
+            return tail == other[index + 1:]
+    return True
+
+
+def _quoted(names: list[str]) -> str:
+    return ", ".join(f"«{name}»" for name in names)
+
+
 def _traced(method):
     parameters = signature(method)
 
@@ -133,6 +227,8 @@ def _traced(method):
                     "requested": snapshot["limit"], "returned": len(result),
                     "note": "Недостаточно релевантных товаров с заданными фильтрами.",
                 }
+            if method.__name__ == "search_catalog" and self._alternatives is not None:
+                snapshot["alternatives"] = self._alternatives
             self.calls.append(ToolCall(
                 method.__name__, snapshot,
                 len(result) if isinstance(result, list) else int(
@@ -160,6 +256,9 @@ class CatalogTools:
         self.knowledge_dir = knowledge_dir
         self.calls: list[ToolCall] = []
         self.knowledge = load_knowledge(knowledge_dir)
+        self._name_words: set[str] | None = None
+        # What the running search_catalog call found absent or served by a need.
+        self._alternatives: dict | None = None
 
     def vendor_matches(self, vendor: str, requested: str) -> bool:
         """Compare complete canonical vendor names and corroborated aliases."""
@@ -208,16 +307,165 @@ class CatalogTools:
         keys = {key for entity in entities for key in entity.get("product_keys", [])}
         return [p for p in products if p.product_key in keys]
 
+    def _absent_names(self, query):
+        """Latin product names in the query that no catalogue name or vendor contains.
+
+        A name is a run of Latin words ('Notion Enterprise'); it is absent when one of
+        its words occurs in no product name or vendor of this snapshot. A word one
+        edit from a catalogue word ('kasperski') may be a typo and never makes a name
+        absent, nor do edition, licence or request words. Cyrillic names cannot be
+        told from ordinary words here and are never reported absent.
+        """
+        def missing(word):
+            if len(word) < 3 or not _LATIN.search(word) or word in _GENERIC:
+                return False
+            if self._name_words is None:  # Built only for a query with a Latin name.
+                self._name_words = {
+                    w for p in self.products for w in normalize(f"{p.name} {p.vendor}").split()
+                }
+            known = self._name_words
+            return word not in known and not (len(word) >= 5 and any(
+                other[:1] == word[:1] and _one_edit(word, other) for other in known
+            ))
+
+        names, run = [], []
+        for raw in [*query.split(), ""]:
+            words = normalize(raw).split()
+            if words and all(_LATIN.search(w) or w.replace(".", "").isdigit() for w in words):
+                run.append((raw.strip("«»\"'“”„,;:!?()[]"), words))
+                continue
+            if any(missing(word) for _, words in run for word in words):
+                names.append(" ".join(text for text, _ in run))
+            run = []
+        return list(dict.fromkeys(names))
+
+    def _need_cards(self, query, needs, products, absent):
+        """Software of the needs' category leaves, ranked: category, name words, stock, price.
+
+        Each card names the need and its category. For an absent product it also says
+        that it is another product, with its vendor, and that equivalence is unconfirmed;
+        the loop then explains it as an analog (role_hint), not a match.
+        """
+        phrases = tuple(dict.fromkeys(c for _, _, categories in needs for c in categories))
+        asked = {
+            word for word in lemmas(query).split()
+            if len(word) > 2 and word not in _REQUEST_WORDS
+        }
+        ranked = []
+        for product in products:
+            if product.product_type != _SOFTWARE or not product.category_path:
+                continue
+            rank = _category_rank(product.category_path[-1], phrases)
+            if rank is not None:
+                overlap = len(asked & set(lemmas(product.name).split()))
+                ranked.append((
+                    (rank, -overlap, not product.available, product.min_price is None,
+                     product.product_key),
+                    product,
+                ))
+        label = ", ".join(label for label, _, _ in needs)
+        cards = []
+        for _, product in sorted(ranked, key=lambda row: row[0]):
+            variants, _ = _select_variants(product, {})
+            variant = variants[0] if variants else None
+            leaf = product.category_path[-1]
+            if absent:
+                reason = (
+                    f"{_quoted(absent)} в каталоге нет. Альтернатива по назначению «{label}»: "
+                    f"«{product.name}» — другой продукт, производитель {product.vendor}, "
+                    f"категория «{leaf}»; эквивалентность не подтверждена: сравните функции, "
+                    "платформу и условия лицензии."
+                )
+            else:
+                reason = (
+                    f"Подобрано по назначению «{label}»: категория каталога «{leaf}». "
+                    "Проверьте, что функции подходят для задачи."
+                )
+            card = {
+                "product_key": product.product_key, "section": _NEED_SECTION, "score": 1.0,
+                "explanation": reason, "relevant": True, "need": label,
+                "constraint_status": {}, "variants": [v.to_dict() for v in variants],
+                "selected_sku": variant.sku if variant else None,
+                "price": variant.price if variant else None,
+                "url": variant.url if variant else None,
+            }
+            if absent:
+                card.update(absent=list(absent), role_hint="analog")
+            cards.append(card)
+        return cards
+
+    def _alternative_search(self, query, products, found, filters):
+        """The core's cards, or software alternatives when it understood nothing nameable.
+
+        When the core resolved no product, vendor or category, a stated need ('база
+        знаний') adds that need's software first, and a named product missing from
+        the catalogue ('Notion Enterprise') is said to be missing in every card shown
+        for it. Then a lexical match on the remaining words is not the product asked
+        for: hardware matched that way ('корпоративной сети', 'база MAC-адресов')
+        stops being relevant, unless the filters ask for hardware or the query names
+        that hardware's category ('сетевой адаптер'). The trace call records the
+        absent names, the need and how many hardware cards left.
+        """
+        cards = found["results"]
+        understanding = found["understanding"]
+        if understanding["entities"] or understanding["intent"] != "unknown":
+            return cards
+        needs = _needs(query)
+        absent = self._absent_names(query)
+        if not needs and not absent:
+            return cards
+        alternatives = self._need_cards(query, needs, products, absent) if needs else []
+        label = ", ".join(label for label, _, _ in needs)
+        seen = {card["product_key"] for card in alternatives}
+        asked = f"запрошено ПО для «{label}»" if needs else f"{_quoted(absent)} в каталоге нет"
+        words = set(lemmas(query).split())
+        removed, rest = 0, []
+        for card in cards:
+            if card["product_key"] in seen:
+                continue
+            path = self.catalog[card["product_key"]].category_path
+            if card["relevant"] and card["product_type"] == _HARDWARE and (
+                filters.get("kind") != "hardware"
+                and not (path and words & _category_words(path[-1]))
+            ):
+                removed += 1
+                card = {**card, "relevant": False, "explanation": (
+                    f"Оборудование не предлагается: {asked}, совпали только отдельные слова. "
+                    + card["explanation"]
+                )}
+            elif card["relevant"] and absent:
+                card = {**card, "absent": list(absent), "role_hint": "analog", "explanation": (
+                    f"{_quoted(absent)} в каталоге нет: это другой товар, найденный по "
+                    "остальным словам запроса; эквивалентность не подтверждена. "
+                    + card["explanation"]
+                )}
+            rest.append(card)
+        parts = [f"{_quoted(absent)} в каталоге нет"] if absent else []
+        if needs:
+            parts.append(
+                f"программные альтернативы по назначению «{label}»: {len(alternatives)}"
+                if alternatives else f"программ по назначению «{label}» в каталоге не найдено"
+            )
+        if removed:
+            parts.append(f"оборудование, совпавшее отдельными словами, не предлагается: {removed}")
+        self._alternatives = {
+            "absent": list(absent), "need": label or None, "alternatives": len(alternatives),
+            "hardware_removed": removed, "note": "; ".join(parts) + ".",
+        }
+        return alternatives + sorted(rest, key=lambda card: not card["relevant"])
+
     @_traced
     def search_catalog(self, query, filters=None, limit=20):
+        self._alternatives = None
         filters = filters or {}
         if limit <= 0:
             return []
         if not filters:
-            return [self._item(c) for c in search(
-                query, self.products, self.index_dir, self.knowledge_dir,
-                limit=max(4, limit),
-            )["results"][:limit]]
+            found = search(
+                query, self.products, self.index_dir, self.knowledge_dir, limit=max(4, limit),
+            )
+            cards = self._alternative_search(query, self.products, found, filters)
+            return [self._item(c) for c in cards[:limit]]
         eligible = []
         vendor_allowed = {}
         include = {_vendor_key(normalize_vendor(v)) for v in filters.get("vendors_include", [])}
@@ -244,8 +492,9 @@ class CatalogTools:
             return []
         # Filters define the retrieval universe, before interpretation and scoring.
         # The core's four-card fallback remains for unfiltered callers only.
-        cards = search(query, eligible, self.index_dir, self.knowledge_dir,
-                       limit=max(4, limit * 2))["results"]
+        found = search(query, eligible, self.index_dir, self.knowledge_dir,
+                       limit=max(4, limit * 2))
+        cards = self._alternative_search(query, eligible, found, filters)
         return [self._item(c) for c in cards if c.get("relevant")][:limit]
 
     @_traced

@@ -10,6 +10,7 @@ from collections.abc import Sequence
 from functools import lru_cache
 from pathlib import Path
 
+from search.families import hardware_family_identity
 from search.knowledge import evidence, load_knowledge
 from search.models import Product, Variant
 from search.normalize import compact, lemmas, normalize
@@ -424,6 +425,31 @@ def _resolved_entities(products: Sequence[Product], entities: list[dict]) -> dic
     return matched
 
 
+def _configuration_match(product: Product, sku: str | None, query: str) -> int:
+    """Break a proven model's configuration tie using explicitly requested source values.
+
+    This does not establish relevance or a constraint verdict. Numeric values alone
+    (RAM sizes, counts) are ambiguous and cannot select a configuration here.
+    """
+    variant = next((v for v in product.variants if v.sku == sku), None)
+    if variant is None:
+        return 0
+    requested = f" {normalize(query)} "
+    identifiers = [variant.sku, variant.vendor_code or ""]
+    exact_identifier = any(
+        (value := normalize(raw)) and f" {value} " in requested for raw in identifiers
+    )
+    values = [
+        p["value"] for p in variant.params
+        if p["name"] not in {"Тип продукта", "Серия сервера", "Модель", "Модель сервера"}
+    ]
+    return 1000 * exact_identifier + sum(
+        len(value.split()) for raw in values
+        if (value := normalize(raw)) and re.search(r"[a-zа-я]", value)
+        and f" {value} " in requested
+    )
+
+
 def search(
     query: str,
     products: Sequence[Product],
@@ -688,14 +714,58 @@ def search(
             contextual.append((relevant, score, key, card))
         scored = contextual
     scored.sort(key=lambda item: (-item[0], -item[1], item[2]))
+    catalog = {p.product_key: p for p in products}
+    families = {}
+    for item in scored:
+        relevant, score, key, card = item
+        identity = hardware_family_identity(catalog[key])
+        family = identity["key"]
+        if identity["proven"]:
+            card["family_identity"] = identity
+        # Relevance and selected-SKU constraints precede configuration and commerce.
+        # A source value only breaks ties among configurations of this proven model.
+        status = card["constraint_status"]
+        priority = (
+            relevant,
+            card["score_components"]["identity"],
+            -sum(v == "conflict" for v in status.values()),
+            -sum(v == "unknown" for v in status.values()),
+            _configuration_match(catalog[key], card["selected_sku"], retrieval_query)
+            if identity["proven"] else 0,
+            score,
+        )
+        if family not in families or priority > families[family][0]:
+            families[family] = (priority, item)
+    suppressed = len(scored) - len(families)
+    scored = [item for _, item in families.values()]
+    scored.sort(key=lambda item: (-item[0], -item[1], item[2]))
+    suitable_families = sum(
+        relevant and all(v == "match" for v in card["constraint_status"].values())
+        for relevant, _, _, card in scored
+    )
+    # When model deduplication reveals a hardware shortage, unrelated fallback
+    # cards cannot supply the missing suitable families or satisfy a vendor scope.
+    shortage = suppressed and understanding.intent == "hardware_category" and suitable_families < 4
+    if shortage:
+        scored = [item for item in scored if item[0]]
     count = max(4, limit) if query else max(0, limit)
     results = [item[3] for item in scored[:count]]
     for card in results:
         card["variants"] = [v.to_dict() for v in card["variants"]]
+        if shortage:
+            card["explanation"] += (
+                f" В каталоге подтверждено подходящих семейств: {suitable_families}; "
+                "конфигурации одной модели не считаются разными семействами."
+            )
     return {
         "query": query,
         "understanding": understanding.to_dict(),
         "results": results,
         "recommendations": [],
         "relevant_count": sum(item[0] for item in scored),
+        **({"family_diversity": {
+            "suppressed_configurations": suppressed,
+            "suitable_family_count": suitable_families,
+            "shortage": bool(shortage),
+        }} if suppressed else {}),
     }

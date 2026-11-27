@@ -10,6 +10,7 @@ from collections.abc import Sequence
 from functools import lru_cache
 from pathlib import Path
 
+from search.capacity_evidence import capacity_status
 from search.knowledge import evidence, load_knowledge
 from search.models import Product, Variant
 from search.normalize import compact, lemmas, normalize
@@ -307,9 +308,13 @@ def _constraint_status(variant: Variant, constraints: dict) -> dict[str, str]:
         elif key == "duration_months":
             verdict = _duration_status(variant, requested)
         elif key in {"users", "devices"}:
-            capacity = _capacity(variant, key)
-            if capacity:
-                verdict = "match" if capacity[0] <= requested <= capacity[1] else "conflict"
+            verdict = capacity_status(
+                requested,
+                kind=key,
+                params=variant.params,
+                title=variant.name,
+                description=variant.description,
+            )
         elif key == "license_type":
             values = _values(variant, r"тип лиценз") or name
             renewal = bool(re.search(r"продлен|renew", values))

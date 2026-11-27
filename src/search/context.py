@@ -3,10 +3,17 @@
 from collections.abc import Sequence
 from copy import deepcopy
 from itertools import groupby
+from pathlib import Path
 
+import yaml
+
+from search import project_path
+from search.agent import profiles as agent_profiles
 from search.models import Product, Variant
 
 _FIELDS = {"schema_version", "id", "label", "synthetic", "preferred_os", "users", "devices"}
+# Agent profile default (TaskRecord constraint) -> context preference of the same meaning.
+_DEFAULTS = {"users": "users", "devices": "devices", "os": "preferred_os"}
 _OS = {"Windows", "Linux", "Astra Linux", "macOS", "Android", "РЕД ОС"}
 _LABELS = {"os": "ОС", "users": "пользователи", "devices": "устройства"}
 _VERDICTS = {
@@ -45,6 +52,53 @@ def _validate_profile(profile: dict) -> None:
             or any(not isinstance(value, str) or value not in _OS for value in systems)
         ):
             raise ValueError("preferred_os must be a nonempty list of supported OS names")
+
+
+def _context_profile(key: object, profile: object) -> dict:
+    if (
+        not isinstance(key, str)
+        or not isinstance(profile, dict)
+        or profile.get("id") != key
+        or profile.get("synthetic") is not True
+        or not isinstance(profile.get("label"), str)
+        or not profile["label"].strip()
+        or not isinstance(profile.get("defaults"), dict)
+    ):
+        raise ValueError(
+            f"Profile {key!r} requires a matching id, a label, synthetic: true and defaults"
+        )
+    result = {"schema_version": 1, "id": key, "label": profile["label"], "synthetic": True}
+    for name, default in profile["defaults"].items():
+        if not isinstance(default, dict) or "value" not in default:
+            raise ValueError(f"Profile {key!r} default {name!r} requires a value")
+        value = deepcopy(default["value"])
+        # A default without context semantics keeps its name: apply_context rejects it.
+        result[_DEFAULTS.get(name, name)] = [value] if name == "os" else value
+    return result
+
+
+def load_profiles(path: str | Path | None = None) -> dict[str, dict]:
+    """Return the synthetic profiles as apply_context profiles, keyed by id in file order.
+
+    The one registry is knowledge/agent_profiles.yaml, read by the agent's own loader,
+    so /search?context= and the agent page share ids, labels and defaults. ``path``
+    reads another file of that shape (tests, deployments), through search.project_path.
+    Defaults users, devices and os become the users, devices and preferred_os
+    preferences; the agent's ordering preferences (vendors, registry, price) have no
+    context semantics here. apply_context validates the mapped values when a profile is
+    selected. A malformed registry raises ValueError; an unreadable file, OSError.
+    """
+    try:
+        if path is None:
+            registry = agent_profiles.load_profiles()
+        else:
+            with project_path(path).open(encoding="utf-8") as stream:
+                registry = yaml.safe_load(stream)
+    except yaml.YAMLError as error:
+        raise ValueError(f"Malformed synthetic profile registry: {error}") from error
+    if not isinstance(registry, dict) or not registry:
+        raise ValueError("Expected a nonempty mapping of synthetic profiles")
+    return {key: _context_profile(key, profile) for key, profile in registry.items()}
 
 
 def _selected_variant(card: dict, catalogue: dict[str, Product]) -> Variant | None:

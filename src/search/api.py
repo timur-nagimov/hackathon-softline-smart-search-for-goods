@@ -21,6 +21,7 @@ from search.baseline import default_site_response
 from search.baseline_cache import PUBLIC_CACHE_ERROR_REASON, validate_cached_record
 from search.build import load_products
 from search.context import apply_context
+from search.context import load_profiles as load_context_profiles
 from search.feed import parse_feed
 from search.heap import release_long_lived, settle_long_lived
 from search.models import Product
@@ -139,14 +140,16 @@ def create_app(
     knowledge_dir: str | Path = "knowledge",
     baseline_dir: str | Path | None = None,
     web_root: str | Path = "web",
-    context_profiles_path: str | Path = "data/demo_context_profiles.json",
+    context_profiles_path: str | Path | None = None,
 ) -> FastAPI:
-    """Load once; explicit broken index choices fail instead of silently falling back."""
+    """Load once; explicit broken index choices fail instead of silently falling back.
+
+    Profiles come from the agent's registry unless context_profiles_path names another.
+    """
     knowledge = project_path(knowledge_dir)
     web = project_path(web_root).resolve()
     explicit_baseline = baseline_dir or os.environ.get("SEARCH_BASELINE_DIR")
     baseline = project_path(explicit_baseline or "data/baseline")
-    profiles_path = project_path(context_profiles_path)
 
     @asynccontextmanager
     async def lifespan(app):
@@ -191,18 +194,8 @@ def create_app(
         app.state.context_profiles = {}
         app.state.context_profiles_error = False
         try:
-            profiles = json.loads(profiles_path.read_text(encoding="utf-8"))
-            if not isinstance(profiles, list) or not profiles:
-                raise ValueError("Expected a nonempty profile array")
-            for profile in profiles:
-                profile_id = profile.get("id") if isinstance(profile, dict) else None
-                if (
-                    not isinstance(profile_id, str) or not profile_id.strip()
-                    or profile_id in app.state.context_profiles
-                ):
-                    raise ValueError("Expected unique nonempty profile IDs")
-                app.state.context_profiles[profile_id] = profile
-        except (OSError, UnicodeError, ValueError):
+            app.state.context_profiles = load_context_profiles(context_profiles_path)
+        except (OSError, ValueError):
             app.state.context_profiles_error = True
         suggest("а", snapshot, knowledge_dir=knowledge)
         try:
@@ -266,7 +259,8 @@ def create_app(
                 raise HTTPException(503, "Демонстрационные профили недоступны: ошибка файла данных")
             profile = state.context_profiles.get(context)
             if profile is None:
-                raise HTTPException(404, "Неизвестный демонстрационный профиль")
+                valid = ", ".join(state.context_profiles)
+                raise HTTPException(404, f"Неизвестный демонстрационный профиль. Доступны: {valid}")
         if mode == "site":
             if explicit_baseline:
                 return _site_response(q, baseline)

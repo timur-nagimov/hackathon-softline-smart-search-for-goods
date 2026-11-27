@@ -12,7 +12,7 @@
    "fast_path": true,
    "error": null,
    "notes": [],
-   "latency_ms": 684.1,
+   "latency_ms": 619.1,
    "record": {
     "intent": "product",
     "kind": "software",
@@ -46,7 +46,7 @@
    "fast_path": true,
    "error": null,
    "notes": [],
-   "latency_ms": 56.6,
+   "latency_ms": 78.7,
    "record": {
     "intent": "product",
     "kind": "software",
@@ -82,7 +82,7 @@
    "notes": [
     "LLM не подключена: запрос разобран правилами"
    ],
-   "latency_ms": 2009.7,
+   "latency_ms": 2021.7,
    "record": {
     "intent": "category",
     "kind": "software",
@@ -118,7 +118,7 @@
    "notes": [
     "ответ LLM не использован: запрос разобран правилами"
    ],
-   "latency_ms": 1350.1,
+   "latency_ms": 1140.0,
    "record": {
     "intent": "category",
     "kind": "software",
@@ -154,7 +154,7 @@
    "notes": [
     "LLM не подключена: запрос разобран правилами"
    ],
-   "latency_ms": 1386.6,
+   "latency_ms": 1276.7,
    "record": {
     "intent": "category",
     "kind": "software",
@@ -188,7 +188,7 @@
    "notes": [
     "ответ LLM не использован: запрос разобран правилами"
    ],
-   "latency_ms": 1124.5,
+   "latency_ms": 968.4,
    "record": {
     "intent": "category",
     "kind": "software",
@@ -222,7 +222,7 @@
    "notes": [
     "LLM не подключена: запрос разобран правилами"
    ],
-   "latency_ms": 470.2,
+   "latency_ms": 298.0,
    "record": {
     "intent": "task",
     "kind": null,
@@ -256,7 +256,7 @@
    "notes": [
     "ответ LLM не использован: запрос разобран правилами"
    ],
-   "latency_ms": 80.8,
+   "latency_ms": 63.8,
    "record": {
     "intent": "task",
     "kind": null,
@@ -290,7 +290,7 @@
    "notes": [
     "LLM не подключена: запрос разобран правилами"
    ],
-   "latency_ms": 314.0,
+   "latency_ms": 241.3,
    "record": {
     "intent": "task",
     "kind": null,
@@ -324,7 +324,7 @@
    "notes": [
     "ответ LLM не использован: запрос разобран правилами"
    ],
-   "latency_ms": 225.9,
+   "latency_ms": 150.4,
    "record": {
     "intent": "task",
     "kind": null,
@@ -358,7 +358,7 @@
    "notes": [
     "LLM не подключена: запрос разобран правилами"
    ],
-   "latency_ms": 129.8,
+   "latency_ms": 91.1,
    "record": {
     "intent": "task",
     "kind": "software",
@@ -392,7 +392,7 @@
    "notes": [
     "ответ LLM не использован: запрос разобран правилами"
    ],
-   "latency_ms": 54.0,
+   "latency_ms": 31.6,
    "record": {
     "intent": "task",
     "kind": "software",
@@ -426,7 +426,7 @@
    "notes": [
     "LLM не подключена: запрос разобран правилами"
    ],
-   "latency_ms": 396.5,
+   "latency_ms": 249.0,
    "record": {
     "intent": "task",
     "kind": null,
@@ -460,7 +460,7 @@
    "notes": [
     "ответ LLM не использован: запрос разобран правилами"
    ],
-   "latency_ms": 113.9,
+   "latency_ms": 71.0,
    "record": {
     "intent": "task",
     "kind": null,
@@ -494,7 +494,7 @@
    "notes": [
     "LLM не подключена: запрос разобран правилами"
    ],
-   "latency_ms": 291.6,
+   "latency_ms": 181.1,
    "record": {
     "intent": "task",
     "kind": null,
@@ -528,7 +528,7 @@
    "notes": [
     "ответ LLM не использован: запрос разобран правилами"
    ],
-   "latency_ms": 154.0,
+   "latency_ms": 109.0,
    "record": {
     "intent": "task",
     "kind": null,
@@ -560,7 +560,7 @@
    "fast_path": true,
    "error": null,
    "notes": [],
-   "latency_ms": 228.7,
+   "latency_ms": 170.6,
    "record": {
     "intent": "product",
     "kind": "software",
@@ -594,7 +594,7 @@
    "fast_path": true,
    "error": null,
    "notes": [],
-   "latency_ms": 146.7,
+   "latency_ms": 88.3,
    "record": {
     "intent": "product",
     "kind": "software",
@@ -628,7 +628,7 @@
    "fast_path": true,
    "error": null,
    "notes": [],
-   "latency_ms": 140.5,
+   "latency_ms": 80.5,
    "record": {
     "intent": "product",
     "kind": "software",
@@ -662,7 +662,7 @@
    "fast_path": true,
    "error": null,
    "notes": [],
-   "latency_ms": 26.4,
+   "latency_ms": 19.6,
    "record": {
     "intent": "product",
     "kind": "software",
@@ -698,7 +698,7 @@
    "notes": [
     "LLM не подключена: запрос разобран правилами"
    ],
-   "latency_ms": 188.6,
+   "latency_ms": 152.7,
    "record": {
     "intent": "category",
     "kind": "hardware",
@@ -732,7 +732,7 @@
    "notes": [
     "ответ LLM не использован: запрос разобран правилами"
    ],
-   "latency_ms": 136.7,
+   "latency_ms": 85.8,
    "record": {
     "intent": "category",
     "kind": "hardware",
@@ -766,7 +766,7 @@
    "notes": [
     "LLM не подключена: запрос разобран правилами"
    ],
-   "latency_ms": 339.4,
+   "latency_ms": 189.7,
    "record": {
     "intent": "task",
     "kind": null,
@@ -800,7 +800,7 @@
    "notes": [
     "ответ LLM не использован: запрос разобран правилами"
    ],
-   "latency_ms": 111.5,
+   "latency_ms": 63.3,
    "record": {
     "intent": "task",
     "kind": null,
@@ -892,7 +892,7 @@
    "fast_path": true,
    "error": null,
    "notes": [],
-   "latency_ms": 151.4,
+   "latency_ms": 94.9,
    "record": {
     "intent": "nonsense",
     "kind": null,
@@ -922,7 +922,7 @@
    "fast_path": true,
    "error": null,
    "notes": [],
-   "latency_ms": 40.2,
+   "latency_ms": 26.5,
    "record": {
     "intent": "nonsense",
     "kind": null,
@@ -954,7 +954,7 @@
    "notes": [
     "LLM не подключена: запрос разобран правилами"
    ],
-   "latency_ms": 175.5,
+   "latency_ms": 90.3,
    "record": {
     "intent": "category",
     "kind": "software",
@@ -988,7 +988,7 @@
    "notes": [
     "ответ LLM не использован: запрос разобран правилами"
    ],
-   "latency_ms": 48.7,
+   "latency_ms": 30.2,
    "record": {
     "intent": "category",
     "kind": "software",
@@ -1022,7 +1022,7 @@
    "notes": [
     "LLM не подключена: запрос разобран правилами"
    ],
-   "latency_ms": 365.3,
+   "latency_ms": 206.8,
    "record": {
     "intent": "nonsense",
     "kind": null,
@@ -1054,7 +1054,7 @@
    "notes": [
     "ответ LLM не использован: запрос разобран правилами"
    ],
-   "latency_ms": 97.8,
+   "latency_ms": 56.4,
    "record": {
     "intent": "nonsense",
     "kind": null,
@@ -1086,7 +1086,7 @@
    "notes": [
     "LLM не подключена: запрос разобран правилами"
    ],
-   "latency_ms": 124.6,
+   "latency_ms": 97.1,
    "record": {
     "intent": "product",
     "kind": "software",
@@ -1122,7 +1122,7 @@
    "notes": [
     "ответ LLM не использован: запрос разобран правилами"
    ],
-   "latency_ms": 45.6,
+   "latency_ms": 21.9,
    "record": {
     "intent": "product",
     "kind": "software",
@@ -1158,7 +1158,7 @@
    "confidence: unexpected property"
   ],
   "timeout": {
-   "wall_s": 0.835,
+   "wall_s": 0.82,
    "fast_path": false,
    "error": "LLMError: provider did not answer within 0.5 s",
    "notes": [
@@ -1168,7 +1168,7 @@
    "intent": "task"
   },
   "error": {
-   "wall_s": 0.083,
+   "wall_s": 0.073,
    "fast_path": false,
    "error": "RuntimeError: boom",
    "notes": [
@@ -1178,7 +1178,7 @@
    "intent": "task"
   },
   "invalid": {
-   "wall_s": 0.116,
+   "wall_s": 0.052,
    "fast_path": false,
    "error": "LLMError: LLM output does not match the requested schema",
    "notes": [
@@ -1188,7 +1188,7 @@
    "intent": "task"
   },
   "valid": {
-   "wall_s": 0.155,
+   "wall_s": 0.058,
    "fast_path": false,
    "error": "LLMError: LLM output does not match the requested schema",
    "notes": [
@@ -1360,12 +1360,12 @@
    [
     "search_catalog",
     6,
-    1210.0
+    519.2
    ],
    [
     "search_catalog",
     4,
-    27355.3
+    15152.2
    ],
    [
     "search_catalog",
@@ -1375,7 +1375,7 @@
    [
     "get_product",
     1,
-    2.5
+    0.3
    ],
    [
     "get_product",
@@ -1385,12 +1385,12 @@
    [
     "select_sku",
     1,
-    10.8
+    4.4
    ],
    [
     "select_sku",
     1,
-    17.2
+    5.3
    ],
    [
     "select_sku",
@@ -1400,17 +1400,17 @@
    [
     "find_analogs",
     2,
-    333.9
+    204.5
    ],
    [
     "find_analogs",
     2,
-    255.2
+    129.8
    ],
    [
     "cross_sell",
     4,
-    61.9
+    44.7
    ],
    [
     "cross_sell",
@@ -1705,6 +1705,6 @@
   }
  },
  "catalogue_products": 12538,
- "prepare_catalogue_s": 1.207,
+ "prepare_catalogue_s": 1.122,
  "task_record_roundtrip": true
 }

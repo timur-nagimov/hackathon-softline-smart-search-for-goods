@@ -89,7 +89,7 @@
    "filters": {
     "kind": "hardware"
    },
-   "seconds": 0.316,
+   "seconds": 0.498,
    "titles": [
     "Сервер INFERIT RS108 R1G2D24/2x4216/2x16GB/2x240GB/9361-8i/2x800W",
     "Сервер INFERIT RS108 R1G2D24/1x4216/2x16GB/4x240GB/9361-8i/2x800W",
@@ -102,7 +102,7 @@
    "filters": {
     "kind": "software"
    },
-   "seconds": 0.229,
+   "seconds": 0.372,
    "titles": [
     "Kaspersky Small Office Security",
     "MaxPatrol Endpoint Protection Platform",
@@ -117,7 +117,7 @@
      "Доктор Веб"
     ]
    },
-   "seconds": 0.37,
+   "seconds": 0.602,
    "titles": [
     "Dr.Web Mobile Security Suite",
     "Dr.Web Security Space",
@@ -132,7 +132,7 @@
      "Dell Technologies"
     ]
    },
-   "seconds": 12.025,
+   "seconds": 13.502,
    "titles": [
     "Ноутбук Dell Technologies Pro 14 Intel Core Ultra 5 235U (неизвестно)",
     "Заглушка OCP/ OCP blank filler for G15",
@@ -147,7 +147,7 @@
      "Microsoft Corporation"
     ]
    },
-   "seconds": 0.625,
+   "seconds": 0.578,
    "titles": [
     "«Р7-Офис» для высших образовательных учреждений",
     "«Р7-Офис» для юридических лиц",
@@ -163,7 +163,7 @@
      "Kaspersky"
     ]
    },
-   "seconds": 0.94,
+   "seconds": 1.199,
    "titles": [
     "Dr.Web Gateway Security Suite",
     "Symantec Ghost Solution Suite",

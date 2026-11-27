@@ -2,8 +2,9 @@
 
 Started from clean main `b48db30`. No product changes, tests, frozen labels,
 shared reports or knowledge were edited. The first checkpoint is `89b9d9e`.
-After T-1443 and then T-1347 merged, current main was merged in and checked
-again; see [Post-merge replay and canonical check](#post-merge-replay-and-canonical-check).
+Current main was merged in three times, after T-1443, after T-1347 and after the
+first agent-layer merges, and checked each time; see
+[Post-merge replay and canonical check](#post-merge-replay-and-canonical-check).
 The previous ledger is retained in [STATUS-before-T1442.txt](STATUS-before-T1442.txt).
 Only SPEC sections 0–7 are normative; appended research is reference material.
 
@@ -107,23 +108,59 @@ listed as a new DEFECT.
 
 The second attempt ran on a different runner: 12 logical CPUs, 36 GiB, macOS
 26.6.2 arm64, Python 3.15.0 (the replay above used Python 3.14.7). It merged
-main after T-1443 (`1234d36`) and again after T-1347 (`12aa48a`), then installed
-the updated lock (pytest-xdist 3.8.0, execnet 2.1.2). [main-sync-after-T1443.log](main-sync-after-T1443.log)
-lists both merges. Neither touched `src/search`, `web` or `knowledge`; all 43 files
-in [runtime-file-hashes.json](runtime-file-hashes.json) still match. The browser
-replay and screenshots therefore still describe the code on merged main, and were
-not repeated.
+main after T-1443 (`1234d36`), after T-1347 (`12aa48a`) and after the first
+agent-layer merges at `b4cad61` (`f503c8c`), and installed the updated lock
+(pytest-xdist 3.8.0, execnet 2.1.2). [main-sync-after-T1443.log](main-sync-after-T1443.log)
+lists all three merges with their runtime-hash comparisons against
+[runtime-file-hashes.json](runtime-file-hashes.json). T-1443 and T-1347 changed
+none of those 43 files. The third merge changed `src/search/api.py`, `baseline.py`,
+`baseline_cache.py` (T-1367 public cache-error reason) and `web/index.html`
+(T-1465 «Агентский подбор» link). It also added `src/search/agent/contracts.py`
+(T-1447) and `src/search/platform_evidence.py` (T-1396), which nothing serves yet,
+and SPEC F9/AC-14…AC-19 (T-1446). Only the screens those changes reach were walked
+again; the earlier replay still describes every other screen.
 
-The documented path was repeated on this runner: [fixture build](build-fixture-after-T1443.log)
-(348 products, 2,263 variants, exit 0), then `bash scripts/demo.sh --smoke`
-([output](smoke-after-T1443.log), exit 0). Its landing page and `/search`/`/suggest`
-responses equal the recorded [smoke.log](smoke.log) apart from checkout paths.
-Without a built index the same smoke ([output](smoke-no-build-after-T1443.log))
-serves the in-memory fixture under the label «Демонстрационная выборка фида (не
-полный каталог)». `сервер` then leads with Микросервер DEPO Stream 1040C2X and
-three DEPO Storm 3470E2A configurations instead of four INFERIT RS108
-configurations. Both paths are designed (`docs/architecture.md`), labelled
-honestly and show the same one-model top four that T-1244 owns. No new defect.
+The documented path was repeated: fixture build (348 products, 2,263 variants,
+exit 0) then `bash scripts/demo.sh --smoke` (exit 0), after the first merge
+([build](build-fixture-after-T1443.log), [smoke](smoke-after-T1443.log)) and on the
+final HEAD ([build](build-fixture-after-T1465.log), [smoke](smoke-after-T1465.log)).
+The `/search` and `/suggest` responses equal the recorded [smoke.log](smoke.log)
+apart from checkout paths; the final landing page adds only the new link.
+Without a built index the smoke ([output](smoke-no-build-after-T1443.log)) serves
+the in-memory fixture under the label «Демонстрационная выборка фида (не полный
+каталог)». `сервер` then leads with Микросервер DEPO Stream 1040C2X and three DEPO
+Storm 3470E2A configurations instead of four INFERIT RS108 configurations. Both
+paths are designed (`docs/architecture.md`), labelled honestly, and show the same
+one-model top four that T-1244 owns.
+
+[capture_post_merge.py](capture_post_merge.py) walked the real `scripts/demo.sh` on
+the final HEAD and recorded [post-merge-observations.json](post-merge-observations.json)
+and 14 screens (`post-*.png`, listed in [screens.md](screens.md)). The browser is
+the runner's cached Chromium headless shell 1248, which the sandbox only lets run
+single-process. Results:
+
+- The landing page keeps the search form, live suggestions and the site/our
+  toggle. It adds «Агентский подбор», reachable by keyboard (second Tab) and
+  without overflow at 1280 px and 390 px.
+- Following that link reaches the actual `/agent`, which returns HTTP 404 with
+  `{"detail":"Not Found"}`, as does `/agent?q=сервер`. T-1465's submission named
+  this gap; T-1458 owns the page.
+- Site mode for `сервер` still says honestly that no saved snapshot exists
+  (`unavailable_missing`). T-1367's change affects only invalid cached snapshots,
+  which the fixture has none of.
+- AC-18 known defects reproduce on the fixture:
+  - `satra linux special edition` and `макс патрол epp` fall to unknown intent with
+    only «Популярное» cards (T-1462).
+  - `антивирус кроме Kaspersky`, and our own `антивирус, не касперский`, rank
+    Kaspersky first with no exclusion understood (T-1436, T-1451/1453).
+  - `сервер` repeats one server model (T-1244).
+  - `Microsoft Office 2019` returns Office Standard 2019. AnyDesk and
+    `anydesk лицензия на 1 год` select SKU 402265, a full one-year licence. So the
+    Office false absence and the AnyDesk add-on were not reproduced with these
+    wordings on the fixture; the full catalogue was not re-observed after the merge.
+- Our own `агентский подбор` query gets only «Популярное» cards. Every smart
+  search showed ≥4 distinct cards. There were no page errors, the server was reaped and the
+  port refused afterwards.
 
 `bash scripts/check.sh` ran unfiltered once per merge; [record_check.py](record_check.py)
 summarises the logs:
@@ -132,16 +169,16 @@ summarises the logs:
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [after T-1443](check-after-T1443.json) | `1234d36` | 0 | 5271/5271 | 591.50 | 597.0 | 3.0 | 460.07 |
 | [after T-1347](check-after-T1347.json) | `12aa48a` | 0 | 5322/5322 | 360.21 | 361.0 | 239.0 | 257.30 |
+| [final HEAD](check-after-T1465.json) | `f503c8c` | 0 | 5496/5496 | 469.85 | 471.1 | 128.9 | 279.96 |
 
-Ruff printed "All checks passed!" both times. Load averages sampled right after
-the runs were 13.03/23.77/18.37 and 10.50/25.25/26.41, with other agents working
-on the runner. T-1443 recorded 259.27 s wall and 162.74 s for the same archive test.
-That single test is the critical path and its time varies widely, so the hub's
-timeout margin is not dependable.
+Ruff printed "All checks passed!" each time. Before the final run, one start
+stopped after 0.3 s at Ruff E501 in this audit's own new capture script; the
+docstring was wrapped and the check rerun from the start. Load averages sampled
+right after the runs were 13.03/23.77/18.37, 10.50/25.25/26.41 and
+42.75/33.70/27.29, with other agents working on the runner. T-1443 recorded
+259.27 s wall and 162.74 s for the same archive test. That single test is the
+critical path and its time varies widely, so the timeout margin is load-dependent.
+T-1470, open at p0, owns check runtime (lead #5707), so this is not a new defect.
 
-DEFECT: Medium — canonical check can come within seconds of the hub's 600 s
-timeout: on the shared runner, merge current main, run `bash scripts/check.sh`
-while other agents are working and read the final pytest line and the slowest-40
-list. One run here took 597.0 s wall (3.0 s margin), with
-`tests/test_evidence_gzip_portability.py::test_original_complete_pair_retains_exact_historical_hashes`
-at 460.07 s. A second run took 361.0 s, with that test at 257.30 s. No open task covers check runtime.
+DEFECTS: none. Every failure observed in this audit is owned by an open task
+listed in [the final board](task-board-final.txt) and in `docs/STATUS.md`.

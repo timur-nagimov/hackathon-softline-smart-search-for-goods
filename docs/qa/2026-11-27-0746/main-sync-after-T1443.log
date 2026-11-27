@@ -38,3 +38,26 @@ af93d56 test: reproduce CAPTCHA context and genuine selector failures
  tests/test_genuine_baseline_parser.py              | 235 +++++++++++++++++++++
  5 files changed, 521 insertions(+), 12 deletions(-)
 files=43 changed=[] missing=[]
+f503c8c Merge remote-tracking branch 'origin/main' into agflow/T-1442-e2-demo-check-after-155-tasks
+b4cad61 Merge T-1465: Make agent search discoverable from the main demo page
+c51496b Merge T-1367: Keep cached baseline IO exception details out of public responses
+d57a601 Merge T-1446: Update SPEC.md, AGENTS.md and architecture for the agentic search layer (owner #5587)
+54af473 Merge T-1396: Parse positive and negative source platform evidence conservatively
+43d633c Merge T-1447: Agent contracts: task record, provider protocol, cards and trace (src/search/agent/contracts.py)
+ SPEC.md                                     |  80 ++++-
+ docs/agent-architecture.md                  |  60 ++++
+ docs/baseline-public-error-details.md       | 244 +++++++++++++++
+ docs/platform-evidence.md                   | 276 ++++++++++++++++
+ src/search/agent/__init__.py                |   1 +
+ src/search/agent/contracts.py               | 370 ++++++++++++++++++++++
+ src/search/api.py                           |   7 +-
+ src/search/baseline.py                      |  10 +-
+ src/search/baseline_cache.py                |   2 +-
+ src/search/platform_evidence.py             | 137 ++++++++
+ tests/test_agent_contracts.py               | 467 ++++++++++++++++++++++++++++
+ tests/test_agent_navigation.py              |  95 ++++++
+ tests/test_baseline_public_error_details.py | 175 +++++++++++
+ tests/test_platform_evidence.py             | 177 +++++++++++
+ web/index.html                              |   2 +-
+ 15 files changed, 2090 insertions(+), 13 deletions(-)
+files=43 changed=['src/search/api.py', 'src/search/baseline.py', 'src/search/baseline_cache.py', 'web/index.html'] missing=[]

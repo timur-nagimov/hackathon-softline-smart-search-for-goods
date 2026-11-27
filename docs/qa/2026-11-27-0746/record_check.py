@@ -16,6 +16,7 @@ RUNS = {
                           # Sampled with uptime right after the run; not written to its meta.
                           "load_after": [13.03, 23.77, 18.37]},
     "check-after-T1347": {"origin_main": "fccfcd5 (Merge T-1347)"},
+    "check-after-T1465": {"origin_main": "b4cad61 (Merge T-1465)"},
 }
 
 

@@ -1,18 +1,18 @@
 # Requirement evidence ledger
 
 Demo check **T-1442**, 2026-11-27, clean main `b48db30`; rechecked after merging
-main `fccfcd5` (T-1443 check runtime, T-1347 site parser). Normative scope is
+main `b4cad61` (T-1443, T-1347, T-1447, T-1396, T-1446, T-1367, T-1465). Normative scope is
 [SPEC §§0–7](../SPEC.md), including the organizer clarifications. Appended research
 is reference material. **working** means observed within the stated evidence scope;
 **broken** means implemented behavior contradicts a requirement; **missing** means
 capability/evidence absent, including explicitly optional omissions.
 
-Current inventory: **96 rows; 64 working, 16 broken,
-16 missing**. No complete SPEC delivery or superiority over the
+Current inventory: **114 rows; 67 working, 18 broken,
+29 missing**. No complete SPEC delivery or superiority over the
 website is claimed. The required canonical `bash scripts/check.sh` passed unfiltered
-twice after T-1443 merged (E10). No test was added, weakened, skipped or deleted.
-The owner's agentic-layer course change is not yet in SPEC.md (T-1446 open), so
-it has no rows here; its implementation tasks T-1447–T-1468 are open.
+after each main merge (E10). No test was added, weakened, skipped or deleted.
+T-1446 brought the owner's agentic layer into SPEC as F9 and AC-14…AC-19; those rows
+are at the end of the table. Only the agent contracts are merged so far (E12).
 
 ## Evidence
 
@@ -27,7 +27,9 @@ it has no rows here; its implementation tasks T-1447–T-1468 are open.
 | E7 | [Report observations](qa/2026-11-27-0746/report-observations.json), [current analytics](qa/2026-11-27-0746/full-analytics.html), [CLI edges](qa/2026-11-27-0746/cli-edges.json): 27 standalone report/evidence screens; invalid inputs reject. Product inspector alone overflows mobile; [focused width evidence](qa/2026-11-27-0746/inspector-mobile.json) and paired viewport captures record the new defect. |
 | E8 | [Audit narrative](qa/2026-11-27-0746/README.md), [merged history](qa/2026-11-27-0746/merged-history.txt), [open tasks](qa/2026-11-27-0746/task-board.txt), [post-T-1443 open tasks](qa/2026-11-27-0746/task-board-after-T1443.txt), static review of source/date/ownership contracts. No new live vendor/site verification. |
 | E9 | [Structural/organiser summary](qa/2026-11-27-0746/summary.json): screenshot inventory/hashes, all10 expected first identities and Cyberprotect top4; ≥4keys and reasons do not establish four families or SKU suitability. |
-| E10 | [Main merge](qa/2026-11-27-0746/main-sync-after-T1443.log): all 43 hashed runtime files (src/search, web, knowledge) unchanged, so recorded flows stand. On a 12-CPU/36GiB runner, Python3.15: [fixture build](qa/2026-11-27-0746/build-fixture-after-T1443.log) and [smoke](qa/2026-11-27-0746/smoke-after-T1443.log) exit0 and match E1 apart from paths. Canonical check, unfiltered, exit0 twice: [after T-1443](qa/2026-11-27-0746/check-after-T1443.json) 5271 passed, 597.0s wall; [after T-1347](qa/2026-11-27-0746/check-after-T1347.json) 5322 passed, 361.0s wall. |
+| E10 | [Main merges](qa/2026-11-27-0746/main-sync-after-T1443.log): T-1443 and T-1347 leave all 43 hashed runtime files unchanged; the agent-layer merge changes src/search/api.py, baseline.py, baseline_cache.py and web/index.html (re-walked in E11) and adds unserved modules. Python3.15 runner, 12 CPUs/36GiB: [fixture build](qa/2026-11-27-0746/build-fixture-after-T1443.log) and [smoke](qa/2026-11-27-0746/smoke-after-T1443.log) exit0 and match E1 apart from paths. Canonical check, unfiltered, exit0 after each merge: [after T-1443](qa/2026-11-27-0746/check-after-T1443.json) 5271 passed, 597.0s wall; [after T-1347](qa/2026-11-27-0746/check-after-T1347.json) 5322 passed, 361.0s; [final HEAD](qa/2026-11-27-0746/check-after-T1465.json) 5496 passed, 471.1s. |
+| E11 | [Post-merge walkthrough](qa/2026-11-27-0746/post-merge-observations.json) of the real scripts/demo.sh on the final HEAD: 14 screens (landing at 1280/390px, keyboard focus, the /agent link target, site mode, AC-18 queries and own inputs), no page errors or overflow, server reaped and port refused. [Fixture build](qa/2026-11-27-0746/build-fixture-after-T1465.log) and [smoke](qa/2026-11-27-0746/smoke-after-T1465.log) exit0. |
+| E12 | Static review of merged SPEC F9/AC-14…AC-19, docs/agent-architecture.md and src/search/agent/contracts.py, against the [final board](qa/2026-11-27-0746/task-board-final.txt). |
 
 ## Every normative requirement
 
@@ -43,7 +45,7 @@ it has no rows here; its implementation tasks T-1447–T-1468 are open.
 | AC-8 | working | E2/E3/E6: all six required prefixes plus single-character, empty/nonsense and keyboard/mobile flows. Full warmed suggestp95=14.384ms over60calls; cold timing separate. Image placeholders were exercised offline. |
 | AC-9 | missing | E5/E7: v1 test thresholds pass; website0/169 and original server screenshot absent (T-1036). Challenge intent0.857143; final integrated reports/pitch refresh T-1155/1156/1157 remains open. |
 | AC-10 | working | E5/E7: actual analytics CLI succeeds for fixture/full with five sections; report navigation, source detail and mobile captured. Catalogue diagnostics/phenomena/ten failures/recommendations/effect model present; synthetic evaluation is not measured demand or revenue uplift. |
-| AC-11 | working | E1/E2/E3: actual scripts/demo.sh, root/search/suggest, licence selection, same-query unavailable-site/smart toggle, live/keyboard suggestions, mobile and deliberate transport failure/recovery captured. Servers reaped; no browser errors/overflow. |
+| AC-11 | working | E1/E2/E3: actual scripts/demo.sh, root/search/suggest, licence selection, same-query unavailable-site/smart toggle, live/keyboard suggestions, mobile and deliberate transport failure/recovery captured. Servers reaped; no browser errors/overflow. E11: merged landing keeps these controls and adds a link to /agent, which is 404 until T-1458. |
 | AC-12 | missing | E5/E7: v1 test thresholds pass; website0/169 and original server screenshot absent (T-1036). Challenge intent0.857143; final integrated reports/pitch refresh T-1155/1156/1157 remains open. |
 | AC-13 | working | E1/E4/E5/E8/E10: locked uv install (Python3.14 audit runner, Python3.15 post-merge runner), README three commands, scripted verified fetch/build/smoke and dated sources. No DB service/frontend build/network key. Canonical offline check passes after T-1443 (E10). |
 | F1 index | working | E1/E4: genuine fixture348products/2263SKUs; independently hash-verified full feed builds12538products/136040SKUs in29.778s, peakRSS1.613GB. Grouping, raw parameters, source ancestry and selected URLs retained. |
@@ -52,7 +54,7 @@ it has no rows here; its implementation tasks T-1447–T-1468 are open.
 | F4 recommendations | broken | E2/E3: compound year+month term becomes12months, negative renewal becomes renewal, excluded D-Link/Family remain relevant, unknown SKU can appear as match. Existing T-1350/1357/1436/1233/1435; no new defect. Common Edition/Office2021/Dell absence and fractional-year fixes now pass controls. |
 | F5 suggestions | working | E2/E3/E6: all six required prefixes plus single-character, empty/nonsense and keyboard/mobile flows. Full warmed suggestp95=14.384ms over60calls; cold timing separate. Image placeholders were exercised offline. |
 | F6 analytics | missing | E5/E7: v1 test thresholds pass; website0/169 and original server screenshot absent (T-1036). Challenge intent0.857143; final integrated reports/pitch refresh T-1155/1156/1157 remains open. |
-| F7 demo | working | E1/E2/E3: actual scripts/demo.sh, root/search/suggest, licence selection, same-query unavailable-site/smart toggle, live/keyboard suggestions, mobile and deliberate transport failure/recovery captured. Servers reaped; no browser errors/overflow. |
+| F7 demo | working | E1/E2/E3: actual scripts/demo.sh, root/search/suggest, licence selection, same-query unavailable-site/smart toggle, live/keyboard suggestions, mobile and deliberate transport failure/recovery captured. Servers reaped; no browser errors/overflow. E11: merged landing keeps these controls and adds a link to /agent, which is 404 until T-1458. |
 | F8 evaluation | missing | E5/E7: v1 test thresholds pass; website0/169 and original server screenshot absent (T-1036). Challenge intent0.857143; final integrated reports/pitch refresh T-1155/1156/1157 remains open. |
 | F1 lxml.iterparse, full-feed memory <2GB, build <10 minutes | working | E1/E4: genuine fixture348products/2263SKUs; independently hash-verified full feed builds12538products/136040SKUs in29.778s, peakRSS1.613GB. Grouping, raw parameters, source ancestry and selected URLs retained. |
 | F1 software group_id and hardware full-URL grouping | working | E1/E4: genuine fixture348products/2263SKUs; independently hash-verified full feed builds12538products/136040SKUs in29.778s, peakRSS1.613GB. Grouping, raw parameters, source ancestry and selected URLs retained. |
@@ -89,9 +91,9 @@ it has no rows here; its implementation tasks T-1447–T-1468 are open.
 | F6.4 missing aliases/descriptions/categories and naturally unfindable products | working | E5/E7: actual analytics CLI succeeds for fixture/full with five sections; report navigation, source detail and mobile captured. Catalogue diagnostics/phenomena/ten failures/recommendations/effect model present; synthetic evaluation is not measured demand or revenue uplift. |
 | F6.5 computation: 500 searches/day, 40% failures, 5–10% conversion, feed basket proxy and model caveats | working | E5/E7: actual analytics CLI succeeds for fixture/full with five sections; report navigation, source detail and mobile captured. Catalogue diagnostics/phenomena/ten failures/recommendations/effect model present; synthetic evaluation is not measured demand or revenue uplift. |
 | F6 all five sections rendered into reports/analytics.html | working | E5/E7: actual analytics CLI succeeds for fixture/full with five sections; report navigation, source detail and mobile captured. Catalogue diagnostics/phenomena/ten failures/recommendations/effect model present; synthetic evaluation is not measured demand or revenue uplift. |
-| F7 one unbuilt page with search, live suggestions, ≥4 sectioned cards, badges, reasons and upsell | working | E1/E2/E3: actual scripts/demo.sh, root/search/suggest, licence selection, same-query unavailable-site/smart toggle, live/keyboard suggestions, mobile and deliberate transport failure/recovery captured. Servers reaped; no browser errors/overflow. |
-| F7 same-query cached site/our-search toggle | working | E1/E2/E3: actual scripts/demo.sh, root/search/suggest, licence selection, same-query unavailable-site/smart toggle, live/keyboard suggestions, mobile and deliberate transport failure/recovery captured. Servers reaped; no browser errors/overflow. |
-| F7 demo launches, prints actual address and scenario, forwards host/port, smoke exits once | working | E1/E2/E3: actual scripts/demo.sh, root/search/suggest, licence selection, same-query unavailable-site/smart toggle, live/keyboard suggestions, mobile and deliberate transport failure/recovery captured. Servers reaped; no browser errors/overflow. |
+| F7 one unbuilt page with search, live suggestions, ≥4 sectioned cards, badges, reasons and upsell | working | E1/E2/E3: actual scripts/demo.sh, root/search/suggest, licence selection, same-query unavailable-site/smart toggle, live/keyboard suggestions, mobile and deliberate transport failure/recovery captured. Servers reaped; no browser errors/overflow. E11: merged landing keeps these controls and adds a link to /agent, which is 404 until T-1458. |
+| F7 same-query cached site/our-search toggle | working | E1/E2/E3: actual scripts/demo.sh, root/search/suggest, licence selection, same-query unavailable-site/smart toggle, live/keyboard suggestions, mobile and deliberate transport failure/recovery captured. Servers reaped; no browser errors/overflow. E11: merged landing keeps these controls and adds a link to /agent, which is 404 until T-1458. |
+| F7 demo launches, prints actual address and scenario, forwards host/port, smoke exits once | working | E1/E2/E3: actual scripts/demo.sh, root/search/suggest, licence selection, same-query unavailable-site/smart toggle, live/keyboard suggestions, mobile and deliberate transport failure/recovery captured. Servers reaped; no browser errors/overflow. E11: merged landing keeps these controls and adds a link to /agent, which is 404 until T-1458. |
 | F8 ≥400 query/target key-or-category/intent/phenomenon/dev-test/rationale rows | working | E5: frozen635-query corpus and separate70challenge test; v1/test169 rows, Hit@1=Recall@4=0.958084, intent0.946746, empty0, ≥4keys100%. Naive0.119760/0.143713; irrelevant padding excluded. README generator --check passes against its published pinned report; no shared report edited. |
 | F8 all ten organiser, “18 stress”, names/brands, deterministic typo/layout/translit, slang/rename, category/task/no-answer coverage | working | E5: frozen635-query corpus and separate70challenge test; v1/test169 rows, Hit@1=Recall@4=0.958084, intent0.946746, empty0, ≥4keys100%. Naive0.119760/0.143713; irrelevant padding excluded. README generator --check passes against its published pinned report; no shared report edited. |
 | F8 hash/family split, test frozen before tuning, sourced general aliases | working | E5: frozen635-query corpus and separate70challenge test; v1/test169 rows, Hit@1=Recall@4=0.958084, intent0.946746, empty0, ≥4keys100%. Naive0.119760/0.143713; irrelevant padding excluded. README generator --check passes against its published pinned report; no shared report edited. |
@@ -112,8 +114,8 @@ it has no rows here; its implementation tasks T-1447–T-1468 are open.
 | §4 deterministic fixture includes all mandatory organiser SKUs, server/laptop/storage scopes, AC-3 and root strata | working | E1/E4/E5/E8/E10: locked uv install (Python3.14 audit runner, Python3.15 post-merge runner), README three commands, scripted verified fetch/build/smoke and dated sources. No DB service/frontend build/network key. Canonical offline check passes after T-1443 (E10). |
 | §4 optional LLM enrichment cached in knowledge with llm/date/human review | missing | Optional capability not present/enabled in this checkout. No LLM, embeddings or hardware-family grouping capability is claimed. |
 | §4 optional downloaded-at-build embeddings, no model/network in tests, use only if dev/test improves | missing | Optional capability not present/enabled in this checkout. No LLM, embeddings or hardware-family grouping capability is claimed. |
-| §5 26–27 foundations/eval baseline/Q&A; 28 understanding/rank; 29 upsell; 30 UI/analytics; 01 final metrics/pitch | missing | E5/E7: v1 test thresholds pass; website0/169 and original server screenshot absent (T-1036). Challenge intent0.857143; final integrated reports/pitch refresh T-1155/1156/1157 remains open. |
-| §5 freeze 2026-12-01 18:00 UTC / 21:00 MSK; pitch 2026-12-02 | working | SPEC and pitch retain freeze2026-12-01 18:00UTC/21:00MSK, pitch2026-12-02. Final delivery has not been declared. |
+| §5 27.11 schema/tool API/replay provider/B2B set/SPEC; 28.11 parse, tool loop, verifier, trace UI; 29.11 bundles, profiles, «Опишите задачу»; 30.11 business agents, economics, full eval, site snapshots; 01.12 freeze and pitch with agent trace | missing | E12: of 27.11, SPEC/agent architecture (T-1446) and agent contracts (T-1447) merged; B2B set T-1448 and replay provider T-1450 are not yet on main. Later items are open tasks T-1451–T-1468 and site evidence T-1036; none reaches the demo yet. |
+| §5 freeze 2026-12-01 18:00 UTC; pitch 2026-12-02 | working | SPEC §5 states the 01.12.2026 18:00 UTC freeze and the 02.12.2026 pitch. Final delivery has not been declared. |
 | §6 seven Q&A questions: logs, orders/carts, competitor permission, LLM/keys, weights/demo format, target validation, catalogue completeness | working | E8: all seven historical questions retained; organizer answers#2168/#2169 curated separately and reflected in current SPEC. Unknown logs/orders/weights remain unknown; no fabricated demand. |
 | §7 frozen evaluation/baselines before tuning; each improvement measured dev/test; README numbers only from generated report | missing | E5/E7: v1 test thresholds pass; website0/169 and original server screenshot absent (T-1036). Challenge intent0.857143; final integrated reports/pitch refresh T-1155/1156/1157 remains open. |
 | §7 per-result reason and per-relation/badge source/date, honest exact/alternative/compatible/popular sections | broken | E2/E3: compound year+month term becomes12months, negative renewal becomes renewal, excluded D-Link/Family remain relevant, unknown SKU can appear as match. Existing T-1350/1357/1436/1233/1435; no new defect. Common Edition/Office2021/Dell absence and fractional-year fixes now pass controls. |
@@ -127,8 +129,26 @@ it has no rows here; its implementation tasks T-1447–T-1468 are open.
 | F3 appropriate priced/available SKU before unpriced/unavailable, without overriding hard relevance | broken | E2/E3: selected price/stock are real; hard constraint/unknown match gaps remain T-1435 and family scope T-1244. Commercial signals alone do not prove suitability. |
 | F4 programmatic selected-SKU version/edition/OS/term/seats/new-renewal proof; unknown caveated | broken | E2/E3: unknown/conflicting SKU can retain a relevant match section; selected compatibility assembly T-1253 and source-evidence fixes remain open. |
 | F6 real demo events separate from synthetic evaluation queries | missing | Event analytics helper exists; live API event recording remains T-1221. Current audit interactions are not claimed as measured demand or sales. |
-| §4 required offline canonical ruff and pytest check passes before submission | working | E10: Ruff and every collected test pass offline with three workers on merged main. Runtime margin under the 600s hub timeout was 3.0s in one run and 239.0s in the other; one archive test took 460.07s/257.30s. Recorded as a new DEFECT. |
+| §4 required offline canonical ruff and pytest check passes before submission | working | E10: Ruff and every collected test pass offline with three workers on each merged main, finally 5496/5496 in 471.1s. Margin under the 600s hub timeout ranged from 3.0s to 239.0s; the archive test took 257.30–460.07s. T-1470 owns check runtime. |
 | Auxiliary product licence evidence HTML remains readable on a narrow screen | broken | E7: real inspector CLI emits an unwrapped products.json hash; document603px at390px viewport, hash clipped. Desktop1280px fits. Reported by this audit's checkpoint; now owned by open T-1445. |
+| AC-14 | working | E5: full v1/test169 Hit@1=Recall@4=0.958084, at least 0.95. Understanding and ranking files are unchanged by the later merges (E10); not re-measured on the final HEAD. |
+| AC-15 | broken | E5: full challenge intent 0.857143, below 0.90 (SPEC cites 87.1%). Parse agent T-1451 and agent evaluation T-1459 are open. |
+| AC-16 | missing | The ≥40-query free B2B set with dev/frozen test is T-1448 (in progress, not on main); agent-versus-rules and zero-unsuitable-in-top4 measurement is T-1459. |
+| AC-17 | missing | E6: rules path warmed full search p95 953.707ms, under 1s (component timing). No agent path exists yet (T-1457), so its p95 under 4s is unmeasured (T-1466). |
+| AC-18 | broken | E11: «satra linux special edition» and «макс патрол epp» fall to unknown intent with only «Популярное»; «антивирус кроме Kaspersky» and own «антивирус, не касперский» rank Kaspersky first; «сервер» top4 is one INFERIT RS108 model (no-index path: three DEPO 3470E2A). «Microsoft Office 2019» returns Office Standard 2019 and fixture AnyDesk selects a full one-year licence, so those two were not reproduced; full catalogue not re-observed. Owners T-1462/1436/1244/1453/1451. |
+| AC-19 | missing | E11/E12: the landing link «Агентский подбор» (T-1465) leads to HTTP 404 /agent. Trace, economics, profiles, «Опишите задачу», bundles and business agents are open T-1458/1466/1456/1454/1455/1449/1463. Without a key the rules path works (E10). |
+| F9 scheme and module table in docs/agent-architecture.md | working | E12: the document has the flow diagram and the module/task/function table SPEC F9 names. |
+| F9.1 parse agent: strict JSON schema, ~3s timeout, normalized-query cache, complete task record | missing | E12: TaskRecord, LLM JSON schema, validator and provider protocol exist in src/search/agent/contracts.py (T-1447); no parse agent, timeout or cache yet (T-1451). |
+| F9.2 rules fast path skips the LLM when confident; no key, timeout or error leaves rules only | missing | Rules search works without a key (E10/E11), but no agent chooses between fast path and LLM yet (T-1451/1457). |
+| F9.3 tool loop of at most 3 rounds over search_catalog/get_product/select_sku/find_analogs/cross_sell; strategy by intent | missing | E12: contracts define tool calls only; tool wrappers T-1452 and loop T-1457 are open. |
+| F9.4 verifier: zero unsuitable in top4, 4 distinct families with at most 2 exact, no irrelevant padding for meaningful queries | missing | Verifier T-1453 open. E11: the rules path still pads meaningful unknown queries with «Популярное» and repeats one server model. |
+| F9.5 upsell agent: task bundles with «почему вместе» and promo badges | missing | T-1455 and bundle templates T-1464 are open; existing F4 recommendations stand (AC-6). |
+| F9.6 «Опишите задачу» mode with at most 2 clarifying questions | missing | T-1454 open; the page has no such mode (E11). |
+| F9.7 synthetic B2B profiles, profile switcher, different results per profile | missing | T-1456 open; the earlier context helper still awaits API integration (T-1217). |
+| F9.8 business agents on the analytics page | missing | T-1449 working, page section T-1463 open; F6 analytics stands. |
+| F9.9 agent trace and economics shown in the interface | missing | T-1458/1466 open; /agent returns 404 (E11). |
+| F9.10 pluggable OpenAI-compatible provider via SEARCH_LLM_*, record/replay in knowledge/agent_replay, fake | missing | E12: provider protocol only; no SEARCH_LLM_* handling or knowledge/agent_replay. Implementation T-1450 is submitted, not on main. |
+| F9.11 audits not prioritised; F1–F8 and AC-1…AC-13 retained | working | SPEC keeps F1–F8 and AC-1…AC-13 unchanged. This contract-mandated demo check creates no audit task; its check-margin observation is owned by T-1470. |
 
 ## Merged interactions and existing defects
 
@@ -137,28 +157,33 @@ demo check, including identity/exclusions, query/alternative purchase terms,
 selected-SKU explanations/discounts, quantity notes/export, optical/version
 boundaries and analytics event/dataset isolation. New helper capabilities awaiting
 API integration are explicitly missing rather than inferred from merged source.
-The later T-1443 (parallel check) and T-1347 (site-result parser in
-`scripts/capture_baseline.py`) merges change no runtime file the demo serves.
-Without a built index, `scripts/demo.sh` serves the in-memory fixture under its
-fixture label and ranks `сервер` differently from the documented built index; both
-fill the top four with configurations of one server model (T-1244).
+Of the later merges, T-1443 (parallel check) and T-1347 (site-result parser in
+`scripts/capture_baseline.py`) change no runtime file the demo serves. T-1447 and
+T-1396 add modules nothing serves yet. T-1367 only replaces internal cache error
+text with a public reason. T-1465 adds the «Агентский подбор» link, whose target
+T-1458 has not delivered (E11). Without a built index, `scripts/demo.sh` serves the
+in-memory fixture under its fixture label and ranks `сервер` differently from the
+documented built index; both fill the top four with configurations of one server
+model (T-1244).
 
 Known failures are omitted from new defect lines after consulting the
-[current board](qa/2026-11-27-0746/task-board-after-T1443.txt): T-1036/1349 genuine site
-evidence; T-1155/1156/1157 final reports; T-1217 context; T-1221 events;
-T-1233/1436 query/exclusion integration; T-1350 compound terms; T-1357 licence
-negation; T-1244 four hardware families; T-1237 absent-year Office alternatives;
-T-1253 selected compatibility; T-1435 unknown/conflicting match claims;
-T-1205/1419 currency/precision; T-1291 built-fixture scope label; T-1445 inspector
-narrow-screen overflow, which this audit reported first. T-1218, T-1246, T-1275 and
-T-1433 were cancelled after the first pass; their failures remain owned above.
-This audit does not fix those defects or edit their owners' files.
+[board](qa/2026-11-27-0746/task-board-final.txt): T-1036/1349 genuine site evidence;
+T-1155/1156/1157 final reports; T-1217 context; T-1221 events; T-1233/1436
+query/exclusion integration; T-1350 compound terms; T-1357 licence negation;
+T-1244 four hardware families; T-1237 absent-year Office alternatives; T-1253
+selected compatibility; T-1435 unknown/conflicting match claims; T-1205/1419
+currency/precision; T-1291 built-fixture scope label; T-1445 inspector narrow-screen
+overflow, which this audit reported first; T-1462/1451/1453 AC-18 regressions and
+exclusions; T-1458 the 404 /agent target; T-1448–T-1468 the F9 agent layer; T-1470
+check runtime. T-1218, T-1246, T-1275 and T-1433 were cancelled after the first
+pass; their failures remain owned above. This audit does not fix those defects or
+edit their owners' files.
 
-**New uncovered defect:** Medium — the canonical check's margin under the hub's
-600s timeout depends on runner load. On the same 12-CPU runner, two unfiltered
-`bash scripts/check.sh` runs on merged main passed in 597.0s and 361.0s wall
-(margins 3.0s and 239.0s). The critical path is
+**Check runtime (owned by T-1470):** the canonical check's margin under the hub's
+600s timeout depends on runner load. On the same 12-CPU runner, the unfiltered
+`bash scripts/check.sh` runs in E10 took 597.0s and 361.0s wall. The critical path is
 `tests/test_evidence_gzip_portability.py::test_original_complete_pair_retains_exact_historical_hashes`
 at 460.07s and 257.30s, versus 162.74s in T-1443's record and its reported 259.27s
 total. See [first run](qa/2026-11-27-0746/check-after-T1443.json) and
-[second run](qa/2026-11-27-0746/check-after-T1347.json). No open task covers check runtime.
+[second run](qa/2026-11-27-0746/check-after-T1347.json). The lead confirmed (#5707)
+that T-1470, open at p0, owns this, so it is not a new defect.

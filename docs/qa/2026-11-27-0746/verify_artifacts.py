@@ -16,15 +16,22 @@ def main():
     rows = [line.split("|")[1:4] for line in ledger.splitlines()
             if re.search(r"\| (working|broken|missing) \|", line)]
     names = {row[0].strip() for row in rows}
-    for i in range(1, 14):
+    for i in range(1, 20):
         assert f"AC-{i}" in names
     for i in range(1, 9):
         assert any(name.startswith(f"F{i}") for name in names)
-    assert len(rows) == 96
+    for i in range(1, 12):
+        assert any(name.startswith(f"F9.{i} ") for name in names)
+    assert len(rows) == 114
     assert len(names) == len(rows)
     summary = json.loads((HERE / "summary.json").read_text())
-    screenshots = summary["screenshot_sha256"]
-    assert len(screenshots) == 215
+    post_merge = json.loads((HERE / "post-merge-observations.json").read_text())
+    assert post_merge["server_reaped"] and post_merge["listener_connect_errno"] != 0
+    assert not post_merge["page_errors"]
+    assert not any(shot["horizontal_overflow"] for shot in post_merge["screenshots"])
+    screenshots = summary["screenshot_sha256"] | {
+        shot["file"]: shot["sha256"] for shot in post_merge["screenshots"]}
+    assert len(screenshots) == 215 + 14
     assert set(screenshots) == {str(p.relative_to(HERE)) for p in HERE.rglob("*.png")}
     for name, expected in screenshots.items():
         payload = (HERE / name).read_bytes()
@@ -51,14 +58,15 @@ def main():
     for target in re.findall(r"\[[^\]]+\]\(([^)]+)\)", ledger):
         assert (ROOT / "docs" / target).exists(), target
     checks = [json.loads((HERE / f"{name}.json").read_text())
-              for name in ("check-after-T1443", "check-after-T1347")]
+              for name in ("check-after-T1443", "check-after-T1347", "check-after-T1465")]
     for check in checks:
         assert check["runs"] == 1 and not check["filtered"]
         assert check["exit_code"] == 0 and check["ruff"] == "All checks passed!"
         assert check["passed"] == check["collected"] > 0
     final_check = checks[-1]
     result = {"requirements": len(rows), "statuses": dict(Counter(r[1].strip() for r in rows)),
-              "screenshots": len(screenshots), "nonempty_searches": 144,
+              "screenshots": len(screenshots),
+              "nonempty_searches": 144 + len(post_merge["flows"]),
               "all_official_checks_pass": True, "all_demo_servers_reaped": True,
               "authored_paths_owned": True, "tracked_changed_paths": len(changed),
               "canonical_check": (f"exit {final_check['exit_code']}; {final_check['passed']} "

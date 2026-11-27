@@ -50,7 +50,12 @@ def load_events(path):
     except OSError as exc:
         diagnostics.update(input_status="unavailable", error=type(exc).__name__)
         return [], diagnostics
-    lines = raw.splitlines(keepends=True)
+    # JSONL records end only at LF; bare CR is valid JSON whitespace, not a boundary.
+    # Keep terminators for completeness checks, without a synthetic tail after final LF.
+    parts = raw.split(b"\n")
+    lines = [part + b"\n" for part in parts[:-1]]
+    if parts[-1]:
+        lines.append(parts[-1])
     observations, repeated = {}, {}
     for number, line in enumerate(lines, 1):
         diagnostics["lines"] += 1

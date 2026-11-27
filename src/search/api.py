@@ -4,7 +4,8 @@ import hashlib
 import html
 import json
 import os
-from contextlib import asynccontextmanager
+import sqlite3
+from contextlib import asynccontextmanager, closing
 from copy import deepcopy
 from pathlib import Path
 from threading import Lock
@@ -17,6 +18,7 @@ from search import project_path
 from search.badges import load_badges, selected_feed_badges
 from search.baseline_cache import PUBLIC_CACHE_ERROR_REASON, validate_cached_record
 from search.build import load_products
+from search.context import apply_context
 from search.feed import parse_feed
 from search.models import Product
 from search.recommend import recommend
@@ -24,6 +26,52 @@ from search.recommend import recommend
 QueryText = Annotated[str, Query(max_length=1000, pattern=r"^[^\x00-\x08\x0b\x0c\x0e-\x1f]*$")]
 
 _RECENT_QUERY_LIMIT = 128
+
+
+def _validate_fts_index(path: Path) -> None:
+    """Probe the pinned retrieval schema once, without creating or repairing files."""
+    try:
+        if path.is_dir():
+            raise IsADirectoryError("expected a SQLite file, found a directory")
+        with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
+            sample = db.execute(
+                "SELECT product_key,name,vendor,aliases,category,description,rowid "
+                "FROM products_fts LIMIT 1"
+            ).fetchone()
+            # FTS4 accepts MATCH but cannot provide our FTS5 rank function.
+            db.execute("SELECT products_fts,rank FROM products_fts LIMIT 0")
+            # These are the backing tables of the default, contentful FTS5
+            # schema emitted by build_index. Check even an empty index's schema.
+            for table, columns in (
+                ("data", "id,block"), ("idx", "segid,term,pgno"),
+                ("config", "k,v"), ("docsize", "id,sz"),
+                ("content", "id,c0,c1,c2,c3,c4,c5"),
+            ):
+                db.execute(f"SELECT {columns} FROM products_fts_{table} LIMIT 1").fetchone()
+            if sample is not None:
+                if db.execute(
+                    "SELECT id FROM products_fts_docsize WHERE id=? LIMIT 1", (sample[-1],)
+                ).fetchone() is None:
+                    raise sqlite3.DatabaseError("FTS5 document size missing for sampled row")
+                # Use actual content: a no-match sentinel never evaluates BM25
+                # and misses corrupt/missing document-size rows. Quote fields
+                # as phrases so catalogue text cannot become FTS query syntax.
+                phrases = [
+                    '"' + text.replace('"', '""') + '"'
+                    for text in sample[1:-1] if text and any(c.isalnum() for c in text)
+                ]
+                if phrases:
+                    ranked = db.execute(
+                        "SELECT product_key,bm25(products_fts,0,10,5,3,2,1) "
+                        "FROM products_fts WHERE rowid=? AND products_fts MATCH ? LIMIT 1",
+                        (sample[-1], " OR ".join(phrases)),
+                    ).fetchone()
+                    if ranked is None:
+                        raise sqlite3.DatabaseError(
+                            "FTS5 ranking probe did not match sampled content"
+                        )
+    except (OSError, sqlite3.Error) as error:
+        raise ValueError(f"Invalid FTS index {path}: {error}") from error
 
 
 def _site_response(query: str, root: Path) -> dict:
@@ -88,11 +136,13 @@ def create_app(
     knowledge_dir: str | Path = "knowledge",
     baseline_dir: str | Path | None = None,
     web_root: str | Path = "web",
+    context_profiles_path: str | Path = "data/demo_context_profiles.json",
 ) -> FastAPI:
     """Load once; explicit broken index choices fail instead of silently falling back."""
     knowledge = project_path(knowledge_dir)
     web = project_path(web_root).resolve()
     baseline = project_path(baseline_dir or os.environ.get("SEARCH_BASELINE_DIR", "data/baseline"))
+    profiles_path = project_path(context_profiles_path)
 
     @asynccontextmanager
     async def lifespan(app):
@@ -113,7 +163,10 @@ def create_app(
             snapshot = load_products(product_file)
             index = product_file.parent
             # A JSON export is a supported snapshot; FTS is optional for in-memory rank.
-            if not (index / "search.sqlite3").is_file():
+            fts_path = index / "search.sqlite3"
+            if fts_path.exists() or fts_path.is_symlink():
+                _validate_fts_index(fts_path)
+            else:
                 index = None
             label, fixture = f"Индекс: {path}", False
         else:
@@ -129,6 +182,24 @@ def create_app(
         app.state.search = search
         app.state.suggest = suggest
         app.state.index = index
+        # Pin the fictional scenarios once, independently of request/query state.
+        # Broken optional data must not change searches without a profile.
+        app.state.context_profiles = {}
+        app.state.context_profiles_error = False
+        try:
+            profiles = json.loads(profiles_path.read_text(encoding="utf-8"))
+            if not isinstance(profiles, list) or not profiles:
+                raise ValueError("Expected a nonempty profile array")
+            for profile in profiles:
+                profile_id = profile.get("id") if isinstance(profile, dict) else None
+                if (
+                    not isinstance(profile_id, str) or not profile_id.strip()
+                    or profile_id in app.state.context_profiles
+                ):
+                    raise ValueError("Expected unique nonempty profile IDs")
+                app.state.context_profiles[profile_id] = profile
+        except (OSError, UnicodeError, ValueError):
+            app.state.context_profiles_error = True
         suggest("а", snapshot, knowledge_dir=knowledge)
         yield
 
@@ -158,7 +229,20 @@ def create_app(
         return asset("style.css")
 
     @app.get("/search")
-    def search_endpoint(q: QueryText = "", mode: Literal["smart", "site"] = "smart"):
+    def search_endpoint(
+        q: QueryText = "",
+        mode: Literal["smart", "site"] = "smart",
+        context: QueryText | None = None,
+    ):
+        profile = None
+        if context is not None:
+            if mode != "smart":
+                raise HTTPException(400, "Демонстрационный профиль доступен только в умном поиске")
+            if app.state.context_profiles_error:
+                raise HTTPException(503, "Демонстрационные профили недоступны: ошибка файла данных")
+            profile = app.state.context_profiles.get(context)
+            if profile is None:
+                raise HTTPException(404, "Неизвестный демонстрационный профиль")
         if mode == "site":
             return _site_response(q, baseline)
         response = app.state.search(
@@ -183,6 +267,14 @@ def create_app(
             if variant is not None and not card.get("badges"):
                 card["badges"] = load_badges(product, variant, knowledge_dir=knowledge)
         response["catalog"] = app.state.catalog
+        if profile is not None:
+            try:
+                response = apply_context(response, app.state.products, profile)
+            except ValueError as error:
+                raise HTTPException(
+                    503, "Демонстрационный профиль недоступен: некорректные синтетические данные"
+                ) from error
+            response["context"]["notice"] = "Демонстрационный профиль, синтетические данные"
         return response
 
     @app.get("/suggest")

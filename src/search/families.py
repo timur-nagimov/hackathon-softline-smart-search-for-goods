@@ -58,12 +58,18 @@ def hardware_family_identity(product: Product) -> dict[str, Any]:
             return unknown
 
         params = variant.params
+        if any(not isinstance(p, dict) or "name" not in p or "value" not in p
+               for p in params):
+            return unknown
         kinds = [p["value"] for p in params if p["name"] == "Тип продукта"]
         series = [p["value"] for p in params if p["name"] == "Серия сервера"]
         if kinds != ["электроника"] or len(series) != 1 or not _text(series[0]):
             return unknown
 
         vendor, server_series = _text(product.vendor), _text(series[0])
+        # Some source series repeat the vendor already present in the title.
+        if server_series.startswith(vendor + " "):
+            server_series = server_series[len(vendor) + 1:]
         # Anchored full title, not a prefix or a search for any model-looking word.
         # Independent source series and vendor supply the exact title boundaries.
         match = re.fullmatch(
@@ -72,7 +78,9 @@ def hardware_family_identity(product: Product) -> dict[str, Any]:
         )
         if match is None:
             return unknown
-        model = match[1]
+        model = match[1].rstrip(".-")
+        if len(model) < 3:
+            return unknown
         if not re.search(r"[a-z]", model) or not re.search(r"[0-9]", model):
             return unknown
         current = (vendor, server_series, model)

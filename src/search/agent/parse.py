@@ -379,8 +379,9 @@ def provider_identity(provider: Provider) -> tuple[Any, ...] | None:
     example a delegating wrapper made per request setting ``provider_identity(inner)``. None
     means its answers are never cached.
     """
-    custom = getattr(provider, "cache_identity", None)
-    if custom is not None:
+    missing = object()
+    custom = getattr(provider, "cache_identity", missing)
+    if custom is not missing:
         return custom if isinstance(custom, tuple) and _plain(custom) else None
     kind = type(provider)
     name, model = getattr(provider, "name", None), getattr(provider, "model", None)

@@ -138,3 +138,23 @@ This author check covers the pure helper. T-1408 integration, T-1403's unchanged
 strict public oracle and full-feed evaluation remain external. Publication is
 held pending actual Claude T-1429/account-capacity review, this task's actual
 other-vendor review and new explicit native-validation placement.
+
+## Resumed validation, attempt T-1407-e2-a4
+
+The updated contract and lead instructions #5424/#5439 superseded the historical
+publication holds above. Fetching and merging `origin/main` was already up to
+date at `b48db3049e34558dcd76aeeca7901a9d6ebcee9e`; the clean tested branch HEAD
+was `a751de0f2e5848b2ff2ea34170362715624b9e39`. Source and test hashes still
+matched the values recorded above.
+
+The single unfiltered `bash scripts/check.sh` passed Ruff and **5,408 tests in
+660.94 s**, exit 0, on Python 3.14.7. Its one warning was the Starlette/httpx
+TestClient deprecation. All 139 public-helper tests passed, covering A1 and A2.
+No source or test changes were required for this validation.
+
+Submission S-1335 was refused because the hub's separate check timed out after
+600 s. Its output had passed the release-evidence tests and reached approximately
+75% of the suite without a reported assertion failure. This is a validation
+timeout, not a completed hub pass. Lead message #5521 requests a longer hub
+timeout or separately owned suite performance work. A subsequent fetch/merge
+again found main unchanged. No tests were weakened, skipped or removed.

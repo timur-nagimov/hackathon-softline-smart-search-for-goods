@@ -17,6 +17,10 @@ def digest(value):
 
 def validate_provenance(record):
     """Validate the declared acquisition mode without rewriting robots decisions."""
+    if record.get("http_status") is not None and record["http_status"] != 200 and (
+        record.get("status") == "ok" or record.get("results")
+    ):
+        raise ValueError("Non-200 cached evidence cannot contain an available ranking")
     provenance = record.get("provenance")
     if provenance == "manual_import":
         saved_by = record.get("saved_by")
@@ -45,10 +49,11 @@ def validate_provenance(record):
             raise ValueError(
                 "Authorized automation requires a valid HTTP status, collector and robots decision"
             )
-        if record["http_status"] != 200 and (
-            record.get("status") == "ok" or record.get("results")
+        # Imports validate acquisition metadata before the parser assigns a status.
+        if record["http_status"] != 200 and "status" in record and (
+            record["status"] != f"unavailable_http_{record['http_status']}"
         ):
-            raise ValueError("Non-200 authorized evidence cannot contain an available ranking")
+            raise ValueError("Authorized cached status must match its non-200 HTTP status")
         if (
             not isinstance(authorization, dict)
             or authorization.get("kind") != "user_instruction"

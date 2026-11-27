@@ -80,7 +80,9 @@ def test_a1_non_200_cannot_be_a_ranking_in_any_mode(
 @pytest.mark.parametrize("results", [[], [ROW]])
 def test_a1_manual_relabelled_403_is_unavailable_through_all_consumers(tmp_path, results):
     root, record = stored(tmp_path)
-    record.update(provenance="manual_import", saved_by="synthetic saver", status="ok", results=results)
+    record.update(
+        provenance="manual_import", saved_by="synthetic saver", status="ok", results=results
+    )
     target = cache_path(root, QUERY, DATE[:10])
     write_json(target, record)
     before = target.read_bytes()

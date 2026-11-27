@@ -1,5 +1,62 @@
 # Stacked parser integration: T-1436
 
+## Resumed integration after T-1530
+
+The previous timeout block below is historical. T-1530 merged into main as
+`5072c74`; lead message #6058 explicitly resumes this task for a main merge,
+focused acceptance verification and resubmission. Merge `7d3b3a7` incorporates
+that main without conflicts. `bash scripts/install.sh` passes using the locked
+dependencies. No production code or test assertions changed during this resume.
+
+On that merged tree, `bash scripts/check.sh` completes successfully:
+**Ruff PASS; 7,599 tests passed; three existing Starlette warnings; exit 0;
+564.41 seconds (9 minutes 24 seconds).** The local log is
+`data/krome-exclusion-check/resumed-project-check.log`. This is a completed local
+run, distinct from the two earlier incomplete hub checks and the pending new
+hub check. No further local full run is needed for this documentation-only note.
+
+The focused command also passes **990 tests**, one existing warning, in
+78.12 seconds:
+
+```sh
+uv run --offline --no-sync pytest -q \
+  tests/test_krome_exclusions.py \
+  tests/test_transliterated_product_specificity.py \
+  tests/test_router_intent.py \
+  tests/test_office_application_year_identity.py \
+  tests/test_unresolved_negative_identity.py \
+  tests/test_qualified_brand_typo.py \
+  tests/test_unavailable_identity_retrieval.py \
+  tests/test_alias_data.py \
+  tests/test_agent_tools.py \
+  tests/test_fts_identity_boundaries.py \
+  tests/test_suggest_plan_identity.py
+```
+
+Its log is `data/krome-exclusion-check/resumed-focused.log`. These public parser,
+memory, fresh SQLite FTS and HTTP controls verify A1's original Word 2019,
+24-month term and Excel exclusion; SCAD groups 33800/33818; and complete routers
+in the top four with modules 473262/473263 outside complete-router relevance.
+A2's qualified-brand and unresolved-negative controls also pass. A separate
+public `search()` probe confirms the exact query
+`Independent Utility without neubla Ledger Basic Edition` retains Utility with
+an empty constraints mapping. Additional synthetic uppercase and reordered
+exclusion probes preserve Utility and an independently requested 13-user count.
+
+Both helper module files resolve directly under `src/search`; scans find no
+package-path injection in `src` or `tests`, and no helper overlay in the owned
+data directories. The original Office and кроме test files retain SHA-256
+`9e0559fd222455367d84981fa6158f93faeae99f2d72b09a901417c95ea46ef7` and
+`f8958ba5ee1a7cf5b2c9efed2399464c2f945bac1367b6940495d2f8db21c802`.
+The SCAD witness remains exactly 100,305 bytes with SHA-256
+`eb141708edd8a0c694cb6c577ed4a9438102bfd6564eb9aefeddbcd1d80d935b`.
+The whole task diff was reviewed against the amended contract; every changed
+path is owned, rank retains only its inherited five-line router integration,
+and `git diff --check` passes. No shared wiring line or check-infrastructure
+edit was introduced by this task.
+
+## Initial integration history
+
 The resumed integration merged `origin/main` at `c8bad43` without conflicts
 (merge commit `27088d2`). This brings the reviewed identity-candidate and
 router-scope helpers into the ordinary package. `bash scripts/install.sh`

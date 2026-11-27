@@ -217,7 +217,8 @@ class RetainedArchiveScheduling(LoadScopeScheduling):
     def _split_scope(self, nodeid):
         # Group by the collected ID directly. xdist 3.8's marker grouping writes
         # pytest's former private _nodeid field, which pytest 9.2 no longer reads.
-        # Leave all IDs intact and every other case independently schedulable.
+        # Leave all IDs intact; listed modules run whole, and every other case
+        # stays independently schedulable.
         if nodeid in RETAINED_ARCHIVE_TESTS:
             return ARCHIVE_SCOPE
         module = nodeid.split("::", 1)[0]

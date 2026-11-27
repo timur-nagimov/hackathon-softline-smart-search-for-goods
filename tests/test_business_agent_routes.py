@@ -1,6 +1,7 @@
 """HTTP acceptance using real feed products and explicitly synthetic local observations."""
 
 import json
+import pickle
 from datetime import UTC, datetime
 from html import escape
 
@@ -29,9 +30,16 @@ def offline(monkeypatch):
     monkeypatch.setattr(httpx.HTTPTransport, "handle_request", forbidden)
 
 
+@pytest.fixture(scope="module")
+def parsed_feed():
+    # Only the bytes are shared; parsing is the slow part (157 ms vs 26 ms CPU).
+    return pickle.dumps(parse_feed(project_path("tests/fixtures/feed_sample.xml")))
+
+
 @pytest.fixture
-def products():
-    return parse_feed(project_path("tests/fixtures/feed_sample.xml"))
+def products(parsed_feed):
+    # Every test gets its own objects, exactly as a fresh parse returns them.
+    return pickle.loads(parsed_feed)
 
 
 def client_for(products, **configuration):

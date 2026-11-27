@@ -83,6 +83,22 @@ def _name(value):
     return " ".join(value.casefold().split())
 
 
+class SiteIdentityResolver:
+    """Resolve observed titles only when one current catalogue identity supports them."""
+
+    def __init__(self, products):
+        self.by_name = defaultdict(set)
+        for product in products:
+            self.by_name[_name(product.name)].add(product.product_key)
+
+    def resolve(self, name, url):
+        keys = self.by_name.get(_name(name), set())
+        if len(keys) == 1:
+            return next(iter(keys))
+        identity = (_name(name) + "\n" + url).encode()
+        return "unmapped-site:" + hashlib.sha256(identity).hexdigest()
+
+
 class WebsiteBaseline:
     """Newest valid observed snapshot per exact query, else newest unavailable.
 
@@ -92,9 +108,8 @@ class WebsiteBaseline:
     """
 
     def __init__(self, roots, products):
-        self.by_name = defaultdict(set)
-        for product in products:
-            self.by_name[_name(product.name)].add(product.product_key)
+        self.identities = SiteIdentityResolver(products)
+        self.by_name = self.identities.by_name
         self.records = defaultdict(list)
         for root in roots:
             root = Path(root)
@@ -185,13 +200,9 @@ class WebsiteBaseline:
             return None, evidence
         cards = []
         for card in record["results"]:
-            keys = self.by_name.get(_name(card["name"]), set())
-            if len(keys) == 1:
-                key = next(iter(keys))
+            key = self.identities.resolve(card["name"], card["url"])
+            if key in self.by_name.get(_name(card["name"]), set()):
                 evidence["mapped"] += 1
-            else:
-                identity = (_name(card["name"]) + "\n" + card["url"]).encode()
-                key = "unmapped-site:" + hashlib.sha256(identity).hexdigest()
             cards.append({**card, "product_key": key, "category_ids": [], "category_path": []})
         evidence["results"] = len(cards)
         return {"results": cards}, evidence

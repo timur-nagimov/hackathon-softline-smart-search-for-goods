@@ -15,6 +15,7 @@ from fastapi.responses import FileResponse, HTMLResponse
 
 from search import project_path
 from search.badges import load_badges, selected_feed_badges
+from search.baseline import SiteIdentityResolver
 from search.baseline_cache import validate_cached_record
 from search.build import load_products
 from search.feed import parse_feed
@@ -26,7 +27,7 @@ QueryText = Annotated[str, Query(max_length=1000, pattern=r"^[^\x00-\x08\x0b\x0c
 _RECENT_QUERY_LIMIT = 128
 
 
-def _site_response(query: str, root: Path) -> dict:
+def _site_response(query: str, root: Path, identities: SiteIdentityResolver) -> dict:
     """Read the latest exact-query capture; never acquire evidence at runtime."""
     result = {"query": query, "understanding": {}, "results": [], "recommendations": []}
     baseline = {
@@ -64,7 +65,7 @@ def _site_response(query: str, root: Path) -> dict:
         # Preserve observations, including unmapped identities. No SKU/price invention.
         result["results"] = [
             {
-                "product_key": row.get("product_key"),
+                "product_key": identities.resolve(row["name"], row["url"]),
                 "name": row["name"],
                 "url": row["url"],
                 "section": "Выдача сайта",
@@ -120,6 +121,7 @@ def create_app(
             index = None
             label, fixture = "Демонстрационная выборка фида (не полный каталог)", True
         app.state.products = snapshot
+        app.state.site_identities = SiteIdentityResolver(snapshot)
         app.state.catalog = {"label": label, "fixture": fixture, "count": len(snapshot)}
         app.state.by_key = {p.product_key: p for p in snapshot}
         # Reuse the original interpretation when a shopper chooses another licence.
@@ -159,7 +161,7 @@ def create_app(
     @app.get("/search")
     def search_endpoint(q: QueryText = "", mode: Literal["smart", "site"] = "smart"):
         if mode == "site":
-            return _site_response(q, baseline)
+            return _site_response(q, baseline, app.state.site_identities)
         response = app.state.search(
             q, app.state.products, index_dir=app.state.index, knowledge_dir=knowledge
         )

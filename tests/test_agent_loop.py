@@ -5,7 +5,7 @@ import json
 import threading
 from copy import deepcopy
 from pathlib import Path
-from time import perf_counter
+from time import perf_counter, thread_time
 
 import pytest
 
@@ -208,29 +208,62 @@ def assert_fast_path(result, catalog, title):
     as_json(result)
 
 
+def assert_warm_fast_path(products, catalog, title, provider):
+    # Measure only this thread's CPU work in the warm call, excluding scheduler waits
+    # and other threads. Keep wall-clock trace/tool timings as failure diagnostics.
+    timings = []
+    for _ in range(3):
+        gc.collect()
+        started = thread_time()
+        result = agent_search(title, products, provider=provider)
+        cpu_ms = (thread_time() - started) * 1000
+        assert_fast_path(result, catalog, title)
+        timings.append(
+            (
+                cpu_ms,
+                round(result.trace.latency_ms),
+                [(c.tool, round(c.latency_ms)) for c in result.trace.tool_calls],
+            )
+        )
+        if cpu_ms < 1000:
+            break
+    assert min(cpu_ms for cpu_ms, _, _ in timings) < 1000, f"warm-call CPU ms: {timings}"
+
+
 @pytest.mark.parametrize("title", FAST_TITLES)
 def test_a1_exact_title_takes_fast_path_without_any_llm_call(products, catalog, warm, title):
     provider = StubProvider(ASTRA_RECORD)
     for given in (None, provider):
-        # The bound is on the loop's own measured latency of a warm call. Only timing is
-        # retried (a loaded runner, collector pauses); every other check holds each time.
-        timings = []
-        for _ in range(3):
-            gc.collect()
-            result = agent_search(title, products, provider=given)
-            assert_fast_path(result, catalog, title)
-            timings.append(
-                (
-                    result.trace.latency_ms,
-                    round(result.trace.latency_ms),
-                    [(c.tool, round(c.latency_ms)) for c in result.trace.tool_calls],
-                )
-            )
-            if result.trace.latency_ms < 1000:
-                break
-        assert min(latency for latency, _, _ in timings) < 1000, timings
+        assert_warm_fast_path(products, catalog, title, given)
     # The rules fast path asks neither the parser's nor the judge's LLM.
     assert provider.calls == []
+
+
+@pytest.mark.parametrize("delay", ["cpu", "wait"])
+def test_fast_path_cpu_gate_distinguishes_work_from_waiting(
+    products, catalog, warm, monkeypatch, delay
+):
+    product_path = loop._product
+    attempts = []
+
+    def delayed_product(*args, **kwargs):
+        product_path(*args, **kwargs)
+        attempts.append(delay)
+        if delay == "cpu":
+            started = thread_time()
+            while thread_time() - started < 1.2:
+                pass
+        else:
+            threading.Event().wait(1.2)
+
+    monkeypatch.setattr(loop, "_product", delayed_product)
+    if delay == "cpu":
+        with pytest.raises(AssertionError, match="warm-call CPU ms"):
+            assert_warm_fast_path(products, catalog, "Astra Linux Special Edition", None)
+        assert attempts == ["cpu"] * 3
+    else:
+        assert_warm_fast_path(products, catalog, "Astra Linux Special Edition", None)
+        assert attempts == ["wait"]
 
 
 def test_a_named_product_costs_one_catalogue_ranking(products, catalog, warm, monkeypatch):

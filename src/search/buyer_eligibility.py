@@ -246,6 +246,18 @@ def _name_segments(name: str) -> tuple[frozenset[str], tuple[str, ...]]:
     return frozenset(segments), tuple(phrases)
 
 
+def edition_name(name: str) -> str:
+    """A catalogue name without its buyer phrases and parenthesised licence terms.
+
+    What remains names the product and its edition ('Windows Server Standard'), the only
+    name evidence a query can request explicitly.
+    """
+    text = re.sub(r"\([^()]*\)", " ", name.casefold().replace("ё", "е"))
+    for _, pattern in _NAME_PATTERNS:
+        text = pattern.sub(" ", text)
+    return " ".join(text.split())
+
+
 def sku_evidence(variant: Variant, product: Product | None = None) -> BuyerEvidence | None:
     """Source evidence of who may buy this SKU, or None when the catalogue does not say."""
     if product is not None and product.product_type == "электроника":

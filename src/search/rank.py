@@ -17,13 +17,14 @@ from search.buyer_eligibility import (
     BuyerRequest,
     assess,
     buyer_request,
+    edition_name,
     eligibility,
     sku_evidence,
 )
 from search.families import hardware_family_identity
 from search.knowledge import evidence, load_knowledge
 from search.models import Product, QueryUnderstanding, Variant
-from search.normalize import compact, lemmas, normalize
+from search.normalize import compact, correct_layout, lemmas, normalize, transliterate
 from search.router_scope import router_evidence
 from search.understand import is_excluded, positive_query, understand
 
@@ -600,6 +601,56 @@ def _buyer_reading(
     return reduced, buyer.residual
 
 
+def _name_forms(text: str) -> frozenset[str]:
+    words = _words(normalize(text))
+    return words | {transliterate(word) for word in words}
+
+
+def _named_editions(
+    cards: Sequence[dict], query: str, understanding: QueryUnderstanding, buyer: BuyerRequest
+) -> set[str]:
+    """Restricted products whose own edition the query names, for the assumed buyer only.
+
+    SPEC §0's commercial buyer is an assumption; a product or edition the query names is
+    what the person asked for. A restricted card keeps its place when its name, without
+    buyer phrases and licence terms, carries a query word (as typed, layout-corrected or
+    transliterated) that no eligible relevant card of its identity tier carries. Category,
+    constraint and stop words are not edition evidence. Explicit buyers stay strict.
+    """
+    if buyer.explicit:
+        return set()
+    restricted = [
+        card for card in cards
+        if card["relevant"] and card["buyer_eligibility"]["status"] == RESTRICTED
+    ]
+    if not restricted:
+        return set()
+    generic = set(_STOP)
+    for entity in understanding.entities:
+        generic |= _name_forms(entity.get("matched") or "")
+    for key, value in understanding.constraints.items():
+        generic |= _name_forms(" ".join(map(str, value)) if isinstance(value, list) else str(value))
+    requested = {
+        word
+        for text in (query, *(correct_layout(query, d) for d in ("ru_to_en", "en_to_ru")))
+        for word in _name_forms(text)
+        if len(word) > 2 and not word.isdigit() and word not in generic
+    }
+    eligible: dict[float, set[str]] = {}
+    for card in cards:
+        if card["relevant"] and card["buyer_eligibility"]["status"] != RESTRICTED:
+            tier = eligible.setdefault(card["score_components"]["identity"], set())
+            tier |= _name_forms(edition_name(card["name"]))
+    return {
+        card["product_key"]
+        for card in restricted
+        if requested & (
+            _name_forms(edition_name(card["name"]))
+            - eligible.get(card["score_components"]["identity"], set())
+        )
+    }
+
+
 def search(
     query: str,
     products: Sequence[Product],
@@ -838,10 +889,9 @@ def search(
                 components["buyer_eligibility"] = 500.0
                 reason += " " + buyer_verdict["note"]
             elif buyer_verdict["status"] == RESTRICTED:
+                # The explanation's ordering clause is settled by _named_editions below.
                 components["buyer_eligibility"] = -1000.0
-                reason += (
-                    f" {buyer_verdict['note']} Ранжируется после подходящих покупателю лицензий."
-                )
+                reason += " " + buyer_verdict["note"]
         else:
             buyer_verdict = None
         # The fallback policy also favours purchasable, priced catalogue entries.
@@ -887,6 +937,21 @@ def search(
                 },
             )
         )
+    named = _named_editions([item[3] for item in scored], retrieval_query, understanding, buyer)
+    for position, (relevant, score, key, card) in enumerate(scored):
+        if not relevant or card["buyer_eligibility"]["status"] != RESTRICTED:
+            continue
+        if key in named:
+            # The restriction stays visible; only the assumed buyer's demotion is lifted.
+            card["score_components"]["buyer_eligibility"] = 0.0
+            card["explanation"] += (
+                " Редакция названа в запросе, поэтому не понижена; "
+                "проверьте, подходит ли покупателю это ограничение."
+            )
+        else:
+            card["explanation"] += " Ранжируется после подходящих покупателю лицензий."
+        card["score"] = sum(card["score_components"].values())
+        scored[position] = (relevant, card["score"], key, card)
     # Prefer the actual functional categories of retrieved products for padding.
     # Raw ancestry informs this fallback only, never semantic server membership.
     anchor_categories = {

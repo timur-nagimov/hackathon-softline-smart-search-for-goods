@@ -120,14 +120,65 @@ def test_rehashed_payloads_require_integrity_and_complete_delta(tiny_pair, mutat
         PACK["verify"](destination)
 
 
-def test_original_complete_pair_retains_exact_historical_hashes():
-    before, after = PACK["verify"](DIRECTORY)
+def test_original_complete_pair_retains_exact_historical_hashes(
+    verified_review_pair, exact_byte_compressor,
+):
+    before, after = verified_review_pair()
+    compress = exact_byte_compressor(PACK["compress"])
     assert len(before) == len(after) == 466
     for body in (before, after):
         raw = PACK["encode"](body)
         assert PACK["sha"](raw) == (
             "d15303486c7c0363a7b37e5958988c57f816ab9a937854b14b45a3cc93c70f54"
         )
-        assert PACK["sha"](PACK["compress"](raw)) == (
+        assert PACK["sha"](compress(raw)) == (
             "c004c14ecbf3a7c6641f0323ff09998e80c9d8c7f7af7efa8386cc153d3ab6b1"
         )
+
+
+@pytest.mark.parametrize("padding", [0, 1024 * 1024 + 17])
+def test_exact_byte_cache_reuses_only_equal_complete_bytes(exact_byte_compressor, padding):
+    calls = []
+
+    def compress(raw):
+        calls.append(raw)
+        return PACK["compress"](raw)
+
+    cached = exact_byte_compressor(compress)
+    original = PACK["encode"]([{"aaa_padding": "x" * padding, "nested": {"value": "original"}}])
+    equal = bytes(bytearray(original))
+    assert equal is not original
+    compressed = cached(original)
+    assert cached(equal) == compressed
+    assert calls == [original]
+    # Same-length changed bytes must miss, irrespective of manifest/hash claims.
+    corrupt = original.replace(b"original", b"tampered")
+    assert len(corrupt) == len(original)
+    changed = cached(corrupt)
+    assert gzip.decompress(changed) == corrupt
+    assert changed != compressed
+    assert cached(original) == compressed
+    assert calls == [original, corrupt, original]
+    shorter = original[:-1]
+    assert gzip.decompress(cached(shorter)) == shorter
+    assert calls == [original, corrupt, original, shorter]
+
+
+def test_snapshot_consumer_mutation_cannot_poison_original_hash(response_snapshot):
+    before = [{"query": str(i), "nested": [{"note": "исходный"}]} for i in range(466)]
+    after = copy.deepcopy(before)
+    after[465]["nested"][0]["note"] = "изменённый"
+    expected = [PACK["sha"](PACK["encode"](body)) for body in (before, after)]
+    read = response_snapshot(before, after)
+    # Mutate both the producer and every level of a consumer's reconstructed pair.
+    before[0]["nested"][0]["note"] = "producer mutation"
+    left, right = read()
+    left[0]["nested"][0]["note"] = "consumer mutation"
+    right[465]["nested"].append({"extra": True})
+    left.pop()
+    right.clear()
+    fresh = read()
+    assert len(fresh[0]) == len(fresh[1]) == 466
+    assert [PACK["sha"](PACK["encode"](body)) for body in fresh] == expected
+    assert fresh[0][0]["nested"][0]["note"] == "исходный"
+    assert fresh[1][465]["nested"] == [{"note": "изменённый"}]

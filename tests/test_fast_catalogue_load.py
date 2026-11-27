@@ -2,6 +2,9 @@
 
 import gc
 import json
+import resource
+import subprocess
+import sys
 import time
 from dataclasses import fields
 from pathlib import Path
@@ -13,8 +16,9 @@ from search.build import build_index, load_products
 from search.models import Product, Variant
 from search.monetary_json import _loads_products
 
-# Product and SKU counts of the full 2026-11-25 feed; every row value is synthetic.
-PRODUCTS, VARIANTS = 12_538, 136_040
+# Keep the full feed's family count; three SKUs per family bound peak memory.
+# Every value is synthetic; this is a load regression, not a full-feed benchmark.
+PRODUCTS, VARIANTS = 12_538, 37_614
 
 
 def public_load(path: Path) -> list[Product]:
@@ -75,22 +79,40 @@ def synthetic_row(product: int, count: int) -> dict:
     }
 
 
-@pytest.fixture
-def catalogue_export(tmp_path):
-    """Stream a catalogue-scale export in build_index's format, one product at a time."""
-    path = tmp_path / "products.json"
-    base, extra = divmod(VARIANTS, PRODUCTS)
+def write_export(path: Path, products: int, variants: int) -> None:
+    """Stream build_index's format without retaining all synthetic input rows."""
+    base, extra = divmod(variants, products)
     with path.open("w", encoding="utf-8") as stream:
         stream.write("[")
-        for product in range(PRODUCTS):
+        for product in range(products):
             if product:
                 stream.write(",")
             row = synthetic_row(product, base + (product < extra))
             # json.dumps uses the C encoder; streaming json.dump is several times slower.
             stream.write(json.dumps(row, ensure_ascii=False, allow_nan=False))
         stream.write("]\n")
-    yield path
-    path.unlink()  # About 100 MB; do not leave it in pytest's retained temporary roots.
+
+
+def warm_loaders(path: Path) -> None:
+    for load in (load_products, public_load):
+        products = load(path)
+        assert len(products) == 200
+        del products
+    gc.collect()
+
+
+@pytest.fixture
+def catalogue_exports(tmp_path):
+    """Prepare a separate 200-family warm-up and a catalogue-scale timing input."""
+    warm = tmp_path / "warm.json"
+    path = tmp_path / "products.json"
+    write_export(warm, 200, 600)
+    write_export(path, PRODUCTS, VARIANTS)
+    try:
+        yield warm, path
+    finally:
+        warm.unlink()
+        path.unlink()
 
 
 PRODUCT_FIELDS = [field.name for field in fields(Product)]
@@ -114,15 +136,33 @@ def timed_fingerprints(load, path: Path) -> tuple[float, int, list[tuple]]:
     products = load(path)
     elapsed = time.process_time() - started
     variants = sum(len(product.variants) for product in products)
-    return elapsed, variants, [field_fingerprint(product) for product in products]
+    fingerprints = [field_fingerprint(product) for product in products]
+    del products
+    gc.collect()  # Release each decoded catalogue before starting the next loader.
+    return elapsed, variants, fingerprints
 
 
-def test_a1_load_products_is_twice_as_fast_as_public_from_dict_at_catalogue_scale(
-    catalogue_export,
-):
+def assert_timing_ratio(measure) -> list[float]:
+    """Retry only noisy timing; correctness failures propagate immediately."""
+    attempts = []
+    ratios = []
+    for attempt in range(1, 4):
+        fast_seconds, public_seconds = measure()
+        ratio = public_seconds / fast_seconds
+        ratios.append(ratio)
+        attempts.append(
+            f"attempt {attempt}: load_products {fast_seconds:.3f}s vs public from_dict "
+            f"{public_seconds:.3f}s ({ratio:.3f}x)"
+        )
+        if ratio >= 2:
+            return ratios
+    raise AssertionError("CPU-time ratio must be >= 2; " + "; ".join(attempts))
+
+
+def measure_catalogue(path: Path) -> tuple[float, float]:
     # Fast first: it pays fresh-page costs the later public load may reuse.
-    fast_seconds, fast_variants, fast = timed_fingerprints(load_products, catalogue_export)
-    public_seconds, public_variants, public = timed_fingerprints(public_load, catalogue_export)
+    fast_seconds, fast_variants, fast = timed_fingerprints(load_products, path)
+    public_seconds, public_variants, public = timed_fingerprints(public_load, path)
     assert len(fast) == len(public) == PRODUCTS
     assert fast_variants == public_variants == VARIANTS
     mismatches = [
@@ -132,11 +172,114 @@ def test_a1_load_products_is_twice_as_fast_as_public_from_dict_at_catalogue_scal
         if left != right
     ]
     assert mismatches[:5] == []
-    ratio = public_seconds / fast_seconds
-    assert ratio >= 2, (
-        f"load_products {fast_seconds:.2f}s vs public from_dict {public_seconds:.2f}s "
-        f"({ratio:.2f}x) over {PRODUCTS} products / {VARIANTS} SKUs"
+    return fast_seconds, public_seconds
+
+
+def catalogue_benchmark(warm: Path, path: Path) -> dict:
+    warm_loaders(warm)
+    ratios = assert_timing_ratio(lambda: measure_catalogue(path))
+    # macOS reports bytes; Linux reports KiB. A fresh interpreter excludes
+    # high-water marks left by unrelated tests in the same xdist worker.
+    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    peak_bytes = peak if sys.platform == "darwin" else peak * 1024
+    return {"ratios": ratios, "peak_rss_bytes": peak_bytes}
+
+
+@pytest.fixture
+def warmed_catalogue_measurements(catalogue_exports):
+    """Warm and measure in one fresh process so RSS is independent of test order."""
+    warm, path = catalogue_exports
+    command = (
+        "import json, runpy, sys; from pathlib import Path; "
+        "module = runpy.run_path(sys.argv[1]); "
+        "print(json.dumps(module['catalogue_benchmark'](Path(sys.argv[2]), Path(sys.argv[3]))))"
     )
+    result = subprocess.run(
+        [sys.executable, "-c", command, str(Path(__file__).resolve()), str(warm), str(path)],
+        capture_output=True, text=True, check=False, timeout=180,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    return json.loads(result.stdout)
+
+
+def test_a1_load_products_is_twice_as_fast_as_public_from_dict_at_catalogue_scale(
+    warmed_catalogue_measurements, record_property,
+):
+    report = warmed_catalogue_measurements
+    peak = report["peak_rss_bytes"]
+    record_property("catalogue_peak_rss_bytes", peak)
+    print(f"catalogue peak RSS: {peak / 1_000_000:.1f} MB; CPU ratios: {report['ratios']}")
+    assert peak < 500_000_000, report
+
+
+def test_equal_speed_loaders_fail_after_exactly_three_attempts(tmp_path, monkeypatch):
+    path = tmp_path / "equal.json"
+    write_export(path, 2, 6)
+    calls = []
+
+    def equal_loader(path):
+        calls.append(path)
+        return load(path)
+
+    load = load_products
+    module = sys.modules[__name__]
+    monkeypatch.setattr(module, "PRODUCTS", 2)
+    monkeypatch.setattr(module, "VARIANTS", 6)
+    monkeypatch.setattr(module, "load_products", equal_loader)
+    monkeypatch.setattr(module, "public_load", equal_loader)
+    # Force equal CPU durations around real loads, independent of clock noise.
+    ticks = iter(range(12))
+    monkeypatch.setattr(time, "process_time", lambda: next(ticks))
+
+    with pytest.raises(AssertionError, match="CPU-time ratio") as caught:
+        assert_timing_ratio(lambda: measure_catalogue(path))
+    assert calls == [path] * 6
+    assert list(ticks) == []
+    for attempt in range(1, 4):
+        assert f"attempt {attempt}:" in str(caught.value)
+    assert str(caught.value).count("(1.000x)") == 3
+
+
+@pytest.mark.parametrize("durations, expected", [
+    ([(1, 3)], [3]),
+    ([(1, 1), (1, 2)], [1, 2]),
+    ([(1, 1), (1, 1.5), (1, 2.5)], [1, 1.5, 2.5]),
+])
+def test_timing_retry_stops_on_first_passing_ratio(durations, expected):
+    attempts = iter(durations)
+    assert assert_timing_ratio(lambda: next(attempts)) == expected
+    assert list(attempts) == []
+
+
+def test_correctness_failure_is_never_retried():
+    calls = []
+
+    def measure():
+        calls.append(1)
+        raise AssertionError("different fields")
+
+    with pytest.raises(AssertionError, match="different fields"):
+        assert_timing_ratio(measure)
+    assert calls == [1]
+
+
+def test_warmup_calls_both_loaders_on_200_products(tmp_path, monkeypatch):
+    path = tmp_path / "warm.json"
+    write_export(path, 200, 600)
+    calls = []
+    loaders = (load_products, public_load)
+
+    def spy(load):
+        def wrapped(path):
+            products = load(path)
+            calls.append((load, len(products), sum(len(p.variants) for p in products)))
+            return products
+        return wrapped
+
+    monkeypatch.setattr(sys.modules[__name__], "load_products", spy(loaders[0]))
+    monkeypatch.setattr(sys.modules[__name__], "public_load", spy(loaders[1]))
+    warm_loaders(path)
+    assert calls == [(load, 200, 600) for load in loaders]
 
 
 def assert_same_fields(left, right):

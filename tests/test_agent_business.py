@@ -173,3 +173,45 @@ def test_empty_log_and_unknown_prices_do_not_claim_revenue(tmp_path):
     model = report["ecom"]["baseline_model"]
     assert model["scenarios"][0]["modeled_incremental_revenue"]["daily"] is None
     assert model["assumptions"]["measured_order_data_available"] is False
+
+
+def test_qualified_typo_matches_long_catalogue_title_without_short_token_expansion(tmp_path):
+    path = tmp_path / "events.jsonl"
+    products = [Product("group:1", "Kaspersky Endpoint Security для бизнеса Стандартный")]
+    record(path, "kasperski endpoint")
+    record(path, "для")
+    report = build_report(path, products)
+    proposals = report["content_manager"]["alias_proposals"]
+    assert len(proposals) == 1
+    assert proposals[0]["target_product_keys"] == ["group:1"]
+    assert proposals[0]["similarity_method"] == "qualified_query_partial_ratio"
+    assert report["content_manager"]["catalogue_gaps"][0]["queries"] == [
+        {"value": "для", "count": 1}]
+
+
+def test_partial_cli_writes_diagnostics_and_empty_cli_is_not_success(tmp_path, catalogue):
+    index = tmp_path / "products.json"
+    index.write_text(json.dumps([p.to_dict() for p in catalogue]))
+    path, out = tmp_path / "events.jsonl", tmp_path / "out"
+    record(path, "мойофис")
+    with path.open("ab") as stream:
+        stream.write(b"invalid\n")
+    args = ["--events", str(path), "--index", str(index), "--out", str(out)]
+    assert main(args) == 1
+    assert json.loads((out / "business_agents.json").read_text())["status"] == "partial"
+    path.write_text("")
+    assert main(args) == 1
+    assert json.loads((out / "business_agents.json").read_text())["status"] == (
+        "unavailable_no_events")
+
+
+def test_cli_refuses_to_overwrite_event_evidence(tmp_path, catalogue, capsys):
+    path, index = tmp_path / "business_agents.json", tmp_path / "products.json"
+    sample(path)
+    original = path.read_bytes()
+    index.write_text(json.dumps([p.to_dict() for p in catalogue]))
+    with pytest.raises(SystemExit) as caught:
+        main(["--events", str(path), "--index", str(index), "--out", str(tmp_path)])
+    assert caught.value.code == 2
+    assert "Input and output paths" in capsys.readouterr().err
+    assert path.read_bytes() == original

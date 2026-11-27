@@ -67,11 +67,19 @@ def _match(query, vocabulary):
     if not term or not vocabulary:
         return None
     # Full-string similarity avoids promoting a short shared token to an identity.
-    best = process.extractOne(term, vocabulary.keys(), scorer=fuzz.ratio, score_cutoff=72)
+    best = process.extractOne(term, sorted(vocabulary), scorer=fuzz.ratio, score_cutoff=72)
+    method = "full_string_ratio"
+    if best is None and len(term) >= 10:
+        # Feed titles often append long edition names. A qualified query can be a
+        # fuzzy prefix of one, but short generic words must not unlock this path.
+        choices = sorted(label for label in vocabulary if len(label) >= len(term))
+        best = process.extractOne(term, choices, scorer=fuzz.partial_ratio, score_cutoff=90)
+        method = "qualified_query_partial_ratio"
     if best is None:
         return None
     label, similarity, _ = best
     return {"matched_term": label, "similarity": round(similarity, 2),
+            "similarity_method": method,
             "target_product_keys": sorted(vocabulary[label]["keys"]),
             "evidence": vocabulary[label]["evidence"]}
 
@@ -143,7 +151,7 @@ def build_report(events_path, products, *, knowledge_dir="knowledge"):
             if match:
                 proposals.append({"cluster_id": cluster_id, "query_term": example["value"],
                                   "status": PROPOSAL, **match,
-                                  "rationale": "Full normalized-string fuzzy similarity to "
+                                  "rationale": "Normalized-string fuzzy similarity to "
                                   "catalogue identity or sourced alias; not verified equivalence. "
                                   "Review edition/platform/version and existing aliases first.",
                                   "example_queries": examples})

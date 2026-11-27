@@ -34,7 +34,7 @@ Python 3, managed with uv (pyproject.toml); tests with pytest; ruff when configu
 - `bash scripts/demo.sh`: shows the product as a person would see it.
 
 Install uses the committed uv lock including dev tools. Check runs ruff and pytest offline
-without syncing, with pytest-xdist bounded to four workers and the 40 slowest test phases reported.
+without syncing, with pytest-xdist bounded to three workers and the 40 slowest test phases reported.
 The two complete retained-archive checks share one worker to bound peak memory;
 no tests collected is a failure. Check forwards pytest arguments (use `-n 0` for serial debugging).
 Demo forwards arguments (`--host`, `--port`,

@@ -70,8 +70,8 @@ def test_parallel_check_runs_every_case_once_with_bounded_workers(check_project,
         {str(number) for number in range(16)} | {"archive-first", "archive-second"}
     )
     observations = [json.loads(path.read_text()) for path in results.iterdir()]
-    assert {worker for worker, _ in observations} == {"gw0", "gw1", "gw2", "gw3"}
-    assert len({pid for _, pid in observations}) == 4
+    assert {worker for worker, _ in observations} == {"gw0", "gw1", "gw2"}
+    assert len({pid for _, pid in observations}) == 3
     assert json.loads((results / "archive-first").read_text()) == json.loads(
         (results / "archive-second").read_text()
     )
@@ -102,6 +102,6 @@ def test_check_keeps_offline_tools_and_forwards_arguments(check_project, tmp_pat
     assert result.returncode == 0, result.stdout + result.stderr
     assert [json.loads(line) for line in calls.read_text().splitlines()] == [
         ["run", "--offline", "--no-sync", "ruff", "check", "."],
-        ["run", "--offline", "--no-sync", "pytest", "-p", "xdist", "-n", "4",
+        ["run", "--offline", "--no-sync", "pytest", "-p", "xdist", "-n", "3",
          "--dist", "loadgroup", "--durations=40", "-q", "tests/path with spaces.py"],
     ]

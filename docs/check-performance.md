@@ -80,18 +80,26 @@ passed all **5,271 tests** in **209.395 s** (`pytest`: **208.75 s**), but aggreg
 RSS reached **9,162,032 KiB (8.74 GiB)** when the two complete archive checks overlapped.
 That trial met the time target but exceeded the intended memory budget.
 
-The check now loads xdist explicitly (`-p xdist`), bounds it to four workers (`-n 4`),
-and uses `--dist loadgroup`. `tests/conftest.py` assigns exactly the two historical
-archive test IDs above to the same `xdist_group`. Both original tests execute in
-full on one worker, while other tests remain available to all workers. This also
-starts the expensive group early rather than leaving it behind the short tests.
-No verifier return values, decoded responses or mutable fixtures are cached.
+A second four-worker trial attempted marker-based archive grouping. The new
+integration control caught that grouping was ineffective: xdist 3.8 writes the
+private `_nodeid` attribute, while pytest 9.2 reads its new `_id` representation.
+The suite exited 1 with **5,270 passed and one failed new grouping regression** in
+**220.366 s** (pytest **219.78 s**), with **9,038,656 KiB (8.62 GiB)** peak aggregate RSS.
+All original tests passed. This trial is not acceptance evidence.
+
+The final check loads xdist explicitly (`-p xdist`), bounds it to **three workers**
+(`-n 3`), and uses `--dist loadgroup`. `tests/conftest.py` implements the supported
+`pytest_xdist_make_scheduler` hook with a `LoadScopeScheduling` subclass. It groups
+exactly the two historical archive test IDs into one work unit, leaving every
+other test independently schedulable. Placement uses the original collected IDs;
+no pytest node IDs, assertions or case counts are changed. Both original archive
+tests execute completely on one worker. The largest work unit starts early, and
+no verifier return values, decoded responses or mutable fixtures are cached.
+Three workers also limit memory retained by the other processes after earlier tests.
 
 The new command regression runs 18 synthetic cases through the real shell entry
-point from an unrelated directory, records every case exclusively, proves all four
+point from an unrelated directory, records every case exclusively, proves all three
 worker processes run, and proves both archive-shaped probes share one process.
 It also checks offline/no-sync flags and argument forwarding. The unchanged
 `tests/test_skeleton.py` controls still prove Ruff failures, assertion failures and
 empty collection produce nonzero exits, even with plugin autoload disabled.
-Focused validation: **29 passed** via
-`uv run --offline --no-sync pytest -q tests/test_check_parallelism.py tests/test_skeleton.py`.

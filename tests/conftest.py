@@ -1,6 +1,7 @@
 """Keep complete retained-archive reconstructions from overlapping in memory."""
 
 import pytest
+from xdist.scheduler import LoadScopeScheduling
 
 # The serial profile records 259 s and most of the suite's 5.23 GiB peak here.
 # Schedule both complete historical checks on one worker; never cache their results.
@@ -12,10 +13,16 @@ RETAINED_ARCHIVE_TESTS = frozenset({
 })
 
 
-@pytest.hookimpl(tryfirst=True)
-def pytest_collection_modifyitems(items):
-    # Run before xdist appends group suffixes. This changes placement only: the
-    # original collection, test bodies, fixtures and assertions remain intact.
-    for item in items:
-        if item.nodeid in RETAINED_ARCHIVE_TESTS:
-            item.add_marker(pytest.mark.xdist_group("retained_archive"))
+class RetainedArchiveScheduling(LoadScopeScheduling):
+    def _split_scope(self, nodeid):
+        # Group by the collected ID directly. xdist 3.8's marker grouping writes
+        # pytest's former private _nodeid field, which pytest 9.2 no longer reads.
+        # Leave all IDs intact and every other case independently schedulable.
+        return "retained_archive" if nodeid in RETAINED_ARCHIVE_TESTS else nodeid
+
+
+@pytest.hookimpl(optionalhook=True)
+def pytest_xdist_make_scheduler(config, log):
+    if config.getoption("dist") == "loadgroup":
+        return RetainedArchiveScheduling(config, log)
+    return None

@@ -198,10 +198,20 @@ def _prefer_specific(candidates: list, query: str, recognized: list[str]) -> lis
     def phrase(candidate: tuple) -> str:
         return normalize(candidate[4]["source"] if candidate[4] else candidate[3][0]["matched"])
 
+    # A sourced alias spelling the whole requested identity across scripts is as
+    # reliable as a literal match: its shorter family prefix cannot outrank it.
+    identity = compact(transliterate(_family_label(query)))
     reliable = recognized + [
         phrase(candidate)
         for candidate in candidates
-        if (match := _match(query, phrase(candidate))) and match[0] >= 95
+        if (match := _match(query, phrase(candidate))) and (
+            match[0] >= 95
+            or (
+                match[1] == "translit"
+                and candidate[4] is not None
+                and compact(transliterate(_family_label(phrase(candidate)))) == identity
+            )
+        )
     ]
     # A complete sourced literal-кроме alias already protected that token from
     # negation syntax. Its embedded shorter product cannot replace that identity.
@@ -331,11 +341,17 @@ def _sourced_year_identity(product: Product, query: str, year: int) -> dict | No
     return None
 
 
-def _family_suffix(text: str, source: str) -> tuple[str, str] | None:
-    """Locate a whole family prefix, including separator/transliteration/typo repair."""
+def _family_words(text: str) -> list[str]:
+    """Identity words that can start with a family name, after leading stop words."""
     words = _display_identity(_purchase_text(text)).split()
     while words and words[0] in _STOP:
         words.pop(0)
+    return words
+
+
+def _family_suffix(text: str, source: str) -> tuple[str, str] | None:
+    """Locate a whole family prefix, including separator/transliteration/typo repair."""
+    words = _family_words(text)
     for end in range(1, len(words) + 1):
         prefix = " ".join(words[:end])
         if compact(prefix) == compact(source):
@@ -479,6 +495,46 @@ def _correct_edition_marker(
         ):
             words[index] = markers[0]
     return " ".join(words)
+
+
+# The catalogue itself abbreviates this plan in product names, e.g. «КриптоПро CSP
+# для Astra Linux SE, Лицензия …» (feed 2026-11-25, also in the committed fixture).
+# This is catalogue evidence for one family's label only, not a general initialism.
+_ASTRA_LINUX = "astra linux"
+_ASTRA_SE = "special edition"
+
+
+def _expand_astra_se(query: str, products: Sequence[Product], rows: list[dict]) -> str:
+    """Spell the catalogue's 'SE' label as Special Edition directly after Astra Linux.
+
+    The family may be any sourced Astra Linux spelling, with the existing whole
+    family repair; the SE token itself is literal. Platform clauses never start
+    the identity, so their text is kept. A literal catalogue name keeps priority.
+    """
+    words = _family_words(query)
+    if "se" not in words:
+        return query
+    for row in rows:
+        if row["type"] not in {"alias", "slang"}:
+            continue
+        family = row["target"].split(":", 1)[1] if row["target"].startswith(
+            "family:"
+        ) else row["source"]
+        if compact(family) != compact(_ASTRA_LINUX):
+            continue
+        request = _family_suffix(query, normalize(row["source"]))
+        if not request or request[0].split()[:1] != ["se"]:
+            continue
+        prefix = " ".join(words[: len(words) - len(request[0].split())])
+        identity = _identity(_display_identity(query))
+        # Only names with their own SE token can literally be this identity.
+        if f" {prefix} se " not in f" {query} " or any(
+            _contains(name, "se") and _identity(_display_identity(name)) == identity
+            for name in map(normalize, (product.name for product in products))
+        ):
+            return query
+        return f" {query} ".replace(f" {prefix} se ", f" {prefix} {_ASTRA_SE} ", 1).strip()
+    return query
 
 
 def _qualified_families(
@@ -634,6 +690,51 @@ def _qualified_families(
     return narrowed, True
 
 
+def _composed_alias(
+    query: str,
+    products: Sequence[Product],
+    rows: list[dict],
+    definitions: dict,
+    constraints: dict,
+) -> tuple[str, dict, str] | None:
+    """Spell a family by its canonical name when a longer sourced name then applies.
+
+    A sourced family alias (e.g. a Cyrillic spelling) names its canonical family,
+    while longer sourced names (family plus plan abbreviation) are usually written
+    only with the canonical spelling. Rewrite just the family words when the
+    canonical name and the request's complete remaining label form another sourced
+    alias with catalogue members. The label is compared mechanically (separators,
+    script), never repaired, so unknown or different plans keep their own identity.
+    """
+    text = _entity_text(query)
+    words = _family_words(text)
+    for row in rows:
+        if row["type"] not in {"alias", "slang"} or not row["target"].startswith("family:"):
+            continue
+        source = normalize(row["source"])
+        family = normalize(row["target"].split(":", 1)[1])
+        if compact(transliterate(source)) == compact(transliterate(family)):
+            continue  # Already the canonical spelling: nothing to compose.
+        if not (request := _family_suffix(text, source)) or not request[0]:
+            continue
+        tail, correction = request
+        label = _family_label(_edition_context_tail(tail, constraints))
+        if not label:
+            continue
+        spelled = " ".join(words[: len(words) - len(tail.split())])
+        composed = compact(transliterate(f"{family} {label}"))
+        if f" {spelled} " not in f" {query} " or not any(
+            other["type"] in {"alias", "slang"}
+            and other["target"].startswith(("family:", "group:"))
+            and compact(transliterate(_family_label(normalize(other["source"])))) == composed
+            and _resolve(other, products, definitions)
+            for other in rows
+        ):
+            continue
+        return f" {query} ".replace(f" {spelled} ", f" {family} ", 1).strip(), row, correction
+    return None
+
+
 def _identity_brand_repair(
     query: str, products: Sequence[Product], rows: list[dict], definitions: dict,
 ) -> tuple[str, dict] | None:
@@ -701,7 +802,12 @@ def _identity_brand_repair(
 
 
 def _layout_query(
-    query: str, products: Sequence[Product], rows: list[dict], *, preserve_native: bool
+    query: str,
+    products: Sequence[Product],
+    rows: list[dict],
+    *,
+    preserve_native: bool,
+    definitions: dict,
 ) -> str | None:
     """Convert raw keyboard keys, then validate against exact/separator vocabulary."""
     normalized = normalize(query)
@@ -750,6 +856,14 @@ def _layout_query(
         corrected = convert(normalized, direction)
         corrected_entity = normalize(correct_layout(_entity_text(normalized), direction))
         if corrected != normalized and (recognized(corrected) or recognized(corrected_entity)):
+            return corrected
+    # A converted complete name may also carry a one-edit leading brand typo. Only
+    # after both directions fail, accept it when whole-name brand repair validates it.
+    for direction in ("ru_to_en", "en_to_ru"):
+        corrected = convert(normalized, direction)
+        if corrected != normalized and _identity_brand_repair(
+            corrected, products, rows, definitions
+        ):
             return corrected
     return None
 
@@ -1313,12 +1427,15 @@ def _understand(
     *,
     allow_layout: bool = True,
     allow_brand: bool = True,
+    allow_composition: bool = True,
     preserved_constraints: dict | None = None,
     term_query: str | None = None,
 ) -> QueryUnderstanding:
     normalized = normalize(query)
     rows = load_knowledge(knowledge_dir) if query.strip() else []
-    interpreted = _correct_edition_marker(normalized, rows, products, preserved_constraints or {})
+    marker = _correct_edition_marker(normalized, rows, products, preserved_constraints or {})
+    # A spelled-out catalogue abbreviation is not a typo; only marker repair is.
+    interpreted = _expand_astra_se(marker, products, rows)
     result = QueryUnderstanding(
         normalized,
         constraints={
@@ -1326,9 +1443,9 @@ def _understand(
             **(preserved_constraints or {}),
         },
     )
-    if interpreted != normalized:
+    if marker != normalized:
         result.mechanisms.append("typo")
-    if query != normalized:
+    if query != normalized or interpreted != marker:
         result.mechanisms.append("normalization")
     if any(transliterate(match[0]) != match[0] for match in re.finditer(_EDITION, normalized)):
         result.mechanisms.append("translit")
@@ -1491,10 +1608,36 @@ def _understand(
         candidates, entity_text, products, rows, definitions, result.constraints, query
     )
     candidates.sort(key=lambda candidate: (candidate[0], candidate[1]), reverse=True)
+    # Only a family request that found no member is respelled, so exact names and
+    # complete aliases keep priority over the composed interpretation.
+    if allow_composition and qualified_family and not candidates and (
+        composition := _composed_alias(interpreted, products, rows, definitions,
+                                       result.constraints)
+    ):
+        composed_query, row, correction = composition
+        composed = _understand(
+            composed_query, products, knowledge_dir, allow_layout=allow_layout,
+            allow_brand=False, allow_composition=False,
+            term_query=query if term_query is None else term_query,
+            preserved_constraints={key: value for key, value in result.constraints.items()
+                                   if key not in {"os", "unavailable_identity"}},
+        )
+        if composed.entities:
+            label = mechanism(row) if correction == "normalization" else correction
+            composed.normalized = normalized
+            composed.sources = [evidence(row), *(
+                source for source in composed.sources if source != evidence(row)
+            )]
+            composed.mechanisms = list(dict.fromkeys([*result.mechanisms, label,
+                                                      *composed.mechanisms]))
+            for entity in composed.entities:
+                if entity.get("mechanism") not in {"typo", "layout"}:
+                    entity["mechanism"] = label
+            return composed
     if allow_layout and (not candidates or candidates[0][2] == "layout"):
         if corrected_query := _layout_query(
             _without_version_marker(_without_platform(_purchase_text(query.casefold()))),
-            products, rows, preserve_native=not candidates
+            products, rows, preserve_native=not candidates, definitions=definitions,
         ):
             # Punctuation can be a Cyrillic letter key (e.g. comma -> б). Keep
             # that evidence until conversion; the public payload stays normalized.
@@ -1556,7 +1699,9 @@ def _understand(
         for entity in entities:
             if row and row["type"] == "successor":
                 entity["kind"] = "successor"
-            entity["mechanism"] = "typo" if interpreted != normalized else label
+            entity["mechanism"] = "typo" if marker != normalized else (
+                "normalization" if interpreted != marker and label == "exact" else label
+            )
             key = (
                 entity["kind"],
                 entity.get("product_key"),

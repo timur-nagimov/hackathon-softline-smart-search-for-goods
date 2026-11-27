@@ -272,6 +272,7 @@ class LLMResult:
     completion_tokens: int
     latency_ms: float
     cached: bool
+    cached_tokens: int = 0
 
 
 class LLMError(Exception):

@@ -17,6 +17,7 @@ import os
 import re
 import socket
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 import httpx
@@ -25,7 +26,7 @@ import pytest
 from search import project_path
 from search.agent import parse
 from search.agent.contracts import TASK_RECORD_JSON_SCHEMA, LLMError, LLMResult, TaskRecord
-from search.agent.llm import ReplayProvider, get_provider
+from search.agent.llm import ReplayProvider, cost_rub, get_provider
 from search.agent.parse import clear_response_cache, parse_task
 from search.feed import parse_feed
 from search.models import Product
@@ -38,9 +39,8 @@ FIXTURE = project_path("tests/fixtures/feed_sample.xml")
 # the products follows, so a knowledge edit elsewhere does not make the recordings stale.
 CATALOGUE_MARKER = "Каталог магазина:"
 USER_PREFIX = "Запрос покупателя: "
-# The operator's configured YandexGPT price on R-1001 when recording: ₽ per 1000 tokens,
-# input and output alike. Configuration, not a tariff claim.
-PRICE_RUB_PER_1K = 0.8
+# Historical prices for the committed YandexGPT revisions only, not new recordings.
+HISTORICAL_PRICES = (0.8, 0.8, 0.8)
 # The recording deadline: long enough that every answer of a revision is kept once.
 RECORD_TIMEOUT_S = 20.0
 # Recorded revisions, oldest first, with the SHA-256 of the instructions each was recorded
@@ -217,7 +217,10 @@ def p95(values: list[float]) -> float:
     return ordered[max(0, math.ceil(0.95 * len(ordered)) - 1)] if ordered else 0.0
 
 
-def measure(products: list[Product], provider, queries: list[tuple[str, dict]], timeout_s=3.0):
+def measure(
+    products: list[Product], provider, queries: list[tuple[str, dict]], timeout_s=3.0,
+    *, prices=HISTORICAL_PRICES,
+):
     """Parse each query once; return per-query rows and the summary of one revision."""
     clear_response_cache()
     results = []
@@ -237,6 +240,9 @@ def measure(products: list[Product], provider, queries: list[tuple[str, dict]], 
                 "error": meta["error"],
                 "latency_ms": None if llm is None else llm.latency_ms,
                 "tokens": None if llm is None else [llm.prompt_tokens, llm.completion_tokens],
+                "cached_tokens": 0 if llm is None else llm.cached_tokens,
+                # Estimate the original calls' cost even when measuring a recording.
+                "cost_rub": 0.0 if llm is None else cost_rub(replace(llm, cached=False), *prices),
                 "record": record.to_dict(),
             }
         )
@@ -251,7 +257,7 @@ def measure(products: list[Product], provider, queries: list[tuple[str, dict]], 
         "llm_calls": len(calls),
         "errors": sum(row["error"] is not None for row in results),
         "p95_latency_ms": p95([row["latency_ms"] for row in calls]),
-        "cost_rub": tokens * PRICE_RUB_PER_1K / 1000,
+        "cost_rub": sum(row["cost_rub"] for row in results),
         "tokens": tokens,
     }
     return results, summary
@@ -413,7 +419,10 @@ def test_recordings_hold_no_credential_or_authorization_header():
         stored = json.loads(text)
         assert set(stored) == {"request", "response"}
         assert set(stored["request"]) == {"system", "user", "schema"}
-        assert set(stored["response"]) == set(LLMResult.__dataclass_fields__)
+        # Older recordings predate the optional provider-cache token count.
+        expected = set(LLMResult.__dataclass_fields__) - {"cached_tokens"}
+        assert set(stored["response"]) in (expected, expected | {"cached_tokens"})
+        assert LLMResult(**stored["response"]).cached_tokens >= 0
         assert stored["response"]["model"].startswith("gpt://<folder-id>/")
 
 
@@ -458,6 +467,41 @@ def test_prompt_examples_hold_no_own_check_query():
     assert [query for query in OWN_QUERIES if normalized(query) in text] == []
 
 
+@pytest.mark.parametrize("cached_price, expected_cost", [("0.05", 0.11), (None, 0.23), ("0", 0.07)])
+def test_record_command_uses_configured_prices(
+    monkeypatch, tmp_path, capsys, offline, cached_price, expected_cost
+):
+    recordings = Recordings(REPLAYS / FINAL)
+    queries = own_queries()[:2]
+    monkeypatch.setattr(sys.modules[__name__], "dev_queries", lambda: queries[:1])
+    monkeypatch.setattr(sys.modules[__name__], "own_queries", lambda: queries[1:])
+    for name, value in {
+        "SEARCH_LLM_PRICE_IN_RUB_PER_1K": "0.2",
+        "SEARCH_LLM_PRICE_OUT_RUB_PER_1K": "0.3",
+    }.items():
+        monkeypatch.setenv(name, value)
+    if cached_price is not None:
+        monkeypatch.setenv("SEARCH_LLM_PRICE_CACHED_RUB_PER_1K", cached_price)
+
+    class Synthetic:
+        name = model = "synthetic"
+
+        def complete_json(self, *, user, **kwargs):
+            data = recordings.by_user[user]["response"]["data"]
+            return LLMResult(data, self.model, 1000, 100, 1.0, False, cached_tokens=800)
+
+    def fake_provider(environment):
+        return ReplayProvider(environment["SEARCH_LLM_REPLAY_DIR"], Synthetic(), record=True)
+
+    monkeypatch.setattr(sys.modules[__name__], "get_provider", fake_provider)
+    assert main(["record", str(tmp_path)]) == 0
+    summaries = [json.loads(line.split(" ", 1)[1]) for line in capsys.readouterr().out.splitlines()
+                 if line.startswith(("dev {", "own {"))]
+    assert len(summaries) == 2
+    assert all(summary["cost_rub"] == pytest.approx(expected_cost) for summary in summaries)
+    assert len(list(tmp_path.glob("*.json"))) == 2
+
+
 def main(argv: list[str]) -> int:
     """Record one prompt revision live (once), or print a recorded revision's measurement."""
     options = argparse.ArgumentParser(description=__doc__)
@@ -471,6 +515,7 @@ def main(argv: list[str]) -> int:
     arguments = options.parse_args(argv)
     products = parse_feed(FIXTURE)
     queries = dev_queries() + own_queries()
+    prices = HISTORICAL_PRICES
     if arguments.via_proxy:
         # The provider ignores proxy variables by design; this recording process alone lets
         # httpx use them. TLS to the endpoint stays end-to-end and verified.
@@ -492,10 +537,17 @@ def main(argv: list[str]) -> int:
         provider = get_provider(environment)
         if provider is None or provider.inner is None:
             sys.exit("set SEARCH_LLM_PROVIDER=openai with its URL, model and key")
+        prices = (
+            environment.get("SEARCH_LLM_PRICE_IN_RUB_PER_1K", "0"),
+            environment.get("SEARCH_LLM_PRICE_OUT_RUB_PER_1K", "0"),
+            environment.get("SEARCH_LLM_PRICE_CACHED_RUB_PER_1K"),
+        )
         for query, expected in queries:
             # One query at a time: a provider failing before any answer was recorded (a
             # configuration or network fault) stops the run; a later rejected answer counts.
-            results, _ = measure(products, provider, [(query, expected)], RECORD_TIMEOUT_S)
+            results, _ = measure(
+                products, provider, [(query, expected)], RECORD_TIMEOUT_S, prices=prices
+            )
             error = results[0]["error"]
             if error is not None:
                 print(f"live error for {query!r}: {error}", file=sys.stderr)
@@ -511,7 +563,7 @@ def main(argv: list[str]) -> int:
         prompt = provider.prompt
     with sending(prompt):
         for label, subset in (("dev", dev_queries()), ("own", own_queries())):
-            results, summary = measure(products, provider, subset)
+            results, summary = measure(products, provider, subset, prices=prices)
             for row in results:
                 wrong = [name for name, ok in row["fields"].items() if not ok]
                 mark = "ok " if row["intent"] == row["expected"] else "BAD"

@@ -234,3 +234,87 @@ const walk = n => [n, ...n.children.flatMap(walk)];
         "elements": Elements(html).elements, "script": script, "response": data,
     }), capture_output=True, text=True, timeout=30)
     assert result.returncode == 0, result.stdout + result.stderr
+
+
+@pytest.mark.parametrize("query", [
+    "Сканер-ВС дополнительный IP", "дополнительный IP Сканер-ВС",
+    "Сканер-ВС дополнительный IP к лицензии на 1 год",
+    "дополнительный IP к лицензии Сканер-ВС",
+    "Эшелон Сканер-ВС дополнительный IP-адрес",
+])
+def test_a2_review_additional_ip_source_and_backend_parity(catalogue, query):
+    products, persisted, index = catalogue
+    witness = ElementTree.parse(FIXTURE).find(".//offer[@id='519523']")
+    assert "дополнительный IP" in witness.findtext("name")
+    assert witness.findtext("param[@name='Тип лицензии']") == "Add-on"
+    cards = [search(query, products)["results"][0],
+             search(query, persisted, index_dir=index)["results"][0]]
+    with TestClient(create_app(index_dir=index)) as client:
+        cards.append(client.get("/search", params={"q": query}).json()["results"][0])
+    for card in cards:
+        assert card["product_key"] == "group:46421" and card["relevant"]
+        assert card["selected_sku"] == witness.get("id")
+        assert (card["price"], card["url"]) == (
+            float(witness.findtext("price")), witness.findtext("url"))
+
+
+@pytest.mark.parametrize("query", [
+    "AnyDesk без дополнительных подключений",
+    "AnyDesk не нужно дополнительное подключение", "AnyDesk без add-on",
+    "AnyDesk кроме дополнительных подключений", "AnyDesk without additional connections",
+])
+def test_a2_review_negated_addon_keeps_source_base(catalogue, query):
+    products, persisted, index = catalogue
+    witness = ElementTree.parse(FIXTURE).find(".//offer[@id='402265']")
+    cards = [search(query, products)["results"][0],
+             search(query, persisted, index_dir=index)["results"][0]]
+    with TestClient(create_app(index_dir=index)) as client:
+        cards.append(client.get("/search", params={"q": query}).json()["results"][0])
+    for card in cards:
+        assert card["relevant"] and card["selected_sku"] == witness.get("id")
+        assert (card["price"], card["url"]) == (
+            float(witness.findtext("price")), witness.findtext("url"))
+
+
+@pytest.mark.parametrize("role", [
+    "дополнительный IP", "additional IP address", "дополнительное рабочее место",
+    "additional seat", "дополнительная лицензия", "additional licence",
+])
+def test_a2_unseen_addon_roles_are_symmetric_and_negation_is_scoped(role):
+    p = Product("synthetic:relay", "Nebula Relay", variants=[
+        offer("addon", "Nebula Relay " + role, 1),
+        offer("base", "Nebula Relay лицензия", 150),
+        offer("namespace", "Nebula Relay Custom Namespace", 200),
+    ])
+    for query, sku in [
+        ("Nebula Relay", "base"), (role + " Nebula Relay", "addon"),
+        ("Nebula Relay без " + role, "base"),
+        ("без " + role + ", Custom Namespace Nebula Relay", "namespace"),
+        ("Custom Namespace Nebula Relay, но без " + role, "namespace"),
+    ]:
+        card = search(query, [p])["results"][0]
+        assert card["relevant"] and card["selected_sku"] == sku, query
+
+
+def test_a2_review_plain_renewal_prefers_base_renewal(catalogue):
+    products, persisted, index = catalogue
+    witness = ElementTree.parse(FIXTURE).find(".//offer[@id='486966']")
+    assert "Продление лицензии" in witness.findtext("name")
+    assert witness.findtext("param[@name='Тип лицензии']") == "Продление"
+    query = "продление Сканер-ВС"
+    cards = [search(query, products)["results"][0],
+             search(query, persisted, index_dir=index)["results"][0]]
+    with TestClient(create_app(index_dir=index)) as client:
+        cards.append(client.get("/search", params={"q": query}).json()["results"][0])
+    for card in cards:
+        assert card["selected_sku"] == witness.get("id")
+        assert card["constraint_status"]["license_type"] == "match"
+        assert (card["price"], card["url"]) == (
+            float(witness.findtext("price")), witness.findtext("url"))
+
+
+def test_a2_missing_requested_addon_role_is_reported(catalogue):
+    products, _, _ = catalogue
+    card = search("дополнительный пользователь AnyDesk", products)["results"][0]
+    assert "тип дополнения выбранным SKU не подтвержден" in card["explanation"]
+    assert card["section"] == "Требует проверки ограничений"

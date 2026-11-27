@@ -1,0 +1,308 @@
+[
+ {
+  "query": "антивирус кроме Kaspersky",
+  "intent": "category",
+  "fast_path": false,
+  "vendors_exclude": [
+   "Лаборатория Касперского"
+  ],
+  "seconds": 2.112,
+  "cards": [
+   [
+    "exact",
+    "MaxPatrol Endpoint Protection Platform",
+    "531245",
+    {}
+   ],
+   [
+    "exact",
+    "NetPolice для Traffic Inspector Next Generation",
+    "366962",
+    {}
+   ],
+   [
+    "analog",
+    "Dr.Web Mobile Security Suite",
+    "534016",
+    {}
+   ],
+   [
+    "analog",
+    "Dr.Web Security Space",
+    "512330",
+    {}
+   ]
+  ],
+  "rejected": [
+   "excluded_vendor"
+  ],
+  "rejected_count": 1
+ },
+ {
+  "query": "антивирус, не касперский",
+  "intent": "category",
+  "fast_path": false,
+  "vendors_exclude": [],
+  "seconds": 2.416,
+  "cards": [
+   [
+    "exact",
+    "Kaspersky Small Office Security",
+    "503646",
+    {}
+   ],
+   [
+    "exact",
+    "MaxPatrol Endpoint Protection Platform",
+    "531245",
+    {}
+   ],
+   [
+    "analog",
+    "Kaspersky Security для Microsoft Office 365",
+    "130085",
+    {}
+   ],
+   [
+    "analog",
+    "NetPolice для Traffic Inspector Next Generation",
+    "366962",
+    {}
+   ]
+  ],
+  "rejected": [],
+  "rejected_count": 0
+ },
+ {
+  "query": "сервер",
+  "intent": "category",
+  "fast_path": false,
+  "vendors_exclude": [],
+  "seconds": 0.456,
+  "cards": [
+   [
+    "exact",
+    "Сервер INFERIT RS108 R1G2D24/2x4216/2x16GB/2x240GB/9361-8i/2x800W",
+    "542027",
+    {}
+   ],
+   [
+    "exact",
+    "Сервер INFERIT RS108 R1G3D32/2x4314/2x16GB/2x1TB/9361-8i/4x1GbE/2x1200W",
+    "542031",
+    {}
+   ],
+   [
+    "analog",
+    "Сервер INFERIT RS110 R1G2D24/2x4216/4x32GB/2x960GB/6x1.8ТB/9361-8i/2x800W",
+    "542028",
+    {}
+   ],
+   [
+    "analog",
+    "Rack-сервер DEPO Storm 3470U1A",
+    "528223",
+    {}
+   ]
+  ],
+  "rejected": [
+   "duplicate_family"
+  ],
+  "rejected_count": 5
+ },
+ {
+  "query": "windows 10 pro",
+  "intent": "category",
+  "fast_path": false,
+  "vendors_exclude": [],
+  "seconds": 0.342,
+  "cards": [
+   [
+    "exact",
+    "Microsoft Windows 11 Home (Домашняя)",
+    "380389",
+    {
+     "os": "match"
+    }
+   ],
+   [
+    "exact",
+    "Microsoft Windows 11 Pro (Профессиональная)",
+    "380385",
+    {
+     "os": "match"
+    }
+   ],
+   [
+    "analog",
+    "Microsoft Windows 10 Pro (GGWA)",
+    "353874",
+    {
+     "os": "match"
+    }
+   ],
+   [
+    "analog",
+    "Microsoft Windows 10 Enterprise",
+    "109099",
+    {
+     "os": "match"
+    }
+   ]
+  ],
+  "rejected": [
+   "irrelevant"
+  ],
+  "rejected_count": 1
+ },
+ {
+  "query": "антивирус для astra linux",
+  "intent": "category",
+  "fast_path": false,
+  "vendors_exclude": [],
+  "seconds": 1.919,
+  "cards": [
+   [
+    "exact",
+    "Kaspersky Standard",
+    "474870",
+    {
+     "os": "match"
+    }
+   ],
+   [
+    "exact",
+    "Kaspersky Plus + Who Calls",
+    "416865",
+    {
+     "os": "match"
+    }
+   ],
+   [
+    "analog",
+    "Kaspersky Premium + Who Calls",
+    "416872",
+    {
+     "os": "match"
+    }
+   ],
+   [
+    "analog",
+    "Dr.Web Gateway Security Suite",
+    "533836",
+    {
+     "os": "match"
+    }
+   ]
+  ],
+  "rejected": [
+   "addon_not_base"
+  ],
+  "rejected_count": 1
+ },
+ {
+  "query": "kaspersky small office security 10 пк на 2 года",
+  "intent": "product",
+  "fast_path": true,
+  "vendors_exclude": [],
+  "seconds": 1.192,
+  "cards": [
+   [
+    "exact",
+    "Kaspersky Small Office Security",
+    "503657",
+    {
+     "devices": "unknown",
+     "duration_months": "match"
+    }
+   ]
+  ],
+  "rejected": [
+   "constraint_conflict",
+   "irrelevant"
+  ],
+  "rejected_count": 11
+ },
+ {
+  "query": "AnyDesk",
+  "intent": "product",
+  "fast_path": true,
+  "vendors_exclude": [],
+  "seconds": 0.278,
+  "cards": [
+   [
+    "exact",
+    "AnyDesk",
+    "494431",
+    {}
+   ]
+  ],
+  "rejected": [
+   "irrelevant"
+  ],
+  "rejected_count": 11
+ },
+ {
+  "query": "сервер depo",
+  "intent": "category",
+  "fast_path": false,
+  "vendors_exclude": [],
+  "seconds": 0.339,
+  "cards": [
+   [
+    "exact",
+    "Rack-сервер DEPO Storm 3470U1A",
+    "528223",
+    {}
+   ],
+   [
+    "exact",
+    "Rack-сервер DEPO Storm 3470Z1A",
+    "528225",
+    {}
+   ],
+   [
+    "analog",
+    "Rack-сервер DEPO Storm 3470E2A",
+    "467607",
+    {}
+   ],
+   [
+    "analog",
+    "Rack-сервер DEPO Storm 3470G2A",
+    "528224",
+    {}
+   ]
+  ],
+  "rejected": [
+   "duplicate_family",
+   "irrelevant"
+  ],
+  "rejected_count": 6
+ },
+ {
+  "query": "рецепт торта",
+  "intent": "task",
+  "fast_path": false,
+  "vendors_exclude": [],
+  "seconds": 1.016,
+  "cards": [],
+  "rejected": [
+   "irrelevant"
+  ],
+  "rejected_count": 12
+ },
+ {
+  "query": "нужно защитить 10 ПК на Astra",
+  "intent": "task",
+  "fast_path": false,
+  "vendors_exclude": [],
+  "seconds": 1.363,
+  "cards": [],
+  "rejected": [
+   "irrelevant",
+   "wrong_platform"
+  ],
+  "rejected_count": 12
+ }
+]

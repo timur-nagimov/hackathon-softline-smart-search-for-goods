@@ -50,7 +50,9 @@ _SOFTWARE_ADDONS = {
     "seat": r"\b(?:additional seats?|дополнительн\w* рабоч\w* мест\w*)\b",
     "licence": r"\b(?:additional licen[cs]es?|дополнительн\w* лицензи\w*)\b",
     "namespace": r"\b(?:custom namespace|namespace|пространств\w* имен)\b",
-    "upgrade": r"\b(?:upgrade(?: only)?|только обновлени\w*)\b",
+    "upgrade": r"\b(?:upgrade(?: only)?|обновлени\w*|переход с)\b",
+    "crossgrade": r"\b(?:cross ?grade|competitive upgrade|конкурентн\w* обновлени\w*|миграци\w*)\b",
+    "servicecamp": r"\bservicecamp\b",
     "addon": r"\b(?:add on|addon|дополнени[еяй])\b",
 }
 _MECHANISMS = {
@@ -383,7 +385,7 @@ def _software_offer_evidence(title: str, license_values: str) -> tuple[frozenset
     addons = frozenset(
         role for role, pattern in _SOFTWARE_ADDONS.items() if re.search(pattern, text)
     )
-    base = not addons and bool(re.search(
+    base = not addons and not re.search(r"\b(?:продлен\w*|renewal|renew)\b", text) and bool(re.search(
         r"\b(?:лицензи(?:я|и|ю|й|ей)|licen[cs]e|полная версия|full version)\b",
         text,
     ))
@@ -564,6 +566,61 @@ def _configuration_match(product: Product, sku: str | None, query: str) -> int:
     return mentioned(requested) - mentioned(negated)
 
 
+def _software_reading(
+    query: str, products: Sequence[Product], knowledge_dir: str | Path,
+    understanding: QueryUnderstanding,
+) -> QueryUnderstanding:
+    """Retry unresolved identities without bounded commercial licence modifiers.
+
+    Only a resolved software product/vendor is accepted. Unknown edition words
+    remain in the residual, and original version/platform/term constraints survive.
+    The full query still drives offer-role selection and negation.
+    """
+    if understanding.entities and not understanding.constraints.get("unavailable_identity"):
+        return understanding
+    residual = normalize(query)
+    for pattern in _SOFTWARE_ADDONS.values():
+        residual = re.sub(pattern, " ", residual)
+    workplace = r"\bна нов(?:ое|ом) рабоч(?:ее|ем) мест(?:о|е)\b"
+    new_workplace = bool(re.search(workplace, residual))
+    residual = " ".join(re.sub(workplace, " ", residual).split())
+    if not residual or residual == normalize(query):
+        return understanding
+    reduced = understand(residual, products, knowledge_dir)
+    if reduced.constraints.get("unavailable_identity"):
+        return understanding
+    if not reduced.entities:
+        # A short brand request may be lexical rather than a vendor entity.
+        # Require every residual word in the software's own name, plus an
+        # actual requested offer role in that family; descriptions cannot qualify.
+        words = _words(residual) - _STOP
+        requested, _ = _software_query_roles(query)
+        candidates = [
+            p for p in products if p.product_type == "софт"
+            and words and words <= _words(p.name)
+            and any(_offer_role_matches(requested, _software_offer_evidence(
+                v.name, _values(v, r"тип лиценз|license type|тип поставки")
+            )[0]) for v in p.variants)
+        ]
+        if not candidates:
+            return understanding
+        reduced.entities = [
+            {"kind": "product", "product_key": p.product_key, "name": p.name,
+             "matched": residual, "mechanism": "exact"} for p in candidates
+        ]
+        reduced.intent = "product"
+    resolved = _resolved_entities(products, reduced.entities)
+    if not any(p.product_type == "софт" and p.product_key in resolved for p in products):
+        return understanding
+    reduced.constraints.update({
+        k: v for k, v in understanding.constraints.items() if k != "unavailable_identity"
+    })
+    if new_workplace:
+        reduced.constraints.setdefault("license_type", "new")
+    reduced.normalized = understanding.normalized
+    return reduced
+
+
 def _buyer_reading(
     query: str,
     products: Sequence[Product],
@@ -681,6 +738,7 @@ def search(
     understanding, interpreted = _buyer_reading(
         query, products, knowledge_dir, buyer, understand(query, products, knowledge_dir)
     )
+    understanding = _software_reading(interpreted, products, knowledge_dir, understanding)
     # The sourced catalogue vocabulary identifies preferred storefront products.
     # Use those documented group identities within broad vendor/family scopes;
     # proposed vocabulary is not evidence of merchandising preference.

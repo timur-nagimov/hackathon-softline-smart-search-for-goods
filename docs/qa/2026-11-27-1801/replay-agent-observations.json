@@ -1,7 +1,7 @@
 {
  "checked_head": "12efd1b2d6dba939e6409c49d45ebeedecb982bc",
  "entry_point": "bash scripts/demo.sh",
- "llm": "none (SEARCH_LLM_* unset)",
+ "llm": "replay (cache only; misses fall back to rules)",
  "screenshots": [
   {
    "file": "replay-agent-01-landing.jpg",

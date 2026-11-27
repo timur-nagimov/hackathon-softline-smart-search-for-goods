@@ -1,0 +1,5 @@
+{
+  "port": 53140,
+  "listener_connect_errno": 61,
+  "reason": "faulthandler identifies Python3.15 asyncio.unix_events._reap blocking in os.waitpid; own capture/driver/server explicitly terminated; use installed Python3.13 for browser harness only."
+}

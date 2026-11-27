@@ -1,0 +1,2310 @@
+{
+ "checked_head": "8875f9908b902af6c6cee67bce3fa080fae7ce5b",
+ "entry_point": "bash scripts/demo.sh",
+ "llm": "none",
+ "screenshots": [
+  {
+   "file": "full-agent-01-landing.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "6d2dbae22e2556ebee61f58e14e2f718919d91b065b788e96e914fbcb2bd889f",
+   "profiles": [
+    "Без профиля",
+    "Госсектор / импортозамещение (синтетика)",
+    "Малый бизнес (синтетика)",
+    "Крупная компания (синтетика)"
+   ]
+  },
+  {
+   "file": "full-agent-02-empty-submit.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "2e7c847bdafe08c87270cda2f7554c7b084cecf30e05cda26406706bed9b80f9",
+   "status": "Введите товар или опишите задачу."
+  },
+  {
+   "file": "full-agent-03-search-офис-до-1000-рублей.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "c7111a4cb0eb5f580897471b5b3fcf88252f567c7ecc871fe9ce9c9ad0c05702",
+   "query": "офис до 1000 рублей"
+  },
+  {
+   "file": "full-agent-04-search-сервер-до-1-рубля.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "ccb1aa9d125dd51447a6410122e2c7a9a73ac31a46f3b756fc60026ef82929cf",
+   "query": "сервер до 1 рубля"
+  },
+  {
+   "file": "full-agent-05-search-zoom.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "bad307eea37ee14bf7b6d5e4639211b254881f899264c2f42877d0a48d6ce1c8",
+   "query": "Zoom"
+  },
+  {
+   "file": "full-agent-06-search-электронная-подпись-для.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "8b669c64801b1c62b13d9e255af343640c31f487f54099008cf8076f78655712",
+   "query": "электронная подпись для ИП"
+  },
+  {
+   "file": "full-agent-07-search-notion-enterprise.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "3af061c0f6f27ceba8b4ba856b511e9bc5cedb072b560e9428152a14506a96cd",
+   "query": "Notion Enterprise"
+  },
+  {
+   "file": "full-agent-08-search-notion-enterprise-на-сер.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "dfbcc9a93fedbfe6a2e94c47237e20e9d85cd52ababb517b2da6634c7e153081",
+   "query": "Notion Enterprise на сервере"
+  },
+  {
+   "file": "full-agent-09-search-нужно-защитить-10-пк-на.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "1a91aba51e3356147b4899fbcde990c0a7281f657618f0cbaabb201a073d760c",
+   "query": "нужно защитить 10 ПК на Astra Linux"
+  },
+  {
+   "file": "full-agent-10-search-офис-на-10-человек-на-ли.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "01c310d027a9da5cd87906ff7c31de5c3d37b82806af4a711037964058fad894",
+   "query": "офис на 10 человек на линуксе"
+  },
+  {
+   "file": "full-agent-11-search-kaspersky-или-dr-web-для.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "2cfd10d6bb7986652c31cb37b06112ce302bd6c60b40b4c6971c480a5ae398fa",
+   "query": "kaspersky или dr.web для 50 пользователей"
+  },
+  {
+   "file": "full-agent-12-search-межсетевой-экран-для-фил.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "6085d3c20064e69c9f12c9621a7866272271ca543ccfbf575b6e73b2e7978383",
+   "query": "межсетевой экран для филиала"
+  },
+  {
+   "file": "full-agent-13-search-антивирус-кроме-kaspersk.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "24db5eb420e6d2188506687600b3f58710cd30904d91b48c169e871eced2b381",
+   "query": "антивирус кроме Kaspersky"
+  },
+  {
+   "file": "full-agent-14-search-сервер.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "dfc97053eb5868f9a5e85ac658cfeba7e222da34dd7d796c79f2b9d26b3c6e8a",
+   "query": "сервер"
+  },
+  {
+   "file": "full-agent-15-search-офис-для-коммерческой-ор.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "642413cce69c1396d8a01255b421890adb5d0e7e28fa8c88e5624d580b285c66",
+   "query": "офис для коммерческой организации на 7 пользователей"
+  },
+  {
+   "file": "full-agent-16-search-qwertyzxcv.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "1570c50f65ef875e60acc0281ca7f8bb557ecf225542a3bf7ac2cbf58b9ad262",
+   "query": "qwertyzxcv"
+  },
+  {
+   "file": "full-agent-17-search-astra-linux-и-мойофис.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "901b380ba05d405e20733c2b1ca80b3de1b048ba65a172abad542a53d20d6d3c",
+   "query": "astra linux и мойофис"
+  },
+  {
+   "file": "full-agent-18-search-xxxxxxxxxxxxxxxxxxxxxxxx.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "028df0fc7b08fabe875ec9759e974ef79ed6943bfd7e0bcd4ea8ae30fe616190",
+   "query": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "file": "full-agent-19-trace-open.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "ac1ca524431ff0d6de84fb53534c99a81dbbd1b090a8a8a37af9770ca41c4f59",
+   "understood": "{\n  \"query\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "file": "full-agent-20-profile-none.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "835c4f244d8fa6b76b8dd54a8a3fdc671821c725e2cfb8139b367ed1676dcce7",
+   "profile": ""
+  },
+  {
+   "file": "full-agent-21-profile-gov.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "c69a91f9f72df5102bfb9963c7fe4470d1d34b1744f97b59fd4b5c1fc40311ea",
+   "profile": "gov"
+  },
+  {
+   "file": "full-agent-22-profile-smb.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "3e6955bb164921f57a2979e7d330af2281d46cbe433e961cd7833553dfbdb67f",
+   "profile": "smb"
+  },
+  {
+   "file": "full-agent-23-profile-enterprise.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "df12ba8ab05ee1063ae37003d0399c53cef38bdd58405b13c2be9af90ff2275a",
+   "profile": "enterprise"
+  },
+  {
+   "file": "full-agent-24-task-1-questions.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "5932e279e249c622f4373385d003505945ca705e02f28ab40696b5cbe0f04787",
+   "query": "Нужна защита для офиса"
+  },
+  {
+   "file": "full-agent-25-task-1-answered.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "ac7b700a7af1a8ab79516fc2a936e85e767095158a686614703aa7e622d3ad59",
+   "query": "Нужна защита для офиса"
+  },
+  {
+   "file": "full-agent-26-task-2-questions.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "0afabaa940d10c93e581ab61e87252d4344287b45144d72701e29b27744730b2",
+   "query": "офис на 10 человек на линуксе"
+  },
+  {
+   "file": "full-agent-27-task-2-skipped.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "a9c6df66f6729e746f74f5003a14c713b03a29202ece1cc7bec60689d4d875db",
+   "query": "офис на 10 человек на линуксе"
+  },
+  {
+   "file": "full-agent-28-task-3-questions.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "b8cc93397585c1f5d1af6a620754aee5f5e179752f311e3d16203c14d2bf75dc",
+   "query": "нужно резервное копирование для филиала"
+  },
+  {
+   "file": "full-agent-29-task-3-skipped.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "31abd4168f5d404e2ea78a0d3841314107486b67f03f4fa05466a918ddc57aec",
+   "query": "нужно резервное копирование для филиала"
+  },
+  {
+   "file": "full-agent-30-task-4-questions.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "aec0e8f9e921ce6b6a187ee866e13f4c3a4b17dc217c4dcdc5385dc63770169c",
+   "query": "рецепт торта"
+  },
+  {
+   "file": "full-agent-31-task-4-skipped.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "c53269bf95f275480a6ec30ecad65d5d98b5f61f3c67e69d8274ffdae0ea479a",
+   "query": "рецепт торта"
+  },
+  {
+   "file": "full-agent-32-transport-error.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "4c7000c59aad2baf7181916edfbc314e338a7e6e55529c4e9aba8a196cb85591",
+   "status": "Failed to fetch"
+  },
+  {
+   "file": "full-agent-33-transport-recovered.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "89ba358d04e63e89820918adffbd29df0a46443b1aa7814231a43f2a0543c3cf"
+  },
+  {
+   "file": "full-agent-34-mobile-after-task.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "e91d66616a70100f72e3183466c4f6964da25dd2171fd84d071a4f2ab3028536"
+  },
+  {
+   "file": "full-agent-35-business-link.jpg",
+   "url": "/agent/business",
+   "horizontal_overflow": false,
+   "sha256": "46f447c3be09168db8e20b84f66cbeb25436cb5e5c4c98dc4c1474aa7e2d955c",
+   "status": 503,
+   "body": "Business agents unavailable\n\nNo events log configured.\n\nRecord local schema-v1 JSONL with search.events.build_event and search.events.append_event, then configure events_path in build_business_router. Use context.source='observed_demo' for manual demo observations; label synthetic records 'fixture' "
+  }
+ ],
+ "runs": [
+  {
+   "mode": "search",
+   "query": "офис до 1000 рублей",
+   "http_status": 200,
+   "understood": {
+    "query": "офис до 1000 рублей",
+    "intent": "category",
+    "kind": "software",
+    "category": "офисный пакет",
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": 1000
+    },
+    "segment": null,
+    "search_queries": [
+     "офис"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   },
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Аналог",
+     "title": "«Р7-Офис» для высших образовательных учреждений",
+     "checks": [
+      "Бюджет: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "«Р7-Офис» для юридических лиц",
+     "checks": [
+      "Бюджет: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Р7-Офис. Для бизнеса",
+     "checks": [
+      "Бюджет: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "МойОфис Стандартный 3",
+     "checks": [
+      "Бюджет: подтверждено"
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [],
+   "trace": "",
+   "rejected": 5
+  },
+  {
+   "mode": "search",
+   "query": "сервер до 1 рубля",
+   "http_status": 200,
+   "understood": {
+    "query": "сервер до 1 рубля",
+    "intent": "category",
+    "kind": "hardware",
+    "category": "сервер",
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": 1
+    },
+    "segment": null,
+    "search_queries": [
+     "сервер"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   },
+   "status": "Подборка готова: 0 семейств.",
+   "cards": [],
+   "bundle": [],
+   "questions": [],
+   "trace": "",
+   "rejected": 12
+  },
+  {
+   "mode": "search",
+   "query": "Zoom",
+   "http_status": 200,
+   "understood": {
+    "query": "Zoom",
+    "intent": "task",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "Zoom"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.2
+   },
+   "status": "Подборка готова: 2 семейств.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "Dart PowerWEB Zoom for ASP.NET",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Гарнитура Logitech Zone WIRED, цвет черный",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [],
+   "trace": "",
+   "rejected": 10
+  },
+  {
+   "mode": "search",
+   "query": "электронная подпись для ИП",
+   "http_status": 200,
+   "understood": {
+    "query": "электронная подпись для ИП",
+    "intent": "task",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "электронная подпись для ИП"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.2
+   },
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Допродажа",
+     "title": "Программа КриптоПро CSP 5.0",
+     "checks": [
+      "Версия: подтверждено",
+      "Тип лицензии: подтверждено"
+     ]
+    },
+    {
+     "role": "Допродажа",
+     "title": "Рутокен ЭЦП (Rutoken)",
+     "checks": [
+      "Тип лицензии: подтверждено"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Labmedia «Электронный курс»",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Sike. Электронный курс «Гидравлические насосы»",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    }
+   ],
+   "bundle": [
+    "Программа КриптоПро CSP 5.0",
+    "Рутокен ЭЦП (Rutoken)"
+   ],
+   "questions": [],
+   "trace": "",
+   "rejected": 12
+  },
+  {
+   "mode": "search",
+   "query": "Notion Enterprise",
+   "http_status": 200,
+   "understood": {
+    "query": "Notion Enterprise",
+    "intent": "task",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "Notion Enterprise"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.2
+   },
+   "status": "Подборка готова: 0 семейств.",
+   "cards": [],
+   "bundle": [],
+   "questions": [],
+   "trace": "",
+   "rejected": 12
+  },
+  {
+   "mode": "search",
+   "query": "Notion Enterprise на сервере",
+   "http_status": 200,
+   "understood": {
+    "query": "Notion Enterprise на сервере",
+    "intent": "category",
+    "kind": "hardware",
+    "category": "сервер",
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "Notion Enterprise на сервере"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   },
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "Сервер INFERIT RS108 R1G2D24/2x4216/2x16GB/2x240GB/9361-8i/2x800W",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Точное",
+     "title": "Сервер INFERIT RS108 R1G3D32/2x4314/2x16GB/2x1TB/9361-8i/4x1GbE/2x1200W",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Сервер INFERIT RS110 R1G2D24/2x4216/4x32GB/2x960GB/6x1.8ТB/9361-8i/2x800W",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Rack-сервер DEPO Storm 3470U1A",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [],
+   "trace": "",
+   "rejected": 18
+  },
+  {
+   "mode": "search",
+   "query": "нужно защитить 10 ПК на Astra Linux",
+   "http_status": 200,
+   "understood": {
+    "query": "нужно защитить 10 ПК на Astra Linux",
+    "intent": "task",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": 10,
+     "duration_months": null,
+     "os": "Astra Linux",
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "нужно защитить 10 ПК на Astra Linux"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.3
+   },
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Допродажа",
+     "title": "Astra Linux Special Edition",
+     "checks": [
+      "Устройства: нужно проверить",
+      "ОС: подтверждено",
+      "Редакция: подтверждено",
+      "Тип лицензии: подтверждено"
+     ]
+    },
+    {
+     "role": "Допродажа",
+     "title": "Программа КриптоПро CSP 5.0",
+     "checks": [
+      "Устройства: нужно проверить",
+      "ОС: подтверждено",
+      "Версия: подтверждено",
+      "Тип лицензии: подтверждено"
+     ]
+    },
+    {
+     "role": "Допродажа",
+     "title": "RuDesktop",
+     "checks": [
+      "Устройства: нужно проверить",
+      "ОС: нужно проверить",
+      "Тип лицензии: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "МФУ лазерный Kyocera Ecosys MA4000fx (110C1B3NL0) A4 Duplex Net белый",
+     "checks": [
+      "Устройства: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    }
+   ],
+   "bundle": [
+    "Astra Linux Special Edition",
+    "Программа КриптоПро CSP 5.0",
+    "RuDesktop"
+   ],
+   "questions": [],
+   "trace": "",
+   "rejected": 24
+  },
+  {
+   "mode": "search",
+   "query": "офис на 10 человек на линуксе",
+   "http_status": 200,
+   "understood": {
+    "query": "офис на 10 человек на линуксе",
+    "intent": "task",
+    "kind": "software",
+    "category": "офисный пакет",
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": 10,
+     "devices": null,
+     "duration_months": null,
+     "os": "Linux",
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "офис на 10 человек на линуксе"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   },
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Аналог",
+     "title": "«Р7-Офис» для высших образовательных учреждений",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "«Р7-Офис» для юридических лиц",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "МойОфис Стандартный 3",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "МойОфис Стандартный. Сертифицированный",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    }
+   ],
+   "bundle": [
+    "Astra Linux Special Edition",
+    "Программа КриптоПро CSP 5.0",
+    "RuDesktop"
+   ],
+   "questions": [],
+   "trace": "",
+   "rejected": 1
+  },
+  {
+   "mode": "search",
+   "query": "kaspersky или dr.web для 50 пользователей",
+   "http_status": 200,
+   "understood": {
+    "query": "kaspersky или dr.web для 50 пользователей",
+    "intent": "task",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": 50,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "kaspersky или dr.web для 50 пользователей"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.2
+   },
+   "status": "Подборка готова: 0 семейств.",
+   "cards": [],
+   "bundle": [],
+   "questions": [],
+   "trace": "",
+   "rejected": 12
+  },
+  {
+   "mode": "search",
+   "query": "межсетевой экран для филиала",
+   "http_status": 200,
+   "understood": {
+    "query": "межсетевой экран для филиала",
+    "intent": "category",
+    "kind": "software",
+    "category": "firewalls",
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "межсетевой экран для филиала"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   },
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Аналог",
+     "title": "Межсетевой экран ИКС",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "UserGate NGFW",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Ideco NGFW Novum",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Smoothwall Advanced Firewall Software Appliance",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [],
+   "trace": "",
+   "rejected": 8
+  },
+  {
+   "mode": "search",
+   "query": "антивирус кроме Kaspersky",
+   "http_status": 200,
+   "understood": {
+    "query": "антивирус кроме Kaspersky",
+    "intent": "category",
+    "kind": "software",
+    "category": "антивирус",
+    "vendors_include": [],
+    "vendors_exclude": [
+     "Лаборатория Касперского"
+    ],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "антивирус"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   },
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "MaxPatrol Endpoint Protection Platform",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Точное",
+     "title": "NetPolice для Traffic Inspector Next Generation",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Dr.Web Mobile Security Suite",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Dr.Web Security Space",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [],
+   "trace": "",
+   "rejected": 1
+  },
+  {
+   "mode": "search",
+   "query": "сервер",
+   "http_status": 200,
+   "understood": {
+    "query": "сервер",
+    "intent": "category",
+    "kind": "hardware",
+    "category": "сервер",
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "сервер"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   },
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "Сервер INFERIT RS108 R1G2D24/2x4216/2x16GB/2x240GB/9361-8i/2x800W",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Точное",
+     "title": "Сервер INFERIT RS108 R1G3D32/2x4314/2x16GB/2x1TB/9361-8i/4x1GbE/2x1200W",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Сервер INFERIT RS110 R1G2D24/2x4216/4x32GB/2x960GB/6x1.8ТB/9361-8i/2x800W",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Rack-сервер DEPO Storm 3470U1A",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [],
+   "trace": "",
+   "rejected": 2
+  },
+  {
+   "mode": "search",
+   "query": "офис для коммерческой организации на 7 пользователей",
+   "http_status": 200,
+   "understood": {
+    "query": "офис для коммерческой организации на 7 пользователей",
+    "intent": "task",
+    "kind": "software",
+    "category": "офисный пакет",
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": 7,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "офис для коммерческой организации на 7 пользователей"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   },
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "Microsoft Office 2024 для дома и учёбы",
+     "checks": [
+      "Пользователи: нужно проверить"
+     ]
+    },
+    {
+     "role": "Точное",
+     "title": "Microsoft Office 2024 для дома и бизнеса",
+     "checks": [
+      "Пользователи: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "«Р7-Офис» для высших образовательных учреждений",
+     "checks": [
+      "Пользователи: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "«Р7-Офис» для юридических лиц",
+     "checks": [
+      "Пользователи: нужно проверить"
+     ]
+    }
+   ],
+   "bundle": [
+    "Astra Linux Special Edition",
+    "Программа КриптоПро CSP 5.0",
+    "RuDesktop"
+   ],
+   "questions": [],
+   "trace": "",
+   "rejected": 1
+  },
+  {
+   "mode": "search",
+   "query": "qwertyzxcv",
+   "http_status": 200,
+   "understood": {
+    "query": "qwertyzxcv",
+    "intent": "nonsense",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [],
+    "source": "rules_fallback",
+    "confidence": 0
+   },
+   "status": "Подборка готова: 0 семейств.",
+   "cards": [],
+   "bundle": [],
+   "questions": [],
+   "trace": "",
+   "rejected": 1
+  },
+  {
+   "mode": "search",
+   "query": "astra linux и мойофис",
+   "http_status": 200,
+   "understood": {
+    "query": "astra linux и мойофис",
+    "intent": "task",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": "Astra Linux",
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "astra linux и мойофис"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.2
+   },
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Допродажа",
+     "title": "Astra Linux Special Edition",
+     "checks": [
+      "ОС: подтверждено",
+      "Редакция: подтверждено",
+      "Тип лицензии: подтверждено"
+     ]
+    },
+    {
+     "role": "Допродажа",
+     "title": "Программа КриптоПро CSP 5.0",
+     "checks": [
+      "ОС: подтверждено",
+      "Версия: подтверждено",
+      "Тип лицензии: подтверждено"
+     ]
+    },
+    {
+     "role": "Допродажа",
+     "title": "RuDesktop",
+     "checks": [
+      "ОС: нужно проверить",
+      "Тип лицензии: нужно проверить"
+     ]
+    },
+    {
+     "role": "Допродажа",
+     "title": "МойОфис Стандартный 3",
+     "checks": [
+      "ОС: нужно проверить"
+     ]
+    }
+   ],
+   "bundle": [
+    "Astra Linux Special Edition",
+    "Программа КриптоПро CSP 5.0",
+    "RuDesktop"
+   ],
+   "questions": [],
+   "trace": "",
+   "rejected": 24
+  },
+  {
+   "mode": "search",
+   "query": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "http_status": 200,
+   "understood": {
+    "query": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "intent": "nonsense",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [],
+    "source": "rules_fallback",
+    "confidence": 0
+   },
+   "status": "Подборка готова: 0 семейств.",
+   "cards": [],
+   "bundle": [],
+   "questions": [],
+   "trace": "",
+   "rejected": 1
+  },
+  {
+   "mode": "search",
+   "query": "антивирус",
+   "profile": "",
+   "http_status": 200,
+   "profile_note": "Профили — допущения для демонстрации, не история клиента.",
+   "understood": {
+    "query": "антивирус",
+    "intent": "category",
+    "kind": "software",
+    "category": "антивирус",
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "антивирус"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   },
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "Kaspersky Small Office Security",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Точное",
+     "title": "MaxPatrol Endpoint Protection Platform",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Kaspersky Security для Microsoft Office 365",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "NetPolice для Traffic Inspector Next Generation",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [],
+   "trace": "Быстрый путь Нет Раунды 1 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 764,2 мс",
+   "rejected": 1
+  },
+  {
+   "mode": "search",
+   "query": "антивирус",
+   "profile": "gov",
+   "http_status": 200,
+   "profile_note": "Синтетический B2B-профиль: российское ПО и ОС; реестр и ФСТЭК только по свидетельствам кандидата.",
+   "understood": {
+    "query": "антивирус",
+    "intent": "category",
+    "kind": "software",
+    "category": "антивирус",
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": "gov",
+    "search_queries": [
+     "антивирус"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   },
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "Kaspersky Small Office Security",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Точное",
+     "title": "Kaspersky Security для Microsoft Office 365",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Dr.Web Mobile Security Suite",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Dr.Web Security Space",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [],
+   "trace": "Быстрый путь Нет Раунды 1 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 768,2 мс",
+   "rejected": 1
+  },
+  {
+   "mode": "search",
+   "query": "антивирус",
+   "profile": "smb",
+   "http_status": 200,
+   "profile_note": "Синтетический B2B-профиль: 5–25 пользователей, ограниченный бюджет, простые лицензии.",
+   "understood": {
+    "query": "антивирус",
+    "intent": "category",
+    "kind": "software",
+    "category": "антивирус",
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": 10,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": "smb",
+    "search_queries": [
+     "антивирус"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   },
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "Kaspersky Small Office Security",
+     "checks": [
+      "Пользователи: подтверждено"
+     ]
+    },
+    {
+     "role": "Точное",
+     "title": "Dr.Web Mobile Security Suite",
+     "checks": [
+      "Пользователи: подтверждено"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Dr.Web CureNet!",
+     "checks": [
+      "Пользователи: подтверждено"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Dr.Web Security Space",
+     "checks": [
+      "Пользователи: нужно проверить"
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [],
+   "trace": "Быстрый путь Нет Раунды 1 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 1 131,3 мс",
+   "rejected": 1
+  },
+  {
+   "mode": "search",
+   "query": "антивирус",
+   "profile": "enterprise",
+   "http_status": 200,
+   "profile_note": "Синтетический B2B-профиль: много пользователей, серверные и корпоративные редакции, поддержка.",
+   "understood": {
+    "query": "антивирус",
+    "intent": "category",
+    "kind": "software",
+    "category": "антивирус",
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": 250,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": "enterprise",
+    "search_queries": [
+     "антивирус"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   },
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "Dr.Web Enterprise Security Suite",
+     "checks": [
+      "Пользователи: нужно проверить"
+     ]
+    },
+    {
+     "role": "Точное",
+     "title": "Kaspersky Small Office Security",
+     "checks": [
+      "Пользователи: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "MaxPatrol Endpoint Protection Platform",
+     "checks": [
+      "Пользователи: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Kaspersky Security для Microsoft Office 365",
+     "checks": [
+      "Пользователи: нужно проверить"
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [],
+   "trace": "Быстрый путь Нет Раунды 1 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 1 094,2 мс",
+   "rejected": 2
+  },
+  {
+   "mode": "task",
+   "query": "Нужна защита для офиса",
+   "http_status": 200,
+   "understood": {
+    "query": "Нужна защита для офиса",
+    "intent": "task",
+    "kind": "software",
+    "category": "офисный пакет",
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "Нужна защита для офиса"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   },
+   "status": "Предварительная подборка готова. Уточните условия.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "Microsoft 365 Family (для семьи)",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Точное",
+     "title": "Microsoft Office 2024 для дома и бизнеса",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Microsoft 365 Personal (Персональный)",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Microsoft Office 2024 для дома и учёбы",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [
+    "Для какой операционной системы нужно решение?",
+    "Сколько пользователей нужно обеспечить лицензиями?"
+   ],
+   "trace": "Быстрый путь Нет Раунды 1 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 606,7 мс",
+   "rejected": 1
+  },
+  {
+   "mode": "task-answered",
+   "query": "Нужна защита для офиса",
+   "understood": {
+    "query": "Нужна защита для офиса",
+    "intent": "task",
+    "kind": "software",
+    "category": "офисный пакет",
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": 5,
+     "devices": null,
+     "duration_months": null,
+     "os": "Windows",
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "Нужна защита для офиса"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   },
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "Microsoft Office 2024 для дома и бизнеса",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: подтверждено"
+     ]
+    },
+    {
+     "role": "Точное",
+     "title": "Microsoft Office 2024 для дома и учёбы",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: подтверждено"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "МойОфис Стандартный. Сертифицированный",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: подтверждено"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "МойОфис Стандартный 3",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    }
+   ],
+   "bundle": [
+    "Microsoft Windows 11 Pro (Профессиональная)",
+    "Microsoft Office 2024 для дома и бизнеса",
+    "Kaspersky Small Office Security",
+    "Кибер Бэкап Стандартная редакция"
+   ],
+   "questions": [],
+   "trace": "Быстрый путь Нет Раунды 1 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 884,5 мс",
+   "rejected": 3
+  },
+  {
+   "mode": "task",
+   "query": "офис на 10 человек на линуксе",
+   "http_status": 200,
+   "understood": {
+    "query": "офис на 10 человек на линуксе",
+    "intent": "task",
+    "kind": "software",
+    "category": "офисный пакет",
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": 10,
+     "devices": null,
+     "duration_months": null,
+     "os": "Linux",
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "офис на 10 человек на линуксе"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   },
+   "status": "Предварительная подборка готова. Уточните условия.",
+   "cards": [
+    {
+     "role": "Аналог",
+     "title": "«Р7-Офис» для высших образовательных учреждений",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "«Р7-Офис» для юридических лиц",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "МойОфис Стандартный 3",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "МойОфис Стандартный. Сертифицированный",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    }
+   ],
+   "bundle": [
+    "Astra Linux Special Edition",
+    "Программа КриптоПро CSP 5.0",
+    "RuDesktop"
+   ],
+   "questions": [
+    "Каков максимальный бюджет в рублях?"
+   ],
+   "trace": "Быстрый путь Нет Раунды 1 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 682,2 мс",
+   "rejected": 1
+  },
+  {
+   "mode": "task-skipped",
+   "query": "офис на 10 человек на линуксе",
+   "understood": {
+    "query": "офис на 10 человек на линуксе",
+    "intent": "task",
+    "kind": "software",
+    "category": "офисный пакет",
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": 10,
+     "devices": null,
+     "duration_months": null,
+     "os": "Linux",
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "офис на 10 человек на линуксе"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   },
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Аналог",
+     "title": "«Р7-Офис» для высших образовательных учреждений",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "«Р7-Офис» для юридических лиц",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "МойОфис Стандартный 3",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "МойОфис Стандартный. Сертифицированный",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    }
+   ],
+   "bundle": [
+    "Astra Linux Special Edition",
+    "Программа КриптоПро CSP 5.0",
+    "RuDesktop"
+   ],
+   "questions": [],
+   "trace": "Быстрый путь Нет Раунды 1 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 553,6 мс",
+   "rejected": 1
+  },
+  {
+   "mode": "task",
+   "query": "нужно резервное копирование для филиала",
+   "http_status": 200,
+   "understood": {
+    "query": "нужно резервное копирование для филиала",
+    "intent": "task",
+    "kind": "software",
+    "category": "backup",
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "нужно резервное копирование для филиала"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   },
+   "status": "Предварительная подборка готова. Уточните условия.",
+   "cards": [
+    {
+     "role": "Аналог",
+     "title": "Резервное копирование",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Хайстекс Акура - резервное копирование",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Кибер Бэкап Стандартная редакция",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Кибер Бэкап Расширенная редакция",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    }
+   ],
+   "bundle": [
+    "Кибер Бэкап Стандартная редакция",
+    "Кибер Хранилище"
+   ],
+   "questions": [
+    "Для какой операционной системы нужно решение?",
+    "Сколько пользователей нужно обеспечить лицензиями?"
+   ],
+   "trace": "Быстрый путь Нет Раунды 1 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 792,6 мс",
+   "rejected": 1
+  },
+  {
+   "mode": "task-skipped",
+   "query": "нужно резервное копирование для филиала",
+   "understood": {
+    "query": "нужно резервное копирование для филиала",
+    "intent": "task",
+    "kind": "software",
+    "category": "backup",
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "нужно резервное копирование для филиала"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   },
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Аналог",
+     "title": "Резервное копирование",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Хайстекс Акура - резервное копирование",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Кибер Бэкап Стандартная редакция",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Кибер Бэкап Расширенная редакция",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    }
+   ],
+   "bundle": [
+    "Кибер Бэкап Стандартная редакция",
+    "Кибер Хранилище"
+   ],
+   "questions": [],
+   "trace": "Быстрый путь Нет Раунды 1 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 656 мс",
+   "rejected": 1
+  },
+  {
+   "mode": "task",
+   "query": "рецепт торта",
+   "http_status": 200,
+   "understood": {
+    "query": "рецепт торта",
+    "intent": "task",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "рецепт торта"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.2
+   },
+   "status": "Предварительная подборка готова. Уточните условия.",
+   "cards": [
+    {
+     "role": "Аналог",
+     "title": "Кулинарные рецепты",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [
+    "Для какой операционной системы нужно решение?",
+    "Сколько пользователей нужно обеспечить лицензиями?"
+   ],
+   "trace": "Быстрый путь Нет Раунды 3 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 1 658,4 мс",
+   "rejected": 12
+  },
+  {
+   "mode": "task-skipped",
+   "query": "рецепт торта",
+   "understood": {
+    "query": "рецепт торта",
+    "intent": "task",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "рецепт торта"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.2
+   },
+   "status": "Подборка готова: 1 семейств.",
+   "cards": [
+    {
+     "role": "Аналог",
+     "title": "Кулинарные рецепты",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [],
+   "trace": "Быстрый путь Нет Раунды 3 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 1 207,7 мс",
+   "rejected": 12
+  }
+ ],
+ "page_errors": [],
+ "http_edges": [
+  {
+   "path": "/agent/search",
+   "status": 200,
+   "body": {
+    "query": "",
+    "profile": null,
+    "cards": [],
+    "bundle": [],
+    "clarifying_questions": [],
+    "trace": {
+     "understood": {
+      "query": "",
+      "intent": "nonsense",
+      "kind": null,
+      "category": null,
+      "vendors_include": [],
+      "vendors_exclude": [],
+      "family": null,
+      "edition": null,
+      "version": null,
+      "constraints": {
+       "users": null,
+       "devices": null,
+       "duration_months": null,
+       "os": null,
+       "license_type": null,
+       "budget_rub": null
+      },
+      "segment": null,
+      "search_queries": [],
+      "source": "rules",
+      "confidence": 0.0
+     },
+     "fast_path": true,
+     "rounds": 0,
+     "tool_calls": [],
+     "rejected": [],
+     "llm_calls": 0,
+     "prompt_tokens": 0,
+     "completion_tokens": 0,
+     "cost_rub": 0.0,
+     "cache_hits": 0,
+     "latency_ms": 11.55537499289494,
+     "notes": [
+      "Быстрый путь: правила уверенно узнали товар, LLM не вызывалась.",
+      "Запрос не похож на товар, категорию или задачу: карточки не подставлены.",
+      "Уточните запрос: назовите товар, категорию или задачу, например «антивирус для Astra Linux на 10 ПК» или «Kaspersky Small Office Security».",
+      "Режим провайдера: правила / offline.",
+      "Стоимость в trace.cost_rub — инкрементальная стоимость вызовов по настроенному тарифу, не фактический счёт. Кэш/replay = 0 ₽ даже с токенами; это не означает бесплатный live inference."
+     ]
+    }
+   }
+  },
+  {
+   "path": "/agent/search?q=astra&profile=unknown",
+   "status": 422,
+   "body": {
+    "detail": "unknown synthetic profile: 'unknown'"
+   }
+  },
+  {
+   "path": "/agent/search?q=%01",
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "type": "string_pattern_mismatch",
+      "loc": [
+       "query",
+       "q"
+      ],
+      "msg": "String should match pattern '^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]*$'",
+      "input": "\u0001",
+      "ctx": {
+       "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]*$"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "path": "/agent/stats",
+   "status": 200,
+   "body": {
+    "requests": 30,
+    "fast_path_share": 0.06666666666666667,
+    "cache_hits": 0,
+    "llm_calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "cost_rub_total": 0.0,
+    "cost_rub_per_query": 0.0,
+    "latency_p50_ms": 807.0604579988867,
+    "latency_p95_ms": 2979.8481250036275,
+    "agent_latency_p95_ms": 2979.8481250036275,
+    "retained_samples": 30,
+    "agent_retained_samples": 28,
+    "quantile_method": "nearest_rank",
+    "population": "actual_demo_requests",
+    "max_samples": 1000
+   }
+  },
+  {
+   "path": "/agent/profiles",
+   "status": 200,
+   "body": {
+    "gov": {
+     "id": "gov",
+     "label": "Госсектор / импортозамещение (синтетика)",
+     "description": "Синтетический B2B-профиль: российское ПО и ОС; реестр и ФСТЭК только по свидетельствам кандидата.",
+     "synthetic": true,
+     "defaults": {},
+     "preferences": [
+      {
+       "fields": [
+        "name",
+        "title",
+        "vendor"
+       ],
+       "terms": [
+        "МойОфис",
+        "MyOffice",
+        "Р7-Офис",
+        "R7-Office",
+        "Astra",
+        "Астра",
+        "РЕД ОС",
+        "РЕД СОФТ",
+        "Альт",
+        "BaseALT"
+       ],
+       "reason": "Синтетическое предпочтение российского ПО и ОС; статус реестра и сертификат не подразумеваются.",
+       "assumption": "Выбор семейств и вендоров — допущение профиля, не доказательство пригодности."
+      },
+      {
+       "fields": [
+        "vendor"
+       ],
+       "terms": [
+        "Лаборатория Касперского",
+        "Kaspersky",
+        "Доктор Веб",
+        "Dr.Web",
+        "Киберпротект"
+       ],
+       "reason": "Синтетическое предпочтение профиля: вендор из поля vendor каталога; страна, реестр и сертификат не подразумеваются.",
+       "assumption": "Предпочтение вендоров ИБ и резервного копирования — допущение демонстрационного профиля; не доказательство сертификации или совместимости."
+      },
+      {
+       "flag": "russian_register",
+       "reason": "Синтетическое предпочтение реестра: запись из параметров выбранного SKU каталога или отдельного свидетельства кандидата.",
+       "assumption": "Предпочтение — допущение; факт берётся из Номер записи в реестре отечественного ПО выбранного SKU или russian_register с source и value: true; актуальность проверяется отдельно."
+      },
+      {
+       "flag": "fstec_certified",
+       "reason": "Синтетическое предпочтение ФСТЭК: параметр выбранного SKU каталога или отдельное свидетельство; область и актуальность проверяются отдельно.",
+       "assumption": "Предпочтение — допущение; факт берётся из Сертификаты и стандарты выбранного SKU (ФСТЭК) или fstec_certified с source и value: true."
+      }
+     ]
+    },
+    "smb": {
+     "id": "smb",
+     "label": "Малый бизнес (синтетика)",
+     "description": "Синтетический B2B-профиль: 5–25 пользователей, ограниченный бюджет, простые лицензии.",
+     "synthetic": true,
+     "defaults": {
+      "users": {
+       "value": 10,
+       "assumption": "10 пользователей — демонстрационное допущение внутри диапазона 5–25, не история клиента."
+      }
+     },
+     "preferences": [
+      {
+       "fields": [
+        "name",
+        "title",
+        "edition"
+       ],
+       "terms": [
+        "Small Office",
+        "Small Business",
+        "малый бизнес",
+        "малый офис",
+        "для малого бизнеса"
+       ],
+       "reason": "Синтетический профиль малого бизнеса предпочитает явно обозначенные небольшие офисные лицензии.",
+       "assumption": "Название лицензии — сигнал предпочтения, не проверка функций или стоимости."
+      },
+      {
+       "seats": [
+        5,
+        25
+       ],
+       "reason": "Синтетический профиль малого бизнеса предпочитает указанную ёмкость 5–25 пользователей.",
+       "assumption": "Диапазон — допущение; ёмкость берётся только из users кандидата или выбранного SKU."
+      },
+      {
+       "price": "lower",
+       "reason": "Синтетическое предпочтение малого бизнеса учитывает указанную цену предложения.",
+       "assumption": "Предпочтение цены не доказывает эквивалентность лицензий; неизвестная цена не равна нулю."
+      }
+     ]
+    },
+    "enterprise": {
+     "id": "enterprise",
+     "label": "Крупная компания (синтетика)",
+     "description": "Синтетический B2B-профиль: много пользователей, серверные и корпоративные редакции, поддержка.",
+     "synthetic": true,
+     "defaults": {
+      "users": {
+       "value": 250,
+       "assumption": "250 пользователей — демонстрационное допущение, не размер реального клиента."
+      }
+     },
+     "preferences": [
+      {
+       "fields": [
+        "name",
+        "title",
+        "edition"
+       ],
+       "terms": [
+        "Enterprise",
+        "Corporate",
+        "Server",
+        "корпоративный",
+        "корпоративная",
+        "серверный",
+        "серверная",
+        "поддержка",
+        "support"
+       ],
+       "reason": "Синтетический профиль крупной компании предпочитает корпоративную редакцию, сервер или поддержку.",
+       "assumption": "Название — сигнал предпочтения, не доказательство масштаба или совместимости."
+      },
+      {
+       "seats": [
+        100,
+        1000000
+       ],
+       "reason": "Синтетический профиль крупной компании предпочитает указанную ёмкость от 100 пользователей.",
+       "assumption": "Порог — демонстрационное допущение; ёмкость не заменяет явный запрос."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "post": {
+    "q": ""
+   },
+   "status": 200,
+   "body": {
+    "query": "",
+    "profile": null,
+    "cards": [],
+    "bundle": [],
+    "clarifying_questions": [],
+    "trace": {
+     "understood": {
+      "query": "",
+      "intent": "nonsense",
+      "kind": null,
+      "category": null,
+      "vendors_include": [],
+      "vendors_exclude": [],
+      "family": null,
+      "edition": null,
+      "version": null,
+      "constraints": {
+       "users": null,
+       "devices": null,
+       "duration_months": null,
+       "os": null,
+       "license_type": null,
+       "budget_rub": null
+      },
+      "segment": null,
+      "search_queries": [],
+      "source": "rules",
+      "confidence": 0.0
+     },
+     "fast_path": true,
+     "rounds": 0,
+     "tool_calls": [],
+     "rejected": [],
+     "llm_calls": 0,
+     "prompt_tokens": 0,
+     "completion_tokens": 0,
+     "cost_rub": 0.0,
+     "cache_hits": 0,
+     "latency_ms": 10.689167000236921,
+     "notes": [
+      "Быстрый путь: правила уверенно узнали товар, LLM не вызывалась.",
+      "Запрос не похож на товар, категорию или задачу: карточки не подставлены.",
+      "Уточните запрос: назовите товар, категорию или задачу, например «антивирус для Astra Linux на 10 ПК» или «Kaspersky Small Office Security».",
+      "Режим провайдера: правила / offline.",
+      "Стоимость в trace.cost_rub — инкрементальная стоимость вызовов по настроенному тарифу, не фактический счёт. Кэш/replay = 0 ₽ даже с токенами; это не означает бесплатный live inference."
+     ]
+    }
+   }
+  },
+  {
+   "post": {
+    "q": "антивирус",
+    "answers": {
+     "users": -1
+    }
+   },
+   "status": 422,
+   "body": {
+    "detail": "users: expected a positive integer"
+   }
+  },
+  {
+   "post": {
+    "q": "антивирус",
+    "answers": {
+     "users": "no"
+    }
+   },
+   "status": 422,
+   "body": {
+    "detail": "users: expected a positive integer"
+   }
+  },
+  {
+   "post": {
+    "q": "антивирус",
+    "unexpected": 1
+   },
+   "status": 422,
+   "body": {
+    "detail": [
+     {
+      "type": "extra_forbidden",
+      "loc": [
+       "body",
+       "unexpected"
+      ],
+      "msg": "Extra inputs are not permitted",
+      "input": 1
+     }
+    ]
+   }
+  }
+ ],
+ "server_reaped": true,
+ "listener_connect_errno": 61
+}

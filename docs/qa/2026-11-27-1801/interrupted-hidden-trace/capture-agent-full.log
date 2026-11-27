@@ -1,0 +1,25 @@
+Timeout (0:00:45)!
+Thread 0x00000001fa06e180 (most recent call first):
+  File "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1689-e2-a1/docs/qa/2026-11-27-1801/capture_agent.py", line 89 in main
+  File "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1689-e2-a1/docs/qa/2026-11-27-1801/capture_agent.py", line 289 in <module>
+capture landing
+capture empty-submit
+Traceback (most recent call last):
+  File "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1689-e2-a1/docs/qa/2026-11-27-1801/capture_agent.py", line 289, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1689-e2-a1/docs/qa/2026-11-27-1801/capture_agent.py", line 168, in main
+    run = {"mode": "search", "query": query[:60], "http_status": status} | state()
+                                                                           ~~~~~^^
+  File "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1689-e2-a1/docs/qa/2026-11-27-1801/capture_agent.py", line 131, in state
+    "understood": json.loads(page.locator("#understood").inner_text()),
+                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/__init__.py", line 371, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/decoder.py", line 358, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0_1/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/decoder.py", line 376, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)

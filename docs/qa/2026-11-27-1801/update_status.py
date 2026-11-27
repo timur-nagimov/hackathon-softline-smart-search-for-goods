@@ -184,6 +184,47 @@ overrides["AC-15"] = (
 )
 bench = json.loads((HERE / "full-bench.json").read_text())
 suggest_p95 = bench["suggest"]["p95_ms"]
+agent_metrics = json.loads((HERE / "agent-metrics.json").read_text())
+targets = agent_metrics["target_status"]
+agent_test = agent_metrics["datasets"]["main"]["splits"]["test"]["systems"]["agent"]["quality"]
+agent_challenge = agent_metrics["datasets"]["challenge"]["splits"]["test"]["systems"]
+agent_challenge_intent = agent_challenge["agent"]["quality"]["intent_accuracy"]
+overrides["AC-14"] = (
+    "working"
+    if all(
+        targets[name]["status"] == "pass"
+        for name in (
+            "main_test_agent_hit_at_1",
+            "main_test_agent_recall_at_4",
+            "main_test_rules_hit_at_1",
+            "main_test_rules_recall_at_4",
+        )
+    )
+    else "broken",
+    quality_note + f" Agent/offline Hit@1={agent_test['hit_at_1']:.6f}, "
+    f"Recall@4={agent_test['recall_at_4']:.6f}; both paths are now served. T-1696 owns the gap.",
+)
+overrides["AC-15"] = (
+    "working" if min(challenge["intent_accuracy"], agent_challenge_intent) >= 0.9 else "broken",
+    f"L: challenge intent rules={challenge['intent_accuracy']:.6f}, "
+    f"agent/offline={agent_challenge_intent:.6f}; target 0.90. T-1626/T-1691.",
+)
+unsuitable = targets["b2b_test_agent_unsuitable_zero"]["value"]
+overrides["AC-16"] = (
+    "broken",
+    f"L: 60 frozen B2B queries; test agent unsuitable cards={unsuitable}, target 0. "
+    "Agent-versus-rules comparison and label-coverage bounds are in agent-metrics.md/json; "
+    "no superiority claim where indeterminate (T-1696/T-1697).",
+)
+fast = targets["agent_fast_path_max_ms"]["value"]
+agent_p95 = targets["agent_agent_path_p95_ms"]["value"]
+overrides["AC-17"] = (
+    "working"
+    if fast is not None and agent_p95 is not None and fast < 1000 and agent_p95 < 4000
+    else "broken",
+    f"L: agent fast-path max={fast}ms (<1000), agent-path p95={agent_p95}ms (<4000). "
+    "Warm measured values on a loaded shared runner; T-1698/T-1631.",
+)
 
 rows = []
 for requirement, previous_status in inventory:
@@ -218,8 +259,11 @@ for requirement, previous_status in inventory:
             "is still absent (T-1647/T-1699)."
         )
     elif requirement.startswith("F9.2"):
-        status = "working"
-        detail = "A/P: confident product fast path; no key/provider error/replay miss uses rules."
+        status = "broken"
+        detail = (
+            "A/P: fast path and error/no-key/replay-miss fallback work. L: the served "
+            "agent's main-test quality still loses to core rules, covered by T-1696."
+        )
     elif requirement.startswith("F9.3"):
         status = "broken"
         detail = (

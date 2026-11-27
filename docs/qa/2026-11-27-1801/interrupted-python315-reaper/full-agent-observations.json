@@ -1,0 +1,651 @@
+{
+ "checked_head": "8875f9908b902af6c6cee67bce3fa080fae7ce5b",
+ "entry_point": "bash scripts/demo.sh",
+ "llm": "none (SEARCH_LLM_* unset)",
+ "screenshots": [
+  {
+   "file": "full-agent-01-landing.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "6d2dbae22e2556ebee61f58e14e2f718919d91b065b788e96e914fbcb2bd889f",
+   "profiles": [
+    "Без профиля",
+    "Госсектор / импортозамещение (синтетика)",
+    "Малый бизнес (синтетика)",
+    "Крупная компания (синтетика)"
+   ]
+  },
+  {
+   "file": "full-agent-02-empty-submit.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "2e7c847bdafe08c87270cda2f7554c7b084cecf30e05cda26406706bed9b80f9",
+   "status": "Введите товар или опишите задачу."
+  },
+  {
+   "file": "full-agent-03-search-офис-до-1000-рублей.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "81af6815e160017d9dfffd8b18fd11f61131e4e420f2cd55a113f604ffa947c8",
+   "query": "офис до 1000 рублей"
+  },
+  {
+   "file": "full-agent-04-search-сервер-до-1-рубля.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "6bca6938f826f9e4cd02f467b343f11f9c2f105051e0d1fef489fbb6e6d65a15",
+   "query": "сервер до 1 рубля"
+  },
+  {
+   "file": "full-agent-05-search-zoom.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "47d2e74c866c1096228a55dce9625a9bd04956a579d503a9b655b0e24675d3d3",
+   "query": "Zoom"
+  },
+  {
+   "file": "full-agent-06-search-электронная-подпись-для.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "a5871d7ff438a8b07f28d843aa0e8ab139d6dcc52772d1302505e92f1d65187f",
+   "query": "электронная подпись для ИП"
+  },
+  {
+   "file": "full-agent-07-search-notion-enterprise.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "dfb98eee0c0f9e6b692bd3d197ed47b312abd119983493c9348da3fa3b7598a3",
+   "query": "Notion Enterprise"
+  },
+  {
+   "file": "full-agent-08-search-notion-enterprise-на-сер.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "57c40b41e782c1cbd1f5854e5c6ec8eb8629cdbd1578d4c9c2a4c36264d4b179",
+   "query": "Notion Enterprise на сервере"
+  },
+  {
+   "file": "full-agent-09-search-нужно-защитить-10-пк-на.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "3763a183da08833972c210bc7bf1f2f31637b292b0dfb8118324e6992e40cea4",
+   "query": "нужно защитить 10 ПК на Astra Linux"
+  },
+  {
+   "file": "full-agent-10-search-офис-на-10-человек-на-ли.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "ce118f815b5063aea54a37f5f31024ccb746599e20768540b2a34b9348f69ff2",
+   "query": "офис на 10 человек на линуксе"
+  },
+  {
+   "file": "full-agent-11-search-kaspersky-или-dr-web-для.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "815e50b91af4c214ca1a61bf5f8d4518dcdba14d59e726057285072a72f5aace",
+   "query": "kaspersky или dr.web для 50 пользователей"
+  },
+  {
+   "file": "full-agent-12-search-межсетевой-экран-для-фил.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "5227683b0bb5e391a8154c22f4909768dcc22449e624f979a7e542e3052cd97d",
+   "query": "межсетевой экран для филиала"
+  }
+ ],
+ "runs": [
+  {
+   "mode": "search",
+   "query": "офис до 1000 рублей",
+   "http_status": 200,
+   "understood": {
+    "query": "офис до 1000 рублей",
+    "intent": "category",
+    "kind": "software",
+    "category": "офисный пакет",
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": 1000
+    },
+    "segment": null,
+    "search_queries": [
+     "офис"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   },
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Аналог",
+     "title": "«Р7-Офис» для высших образовательных учреждений",
+     "checks": [
+      "Бюджет: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "«Р7-Офис» для юридических лиц",
+     "checks": [
+      "Бюджет: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Р7-Офис. Для бизнеса",
+     "checks": [
+      "Бюджет: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "МойОфис Стандартный 3",
+     "checks": [
+      "Бюджет: подтверждено"
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [],
+   "trace": "",
+   "rejected": 5
+  },
+  {
+   "mode": "search",
+   "query": "сервер до 1 рубля",
+   "http_status": 200,
+   "understood": {
+    "query": "сервер до 1 рубля",
+    "intent": "category",
+    "kind": "hardware",
+    "category": "сервер",
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": 1
+    },
+    "segment": null,
+    "search_queries": [
+     "сервер"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   },
+   "status": "Подборка готова: 0 семейств.",
+   "cards": [],
+   "bundle": [],
+   "questions": [],
+   "trace": "",
+   "rejected": 12
+  },
+  {
+   "mode": "search",
+   "query": "Zoom",
+   "http_status": 200,
+   "understood": {
+    "query": "Zoom",
+    "intent": "task",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "Zoom"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.2
+   },
+   "status": "Подборка готова: 2 семейств.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "Dart PowerWEB Zoom for ASP.NET",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Гарнитура Logitech Zone WIRED, цвет черный",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [],
+   "trace": "",
+   "rejected": 10
+  },
+  {
+   "mode": "search",
+   "query": "электронная подпись для ИП",
+   "http_status": 200,
+   "understood": {
+    "query": "электронная подпись для ИП",
+    "intent": "task",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "электронная подпись для ИП"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.2
+   },
+   "status": "Подборка готова: 2 семейств.",
+   "cards": [
+    {
+     "role": "Допродажа",
+     "title": "Программа КриптоПро CSP 5.0",
+     "checks": [
+      "Версия: подтверждено",
+      "Тип лицензии: подтверждено"
+     ]
+    },
+    {
+     "role": "Допродажа",
+     "title": "Рутокен ЭЦП (Rutoken)",
+     "checks": [
+      "Тип лицензии: подтверждено"
+     ]
+    }
+   ],
+   "bundle": [
+    "Программа КриптоПро CSP 5.0",
+    "Рутокен ЭЦП (Rutoken)"
+   ],
+   "questions": [],
+   "trace": "",
+   "rejected": 12
+  },
+  {
+   "mode": "search",
+   "query": "Notion Enterprise",
+   "http_status": 200,
+   "understood": {
+    "query": "Notion Enterprise",
+    "intent": "task",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "Notion Enterprise"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.2
+   },
+   "status": "Подборка готова: 0 семейств.",
+   "cards": [],
+   "bundle": [],
+   "questions": [],
+   "trace": "",
+   "rejected": 12
+  },
+  {
+   "mode": "search",
+   "query": "Notion Enterprise на сервере",
+   "http_status": 200,
+   "understood": {
+    "query": "Notion Enterprise на сервере",
+    "intent": "category",
+    "kind": "hardware",
+    "category": "сервер",
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "Notion Enterprise на сервере"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   },
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "Сервер INFERIT RS108 R1G2D24/2x4216/2x16GB/2x240GB/9361-8i/2x800W",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Точное",
+     "title": "Сервер INFERIT RS108 R1G3D32/2x4314/2x16GB/2x1TB/9361-8i/4x1GbE/2x1200W",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Сервер INFERIT RS110 R1G2D24/2x4216/4x32GB/2x960GB/6x1.8ТB/9361-8i/2x800W",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Rack-сервер DEPO Storm 3470U1A",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [],
+   "trace": "",
+   "rejected": 18
+  },
+  {
+   "mode": "search",
+   "query": "нужно защитить 10 ПК на Astra Linux",
+   "http_status": 200,
+   "understood": {
+    "query": "нужно защитить 10 ПК на Astra Linux",
+    "intent": "task",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": 10,
+     "duration_months": null,
+     "os": "Astra Linux",
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "нужно защитить 10 ПК на Astra Linux"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.3
+   },
+   "status": "Подборка готова: 3 семейств.",
+   "cards": [
+    {
+     "role": "Допродажа",
+     "title": "Astra Linux Special Edition",
+     "checks": [
+      "Устройства: нужно проверить",
+      "ОС: подтверждено",
+      "Редакция: подтверждено",
+      "Тип лицензии: подтверждено"
+     ]
+    },
+    {
+     "role": "Допродажа",
+     "title": "Программа КриптоПро CSP 5.0",
+     "checks": [
+      "Устройства: нужно проверить",
+      "ОС: подтверждено",
+      "Версия: подтверждено",
+      "Тип лицензии: подтверждено"
+     ]
+    },
+    {
+     "role": "Допродажа",
+     "title": "RuDesktop",
+     "checks": [
+      "Устройства: нужно проверить",
+      "ОС: нужно проверить",
+      "Тип лицензии: нужно проверить"
+     ]
+    }
+   ],
+   "bundle": [
+    "Astra Linux Special Edition",
+    "Программа КриптоПро CSP 5.0",
+    "RuDesktop"
+   ],
+   "questions": [],
+   "trace": "",
+   "rejected": 12
+  },
+  {
+   "mode": "search",
+   "query": "офис на 10 человек на линуксе",
+   "http_status": 200,
+   "understood": {
+    "query": "офис на 10 человек на линуксе",
+    "intent": "task",
+    "kind": "software",
+    "category": "офисный пакет",
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": 10,
+     "devices": null,
+     "duration_months": null,
+     "os": "Linux",
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "офис на 10 человек на линуксе"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   },
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Аналог",
+     "title": "«Р7-Офис» для высших образовательных учреждений",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "«Р7-Офис» для юридических лиц",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "МойОфис Стандартный 3",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "МойОфис Стандартный. Сертифицированный",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    }
+   ],
+   "bundle": [
+    "Astra Linux Special Edition",
+    "Программа КриптоПро CSP 5.0",
+    "RuDesktop"
+   ],
+   "questions": [],
+   "trace": "",
+   "rejected": 1
+  },
+  {
+   "mode": "search",
+   "query": "kaspersky или dr.web для 50 пользователей",
+   "http_status": 200,
+   "understood": {
+    "query": "kaspersky или dr.web для 50 пользователей",
+    "intent": "task",
+    "kind": null,
+    "category": null,
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": 50,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "kaspersky или dr.web для 50 пользователей"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.2
+   },
+   "status": "Подборка готова: 0 семейств.",
+   "cards": [],
+   "bundle": [],
+   "questions": [],
+   "trace": "",
+   "rejected": 12
+  },
+  {
+   "mode": "search",
+   "query": "межсетевой экран для филиала",
+   "http_status": 200,
+   "understood": {
+    "query": "межсетевой экран для филиала",
+    "intent": "category",
+    "kind": "software",
+    "category": "firewalls",
+    "vendors_include": [],
+    "vendors_exclude": [],
+    "family": null,
+    "edition": null,
+    "version": null,
+    "constraints": {
+     "users": null,
+     "devices": null,
+     "duration_months": null,
+     "os": null,
+     "license_type": null,
+     "budget_rub": null
+    },
+    "segment": null,
+    "search_queries": [
+     "межсетевой экран для филиала"
+    ],
+    "source": "rules_fallback",
+    "confidence": 0.5
+   },
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Аналог",
+     "title": "Межсетевой экран ИКС",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "UserGate NGFW",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Ideco NGFW Novum",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Smoothwall Advanced Firewall Software Appliance",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [],
+   "trace": "",
+   "rejected": 8
+  }
+ ],
+ "page_errors": []
+}

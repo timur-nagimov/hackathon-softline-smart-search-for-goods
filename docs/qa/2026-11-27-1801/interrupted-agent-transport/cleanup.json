@@ -1,0 +1,5 @@
+{
+  "port": 50801,
+  "listener_connect_errno": 61,
+  "reason": "Capture RPC stopped advancing; independent HTTP and fresh-browser recipe skip completed. Explicitly closed own capture/driver/demo; partial 30 screenshots retained."
+}

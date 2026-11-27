@@ -18,8 +18,8 @@ are not full-catalogue quality or speed measurements.
 1. `bash scripts/install.sh`, then `bash scripts/demo.sh --smoke`.
 2. Build the README fixture: `uv run --offline --no-sync python -m search.build tests/fixtures/feed_sample.xml`.
 3. Install the QA-only browser in ignored local storage:
-   `PLAYWRIGHT_BROWSERS_PATH=data/browser uv run --offline --no-sync --with playwright==1.65.2 python -m playwright install chromium --only-shell`.
-4. Run `uv run --offline --no-sync --with playwright==1.65.2 python docs/qa/2026-11-27-1801/capture_walk.py fixture`.
+   `PLAYWRIGHT_BROWSERS_PATH=data/browser uv run --offline --no-project --python /opt/homebrew/bin/python3.13 --with playwright==1.65.2 python -m playwright install chromium --only-shell`.
+4. Run `uv run --offline --no-project --python /opt/homebrew/bin/python3.13 --with playwright==1.65.2 python docs/qa/2026-11-27-1801/capture_walk.py fixture`.
 5. Run `capture_agent.py fixture`, `capture_agent.py replay` and `capture_agent.py events`
    with the same Python/Playwright prefix. `events` configures the deliberately
    mock-labelled `audit-events.jsonl`; it does not represent customer demand.
@@ -72,3 +72,12 @@ tests failed, three upstream warnings, 626.60 seconds. All failures are T-1702.
 The task now depends on T-1702. After committing the completed audit, the required
 next step is to declare blocked pending that merge, then resume, merge main,
 recheck affected flows/rows, run the full check and submit.
+
+The final agent browser harness uses installed Python 3.13.4. The product still
+launches through scripts/demo.sh and the locked project environment. The earlier
+Python 3.15 capture traceback identifies asyncio child reaping blocked in waitpid;
+its checkpointed partial attempt is in interrupted-python315-reaper/. A separate
+hidden-trace reader error is in interrupted-hidden-trace/ and is not a product
+defect. Browser-only retries briefly overlap read-only report evaluation; observed
+RSS was 1.62GB for the product plus 1.78GB for the evaluator, below the heavy-job
+threshold. Latencies are reported as shared-load measurements.

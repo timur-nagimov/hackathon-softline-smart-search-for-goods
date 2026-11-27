@@ -68,7 +68,7 @@ def main():
     report = {
         "checked_head": head,
         "entry_point": "bash scripts/demo.sh",
-        "llm": "none (SEARCH_LLM_* unset)",
+        "llm": env.get("SEARCH_LLM_PROVIDER", "none"),
         "screenshots": [],
         "runs": [],
         "page_errors": [],
@@ -108,6 +108,7 @@ def main():
             )
 
             def capture(label, **extra):
+                faulthandler.dump_traceback_later(45, repeat=True)
                 print("capture " + label, flush=True)
                 filename = f"{prefix}-agent-{len(report['screenshots']) + 1:02d}-{label}.jpg"
                 page.screenshot(path=str(HERE / filename), full_page=True, type="jpeg", quality=55)
@@ -128,7 +129,7 @@ def main():
 
             def state():
                 return {
-                    "understood": json.loads(page.locator("#understood").inner_text()),
+                    "understood": json.loads(page.locator("#understood").text_content()),
                     "status": page.locator("#status").inner_text(),
                     "cards": [
                         {
@@ -263,6 +264,7 @@ def main():
         os.killpg(server.pid, signal.SIGTERM)
         server.wait(timeout=30)
         log.close()
+        faulthandler.cancel_dump_traceback_later()
         report["server_reaped"] = server.poll() is not None
         with socket.socket() as probe:
             report["listener_connect_errno"] = probe.connect_ex(("127.0.0.1", port))

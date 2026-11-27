@@ -23,7 +23,17 @@ while True:
     time.sleep(1)
 
 base = ["uv", "run", "--offline", "--no-sync"]
-browser = base + ["--with", "playwright==1.65.2", "python"]
+browser = [
+    "uv",
+    "run",
+    "--offline",
+    "--no-project",
+    "--python",
+    "/opt/homebrew/bin/python3.13",
+    "--with",
+    "playwright==1.65.2",
+    "python",
+]
 commands = [
     ("reports", ["bash", str(HERE / "reports.sh")]),
     ("capture-reports", browser + [str(HERE / "capture_reports.py")]),

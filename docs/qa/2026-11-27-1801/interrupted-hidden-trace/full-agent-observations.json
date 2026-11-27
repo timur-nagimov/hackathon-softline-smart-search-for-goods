@@ -1,0 +1,30 @@
+{
+ "checked_head": "f7ddd5016027caf2fbe45a2f8e3b673352788f3f",
+ "entry_point": "bash scripts/demo.sh",
+ "llm": "none (SEARCH_LLM_* unset)",
+ "screenshots": [
+  {
+   "file": "full-agent-01-landing.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "6d2dbae22e2556ebee61f58e14e2f718919d91b065b788e96e914fbcb2bd889f",
+   "profiles": [
+    "Без профиля",
+    "Госсектор / импортозамещение (синтетика)",
+    "Малый бизнес (синтетика)",
+    "Крупная компания (синтетика)"
+   ]
+  },
+  {
+   "file": "full-agent-02-empty-submit.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "2e7c847bdafe08c87270cda2f7554c7b084cecf30e05cda26406706bed9b80f9",
+   "status": "Введите товар или опишите задачу."
+  }
+ ],
+ "runs": [],
+ "page_errors": [],
+ "server_reaped": true,
+ "listener_connect_errno": 61
+}

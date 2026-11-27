@@ -5,11 +5,11 @@
   "screenshots": [
     {
       "file": "office2019-diagnostic.jpg",
-      "sha256": "862414758cbffdc708a7468f82655a3440153ce8d7bfb7ba0c3e16da732e932d",
-      "horizontal_overflow": false
+      "sha256": "862414758cbffdc708a7468f82655a3440153ce8d7bfb7ba0c3e16da732e932d"
     }
   ],
   "page_errors": [],
-  "checked_head": "5bdc599d259f41b15d35c26a9e1d741c63155ed5",
-  "server_scope": "Borrowed own first-attempt demo; its final port-closed verification is interrupted-single-process/cleanup.json"
+  "server_scope": "Borrowed own first-attempt demo; its final port-closed verification is interrupted-single-process/cleanup.json",
+  "manifest_generated_head": "5bdc599d259f41b15d35c26a9e1d741c63155ed5",
+  "product_code_commit": "56b558fe"
 }

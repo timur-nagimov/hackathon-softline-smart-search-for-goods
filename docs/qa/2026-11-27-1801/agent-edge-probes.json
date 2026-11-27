@@ -1,0 +1,700 @@
+[
+  {
+    "url": "http://127.0.0.1:50801/agent/clarify",
+    "status": 200,
+    "wall_seconds": 3.214904584005126,
+    "body": {
+      "query": "рецепт торта",
+      "profile": null,
+      "cards": [
+        {
+          "product_key": "group:40213",
+          "role": "analog",
+          "title": "Кулинарные рецепты",
+          "selected_sku": "473873",
+          "price": "4270",
+          "url": "https://store.softline.ru/prostoy-soft/-473873/",
+          "reasons": [
+            "Альтернатива: проверьте пригодность для вашей задачи."
+          ],
+          "checks": {}
+        }
+      ],
+      "bundle": [],
+      "clarifying_questions": [
+        {
+          "id": "os",
+          "text": "Для какой операционной системы нужно решение?",
+          "options": [
+            "Windows",
+            "Astra Linux",
+            "РЕД ОС",
+            "Альт"
+          ]
+        },
+        {
+          "id": "users",
+          "text": "Сколько пользователей нужно обеспечить лицензиями?",
+          "options": [
+            "5",
+            "10",
+            "25",
+            "50",
+            "100"
+          ]
+        }
+      ],
+      "trace": {
+        "understood": {
+          "query": "рецепт торта",
+          "intent": "task",
+          "kind": null,
+          "category": null,
+          "vendors_include": [],
+          "vendors_exclude": [],
+          "family": null,
+          "edition": null,
+          "version": null,
+          "constraints": {
+            "users": null,
+            "devices": null,
+            "duration_months": null,
+            "os": null,
+            "license_type": null,
+            "budget_rub": null
+          },
+          "segment": null,
+          "search_queries": [
+            "рецепт торта"
+          ],
+          "source": "rules_fallback",
+          "confidence": 0.2
+        },
+        "fast_path": false,
+        "rounds": 3,
+        "tool_calls": [
+          {
+            "tool": "search_catalog",
+            "args": {
+              "query": "рецепт торта",
+              "filters": {},
+              "limit": 12
+            },
+            "result_count": 12,
+            "latency_ms": 917.7828329993645
+          },
+          {
+            "tool": "verify",
+            "args": {
+              "candidates": 12,
+              "judge": false
+            },
+            "result_count": 0,
+            "latency_ms": 0.2313330041943118
+          },
+          {
+            "tool": "build_bundle",
+            "args": {
+              "anchor_keys": [],
+              "limit": 5
+            },
+            "result_count": 0,
+            "latency_ms": 237.09374999452848
+          },
+          {
+            "tool": "search_catalog",
+            "args": {
+              "query": "рецепт",
+              "filters": {},
+              "limit": 12
+            },
+            "result_count": 12,
+            "latency_ms": 1076.4581660041586
+          },
+          {
+            "tool": "verify",
+            "args": {
+              "candidates": 13,
+              "judge": false
+            },
+            "result_count": 1,
+            "latency_ms": 0.6200839998200536
+          },
+          {
+            "tool": "find_analogs",
+            "args": {
+              "product_key": "group:40213",
+              "limit": 4
+            },
+            "result_count": 0,
+            "latency_ms": 282.2771249921061
+          },
+          {
+            "tool": "cross_sell",
+            "args": {
+              "product_keys": [
+                "group:40213"
+              ],
+              "limit": 4
+            },
+            "result_count": 0,
+            "latency_ms": 178.80670800514054
+          }
+        ],
+        "rejected": [
+          {
+            "product_key": "group:100419",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:100420",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:100421",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:100422",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:103",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:103737",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:103866",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:103944",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:103956",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:105815",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:107103",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:107118",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          }
+        ],
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cost_rub": 0.0,
+        "cache_hits": 0,
+        "latency_ms": 3179.9141250085086,
+        "notes": [
+          "LLM не подключена: запрос разобран правилами",
+          "Готовый комплект под эту задачу не собран: нет подходящего шаблона.",
+          "Раунд 2: найдено меньше 4 разных семейств, расширенные запросы ['рецепт'] (новых кандидатов: 1).",
+          "Раунд 3: найдено меньше 4 разных семейств, аналоги прошедших проверку; допродажа к прошедшим проверку (новых кандидатов: 0).",
+          "Режим провайдера: правила / offline.",
+          "Стоимость в trace.cost_rub — инкрементальная стоимость вызовов по настроенному тарифу, не фактический счёт. Кэш/replay = 0 ₽ даже с токенами; это не означает бесплатный live inference."
+        ]
+      }
+    }
+  },
+  {
+    "url": "http://127.0.0.1:50801/agent/clarify",
+    "status": 200,
+    "wall_seconds": 2.971218749997206,
+    "body": {
+      "query": "рецепт торта",
+      "profile": null,
+      "cards": [
+        {
+          "product_key": "group:40213",
+          "role": "analog",
+          "title": "Кулинарные рецепты",
+          "selected_sku": "473873",
+          "price": "4270",
+          "url": "https://store.softline.ru/prostoy-soft/-473873/",
+          "reasons": [
+            "Альтернатива: проверьте пригодность для вашей задачи."
+          ],
+          "checks": {}
+        }
+      ],
+      "bundle": [],
+      "clarifying_questions": [],
+      "trace": {
+        "understood": {
+          "query": "рецепт торта",
+          "intent": "task",
+          "kind": null,
+          "category": null,
+          "vendors_include": [],
+          "vendors_exclude": [],
+          "family": null,
+          "edition": null,
+          "version": null,
+          "constraints": {
+            "users": null,
+            "devices": null,
+            "duration_months": null,
+            "os": null,
+            "license_type": null,
+            "budget_rub": null
+          },
+          "segment": null,
+          "search_queries": [
+            "рецепт торта"
+          ],
+          "source": "rules_fallback",
+          "confidence": 0.2
+        },
+        "fast_path": false,
+        "rounds": 3,
+        "tool_calls": [
+          {
+            "tool": "search_catalog",
+            "args": {
+              "query": "рецепт торта",
+              "filters": {},
+              "limit": 12
+            },
+            "result_count": 12,
+            "latency_ms": 1094.7196670022095
+          },
+          {
+            "tool": "verify",
+            "args": {
+              "candidates": 12,
+              "judge": false
+            },
+            "result_count": 0,
+            "latency_ms": 0.2683750062715262
+          },
+          {
+            "tool": "build_bundle",
+            "args": {
+              "anchor_keys": [],
+              "limit": 5
+            },
+            "result_count": 0,
+            "latency_ms": 378.8825829979032
+          },
+          {
+            "tool": "search_catalog",
+            "args": {
+              "query": "рецепт",
+              "filters": {},
+              "limit": 12
+            },
+            "result_count": 12,
+            "latency_ms": 712.3483330069575
+          },
+          {
+            "tool": "verify",
+            "args": {
+              "candidates": 13,
+              "judge": false
+            },
+            "result_count": 1,
+            "latency_ms": 0.22970799182076007
+          },
+          {
+            "tool": "find_analogs",
+            "args": {
+              "product_key": "group:40213",
+              "limit": 4
+            },
+            "result_count": 0,
+            "latency_ms": 176.9181250128895
+          },
+          {
+            "tool": "cross_sell",
+            "args": {
+              "product_keys": [
+                "group:40213"
+              ],
+              "limit": 4
+            },
+            "result_count": 0,
+            "latency_ms": 191.50074999197386
+          }
+        ],
+        "rejected": [
+          {
+            "product_key": "group:100419",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:100420",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:100421",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:100422",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:103",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:103737",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:103866",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:103944",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:103956",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:105815",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:107103",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:107118",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          }
+        ],
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cost_rub": 0.0,
+        "cache_hits": 0,
+        "latency_ms": 2967.028582992498,
+        "notes": [
+          "LLM не подключена: запрос разобран правилами",
+          "Готовый комплект под эту задачу не собран: нет подходящего шаблона.",
+          "Раунд 2: найдено меньше 4 разных семейств, расширенные запросы ['рецепт'] (новых кандидатов: 1).",
+          "Раунд 3: найдено меньше 4 разных семейств, аналоги прошедших проверку; допродажа к прошедшим проверку (новых кандидатов: 0).",
+          "Режим провайдера: правила / offline.",
+          "Стоимость в trace.cost_rub — инкрементальная стоимость вызовов по настроенному тарифу, не фактический счёт. Кэш/replay = 0 ₽ даже с токенами; это не означает бесплатный live inference."
+        ]
+      }
+    }
+  },
+  {
+    "url": "http://127.0.0.1:50801/agent/search?q=%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F+%D0%BF%D0%BE%D0%B4%D0%BF%D0%B8%D1%81%D1%8C+%D0%B4%D0%BB%D1%8F+%D0%98%D0%9F",
+    "status": 200,
+    "wall_seconds": 4.327366209006868,
+    "body": {
+      "query": "электронная подпись для ИП",
+      "profile": null,
+      "cards": [
+        {
+          "product_key": "group:22268",
+          "role": "upsell",
+          "title": "Программа КриптоПро CSP 5.0",
+          "selected_sku": "411620",
+          "price": "1850",
+          "url": "https://store.softline.ru/kripto-pro/-411620/",
+          "reasons": [
+            "Может понадобиться для задачи; совместимость требует проверки.",
+            "Из готового комплекта: КриптоПро CSP выполняет роль криптопровайдера в процессе электронной подписи."
+          ],
+          "checks": {
+            "version": "match",
+            "license_type": "match"
+          }
+        },
+        {
+          "product_key": "group:37267",
+          "role": "upsell",
+          "title": "Рутокен ЭЦП (Rutoken)",
+          "selected_sku": "434393",
+          "price": "2185",
+          "url": "https://store.softline.ru/aktiv/-434393/",
+          "reasons": [
+            "Может понадобиться для задачи; совместимость требует проверки.",
+            "Из готового комплекта: Рутокен ЭЦП — кандидат для хранения ключей подписи рядом с криптопровайдером."
+          ],
+          "checks": {
+            "license_type": "match"
+          }
+        }
+      ],
+      "bundle": [
+        {
+          "product_key": "group:22268",
+          "title": "Программа КриптоПро CSP 5.0",
+          "role": "криптопровайдер",
+          "why_together": "КриптоПро CSP выполняет роль криптопровайдера в процессе электронной подписи.",
+          "source": "https://cryptopro.ru/products/csp",
+          "date": "2026-11-26",
+          "selected_sku": "411620",
+          "price": 1850,
+          "url": "https://store.softline.ru/kripto-pro/-411620/",
+          "badges": [],
+          "checks": {
+            "version": "match",
+            "license_type": "match"
+          },
+          "compatibility": "check_required",
+          "caveat": "Согласуйте версию CSP, ОС и права; семейство 5.0 содержит также исторические SKU 4.0. Совместимость выбранной конфигурации требует проверки.",
+          "compatibility_badge_eligible": false,
+          "template_id": "signing",
+          "template_title": "Электронная подпись — CSP и носитель ключа",
+          "applicability_limits": "Для подписи при отсутствии нужных прав и носителя. Сертификат подписи не включен автоматически; CSP не заменяет VPN.",
+          "section": "Может понадобиться для задачи"
+        },
+        {
+          "product_key": "group:37267",
+          "title": "Рутокен ЭЦП (Rutoken)",
+          "role": "носитель ключа",
+          "why_together": "Рутокен ЭЦП — кандидат для хранения ключей подписи рядом с криптопровайдером.",
+          "source": "https://cryptopro.ru/products/equipment/usbtokens/rutoken",
+          "date": "2026-11-26",
+          "selected_sku": "434393",
+          "price": 2185,
+          "url": "https://store.softline.ru/aktiv/-434393/",
+          "badges": [],
+          "checks": {
+            "license_type": "match"
+          },
+          "compatibility": "check_required",
+          "caveat": "Проверьте точную модель, драйвер, CSP и ОС. Покупка токена не означает наличие сертификата или лицензии CSP. Совместимость выбранной конфигурации требует проверки.",
+          "compatibility_badge_eligible": false,
+          "template_id": "signing",
+          "template_title": "Электронная подпись — CSP и носитель ключа",
+          "applicability_limits": "Для подписи при отсутствии нужных прав и носителя. Сертификат подписи не включен автоматически; CSP не заменяет VPN.",
+          "section": "Может понадобиться для задачи"
+        }
+      ],
+      "clarifying_questions": [],
+      "trace": {
+        "understood": {
+          "query": "электронная подпись для ИП",
+          "intent": "task",
+          "kind": null,
+          "category": null,
+          "vendors_include": [],
+          "vendors_exclude": [],
+          "family": null,
+          "edition": null,
+          "version": null,
+          "constraints": {
+            "users": null,
+            "devices": null,
+            "duration_months": null,
+            "os": null,
+            "license_type": null,
+            "budget_rub": null
+          },
+          "segment": null,
+          "search_queries": [
+            "электронная подпись для ИП"
+          ],
+          "source": "rules_fallback",
+          "confidence": 0.2
+        },
+        "fast_path": false,
+        "rounds": 2,
+        "tool_calls": [
+          {
+            "tool": "search_catalog",
+            "args": {
+              "query": "электронная подпись для ИП",
+              "filters": {},
+              "limit": 12
+            },
+            "result_count": 12,
+            "latency_ms": 897.3319580109091
+          },
+          {
+            "tool": "verify",
+            "args": {
+              "candidates": 12,
+              "judge": false
+            },
+            "result_count": 0,
+            "latency_ms": 0.41283300379291177
+          },
+          {
+            "tool": "build_bundle",
+            "args": {
+              "anchor_keys": [],
+              "limit": 5
+            },
+            "result_count": 2,
+            "latency_ms": 403.17529199819546
+          },
+          {
+            "tool": "get_product",
+            "args": {
+              "product_key": "group:22268"
+            },
+            "result_count": 1,
+            "latency_ms": 0.44070799776818603
+          },
+          {
+            "tool": "get_product",
+            "args": {
+              "product_key": "group:37267"
+            },
+            "result_count": 1,
+            "latency_ms": 0.09724999836180359
+          },
+          {
+            "tool": "verify",
+            "args": {
+              "candidates": 14,
+              "judge": false
+            },
+            "result_count": 2,
+            "latency_ms": 0.2348340058233589
+          },
+          {
+            "tool": "search_catalog",
+            "args": {
+              "query": "электронная подпись",
+              "filters": {},
+              "limit": 12
+            },
+            "result_count": 12,
+            "latency_ms": 1390.7786250056233
+          },
+          {
+            "tool": "find_analogs",
+            "args": {
+              "product_key": "group:22268",
+              "limit": 4
+            },
+            "result_count": 0,
+            "latency_ms": 483.6433749878779
+          },
+          {
+            "tool": "find_analogs",
+            "args": {
+              "product_key": "group:37267",
+              "limit": 4
+            },
+            "result_count": 0,
+            "latency_ms": 400.8944999950472
+          }
+        ],
+        "rejected": [
+          {
+            "product_key": "group:100419",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:100420",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:100421",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:100422",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:103",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:103737",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:103866",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:103944",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:103956",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:105815",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:107103",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          },
+          {
+            "product_key": "group:107118",
+            "reason_code": "irrelevant",
+            "reason": "Поиск не нашёл совпадения с запросом: товар показан только для заполнения."
+          }
+        ],
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cost_rub": 0.0,
+        "cache_hits": 0,
+        "latency_ms": 4322.10170799226,
+        "notes": [
+          "LLM не подключена: запрос разобран правилами",
+          "Готовый комплект: 2 поз. (криптопровайдер, носитель ключа); совместимость требует проверки.",
+          "Раунд 2: найдено меньше 4 разных семейств, расширенные запросы ['электронная подпись']; аналоги прошедших проверку (новых кандидатов: 0).",
+          "Бюджет 4 с исчерпан: следующий раунд не начат, показано найденное.",
+          "Режим провайдера: правила / offline.",
+          "Стоимость в trace.cost_rub — инкрементальная стоимость вызовов по настроенному тарифу, не фактический счёт. Кэш/replay = 0 ₽ даже с токенами; это не означает бесплатный live inference."
+        ]
+      }
+    }
+  }
+]

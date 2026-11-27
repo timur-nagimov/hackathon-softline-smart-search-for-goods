@@ -1,0 +1,40 @@
+Timeout (0:00:45)!
+Thread 0x00000001fa06e180 (most recent call first):
+  File "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1689-e2-a1/docs/qa/2026-11-27-1801/capture_agent.py", line 89 in main
+  File "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1689-e2-a1/docs/qa/2026-11-27-1801/capture_agent.py", line 291 in <module>
+capture landing
+capture empty-submit
+capture search-офис-до-1000-рублей
+capture search-сервер-до-1-рубля
+capture search-zoom
+capture search-электронная-подпись-для
+capture search-notion-enterprise
+capture search-notion-enterprise-на-сер
+capture search-нужно-защитить-10-пк-на
+capture search-офис-на-10-человек-на-ли
+capture search-kaspersky-или-dr-web-для
+capture search-межсетевой-экран-для-фил
+capture search-антивирус-кроме-kaspersk
+capture search-сервер
+capture search-офис-для-коммерческой-ор
+capture search-qwertyzxcv
+capture search-astra-linux-и-мойофис
+capture search-xxxxxxxxxxxxxxxxxxxxxxxx
+capture trace-open
+capture profile-none
+capture profile-gov
+capture profile-smb
+capture profile-enterprise
+capture task-1-questions
+capture task-1-answered
+capture task-2-questions
+capture task-2-skipped
+capture task-3-questions
+capture task-3-skipped
+capture task-4-questions
+capture task-4-skipped
+capture transport-error
+capture transport-recovered
+capture mobile-after-task
+capture business-link
+{"checked_head": "8875f9908b902af6c6cee67bce3fa080fae7ce5b", "server_reaped": true, "listener_connect_errno": 61, "page_errors": [], "screens": 35, "runs": 28, "overflow": []}

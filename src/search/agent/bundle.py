@@ -313,9 +313,9 @@ def _source_lists(variant, constraints, role):
 def _select(product, record, *, identity=False, workplace=False, role=None, home=True):
     """The cheapest eligible variant with the fewest unconfirmed conditions.
 
-    Returns (variant, checks, units, source_os): ``units`` from ``_units`` and whether the
-    role's source, not the catalogue, is the only OS evidence. ``home`` False skips home
-    editions. With a requested quantity, licences proven to cover it rank first.
+    Returns (variant, checks, units, listed): ``units`` from ``_units``; ``listed`` when
+    only the role's source, not the catalogue, names the requested OS. ``home`` False
+    skips home editions. With a requested quantity, licences proven to cover it rank first.
     """
     constraints = {
         key: value for key, value in record.constraints.to_dict().items()
@@ -522,12 +522,13 @@ def build_bundle(record: TaskRecord, anchor_keys: list[str], products,
         )]
     category = normalize((record.category or "").removeprefix("category:"))
     query = normalize(record.query)
-    hints = _HINTS
+    hints, protection = _HINTS, None
     need = query + " " + category
     astra = "Astra Linux" in _constraints(normalize(record.constraints.os or "")).get("os", [])
     if astra and re.search(_PROTECTION_TASK, need) and not re.search(_PROTECTION_OTHER, need):
         hints = {**_HINTS, _PROTECTION: _PROTECTION_TASK}
-        templates = [_protection_template(templates, record, catalog), *templates]
+        protection = _protection_template(templates, record, catalog)
+        templates = [protection, *templates]
     primary_task = _primary_task(query, hints)
     # Kits are organisations' plans: home editions only when the buyer asks for home use.
     home = bool(re.search(_HOME_TASK, query))
@@ -608,6 +609,10 @@ def build_bundle(record: TaskRecord, anchor_keys: list[str], products,
             # Curated roles win; relations may supply missing F4 roles.
             labels = {r["role"] for r in roles}
             roles = roles + [r for r in relation_roles if r["role"] not in labels]
+            if template_id == "workplace" and protection:
+                # A workplace asked to be protected: the antivirus follows its OS.
+                antivirus = [r for r in protection["roles"] if r.get("required") is True]
+                roles = [roles[0], *antivirus, *roles[1:]]
         if record.intent == "task":
             # Category-selected first role is the anchor for an anchorless task.
             bases = [key for key in roles[0]["product_keys"] if key in catalog]

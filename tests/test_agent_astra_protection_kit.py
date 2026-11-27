@@ -197,6 +197,16 @@ def test_plan_is_for_antivirus_on_astra_only(products, record, template):
     assert {card["template_id"] for card in kit} == ({template} if template else set())
 
 
+def test_astra_workplace_asked_for_an_antivirus_gets_it_after_the_os(products):
+    kit = build_bundle(task("рабочее место на Astra с антивирусом на 10 ПК"), [], products)
+    assert {card["template_id"] for card in kit} == {"workplace"}
+    assert [card["role"] for card in kit][:2] == ["основа", "защита"]
+    assert kit[1]["product_key"] == DRWEB and "Astra Linux" in kit[1]["source_os"]
+    plain = build_bundle(task("рабочее место на Astra на 10 ПК"), [], products)
+    assert "защита" not in {card["role"] for card in plain}
+    assert all(card["source_os"] == [] for card in plain)
+
+
 def test_kit_without_its_antivirus_is_not_offered(products):
     # The fixture's other Astra antivirus (KESB) has only distribution media.
     for excluded in ("Dr.Web", "Доктор Веб"):

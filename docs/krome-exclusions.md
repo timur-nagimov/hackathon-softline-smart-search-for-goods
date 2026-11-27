@@ -55,6 +55,42 @@ still prevented completion. Its retained `project-check.log` is an incomplete
 diagnostic, never a passing check. Final validation follows the source recovery
 and parser correction.
 
+## Final canonical check
+
+On `37fab4e` (with subsequent documentation-only commits), the completed
+`bash scripts/check.sh` passes Ruff and finishes **6,895 passed, 6 failed**,
+three existing Starlette warnings, 483.87 seconds, exit 1. The complete local
+log is `data/krome-exclusion-check/final-project-check.log`. No test was skipped,
+removed or relaxed. All six failures were reported to the lead as required:
+
+- `tests/test_agent_tools.py::test_free_string_os_matches_search_endpoint[Windows 11-group:3761]`
+- `tests/test_agent_tools.py::test_free_string_os_matches_search_endpoint[Windows 11 Pro-group:3761]`
+- `tests/test_alias_data.py::test_a1_rows_have_typed_directed_dated_provenance[intents.yaml]`
+- `tests/test_fts_identity_boundaries.py::test_built_fts_and_memory_mandatory_boundaries["AnyDesk" AND-group:306539-constraints2-product]`
+- `tests/test_fts_identity_boundaries.py::test_built_fts_and_memory_mandatory_boundaries[AnyDesk OR NOT NEAR(*)-group:306539-constraints4-product]`
+- `tests/test_suggest_plan_identity.py::test_a2_corrected_available_identity_keeps_complete_context[Astra Linux 2024 Special edtion]`
+
+The Windows cases cannot find the requested Kaspersky card. The AnyDesk cases
+incorrectly acquire unavailable identities `anydesk and` and `anydesk or`.
+The Astra year/edition suggestion is empty. The provenance test requires every
+row's verifier to equal `agent:A-1010`, while the five inherited router rows
+truthfully record `agent:A-1550`; changing their provenance to satisfy this
+assertion would be inaccurate. None of these six test assertions changed.
+
+Evidence A1: the merged package passes original Word/year/term/exclusion,
+SCAD Kristall/Dekor, and complete-router top-four/module-boundary controls
+through parser, memory, SQLite FTS and HTTP tests.
+
+Evidence A2: qualified brand typo and unresolved negative controls pass, the
+exact Utility query passes a public-search probe, both original literal-alias
+assertions pass unchanged, and direct scans find no package-path injection or
+helper overlay under the four owned data directories. Final submission still
+requires a passing full check.
+
+gap: Resolve the five additional runtime failures under the lead's integration scope decision, preserving their current assertions.
+gap: The provenance test owner must resolve its fixed-verifier expectation without falsifying the router source provenance.
+gap: Run the canonical check after authorized repairs and submit the complete stack only when it passes.
+
 ## Historical bounded checkpoint
 
 Interface: `understand`, `is_excluded` and `positive_query` keep their signatures.

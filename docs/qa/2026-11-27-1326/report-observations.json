@@ -1,0 +1,271 @@
+{
+ "screens": [
+  {
+   "file": "report-01-analytics-full-top.jpg",
+   "url": "docs/qa/2026-11-27-1326/analytics-full.html",
+   "viewport": {
+    "width": 1280,
+    "height": 900
+   },
+   "horizontal_overflow": false,
+   "sha256": "b7e07f413264af259a86336bd49608b931b53375db967a388f95505982b8da33",
+   "title": "Аналитика умного поиска Softline",
+   "headings": [
+    "1. Каталог",
+    "2. Запросы",
+    "3. Поломки: до и после",
+    "4. Рекомендации каталогу",
+    "5. Модель эффекта в деньгах",
+    "Агенты для бизнеса"
+   ]
+  },
+  {
+   "file": "report-02-analytics-full-catalog.jpg",
+   "url": "docs/qa/2026-11-27-1326/analytics-full.html",
+   "viewport": {
+    "width": 1280,
+    "height": 900
+   },
+   "horizontal_overflow": false,
+   "sha256": "72434fc271cdad127f62ae70507af69f5962d0b89a60a9351b468219dd1d2e54",
+   "anchor_present": true,
+   "text": "1. Каталог\n\nЗнаменатели относятся только к проверенному индексу; экстраполяции нет.\n\nТип\tПродукты\tВарианты\nсофт\t4 413\t127 915\nэлектроника\t8 125\t8 125\nДиагностика\tЧисло\tЗнаменатель\tЕдиница\tОпределение\nlarge_families\t6\t12 538\tproducts\tProducts with at least 1000 variant rows\nunknown_price_variants\t80 "
+  },
+  {
+   "file": "report-03-analytics-full-queries.jpg",
+   "url": "docs/qa/2026-11-27-1326/analytics-full.html",
+   "viewport": {
+    "width": 1280,
+    "height": 900
+   },
+   "horizontal_overflow": false,
+   "sha256": "a8fd1acd67432073465645ca800ca9c7216539f0752d63c5ca55d1b29c9194b8",
+   "anchor_present": true,
+   "text": "2. Запросы\n\nЭто распределение размеченного корпуса, включая сгенерированные опечатки, а не реальный клиентский трафик. Логов поисков и заказов нет. Теги пересекаются; сумма по явлениям может превышать число запросов. Dev/test и дополнительный challenge показаны отдельно.\n\nchallenge / test\nЯвление в "
+  },
+  {
+   "file": "report-04-analytics-full-failures.jpg",
+   "url": "docs/qa/2026-11-27-1326/analytics-full.html",
+   "viewport": {
+    "width": 1280,
+    "height": 900
+   },
+   "horizontal_overflow": false,
+   "sha256": "3464079682bc605a72ec4458110dc44f00a44cf80b95bef32ed60f458b4ac482",
+   "anchor_present": true,
+   "text": "3. Поломки: до и после\n\nHit@1 и Recall@4 — попадание любого допустимого продукта. Явные relevant:false карточки дополнения исключены из качества поиска. Пустота и правило четырёх карточек используют все показанные различные продукты. Недоступный сайт исключён из знаменателей; это не нулевая точность"
+  },
+  {
+   "file": "report-05-analytics-full-recommendations.jpg",
+   "url": "docs/qa/2026-11-27-1326/analytics-full.html",
+   "viewport": {
+    "width": 1280,
+    "height": 900
+   },
+   "horizontal_overflow": false,
+   "sha256": "88e6a9299cd2e85293e96a8c4bef67a78fc1996643f260178415078321e76538",
+   "anchor_present": true,
+   "text": "4. Рекомендации каталогу\nОснование\tДействие\tЧисло / знаменатель\nlarge_families\tExpose licence/version filters; retain original SKUs.\t6 / 12 538 products\nunknown_price_variants\tShow price on request; review completeness with supplier.\t80 269 / 136 040 variant_rows\nraw_zero_price_variants\tKeep raw zer"
+  },
+  {
+   "file": "report-06-analytics-full-financial.jpg",
+   "url": "docs/qa/2026-11-27-1326/analytics-full.html",
+   "viewport": {
+    "width": 1280,
+    "height": 900
+   },
+   "horizontal_overflow": false,
+   "sha256": "9b6d00032f8636f087d1524697decfac1207ae9f957596e92e876515bd40e280",
+   "anchor_present": true,
+   "text": "5. Модель эффекта в деньгах\n\nСценарная модель, не измерение и не обещание роста выручки. Среднее положительных непротиворечивых цен уникальных SKU — прокси корзины, не фактический средний чек. Нулевые и неизвестные цены исключены; каждый SKU учитывается один раз во всех продуктах. SKU с противоречив"
+  },
+  {
+   "file": "report-07-analytics-full-business-agents.jpg",
+   "url": "docs/qa/2026-11-27-1326/analytics-full.html",
+   "viewport": {
+    "width": 1280,
+    "height": 900
+   },
+   "horizontal_overflow": false,
+   "sha256": "86144bd366128fd244a0ee4eeb01c58a98f2d54fd6c5524188eb3e0acfb2adad",
+   "anchor_present": true,
+   "text": "Агенты для бизнеса\n\nПредложения требуют проверки человеком перед изменением словаря или каталога. Синтетические события не являются клиентским трафиком. Деньги — сценарная модель с допущениями, а не измеренные продажи.\n\nНет доступных событий поиска. Запишите JSONL: для каждого ответа поиска создайте"
+  },
+  {
+   "file": "report-08-analytics-full-mobile.jpg",
+   "url": "docs/qa/2026-11-27-1326/analytics-full.html",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "horizontal_overflow": false,
+   "sha256": "a4c73afd9fd136beaf1b8157ebaa64620e58f4bdd1819fbd82e78702230c967c"
+  },
+  {
+   "file": "report-09-analytics-events-top.jpg",
+   "url": "docs/qa/2026-11-27-1326/analytics-full-events.html",
+   "viewport": {
+    "width": 1280,
+    "height": 900
+   },
+   "horizontal_overflow": false,
+   "sha256": "b7e07f413264af259a86336bd49608b931b53375db967a388f95505982b8da33",
+   "title": "Аналитика умного поиска Softline",
+   "headings": [
+    "1. Каталог",
+    "2. Запросы",
+    "3. Поломки: до и после",
+    "4. Рекомендации каталогу",
+    "5. Модель эффекта в деньгах",
+    "Агенты для бизнеса"
+   ]
+  },
+  {
+   "file": "report-10-analytics-events-business-agents.jpg",
+   "url": "docs/qa/2026-11-27-1326/analytics-full-events.html",
+   "viewport": {
+    "width": 1280,
+    "height": 900
+   },
+   "horizontal_overflow": false,
+   "sha256": "7eb6487730a267896d036f1ca1789c071e06d00dada1548d90cba1db17c01bcb",
+   "anchor_present": true,
+   "text": "Агенты для бизнеса\n\nПредложения требуют проверки человеком перед изменением словаря или каталога. Синтетические события не являются клиентским трафиком. Деньги — сценарная модель с допущениями, а не измеренные продажи.\n\nСтатус\tЗначение\nОтчёт\tavailable\nИсточник событий\tСобытий\nmock\t12\nИсточники событ"
+  },
+  {
+   "file": "report-11-analytics-events-business-analyst.jpg",
+   "url": "docs/qa/2026-11-27-1326/analytics-full-events.html",
+   "viewport": {
+    "width": 1280,
+    "height": 900
+   },
+   "horizontal_overflow": false,
+   "sha256": "29c45d1ded8aa49ac448d62d0378e639aea96bfcdd927f4e84aebd9f697210de",
+   "anchor_present": true,
+   "text": "Аналитик неудачных поисков: кластеры\n\nSchema-v1 events do not record exact sections, scores or clicks. No click-free or no-exact-card claim is inferred. Relevance is engine evidence, not human quality judgment.\n\nКластер\tИсточник\tНамерение\tСобытий\tПричины\tПримеры запросов\ncluster-1\tmock\tsoftware_cate"
+  },
+  {
+   "file": "report-12-analytics-events-business-content_manager.jpg",
+   "url": "docs/qa/2026-11-27-1326/analytics-full-events.html",
+   "viewport": {
+    "width": 1280,
+    "height": 900
+   },
+   "horizontal_overflow": false,
+   "sha256": "fbdfaa0cc89a5f14aff0ba70bf9fbfe605d3a9287a11c7f49cb695aa0db9b417",
+   "anchor_present": true,
+   "text": "Контент-менеджер: алиасы и пробелы каталога\nПредложения алиасов — нужна проверка человеком\n\nСходство строк не доказывает эквивалентность. Проверьте редакцию, платформу, версию и источники в полном JSON перед изменением словаря.\n\nНет записей в доступных событиях.\n\nСигналы пробелов каталога — нужна пр"
+  },
+  {
+   "file": "report-13-analytics-events-business-product_manager.jpg",
+   "url": "docs/qa/2026-11-27-1326/analytics-full-events.html",
+   "viewport": {
+    "width": 1280,
+    "height": 900
+   },
+   "horizontal_overflow": false,
+   "sha256": "9732f499ad802a05562a622a54df64d8c5447a0b30a354fa2e5f1cdab9becb21",
+   "anchor_present": true,
+   "text": "Продакт: отчёт о спросе\n\nЛокальные события по источникам; это не оценка клиентского спроса.\n\nИсточник: mock — событий: 12\n\nLocal query counts, not customer demand or popularity. Categories/vendors are inferred from relevant displayed families only; unresolved queries are not assigned a category/vend"
+  },
+  {
+   "file": "report-14-analytics-events-business-ecom.jpg",
+   "url": "docs/qa/2026-11-27-1326/analytics-full-events.html",
+   "viewport": {
+    "width": 1280,
+    "height": 900
+   },
+   "horizontal_overflow": false,
+   "sha256": "094e47b5b83ad12cca9136172cd613bc9111736904803525834d923e80d62d43",
+   "anchor_present": true,
+   "text": "E-com: деньги и допущения\n\nWithin each source, assume the observed failed cluster shares represent the model's 40% failures. Sources are independent alternative scenarios: never add them. Synthetic counts are not traffic. Recovery/conversion and 500 searches/day remain assumptions. Fixing an alias i"
+  },
+  {
+   "file": "report-15-analytics-events-mobile.jpg",
+   "url": "docs/qa/2026-11-27-1326/analytics-full-events.html",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "horizontal_overflow": false,
+   "sha256": "a4c73afd9fd136beaf1b8157ebaa64620e58f4bdd1819fbd82e78702230c967c"
+  },
+  {
+   "file": "report-16-business-standalone-top.jpg",
+   "url": "docs/qa/2026-11-27-1326/business/business_agents.html",
+   "viewport": {
+    "width": 1280,
+    "height": 900
+   },
+   "horizontal_overflow": false,
+   "sha256": "c67b59874de086b5e84263330ed64c6b65db9acbac27416cddd455f565cceb5e",
+   "title": "Business agents",
+   "headings": [
+    "status",
+    "source_counts",
+    "diagnostics",
+    "Failed-search analyst",
+    "Content manager",
+    "Product manager",
+    "E-com money estimate"
+   ]
+  },
+  {
+   "file": "report-17-business-standalone-mobile.jpg",
+   "url": "docs/qa/2026-11-27-1326/business/business_agents.html",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "horizontal_overflow": false,
+   "sha256": "c804796baffe18e222fdc49cf32c1929f92c27c7c194a88c54ddd8adf2702e2d"
+  },
+  {
+   "file": "report-18-analytics-published-top.jpg",
+   "url": "reports/analytics.html",
+   "viewport": {
+    "width": 1280,
+    "height": 900
+   },
+   "horizontal_overflow": false,
+   "sha256": "ef5d45eaa13d47d4960904ce97762913d14ed10b5ee4c13d2019945171cc491f",
+   "title": "Аналитика умного поиска Softline",
+   "headings": [
+    "1. Каталог",
+    "2. Запросы",
+    "3. Поломки: до и после",
+    "4. Рекомендации каталогу",
+    "5. Модель эффекта в деньгах"
+   ]
+  },
+  {
+   "file": "report-19-analytics-published-business-agents.jpg",
+   "url": "reports/analytics.html",
+   "viewport": {
+    "width": 1280,
+    "height": 900
+   },
+   "horizontal_overflow": false,
+   "sha256": "ef5d45eaa13d47d4960904ce97762913d14ed10b5ee4c13d2019945171cc491f",
+   "anchor_present": false,
+   "text": null
+  },
+  {
+   "file": "report-20-analytics-published-mobile.jpg",
+   "url": "reports/analytics.html",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "horizontal_overflow": false,
+   "sha256": "ec98b74c69ed31c3e5d004d722f1b33fc624bee6cbfc44c065acd33e2cf7c91a"
+  }
+ ],
+ "page_errors": [],
+ "unavailable_files": [
+  {
+   "name": "analytics-missing-events",
+   "reason": "CLI emitted a diagnostic; no HTML file produced."
+  }
+ ]
+}

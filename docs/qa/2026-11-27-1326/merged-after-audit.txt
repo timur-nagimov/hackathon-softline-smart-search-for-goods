@@ -1,0 +1,4 @@
+5788f9c Merge T-1419: Preserve exact ordinary prices in suggestion display labels
+587705f Merge T-1582: Don't offer Project/Visio as Office alternatives; always add the F4 caveat
+8979b5a Merge T-1420: Preserve exact decimal savings in comparison badges
+9de5aee Merge T-1602: Land the warmed, retried catalogue-load timing test and cut its memory

@@ -1,0 +1,83 @@
+Open agflow tasks (ready, claimed, working, blocked, review, draft) read by attempt a4 with
+list_tasks on 2026-11-27 after merging main e1a6b24. Used to leave out defects an open
+task already covers. No open task covers buyer eligibility, in-name suggestion words,
+«X и Y» queries, raw None/English report text, agent-page plurals or bare «кроме».
+
+T-1155 [blocked] p8 Refresh final evaluation after reviewed search fixes · waiting on T-1350, T-1287, T-1237, T-1205, T-1401, T-1269
+T-1156 [blocked] p8 Regenerate analytics from final measured search · waiting on T-1155
+T-1157 [blocked] p3 Synchronize final pitch and README with measured reports · waiting on T-1156, T-1459, T-1647
+T-1205 [blocked] p7 Preserve selected currency in suggestion prices · waiting on T-1233
+T-1221 [blocked] p4 Record actual demo search events through the API · waiting on T-1291
+T-1233 [blocked] p7 Enforce query exclusions across upsell and demo presentation · waiting on T-1398, T-1244
+T-1237 [blocked] p7 Keep functional Office alternatives when requested year is absent · waiting on T-1253
+T-1244 [blocked] p2 Keep hardware configurations of one proven model out of separate top-four families · waiting on T-1515
+T-1253 [blocked] p7 Bind compatibility certificates to the actual selected source SKU · waiting on T-1233
+T-1266 [blocked] p8 Verify the final integrated search, upsell and evidence demo against current SPEC · waiting on T-1155, T-1156, T-1157, T-1253
+T-1269 [ready] p7 Reduce remaining first-use suggestion resolution work without changing payloads
+T-1287 [blocked] p7 Resolve exact source SKU queries to their own product and offer · waiting on T-1244, T-1357
+T-1291 [ready] p4 Label built fixture indexes with their verified catalogue scope
+T-1312 [ready] p9 Reject hard-linked knowledge export destinations before writing
+T-1333 [ready] p9 Keep empty-userinfo URLs inert in saved session exports
+T-1350 [ready] p7 Preserve compound year-and-month licence terms
+T-1357 [blocked] p7 Preserve licence-type negation in SKU selection · waiting on T-1417
+T-1397 [blocked] p7 Respect source platform exclusions in selected SKU and context claims · waiting on T-1244
+T-1398 [blocked] p2 Remap cached site identities against the API catalogue snapshot · waiting on T-1221
+T-1401 [blocked] p7 Reject non-Boolean stock evidence when loading a catalogue · waiting on T-1406
+T-1405 [ready] p9 Preserve duplicate JSON-member detection in a pure decoding hook
+T-1406 [blocked] p7 Reject contradictory duplicate catalogue JSON members before public use · waiting on T-1405
+T-1407 [ready] p9 Interpret positive and negative source release evidence conservatively
+T-1408 [blocked] p7 Respect source release and edition exclusions in SKU confirmations · waiting on T-1407, T-1397
+T-1414 [ready] p9 Interpret positive and negative source licence terms conservatively
+T-1415 [blocked] p7 Respect source duration exclusions in selected SKU claims · waiting on T-1414, T-1408
+T-1417 [blocked] p7 Respect excluded seat and device counts in selected SKU claims · waiting on T-1435
+T-1434 [blocked] p7 Respect selected-SKU description contradictions in duration evidence · waiting on T-1415
+T-1435 [blocked] p8 Keep unknown constraints out of exact-match card sections · waiting on T-1434
+T-1440 [ready] p7 Protect complete literal product names from query-negation markers
+T-1441 [blocked] p8 Resolve full aliases deterministically without promoting unsupported evidence · waiting on T-1440
+T-1459 [working] p1 Agent evaluation: agent vs rules on test, challenge and the B2B set, with unsuitable-in-top-4 and latency
+T-1462 [working] p2 Fix 'satra linux special edition' and 'макс патрол epp' regressions in query understanding
+T-1505 [ready] p9 Condense event append documentation to the current behavior contract
+T-1527 [ready] p9 Accept harmless variants of one surrounding JSON response fence
+T-1533 [ready] p8 Keep archive fixture failure diagnostics out of the tracked tree
+T-1549 [ready] p3 Treat 'аналог/замена/вместо X' as a request for X's alternatives on the rules path
+T-1558 [ready] p4 Find Dr.Web and Kaspersky under common spellings and typos (message #6394 adds Cyrillic genitive exclusions)
+T-1559 [blocked] p4 Keep software out of vendor-scoped hardware results ('сервер dell') · waiting on T-1244
+T-1562 [ready] p8 Document the deserialization ownership contract in docs/architecture.md
+T-1564 [ready] p5 Measure suggest p95 on the full index with category suggestions, and fix if over 50 ms
+T-1572 [ready] p8 Tie cached site record status to its recorded HTTP status in every mode
+T-1578 [ready] p2 Honour the requested Windows version ('windows 10 pro' must not rank Windows 11 first)
+T-1579 [ready] p3 Answer 'X или Y' queries with both products
+T-1580 [blocked] p2 Fix the rules-fallback parse intents (nonsense vs task) for 'Опишите задачу' · waiting on T-1628
+T-1581 [ready] p3 Recognize B2B category phrases ('межсетевой экран', 'vpn') as categories
+T-1583 [ready] p4 Replace raw internal labels in visible card and site text with Russian wording
+T-1586 [ready] p3 Unify the two synthetic profile systems into one
+T-1595 [ready] p2 Wire the committed site-capture baseline into the API's site mode
+T-1596 [ready] p6 Parse bare 'mac'/'мак' as the macOS platform constraint
+T-1598 [blocked] p6 Add a synthetic buyer-profile selector to the main search page · waiting on T-1586
+T-1600 [blocked] p4 Keep suggestion categories tied to the matched scope and the shown products · waiting on T-1564
+T-1612 [blocked] p7 Read site-capture provenance from the evidence instead of rebuilding it in code · waiting on T-1595
+T-1613 [blocked] p5 Business report reads the demo's own event log when no separate source is set · waiting on T-1221
+T-1614 [ready] p8 Show the selected SKU's exact ordinary price in the main web card
+T-1617 [blocked] p3 Group proven same-model hardware configurations (INFERIT platforms, same-MPN laptops) into one family · waiting on T-1244
+T-1618 [blocked] p5 Show other offers of the same proven model inside the result card · waiting on T-1617
+T-1620 [working] p3 Keep the selected category scope when a category suggestion is clicked
+T-1622 [working] p1 Demo check after 234 tasks
+T-1624 [ready] p8 Make the catalogue-load test portable and diagnosable
+T-1626 [blocked] p3 Raise challenge-set intent accuracy to the 0.90 target without tuning on test · waiting on T-1581, T-1579
+T-1627 [ready] p8 Harden badge savings at extreme values and trim its doc to the contract
+T-1628 [working] p0 Bring the full check back well under the hub's 600 s timeout
+T-1629 [blocked] p3 Parse agent keeps the rules' explicit vendor exclusions when the LLM lists only some · waiting on T-1580
+T-1631 [ready] p2 Build result cards only for the top candidates in rank.search
+T-1638 [ready] p1 Mount the agent router in the app (one wiring line)
+T-1641 [blocked] p3 Read 'защита для офиса' as a security need, not the office-suite category, on the rules fallback · waiting on T-1580
+T-1643 [ready] p8 Guard the business report CLI against overwriting its index metadata.json
+T-1647 [working] p2 Record the 15 pitch queries live with YandexGPT on R-1001 and commit the reviewed replay
+T-1648 [ready] p7 Persist the feed's category parent-ID tree in the index metadata for category scope
+T-1652 [ready] p8 Share the install test's stub executables per module to keep it under 10 s on loaded runners
+T-1654 [ready] p6 Surface router expansion modules for 'модуль (расширения) для маршрутизатора'
+T-1655 [blocked] p6 Resolve suffix qualifiers ('AnyDesk дополнение', 'AnyDesk Additional Concurrent connection') like the prefix forms · waiting on T-1515
+T-1658 [blocked] p2 Keep vendor exclusions and the requested OS right in the parse fallback and merge · waiting on T-1580
+T-1659 [ready] p7 Bound /agent/clarify answer values
+T-1660 [ready] p6 Russian, helpful page for 'Агенты для бизнеса' when no event log is configured
+T-1662 [ready] p9 Regression test: an uncertain final-judge verdict leaves the ready kit unchanged
+T-1663 [claimed] p1 Review of T-1515 (S-1602): Prefer a base software SKU over add-ons on the public rules search

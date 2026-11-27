@@ -3,8 +3,8 @@
 Demo check **T-1522**, 2026-11-27, clean main `5da6138`; then main `ec53bc9` (merged as
 `75699b5`) and `19b19ae` (merged as `ca5b26a`), which leave the served API, page,
 understanding, ranking, recommendations, suggestions and badges byte-identical (E10);
-agent-library probes were re-run after each merge (E8). Normative scope is [SPEC §§0–7](../SPEC.md), including the organizer
-clarifications. Appended research is reference material. **working** means observed
+agent-library probes were re-run after each merge (E8). Normative scope is
+[SPEC §§0–7](../SPEC.md), including the organizer clarifications. Appended research is reference material. **working** means observed
 within the stated evidence scope; **broken** means implemented behavior contradicts a
 requirement; **missing** means the capability is absent from the product a user can run,
 including merged library code that nothing serves yet and explicitly optional omissions.
@@ -30,7 +30,7 @@ demo calls them (T-1457/T-1458); their library behaviour is recorded in E8.
 | E8 | Agent libraries on the merged HEAD, no key: [modules](qa/2026-11-27-1025/agent-modules.json), [edges](qa/2026-11-27-1025/agent-edges.json), [verifier](qa/2026-11-27-1025/agent-verify.json); pre-merge runs kept as `*-before-main-merge.json`. Provider modes, parse fallbacks (timeout 0.5 s → 0.84 s wall, error, invalid, valid fake record → `source: llm`), tools, clarify, bundles, profiles, telemetry. |
 | E9 | [Genuine site toggle](qa/2026-11-27-1025/site-observations.json), 8 screens (`site-*.jpg`): after `tests/fixtures/genuine_site/restore.py` + `finalize.py` and `SEARCH_BASELINE_DIR=data/baseline/authorized-A1355/authorized-imported`, «astra linux», «антивирь», «max patrol» show the saved site ranking and switch back; «сервер» stays unavailable. Without that setup every query is unavailable (E2/E3). |
 | E10 | Canonical unfiltered check, Ruff passed and exit 0 both times: on merged HEAD `75699b5` 6986 passed in 526 s wall (log in commit `6866bd1`); after merging main `19b19ae` (T-1483, T-1512, T-1497) [on `5f692f1`](qa/2026-11-27-1025/check.log) ([meta](qa/2026-11-27-1025/check.meta)) 7041 passed, 3 existing warnings, in 460 s. `git diff 5da6138 HEAD` is empty for api/rank/understand/recommend/suggest/badges/normalize/feed/build/knowledge/demo/analytics/eval/bench/baseline modules, `web/`, `scripts/` and the F2–F4 knowledge files. |
-| E11 | [Merged history](qa/2026-11-27-1025/merged-history.txt) since the previous check, nine later merges listed in the README, [open-task board](qa/2026-11-27-1025/task-board.txt). |
+| E11 | [Merged history](qa/2026-11-27-1025/merged-history.txt) since the previous check, twelve later merges listed under «Merged interactions», [open-task board](qa/2026-11-27-1025/task-board.txt). |
 | E12 | Static review of SPEC F9/AC-14…AC-19, docs/agent-architecture.md, src/search/agent/*.py and docs/site-evidence-validation.md. |
 
 ## Every normative requirement
@@ -156,7 +156,7 @@ demo calls them (T-1457/T-1458); their library behaviour is recorded in E8.
 
 Since the previous check's base `b48db30`, 32 first-parent merges reached main by
 `5da6138` ([history](qa/2026-11-27-1025/merged-history.txt)), then T-1036, T-1508, T-1487,
-T-1453, T-1377, T-1498, T-1494, T-1488 and T-1511. Apart from the agent libraries, analytics
+T-1453, T-1377, T-1498, T-1494, T-1488, T-1511, T-1497, T-1512 and T-1483. Apart from the agent libraries, analytics
 section, site evidence and helpers, none changed the served demo (E10). Interactions found:
 
 - **Duplicate synthetic contexts.** `search.context` with `data/demo_context_profiles.json`

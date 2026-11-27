@@ -558,6 +558,23 @@ def _judge(record: TaskRecord, items: list[dict], provider: Provider) -> dict[st
         return {}
 
 
+def _sourced_upsell(item: dict) -> list[str]:
+    """The rules' reason, caveat, source link and date of an ordinary cross-sell upsell."""
+    explanation = str(item.get("explanation") or item.get("reason") or "").strip()
+    if (
+        item.get("section") == "Готовый комплект"
+        or item.get("relation") not in {"complements", "compatible_with"}
+        or not explanation
+    ):
+        return []
+    lines = [explanation]
+    if item.get("source"):
+        lines.append("Источник: " + str(item["source"]))
+    if item.get("date"):
+        lines.append("Проверено: " + str(item["date"]))
+    return lines
+
+
 def verify(
     record: TaskRecord,
     candidates: list[dict],
@@ -658,6 +675,10 @@ def verify(
                 "upsell": "Может понадобиться для задачи; совместимость требует проверки.",
             }[role]
         ]
+        sourced = _sourced_upsell(item) if role == "upsell" else []
+        if sourced:
+            # The rules' own explanation (reason and caveat) replaces the generic line.
+            reasons[:1] = sourced
         unknown = [_LABELS.get(name, name) for name, value in checks.items() if value == "unknown"]
         if unknown:
             reasons.append("Не проверены условия: " + ", ".join(unknown) + ".")

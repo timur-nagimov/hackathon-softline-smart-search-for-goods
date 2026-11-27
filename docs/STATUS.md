@@ -1,15 +1,15 @@
 # Requirement evidence ledger
 
-Demo check **T-1522**, 2026-11-27, clean main `5da6138`; then main `ec53bc9` (merged as
-`75699b5`) and `19b19ae` (merged as `ca5b26a`), which leave the served API, page,
-understanding, ranking, recommendations, suggestions and badges byte-identical (E10);
-agent-library probes were re-run after each merge (E8). Normative scope is
+Demo check **T-1522**, 2026-11-27, clean main `5da6138`; then main `ec53bc9`, `19b19ae`,
+`f62219c` and `5a4b03d` merged in turn, which leave the served API, page, understanding,
+ranking, recommendations, suggestions and badges byte-identical (E10/E13); agent-library
+probes were re-run after the merges (E8). Normative scope is
 [SPEC §§0–7](../SPEC.md), including the organizer clarifications. Appended research is reference material. **working** means observed
 within the stated evidence scope; **broken** means implemented behavior contradicts a
 requirement; **missing** means the capability is absent from the product a user can run,
 including merged library code that nothing serves yet and explicitly optional omissions.
 
-Current inventory: **114 rows; 68 working, 22 broken, 24 missing**. No complete SPEC
+Current inventory: **114 rows; 69 working, 21 broken, 24 missing**. No complete SPEC
 delivery or superiority over the website is claimed. The canonical `bash scripts/check.sh`
 result on the merged HEAD is E10. No test was added, weakened, skipped or deleted.
 The agent layer (F9) is merged as libraries — parse, tools, verifier, clarify, bundle,
@@ -29,9 +29,10 @@ demo calls them (T-1457/T-1458); their library behaviour is recorded in E8.
 | E7 | Report CLIs ([script](qa/2026-11-27-1025/reports.sh)): [analytics](qa/2026-11-27-1025/analytics-full.html), [with this audit's 100 mock-labelled events](qa/2026-11-27-1025/analytics-full-events.html), [missing events file](qa/2026-11-27-1025/analytics-missing-events.html) (exit 0, section says no events), bad index exit 2, [business CLI](qa/2026-11-27-1025/business/business_agents.html) and its missing-file error. [23 report screens](qa/2026-11-27-1025/report-observations.json), no page errors/overflow. |
 | E8 | Agent libraries on the merged HEAD, no key: [modules](qa/2026-11-27-1025/agent-modules.json), [edges](qa/2026-11-27-1025/agent-edges.json), [verifier](qa/2026-11-27-1025/agent-verify.json); pre-merge runs kept as `*-before-main-merge.json`. Provider modes, parse fallbacks (timeout 0.5 s → 0.84 s wall, error, invalid, valid fake record → `source: llm`), tools, clarify, bundles, profiles, telemetry. |
 | E9 | [Genuine site toggle](qa/2026-11-27-1025/site-observations.json), 8 screens (`site-*.jpg`): after `tests/fixtures/genuine_site/restore.py` + `finalize.py` and `SEARCH_BASELINE_DIR=data/baseline/authorized-A1355/authorized-imported`, «astra linux», «антивирь», «max patrol» show the saved site ranking and switch back; «сервер» stays unavailable. Without that setup every query is unavailable (E2/E3). |
-| E10 | Canonical unfiltered check, Ruff passed and exit 0 both times: on merged HEAD `75699b5` 6986 passed in 526 s wall (log in commit `6866bd1`); after merging main `19b19ae` (T-1483, T-1512, T-1497) on `5f692f1` 7041 passed in 460 s (log in commit `5fa65b3`); after merging main `f62219c` (T-1482, T-1513) [on `1e1b9bd`](qa/2026-11-27-1025/check.log) ([meta](qa/2026-11-27-1025/check.meta)) 7056 passed, 3 existing warnings, in 337 s. `git diff 5da6138 HEAD` is empty for api/rank/understand/recommend/suggest/badges/normalize/feed/build/knowledge/demo/analytics/eval/bench/baseline modules, `web/`, `scripts/` and the F2–F4 knowledge files. |
+| E10 | Canonical unfiltered check, Ruff passed and exit 0 both times: on merged HEAD `75699b5` 6986 passed in 526 s wall (log in commit `6866bd1`); after merging main `19b19ae` (T-1483, T-1512, T-1497) on `5f692f1` 7041 passed in 460 s (log in commit `5fa65b3`); after merging main `f62219c` (T-1482, T-1513) on `1e1b9bd` 7056 passed in 337 s (log in commit `afe192b`); after merging main `5a4b03d` [on `462159e`](qa/2026-11-27-1025/check.log) ([meta](qa/2026-11-27-1025/check.meta)) 7185 passed, 3 existing warnings, in 532 s. `git diff 5da6138 HEAD` is empty for api/rank/understand/recommend/suggest/badges/normalize/feed/build/knowledge/analytics/eval/bench/baseline modules, `web/`, `scripts/` and the F2–F4 knowledge files; `demo.py` changed only its printed scenario (T-1539) and `models.py` only copies input dictionaries (T-1346), see E13. |
 | E11 | [Merged history](qa/2026-11-27-1025/merged-history.txt) since the previous check, fourteen later merges listed under «Merged interactions», [open-task board](qa/2026-11-27-1025/task-board.txt); the lead opened T-1549/1550/1558/1559 from this check's progress notes. |
 | E12 | Static review of SPEC F9/AC-14…AC-19, docs/agent-architecture.md, src/search/agent/*.py and docs/site-evidence-validation.md. |
+| E13 | After merging main `5a4b03d` (T-1539, T-1376, T-1492, T-1445, T-1346): [smoke](qa/2026-11-27-1025/smoke-final.log) exit 0 and prints the pitch scenario; [inspector](qa/2026-11-27-1025/inspector-observations.json) at 390/1280 px (`inspector-*.jpg`); [fixture defect queries](qa/2026-11-27-1025/fixture-defect-repro.json) give the same top-4 keys as before the merge. |
 
 ## Every normative requirement
 
@@ -95,7 +96,7 @@ demo calls them (T-1457/T-1458); their library behaviour is recorded in E8.
 | F6 all five sections rendered into reports/analytics.html | working | E7: generated to the audit folder; the published reports/analytics.html is the pinned older render without the business section (T-1156). |
 | F7 one unbuilt page with search, live suggestions, ≥4 sectioned cards, badges, reasons and upsell | working | E2/E3. Long inputs over 1000 characters end in «HTTP 422 … Попробуйте ещё раз» (T-1550). |
 | F7 same-query cached site/our-search toggle | broken | E2/E3/E9: works only after an undocumented restore and environment variable; on the README path every query says the site ranking is unavailable, and «сервер» has no imported capture (DEFECT). |
-| F7 demo launches, prints actual address and scenario, forwards host/port, smoke exits once | working | E1/E2. The landing shows the absolute index path (T-1291). |
+| F7 demo launches, prints actual address and scenario, forwards host/port, smoke exits once | working | E1/E2/E13: after T-1539 it prints the 15-query scenario table from docs/pitch.md. The landing shows the absolute index path (T-1291). |
 | F8 ≥400 query/target key-or-category/intent/phenomenon/dev-test/rationale rows | working | E5: frozen 635-query corpus. |
 | F8 all ten organiser, “18 stress”, names/brands, deterministic typo/layout/translit, slang/rename, category/task/no-answer coverage | working | E5. |
 | F8 hash/family split, test frozen before tuning, sourced general aliases | working | E5: freeze verified. |
@@ -132,7 +133,7 @@ demo calls them (T-1457/T-1458); their library behaviour is recorded in E8.
 | F4 programmatic selected-SKU version/edition/OS/term/seats/new-renewal proof; unknown caveated | broken | E2/E3: per-SKU claims shown and unknown caveated, but in raw English keys; conflicting/unknown claims T-1435/1253. |
 | F6 real demo events separate from synthetic evaluation queries | missing | E7: the business agents read a JSONL log, but the API records no events (T-1221); this audit used mock-labelled events. |
 | §4 required offline canonical ruff and pytest check passes before submission | working | E10. |
-| Auxiliary product licence evidence HTML remains readable on a narrow screen | broken | Not re-walked; the inspector hash overflow remains open as T-1445. |
+| Auxiliary product licence evidence HTML remains readable on a narrow screen | working | E13: after T-1445 the CSP inspector page is 390 px wide at a 390 px viewport (was 603 px) and the products.json hash wraps. |
 | AC-14 | working | E5: full v1/test Hit@1 = Recall@4 = 0.958084 ≥ 0.95 on this HEAD's runtime. |
 | AC-15 | broken | E5: challenge intent 0.857143 < 0.90. |
 | AC-16 | missing | data/eval/agent_b2b has 60 free B2B queries with dev/test; agent-versus-rules and zero-unsuitable measurement is T-1459. |
@@ -156,8 +157,8 @@ demo calls them (T-1457/T-1458); their library behaviour is recorded in E8.
 
 Since the previous check's base `b48db30`, 32 first-parent merges reached main by
 `5da6138` ([history](qa/2026-11-27-1025/merged-history.txt)), then T-1036, T-1508, T-1487,
-T-1453, T-1377, T-1498, T-1494, T-1488, T-1511, T-1497, T-1512, T-1483, T-1482 and T-1513
-(the last two touch only the agent prompt vocabulary and an unimported identity helper). Apart from the agent libraries, analytics
+T-1453, T-1377, T-1498, T-1494, T-1488, T-1511, T-1497, T-1512, T-1483, T-1482, T-1513,
+T-1539, T-1376, T-1492, T-1445 and T-1346 (E13). Apart from the agent libraries, analytics
 section, site evidence and helpers, none changed the served demo (E10). Interactions found:
 
 - **Duplicate synthetic contexts.** `search.context` with `data/demo_context_profiles.json`
@@ -173,6 +174,10 @@ section, site evidence and helpers, none changed the served demo (E10). Interact
   «не касперский» needs `understand` to know the vendor, which it does not, so neither the
   rules nor the verifier exclude Kaspersky for that wording (vendor spellings: T-1558).
 - **Bundles and F4 relations** share roles without conflict (curated roles win).
+- **Demo start depends on a pitch heading.** Since T-1539, `search.demo` finds the scenario
+  with `lines.index("## Сценарий на пять минут")` in docs/pitch.md; T-1157 is about to
+  rewrite that file, and a renamed heading would make `scripts/demo.sh` raise ValueError at
+  start. It works today; T-1157 should keep the heading.
 
 Defects owned by open tasks are left out of the new defect lines: T-1244 hardware families;
 T-1462 satra/макс патрол; T-1515 base SKU over add-ons/cross-grades; T-1458 /agent;

@@ -137,13 +137,22 @@ def _positive(value: float, label: str, *, zero: bool = False) -> float:
     return number
 
 
-def cost_rub(result: LLMResult, price_in: float, price_out: float) -> float:
+def cost_rub(
+    result: LLMResult, price_in: float, price_out: float, price_cached: float | None = None
+) -> float:
     """Incremental API spend; replay hits retain usage but incur no new charge."""
     price_in = _positive(price_in, "input price", zero=True)
     price_out = _positive(price_out, "output price", zero=True)
+    price_cached = price_in if price_cached is None else _positive(
+        price_cached, "cached input price", zero=True
+    )
     if result.cached:
         return 0.0
-    return (result.prompt_tokens * price_in + result.completion_tokens * price_out) / 1000
+    return (
+        (result.prompt_tokens - result.cached_tokens) * price_in
+        + result.cached_tokens * price_cached
+        + result.completion_tokens * price_out
+    ) / 1000
 
 
 class OpenAICompatibleProvider:
@@ -159,6 +168,8 @@ class OpenAICompatibleProvider:
         *,
         timeout_s: float = 3.0,
         project: str | None = None,
+        reasoning_effort: str | None = None,
+        price_cached_rub_per_1k: float | None = None,
     ):
         # None sends no OpenAI-Project header; any explicit value must be an identifier.
         if project is not None and (
@@ -170,10 +181,16 @@ class OpenAICompatibleProvider:
         self.url = url.rstrip("/") + "/chat/completions"
         self.model = model
         self.project = project
+        self.reasoning_effort = reasoning_effort
         self._api_key = api_key
         self.timeout_s = _positive(timeout_s, "timeout")
         self.price_in_rub_per_1k = _positive(price_in_rub_per_1k, "input price", zero=True)
         self.price_out_rub_per_1k = _positive(price_out_rub_per_1k, "output price", zero=True)
+        self.price_cached_rub_per_1k = (
+            self.price_in_rub_per_1k if price_cached_rub_per_1k is None else _positive(
+                price_cached_rub_per_1k, "cached input price", zero=True
+            )
+        )
 
     def _complete(
         self, system: str, user: str, schema: dict, started: float, deadline: float,
@@ -198,6 +215,8 @@ class OpenAICompatibleProvider:
                 },
             },
         }
+        if self.reasoning_effort is not None:
+            payload["reasoning_effort"] = self.reasoning_effort
         headers = {"Authorization": "Bearer " + self._api_key}
         if self.project is not None:
             headers["OpenAI-Project"] = self.project
@@ -233,8 +252,17 @@ class OpenAICompatibleProvider:
                         counts = [usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0)]
                         if any(type(n) is not int or n < 0 for n in counts):
                             raise LLMError("Invalid LLM token usage")
+                        details = usage.get("prompt_tokens_details")
+                        if details is None:
+                            details = {}
+                        if not isinstance(details, dict):
+                            raise LLMError("Invalid LLM cached token usage")
+                        cached_tokens = details.get("cached_tokens", 0)
+                        if type(cached_tokens) is not int or not 0 <= cached_tokens <= counts[0]:
+                            raise LLMError("Invalid LLM cached token usage")
                         result = LLMResult(
-                            data, self.model, *counts, (time.monotonic() - started) * 1000, False
+                            data, self.model, *counts, (time.monotonic() - started) * 1000, False,
+                            cached_tokens=cached_tokens,
                         )
                         # A gateway must never smuggle our credential into a replay file.
                         if self._api_key and self._api_key in _canonical(asdict(result)):
@@ -343,8 +371,8 @@ class ReplayProvider:
                     raise LLMError("Invalid replay metadata")
                 if any(
                     type(n) is not int or n < 0
-                    for n in (result.prompt_tokens, result.completion_tokens)
-                ):
+                    for n in (result.prompt_tokens, result.completion_tokens, result.cached_tokens)
+                ) or result.cached_tokens > result.prompt_tokens:
                     raise LLMError("Invalid replay token usage")
                 return replace(result, cached=True)
             if self.inner is None:
@@ -428,6 +456,8 @@ def get_provider(env: Mapping[str, str] = os.environ) -> Provider | None:
         _positive(env.get("SEARCH_LLM_PRICE_OUT_RUB_PER_1K", "0"), "output price", zero=True),
         timeout_s=_positive(env.get("SEARCH_LLM_TIMEOUT_S", "3"), "timeout"),
         project=env.get("SEARCH_LLM_PROJECT") or None,
+        reasoning_effort=env.get("SEARCH_LLM_REASONING_EFFORT") or None,
+        price_cached_rub_per_1k=env.get("SEARCH_LLM_PRICE_CACHED_RUB_PER_1K"),
     )
     record = env.get("SEARCH_LLM_RECORD") == "1"
     if record or "SEARCH_LLM_REPLAY_DIR" in env:

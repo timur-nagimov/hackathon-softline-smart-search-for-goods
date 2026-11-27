@@ -97,3 +97,56 @@ the independent T-1387 oracle. Run with existing dependencies:
 
 These verdicts assess supplied platform assertions only. They do not certify
 compatibility, selected product relevance, licence rights, price or stock.
+
+## Canonical validation, 2026-11-27 UTC
+
+Implementation commit `4dd30cbdabdae3ea589a576f4b3481961535b88d` was retained
+unchanged and merged with `origin/main` at
+`0cc3553` (including T-1232 and T-1345), producing checked commit
+`4816300fbf0268c2c44322b17515801e0621db66`. The existing environment was usable;
+no installation, feed acquisition or standalone focused-test repeat was needed.
+The earlier direct public-helper run passed all 63 synthetic cases in 0.04s.
+
+Under the task's conditional R1001 admission, the hub check processes actually
+exited before this check started. Fresh preflight on `nagimov-timur-x`, in
+`/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1396-e2-a2`,
+found no heavy process and sampled runner union RSS of 1,217,396,736 bytes.
+One unfiltered `bash scripts/check.sh` then exited **0**: ruff passed and
+**5,263 pytest tests passed**, including the 63 helper cases, in 563.75s.
+Pytest reported one Starlette test-client deprecation warning.
+External guard session 6564 reaped job root PID 37591; measured command wall
+time was 577.401507s. No guard stop or timeout occurred, and no observed job
+PID remained afterward. No server was left running.
+
+The external monitor used `ps` PID/parent/process-group/RSS snapshots, counting
+the runner and job PID union once per PID. Its configured polling period was
+**0.5s**, with 1,071 snapshots. Actual snapshot gaps in seconds were minimum
+0.526357, median 0.536717, p95 0.544052, p99 0.579925 and maximum **2.339755**;
+one gap exceeded 1s. This scheduling/collection deviation was reported during
+the run and is retained here; the check was not rerun. These samples do not
+establish a continuous memory bound. Sampled RSS maxima were 6,797,770,752 bytes
+for the job and 8,026,177,536 bytes for runner plus job, below the exact
+7,000,000,000-byte job and 10,000,000,000-byte union guard thresholds.
+The configured timeout was 1,800s.
+
+SHA-256 manifests of every tracked input before and after the command were
+identical. Raw guard, logs, snapshots and manifests are retained in the owned,
+ignored `data/platform-evidence-check/` directory. Their identities are:
+
+| File | SHA-256 |
+| --- | --- |
+| `guard.py` | `976c72151c8e84d15d27897a2ab434babb1b27d89c48b1f73f16b3c7b0fb8409` |
+| `check.log` | `9740ec857ee74ffabb968c4e1a2b69b7856a3f4428377c8169b0e88b2096ff24` |
+| `snapshots.jsonl` | `d6f04233abd6284cb121afc08585e7bcf3d9eb13d91575982b66fe1f2f2aab17` |
+| `preflight.json` | `a1b027b11df3f7796316f6b196d9c0072c5234d2dddd01eea882c2bd8d653dbc` |
+| `inputs-before.json`, `inputs-after.json` | `79a64884268fd90d6298b5ca80f80d24f9dc813a796f8b156ab3f06a4f68be20` |
+| `terminal.json` | `024c06e5b7423374fc6c93b68e178940a1b529b47e62c304bb878bf796c40113` |
+
+A1 is covered by RU/EN negative fields returning `conflict`, supported Windows
+controls returning `match`, and fallback positives failing to override negatives.
+A2 covers repeated contradictions, six canonical platforms, mixed lists,
+unknown/architecture/absent evidence, bounded additive and quote controls,
+fallback precedence, permutations and caller-input preservation. The complete
+check passed without weakening the independent oracle or changing frozen data.
+The post-check commit adds only this validation record; T-1397 still owns
+consumer integration. No shared imports or wiring were changed.

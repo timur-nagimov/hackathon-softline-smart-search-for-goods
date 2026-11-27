@@ -1,0 +1,8 @@
+commit 56b558fe6e6c957b0fae273df0c4694f3b0e95c2
+Merge: f29ec599 1f7eb9a9
+Author:     timur-nagimov <45994444+timur-nagimov@users.noreply.github.com>
+AuthorDate: Fri Nov 27 19:14:14 2026 +0000
+Commit:     timur-nagimov <45994444+timur-nagimov@users.noreply.github.com>
+CommitDate: Fri Nov 27 19:14:14 2026 +0000
+
+    Merge T-1673: Agent: absent product 'Notion Enterprise' gets functional knowledge-base alternatives, not network cards

@@ -1,0 +1,10 @@
+56b558fe Merge T-1673: Agent: absent product 'Notion Enterprise' gets functional knowledge-base alternatives, not network cards
+f29ec599 Merge T-1674: Agent: 'офис на 10 человек на линуксе' returns Linux office suites with 10-seat SKUs, not storage and VoIP hardware
+874a2076 Merge T-1459: Agent evaluation: agent vs rules on test, challenge and the B2B set, with unsuitable-in-top-4 and latency
+0a5f6015 Merge T-1595: Wire the committed site-capture baseline into the API's site mode
+00405dbf Merge T-1580: Fix the rules-fallback parse intents (nonsense vs task) for 'Опишите задачу'
+c19baa33 Merge T-1244: Keep hardware configurations of one proven model out of separate top-four families
+ad40ad6b Merge T-1622: Demo check after 234 tasks
+40903fd5 Merge T-1638: Mount the agent router in the app (one wiring line)
+81aaae4c Merge T-1581: Recognize B2B category phrases ('межсетевой экран', 'vpn') as categories
+13654d27 Merge T-1628: Bring the full check back well under the hub's 600 s timeout

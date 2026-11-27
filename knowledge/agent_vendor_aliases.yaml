@@ -1,0 +1,35 @@
+schema_version: 1
+entries:
+  - id: kaspersky-catalog-vendor
+    type: alias
+    source: Kaspersky
+    morphological_forms: ['Касперский']
+    target: vendor:Лаборатория Касперского
+    direction: source_to_target
+    source_url: https://store.softline.ru/kaspersky/
+    verified_on: '2026-11-27'
+    verified_by: agent:A-1617 (committed fixture vendor, vendorUrl and product brand review)
+    evidence_status: catalog_documented
+    catalog_reference: tests/fixtures/feed_sample.xml
+    catalog_date: '2026-11-25 14:12'
+    product_key: group:3761
+    sku: '503646'
+    scope: Exact catalogue vendor alias only; preserves product editions and SKU conditions.
+    note: >-
+      The fixture binds Russian vendor to the Kaspersky vendor URL and branded product title.
+      Касперский is the core Russian lemma of the complete surname token Касперского in that vendor.
+  - id: drweb-catalog-vendor
+    type: alias
+    source: Dr.Web
+    target: vendor:Доктор Веб
+    direction: source_to_target
+    source_url: https://store.softline.ru/drweb/
+    verified_on: '2026-11-27'
+    verified_by: agent:A-1617 (committed fixture vendor, vendorUrl and product brand review)
+    evidence_status: catalog_documented
+    catalog_reference: tests/fixtures/feed_sample.xml
+    catalog_date: '2026-11-25 14:12'
+    product_key: group:4062
+    sku: '5314'
+    scope: Exact catalogue vendor alias only; preserves product editions and SKU conditions.
+    note: The fixture binds Russian vendor to the Dr.Web vendor URL and branded product title.

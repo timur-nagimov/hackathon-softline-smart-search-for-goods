@@ -439,8 +439,10 @@ def main():
             }
             capture("category-home-antivirus-result")
 
+            search("x" * 256, "long-token-desktop")
             # Mobile results and suggestions.
             page.set_viewport_size({"width": 390, "height": 844})
+            search("x" * 256, "long-token-mobile")
             search("astra linux", "mobile-results")
             page.locator("#query").fill("")
             page.locator("#query").type("крипт", delay=20)

@@ -89,4 +89,18 @@ one existing Starlette/httpx deprecation warning. This confirms A1/A2 through
 actual lifespan and HTTP entry points on the integrated branch.
 
 Only the three owned paths differ from main; no shared wiring is needed.
-Canonical `bash scripts/check.sh` validation is the remaining submission step.
+Canonical `bash scripts/check.sh` passed at `517a115`: Ruff passed and
+**6,998 tests passed in 536.14s**, with three existing Starlette/httpx
+deprecation warnings. This was one unfiltered run using the project's three
+workers. No tests were changed, skipped or deselected. The final change after
+that run records this result only. The complete three-file diff was reviewed
+against the contract and `git diff --check` passed.
+
+A1 evidence: the focused suite's eight corruption controls reject real app
+startup with the full pinned-path/cause diagnostic before app state is
+published, and the source manifests remain equal.
+
+A2 evidence: the focused suite's four valid-mode/pinning controls serve real
+landing/search/suggestion responses with preserved SKU values and manifests,
+and observe one startup probe pair with no per-request validation. The full
+project check above passed on the integrated branch.

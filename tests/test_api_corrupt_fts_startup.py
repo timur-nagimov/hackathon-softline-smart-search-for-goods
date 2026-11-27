@@ -139,14 +139,82 @@ def test_a1_invalid_present_fts_rejects_lifespan(copied_index, damage, diagnosti
     assert manifest(copied_index) == expected
 
 
+@pytest.mark.parametrize("damage", [
+    "missing_docsize", "empty_docsize", "fts4", "empty_fts4",
+    "missing_data", "missing_idx", "missing_config", "missing_content", "sample_docsize",
+])
+def test_a1_ranking_schema_damage_rejects_lifespan(copied_index, damage):
+    database = copied_index / "search.sqlite3"
+    with sqlite3.connect(database) as db:
+        if damage.startswith("missing_"):
+            db.execute(f"DROP TABLE products_fts_{damage.removeprefix('missing_')}")
+        elif damage == "empty_docsize":
+            db.execute("DELETE FROM products_fts_docsize")
+        elif damage == "sample_docsize":
+            db.execute(
+                "DELETE FROM products_fts_docsize "
+                "WHERE id=(SELECT rowid FROM products_fts LIMIT 1)"
+            )
+        else:
+            db.execute("DROP TABLE products_fts")
+            db.execute(
+                "CREATE VIRTUAL TABLE products_fts USING fts4("
+                "product_key,name,vendor,aliases,category,description)"
+            )
+            if damage == "fts4":
+                db.execute(
+                    "INSERT INTO products_fts VALUES (?,?,?,?,?,?)",
+                    ("group:556", "Adobe InCopy", "Adobe", "", "", ""),
+                )
+    expected = manifest(copied_index)
+    app = api.create_app(index_dir=copied_index)
+    with pytest.raises(ValueError) as caught, TestClient(app, raise_server_exceptions=False):
+        pytest.fail("Unusable BM25 must reject lifespan before any route can serve HTTP 500")
+    assert str(caught.value) == f"Invalid FTS index {database}: {caught.value.__cause__}"
+    assert isinstance(caught.value.__cause__, sqlite3.Error)
+    assert not hasattr(app.state, "products")
+    assert manifest(copied_index) == expected
+
+
+@pytest.mark.parametrize("text", [None, 'Система "été" OR (测试) *', "?! - _"])
+def test_a2_valid_empty_and_quoted_content_controls(copied_index, text):
+    """Explicitly synthetic FTS text/empty catalogue controls; source fixture stays intact."""
+    with sqlite3.connect(copied_index / "search.sqlite3") as db:
+        if text is None:
+            db.execute("DELETE FROM products_fts")
+            (copied_index / "products.json").write_text("[]", encoding="utf-8")
+        else:
+            db.execute(
+                "UPDATE products_fts SET name=?,vendor='',aliases='',category='',description='' "
+                "WHERE rowid=(SELECT rowid FROM products_fts LIMIT 1)",
+                (text,),
+            )
+    expected = manifest(copied_index)
+    with TestClient(api.create_app(index_dir=copied_index)) as client:
+        assert client.get("/").status_code == 200
+        response = client.get("/search", params={"q": text or "Adobe InCopy"})
+        assert response.status_code == 200
+        assert response.json()["catalog"]["count"] == (0 if text is None else 4)
+        assert client.get("/suggest", params={"q": "adobe"}).status_code == 200
+    assert manifest(copied_index) == expected
+
+
 def test_a2_readonly_escaped_path_validates_once_and_serves(copied_index, monkeypatch):
     statements = []
     connections = []
+    handles = []
+    closed = []
     connect = sqlite3.connect
+
+    class ObservedConnection(sqlite3.Connection):
+        def close(self):
+            super().close()
+            closed.append(self)
 
     def traced_connect(*args, **kwargs):
         connections.append((args, kwargs))
-        db = connect(*args, **kwargs)
+        db = connect(*args, **kwargs, factory=ObservedConnection)
+        handles.append(db)
         db.set_trace_callback(statements.append)
         return db
 
@@ -162,13 +230,22 @@ def test_a2_readonly_escaped_path_validates_once_and_serves(copied_index, monkey
             assert connections[0] == (
                 ((copied_index / "search.sqlite3").as_uri() + "?mode=ro",), {"uri": True}
             )
+            assert handles[0] in closed
+            startup_queries = [sql for sql in statements if not sql.startswith("--")]
+            assert all(
+                sql.startswith("SELECT ") and sql.endswith(("LIMIT 0", "LIMIT 1"))
+                for sql in startup_queries
+            )
             first = observe(client)
             assert first[0]["results"][0]["score_components"]["full_text"] > 0
             for _ in range(2):
                 assert observe(client) == first
         probes = [sql for sql in statements if "SELECT product_key,name,vendor" in sql]
         assert len(probes) == 1
-        assert sum('MATCH \'"startup"\'' in sql for sql in statements) == 1
+        ranking_probes = [sql for sql in statements if "WHERE rowid=" in sql and "MATCH" in sql]
+        assert len(ranking_probes) == 1
+        assert '"Adobe InCopy"' in ranking_probes[0]
+        assert not any('MATCH \'"startup"\'' in sql for sql in statements)
         assert not any("integrity_check" in sql.lower() for sql in statements)
         assert manifest(copied_index) == expected
     finally:

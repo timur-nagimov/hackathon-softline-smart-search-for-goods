@@ -33,17 +33,42 @@ def _validate_fts_index(path: Path) -> None:
         if path.is_dir():
             raise IsADirectoryError("expected a SQLite file, found a directory")
         with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
-            db.execute(
-                "SELECT product_key,name,vendor,aliases,category,description "
+            sample = db.execute(
+                "SELECT product_key,name,vendor,aliases,category,description,rowid "
                 "FROM products_fts LIMIT 1"
             ).fetchone()
-            # Preparing and executing MATCH/BM25 also opens the FTS index, unlike
-            # inspecting sqlite_schema alone. Keep this startup probe bounded.
-            db.execute(
-                "SELECT product_key,bm25(products_fts,0,10,5,3,2,1) "
-                "FROM products_fts WHERE products_fts MATCH ? LIMIT 1",
-                ('"startup"',),
-            ).fetchone()
+            # FTS4 accepts MATCH but cannot provide our FTS5 rank function.
+            db.execute("SELECT products_fts,rank FROM products_fts LIMIT 0")
+            # These are the backing tables of the default, contentful FTS5
+            # schema emitted by build_index. Check even an empty index's schema.
+            for table, columns in (
+                ("data", "id,block"), ("idx", "segid,term,pgno"),
+                ("config", "k,v"), ("docsize", "id,sz"),
+                ("content", "id,c0,c1,c2,c3,c4,c5"),
+            ):
+                db.execute(f"SELECT {columns} FROM products_fts_{table} LIMIT 1").fetchone()
+            if sample is not None:
+                if db.execute(
+                    "SELECT id FROM products_fts_docsize WHERE id=? LIMIT 1", (sample[-1],)
+                ).fetchone() is None:
+                    raise sqlite3.DatabaseError("FTS5 document size missing for sampled row")
+                # Use actual content: a no-match sentinel never evaluates BM25
+                # and misses corrupt/missing document-size rows. Quote fields
+                # as phrases so catalogue text cannot become FTS query syntax.
+                phrases = [
+                    '"' + text.replace('"', '""') + '"'
+                    for text in sample[1:-1] if text and any(c.isalnum() for c in text)
+                ]
+                if phrases:
+                    ranked = db.execute(
+                        "SELECT product_key,bm25(products_fts,0,10,5,3,2,1) "
+                        "FROM products_fts WHERE rowid=? AND products_fts MATCH ? LIMIT 1",
+                        (sample[-1], " OR ".join(phrases)),
+                    ).fetchone()
+                    if ranked is None:
+                        raise sqlite3.DatabaseError(
+                            "FTS5 ranking probe did not match sampled content"
+                        )
     except (OSError, sqlite3.Error) as error:
         raise ValueError(f"Invalid FTS index {path}: {error}") from error
 

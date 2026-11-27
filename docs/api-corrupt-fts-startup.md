@@ -9,9 +9,14 @@ must enter its context to exercise startup. The validation is internal; no
 endpoint, response shape, model or configuration interface changes.
 
 The connection uses an escaped file URI from `Path.as_uri()` with `mode=ro` and
-is explicitly closed before startup continues. One bounded projection checks
-the six required retrieval columns; one bounded MATCH/BM25 query opens the FTS
-index. There is no repair, database creation, write, ambient-catalogue fallback
+is explicitly closed before startup continues. Bounded projections check
+the six required retrieval columns, FTS5 hidden columns and the five backing
+tables of the builder's default contentful FTS5 schema. A sampled row's document
+size must exist. Quoted phrases from that row's searchable fields drive one
+MATCH/BM25 query constrained to its rowid, so ranking actually runs on matching
+data. Empty indexes still receive schema checks; rows with only punctuation
+receive schema/document-size checks without a meaningless MATCH.
+There is no repair, database creation, write, ambient-catalogue fallback
 or per-request validation. A directory at the SQLite path receives an explicit
 file-type diagnostic; a dangling SQLite symlink is an invalid present choice.
 An absent SQLite sibling continues to select JSON-only ranking. Explicit
@@ -22,7 +27,7 @@ SQLite integrity scan, JSON/FTS row-by-row fidelity audit or guarantee against
 later mutation of an already pinned generation. Published generations must
 remain immutable under the existing build/consumer contract.
 
-## Focused evidence
+## Original checkpoint evidence (superseded by review correction below)
 
 Implementation and strict controls: `6ff08b81885333b3ec6579c610f75e7b73462f3d`,
 based on `b48db30`. Python 3.14.7 / SQLite 3.53.4, using existing locked
@@ -63,7 +68,39 @@ directory control exposed an OS-dependent `disk I/O error`; production now
 provides its own deterministic directory diagnostic before opening SQLite.
 No existing test or independent assertion was changed.
 
-## Independent evidence and integration
+## Review correction — T-1547 / S-1466
+
+The original 12-test suite and 6,998-test check did not expose the sentinel
+query's blind spot. All three reported cases reproduced as failing lifespan
+regressions before the correction: missing `products_fts_docsize`, deleted
+document-size rows and a populated six-column FTS4 replacement all accepted
+startup. The review found that subsequent search could return HTTP 500.
+
+The validator now checks FTS5's hidden columns and bounded projections of its
+`data`, `idx`, `config`, `docsize` and `content` tables, including empty indexes.
+It requires the sampled row's document-size entry and evaluates BM25 on that
+row using safely quoted actual content. A missing sampled-content match also
+rejects startup. SQLite documents the shadow tables and the dependency of BM25
+on document sizes in its [FTS5 reference](https://www.sqlite.org/fts5.html#the_columnsize_option).
+All projections return at most one row; the implementation adds no integrity
+scan, writes, temporary tables or per-request validation.
+
+The expanded focused suite contains 24 real-lifespan controls:
+
+- The original eight invalid-file/schema controls remain unchanged.
+- Nine ranking-schema controls cover all five missing shadow tables, deleted
+  complete/sampled document-size rows and populated/empty FTS4 replacements.
+- The original four valid-mode/pinning controls retain all source, HTTP,
+  selected-SKU, price and suggestion assertions.
+- Three additional synthetic controls accept empty FTS5/catalogue, quoted
+  Unicode FTS text containing query syntax, and punctuation-only sampled text.
+
+The read-only control also proves the startup connection is closed before
+requests, each top-level startup SQL statement is a bounded SELECT, and only
+one sample projection/ranking query occurs across repeated HTTP requests.
+Every new control compares source hash/mode manifests before and after startup.
+
+## Original integration evidence
 
 Read the original T-1302 narrative and diagnostic evidence directly from
 `112e25b86d681350c07965b2e5ec717f91cbee30:docs/parallel-audits/audit-index-readonly.md`.
@@ -85,8 +122,9 @@ The API diff against main still contains only the startup validation helper,
 imports and invocation, preserving T-1367's generic public baseline errors.
 Installed the updated committed lock with `bash scripts/install.sh`.
 The required focused command above passed again: **12 passed in 3.32s**, with
-one existing Starlette/httpx deprecation warning. This confirms A1/A2 through
-actual lifespan and HTTP entry points on the integrated branch.
+one existing Starlette/httpx deprecation warning. This was the original
+checkpoint's entry-point evidence; the review correction above extends A1 to
+missing internal ranking schema.
 
 Only the three owned paths differ from main; no shared wiring is needed.
 Canonical `bash scripts/check.sh` passed at `517a115`: Ruff passed and
@@ -96,11 +134,11 @@ workers. No tests were changed, skipped or deselected. The final change after
 that run records this result only. The complete three-file diff was reviewed
 against the contract and `git diff --check` passed.
 
-A1 evidence: the focused suite's eight corruption controls reject real app
+A1 evidence at the original checkpoint: eight corruption controls reject real app
 startup with the full pinned-path/cause diagnostic before app state is
 published, and the source manifests remain equal.
 
-A2 evidence: the focused suite's four valid-mode/pinning controls serve real
+A2 evidence at the original checkpoint: four valid-mode/pinning controls serve real
 landing/search/suggestion responses with preserved SKU values and manifests,
 and observe one startup probe pair with no per-request validation. The full
 project check above passed on the integrated branch.

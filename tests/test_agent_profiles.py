@@ -1,18 +1,21 @@
 """Synthetic buyer fixtures: not measured customers, registry or certification facts."""
 
 from copy import deepcopy
+from pathlib import Path
 
 import pytest
 
 from search.agent.contracts import Constraints, TaskRecord
 from search.agent.profiles import PROFILES, apply_profile, load_profiles, profile_bias
+from search.feed import parse_feed
+from search.rank import search
 
 
 def test_gov_office_order_reasons_and_enterprise_stability():
     candidates = [
         {"product_key": "ms", "name": "Microsoft Office", "relevant": True},
-        {"product_key": "my", "name": "МойОфис", "relevant": False},
-        {"product_key": "r7", "name": "Р7-Офис", "checks": {"os": "conflict"}},
+        {"product_key": "my", "name": "МойОфис", "relevant": True},
+        {"product_key": "r7", "name": "Р7-Офис", "relevant": True, "checks": {"os": "match"}},
     ]
     before = deepcopy(candidates)
     result = profile_bias(candidates, "gov")
@@ -23,7 +26,7 @@ def test_gov_office_order_reasons_and_enterprise_stability():
     for candidate in result:
         original = next(c for c in candidates if c["product_key"] == candidate["product_key"])
         assert {k: v for k, v in candidate.items() if k != "profile_reason"} == original
-    result[1]["checks"]["os"] = "match"
+    result[1]["checks"]["os"] = "conflict"
     assert candidates == before
 
 
@@ -220,6 +223,149 @@ def test_bias_does_not_upgrade_explicit_windows_conflict():
     ]
     result = profile_bias(candidates, "gov")
     assert record.constraints.os == "Windows"
-    assert result[0]["checks"]["os"] == "conflict"
-    assert result[0]["relevant"] is False
-    assert result[1]["role"] == "exact"
+    assert result[0]["checks"]["os"] == "match"
+    assert result[0]["role"] == "exact"
+    assert result[1]["checks"]["os"] == "conflict"
+    assert result[1]["relevant"] is False
+    assert "profile_reason" not in result[1]
+
+
+@pytest.mark.parametrize("status_field", ["checks", "constraint_status"])
+@pytest.mark.parametrize("profile", ["gov", "smb", "enterprise"])
+def test_explicit_suitability_precedes_all_soft_preferences(status_field, profile):
+    candidates = [
+        {"name": "МойОфис Small Office Enterprise", "relevant": False, "price": 1},
+        {"name": "МойОфис Small Office Enterprise", status_field: {"os": "conflict"}, "price": 1},
+        {"name": "Explicit match", "relevant": True, status_field: {"os": "match"}, "price": 100},
+    ]
+    before = deepcopy(candidates)
+    result = profile_bias(candidates, profile)
+    assert result[0]["name"] == "Explicit match"
+    assert len(result) == len(candidates)
+    assert result[1:] == candidates[:2]
+    assert candidates == before
+
+
+@pytest.fixture(scope="module")
+def catalogue():
+    return parse_feed(Path(__file__).parent / "fixtures/feed_sample.xml")
+
+
+@pytest.mark.parametrize(
+    "query,profile",
+    [
+        ("Kaspersky Endpoint Security для бизнеса Расширенный", "smb"),
+        ("Kaspersky Small Office Security", "enterprise"),
+    ],
+)
+def test_real_search_explicit_product_stays_before_irrelevant_cards(catalogue, query, profile):
+    cards = search(query, catalogue)["results"]
+    before = deepcopy(cards)
+    assert cards[0]["relevant"] is True
+    assert any(card["relevant"] is False for card in cards)
+    biased = profile_bias(cards, profile)
+    assert biased[0]["product_key"] == cards[0]["product_key"]
+    verdicts = [card["relevant"] for card in biased]
+    assert verdicts == sorted(verdicts, reverse=True)
+    assert {c["product_key"] for c in biased} == {c["product_key"] for c in cards}
+    for candidate in biased:
+        original = next(c for c in cards if c["product_key"] == candidate["product_key"])
+        assert {k: v for k, v in candidate.items() if k != "profile_reason"} == original
+    assert cards == before
+
+
+def test_real_selected_kaspersky_sku_exposes_catalogue_fstec_reason(catalogue):
+    cards = search("Kaspersky Endpoint Security для бизнеса Стандартный", catalogue)["results"]
+    selected = cards[0]
+    assert selected["relevant"] is True
+    sku = next(v for v in selected["variants"] if v["sku"] == selected["selected_sku"])
+    assert any(
+        p["name"] == "Сертификаты и стандарты" and "ФСТЭК" in p["value"] for p in sku["params"]
+    )
+    result = profile_bias(cards, "gov")
+    card = next(c for c in result if c["product_key"] == selected["product_key"])
+    assert "ФСТЭК" in card["profile_reason"]
+    assert "SKU каталога" in card["profile_reason"]
+
+
+def test_real_catalogue_register_number_boosts_only_its_selected_sku(catalogue):
+    product, variant = next(
+        (p, v)
+        for p in catalogue
+        for v in p.variants
+        if any(
+            param["name"] == "Номер записи в реестре отечественного ПО"
+            and param["value"].strip().isdecimal()
+            for param in v.params
+        )
+    )
+    candidate = {**product.to_dict(), "selected_sku": variant.sku, "relevant": True}
+    result = profile_bias([{"name": "Unspecified product", "relevant": True}, candidate], "gov")
+    assert result[0]["product_key"] == product.product_key
+    assert "предпочтение реестра" in result[0]["profile_reason"]
+    assert "SKU каталога" in result[0]["profile_reason"]
+    assert result[0]["selected_sku"] == variant.sku
+
+
+@pytest.mark.parametrize("query", ["антивирус", "антивирус для бизнеса", "резервное копирование"])
+def test_gov_vendor_preferences_work_for_security_and_backup_without_certification_claims(
+    catalogue, query
+):
+    cards = search(query, catalogue)["results"]
+    result = profile_bias(cards, "gov")
+    preferred = [c for c in result if "vendor каталога" in c.get("profile_reason", "")]
+    assert preferred
+    for card in preferred:
+        assert card["relevant"] is True
+        assert card["vendor"] in {"Лаборатория Касперского", "Доктор Веб", "Киберпротект"}
+        assert "не подразумеваются" in card["profile_reason"]
+        selected = next(v for v in card["variants"] if v["sku"] == card["selected_sku"])
+        assert not any(
+            p["name"] in {"Номер записи в реестре отечественного ПО", "Сертификаты и стандарты"}
+            for p in selected["params"]
+        )
+        assert "SKU каталога" not in card["profile_reason"]
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("Номер записи в реестре отечественного ПО", "12345"),
+        ("Сертификаты и стандарты", "ФСТЭК"),
+    ],
+)
+def test_gov_evidence_only_comes_from_selected_sku(field, value):
+    candidate = {
+        "name": "Synthetic tool",
+        "selected_sku": "plain",
+        "variants": [
+            {"sku": "plain", "params": []},
+            {"sku": "evidenced", "params": [{"name": field, "value": value}]},
+        ],
+    }
+    plain = {"name": "Other synthetic tool"}
+    assert profile_bias([plain, candidate], "gov") == [plain, candidate]
+    candidate["selected_sku"] = "evidenced"
+    result = profile_bias([plain, candidate], "gov")
+    assert result[0]["name"] == candidate["name"]
+    assert "SKU каталога" in result[0]["profile_reason"]
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("Номер записи в реестре отечественного ПО", "нет"),
+        ("Номер записи в реестре отечественного ПО", ""),
+        ("Сертификаты и стандарты", "неизвестно"),
+        ("Сертификаты и стандарты", "безФСТЭК"),
+    ],
+)
+def test_gov_does_not_invent_missing_catalogue_evidence(field, value):
+    candidate = {
+        "name": "Synthetic tool",
+        "selected_sku": "plain",
+        "variants": [
+            {"sku": "plain", "params": [{"name": field, "value": value}]},
+        ],
+    }
+    assert "profile_reason" not in profile_bias([candidate], "gov")[0]

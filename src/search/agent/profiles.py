@@ -77,18 +77,21 @@ def apply_profile(record: TaskRecord, profile_id: str | None) -> TaskRecord:
     return result
 
 
+def _selected(candidate: dict[str, Any]) -> dict[str, Any]:
+    return next(
+        (
+            v
+            for v in candidate.get("variants") or []
+            if v.get("sku") == candidate.get("selected_sku") and v.get("sku") is not None
+        ),
+        {},
+    )
+
+
 def _users(candidate: dict[str, Any]) -> int | None:
-    value = candidate.get("users", candidate.get("constraints", {}).get("users"))
+    value = candidate.get("users", (candidate.get("constraints") or {}).get("users"))
     if value is None:
-        selected = next(
-            (
-                v
-                for v in candidate.get("variants", [])
-                if v.get("sku") == candidate.get("selected_sku") and v.get("sku") is not None
-            ),
-            {},
-        )
-        for param in selected.get("params", []):
+        for param in _selected(candidate).get("params") or []:
             if param.get("name") == "К-во пользователей до":
                 raw = str(param.get("value", ""))
                 if raw.isdecimal():
@@ -105,11 +108,24 @@ def _matches(candidate: dict[str, Any], preference: dict[str, Any]) -> bool:
         )
     if "flag" in preference:
         evidence = candidate.get(preference["flag"])
-        return (
+        if (
             isinstance(evidence, dict)
             and evidence.get("value") is True
             and bool(evidence.get("source"))
-        )
+        ):
+            return True
+        for param in _selected(candidate).get("params") or []:
+            value = str(param.get("value") or "").strip()
+            if preference["flag"] == "russian_register":
+                if param.get("name") == "Номер записи в реестре отечественного ПО" and re.search(
+                    r"\d", value
+                ):
+                    return True
+            elif param.get("name") == "Сертификаты и стандарты" and re.search(
+                r"(?<!\w)ФСТЭК(?!\w)", value, re.IGNORECASE
+            ):
+                return True
+        return False
     if "seats" in preference:
         users = _users(candidate)
         return users is not None and preference["seats"][0] <= users <= preference["seats"][1]
@@ -123,11 +139,21 @@ def _price(candidate: dict[str, Any]) -> float | None:
     return None
 
 
+def _suitability(candidate: dict[str, Any]) -> int:
+    """Preserve explicit verdicts as the primary ordering, ahead of soft preferences."""
+    for field in ("checks", "constraint_status"):
+        if "conflict" in (candidate.get(field) or {}).values():
+            return 2
+    return 1 if candidate.get("relevant") is False else 0
+
+
 def profile_bias(candidates: list[dict[str, Any]], profile_id: str | None) -> list[dict[str, Any]]:
     """Stable preference order on copies; only profile_reason may be added.
 
-    All verdicts/checks and scores survive unchanged. Verify explicit constraints after
-    bias. SMB price breaks preference ties, with unpriced items after priced items.
+    Explicit conflicts and irrelevant cards follow suitable cards, retaining their own
+    relative order. Preferences only reorder suitable cards. All verdicts/checks and
+    scores survive unchanged. The verifier must still check unknown suitability. SMB
+    price breaks preference ties, with unpriced items after priced items.
     """
     profile = _profile(profile_id)
     result = deepcopy(candidates)
@@ -139,15 +165,21 @@ def profile_bias(candidates: list[dict[str, Any]], profile_id: str | None) -> li
     max_price = max((price for price in prices if price is not None), default=None)
     ranked = []
     for candidate, price in zip(result, prices, strict=True):
+        suitability = _suitability(candidate)
+        if suitability:
+            ranked.append((suitability, 0, float("inf"), candidate))
+            continue
         reasons = [p["reason"] for p in preferences if _matches(candidate, p)]
         score = len(reasons)
-        if budget and price is not None and (
-            (max_price is not None and price < max_price) or None in prices
+        if (
+            budget
+            and price is not None
+            and ((max_price is not None and price < max_price) or None in prices)
         ):
             reasons.append(budget["reason"])
         if reasons:
             candidate["profile_reason"] = " ".join(reasons)
         price_key = price if budget and price is not None else float("inf")
-        ranked.append((score, price_key, candidate))
-    ranked.sort(key=lambda item: (-item[0], item[1]))
-    return [candidate for _, _, candidate in ranked]
+        ranked.append((suitability, -score, price_key, candidate))
+    ranked.sort(key=lambda item: item[:3])
+    return [candidate for _, _, _, candidate in ranked]

@@ -1,0 +1,46 @@
+{
+  "hostname": "nagimov-timur-x",
+  "cwd": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1345-e2-a2",
+  "destination": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1345-e2-a2/data/negation-punctuation-staging/originals",
+  "independent_inventory_message": 3410,
+  "transport_revision": "c1c90a50e2c2b4a38d100fd9002cbf4ea47c1f25",
+  "files": {
+    "before-dev.jsonl.gz": {
+      "bytes": 16644370,
+      "sha256": "6d6a6d4ecf846599b8fe01598d2b843cd6e48f519baa990bfd5bc80ae4915879"
+    },
+    "after-dev.jsonl.gz": {
+      "bytes": 16644369,
+      "sha256": "5e7e5383ed2b3382ac5a82f7b884c6014ca63d976d98a8f84b02a8e1712bb5ca"
+    },
+    "controls.json.gz": {
+      "bytes": 1385015,
+      "sha256": "fac3cf01a47c99d4f239696a16e946f9d0a761e0b79db79f8da025ff344a285e"
+    },
+    "comparison.json": {
+      "bytes": 991312,
+      "sha256": "56b5f6db6714f18ad161372d8af43417532e6ad47d20229e1b5dff9c85d51a4d"
+    },
+    "capture.py": {
+      "bytes": 9982,
+      "sha256": "a87b71cc87a9dc0dfe9b649ff9af13f5afa600206cbc17212980d8042aa66b78"
+    },
+    "guard.py": {
+      "bytes": 2657,
+      "sha256": "11c882d574d53bf9a5043689e8a3e992a8bad6815cc0ac1722f37e1fc88efa57"
+    },
+    "capture-guard.json": {
+      "bytes": 320,
+      "sha256": "c9ae43a69b423dec2b96fa686f445b752ed99e2e6707166bd05c215c98de9e01"
+    },
+    "before_understand.py": {
+      "bytes": 60322,
+      "sha256": "9afa58ad5abf3cbd20b933ae31b5d62e8f42694bfb7e0a60f3b6b32ee2f15ed2"
+    },
+    "before_rank.py": {
+      "bytes": 32405,
+      "sha256": "6cdafbdcf64661b0564009413ecb8df34b7a5db723e3db3dc844171290b672e3"
+    }
+  },
+  "bytes": 35770752
+}

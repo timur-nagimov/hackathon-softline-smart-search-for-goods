@@ -1,7 +1,7 @@
 # Requirement evidence ledger
 
 Demo check **T-1622**, 2026-11-27. Started from clean main **49c03e6** and merged
-origin/main before validation. Audited revision at publication: **0f6eb7eba9bf**.
+origin/main before validation. Audited revision at publication: **95b4f162ea1c**.
 Normative scope: [SPEC §§0–7](../SPEC.md); appended source research is reference material.
 The complete fixture/full walks and metrics were taken before the final main merge;
 E15 rechecks the merged Office/suggestion changes through the actual demo. E10 is
@@ -31,7 +31,7 @@ All current artifacts below are under [this audit](qa/2026-11-27-1326/README.md)
 | E8 | [Fresh fixture library probes](qa/2026-11-27-1326/fixture-agent-modules.json): none/replay/fake, schema/error/timeout fallback, tools, clarify, bundles, separate synthetic profiles and telemetry. Historical full-library edge/verifier evidence remains explicitly historical in [T-1522](qa/2026-11-27-1025/agent-verify.json). Served /agent still 404. |
 | E9 | [Merged committed-capture adapter probe](qa/2026-11-27-1326/baseline-adapter.json) versus the actual site toggle in E2/E3. The adapter works offline but is not registered in the current API. Historical T-1587 archive restoration/replay remains [here](qa/2026-11-27-1215/site-restore.log); no restoration or acquisition is claimed for this audit. |
 | E10 | [Initial canonical unfiltered check](qa/2026-11-27-1326/check.log): Ruff and 8394 passed in 751.38s. Final main-merged verification is recorded in [check-final.log](qa/2026-11-27-1326/check-final.log). |
-| E11 | [Merged history since prior audit](qa/2026-11-27-1326/merged-history.txt), [open tasks including working](qa/2026-11-27-1326/task-board.txt), final board. |
+| E11 | [Merged history since prior audit](qa/2026-11-27-1326/merged-history.txt), [final main additions](qa/2026-11-27-1326/merged-after-audit.txt), [open tasks including working](qa/2026-11-27-1326/task-board.txt), [final board](qa/2026-11-27-1326/task-board-final.txt). |
 | E12 | Read SPEC, AGENTS, architecture and contracts; inspected actual API registration, app.js, profile integration, business router, adapter and pitch. Library existence does not establish a served user flow. |
 | E13 | E2/E3 contain category-selection request/response, accepted long-token desktop/mobile captures and cleanup evidence. Existing owners T-1620/T-1621 cover those defects. Historical auxiliary inspector evidence is separately labelled below. |
 | E14 | [New buyer-eligibility finding](qa/2026-11-27-1326/audience-finding.md), [real HTTP selected-SKU projections](qa/2026-11-27-1326/audience-probes.json), and fixture/full own-04 screenshots: a company office task ranks an academic-only Р7 licence first; an eligible legal-entity family exists. No open task covers this. |
@@ -43,7 +43,7 @@ All current artifacts below are under [this audit](qa/2026-11-27-1326/README.md)
 | --- | --- | --- |
 | AC-1 | working | E2/E3: all ten organiser queries put the expected product first on fixture and full; «кибер бэкап» top 4 are the four 1033 Киберпротект groups; «мтс» shows the three МТС Линк products first. |
 | AC-2 | working | E2/E3: «сервер», «серверы», «купить сервер» top 4 are complete INFERIT servers; «ПО для сервера», «windows server», «серверная лицензия», «альт сервер» return software. Family diversity is AC-4. |
-| AC-3 | working | E2/E3: all fourteen forms put the expected product in the top 4 with a named mechanism (alias/layout/translit/typo). Other brand spellings fail («drweb», «др веб», «kasperski»: T-1558). |
+| AC-3 | working | E2/E3: all fourteen mandatory forms put the expected product in top4 and name the alias/layout/transliteration mechanism. The novel spelling 'kasperski' still fails (T-1558); that does not change the fourteen mandatory-case result. |
 | AC-4 | broken | E2/E3: every nonempty query returns ≥4 distinct keys with section and reason; nonsense gets «Популярное». But «сервер» top 4 is four INFERIT RS108 configurations and «ноутбук» two ASUS B1503CVA + two Lenovo Thinkbook (T-1244). |
 | AC-5 | broken | E2/E3: CSP 5.0 stays above 4.0 and SKU terms/devices are checked, but Windows 10 Pro still ranks Windows 11 first (T-1578); compound terms and licence negation remain T-1350/T-1357; unknown/conflicting claims T-1435. |
 | AC-6 | working | E3: «astra linux» shows МойОфис, Р7-Офис, Кибер Бэкап and RuDesktop (≥2 categories) with source/date; Microsoft Office shows МойОфис and Р7-Офис as alternatives with reasons. Selected-SKU certificate binding remains T-1253. |
@@ -73,9 +73,9 @@ All current artifacts below are under [this audit](qa/2026-11-27-1326/README.md)
 | F2 wrong layout, RU↔EN transliteration, morphology | working | E2/E3: «фыекф дштгч», «мдаемон», «анидеск», «астра линукс». |
 | F2 typed directed alias/slang/former_name/successor/alternative/compatible_with/complements with source/date/checker | working | E2/E3: understanding box cites source, date and checker. |
 | F2 former names retain historical identity; successors distinct; exact ahead of typo | working | E2/E3: «мтс»/Webinar and exact names ahead of typo candidates. |
-| F2 thresholded fuzzy dictionary candidates over names/vendors/aliases | broken | E3: «kasperski» (one letter from Kaspersky) finds nothing (T-1558); «межсетевой экран» is "corrected" to a product name (already assigned; see open-task mapping). |
+| F2 thresholded fuzzy dictionary candidates over names/vendors/aliases | broken | E3: the novel one-letter brand spelling 'kasperski' finds no relevant product (T-1558). Fuzzy mechanisms operate on the mandatory cases but miss this case. |
 | F2 explicit longer edition/version/product identity and family scope exclude incidental mentions | broken | E3: «windows 10 pro» keeps no version and ranks Windows 11 first (already assigned; see open-task mapping); «satra linux special edition», «макс патрол epp» unknown (T-1462). |
-| F2 product, vendor, hardware/software category and task intents from source type/tree | broken | E3: «kaspersky»/«касперский» are not vendor intents, so «антивирус, не касперский» excludes nothing (spellings T-1558); «сервер dell» keeps hardware intent but shows software (T-1559); «схд», «laptop», «межсетевой экран» are not category intents (already assigned; see open-task mapping). |
+| F2 product, vendor, hardware/software category and task intents from source type/tree | broken | E3: 'антивирус, не касперский' excludes nothing (T-1436/T-1558); 'сервер с двумя процессорами' has hardware intent but software padding (T-1559). 'схд' and 'laptop' are not category intents. Broader B2B vocabulary is T-1581. |
 | F2 hard version/year/term/users/devices/OS/new/renewal extracted before fuzzy | broken | E3: «dr.web на 1 год» loses the vendor once a term is added; Windows version dropped; compound terms T-1350. |
 | F2 optional JSON-schema LLM, pluggable provider/env, timeout/rules fallback | missing | E8: parse agent, provider and fallbacks work as libraries; the demo never calls them (T-1457/1458). |
 | F3 exact entities + weighted BM25 name>vendor>alias>category>description + fuzzy candidates | working | E3: exact/alias/typo/full-text sections and score components visible. |
@@ -98,7 +98,7 @@ All current artifacts below are under [this audit](qa/2026-11-27-1326/README.md)
 | F6.5 computation: 500 searches/day, 40% failures, 5–10% conversion, feed basket proxy and model caveats | working | E7: scenario assumptions, feed-derived basket proxy and model caveats render. Money formatting T-1584 merged; broader numeric consistency remains T-1615. |
 | F6 all five sections rendered into reports/analytics.html | working | E7: generated to the audit folder; the published reports/analytics.html is the pinned older render without the business section (T-1156). |
 | F7 one unbuilt page with search, live suggestions, ≥4 sectioned cards, badges, reasons and upsell | broken | E2/E3: components render, but accepted long tokens overflow desktop/mobile status and understanding text (T-1621); no over-limit input is needed. |
-| F7 same-query cached site/our-search toggle | broken | E2/E3/E9: default README startup says unavailable_missing; restoring genuine captures and setting SEARCH_BASELINE_DIR enables saved rankings. T-1595 cover wiring; сервер remains unavailable. |
+| F7 same-query cached site/our-search toggle | broken | E2/E3: default launch reports unavailable_missing. E9 validates the committed adapter separately; the restored-cache toggle belongs to historical T-1587, not this launch. Current API wiring remains T-1595. |
 | F7 demo launches, prints actual address and scenario, forwards host/port, smoke exits once | working | E1/E2/E13: after T-1539 it prints the 15-query scenario table from docs/pitch.md. The landing shows the absolute index path (T-1291). |
 | F8 ≥400 query/target key-or-category/intent/phenomenon/dev-test/rationale rows | working | E5: frozen 635-query corpus. |
 | F8 all ten organiser, “18 stress”, names/brands, deterministic typo/layout/translit, slang/rename, category/task/no-answer coverage | working | E5. |

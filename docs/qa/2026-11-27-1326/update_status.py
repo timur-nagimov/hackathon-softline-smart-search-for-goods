@@ -199,6 +199,33 @@ def main():
         "toggle evidence remains explicitly historical in E9.",
     )
     update(
+        "AC-3",
+        "working",
+        "E2/E3: all fourteen mandatory forms put the expected product in top4 and name "
+        "the alias/layout/transliteration mechanism. The novel spelling 'kasperski' still "
+        "fails (T-1558); that does not change the fourteen mandatory-case result.",
+    )
+    update(
+        "F2 thresholded fuzzy dictionary candidates over names/vendors/aliases",
+        "broken",
+        "E3: the novel one-letter brand spelling 'kasperski' finds no relevant product "
+        "(T-1558). Fuzzy mechanisms operate on the mandatory cases but miss this case.",
+    )
+    update(
+        "F2 product, vendor, hardware/software category and task intents from source type/tree",
+        "broken",
+        "E3: 'антивирус, не касперский' excludes nothing (T-1436/T-1558); "
+        "'сервер с двумя процессорами' has hardware intent but software padding (T-1559). "
+        "'схд' and 'laptop' are not category intents. Broader B2B vocabulary is T-1581.",
+    )
+    update(
+        "F7 same-query cached site/our-search toggle",
+        "broken",
+        "E2/E3: default launch reports unavailable_missing. E9 validates the committed "
+        "adapter separately; the restored-cache toggle belongs to historical T-1587, "
+        "not this launch. Current API wiring remains T-1595.",
+    )
+    update(
         "F7 demo",
         "broken",
         "E1/E2/E3: page/API, cards, reasons, stock labels and toggle operate. Selected "
@@ -323,8 +350,10 @@ audit. |
 | E10 | [Initial canonical unfiltered check](qa/2026-11-27-1326/check.log): Ruff and \
 8394 passed in 751.38s. Final main-merged verification is recorded in \
 [check-final.log](qa/2026-11-27-1326/check-final.log). |
-| E11 | [Merged history since prior audit](qa/2026-11-27-1326/merged-history.txt), [open tasks \
-including working](qa/2026-11-27-1326/task-board.txt), final board. |
+| E11 | [Merged history since prior audit](qa/2026-11-27-1326/merged-history.txt), \
+[final main additions](qa/2026-11-27-1326/merged-after-audit.txt), [open tasks \
+including working](qa/2026-11-27-1326/task-board.txt), \
+[final board](qa/2026-11-27-1326/task-board-final.txt). |
 | E12 | Read SPEC, AGENTS, architecture and contracts; inspected actual API registration, \
 app.js, profile integration, business router, adapter and pitch. Library existence does not \
 establish a served user flow. |

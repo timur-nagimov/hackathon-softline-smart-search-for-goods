@@ -57,17 +57,22 @@ def record(path, query, results=None):
 def test_a1_cli_four_business_outputs_and_escaped_text(tmp_path, inputs):
     products, command = inputs
     events = tmp_path / "events.jsonl"
-    # Exact catalogue identity still yields a review proposal when the search failed.
+    # Known names are suppressed; a novel typo still exercises proposal rendering.
     record(events, products[0].name)
     record(events, products[0].name.upper())
+    record(events, "Adobe InCopi")
     record(events, PAYLOAD)
     record(events, products[0].name, [{"product_key": products[0].product_key,
                                       "relevant": True, "constraint_status": {}}])
     expected = build_report(events, products)
     assert expected["analyst"]["clusters"]
-    assert expected["content_manager"]["alias_proposals"][0]["status"] == PROPOSAL
+    proposals = expected["content_manager"]["alias_proposals"]
+    assert len(proposals) == 1
+    assert proposals[0]["query_term"] == "adobe incopi"
+    assert proposals[0]["target_product_keys"] == [products[0].product_key]
+    assert proposals[0]["status"] == PROPOSAL
     assert expected["content_manager"]["catalogue_gaps"]
-    assert expected["product_manager"]["fixture"]["event_count"] == 4
+    assert expected["product_manager"]["fixture"]["event_count"] == 5
     output, doc = run_report(tmp_path, [*command, "--events", str(events)])
     for key in ("analyst", "content_manager", "product_manager", "ecom"):
         group = doc.get_element_by_id(f"business-{key}")
@@ -111,12 +116,11 @@ def test_a2_unavailable_events_show_recording_instructions(tmp_path, inputs, mod
     if mode == "invalid":
         assert "Нечитаемые строки лога: 1" in group
         assert "Запишите JSONL" not in group
+        assert '"malformed_lines": 1' in group
         return
     for instruction in ("Нет доступных событий", "JSONL", "search.events.build_event",
                         "search.events.append_event", "--events events.jsonl", "fixture"):
         assert instruction in group
-    if mode == "invalid":
-        assert '"malformed_lines": 1' in group
 
 
 def test_partial_events_keep_valid_observations_and_diagnostics(tmp_path, inputs):
@@ -185,7 +189,7 @@ def test_a2_committed_synthetic_log_validates_and_reproduces_cli(tmp_path, input
     assert {r["context"]["source"] for r in records} == {"fixture", "mock"}
     expected = build_report(events, products)
     assert expected["analyst"]["clusters"]
-    assert expected["content_manager"]["alias_proposals"]
+    assert expected["content_manager"]["alias_proposals"] == []
     assert expected["content_manager"]["catalogue_gaps"]
     assert set(expected["product_manager"]) == {"fixture", "mock"}
     _, doc = run_report(tmp_path, [*command, "--events", str(events)])

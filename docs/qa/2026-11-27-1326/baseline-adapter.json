@@ -1,0 +1,216 @@
+[
+  {
+    "query": "astra linux",
+    "baseline": {
+      "status": "available",
+      "reason": "Сохранённая выдача сайта",
+      "source": "https://store.softline.ru/search/?query=astra+linux",
+      "date": "2026-11-26T21:00:57.966287+00:00",
+      "original_status": "ok"
+    },
+    "results": [
+      {
+        "product_key": "group:22268",
+        "name": "Программа КриптоПро CSP 5.0",
+        "url": "https://store.softline.ru/kripto-pro/cryptopro-csp/?search_request=astra+linux&position=1"
+      },
+      {
+        "product_key": "group:121231",
+        "name": "Astra Linux Special Edition",
+        "url": "https://store.softline.ru/astralinux/astra-linux-special-edition/?search_request=astra+linux&position=2"
+      },
+      {
+        "product_key": "group:5758",
+        "name": "ГИС Панорама Мини",
+        "url": "https://store.softline.ru/kb-panorama/gis-panorama-2011-mini/?search_request=astra+linux&position=3"
+      },
+      {
+        "product_key": "group:5673",
+        "name": "Профессиональная ГИС «Панорама»",
+        "url": "https://store.softline.ru/kb-panorama/panorama-professionalnaya-gis-karta/?search_request=astra+linux&position=4"
+      },
+      {
+        "product_key": "group:413991",
+        "name": "Granulex Viewer",
+        "url": "https://store.softline.ru/mdis/granulex-viewer/?search_request=astra+linux&position=5"
+      },
+      {
+        "product_key": "group:393657",
+        "name": "Astra Cloud Platform",
+        "url": "https://store.softline.ru/astralinux/astra-infrastructure-cloud/?search_request=astra+linux&position=6"
+      },
+      {
+        "product_key": "group:384577",
+        "name": "Astra Monitoring",
+        "url": "https://store.softline.ru/astralinux/astra-monitoring/?search_request=astra+linux&position=7"
+      },
+      {
+        "product_key": "group:5729",
+        "name": "Панорама GIS WebServer",
+        "url": "https://store.softline.ru/kb-panorama/panorama-gis-webserver/?search_request=astra+linux&position=8"
+      },
+      {
+        "product_key": "group:397827",
+        "name": "Astra Automation",
+        "url": "https://store.softline.ru/astralinux/astra-automation/?search_request=astra+linux&position=9"
+      },
+      {
+        "product_key": "group:5742",
+        "name": "Панорама ГИС Оператор",
+        "url": "https://store.softline.ru/kb-panorama/panorama-gis-operator/?search_request=astra+linux&position=10"
+      }
+    ]
+  },
+  {
+    "query": "антивирь",
+    "baseline": {
+      "status": "available",
+      "reason": "Сохранённая выдача сайта",
+      "source": "https://store.softline.ru/search/?query=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%8C",
+      "date": "2026-11-26T21:08:40.615389+00:00",
+      "original_status": "ok"
+    },
+    "results": [
+      {
+        "product_key": "group:367165",
+        "name": "Mdaemon Antivirus",
+        "url": "https://store.softline.ru/alt-n-technologies-ltd/mdaemon-antivirus/?search_request=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%8C&position=1"
+      },
+      {
+        "product_key": "group:434609",
+        "name": "UserGate Stream Antivirus",
+        "url": "https://store.softline.ru/entensys/usergate-stream-antivirus/?search_request=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%8C&position=2"
+      },
+      {
+        "product_key": "group:34031",
+        "name": "Traffic Inspector Anti-Virus powered by Kaspersky",
+        "url": "https://store.softline.ru/smartsoft/kaspersky-gate-antivirus-dlya-traffic-inspector/?search_request=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%8C&position=3"
+      },
+      {
+        "product_key": "group:123659",
+        "name": "Traffic Inspector Anti-Spam powered by Kaspersky",
+        "url": "https://store.softline.ru/smartsoft/traffic-inspector-anti-spam-powered-by-kaspersky/?search_request=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%8C&position=4"
+      },
+      {
+        "product_key": "group:22701",
+        "name": "Axigen Business Messaging 10.0",
+        "url": "https://store.softline.ru/axigen/axigen-business-messaging/?search_request=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%8C&position=5"
+      },
+      {
+        "product_key": "group:65615",
+        "name": "Kaspersky Antivirus for WinGate 8",
+        "url": "https://store.softline.ru/qbik/kaspersky-antivirus-for-wingate/?search_request=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%8C&position=6"
+      },
+      {
+        "product_key": "group:250203",
+        "name": "BullGuard Antivirus",
+        "url": "https://store.softline.ru/bullguard/bullguard-antivirus/?search_request=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%8C&position=7"
+      },
+      {
+        "product_key": "group:132004",
+        "name": "EgoSecure Antivirus",
+        "url": "https://store.softline.ru/egosecure/egosecure-antivirus/?search_request=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%8C&position=8"
+      },
+      {
+        "product_key": "group:69877",
+        "name": "Shield Antivirus",
+        "url": "https://store.softline.ru/shieldapps/shield-antivirus/?search_request=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%8C&position=9"
+      },
+      {
+        "product_key": "group:22498",
+        "name": "eScan AntiVirus Edition with Cloud Security for SMB",
+        "url": "https://store.softline.ru/microworld-technologies/escan-antivirus-edition-with-cloud-security-for-smb/?search_request=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%8C&position=10"
+      }
+    ]
+  },
+  {
+    "query": "max patrol",
+    "baseline": {
+      "status": "available",
+      "reason": "Сохранённая выдача сайта",
+      "source": "https://store.softline.ru/search/?query=max+patrol",
+      "date": "2026-11-26T21:10:28.872160+00:00",
+      "original_status": "ok"
+    },
+    "results": [
+      {
+        "product_key": null,
+        "name": "Max Patrol VM",
+        "url": null
+      }
+    ]
+  },
+  {
+    "query": "сервер",
+    "baseline": {
+      "status": "available",
+      "reason": "Сохранённая выдача сайта",
+      "source": "https://store.softline.ru/search/?query=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80",
+      "date": "2026-11-26T20:55:21.152804+00:00",
+      "original_status": "ok"
+    },
+    "results": [
+      {
+        "product_key": "group:388019",
+        "name": "Альт СП 10",
+        "url": "https://store.softline.ru/basealt/alt-sp-10/?search_request=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80&position=1"
+      },
+      {
+        "product_key": "group:286855",
+        "name": "РЕД Виртуализация",
+        "url": "https://store.softline.ru/redsoft/red-virtualizatsiya/?search_request=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80&position=2"
+      },
+      {
+        "product_key": "group:387995",
+        "name": "«Альт Домен»",
+        "url": "https://store.softline.ru/basealt/alt-domen/?search_request=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80&position=3"
+      },
+      {
+        "product_key": "group:299526",
+        "name": "Wondershare PDFelement",
+        "url": "https://store.softline.ru/wondershare/wondershare-pdfelement/?search_request=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80&position=4"
+      },
+      {
+        "product_key": "group:59547",
+        "name": "С-Терра Клиент",
+        "url": "https://store.softline.ru/s-terra/s-terra-klient/?search_request=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80&position=5"
+      },
+      {
+        "product_key": "group:173615",
+        "name": "Кибер Бэкап Расширенная редакция",
+        "url": "https://store.softline.ru/cyberprotect/kiber-bekap-rasshirennaya/?search_request=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80&position=6"
+      },
+      {
+        "product_key": "group:304657",
+        "name": "CryptExpert",
+        "url": "https://store.softline.ru/cryptex/cryptexpert/?search_request=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80&position=7"
+      },
+      {
+        "product_key": "group:408335",
+        "name": "Альт Сервер 11",
+        "url": "https://store.softline.ru/basealt/alt-server-11/?search_request=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80&position=8"
+      },
+      {
+        "product_key": "group:127819",
+        "name": "Websio SharePoint Document Preview",
+        "url": "https://store.softline.ru/websio/websio-sharepoint-document-preview/?search_request=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80&position=9"
+      },
+      {
+        "product_key": "group:332565",
+        "name": "ГосJava",
+        "url": "https://store.softline.ru/lab50/gosjava/?search_request=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80&position=10"
+      }
+    ]
+  },
+  {
+    "query": "новый неизвестный запрос",
+    "baseline": {
+      "status": "unavailable_missing",
+      "reason": "Нет сохранённого снимка для этого запроса",
+      "source": null,
+      "date": null,
+      "original_status": null
+    },
+    "results": []
+  }
+]

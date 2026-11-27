@@ -1,0 +1,237 @@
+{
+ "checked_head": "ea63c90b3225cc78cf0a1e94cfd6f3645b5f1965",
+ "compared_with": "53fdcf694ca640a20dfb559e9e0b3851da6cabf5",
+ "queries": 100,
+ "changed": [
+  {
+   "query": "anydesk",
+   "before": [
+    "AnyDesk [SKU 494431]",
+    "TeamViewer [SKU 272982]",
+    "Отдел Кадров Плюс [SKU 101157]",
+    "Клиент Плюс [SKU 101151]"
+   ],
+   "after": [
+    "AnyDesk [SKU 402265]",
+    "TeamViewer [SKU 272982]",
+    "Отдел Кадров Плюс [SKU 101157]",
+    "Клиент Плюс [SKU 101151]"
+   ],
+   "intent": "product",
+   "constraints": {}
+  },
+  {
+   "query": "сканер-вс",
+   "before": [
+    "Эшелон «СКАНЕР-ВС» [SKU 519523]",
+    "LIRTUNNEL [SKU 116018]",
+    "Security Gateway for Email Servers [SKU 19640]",
+    "Hexamail Guard [SKU 217386]"
+   ],
+   "after": [
+    "Эшелон «СКАНЕР-ВС» [SKU 487069]",
+    "LIRTUNNEL [SKU 116018]",
+    "Security Gateway for Email Servers [SKU 19640]",
+    "Hexamail Guard [SKU 217386]"
+   ],
+   "intent": "product",
+   "constraints": {}
+  },
+  {
+   "query": "анидеск",
+   "before": [
+    "AnyDesk [SKU 494431]",
+    "TeamViewer [SKU 272982]",
+    "Отдел Кадров Плюс [SKU 101157]",
+    "Клиент Плюс [SKU 101151]"
+   ],
+   "after": [
+    "AnyDesk [SKU 402265]",
+    "TeamViewer [SKU 272982]",
+    "Отдел Кадров Плюс [SKU 101157]",
+    "Клиент Плюс [SKU 101151]"
+   ],
+   "intent": "product",
+   "constraints": {}
+  },
+  {
+   "query": "макс патрол epp",
+   "before": [
+    "Отдел Кадров Плюс [SKU 101157]",
+    "Клиент Плюс [SKU 101151]",
+    "ДокПартнер [SKU 101135]",
+    "Договор Партнер [SKU 197174]"
+   ],
+   "after": [
+    "MaxPatrol Endpoint Protection Platform [SKU 531245]",
+    "Kaspersky Security для Microsoft Office 365 [SKU 130085]",
+    "NetPolice для Traffic Inspector Next Generation [SKU 366962]",
+    "Dr.Web Mobile Security Suite [SKU 534016]"
+   ],
+   "intent": "product",
+   "constraints": {}
+  },
+  {
+   "query": "AnyDesk",
+   "before": [
+    "AnyDesk [SKU 494431]",
+    "TeamViewer [SKU 272982]",
+    "Отдел Кадров Плюс [SKU 101157]",
+    "Клиент Плюс [SKU 101151]"
+   ],
+   "after": [
+    "AnyDesk [SKU 402265]",
+    "TeamViewer [SKU 272982]",
+    "Отдел Кадров Плюс [SKU 101157]",
+    "Клиент Плюс [SKU 101151]"
+   ],
+   "intent": "product",
+   "constraints": {}
+  },
+  {
+   "query": "удалённый доступ вместо teamviewer",
+   "before": [
+    "TeamViewer [SKU 272982]",
+    "AnyDesk [SKU 494431]",
+    "Отдел Кадров Плюс [SKU 101157]",
+    "Клиент Плюс [SKU 101151]"
+   ],
+   "after": [
+    "TeamViewer [SKU 272983]",
+    "AnyDesk [SKU 494431]",
+    "Отдел Кадров Плюс [SKU 101157]",
+    "Клиент Плюс [SKU 101151]"
+   ],
+   "intent": "product",
+   "constraints": {}
+  },
+  {
+   "query": "teamviewer",
+   "before": [
+    "TeamViewer [SKU 272982]",
+    "AnyDesk [SKU 494431]",
+    "Отдел Кадров Плюс [SKU 101157]",
+    "Клиент Плюс [SKU 101151]"
+   ],
+   "after": [
+    "TeamViewer [SKU 272983]",
+    "AnyDesk [SKU 494431]",
+    "Отдел Кадров Плюс [SKU 101157]",
+    "Клиент Плюс [SKU 101151]"
+   ],
+   "intent": "product",
+   "constraints": {}
+  },
+  {
+   "query": "windows 10 enterprise на 12 месяцев",
+   "before": [
+    "Операционная система Microsoft Windows 10 Enterprise (CSP) [SKU 235061]",
+    "Microsoft Windows 10 Enterprise [SKU 109099]",
+    "Операционная система Microsoft Windows Server Standard [SKU 235429]",
+    "Операционная система Microsoft Windows Server Essentials 2019 [SKU 192198]"
+   ],
+   "after": [
+    "Операционная система Microsoft Windows 10 Enterprise (CSP) [SKU 235061]",
+    "Microsoft Windows 10 Enterprise [SKU 3369]",
+    "Операционная система Microsoft Windows Server Standard [SKU 235429]",
+    "Операционная система Microsoft Windows Server Essentials 2019 [SKU 192198]"
+   ],
+   "intent": "software_category",
+   "constraints": {
+    "duration_months": 12,
+    "os": [
+     "Windows"
+    ]
+   }
+  },
+  {
+   "query": "windows 10 pro",
+   "before": [
+    "Microsoft Windows 11 Home (Домашняя) [SKU 380389]",
+    "Microsoft Windows 11 Pro (Профессиональная) [SKU 380385]",
+    "Microsoft Windows 10 Pro (GGWA) [SKU 353874]",
+    "Microsoft Windows 10 Enterprise [SKU 109099]"
+   ],
+   "after": [
+    "Microsoft Windows 11 Home (Домашняя) [SKU 380389]",
+    "Microsoft Windows 11 Pro (Профессиональная) [SKU 380385]",
+    "Microsoft Windows 10 Pro (GGWA) [SKU 353874]",
+    "Microsoft Windows 10 Enterprise [SKU 3368]"
+   ],
+   "intent": "software_category",
+   "constraints": {
+    "os": [
+     "Windows"
+    ]
+   }
+  }
+ ],
+ "screenshots": [
+  {
+   "file": "regress-t1515-01.jpg",
+   "query": "anydesk",
+   "understood": "Поняли запрос: anydesk · Намерение: продукт\n\nМеханизмы: точное совпадение",
+   "horizontal_overflow": false,
+   "sha256": "ea78bc824c1203b0d8617eceb0fc0629c2d199fac4101294cd81225acc52692a"
+  },
+  {
+   "file": "regress-t1515-02.jpg",
+   "query": "сканер-вс",
+   "understood": "Поняли запрос: сканер вс · Намерение: продукт\n\nМеханизмы: нормализация, алиас\n\nкаталог · 2026-11-26 · agent:A-1010",
+   "horizontal_overflow": false,
+   "sha256": "4f21608a4a83546fd9e42dfc7a23abbcbe4d1e23915b6e9fd7e8e01f0c6a475b"
+  },
+  {
+   "file": "regress-t1515-03.jpg",
+   "query": "анидеск",
+   "understood": "Поняли запрос: анидеск · Намерение: продукт\n\nМеханизмы: транслитерация\n\nкаталог · 2026-11-26 · agent:A-1010",
+   "horizontal_overflow": false,
+   "sha256": "b8cdcbf83996e0128553156695a8b332c8a40fdc7cf2de5cc54faa6d2331d93c"
+  },
+  {
+   "file": "regress-t1515-04.jpg",
+   "query": "макс патрол epp",
+   "understood": "Поняли запрос: макс патрол epp · Намерение: продукт\n\nМеханизмы: транслитерация, алиас\n\nhttps://help.ptsecurity.com/ · 2026-11-26 · agent:A-1010каталог · 2026-11-26 · agent:A-1010",
+   "horizontal_overflow": false,
+   "sha256": "3796317d7e76ec170a4642cba58d1d4f84c39f1699cb6759c9a5071d2746667c"
+  },
+  {
+   "file": "regress-t1515-05.jpg",
+   "query": "AnyDesk",
+   "understood": "Поняли запрос: anydesk · Намерение: продукт\n\nМеханизмы: нормализация, точное совпадение",
+   "horizontal_overflow": false,
+   "sha256": "52de9ec35429aec063c4b54ddb4dbce09349d28f0403726984b5ccd958f022ee"
+  },
+  {
+   "file": "regress-t1515-06.jpg",
+   "query": "удалённый доступ вместо teamviewer",
+   "understood": "Поняли запрос: удаленный доступ вместо teamviewer · Намерение: продукт\n\nМеханизмы: нормализация, точное совпадение",
+   "horizontal_overflow": false,
+   "sha256": "5139be7a83e2c882bd8c8a9d151aaef21fe206e94fbc4b85e50c15abf54ddd0d"
+  },
+  {
+   "file": "regress-t1515-07.jpg",
+   "query": "teamviewer",
+   "understood": "Поняли запрос: teamviewer · Намерение: продукт\n\nМеханизмы: точное совпадение",
+   "horizontal_overflow": false,
+   "sha256": "25716b21540425525eed850411f42c3a2769db8dd4e86d4beb89eb789f7ecce9"
+  },
+  {
+   "file": "regress-t1515-08.jpg",
+   "query": "windows 10 enterprise на 12 месяцев",
+   "understood": "Поняли запрос: windows 10 enterprise на 12 месяцев · Намерение: категория ПО\n\nОграничения: Срок, мес.: 12; ОС: Windows\n\nМеханизмы: алиас\n\nкаталог · 2026-11-26 · agent:A-1010",
+   "horizontal_overflow": false,
+   "sha256": "37224cbbac8376d511ccaa36498f6ae5373b91f0c6ba04de29ff4dd37d2eefab"
+  },
+  {
+   "file": "regress-t1515-09.jpg",
+   "query": "windows 10 pro",
+   "understood": "Поняли запрос: windows 10 pro · Намерение: категория ПО\n\nОграничения: ОС: Windows\n\nМеханизмы: алиас\n\nкаталог · 2026-11-26 · agent:A-1010",
+   "horizontal_overflow": false,
+   "sha256": "c34a8d77bc7ff27370fc3df376ae52a4cb45be39a9c1d988f25c15801b2e3c93"
+  }
+ ],
+ "page_errors": [],
+ "server_reaped": true,
+ "listener_connect_errno": 61
+}

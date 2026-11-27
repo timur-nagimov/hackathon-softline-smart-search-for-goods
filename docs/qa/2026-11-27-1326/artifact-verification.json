@@ -1,0 +1,108 @@
+{
+  "fixture": {
+    "checked_head": "924cb623bd80153394cca7ea0cf2ddfc05912bae",
+    "screens": 125,
+    "flows": 97,
+    "server_reaped": true,
+    "listener_connect_errno": 61,
+    "page_errors": []
+  },
+  "full": {
+    "checked_head": "a9ae95c9f0754a53409187822abb4992accaaf38",
+    "screens": 125,
+    "flows": 97,
+    "server_reaped": true,
+    "listener_connect_errno": 61,
+    "page_errors": []
+  },
+  "post-merge": {
+    "checked_head": "0f6eb7eba9bf1047d5bcd7b786c3f2767093cff5",
+    "screens": 47,
+    "flows": 24,
+    "server_reaped": true,
+    "listener_connect_errno": 61,
+    "page_errors": []
+  },
+  "retry": {
+    "checked_head": "c542d38280742bb192233160dadbabeab8bf0a48",
+    "screens": 36,
+    "flows": 16,
+    "server_reaped": true,
+    "listener_connect_errno": 61,
+    "page_errors": []
+  },
+  "final": {
+    "checked_head": "53fdcf694ca640a20dfb559e9e0b3851da6cabf5",
+    "screens": 145,
+    "flows": 113,
+    "server_reaped": true,
+    "listener_connect_errno": 61,
+    "page_errors": []
+  },
+  "defects": {
+    "checked_head": "53fdcf694ca640a20dfb559e9e0b3851da6cabf5",
+    "screens": 10,
+    "flows": 0,
+    "server_reaped": true,
+    "listener_connect_errno": 61,
+    "page_errors": []
+  },
+  "agent-merge": {
+    "checked_head": "70aea666a479526fffb16f91bcd0433c69956b80",
+    "screens": 3,
+    "flows": 0,
+    "server_reaped": true,
+    "listener_connect_errno": 61,
+    "page_errors": []
+  },
+  "preview-agent": {
+    "checked_head": "70aea666a479526fffb16f91bcd0433c69956b80",
+    "screens": 19,
+    "flows": 0,
+    "server_reaped": true,
+    "listener_connect_errno": 61,
+    "page_errors": []
+  },
+  "regress": {
+    "checked_head": "6b0460c42db6772fb31a501389f854946a06b720",
+    "screens": 1,
+    "flows": 0,
+    "server_reaped": true,
+    "listener_connect_errno": 61,
+    "page_errors": []
+  },
+  "regress-t1515": {
+    "checked_head": "ea63c90b3225cc78cf0a1e94cfd6f3645b5f1965",
+    "screens": 9,
+    "flows": 0,
+    "server_reaped": true,
+    "listener_connect_errno": 61,
+    "page_errors": []
+  },
+  "report": {
+    "screens": 20,
+    "errors": []
+  },
+  "final-report": {
+    "screens": 20,
+    "errors": []
+  },
+  "final-probes": {
+    "checked_head": "53fdcf694ca640a20dfb559e9e0b3851da6cabf5",
+    "queries": 18,
+    "suggestions": 17
+  },
+  "screens_total": 560,
+  "ledger": {
+    "working": 67,
+    "broken": 27,
+    "missing": 20,
+    "rows": 114
+  },
+  "feed": {
+    "sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+    "independently_expected": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+    "expected_source": "docs/data-handoff.md",
+    "regular_consumer_owned_file": true
+  }
+}

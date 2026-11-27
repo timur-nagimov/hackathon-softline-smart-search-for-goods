@@ -1,0 +1,3 @@
+7f5f435 Merge T-1457: Agent loop: strategy by intent, ≤3 tool rounds, verifier, bundle, economics trace
+c20bb78 Merge T-1621: Wrap long unbroken queries in the status and understanding text
+8b98a9c Merge T-1575: Make long-query paste trimming keep the user's text and only notify on real cuts

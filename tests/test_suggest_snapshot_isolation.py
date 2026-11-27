@@ -63,7 +63,15 @@ def test_a1_equal_size_interleaved_synthetic_snapshots(tmp_path, query, shared_k
         result = suggest(query, snapshot, knowledge_dir=tmp_path)
         assert_snapshot(result, snapshot, [p.product_key for p in snapshot])
         assert result["categories"] == [
-            {"category_id": snapshot[0].category_ids[0], "name": snapshot[0].category_path[0]}
+            {
+                "category_id": snapshot[0].category_ids[0],
+                "name": snapshot[0].category_path[0],
+                "count": len({
+                    p.product_key for p in snapshot
+                    if snapshot[0].category_ids[0] in p.category_ids
+                    and any(v.price is not None for v in p.variants)
+                }),
+            }
         ]
         retained.append((result, snapshot))
     # Later requests must not rewrite responses retained by earlier callers.

@@ -129,11 +129,15 @@ def render_html(report: dict, limit: int = 50) -> str:
     parts = ['<!doctype html><html lang="ru"><meta charset="utf-8">',
              '<meta http-equiv="Content-Security-Policy" '
              'content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'">',
+             '<meta name="viewport" content="width=device-width, initial-scale=1">',
              '<title>Product licence inspection</title><style>',
              'body{font:16px system-ui;margin:2rem;line-height:1.5} '
              'table{border-collapse:collapse;width:100%;margin:1rem 0} '
              'td,th{border:1px solid #aaa;padding:.4rem;text-align:left;vertical-align:top} '
-             'td{overflow-wrap:anywhere} pre{white-space:pre-wrap;overflow-wrap:anywhere}',
+             'table{max-width:100%} '
+             'h1,h3,p,li,a,summary,td,th{overflow-wrap:anywhere;word-break:break-word} '
+             'pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%} '
+             '@media(max-width:600px){body{margin:1rem}}',
              '</style><body>', f'<h1>{_text(product["name"])}</h1>',
              '<p>Source observations only; no licence suitability or compatibility inference.</p>',
              f'<p>Product key: {_text(product["product_key"])}; '

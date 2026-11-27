@@ -126,7 +126,8 @@ Ignored local artifacts are under `data/router-scope-check/author-a1517/`;
 `bdbeb1c89d68d273f910fa504f7d2c42b205deed4679dd60cacc7f323e866e58`;
 memory trace SHA-256: `0f0a14f9645823605973f9fafe8e9ebab674e7ab9b4720b65f819f728b243f10`.
 
-This author pass is scheduling evidence. Publication remains held for actual Claude
-T-1429/account review, this task's runtime-verified other-vendor review and new native
-placement. T-1236 still owns search integration, real full-catalogue HTTP/FTS behavior
+The publication holds recorded with this historical author pass were superseded by
+lead reset #5424 and the current T-1379 contract: merge current `origin/main`, run
+one plain `bash scripts/check.sh`, then submit for the hub's check and review.
+T-1236 still owns search integration, real full-catalogue HTTP/FTS behavior
 and the fixed 466 DEV quality comparison; this helper check does not certify those.

@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1587-e2-a1/docs/qa/2026-11-27-1215/exercise_agent.py", line 179, in <module>
+    main()
+  File "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1587-e2-a1/docs/qa/2026-11-27-1215/exercise_agent.py", line 41, in main
+    products = load_products(Path("data/index/products.json"))
+  File "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1587-e2-a1/src/search/build.py", line 33, in load_products
+    return [Product.from_dict(row) for row in _loads_products(stream.read())]
+  File "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1587-e2-a1/src/search/models.py", line 92, in from_dict
+    fields["variants"] = [Variant.from_dict(v) for v in data.get("variants", [])]
+  File "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1587-e2-a1/src/search/models.py", line 63, in from_dict
+    return cls(**deepcopy(data))
+  File "<string>", line 2, in __init__
+KeyboardInterrupt

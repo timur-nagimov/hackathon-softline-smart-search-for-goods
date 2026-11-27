@@ -38,6 +38,18 @@ def main():
         "page_errors": report["page_errors"],
         "overflow": [s["file"] for s in report["screens"] if s["horizontal_overflow"]],
     }
+    site = json.loads((HERE / "site-observations.json").read_text())
+    assert site["server_reaped"] and site["listener_connect_errno"] != 0
+    assert not site["page_errors"]
+    for screen in site["flows"]:
+        assert hashlib.sha256((HERE / screen["file"]).read_bytes()).hexdigest() == (
+            screen["sha256"]
+        )
+    inventory["site"] = {
+        "screens": len(site["flows"]),
+        "server_reaped": site["server_reaped"],
+        "listener_connect_errno": site["listener_connect_errno"],
+    }
     status = (ROOT / "docs/STATUS.md").read_text()
     rows = re.findall(r"^\| ([^|]+) \| (working|broken|missing) \|", status, re.M)
     assert len(rows) >= 114

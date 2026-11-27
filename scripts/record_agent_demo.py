@@ -15,7 +15,7 @@ from tempfile import NamedTemporaryFile
 from search import project_path
 from search.agent.contracts import LLMError
 from search.agent.llm import ReplayProvider, _canonical, get_provider
-from search.agent.loop import agent_search
+from search.agent.loop import DETERMINISTIC_TIMEOUT_S, agent_search
 from search.agent.parse import prepare_catalogue
 from search.agent.tools import _vendor_aliases, vendor_matches
 from search.agent_vocabulary import load_vocabulary
@@ -34,8 +34,10 @@ PROVIDER_SETTINGS = (
     "SEARCH_LLM_URL",
     "SEARCH_LLM_API_KEY",
 )
-# Live latency can cut a pass short (a skipped or timed-out judge) that a cached replay
-# finishes, so record repeats a query until one pass is answered entirely from disk.
+# Record and replay run the agent in its deterministic mode: elapsed time never skips a
+# round, the kit or the judge, so the prompts follow from the answers alone. A failed live
+# call (an error or the provider's own timeout) still changes what follows it, so record
+# repeats a query until one pass is answered entirely from disk.
 MAX_PASSES = 4
 ECONOMICS = (
     "llm_calls",
@@ -523,7 +525,12 @@ def execute(args, pitch, by_query, queries, out, inner):
         for _ in range(MAX_PASSES if recording else 1):
             provider = DemoProvider(responses, inner, model)
             result = agent_search(
-                query, products, provider=provider, index_dir=fts, knowledge_dir=knowledge
+                query,
+                products,
+                provider=provider,
+                index_dir=fts,
+                knowledge_dir=knowledge,
+                deterministic=True,
             ).to_dict()
             trace = result["trace"]
             finished = len(provider.requests) == trace["llm_calls"]
@@ -558,7 +565,7 @@ def execute(args, pitch, by_query, queries, out, inner):
             errors = "; ".join(dict.fromkeys(provider.errors)) or "ответ не сохранён"
             problem = f"Ответ провайдера не записан, повреждён или недоступен ({errors})."
         elif not finished:
-            problem = "Не все вызовы провайдера завершились в бюджете времени."
+            problem = f"Не все вызовы провайдера завершились за {DETERMINISTIC_TIMEOUT_S:g} с."
         elif recording and not settled:
             problem = f"За {MAX_PASSES} прохода повтор из записи так и не обошёлся без модели."
         elif not recording and (not prior or not prior["usable"]):
@@ -600,6 +607,8 @@ def execute(args, pitch, by_query, queries, out, inner):
                     "live_calls": sum(record["live_calls"] for record in passes),
                     "llm_calls": trace["llm_calls"],
                     "cache_hits": trace["cache_hits"],
+                    # The first pass's: the live model's in record, the files' in replay.
+                    "latency_ms": round(passes[0]["latency_ms"]),
                     "cards": selections(result)[0],
                     "bundle": selections(result)[1],
                     "draft_differences": diffs,

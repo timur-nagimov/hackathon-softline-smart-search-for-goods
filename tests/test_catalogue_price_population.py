@@ -196,5 +196,18 @@ def test_a2_fractional_source_amounts_stay_exact_in_json_and_display_kopecks(tmp
     assert cli["scenarios"][0]["modeled_incremental_revenue"]["daily"] == {
         "low": 1234567.89123, "high": 2469135.78246,
     }
-    assert "1 234 567,89 ₽ … 2 469 135,78 ₽" in document.get_element_by_id(
+    assert "1 234 568 ₽ … 2 469 136 ₽" in document.get_element_by_id(
         "financial").text_content()
+    median = document.xpath("//tr[td[1]='Медианная цена, RUB']/td[2]")
+    assert [cell.text_content() for cell in median] == ["1 234 567,89 ₽"]
+
+
+def test_a2_observed_median_keeps_kopecks_through_cli(tmp_path):
+    products = [_product("prices", ("A", 100.50, "RUB"), ("B", 200.25, "RUB"),
+                         ("C", 300.75, "RUB"))]
+    cli, report, document = _models(tmp_path, products)
+    assert cli["prices"]["median"] == report["prices"]["median"] == 200.25
+    median = document.xpath("//tr[td[1]='Медианная цена, RUB']/td[2]")
+    assert [cell.text_content() for cell in median] == ["200,25 ₽"]
+    mean = document.xpath("//tr[td[1]='Средняя цена / прокси корзины, RUB']/td[2]")
+    assert [cell.text_content() for cell in mean] == ["201 ₽"]

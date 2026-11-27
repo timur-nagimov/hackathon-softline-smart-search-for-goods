@@ -3,11 +3,13 @@
 import hashlib
 import html
 import json
+import logging
 import os
 from contextlib import asynccontextmanager
 from copy import deepcopy
 from pathlib import Path
 from threading import Lock
+from time import perf_counter
 from typing import Annotated, Literal
 
 from fastapi import FastAPI, HTTPException, Query
@@ -17,6 +19,7 @@ from search import project_path
 from search.badges import load_badges, selected_feed_badges
 from search.baseline_cache import validate_cached_record
 from search.build import load_products
+from search.events import SOURCES, append_event, build_event
 from search.feed import parse_feed
 from search.models import Product
 from search.recommend import recommend
@@ -24,6 +27,7 @@ from search.recommend import recommend
 QueryText = Annotated[str, Query(max_length=1000, pattern=r"^[^\x00-\x08\x0b\x0c\x0e-\x1f]*$")]
 
 _RECENT_QUERY_LIMIT = 128
+_LOGGER = logging.getLogger(__name__)
 
 
 def _site_response(query: str, root: Path) -> dict:
@@ -87,11 +91,17 @@ def create_app(
     knowledge_dir: str | Path = "knowledge",
     baseline_dir: str | Path | None = None,
     web_root: str | Path = "web",
+    event_log: str | Path | None = None,
+    event_source: str = "observed_demo",
 ) -> FastAPI:
     """Load once; explicit broken index choices fail instead of silently falling back."""
     knowledge = project_path(knowledge_dir)
     web = project_path(web_root).resolve()
     baseline = project_path(baseline_dir or os.environ.get("SEARCH_BASELINE_DIR", "data/baseline"))
+    event_setting = event_log if event_log is not None else os.environ.get("SEARCH_EVENT_LOG")
+    event_target = project_path(event_setting) if event_setting else None
+    if event_source not in SOURCES:
+        raise ValueError("Unknown search event source")
 
     @asynccontextmanager
     async def lifespan(app):
@@ -160,6 +170,7 @@ def create_app(
     def search_endpoint(q: QueryText = "", mode: Literal["smart", "site"] = "smart"):
         if mode == "site":
             return _site_response(q, baseline)
+        started = perf_counter()
         response = app.state.search(
             q, app.state.products, index_dir=app.state.index, knowledge_dir=knowledge
         )
@@ -182,6 +193,23 @@ def create_app(
             if variant is not None and not card.get("badges"):
                 card["badges"] = load_badges(product, variant, knowledge_dir=knowledge)
         response["catalog"] = app.state.catalog
+        if event_target is not None:
+            elapsed_ms = (perf_counter() - started) * 1000
+            try:
+                context = {"source": event_source}
+                if "context" in response:
+                    context["synthetic_profile"] = response["context"]
+                event = build_event(q, response, elapsed_ms, context=context)
+                append_event(event_target, event)
+            except Exception as error:
+                # An append failure may leave bytes behind; never claim absence or retry.
+                # Keep diagnostics local and bounded, without query or response payloads.
+                _LOGGER.warning(json.dumps({
+                    "event": "search_event_write_failed",
+                    "event_log": str(event_target),
+                    "error_type": type(error).__name__,
+                    "recording_status": "unconfirmed",
+                }))
         return response
 
     @app.get("/suggest")

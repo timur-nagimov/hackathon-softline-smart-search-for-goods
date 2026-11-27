@@ -22,13 +22,17 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--smoke", action="store_true", help="exercise page and API then exit")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument(
+        "--event-log", nargs="?", const="data/demo-events.jsonl",
+        help="opt into local search events; optionally supply a JSONL path",
+    )
     args = parser.parse_args(argv)
     if not 1 <= args.port <= 65535:
         parser.error("port must be between 1 and 65535")
     address_host = f"[{args.host}]" if ":" in args.host else args.host
     print(f"Демо: http://{address_host}:{args.port}/", flush=True)
     print(SCENARIO, flush=True)
-    app = create_app()
+    app = create_app(event_log=args.event_log)
     if args.smoke:
         with TestClient(app) as client:
             root = client.get("/")

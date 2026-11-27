@@ -2,19 +2,49 @@
 
 import argparse
 import json
+import re
 
 import uvicorn
 from fastapi.testclient import TestClient
 
+from search import project_path
 from search.api import create_app
 
-SCENARIO = (
-    "Сценарий: 0–1 мин — сервер, сравнение с сайтом; "
-    "1–2 мин — винда, антивирь, фыекф дштгч; "
-    "2–3 мин — astra linux и связанные решения; "
-    "3–4 мин — крипто про csp 5.0, варианты лицензии; "
-    "4–5 мин — 365, max patrol, подсказки и объяснения."
-)
+
+def scenario_guide() -> str:
+    """Read the presenter scenario from the project's single maintained guide."""
+    pitch = project_path("docs/pitch.md")
+    if not pitch.is_file():
+        return f"Сценарий: см. docs/pitch.md (файл отсутствует: {pitch})."
+    lines = pitch.read_text(encoding="utf-8-sig").splitlines()
+    heading = "## Сценарий на пять минут"
+    heading_index = next(
+        (
+            i for i, line in enumerate(lines)
+            if re.fullmatch(
+                r"##\s+Сценарий на (?:пять|5) минут", line.strip().lstrip("\ufeff").strip()
+            )
+        ),
+        None,
+    )
+    if heading_index is None:
+        return (
+            f"Сценарий: см. docs/pitch.md ({pitch}): "
+            f"ожидался заголовок «{heading}» (или «## Сценарий на 5 минут»)."
+        )
+    start = heading_index + 1
+    end = next(
+        (i for i in range(start, len(lines)) if lines[i].strip().startswith("## ")),
+        len(lines),
+    )
+    scenario = lines[start:end]
+    timings = [
+        match[1].strip()
+        for line in scenario
+        if (match := re.match(r"\s*\|\s*(\d+:\d+\s*–\s*\d+:\d+)\s*\|", line))
+    ]
+    title = f"Сценарий: {timings[0]} → {timings[-1]}" if timings else "Сценарий:"
+    return title + "\n" + "\n".join(scenario).strip()
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -27,7 +57,7 @@ def main(argv: list[str] | None = None) -> None:
         parser.error("port must be between 1 and 65535")
     address_host = f"[{args.host}]" if ":" in args.host else args.host
     print(f"Демо: http://{address_host}:{args.port}/", flush=True)
-    print(SCENARIO, flush=True)
+    print(scenario_guide(), flush=True)
     app = create_app()
     if args.smoke:
         with TestClient(app) as client:

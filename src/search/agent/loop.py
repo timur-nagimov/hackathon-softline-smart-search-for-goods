@@ -1,0 +1,757 @@
+"""Agent loop: strategy by intent over the catalogue tools, verified cards, a kit and a trace.
+
+``agent_search`` parses the query (rules fast path or one LLM call), applies the answers to
+clarifying questions and then a synthetic profile, and runs at most ``max_rounds`` tool rounds.
+Each round ends with the deterministic verifier, which decides whether another, broader round
+is needed; the final candidate list gets at most one LLM judge batch. Every LLM result the
+provider returns is counted once, so the trace's tokens and roubles are the request's own.
+"""
+
+import os
+import re
+import threading
+from collections.abc import Iterable, Mapping, Sequence
+from pathlib import Path
+from time import perf_counter
+from typing import Any
+
+from search.agent.bundle import build_bundle
+from search.agent.clarify import apply_answers, clarifying_questions
+from search.agent.contracts import (
+    AgentCard,
+    AgentResult,
+    AgentTrace,
+    LLMError,
+    LLMResult,
+    Provider,
+    Rejection,
+    TaskRecord,
+    ToolCall,
+)
+from search.agent.llm import cost_rub
+from search.agent.parse import parse_task, provider_identity
+from search.agent.profiles import apply_profile, load_profiles, profile_bias
+from search.agent.tools import CatalogTools, vendor_matches
+from search.agent.verify import verify
+from search.models import Product
+
+# The whole request: after it no round and no LLM call starts.
+WALL_BUDGET_S = 4.0
+PARSE_TIMEOUT_S = 3.0
+# A judge batch shorter than this cannot finish; it is skipped rather than started.
+JUDGE_MIN_S = 1.0
+# Kept free after the judge for the cards and the trace.
+_FINISH_RESERVE_S = 0.25
+# A new round, kit or SKU selection starts only with this much of the budget left.
+_ROUND_MIN_S = 0.3
+# The provider enforces its timeout itself; this grace only bounds one that does not.
+_GRACE_S = 0.1
+_SEARCH_LIMIT = 12
+_COMPARE_LIMIT = 4
+_SKU_LIMIT = 12
+_ANALOG_SEEDS = 2
+_MAX_CARDS = 4
+_MAX_EXACT = 2
+_KIT_LIMIT = 5
+_KIT_SECTION = "Готовый комплект"
+_GROUPS = ("primary", "analog", "upsell")
+_ROLE_ORDER = {"exact": 0, "analog": 1, "upsell": 2}
+_YEAR = re.compile(r"(?:19|20)\d{2}")
+# Words that open the qualifier a broader query drops: 'на 10 пользователей', 'для Astra Linux'.
+_QUALIFIERS = {
+    "на",
+    "для",
+    "под",
+    "с",
+    "со",
+    "до",
+    "от",
+    "по",
+    "в",
+    "во",
+    "без",
+    "for",
+    "with",
+    "on",
+    "under",
+    "without",
+}
+_SUGGESTION = (
+    "Уточните запрос: назовите товар, категорию или задачу, например «антивирус для Astra "
+    "Linux на 10 ПК» или «Kaspersky Small Office Security»."
+)
+
+
+class _Meter:
+    """The caller's provider behind the wall budget, keeping every LLMResult it returns.
+
+    Each call's timeout is clamped to what is left before ``deadline`` and is enforced
+    here too, so a provider that ignores its timeout cannot stall the loop. A call with
+    less than ``min_s`` left is not started. Results that arrive after ``close`` (from an
+    abandoned call) belong to no trace and are not counted. The wrapped provider's cache
+    identity is forwarded, so parse answers cached for it are reused through this wrapper.
+    """
+
+    def __init__(self, inner: Provider, deadline: float):
+        self.inner = inner
+        self.name = getattr(inner, "name", "provider")
+        self.model = getattr(inner, "model", "")
+        identity = provider_identity(inner)
+        if identity is not None:
+            # Left unset otherwise: this per-request object then never shares answers.
+            self.cache_identity = identity
+        self.deadline = deadline
+        self.min_s = 0.0
+        self.phase = "parse"
+        self._lock = threading.Lock()
+        self._open = True
+        self._results: list[tuple[str, LLMResult]] = []
+        self._failures: list[tuple[str, str]] = []
+
+    def complete_json(
+        self, *, system: str, user: str, schema: dict[str, Any], timeout_s: float
+    ) -> LLMResult:
+        phase = self.phase
+        timeout = min(float(timeout_s), self.deadline - perf_counter())
+        if timeout <= 0 or timeout < self.min_s:
+            self._fail(phase, "не осталось времени в бюджете запроса, LLM не вызывалась")
+            raise LLMError("no wall budget left for an LLM call")
+        outcome: dict[str, Any] = {}
+
+        def run() -> None:
+            try:
+                outcome["result"] = self.inner.complete_json(
+                    system=system, user=user, schema=schema, timeout_s=timeout
+                )
+            except Exception as error:  # Re-raised in the caller's thread.
+                outcome["error"] = error
+
+        # A daemon thread: an abandoned provider call never blocks interpreter exit.
+        worker = threading.Thread(target=run, name="agent-loop-llm", daemon=True)
+        worker.start()
+        worker.join(timeout + _GRACE_S)
+        if worker.is_alive():
+            self._fail(phase, f"LLM не ответила за {timeout:.1f} с")
+            raise LLMError(f"provider did not answer within {timeout:.1f} s")
+        if "error" in outcome:
+            error = outcome["error"]
+            self._fail(phase, f"{type(error).__name__}: {error}")
+            raise error
+        result = outcome.get("result")
+        if not isinstance(result, LLMResult):
+            self._fail(phase, "провайдер вернул не LLMResult")
+            raise LLMError(f"provider returned {type(result).__name__}, not LLMResult")
+        with self._lock:
+            if self._open:
+                self._results.append((phase, result))
+        return result
+
+    def _fail(self, phase: str, message: str) -> None:
+        with self._lock:
+            if self._open:
+                self._failures.append((phase, message))
+
+    def close(self) -> tuple[list[tuple[str, LLMResult]], list[tuple[str, str]]]:
+        """Stop counting and return the (phase, result) and (phase, failure) lists."""
+        with self._lock:
+            self._open = False
+            return list(self._results), list(self._failures)
+
+
+def _requirements(record: TaskRecord) -> dict[str, Any]:
+    """select_sku requirements: every stated constraint plus edition and version.
+
+    The record has one version field; a year there ('2019') is the core's ``year``.
+    """
+    requirements = {k: v for k, v in record.constraints.to_dict().items() if v is not None}
+    if record.edition:
+        requirements["edition"] = record.edition
+    if record.version:
+        version = record.version.strip()
+        requirements["year" if _YEAR.fullmatch(version) else "version"] = version
+    return requirements
+
+
+def _own_requirements(requirements: Mapping[str, Any]) -> dict[str, Any]:
+    """An analog or companion is another product: the requested identity is not its own.
+
+    Edition and version describe the product asked for; the verifier still lists them as
+    unchecked for analogs. Seats, devices, term, OS, licence type and budget still apply.
+    """
+    return {k: v for k, v in requirements.items() if k not in {"edition", "version", "year"}}
+
+
+def _record_checks(checks: Mapping[str, str], requirements: Mapping[str, Any]) -> dict[str, str]:
+    """Checks named as the record names them: a year requirement is its version."""
+    checks = dict(checks)
+    if "year" in requirements and "year" in checks:
+        checks["version"] = checks.pop("year")
+    return checks
+
+
+def _broaden(query: str) -> str | None:
+    """Drop the narrowest qualifier: the last prepositional clause, else the last word."""
+    words = query.split()
+    if len(words) < 2:
+        return None
+    for index in range(len(words) - 1, 0, -1):
+        if words[index].casefold() in _QUALIFIERS:
+            return " ".join(words[:index])
+    return " ".join(words[:-1])
+
+
+def _interleave(batches: Sequence[Sequence[Any]]) -> list[Any]:
+    """First result of every batch, then every second one, and so on."""
+    merged = []
+    for rank in range(max((len(batch) for batch in batches), default=0)):
+        merged += [batch[rank] for batch in batches if rank < len(batch)]
+    return merged
+
+
+def _distinct_vendors(names: Iterable[str], knowledge_dir: str | Path) -> list[str]:
+    """One label per vendor identity: alternate spellings of one vendor count once."""
+    distinct: list[str] = []
+    for name in names:
+        if not any(vendor_matches(name, seen, knowledge_dir=knowledge_dir) for seen in distinct):
+            distinct.append(name)
+    return distinct
+
+
+class _Run:
+    """Candidates, cards and trace notes of one agent_search call.
+
+    Candidates keep the batch (one tool call's results) and round they came from. The
+    verifier sees the search results, then analogs, then cross-sell and kit items; within
+    each group and round the batches are interleaved, each in the synthetic profile's
+    order, so a profile changes the choice within every need rather than the needs.
+    """
+
+    def __init__(
+        self,
+        record: TaskRecord,
+        tools: CatalogTools,
+        *,
+        knowledge_dir: str | Path,
+        deadline: float,
+        notes: list[str],
+    ):
+        self.record = record
+        self.tools = tools
+        self.knowledge_dir = knowledge_dir
+        self.deadline = deadline
+        self.notes = notes
+        self.requirements = _requirements(record)
+        self.queries = list(
+            dict.fromkeys(query.strip() for query in record.search_queries if query.strip())
+        ) or [record.family or record.category or record.query]
+        self.items: dict[str, dict[str, Any]] = {}
+        self.batches: list[tuple[str, int, list[str]]] = []
+        self.searched: set[str] = set()
+        self.expanded: set[str] = set()
+        self.skus: set[str] = set()
+        self.cards: list[AgentCard] = []
+        self.rejected: list[Rejection] = []
+        self.kit: list[dict] = []
+        self.rounds = 0
+        self.checked = 0  # candidates given to the last verification
+        self.unchecked = False  # candidates added since the last verification
+        self._excluded: dict[str, bool] = {}
+
+    def left(self) -> float:
+        return self.deadline - perf_counter()
+
+    def can_start(self, what: str) -> bool:
+        if self.left() >= _ROUND_MIN_S:
+            return True
+        self.notes.append(
+            f"Бюджет {WALL_BUDGET_S:g} с исчерпан: {what} не начат, показано найденное."
+        )
+        return False
+
+    def filters(self) -> dict[str, list[str]]:
+        filters = {}
+        if self.record.vendors_include:
+            filters["vendors_include"] = list(self.record.vendors_include)
+        if self.record.vendors_exclude:
+            filters["vendors_exclude"] = list(self.record.vendors_exclude)
+        return filters
+
+    def excluded(self, item: Mapping[str, Any]) -> bool:
+        vendor = str(item.get("vendor") or "")
+        if vendor not in self._excluded:
+            self._excluded[vendor] = any(
+                vendor_matches(vendor, name, knowledge_dir=self.knowledge_dir)
+                for name in self.record.vendors_exclude
+            )
+        return self._excluded[vendor]
+
+    def search(self, query: str, limit: int = _SEARCH_LIMIT) -> list[dict]:
+        self.searched.add(query.casefold())
+        return self.tools.search_catalog(query, self.filters(), limit)
+
+    def reveal_exclusions(self) -> None:
+        """Search the first query once without the exclusion, so its removals are visible.
+
+        The excluded vendors' products then reach the verifier, which rejects them with
+        excluded_vendor: the trace shows what the exclusion removed, not only its absence.
+        """
+        if not self.record.vendors_exclude:
+            return
+        include = list(self.record.vendors_include)
+        filters = {"vendors_include": include} if include else None
+        found = self.tools.search_catalog(self.queries[0], filters, _SEARCH_LIMIT)
+        self.add([item for item in found if self.excluded(item)], "primary")
+
+    def add(self, items: Iterable[dict], group: str, role_hint: str | None = None) -> int:
+        """Keep the new candidates of one tool call as a batch; return how many were new.
+
+        A product seen before keeps its first appearance, unless that was only search
+        padding (relevant False) and this tool has evidence for it, e.g. as an analog.
+        """
+        keys = []
+        for item in items:
+            key = item.get("product_key")
+            if not isinstance(key, str):
+                continue
+            if key in self.items:
+                if self.items[key].get("relevant") is not False or item.get("relevant") is False:
+                    continue
+                for _, _, batch in self.batches:
+                    if key in batch:
+                        batch.remove(key)
+                self.skus.discard(key)
+            candidate = dict(item)
+            candidate["checks"] = _record_checks(candidate.get("checks") or {}, self.requirements)
+            if role_hint:
+                candidate["role_hint"] = role_hint
+            self.items[key] = candidate
+            keys.append(key)
+        if keys:
+            self.batches.append((group, self.rounds, keys))
+            self.unchecked = True
+        return len(keys)
+
+    def candidates(self) -> list[dict[str, Any]]:
+        ordered = []
+        for group in _GROUPS:
+            for number in sorted({n for g, n, _ in self.batches if g == group}):
+                ordered += _interleave(
+                    [
+                        profile_bias([self.items[key] for key in keys], self.record.segment)
+                        for g, n, keys in self.batches
+                        if g == group and n == number
+                    ]
+                )
+        return ordered
+
+    def select_skus(self, order: Sequence[Mapping[str, Any]], *, best: bool) -> bool:
+        """Select the SKU of leading eligible candidates for the record's requirements.
+
+        Padding and excluded vendors are left to the verifier. Without requirements the
+        search card's own SKU stands, and ``best`` selects for the leading match only.
+        Returns whether any SKU changed.
+        """
+        if not self.requirements and not (best and not self.skus):
+            return False
+        calls = 0
+        changed = False
+        for candidate in order:
+            key = candidate["product_key"]
+            item = self.items[key]
+            if key in self.skus or item.get("relevant") is False or self.excluded(item):
+                continue
+            if calls >= (_SKU_LIMIT if self.requirements else 1) or self.left() < _ROUND_MIN_S:
+                break
+            requirements = self.requirements
+            if item.get("role_hint") is not None:
+                requirements = _own_requirements(requirements)
+            self.skus.add(key)
+            calls += 1
+            changed |= self._merge(item, self.tools.select_sku(key, requirements))
+        return changed
+
+    def _merge(self, item: dict[str, Any], selected: Mapping[str, Any]) -> bool:
+        if selected.get("sku") is None:
+            return False  # No variant: the card keeps its SKU, its unknown checks stay unknown.
+        # Checks belong to one SKU: the card's own only survive when the SKU is the same.
+        same = selected["sku"] == item.get("selected_sku")
+        checks = (
+            {**(item.get("checks") or {}), **selected["checks"]}
+            if same
+            else dict(selected["checks"])
+        )
+        item.update(
+            sku=selected["sku"],
+            selected_sku=selected["sku"],
+            price=selected["price"],
+            currency=selected["currency"],
+            url=selected["url"] or item.get("url"),
+            checks=_record_checks(checks, self.requirements),
+        )
+        return True
+
+    def check(
+        self, provider: Provider | None = None, *, max_exact: int = _MAX_EXACT, best: bool = False
+    ) -> None:
+        """Select SKUs in profile order, recheck that order, then verify every candidate.
+
+        Without a judge, an unchanged candidate list keeps its last verification.
+        """
+        if provider is None and not self.unchecked:
+            return
+        self.unchecked = False
+        order = self.candidates()
+        if self.select_skus(order, best=best):
+            # Selected SKUs change prices and seat counts, which the profile order reads.
+            order = self.candidates()
+        started = perf_counter()
+        cards, rejected = verify(
+            self.record, order, provider=provider, max_cards=_MAX_CARDS, max_exact=max_exact
+        )
+        self.tools.calls.append(
+            ToolCall(
+                "verify",
+                {"candidates": len(order), "judge": provider is not None},
+                len(cards),
+                (perf_counter() - started) * 1000,
+            )
+        )
+        by_key = {item["product_key"]: item for item in order}
+        for card in cards:
+            item = by_key.get(card.product_key, {})
+            reason = str(item.get("reason") or "").strip()
+            if item.get("role_hint") == "analog" and reason:
+                card.reasons.append("Отличие от запрошенного: " + reason)
+            if item.get("section") == _KIT_SECTION and reason:
+                card.reasons.append("Из готового комплекта: " + reason)
+            if item.get("profile_reason"):
+                card.reasons.append(str(item["profile_reason"]))
+        self.cards = sorted(cards, key=lambda card: _ROLE_ORDER[card.role])
+        self.rejected = rejected
+        self.checked = len(order)
+
+    def exact(self) -> list[str]:
+        return [card.product_key for card in self.cards if card.role == "exact"]
+
+    def broader_queries(self) -> list[str]:
+        """Each last query without its narrowest qualifier, then the category and family."""
+        proposals = [_broaden(query) for query in self.queries]
+        proposals += [self.record.category, self.record.family]
+        queries = []
+        for query in proposals:
+            if query and query.strip() and query.strip().casefold() not in self.searched:
+                queries.append(query.strip())
+                self.searched.add(query.strip().casefold())
+        if queries:
+            self.queries = queries
+        return queries
+
+
+def _product(run: _Run, max_rounds: int) -> None:
+    """The named product with its SKU, analogs at once when it is absent, cross-sell after."""
+    run.rounds = 1
+    for query in run.queries:
+        run.add(run.search(query), "primary")
+    run.reveal_exclusions()
+    run.check(best=True)
+    if not run.exact():
+        # Relevant matches, even rejected ones, are what was meant: their analogs follow.
+        seeds = [
+            item["product_key"]
+            for item in run.candidates()
+            if item.get("role_hint") is None and item.get("relevant") is not False
+        ][:_ANALOG_SEEDS]
+        name = run.record.family or run.queries[0]
+        if seeds:
+            run.notes.append(
+                f"Подходящего «{name}» в каталоге нет или он не прошёл проверку: сразу "
+                "показаны аналоги, отличия указаны в карточках."
+            )
+            for key in seeds:
+                run.expanded.add(key)
+                run.add(run.tools.find_analogs(key), "analog", "analog")
+        else:
+            run.notes.append(f"«{name}» в каталоге не найден: поиск не дал точных совпадений.")
+    anchors = run.exact() or sorted(run.expanded)
+    if anchors and len(run.cards) < _MAX_CARDS:
+        run.add(run.tools.cross_sell(anchors), "upsell", "upsell")
+    run.check()
+    while not run.cards and run.rounds < max_rounds and run.can_start("следующий раунд"):
+        queries = run.broader_queries()
+        if not queries:
+            break
+        run.rounds += 1
+        run.notes.append(f"Раунд {run.rounds}: ничего не подошло, расширенные запросы {queries}.")
+        for query in queries:
+            run.add(run.search(query), "primary")
+        run.check()
+
+
+def _categories(
+    run: _Run, max_rounds: int, products: Sequence[Product], knowledge_dir: str | Path
+) -> None:
+    """Four distinct families: each search query, a task's kit, then broader rounds."""
+    run.rounds = 1
+    for query in run.queries:
+        run.add(run.search(query), "primary")
+    run.reveal_exclusions()
+    run.check()
+    if run.record.intent == "task":
+        _kit(run, products, knowledge_dir)
+    while (
+        len(run.cards) < _MAX_CARDS and run.rounds < max_rounds and run.can_start("следующий раунд")
+    ):
+        queries = run.broader_queries()
+        survivors = [
+            card.product_key for card in run.cards if card.product_key not in run.expanded
+        ][:_ANALOG_SEEDS]
+        last = run.rounds + 1 == max_rounds or not (queries or survivors)
+        anchors = [card.product_key for card in run.cards][:_ANALOG_SEEDS] if last else []
+        if not (queries or survivors or anchors):
+            break
+        run.rounds += 1
+        actions = []
+        added = 0
+        if queries:
+            actions.append(f"расширенные запросы {queries}")
+            for query in queries:
+                added += run.add(run.search(query), "primary")
+        if survivors:
+            actions.append("аналоги прошедших проверку")
+            for key in survivors:
+                run.expanded.add(key)
+                added += run.add(run.tools.find_analogs(key), "analog", "analog")
+        if anchors:
+            actions.append("допродажа к прошедшим проверку")
+            added += run.add(run.tools.cross_sell(anchors), "upsell", "upsell")
+        run.notes.append(
+            f"Раунд {run.rounds}: найдено меньше {_MAX_CARDS} разных семейств, "
+            + "; ".join(actions)
+            + f" (новых кандидатов: {added})."
+        )
+        run.check()
+
+
+def _comparison(run: _Run) -> None:
+    """The exact card of each compared product: the best match of each search query."""
+    run.rounds = 1
+    for query in run.queries:
+        found = run.search(query, _COMPARE_LIMIT)
+        relevant = [item for item in found if item.get("relevant") is not False]
+        run.add(relevant[: _MAX_CARDS if len(run.queries) == 1 else 1], "primary")
+    run.reveal_exclusions()
+    run.check(max_exact=_max_exact(run))
+
+
+def _max_exact(run: _Run) -> int:
+    if run.record.intent == "comparison":
+        return min(_MAX_CARDS, max(_MAX_EXACT, len(run.queries)))
+    return _MAX_EXACT
+
+
+def _kit(run: _Run, products: Sequence[Product], knowledge_dir: str | Path) -> None:
+    """The ready kit for a task; its products may also fill free card slots, verified."""
+    if not run.can_start("готовый комплект"):
+        return
+    anchors = [card.product_key for card in run.cards]
+    started = perf_counter()
+    run.kit = build_bundle(run.record, anchors, products, knowledge_dir, limit=_KIT_LIMIT)
+    run.tools.calls.append(
+        ToolCall(
+            "build_bundle",
+            {"anchor_keys": anchors, "limit": _KIT_LIMIT},
+            len(run.kit),
+            (perf_counter() - started) * 1000,
+        )
+    )
+    if not run.kit:
+        run.notes.append("Готовый комплект под эту задачу не собран: нет подходящего шаблона.")
+        return
+    roles = ", ".join(dict.fromkeys(str(card["role"]) for card in run.kit))
+    run.notes.append(
+        f"Готовый комплект: {len(run.kit)} поз. ({roles}); совместимость требует проверки."
+    )
+    if len(run.cards) >= _MAX_CARDS:
+        return
+    items = []
+    for card in run.kit:
+        key = card["product_key"]
+        if key in run.items or run.left() < _ROUND_MIN_S:
+            continue
+        product = run.tools.get_product(key)
+        if not product:
+            continue
+        variant = next((v for v in product["variants"] if v["sku"] == card["selected_sku"]), {})
+        items.append(
+            {
+                "product_key": key,
+                "title": product["title"],
+                "vendor": product["vendor"],
+                "vendor_url": product["vendor_url"],
+                "category": product["category"],
+                "section": _KIT_SECTION,
+                "selected_sku": card["selected_sku"],
+                "sku": card["selected_sku"],
+                "price": card["price"],
+                "currency": variant.get("currency"),
+                "url": card["url"],
+                "checks": dict(card["checks"]),
+                "reason": card["why_together"],
+            }
+        )
+    # The kit chose these SKUs for the task; the verifier still checks vendor and SKU.
+    run.skus.update(item["product_key"] for item in items)
+    if run.add(items, "upsell", "upsell"):
+        run.check()
+
+
+def _economics(results: list[LLMResult], notes: list[str]) -> dict[str, Any]:
+    prices = (
+        os.environ.get("SEARCH_LLM_PRICE_IN_RUB_PER_1K", "0"),
+        os.environ.get("SEARCH_LLM_PRICE_OUT_RUB_PER_1K", "0"),
+    )
+    try:
+        cost = sum(cost_rub(result, *prices) for result in results)
+    except LLMError:
+        cost = 0.0
+        notes.append("Цены SEARCH_LLM_PRICE_* некорректны: стоимость запроса не посчитана.")
+    return {
+        "llm_calls": len(results),
+        "prompt_tokens": sum(result.prompt_tokens for result in results),
+        "completion_tokens": sum(result.completion_tokens for result in results),
+        "cost_rub": float(cost),
+        "cache_hits": sum(1 for result in results if result.cached),
+    }
+
+
+def _profile_notes(record: TaskRecord, profile: str | None, stated: str | None) -> list[str]:
+    notes = []
+    if profile is not None and stated is not None and stated != profile:
+        notes.append(
+            f"Сегмент в запросе — {stated}, выбран профиль {profile}: допущения и порядок "
+            f"карточек взяты из сегмента запроса ({stated})."
+        )
+    elif profile is None and stated is not None:
+        notes.append(f"Сегмент {stated} понятен из запроса: применён его синтетический профиль.")
+    for name, default in getattr(record, "profile_defaults", {}).items():
+        notes.append(
+            f"Синтетическое допущение профиля {default.get('profile_id')}: {name} = "
+            f"{default.get('value')}. {default.get('assumption', '')}".strip()
+        )
+    if record.segment is not None:
+        notes.append(
+            f"Порядок карточек учитывает синтетический профиль {record.segment} "
+            "(демонстрация, не история клиента); проверки товаров он не отменяет."
+        )
+    return notes
+
+
+def agent_search(
+    query: str,
+    products: Sequence[Product],
+    *,
+    index_dir: str | Path | None = None,
+    knowledge_dir: str | Path = "knowledge",
+    provider: Provider | None = None,
+    profile: str | None = None,
+    answers: Mapping[str, Any] | None = None,
+    max_rounds: int = 3,
+) -> AgentResult:
+    """Answer ``query`` with at most 4 verified cards, a kit for tasks and the full trace.
+
+    ``profile`` is a synthetic profile id (gov, smb, enterprise); a segment stated in the
+    query wins over it. ``answers`` are the replies to this interaction's clarifying
+    questions (one batch): when given, no further question is asked; when None, task and
+    category queries return up to 2 questions alongside a best-effort result. Unknown
+    profiles, invalid answers and ``max_rounds`` < 1 raise ValueError. Provider failures,
+    timeouts and the wall budget never raise: the rules and deterministic checks answer.
+    """
+    started = perf_counter()
+    deadline = started + WALL_BUDGET_S
+    if isinstance(max_rounds, bool) or not isinstance(max_rounds, int) or max_rounds < 1:
+        raise ValueError(f"max_rounds must be a positive integer: {max_rounds!r}")
+    profiles = load_profiles()
+    if profile is not None and profile not in profiles:
+        raise ValueError(f"unknown synthetic profile: {profile!r}")
+    products = list(products)
+    meter = _Meter(provider, deadline - _ROUND_MIN_S) if provider is not None else None
+    record, meta = parse_task(
+        query, products, knowledge_dir, provider=meter, timeout_s=PARSE_TIMEOUT_S
+    )
+    fast_path = bool(meta["fast_path"])
+    notes: list[str] = []
+    if fast_path:
+        notes.append("Быстрый путь: правила уверенно узнали товар, LLM не вызывалась.")
+    notes += [str(note) for note in meta["notes"]]
+    if meta["error"]:
+        notes.append(f"Разбор LLM не использован: {meta['error']}")
+    if answers is not None:
+        record = apply_answers(record, dict(answers))
+        if answers:
+            given = ", ".join(f"{name} = {value}" for name, value in answers.items())
+            notes.append(f"Применены ответы на уточняющие вопросы: {given}.")
+    stated = record.segment
+    record = apply_profile(record, stated or profile)
+    notes += _profile_notes(record, profile, stated)
+    questions = []
+    if answers is None and record.intent in {"task", "category"}:
+        questions = clarifying_questions(record, profiles.get(record.segment))
+    tools = CatalogTools(products, index_dir, knowledge_dir)
+    run = _Run(record, tools, knowledge_dir=knowledge_dir, deadline=deadline, notes=notes)
+    if record.vendors_exclude:
+        names = ", ".join(_distinct_vendors(record.vendors_exclude, knowledge_dir))
+        notes.append(f"Исключены производители: {names}; их товары отклоняет проверка.")
+    if record.intent == "nonsense":
+        notes.append("Запрос не похож на товар, категорию или задачу: карточки не подставлены.")
+        notes.append(_SUGGESTION)
+    else:
+        if record.intent == "product":
+            _product(run, max_rounds)
+        elif record.intent == "comparison":
+            _comparison(run)
+        else:
+            _categories(run, max_rounds, products, knowledge_dir)
+        # The rules fast path stays free of LLM calls: no judge there.
+        if meter is not None and not fast_path and run.items:
+            left = run.left() - _FINISH_RESERVE_S
+            if left >= JUDGE_MIN_S:
+                meter.phase, meter.min_s = "judge", JUDGE_MIN_S
+                meter.deadline = deadline - _FINISH_RESERVE_S
+                run.check(meter, max_exact=_max_exact(run))
+            else:
+                notes.append(
+                    f"LLM-судья пропущен: в бюджете {WALL_BUDGET_S:g} с осталось "
+                    f"{max(left, 0):.1f} с; действуют программные проверки."
+                )
+        if not run.cards:
+            notes.append(
+                "Подходящих товаров не найдено: лучше пустая выдача, чем неподходящие "
+                "карточки. " + _SUGGESTION
+            )
+    results, failures = meter.close() if meter is not None else ([], [])
+    # A parse cache hit never reaches the provider; its cached LLMResult still counts once.
+    if meta["llm"] is not None and not any(result is meta["llm"] for _, result in results):
+        results.insert(0, ("parse", meta["llm"]))
+    for phase, message in failures:
+        if phase == "judge":
+            notes.append(f"LLM-судья не ответил ({message}): действуют программные проверки.")
+    if any(phase == "judge" for phase, _ in results):
+        notes.append(f"LLM-судья проверил кандидатов одним запросом ({run.checked} на входе).")
+    trace = AgentTrace(
+        understood=record,
+        fast_path=fast_path,
+        rounds=run.rounds,
+        tool_calls=list(tools.calls),
+        rejected=list(run.rejected),
+        **_economics([result for _, result in results], notes),
+        notes=notes,
+    )
+    trace.latency_ms = (perf_counter() - started) * 1000
+    return AgentResult(
+        query=query,
+        profile=profile,
+        cards=run.cards,
+        bundle=run.kit,
+        clarifying_questions=questions,
+        trace=trace,
+    )

@@ -189,8 +189,15 @@ The existing recorder/deterministic suite passes 33 tests; all nine focused
 pitch tests pass, including unchanged completeness/publicity/accounting checks,
 thirteen-row/ten-response preservation and replacement-limit/cached-usage checks.
 The novel unrecorded query control refuses live access. After merging origin/main
-`bb4ea4de` into `a395409d`, the affected suite passed all 42 tests. One full
-`bash scripts/check.sh` is running under a 20-minute process limit.
+`bb4ea4de` into `a395409d`, the affected suite passed all 42 tests. The single
+full `bash scripts/check.sh` run passed ruff, collected 9,867 tests with three
+workers, then hit the 1,200-second process timeout at approximately 45%.
+One failure marker appeared near 44%; no failure traceback or final summary
+was emitted before termination, so its test identity is unavailable. No full
+check pass is claimed and no duplicate full run was started. Process inspection
+after the timeout found no remaining worker from this task. Full validation
+must be resolved before submission; all recordings and exact drift evidence
+are committed independently of that blocker.
 
 ## Exact current-main drift (historical replay boundary)
 

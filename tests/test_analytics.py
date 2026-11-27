@@ -58,7 +58,7 @@ def test_a1_five_sections_twelve_observed_failure_analyses_and_missing_site(prod
     assert len(failures) == 12
     for failure in failures:
         text = failure.text_content()
-        assert "0.0000" in text and "1.0000" in text
+        assert "0.00" in text and "1.00" in text
         assert "недоступно" in text and "group:1" in text
     assert "unavailable_robots" in report and "не нулевая точность сайта" in report
     assert not doc.xpath("//script|//link|//iframe|//img")
@@ -101,7 +101,7 @@ def test_empty_rerun_does_not_inherit_populated_report_conclusions(products, met
     assert "Недоступно" in financial
     assert '"known_count": 0' in financial
     assert '"mean": null' in financial
-    assert "200.00 … 400.00" not in financial
+    assert "200 ₽ … 400 ₽" not in financial
 
 
 def test_a1_no_answer_observations_are_not_judged_failures(products, metrics):
@@ -155,11 +155,11 @@ def test_a2_independent_financial_ranges_and_zero_exclusion(products):
     doc = html.fromstring(render_report(products))
     financial = doc.get_element_by_id("financial").text_content()
     # 500*.4*.1 = 20 recovered/day; * .05-.10 = 1-2 orders; *200 = 200-400 RUB.
-    assert "200.00 … 400.00" in financial
-    assert "6000.00 … 12000.00" in financial
+    assert "200 ₽ … 400 ₽" in financial
+    assert "6 000 ₽ … 12 000 ₽" in financial
     # 25% recovery: 50 recovered/day -> 2.5-5 orders -> 500-1000 RUB/day.
-    assert "500.00 … 1000.00" in financial
-    assert "1000.00 … 2000.00" in financial  # 50% recovery
+    assert "500 ₽ … 1 000 ₽" in financial
+    assert "1 000 ₽ … 2 000 ₽" in financial  # 50% recovery
     assert '"mean": 200.0' in financial
     assert '"known_count": 2' in financial and '"excluded_unknown_count": 1' in financial
     assert "не фактический средний чек" in financial

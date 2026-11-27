@@ -9,10 +9,11 @@ import json
 from collections import Counter, defaultdict
 from datetime import UTC, datetime
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, urljoin, urlsplit
 
-from lxml import etree
+from lxml import etree, html
 
+from search import project_path
 from search.baseline_cache import (
     PUBLIC_CACHE_ERROR_REASON,
     validate_cached_record,
@@ -87,6 +88,109 @@ class LiteralBaseline:
 
 def _name(value):
     return " ".join(value.casefold().split())
+
+
+def default_site_response(query, products):
+    """Read committed source spans, without restoring caches or changing evidence.
+
+    The returned shape is the API's site-mode response. Stored catalogue keys are
+    deliberately ignored: only a unique exact name in ``products`` supplies a
+    link/key. Source spans are attributed snippets, not full HTTP responses.
+    """
+    result = {"query": query, "understanding": {}, "results": [], "recommendations": []}
+    baseline = {
+        "status": "unavailable_missing",
+        "reason": "Нет сохранённого снимка для этого запроса",
+        "source": None, "date": None, "original_status": None,
+    }
+    result["baseline"] = baseline
+    try:
+        manifest = json.loads(project_path("docs/evidence/site_results_manifest.json").read_text(
+            encoding="utf-8"
+        ))
+        records = json.loads(project_path("docs/evidence/site_results.json").read_text(
+            encoding="utf-8"
+        ))
+        fixtures = project_path("tests/fixtures/genuine_site")
+        probes = json.loads((fixtures / "sources.json").read_text(encoding="utf-8"))
+        sources = manifest["original_responses"]
+        source = next((row for row in sources if row["query"] == query), None)
+        record = None
+        if source is not None:
+            record = next(row for row in records if row["query"] == query)
+            validate_provenance(record)
+            for field in ("source_url", "fetched_at", "sha256", "http_status"):
+                if record[field] != source[field]:
+                    raise ValueError("Capture metadata disagrees with source attribution")
+            if record["authorization"] != manifest["authorization"]:
+                raise ValueError("Capture authorization disagrees with source attribution")
+            snippet = project_path(source["snippet_path"])
+        else:
+            source = next((row for row in probes if row["query"] == query), None)
+            if source is None:
+                return result
+            # These initial probes predate the final structured imports. Their
+            # collector and explicit authorization remain in the source metadata.
+            if (source["saved_by"] != manifest["collector"]
+                    or "person3210" not in source["authorization"]
+                    or manifest["authorization"]["reference"] != "person:3210"):
+                raise ValueError("Probe acquisition attribution is missing")
+            validate_provenance({
+                "provenance": "automated_authorized", "http_status": source["http_status"],
+                "collector": source["saved_by"], "robots": {"allowed": False},
+                "authorization": manifest["authorization"], "status": "ok",
+            })
+            snippet = fixtures / source["snippet_path"]
+        stamp = datetime.fromisoformat(source["fetched_at"].replace("Z", "+00:00"))
+        url = urlsplit(source["source_url"])
+        if (stamp.tzinfo is None or source["http_status"] != 200
+                or url.scheme != "https" or url.netloc != "store.softline.ru"
+                or url.path != "/search/" or parse_qs(url.query).get("query") != [query]):
+            raise ValueError("Invalid source identity")
+        if not snippet.resolve().is_relative_to(fixtures.resolve()):
+            raise ValueError("Capture snippet must stay inside committed fixtures")
+        raw = snippet.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != source["snippet_sha256"]:
+            raise ValueError("Capture snippet SHA-256 mismatch")
+        rows = []
+        for anchor in html.fragments_fromstring(raw.decode("utf-8")):
+            if (not isinstance(anchor, etree._Element) or anchor.tag != "a"
+                    or "b-product-item__description" not in anchor.get("class", "").split()):
+                raise ValueError("Invalid observed result anchor")
+            name = " ".join(anchor.text_content().split())
+            target = urljoin(source["source_url"], anchor.get("href", ""))
+            parsed = urlsplit(target)
+            if (not name or not anchor.get("href") or parsed.scheme != "https"
+                    or parsed.netloc != "store.softline.ru"):
+                raise ValueError("Invalid observed result")
+            rows.append({"name": name, "url": target})
+        if not rows:
+            raise ValueError("Source spans do not establish an empty ranking")
+        if record is not None and (record["status"] != "ok" or rows != [
+            {"name": row["name"], "url": row["url"]} for row in record["results"]
+        ]):
+            raise ValueError("Observed rows disagree with final ranking")
+        by_name = defaultdict(set)
+        for product in products:
+            by_name[_name(product.name)].add(product.product_key)
+        for row in rows:
+            keys = by_name[_name(row["name"])]
+            key = next(iter(keys)) if len(keys) == 1 else None
+            result["results"].append({
+                "name": row["name"], "product_key": key,
+                "url": row["url"] if key is not None else None,
+                "section": "Выдача сайта", "explanation": "Сохранённое наблюдение выдачи сайта",
+                "source": source["source_url"], "date": source["fetched_at"],
+            })
+        baseline.update(status="available", reason="Сохранённая выдача сайта",
+                        source=source["source_url"], date=source["fetched_at"],
+                        original_status="ok")
+    except (OSError, UnicodeError, ValueError, TypeError, KeyError, StopIteration,
+            AttributeError, RuntimeError, etree.LxmlError):
+        result["results"] = []
+        baseline.update(status="unavailable_provenance", reason=PUBLIC_CACHE_ERROR_REASON,
+                        source=None, date=None, original_status=None)
+    return result
 
 
 class WebsiteBaseline:

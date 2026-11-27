@@ -836,23 +836,24 @@ def search(
         )
         if family not in families or priority > families[family][0]:
             families[family] = (priority, item)
-    suppressed = len(scored) - len(families)
+    # Only relevant configurations count: a family with a relevant member keeps a
+    # relevant representative, and collapsed fallback filler says nothing about the query.
+    suppressed = sum(item[0] for item in scored)
     scored = [item for _, item in families.values()]
     scored.sort(key=lambda item: (-item[0], -item[1], item[2]))
+    suppressed -= sum(item[0] for item in scored)
     suitable_families = sum(
         relevant and all(v == "match" for v in card["constraint_status"].values())
         for relevant, _, _, card in scored
     )
-    # Unrelated fallback cards cannot supply suitable hardware families or
-    # satisfy a vendor scope, even after four suitable models were found.
+    # Labelled fallback cards still pad the response; they are never counted as
+    # suitable families, so the shortage stays visible on the relevant cards.
     shortage = suppressed and understanding.intent == "hardware_category" and suitable_families < 4
-    if suppressed and understanding.intent == "hardware_category":
-        scored = [item for item in scored if item[0]]
     count = max(4, limit) if query else max(0, limit)
     results = [item[3] for item in scored[:count]]
     for card in results:
         card["variants"] = [v.to_dict() for v in card["variants"]]
-        if shortage:
+        if shortage and card["relevant"]:
             card["explanation"] += (
                 f" В каталоге подтверждено подходящих семейств: {suitable_families}; "
                 "конфигурации одной модели не считаются разными семействами."

@@ -77,6 +77,7 @@ def catalogs(tmp_path_factory):
     ET.ElementTree(root).write(synthetic, encoding="utf-8")
     result = {}
     for label, feed, products in (
+        ("full", source, parse_feed(source)),
         ("genuine", genuine, genuine_products),
         ("synthetic", synthetic, parse_feed(synthetic)),
     ):
@@ -147,6 +148,40 @@ def test_a1_genuine_witness_reports_two_families_without_filler(entry, catalogs,
 
 
 @pytest.mark.parametrize("query", ["сервер", "сервер Depo"])
+def test_a1_full_genuine_fixture_keeps_one_storm_configuration_in_top_four(entry, catalogs,
+                                                                          query):
+    products, _ = catalogs["full"]
+    response = entry("full", query)
+    cards = response["results"][:4]
+    assert len(cards) == 4 and all(c["relevant"] for c in cards)
+    storm = [c for c in response["results"] if c["name"] == "Rack-сервер DEPO Storm 3470E2A"]
+    assert len(storm) == 1 and storm[0]["selected_sku"] in SKUS
+    assert storm[0]["family_identity"]["proven"] is True
+    if "Depo" in query:
+        assert all(c["vendor"] == "DEPO" for c in cards) and storm[0] in cards
+    diversity = response["family_diversity"]
+    assert diversity["suppressed_configurations"] >= 2
+    assert diversity["suitable_family_count"] >= 4 and diversity["shortage"] is False
+    assert not any("подходящих семейств" in c["explanation"] for c in response["results"])
+    assert_source_cards(response["results"], products)
+
+
+@pytest.mark.parametrize("query", ["сервер dell", "антивирус касперский", "ноутбук"])
+def test_ac4_other_queries_keep_four_cards_without_family_claims(entry, catalogs, query):
+    """Collapsed filler configurations must not empty a response or add metadata."""
+    products, _ = catalogs["full"]
+    response = entry("full", query)
+    assert len(response["results"]) >= 4
+    assert all(c["section"] and c["explanation"] for c in response["results"])
+    assert "family_diversity" not in response
+    assert not any("подходящих семейств" in c["explanation"] for c in response["results"])
+    if query == "сервер dell":
+        assert response["relevant_count"] == 0
+        assert not any(c["relevant"] for c in response["results"])
+    assert_source_cards(response["results"], products)
+
+
+@pytest.mark.parametrize("query", ["сервер", "сервер Depo"])
 def test_a1_four_suitable_distinct_models_precede_other_families(entry, catalogs, query):
     products, _ = catalogs["synthetic"]
     response = entry("synthetic", query)
@@ -154,7 +189,11 @@ def test_a1_four_suitable_distinct_models_precede_other_families(entry, catalogs
     assert len(cards) == 4 and all(c["relevant"] for c in cards)
     assert sum(c["name"] == "Rack-сервер DEPO Storm 3470E2A" for c in cards) == 1
     if "Depo" in query:
-        assert all(c["vendor"] == "DEPO" for c in response["results"])
+        assert all(c["vendor"] == "DEPO" for c in cards)
+        # Out-of-scope cards remain honestly labelled fallback after the DEPO families.
+        others = [c for c in response["results"] if c["vendor"] != "DEPO"]
+        assert others and not any(c["relevant"] for c in others)
+        assert response["results"].index(others[0]) >= 4
     assert response["family_diversity"]["shortage"] is False
     assert_source_cards(response["results"], products)
 

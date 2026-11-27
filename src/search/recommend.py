@@ -10,6 +10,7 @@ from search import project_path
 from search.badges import _feed_observation_date, _public_url, load_badges
 from search.families import hardware_family_identity
 from search.normalize import normalize
+from search.rank import _configuration_match
 from search.understand import _constraints, _entity_text, _purchase_text, is_excluded, understand
 
 
@@ -405,8 +406,6 @@ def recommend(query, products, matched_keys, knowledge_dir="knowledge", *, now=N
                 seen.add(product.product_key)
     # Validate each candidate first. An earlier conflicting configuration must
     # not consume the family slot ahead of a later matching selected SKU.
-    from search.rank import _configuration_match
-
     families = {}
     for card in cards:
         key = card.get("family_identity", {}).get("key", card["product_key"])

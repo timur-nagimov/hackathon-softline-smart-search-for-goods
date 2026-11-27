@@ -29,8 +29,8 @@ display vendor/type is well formed. A first-value-only interpretation must not
 silently promote such contradictory evidence to proof. This is a review
 expectation, not by itself a finding about the helper.
 
-The adversarial review will compare the author's original tests before selecting
-new cases. Boundaries to examine include repeated raw vendor/model/series/type
+The adversarial review compared the author's original tests before selecting
+new cases. Reviewed boundaries include repeated raw vendor/model/series/type
 fields, independent vendors sharing a model label, Unicode and punctuation model
 distinctions, mixed models inside one product, and independently proved versus
 unknown source evidence. Unsupported title grammar is an interface limit, not

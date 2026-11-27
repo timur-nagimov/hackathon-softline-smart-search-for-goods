@@ -14,6 +14,9 @@ compatibility, actual top four families, or full-catalogue/466 DEV acceptance.
 rationale and comparison with the original author tests. Expectations were
 committed at `817ad3b` before the first helper execution. `observed.json` stores
 every actual output, including complete nested source evidence, keyed by case.
+Final input refinement `768bd69` makes the unknown twin's SKU/URL/raw fields
+internally consistent with its independent offer key. Expected outputs remain
+unchanged; the affected case passed again (1 passed, 15 deselected in 0.01s).
 The strict tests compare newly executed outputs with both files. All products
 are explicitly synthetic; none is a new catalogue row or vendor source claim.
 
@@ -72,8 +75,26 @@ No strict test was weakened, skipped, marked xfail or deleted. No repair
 dependency is requested because no concrete defect was reproduced. The author
 still owns implementation; integration owners retain actual product acceptance.
 
-## Remaining verification
+## Fresh-checkout replay and remaining gate
 
-Fresh-checkout replay and canonical `bash scripts/check.sh` results are recorded
-below as they become available. Canonical execution/publication requires explicit
-actual-R1002 serial admission; the lead currently reserves that slot elsewhere.
+A fresh archive of committed `768bd69` replayed all 16 strict tests unchanged:
+16 passed in 0.02s. The one-shot command extracted only these committed paths
+with `git archive 768bd69`: `src/search/__init__.py`, `src/search/models.py`,
+`tests/test_preflight_families.py`, and `docs/helper-preflight/families/`.
+It used a temporary directory under this review folder, the existing absolute
+`.venv/bin/python`, `PYTHONPATH=<fresh>/src`, and disabled pytest's cache.
+It asserted that `search.models.__file__` came from the fresh tree before calling
+`pytest.main(["-q", "-c", "/dev/null", "--rootdir=.", "--confcutdir=.",
+"-p", "no:cacheprovider", "tests/test_preflight_families.py"])` there.
+The archive contained neither `.git` nor `search.families`; no source Git object,
+author checkout, current-main helper, installation or network was required.
+Temporary extraction was removed on command exit. All three archived files
+were also independently checked byte-for-byte against their original Git paths.
+
+Canonical `bash scripts/check.sh`: not run and not verified. Lead #4316 directs
+committed readiness and scheduling block; actual R1002 remains reserved for
+T-1232 followed by T-1366. No full check, installation or publication is admitted.
+Before eventual submission: obtain explicit actual-runner admission, fetch and
+merge origin/main, follow the lead's process/resource preflight, run the mandatory
+canonical check successfully, and report its exact head/result. Focused review
+and fresh replay results do not replace that gate.

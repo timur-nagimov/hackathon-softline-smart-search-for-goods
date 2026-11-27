@@ -17,6 +17,7 @@ from pathlib import Path
 import yaml
 
 from search import project_path
+from search.catalogue_stock import validate_stock_fields
 from search.feed import parse_feed
 from search.knowledge import _load as _load_sourced_knowledge
 from search.models import Product
@@ -26,11 +27,15 @@ FTS_WEIGHTS = (0.0, 10.0, 5.0, 3.0, 2.0, 1.0)
 
 
 def load_products(path: str | Path) -> list[Product]:
+    """Decode a catalogue and reject explicit non-Boolean stock before models."""
     path = Path(path)
     if path.is_dir():
         path = path / "products.json"
     with path.open(encoding="utf-8") as stream:
-        return [Product.from_dict(row) for row in _loads_products(stream.read())]
+        rows = _loads_products(stream.read())
+    for index, row in enumerate(rows):
+        validate_stock_fields(row, path=f"products[{index}]")
+    return [Product.from_dict(row) for row in rows]
 
 
 def _aliases(path: Path) -> tuple[dict[str, list[str]], dict]:

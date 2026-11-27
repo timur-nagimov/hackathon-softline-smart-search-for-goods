@@ -3,7 +3,7 @@
 import json
 import re
 from datetime import UTC, datetime, timedelta
-from decimal import Decimal, localcontext
+from decimal import Context, Decimal
 from math import isfinite
 from pathlib import Path
 from urllib.parse import urlparse
@@ -435,13 +435,16 @@ def badges_for_variant(product, variant, *, promos=(), prices=(), now=None):
         competitor_decimal = Decimal(str(competitor["price"]))
         # Align source decimal places without the ambient context rounding large
         # integer inputs or widely separated exponents during subtraction.
-        with localcontext() as context:
-            context.prec = max(own_decimal.adjusted(), competitor_decimal.adjusted()) - min(
-                own_decimal.as_tuple().exponent, competitor_decimal.as_tuple().exponent
-            ) + 2
-            savings = competitor_decimal - own_decimal
+        precision = max(own_decimal.adjusted(), competitor_decimal.adjusted()) - min(
+            own_decimal.as_tuple().exponent, competitor_decimal.as_tuple().exponent
+        ) + 2
+        context = Context(prec=precision)
+        savings = context.subtract(competitor_decimal, own_decimal)
+        # A float can compare above an integer even when its decimal price does not.
+        if savings <= 0:
+            continue
         # Preserve JSON numbers; integral savings can retain every digit as int.
-        delta = int(savings) if savings == savings.to_integral_value() else float(savings)
+        delta = int(savings) if savings == context.to_integral_value(savings) else float(savings)
         if not isfinite(delta) or Decimal(str(delta)) != savings:
             # The public numeric contract cannot carry every exact fraction.
             # Hide unsupported precision rather than contradict the label.

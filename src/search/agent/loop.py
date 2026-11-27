@@ -653,6 +653,29 @@ def _max_exact(run: _Run) -> int:
     return _MAX_EXACT
 
 
+def _drop_vetoed_kit(run: _Run, notes: list[str]) -> None:
+    """The judge's vetoes apply to the ready kit as to the cards; no further LLM call.
+
+    Only the vetoed products leave. A role left without its only item is named in the
+    trace and in the caveat of every remaining component, never left silently empty.
+    """
+    lost = [card for card in run.kit if card["product_key"] in run.vetoed]
+    if not lost:
+        return
+    run.kit = [card for card in run.kit if card["product_key"] not in run.vetoed]
+    titles = ", ".join(f"«{card['title']}»" for card in lost)
+    notes.append(f"LLM-судья отклонил позиции готового комплекта: {titles}; они убраны.")
+    remaining = {card["role"] for card in run.kit}
+    gaps = [r for r in dict.fromkeys(str(card["role"]) for card in lost) if r not in remaining]
+    if not gaps:
+        return
+    names = ", ".join(f"«{role}»" for role in gaps)
+    gap = f"Роль {names} в комплекте не закрыта: подходящую позицию нужно подобрать отдельно."
+    notes.append(gap)
+    for card in run.kit:
+        card["caveat"] = f"{card['caveat']} {gap}" if card.get("caveat") else gap
+
+
 def _kit(run: _Run, products: Sequence[Product], knowledge_dir: str | Path) -> None:
     """The ready kit for a task; its products may also fill free card slots, verified."""
     if not run.can_start("готовый комплект"):
@@ -841,6 +864,7 @@ def agent_search(
                     f"LLM-судья пропущен: в бюджете {WALL_BUDGET_S:g} с осталось "
                     f"{max(left, 0):.1f} с; действуют программные проверки."
                 )
+        _drop_vetoed_kit(run, notes)
         if not run.cards:
             notes.append(
                 "Подходящих товаров не найдено: лучше пустая выдача, чем неподходящие "

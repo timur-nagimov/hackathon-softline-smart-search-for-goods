@@ -22,7 +22,7 @@ explicit upgrade/transition language also remain unknown. This is deliberately
 bounded evidence parsing, not universal natural-language understanding.
 Semicolons, sentence punctuation, newlines and contrast words bound clauses;
 periods between digits stay inside dotted versions, including `v1.8` and `12.4.1`.
-commas, colons and brackets retain attached qualifiers such as
+Commas, colons and brackets retain attached qualifiers such as
 `Special Edition (unsupported)`. A negative belonging to an independently
 separated clause without an edition label does not negate a later label.
 However, a trailing negative or uncertainty clause after observed edition
@@ -40,8 +40,8 @@ excluding every edition. The bounded vocabulary also recognizes `other than`,
 Nonempty explicit fields are authoritative: unknown fields cannot be repaired
 by a positive title. Only absent or whitespace-only fields permit title fallback.
 A contradictory or ambiguous edition assertion in the title vetoes a field
-confirmation. A sole other positive edition or a sole explicit exclusion of the
-requested edition returns conflict; ambiguity returns unknown. Both outcomes
+confirmation. A sole other positive edition or an unambiguous explicit exclusion
+of the requested edition returns conflict; ambiguity returns unknown. Both outcomes
 must suppress claims that the selected SKU satisfies the edition requirement.
 
 Synthetic regression entry point:

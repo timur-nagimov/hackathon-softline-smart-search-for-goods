@@ -18,6 +18,7 @@ from search.api import create_app
 from search.feed import parse_feed
 from search.models import Product, Variant
 from search.rank import search
+from search.suggest import suggest
 from search.understand import understand
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -276,3 +277,32 @@ def test_a2_existing_fixture_and_synthetic_switch_scopes_stay_separate():
         assert result.entities[0]["product_keys"]
         assert scope_keys(result) == set()
     assert products == before
+
+
+@pytest.mark.parametrize("query", ["Бэк", "Бэкэ"])
+@pytest.mark.parametrize("http", [False, True])
+def test_layout_prefix_with_one_remaining_letter_does_not_narrow_to_routers(query, http):
+    # Independent pre-router main oracle, checked with its original knowledge.
+    # These preserve the prior groups; they do not claim backup relevance.
+    products = parse_feed(ROOT / "tests/fixtures/feed_sample.xml")
+    if http:
+        with TestClient(create_app(products=products)) as client:
+            response = client.get("/suggest", params={"q": query})
+            assert response.status_code == 200
+            result = response.json()
+    else:
+        result = suggest(query, products)
+    assert [entry["query"] for entry in result["queries"]] == [
+        "RuDesktop", "Retrospect for Windows", "RMS Удаленный доступ 7.1",
+        "Red Hat High Availability", "Rack-сервер DEPO Storm 3470E2A",
+        "Rack-сервер DEPO Storm 3470G2A", "Rack-сервер DEPO Storm 3470S2A",
+        "Rack-сервер DEPO Storm 3470U1A",
+    ]
+    assert [entry["product_key"] for entry in result["products"]] == [
+        "group:360667", "group:158326", "group:33846", "group:5201",
+        "url:https://store.softline.ru/depo/3470e2a-6-467607/",
+        "url:https://store.softline.ru/depo/3470e2a-7-467608/",
+        "url:https://store.softline.ru/depo/3470e2a-8-467609/",
+        "url:https://store.softline.ru/depo/depo-storm-3470g2a-528224/",
+    ]
+    assert all(entry["mechanism"] == "layout" for entry in result["queries"])

@@ -1,5 +1,70 @@
 # Stacked parser integration: T-1436
 
+## T-1601 review repair
+
+Review of `S-1516` found that negative identity scope erased purchase and platform
+clauses following the excluded name without a delimiter. Commit `6b81c80` repairs
+that in `understand.py`: a real purchase/platform value recognized by the existing
+constraint parser ends negative identity scope. Negative edition, version and
+year qualifiers remain isolated. Complete sourced names retain precedence over
+purchase-looking words inside their own names. `кроме того` / `кроме этого` are
+connectives rather than exclusion markers. No public interface changed.
+
+The original six reviewer reproductions, public ten-user API ranking and offline
+agent fallback are now regression tests. The new tests also cover known, unknown
+and misspelled negatives, all five markers, each purchase-clause type first,
+invalid raw terms and complete literal names. No original assertions changed.
+The missing owned [negative-scope](unresolved-negative-identity.md) and
+[qualified-brand](qualified-brand-typo.md) documents were added.
+
+The initial reproduction run records **66 failed** controls. After repair the
+negative-scope file passes **158 tests** (92 new, 66 original), one warning,
+22.99 seconds. The twelve complete acceptance/caller files pass **1,201 tests**,
+one warning, 168.60 seconds. This includes all six prescribed A1/A2 files plus
+unavailable retrieval, alias provenance, FTS boundaries, agent parse/tools and
+suggestion-plan identity. Logs are under `data/krome-exclusion-check/`:
+`review-negative-red.log`, `review-negative-green.log` and
+`review-repaired-focused.log`.
+
+After merging main `7b2068d` as `67a7e57`, the canonical check completed with
+**Ruff PASS; 8,760 passed, one failed; three existing warnings; exit 1;
+653.33 seconds**. The log is `review-repaired-project-check.log`. Its single
+failure is the newly merged, unowned
+`tests/test_suggest_category_ranking.py::test_a2_fixture_query_and_product_groups_match_pre_leaf_main`.
+The exact node was reported to the lead; neither its assertions nor its frozen
+snapshot was changed here.
+
+A read-only diagnostic compared all 2,395 protected snapshot inputs. Excluding
+only the independent `price_label` change being integrated by T-1419, eight
+query/product groups differ, across these four exact Cyrillic inputs:
+
+| Inputs | Query groups | Product groups |
+| --- | --- | --- |
+| `«Ма`, `Ма`, `ма` | Append `маршрутизатор`, `маршрутизаторов` | Append original TP-Link SKU 84937 |
+| `Бэк` | Prior eight completions replaced by `router`, `routers` | Prior eight products replaced by TP-Link 84937 |
+
+Using exact current-main knowledge as an explicit control restores all 2,395
+protected outputs. Thus the differences arise from the stack's existing five
+router aliases, independently of the purchase-scope repair. The original snapshot
+remains unchanged. Full before/after records and the exact source knowledge
+revision are in `snapshot-control.json`; `snapshot-control-summary.json` is the
+compact diagnostic, and `snapshot-control.py` reproduces it.
+
+The lead accepts the three ма additions and assigns their exact comparison
+allowance to T-1419. The Бэк replacement is a regression: layout correction
+compacts three Cyrillic letters into one Latin letter, while category scoping
+tests the original input length and lets the new router scope displace existing
+prefix matches. The production path is in unowned `suggest.py`; ownership or
+coordination was requested rather than changing that file. Four strict owned
+regressions now reproduce this for `Бэк` and `Бэкэ`, through `suggest()` and HTTP.
+`Бэкэ` is an additional control outside the protected snapshot input set. The
+prior groups are preserved as an independent oracle, without claiming that those
+old fallback products establish backup relevance.
+
+Final validation and resubmission require the coordinated suggestion repair and
+T-1419 comparison update, followed by a main merge and canonical check. The
+canonical result above is a completed failing run, not a passing gate.
+
 ## Resumed integration after T-1530
 
 The previous timeout block below is historical. T-1530 merged into main as

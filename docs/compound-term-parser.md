@@ -61,3 +61,63 @@ uv run --offline --no-sync ruff check src/search/compound_terms.py tests/test_co
 These checks establish the helper contract only. T-1350 must prove actual
 understand/search/recommend/HTTP selected-SKU behavior and complete 466 DEV parity
 on its reviewed merged runtime; no such product-level evidence is claimed here.
+
+## Author validation, 2026-11-27
+
+Recovered Git commit `12ac292b6f09ea1c8ac66486e836350b5b8e509c` and normally
+merged main `b48db3049e34558dcd76aeeca7901a9d6ebcee9e`, producing frozen
+validation HEAD `327a8e0c1a206ddc5ed46c1fa7d082e8b51597d9`. The helper and tests
+were unchanged: SHA-256 respectively
+`16fe91dbd2a8b5d5ad3133eef410110acbc617274007797f26ffd1bf0b55bdd7` and
+`8f6e725e8620b3154a5e6560ab83453ff076784df16614f748328235fab15ac6`.
+T-1382's independent preflight reviewed the same helper bytes; it reported no
+concrete defect and preserved the documented caller limits.
+
+Under admission #4617, one unfiltered `bash scripts/check.sh` ran on actual
+R1001 (`nagimov-timur-x`) in
+`/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1374-e2-a2`,
+using the existing environment. Ruff passed; **5,351 tests passed**, including all
+82 helper cases covering A1's arithmetic/original offsets and A2's bounded
+rejections/single-term deferral. Pytest reported one existing FastAPI/Starlette
+deprecation warning and 573.09 seconds. The guarded command exited 0 without a
+guard stop, from 02:07:36.628198Z to 02:17:22.792030Z (586.161246 seconds).
+All 1,637 tracked file hashes and HEAD matched before/after. No install, source
+change, focused repeat, evaluation, or product integration was performed.
+
+The all-host preflight found no heavy jobs; the physical runner root was PID
+28926. Its PID-deduplicated tree measured 1,212,055,552 bytes at 02:07:23Z and
+1,297,039,360 bytes at the guard preflight, below the 2 GB admission limit.
+The standard guard from `docs/evidence-verifier-peak-memory.md` had SHA-256
+`2485ada3ab865a9f6803cf28e75bb925b8b1cfe1b90ed6ecc906fd07fad80ded`.
+Its sole approved edit changed the union stop limit from 8,000,000,000 to
+10,000,000,000 bytes, yielding guard SHA-256
+`73ae787e3d5e50d69c0bd89bd8c3e16f367cd6befb41d70664ed6129928bd8b1`.
+The job stop limit remained 7,000,000,000 bytes and polling period 0.5 seconds.
+
+The 1,088 snapshots measured sampled maxima of 5,792,759,808 job bytes and
+7,017,824,256 runner-union bytes. Actual inter-snapshot gaps were minimum
+0.526087, median 0.536431, p95 0.541364, p99 0.578789, maximum 2.089877 seconds;
+one gap exceeded 1 second (percentiles use nearest rank). These are sampled
+maxima, not continuous memory bounds. Guard cleanup and an independent terminal
+process snapshot found all 184 observed job PIDs, their descendants, job PGID
+60809 and guard PID 60805 gone. No retry or process intervention was needed.
+
+Raw logs, complete gaps/PID lists, tracked-file freezes, guard provenance and
+the exact one-line guard diff remain in ignored `data/compound-term-parser-check/`.
+Selected SHA-256 pins (paths relative to that directory):
+
+| File | SHA-256 |
+| --- | --- |
+| `canonical/check.log` | `5c6fab599dd3ddffb271f6037e15c72c1100e10de6713c5e0a16154ea528d4b5` |
+| `canonical/memory.jsonl` | `c6a1082703cab1d73f035ff59508c2d573c5a228f881ea475b2d220d096ce874` |
+| `canonical/result.json` | `fec03bced5600274c935710e4e9e52265c7c48d1d145a267755df77b22140705` |
+| `canonical/frozen-before.json`, `canonical/frozen-after.json` | `6f1532697a64e8526fb7c9f86160159195926d3c74260e39209ac6796902160e` |
+| `canonical/preflight.json` | `03bf3f994800b77df9f10d38acc3fe912e9560d924d7770c6e6cd55db62a444e` |
+| `canonical/cleanup.json` | `563439fc39f37d36074d8c7350f65e54d5df19083784d852e63747715123c624` |
+| `canonical/cleanup-independent.json` | `f87e7a5163d097a8091adc055639e53e21e4fc043d525c8de3721da84bf0bd3a` |
+| `guard.diff` | `91729d7b871f23587a8bd07fecbde3f5bf374f27be09a22d26d1fb307b1c518f` |
+
+This author check does not authorize publication. The current task contract
+holds native submission/main validation for resource placement and required
+review by an actual other-vendor runtime. T-1350 still owns product integration
+and complete 466 DEV evidence.

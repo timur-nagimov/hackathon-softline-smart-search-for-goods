@@ -1,11 +1,18 @@
 """Explicit cache opt-outs survive per-request provider wrappers."""
 
 import pytest
+from test_agent_parse import ASTRA_QUERY, StubProvider, llm_record
 
+from search import project_path
 from search.agent import parse
 from search.agent.llm import ReplayProvider
 from search.agent.parse import parse_task, provider_identity
-from test_agent_parse import ASTRA_QUERY, StubProvider, llm_record, products  # noqa: F401
+from search.feed import parse_feed
+
+
+@pytest.fixture(scope="module")
+def products():
+    return parse_feed(project_path("tests/fixtures/feed_sample.xml"))
 
 
 @pytest.fixture(autouse=True)

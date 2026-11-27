@@ -169,7 +169,7 @@ Ruff passed; **5,875 tests passed, one failed**, with three existing dependency
 deprecation warnings, in **598.85 seconds**. All 13 tests in
 `tests/test_genuine_site_evidence.py` passed in that full run.
 
-The sole failure is
+The sole failure in that run was
 `tests/fixtures/baseline_imported/test_acquisition_audit.py:88`,
 `test_a2_screenshot_explicitly_absent_and_not_substituted_by_denial`. Its
 historical absence audit asserts that `docs/assets/server-before.png` does not
@@ -191,6 +191,15 @@ with denial or generated content cannot satisfy the original PNG hash.
 Agent A-1657 visually re-inspected the unchanged image during this repair.
 Focused historical and genuine checks passed together: **16 passed**, one
 existing Starlette dependency warning, in **12.75 seconds**; scoped Ruff passed.
+
+After the repair, main `861f6a3` was merged as frozen revision `85d04bb` and
+`bash scripts/install.sh` installed the committed lock. One unfiltered
+`bash scripts/check.sh` then finished **exit 0**: Ruff passed and **6,108 tests
+passed**, with three existing Starlette dependency warnings, in **517.70
+seconds**. This includes every historical audit and genuine-site evidence test.
+Only this validation record changed after that successful run. No capture,
+frozen query/split/label, historical audit bytes, runtime code or shared wiring
+changed in the repair.
 
 ## Raw-source custody
 

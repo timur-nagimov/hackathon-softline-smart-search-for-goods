@@ -27,6 +27,7 @@ from search.buyer_eligibility import (
     RESTRICTED,
     assess,
     buyer_request,
+    edition_name,
     eligibility,
     sku_evidence,
 )
@@ -244,6 +245,103 @@ def test_explicit_academic_buyer_orders_a_category(catalogue):
     assert statuses == sorted(statuses, key=[PREFERRED, ELIGIBLE, RESTRICTED].index)
     for card in relevant[:2]:
         assert card["buyer_eligibility"]["segments"] == [ACADEMIC]
+
+
+WINDOWS_STANDARD = ("group:161664", "235429")
+
+
+@pytest.mark.parametrize("query", [
+    # Frozen DEV translit and keyboard-layout forms, and a novel plain form.
+    "operatsionnaya sistema microsoft windows server standard",
+    "jgthfwbjyyfz cbcntvf ьшскщыщае цштвщцы ыукмук ыефтвфкв",
+    "windows server standard",
+])
+def test_a2_named_edition_outranks_the_assumed_buyer(catalogue, http, query):
+    offers = catalogue[3]
+    # Windows Server Standard is sold only to government organisations.
+    assert source_values(offers["235429"], "Тип организации") == {"Государственная"}
+    for data in responses(catalogue, http, query):
+        assert data["buyer"]["explicit"] is False
+        first = data["results"][0]
+        assert (first["product_key"], first["selected_sku"]) == WINDOWS_STANDARD
+        verdict = first["buyer_eligibility"]
+        # Kept in place, still labelled restricted: no eligibility is claimed.
+        assert verdict["status"] == RESTRICTED and verdict["segments"] == [GOVERNMENT]
+        assert first["score_components"]["buyer_eligibility"] == 0
+        assert verdict["note"] in first["explanation"]
+        assert "Не подходит покупателю: коммерческая организация" in first["explanation"]
+        assert "Редакция названа в запросе" in first["explanation"]
+        assert "Ранжируется после" not in first["explanation"]
+        others = [card for card in data["results"][1:] if card["relevant"]]
+        assert others and all(c["buyer_eligibility"]["status"] == ELIGIBLE for c in others)
+
+
+@pytest.mark.parametrize("query,explicit", [
+    # No word names the Standard edition: the assumed buyer orders the tier.
+    ("windows server", False),
+    # An explicit commercial buyer stays strictly ordered, even for a named edition.
+    ("windows server standard для ООО", True),
+])
+def test_a2_unnamed_edition_or_explicit_buyer_keeps_the_demotion(catalogue, http, query, explicit):
+    for data in responses(catalogue, http, query):
+        assert data["buyer"]["explicit"] is explicit
+        relevant = [card for card in data["results"] if card["relevant"]]
+        standard = relevant[-1]
+        assert (standard["product_key"], standard["selected_sku"]) == WINDOWS_STANDARD
+        assert standard["buyer_eligibility"]["status"] == RESTRICTED
+        assert standard["score_components"]["buyer_eligibility"] == -1000
+        assert "Ранжируется после подходящих покупателю лицензий" in standard["explanation"]
+        assert "Редакция названа в запросе" not in standard["explanation"]
+        assert len(relevant) > 1
+
+
+@pytest.mark.parametrize("query", ["р 7 офис", "р7-офис"])
+def test_generic_r7_query_names_no_edition(catalogue, query):
+    # Both Р7 names carry every query word: nothing names the academic edition.
+    data = search(query, catalogue[0])
+    relevant = [card for card in data["results"] if card["relevant"]]
+    assert relevant[-1]["selected_sku"] == "267744"
+    assert relevant[-1]["score_components"]["buyer_eligibility"] == -1000
+    assert "Ранжируется после подходящих покупателю лицензий" in relevant[-1]["explanation"]
+
+
+def vault(key, organisation, description, sku_name=None):
+    name = f"Velora Vault {key.title()}"
+    variant = Variant(f"{key}-1", sku_name or name, f"https://example.test/{key}",
+                      params=[param("Тип организации", organisation)], price=100.0)
+    return Product(f"synthetic:{key}", name, vendor="Velora", product_type="софт",
+                   description=description, variants=[variant])
+
+
+@pytest.mark.parametrize("query", [
+    # 'премиум' is description text only; 'бессрочная' only a parenthesised licence term.
+    "velora vault премиум",
+    "velora vault бессрочная",
+    "velora vault",
+])
+def test_description_and_licence_terms_are_no_edition_evidence(query):
+    products = [
+        vault("ultra", "Государственная", "Velora Vault Ultra: шифрование, премиум поддержка",
+              "Velora Vault Ultra (бессрочная лицензия для государственных организаций)"),
+        vault("basic", "Коммерческая", "Velora Vault Basic: шифрование"),
+        vault("pro", "Коммерческая", "Velora Vault Pro: шифрование"),
+    ]
+    relevant = [card for card in search(query, products)["results"] if card["relevant"]]
+    assert [card["product_key"] for card in relevant][-1] == "synthetic:ultra"
+    assert relevant[-1]["score_components"]["buyer_eligibility"] == -1000
+    assert len({card["score_components"]["identity"] for card in relevant}) == 1
+
+
+@pytest.mark.parametrize("name,edition", [
+    ("Операционная система Microsoft Windows Server Standard",
+     "операционная система microsoft windows server standard"),
+    ("Microsoft Windows Server Standard 2019 (бессрочная лицензия для государственных организаций)",
+     "microsoft windows server standard 2019"),
+    ("«Р7-Офис» для высших образовательных учреждений", "«р7-офис»"),
+    ("Microsoft Office 2024 для дома и бизнеса", "microsoft office 2024"),
+])
+def test_edition_name_drops_buyer_phrases_and_licence_terms(name, edition):
+    assert edition_name(name) == edition
 
 
 def test_fallback_cards_keep_their_order_and_show_a_restriction(catalogue):

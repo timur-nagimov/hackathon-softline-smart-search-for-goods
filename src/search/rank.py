@@ -628,7 +628,7 @@ def _named_editions(
     generic = set(_STOP)
     for entity in understanding.entities:
         generic |= _name_forms(entity.get("matched") or "")
-    for key, value in understanding.constraints.items():
+    for value in understanding.constraints.values():
         generic |= _name_forms(" ".join(map(str, value)) if isinstance(value, list) else str(value))
     requested = {
         word
@@ -938,7 +938,7 @@ def search(
             )
         )
     named = _named_editions([item[3] for item in scored], retrieval_query, understanding, buyer)
-    for position, (relevant, score, key, card) in enumerate(scored):
+    for position, (relevant, _, key, card) in enumerate(scored):
         if not relevant or card["buyer_eligibility"]["status"] != RESTRICTED:
             continue
         if key in named:

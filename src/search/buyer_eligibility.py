@@ -253,9 +253,9 @@ def edition_name(name: str) -> str:
     name evidence a query can request explicitly.
     """
     text = re.sub(r"\([^()]*\)", " ", name.casefold().replace("ё", "е"))
-    for _, pattern in _NAME_PATTERNS:
-        text = pattern.sub(" ", text)
-    return " ".join(text.split())
+    # Overlapping phrases ('для дома' inside 'для дома и бизнеса') are removed as a union.
+    buyer = {i for _, p in _NAME_PATTERNS for m in p.finditer(text) for i in range(*m.span())}
+    return " ".join("".join(c for i, c in enumerate(text) if i not in buyer).split())
 
 
 def sku_evidence(variant: Variant, product: Product | None = None) -> BuyerEvidence | None:

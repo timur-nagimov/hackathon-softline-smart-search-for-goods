@@ -102,7 +102,8 @@ _NAME_PATTERNS = tuple(
 )
 
 # Query buyer words. Specific buyers come first: a commercial phrase inside an already
-# matched span ("образовательной организации") never adds a commercial buyer.
+# matched span ("образовательной организации") never adds a commercial buyer. English
+# Home/Education/Business/Personal are catalogue edition labels, not buyer words.
 _PREPOSITION = r"(?:(?:для|под|в|во|на)\s+(?:нужд\s+)?)?"
 _QUERY_PATTERNS = tuple(
     (segment, re.compile(rf"(?<!\w){_PREPOSITION}(?:{pattern})(?!\w)", re.IGNORECASE))
@@ -110,7 +111,7 @@ _QUERY_PATTERNS = tuple(
         (
             NONPROFIT,
             r"некоммерческ\w*(?:\s+(?:организац|учрежден|фонд|использован)\w*)?|нко|"
-            r"благотворительн\w*(?:\s+(?:организац|фонд)\w*)?|non-?profits?|charity",
+            r"благотворительн\w*(?:\s+(?:организац|фонд)\w*)?",
         ),
         (
             GOVERNMENT,
@@ -118,23 +119,20 @@ _QUERY_PATTERNS = tuple(
             r"(?:сектор|учрежден|орган|организац|заказчик|структур|компани|служб|предприяти|"
             r"корпорац|нужд)\w*|"
             r"гос(?:сектор|учрежден|орган|заказчик|компани|структур|корпорац|служб)\w*|"
-            r"государственн\w*(?!\s+(?:тайн|реестр))|гос|gov|government|public\s+sector",
+            r"государственн\w*(?!\s+(?:тайн|реестр))|гос",
         ),
         (
             ACADEMIC,
             r"(?:высш\w*\s+)?(?:образовательн|учебн)\w*(?:\s+(?:учрежден|организац|заведен)\w*)?|"
             r"академическ\w*(?:\s+(?:лиценз|организац|верси|редакци)\w*)?|вуз\w*|университет\w*|"
-            r"колледж\w*|техникум\w*|школ\w*|студент\w*|учащ\w*|преподавател\w*|учител\w*|"
-            r"edu|education(?:al)?|academic|students?|teachers?|schools?|universit(?:y|ies)|"
-            r"colleges?",
+            r"колледж\w*|техникум\w*|школ\w*|студент\w*|учащ\w*|преподавател\w*|учител\w*",
         ),
         (INDIVIDUAL, r"физ(?:ическ\w*)?\.?\s*лиц\w*|физлиц\w*|частн\w*\s+лиц\w*"),
         (
             HOME,
             r"для\s+дома(?:\s+и\s+(?:для\s+)?учеб\w*)?(?!\s+и\s+(?:для\s+)?бизнес)|"
             r"домашн\w*(?:\s+(?:использован|пользовател|компьютер|пк)\w*)?|для\s+семьи|"
-            r"семейн\w*|для\s+себя|личн\w*\s+(?:использован|нужд|цел)\w*|"
-            r"home(?!\s*(?:and|&|и)?\s*business)",
+            r"семейн\w*|для\s+себя|личн\w*\s+(?:использован|нужд|цел)\w*",
         ),
         (
             COMMERCIAL,
@@ -142,7 +140,7 @@ _QUERY_PATTERNS = tuple(
             r"бизнес\w*|компани\w*|фирм\w*|предприяти\w*|организац\w*|"
             r"коммерческ\w*(?:\s+(?:организац|компани|предприяти|заказчик|использован)\w*)?|"
             r"юр(?:идическ\w*)?\.?\s*лиц\w*|юрлиц\w*|корпоративн\w*|сотрудник\w*|"
-            r"ооо|оао|зао|пао|ао|ип|business|company|companies|commercial|corporate",
+            r"ооо|оао|зао|пао|ао|ип",
         ),
     )
 )
@@ -155,12 +153,20 @@ _DANGLING = re.compile(
 
 @dataclass(frozen=True)
 class BuyerRequest:
-    """The buyer a query is read for. Without buyer words, a commercial legal entity."""
+    """The buyer a query is read for. Without buyer words, a commercial legal entity.
+
+    residual is the query without its buyer phrases: the product identity alone.
+    """
 
     segments: frozenset[str]
     explicit: bool
     phrases: tuple[str, ...] = ()
     residual: str = ""
+
+    @property
+    def special_edition(self) -> bool:
+        """The query names a non-commercial buyer, so it asks for that buyer's edition."""
+        return self.explicit and bool(self.segments - {COMMERCIAL})
 
     def to_dict(self) -> dict:
         return {

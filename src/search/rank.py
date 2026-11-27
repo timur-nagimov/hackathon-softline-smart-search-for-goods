@@ -22,7 +22,7 @@ from search.buyer_eligibility import (
 )
 from search.families import hardware_family_identity
 from search.knowledge import evidence, load_knowledge
-from search.models import Product, Variant
+from search.models import Product, QueryUnderstanding, Variant
 from search.normalize import compact, lemmas, normalize
 from search.router_scope import router_evidence
 from search.understand import is_excluded, positive_query, understand
@@ -562,6 +562,44 @@ def _configuration_match(product: Product, sku: str | None, query: str) -> int:
     return mentioned(requested) - mentioned(negated)
 
 
+def _buyer_reading(
+    query: str,
+    products: Sequence[Product],
+    knowledge_dir: str | Path,
+    buyer: BuyerRequest,
+    understanding: QueryUnderstanding,
+) -> tuple[QueryUnderstanding, str]:
+    """Read the identity without words naming a special buyer ('для вуза', 'для дома').
+
+    Those words choose an edition, not a product. The identity read without them is
+    adopted only when the original reading found no product and the catalogue has that
+    buyer's edition among the products found; otherwise an absent identity stays absent.
+    """
+    if not buyer.special_edition or not normalize(buyer.residual) or (
+        understanding.entities and not understanding.constraints.get("unavailable_identity")
+    ):
+        return understanding, query
+    reduced = understand(buyer.residual, products, knowledge_dir)
+    if reduced.entities:
+        keys = _resolved_entities(products, reduced.entities)
+        candidates = [p for p in products if p.product_key in keys]
+    else:
+        tokens = _words(normalize(buyer.residual)) - _STOP
+        candidates = [
+            p for p in products
+            if tokens and max(
+                len(tokens & _words(field)) / len(tokens)
+                for field in (p.name, p.vendor, " ".join(p.category_path), p.description)
+            ) >= 0.6
+        ]
+    if not any(
+        eligibility(sku_evidence(v, p), buyer) == PREFERRED for p in candidates for v in p.variants
+    ):
+        return understanding, query
+    reduced.normalized = understanding.normalized
+    return reduced, buyer.residual
+
+
 def search(
     query: str,
     products: Sequence[Product],
@@ -573,17 +611,9 @@ def search(
     products = list({p.product_key: p for p in products}.values())
     # SPEC §0: without buyer words the buyer is a commercial legal entity.
     buyer = buyer_request(query)
-    understanding = understand(query, products, knowledge_dir)
-    interpreted = query
-    if buyer.explicit and buyer.residual and (
-        understanding.constraints.get("unavailable_identity") or not understanding.entities
-    ):
-        # Buyer words ('для вуза', 'для дома') choose an edition, not a product identity:
-        # read the identity without them and let eligibility order the editions.
-        reduced = understand(buyer.residual, products, knowledge_dir)
-        if reduced.entities or not understanding.entities:
-            reduced.normalized = understanding.normalized
-            understanding, interpreted = reduced, buyer.residual
+    understanding, interpreted = _buyer_reading(
+        query, products, knowledge_dir, buyer, understand(query, products, knowledge_dir)
+    )
     # The sourced catalogue vocabulary identifies preferred storefront products.
     # Use those documented group identities within broad vendor/family scopes;
     # proposed vocabulary is not evidence of merchandising preference.

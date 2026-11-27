@@ -772,15 +772,23 @@ def _llm_record(
     for name in ("os", "license_type"):
         if constraints[name] is None:
             constraints[name] = explicit[name]
-    # Deduplicate identities before expanding: each supported catalogue spelling stays
-    # in its established order, even when it names the same vendor as the LLM label.
-    labels: list[str] = []
-    for vendor in data["vendors_exclude"]:
-        if not any(vendor_matches(vendor, seen, knowledge_dir=knowledge_dir) for seen in labels):
-            labels.append(vendor)
-    excluded = _with_catalogue_names(labels, catalogue)
+    # Expand every label before identity deduplication. Downstream kit filters need
+    # catalogue spellings even when an earlier knowledge alias names the same vendor.
+    catalogue_spellings = {
+        vendor.casefold() for names in catalogue.vendor_names.values() for vendor in names
+    }
+    excluded: list[str] = []
+    for vendor in _with_catalogue_names(data["vendors_exclude"], catalogue):
+        if vendor.casefold() in catalogue_spellings or not any(
+            vendor_matches(vendor, seen, knowledge_dir=knowledge_dir) for seen in excluded
+        ):
+            excluded.append(vendor)
     for vendor in rules.vendors_exclude:
-        if not any(vendor_matches(vendor, seen, knowledge_dir=knowledge_dir) for seen in excluded):
+        if vendor.casefold() not in {seen.casefold() for seen in excluded} and (
+            vendor.casefold() in catalogue_spellings or not any(
+                vendor_matches(vendor, seen, knowledge_dir=knowledge_dir) for seen in excluded
+            )
+        ):
             excluded.append(vendor)
             notes.append(f"vendors_exclude: сохранено исключение из правил — {vendor}")
     included = _with_catalogue_names(data["vendors_include"], catalogue)

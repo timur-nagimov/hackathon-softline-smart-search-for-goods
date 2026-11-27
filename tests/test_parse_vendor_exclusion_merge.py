@@ -138,7 +138,20 @@ def test_alias_first_exclusions_reach_final_cards_and_bundle(products, query, ex
     result = run(excluded)
     assert result.trace.understood.source == "llm"
     assert result.trace.understood.vendors_exclude == excluded
-    assert result.bundle
+    if excluded[-1] == "КриптоПро":
+        assert result.bundle
+    else:
+        # Both roles in this fixture's backup kit belong to the excluded vendor.
+        assert result.bundle == []
     keys = [card.product_key for card in result.cards]
     keys.extend(item["product_key"] for item in result.bundle)
     assert all(not vendor_matches(catalog[key].vendor, excluded[-1]) for key in keys)
+
+
+def test_rules_catalogue_spelling_survives_an_llm_alias(products):
+    record, meta = parse_task(
+        "Антивирус для 10 ПК без Kaspersky", products, provider=provider(["каспер"]),
+    )
+    assert record.source == "llm"
+    assert record.vendors_exclude == ["каспер", "Лаборатория Касперского"]
+    assert any("правил" in note for note in meta["notes"])

@@ -63,14 +63,16 @@ def test_observed_values_raw_vendors_kinds_and_family_limit():
     assert {row["kind"] for row in data["categories"]} == {"software", "hardware", "service"}
     assert data["vendors"] == [
         {"name": "Example", "product_count": 303,
-         "raw_spellings": ["Программы и лицензии Example"]},
-        {"name": "", "product_count": 1, "raw_spellings": [""]},
+         "raw_spellings": ["Программы и лицензии Example"],
+         "kinds": {"hardware": 101, "service": 101, "software": 101}},
+        {"name": "", "product_count": 1, "raw_spellings": [""], "kinds": {"software": 1}},
     ]
     assert data["license_types"] == [{"value": "Продление", "variant_count": 303}]
     assert data["os_values"] == [{"value": "Linux", "variant_count": 303}]
     assert len(data["families"]) == 300
     assert data["families"][0] == {
         "vendor": "Example", "name": "Family 000", "product_count": 1, "variant_count": 1,
+        "kind": "software",
     }
 
 
@@ -135,6 +137,37 @@ def test_novel_vocabulary_gives_software_a_share_and_keeps_hardware():
     assert '"Printers"' in text and '"Support"' in text
     assert '"Hard0"' in _line(text, "vendors (hardware/other)")
     assert text.count("Hard") < 60  # bounded: hardware volume does not crowd software out
+
+
+def _built_mixed_catalogue():
+    def product(key, name, vendor, kind, path):
+        return Product(product_key=key, name=name, vendor=vendor, product_type=kind,
+                       category_path=[path],
+                       variants=[Variant(sku=key, name=name, url="https://example.test")])
+    products = [product(str(i), f"Chassis {i:03}", f"RackWorks{i:03}", "электроника", "Hardware")
+                for i in range(200)]
+    products += [product("sw", "OfficeWeave Business", "Weave Systems", "софт", "Software"),
+                 product("svc", "Managed Support", "ZCare", "услуга", "Services")]
+    return build_vocabulary(products, source={})
+
+
+@pytest.mark.parametrize("limit", [700, 1500, 4000])
+def test_built_vocabulary_keeps_software_when_hardware_families_dominate(limit):
+    data = _built_mixed_catalogue()
+    text = prompt_text(limit, vocabulary=data)
+    assert len(text) <= limit
+    assert '"Weave Systems"' in _line(text, "vendors")
+    assert "Weave Systems: OfficeWeave Business" in _line(text, "families")
+    assert '"ZCare"' in _line(text, "vendors (hardware/service)")
+    assert "RackWorks" in text
+    assert text == prompt_text(limit, vocabulary={k: list(reversed(v)) if isinstance(v, list)
+                                                   else v for k, v in data.items()})
+
+
+def test_older_snapshot_without_kinds_still_renders():
+    data = _mixed_vocabulary()
+    assert all("kinds" not in row for row in data["vendors"])
+    assert _line(prompt_text(700, vocabulary=data), "vendors")
 
 
 def test_input_order_does_not_change_prompt():

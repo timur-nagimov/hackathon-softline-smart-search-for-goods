@@ -1,0 +1,32 @@
+5da6138 2026-11-27 10:26:04 +0000 Merge T-1477: Reconcile the agent architecture table with merged public contracts
+aff779b 2026-11-27 10:25:13 +0000 Merge T-1442: Demo check after 155 tasks
+abbd2d7 2026-11-27 10:18:15 +0000 Merge T-1402: Validate supplied catalogue stock fields with a pure helper
+c8bad43 2026-11-27 10:08:22 +0000 Merge T-1378: Prepare source-driven qualified identity candidates independently
+663d8a0 2026-11-27 10:08:05 +0000 Merge T-1454: 'Опишите задачу' mode: at most 2 clarifying questions and answer application
+d289228 2026-11-27 10:07:05 +0000 Merge T-1463: Show the business agents on the analytics page
+b28936f 2026-11-27 10:06:30 +0000 Merge T-1467: Document agent package conventions after the parallel check change
+a3d675d 2026-11-27 10:05:19 +0000 Merge T-1379: Prepare a conservative complete-router source predicate
+e44e020 2026-11-27 10:04:59 +0000 Merge T-1455: Upsell agent: ready-made bundles with 'why together' and promo badges
+a52da6e 2026-11-27 10:04:43 +0000 Merge T-1380: Prepare verified alternative-family proposals for absent identities
+eb6dce3 2026-11-27 10:03:22 +0000 Merge T-1395: Detect incomplete event appends before reporting success
+876a878 2026-11-27 10:03:15 +0000 Merge T-1456: Synthetic B2B context profiles for the agent (gov / SMB / enterprise)
+861f6a3 2026-11-27 10:03:02 +0000 Merge T-1375: Interpret licence type clause polarity in an isolated helper
+6d462ba 2026-11-27 09:59:07 +0000 Merge T-1451: Parse agent: query -> TaskRecord via rules fast path or LLM with schema and fallback
+378e560 2026-11-27 09:49:13 +0000 Merge T-1452: Agent tools: search_catalog, get_product, select_sku, find_analogs, cross_sell over the core
+a476fbe 2026-11-27 09:37:41 +0000 Merge T-1470: Fix check performance: reuse identical historical archive work without changing coverage
+07af805 2026-11-27 09:35:44 +0000 Merge T-1448: Free-form B2B query set for the agent, split dev / frozen test before tuning
+eab75e0 2026-11-27 09:35:22 +0000 Merge T-1374: Parse bounded compound licence duration spans independently
+cc4bcfe 2026-11-27 09:32:49 +0000 Merge T-1349: Represent explicitly authorized automated baseline captures truthfully
+f995208 2026-11-27 09:20:24 +0000 Merge T-1450: Agent LLM provider: OpenAI-compatible endpoint, record/replay cache, fake, cost accounting
+6834b21 2026-11-27 09:20:07 +0000 Merge T-1449: Business agents: failed-search analyst, synonym proposals, demand report and money estimate
+dbb1174 2026-11-27 09:08:40 +0000 Merge T-1461: Draft the agentic pitch: story, 5-minute scenario, agent-trace walkthrough
+2d65cb6 2026-11-27 09:06:10 +0000 Merge T-1460: Catalogue vocabulary for the parse agent's prompt (categories, vendors, families)
+76f243f 2026-11-27 09:04:35 +0000 Merge T-1464: Curate source-grounded ready-made B2B bundle templates
+0b85e37 2026-11-27 09:04:16 +0000 Merge T-1466: Aggregate agent trace latency, fast path, cache and operating cost
+b4cad61 2026-11-27 09:02:25 +0000 Merge T-1465: Make agent search discoverable from the main demo page
+c51496b 2026-11-27 09:01:55 +0000 Merge T-1367: Keep cached baseline IO exception details out of public responses
+d57a601 2026-11-27 08:59:37 +0000 Merge T-1446: Update SPEC.md, AGENTS.md and architecture for the agentic search layer (owner #5587)
+54af473 2026-11-27 08:56:39 +0000 Merge T-1396: Parse positive and negative source platform evidence conservatively
+43d633c 2026-11-27 08:55:09 +0000 Merge T-1447: Agent contracts: task record, provider protocol, cards and trace (src/search/agent/contracts.py)
+fccfcd5 2026-11-27 08:50:23 +0000 Merge T-1347: Parse genuine site results without global CAPTCHA false positives
+71407ba 2026-11-27 08:33:40 +0000 Merge T-1443: Fix main: bring bash scripts/check.sh under the hub's 600 s timeout

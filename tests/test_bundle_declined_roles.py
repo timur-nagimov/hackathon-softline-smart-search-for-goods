@@ -112,3 +112,32 @@ def test_a1_omission_is_explained_even_when_limit_reached(products):
     cards = bundle("Нужно резервное копирование без хранилища", products, limit=1)
     assert len(cards) == 1
     assert "Не добавлены роли: хранилище" in cards[0]["applicability_limits"]
+
+
+@pytest.mark.parametrize("query,expected", [
+    ("Нужно резервное копирование. Без хранилища не обойтись.", "group:412674"),
+    ("Нужно резервное копирование, без хранилища никак", "group:412674"),
+    ("Need backup. Without storage it is useless.", "group:412674"),
+    ("Нужна электронная подпись. Без токена не обойтись.", "group:37267"),
+    ("Нужно резервное копирование. Не хотим переплачивать за хранилище.", "group:412674"),
+    ("Need backup. We don't want to overpay for storage.", "group:412674"),
+    ("Нужна электронная подпись. Не хотим терять токены.", "group:37267"),
+    ("Need backup. We don't want to lose storage.", "group:412674"),
+    ("Нужно резервное копирование. Без хранилища работать невозможно.", "group:412674"),
+    ("Need backup. Without storage we cannot work.", "group:412674"),
+    ("Need backup. We don't need to replace storage.", "group:412674"),
+])
+def test_review_required_companions_and_unrelated_negated_actions(products, query, expected):
+    cards = bundle(query, products)
+    assert expected in {c["product_key"] for c in cards}
+    assert all("Не добавлены роли" not in c["applicability_limits"] for c in cards)
+
+
+@pytest.mark.parametrize("suffix", [
+    "Не хотим хранилище", "Не хотим покупать новое хранилище",
+    "We don't want to buy new storage", "We don't need additional storage",
+])
+def test_review_direct_refusals_still_omit_companions(products, suffix):
+    cards = bundle("Нужно резервное копирование. " + suffix, products)
+    assert [c["product_key"] for c in cards] == ["group:173614"]
+    assert "Не добавлены роли: хранилище" in cards[0]["applicability_limits"]

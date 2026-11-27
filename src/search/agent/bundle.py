@@ -213,10 +213,27 @@ def _declined_roles(query, roles):
                      r"\b(?:no|without) .*(?:yet|available)\b", text):
             requested.update(mentioned)
             continue
-        if re.search(r"\b(?:уже (?:есть|иметься|купить|приобрести)|"
-                     r"не (?:нужный|нужно|нужен|нужна|нужны|требоваться|хотеть)|без)\b|"
-                     r"\b(?:already (?:have|own)|(?:don t|do not) (?:need|want)|"
-                     r"not (?:needed|required)|without)\b", text):
+        name = next(iter(mentioned))
+        role_words = "(?:" + "|".join(re.escape(word) for word in aliases[name]) + ")"
+        # Refusal must govern the role itself. "Don't want to overpay for
+        # storage" describes a price preference, not a refusal of storage.
+        modifiers = r"(?:(?:a|an|the|new|another|additional|новый|еще|один|подходящий) )*"
+        object_words = modifiers + role_words
+        refusal = (
+            rf"\b(?:не (?:хотеть|нужно|нужный|требоваться)|"
+            rf"(?:don t|do not) (?:need|want)) "
+            rf"(?:(?:купить|покупать|(?:to )?buy) )?{object_words}\b|"
+            rf"\b{role_words} (?:is |are )?(?:не (?:нужно|нужный|требоваться)|"
+            rf"not (?:needed|required))\b"
+        )
+        # Bare "without storage" declines a component. A longer clause can
+        # instead explain why it is indispensable ("without it ... useless").
+        bare_without = re.fullmatch(
+            rf"\s*(?:без|without) {object_words}(?: please)?\s*", text
+        )
+        if bare_without or re.search(refusal, text) or re.search(
+                r"\bуже (?:есть|иметься|купить|приобрести)\b|"
+                r"\balready (?:have|own)\b", text):
             declined.update(mentioned)
         elif re.search(r"\b(?:нужно|нужный|требоваться|купить|need|want|buy)\b", text):
             requested.update(mentioned)

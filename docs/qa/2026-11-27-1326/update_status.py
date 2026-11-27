@@ -1,0 +1,267 @@
+"""Refresh the complete previous requirement inventory with this audit's observations."""
+
+import json
+import re
+import subprocess
+from collections import Counter
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+
+
+def read(name):
+    return json.loads((HERE / name).read_text())
+
+
+def main():
+    old = subprocess.check_output(["git", "show", "49c03e6:docs/STATUS.md"], cwd=ROOT, text=True)
+    table = old.split("## Every normative requirement\n", 1)[1].split(
+        "\n## Merged interactions", 1
+    )[0]
+    fixture, full = read("fixture-observations.json"), read("full-observations.json")
+    bench = read("full-bench.json")
+    metrics = read("full-metrics.json")
+    build = read("build-full.log")
+    v1 = metrics["quality"]["datasets"]["v1"]["splits"]["test"]
+    challenge = metrics["quality"]["datasets"]["challenge"]["splits"]["test"]
+    # Keep all 114 previously enumerated obligations; update individual claims below.
+    updates = {}
+
+    def update(prefix, status, evidence):
+        matches = [line for line in table.splitlines() if line.startswith("| " + prefix + " |")]
+        assert len(matches) == 1, prefix
+        updates[prefix] = f"| {prefix} | {status} | {evidence} |"
+
+    update(
+        "§1.3 optional explicitly synthetic category/segment/procurement context",
+        "working",
+        "E2/E3: context=smallwindowsbusiness/linuxprocurement/manageddevices reorders the "
+        "same query and is labelled synthetic. Explicit query constraints override preferences; "
+        "empty/unknown IDs return 404. Page selector remains T-1598; profile unification T-1586.",
+    )
+    update(
+        "F9.7 synthetic B2B profiles, profile switcher, different results per profile",
+        "missing",
+        "E2/E3/E8: API procurement profiles work, agent gov/smb/enterprise profiles are separate "
+        "libraries. No page selector; T-1586/T-1598/T-1458 remain open.",
+    )
+    update(
+        "F9.8 business agents on the analytics page",
+        "working",
+        "E7: generated analytics and standalone report show all four business roles from "
+        "explicitly mock events; no customer demand claim. T-1509 input diagnostics and "
+        "T-1584 money formatting merged. Route helper is merged but /agent/business is "
+        "still 404 in the actual demo (T-1458/T-1613); alias proposals T-1585, precision T-1615.",
+    )
+    update(
+        "F9.5 upsell agent: task bundles with «почему вместе» and promo badges",
+        "missing",
+        "E8/E10: sourced bundle library and optional-role negation exist (T-1588 merged); "
+        "no task-bundle UI/API is served (T-1458).",
+    )
+    update(
+        "F9.3 tool loop of at most 3 rounds over search_catalog/get_product/select_sku/"
+        "find_analogs/cross_sell; strategy by intent",
+        "missing",
+        "E2/E3/E8: /agent is 404; T-1457 loop and T-1458 page integration remain open. "
+        "T-1576 filtered-tool changes merged; standalone tools do not establish a served loop.",
+    )
+    update(
+        "§0 four distinct families; correct edition/platform and compatible upsell",
+        "broken",
+        "E2/E3: served hardware duplicates and ignored Windows version persist "
+        "(T-1244/T-1578). Historical verifier unknown-platform finding is now T-1625; "
+        "selected-SKU proof remains T-1397/T-1253.",
+    )
+    update(
+        "Auxiliary product licence evidence HTML remains readable on a narrow screen",
+        "working",
+        "Historical T-1522 inspector evidence: qa/2026-11-27-1025/inspector-observations.json. "
+        "No inspector code changed since that observation; this is not a fresh screenshot claim.",
+    )
+    update(
+        "F6.5 computation: 500 searches/day, 40% failures, 5–10% conversion, feed basket "
+        "proxy and model caveats",
+        "working",
+        "E7: scenario assumptions, feed-derived basket proxy and model caveats render. "
+        "Money formatting T-1584 merged; broader numeric consistency remains T-1615.",
+    )
+    update(
+        "F6.3 naive/site/ours before-after by phenomenon and ten characteristic failures",
+        "broken",
+        "E5/E7: current default eval reports naive/ours and failures, but discovers no "
+        "website cache. Historical restored-cache comparison exists in T-1587. "
+        "Committed adapter is not wired into CLI/API defaults (T-1595/T-1155/T-1156).",
+    )
+    update(
+        "F8 naive substring baseline; ≥100 cached frozen-test website responses mapped "
+        "conservatively by name",
+        "broken",
+        "E5/E9: current default evaluation sees zero website observations; the committed "
+        "155-response adapter works separately. Historical restored-cache evaluation "
+        "has 24 unmapped rows. No complete-mapping superiority claim (T-1155/T-1595).",
+    )
+    update(
+        "F8 evaluation",
+        "working",
+        "E5: frozen corpus, quality, latency and naive baseline measured through the actual "
+        "CLI. Missing website cache is reported unavailable; comparisons remain incomplete.",
+    )
+    update(
+        "F7 demo",
+        "broken",
+        "E1/E2/E3: page/API, cards, reasons, stock labels and toggle operate. Selected "
+        "category still loses scope (T-1620), long tokens overflow (T-1621), site default "
+        "remains unavailable (T-1595).",
+    )
+    update(
+        "F5 suggestions",
+        "broken",
+        "E2/E3/E6: groups, prefix/layout/typo and keyboard/mobile flows operate. "
+        "Category selection loses its scope (T-1620); category coherence/latency "
+        "remain T-1600/T-1564. T-1565 prefix precedence merged.",
+    )
+    update(
+        "F7 one unbuilt page with search, live suggestions, ≥4 sectioned cards, badges, "
+        "reasons and upsell",
+        "broken",
+        "E2/E3: components render, but accepted long tokens overflow desktop/mobile "
+        "status and understanding text (T-1621); no over-limit input is needed.",
+    )
+    update(
+        "AC-19",
+        "missing",
+        "E2/E3: /agent is 404; no trace/economics, task mode or bundles served. "
+        "Synthetic profiles work through /search only; no selector. Without a key "
+        "the rules path works. T-1457/T-1458/T-1586/T-1598 cover integration.",
+    )
+
+    for prefix, replacement in updates.items():
+        table = re.sub(
+            r"^\| " + re.escape(prefix) + r" \|.*$",
+            lambda _, value=replacement: value,
+            table,
+            flags=re.M,
+        )
+    # Wording that referred to the old audit's discovery, now covered by open tasks.
+    table = table.replace("(new DEFECTs)", "(T-1620/T-1621)")
+    table = table.replace("(new DEFECT)", "(T-1620)")
+    table = table.replace("T-1577/T-1595", "T-1595")
+    table = table.replace("no switcher or API (T-1217/T-1458)", "API present; no switcher (T-1598)")
+    counts = Counter(re.findall(r"\| (working|broken|missing) \|", table))
+    assert sum(counts.values()) == 114
+    head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    preamble = f"""# Requirement evidence ledger
+
+Demo check **T-1622**, 2026-11-27. Started from clean main **49c03e6** and merged
+origin/main before validation. Audited revision at publication: **{head[:12]}**.
+Normative scope: [SPEC §§0–7](../SPEC.md); appended source research is reference material.
+
+**working** means observed within the stated scope; **broken** means observed behavior
+contradicts the requirement; **missing** means unavailable through the product (including
+unserved libraries and explicitly optional omissions). Inventory: **114 rows;
+{counts["working"]} working, {counts["broken"]} broken, {counts["missing"]} missing**.
+No production fix, added test, skipped test, weakened assertion or shared wiring.
+Historical evidence is labelled; it is not a claim of fresh measurement.
+
+## Evidence
+
+All current artifacts below are under [this audit](qa/2026-11-27-1326/README.md).
+
+| ID | Observation and reproducible artifact |
+| --- | --- |
+| E1 | [Install](qa/2026-11-27-1326/install.log), [fixture \
+build](qa/2026-11-27-1326/build-fixture.log), [fixture smoke](qa/2026-11-27-1326/smoke.log), \
+[full smoke](qa/2026-11-27-1326/smoke-full.log). |
+| E2 | [Real fixture walk](qa/2026-11-27-1326/fixture-observations.json): \
+{len(fixture["screenshots"])} screens, {len(fixture["flows"])} flows; ten official queries, \
+AC-2/3/5/18 cases, task/own/empty/wrong inputs, licence change, suggestions, keyboard, mobile, \
+site toggle, network failure/recovery, synthetic context and HTTP edges. No page exceptions. \
+Child reaped and port refused. |
+| E3 | [Real full walk](qa/2026-11-27-1326/full-observations.json): {len(full["screenshots"])} \
+screens, {len(full["flows"])} flows, same real demo entry point. External images blocked; no \
+browser page exceptions. Synthetic context responses and HTTP edges are retained. Child reaped \
+and port refused. |
+| E4 | [Fetch](qa/2026-11-27-1326/fetch.log), [independent SHA \
+verification](qa/2026-11-27-1326/feed-verification.json), [full \
+build](qa/2026-11-27-1326/build-full.log): ordinary local feed SHA 27eaec9e…cb148 matches \
+docs/data-handoff.md; {build["products"]} products/{build["variants"]} SKUs, \
+{build["elapsed_seconds"]:.3f}s, peak RSS {build["peak_rss_bytes"] / 1e9:.3f}GB. \
+Raw/index/browser files ignored. |
+| E5 | [Current full evaluation](qa/2026-11-27-1326/full-metrics.md), \
+[JSON](qa/2026-11-27-1326/full-metrics.json), [CLI](qa/2026-11-27-1326/eval-full.log). Frozen \
+inputs unchanged; default website cache absent. Historical T-1587 restored-cache report remains \
+[separate evidence](qa/2026-11-27-1215/full-metrics.md), not the current default launch. |
+| E6 | [Current warmed benchmark](qa/2026-11-27-1326/full-bench.json), actual complete \
+in-process calls with imports/loading/first call/warmup excluded. Shared loaded runner; no \
+isolated-capacity claim. |
+| E7 | [Real report CLIs](qa/2026-11-27-1326/reports.sh), [five-section \
+analytics](qa/2026-11-27-1326/analytics-full.html), [explicitly mock-event \
+analytics](qa/2026-11-27-1326/analytics-full-events.html), missing/bad input diagnostics, \
+[business report](qa/2026-11-27-1326/business/business_agents.html), [report screen \
+records](qa/2026-11-27-1326/report-observations.json). |
+| E8 | [Fresh fixture library probes](qa/2026-11-27-1326/fixture-agent-modules.json): \
+none/replay/fake, schema/error/timeout fallback, tools, clarify, bundles, separate synthetic \
+profiles and telemetry. Historical full-library edge/verifier evidence remains explicitly \
+historical in [T-1522](qa/2026-11-27-1025/agent-verify.json). Served /agent still 404. |
+| E9 | [Merged committed-capture adapter probe](qa/2026-11-27-1326/baseline-adapter.json) \
+versus the actual site toggle in E2/E3. The adapter works offline but is not registered in the \
+current API. Historical T-1587 archive restoration/replay remains \
+[here](qa/2026-11-27-1215/site-restore.log); no restoration or acquisition is claimed for this \
+audit. |
+| E10 | [Canonical unfiltered check](qa/2026-11-27-1326/check.log): Ruff plus all pytest tests \
+on the main-merged branch. Exact result is recorded at the end of that log. |
+| E11 | [Merged history since prior audit](qa/2026-11-27-1326/merged-history.txt), [open tasks \
+including working](qa/2026-11-27-1326/task-board.txt), final board. |
+| E12 | Read SPEC, AGENTS, architecture and contracts; inspected actual API registration, \
+app.js, profile integration, business router, adapter and pitch. Library existence does not \
+establish a served user flow. |
+| E13 | E2/E3 contain category-selection request/response, accepted long-token desktop/mobile \
+captures and cleanup evidence. Existing owners T-1620/T-1621 cover those defects. Historical \
+auxiliary inspector evidence is separately labelled below. |
+
+## Every normative requirement
+"""
+    appendix = """
+## Merged interactions and defect deduplication
+
+- T-1217 integrates the older procurement-context engine with `/search?context=…`.
+  It works with synthetic notices and explicit-query override, but remains separate
+  from agent gov/smb/enterprise profiles; no page selector (T-1586/T-1598).
+- T-1577 supplies an offline adapter over the committed genuine site snippets.
+  Actual default site mode still reads data/baseline; T-1595 owns API wiring.
+- T-1510 supplies a composable business router; the demo does not register it.
+  Reports work as generated files; route/event integration remains T-1458/T-1613.
+- T-1563 improves loading and T-1576 changes filtered catalogue tools. The page
+  still serves the rules engine; GC performance is separately owned by T-1603.
+- T-1565 adjusts suggestion precedence; clicking a category still loses its scope
+  (T-1620), and long unbroken queries still overflow (T-1621).
+- T-1589 shows one stock status for the selected SKU; T-1584 improves money text.
+  Broader precision and exact selected-price display remain T-1615/T-1614/T-1419.
+- T-1588 excludes optional bundle roles the buyer already owns or does not want.
+  This remains library behavior until T-1457/T-1458 expose the agent flow.
+
+Open-task coverage: parser/negation T-1436; version T-1578; disjunction T-1579;
+category vocabulary T-1581; spelling T-1558; replacements T-1549; hardware model
+families T-1244/T-1617/T-1618 and vendor hardware T-1559; base SKU T-1515;
+licence evidence T-1350/T-1357/T-1397/T-1408/T-1415/T-1417/T-1434/T-1435;
+recommendation exclusions T-1233 and source binding T-1253; Office alternatives
+T-1582; raw labels T-1583; event logging T-1221; baseline T-1595/T-1398;
+catalogue label T-1291; content proposals T-1585; suggestions T-1564/T-1600;
+paste T-1575; category selection T-1620; wrapping T-1621; unknown-platform
+verifier T-1625; challenge intent T-1626; final reports/pitch T-1155/T-1156/T-1157;
+agent loop/UI/evaluation/replay T-1457/T-1458/T-1459/T-1468.
+
+These remain recorded as broken/missing where appropriate, but are excluded from
+new DEFECT lines because they already have open owners.
+
+DEFECTS: none
+"""
+    (ROOT / "docs/STATUS.md").write_text(preamble + table + appendix)
+    print(counts)
+    print("v1 keys", v1.keys(), "challenge keys", challenge.keys(), "bench", bench.keys())
+
+
+if __name__ == "__main__":
+    main()

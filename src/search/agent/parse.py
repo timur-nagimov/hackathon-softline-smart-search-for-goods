@@ -530,6 +530,64 @@ def _brand_vendors(residual: str, catalogue: _Catalogue) -> list[str]:
     return sorted(spellings[matches[0][0]])
 
 
+# A refusal word and the brand after it, up to a preposition or punctuation.
+_REFUSAL = re.compile(
+    r"(?<![\w])(?:кроме|за\s+исключением|исключая|без|не|except|excluding|without|not)\s+"
+    r"(?P<brand>(?:(?![\s,;.]*(?:на|для|под|до|с|по|и|или|от|за|for|on|and|or)\b)[^\s,;()]+\s*){1,3})",
+    re.IGNORECASE,
+)
+_CASE_ENDINGS = (
+    ("ого", "ий"), ("ого", "ый"), ("его", "ий"), ("ому", "ий"), ("ому", "ый"), ("ым", "ий"),
+    ("ым", "ый"), ("им", "ий"), ("ом", ""), ("ов", ""), ("а", ""), ("у", ""), ("е", ""),
+    ("ы", ""), ("и", ""),
+)
+
+
+def _brand_forms(phrase: str) -> list[str]:
+    """The phrase as written, then with its last word put back in the nominative."""
+    words = phrase.split()
+    forms = [phrase]
+    last = words[-1].casefold()
+    for ending, replacement in _CASE_ENDINGS:
+        if last.endswith(ending) and len(last) - len(ending) >= 4:
+            forms.append(" ".join([*words[:-1], last[: -len(ending)] + replacement]))
+    return forms
+
+
+def _refused_vendors(text: str, catalogue: _Catalogue) -> tuple[list[str], list[tuple[int, int]]]:
+    """Catalogue vendors after 'кроме/без/не/исключая X' in any script or case, with spans."""
+    vendors: list[str] = []
+    spans: list[tuple[int, int]] = []
+    for match in _REFUSAL.finditer(text):
+        words = list(re.finditer(r"[^\s,;()]+", match.group("brand")))
+        for count in range(len(words), 0, -1):
+            base = match.start("brand")
+            end = base + words[count - 1].end()
+            phrase = text[base + words[0].start() : end]
+            found = next(
+                (
+                    names
+                    for form in _brand_forms(phrase)
+                    if (names := _brand_vendors(form, catalogue))
+                ),
+                [],
+            )
+            if found:
+                vendors += found
+                spans.append((match.start(), end))
+                break
+    return list(dict.fromkeys(vendors)), spans
+
+
+_MIGRATION = re.compile(r"\b(?:с|from)\s+\S+(?:\s+\S+)?\s+(?:на|to)\b", re.IGNORECASE)
+_PLATFORM = re.compile(r"\b(?:для|под|на|for|on)\s+(?!\d)[^\W\d_]", re.IGNORECASE)
+
+
+def _platform_requirement(query: str) -> bool:
+    """Is an OS in the query a platform ('для/под/на X'), not the product or a migration source?"""
+    return bool(_PLATFORM.search(_MIGRATION.sub(" ", query)))
+
+
 def _budget(text: str) -> tuple[int | None, str]:
     """Read an explicit rouble upper bound; return it and the text without that clause."""
     budget = None
@@ -631,6 +689,7 @@ def _rules_record(
     products: Sequence[Product],
     catalogue: Callable[[], _Catalogue],
     *,
+    refused: list[str],
     budget: int | None,
     segment: str | None,
     fast_path: bool,
@@ -639,7 +698,7 @@ def _rules_record(
     entities = [e for e in understanding.entities if e["kind"] != "successor"]
     primary = entities[0] if entities else None
     constraints = _rules_constraints(understanding.constraints, budget)
-    excluded = _excluded_vendors(understanding)
+    excluded = list(dict.fromkeys([*_excluded_vendors(understanding), *refused]))
     kind = category = family = None
     vendors: list[str] = []
     confidence = 0.5
@@ -768,7 +827,7 @@ def _llm_record(
                 notes.append(f"{name}: в запросе {value}, LLM предложила {constraints[name]}")
             constraints[name] = value
     for name in ("os", "license_type"):
-        if constraints[name] is None:
+        if constraints[name] is None and (name != "os" or _platform_requirement(query)):
             constraints[name] = explicit[name]
     excluded = _with_catalogue_names(data["vendors_exclude"], catalogue) or rules.vendors_exclude
     banned = {vendor.casefold() for vendor in excluded}
@@ -816,6 +875,11 @@ def parse_task(
     text = _EXCEPT.sub("без ", text)
     understanding = understand(text, products, knowledge_dir)
     positive = positive_query(text, understanding.constraints.get("excluded_entities", []))
+    refused: list[str] = []
+    if _REFUSAL.search(positive):
+        refused, spans = _refused_vendors(positive, _catalogue(products))
+        for start, end in reversed(spans):
+            positive = positive[:start] + " " + positive[end:]
     meta: dict[str, Any] = {
         "fast_path": False,
         "llm": None,
@@ -842,6 +906,7 @@ def parse_task(
             positive,
             products,
             catalogue,
+            refused=refused,
             budget=budget,
             segment=_segment(profile),
             fast_path=fast_path,

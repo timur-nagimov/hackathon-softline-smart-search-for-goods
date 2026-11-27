@@ -2,7 +2,8 @@
 
 T-1580 changes `parse_task(..., provider=None)` and the same fallback used on provider errors.
 The public TaskRecord and provider interfaces are unchanged. Literal product fast paths and
-existing `understand()` product/vendor/category entities retain priority. Unresolved whole
+existing `understand()` product/vendor entities retain priority. Category entities are
+disambiguated for office workplaces as described below. Unresolved whole
 brands use catalogue vocabulary labels, transliteration and the core spelling threshold
 (RapidFuzz ratio ≥84, minimum five characters). Competing spellings within three points are
 not repaired. Dotted brand prefixes in actual product titles support `drweb` → `Доктор Веб`.
@@ -52,3 +53,30 @@ The new tests also exercise all five contract examples through `parse_task` and
 unrelated queries with budgets/device counts and the recipe/receptor prefix collision.
 On this fixture the original `рецепт торта` was already nonsense; the new test protects that
 behavior and reproduces its accidental-prefix risk with an explicitly synthetic catalogue.
+
+## Office workplace versus office suite (T-1641)
+
+The rules fallback distinguishes `для офиса`, `в офисе` and inflected workplace forms
+from a request for office software. A place alone no longer selects `офисный пакет`.
+Protection words (`защита`, `защитить`, `защищать`, `антивирус`, `безопасность`) select
+`антивирус` when the otherwise recognized category is office software or the office is a
+place. Existing named products/vendors and unavailable product identities retain priority.
+An explicit suite phrase (`офисный пакет`, `офисные программы`, `Microsoft Office`,
+`ворд и эксель`) selects office software; bare `офис` keeps its existing suite meaning.
+These rules require a nonempty catalogue, preserving the empty-catalogue behavior.
+
+For disambiguated categories the fallback search query uses the category name, so the
+place word cannot retrieve Office suites again. The original query and its explicit
+users/devices, OS, budget and other constraints remain in the task record. The LLM prompt
+and `understand()` are unchanged; provider errors use the same fallback.
+
+The XML fixture agent entry point for `нужна защита для офиса` returns protection cards,
+including Kaspersky Small Office Security and MaxPatrol Endpoint Protection Platform,
+without Microsoft Office suite cards. The frozen DEV intent result remains **17/25 (68%)**,
+with no prediction changes from T-1580. This remains a fixture-only measurement.
+
+Reproduce both criteria and the DEV floor:
+
+```sh
+uv run --offline --no-sync pytest -q -s tests/test_agent_parse_office_place.py tests/test_agent_parse_rules_intent.py
+```

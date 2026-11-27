@@ -45,6 +45,7 @@ from search.agent.route import Route, route
 from search.agent.tools import CatalogTools, vendor_matches
 from search.agent.verify import _excluded_brand, verify
 from search.models import Product
+from search.normalize import normalize
 from search.rank import search as rules_search
 
 # The whole request: after it no round and no LLM call starts.
@@ -841,14 +842,30 @@ def _rules_floor(
 
     Only what the rules recognised counts, and only their relevant cards nothing in the
     agent turned down: not an excluded vendor, not rejected by the verifier or vetoed by
-    the judge, not conflicting with a stated constraint. A card the agent shows keeps its
-    role. When the agent read nonsense or found nothing, those cards are the answer.
-    Otherwise the one product the rules named leads when the agent lost it, and, unless
-    the LLM judge answered, they fill the exact places the agent left short.
+    the judge, not conflicting with a stated constraint. When the agent read nonsense or
+    found nothing, those cards are the answer. Unless the LLM judge answered, an analog
+    card the rules found relevant becomes an exact match and the rules' cards fill the
+    exact places the agent left short. On a simple route, or when the rules named one
+    product, the rules' first card leads.
     """
     if not decision.recognised:
         return
+    asked = normalize(run.record.query)
+    for call in run.tools.calls:
+        held = call.args.get("alternatives") if call.tool == "search_catalog" else None
+        if held and (held.get("context") or held.get("absent")) and (
+            normalize(str(call.args.get("query") or "")) == asked
+        ):
+            # The agent's search of this very query read what the rules recognised as a
+            # condition ('на сервере') or a word of a missing name: not what is asked for.
+            return
     turned_down = {rejection.product_key for rejection in run.rejected} | run.vetoed.keys()
+    # The agent's own search of this very query found these not relevant.
+    turned_down |= {
+        key
+        for key, item in run.items.items()
+        if item.get("relevant") is False and normalize(str(item.get("found_by") or "")) == asked
+    }
     excluded = list(run.record.vendors_exclude)
     eligible = [
         card
@@ -859,40 +876,88 @@ def _rules_floor(
         and not (excluded and _excluded_brand(card, excluded))
         and "conflict" not in (card.get("constraint_status") or {}).values()
     ][:_MAX_CARDS]
-    exact = sum(card.role == "exact" for card in run.cards)
-    # A card the agent shows in another role stays as the agent placed it.
-    shown = {card.product_key for card in run.cards}
-    missing = [card for card in eligible if card["product_key"] not in shown]
+    if not eligible:
+        return
+    by_key = {card["product_key"]: card for card in eligible}
     named = {
         entity.get("product_key")
         for entity in response["understanding"]["entities"]
         if entity.get("kind") in {"product", "successor"}
     }
     nonsense = run.record.intent == "nonsense"
-    if not missing:
-        return
+    max_exact = _max_exact(run)
+    actions: list[str] = []
     # After a judge answer, free places stay free of products the judge never saw; only
-    # the one product the rules named is never lost.
+    # the product the rules named is never lost.
     if (nonsense or not run.cards) and not judged:
-        lead = missing
-        why = "запрос сочтён бессмысленным" if nonsense else "агент не нашёл подходящих карточек"
-    elif len(named) == 1 and missing[0] is eligible[0]:
-        lead = missing[:1]
-        why = "агент потерял товар, который узнали правила"
-    elif not judged and exact < min(len(eligible), _MAX_EXACT):
-        lead = missing[: min(len(eligible), _MAX_EXACT) - exact]
-        why = "у агента меньше точных совпадений, чем у правил"
+        run.cards = [_rules_card(card) for card in eligible]
+        actions.append(
+            ("запрос сочтён бессмысленным" if nonsense else "агент не нашёл подходящих карточек")
+            + ", показаны карточки правил: "
+            + _titles(eligible)
+        )
     else:
+        if not judged:
+            # A product the rules found relevant matches the query: it is no stand-in.
+            confirmed = []
+            for card in run.cards:
+                exact = sum(c.role == "exact" for c in run.cards)
+                if card.role == "analog" and card.product_key in by_key and exact < max_exact:
+                    _confirm(card, by_key[card.product_key])
+                    confirmed.append(card)
+            if confirmed:
+                actions.append(
+                    "совпадения правил показаны как совпадения: "
+                    + ", ".join(f"«{card.title}»" for card in confirmed)
+                )
+            shown = {card.product_key for card in run.cards}
+            exact = sum(card.role == "exact" for card in run.cards)
+            fill = [card for card in eligible if card["product_key"] not in shown]
+            fill = fill[: max(min(len(eligible), max_exact) - exact, 0)]
+            if fill:
+                run.cards = [_rules_card(card) for card in fill] + run.cards
+                actions.append("у агента меньше точных совпадений, чем у правил: " + _titles(fill))
+        top = by_key[eligible[0]["product_key"]]
+        first = next((card for card in run.cards if card.role == "exact"), None)
+        if (decision.simple or len(named) == 1) and (
+            first is None or first.product_key != top["product_key"]
+        ):
+            # The rules' first card leads: as the agent shows it, or as the rules do.
+            shown = next((c for c in run.cards if c.product_key == top["product_key"]), None)
+            if shown is None:
+                shown = _rules_card(top)
+            else:
+                run.cards.remove(shown)
+                _confirm(shown, top)
+            run.cards.insert(0, shown)
+            # The exact places stay limited: the agent's last exact card gives way.
+            exact = [card for card in run.cards if card.role == "exact"]
+            run.cards = [card for card in run.cards if card not in exact[max_exact:]]
+            actions.append(f"первым показан товар, который узнали правила: «{shown.title}»")
+    if not actions:
         return
-    run.cards = ([_rules_card(card) for card in lead] + run.cards)[:_MAX_CARDS]
+    # Exact matches lead, each group in its order.
+    run.cards = sorted(run.cards, key=lambda card: card.role != "exact")[:_MAX_CARDS]
     run.tools.calls.append(
-        ToolCall("rules_search", {"query": answered or run.record.query}, len(lead), latency_ms)
+        ToolCall("rules_search", {"query": answered or run.record.query}, len(eligible), latency_ms)
     )
-    titles = ", ".join(f"«{card.get('name')}»" for card in lead)
-    source = f" (по исправленному бренду «{answered}»)" if answered else ""
-    run.notes.append(
-        f"Страховка правилами: {why}; показаны карточки правил{source}: {titles}."
-    )
+    source = f" (правила исправили бренд: «{answered}»)" if answered else ""
+    run.notes.append(f"Страховка правилами{source}: " + "; ".join(actions) + ".")
+
+
+def _titles(cards: Iterable[Mapping[str, Any]]) -> str:
+    return ", ".join(f"«{card.get('name')}»" for card in cards)
+
+
+def _confirm(card: AgentCard, rules: Mapping[str, Any]) -> None:
+    """An agent card the rules found relevant becomes an exact match, said as such."""
+    if card.role == "exact":
+        return
+    card.role = "exact"
+    stand_in = ("Альтернатива:", "Отличие от запрошенного", "Найден по запросу")
+    card.reasons = _rules_card(rules).reasons + [
+        reason for reason in card.reasons if not reason.startswith(stand_in)
+    ]
 
 
 def _profile_notes(record: TaskRecord, profile: str | None, stated: str | None) -> list[str]:

@@ -26,6 +26,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from rapidfuzz import fuzz
+from rapidfuzz.distance import OSA
 
 from search.agent.contracts import TaskRecord
 from search.normalize import compact, correct_layout, lemma, normalize, transliterate
@@ -172,21 +173,35 @@ class _Names:
         if forms & self.keys or any(len(form) >= 3 and form in self.joined for form in forms):
             return True
         return any(
-            len(form) >= 4 and fuzz.ratio(form, key) >= 75
+            (len(form) >= 4 and len(key) >= 4 and fuzz.ratio(form, key) >= 75)
+            # One swap or edit in a short word: 'тмс линк' for 'МТС Линк'.
+            or (len(form) == len(key) == 3 and OSA.distance(form, key) <= 1)
             for form in forms
             for key in self.keys
-            if len(key) >= 4
+        )
+
+    def _covered(self, word: str) -> bool:
+        return (
+            word in _GENERIC or (len(word) < 2 and not word.isdigit()) or self.explain(word)
         )
 
     def leftover(self, query: str) -> list[str]:
-        """Query words that neither the recognised names explain nor are generic."""
-        return [
-            word
-            for word in normalize(query).split()
-            if word not in _GENERIC
-            and (len(word) >= 2 or word.isdigit())
-            and not self.explain(word)
-        ]
+        """Query words that neither the recognised names explain nor are generic.
+
+        Each whitespace-separated token is read as typed and in both keyboard layouts
+        before normalization, since a layout turns letters into punctuation: 'rb,th' is
+        'кибер'. The token counts when one of its readings is covered word by word.
+        """
+        left = []
+        for token in query.split():
+            readings = [normalize(token)]
+            readings += [normalize(correct_layout(token, way)) for way in ("ru_to_en", "en_to_ru")]
+            if not any(
+                reading and all(self._covered(word) for word in reading.split())
+                for reading in readings
+            ):
+                left += [word for word in readings[0].split() if not self._covered(word)]
+        return left
 
     def sign(self, pattern: re.Pattern[str], text: str) -> str | None:
         """The first match of a sign whose words are not all words of a recognised name."""
@@ -260,7 +275,7 @@ def route(query: str, understanding: Mapping[str, Any], record: TaskRecord) -> R
         signs.append("unknown")
     elif not signs:
         # Words of a condition already named above are its own; only the rest count.
-        left = names.leftover(rest)
+        left = names.leftover(query)
         if left:
             signs.append("leftover")
             details["leftover"] = " ".join(left)
@@ -275,3 +290,72 @@ def route(query: str, understanding: Mapping[str, Any], record: TaskRecord) -> R
     if recognised:
         reasons.append("правила узнали " + ", ".join(recognised))
     return Route(COMPLEX, "; ".join(reasons), tuple(signs), tuple(recognised))
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Count the routes of the frozen main and B2B splits; print one JSON line per population.
+
+    Dev: python -m search.agent.route --index data/index. Test splits are frozen: they need
+    --final and are only measured, never inspected query by query (--details is dev only).
+    """
+    import argparse
+    import json
+    from collections import Counter
+    from pathlib import Path
+
+    from search import project_path
+    from search.agent.evaluate import load_b2b
+    from search.agent.loop import _rules_answer
+    from search.agent.parse import parse_task
+    from search.build import load_products
+    from search.eval import corpus
+
+    parser = argparse.ArgumentParser(description=main.__doc__)
+    parser.add_argument("--index", type=Path, required=True)
+    parser.add_argument("--knowledge", type=Path, default=project_path("knowledge"))
+    parser.add_argument("--queries", type=Path, default=project_path("data/eval/queries.csv"))
+    parser.add_argument("--b2b", type=Path, default=project_path("data/eval/agent_b2b"))
+    parser.add_argument("--split", choices=("dev", "test", "all"), default="dev")
+    parser.add_argument("--final", action="store_true")
+    parser.add_argument("--details", action="store_true", help="dev only: every query's route")
+    args = parser.parse_args(argv)
+    if args.split != "dev" and not args.final:
+        parser.error("test splits are frozen; --final is required (never tune on test)")
+    if args.details and args.split != "dev":
+        parser.error("--details is for dev only")
+    index = (args.index / "products.json").resolve(strict=True).parent
+    products = load_products(index)
+    main_rows, _ = corpus(args.queries)
+    b2b_rows, _, _ = load_b2b(args.b2b)
+    splits = ("dev", "test") if args.split == "all" else (args.split,)
+    for name, rows in (("main", main_rows), ("b2b", b2b_rows)):
+        for split in splits:
+            population = [row for row in rows if row["split"] == split]
+            kinds: Counter[str] = Counter()
+            signs: Counter[str] = Counter()
+            for row in population:
+                record, _ = parse_task(row["query"], products, args.knowledge)
+                response, _, _ = _rules_answer(
+                    row["query"], products, record, index_dir=index, knowledge_dir=args.knowledge
+                )
+                decision = route(row["query"], response["understanding"], record)
+                kinds[decision.kind] += 1
+                signs.update(decision.signs)
+                if args.details:
+                    print(json.dumps({"query": row["query"], **decision.to_dict()},
+                                     ensure_ascii=False))
+            total = len(population)
+            print(json.dumps({
+                "dataset": name,
+                "split": split,
+                "queries": total,
+                "simple": kinds[SIMPLE],
+                "complex": kinds[COMPLEX],
+                "complex_rate": kinds[COMPLEX] / total if total else None,
+                "signs": dict(signs.most_common()),
+            }, ensure_ascii=False), flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -273,3 +273,23 @@ def test_demo_opt_in_passes_path_without_starting_listener(monkeypatch, tmp_path
         demo.main(arguments)
         assert calls[-2] == {"event_log": expected}
         assert calls[-1][0] is sentinel
+
+
+def test_demo_smoke_records_one_actual_search_without_listener(products, tmp_path, monkeypatch):
+    from search import demo
+
+    target = tmp_path / "smoke.jsonl"
+
+    def actual_app(**kwargs):
+        return create_app(products=products, event_source="fixture", **kwargs)
+
+    def forbidden_listener(*args, **kwargs):
+        pytest.fail("Smoke must exit without a listening server")
+
+    monkeypatch.setattr(demo, "create_app", actual_app)
+    monkeypatch.setattr(demo.uvicorn, "run", forbidden_listener)
+    demo.main(["--smoke", "--event-log", str(target)])
+    event, = rows(target)
+    validate_event(event)
+    assert event["query"] == "сервер"
+    assert event["context"] == {"source": "fixture"}

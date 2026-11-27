@@ -222,6 +222,30 @@ Shared settings, scripts, models, architecture and AGENTS conventions have the s
 Feed/build, query understanding, ranking, recommendations, suggestions, API/UI, evaluation and
 analytics owners implement only their assigned paths.
 
+### Opt-in local smart-search events
+
+`create_app(event_log=None, event_source="observed_demo")` accepts an optional local
+JSONL destination. `None` falls back to `SEARCH_EVENT_LOG`; no configured path disables
+logging. An explicit empty string disables even an environment path. Relative paths
+use `project_path`. Tests inject temporary paths and an explicit `fixture`/`mock`
+source. The demo's `--event-log [PATH]` opts in; its pathless form selects ignored
+`data/demo-events.jsonl`. The default demo/API does not write search events.
+
+The smart `/search` handler invokes `search.events.build_event` and `append_event`
+once after assembling the response. It records engine relevance, actual interpreted
+requirements and compact family observations, without serializing the full payload.
+Measured elapsed milliseconds cover ranking and response enrichment, excluding event
+I/O and HTTP serialization/transport. Site replay, suggestions, variant evidence and
+failed requests do not become smart-search observations. Response contracts are unchanged.
+
+When the final response contains synthetic context metadata, it is copied under
+event `context.synthetic_profile`; otherwise event context contains only `source`.
+Future context API integration must assemble that metadata before logging. This hook
+does not implement profile selection. Event construction/write errors preserve the
+search response and produce a structured local `search_event_write_failed` warning
+with destination, error class and `recording_status="unconfirmed"`. No retry or
+rollback is attempted. See [bounded demo invocation and limits](demo-events.md).
+
 Workers change only their task's `ownedPaths`. Before modifying any shared file, including
 one-line wiring, the lead must assign ownership of that path via a task update or a separate
 curation task. Reporting a change does not authorize it.

@@ -257,8 +257,11 @@ def test_a1_genuine_fixture_router_and_a2_semantic_negation():
     assert products == before
 
 
-def test_a2_existing_fixture_equipment_and_software_scopes_stay_separate():
+def test_a2_existing_fixture_and_synthetic_switch_scopes_stay_separate():
     products = parse_feed(ROOT / "tests/fixtures/feed_sample.xml")
+    # The genuine fixture has no switch offers. Supply an explicitly synthetic
+    # complete switch while keeping the nonempty-scope oracle for every category.
+    products.append(synthetic("Cedar Networks R750 Switch", leaf="Коммутаторы"))
     before = deepcopy(products)
     for query, intent, semantic in (
         ("сервер", "hardware_category", "servers"),

@@ -1,0 +1,69 @@
+{
+  "recorded_at": "2026-11-27T22:39:17.430163+00:00",
+  "model": "gpt://b1gior9ks9q2nh5h1vgg/qwen3.6-35b-a3b/latest",
+  "status": "partial_owner_stop_7169",
+  "tariffs_rub_per_1k": {
+    "input": "0.2",
+    "cached_input": "0.05",
+    "output": "0.3"
+  },
+  "successful_live_usage": {
+    "prompt_tokens": 12946,
+    "cached_tokens": 1408,
+    "completion_tokens": 1626
+  },
+  "new_successful_cost_rub": "2.8658",
+  "historical_successful_cost_rub": "15.464",
+  "total_successful_cost_rub": "18.3298",
+  "records": [
+    {
+      "key": "10449b9eae6493cf9b39cac5d3eb135d3aa262997e9d6e8541339c942c0f33ef",
+      "prompt_tokens": 3342,
+      "cached_tokens": 1408,
+      "completion_tokens": 113,
+      "latency_ms": 1786.1491249932442,
+      "cost_rub": "0.4911"
+    },
+    {
+      "key": "39bbe3b7c929911e16fddbd5f29dd78df182cdb3b9f7e25f92a397e452e8cda0",
+      "prompt_tokens": 3341,
+      "cached_tokens": 0,
+      "completion_tokens": 134,
+      "latency_ms": 1940.2392500051064,
+      "cost_rub": "0.7084"
+    },
+    {
+      "key": "6dc14e6916b10c56e4f8722701ca8170e6218e7f4aa1bc3a84d06f773ad83c98",
+      "prompt_tokens": 466,
+      "cached_tokens": 0,
+      "completion_tokens": 122,
+      "latency_ms": 1187.4552499939455,
+      "cost_rub": "0.1298"
+    },
+    {
+      "key": "824d421526ec51b337627a509eb4a3122d27c0b6c85f588d832df27ba1ee03cc",
+      "prompt_tokens": 1152,
+      "cached_tokens": 0,
+      "completion_tokens": 582,
+      "latency_ms": 2187.837584002409,
+      "cost_rub": "0.405"
+    },
+    {
+      "key": "936694d5b73d47887e54d32f78d2b4426380ce726e6396390aa8f72da9737c42",
+      "prompt_tokens": 3338,
+      "cached_tokens": 0,
+      "completion_tokens": 108,
+      "latency_ms": 1845.6112910062075,
+      "cost_rub": "0.70"
+    },
+    {
+      "key": "9b121c810674b15bddc2db2becdebb04858fc5b06e910aba807e1db5d4160721",
+      "prompt_tokens": 1307,
+      "cached_tokens": 0,
+      "completion_tokens": 567,
+      "latency_ms": 2065.681499996572,
+      "cost_rub": "0.4315"
+    }
+  ],
+  "note": "Six successful responses include two from interrupted row 11, absent from recording_passes. Provider invoice not reconciled. In-flight or otherwise unreturned provider billing is unknown."
+}

@@ -3,11 +3,14 @@
 import hashlib
 import importlib
 import json
+import os
 import socket
+from decimal import Decimal
 
 import pytest
 
 from search import project_path
+from search.agent.contracts import LLMError
 from search.agent.llm import ReplayProvider, _canonical
 
 PITCH = project_path("knowledge/agent_replay/pitch")
@@ -22,7 +25,9 @@ def test_a1_all_pitch_inputs_and_responses_replay_without_network(manifest, monk
     def refuse(*args, **kwargs):
         pytest.fail("pitch replay attempted network access")
 
-    monkeypatch.delenv("SEARCH_LLM_API_KEY", raising=False)
+    for name in os.environ:
+        if name.startswith("SEARCH_LLM_"):
+            monkeypatch.delenv(name, raising=False)
     monkeypatch.setattr(socket.socket, "connect", refuse)
     monkeypatch.setattr(socket, "getaddrinfo", refuse)
     monkeypatch.syspath_prepend(str(project_path(".")))
@@ -67,6 +72,30 @@ def test_a2_public_recordings_and_full_catalogue_report(manifest):
         assert "SEARCH_LLM_API_KEY" not in text
 
 
+def test_a2_saved_responses_are_valid_and_an_unrecorded_query_cannot_call_live(
+    manifest, monkeypatch
+):
+    def refuse(*args, **kwargs):
+        pytest.fail("saved-response review attempted network access")
+
+    monkeypatch.setattr(socket.socket, "connect", refuse)
+    monkeypatch.setattr(socket, "getaddrinfo", refuse)
+    provider = ReplayProvider(PITCH / "responses", inner=None)
+    paths = list((PITCH / "responses").glob("*.json"))
+    assert paths
+    for path in paths:
+        stored = json.loads(path.read_text())
+        request = stored["request"]
+        assert hashlib.sha256(_canonical(request).encode()).hexdigest() == path.stem
+        result = provider.complete_json(**request)
+        assert result.data == stored["response"]["data"]
+        assert result.model == manifest["model"]
+        assert result.cached
+    novel = {**request, "user": "Контрольный незаписанный запрос: резервирование Linux на 37 мест"}
+    with pytest.raises(LLMError, match="No recorded LLM response"):
+        provider.complete_json(**novel)
+
+
 def test_a3_report_accounts_for_every_recording_pass(manifest):
     report = project_path("docs/agent-demo-recording-report.md").read_text()
     totals = {
@@ -77,3 +106,33 @@ def test_a3_report_accounts_for_every_recording_pass(manifest):
         assert f"`{key}`: {value}" in report
     guide = project_path("docs/agent-demo-replay.md").read_text()
     assert "по всем `recording_passes` всех запросов" in guide
+
+
+def test_a3_successful_spend_uses_recorded_cached_usage_and_keeps_history(manifest):
+    accounting = json.loads((PITCH / "accounting.json").read_text())
+    report = project_path("docs/agent-demo-recording-report.md").read_text()
+    prices = {key: Decimal(value) for key, value in accounting["tariffs_rub_per_1k"].items()}
+    total = Decimal(0)
+    usage = {key: 0 for key in ("prompt_tokens", "cached_tokens", "completion_tokens")}
+    for path in (PITCH / "responses").glob("*.json"):
+        response = json.loads(path.read_text())["response"]
+        assert not response["cached"]  # Original live responses, before offline replay.
+        for key in usage:
+            usage[key] += response[key]
+        total += (
+            (response["prompt_tokens"] - response["cached_tokens"]) * prices["input"]
+            + response["cached_tokens"] * prices["cached_input"]
+            + response["completion_tokens"] * prices["output"]
+        ) / 1000
+    assert accounting["model"] == manifest["model"]
+    assert accounting["recorded_at"] == manifest["recorded_at"]
+    assert accounting["successful_live_usage"] == usage
+    assert total == Decimal(accounting["new_successful_cost_rub"])
+    assert total <= 25
+    historical = Decimal(accounting["historical_successful_cost_rub"])
+    assert historical == Decimal("15.464")
+    assert Decimal(accounting["total_successful_cost_rub"]) == historical + total
+    for key in (
+        "new_successful_cost_rub", "historical_successful_cost_rub", "total_successful_cost_rub"
+    ):
+        assert f"`{key}`: {accounting[key]}" in report

@@ -139,6 +139,18 @@ Literal internal-marker syntax in titles is unresolved, including fullwidth
 spellings after normalization, and cannot be mistaken for parsed platform IDs.
 T-1397 owns caller wiring and complete integration validation.
 
+### T-1499 merged-main validation
+
+Implementation `7b56000` and the title-marker guard `3eb886f` were checked after
+merging `origin/main` `e44e020` via `b461270`. One unfiltered
+`bash scripts/check.sh` on `3eb886f` exited **0**: Ruff passed and **6,332 tests
+passed** with three existing Starlette deprecation warnings in **500.11s**.
+The focused helper check passed **157 tests in 0.65s**. The complete diff against
+main was reviewed; only the helper, its tests and this document changed, with
+all original helper tests preserved. No shared wiring or frozen inputs changed.
+The full-check log is retained locally at `.pytest_cache/T-1499-check.log`.
+T-1397 must separately wire the new keyword and check rank/context/API behavior.
+
 ## Examples and checks
 
 | Requested | Fields | Result |

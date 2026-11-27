@@ -206,6 +206,70 @@ def test_astra_workplace_asked_for_an_antivirus_gets_it_after_the_os(products):
     assert all(card["source_os"] == [] for card in plain)
 
 
+@pytest.mark.parametrize("query", [
+    "нужно защитить 10 серверов на Astra Linux",
+    "защита файлового сервера на Astra",
+    "антивирус для серверов Astra Linux на 10 устройств",
+    "защитить 10 рабочих станций и сервер на Astra",
+])
+def test_server_task_gets_no_workstation_protection_plan(products, query):
+    record = task(query, constraints=Constraints(os="Astra Linux", devices=10))
+    assert build_bundle(record, [], products) == []
+
+
+@pytest.mark.parametrize("fake", [True, False], ids=["fake-llm", "rules"])
+def test_server_task_through_the_agent_offers_no_workstation_licence(products, fake):
+    query = "нужно защитить 10 серверов на Astra Linux"
+    provider = FakeProvider({**PARSED, "search_queries": ["антивирус для серверов Astra Linux"]})
+    result = agent_search(query, products, provider=provider if fake else None)
+    assert result.bundle == []
+
+
+DECLINED = [
+    "нужно защитить 10 ПК на Astra Linux без антивируса",
+    "нужно защитить 10 ПК на Astra Linux, антивирус уже есть",
+    "нужно защитить 10 ПК на Astra Linux, антивирус не нужен",
+    "нужно защитить 10 ПК на Astra Linux, антивирусная защита уже есть",
+    "нужно защитить 10 ПК на Astra Linux, Kaspersky уже есть",
+]
+
+
+@pytest.mark.parametrize("query", DECLINED)
+def test_declined_or_owned_antivirus_is_not_offered(products, query):
+    kit = build_bundle(task(query, constraints=Constraints(os="Astra Linux", devices=10)), [],
+                       products)
+    assert kit and {card["product_key"] for card in kit}.isdisjoint({DRWEB, KESB})
+    assert [card["role"] for card in kit] == ["СЗИ", "сканер уязвимостей"]
+    assert all(card["template_id"] == "astra_protection" for card in kit)
+    assert "Не добавлены роли: антивирус" in kit[0]["applicability_limits"]
+
+
+@pytest.mark.parametrize("fake", [True, False], ids=["fake-llm", "rules"])
+@pytest.mark.parametrize("query", DECLINED[:2])
+def test_declined_antivirus_through_the_agent(products, query, fake):
+    result = agent_search(query, products, provider=FakeProvider() if fake else None)
+    assert result.bundle
+    assert {card["product_key"] for card in result.bundle}.isdisjoint({DRWEB, KESB})
+    assert "защита" not in {card["role"] for card in result.bundle}
+
+
+@pytest.mark.parametrize("query", [
+    "нужно защитить 10 ПК на Astra Linux, антивируса пока нет",
+    "нужно защитить 10 ПК на Astra Linux, есть ли у вас антивирус?",
+])
+def test_missing_antivirus_or_a_question_is_still_a_request(products, query):
+    kit = build_bundle(task(query), [], products)
+    assert kit[0]["role"] == "защита" and kit[0]["product_key"] == DRWEB
+
+
+@pytest.mark.parametrize("query", ["рабочее место на Astra без антивируса",
+                                   "рабочее место на Astra, антивирус уже есть"])
+def test_workplace_without_antivirus_stays_without_it(products, query):
+    kit = build_bundle(task(query), [], products)
+    assert {card["template_id"] for card in kit} == {"workplace"}
+    assert "защита" not in {card["role"] for card in kit}
+
+
 def test_kit_without_its_antivirus_is_not_offered(products):
     # The fixture's other Astra antivirus (KESB) has only distribution media.
     for excluded in ("Dr.Web", "Доктор Веб"):

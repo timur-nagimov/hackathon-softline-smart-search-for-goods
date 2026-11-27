@@ -42,12 +42,18 @@ _ROLE_ALIASES = {
     "криптопровайдер": ("csp", "crypto provider"),
     "СЗИ": ("криптопровайдер", "csp", "электронная подпись", "подпись"),
     "защита": ("антивирус", "antivirus", "protection"),
+    "антивирус": ("antivirus", "антивирусная защита", "антивирусное по",
+                  "антивирусная программа", "endpoint protection", "epp"),
 }
 _WORKPLACE_TASK = r"рабоч\w* мест\w*|\bworkplace\b"
 _PROTECTION = "astra_protection"
 _PROTECTION_TASK = (
     r"\bзащит\w*|антивирус\w*|\bantivirus\w*|\bendpoint (?:security|protection)\b|\bepp\b"
 )
+# A protection need that is not the antivirus itself, for buyers who decline one.
+_PROTECTION_GENERAL = r"\bзащит\w*"
+# This plan licenses workstations; a server task needs server licences it does not offer.
+_SERVER = r"сервер\w*|\bservers?\b"
 _CATEGORY_HINTS = {
     "workplace": r"операционн\w* систем\w*|офисн\w* (?:по|программ\w*)",
     "backup_storage": _HINTS["backup_storage"],
@@ -143,12 +149,29 @@ def _primary_task(query, hints=_HINTS):
     return min(matches)[1] if matches else None
 
 
-def _protection_template(templates, record, catalog):
+def _antivirus_declined(query, catalog):
+    """Whether the buyer refuses or already owns an antivirus.
+
+    'без антивируса', 'антивирус уже есть', 'антивирус не нужен' decline it; a missing
+    one ('антивируса пока нет') is a request. The same clause rules as for kit roles.
+    """
+    keys = [key for role in _ASTRA_PROTECTION["roles"] for key in role["product_keys"]]
+    antivirus = {"role": "антивирус", "product_keys": keys}
+    return bool(_declined_roles(query, [antivirus, antivirus], catalog))
+
+
+def _protection_template(templates, record, catalog, *, antivirus=True):
     """The Astra protection plan: its antivirus roles first, then the knowledge base's
     information-security complements, each product once.
 
-    A preferred vendor's antivirus role leads; the others remain alternatives.
+    A preferred vendor's antivirus role leads; the others remain alternatives. Without
+    ``antivirus`` (declined by the buyer) only the complements remain, and the plan says so.
     """
+    if not antivirus:
+        plan = _protection_template(templates, record, catalog)
+        complements = [role for role in plan["roles"] if role.get("required") is not True]
+        return {**plan, "requires_base": False, "declined": ["антивирус"],
+                "roles": complements}
     bases = sorted(deepcopy(_ASTRA_PROTECTION["roles"]), key=lambda role: not any(
         key in catalog and _vendor_matches(catalog[key], record.vendors_include)
         for key in role["product_keys"]
@@ -525,10 +548,14 @@ def build_bundle(record: TaskRecord, anchor_keys: list[str], products,
     hints, protection = _HINTS, None
     need = query + " " + category
     astra = "Astra Linux" in _constraints(normalize(record.constraints.os or "")).get("os", [])
-    if astra and re.search(_PROTECTION_TASK, need) and not re.search(_PROTECTION_OTHER, need):
-        hints = {**_HINTS, _PROTECTION: _PROTECTION_TASK}
-        protection = _protection_template(templates, record, catalog)
-        templates = [protection, *templates]
+    if astra and not re.search(_PROTECTION_OTHER + "|" + _SERVER, need):
+        # A declined antivirus is no need for one: only another protection need remains.
+        antivirus = not _antivirus_declined(record.query, catalog)
+        pattern = _PROTECTION_TASK if antivirus else _PROTECTION_GENERAL
+        if re.search(pattern, need):
+            hints = {**_HINTS, _PROTECTION: pattern}
+            protection = _protection_template(templates, record, catalog, antivirus=antivirus)
+            templates = [protection, *templates]
     primary_task = _primary_task(query, hints)
     # Kits are organisations' plans: home editions only when the buyer asks for home use.
     home = bool(re.search(_HOME_TASK, query))
@@ -628,6 +655,8 @@ def build_bundle(record: TaskRecord, anchor_keys: list[str], products,
         remaining = record.constraints.budget_rub
         result, seen, filled_roles = [], set(), set()
         omitted = _declined_roles(record.query, roles, catalog)
+        if template is protection:
+            omitted += protection.get("declined", [])
         for role in roles:
             if not _evidence(role, now.date()) or role["role"] in filled_roles:
                 continue

@@ -527,6 +527,24 @@ def main():
                 )
             capture("context-api-scope", note="Profiles are API-only; no selector is served.")
 
+            if prefix == "retry":
+                # Exercise the merged edit-in-place paste handler through its DOM entry point.
+                page.goto(base, wait_until="networkidle")
+                page.locator("#query").fill("HEADtail")
+                paste = page.evaluate("""() => {
+                    const input = document.querySelector('#query');
+                    input.focus(); input.setSelectionRange(4, 4);
+                    const data = new DataTransfer();
+                    data.setData('text/plain', 'p'.repeat(1005));
+                    input.dispatchEvent(new ClipboardEvent('paste', {
+                        clipboardData: data, bubbles: true, cancelable: true
+                    }));
+                    return {value: input.value, notice:
+                        document.querySelector('#query-notice').textContent};
+                }""")
+                capture("paste-preserves-surrounding-text", **paste)
+                report["paste_edit"] = paste
+
             edges = [
                 "/search",
                 "/search?q=",

@@ -1,17 +1,21 @@
 # Requirement evidence ledger
 
 Demo check **T-1622**, 2026-11-27. Started from clean main **49c03e6** and merged
-origin/main before validation. Final checked main revision: **5788f9ca3725**.
+origin/main before validation. Final checked main revision: **7f5f435ca837**.
 Normative scope: [SPEC §§0–7](../SPEC.md); appended source research is reference material.
 The complete fixture/full walks and metrics were taken before the final main merge;
-E15 rechecks the merged Office/suggestion changes through the actual demo. E10 is
-the unfiltered check on that merged branch. No earlier measurement is relabelled
+E15 rechecks the merged Office/suggestion changes through the actual demo. E10
+preserves the unfiltered check on main 5788f9c. No earlier measurement is relabelled
 as a run of the later code revision.
+S-1568 was refused only for the hub's 600-second timeout near 96%, with no assertion
+failure. For the one permitted retry, main 7f5f435 is merged; E16 contains focused
+tests and real-demo checks of its loop/paste/wrapping additions. The earlier green
+full check is preserved; standing rules #5996/#5975 prohibit repeating it here.
 
 **working** means observed within the stated scope; **broken** means observed behavior
 contradicts the requirement; **missing** means unavailable through the product (including
 unserved libraries and explicitly optional omissions). Inventory: **114 rows;
-65 working, 29 broken, 20 missing**.
+66 working, 28 broken, 20 missing**.
 No production fix, added test, skipped test, weakened assertion or shared wiring.
 Historical evidence is labelled; it is not a claim of fresh measurement.
 
@@ -36,6 +40,7 @@ All current artifacts below are under [this audit](qa/2026-11-27-1326/README.md)
 | E13 | E2/E3 contain category-selection request/response, accepted long-token desktop/mobile captures and cleanup evidence. Existing owners T-1620/T-1621 cover those defects. Historical auxiliary inspector evidence is separately labelled below. |
 | E14 | [New buyer-eligibility finding](qa/2026-11-27-1326/audience-finding.md), [real HTTP selected-SKU projections](qa/2026-11-27-1326/audience-probes.json), and fixture/full own-04 screenshots: a company office task ranks an academic-only Р7 licence first; an eligible legal-entity family exists. No open task covers this. |
 | E15 | [Post-merge real demo walk](qa/2026-11-27-1326/post-merge-observations.json) and post-merge-*.jpg recheck Office alternatives, suitability caveats, exact suggestion price labels and explicit commercial-buyer inputs after merging main 5788f9c. |
+| E16 | [Timeout-retry focused checks](qa/2026-11-27-1326/check-retry-focused.log), [actual retry demo walk](qa/2026-11-27-1326/retry-observations.json) and retry-*.jpg cover current main 7f5f435. The library loop is now merged; /agent remains unserved. Long tokens wrap and long paste preserves the existing prefix/suffix. 234 focused tests pass; 36 screens have no overflow or page exceptions. The [retry task board](qa/2026-11-27-1326/task-board-retry.txt) has no eligibility owner. |
 
 ## Every normative requirement
 
@@ -60,7 +65,7 @@ All current artifacts below are under [this audit](qa/2026-11-27-1326/README.md)
 | F4 recommendations | broken | E3/E15: sourced complements and alternatives operate. T-1582 is merged and post-merge Office paraphrases no longer offer Project/Visio; caveats render. Recommendation exclusions and selected-source certificate binding remain T-1233/T-1253. Academic eligibility is the new E14 defect. |
 | F5 suggestions | broken | E2/E3/E6: groups, prefix/layout/typo and keyboard/mobile flows operate. Category selection loses its scope (T-1620); category coherence/latency remain T-1600/T-1564. T-1565 prefix precedence merged. |
 | F6 analytics | missing | E5/E7: fresh generated analytics has all five sections; its current website comparison has no observations under the default cache path. The checked-in report is older; final refresh remains T-1155/T-1156. |
-| F7 demo | broken | E1/E2/E3: page/API, cards, reasons, stock labels and toggle operate. Selected category still loses scope (T-1620), long tokens overflow (T-1621), site default remains unavailable (T-1595). |
+| F7 demo | broken | E1/E2/E3: page/API, cards, reasons, stock labels and toggle operate. Selected category still loses scope (T-1620), site default remains unavailable (T-1595). E16 rechecks the later merged wrapping/paste fixes; earlier overflow screenshots remain labelled historical to their checked revisions. |
 | F8 evaluation | working | E5: frozen corpus, quality, latency and naive baseline measured through the actual CLI. Missing website cache is reported unavailable; comparisons remain incomplete. |
 | F1 lxml.iterparse, full-feed memory <2GB, build <10 minutes | working | E4: 12,538 products/136,040 SKUs, 164.656s, peak RSS 1.593GB. |
 | F1 software group_id and hardware full-URL grouping | working | E1/E4: 4413 software groups and 8125 hardware URL products. |
@@ -77,7 +82,7 @@ All current artifacts below are under [this audit](qa/2026-11-27-1326/README.md)
 | F2 explicit longer edition/version/product identity and family scope exclude incidental mentions | broken | E3: «windows 10 pro» keeps no version and ranks Windows 11 first (already assigned; see open-task mapping); «satra linux special edition», «макс патрол epp» unknown (T-1462). |
 | F2 product, vendor, hardware/software category and task intents from source type/tree | broken | E3: 'антивирус, не касперский' excludes nothing (T-1436/T-1558); 'сервер с двумя процессорами' has hardware intent but software padding (T-1559). 'схд' and 'laptop' are not category intents. Broader B2B vocabulary is T-1581. |
 | F2 hard version/year/term/users/devices/OS/new/renewal extracted before fuzzy | broken | E3: «dr.web на 1 год» loses the vendor once a term is added; Windows version dropped; compound terms T-1350. |
-| F2 optional JSON-schema LLM, pluggable provider/env, timeout/rules fallback | missing | E8: parse agent, provider and fallbacks work as libraries; the demo never calls them (T-1457/1458). |
+| F2 optional JSON-schema LLM, pluggable provider/env, timeout/rules fallback | missing | E8/E10: parse/provider/fallback and the newly merged loop work as libraries. The actual demo still exposes no agent route (T-1458). |
 | F3 exact entities + weighted BM25 name>vendor>alias>category>description + fuzzy candidates | working | E3: exact/alias/typo/full-text sections and score components visible. |
 | F3 explainable exact>alias>typo>FTS>optional semantic score; intent, constraints, stock and known price components | broken | E2/E3: score components and reasons are visible; Windows version selection T-1578 and raw English constraint keys T-1583 remain wrong. |
 | F3 deduplicated products, variants within card, matching selected SKU and price “от”/unknown | working | E2/E3: one card per product; selected SKU changes price, URL and claims. Default cross-grade SKU for KSOS is T-1515's base-SKU scope. |
@@ -97,7 +102,7 @@ All current artifacts below are under [this audit](qa/2026-11-27-1326/README.md)
 | F6.4 missing aliases/descriptions/categories and naturally unfindable products | working | E7: section 4. |
 | F6.5 computation: 500 searches/day, 40% failures, 5–10% conversion, feed basket proxy and model caveats | working | E7: scenario assumptions, feed-derived basket proxy and model caveats render. Money formatting T-1584 merged; broader numeric consistency remains T-1615. |
 | F6 all five sections rendered into reports/analytics.html | working | E7: generated to the audit folder; the published reports/analytics.html is the pinned older render without the business section (T-1156). |
-| F7 one unbuilt page with search, live suggestions, ≥4 sectioned cards, badges, reasons and upsell | broken | E2/E3: components render, but accepted long tokens overflow desktop/mobile status and understanding text (T-1621); no over-limit input is needed. |
+| F7 one unbuilt page with search, live suggestions, ≥4 sectioned cards, badges, reasons and upsell | working | E2/E3/E16: all components render. T-1621 now wraps accepted long tokens on desktop/mobile; T-1575 preserves surrounding text on paste. Remaining result-family and scope failures are recorded separately in F3/F5. |
 | F7 same-query cached site/our-search toggle | broken | E2/E3: default launch reports unavailable_missing. E9 validates the committed adapter separately; the restored-cache toggle belongs to historical T-1587, not this launch. Current API wiring remains T-1595. |
 | F7 demo launches, prints actual address and scenario, forwards host/port, smoke exits once | working | E1/E2/E13: after T-1539 it prints the 15-query scenario table from docs/pitch.md. The landing shows the absolute index path (T-1291). |
 | F8 ≥400 query/target key-or-category/intent/phenomenon/dev-test/rationale rows | working | E5: frozen 635-query corpus. |
@@ -120,7 +125,7 @@ All current artifacts below are under [this audit](qa/2026-11-27-1326/README.md)
 | §4 deterministic fixture includes all mandatory organiser SKUs, server/laptop/storage scopes, AC-3 and root strata | working | E2: fixture answers all organiser and AC-3 queries. It has no switches («коммутатор» pads with software), which SPEC does not require. |
 | §4 optional LLM enrichment cached in knowledge with llm/date/human review | missing | Not present; knowledge/agent_replay holds only a README (no recordings). |
 | §4 optional downloaded-at-build embeddings, no model/network in tests, use only if dev/test improves | missing | Optional; not present. |
-| §5 27.11 schema/tool API/replay provider/B2B set/SPEC; 28.11 parse, tool loop, verifier, trace UI; 29.11 bundles, profiles, «Опишите задачу»; 30.11 business agents, economics, full eval, site snapshots; 01.12 freeze and pitch with agent trace | missing | E8/E11: 27.11 items, parse, verifier, bundles, profiles, clarify, business agents and site snapshots merged as libraries/data; tool loop T-1457, trace UI T-1458, agent eval T-1459 and pitch replay T-1468 open. |
+| §5 27.11 schema/tool API/replay provider/B2B set/SPEC; 28.11 parse, tool loop, verifier, trace UI; 29.11 bundles, profiles, «Опишите задачу»; 30.11 business agents, economics, full eval, site snapshots; 01.12 freeze and pitch with agent trace | missing | E8/E10/E16: parser, loop, verifier, bundles, profiles and business agents exist as libraries; trace/task/profile UI remains T-1458, agent eval T-1459 and replay pitch T-1468. Complete delivery is not claimed. |
 | §5 freeze 2026-12-01 18:00 UTC; pitch 2026-12-02 | working | SPEC §5 unchanged; delivery not declared. |
 | §6 seven Q&A questions: logs, orders/carts, competitor permission, LLM/keys, weights/demo format, target validation, catalogue completeness | working | Questions retained; answers curated in docs/organizer-answers-20261126.md. |
 | §7 frozen evaluation/baselines before tuning; each improvement measured dev/test; README numbers only from generated report | missing | E5: frozen queries preserved and README matches its pinned report. New measurements and partial website mapping still need final report refresh; agent comparison remains T-1459. |
@@ -142,11 +147,11 @@ All current artifacts below are under [this audit](qa/2026-11-27-1326/README.md)
 | AC-16 | missing | data/eval/agent_b2b has 60 free B2B queries with dev/test; agent-versus-rules and zero-unsuitable measurement is T-1459. |
 | AC-17 | broken | E6: warmed rules search p95=882.432ms on shared loaded host. Broader evaluator=5116.586ms, HTTP=3769.597ms. Served agent path remains unavailable (/agent404): T-1458/T-1459. GC performance is T-1603. |
 | AC-18 | broken | E3/E8: Office 2019 now found and the verifier library collapses DEPO/INFERIT duplicates and removes Kaspersky for «кроме Kaspersky», but the served demo still ranks Kaspersky first, repeats one server model, and leaves «satra linux special edition»/«макс патрол epp» unknown (T-1462/1244/1458); AnyDesk SKU T-1515. |
-| AC-19 | missing | E2/E3: /agent is 404; no trace/economics, task mode or bundles served. Synthetic profiles work through /search only; no selector. Without a key the rules path works. T-1457/T-1458/T-1586/T-1598 cover integration. |
+| AC-19 | missing | E2/E3: /agent is 404; no trace/economics, task mode or bundles served. Synthetic profiles work through /search only; no selector. Without a key the rules path works. T-1457 loop library is merged; T-1458/T-1586/T-1598 cover served integration. |
 | F9 scheme and module table in docs/agent-architecture.md | working | E12. |
 | F9.1 parse agent: strict JSON schema, ~3s timeout, normalized-query cache, complete task record | missing | E8/E10: library schema/cache/fallback behavior is exercised, but the served product has no parse-agent flow or route (T-1458). |
 | F9.2 rules fast path skips the LLM when confident; no key, timeout or error leaves rules only | working | E8: confident products take the fast path; no key, timeout, error and invalid output fall back to rules; the demo works without a key. |
-| F9.3 tool loop of at most 3 rounds over search_catalog/get_product/select_sku/find_analogs/cross_sell; strategy by intent | missing | E2/E3/E8: /agent is 404; T-1457 loop and T-1458 page integration remain open. T-1576 filtered-tool changes merged; standalone tools do not establish a served loop. |
+| F9.3 tool loop of at most 3 rounds over search_catalog/get_product/select_sku/find_analogs/cross_sell; strategy by intent | missing | E16: T-1457 loop library is merged and its focused tests pass; the demo still does not register /agent. Served integration remains T-1458. |
 | F9.4 verifier: zero unsuitable in top4, 4 distinct families with at most 2 exact, no irrelevant padding for meaningful queries | missing | E8/E10: verifier library and historical edge probes exist, but no verification flow is served. Version/platform proof remains with T-1578/T-1397 and page integration with T-1458. |
 | F9.5 upsell agent: task bundles with «почему вместе» and promo badges | missing | E8/E10: sourced bundle library and optional-role negation exist (T-1588 merged); no task-bundle UI/API is served (T-1458). |
 | F9.6 «Опишите задачу» mode with at most 2 clarifying questions | missing | E3/E8: clarify library and its tests support at most two questions, but no page mode is served (T-1458); fallback intent repair is T-1580. |
@@ -168,7 +173,7 @@ All current artifacts below are under [this audit](qa/2026-11-27-1326/README.md)
 - T-1563 improves loading and T-1576 changes filtered catalogue tools. The page
   still serves the rules engine; GC performance is separately owned by T-1603.
 - T-1565 adjusts suggestion precedence; clicking a category still loses its scope
-  (T-1620), and long unbroken queries still overflow (T-1621).
+  (T-1620). The later T-1621/T-1575 merge fixes wrapping and paste; E16 rechecks it.
 - T-1589 shows one stock status for the selected SKU; T-1584 improves money text.
   Broader precision and exact selected-price display remain T-1615/T-1614.
 - T-1588 excludes optional bundle roles the buyer already owns or does not want.
@@ -176,6 +181,9 @@ All current artifacts below are under [this audit](qa/2026-11-27-1326/README.md)
 - Final merge 5788f9c includes T-1582 Office-suite alternative filtering, T-1419
   exact ordinary suggestion prices, T-1420 decimal savings, and T-1602 bounded
   warmed catalogue tests. E15 rechecks changed served flows; E10 validates all tests.
+- Retry merge 7f5f435 adds T-1457's loop library and T-1621/T-1575 wrapping/paste
+  changes. E16 rechecks those changes after the timeout-only hub refusal, without
+  another full local run. A second timeout must block on T-1530 per standing rule.
 
 Open-task coverage: parser/negation T-1436; version T-1578; disjunction T-1579;
 category vocabulary T-1581; spelling T-1558; replacements T-1549; hardware model
@@ -184,9 +192,9 @@ licence evidence T-1350/T-1357/T-1397/T-1408/T-1415/T-1417/T-1434/T-1435;
 recommendation exclusions T-1233 and source binding T-1253; raw labels T-1583;
 event logging T-1221; baseline T-1595/T-1398;
 catalogue label T-1291; content proposals T-1585; suggestions T-1564/T-1600;
-paste T-1575; category selection T-1620; wrapping T-1621; unknown-platform
+category selection T-1620; unknown-platform
 verifier T-1625; challenge intent T-1626; final reports/pitch T-1155/T-1156/T-1157;
-agent loop/UI/evaluation/replay T-1457/T-1458/T-1459/T-1468.
+agent UI/evaluation/replay T-1458/T-1459/T-1468.
 
 These remain recorded as broken/missing where appropriate, but are excluded from
 new DEFECT lines because they already have open owners.

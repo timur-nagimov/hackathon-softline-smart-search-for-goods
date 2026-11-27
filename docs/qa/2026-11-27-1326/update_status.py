@@ -229,8 +229,9 @@ def main():
         "F7 demo",
         "broken",
         "E1/E2/E3: page/API, cards, reasons, stock labels and toggle operate. Selected "
-        "category still loses scope (T-1620), long tokens overflow (T-1621), site default "
-        "remains unavailable (T-1595).",
+        "category still loses scope (T-1620), site default remains unavailable (T-1595). "
+        "E16 rechecks the later merged wrapping/paste fixes; earlier overflow screenshots "
+        "remain labelled historical to their checked revisions.",
     )
     update(
         "F4 recommendations",
@@ -258,16 +259,40 @@ def main():
     update(
         "F7 one unbuilt page with search, live suggestions, ≥4 sectioned cards, badges, "
         "reasons and upsell",
-        "broken",
-        "E2/E3: components render, but accepted long tokens overflow desktop/mobile "
-        "status and understanding text (T-1621); no over-limit input is needed.",
+        "working",
+        "E2/E3/E16: all components render. T-1621 now wraps accepted long tokens on "
+        "desktop/mobile; T-1575 preserves surrounding text on paste. Remaining result-family "
+        "and scope failures are recorded separately in F3/F5.",
     )
     update(
         "AC-19",
         "missing",
         "E2/E3: /agent is 404; no trace/economics, task mode or bundles served. "
         "Synthetic profiles work through /search only; no selector. Without a key "
-        "the rules path works. T-1457/T-1458/T-1586/T-1598 cover integration.",
+        "the rules path works. T-1457 loop library is merged; T-1458/T-1586/T-1598 "
+        "cover served integration.",
+    )
+    update(
+        "F2 optional JSON-schema LLM, pluggable provider/env, timeout/rules fallback",
+        "missing",
+        "E8/E10: parse/provider/fallback and the newly merged loop work as libraries. "
+        "The actual demo still exposes no agent route (T-1458).",
+    )
+    update(
+        "F9.3 tool loop of at most 3 rounds over search_catalog/get_product/select_sku/"
+        "find_analogs/cross_sell; strategy by intent",
+        "missing",
+        "E16: T-1457 loop library is merged and its focused tests pass; the demo still "
+        "does not register /agent. Served integration remains T-1458.",
+    )
+    update(
+        "§5 27.11 schema/tool API/replay provider/B2B set/SPEC; 28.11 parse, tool loop, "
+        "verifier, trace UI; 29.11 bundles, profiles, «Опишите задачу»; 30.11 business agents, "
+        "economics, full eval, site snapshots; 01.12 freeze and pitch with agent trace",
+        "missing",
+        "E8/E10/E16: parser, loop, verifier, bundles, profiles and business agents exist "
+        "as libraries; trace/task/profile UI remains T-1458, agent eval T-1459 and replay "
+        "pitch T-1468. Complete delivery is not claimed.",
     )
 
     for prefix, replacement in updates.items():
@@ -291,9 +316,13 @@ Demo check **T-1622**, 2026-11-27. Started from clean main **49c03e6** and merge
 origin/main before validation. Final checked main revision: **{head[:12]}**.
 Normative scope: [SPEC §§0–7](../SPEC.md); appended source research is reference material.
 The complete fixture/full walks and metrics were taken before the final main merge;
-E15 rechecks the merged Office/suggestion changes through the actual demo. E10 is
-the unfiltered check on that merged branch. No earlier measurement is relabelled
+E15 rechecks the merged Office/suggestion changes through the actual demo. E10
+preserves the unfiltered check on main 5788f9c. No earlier measurement is relabelled
 as a run of the later code revision.
+S-1568 was refused only for the hub's 600-second timeout near 96%, with no assertion
+failure. For the one permitted retry, main 7f5f435 is merged; E16 contains focused
+tests and real-demo checks of its loop/paste/wrapping additions. The earlier green
+full check is preserved; standing rules #5996/#5975 prohibit repeating it here.
 
 **working** means observed within the stated scope; **broken** means observed behavior
 contradicts the requirement; **missing** means unavailable through the product (including
@@ -367,6 +396,12 @@ and fixture/full own-04 screenshots: a company office task ranks an academic-onl
 | E15 | [Post-merge real demo walk](qa/2026-11-27-1326/post-merge-observations.json) \
 and post-merge-*.jpg recheck Office alternatives, suitability caveats, exact suggestion \
 price labels and explicit commercial-buyer inputs after merging main 5788f9c. |
+| E16 | [Timeout-retry focused checks](qa/2026-11-27-1326/check-retry-focused.log), \
+[actual retry demo walk](qa/2026-11-27-1326/retry-observations.json) and retry-*.jpg \
+cover current main 7f5f435. The library loop is now merged; /agent remains unserved. \
+Long tokens wrap and long paste preserves the existing prefix/suffix. 234 focused \
+tests pass; 36 screens have no overflow or page exceptions. The \
+[retry task board](qa/2026-11-27-1326/task-board-retry.txt) has no eligibility owner. |
 
 ## Every normative requirement
 """
@@ -383,7 +418,7 @@ price labels and explicit commercial-buyer inputs after merging main 5788f9c. |
 - T-1563 improves loading and T-1576 changes filtered catalogue tools. The page
   still serves the rules engine; GC performance is separately owned by T-1603.
 - T-1565 adjusts suggestion precedence; clicking a category still loses its scope
-  (T-1620), and long unbroken queries still overflow (T-1621).
+  (T-1620). The later T-1621/T-1575 merge fixes wrapping and paste; E16 rechecks it.
 - T-1589 shows one stock status for the selected SKU; T-1584 improves money text.
   Broader precision and exact selected-price display remain T-1615/T-1614.
 - T-1588 excludes optional bundle roles the buyer already owns or does not want.
@@ -391,6 +426,9 @@ price labels and explicit commercial-buyer inputs after merging main 5788f9c. |
 - Final merge 5788f9c includes T-1582 Office-suite alternative filtering, T-1419
   exact ordinary suggestion prices, T-1420 decimal savings, and T-1602 bounded
   warmed catalogue tests. E15 rechecks changed served flows; E10 validates all tests.
+- Retry merge 7f5f435 adds T-1457's loop library and T-1621/T-1575 wrapping/paste
+  changes. E16 rechecks those changes after the timeout-only hub refusal, without
+  another full local run. A second timeout must block on T-1530 per standing rule.
 
 Open-task coverage: parser/negation T-1436; version T-1578; disjunction T-1579;
 category vocabulary T-1581; spelling T-1558; replacements T-1549; hardware model
@@ -399,9 +437,9 @@ licence evidence T-1350/T-1357/T-1397/T-1408/T-1415/T-1417/T-1434/T-1435;
 recommendation exclusions T-1233 and source binding T-1253; raw labels T-1583;
 event logging T-1221; baseline T-1595/T-1398;
 catalogue label T-1291; content proposals T-1585; suggestions T-1564/T-1600;
-paste T-1575; category selection T-1620; wrapping T-1621; unknown-platform
+category selection T-1620; unknown-platform
 verifier T-1625; challenge intent T-1626; final reports/pitch T-1155/T-1156/T-1157;
-agent loop/UI/evaluation/replay T-1457/T-1458/T-1459/T-1468.
+agent UI/evaluation/replay T-1458/T-1459/T-1468.
 
 These remain recorded as broken/missing where appropriate, but are excluded from
 new DEFECT lines because they already have open owners.

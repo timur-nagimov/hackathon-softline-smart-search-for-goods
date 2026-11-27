@@ -20,13 +20,20 @@
     "listener_connect_errno": 61,
     "page_errors": []
   },
+  "retry": {
+    "screens": 36,
+    "flows": 16,
+    "server_reaped": true,
+    "listener_connect_errno": 61,
+    "page_errors": []
+  },
   "reports": {
     "screens": 20,
     "errors": []
   },
   "ledger": {
-    "working": 65,
-    "broken": 29,
+    "working": 66,
+    "broken": 28,
     "missing": 20,
     "rows": 114
   },

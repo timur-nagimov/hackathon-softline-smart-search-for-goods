@@ -76,3 +76,27 @@ Ruff clean, **8478 passed**, 3 upstream deprecation warnings, **617.30 seconds**
 exit 0. Initial pre-merge unfiltered run: 8394 passed in 751.38 seconds. No tests
 were skipped, weakened or added by this audit. Only `docs/STATUS.md` and this QA
 folder differ from the merged main revision.
+
+S-1568 was refused solely because the hub's full check reached its 600-second
+timeout near 96%, with no assertion failure. Per standing rules #5996/#5975,
+the one retry merges main `7f5f435`, runs focused acceptance/changed-flow checks,
+and does **not** rerun the local full suite. Focused command:
+
+```bash
+uv run --offline --no-sync pytest -q tests/test_web_long_query.py tests/test_web_long_token_wrap.py tests/test_agent_loop.py tests/test_documentation.py tests/test_official_queries.py tests/test_api.py tests/test_site_baseline_default.py tests/test_suggestion_price_labels.py tests/test_office_alternatives.py
+uv run --offline --no-sync --with playwright==1.65.2 python docs/qa/2026-11-27-1326/capture_retry.py
+```
+
+Focused result: **234 passed**, one upstream deprecation warning, **70.11s**.
+The retry walk tests the fixed long-token layout and paste editing through the
+real demo and DOM paste event, and rechecks the explicit commercial-buyer query.
+It retains a separate `retry-` manifest; previous measurements and screenshots
+keep their original revisions. T-1457's loop is now merged as a library; `/agent`
+is still unregistered. A second timeout requires blocking on T-1530.
+
+Retry result: 36 additional screenshots / 16 search flows, no page exceptions,
+no horizontal overflow, server reaped and port refused. The paste probe retained
+`HEAD` and `tail` around 992 inserted characters, total 1000, with a trimming
+notice. All **353** final screenshot hashes now verify. The ledger has **114 rows:
+66 working, 28 broken, 20 missing**. The refreshed retry task board still has no
+owner for academic/commercial buyer eligibility; that remains the sole DEFECT.

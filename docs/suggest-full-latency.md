@@ -1,7 +1,13 @@
 # Full-catalogue suggest latency (T-1564)
 
-Full-index result: **warm p95 29.208 ms < 50 ms**, so no production optimization is needed.
-This task has made no production code change. Tests add `Антив` to existing HTTP
+**Superseded cache-hit measurement; F5 is not yet satisfied.** Review T-1723 found
+that the repeated-query protocol below hides first-use resolution costs. Its
+verified full-index typing run (452 prefixes) measured p95 355 ms wall / 329 ms CPU,
+with 133 calls at or above 50 ms. Optimization and unseen-prefix remeasurement are
+required before this report can support a latency claim. The API prewarm only
+builds vocabulary; it does not absorb resolution for arbitrary new input.
+
+The original submission made no production code change. Tests add `Антив` to existing HTTP
 category and fixture latency coverage, alongside the printer and notebook prefixes.
 
 ## Full-index result
@@ -17,8 +23,9 @@ System load (1/5/15 minutes): before 56.690 / 53.609 / 51.733; after
 | Full index, 1,500 warm calls | 0.524479 | 29.207584 | 38.913500 |
 
 Maximum 125.876 ms; cold first call **44,116.286 ms**. Cold startup is a material
-limitation and is excluded from the required warm in-process p95. Every individual
-query's p95 also remained below 50 ms; these timings do not establish HTTP latency.
+limitation and is excluded from the repeated-query warm timing. Every individual
+repeated query's cache-hit p95 remained below 50 ms; these timings do not establish
+first-use typing or HTTP latency.
 
 | Query | p50 ms | p95 ms | p99 ms |
 | --- | ---: | ---: | ---: |

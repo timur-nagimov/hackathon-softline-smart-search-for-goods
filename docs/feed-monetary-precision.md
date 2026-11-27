@@ -114,3 +114,44 @@ in the final dedicated suite: **67 passed in 1.70s**, with owned Ruff passing ag
 The new controls cover malformed price and oldprice through public parser, build CLI
 and actual fetch script, both first download and refresh; valid output/source bytes
 and temporary-file cleanup are checked. No whole-project retry has been run.
+
+## Corrected author canonical: passed
+
+Lead #4654 separately admitted ONE new unfiltered `bash scripts/check.sh` at clean
+corrected `8a259fba0c2e5143b83bb0458a07efe30bc11f4c`. No further source, test,
+environment or configuration changes preceded or occurred during this run.
+Actual host/cwd remained R1002 and this task checkout. Fresh all-host preflight
+02:32:49.526516Z: deduplicated runner roots 7224+27403, 641,499,136 bytes,
+no heavy process or previous job. Approved guard repeated preflight at
+02:32:57.961082Z: root 27403, 725,336,064 bytes, no heavy process.
+
+Run 02:32:57.961528Z–02:42:41.526493Z: **Ruff passed; 5,336 tests passed**,
+one upstream Starlette/httpx deprecation warning, pytest 571.82s, external wall
+583.564450875s. Command and guard exited 0, no guard stop. All 67 owned monetary
+tests and the unchanged fetch semantic tests passed. A1 parser/build rejection
+and output preservation, A2 source numeric/raw semantics and A3 malformed-token
+parser/build/fetch diagnostics and publication protection are verified.
+
+Exact guard limits remained 7,000,000,000-byte job / 8,000,000,000-byte runner union;
+sampled maxima were 5,885,427,712 / 6,514,212,864 bytes. Configured period 0.5s;
+1,062 snapshots, 1,061 observed gaps: minimum 0.534849291s, median 0.545663917s,
+nearest-rank p95 0.551396500s, p99 0.591979584s, maximum 3.313579375s;
+**one gap exceeded 1s**. These are sampled RSS maxima, not a continuous bound.
+
+All 1,636 tracked hashes and HEAD were equal before/after, independently reconfirmed
+before this documentation edit. Guard cleanup was empty. Independent numeric check
+02:43:10.946329Z found no seen job PID, guard PID 7237 or check PGID 7241.
+Fresh artifacts are in the distinct ignored `a2-preparation/corrected-author-canonical/`
+directory with a separate `corrected-artifact-manifest.json`; failed-run bytes and
+the preceding failure report remain intact. No further full check is needed for this
+documentation-only record. Publication remains held under the task contract for
+actual other-vendor reviews and new native placement/release.
+
+| Corrected artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| check.log | 16959 | 0cc4f6332ee13deee4519059965e440c7abfb938175865542a4f619928eb6211 |
+| memory.jsonl | 241513 | efa926834452e2757fbf43bf5593355d3a141cf9fd0aa05959a9ddecb554bf1d |
+| result.json | 27595 | 263f2e8f31c6b6e734410fd86511e05d74f2da0634d5e9885b2b8d2b7567479c |
+| frozen-before.json / frozen-after.json | 204728 each | dae2741f8e667bfdb7fd27c0d5eff58a2f8ee95f3c690b3fa6a9d19ab7944c9e |
+| cleanup.json | 1930 | 0c7c08dc925d361ab3f2881d522da17ee049816d5a7add1ee522027616b8cb82 |
+| independent-cleanup.json | 1972 | 23733429667aa60612492212a1521fc3a99178302d1c0617345c077f2230ac53 |

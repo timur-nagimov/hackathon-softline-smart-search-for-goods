@@ -137,3 +137,68 @@ No installation, tests or demo were started; earlier passing results remain hist
 Completion still requires an eligible actual runner and serial admission, followed by
 current-main integration, original-audit restoration and hash verification, frozen-input
 validation and one retained unfiltered canonical check.
+
+## Attempt A7 author validation recovery
+
+The updated contract and messages #5059/#5060 superseded the earlier host restriction.
+On R-1002 (`10.211.59.139-vpn.dhcp.yndx.net`), in
+`/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1253-e2-a7`,
+reviewed main `b48db3049e34558dcd76aeeca7901a9d6ebcee9e` merged normally without
+conflicts into `00560b222d78350eb6bd58d20e5069692aa3838c`. No source or tests were edited.
+The whole nine-path task diff, AGENTS, SPEC, models and architecture were reviewed.
+Existing Python 3.14.7 dependencies imported successfully; no installation was needed.
+Pytest was 9.2.0 and Ruff 0.17.6. The earlier 82 focused passes, smoke responses and
+4,563-test author check remain historical; no focused or smoke check was repeated.
+
+The exact original audit test, replay and observations were restored from lead messages
+#2873/#2889/#2890–#2892 into ignored `data/selected-source-binding-check/audit/`.
+Their lengths and all three expected SHA-256 values above matched before and after the run.
+They were preserved unchanged and were not re-executed. The R-1002 guard was extracted
+unchanged from the T-1427 report appendix: 4,842 bytes, SHA-256
+`2485ada3ab865a9f6803cf28e75bb925b8b1cfe1b90ed6ecc906fd07fad80ded`.
+Fresh ALL-host numeric process preflight at `2026-11-27T05:51:53.056626Z` found no
+heavy job; PID-deduplicated runner-root 27403 memory was 926,515,200 bytes.
+The guard's immediate preflight found no heavy job and 1,008,156,672 bytes.
+
+One plain, unfiltered `bash scripts/check.sh` ran on frozen `00560b2` from
+`05:52:09.725735Z` to `06:02:33.602594Z` on 2026-11-27. **Ruff passed and all
+5,328 tests passed in 610.46 seconds**, with the existing Starlette/httpx warning.
+The guard exited 0, with no guard stop, after 623.875447 seconds. All 1,636 tracked
+file hashes and HEAD remained equal; independent post-run verification also confirmed
+the original audit and all owned-file pins remained equal.
+
+Polling was configured at 0.5 seconds, with 1,134 samples. Observed peak job RSS was
+4,741,513,216 bytes and runner-union RSS 6,744,768,512 bytes, below 7e9/8e9 limits.
+Actual gaps: minimum 0.537354, median 0.547692, p95 0.552771, p99 0.568524 seconds.
+One gap exceeded one second: **3.715246 seconds**, between `06:00:02.334854Z` and
+`06:00:06.050128Z`. These are sampled observations, not continuous memory bounds.
+Independent ALL-host numeric process verification at `06:03:16.846937Z` examined
+752 rows and found none of the 175 observed job PIDs, their descendants, job PGID
+60378, or guard PID/PGID 60374 remaining.
+
+Complete logs, manifests, numeric preflights and cleanup proof remain under ignored
+`data/selected-source-binding-check/`; canonical artifacts are in `canonical-a7/`.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| check.log (16,959 bytes) | `7084a77799aee73b89606ee0ab6285d984f05c32f9801523c39356d88d3ca660` |
+| memory.jsonl | `2bde1d86b2c1a158b4e415eb8a1751dbfb9e279d2c649d5682237a96536bd0e9` |
+| frozen-before.json = frozen-after.json | `8d3cd5075258ec2741816f768d54954c494b1e4f5ad98a171735a0af4e363ab8` |
+| independent-cleanup.json | `21fb45b13b348feb133c1b38c451f012c433efc13ed592c865d4ccc24c0a9851` |
+| src/search/api.py | `e0341d81fd9b863a2ca8f8ca9c4410861618df31c6f94eddd9ca8d28fa551bdc` |
+| src/search/recommend.py | `08dd54d8f7c06d31c0ecad2b2b6caf025d254165d89465d23ef6e2e7afd49eb4` |
+| tests/test_selected_source_certificate_binding.py | `246c88591aa0996c21f0131cdc79e656c691e9d44fefcfe648001135c13b727a` |
+
+Evidence A1: the full check includes the 59 selected-source controls, including actual
+API src1/src2 selection, non-vacuous exact-source positives and both-endpoint scope negatives.
+Evidence A2: it also includes missing/evidence/ambiguous/mutation controls, genuine
+commercial-evidence controls and the unchanged assertions in the four scoped recommendation
+test files. The earlier byte-identical independent 23-control result remains historical.
+
+This completes the admitted author check, not final integrated acceptance. The phase now
+owns only this evidence document and ignored check data; the source/test changes retain
+their earlier authorization. Publication stays blocked: required reviewed prerequisite
+integrations (T-1204/1252/1292/1367/1338/1398), actual other-vendor runtime-verified task
+review, actual Claude T-1429/account review, restored original path ownership after T-1233,
+and new native placement/admission remain final gates. No submission, push or native/main
+validation was triggered.

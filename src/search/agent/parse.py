@@ -13,6 +13,7 @@ import time
 from collections import Counter
 from collections.abc import Mapping, Sequence
 from decimal import Decimal
+from functools import cached_property
 from math import isfinite
 from pathlib import Path
 from typing import Any
@@ -27,15 +28,16 @@ from search.agent.contracts import (
     TaskRecord,
     validate_llm_record,
 )
+from search.agent_vocabulary import build_vocabulary, prompt_text
+from search.feed import normalize_vendor
 from search.models import Product, QueryUnderstanding
 from search.normalize import compact, normalize
-from search.understand import _entity_text, _identity, positive_query, understand
+from search.understand import _STOP, _entity_text, _identity, positive_query, understand
 
 # The provider enforces timeout_s itself; this grace only bounds a provider that does not.
 _GRACE_S = 0.25
 _MAX_QUERY_CHARS = 500
-_MAX_CATEGORIES = 25
-_MAX_VENDORS = 35
+_PROMPT_VOCABULARY_CHARS = 4000
 _NUMERIC = ("users", "devices", "duration_months", "budget_rub")
 _KINDS = {"софт": "software", "электроника": "hardware", "услуга": "service"}
 # Russian labels for the semantic categories in knowledge/, in the LLM's style.
@@ -76,7 +78,7 @@ _EXCEPT = re.compile(r"\b(?:кроме|за исключением|исключ�
 # may be separated by spaces, dots or commas ('50 000', '1.500.000').
 _BUDGET = re.compile(
     r"(?<![\w.,])(?P<word>бюджет(?:ом|а|е|у)?\s+)?"
-    r"(?:(?:до|не дороже|не более|не больше|дешевле|в пределах|up to|under|max)\s+)?"
+    r"(?:(?:до|за|не дороже|не более|не больше|дешевле|в пределах|up to|under|max)\s+)?"
     r"(?P<int>\d{1,3}(?:[ \u00a0.,]\d{3})+(?![\d.,]\d)|\d+)(?:[.,](?P<frac>\d+))?\s*"
     r"(?:(?P<mult>тыс(?:яч\w*)?\.?|млн\.?|миллион\w*|k|к)(?![\w.])\s*)?"
     r"(?P<currency>руб(?:лей|ля|ль)?\.?|р\.|р(?![\w.])|₽|rub\b|rur\b)?",
@@ -84,6 +86,7 @@ _BUDGET = re.compile(
 )
 # A lower bound is not a budget: 'от 50 000 руб', 'дороже 1000 р'.
 _LOWER_BOUND = re.compile(r"\b(?:от|дороже|больше|свыше|from|over|above)\s*$", re.IGNORECASE)
+_WORD = re.compile(r"[^\W\d_]{4,}")
 
 _SYSTEM_PROMPT = """\
 Ты разбираешь поисковые запросы интернет-магазина Softline (store.softline.ru): лицензии ПО, \
@@ -92,8 +95,8 @@ _SYSTEM_PROMPT = """\
 
 Поля:
 - intent — что нужно покупателю:
-  product — назван конкретный продукт или семейство («Kaspersky Small Office Security», \
-«Astra Linux»);
+  product — назван конкретный продукт, семейство или производитель («Kaspersky Small Office \
+Security», «Astra Linux»);
   category — нужен вид товара без конкретного продукта («антивирус», «ноутбук», «сервер»);
   task — описана задача или потребность («защитить 10 ПК на Astra», «рабочее место \
 бухгалтера»);
@@ -124,29 +127,47 @@ enterprise (крупная компания) или null, если запрос 
 Не упоминай в них исключённых производителей и не пиши «кроме», «не», «без».
 
 Не выдумывай продукты и условия, которых нет в запросе. Если не уверен в поле, ставь null \
-или [].
+или []. Называй категории, производителей и семейства так, как они названы в каталоге ниже, \
+когда они подходят; каталог дан выборкой, и отсутствие названия в ней не значит, что товара нет.
+
+Каталог магазина:
 """
 
 
 class _Catalogue:
-    """Lookups over one product list, rebuilt only when another list is passed."""
+    """Lookups over one product snapshot. Vocabulary work is lazy: never on the fast path."""
 
     def __init__(self, products: Sequence[Product]) -> None:
-        self.products = products
-        self.size = len(products)
-        self.by_key = {product.product_key: product for product in products}
-        categories = Counter(p.category_path[0] for p in products if p.category_path)
-        vendors = Counter(p.vendor for p in products if p.vendor)
-        # Most common first, ties by name: the prompt is part of the LLM cache key.
-        top_categories = sorted(categories.items(), key=lambda item: (-item[1], item[0]))
-        top_vendors = sorted(vendors.items(), key=lambda item: (-item[1], item[0]))
-        self.system_prompt = (
-            _SYSTEM_PROMPT
-            + "\nКаталог магазина. Основные разделы: "
-            + "; ".join(name for name, _ in top_categories[:_MAX_CATEGORIES])
-            + ".\nОсновные производители: "
-            + "; ".join(name for name, _ in top_vendors[:_MAX_VENDORS])
-            + ".\n"
+        self.snapshot = tuple(products)
+        self.by_key = {product.product_key: product for product in self.snapshot}
+
+    @cached_property
+    def vocabulary(self) -> dict[str, Any]:
+        return build_vocabulary(list(self.snapshot), source={})
+
+    @cached_property
+    def system_prompt(self) -> str:
+        return _SYSTEM_PROMPT + prompt_text(_PROMPT_VOCABULARY_CHARS, vocabulary=self.vocabulary)
+
+    @cached_property
+    def vendor_names(self) -> dict[str, list[str]]:
+        """Vocabulary label or raw spelling (compact key) -> actual Product.vendor values."""
+        names: dict[str, list[str]] = {}
+        for row in self.vocabulary["vendors"]:
+            actual = sorted({normalize_vendor(raw) for raw in row["raw_spellings"]} - {""})
+            for spelling in (row["name"], *row["raw_spellings"]):
+                if actual and (key := compact(spelling)):
+                    known = names.setdefault(key, [])
+                    known += [vendor for vendor in actual if vendor not in known]
+        return names
+
+    @cached_property
+    def stems(self) -> frozenset[str]:
+        """Word stems of names, vendors and categories: is a query word in the catalogue?"""
+        return frozenset(
+            stem
+            for p in self.snapshot
+            for stem in _stems(f"{p.name} {p.vendor} {' '.join(p.category_path)}")
         )
 
 
@@ -154,16 +175,27 @@ _catalogue_cache: list[_Catalogue] = []
 
 
 def _catalogue(products: Sequence[Product]) -> _Catalogue:
+    """One cached snapshot; another list, or a changed one, gets a fresh catalogue."""
     cached = _catalogue_cache[0] if _catalogue_cache else None
-    if cached is None or cached.products is not products or cached.size != len(products):
+    if cached is None or cached.snapshot != tuple(products):
         cached = _Catalogue(products)
         _catalogue_cache[:] = [cached]
     return cached
 
 
 def system_prompt(products: Sequence[Product]) -> str:
-    """The Russian system prompt sent to the provider, with this catalogue's digest."""
+    """The Russian system prompt sent to the provider for this catalogue.
+
+    Calling it once at startup keeps the vocabulary work out of the first LLM query.
+    """
     return _catalogue(products).system_prompt
+
+
+def _stems(text: str) -> set[str]:
+    return {word[:6] for word in _WORD.findall(text.casefold())}
+
+
+_GENERIC_STEMS = frozenset(_stems(" ".join(_STOP | _FILLER)))
 
 
 def _budget(text: str) -> tuple[int | None, str]:
@@ -200,9 +232,7 @@ def _residual(text: str, *, keep_platform: bool = False) -> str:
 
 def _confident(understanding: QueryUnderstanding, positive: str) -> bool:
     """The rules name one product or family literally and the query asks for nothing else."""
-    if understanding.intent != "product" or understanding.constraints.get(
-        "unavailable_identity"
-    ):
+    if understanding.intent != "product" or understanding.constraints.get("unavailable_identity"):
         return False
     primary = next((e for e in understanding.entities if e["kind"] == "product"), None)
     if primary is None or primary.get("mechanism") in {"typo", "layout"}:
@@ -212,9 +242,9 @@ def _confident(understanding: QueryUnderstanding, positive: str) -> bool:
     if not matched or not _residual(query) or _residual(query) != _residual(matched):
         return False
     # A platform inside the product's own name must be the platform the query names.
-    return _entity_text(matched) == matched or _residual(
-        query, keep_platform=True
-    ) == _residual(matched, keep_platform=True)
+    return _entity_text(matched) == matched or _residual(query, keep_platform=True) == _residual(
+        matched, keep_platform=True
+    )
 
 
 def _positive_int(value: Any) -> int | None:
@@ -247,6 +277,16 @@ def _excluded_vendors(understanding: QueryUnderstanding) -> list[str]:
     return list(dict.fromkeys(vendor for vendor in vendors if vendor.strip()))
 
 
+def _with_catalogue_names(names: list[str], catalogue: _Catalogue) -> list[str]:
+    """Follow each vocabulary label ('Kaspersky') with the catalogue's own vendor names."""
+    result: list[str] = []
+    for name in names:
+        for spelling in (name, *catalogue.vendor_names.get(compact(name), [])):
+            if spelling.casefold() not in {seen.casefold() for seen in result}:
+                result.append(spelling)
+    return result
+
+
 def _segment(profile: Mapping[str, Any] | None) -> str | None:
     segment = profile.get("segment") if isinstance(profile, Mapping) else None
     return segment if segment in SEGMENTS else None
@@ -255,10 +295,10 @@ def _segment(profile: Mapping[str, Any] | None) -> str | None:
 def _rules_record(
     query: str,
     understanding: QueryUnderstanding,
+    positive: str,
     catalogue: _Catalogue,
     *,
     budget: int | None,
-    search_text: str,
     segment: str | None,
     fast_path: bool,
 ) -> TaskRecord:
@@ -268,6 +308,7 @@ def _rules_record(
     excluded = _excluded_vendors(understanding)
     kind = category = family = None
     vendors: list[str] = []
+    confidence = 0.5
     if primary and primary["kind"] == "product":
         intent = "product"
         named = [
@@ -278,25 +319,34 @@ def _rules_record(
         vendors = [p.vendor for p in named]
         kinds = {_KINDS.get(p.product_type) for p in named}
         kind = kinds.pop() if len(kinds) == 1 else None
-        if named and named[0].category_path:
-            category = named[0].category_path[-1] or None
+        # A family spans several leaves; its most common one describes it best.
+        leaves = Counter(p.category_path[-1] for p in named if p.category_path)
+        category = (leaves.most_common(1)[0][0] or None) if leaves else None
         family = primary.get("family") or (named[0].name or None if len(named) == 1 else None)
     elif primary and primary["kind"] == "vendor":
         intent = "product"
         vendors = [e["vendor"] for e in entities if e["kind"] == "vendor"]
-        kinds = {_KINDS.get(p.product_type) for p in catalogue.products if p.vendor in vendors}
-        kind = kinds.pop() if len(kinds) == 1 else None
     elif primary and primary["kind"] == "category":
         # understand() calls a software category with seats or devices a task.
-        intent = "task" if understanding.intent == "task" else "category"
+        counted = constraints["users"] or constraints["devices"]
+        intent = "task" if understanding.intent == "task" and counted else "category"
         kind = _KINDS.get(primary.get("product_type") or "")
         slug = primary.get("semantic_category") or primary.get("name") or ""
         category = _CATEGORY_LABELS.get(slug, slug.replace("-", " ") or None)
         vendors = [e["vendor"] for e in entities if e["kind"] == "category" and e.get("vendor")]
+    elif vendors := catalogue.vendor_names.get(_residual(normalize(positive)), []):
+        # A vocabulary brand label ('Kaspersky') names its catalogue vendor.
+        intent = "product"
     elif any(value is not None for value in constraints.values()) or excluded:
-        intent = "task"
+        intent, confidence = "task", 0.3
+    elif (_stems(positive) - _GENERIC_STEMS) & catalogue.stems:
+        # Words the catalogue uses but the rules cannot resolve: a need, not nonsense.
+        intent, confidence = "task", 0.2
     else:
         intent = "nonsense"
+    if intent == "product" and vendors and kind is None:
+        kinds = {_KINDS.get(p.product_type) for p in catalogue.snapshot if p.vendor in vendors}
+        kind = kinds.pop() if len(kinds) == 1 else None
     edition = understanding.constraints.get("edition")
     version = understanding.constraints.get("version") or understanding.constraints.get("year")
     banned = {vendor.casefold() for vendor in excluded}
@@ -305,8 +355,7 @@ def _rules_record(
         confidence = 0.0
     elif fast_path:
         confidence = 1.0
-    else:
-        confidence = 0.5 if primary else 0.3
+    search_text = " ".join(positive.split())
     return TaskRecord.from_dict(
         {
             "query": query,
@@ -353,7 +402,12 @@ def _call(provider: Provider, *, system: str, user: str, timeout_s: float) -> LL
 
 
 def _llm_record(
-    query: str, data: dict[str, Any], rules: TaskRecord, segment: str | None, notes: list[str]
+    query: str,
+    data: dict[str, Any],
+    rules: TaskRecord,
+    catalogue: _Catalogue,
+    segment: str | None,
+    notes: list[str],
 ) -> TaskRecord:
     """The validated LLM answer, with the rules' explicit numbers and missing facts merged."""
     explicit = rules.constraints.to_dict()
@@ -367,14 +421,15 @@ def _llm_record(
     for name in ("os", "license_type"):
         if constraints[name] is None:
             constraints[name] = explicit[name]
-    excluded = list(data["vendors_exclude"]) or list(rules.vendors_exclude)
+    excluded = _with_catalogue_names(data["vendors_exclude"], catalogue) or rules.vendors_exclude
     banned = {vendor.casefold() for vendor in excluded}
+    included = _with_catalogue_names(data["vendors_include"], catalogue)
     queries = list(dict.fromkeys(q.strip() for q in data["search_queries"] if q.strip()))
     return TaskRecord.from_dict(
         {
             **data,
             "query": query,
-            "vendors_include": [v for v in data["vendors_include"] if v.casefold() not in banned],
+            "vendors_include": [vendor for vendor in included if vendor.casefold() not in banned],
             "vendors_exclude": excluded,
             "constraints": constraints,
             "segment": data["segment"] or segment,
@@ -427,9 +482,9 @@ def parse_task(
         return _rules_record(
             query,
             understanding,
+            positive,
             catalogue,
             budget=budget,
-            search_text=" ".join(positive.split()),
             segment=_segment(profile),
             fast_path=fast_path,
         )
@@ -458,7 +513,9 @@ def parse_task(
         else:
             notes: list[str] = []
             try:
-                record = _llm_record(query, result.data, fallback, _segment(profile), notes)
+                record = _llm_record(
+                    query, result.data, fallback, catalogue, _segment(profile), notes
+                )
             except ValueError as error:
                 meta["error"] = f"invalid LLM record: {error}"
             else:

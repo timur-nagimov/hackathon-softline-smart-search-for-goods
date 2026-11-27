@@ -2,15 +2,23 @@
 
 import json
 from copy import deepcopy
+from pathlib import Path
 
 import pytest
 
 from search.agent.contracts import Constraints, LLMError, LLMResult, TaskRecord
+from search.agent.tools import CatalogTools, vendor_matches
 from search.agent.verify import verify
+from search.feed import parse_feed
 
 
 def candidate(key, title, vendor="Vendor", **extra):
     return {"product_key": key, "title": title, "vendor": vendor, **extra}
+
+
+@pytest.fixture(scope="module")
+def tools():
+    return CatalogTools(parse_feed(Path(__file__).parent / "fixtures/feed_sample.xml"))
 
 
 class Judge:
@@ -77,6 +85,35 @@ def test_a1_russian_vendor_and_legal_name_controls(vendor, excluded, url):
     cards, rejected = verify(record, [candidate("v", "Защита", vendor, vendor_url=url)])
     assert not cards
     assert rejected[0].reason_code == "excluded_vendor"
+
+
+def test_a1_real_catalogue_search_excludes_russian_kaspersky_vendor(tools):
+    # Unfiltered real search: the feed names Kaspersky only in Russian.
+    items = tools.search_catalog("антивирус", limit=8)
+    kaspersky = {i["product_key"] for i in items if vendor_matches(i["vendor"], "Kaspersky")}
+    assert {i["vendor"] for i in items if i["product_key"] in kaspersky} == {
+        "Лаборатория Касперского"
+    }
+    record = TaskRecord("антивирус кроме Касперского", "category", vendors_exclude=["Kaspersky"])
+    cards, rejected = verify(record, items)
+    assert {r.product_key for r in rejected if r.reason_code == "excluded_vendor"} == kaspersky
+    assert 0 < len(cards) <= 4
+    assert not {c.product_key for c in cards} & kaspersky
+    assert len({c.product_key for c in cards}) == len(cards)
+
+
+def test_core_padding_is_rejected_as_irrelevant_never_shown(tools):
+    items = tools.search_catalog("qzxvplm123", limit=4)
+    assert items and all(i["relevant"] is False for i in items)
+    cards, rejected = verify(TaskRecord("qzxvplm123", "nonsense"), items)
+    assert not cards
+    assert [(r.product_key, r.reason_code) for r in rejected] == [
+        (i["product_key"], "irrelevant") for i in items
+    ]
+    assert "заполнения" in rejected[0].reason
+    # Items without the core flag (analogs, upsell) are not treated as padding.
+    flagless = [candidate("a", "Аналог", role_hint="analog")]
+    assert [c.product_key for c in verify(TaskRecord("x", "task"), flagless)[0]] == ["a"]
 
 
 def test_a1_vendor_inclusion_applies_to_exact_and_exclusion_to_every_role():
@@ -231,6 +268,13 @@ def test_a2_every_conflicting_check_rejected_for_all_roles(check, code):
     assert [r.reason_code for r in rejected] == [code] * 3
 
 
+def test_a2_core_year_conflict_has_russian_reason():
+    item = candidate("y", "Продукт 2023", checks={"year": "conflict"})
+    rejected = verify(TaskRecord("продукт 2025", "product"), [item])[1]
+    assert rejected[0].reason_code == "constraint_conflict"
+    assert rejected[0].reason == "Не выполнено условие: год выпуска."
+
+
 @pytest.mark.parametrize(
     "price,currency,expected",
     [
@@ -377,6 +421,25 @@ def test_a2_judge_once_after_checks_before_card_cap_and_never_resurrects_rejecti
         "relevant",
         "reason",
     ]
+
+
+def test_a2_judge_sees_compact_real_search_items(tools):
+    items = tools.search_catalog("антивирус", limit=4)
+    assert all("variants" in i or "score_components" in i for i in items)
+    judge = Judge(irrelevant={items[1]["product_key"]})
+    cards, rejected = verify(TaskRecord("антивирус", "category"), items, provider=judge)
+    sent = json.loads(judge.calls[0]["user"])["candidates"]
+    assert [s["product_key"] for s in sent] == [i["product_key"] for i in items]
+    assert all(
+        set(s) <= {"product_key", "title", "vendor", "category", "section", "role_hint", "checks"}
+        for s in sent
+    )
+    assert sent[0]["title"] == items[0]["title"] and sent[0]["vendor"] == items[0]["vendor"]
+    assert sent[0]["category"] == " ".join(items[0]["category"])
+    assert [(r.product_key, r.reason_code) for r in rejected] == [
+        (items[1]["product_key"], "irrelevant")
+    ]
+    assert items[1]["product_key"] not in {c.product_key for c in cards}
 
 
 def test_a2_raising_judge_changes_nothing_and_empty_list_does_not_call():

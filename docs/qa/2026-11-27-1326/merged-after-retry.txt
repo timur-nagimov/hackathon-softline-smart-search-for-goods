@@ -1,0 +1,8 @@
+4a010523 Merge T-1436: Integrate the stacked understand.py identity fixes (T-1235/1432/1236/1243/1270/1436) into main
+2d09da81 Merge T-1639: Mark the merged agent modules as merged in the agent architecture doc
+69485bb4 Merge T-1604: Trim the install Node-requirement test from ~45 s serial
+c9a068fb Merge T-1585: Content-manager agent proposes only identity aliases, not whole constrained queries
+b247a47d Merge T-1633: Make two load-sensitive tests robust on loaded runners
+2cd70b91 Merge T-1603: Stop cyclic-GC pauses over the long-lived catalogue heap
+ed6d22d9 Merge T-1625: Verifier: don't pass products with unproven platform as exact when the buyer requires an OS
+c9e05375 Merge T-1615: Make analytics numbers readable and consistent without false precision

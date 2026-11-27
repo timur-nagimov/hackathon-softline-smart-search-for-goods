@@ -15,27 +15,41 @@ def digest(path):
 
 def main():
     reports = {}
-    for scope in ("fixture", "full", "post-merge", "retry"):
+    for scope in ("fixture", "full", "post-merge", "retry", "final", "defects"):
         report = json.loads((HERE / f"{scope}-observations.json").read_text())
         assert report["server_reaped"] and report["listener_connect_errno"] != 0
         assert not report["page_errors"]
         for shot in report["screenshots"]:
             assert digest(HERE / shot["file"]) == shot["sha256"]
         reports[scope] = {
-            "screens": len(report["screenshots"]), "flows": len(report["flows"]),
+            "checked_head": report["checked_head"],
+            "screens": len(report["screenshots"]), "flows": len(report.get("flows", [])),
             "server_reaped": report["server_reaped"],
             "listener_connect_errno": report["listener_connect_errno"],
             "page_errors": report["page_errors"],
         }
-        if scope == "retry":
+        if scope in ("final", "defects"):
+            assert not any(shot["horizontal_overflow"] for shot in report["screenshots"])
+        if scope in ("retry", "final"):
             assert not any(shot["horizontal_overflow"] for shot in report["screenshots"])
             pasted = report["paste_edit"]["value"]
             assert len(pasted) == 1000 and pasted.startswith("HEAD") and pasted.endswith("tail")
             assert report["paste_edit"]["notice"]
-    report = json.loads((HERE / "report-observations.json").read_text())
-    for shot in report["screens"]:
-        assert digest(HERE / shot["file"]) == shot["sha256"]
-    reports["reports"] = {"screens": len(report["screens"]), "errors": report["page_errors"]}
+    for name in ("report", "final-report"):
+        report = json.loads((HERE / f"{name}-observations.json").read_text())
+        assert not report["page_errors"]
+        for shot in report["screens"]:
+            assert digest(HERE / shot["file"]) == shot["sha256"]
+        reports[name] = {"screens": len(report["screens"]), "errors": report["page_errors"]}
+    probes = json.loads((HERE / "final-probes.json").read_text())
+    assert probes["server_reaped"] and probes["listener_connect_errno"] != 0
+    reports["final-probes"] = {"checked_head": probes["checked_head"],
+                               "queries": len(probes["probes"]),
+                               "suggestions": len(probes["suggestions"])}
+    reports["screens_total"] = sum(
+        value["screens"] for value in reports.values()
+        if isinstance(value, dict) and "screens" in value
+    )
     rows = [line.split(" | ") for line in (ROOT / "docs/STATUS.md").read_text().splitlines()
             if " | working | " in line or " | broken | " in line or " | missing | " in line]
     assert len(rows) >= 114

@@ -1,5 +1,6 @@
 {
   "fixture": {
+    "checked_head": "924cb623bd80153394cca7ea0cf2ddfc05912bae",
     "screens": 125,
     "flows": 97,
     "server_reaped": true,
@@ -7,6 +8,7 @@
     "page_errors": []
   },
   "full": {
+    "checked_head": "a9ae95c9f0754a53409187822abb4992accaaf38",
     "screens": 125,
     "flows": 97,
     "server_reaped": true,
@@ -14,6 +16,7 @@
     "page_errors": []
   },
   "post-merge": {
+    "checked_head": "0f6eb7eba9bf1047d5bcd7b786c3f2767093cff5",
     "screens": 47,
     "flows": 24,
     "server_reaped": true,
@@ -21,19 +24,46 @@
     "page_errors": []
   },
   "retry": {
+    "checked_head": "c542d38280742bb192233160dadbabeab8bf0a48",
     "screens": 36,
     "flows": 16,
     "server_reaped": true,
     "listener_connect_errno": 61,
     "page_errors": []
   },
-  "reports": {
+  "final": {
+    "checked_head": "53fdcf694ca640a20dfb559e9e0b3851da6cabf5",
+    "screens": 145,
+    "flows": 113,
+    "server_reaped": true,
+    "listener_connect_errno": 61,
+    "page_errors": []
+  },
+  "defects": {
+    "checked_head": "53fdcf694ca640a20dfb559e9e0b3851da6cabf5",
+    "screens": 10,
+    "flows": 0,
+    "server_reaped": true,
+    "listener_connect_errno": 61,
+    "page_errors": []
+  },
+  "report": {
     "screens": 20,
     "errors": []
   },
+  "final-report": {
+    "screens": 20,
+    "errors": []
+  },
+  "final-probes": {
+    "checked_head": "53fdcf694ca640a20dfb559e9e0b3851da6cabf5",
+    "queries": 18,
+    "suggestions": 17
+  },
+  "screens_total": 528,
   "ledger": {
-    "working": 66,
-    "broken": 28,
+    "working": 67,
+    "broken": 27,
     "missing": 20,
     "rows": 114
   },

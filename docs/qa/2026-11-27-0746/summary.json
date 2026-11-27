@@ -1,0 +1,464 @@
+{
+  "fixture": {
+    "checked_head": "b48db3049e34558dcd76aeeca7901a9d6ebcee9e",
+    "population": "committed genuine fixture, built by documented CLI",
+    "screens": 93,
+    "nonempty_searches": 72,
+    "official": [
+      {
+        "query": "astra linux",
+        "passed": true,
+        "top_four": [
+          "group:121231",
+          "group:165644",
+          "group:387995",
+          "group:388019"
+        ]
+      },
+      {
+        "query": "Microsoft Office для дома и бизнеса",
+        "passed": true,
+        "top_four": [
+          "group:391338",
+          "group:165034",
+          "group:283494",
+          "group:391335"
+        ]
+      },
+      {
+        "query": "kaspersky small office security",
+        "passed": true,
+        "top_four": [
+          "group:3761",
+          "group:124091",
+          "group:192868",
+          "group:271197"
+        ]
+      },
+      {
+        "query": "крипто про csp 5.0",
+        "passed": true,
+        "top_four": [
+          "group:22268",
+          "group:173707",
+          "group:173847",
+          "group:188229"
+        ]
+      },
+      {
+        "query": "anydesk",
+        "passed": true,
+        "top_four": [
+          "group:306539",
+          "group:61968",
+          "group:121231",
+          "group:123659"
+        ]
+      },
+      {
+        "query": "кибер бэкап",
+        "passed": true,
+        "top_four": [
+          "group:444870",
+          "group:442025",
+          "group:173615",
+          "group:173614"
+        ]
+      },
+      {
+        "query": "сканер-вс",
+        "passed": true,
+        "top_four": [
+          "group:46421",
+          "group:3655",
+          "group:3667",
+          "group:420525"
+        ]
+      },
+      {
+        "query": "мтс",
+        "passed": true,
+        "top_four": [
+          "group:414326",
+          "group:447242",
+          "group:447243",
+          "group:121231"
+        ]
+      },
+      {
+        "query": "max patrol",
+        "passed": true,
+        "top_four": [
+          "group:437421",
+          "group:124091",
+          "group:192868",
+          "group:271197"
+        ]
+      },
+      {
+        "query": "365",
+        "passed": true,
+        "top_four": [
+          "group:165034",
+          "group:283494",
+          "group:391335",
+          "group:391338"
+        ]
+      }
+    ],
+    "minimum_distinct_keys": 10,
+    "all_have_sections_and_reasons": true,
+    "page_errors": [],
+    "overflow_screens": [],
+    "server_reaped": true,
+    "listener_connect_errno": 61
+  },
+  "full": {
+    "checked_head": "89b9d9e3f8aef3f548c57e10acc376a914627137",
+    "population": "own full index built from independently hash-verified feed",
+    "screens": 93,
+    "nonempty_searches": 72,
+    "official": [
+      {
+        "query": "astra linux",
+        "passed": true,
+        "top_four": [
+          "group:121231",
+          "group:165644",
+          "group:166587",
+          "group:232593"
+        ]
+      },
+      {
+        "query": "Microsoft Office для дома и бизнеса",
+        "passed": true,
+        "top_four": [
+          "group:391338",
+          "group:165034",
+          "group:283494",
+          "group:391335"
+        ]
+      },
+      {
+        "query": "kaspersky small office security",
+        "passed": true,
+        "top_four": [
+          "group:3761",
+          "group:124091",
+          "group:164360",
+          "group:192868"
+        ]
+      },
+      {
+        "query": "крипто про csp 5.0",
+        "passed": true,
+        "top_four": [
+          "group:22268",
+          "group:167189",
+          "group:173707",
+          "group:173847"
+        ]
+      },
+      {
+        "query": "anydesk",
+        "passed": true,
+        "top_four": [
+          "group:306539",
+          "group:61968",
+          "group:100419",
+          "group:100420"
+        ]
+      },
+      {
+        "query": "кибер бэкап",
+        "passed": true,
+        "top_four": [
+          "group:444870",
+          "group:442025",
+          "group:173615",
+          "group:173614"
+        ]
+      },
+      {
+        "query": "сканер-вс",
+        "passed": true,
+        "top_four": [
+          "group:46421",
+          "group:114418",
+          "group:17016",
+          "group:182286"
+        ]
+      },
+      {
+        "query": "мтс",
+        "passed": true,
+        "top_four": [
+          "group:414326",
+          "group:447242",
+          "group:447243",
+          "group:146933"
+        ]
+      },
+      {
+        "query": "max patrol",
+        "passed": true,
+        "top_four": [
+          "group:437421",
+          "group:124091",
+          "group:164360",
+          "group:192868"
+        ]
+      },
+      {
+        "query": "365",
+        "passed": true,
+        "top_four": [
+          "group:165034",
+          "group:283494",
+          "group:391335",
+          "group:391338"
+        ]
+      }
+    ],
+    "minimum_distinct_keys": 10,
+    "all_have_sections_and_reasons": true,
+    "page_errors": [],
+    "overflow_screens": [],
+    "server_reaped": true,
+    "listener_connect_errno": 61
+  },
+  "reports": {
+    "screens": 27,
+    "page_errors": [],
+    "overflow": [
+      "product-evidence-mobile.png"
+    ]
+  },
+  "inspector_followup": {
+    "viewport": 390,
+    "document_width": 603,
+    "viewport_meta": null,
+    "overflowing": [],
+    "desktop": {
+      "viewport": 1280,
+      "document_width": 1280
+    }
+  },
+  "screenshot_sha256": {
+    "analytics-current-catalog.png": "02aa82a2e9244c41eeda7a59278fbfff56028b4730126f5337d8d936de9e78e9",
+    "analytics-current-detail.png": "20e2a23cd6bc0ec3fcc9ab7fa83fd40ce2fef5346cc919a97896057559327ce6",
+    "analytics-current-failures.png": "3a7d2916f6e2c51529ea036a21fc921925599efc0f38f3108167e8f767f53984",
+    "analytics-current-financial.png": "449582a814491089f9b50ce29626b10de60bd852ec45bdb560e6d4129df41e1c",
+    "analytics-current-mobile.png": "e152a21b5cdfc6e1c67cbf5890cf084b0851d5621c3d3beb302d06b455087754",
+    "analytics-current-queries.png": "7a713f4d74e51b225d2ca7ef9cabd097fdfd450cf2f0dbaa496f31c017046ce1",
+    "analytics-current-recommendations.png": "cca2b356627c848114b20d293b763527c951ecbe582e9e2d33afbeba2bf8f8da",
+    "analytics-fixture-catalog.png": "5582f44cbcdc4401d4059eccd98e07b549b41a56f76635d2fadffb15f3a7590a",
+    "analytics-fixture-detail.png": "9c16265815f1b96debba20214108632970456f2a87c201d9e7d75812c5a673c2",
+    "analytics-fixture-failures.png": "da5462e8ecafe2331b3e7367649c377989cf57e67fa3413b404ee4b7b0f181f0",
+    "analytics-fixture-financial.png": "922ccf1156a9bdac6668ed0fde1023b4b50a3e719c5a4a98ce03b4063f15fa57",
+    "analytics-fixture-mobile.png": "62ef85d0898757e81ad6b6d4c19729ca9275b35c79097968de47cccb4e568b9c",
+    "analytics-fixture-queries.png": "7a713f4d74e51b225d2ca7ef9cabd097fdfd450cf2f0dbaa496f31c017046ce1",
+    "analytics-fixture-recommendations.png": "3414d7d037c4a7e30ec1742f9a65697c1f02aea88a30002ab60ff3d7b6e14118",
+    "analytics-published-catalog.png": "02aa82a2e9244c41eeda7a59278fbfff56028b4730126f5337d8d936de9e78e9",
+    "analytics-published-detail.png": "20e2a23cd6bc0ec3fcc9ab7fa83fd40ce2fef5346cc919a97896057559327ce6",
+    "analytics-published-failures.png": "ab142b3ccb36f2f6704e8b538e068501c25dcb0197129721719d830c0b21c2a3",
+    "analytics-published-financial.png": "f66749b5faea8862d4c6c93c2831073796bcaadec7381ec3b98eaf05d4c29792",
+    "analytics-published-mobile.png": "e152a21b5cdfc6e1c67cbf5890cf084b0851d5621c3d3beb302d06b455087754",
+    "analytics-published-queries.png": "3c6bcfaa6e6fba57a1539b1a998465565abd0878dd4f52f6122a93f80152be2b",
+    "analytics-published-recommendations.png": "679b4c0d002e1e9d9d4abe53dc0c00b8deb8c05deb61245f884fd9e0bee56328",
+    "full/live-01-landing-desktop.png": "13c9151b67dd21932211cb74e93685a220f79f8c19928fd1766a1a83283d2e0f",
+    "full/live-02-official-01.png": "11f62fb9db541c41d97df360cafdf74c23011d72388c55951f176cc33ea7aa1b",
+    "full/live-03-official-02.png": "897cf2a8225881f369906ba9dddcbacd3d9eaf260c0de6a43a18fa544bca5108",
+    "full/live-04-official-03.png": "edf834855f63d4a32ebb9261a14987ac99867ae107fb738633977845f7991125",
+    "full/live-05-official-04.png": "693607674f1f66993d713d772478c939401735fe3fa0896adead1693d51e77f9",
+    "full/live-06-official-05.png": "cf413caca17647353497681ed3d917593a87a7040ee65fe7a66444502c141ad8",
+    "full/live-07-official-06.png": "9b8097bc03c235bf490028f5ac127787d526f18cb0bd5f48110ae744cd4f338b",
+    "full/live-08-official-07.png": "ac30018ec2ecaa07c1eb96e727ec89c70397ecdfca0ec70df90cfd32ffe1d06e",
+    "full/live-09-official-08.png": "92d3fc03a984ed7eadc4d257e8de2287203efd5b03201f410fd9b245a14efe3f",
+    "full/live-10-official-09.png": "28ddf70c543393f6e3687a4706f17adeef4829a8cebcf44a14cf1395600bf2e5",
+    "full/live-11-official-10.png": "4758dabc6934308d406568610c492f0c52227ba4bfa6e46df12f34b12a7fba35",
+    "full/live-12-phenomenon-01.png": "424d9943996b4495cba982abe586583a57dafbdf98d739ee0b6524f36f67da93",
+    "full/live-13-phenomenon-02.png": "4b7d4dba1358e5c707afe6dc26ebf40570c65f21c7e4689a50dc3bb695df7d5a",
+    "full/live-14-phenomenon-03.png": "9b91600bbad83023b567ed90a48698d1fcfc962cfe707e01b24156dd55cf2033",
+    "full/live-15-phenomenon-04.png": "7df23812367366c61106d843a2347a75a3a68ba776f0ad2ad6684048f516d95d",
+    "full/live-16-phenomenon-05.png": "7f11c5931ededa1bfe3b8d0f41cb0b11221800614a1386db69c597a6c8916656",
+    "full/live-17-phenomenon-06.png": "2fac4ff51ccbc566cefa2b234968d12d72e19d4bdd2c3e1914d81c2ece5253e9",
+    "full/live-18-phenomenon-07.png": "af74f399b7de7202c10f85e1e0bd8110d00a2d4f201456709417f0f5325a1da9",
+    "full/live-19-phenomenon-08.png": "b3fb4e75db15b9dbb9262c9367dc4781ccdf1b6e2cd12f82e0e825ac63af707f",
+    "full/live-20-phenomenon-09.png": "76451b27998ce2b199ff16b723f74d7de58298042a3ca1bf49a5c233123b5f40",
+    "full/live-21-phenomenon-10.png": "ecc7cb578042789f97307cdbe4a20f8a20dcbecf07f92a86fb56993870189db6",
+    "full/live-22-phenomenon-11.png": "80335268183206aac94eba0bc56d6c099dc63f55afc57caaf3c4141e9494cf9d",
+    "full/live-23-phenomenon-12.png": "8a287b3f5e388669426bc2512b6f7bc38a6b18a9d7f004da7865cf02b95a5f42",
+    "full/live-24-phenomenon-13.png": "2c11dc55748c1ba675c758885ffb137407078ddceb57c5b5bb9a869fa58edf1d",
+    "full/live-25-phenomenon-14.png": "0bf231d28292d3b6eba540bf3719173b7b963dce163e86b4df84978b26f86c25",
+    "full/live-26-intent-01.png": "06b729165c873acd30e9499a00783918734a6a9ad45d055ad6d8e6eff936f004",
+    "full/live-27-intent-02.png": "54c2566f98a45eb3ce3ca787ff568d25cff2199014ce324a16a95bda260a9b9f",
+    "full/live-28-intent-03.png": "06b3dff9d776fc0b7b395588822d1b89f12bc6acf8bd972f6e0d204d465698e0",
+    "full/live-29-intent-04.png": "e71bf07c83109e14b6214278444960bfb0d4bf0f813b3adb8421ddbd2db1f622",
+    "full/live-30-intent-05.png": "33075ad4f4cb4205f78f3c354d237741bf497e0b5aa8fff82dffe447e970d5dc",
+    "full/live-31-intent-06.png": "f98e24297407b7fae6007490395dafab201ba5631a0245a5a2e17e03b3212532",
+    "full/live-32-intent-07.png": "15d946be127d2b1fd12eb4e400eae18285f9ba1a9ea6ef9e83a2189d0e881bca",
+    "full/live-33-intent-08.png": "7094c3e25e32e096f182df17ff0c7970988d65a1c916fa60c5f832872936497a",
+    "full/live-34-intent-09.png": "6b5dcdedc64ae4be0481905e82702d16519b3c3d1579beb744c985bdfbcfa3a2",
+    "full/live-35-intent-10.png": "1d9cfbf8f5f29ee82815749ebb3e9d37c36fccc4e2fe5fa0336e913de38b766d",
+    "full/live-36-novel-01.png": "a9fa6de6abde44c09cf71c642810c25996868166ae72d5890e477465dc0d46fc",
+    "full/live-37-novel-02.png": "4d5b4477da4e1eaf2e1adc46c805516bae4825ae6c3a779663437a2030e8c7f7",
+    "full/live-38-novel-03.png": "1a68c1dbf05ac294aff9cc3c4dc7d88740a061d03768df74423af666d087881e",
+    "full/live-39-novel-04.png": "248a80a93772f232fb72fac7823c1736d321d3a79550e874cc330ef0d83b2aa5",
+    "full/live-40-novel-05.png": "c5fecaa2785174fc04fc917749a2607647e783ef1c0eb67c0f24a2829880aebf",
+    "full/live-41-novel-06.png": "d0f804a6b7a71baef638778d8419a00ea029c8f65e87f8ccba582bd191681bff",
+    "full/live-42-novel-07.png": "0034a6c7f77da9c7d0663a8d7eff7195584afb353744c2e0b3eb0ac7a5318a79",
+    "full/live-43-novel-08.png": "0072e0c3aa0fb8332619383f0253dfaa2e66247de37536db11dc5d87f6b623be",
+    "full/live-44-novel-09.png": "5755178a2a08298cdd1b890450bbd099fedd6170259d6415df4453ab93083db0",
+    "full/live-45-novel-10.png": "f7335630776578fdf82b0d83df7c0ba351d47c919383cc4815e3167e66158172",
+    "full/live-46-novel-11.png": "4fe3d01bf6e68d92a9b54439a6d8fee6c281cf31de0a108da1956cea119f54e3",
+    "full/live-47-novel-12.png": "a2baeade6daace6f2d66b612f019d7abd203142422237ab185ffa5913a9c08a6",
+    "full/live-48-novel-13.png": "8b5fea8c5d494dc516f6af542af33e99d37b1bf9838294fe50f4b7d500fc9d0c",
+    "full/live-49-novel-14.png": "6a203e81a0564ee5e763660b37beab9fd8dc36748d9d9a9d2b22a7a56ed4a800",
+    "full/live-50-novel-15.png": "4340b4de6fd6eb2a27e06b4423f8a20e38a171f424cc61e3e17db997c27ca10e",
+    "full/live-51-novel-16.png": "c27b4e655b73c61d89159405bf9357d2054bc5f882151beafeb1fa1a5a60281b",
+    "full/live-52-novel-17.png": "a53af701b9a764f8216340a15df4d48de230abae5fd404e25874e01bb7753208",
+    "full/live-53-novel-18.png": "baf280d1867bc1396193af4c4a9d5347f91fef6f7f5f7fac0038f67bc0dbc522",
+    "full/live-54-novel-19.png": "517c62d604394275e16e76dbd81606077e0877e80f1443a3a12952ceba65e897",
+    "full/live-55-novel-20.png": "c37c929ca0a7dfef62b8af213b3265f39d642a4363862b27aa68bcd560ab7318",
+    "full/live-56-novel-21.png": "fce3bedf8b5b10244ae06fa8de3d0b6873b54e01718f7d58e609c2c9ba18eade",
+    "full/live-57-novel-22.png": "ff3cf464123cf7f24078cddc32a1ec169b800f5d0c6cfe7ac1041c2f6dd88a32",
+    "full/live-58-novel-23.png": "7e9733f477e2dba52599f4a9eb90da326eef2287408ea0eff228d3c74c0b2b67",
+    "full/live-59-novel-24.png": "a468311cfa0d6bbfe771ca942be372c0f74f0df7304532d3a2c5e2d9de03d551",
+    "full/live-60-novel-25.png": "d697f7f4637c59574f80999f576375aafe16cc850f01f5394dfb8079cd5c2e94",
+    "full/live-61-novel-26.png": "9c253e784d220b88bfb448bb3c01f5bac69dd728eb77aa25e1391bebb1689ec6",
+    "full/live-62-novel-27.png": "40a8af7c9b4eace869e7f4c0252020651ec432c2de5406b39c6989da3a433830",
+    "full/live-63-novel-28.png": "89e9ad725996ec2393e1002e0f887b831ebcf8ccc47852325c889143aec97a81",
+    "full/live-64-novel-29.png": "fe18581191e3f530812682378cc4f8ba2435db8ce83bed6320ed3df8c44eca64",
+    "full/live-65-novel-30.png": "cd0e3090817c73314120346f3275e2e2008ee27286596ff3327bdbf8276fa146",
+    "full/live-66-novel-31.png": "a1bc68f62bf3ff62f9bd1fa521af5ea48f12d2dc21158e88eb795093edcdaf34",
+    "full/live-67-novel-32.png": "7deae10b74b5d77f21d2236fbbd402a4303c8ca100497a280ffe085005ab0916",
+    "full/live-68-novel-33.png": "7e227b125dbaa4f419b77dffa6557d6753ec3bc9a1f1633b58178dd7d7df09ca",
+    "full/live-69-novel-34.png": "ca4ed364b2adee35902d63201b2bd3e25ca72f32890383103c7c85a890589fc0",
+    "full/live-70-novel-35.png": "a801779a74b6c642a5c64d80de93404ad2ec3258801557a607f565d7d6f4557e",
+    "full/live-71-novel-36.png": "60a32269926939eb35de12d2156884a7c791a0c203699e5502dad7b330dd7910",
+    "full/live-72-novel-37.png": "75f0a04157d1196f69a1c2e536a9b8e63ccd27d3d0859e38fc6e392cb307178a",
+    "full/live-73-novel-38.png": "ba0652b708f6f6ead559129db2cb019af7cf3a2b9967b8aa357545968d44e21a",
+    "full/live-74-licence-before.png": "e2213c48b8e95cd44d401115b32ce02de2e9f30101b399f5ac72734ab9b36e87",
+    "full/live-75-licence-after.png": "5bf3060b55875211960b9dfdc91d3adc3e25f0471fe953eae2f1d21237a282bc",
+    "full/live-76-site-unavailable-same-query.png": "f17c1be35e71a8df4586988e91cbb600ef5322a2a367fc8284cd07b859096f5f",
+    "full/live-77-smart-restored-same-query.png": "50db16388c6103fa065e3950bc033ac4162657f251c6fa1ec8be6fb06910e77c",
+    "full/live-78-prefix-01.png": "7d8c6ced9c5e40ca5f33bfe7872782c3afa008c6202a826f14aa4e0d5e0eb415",
+    "full/live-79-prefix-02.png": "cdc0ce365eabb7d3e820fcd65e8e5f08d9809e1084f6c5930a1dca6a4ec081ec",
+    "full/live-80-prefix-03.png": "4f6463bfe30403c4cb784a68ce1b1c9f38610c158efc12a29bc4f4b0d1ded16b",
+    "full/live-81-prefix-04.png": "d42921fb55cac8bb3200e4e30c46e9b683e0120912707c2fb73c18c3c93902d0",
+    "full/live-82-prefix-05.png": "d3eeece018022faecbb5f0ec883baf33ba3fe8c9f047a72bd5bbfc3869edb40b",
+    "full/live-83-prefix-06.png": "bea89819b8a70ebe615b39e619838956b9384f9e4c9c7806130bd5684ad59872",
+    "full/live-84-prefix-07.png": "37bac4a1446f8383ea11e1dd4605179065932ea32ed5b48f064fe7005be274f7",
+    "full/live-85-prefix-08.png": "4b4294c8bc5404009140997821ccad0e1630cf0671c31f00eed350e2f58838db",
+    "full/live-86-prefix-09.png": "014bf6cf379c9b6d051c3e975d98a1aabbeae08b3fadeb9d5c1d069240ee1a02",
+    "full/live-87-keyboard-active-suggestion.png": "c9b7995166e74a53c2fa21704995a7efdb6d74cb9c124019029d0d0c8f477418",
+    "full/live-88-keyboard-selected-result.png": "a837d27e05277cfb7addec978f76e12b8ee2b887186c45ab2eef62fd030cdc35",
+    "full/live-89-mobile-results.png": "3de80403bd8c6eea5321d5e603a38bad4519cd06d77f946491b74d432ce825c9",
+    "full/live-90-mobile-suggestions.png": "77254455ce6770ee02f3382702c64de2357cbd1233dc4fa35a62be73225ec0e1",
+    "full/live-91-mobile-suggestions-dismissed.png": "46bcd373e96c5c75e5d8ec510c719ee0e1465c9b44862f762130f51867ef6771",
+    "full/live-92-deliberate-transport-error.png": "54776a2b12ecee859d1a130f0140d395b0a4e4602a759d3f7c90a8c5acb61768",
+    "full/live-93-recovered-after-error.png": "06b729165c873acd30e9499a00783918734a6a9ad45d055ad6d8e6eff936f004",
+    "inspector-desktop-viewport.png": "1c5c38029e033fac2ceec52ab4f0dca4bda511f8bfae0d8611db33e1022f8479",
+    "inspector-mobile-viewport.png": "4d92edcc8f62246be0249da64c92fa8afcce69322934b50514d41a52a5a728c9",
+    "knowledge-desktop.png": "b97933b585ad15debe88265cc8437da158e59012756b76e275b58c057e60e806",
+    "knowledge-mobile.png": "4fba43602792280a18b29d15c71a38588d8e9b2388e368b1db60503b9b2fcf64",
+    "live-01-landing-desktop.png": "22388de008ed0ed48b685d22835f8795245b609fdf51734050adbe8d41dd4ccd",
+    "live-02-official-01.png": "8e7a3ad805306dd52cdbc263d6b354edf2970e8783a58622c4b44fe1c1c2820c",
+    "live-03-official-02.png": "d1b7e2fac959f05c64c3a85c598a1ae0387f679744d09d950fdc1337a6ece3f8",
+    "live-04-official-03.png": "df8bff3244fbfc702ce499fb87fc8ad8e50f84cf28e18f2a98c4055bd7901251",
+    "live-05-official-04.png": "055a84e41769541a6eace9b698fcfdc293a2d546cc696ed03ae1cf9700adaad2",
+    "live-06-official-05.png": "535470fc3f8090f82f3d4102ed7e25b392ff73ff5b52ed9814c37ac94aaacd6f",
+    "live-07-official-06.png": "e476de14e60fbecd22dbb4eae1ef66c547d7907f4a13961c28744021f53d0dbb",
+    "live-08-official-07.png": "4615f0a1cde6c8c27fa0d2ed8989cbe0e737d2206abeba9322746966dc7ff206",
+    "live-09-official-08.png": "0e7d57eb5bf42cb73b0bb53cb8711a923f9a7a1747c2a6173bfcc1741c23f255",
+    "live-10-official-09.png": "23e7de45c496dbe9e4ca63dae2fb6b196b922d36178b183d9b9b740162797e32",
+    "live-11-official-10.png": "f3bdd0df524652eae40e816fc2fcc1c29e5c5ab2e23ce3da10baedddfd3d021e",
+    "live-12-phenomenon-01.png": "d03853890e92d01888c26e9c08fe88f2c9af1db2a034c20a3f6e711d5e251da0",
+    "live-13-phenomenon-02.png": "759d0eeae7e1d6195d7118d247104f27240e3dcba0b02e61dc1f1a42121a95c7",
+    "live-14-phenomenon-03.png": "6256eb5853c4fc5e07c5076b040d275a536a8584bc32e3aafb3f124bf133480f",
+    "live-15-phenomenon-04.png": "f5e40f81c081ea29b61b2873710b8f99360246b3ebbbd10d29cf26264314923e",
+    "live-16-phenomenon-05.png": "1bcdc136b4c0a56bc80d27f4cb3bd54b79a9d74960a2915cff5ec9ef62583161",
+    "live-17-phenomenon-06.png": "dc2204e2fd1ef35bdbe9f30407dc8e60522bee1586d04ebf3a15251e0f1ba979",
+    "live-18-phenomenon-07.png": "e511d4727039ca463130102a3f4cdae876c31e67aa9663b6aff5abfbd4746b5d",
+    "live-19-phenomenon-08.png": "ef7b146612087a61cdf601aca7112f177e10785f8272488fc44cafda4d251d32",
+    "live-20-phenomenon-09.png": "3f3c76df5f1bffe034d490471669d10d657ad7d4d9caa7c615c0fb47c0dfdb6e",
+    "live-21-phenomenon-10.png": "e0b02a5d422e846cda87a881b34d21fa41b4c262100686d8bcbcdd4bc760ed58",
+    "live-22-phenomenon-11.png": "a93ddfe1da19cc11f31618c350e47238161d74e7cecc26f95770a7609710a96e",
+    "live-23-phenomenon-12.png": "d3531b092e48ca8bf4a720c5d248cefdb70773f5a58b67eeebfe4eede34d4765",
+    "live-24-phenomenon-13.png": "12fb8e9c8d36fe429969706385871d0af4f03959ac6a31d060b0fd78feb36c6e",
+    "live-25-phenomenon-14.png": "c5df35636c310be682bf7f2afd0cf1af73413c2da1cb222c502c315321bae247",
+    "live-26-intent-01.png": "d1e44e2d74ea891031bd743cbaede407be4502427f4f31e6ebbb66b546f21bdb",
+    "live-27-intent-02.png": "88524eff501ef0b4ff5b39d2d33af36867b1f84cc7931ac4e8ff576c0735cf93",
+    "live-28-intent-03.png": "792022a0eeabb0d3c91a985db574b4414ab0a0b9c34107b7ab4b04e39d614511",
+    "live-29-intent-04.png": "0b273be0f38574631f483b12ca176282ba28e5ca67b4dee492c9284946d2201b",
+    "live-30-intent-05.png": "1deccb87456a8bc0b1a1131abaa15923a8e53c84059722d185e1206795aac5ce",
+    "live-31-intent-06.png": "a475c9a0f94ba7b3b368a29799f1b997e77fa606ac349a1988be37e37ac2f266",
+    "live-32-intent-07.png": "d1331bccc15055345befe651e714165b8dc6432eb1bc93aed94b490f1ca63995",
+    "live-33-intent-08.png": "7fdcaf07b999865d2c50f4b408c28dec8dd187ae086ceff2830a17212612fde6",
+    "live-34-intent-09.png": "a3a82fbe113f597a7ee8e2864c3bebcf6789a6c8650f7931f86ae99296c826fa",
+    "live-35-intent-10.png": "41a53e8eab287d23fa03467c8858120731721a56a9d439f142e3eb7897d2133b",
+    "live-36-novel-01.png": "5087f0bd1835324747a337a867b35d87c56ebb5771c948df968ac46b95711175",
+    "live-37-novel-02.png": "418f134d6d9acc2cbcaf3d171e56b4877c59fc4d28b1ac0e1288fa1ada1ba5ac",
+    "live-38-novel-03.png": "f28b2a95dffbb718e36c60731db41589baee3ffbcad06c1351eae2f189c52a92",
+    "live-39-novel-04.png": "a73cbe56a0241f613321b19900ecfa20869fa5ded3bb16a1aa683fe36cbb4f69",
+    "live-40-novel-05.png": "2912946484a317ee982d1c2a55472476c1f6f752e836b6adeb06415ad6f295b9",
+    "live-41-novel-06.png": "a7ba6421a62ca602de9f35b574aa92b765c317ca108aac868ab11e0a8fef79a1",
+    "live-42-novel-07.png": "3c0b09c38e086a992685254510eb7cd8087f11ab428c9e3042b3a3017cfe4078",
+    "live-43-novel-08.png": "ea246bb09bef3253f7fdc46c4086632755d28c37bb866e4231f187d373aa9658",
+    "live-44-novel-09.png": "f98aab2627ddf870583eecf262f7c12d7fdc3fc0277ed766d0f89a542cdae16e",
+    "live-45-novel-10.png": "153c26ba9de263e116f64bb4558bd64b6e57eb061cbeddebfd02e9d436a117d1",
+    "live-46-novel-11.png": "66ac477fc2ef6a16ba7a04311d3802783ec9b29474315af677a04a64ba593ce2",
+    "live-47-novel-12.png": "b1e32bf4eb4472cc270ed664a8a3e4ab3a85802018b1f1787a97e209e5d13910",
+    "live-48-novel-13.png": "3b73a59dc9b323b0de934100cee3bc139e35e7380ebcf4a0ec10e258f624ad2f",
+    "live-49-novel-14.png": "0b93ccefdebf91868bef6fc7edeb4dfe69f89c6bc0c533ed09b66a5fc6875940",
+    "live-50-novel-15.png": "568f2373aa06deec684ae8e88946e0c6e58f890e6867900a26bd1e4ff026ecc6",
+    "live-51-novel-16.png": "0e3b8ed8b1f0d8849783c13cebd80b25d1e75a84b187c99390a4b2d2928d61ff",
+    "live-52-novel-17.png": "e0f5124d268e06dc0bda7155e40f13c9bd4f73f8573f8acf4375f4fa00fbfa40",
+    "live-53-novel-18.png": "0676c362fa02097fa129d7e0f0518287fbff8fc30674067e32568c89ecc203f4",
+    "live-54-novel-19.png": "bf1dce270b48462681826286938a06cde3b5df557c9e1fc35908ff0d859313fd",
+    "live-55-novel-20.png": "8259ca7efabb9609d1c45c32114d5d45bae41d55c77a9a673d87c63cf157a207",
+    "live-56-novel-21.png": "ce3ed93a78b4c68fca1ed4c558e6abd2b7dc4c01005930645960ba25c6574ef2",
+    "live-57-novel-22.png": "5c4e48393478be7cffde339ed6356f58b15993ce78e3d88fe77ff3847d4512ab",
+    "live-58-novel-23.png": "11d25128a6130f672284c5686e8e480f74c24193b2afbd483ce316d55f5b8143",
+    "live-59-novel-24.png": "acd243adea8b8c988c88db58da407ccca795f8729c331704357f4c4ca0827ea3",
+    "live-60-novel-25.png": "0187555f861edbe938716d4c31c6be6fe87a6a40f726fad97a96a0fe893ed304",
+    "live-61-novel-26.png": "c6af4dddfe15983d89cd3f327b0f2b69de08c006b4f50b0478578a637e0228b8",
+    "live-62-novel-27.png": "81d9615bc416ca9d3e1666a27b8a58b02075bb84f68233529dc77ad1c5278e35",
+    "live-63-novel-28.png": "0b243417f7879d839bfefe4cfe0b301f0119e8f126625b0b7c593b420bf2ad8c",
+    "live-64-novel-29.png": "6b217bfac3e18477dd0148675026935243f29318802fdb68923452f71c18be34",
+    "live-65-novel-30.png": "22022043f878bc3c625185f899a076bb5c85a44edf37bddd2ff6be90e8ac2ab0",
+    "live-66-novel-31.png": "e7e56bf6d90b977fd6e5999d8272c960df65ff4d73d075cdcc59199602384287",
+    "live-67-novel-32.png": "a6e8b2be8a4576c3b469b1df31e87fa6d404b3659bb3d655fbbc75147d2fd0e0",
+    "live-68-novel-33.png": "18943c7c5955d0aadef8de9e1b1bdcd3dad16f11f8d223c2f939560f70dbb094",
+    "live-69-novel-34.png": "9bff41bb1efaa11e64237d5f08e61f762f17f3463197597441b87624cd585862",
+    "live-70-novel-35.png": "952214180ce7551c4b82c4aac35d37046d97463f3822d432bfed0d245e70ed0b",
+    "live-71-novel-36.png": "2563f14c8177d20003c6a1f3c088e3d3898dd64005e77404b7c136dd4424d5cb",
+    "live-72-novel-37.png": "f8414566bb834197b59b11b8a4ee817d7b93a3dd8ebc4a3135aad752ae588726",
+    "live-73-novel-38.png": "a79a644665f3735ad31f1c2ae7cac0a7d6b95ac0a61b187ee3c2bf2ccd0b48fa",
+    "live-74-licence-before.png": "8e7a3ad805306dd52cdbc263d6b354edf2970e8783a58622c4b44fe1c1c2820c",
+    "live-75-licence-after.png": "ed67b52765b3f81cb8d49e96002703a634cb7a09c01831c481bbac15d376f161",
+    "live-76-site-unavailable-same-query.png": "2c2c17b58318b8c3303ec0381cead586400ad14958bc70bd82d6353461dc66a6",
+    "live-77-smart-restored-same-query.png": "8dcedc83f39faaf10fd54c57bf1efb9d26421c6141bee16fd26b7db7ab34d1ef",
+    "live-78-prefix-01.png": "d013e73789caddf53b6cb5f7225df3a9307c14a92deafdd4b5ceaa54ce1fd355",
+    "live-79-prefix-02.png": "c825e2fbed164a9ab1750516aee61e37043a7821a7efced197a978457c082342",
+    "live-80-prefix-03.png": "ea409c936ff665c104b8cd08d4421231ac4da345d1a51ecb164b30b2a424fc0d",
+    "live-81-prefix-04.png": "45a82bd4415f4b8fddef4e1eb09ae64386e63c66a562daeb723edb8e42608823",
+    "live-82-prefix-05.png": "4b15d1c0a4cc0d1d515aa68caea11f96986210e61e0ac3b92afa1b66e6c71dca",
+    "live-83-prefix-06.png": "cc7d6be5608ba796cf1a030d8a1fa857be890a69910f9f11c98720fbeea45dc5",
+    "live-84-prefix-07.png": "eb64997381dad6e3decd8e40857009203cb35cd6552b5f37ab33e8bd9a6cea4e",
+    "live-85-prefix-08.png": "b7def2b259da21d6d4d6247f49c17aa9d2a8ee1e58733e6a35ce43bd6cb750b6",
+    "live-86-prefix-09.png": "83df728aaeb64ec838be48410ebc5430e54d5a0b4171fce8a16a51b518ca2329",
+    "live-87-keyboard-active-suggestion.png": "193ce27486cfc344d2789b74431b89f030be9556f2409b3e6e3515febcdefb6a",
+    "live-88-keyboard-selected-result.png": "3ea3895456e930846bfb6b0040682bee5098a5af9a4ea4bd098ce7c69f801fc3",
+    "live-89-mobile-results.png": "ea8f37d0a072d79d92c7d5712a18268e6ee7fd4964091108bd9f80c16598bb90",
+    "live-90-mobile-suggestions.png": "09b18945f1047ac12b63cbea1ae463335830696dada571b5d87aa59959b95ac0",
+    "live-91-mobile-suggestions-dismissed.png": "7057577a6707dab1fe9d1ecc2c1fd54d975f247f9a4b70f79093c104227fd4a0",
+    "live-92-deliberate-transport-error.png": "8b5fca6d3215d227488a6ee657937a695e137a08594fa4dc9b2a43e41a8d9b27",
+    "live-93-recovered-after-error.png": "d1e44e2d74ea891031bd743cbaede407be4502427f4f31e6ebbb66b546f21bdb",
+    "product-evidence-desktop.png": "b8472f956b9f72c391d802525d9472a72df9e1ec7b8b098b013c213c218ccec0",
+    "product-evidence-mobile.png": "0f69aba0e514f4c7c42a7de01b0ad3d31c09fd4d850523d46bf6a4bcb37e7fbe",
+    "session-desktop.png": "fb696f457af7beac33075f57076cb107830b4c03b7ba5b3170cd27949db7a262",
+    "session-mobile.png": "6b89a8a03b9472f5aff0df34bf17ab58ce4b70434ca16dc54ec7a41f79b5e79f"
+  }
+}

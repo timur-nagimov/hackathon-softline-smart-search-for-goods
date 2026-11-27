@@ -7,15 +7,26 @@ from collections.abc import Sequence
 from copy import deepcopy
 from pathlib import Path
 
+from rapidfuzz import fuzz, process
 from rapidfuzz.distance import OSA
 
 from search import project_path
 from search.knowledge import load_knowledge
 from search.models import Product
-from search.normalize import compact, correct_layout, normalize, transliterate
+from search.normalize import compact, correct_layout, lemmas, normalize, transliterate
 from search.price_labels import decimal_price_text
 from search.rank import _select_variants
-from search.understand import _constraints, _entity_text, _identity, understand
+from search.understand import (
+    _constraints,
+    _english_category_terms,
+    _entity_text,
+    _family_suffix,
+    _identity,
+    _match,
+    _resolve,
+    _vendor_forms,
+    understand,
+)
 
 _CACHE: OrderedDict = OrderedDict()
 _LABELS = {
@@ -37,12 +48,106 @@ def clear_cache() -> None:
     _CACHE.clear()
 
 
+def _spans(text):
+    words = text.split()
+    return {" ".join(words[start:end]) for start in range(len(words))
+            for end in range(start + 1, len(words) + 1)}
+
+
+class _ResolutionCatalogue:
+    """Catalogue-side candidate index; the shared parser still decides identity.
+
+    Keep global fuzzy winners and complete sourced target memberships, rather
+    than treating a literal prefix shortlist as the whole catalogue. Ordering of
+    selected products is the original feed ordering, including tied candidates.
+    """
+
+    def __init__(self, products, rows):
+        self.products = products
+        self.positions = {p.product_key: i for i, p in enumerate(products)}
+        self.forms = {}
+        self.words = {}
+        self.fuzzy = {}
+        self.anchors = set()
+        vendors = {}
+        for product in products:
+            key = product.product_key
+            for word in normalize(product.name).split():
+                self.words.setdefault(word, set()).add(key)
+            for phrase in (product.name, product.vendor):
+                if phrase:
+                    self.fuzzy.setdefault(normalize(phrase), set()).add(key)
+            for phrase in (product.name, product.vendor, *_vendor_forms(product)):
+                if not phrase:
+                    continue
+                text = normalize(phrase)
+                for form in (text, compact(text), lemmas(text), transliterate(text)):
+                    self.forms.setdefault(form, set()).add(key)
+            if product.vendor:
+                vendors.setdefault(product.vendor, key)
+        definitions = {}
+        for row in rows:
+            if row['target'].startswith('category:') and 'product_type' in row:
+                old = definitions.get(row['target'])
+                if old is None or (old.get('vendor') and not row.get('vendor')):
+                    definitions[row['target']] = row
+        self.rows = []
+        for row in _english_category_terms(rows, definitions):
+            keys = set()
+            for entity in _resolve(row, products, definitions):
+                keys.update(entity.get('product_keys', []))
+                if entity.get('product_key'):
+                    keys.add(entity['product_key'])
+                if entity.get('vendor') in vendors:
+                    keys.add(vendors[entity['vendor']])
+            source = normalize(row['source'])
+            self.rows.append((source, keys))
+            if row['type'] in {'alias', 'slang'}:
+                self.fuzzy.setdefault(source, set()).update(keys)
+            if not row['target'].startswith('category:'):
+                # Family availability/qualification is global evidence even when
+                # a different spelling of its source was typed.
+                self.anchors.update(keys)
+
+    def select(self, query):
+        forms = {normalize(query)}
+        for direction in ('ru_to_en', 'en_to_ru'):
+            forms.add(normalize(correct_layout(query, direction)))
+        forms.update(transliterate(form) for form in tuple(forms))
+        keys = set(self.anchors)
+        for form in forms:
+            for view in (form, lemmas(form), transliterate(form)):
+                for span in _spans(view):
+                    keys.update(self.forms.get(span, ()))
+                    keys.update(self.forms.get(compact(span), ()))
+            identity = _identity(_entity_text(form))
+            # The parser also recognizes whole requested identities inside a
+            # longer catalogue title and historical SKU years. A word intersection
+            # retains those names even when no complete title occurs in the query.
+            words = identity.split()
+            if words:
+                members = [self.words.get(word, set()) for word in words]
+                keys.update(set.intersection(*members))
+            if len(identity) >= 5 and any(c.isalpha() for c in identity):
+                matches = process.extract(identity, self.fuzzy.keys(), scorer=fuzz.ratio,
+                                          score_cutoff=84, limit=3)
+                for phrase, score, _ in matches:
+                    if matches[0][1] - score <= 3:
+                        keys.update(self.fuzzy[phrase])
+            for source, members in self.rows:
+                if _match(_entity_text(form), source) or _family_suffix(form, source):
+                    keys.update(members)
+        return [self.products[i] for i in sorted(self.positions[key] for key in keys)]
+
+
 class _Vocabulary:
     def __init__(self, products, directory):
         self.products = products  # Retain identity for the lifetime of the cache key.
         self.by_key = {p.product_key: p for p in products}
         self.entries: dict[str, list[dict]] = {}
         self.resolutions: OrderedDict = OrderedDict()
+        self.fuzzy_prefixes = {}
+        self.fuzzy_lengths = {}
         vendors: dict[str, list[str]] = {}
         for p in products:
             self.add(p.name, [p.product_key], "exact", 0)
@@ -50,7 +155,9 @@ class _Vocabulary:
                 vendors.setdefault(p.vendor, []).append(p.product_key)
         for vendor, keys in vendors.items():
             self.add(vendor, keys, "exact", 2)
-        for row in load_knowledge(directory):
+        rows = load_knowledge(directory)
+        self.resolution_catalogue = _ResolutionCatalogue(products, rows)
+        for row in rows:
             if row["type"] not in {"alias", "slang", "former_name", "successor"}:
                 continue
             resolved = understand(row["source"], products, directory)
@@ -92,6 +199,16 @@ class _Vocabulary:
                 # to fuzzy EPP candidates and be misrepresented as a spelling error.
                 self.entries.setdefault(compact(row["source"]), [])
         self.terms = sorted(self.entries)
+        # Prefixes of every word after the first: «Бэкап» finds «Кибер Бэкап».
+        inner: dict[str, list[str]] = {}
+        for p in products:
+            words = normalize(p.name).split()
+            for start in range(1, len(words)):
+                keys = inner.setdefault("".join(words[start:]), [])
+                if not keys or keys[-1] != p.product_key:
+                    keys.append(p.product_key)
+        self.inner = inner
+        self.inner_terms = sorted(inner)
         # Keep category completion independent: adding a category must not change
         # product/query matching, fuzzy precedence or semantic category scoping.
         self.leaves: dict[str, list[dict]] = {}
@@ -144,26 +261,53 @@ class _Vocabulary:
             bisect_left(terms, text) : bisect_left(terms, text + chr(0x10FFFF))
         ]
 
+    def inner_entries(self, text):
+        keys = []
+        if len(text) < 3:  # One or two letters are too ambiguous to match mid-name.
+            return []
+        for term in self.prefix(text, self.inner_terms):
+            keys.extend(k for k in self.inner[term] if k not in keys)
+        return [
+            {"query": self.by_key[key].name, "keys": [key], "mechanism": "exact",
+             "priority": 4, "sources": [], "category": None}
+            for key in keys
+        ]
+
     def fuzzy(self, text, terms=None):
         if len(text) < 4 or not text.isalpha():
             return []
+        terms = self.terms if terms is None else terms
+        if id(terms) not in self.fuzzy_lengths:
+            self.fuzzy_lengths[id(terms)] = (terms, max(map(len, terms), default=0))
+        if len(text) > self.fuzzy_lengths[id(terms)][1]:
+            return []
         threshold = 1 if len(text) < 9 else 2
-        matches = []
-        for term in self.terms if terms is None else terms:
-            if len(term) < len(text):
-                continue
-            distance = min(
-                OSA.distance(text, term[:length], score_cutoff=threshold)
-                for length in range(max(1, len(text) - threshold), len(text) + threshold + 1)
-            )
-            if distance <= threshold:
-                matches.append((distance, term))
-        return [term for _, term in sorted(matches)[:24]]
+        matches = {}
+        for length in range(max(1, len(text) - threshold), len(text) + threshold + 1):
+            key = (id(terms), length)
+            if key not in self.fuzzy_prefixes:
+                prefixes = {}
+                for term in terms:
+                    prefixes.setdefault(term[:length], []).append(term)
+                # Retain the terms reference alongside its identity cache key.
+                self.fuzzy_prefixes[key] = (terms, prefixes)
+            _, prefixes = self.fuzzy_prefixes[key]
+            # Batch scoring uses the same OSA distance/cutoff as the original
+            # scan. Catalogue prefixes are reused across unrelated new inputs;
+            # no query answers or measured query strings are prefilled.
+            for prefix, distance, _ in process.extract_iter(
+                text, prefixes.keys(), scorer=OSA.distance, score_cutoff=threshold
+            ):
+                for term in prefixes[prefix]:
+                    if len(term) >= len(text):
+                        matches[term] = min(matches.get(term, threshold + 1), distance)
+        return [term for term in sorted(matches, key=lambda term: (matches[term], term))[:24]]
 
     def resolve(self, query, directory):
         """Cache complete identity evidence within this catalogue/knowledge snapshot."""
         if query not in self.resolutions:
-            self.resolutions[query] = understand(query, self.products, directory)
+            candidates = self.resolution_catalogue.select(query)
+            self.resolutions[query] = understand(query, candidates, directory)
             if len(self.resolutions) > 256:
                 self.resolutions.popitem(last=False)
         self.resolutions.move_to_end(query)
@@ -214,13 +358,29 @@ def _resolved_entries(query, resolved, vocab):
     return entries
 
 
+def _layout_word(query, direction):
+    """Keyboard-layout conversion, or None when it does not read as a word.
+
+    «бэк» becomes «,'r», because the letters б and э land on punctuation keys.
+    Typed punctuation may stay.
+    """
+    raw = correct_layout(query, direction)
+    plausible = all(
+        after.isalpha()
+        for before, after in zip(query.casefold(), raw, strict=True)
+        if before.isalpha()
+    )
+    return raw if plausible and compact(raw) else None
+
+
 def _leaf_categories(query, vocab, *, allow_typo=True, with_mechanism=False):
     text = compact(query)
     terms = vocab.prefix(text, vocab.leaf_terms)
     mechanism = "exact"
     if not terms:
         for direction in ("ru_to_en", "en_to_ru"):
-            terms = vocab.prefix(compact(correct_layout(query, direction)), vocab.leaf_terms)
+            raw = _layout_word(query, direction)
+            terms = vocab.prefix(compact(raw), vocab.leaf_terms) if raw else []
             if terms:
                 mechanism = "layout"
                 break
@@ -284,23 +444,40 @@ def suggest(
     # A longer transliteration never makes a short input scope.
     scope_length = len(text)
     scope_text = normalize(query)
-    if not terms:
+    inner = [] if terms else vocab.inner_entries(text)
+    if not terms and not inner:
+        # The е/э spelling variants stay in the own script, so they come first.
+        for variant in (compact(text.replace("э", "е")), compact(text.replace("е", "э"))):
+            if variant != text:
+                terms, inner = vocab.prefix(variant), vocab.inner_entries(variant)
+                if terms or inner:
+                    correction = "normalization"
+                    break
+    if not terms and not inner:
         for direction in ("ru_to_en", "en_to_ru"):
-            corrected = compact(correct_layout(query, direction))
+            raw = _layout_word(query, direction)
+            if raw is None:
+                continue
+            corrected = compact(raw)
             terms = vocab.prefix(corrected)
             if terms:
                 correction = "layout"
                 scope_length = min(scope_length, len(corrected))
-                scope_text = normalize(correct_layout(query, direction))
+                scope_text = normalize(raw)
                 break
-    if not terms:
-        transformed = compact(transliterate(query))
-        terms = vocab.prefix(transformed) if transformed != text else []
-        correction = "translit" if terms else None
-        if terms:
-            scope_length = min(scope_length, len(transformed))
-            scope_text = normalize(transliterate(query))
-    entries = [entry for term in terms for entry in vocab.entries[term]]
+    if not terms and not inner:
+        # «линукс» → linux; «кс» is the usual spelling of the Latin x.
+        for variant in (
+            compact(transliterate(text)), compact(transliterate(text.replace("кс", "x")))
+        ):
+            if variant != text:
+                terms, inner = vocab.prefix(variant), vocab.inner_entries(variant)
+                if terms or inner:
+                    correction = "translit"
+                    scope_length = min(scope_length, len(variant))
+                    scope_text = normalize(transliterate(query))
+                    break
+    entries = [entry for term in terms for entry in vocab.entries[term]] + inner
     leaves = _leaf_categories(query, vocab, allow_typo=not entries, with_mechanism=True)
     direct_leaves = [category for category in leaves if category["mechanism"] != "typo"]
     constraints = _constraints(normalize(query))

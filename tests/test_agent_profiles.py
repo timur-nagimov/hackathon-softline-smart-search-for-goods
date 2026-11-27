@@ -354,16 +354,23 @@ def test_gov_vendor_preferences_work_for_security_and_backup_without_certificati
     result = profile_bias(cards, "gov")
     preferred = [c for c in result if "vendor каталога" in c.get("profile_reason", "")]
     assert preferred
+    uncertified = 0
     for card in preferred:
         assert card["relevant"] is True
         assert card["vendor"] in {"Лаборатория Касперского", "Доктор Веб", "Киберпротект"}
         assert "не подразумеваются" in card["profile_reason"]
         selected = next(v for v in card["variants"] if v["sku"] == card["selected_sku"])
-        assert not any(
+        if any(
             p["name"] in {"Номер записи в реестре отечественного ПО", "Сертификаты и стандарты"}
             for p in selected["params"]
-        )
+        ):
+            # A business edition can carry its own certificate (KES для бизнеса, SKU 4844):
+            # that claim must cite the selected SKU, never the vendor preference.
+            assert "SKU каталога" in card["profile_reason"]
+            continue
+        uncertified += 1
         assert "SKU каталога" not in card["profile_reason"]
+    assert uncertified
 
 
 @pytest.mark.parametrize(

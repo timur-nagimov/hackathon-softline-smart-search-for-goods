@@ -99,9 +99,15 @@ def test_a1_real_catalogue_search_excludes_russian_kaspersky_vendor(tools):
     assert {i["vendor"] for i in items if i["product_key"] in kaspersky} == {
         "Лаборатория Касперского"
     }
+    # A partner's product on the Kaspersky engine names that brand in its title only.
+    powered = next(i for i in items if i["product_key"] == "group:34031")
+    assert not vendor_matches(powered["vendor"], "Kaspersky")
+    assert "powered by Kaspersky" in powered["title"]
     record = TaskRecord("антивирус кроме Касперского", "category", vendors_exclude=["Kaspersky"])
     cards, rejected = verify(record, items)
-    assert {r.product_key for r in rejected if r.reason_code == "excluded_vendor"} == kaspersky
+    assert {r.product_key for r in rejected if r.reason_code == "excluded_vendor"} == (
+        kaspersky | {"group:34031"}
+    )
     assert 0 < len(cards) <= 4
     assert not {c.product_key for c in cards} & kaspersky
     assert len({c.product_key for c in cards}) == len(cards)

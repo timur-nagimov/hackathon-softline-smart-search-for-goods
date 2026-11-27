@@ -117,6 +117,9 @@ freeze manifests and the independent snapshot remain in ignored
 | Both frozen manifests | `a7f52723af51e60e6ed59254beb463863c9dcd2ceaf92f58999be197479eaacf` |
 | `independent-cleanup.json` | `9b76c8010ccd026b50882821771cc15639aa869b8ebf6b4a4d7faff12f63c224` |
 
-Author validation is complete. Publication remains held for actual Claude
-T-1429/account review, this task's runtime-verified other-vendor review and new
-native placement. No submission, native push or main check was triggered.
+At that checkpoint, author validation was complete and publication was held for
+additional review and placement. No submission, native push or main check was
+triggered in that attempt. Lead reset #5424 and task message #5434 subsequently
+waived those holds. The current task contract requires merging current
+`origin/main`, running plain `bash scripts/check.sh` once, and submitting through
+agflow; the hub performs review and merge.

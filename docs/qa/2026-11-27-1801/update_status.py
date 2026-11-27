@@ -159,6 +159,32 @@ overrides = {
     ),
 }
 
+metrics = json.loads((HERE / "full-metrics.json").read_text())
+datasets = metrics["quality"]["datasets"]
+test = datasets["v1"]["splits"]["test"]["systems"]["engine"]["aggregate"]
+challenge = datasets["challenge"]["splits"]["test"]["systems"]["engine"]["aggregate"]
+quality_note = (
+    f"L: fresh full v1/test Hit@1={test['hit_at_1']:.6f}, "
+    f"Recall@4={test['recall_at_4']:.6f}, intent={test['intent_accuracy']:.6f}, "
+    f"empty={test['empty_rate']:.6f}, >=4={test['four_card_rate']:.6f}."
+)
+overrides["AC-9"] = (
+    "missing",
+    quality_note + " Website superiority remains unproven in the default evaluator "
+    "(T-1155/T-1398), despite the API site toggle now being wired.",
+)
+overrides["AC-14"] = (
+    "working" if min(test["hit_at_1"], test["recall_at_4"]) >= 0.95 else "broken",
+    quality_note,
+)
+overrides["AC-15"] = (
+    "working" if challenge["intent_accuracy"] >= 0.9 else "broken",
+    f"L: fresh challenge/test intent={challenge['intent_accuracy']:.6f}; target 0.90. "
+    "Frozen challenge data unchanged; remaining improvements are T-1626.",
+)
+bench = json.loads((HERE / "full-bench.json").read_text())
+suggest_p95 = bench["suggest"]["p95_ms"]
+
 rows = []
 for requirement, previous_status in inventory:
     group = next((key for key in evidence if requirement.startswith(key)), None)
@@ -272,6 +298,19 @@ for requirement, previous_status in inventory:
         detail = (
             "A/R: in-memory agent economics works, but persistent demo-event input for "
             "business agents is not wired by default (T-1221/T-1613). Audit logs are mock."
+        )
+    elif requirement.startswith("F5 in-process"):
+        status = "working" if suggest_p95 < 50 else "broken"
+        detail = (
+            f"L: warm full-index suggestion p95={suggest_p95:.3f}ms; target <50ms. "
+            "Cold loading/import/first call excluded. T-1564 owns category-inclusive timing."
+        )
+    elif requirement.startswith("§4 required offline canonical"):
+        status = "broken"
+        detail = (
+            "C: Ruff passed; 9670 passed / 4 failed / 3 warnings, 626.60s. "
+            "All four unchanged Notion deployment tests are owned by T-1702. "
+            "Task now depends on T-1702; final green check must follow its merge."
         )
     rows.append((requirement, status, detail))
 

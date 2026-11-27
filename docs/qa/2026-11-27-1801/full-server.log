@@ -86,3 +86,114 @@ INFO:     127.0.0.1:49930 - "GET /search?q=%D0%BE%D1%84%D0%B8%D1%81+%D0%BD%D0%B0
 INFO:     127.0.0.1:49930 - "GET /search?q=%D0%BD%D1%83%D0%B6%D0%B5%D0%BD+%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%83%D1%81+%D0%B4%D0%BB%D1%8F+10+%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BE%D0%B2+%D0%BD%D0%B0+Astra&mode=smart HTTP/1.1" 200 OK
 INFO:     127.0.0.1:49930 - "GET /search?q=%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%B8%D1%82%D1%8C+10+%D0%9F%D0%9A+%D0%BD%D0%B0+Astra&mode=smart HTTP/1.1" 200 OK
 INFO:     127.0.0.1:49930 - "GET /search?q=%D0%9C%D0%BE%D0%B9%D0%9E%D1%84%D0%B8%D1%81+%D0%B8%D0%BB%D0%B8+%D0%A07-%D0%9E%D1%84%D0%B8%D1%81&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%83%D1%81%2C+%D0%BD%D0%B5+%D0%BA%D0%B0%D1%81%D0%BF%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B9&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%D0%BE%D1%84%D0%B8%D1%81+%D0%BD%D0%B5+microsoft&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%D1%83%D0%B4%D0%B0%D0%BB%D1%91%D0%BD%D0%BD%D1%8B%D0%B9+%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF+%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BE+teamviewer&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=abbyy+finereader&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=teamviewer&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%D0%BC%D0%B5%D0%B6%D1%81%D0%B5%D1%82%D0%B5%D0%B2%D0%BE%D0%B9+%D1%8D%D0%BA%D1%80%D0%B0%D0%BD+%D0%B4%D0%BB%D1%8F+%D1%84%D0%B8%D0%BB%D0%B8%D0%B0%D0%BB%D0%B0&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=vpn+%D0%BD%D0%B0+20+%D1%81%D0%BE%D1%82%D1%80%D1%83%D0%B4%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%D0%BE%D1%84%D0%B8%D1%81+%D0%B4%D0%BB%D1%8F+%D0%9D%D0%9A%D0%9E+%D0%BD%D0%B0+5+%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D0%B5%D0%B9&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%D0%B7%D0%B0%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D0%B9+%D0%B0%D0%BA%D0%BA%D1%83%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80+%D0%B4%D0%BB%D1%8F+%D0%BD%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA%D0%B0&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%D0%BF%D0%BE%D1%87%D1%82%D0%B0+%D0%B4%D0%BB%D1%8F+25+%D1%81%D0%BE%D1%82%D1%80%D1%83%D0%B4%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%D1%80%D0%B5%D0%B7%D0%B5%D1%80%D0%B2%D0%BD%D0%BE%D0%B5+%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B1%D0%B5%D0%B7+%D0%BE%D0%B1%D0%BB%D0%B0%D0%BA%D0%B0&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%B0+%D1%80%D0%B0%D0%B1%D0%BE%D1%87%D0%B8%D1%85+%D0%BC%D0%B5%D1%81%D1%82+%D0%BA%D1%80%D0%BE%D0%BC%D0%B5+Dr.Web+%D0%BD%D0%B0+Linux&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%D0%BE%D1%84%D0%B8%D1%81+%D0%B4%D0%BB%D1%8F+%D0%BD%D0%B5%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%BE%D0%B9+%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D0%B8+%D0%BD%D0%B0+7+%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D0%B5%D0%B9&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80+%D1%81+%D0%B4%D0%B2%D1%83%D0%BC%D1%8F+%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%BE%D1%80%D0%B0%D0%BC%D0%B8&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=windows+10+enterprise+%D0%BD%D0%B0+12+%D0%BC%D0%B5%D1%81%D1%8F%D1%86%D0%B5%D0%B2&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%D1%80%D0%B5%D0%B7%D0%B5%D1%80%D0%B2%D0%BD%D0%BE%D0%B5+%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5+%D0%B4%D0%BB%D1%8F+linux&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F+%D0%BF%D0%BE%D0%B4%D0%BF%D0%B8%D1%81%D1%8C+%D0%B4%D0%BB%D1%8F+%D0%98%D0%9F&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80+%D0%B4%D0%BE+300000+%D1%80%D1%83%D0%B1%D0%BB%D0%B5%D0%B9&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%D0%BD%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA+lenovo&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%D0%BA%D0%BE%D0%BC%D0%BC%D1%83%D1%82%D0%B0%D1%82%D0%BE%D1%80+24+%D0%BF%D0%BE%D1%80%D1%82%D0%B0&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=windows+10+pro&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%D0%A07+%D0%BE%D1%84%D0%B8%D1%81+%D0%B4%D0%BB%D1%8F+30+%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D0%B5%D0%B9+%D0%BD%D0%B0+%D0%B3%D0%BE%D0%B4&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%9F%D1%80%D0%BE+CSP+5.0+%D0%B4%D0%BB%D1%8F+macOS&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%83%D1%81+%D0%B1%D0%B5%D0%B7+%D0%BF%D1%80%D0%BE%D0%B4%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=RuDesktop&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=office+2024+%D0%BD%D0%B0+Mac&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%D0%9C%D0%A2%D0%A1+%D0%9B%D0%B8%D0%BD%D0%BA+%D0%92%D0%B5%D0%B1%D0%B8%D0%BD%D0%B0%D1%80%D1%8B&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=qqzz+nonproduct+987&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%D1%80%D0%B5%D1%86%D0%B5%D0%BF%D1%82+%D1%82%D0%BE%D1%80%D1%82%D0%B0&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=qwertyzxcv&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=12345&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%21%21%21&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%27+OR+1%3D1+--&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%F0%9F%99%82+%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%83%D1%81&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=kasperski&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=laptop&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=Astra+Linux&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%D0%BA%D0%B0%D1%81%D0%BF%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B9&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%D0%B0&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=astra+linux&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=kaspersky+small+office+security+10+%D0%BF%D0%BA+%D0%BD%D0%B0+2+%D0%B3%D0%BE%D0%B4%D0%B0&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /variant-badges?product_key=group%3A3761&sku=503656&q=kaspersky+small+office+security+10+%D0%BF%D0%BA+%D0%BD%D0%B0+2+%D0%B3%D0%BE%D0%B4%D0%B0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=kaspersky+small+office+security+10+%D0%BF%D0%BA+%D0%BD%D0%B0+2+%D0%B3%D0%BE%D0%B4%D0%B0&mode=site HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80&mode=site HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%D0%B0%D1%81%D1%82%D1%80%D0%B0+%D0%BB%D0%B8%D0%BD%D1%83%D0%BA%D1%81&mode=site HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%D0%B0%D1%81%D1%82%D1%80%D0%B0+%D0%BB%D0%B8%D0%BD%D1%83%D0%BA%D1%81&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /suggest?q=%D0%B0%D1%81%D1%82 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /suggest?q=%D1%84%D1%8B%D0%B5%D0%BA HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /suggest?q=%D0%BA%D0%B0%D1%81%D0%BF%D0%B5%D1%80 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /suggest?q=%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%BF HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /suggest?q=%D0%BC%D0%B4%D0%B0%D0%B5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /suggest?q=%D1%81%D0%B5%D1%80%D0%B2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /suggest?q=%D0%B0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /suggest?q=zzzzqq HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /suggest?q=%D0%A4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /suggest?q=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /suggest?q=ms HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /suggest?q=%D0%BA%D0%B0%D1%81%D0%BF%D0%B5%D1%80 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%BD%D0%B5%D1%82+%D0%B8+%D0%A1%D0%B5%D1%82%D1%8C&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /suggest?q=%D0%B0%D1%81%D1%82%D1%80 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /suggest?q=%D0%B0%D0%BD%D1%82%D0%B8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%D0%90%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%83%D1%81%D1%8B+%D0%B4%D0%BB%D1%8F+%D0%B4%D0%BE%D0%BC%D0%B0&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=astra+linux&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /suggest?q=%D0%BA%D1%80%D0%B8%D0%BF%D1%82 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /search?q=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80&mode=smart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50717 - "GET /search?q=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%83%D1%81 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50717 - "GET /search?q=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%83%D1%81&context=smallwindowsbusiness HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50717 - "GET /search?q=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%83%D1%81&context=linuxprocurement HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50717 - "GET /search?q=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%83%D1%81&context=manageddevices HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50717 - "GET /search?q=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%83%D1%81+%D0%BD%D0%B0+Linux+%D0%BD%D0%B0+25+%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D0%B5%D0%B9&context=smallwindowsbusiness HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50717 - "GET /search?q=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%83%D1%81&context= HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50717 - "GET /search?q=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%83%D1%81&context=unknown-profile HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50717 - "GET /search HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50717 - "GET /search?q= HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50717 - "GET /search?q=%20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50717 - "GET /search?q=a&mode=bogus HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:50717 - "GET /search?q=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:50717 - "GET /search?q=%01 HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:50717 - "GET /suggest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50717 - "GET /suggest?q= HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50717 - "GET /suggest?q=%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F%D1%8F HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:50717 - "GET /variant-badges HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:50717 - "GET /variant-badges?product_key=nope&sku=nope HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50717 - "GET /agent HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50717 - "GET /agent?q=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50717 - "GET /analytics HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50717 - "GET /agent/business HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:50717 - "GET /agent/business/report HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:50717 - "GET /business HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50717 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50717 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50717 - "GET /app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50717 - "GET /style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50717 - "GET /index.html HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50717 - "GET /../pyproject.toml HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50717 - "GET /nonexistent HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50798 - "GET /agent HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50798 - "GET /agent/assets/agent.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50799 - "GET /agent/assets/agent.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50798 - "GET /agent/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50799 - "GET /agent/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50799 - "GET /agent/business HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:50799 - "GET /search?q=a&mode=bogus HTTP/1.1" 422 Unprocessable Content
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [4326]

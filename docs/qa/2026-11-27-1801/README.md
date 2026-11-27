@@ -58,3 +58,17 @@ are not full-catalogue quality or speed measurements.
 The current requirement decisions and outstanding defects are in
 [docs/STATUS.md](../../STATUS.md). Historical audit folders remain historical;
 their measurements are not relabelled as this audit's measurements.
+
+The first full walk used Chromium's single-process sandbox workaround. Its driver
+exited after 49 screens, leaving the Python transport waiting. A fresh normal
+Chromium browser rendered Office 2019 successfully (office2019 diagnostic files).
+The interrupted partial screens/logs are retained in `interrupted-single-process/`;
+`cleanup.json` verifies its temporary server port closed after explicit cleanup.
+The complete replacement walk uses normal Chromium processes outside the macOS
+sandbox, where process communication is permitted. It is the complete current walk.
+
+`check-main.log`: Ruff passed; 9,670 tests passed, four existing Notion deployment
+tests failed, three upstream warnings, 626.60 seconds. All failures are T-1702.
+The task now depends on T-1702. After committing the completed audit, the required
+next step is to declare blocked pending that merge, then resume, merge main,
+recheck affected flows/rows, run the full check and submit.

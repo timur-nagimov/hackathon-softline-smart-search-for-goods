@@ -1,0 +1,1 @@
+{'requirements': 96, 'statuses': {'working': 63, 'broken': 17, 'missing': 16}, 'screenshots': 215, 'nonempty_searches': 144, 'all_official_checks_pass': True, 'all_demo_servers_reaped': True, 'authored_paths_owned': True, 'tracked_changed_paths': 274, 'canonical_check': 'not run; waiting on T-1443 per lead#5525'}

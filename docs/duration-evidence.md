@@ -113,6 +113,27 @@ A1 is covered by compact RU/EN exclusions, repeated/title vetoes and ordinary
 integer month/year controls. A2 is covered by repeated-field order/nonmutation,
 unknown/fractional/compound forms, perpetual negation, quantifiers and title
 fallback. These establish helper behavior only. T-1415 still owns integration and
-actual selected-SKU/API evidence. Publication remains held for actual Claude
-T-1429/account review, this task's actual other-vendor review and a new native
-validation placement; this author pass does not authorize submission.
+actual selected-SKU/API evidence. At this historical checkpoint, publication was
+held for actual Claude T-1429/account review, this task's actual other-vendor
+review and a new native validation placement. Standing rule #5424 and the updated
+task contract subsequently waived those gates.
+
+## Resumed validation and submission, 2026-11-27
+
+Attempt `T-1414-e2-a4` fetched origin and merged `origin/main`; main remained at
+`b48db3049e34558dcd76aeeca7901a9d6ebcee9e` and Git reported already up to date.
+The whole three-file task diff was reviewed against the contract and passed
+`git diff --check`.
+
+One unfiltered `bash scripts/check.sh` on clean HEAD
+`fb823f023efca8ba4cce1ec78d20772668515f3e` exited 0: Ruff passed and **5,392 tests
+passed in 662.60 seconds**, including all 123 duration regressions. The only
+warning was the existing Starlette/httpx TestClient deprecation warning. Source,
+tests and all tracked files remained unchanged during the check; this final
+documentation update records the result.
+
+A1 verifies explicit RU/EN exclusions and ordinary positive integer month/year
+controls. A2 verifies repeated fields in either order without mutation,
+fractional/unknown/compound evidence, positive and negative perpetual terms,
+quantifiers and title fallback/veto behavior. Production selected-SKU integration
+and its API/catalogue evidence remain T-1415's responsibility.

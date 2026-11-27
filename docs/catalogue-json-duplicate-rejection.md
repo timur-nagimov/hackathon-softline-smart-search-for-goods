@@ -38,7 +38,7 @@ controls cover all three money fields, ordinary decimals/exponents, exact large
 integers, nulls and precision/range rejection. A callback counter checks that
 the existing decoder performs one parse.
 
-## Bounded branch evidence
+## Prior attempt: bounded branch evidence
 
 Actual host: `10.211.59.139-vpn.dhcp.yndx.net` (R1002), existing Python 3.14
 environment; main `b48db3049e34558dcd76aeeca7901a9d6ebcee9e` was fetched and
@@ -64,13 +64,80 @@ but **does not establish integrated-main acceptance**. Both runs reported the
 existing Starlette/httpx deprecation warning. Scoped Ruff passed for the owned
 Python files, and `git diff --check` passed.
 
-Retained ignored evidence:
+Ignored evidence retained by the prior attempt (not copied into this checkout):
 
 | File | Result |
 | --- | --- |
 | `data/catalogue-json-duplicate-rejection/baseline.txt` | Original 13-fail/56-pass output |
 | `data/catalogue-json-duplicate-rejection/diagnostic.txt` | Isolated 69-pass output |
 | `data/catalogue-json-duplicate-rejection/source_json.py` | Exact read-only prerequisite helper |
+
+## Unchanged independent audit replay
+
+The newly authorized single T-1400 replay ran on 2026-11-27 at 06:19:49 UTC,
+on actual host `10.211.59.139-vpn.dhcp.yndx.net`, macOS 26.3.1 arm64, existing
+Python 3.14.7 and uv 0.13.10. Application HEAD was
+`18ce7fd0caf46b6c5bfb59fd29964f9eeacb2635`; local `origin/main` remained
+`b48db3049e34558dcd76aeeca7901a9d6ebcee9e`. This was a diagnostic source replay,
+not canonical admission or reviewed-main acceptance. The prior 69-case suite
+was not repeated. T-1400's original **14 failed / 12 passed** baseline remains
+unchanged.
+
+Original Git commit `4112f9d65c724fbf33a3264f4bac35adac29fbd4` supplied:
+
+| Immutable file | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `tests/test_json_duplicate_source_members.py` | 8058 | `123de036388692b856aa2777711664b887e4adf615bbffee70ce6aa15806d62e` |
+| `docs/qa/json_duplicate_source_members/manifest.json` | 3993 | `d853ff5065b165a8499f1976c9b4892bd0212637dc76ccf746fee476507da403` |
+
+All eleven raw input sizes and hashes matched that immutable manifest. These
+files were copied byte-for-byte into the owned ignored
+`data/catalogue-json-duplicate-check/` with the same tests/docs layout, then made
+read-only. The oracle's `__file__` resolution and every assertion stayed intact.
+Custody was acknowledged to the lead and T-1400 before execution (#5141/#5142).
+
+The exact 943-byte helper from Git `697e7ea2db7c194e3dad2fb848289c28c5551eba`,
+with the independently pinned SHA-256 `1814832b29a4a6ae95dbab54785cd4ea9872edc199c0410e51fd4260c01693b9`,
+was supplied from ignored `overlay/source_json.py`. An ignored `sitecustomize.py`
+loaded only this missing module through `importlib`; inherited `PYTHONPATH`
+supplied the same original helper to the inspector subprocess. Runtime records
+confirm both parent and child helper paths/hashes. All other application modules
+resolved to this checkout's real `src/search/` files. No tracked helper, oracle,
+historical observations or logs were written. No `--record` was used.
+
+The one-shot harness called `pytest.main` once, with `-q`, the mirrored original
+test path, `--tb=short` and `-p no:cacheprovider`; project configuration also added
+`-ra`. It captured the oracle's existing `observed` fixture without replacing it:
+
+```bash
+PYTHONPATH="$PWD/data/catalogue-json-duplicate-check/overlay:$PWD/src" PYTHONDONTWRITEBYTECODE=1 uv run --offline --no-sync python data/catalogue-json-duplicate-check/run_replay.py
+```
+
+Result: **26 passed, one existing Starlette/httpx deprecation warning, 2.62 seconds,
+exit 0**. Actual loader and API startup rejected all seven conflicts, same-value
+duplicates and nested metadata duplicates with `Duplicate JSON field`. Inspector
+rejection remained consistent. Both unique controls returned HTTP 200 for search,
+suggest and selection, HTTP 404 for the earlier SKU, selected `SYN-LAST`, and
+reported `version: match`; unique arbitrary metadata survived. The real inspector
+CLI exited 1 on the stock conflict with no stdout or traceback, preserving source
+bytes and the previous report.
+
+Before/after snapshots contain exact sizes and SHA-256 for all tracked application,
+knowledge and web files, project/lock files, original oracle/manifest/inputs,
+helper and harness. Their file mappings were identical; aggregate SHA-256:
+`347b2f665b78e18dd47e6e84e80afd58f113e8f167a0b1caa4926231abc7abea`.
+In particular the real monetary decoder was 2767 bytes, SHA-256
+`322735c96c14fa17cec505085a9484911204f343898da39af5c914db8d4f7a7d`.
+
+Retained evidence under the owned ignored `data/catalogue-json-duplicate-check/`:
+
+| File | SHA-256 |
+| --- | --- |
+| `before.json` | `21ff488ab31862f71bd03ea4af2bc11c052f8ad312a3ac4dd87471de968d0da8` |
+| `after.json` | `7de8a72ffcd34e56682fb8cf0bcca68b37f9f0a972acb560a7796c54fe1b8bb8` |
+| `replay.txt` | `409d9a9c0d717c04cbdc3ca095d0c6c8a8ec87e7a09c2607b3b9f6adff6536fb` |
+| `public-outcomes.json` | `1f8a967cc051e2fca108e9c2322cf2b912cfa3ff5502c6dbffe072ed513e51e1` |
+| `runtime-imports.jsonl` | `5be07411501c0e1d017e652ee3af489e56a3b407b40b29175b5b42aedb4286c9` |
 
 ## Required continuation
 
@@ -89,13 +156,14 @@ Obtain actual-runner admission before `bash scripts/check.sh`. No install,
 full-feed, DEV/evaluation, benchmark, full-suite, server, submit, push or native
 publication was performed in this bounded phase.
 
-evidence A1: diagnostic 69-test run rejects all seven pinned source conflicts at
-the real loader and file-backed API startup, with inspector rejection consistent;
+evidence A1: unchanged original 26-case diagnostic passes all seven conflicts
+through the real loader, file-backed API startup and inspector, confirming the
+prior 69-test result; integrated reviewed-main proof remains unverified.
+
+evidence A2: original 26-case diagnostic passes unique/equal/nested/escaped source
+controls, public values, input preservation and real CLI retained-output checks.
+Prior 69-case monetary/reversed/JSON/HTML controls remain recorded without repeat;
 integrated reviewed-main proof remains unverified.
 
-evidence A2: the same diagnostic passes pinned unique/duplicate metadata controls,
-novel reversed/escaped/nested cases, monetary semantics, read-only source and
-retained-output checks; integrated reviewed-main proof remains unverified.
-
-gap: prerequisite reviewed merges and unchanged independent T-1400 audit replay.
+gap: prerequisite reviewed merges and integrated unchanged T-1400 replay on current main.
 gap: actual-runner canonical admission/check, actual other-vendor review and native clearance.

@@ -18,6 +18,14 @@ requested dimension (or `шт`); unknown physical units do not prove capacity.
 Raw decimal, signed and fractional fragments never become integer suffixes.
 Empty, zero and unbounded placeholders do not establish a positive count.
 
+Complete missing-value metadata labels (`не определено`, `не указано`,
+`not specified`, `not defined`, `unknown`, `N/A`, or a dash) under a neutral
+parameter name contribute no assertion. They leave an explicit selected-SKU
+title free to prove or contradict the requested count; alone they remain
+`unknown`. This exemption requires a complete label without a number. Negative
+parameter names, numeric uncertainty, unknown negative syntax and unbounded
+capacity statements still receive the original conservative polarity checks.
+
 Titles and descriptions retain explicit count-first statements and noun-first
 ranges, including punctuation between the characteristic and its range.
 Original inflected title units and the combined `ПК, мобильных устройств,
@@ -52,12 +60,39 @@ T-1416 adds only this helper, its synthetic tests and this document. T-1417 owns
 integration into the shared ranking/SKU validator after duration integration.
 No ranking, API, context, parser, models or original catalogue files change here.
 
-Focused validation: `uv run --offline --no-sync pytest -q
+Historical focused validation: `uv run --offline --no-sync pytest -q
 tests/test_capacity_evidence.py` passes 322 cases. The corresponding focused
 ruff check passes. These are synthetic evidence controls, not catalogue,
 retrieval-metric or latency measurements.
 
-## Canonical author check
+## Bounded placeholder repair
+
+The immutable consumer regression in
+`tests/test_rank_term_capacity_evidence.py:111–126` requires the title
+`Synthetic Ledger на 13 пользователей` to prove 13 and conflict with 17 even
+when `Пользователь` or `К-во пользователей до` contains `не определено`.
+The previous helper treated that nonnumeric label as uncertain capacity.
+Complete missing labels now contribute no evidence under neutral field names.
+Adding a number prevents that exemption; `не определено 23 пользователей`
+remains uncertain rather than establishing an exclusion or positive count.
+
+All original 322 helper cases remain unchanged. There are 66 added A3 cases,
+including direct title matches/conflicts for 13/23 users/devices, repeated
+parameter order and nonmutation, placeholder-only and wrong-dimension controls,
+numeric exclusions/uncertainty, negative parameter names and unbounded values.
+The first focused run reported 384 passed / 4 failed: the new numeric Russian
+uncertainty controls exposed the exclusion classification above. After the
+source correction, with every test retained unchanged,
+`uv run --offline --no-sync pytest -q tests/test_capacity_evidence.py` reported
+**388 passed in 0.16s**. Scoped Ruff on the helper and its tests passed.
+
+These focused results establish only the helper behavior. The historical full
+check below predates this repair. Consumer T-1417 must replay its unchanged
+265-case diagnostic and the strict/public-SKU integration controls. Current-main,
+canonical, account/actual-other-vendor review and native/publication gates remain
+outstanding; no full suite, feed, DEV, install or publication ran for this repair.
+
+## Historical canonical author check (before placeholder repair)
 
 After recovering implementation commits
 `58f70fe9064efd689425426c883e071b6fe60256` and

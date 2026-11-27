@@ -35,6 +35,11 @@ _UNCERTAIN = re.compile(
     r"возможно|maybe|perhaps|unsupported\w*|except\w*|исключ\w*|без\w*|"
     r"cannot\w*|can['’]t|doesn['’]t|unconfirmed\w*|unverified\w*|unclear\w*|unavailable\w*)"
 )
+# Complete missing-value labels carry no capacity assertion. Keep this bounded:
+# numeric, unbounded and unsupported forms still require the polarity checks.
+_MISSING_VALUE = re.compile(
+    r"(?:не\s+(?:определен[оаы]?|указан[оаы]?)|not\s+(?:specified|defined)|unknown|n/?a|[-–—])"
+)
 # Punctuation inside an assertion (e.g. 'users; от 7 до 17') is retained.
 _BREAK = re.compile(r"[;\n!?•|()]|[.,](?!\d)|(?<!\w)(?:но|однако|but|however)\b")
 
@@ -66,7 +71,7 @@ def _polarity(text: str) -> str:
     if re.search(
         r"\b(?:maybe|perhaps|unknown|возможно|неизвест\w*|"
         r"not\s+(?:necessarily|sure|known|more|less)|"
-        r"не\s+(?:обязательно|известно|менее|более|исключ\w*)|"
+        r"не\s+(?:обязательно|известно|определен\w*|указан\w*|менее|более|исключ\w*)|"
         r"no\s+(?:more|less))\b", text
     ):
         return "unknown"
@@ -156,6 +161,9 @@ def capacity_status(
         value = (param["value"] or "").casefold().strip()
         unit = (param.get("unit") or "").casefold().strip()
         if unit and not re.fullmatch(rf"(?:{units}|шт)\.?", unit):
+            continue
+        if (_MISSING_VALUE.fullmatch(value.replace("ё", "е"))
+                and _polarity(name) == "positive"):
             continue
         parse_value = _NOT_ONLY.sub(" ", value).strip()
         match = re.fullmatch(value_pattern, parse_value)

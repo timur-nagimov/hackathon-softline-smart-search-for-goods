@@ -235,3 +235,70 @@ def test_a2_punctuation_inside_negative_range_does_not_invent_unknown_evidence(s
     fields = {"description": f"Unsupported users{separator}от 7 до 17", "params": [param("19")]}
     assert capacity_status(13, kind="users", **fields) == "conflict"
     assert capacity_status(19, kind="users", **fields) == "match"
+
+
+@pytest.mark.parametrize("kind,field,noun", [
+    ("users", "Пользователь", "пользователей"),
+    ("users", "К-во пользователей до", "пользователей"),
+    ("devices", "К-во узлов", "устройств"),
+    ("devices", "Devices", "devices"),
+])
+@pytest.mark.parametrize("count", [13, 23])
+def test_a3_missing_metadata_preserves_title_proof_and_parameter_order(kind, field, noun, count):
+    for value in ("не определено", " НЕ ОПРЕДЕЛЁНО ", "не указано", "not specified",
+                  "not defined", "unknown", "N/A", "—", ""):
+        params = [param(value, name=field), param("7–31", kind=kind)]
+        fields = {"title": f"Synthetic Ledger на {count} {noun}", "params": params}
+        original = deepcopy(fields)
+        assert capacity_status(count, kind=kind, title=fields["title"],
+                               params=[params[0]]) == "match"
+        assert capacity_status(count + 4, kind=kind, title=fields["title"],
+                               params=[params[0]]) == "conflict"
+        for ordered in permutations(params):
+            supplied = {**fields, "params": ordered}
+            assert capacity_status(count, kind=kind, **supplied) == "match"
+            assert capacity_status(count + 4, kind=kind, **supplied) == "conflict"
+        assert fields == original
+        # Neither the placeholder nor another dimension can manufacture a count.
+        assert capacity_status(count, kind=kind, params=[params[0]]) == "unknown"
+        assert capacity_status(count, kind=kind, params=[params[0]],
+                               title=f"{count} {'devices' if kind == 'users' else 'users'}"
+                               ) == "unknown"
+
+
+@pytest.mark.parametrize("kind", ["users", "devices"])
+@pytest.mark.parametrize("source", ["params", "title", "description"])
+@pytest.mark.parametrize("value,expected", [
+    ("not 23", "conflict"), ("not 7–31", "conflict"),
+    ("maybe 23", "unknown"), ("unknown23", "unknown"),
+    ("не определено 23", "unknown"), ("not .23", "unknown"),
+    ("not 1/23", "unknown"),
+])
+def test_a3_placeholders_cannot_hide_real_numeric_polarity(kind, source, value, expected):
+    params = [param("не определено", kind=kind)]
+    fields = {"params": params, "title": f"23 {kind}"}
+    if source == "params":
+        params.append(param(value, kind=kind))
+    else:
+        fields[source] = f"{value} {kind}"
+        if source == "title":
+            fields["description"] = f"23 {kind}"
+    for ordered in permutations(params):
+        assert capacity_status(23, kind=kind, **{**fields, "params": ordered}) == expected
+
+
+@pytest.mark.parametrize("kind", ["users", "devices"])
+@pytest.mark.parametrize("value", ["не ограничено", "not supported", "не определено?",
+                                  "unknown capacity", "не определено; not 23"])
+def test_a3_non_placeholder_assertions_still_block_title_confirmation(kind, value):
+    assert capacity_status(23, kind=kind, title=f"23 {kind}", params=[
+        param(value, kind=kind), param("не определено", kind=kind),
+    ]) == "unknown"
+
+
+@pytest.mark.parametrize("kind", ["users", "devices"])
+@pytest.mark.parametrize("value", ["не определено", "unknown", "not specified"])
+def test_a3_missing_values_do_not_erase_negative_parameter_names(kind, value):
+    assert capacity_status(23, kind=kind, title=f"23 {kind}", params=[
+        param(value, name=f"Unsupported {kind}"),
+    ]) == "unknown"

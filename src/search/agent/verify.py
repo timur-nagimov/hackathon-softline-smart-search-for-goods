@@ -61,7 +61,8 @@ _BRAND_REFERENCE = re.compile(r"\b(?:compatible\w*|совместим\w*|integra
 _BRAND_CONTEXT = re.compile(
     r"\b(?:for|для|without|без|compatible\w*|совместим\w*|integration|интеграц\w*)\b"
 )
-_ENGINE = re.compile(r"\bpowered by\b")
+_ENGINE = re.compile(r"\b(?:powered by|на базе)\b")
+_PRODUCER = re.compile(r"(?<!powered )\bby\b")
 # Enough for a relevance judgement within the 3 s budget; SKU lists, scores
 # and sources stay out of the prompt.
 _JUDGE_FIELDS = ("product_key", "title", "vendor", "category", "section", "role_hint", "checks")
@@ -85,28 +86,73 @@ def _offered_titles(item: dict):
                 yield _title(variant)
 
 
+def _brand_prefix(text: str, excluded: list[str]) -> bool:
+    words = text.split()
+    return any(
+        vendor_matches(" ".join(words[:end]), name)
+        for end in range(1, len(words) + 1)
+        for name in excluded
+    )
+
+
+def _attributed_producer(text: str, vendor: str) -> bool:
+    """Corroborate a title's explicit producer against its own catalogue vendor.
+
+    A multiword attribution can omit trailing company words in the vendor field
+    (Paragon Software / Paragon Software Group). This only disambiguates the
+    title; it does not create a vendor alias or grant vendor inclusion.
+    """
+    for marker in _PRODUCER.finditer(text):
+        attribution = _ENGINE.split(text[marker.end() :], maxsplit=1)[0]
+        attribution = _BRAND_CONTEXT.split(attribution, maxsplit=1)[0].strip()
+        if attribution and (
+            vendor_matches(attribution, vendor)
+            or (
+                len(attribution.split()) >= 2
+                and normalize(normalize_vendor(vendor)).startswith(attribution + " ")
+            )
+        ):
+            return True
+    return False
+
+
 def _excluded_brand(item: dict, excluded: list[str]) -> bool:
     """Identify the offered brand/engine, never a mere integration target.
 
-    Only leading names and explicit 'powered by' clauses carry identity here.
+    Only unambiguous leading names and explicit engine clauses carry identity.
     Compare complete token prefixes through the shared sourced alias resolver;
     do not invent vendor equivalences or infer identity from a substring, URL,
     description, or an unselected SKU. This does not certify compatibility.
     """
     for title in _offered_titles(item):
         text = normalize(title)
-        context = _BRAND_CONTEXT.search(text)
-        identity = text[: context.start()].strip() if context else text
-        starts = [0, *(m.end() for m in _ENGINE.finditer(identity))]
-        for start in starts:
-            words = identity[start:].split()
-            for end in range(1, len(words) + 1):
-                # 'Kaspersky-compatible backup' uses the brand as a target,
-                # whereas 'Kaspersky Antivirus for WinGate' names the base.
-                if end == len(words) and context and _BRAND_REFERENCE.match(text, context.start()):
+        for engine in _ENGINE.finditer(text):
+            # An engine inside a referenced product is not necessarily offered.
+            # A known platform clause (for Windows) does not change that role.
+            before = _PRODUCER.split(text[: engine.start()], maxsplit=1)[0]
+            context = _BRAND_CONTEXT.search(before)
+            if context:
+                platform = before[context.end() :].split()
+                if (
+                    context.group() not in {"for", "для"}
+                    or not platform
+                    or not all(_PLATFORM.fullmatch(word) for word in platform)
+                ):
                     continue
-                if any(vendor_matches(" ".join(words[:end]), name) for name in excluded):
-                    return True
+            identity = _BRAND_CONTEXT.split(text[engine.end() :], maxsplit=1)[0]
+            identity = _PRODUCER.split(identity, maxsplit=1)[0]
+            if _brand_prefix(identity, excluded):
+                return True
+        # Compatibility/integration wording can scope an entire multiword
+        # product name, not just its brand. A corroborated explicit producer
+        # also outweighs an ambiguous leading platform/filesystem name.
+        if _BRAND_REFERENCE.search(text) or _attributed_producer(
+            text, str(item.get("vendor") or "")
+        ):
+            continue
+        identity = _BRAND_CONTEXT.split(text, maxsplit=1)[0]
+        if _brand_prefix(identity, excluded):
+            return True
     return False
 
 

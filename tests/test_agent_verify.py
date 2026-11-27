@@ -191,7 +191,9 @@ def test_a2_complete_product_names_can_be_compatibility_targets(title, excluded)
     before = deepcopy(item)
     baseline = verify(TaskRecord("бэкап", "task", constraints=Constraints(os="Linux")), [item])
     result = verify(
-        TaskRecord("бэкап", "task", vendors_exclude=[excluded], constraints=Constraints(os="Linux")),
+        TaskRecord(
+            "бэкап", "task", vendors_exclude=[excluded], constraints=Constraints(os="Linux")
+        ),
         [item],
     )
     assert result == baseline
@@ -204,14 +206,30 @@ def test_a2_real_paragon_producer_attribution_overrides_leading_platform_brand(t
     item = next(i for i in items if i["product_key"] == "group:5601")
     assert item["title"] == "Microsoft NTFS for Linux by Paragon Software"
     assert item["vendor"] == "Paragon Software Group"
+    item["role_hint"] = "analog"
     before = deepcopy(item)
     baseline = verify(TaskRecord("файловая система", "task"), [item])
-    result = verify(
-        TaskRecord("файловая система", "task", vendors_exclude=["Microsoft"]), [item]
-    )
+    result = verify(TaskRecord("файловая система", "task", vendors_exclude=["Microsoft"]), [item])
     assert result == baseline
     assert not result[1] and result[0][0].role == "analog"
     assert item == before
+
+
+@pytest.mark.parametrize(
+    "excluded,engines",
+    [
+        ("Kaspersky", {"group:34031", "group:65615", "group:123659"}),
+        ("Microsoft", set()),
+        ("Доктор Веб", set()),
+    ],
+)
+def test_a2_fixture_brand_sweep_adds_only_documented_third_party_engines(tools, excluded, engines):
+    items = [tools.get_product(key) for key in tools.catalog]
+    expected = engines | {
+        item["product_key"] for item in items if vendor_matches(item["vendor"], excluded)
+    }
+    _, rejected = verify(TaskRecord("каталог", "task", vendors_exclude=[excluded]), items)
+    assert {r.product_key for r in rejected if r.reason_code == "excluded_vendor"} == expected
 
 
 @pytest.mark.parametrize(

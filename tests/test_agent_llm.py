@@ -577,6 +577,26 @@ def test_optional_usage_and_single_fence(gateway, usage, fence):
 
 
 @pytest.mark.parametrize(
+    "wrapper",
+    [
+        "```JSON\n{data}\n```",
+        "```json  \t\n{data}\n```",
+        "```json {data} ```",
+        " \t```JsOn\r\n{data}\r\n```\t",
+    ],
+)
+def test_single_json_fence_preserves_payload(gateway, wrapper):
+    data = task_data()
+    data["family"] = "Офис\u2028```\u2029издание\n```\nдля школы"
+    body = envelope()
+    body["choices"][0]["message"]["content"] = wrapper.format(
+        data=json.dumps(data, ensure_ascii=False)
+    )
+    gateway["body"] = body
+    assert live(gateway).complete_json(**REQUEST, timeout_s=1).data == data
+
+
+@pytest.mark.parametrize(
     "content",
     [
         "Here is the object: {data}",
@@ -586,6 +606,9 @@ def test_optional_usage_and_single_fence(gateway, usage, fence):
         "```json\n{data}\n```\n```json\n{data}\n```",
         "```json\n{data}\n{data}\n```",
         "```python\n{data}\n```",
+        "```json5 {data} ```",
+        "```json\n \t\n```",
+        "~~~json\n{data}\n~~~",
         "```json\n{data}",
         "```json\n[]\n```",
         "```json\n{{\"intent\": \"unknown\"}}\n```",

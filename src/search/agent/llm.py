@@ -104,10 +104,11 @@ class _RequestIO:
 def _json_object(content: str) -> Any:
     content = content.strip()
     if content.startswith("```"):
-        lines = content.splitlines()
-        if len(lines) < 3 or lines[0] not in ("```json", "```") or lines[-1] != "```":
+        if not content.endswith("```"):
             raise LLMError("LLM output has an invalid JSON fence")
-        content = "\n".join(lines[1:-1])
+        # Strip only the surrounding fence and its optional language tag. The
+        # JSON decoder must still consume the entire body, including inline JSON.
+        content = re.sub(r"^[ \t]*json(?=[ \t\r\n])", "", content[3:-3], flags=re.I | re.ASCII)
     return json.loads(content)
 
 

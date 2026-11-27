@@ -17,7 +17,7 @@ from search.recommend import recommend
 from search.understand import _constraints, _vendor_forms, _vendor_key, is_excluded, understand
 
 _HINTS = {
-    "workplace": r"рабоч\w* мест\w*|workplace|astra|астра",
+    "workplace": r"рабоч\w* мест\w*|\b(?:workplace|astra|астра)\b",
     "signing": r"подпис\w*|криптопро|cryptopro|рутокен|rutoken",
     "remote_access": r"удален\w* (?:доступ\w*|поддерж\w*)|remote access|rudesktop",
     "backup_storage": r"бэкап\w*|backup|резервн\w* коп\w*|хранилищ\w*",
@@ -292,7 +292,10 @@ def build_bundle(record: TaskRecord, anchor_keys: list[str], products,
                 if (key in anchors and record.vendors_include
                         and not _vendor_matches(product, record.vendors_include)):
                     continue
-                selected = _select(product, record, identity=key in anchors,
+                identity = bool(anchors and key == anchors[0])
+                if record.family:
+                    identity = _entity_match(product, {"kind": "product", "family": record.family})
+                selected = _select(product, record, identity=identity,
                                    workplace=template_id == "workplace")
                 if selected is None:
                     continue

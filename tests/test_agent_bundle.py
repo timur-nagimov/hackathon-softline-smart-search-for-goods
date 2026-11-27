@@ -171,6 +171,7 @@ def test_signing_crypto_is_not_general_szi(products, query):
     TaskRecord(query="рецепт торта", intent="nonsense"),
     task("купить сервер на Astra", category="server-software"),
     task("комплект для трёхмерной печати", category="unknown"),
+    task("astral projection equipment"),
 ])
 def test_no_unrelated_bundle_padding(products, record):
     assert build_bundle(record, [], products) == []
@@ -274,6 +275,9 @@ def test_component_identity_does_not_inherit_anchor_version(synthetic):
     cards = build_bundle(record, [product.product_key], [product, second], path)
     assert {c["product_key"] for c in cards} == {product.product_key, second.product_key}
     assert all(c["checks"]["version"] == "match" for c in cards)
+    # The orchestration layer can pass several selected keys, including upsell.
+    many = build_bundle(record, [product.product_key, second.product_key], [product, second], path)
+    assert {c["product_key"] for c in many} == {product.product_key, second.product_key}
     product.variants[0].name = "Synthetic remote версии 4.0"
     cards = build_bundle(record, [product.product_key], [product, second], path)
     assert [c["product_key"] for c in cards] == [second.product_key]

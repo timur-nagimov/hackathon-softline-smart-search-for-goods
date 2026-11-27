@@ -7,6 +7,7 @@ Run python -m search.agent_vocabulary --index data/index
 import argparse
 import hashlib
 import json
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -112,34 +113,99 @@ def prompt_text(max_chars: int = 4000, *, vocabulary: dict | None = None) -> str
     if max_chars == 0:
         return ""
     data = load_vocabulary() if vocabulary is None else vocabulary
-    groups = []
-    for kind in KINDS.values():
-        for level in ("top", "leaf"):
-            groups.append((f"categories {kind} {level}", [
-                row["name"] for row in data["categories"]
-                if row["kind"] == kind and row["level"] == level
-            ]))
-    groups.extend([
-        ("vendors", [row["name"] for row in data["vendors"] if row["name"]]),
-        ("families", [f'{row["vendor"]}: {row["name"]}' for row in data["families"]]),
-        ("license_types", [row["value"] for row in data["license_types"]]),
-        ("os_values", [row["value"] for row in data["os_values"]]),
-    ])
-    groups = [(label, values) for label, values in groups if values]
-    lines = ["Catalogue vocabulary sample (not exhaustive); counts are not demand."]
-    if len(lines[0]) > max_chars:
+    header = "Catalogue vocabulary sample (not exhaustive); counts are not demand."
+    if len(header) > max_chars:
         return ""
-    budget = max(0, (max_chars - len(lines[0]) - 1) // max(1, len(groups)))
-    for label, values in groups:
-        line, used = label + ": ", False
-        for value in values:
-            token = json.dumps(value, ensure_ascii=False) + "; "
-            if len(line) + len(token) <= budget:
-                line += token
-                used = True
-        if used:
-            lines.append(line.rstrip("; "))
-    return "\n".join(lines)
+    groups = _prompt_groups(data)
+    total_weight = sum(weight for _, weight, _ in groups)
+    room = max_chars - len(header) - len(groups)  # one newline per group line
+    # Pass 1: proportional shares. Pass 2: unspent budget tops up unfilled groups in priority order.
+    lines = [_pack(label, values, int(room * weight / total_weight))
+             for label, weight, values in groups]
+    spare = room - sum(len(line) for line, _ in lines)
+    for index, (label, _, values) in enumerate(groups):
+        line, full = lines[index]
+        if full or spare <= 0:
+            continue
+        grown, grown_full = _pack(label, values, len(line) + spare)
+        spare -= len(grown) - len(line)
+        lines[index] = (grown, grown_full)
+    return "\n".join([header] + [line for line, _ in lines if line])
+
+
+def _pack(label: str, values: list[str], budget: int) -> tuple[str, bool]:
+    """Greedily add whole JSON-quoted values; return the line and whether it holds all of them."""
+    line, count = label + ": ", 0
+    for value in values:
+        token = json.dumps(value, ensure_ascii=False)
+        extra = len(token) + (2 if count else 0)
+        if len(line) + extra <= budget:
+            line += ("; " if count else "") + token
+            count += 1
+    return (line if count else ""), count == len(values)
+
+
+def _prompt_groups(data: dict) -> list[tuple[str, float, list[str]]]:
+    """Ordered (label, weight, values) groups; software evidence outranks hardware volume.
+
+    Input row order is ignored: every list is sorted here by typed counts then value.
+    Software vendors are those owning a ranked family (summed SKU variants);
+    domestic (Cyrillic-named) vendors by product count alternate with them, since
+    the snapshot gives vendors no kind. Remaining vendors get a separate line.
+    """
+    categories = sorted(
+        data["categories"], key=lambda row: (-row["product_count"], row["name"], row["path"])
+    )
+    family_rows = sorted(
+        data["families"],
+        key=lambda row: (-row["variant_count"], -row["product_count"], row["vendor"], row["name"]),
+    )
+    family_sku = Counter()
+    for row in family_rows:
+        if row["vendor"]:
+            family_sku[row["vendor"]] += row["variant_count"]
+    software_vendors = sorted(family_sku, key=lambda name: (-family_sku[name], name))
+    taken = set(software_vendors)
+    vendor_rows = sorted(
+        (row for row in data["vendors"] if row["name"] and row["name"] not in taken),
+        key=lambda row: (-row["product_count"], row["name"]),
+    )
+    domestic = [r["name"] for r in vendor_rows if re.search("[А-Яа-яЁё]", r["name"])]
+    seen = set(domestic)
+    other = [r["name"] for r in vendor_rows if r["name"] not in seen]
+    # Alternate the two software-evidence tiers so neither crowds out the other.
+    b2b_vendors = []
+    for position in range(max(len(software_vendors), len(domestic))):
+        b2b_vendors.extend(tier[position] for tier in (software_vendors, domestic)
+                           if position < len(tier))
+    # Spread families over vendors: each vendor's best family first, then the next ones.
+    rank, spread = Counter(), []
+    for row in family_rows:
+        spread.append((rank[row["vendor"]], len(spread), row))
+        rank[row["vendor"]] += 1
+    families = [f'{row["vendor"]}: {row["name"]}' for _, _, row in sorted(
+        spread, key=lambda item: item[:2])]
+    groups = []
+    category_weights = {
+        ("software", "top"): 1.2, ("software", "leaf"): 1.0, ("hardware", "top"): 0.9,
+        ("hardware", "leaf"): 0.6, ("service", "top"): 0.6, ("service", "leaf"): 0.4,
+    }
+    for (kind, level), weight in category_weights.items():
+        names = []
+        for row in categories:
+            if row["kind"] == kind and row["level"] == level and row["name"] not in names:
+                names.append(row["name"])
+        groups.append((f"categories {kind} {level}", weight, names))
+    groups.extend([
+        ("vendors", 7.5, b2b_vendors),
+        ("vendors (hardware/other)", 0.8, other),
+        ("families", 2.6, families),
+        ("license_types", 0.6, [row["value"] for row in sorted(
+            data["license_types"], key=lambda row: (-row["variant_count"], row["value"]))]),
+        ("os_values", 0.4, [row["value"] for row in sorted(
+            data["os_values"], key=lambda row: (-row["variant_count"], row["value"]))]),
+    ])
+    return [group for group in groups if group[2]]
 
 
 def main() -> None:

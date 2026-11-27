@@ -38,6 +38,8 @@ PAGES = [
     ("business-standalone", HERE / "business/business_agents.html", []),
     ("analytics-published", ROOT / "reports/analytics.html", ["business-agents"]),
 ]
+SCREEN_PREFIX = "report"
+OUTPUT = "report-observations.json"
 
 
 def main():
@@ -60,12 +62,12 @@ def main():
         )
 
         def capture(name, **extra):
-            filename = f"report-{len(report) + 1:02d}-{name}.jpg"
+            filename = f"{SCREEN_PREFIX}-{len(report) + 1:02d}-{name}.jpg"
             page.screenshot(path=str(HERE / filename), type="jpeg", quality=60)
             report.append(
                 {
                     "file": filename,
-                    "url": page.url.split("/T-1622-e2-a1/")[-1],
+                    "url": page.url.split(ROOT.as_uri() + "/")[-1].split("/T-1622-e2-a1/")[-1],
                     "viewport": page.viewport_size,
                     "horizontal_overflow": page.evaluate(
                         "document.documentElement.scrollWidth > window.innerWidth"
@@ -102,7 +104,7 @@ def main():
             page.goto(path.as_uri())
             capture(f"{name}-mobile")
         browser.close()
-    (HERE / "report-observations.json").write_text(
+    (HERE / OUTPUT).write_text(
         json.dumps(
             {"screens": report, "page_errors": errors, "unavailable_files": unavailable},
             ensure_ascii=False,

@@ -527,7 +527,7 @@ def main():
                 )
             capture("context-api-scope", note="Profiles are API-only; no selector is served.")
 
-            if prefix == "retry":
+            if prefix in ("retry", "final"):
                 # Exercise the merged edit-in-place paste handler through its DOM entry point.
                 page.goto(base, wait_until="networkidle")
                 page.locator("#query").fill("HEADtail")

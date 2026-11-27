@@ -173,6 +173,78 @@ def test_a2_brand_references_do_not_certify_producer_or_compatibility(title, ven
     assert "совместимость требует проверки" in " ".join(cards[0].reasons)
 
 
+@pytest.mark.parametrize(
+    "title,excluded",
+    [
+        ("Kaspersky Endpoint-compatible Backup", "Kaspersky"),
+        ("Kaspersky Endpoint Security-compatible Backup", "Kaspersky"),
+        ("Kaspersky Endpoint Security совместимый бэкап", "Kaspersky"),
+        ("Kaspersky Security Center integration connector", "Kaspersky"),
+        ("Microsoft Exchange compatible mail server", "Microsoft"),
+        ("Microsoft Exchange совместимый почтовый сервер", "Microsoft"),
+        ("Dr.Web Enterprise Security integration connector", "Доктор Веб"),
+        ("Contoso Business Suite-compatible Backup", "Contoso"),
+    ],
+)
+def test_a2_complete_product_names_can_be_compatibility_targets(title, excluded):
+    item = candidate("reference", title, "Independent Supplier", role_hint="upsell")
+    before = deepcopy(item)
+    baseline = verify(TaskRecord("бэкап", "task", constraints=Constraints(os="Linux")), [item])
+    result = verify(
+        TaskRecord("бэкап", "task", vendors_exclude=[excluded], constraints=Constraints(os="Linux")),
+        [item],
+    )
+    assert result == baseline
+    assert not result[1] and result[0][0].checks == {"os": "unknown"}
+    assert item == before
+
+
+def test_a2_real_paragon_producer_attribution_overrides_leading_platform_brand(tools):
+    items = tools.search_catalog("Microsoft NTFS for Linux by Paragon Software", limit=4)
+    item = next(i for i in items if i["product_key"] == "group:5601")
+    assert item["title"] == "Microsoft NTFS for Linux by Paragon Software"
+    assert item["vendor"] == "Paragon Software Group"
+    before = deepcopy(item)
+    baseline = verify(TaskRecord("файловая система", "task"), [item])
+    result = verify(
+        TaskRecord("файловая система", "task", vendors_exclude=["Microsoft"]), [item]
+    )
+    assert result == baseline
+    assert not result[1] and result[0][0].role == "analog"
+    assert item == before
+
+
+@pytest.mark.parametrize(
+    "title,excluded",
+    [
+        ("Contoso Filesystem for Linux by Independent Supplier", "Contoso"),
+        ("Microsoft NTFS for Linux by Доктор Веб", "Microsoft"),
+    ],
+)
+def test_a2_explicit_catalogue_producer_corroborates_reference_identity(title, excluded):
+    vendor = "Dr.Web" if "Доктор Веб" in title else "Independent Supplier Group"
+    item = candidate("filesystem", title, vendor)
+    assert verify(TaskRecord("файловая система", "task", vendors_exclude=[excluded]), [item]) == (
+        verify(TaskRecord("файловая система", "task"), [item])
+    )
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "Shield by Independent Supplier powered by Kaspersky",
+        "Microsoft NTFS for Linux by Independent Supplier powered by Kaspersky",
+        "Shield powered by Kaspersky compatible with Linux",
+        "Traffic Inspector Anti-Virus на базе Kaspersky",
+        "Traffic Inspector for Windows powered by Kaspersky",
+    ],
+)
+def test_a2_explicit_engine_survives_producer_and_platform_context(title):
+    item = candidate("engine", title, "Independent Supplier")
+    cards, rejected = verify(TaskRecord("защита", "task", vendors_exclude=["Kaspersky"]), [item])
+    assert not cards and rejected[0].reason_code == "excluded_vendor"
+
+
 def test_a2_only_selected_sku_title_contributes_engine_identity():
     record = TaskRecord("защита", "task", vendors_exclude=["Kaspersky"])
     item = candidate(

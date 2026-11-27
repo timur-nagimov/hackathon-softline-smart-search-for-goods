@@ -230,6 +230,30 @@ def test_a2_profile_file_is_pinned_once_and_paths_are_cwd_independent(
         assert get(current, profile=LINUX) == first
 
 
+def test_a2_conflicting_selected_sku_and_variant_endpoint_never_inherit_profile(products):
+    selected = products[0].variants[0]
+    selected.params.append(param("К-во узлов", "5"))
+    with TestClient(api.create_app(products=products)) as current:
+        result = get(current, profile="manageddevices")
+        card = next(c for c in result["results"] if c["product_key"] == "synthetic:a")
+        assert card["context_status"] == {"devices": "conflict"}
+        assert card["context_evidence"]["sku"] == selected.sku
+        assert card["context_evidence"]["params"] == selected.params
+        assert card["price"] == selected.price and card["url"] == selected.url
+        assert "подтверждено данными выбранного SKU" not in card["context_explanation"]
+        # Profile preferences must not enter the original-query constraint cache.
+        params = {"product_key": "synthetic:a", "sku": selected.sku, "q": "антивирус"}
+        evidence = current.get("/variant-badges", params=params)
+        assert evidence.status_code == 200
+        assert evidence.json()["constraint_status"] == {}
+        explicit = "антивирус на Linux на 25 пользователей"
+        get(current, explicit, WINDOWS)
+        evidence = current.get("/variant-badges", params={**params, "q": explicit})
+        assert evidence.status_code == 200
+        assert evidence.json()["constraint_status"]["os"] == "conflict"
+        assert "context" not in evidence.json()
+
+
 def test_a2_real_assembly_calls_context_once_after_recommendations_and_badges(monkeypatch):
     wanted = {"group:121231", "group:344604", "group:222227", "group:173614", "group:360667"}
     products = [p for p in parse_feed(project_path("tests/fixtures/feed_sample.xml"))

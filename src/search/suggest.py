@@ -13,6 +13,7 @@ from search import project_path
 from search.knowledge import load_knowledge
 from search.models import Product
 from search.normalize import compact, correct_layout, normalize, transliterate
+from search.price_labels import decimal_price_text
 from search.rank import _select_variants
 from search.understand import _constraints, _entity_text, _identity, understand
 
@@ -410,7 +411,7 @@ def suggest(
                     "price": variant.price,
                     "price_label": "Цена по запросу"
                     if variant.price is None
-                    else f"{variant.price:g} {currency}",
+                    else f"{decimal_price_text(variant.price)} {currency}",
                     "url": variant.url,
                     "picture": variant.picture or p.picture,
                     "explanation": explanation,

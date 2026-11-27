@@ -49,6 +49,66 @@ test run exposed an incorrect synthetic ordering assumption; equal-length
 synthetic product names now exercise the existing name ordering explicitly.
 The genuine A1 cases passed on that first run as well.
 
-The full `bash scripts/check.sh`, merge of current origin/main and publication
-remain pending separate actual-runner admission from the lead, per task contract
-and messages 4380/4386. No full-feed, DEV or benchmark run was performed.
+Independent A1190 readback (messages 4401/4404) compared complete actual
+TestClient `/suggest` responses at `55736b8` against `3fcbff8`. Both responses
+were equal after removing only `price_label`; labels changed from `21821 ₽` to
+`21821.04 ₽` and `8.32525e+06 ₽` to `8325252.9 ₽`. Selected SKU URLs and the
+fixture were unchanged. This is attributed independent evidence, not a repeated
+local run.
+
+## Integrated author check
+
+Recovered implementation `b624b09859c1f4e8813732ae6e862a3f7d5dc5fb` and focused
+proof `55736b8b6f5378c51cd8fc175a47288704f75a89` were normally merged with green
+`origin/main` `b48db3049e34558dcd76aeeca7901a9d6ebcee9e`. The clean check input
+was `3691fe16a9f1626c522a8c793f23faabf37a1c5a`. The four owned files were
+reviewed against main; suggestion changes remain only the import and formatting
+expression. Recovered SHA-256 pins:
+
+| File | SHA-256 |
+| --- | --- |
+| `src/search/price_labels.py` | `d68783949bac5814c4d42d40551a62d7fe05074e63e390acdd1a5a75b1340c58` |
+| `src/search/suggest.py` | `297242b7b8f27f28d0a18862babfbe668392d770f16bf086d8ffcca9a5409c26` |
+| `tests/test_suggestion_price_labels.py` | `b85d464ee95af5858ce632db452942c10b24250d050b4a9526d1a06acde85d72` |
+| This document before this evidence update | `e85d4bd9b6ee5617cb113d8f6f82d898e31dba70c273ce7bb02c0ee40f411e3a` |
+
+After predecessor T1375 terminal and cleanup clearance (4740/4745), fresh
+complete host numeric process snapshots on actual R1002 found no heavy jobs.
+Runner root 27403's PID-deduplicated tree used 636,944,384 B at
+03:38:31.025198 UTC; the guard's own preflight used 717,914,112 B.
+The existing environment was used without installation. One unfiltered
+`bash scripts/check.sh` passed Ruff and **5,282 tests**, with one existing
+Starlette/httpx deprecation warning, in 610.37 s. The guard exited 0 after
+624.226201 s, from 2026-11-27 03:38:40.529107 to 03:49:04.757103 UTC.
+All 1,637 tracked-file SHA-256 values and HEAD matched before and after.
+
+The exact committed T1427 guard was extracted into owned ignored
+`data/suggestion-price-labels-check/guard.py`: 4,842 bytes, SHA-256
+`2485ada3ab865a9f6803cf28e75bb925b8b1cfe1b90ed6ecc906fd07fad80ded`.
+Its job/runner-union thresholds were 7,000,000,000/8,000,000,000 B.
+Sampled maxima were 5,485,346,816/5,902,909,440 B; neither guard fired.
+Configured polling was 0.5 s, with 1,136 snapshots and 1,135 observed gaps:
+minimum 0.537045 s, median 0.547193 s, p95 0.550647 s, p99 0.567035 s,
+maximum 3.821808 s, one gap above 1 s. Percentiles use inclusive interpolation.
+These are sampled maxima, not proof of a continuous memory bound.
+
+Guard cleanup and a separate complete post-terminal host snapshot found all
+190 observed job PIDs, their descendants, job PGID 23473, and guard PID/PGID
+23468 gone (191 observed PIDs including the guard; remaining `{}`). Retained
+logs, full gap list, both input manifests, independent cleanup and complete
+host snapshot are under `data/suggestion-price-labels-check/canonical/`;
+`hashes.json` in its parent records their digests. Key SHA-256 values:
+
+| Evidence | SHA-256 |
+| --- | --- |
+| `check.log` | `cb9405e8aff3ca88bf969d05a7d22056c469bb64d06704ec9fa9455992ac5a1d` |
+| `memory.jsonl` | `369f004c772623711288430cf62870aeec14da08baacb627a003c5f1adbfd6c5` |
+| `result.json` | `ff776f1b80c1890328b00838c728d4f0436e44643c86b447b18203b76d1f8b15` |
+| Both `frozen-*.json` | `6c8124b1b353904a47367c4e22ceb0804ebd1ce84c2d0a878bff3e8a0ad54bf9` |
+| `cleanup-independent.json` | `5bdc4b8d75fdf4e45ce07a999d9f96909a8b4b9a27facf4e129beb3213c9f2c0` |
+
+No focused check was repeated, and no full-feed, DEV, benchmark, native validation
+or publication run was performed. The updated contract permits this documentation
+update after author success, then requires a publication hold for actual Claude
+T1429/account review, this task's actual other-vendor review, and new native
+placement. Author success does not authorize `submit` or automatic main checks.

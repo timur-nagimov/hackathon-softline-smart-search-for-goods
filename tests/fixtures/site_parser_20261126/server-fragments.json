@@ -1,0 +1,36 @@
+{
+  "source_url": "https://store.softline.ru/search/?query=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80",
+  "observed_at": "2026-11-26T20:55:21.152804Z",
+  "collector": "agent:A1355",
+  "fragment_provider": "agent:A-1354, agflow message #3338",
+  "raw_sha256": "55bcefd9687d846b642508f98d9d8001e49a92540f5b5eb4fd4f7d7e26f4e8f5",
+  "raw_bytes": 807390,
+  "offset_unit": "characters in UTF-8 decoded original",
+  "note": "Exact source fragments, not a complete unchanged page. Tests supply synthetic closing tags and document wrappers.",
+  "fragments": [
+    {
+      "label": "query_results_container",
+      "start_character": 369740,
+      "end_character": 369793,
+      "html": "<div class=\"b-result b-result_grid b-search__result\">"
+    },
+    {
+      "label": "first_product_anchor",
+      "start_character": 525738,
+      "end_character": 526304,
+      "html": "<a href=\"/basealt/alt-sp-10/?search_request=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80&amp;position=1\" class=\"b-product-item__description js-ecommerce-link\" title=\"Альт СП 10\"\n                                                                                               data-family_id=\"388019\" onclick=\"ym(44242089, 'reachGoal', 'search_click', {family_id: '388019', position: '1'}); return true;\"                                                                                              data-position=\"0\"\n\n\n\n                                            >Альт СП 10</a>"
+    },
+    {
+      "label": "widget_context_0",
+      "start_character": 2018,
+      "end_character": 2350,
+      "html": "\" />\n<link rel=\"preconnect\" href=\"//storesoftlineru.webim.ru\" crossorigin=\"anonymous\" />\n<link rel=\"preconnect\" href=\"//smartcaptcha.yandexcloud.net\" crossorigin=\"anonymous\" />\n<link rel=\"manifest\" href=\"/manifest.webmanifest\" />\n<link rel=\"canonical\" href=\"https://store.softline.ru/search/\" />\n\t\t\n\t\t\t\t\t<link rel=\"stylesheet\" type="
+    },
+    {
+      "label": "widget_context_2",
+      "start_character": 751055,
+      "end_character": 751387,
+      "html": "\">обработку персональных данных</a>.</p>\n        <span class=\"b-give-insight__g-privacy\">\n            Этот сайт защищен SmartCaptcha от Yandex Cloud&nbsp;-\n\t\t\t<a href=\"https://yandex.ru/legal/smartcaptcha_notice/\" class=\"b-give-insight__g-link\" target=\"_blank\">Уведомление об условиях обработки данных</a>\n        </span>\n    </div>"
+    }
+  ]
+}

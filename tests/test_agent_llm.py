@@ -3,8 +3,11 @@
 import asyncio
 import hashlib
 import json
+import socket
 import threading
 import time
+import traceback
+from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
@@ -63,7 +66,7 @@ def gateway():
             elif mode == "400":
                 status, body = 400, {"error": "invalid model " + SECRET}
             else:
-                status, body = 200, envelope()
+                status, body = 200, state.get("body", envelope())
                 if mode == "invalid":
                     body = envelope({"intent": SECRET})
                 elif mode == "echo":
@@ -215,6 +218,7 @@ def test_factory_is_opt_in_and_offline(monkeypatch, tmp_path):
         raise AssertionError("factory must not construct an HTTP client")
 
     monkeypatch.setattr("httpx.AsyncClient", forbidden)
+    monkeypatch.setattr("httpx.Client", forbidden)
     assert get_provider({}) is None
     assert get_provider({"SEARCH_LLM_PROVIDER": "none", "SEARCH_LLM_TIMEOUT_S": "oops"}) is None
     env = {
@@ -263,3 +267,152 @@ def test_configuration_errors_do_not_leak(setting, value):
     with pytest.raises(LLMError) as caught:
         get_provider(env)
     assert SECRET not in str(caught.value)
+
+
+@pytest.mark.parametrize("inside_async", [False, True])
+def test_stalled_dns_obeys_public_deadline(monkeypatch, inside_async):
+    workers = []
+
+    def stalled(*args, **kwargs):
+        workers.append(threading.current_thread())
+        time.sleep(3)
+        raise OSError(SECRET + REQUEST["user"])
+
+    monkeypatch.setattr(socket, "getaddrinfo", stalled)
+    provider = OpenAICompatibleProvider("http://synthetic.invalid/v1", "synthetic", SECRET)
+
+    async def caller():
+        return provider.complete_json(**REQUEST, timeout_s=0.5)
+
+    started = time.monotonic()
+    try:
+        with pytest.raises(LLMError) as caught:
+            if inside_async:
+                asyncio.run(caller())
+            else:
+                provider.complete_json(**REQUEST, timeout_s=0.5)
+        assert time.monotonic() - started < 1
+        rendered = "".join(traceback.format_exception(caught.value))
+        assert SECRET not in rendered and REQUEST["user"] not in rendered
+    finally:
+        for worker in workers:
+            worker.join(timeout=4)
+
+
+def test_repeated_dns_timeouts_have_bounded_workers_and_recover(monkeypatch, gateway, tmp_path):
+    original = socket.getaddrinfo
+    release = threading.Event()
+    workers = set()
+    lock = threading.Lock()
+
+    def stalled(*args, **kwargs):
+        with lock:
+            workers.add(threading.current_thread())
+        release.wait(3)
+        raise OSError(SECRET + REQUEST["user"])
+
+    monkeypatch.setattr(socket, "getaddrinfo", stalled)
+    baseline = set(threading.enumerate())
+    try:
+        for _ in range(12):
+            # Capacity must be shared across instances, including replay wrappers.
+            inner = OpenAICompatibleProvider("http://synthetic.invalid/v1", "synthetic", SECRET)
+            provider = ReplayProvider(tmp_path, inner, record=True)
+            started = time.monotonic()
+            with pytest.raises(LLMError) as caught:
+                provider.complete_json(**REQUEST, timeout_s=0.05)
+            assert time.monotonic() - started < 1
+            rendered = "".join(traceback.format_exception(caught.value))
+            assert SECRET not in rendered and REQUEST["user"] not in rendered
+        assert 1 <= len(workers) <= 4
+        assert len(set(threading.enumerate()) - baseline) <= 4
+        assert list(tmp_path.iterdir()) == []
+    finally:
+        release.set()
+        for worker in list(workers):
+            worker.join(timeout=1)
+    monkeypatch.setattr(socket, "getaddrinfo", original)
+    assert live(gateway).complete_json(**REQUEST, timeout_s=1).data == task_data()
+
+
+@pytest.mark.parametrize("usage", ["absent", None, {"total_tokens": 17}, {"completion_tokens": 9}])
+@pytest.mark.parametrize("fence", [None, "json", ""])
+def test_optional_usage_and_single_fence(gateway, usage, fence):
+    body = envelope()
+    if usage == "absent":
+        del body["usage"]
+    else:
+        body["usage"] = usage
+    if fence is not None:
+        content = body["choices"][0]["message"]["content"]
+        body["choices"][0]["message"]["content"] = f" \n```{fence}\r\n{content}\r\n```\t"
+    gateway["body"] = body
+    result = live(gateway).complete_json(**REQUEST, timeout_s=1)
+    assert result.data == task_data()
+    assert result.prompt_tokens == 0
+    assert result.completion_tokens == (9 if usage == {"completion_tokens": 9} else 0)
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        "Here is the object: {data}",
+        "{data}\n{data}",
+        "```json\n{data}\n```\nExplanation",
+        "Intro\n```json\n{data}\n```",
+        "```json\n{data}\n```\n```json\n{data}\n```",
+        "```json\n{data}\n{data}\n```",
+        "```python\n{data}\n```",
+        "```json\n{data}",
+        "```json\n[]\n```",
+        "```json\n{{\"intent\": \"unknown\"}}\n```",
+    ],
+)
+def test_fence_does_not_relax_json_or_schema(gateway, content):
+    body = envelope()
+    body["usage"] = None
+    body["choices"][0]["message"]["content"] = content.format(data=json.dumps(task_data()))
+    gateway["body"] = body
+    with pytest.raises(LLMError):
+        live(gateway).complete_json(**REQUEST, timeout_s=1)
+
+
+@pytest.mark.parametrize("usage", [[], "invalid", 0, {"prompt_tokens": None}, {"completion_tokens": True}])
+def test_invalid_usage_stays_invalid(gateway, usage):
+    body = envelope()
+    body["usage"] = usage
+    gateway["body"] = body
+    with pytest.raises(LLMError):
+        live(gateway).complete_json(**REQUEST, timeout_s=1)
+
+
+@pytest.mark.parametrize("setting", ["", " \t\n", "none", " NONE ", "\tNoNe\n"])
+def test_disabled_provider_normalization_is_offline(monkeypatch, setting):
+    def forbidden(*args, **kwargs):
+        raise AssertionError("disabled provider must stay offline")
+
+    monkeypatch.setattr(socket, "getaddrinfo", forbidden)
+    monkeypatch.setattr("httpx.Client", forbidden)
+    assert get_provider({"SEARCH_LLM_PROVIDER": setting, "SEARCH_LLM_TIMEOUT_S": SECRET}) is None
+
+
+def test_unknown_provider_is_safe():
+    with pytest.raises(LLMError) as caught:
+        get_provider({"SEARCH_LLM_PROVIDER": " " + SECRET + " "})
+    assert SECRET not in str(caught.value)
+
+
+def test_concurrent_recording_is_atomic_and_replayable(gateway, tmp_path):
+    body = envelope()
+    body["usage"] = None
+    content = body["choices"][0]["message"]["content"]
+    body["choices"][0]["message"]["content"] = f"```json\n{content}\n```"
+    gateway["body"] = body
+    provider = ReplayProvider(tmp_path, live(gateway), record=True)
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        results = list(executor.map(lambda _: provider.complete_json(**REQUEST), range(8)))
+    assert all(result.data == task_data() for result in results)
+    assert len(list(tmp_path.iterdir())) == 1
+    replay = ReplayProvider(tmp_path).complete_json(**REQUEST)
+    assert replay.cached and replay.data == task_data()
+    assert replay.prompt_tokens == replay.completion_tokens == 0

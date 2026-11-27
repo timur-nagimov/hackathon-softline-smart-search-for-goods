@@ -155,3 +155,22 @@ actual other-vendor reviews and new native placement/release.
 | frozen-before.json / frozen-after.json | 204728 each | dae2741f8e667bfdb7fd27c0d5eff58a2f8ee95f3c690b3fa6a9d19ab7944c9e |
 | cleanup.json | 1930 | 0c7c08dc925d361ab3f2881d522da17ee049816d5a7add1ee522027616b8cb82 |
 | independent-cleanup.json | 1972 | 23733429667aa60612492212a1521fc3a99178302d1c0617345c077f2230ac53 |
+
+## Post-main validation, 2026-11-27
+
+The current task contract and lead message #5457 lift the historical publication
+holds above and require merging main, checking once and submitting. Main `e44e020`
+merged without conflicts as `88642c1`; the task diff remains the same three owned
+files. `bash scripts/install.sh` installed the updated committed lock successfully.
+
+The single subsequent `bash scripts/check.sh` exited 0: Ruff passed and **6,340 tests
+passed, 3 warnings in 525.55s**, using the current three-worker check. This includes
+all 67 monetary regressions and the unchanged fetch semantic tests. A1 build output
+protection, A2 source-correct values and metadata, and A3 parser/fetch diagnostics and
+safe refresh behavior remain verified after integration. No source or test edits
+were needed. The initial log redirection failed before launching any check because
+this checkout lacked the ignored evidence directory; creating it resolved that.
+
+The new check log is retained locally at
+`data/feed-monetary-precision-check/a3-check.log`. Historical run evidence above
+describes earlier checkouts and remains unchanged.

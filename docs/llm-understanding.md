@@ -61,6 +61,8 @@ Timeout, HTTP failure, invalid JSON, schema violations and configuration errors 
 `None` without exposing exception text. A daemon worker bounds provider wait time even
 if an injected provider ignores the timeout. Python cannot forcibly cancel that worker;
 providers must honor the deadline to release resources. Late results are not cached.
+At most four provider calls run concurrently; if all slots are busy, calls immediately
+return `None` (cached results remain available). Slots are released when workers finish.
 The timeout bounds provider waiting, not filesystem latency. No server is started.
 
 Enabling this feature sends normalized search text to the configured service. Follow

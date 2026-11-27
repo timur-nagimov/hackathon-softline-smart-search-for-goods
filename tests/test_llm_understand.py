@@ -224,3 +224,86 @@ def test_invalid_timeout_is_disabled(tmp_path, timeout):
         QUERY, provider=provider, cache_dir=tmp_path, timeout_s=timeout,
     ) is None
     assert provider.calls == []
+
+
+@pytest.mark.parametrize("intent", [
+    "product", "vendor", "hardware_category", "software_category", "task",
+])
+def test_canonical_intents(tmp_path, intent):
+    provider = FakeProvider({"intent": intent, "constraints": {}})
+    result = llm.structure_query("нужен офис", provider=provider, cache_dir=tmp_path)
+    assert result["intent"] == intent
+
+
+@pytest.mark.parametrize("url", [
+    "not a URL", "file:///tmp/llm", "https://user:password@llm.example/",
+    "https://llm.example/?key=secret", "https://llm.example/#secret", "https://[invalid",
+])
+def test_invalid_url_falls_back_without_transport(tmp_path, monkeypatch, url):
+    configure(monkeypatch)
+    monkeypatch.setenv("SEARCH_LLM_URL", url)
+    assert llm.structure_query(QUERY, cache_dir=tmp_path) is None
+
+
+@pytest.mark.parametrize("failure", ["timeout", "non-json", "bad-schema", "bad-envelope"])
+def test_http_failures_return_none(tmp_path, monkeypatch, failure):
+    configure(monkeypatch)
+    real_client = httpx.Client
+
+    def handle(request):
+        if failure == "timeout":
+            raise httpx.ReadTimeout("secret-test-credential", request=request)
+        content = "not json" if failure == "non-json" else json.dumps({
+            "intent": "task", "constraints": {"users": "ten"},
+        })
+        envelope = {} if failure == "bad-envelope" else {
+            "choices": [{"message": {"content": content}}],
+        }
+        return httpx.Response(200, json=envelope)
+
+    monkeypatch.setattr(llm.httpx, "Client", lambda **kwargs: real_client(
+        **kwargs, transport=httpx.MockTransport(handle),
+    ))
+    started = time.monotonic()
+    assert llm.structure_query(QUERY, cache_dir=tmp_path, timeout_s=0.05) is None
+    assert time.monotonic() - started < 0.55
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_saturated_workers_fall_back_and_still_serve_cache(tmp_path, monkeypatch):
+    provider = FakeProvider()
+    cached = llm.structure_query(QUERY, provider=provider, cache_dir=tmp_path)
+    slot = threading.BoundedSemaphore(1)
+    monkeypatch.setattr(llm, "_PROVIDER_SLOTS", slot)
+    slot.acquire()
+    try:
+        assert llm.structure_query("другой запрос", provider=provider, cache_dir=tmp_path) is None
+        assert llm.structure_query(QUERY, provider=provider, cache_dir=tmp_path) == cached
+        assert len(provider.calls) == 1
+    finally:
+        slot.release()
+
+
+def test_default_cache_uses_project_root(tmp_path, monkeypatch):
+    monkeypatch.setattr(llm, "project_path", lambda path: tmp_path / path)
+    assert llm.structure_query(QUERY, provider=FakeProvider())
+    assert len(list((tmp_path / "data/cache/llm").glob("*.json"))) == 1
+
+
+def test_whitespace_in_environment_key_cannot_bypass_privacy_guard(tmp_path, monkeypatch):
+    configure(monkeypatch)
+    monkeypatch.setenv("SEARCH_LLM_API_KEY", " secret-test-credential ")
+    provider = FakeProvider({
+        "intent": "task", "product": "secret-test-credential", "constraints": {},
+    })
+    assert llm.structure_query(QUERY, provider=provider, cache_dir=tmp_path) is None
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_cached_provenance_must_match_provider(tmp_path):
+    provider = FakeProvider()
+    result = llm.structure_query(QUERY, provider=provider, cache_dir=tmp_path)
+    path, = tmp_path.iterdir()
+    path.write_text(json.dumps({**result, "model": "untrusted-model"}))
+    assert llm.structure_query(QUERY, provider=provider, cache_dir=tmp_path) == result
+    assert len(provider.calls) == 2

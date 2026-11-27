@@ -20,6 +20,8 @@ import httpx
 from search import project_path
 
 SCHEMA_VERSION = "1"
+# Misbehaving providers cannot accumulate an unbounded number of background calls.
+_PROVIDER_SLOTS = threading.BoundedSemaphore(4)
 _TEXT = {"type": "string", "minLength": 1}
 _COUNT = {"type": "integer", "minimum": 1}
 QUERY_SCHEMA = {
@@ -183,7 +185,7 @@ def structure_query(
         if provider is None:
             return None
         metadata = {"source": "llm", "provider": provider.name, "model": provider.model}
-        secret = os.environ.get("SEARCH_LLM_API_KEY", "")
+        secret = os.environ.get("SEARCH_LLM_API_KEY", "").strip()
 
         def acceptable(result: Any) -> bool:
             return (
@@ -203,6 +205,9 @@ def structure_query(
         except (OSError, ValueError, TypeError):
             pass
 
+        slots = _PROVIDER_SLOTS
+        if not slots.acquire(blocking=False):
+            return None
         completed: queue.Queue = queue.Queue(maxsize=1)
 
         def invoke() -> None:
@@ -216,8 +221,14 @@ def structure_query(
                 completed.put(result if acceptable(result) else None)
             except Exception:
                 completed.put(None)
+            finally:
+                slots.release()
 
-        threading.Thread(target=invoke, daemon=True, name="llm-structure").start()
+        try:
+            threading.Thread(target=invoke, daemon=True, name="llm-structure").start()
+        except Exception:
+            slots.release()
+            return None
         try:
             result = completed.get(timeout=timeout_s)
         except queue.Empty:

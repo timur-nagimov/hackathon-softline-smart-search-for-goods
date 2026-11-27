@@ -192,3 +192,9 @@ exponents and trailing-zero forms remain covered by the existing positive cases.
 The monetary suite plus unchanged fetch semantic/feed/XML suites passed
 **178 tests in 22.43s**, and owned-file Ruff passed. Main `5da6138` merged cleanly
 as `7e60637`; the locked dependency install succeeded.
+
+The subsequent full `bash scripts/check.sh` at `99b8b72` exited 0: **Ruff passed;
+6,706 tests passed, 3 upstream deprecation warnings in 508.42s**. This includes
+all 103 monetary tests and unchanged fetch semantic tests. The log is retained at
+`data/feed-monetary-precision-check/underscore-check.log`; the six failing pre-fix
+controls remain in `underscore-before.log` in the same ignored directory.

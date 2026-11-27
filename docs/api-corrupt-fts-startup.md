@@ -63,7 +63,7 @@ directory control exposed an OS-dependent `disk I/O error`; production now
 provides its own deterministic directory diagnostic before opening SQLite.
 No existing test or independent assertion was changed.
 
-## Independent evidence and remaining gates
+## Independent evidence and integration
 
 Read the original T-1302 narrative and diagnostic evidence directly from
 `112e25b86d681350c07965b2e5ec717f91cbee30:docs/parallel-audits/audit-index-readonly.md`.
@@ -74,22 +74,19 @@ It records successful startup/landing followed by SQLite exceptions and HTTP
 The dated report is immutable. The report's later `0b38f90` revision is absent
 locally and was not read or reconstructed.
 
-This is the bounded implementation checkpoint authorized in the task contract
-and lead message #5173, not a completed submission. Only the three owned paths
-change; there is no shared wiring change or copied prerequisite implementation.
+The current task contract and standing rule #5424 supersede the bounded
+checkpoint's former integration gates. T-1367 is merged; this task now precedes
+T-1217 in the serialized API chain. Later API features belong to their own tasks.
+The independent T-1302 report/tests remain untouched; its test file is absent
+from the merged main branch.
 
-gap: Reviewed T-1221/T-1302 integration remains required. The shared
-`tests/test_audit_index_readonly.py` timing assertion is not owned until reviewed
-T-1302 merges; update only that permitted assertion then, retaining source,
-read-only, no-fallback and suggestion-independence invariants.
+Merged `origin/main` at `ec53bc9` without conflicts in commit `e7ccd6c`.
+The API diff against main still contains only the startup validation helper,
+imports and invocation, preserving T-1367's generic public baseline errors.
+Installed the updated committed lock with `bash scripts/install.sh`.
+The required focused command above passed again: **12 passed in 3.32s**, with
+one existing Starlette/httpx deprecation warning. This confirms A1/A2 through
+actual lifespan and HTTP entry points on the integrated branch.
 
-gap: Complete and review the required T-1253/T-1291/T-1217/T-1398/T-1233 API
-integration. The available exact T-1217 checkpoint is
-`a860f9448bdd94c19d6c4b6d97475ca6ae00bfd2`; its optional-context phase is absent
-from this base and was not copied into the bounded startup fix.
-
-gap: Final strict/canonical/native and runtime-verified actual-other-vendor
-gates remain. The bounded contract forbids full-suite runs, main integration
-and submission now, so no fresh main merge or `bash scripts/check.sh` result is
-claimed. Run the required current-main integration and canonical check only
-when those final gates are cleared; A2's fullcheck condition is unverified.
+Only the three owned paths differ from main; no shared wiring is needed.
+Canonical `bash scripts/check.sh` validation is the remaining submission step.

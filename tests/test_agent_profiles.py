@@ -1,5 +1,6 @@
 """Synthetic buyer fixtures: not measured customers, registry or certification facts."""
 
+import json
 from copy import deepcopy
 from pathlib import Path
 
@@ -96,6 +97,44 @@ def test_explicit_segment_overrides_ui_profile():
     assert result.segment == "enterprise"
     assert result.constraints.users == 250
     assert "segment" not in result.profile_defaults
+
+
+@pytest.mark.parametrize("explicit_users", [None, 10, 37])
+def test_switching_profile_replaces_only_attributed_defaults(explicit_users):
+    record = TaskRecord("офис для Windows", "task", constraints=Constraints(
+        users=explicit_users, os="Windows", duration_months=24,
+    ))
+    smb = apply_profile(record, "smb")
+    smb_fields, smb_defaults = smb.to_dict(), deepcopy(smb.profile_defaults)
+    enterprise = apply_profile(smb, "enterprise")
+    users = 250 if explicit_users is None else explicit_users
+    assert enterprise.segment == "enterprise"
+    assert enterprise.constraints == Constraints(users=users, os="Windows", duration_months=24)
+    assert set(enterprise.profile_defaults) == (
+        {"segment", "constraints.users"} if explicit_users is None else {"segment"}
+    )
+    assert all(row["synthetic"] and row["profile_id"] == "enterprise"
+               for row in enterprise.profile_defaults.values())
+
+    wire = json.loads(json.dumps(enterprise.to_dict(), ensure_ascii=False, allow_nan=False))
+    assert TaskRecord.from_dict(wire).to_dict() == wire
+    repeated = apply_profile(enterprise, "enterprise")
+    assert repeated.to_dict() == wire and repeated.profile_defaults == enterprise.profile_defaults
+    repeated.profile_defaults["segment"]["value"] = "changed"
+    repeated.constraints.os = "changed"
+    assert enterprise.profile_defaults["segment"]["value"] == "enterprise"
+    assert enterprise.constraints.os == "Windows"
+    assert smb.to_dict() == smb_fields and smb.profile_defaults == smb_defaults
+    assert record.segment is None and record.constraints.users == explicit_users
+
+
+def test_switch_to_profile_without_defaults_preserves_a_user_override():
+    smb = apply_profile(TaskRecord("офис", "task"), "smb")
+    assert apply_profile(smb, "gov").constraints.users is None
+    smb.constraints.users = 42
+    result = apply_profile(smb, "enterprise")
+    assert result.constraints.users == 42
+    assert "constraints.users" not in result.profile_defaults
 
 
 def test_profiles_are_synthetic_labelled_and_assumptions_are_disclosed(monkeypatch, tmp_path):
@@ -369,3 +408,53 @@ def test_gov_does_not_invent_missing_catalogue_evidence(field, value):
         ],
     }
     assert "profile_reason" not in profile_bias([candidate], "gov")[0]
+
+
+@pytest.mark.parametrize("profile", ["gov", "smb", "enterprise"])
+def test_nullable_catalogue_metadata_is_treated_as_unknown(profile):
+    cards = [
+        {"name": "Пакет A", "constraints": None, "variants": None},
+        {"name": "Пакет B", "constraints": {"users": None}, "selected_sku": "plain",
+         "variants": [{"sku": "plain", "params": None}]},
+    ]
+    assert profile_bias(cards, profile) == cards
+
+
+def test_partial_variant_metadata_keeps_selected_sku_and_explicit_seat_count():
+    cards = [
+        {"name": "Unknown", "variants": None},
+        {"name": "Team", "users": None, "constraints": {"users": 17}},
+        {"name": "Suite", "selected_sku": "large", "variants": [
+            None, {"sku": "other", "params": None}, {"sku": "large", "params": [
+                None, {"name": "К-во пользователей до", "value": "310"},
+            ]},
+        ]},
+    ]
+    before = deepcopy(cards)
+    assert profile_bias(cards, "enterprise")[0]["name"] == "Suite"
+    assert profile_bias(cards, "smb")[0]["name"] == "Team"
+    assert cards == before
+
+
+@pytest.mark.parametrize("currency,months,seats", [("USD", 12, 10), ("RUR", 1, 10), ("RUR", 12, 1)])
+def test_smb_does_not_claim_savings_for_incomparable_licenses(currency, months, seats):
+    def card(name, price, currency, months, seats):
+        variant = {"sku": name, "price": price, "currency": currency, "params": [
+            {"name": "Срок действия", "value": f"{months} мес.", "unit": None},
+            {"name": "К-во пользователей до", "value": str(seats), "unit": None},
+        ]}
+        return {"name": name, "price": price, "selected_sku": name, "variants": [variant]}
+
+    cards = [
+        card("Пакет A", 5000, "RUR", 12, 10),
+        card("Small Office", 100, currency, months, seats),
+    ]
+    before = deepcopy(cards)
+    result = profile_bias(cards, "smb")
+    reason = next(c["profile_reason"] for c in result if c["name"] == "Small Office").casefold()
+    price_preference = next(p for p in load_profiles()["smb"]["preferences"] if "price" in p)
+    assert price_preference["reason"].casefold() in reason
+    assert "синтетическ" in reason
+    for claim in ("меньшая известная цена", "выгоднее", "гарантированная экономия"):
+        assert claim not in reason
+    assert cards == before

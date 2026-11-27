@@ -8,7 +8,7 @@ checks such an answer and ``TaskRecord.from_dict`` applies the same rules, plus 
 import json
 from dataclasses import asdict, dataclass, field
 from math import isfinite
-from typing import Any, Protocol, Self, runtime_checkable
+from typing import Any, Protocol, Self, TypedDict, runtime_checkable
 
 SCHEMA_VERSION = 1
 INTENTS = ("product", "category", "task", "comparison", "nonsense")
@@ -357,13 +357,21 @@ class AgentTrace:
         return asdict(self)
 
 
+class ClarifyingQuestion(TypedDict):
+    """One buyer-facing prompt. Its id identifies the answer and options are display strings."""
+
+    id: str
+    text: str
+    options: list[str]
+
+
 @dataclass
 class AgentResult:
     query: str
     profile: str | None
     cards: list[AgentCard]
     bundle: list[dict[str, Any]]
-    clarifying_questions: list[str]
+    clarifying_questions: list[ClarifyingQuestion]
     trace: AgentTrace
 
     def to_dict(self) -> dict[str, Any]:

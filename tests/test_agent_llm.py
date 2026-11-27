@@ -3,6 +3,7 @@
 import asyncio
 import hashlib
 import json
+import re
 import socket
 import subprocess
 import sys
@@ -15,8 +16,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 
+from search import project_path
 from search.agent.contracts import TASK_RECORD_JSON_SCHEMA, LLMError, Provider, TaskRecord
 from search.agent.llm import (
+    _REQUEST_CAPACITY,
     FakeProvider,
     OpenAICompatibleProvider,
     ReplayProvider,
@@ -50,7 +53,7 @@ def envelope(data=None):
 
 @pytest.fixture
 def gateway():
-    state = {"requests": [], "mode": "valid"}
+    state = {"requests": [], "headers": [], "mode": "valid"}
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
@@ -59,6 +62,7 @@ def gateway():
         def do_POST(self):
             payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             state["requests"].append((self.path, self.headers["Authorization"], payload))
+            state["headers"].append(sorted((k.lower(), v) for k, v in self.headers.items()))
             mode = state["mode"]
             time.sleep(state.get("response_delay", 0))
             if mode == "delay":
@@ -102,6 +106,181 @@ def gateway():
 
 def live(gateway, **kwargs):
     return OpenAICompatibleProvider(gateway["url"], "synthetic-model", SECRET, **kwargs)
+
+
+@pytest.fixture
+def deadline_gateway():
+    """Controllable chunked gateway; stop and join every handler on teardown."""
+    stop = threading.Event()
+    state = {
+        "requests": [], "lock": threading.Condition(), "stop": stop,
+        "resume": threading.Event(),
+    }
+
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+        def do_POST(self):
+            payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            spec = json.loads(payload["messages"][1]["content"])
+            disconnected = threading.Event()
+            with state["lock"]:
+                state["requests"].append(disconnected)
+                state["lock"].notify_all()
+            try:
+                if stop.wait(spec.get("delay", 0)):
+                    return
+                if spec.get("hold"):
+                    state["resume"].wait(3)
+                if "header_cadence" in spec:
+                    self.wfile.write(b"HTTP/1.0 200 OK\r\n")
+                    until = time.monotonic() + 3
+                    while time.monotonic() < until and not stop.is_set():
+                        self.wfile.write(b"X-Heartbeat: synthetic\r\n")
+                        self.wfile.flush()
+                        stop.wait(spec["header_cadence"])
+                self.send_response(200)
+                self.send_header("Transfer-Encoding", "chunked")
+                self.end_headers()
+                if "cadence" in spec:
+                    until = time.monotonic() + 3
+                    while time.monotonic() < until and not stop.is_set():
+                        self.wfile.write(b"1\r\n \r\n")
+                        self.wfile.flush()
+                        stop.wait(spec["cadence"])
+                encoded = json.dumps(envelope()).encode()
+                self.wfile.write(
+                    f"{len(encoded):x}\r\n".encode() + encoded + b"\r\n0\r\n\r\n"
+                )
+                self.wfile.flush()
+            except (BrokenPipeError, ConnectionResetError):
+                disconnected.set()
+
+    class Server(ThreadingHTTPServer):
+        # Admit the test's simultaneous local connections without listen-backlog delays.
+        request_queue_size = 64
+        daemon_threads = False
+
+    server = Server(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=server.serve_forever, kwargs={"poll_interval": 0.01})
+    thread.start()
+    state["url"] = f"http://127.0.0.1:{server.server_port}/v1"
+    try:
+        yield state
+    finally:
+        stop.set()
+        state["resume"].set()
+        server.shutdown()
+        server.server_close()
+        thread.join()
+
+
+def deadline_call(provider, spec, timeout, inside_async):
+    request = {**REQUEST, "user": json.dumps(spec)}
+
+    async def caller():
+        return provider.complete_json(**request, timeout_s=timeout)
+
+    return asyncio.run(caller()) if inside_async else provider.complete_json(
+        **request, timeout_s=timeout
+    )
+
+
+@pytest.mark.parametrize("inside_async", [False, True])
+@pytest.mark.parametrize("spec", [{"cadence": 0.02}, {"cadence": 0.07}, {"header_cadence": 0.04}])
+def test_dripping_body_releases_connection_at_absolute_deadline(
+    deadline_gateway, spec, inside_async
+):
+    provider = live(deadline_gateway)
+    baseline = set(threading.enumerate())
+    started = time.monotonic()
+    with pytest.raises(LLMError, match="timed out") as caught:
+        deadline_call(provider, spec, 0.3, inside_async)
+    assert time.monotonic() - started < 0.5
+    assert SECRET not in "".join(traceback.format_exception(caught.value))
+    (disconnected,) = deadline_gateway["requests"]
+    # Observe peer closure well before the 3-second body ends.
+    assert disconnected.wait(0.4)
+    workers = [
+        t for t in set(threading.enumerate()) - baseline if t.name == "search-llm-request"
+    ]
+    for worker in workers:
+        worker.join(timeout=0.3)
+        assert not worker.is_alive()
+    started = time.monotonic()
+    result = deadline_call(provider, {"delay": 0.02}, 0.3, inside_async)
+    assert result.data == task_data() and time.monotonic() - started < 0.3
+
+
+@pytest.mark.parametrize("inside_async", [False, True])
+@pytest.mark.parametrize("count,delay,timeout", [(8, 0.6, 1), (12, 0.15, 0.8)])
+def test_healthy_concurrent_completions(deadline_gateway, count, delay, timeout, inside_async):
+    start = threading.Barrier(count)
+
+    def call(_):
+        provider = live(deadline_gateway)
+        start.wait(timeout=3)
+        began = time.monotonic()
+        result = deadline_call(provider, {"delay": delay}, timeout, inside_async)
+        assert time.monotonic() - began < timeout
+        assert result.data == task_data()
+        assert (result.prompt_tokens, result.completion_tokens) == (123, 45)
+
+    with ThreadPoolExecutor(max_workers=count) as pool:
+        list(pool.map(call, range(count)))
+    assert len(deadline_gateway["requests"]) == count
+
+
+@pytest.mark.parametrize("inside_async", [False, True])
+def test_http_capacity_overload_is_bounded_and_recovers(deadline_gateway, inside_async):
+    # Fill the documented process budget with connected work, not a fake semaphore.
+    provider = live(deadline_gateway)
+    with ThreadPoolExecutor(max_workers=_REQUEST_CAPACITY) as pool:
+        pending = [
+            pool.submit(deadline_call, provider, {"hold": True}, 3, inside_async)
+            for _ in range(_REQUEST_CAPACITY)
+        ]
+        try:
+            with deadline_gateway["lock"]:
+                assert deadline_gateway["lock"].wait_for(
+                    lambda: len(deadline_gateway["requests"]) == _REQUEST_CAPACITY, timeout=2
+                )
+            active = {t for t in threading.enumerate() if t.name == "search-llm-request"}
+            assert len(active) == _REQUEST_CAPACITY and all(t.daemon for t in active)
+            for _ in range(3):
+                started = time.monotonic()
+                with pytest.raises(LLMError, match="timed out") as caught:
+                    deadline_call(provider, {"query": SECRET + REQUEST["user"]}, 0.08, inside_async)
+                assert time.monotonic() - started < 0.3
+                rendered = "".join(traceback.format_exception(caught.value))
+                assert SECRET not in rendered and REQUEST["user"] not in rendered
+                current = {t for t in threading.enumerate() if t.name == "search-llm-request"}
+                assert current == active
+                assert len(deadline_gateway["requests"]) == _REQUEST_CAPACITY
+        finally:
+            deadline_gateway["resume"].set()
+        assert all(future.result().data == task_data() for future in pending)
+    assert deadline_call(provider, {}, 0.3, inside_async).data == task_data()
+
+
+@pytest.mark.parametrize("inside_async", [False, True])
+def test_overdue_streams_release_the_whole_http_budget(deadline_gateway, inside_async):
+    start = threading.Barrier(_REQUEST_CAPACITY)
+
+    def call(_):
+        start.wait(timeout=3)
+        with pytest.raises(LLMError, match="timed out"):
+            deadline_call(live(deadline_gateway), {"cadence": 0.025}, 0.3, inside_async)
+
+    with ThreadPoolExecutor(max_workers=_REQUEST_CAPACITY) as pool:
+        list(pool.map(call, range(_REQUEST_CAPACITY)))
+    assert len(deadline_gateway["requests"]) == _REQUEST_CAPACITY
+    for disconnected in deadline_gateway["requests"]:
+        assert disconnected.wait(0.4)
+    # Every previous stream was scheduled to last three seconds.
+    result = deadline_call(live(deadline_gateway), {"delay": 0.05}, 0.3, inside_async)
+    assert result.data == task_data()
 
 
 def test_record_and_offline_replay(gateway, tmp_path):
@@ -462,3 +641,208 @@ def test_concurrent_recording_is_atomic_and_replayable(gateway, tmp_path):
     replay = ReplayProvider(tmp_path).complete_json(**REQUEST)
     assert replay.cached and replay.data == task_data()
     assert replay.prompt_tokens == replay.completion_tokens == 0
+
+
+FOLDER = "b1gsyntheticfolder01"
+ALTERNATE_PROJECT = "proj_alt-2.test"
+
+
+def openai_env(gateway, **settings):
+    return {
+        "SEARCH_LLM_PROVIDER": "openai",
+        "SEARCH_LLM_URL": gateway["url"],
+        "SEARCH_LLM_MODEL": "synthetic-model",
+        "SEARCH_LLM_API_KEY": SECRET,
+        **settings,
+    }
+
+
+def project_headers(gateway):
+    return [[v for k, v in headers if k == "openai-project"] for headers in gateway["headers"]]
+
+
+@pytest.mark.parametrize("project", [FOLDER, ALTERNATE_PROJECT])
+@pytest.mark.parametrize("mode", ["valid", "fallback"])
+def test_configured_project_header_reaches_gateway(gateway, project, mode):
+    gateway["mode"] = mode
+    provider = get_provider(openai_env(gateway, SEARCH_LLM_PROJECT=project))
+    assert isinstance(provider, OpenAICompatibleProvider) and provider.project == project
+    result = provider.complete_json(**REQUEST, timeout_s=1)
+    assert result.data == task_data() and not result.cached
+    # Format negotiation keeps the same authorization and exactly one project header.
+    assert len(gateway["requests"]) == (2 if mode == "fallback" else 1)
+    assert project_headers(gateway) == [[project]] * len(gateway["requests"])
+    assert all(auth == "Bearer " + SECRET for _, auth, _ in gateway["requests"])
+
+
+def test_omitted_project_preserves_existing_request(gateway):
+    live(gateway).complete_json(**REQUEST, timeout_s=1)
+    for env in (openai_env(gateway), openai_env(gateway, SEARCH_LLM_PROJECT="")):
+        provider = get_provider(env)
+        assert provider.project is None
+        provider.complete_json(**REQUEST, timeout_s=1)
+    get_provider(openai_env(gateway, SEARCH_LLM_PROJECT=FOLDER)).complete_json(
+        **REQUEST, timeout_s=1
+    )
+    baseline, unset, empty, configured = gateway["headers"]
+    assert unset == baseline and empty == baseline
+    assert all(name != "openai-project" for name, _ in baseline)
+    assert sorted(baseline + [("openai-project", FOLDER)]) == configured
+    payloads = [payload for _, _, payload in gateway["requests"]]
+    assert all(payload == payloads[0] for payload in payloads)
+
+
+@pytest.mark.parametrize(
+    "project",
+    [
+        " ",
+        " " + FOLDER,
+        FOLDER + "\n",
+        "b1g folder",
+        FOLDER + "\r\nX-Injected: 1",
+        FOLDER + "\x00",
+        "папка-каталог",
+        "-" + FOLDER,
+        "a" * 129,
+        "folder,second",
+        "folder:second",
+        SECRET,
+        "folder-" + SECRET,
+        SECRET + "\r\nX-Injected: 1",
+    ],
+)
+def test_malformed_project_is_rejected_before_any_request(monkeypatch, gateway, project):
+    def forbidden(*args, **kwargs):
+        raise AssertionError("malformed project must fail before networking")
+
+    monkeypatch.setattr("httpx.Client", forbidden)
+    monkeypatch.setattr(socket, "getaddrinfo", forbidden)
+    attempts = [
+        lambda: OpenAICompatibleProvider(gateway["url"], "synthetic", SECRET, project=project),
+        lambda: get_provider(openai_env(gateway, SEARCH_LLM_PROJECT=project)),
+        lambda: get_provider(
+            openai_env(gateway, SEARCH_LLM_PROJECT=project, SEARCH_LLM_RECORD="1")
+        ),
+    ]
+    for attempt in attempts:
+        with pytest.raises(LLMError, match="Invalid LLM project") as caught:
+            attempt()
+        rendered = "".join(traceback.format_exception(caught.value))
+        assert SECRET not in rendered and "X-Injected" not in rendered
+        if len(project.strip()) > 3:
+            assert project.strip() not in rendered
+    assert gateway["requests"] == []
+
+
+@pytest.mark.parametrize("project", ["", None, 17, [FOLDER]])
+def test_explicit_constructor_project_must_be_an_identifier(project):
+    if project is None:
+        assert OpenAICompatibleProvider("http://localhost/v1", "m", SECRET).project is None
+        return
+    with pytest.raises(LLMError, match="Invalid LLM project"):
+        OpenAICompatibleProvider("http://localhost/v1", "m", SECRET, project=project)
+
+
+def test_project_is_not_recorded_and_replay_only_stays_offline(monkeypatch, gateway, tmp_path):
+    recording = get_provider(
+        openai_env(
+            gateway,
+            SEARCH_LLM_PROJECT=FOLDER,
+            SEARCH_LLM_REPLAY_DIR=str(tmp_path),
+            SEARCH_LLM_RECORD="1",
+        )
+    )
+    assert isinstance(recording, ReplayProvider) and recording.inner.project == FOLDER
+    recorded = recording.complete_json(**REQUEST, timeout_s=1)
+    assert project_headers(gateway) == [[FOLDER]]
+    (path,) = tmp_path.iterdir()
+    assert FOLDER not in path.read_text() and SECRET not in path.read_text()
+
+    # Projects, like credentials, do not participate in the replay key.
+    alternate = get_provider(
+        openai_env(
+            gateway, SEARCH_LLM_PROJECT=ALTERNATE_PROJECT, SEARCH_LLM_REPLAY_DIR=str(tmp_path)
+        )
+    )
+    hit = alternate.complete_json(**REQUEST, timeout_s=1)
+    assert hit.cached and hit.data == recorded.data
+    assert len(gateway["requests"]) == 1
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError("replay-only mode must not network")
+
+    monkeypatch.setattr("httpx.Client", forbidden)
+    monkeypatch.setattr(socket, "getaddrinfo", forbidden)
+    for project in (FOLDER, ALTERNATE_PROJECT, FOLDER + "\r\nX-Injected: 1"):
+        assert get_provider({"SEARCH_LLM_PROVIDER": "none", "SEARCH_LLM_PROJECT": project}) is None
+        offline = get_provider(
+            {
+                "SEARCH_LLM_PROVIDER": "replay",
+                "SEARCH_LLM_REPLAY_DIR": str(tmp_path),
+                "SEARCH_LLM_PROJECT": project,
+            }
+        )
+        assert isinstance(offline, ReplayProvider) and offline.inner is None
+        replayed = offline.complete_json(**REQUEST)
+        assert replayed.cached and replayed.data == recorded.data
+        with pytest.raises(LLMError, match="No recorded"):
+            offline.complete_json(**{**REQUEST, "user": "другой запрос"})
+    assert len(gateway["requests"]) == 1
+    assert list(tmp_path.iterdir()) == [path]
+
+
+DOC = project_path("docs/agent-llm.md").read_text(encoding="utf-8")
+
+
+def doc_exports(section):
+    body = DOC.split(f"\n## {section}\n", 1)[1].split("\n## ", 1)[0]
+    blocks = re.findall(r"```bash\n(.*?)```", body, re.S)
+    return [
+        dict(re.fullmatch(r"export (\w+)=(.*)", line).groups() for line in block.splitlines())
+        for block in blocks
+    ]
+
+
+def test_documented_settings_match_the_implementation():
+    source = project_path("src/search/agent/llm.py").read_text(encoding="utf-8")
+    documented = set(re.findall(r"SEARCH_LLM_[A-Z0-9_]+", DOC))
+    assert documented == set(re.findall(r"SEARCH_LLM_[A-Z0-9_]+", source))
+    assert "SEARCH_LLM_PROJECT" in documented
+    # Example credentials and identifiers are placeholders, never values.
+    for section in ("YandexGPT", "GigaChat through an OpenAI-compatible gateway"):
+        for exports in doc_exports(section):
+            for name, value in exports.items():
+                if re.search("(KEY|CREDENTIALS|PROJECT)$", name):
+                    assert re.fullmatch(r"'<[a-z-]+>'", value), name
+
+
+def test_documented_yandex_example_uses_current_model_and_project(gateway):
+    (exports,) = doc_exports("YandexGPT")
+    assert exports["SEARCH_LLM_URL"] == "https://ai.api.cloud.yandex.net/v1"
+    assert exports["SEARCH_LLM_MODEL"] == "'gpt://<folder-id>/yandexgpt-5.1'"
+    assert exports["SEARCH_LLM_PROJECT"] == "'<folder-id>'"
+    assert "yandexgpt-5-lite" not in "".join(exports.values())
+    yandex = DOC.split("\n## YandexGPT\n", 1)[1].split("\n## ", 1)[0]
+    assert "decommissioned\non 2026-11-15" in yandex
+    assert "verified on 2026-11-27" in yandex and "No authenticated call was made" in yandex
+    for page in (
+        "concepts/generation/models.html",
+        "release-notes/deprecations",
+        "operations/generation/completions-structured.html",
+        "api-ref/authentication",
+    ):
+        assert f"(https://aistudio.yandex.ru/docs/ru/ai-studio/{page})" in yandex or (
+            f"(https://aistudio.yandex.ru/ru/docs/ai-studio/{page})" in yandex
+        )
+
+    # The documented example, with synthetic values, works against a local gateway.
+    env = {name: value.strip("'") for name, value in exports.items()}
+    env = {name: value.replace("<folder-id>", FOLDER) for name, value in env.items()}
+    env.update(SEARCH_LLM_API_KEY=SECRET, SEARCH_LLM_URL=gateway["url"])
+    del env["SEARCH_LLM_REPLAY_DIR"], env["SEARCH_LLM_RECORD"]
+    provider = get_provider(env)
+    assert provider.complete_json(**REQUEST, timeout_s=1).data == task_data()
+    ((_, authorization, payload),) = gateway["requests"]
+    assert authorization == "Bearer " + SECRET
+    assert payload["model"] == f"gpt://{FOLDER}/yandexgpt-5.1"
+    assert project_headers(gateway) == [[FOLDER]]

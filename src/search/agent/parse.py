@@ -5,18 +5,46 @@ catalogue product or family literally and nothing else is left in the query, tha
 and no LLM is called. Otherwise a provider, if given, answers with a JSON task record; numbers
 the rules read explicitly from the query override its values. Without a provider, or when it
 fails or answers outside the schema, the rules' own record is returned instead.
+
+Successful provider answers are cached in this process, so a repeated request needs no new
+completion (SPEC F9.1):
+- The key is a SHA-256 digest of: the query with only Unicode composition, letter case and
+  runs of whitespace normalized; the catalogue projection the prompt is built from (names,
+  vendors, types, category paths, variant counts) and the prompt itself; the profile; the
+  knowledge directory with its files' sizes and modification times; the provider's identity
+  (``provider_identity``: endpoint and model, or the provider object, never a credential);
+  and the JSON schema. A change to any of them, including an in-place edit of those product
+  fields, is another key. Other product fields never reach the provider, and the rules that
+  read them run again on every request.
+- Only an answer that passed validation and became the returned record is stored, as JSON.
+  Failures and rejected answers are not stored, so the next request asks the provider again.
+- A hit rebuilds the record and notes from the stored answer against the current rules, so
+  every call gets independent values. ``meta["llm"]`` is then a new LLMResult marked
+  ``cached=True``: its token counts stay readable, and ``llm.cost_rub`` charges nothing.
+- Expiry: an answer is reused for at most one hour after the provider gave it. At most 256
+  answers and about 1 MiB of them are kept, least recently used evicted first, and an answer
+  above 16 KiB is not kept. ``clear_response_cache()`` drops them all, e.g. after the model
+  behind an endpoint changed.
 """
 
+import hashlib
+import itertools
+import json
+import os
 import re
+import sys
 import threading
 import time
-from collections import Counter
+import unicodedata
+import weakref
+from collections import Counter, OrderedDict
 from collections.abc import Callable, Mapping, Sequence
 from decimal import Decimal
 from math import isfinite
 from pathlib import Path
 from typing import Any
 
+from search import project_path
 from search.agent.contracts import (
     LICENSE_TYPES,
     SEGMENTS,
@@ -27,6 +55,7 @@ from search.agent.contracts import (
     TaskRecord,
     validate_llm_record,
 )
+from search.agent.llm import OpenAICompatibleProvider, ReplayProvider
 from search.agent_vocabulary import build_vocabulary, prompt_text
 from search.feed import normalize_vendor
 from search.models import Product, QueryUnderstanding
@@ -180,6 +209,11 @@ class _Catalogue:
         self.stems = frozenset(
             _stems("\n".join(f"{row[0]} {row[1]} {' '.join(row[4])}" for row in projection))
         )
+        # The catalogue part of the response cache key. repr() escapes every unusual
+        # character, so the text always encodes.
+        self.fingerprint = hashlib.sha256(
+            repr((self.system_prompt, projection)).encode("utf-8")
+        ).hexdigest()
 
 
 _catalogue_cache: list[_Catalogue] = []
@@ -208,6 +242,213 @@ def prepare_catalogue(products: Sequence[Product]) -> None:
     edit. Queries on the rules fast path never need them.
     """
     _catalogue(products)
+
+
+class _ResponseCache:
+    """Successful LLM answers by request key, bounded in count and size, each with an expiry.
+
+    Values are stored as JSON text, so no caller can reach or change a kept answer.
+    """
+
+    def __init__(
+        self,
+        *,
+        max_entries: int = 256,
+        max_bytes: int = 1 << 20,
+        max_entry_bytes: int = 16 << 10,
+        ttl_s: float = 3600.0,
+        clock: Callable[[], float] = time.monotonic,
+    ):
+        self.max_entries = max_entries
+        self.max_bytes = max_bytes
+        self.max_entry_bytes = max_entry_bytes
+        self.ttl_s = ttl_s
+        self.clock = clock
+        # Key -> (expiry on clock(), approximate bytes, JSON text), least recently used first.
+        self._entries: OrderedDict[str, tuple[float, int, str]] = OrderedDict()
+        self.bytes = 0
+        self._lock = threading.Lock()
+
+    def __len__(self) -> int:
+        return len(self._entries)
+
+    def get(self, key: str) -> LLMResult | None:
+        """A new copy of the kept answer, marked cached, or None when absent or expired."""
+        with self._lock:
+            entry = self._entries.get(key)
+            if entry is None:
+                return None
+            if self.clock() >= entry[0]:
+                self._remove(key)
+                return None
+            self._entries.move_to_end(key)
+        data, model, prompt_tokens, completion_tokens, latency_ms = json.loads(entry[2])
+        return LLMResult(data, model, prompt_tokens, completion_tokens, latency_ms, cached=True)
+
+    def put(self, key: str, result: LLMResult) -> None:
+        """Keep a validated answer; one that cannot be serialized or is too large is skipped."""
+        fields = [
+            result.data,
+            result.model,
+            result.prompt_tokens,
+            result.completion_tokens,
+            result.latency_ms,
+        ]
+        try:
+            text = json.dumps(fields, ensure_ascii=False, allow_nan=False)
+        except (TypeError, ValueError):
+            return
+        # The text itself plus the key, tuple and dictionary slot that hold it.
+        size = sys.getsizeof(text) + 512
+        if self.max_entries < 1 or size > min(self.max_entry_bytes, self.max_bytes):
+            return
+        with self._lock:
+            self._remove(key)
+            now = self.clock()
+            for old in [old for old, entry in self._entries.items() if now >= entry[0]]:
+                self._remove(old)
+            while len(self._entries) >= self.max_entries or self.bytes + size > self.max_bytes:
+                self._remove(next(iter(self._entries)))
+            self._entries[key] = (now + self.ttl_s, size, text)
+            self.bytes += size
+
+    def discard(self, key: str) -> None:
+        with self._lock:
+            self._remove(key)
+
+    def clear(self) -> None:
+        with self._lock:
+            self._entries.clear()
+            self.bytes = 0
+
+    def _remove(self, key: str) -> None:
+        entry = self._entries.pop(key, None)
+        if entry is not None:
+            self.bytes -= entry[1]
+
+
+_responses = _ResponseCache()
+
+
+def clear_response_cache() -> None:
+    """Forget every cached LLM answer; later requests ask their provider again."""
+    _responses.clear()
+
+
+# Providers without a known configuration are told apart by object. The serial is never
+# reused, so an object later created at the same address cannot inherit cached answers.
+# Only weak references are kept, so the cache never holds a provider or its credentials.
+_provider_serials: dict[int, tuple[weakref.ref, int]] = {}
+_next_serial = itertools.count(1)
+_serials_lock = threading.Lock()
+
+
+def _object_serial(provider: object) -> int | None:
+    with _serials_lock:
+        known = _provider_serials.get(id(provider))
+        if known is not None and known[0]() is provider:
+            return known[1]
+        try:
+            reference = weakref.ref(provider)
+        except TypeError:  # Without weak references it cannot be told apart safely.
+            return None
+        if len(_provider_serials) >= 64:
+            dead = [key for key, (ref, _) in _provider_serials.items() if ref() is None]
+            for key in dead:
+                del _provider_serials[key]
+        serial = next(_next_serial)
+        _provider_serials[id(provider)] = (reference, serial)
+        return serial
+
+
+def _plain(value: Any) -> bool:
+    """Strings, numbers, booleans, None and tuples of them: values that compare by content."""
+    if value is None or isinstance(value, str | int | float | bool):
+        return True
+    return isinstance(value, tuple) and all(_plain(item) for item in value)
+
+
+def provider_identity(provider: Provider) -> tuple[Any, ...] | None:
+    """A credential-free value, equal only for providers whose answers are interchangeable.
+
+    The OpenAI-compatible provider is identified by endpoint and model, so one rebuilt from
+    the same SEARCH_LLM_* settings shares cached answers; a replay provider by its directory
+    and inner provider. A recording replay provider gets None, so every request text reaches
+    it and is recorded for the offline demo. Any other provider is identified by the object
+    itself. A provider may declare ``cache_identity``: a tuple of strings and numbers, for
+    example a delegating wrapper made per request setting ``provider_identity(inner)``. None
+    means its answers are never cached.
+    """
+    missing = object()
+    custom = getattr(provider, "cache_identity", missing)
+    if custom is not missing:
+        return custom if isinstance(custom, tuple) and _plain(custom) else None
+    kind = type(provider)
+    name, model = getattr(provider, "name", None), getattr(provider, "model", None)
+    if not (_plain(name) and _plain(model)):
+        return None
+    if kind is OpenAICompatibleProvider and isinstance(provider.url, str):
+        return ("openai", provider.url, model)
+    if kind is ReplayProvider:
+        inner = None if provider.inner is None else provider_identity(provider.inner)
+        if provider.record or (provider.inner is not None and inner is None):
+            return None
+        return ("replay", str(provider.replay_dir), inner, model)
+    serial = _object_serial(provider)
+    if serial is None:
+        return None
+    return ("object", serial, f"{kind.__module__}.{kind.__qualname__}", name, model)
+
+
+def _request_text(query: str) -> str:
+    """The query as the response cache compares it.
+
+    Only composition of Unicode characters, letter case and runs of whitespace change; words,
+    digits, signs and negations stay, so 'кроме Kaspersky', '10 ПК' and '100 ПК' never share.
+    """
+    text = unicodedata.normalize("NFC", unicodedata.normalize("NFC", query).casefold())
+    return " ".join(text.split())
+
+
+def _knowledge_stamp(knowledge_dir: str | Path) -> list[Any]:
+    """The knowledge directory and its files' names, sizes and modification times."""
+    directory = project_path(knowledge_dir)
+    files = []
+    with os.scandir(directory) as entries:
+        for entry in entries:
+            if entry.is_file():
+                stat = entry.stat()
+                files.append([entry.name, stat.st_size, stat.st_mtime_ns])
+    return [str(directory), sorted(files)]
+
+
+def _response_key(
+    query: str,
+    catalogue: _Catalogue,
+    profile: Mapping[str, Any] | None,
+    knowledge_dir: str | Path,
+    provider: Provider,
+) -> str | None:
+    """Digest of everything a cached answer depends on; None if the request is not cached."""
+    identity = provider_identity(provider)
+    if identity is None:
+        return None
+    try:
+        material = json.dumps(
+            [
+                _request_text(query),
+                catalogue.fingerprint,
+                dict(profile) if isinstance(profile, Mapping) else profile,
+                _knowledge_stamp(knowledge_dir),
+                identity,
+                TASK_RECORD_JSON_SCHEMA,
+            ],
+            sort_keys=True,
+            allow_nan=False,
+        )
+    except (TypeError, ValueError, OSError):  # An unusual profile or unreadable knowledge.
+        return None
+    return hashlib.sha256(material.encode("ascii")).hexdigest()
 
 
 def _stems(text: str) -> set[str]:
@@ -481,7 +722,9 @@ def parse_task(
     tokens still count), ``error`` (why an LLM answer was not used; None without a provider),
     ``latency_ms`` and ``notes`` (Russian remarks for the trace, e.g. a query number that
     replaced the LLM's). Provider failures of any kind fall back to the rules and never raise.
-    ``profile`` only fills ``segment`` when the query does not state one.
+    ``profile`` only fills ``segment`` when the query does not state one. A repeated request
+    is answered from the response cache (see the module docstring) with ``meta["llm"]``
+    marked ``cached=True`` and no provider call.
     """
     if not (isinstance(timeout_s, int | float) and isfinite(timeout_s) and timeout_s > 0):
         raise ValueError(f"timeout_s must be a positive number of seconds: {timeout_s!r}")
@@ -529,6 +772,32 @@ def parse_task(
     if provider is None:
         meta["notes"].append("LLM не подключена: запрос разобран правилами")
         return finish(fallback)
+
+    def accept(result: LLMResult) -> TaskRecord | None:
+        """The record from an LLM answer; None, with meta["error"] set, if it is rejected."""
+        meta["llm"] = result
+        if errors := validate_llm_record(result.data):
+            meta["error"] = "invalid LLM record: " + "; ".join(errors[:5])
+            return None
+        notes: list[str] = []
+        segment = _segment(profile)
+        try:
+            record = _llm_record(query, result.data, fallback, catalogue(), segment, notes)
+        except ValueError as error:
+            meta["error"] = f"invalid LLM record: {error}"
+            return None
+        meta["notes"].extend(notes)
+        return record
+
+    key = _response_key(query, catalogue(), profile, knowledge_dir, provider)
+    cached = _responses.get(key) if key is not None else None
+    if cached is not None:
+        if (record := accept(cached)) is not None:
+            meta["notes"].append("ответ LLM взят из кэша: новый вызов модели не понадобился")
+            return finish(record)
+        # Kept answers passed this once; drop one that no longer does and ask again.
+        _responses.discard(key)
+        meta.update(llm=None, error=None)
     try:
         result = _call(
             provider,
@@ -539,19 +808,9 @@ def parse_task(
     except Exception as error:  # Any provider failure degrades to the rules record.
         meta["error"] = f"{type(error).__name__}: {error}"
     else:
-        meta["llm"] = result
-        if errors := validate_llm_record(result.data):
-            meta["error"] = "invalid LLM record: " + "; ".join(errors[:5])
-        else:
-            notes: list[str] = []
-            try:
-                record = _llm_record(
-                    query, result.data, fallback, catalogue(), _segment(profile), notes
-                )
-            except ValueError as error:
-                meta["error"] = f"invalid LLM record: {error}"
-            else:
-                meta["notes"].extend(notes)
-                return finish(record)
+        if (record := accept(result)) is not None:
+            if key is not None:
+                _responses.put(key, result)
+            return finish(record)
     meta["notes"].append("ответ LLM не использован: запрос разобран правилами")
     return finish(fallback)

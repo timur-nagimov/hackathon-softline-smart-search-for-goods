@@ -1911,3 +1911,1221 @@ Complete actual public outputs:
   }
 }
 ```
+
+
+## Post-fix independent verification — 2026-11-27T00:54:05.936173+00:00
+
+Merged revision: `d18fb7bc049530d54097049372a8dcc6bd104ee2`; origin/main: `84a10540e1266d4fce8877aea10558f71e7a5708`. Actual host: `10.211.59.139-vpn.dhcp.yndx.net`. All observations below are synthetic. Historical evidence above is unchanged.
+
+Unchanged oracle SHA-256: `e143b97cca811178ef53307b4948721d8816caec76b50d7fa7627717ed2d9a33`. Historical report prefix SHA-256: `63275d3e87618f60ebc4088f9080a8999a8772fb9edfc596eca6aa6fc7f1801a` (99686 bytes).
+
+Same nine-case strict regression command: `.venv/bin/python -m pytest -q tests/test_independent_money_precision.py`. Complete stdout/stderr and exit:
+
+```text
+.........                                                                [100%]
+9 passed in 0.85s
+exit: 0
+```
+
+### Post-fix fractional-alias-control
+
+Literal source SHA-256: `e45557e50e63f1db07974e45b9e25d8c4a25887a6f480928294d290a612e10a7`.
+
+```json
+[{"product_key":"synthetic:precision","name":"Synthetic precision","variants":[{"sku": "A", "name": "Synthetic precision", "url": "https://example.test/sku", "currency": "RUB", "price": 0.015625},{"sku": "A", "name": "Synthetic precision", "url": "https://example.test/sku", "currency": "RUR", "price": 0.015625},{"sku": "B", "name": "Synthetic precision", "url": "https://example.test/sku", "currency": "RUB", "price": 0.046875},{"sku": "C", "name": "Synthetic precision", "url": "https://example.test/sku", "currency": "UNKNOWN", "price": null}]}]
+```
+
+Complete actual public outputs:
+
+```json
+{
+  "inspect_product": {
+    "returned": {
+      "schema_version": 1,
+      "source": {
+        "products_sha256": "e45557e50e63f1db07974e45b9e25d8c4a25887a6f480928294d290a612e10a7",
+        "product_count": 1,
+        "catalog_date": null
+      },
+      "product": {
+        "product_key": "synthetic:precision",
+        "name": "Synthetic precision",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [],
+        "category_path": [],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "A",
+            "name": "Synthetic precision",
+            "url": "https://example.test/sku",
+            "price": 0.015625,
+            "oldprice": null,
+            "currency": "RUB",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "A",
+            "name": "Synthetic precision",
+            "url": "https://example.test/sku",
+            "price": 0.015625,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "B",
+            "name": "Synthetic precision",
+            "url": "https://example.test/sku",
+            "price": 0.046875,
+            "oldprice": null,
+            "currency": "RUB",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "C",
+            "name": "Synthetic precision",
+            "url": "https://example.test/sku",
+            "price": null,
+            "oldprice": null,
+            "currency": "UNKNOWN",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": null,
+        "available": false,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "variant_count": 4,
+      "variant_dimensions": []
+    }
+  },
+  "catalogue_price_population": {
+    "returned": {
+      "prices": [
+        0.015625,
+        0.046875,
+        null
+      ],
+      "diagnostics": {
+        "identity": "exact SKU across all catalogue products",
+        "raw_row_count": 4,
+        "raw_known_row_count": 3,
+        "raw_unknown_row_count": 1,
+        "unique_sku_count": 3,
+        "duplicate_row_count": 1,
+        "known_sku_count": 2,
+        "unknown_sku_count": 1,
+        "excluded_conflict_count": 0,
+        "conflicts": [],
+        "observed_known_currencies": [
+          "RUB",
+          "RUR"
+        ],
+        "currency_policy": "RUB and RUR are aliases; no FX; conflicting SKUs excluded",
+        "unknown_policy": "Missing/zero rows stay unknown; known evidence is counted once",
+        "denominator": "unique_sku_count = known + unknown + excluded conflicts"
+      }
+    }
+  },
+  "audit_catalog": {
+    "returned": {
+      "schema_version": 1,
+      "population": {
+        "kind": "synthetic",
+        "label": "Synthetic test population; not catalogue observations",
+        "products": 1,
+        "variant_rows": 4,
+        "unique_skus": 3,
+        "source_metadata": {},
+        "limitations": [
+          "Denominators refer only to supplied products; no population extrapolation.",
+          "No customer frequency, traffic, orders, revenue or search-quality measurements.",
+          "Examples capped at 10 per diagnostic; raw paths are not semantic classifications.",
+          "Root counts use retained paths; alternate variant ancestry is not reconstructed."
+        ]
+      },
+      "counts": {
+        "products": 1,
+        "variant_rows": 4,
+        "unique_skus": 3,
+        "by_type": [
+          {
+            "name": "софт",
+            "products": 1,
+            "variant_rows": 4
+          }
+        ],
+        "by_root": [
+          {
+            "name": "(missing)",
+            "products": 1,
+            "variant_rows": 4
+          }
+        ]
+      },
+      "diagnostics": {
+        "large_families": {
+          "count": 0,
+          "denominator": 1,
+          "unit": "products",
+          "definition": "Products with at least 1000 variant rows",
+          "examples": []
+        },
+        "unknown_price_variants": {
+          "count": 1,
+          "denominator": 4,
+          "unit": "variant_rows",
+          "definition": "Normalized price is null; includes raw zero and absent prices",
+          "examples": [
+            {
+              "product_key": "synthetic:precision",
+              "name": "Synthetic precision",
+              "category_ids": [],
+              "category_path": [],
+              "sku": "C",
+              "raw_name": "Synthetic precision",
+              "url": "https://example.test/sku"
+            }
+          ]
+        },
+        "raw_zero_price_variants": {
+          "count": 0,
+          "denominator": 4,
+          "unit": "variant_rows",
+          "definition": "Explicit raw price equals zero; absent raw price is not zero",
+          "examples": []
+        },
+        "all_unknown_price_products": {
+          "count": 0,
+          "denominator": 1,
+          "unit": "products",
+          "definition": "Nonempty families with no known positive variant price",
+          "examples": []
+        },
+        "truncated_name_proxy": {
+          "count": 0,
+          "denominator": 4,
+          "unit": "variant_rows",
+          "definition": "Raw name length exactly 119; proxy, not proven truncation",
+          "examples": []
+        },
+        "duplicate_raw_names": {
+          "count": 4,
+          "denominator": 4,
+          "unit": "variant_rows",
+          "definition": "Rows participating in exact nonempty raw_name groups of size >= 2; review candidates, not necessarily redundant products",
+          "examples": [
+            {
+              "product_key": "synthetic:precision",
+              "name": "Synthetic precision",
+              "category_ids": [],
+              "category_path": [],
+              "sku": "A",
+              "raw_name": "Synthetic precision",
+              "url": "https://example.test/sku",
+              "group_rows": 4
+            },
+            {
+              "product_key": "synthetic:precision",
+              "name": "Synthetic precision",
+              "category_ids": [],
+              "category_path": [],
+              "sku": "A",
+              "raw_name": "Synthetic precision",
+              "url": "https://example.test/sku",
+              "group_rows": 4
+            },
+            {
+              "product_key": "synthetic:precision",
+              "name": "Synthetic precision",
+              "category_ids": [],
+              "category_path": [],
+              "sku": "B",
+              "raw_name": "Synthetic precision",
+              "url": "https://example.test/sku",
+              "group_rows": 4
+            },
+            {
+              "product_key": "synthetic:precision",
+              "name": "Synthetic precision",
+              "category_ids": [],
+              "category_path": [],
+              "sku": "C",
+              "raw_name": "Synthetic precision",
+              "url": "https://example.test/sku",
+              "group_rows": 4
+            }
+          ]
+        },
+        "duplicate_display_names": {
+          "count": 0,
+          "denominator": 1,
+          "unit": "products",
+          "definition": "Rows participating in exact nonempty name groups of size >= 2; review candidates, not necessarily redundant products",
+          "examples": []
+        },
+        "repeated_skus": {
+          "count": 2,
+          "denominator": 4,
+          "unit": "variant_rows",
+          "definition": "Rows participating in exact nonempty sku groups of size >= 2; review candidates, not necessarily redundant products",
+          "examples": [
+            {
+              "product_key": "synthetic:precision",
+              "name": "Synthetic precision",
+              "category_ids": [],
+              "category_path": [],
+              "sku": "A",
+              "raw_name": "Synthetic precision",
+              "url": "https://example.test/sku",
+              "group_rows": 2
+            },
+            {
+              "product_key": "synthetic:precision",
+              "name": "Synthetic precision",
+              "category_ids": [],
+              "category_path": [],
+              "sku": "A",
+              "raw_name": "Synthetic precision",
+              "url": "https://example.test/sku",
+              "group_rows": 2
+            }
+          ]
+        },
+        "category_anomalies": {
+          "count": 0,
+          "denominator": 1,
+          "unit": "products",
+          "definition": "Explicit identity/category or typed-parameter contradictions; rule-based candidates, not exhaustive category validation",
+          "examples": []
+        },
+        "missing_descriptions": {
+          "count": 1,
+          "denominator": 1,
+          "unit": "products",
+          "definition": "Empty description; no claim about search discoverability",
+          "examples": [
+            {
+              "product_key": "synthetic:precision",
+              "name": "Synthetic precision",
+              "category_ids": [],
+              "category_path": []
+            }
+          ]
+        }
+      },
+      "recommendations": [
+        {
+          "diagnostic": "unknown_price_variants",
+          "action": "Show price on request; review completeness with supplier.",
+          "count": 1,
+          "denominator": 4,
+          "unit": "variant_rows",
+          "definition": "Normalized price is null; includes raw zero and absent prices",
+          "examples": [
+            {
+              "product_key": "synthetic:precision",
+              "name": "Synthetic precision",
+              "category_ids": [],
+              "category_path": [],
+              "sku": "C",
+              "raw_name": "Synthetic precision",
+              "url": "https://example.test/sku"
+            }
+          ]
+        },
+        {
+          "diagnostic": "duplicate_raw_names",
+          "action": "Review names with licence parameters before merging anything.",
+          "count": 4,
+          "denominator": 4,
+          "unit": "variant_rows",
+          "definition": "Rows participating in exact nonempty raw_name groups of size >= 2; review candidates, not necessarily redundant products",
+          "examples": [
+            {
+              "product_key": "synthetic:precision",
+              "name": "Synthetic precision",
+              "category_ids": [],
+              "category_path": [],
+              "sku": "A",
+              "raw_name": "Synthetic precision",
+              "url": "https://example.test/sku",
+              "group_rows": 4
+            },
+            {
+              "product_key": "synthetic:precision",
+              "name": "Synthetic precision",
+              "category_ids": [],
+              "category_path": [],
+              "sku": "A",
+              "raw_name": "Synthetic precision",
+              "url": "https://example.test/sku",
+              "group_rows": 4
+            },
+            {
+              "product_key": "synthetic:precision",
+              "name": "Synthetic precision",
+              "category_ids": [],
+              "category_path": [],
+              "sku": "B",
+              "raw_name": "Synthetic precision",
+              "url": "https://example.test/sku",
+              "group_rows": 4
+            },
+            {
+              "product_key": "synthetic:precision",
+              "name": "Synthetic precision",
+              "category_ids": [],
+              "category_path": [],
+              "sku": "C",
+              "raw_name": "Synthetic precision",
+              "url": "https://example.test/sku",
+              "group_rows": 4
+            }
+          ]
+        },
+        {
+          "diagnostic": "repeated_skus",
+          "action": "Review repeated SKU identities and import grouping before deduplication.",
+          "count": 2,
+          "denominator": 4,
+          "unit": "variant_rows",
+          "definition": "Rows participating in exact nonempty sku groups of size >= 2; review candidates, not necessarily redundant products",
+          "examples": [
+            {
+              "product_key": "synthetic:precision",
+              "name": "Synthetic precision",
+              "category_ids": [],
+              "category_path": [],
+              "sku": "A",
+              "raw_name": "Synthetic precision",
+              "url": "https://example.test/sku",
+              "group_rows": 2
+            },
+            {
+              "product_key": "synthetic:precision",
+              "name": "Synthetic precision",
+              "category_ids": [],
+              "category_path": [],
+              "sku": "A",
+              "raw_name": "Synthetic precision",
+              "url": "https://example.test/sku",
+              "group_rows": 2
+            }
+          ]
+        },
+        {
+          "diagnostic": "missing_descriptions",
+          "action": "Add sourced purpose and feature descriptions for these products.",
+          "count": 1,
+          "denominator": 1,
+          "unit": "products",
+          "definition": "Empty description; no claim about search discoverability",
+          "examples": [
+            {
+              "product_key": "synthetic:precision",
+              "name": "Synthetic precision",
+              "category_ids": [],
+              "category_path": []
+            }
+          ]
+        }
+      ],
+      "not_measured": {
+        "orphan_categories": "not_measured: products.json has no complete category tree; missing paths do not prove orphan categories",
+        "missing_aliases": "not_measured: requires sourced knowledge and query evaluation",
+        "undiscoverable_products": "not_measured: requires natural-query evaluation"
+      }
+    }
+  }
+}
+```
+
+### Post-fix large-cent-conflict
+
+Literal source SHA-256: `597c4e0cadd8e5ffd23260b34cd4ee6a011d63e3a677fd59a38ada5f085b0ed0`.
+
+```json
+[{"product_key":"synthetic:precision","name":"Synthetic precision","variants":[{"sku": "A", "name": "Synthetic precision", "url": "https://example.test/sku", "currency": "RUB", "price": 9007199254740992.01},{"sku": "A", "name": "Synthetic precision", "url": "https://example.test/sku", "currency": "RUR", "price": 9007199254740992.02}]}]
+```
+
+Complete actual public outputs:
+
+```json
+{
+  "inspect_product": {
+    "exception": "ValueError",
+    "message": "Unsupported monetary precision at products[0].variants[0].price: source decimal cannot be represented without value loss"
+  },
+  "catalogue_price_population": {
+    "exception": "ValueError",
+    "message": "Unsupported monetary precision at products[0].variants[0].price: source decimal cannot be represented without value loss"
+  },
+  "audit_catalog": {
+    "exception": "ValueError",
+    "message": "Unsupported monetary precision at products[0].variants[0].price: source decimal cannot be represented without value loss"
+  },
+  "search.inspect_product CLI": {
+    "argv": [
+      "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1363-e2-a2/.venv/bin/python",
+      "-m",
+      "search.inspect_product",
+      "--index",
+      "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1363-e2-a2/.agflow/run/tmp/tmp3xdx_awo/products.json",
+      "--product-key",
+      "synthetic:precision"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Product inspection failed: Unsupported monetary precision at products[0].variants[0].price: source decimal cannot be represented without value loss\n"
+  },
+  "search.catalog_audit CLI": {
+    "argv": [
+      "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1363-e2-a2/.venv/bin/python",
+      "-m",
+      "search.catalog_audit",
+      "--index",
+      "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1363-e2-a2/.agflow/run/tmp/tmp3xdx_awo/products.json",
+      "--source-population",
+      "synthetic"
+    ],
+    "exit": 0,
+    "stdout": "{\n  \"schema_version\": 1,\n  \"population\": {\n    \"kind\": \"synthetic\",\n    \"label\": \"Synthetic test population; not catalogue observations\",\n    \"products\": 1,\n    \"variant_rows\": 2,\n    \"unique_skus\": 1,\n    \"source_metadata\": {},\n    \"limitations\": [\n      \"Denominators refer only to supplied products; no population extrapolation.\",\n      \"No customer frequency, traffic, orders, revenue or search-quality measurements.\",\n      \"Examples capped at 10 per diagnostic; raw paths are not semantic classifications.\",\n      \"Root counts use retained paths; alternate variant ancestry is not reconstructed.\"\n    ]\n  },\n  \"counts\": {\n    \"products\": 1,\n    \"variant_rows\": 2,\n    \"unique_skus\": 1,\n    \"by_type\": [\n      {\n        \"name\": \"софт\",\n        \"products\": 1,\n        \"variant_rows\": 2\n      }\n    ],\n    \"by_root\": [\n      {\n        \"name\": \"(missing)\",\n        \"products\": 1,\n        \"variant_rows\": 2\n      }\n    ]\n  },\n  \"diagnostics\": {\n    \"large_families\": {\n      \"count\": 0,\n      \"denominator\": 1,\n      \"unit\": \"products\",\n      \"definition\": \"Products with at least 1000 variant rows\",\n      \"examples\": []\n    },\n    \"unknown_price_variants\": {\n      \"count\": 0,\n      \"denominator\": 2,\n      \"unit\": \"variant_rows\",\n      \"definition\": \"Normalized price is null; includes raw zero and absent prices\",\n      \"examples\": []\n    },\n    \"raw_zero_price_variants\": {\n      \"count\": 0,\n      \"denominator\": 2,\n      \"unit\": \"variant_rows\",\n      \"definition\": \"Explicit raw price equals zero; absent raw price is not zero\",\n      \"examples\": []\n    },\n    \"all_unknown_price_products\": {\n      \"count\": 0,\n      \"denominator\": 1,\n      \"unit\": \"products\",\n      \"definition\": \"Nonempty families with no known positive variant price\",\n      \"examples\": []\n    },\n    \"truncated_name_proxy\": {\n      \"count\": 0,\n      \"denominator\": 2,\n      \"unit\": \"variant_rows\",\n      \"definition\": \"Raw name length exactly 119; proxy, not proven truncation\",\n      \"examples\": []\n    },\n    \"duplicate_raw_names\": {\n      \"count\": 2,\n      \"denominator\": 2,\n      \"unit\": \"variant_rows\",\n      \"definition\": \"Rows participating in exact nonempty raw_name groups of size >= 2; review candidates, not necessarily redundant products\",\n      \"examples\": [\n        {\n          \"product_key\": \"synthetic:precision\",\n          \"name\": \"Synthetic precision\",\n          \"category_ids\": [],\n          \"category_path\": [],\n          \"sku\": \"A\",\n          \"raw_name\": \"Synthetic precision\",\n          \"url\": \"https://example.test/sku\",\n          \"group_rows\": 2\n        },\n        {\n          \"product_key\": \"synthetic:precision\",\n          \"name\": \"Synthetic precision\",\n          \"category_ids\": [],\n          \"category_path\": [],\n          \"sku\": \"A\",\n          \"raw_name\": \"Synthetic precision\",\n          \"url\": \"https://example.test/sku\",\n          \"group_rows\": 2\n        }\n      ]\n    },\n    \"duplicate_display_names\": {\n      \"count\": 0,\n      \"denominator\": 1,\n      \"unit\": \"products\",\n      \"definition\": \"Rows participating in exact nonempty name groups of size >= 2; review candidates, not necessarily redundant products\",\n      \"examples\": []\n    },\n    \"repeated_skus\": {\n      \"count\": 2,\n      \"denominator\": 2,\n      \"unit\": \"variant_rows\",\n      \"definition\": \"Rows participating in exact nonempty sku groups of size >= 2; review candidates, not necessarily redundant products\",\n      \"examples\": [\n        {\n          \"product_key\": \"synthetic:precision\",\n          \"name\": \"Synthetic precision\",\n          \"category_ids\": [],\n          \"category_path\": [],\n          \"sku\": \"A\",\n          \"raw_name\": \"Synthetic precision\",\n          \"url\": \"https://example.test/sku\",\n          \"group_rows\": 2\n        },\n        {\n          \"product_key\": \"synthetic:precision\",\n          \"name\": \"Synthetic precision\",\n          \"category_ids\": [],\n          \"category_path\": [],\n          \"sku\": \"A\",\n          \"raw_name\": \"Synthetic precision\",\n          \"url\": \"https://example.test/sku\",\n          \"group_rows\": 2\n        }\n      ]\n    },\n    \"category_anomalies\": {\n      \"count\": 0,\n      \"denominator\": 1,\n      \"unit\": \"products\",\n      \"definition\": \"Explicit identity/category or typed-parameter contradictions; rule-based candidates, not exhaustive category validation\",\n      \"examples\": []\n    },\n    \"missing_descriptions\": {\n      \"count\": 1,\n      \"denominator\": 1,\n      \"unit\": \"products\",\n      \"definition\": \"Empty description; no claim about search discoverability\",\n      \"examples\": [\n        {\n          \"product_key\": \"synthetic:precision\",\n          \"name\": \"Synthetic precision\",\n          \"category_ids\": [],\n          \"category_path\": []\n        }\n      ]\n    }\n  },\n  \"recommendations\": [\n    {\n      \"diagnostic\": \"duplicate_raw_names\",\n      \"action\": \"Review names with licence parameters before merging anything.\",\n      \"count\": 2,\n      \"denominator\": 2,\n      \"unit\": \"variant_rows\",\n      \"definition\": \"Rows participating in exact nonempty raw_name groups of size >= 2; review candidates, not necessarily redundant products\",\n      \"examples\": [\n        {\n          \"product_key\": \"synthetic:precision\",\n          \"name\": \"Synthetic precision\",\n          \"category_ids\": [],\n          \"category_path\": [],\n          \"sku\": \"A\",\n          \"raw_name\": \"Synthetic precision\",\n          \"url\": \"https://example.test/sku\",\n          \"group_rows\": 2\n        },\n        {\n          \"product_key\": \"synthetic:precision\",\n          \"name\": \"Synthetic precision\",\n          \"category_ids\": [],\n          \"category_path\": [],\n          \"sku\": \"A\",\n          \"raw_name\": \"Synthetic precision\",\n          \"url\": \"https://example.test/sku\",\n          \"group_rows\": 2\n        }\n      ]\n    },\n    {\n      \"diagnostic\": \"repeated_skus\",\n      \"action\": \"Review repeated SKU identities and import grouping before deduplication.\",\n      \"count\": 2,\n      \"denominator\": 2,\n      \"unit\": \"variant_rows\",\n      \"definition\": \"Rows participating in exact nonempty sku groups of size >= 2; review candidates, not necessarily redundant products\",\n      \"examples\": [\n        {\n          \"product_key\": \"synthetic:precision\",\n          \"name\": \"Synthetic precision\",\n          \"category_ids\": [],\n          \"category_path\": [],\n          \"sku\": \"A\",\n          \"raw_name\": \"Synthetic precision\",\n          \"url\": \"https://example.test/sku\",\n          \"group_rows\": 2\n        },\n        {\n          \"product_key\": \"synthetic:precision\",\n          \"name\": \"Synthetic precision\",\n          \"category_ids\": [],\n          \"category_path\": [],\n          \"sku\": \"A\",\n          \"raw_name\": \"Synthetic precision\",\n          \"url\": \"https://example.test/sku\",\n          \"group_rows\": 2\n        }\n      ]\n    },\n    {\n      \"diagnostic\": \"missing_descriptions\",\n      \"action\": \"Add sourced purpose and feature descriptions for these products.\",\n      \"count\": 1,\n      \"denominator\": 1,\n      \"unit\": \"products\",\n      \"definition\": \"Empty description; no claim about search discoverability\",\n      \"examples\": [\n        {\n          \"product_key\": \"synthetic:precision\",\n          \"name\": \"Synthetic precision\",\n          \"category_ids\": [],\n          \"category_path\": []\n        }\n      ]\n    }\n  ],\n  \"not_measured\": {\n    \"orphan_categories\": \"not_measured: products.json has no complete category tree; missing paths do not prove orphan categories\",\n    \"missing_aliases\": \"not_measured: requires sourced knowledge and query evaluation\",\n    \"undiscoverable_products\": \"not_measured: requires natural-query evaluation\"\n  }\n}\n",
+    "stderr": ""
+  },
+  "search.analytics CLI": {
+    "argv": [
+      "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1363-e2-a2/.venv/bin/python",
+      "-m",
+      "search.analytics",
+      "--index",
+      "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1363-e2-a2/.agflow/run/tmp/tmp3xdx_awo/products.json",
+      "--metrics",
+      "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1363-e2-a2/.agflow/run/tmp/tmp3xdx_awo/metrics.json",
+      "--output",
+      "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1363-e2-a2/.agflow/run/tmp/tmp3xdx_awo/analytics.html",
+      "--source-population",
+      "synthetic"
+    ],
+    "exit": 2,
+    "stdout": "",
+    "stderr": "usage: python -m search.analytics [-h] [--index INDEX] [--metrics METRICS]\n                                  [--output OUTPUT]\n                                  [--source-population {unspecified,stratified_fixture,full_catalog,synthetic}]\npython -m search.analytics: error: Unsupported monetary precision at products[0].variants[0].price: source decimal cannot be represented without value loss\n"
+  }
+}
+```
+
+### Post-fix fractional-conflict
+
+Literal source SHA-256: `da5c5e8eafd8c8a832d4b4e9225c7293677ae5c4dcbc8e797401dc6576c13eb4`.
+
+```json
+[{"product_key":"synthetic:precision","name":"Synthetic precision","variants":[{"sku": "A", "name": "Synthetic precision", "url": "https://example.test/sku", "currency": "RUB", "price": 0.123456789012345678901},{"sku": "A", "name": "Synthetic precision", "url": "https://example.test/sku", "currency": "RUR", "price": 0.123456789012345678902}]}]
+```
+
+Complete actual public outputs:
+
+```json
+{
+  "inspect_product": {
+    "exception": "ValueError",
+    "message": "Unsupported monetary precision at products[0].variants[0].price: source decimal cannot be represented without value loss"
+  },
+  "catalogue_price_population": {
+    "exception": "ValueError",
+    "message": "Unsupported monetary precision at products[0].variants[0].price: source decimal cannot be represented without value loss"
+  },
+  "audit_catalog": {
+    "exception": "ValueError",
+    "message": "Unsupported monetary precision at products[0].variants[0].price: source decimal cannot be represented without value loss"
+  },
+  "search.inspect_product CLI": {
+    "argv": [
+      "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1363-e2-a2/.venv/bin/python",
+      "-m",
+      "search.inspect_product",
+      "--index",
+      "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1363-e2-a2/.agflow/run/tmp/tmp3xdx_awo/products.json",
+      "--product-key",
+      "synthetic:precision"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Product inspection failed: Unsupported monetary precision at products[0].variants[0].price: source decimal cannot be represented without value loss\n"
+  }
+}
+```
+
+### Post-fix eur-conflict-control
+
+Literal source SHA-256: `e724f79d1bb3638da78c7d20efe98876f7b365b84023094cf5ff4c9a67da8429`.
+
+```json
+[{"product_key":"synthetic:precision","name":"Synthetic precision","variants":[{"sku": "A", "name": "Synthetic precision", "url": "https://example.test/sku", "currency": "RUB", "price": 0.015625},{"sku": "A", "name": "Synthetic precision", "url": "https://example.test/sku", "currency": "EUR", "price": 0.015625},{"sku": "B", "name": "Synthetic precision", "url": "https://example.test/sku", "currency": "RUR", "price": 0.046875}]}]
+```
+
+Complete actual public outputs:
+
+```json
+{
+  "inspect_product": {
+    "returned": {
+      "schema_version": 1,
+      "source": {
+        "products_sha256": "e724f79d1bb3638da78c7d20efe98876f7b365b84023094cf5ff4c9a67da8429",
+        "product_count": 1,
+        "catalog_date": null
+      },
+      "product": {
+        "product_key": "synthetic:precision",
+        "name": "Synthetic precision",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [],
+        "category_path": [],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "A",
+            "name": "Synthetic precision",
+            "url": "https://example.test/sku",
+            "price": 0.015625,
+            "oldprice": null,
+            "currency": "RUB",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "A",
+            "name": "Synthetic precision",
+            "url": "https://example.test/sku",
+            "price": 0.015625,
+            "oldprice": null,
+            "currency": "EUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "sku": "B",
+            "name": "Synthetic precision",
+            "url": "https://example.test/sku",
+            "price": 0.046875,
+            "oldprice": null,
+            "currency": "RUR",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": null,
+        "available": false,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "variant_count": 3,
+      "variant_dimensions": []
+    }
+  },
+  "catalogue_price_population": {
+    "returned": {
+      "prices": [
+        null,
+        0.046875
+      ],
+      "diagnostics": {
+        "identity": "exact SKU across all catalogue products",
+        "raw_row_count": 3,
+        "raw_known_row_count": 3,
+        "raw_unknown_row_count": 0,
+        "unique_sku_count": 2,
+        "duplicate_row_count": 1,
+        "known_sku_count": 1,
+        "unknown_sku_count": 0,
+        "excluded_conflict_count": 1,
+        "conflicts": [
+          {
+            "sku": "A",
+            "reason": "contradictory_known_price_or_currency",
+            "known_evidence": [
+              {
+                "amount": 0.015625,
+                "currency": "EUR"
+              },
+              {
+                "amount": 0.015625,
+                "currency": "RUB"
+              }
+            ]
+          }
+        ],
+        "observed_known_currencies": [
+          "EUR",
+          "RUB",
+          "RUR"
+        ],
+        "currency_policy": "RUB and RUR are aliases; no FX; conflicting SKUs excluded",
+        "unknown_policy": "Missing/zero rows stay unknown; known evidence is counted once",
+        "denominator": "unique_sku_count = known + unknown + excluded conflicts"
+      }
+    }
+  },
+  "audit_catalog": {
+    "returned": {
+      "schema_version": 1,
+      "population": {
+        "kind": "synthetic",
+        "label": "Synthetic test population; not catalogue observations",
+        "products": 1,
+        "variant_rows": 3,
+        "unique_skus": 2,
+        "source_metadata": {},
+        "limitations": [
+          "Denominators refer only to supplied products; no population extrapolation.",
+          "No customer frequency, traffic, orders, revenue or search-quality measurements.",
+          "Examples capped at 10 per diagnostic; raw paths are not semantic classifications.",
+          "Root counts use retained paths; alternate variant ancestry is not reconstructed."
+        ]
+      },
+      "counts": {
+        "products": 1,
+        "variant_rows": 3,
+        "unique_skus": 2,
+        "by_type": [
+          {
+            "name": "софт",
+            "products": 1,
+            "variant_rows": 3
+          }
+        ],
+        "by_root": [
+          {
+            "name": "(missing)",
+            "products": 1,
+            "variant_rows": 3
+          }
+        ]
+      },
+      "diagnostics": {
+        "large_families": {
+          "count": 0,
+          "denominator": 1,
+          "unit": "products",
+          "definition": "Products with at least 1000 variant rows",
+          "examples": []
+        },
+        "unknown_price_variants": {
+          "count": 0,
+          "denominator": 3,
+          "unit": "variant_rows",
+          "definition": "Normalized price is null; includes raw zero and absent prices",
+          "examples": []
+        },
+        "raw_zero_price_variants": {
+          "count": 0,
+          "denominator": 3,
+          "unit": "variant_rows",
+          "definition": "Explicit raw price equals zero; absent raw price is not zero",
+          "examples": []
+        },
+        "all_unknown_price_products": {
+          "count": 0,
+          "denominator": 1,
+          "unit": "products",
+          "definition": "Nonempty families with no known positive variant price",
+          "examples": []
+        },
+        "truncated_name_proxy": {
+          "count": 0,
+          "denominator": 3,
+          "unit": "variant_rows",
+          "definition": "Raw name length exactly 119; proxy, not proven truncation",
+          "examples": []
+        },
+        "duplicate_raw_names": {
+          "count": 3,
+          "denominator": 3,
+          "unit": "variant_rows",
+          "definition": "Rows participating in exact nonempty raw_name groups of size >= 2; review candidates, not necessarily redundant products",
+          "examples": [
+            {
+              "product_key": "synthetic:precision",
+              "name": "Synthetic precision",
+              "category_ids": [],
+              "category_path": [],
+              "sku": "A",
+              "raw_name": "Synthetic precision",
+              "url": "https://example.test/sku",
+              "group_rows": 3
+            },
+            {
+              "product_key": "synthetic:precision",
+              "name": "Synthetic precision",
+              "category_ids": [],
+              "category_path": [],
+              "sku": "A",
+              "raw_name": "Synthetic precision",
+              "url": "https://example.test/sku",
+              "group_rows": 3
+            },
+            {
+              "product_key": "synthetic:precision",
+              "name": "Synthetic precision",
+              "category_ids": [],
+              "category_path": [],
+              "sku": "B",
+              "raw_name": "Synthetic precision",
+              "url": "https://example.test/sku",
+              "group_rows": 3
+            }
+          ]
+        },
+        "duplicate_display_names": {
+          "count": 0,
+          "denominator": 1,
+          "unit": "products",
+          "definition": "Rows participating in exact nonempty name groups of size >= 2; review candidates, not necessarily redundant products",
+          "examples": []
+        },
+        "repeated_skus": {
+          "count": 2,
+          "denominator": 3,
+          "unit": "variant_rows",
+          "definition": "Rows participating in exact nonempty sku groups of size >= 2; review candidates, not necessarily redundant products",
+          "examples": [
+            {
+              "product_key": "synthetic:precision",
+              "name": "Synthetic precision",
+              "category_ids": [],
+              "category_path": [],
+              "sku": "A",
+              "raw_name": "Synthetic precision",
+              "url": "https://example.test/sku",
+              "group_rows": 2
+            },
+            {
+              "product_key": "synthetic:precision",
+              "name": "Synthetic precision",
+              "category_ids": [],
+              "category_path": [],
+              "sku": "A",
+              "raw_name": "Synthetic precision",
+              "url": "https://example.test/sku",
+              "group_rows": 2
+            }
+          ]
+        },
+        "category_anomalies": {
+          "count": 0,
+          "denominator": 1,
+          "unit": "products",
+          "definition": "Explicit identity/category or typed-parameter contradictions; rule-based candidates, not exhaustive category validation",
+          "examples": []
+        },
+        "missing_descriptions": {
+          "count": 1,
+          "denominator": 1,
+          "unit": "products",
+          "definition": "Empty description; no claim about search discoverability",
+          "examples": [
+            {
+              "product_key": "synthetic:precision",
+              "name": "Synthetic precision",
+              "category_ids": [],
+              "category_path": []
+            }
+          ]
+        }
+      },
+      "recommendations": [
+        {
+          "diagnostic": "duplicate_raw_names",
+          "action": "Review names with licence parameters before merging anything.",
+          "count": 3,
+          "denominator": 3,
+          "unit": "variant_rows",
+          "definition": "Rows participating in exact nonempty raw_name groups of size >= 2; review candidates, not necessarily redundant products",
+          "examples": [
+            {
+              "product_key": "synthetic:precision",
+              "name": "Synthetic precision",
+              "category_ids": [],
+              "category_path": [],
+              "sku": "A",
+              "raw_name": "Synthetic precision",
+              "url": "https://example.test/sku",
+              "group_rows": 3
+            },
+            {
+              "product_key": "synthetic:precision",
+              "name": "Synthetic precision",
+              "category_ids": [],
+              "category_path": [],
+              "sku": "A",
+              "raw_name": "Synthetic precision",
+              "url": "https://example.test/sku",
+              "group_rows": 3
+            },
+            {
+              "product_key": "synthetic:precision",
+              "name": "Synthetic precision",
+              "category_ids": [],
+              "category_path": [],
+              "sku": "B",
+              "raw_name": "Synthetic precision",
+              "url": "https://example.test/sku",
+              "group_rows": 3
+            }
+          ]
+        },
+        {
+          "diagnostic": "repeated_skus",
+          "action": "Review repeated SKU identities and import grouping before deduplication.",
+          "count": 2,
+          "denominator": 3,
+          "unit": "variant_rows",
+          "definition": "Rows participating in exact nonempty sku groups of size >= 2; review candidates, not necessarily redundant products",
+          "examples": [
+            {
+              "product_key": "synthetic:precision",
+              "name": "Synthetic precision",
+              "category_ids": [],
+              "category_path": [],
+              "sku": "A",
+              "raw_name": "Synthetic precision",
+              "url": "https://example.test/sku",
+              "group_rows": 2
+            },
+            {
+              "product_key": "synthetic:precision",
+              "name": "Synthetic precision",
+              "category_ids": [],
+              "category_path": [],
+              "sku": "A",
+              "raw_name": "Synthetic precision",
+              "url": "https://example.test/sku",
+              "group_rows": 2
+            }
+          ]
+        },
+        {
+          "diagnostic": "missing_descriptions",
+          "action": "Add sourced purpose and feature descriptions for these products.",
+          "count": 1,
+          "denominator": 1,
+          "unit": "products",
+          "definition": "Empty description; no claim about search discoverability",
+          "examples": [
+            {
+              "product_key": "synthetic:precision",
+              "name": "Synthetic precision",
+              "category_ids": [],
+              "category_path": []
+            }
+          ]
+        }
+      ],
+      "not_measured": {
+        "orphan_categories": "not_measured: products.json has no complete category tree; missing paths do not prove orphan categories",
+        "missing_aliases": "not_measured: requires sourced knowledge and query evaluation",
+        "undiscoverable_products": "not_measured: requires natural-query evaluation"
+      }
+    }
+  }
+}
+```
+
+### Post-fix unknown-known-rejection
+
+Literal source SHA-256: `37f5672c4324717f7ea0e5f6bcedd3df53b0a4f332fcfc63a196d03cf60d663d`.
+
+```json
+[{"product_key":"synthetic:precision","name":"Synthetic precision","variants":[{"sku": "A", "name": "Synthetic precision", "url": "https://example.test/sku", "currency": "UNKNOWN", "price": 0.015625}]}]
+```
+
+Complete actual public outputs:
+
+```json
+{
+  "inspect_product": {
+    "returned": {
+      "schema_version": 1,
+      "source": {
+        "products_sha256": "37f5672c4324717f7ea0e5f6bcedd3df53b0a4f332fcfc63a196d03cf60d663d",
+        "product_count": 1,
+        "catalog_date": null
+      },
+      "product": {
+        "product_key": "synthetic:precision",
+        "name": "Synthetic precision",
+        "vendor": "",
+        "vendor_url": null,
+        "category_ids": [],
+        "category_path": [],
+        "product_type": "софт",
+        "variants": [
+          {
+            "sku": "A",
+            "name": "Synthetic precision",
+            "url": "https://example.test/sku",
+            "price": 0.015625,
+            "oldprice": null,
+            "currency": "UNKNOWN",
+            "available": false,
+            "params": [],
+            "picture": null,
+            "vendor_code": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ],
+        "min_price": null,
+        "available": false,
+        "picture": null,
+        "description": "",
+        "raw_fields": {}
+      },
+      "variant_count": 1,
+      "variant_dimensions": []
+    }
+  },
+  "catalogue_price_population": {
+    "exception": "ValueError",
+    "message": "Catalogue model requires RUB/RUR prices; currency conversion is not modeled"
+  },
+  "audit_catalog": {
+    "returned": {
+      "schema_version": 1,
+      "population": {
+        "kind": "synthetic",
+        "label": "Synthetic test population; not catalogue observations",
+        "products": 1,
+        "variant_rows": 1,
+        "unique_skus": 1,
+        "source_metadata": {},
+        "limitations": [
+          "Denominators refer only to supplied products; no population extrapolation.",
+          "No customer frequency, traffic, orders, revenue or search-quality measurements.",
+          "Examples capped at 10 per diagnostic; raw paths are not semantic classifications.",
+          "Root counts use retained paths; alternate variant ancestry is not reconstructed."
+        ]
+      },
+      "counts": {
+        "products": 1,
+        "variant_rows": 1,
+        "unique_skus": 1,
+        "by_type": [
+          {
+            "name": "софт",
+            "products": 1,
+            "variant_rows": 1
+          }
+        ],
+        "by_root": [
+          {
+            "name": "(missing)",
+            "products": 1,
+            "variant_rows": 1
+          }
+        ]
+      },
+      "diagnostics": {
+        "large_families": {
+          "count": 0,
+          "denominator": 1,
+          "unit": "products",
+          "definition": "Products with at least 1000 variant rows",
+          "examples": []
+        },
+        "unknown_price_variants": {
+          "count": 0,
+          "denominator": 1,
+          "unit": "variant_rows",
+          "definition": "Normalized price is null; includes raw zero and absent prices",
+          "examples": []
+        },
+        "raw_zero_price_variants": {
+          "count": 0,
+          "denominator": 1,
+          "unit": "variant_rows",
+          "definition": "Explicit raw price equals zero; absent raw price is not zero",
+          "examples": []
+        },
+        "all_unknown_price_products": {
+          "count": 0,
+          "denominator": 1,
+          "unit": "products",
+          "definition": "Nonempty families with no known positive variant price",
+          "examples": []
+        },
+        "truncated_name_proxy": {
+          "count": 0,
+          "denominator": 1,
+          "unit": "variant_rows",
+          "definition": "Raw name length exactly 119; proxy, not proven truncation",
+          "examples": []
+        },
+        "duplicate_raw_names": {
+          "count": 0,
+          "denominator": 1,
+          "unit": "variant_rows",
+          "definition": "Rows participating in exact nonempty raw_name groups of size >= 2; review candidates, not necessarily redundant products",
+          "examples": []
+        },
+        "duplicate_display_names": {
+          "count": 0,
+          "denominator": 1,
+          "unit": "products",
+          "definition": "Rows participating in exact nonempty name groups of size >= 2; review candidates, not necessarily redundant products",
+          "examples": []
+        },
+        "repeated_skus": {
+          "count": 0,
+          "denominator": 1,
+          "unit": "variant_rows",
+          "definition": "Rows participating in exact nonempty sku groups of size >= 2; review candidates, not necessarily redundant products",
+          "examples": []
+        },
+        "category_anomalies": {
+          "count": 0,
+          "denominator": 1,
+          "unit": "products",
+          "definition": "Explicit identity/category or typed-parameter contradictions; rule-based candidates, not exhaustive category validation",
+          "examples": []
+        },
+        "missing_descriptions": {
+          "count": 1,
+          "denominator": 1,
+          "unit": "products",
+          "definition": "Empty description; no claim about search discoverability",
+          "examples": [
+            {
+              "product_key": "synthetic:precision",
+              "name": "Synthetic precision",
+              "category_ids": [],
+              "category_path": []
+            }
+          ]
+        }
+      },
+      "recommendations": [
+        {
+          "diagnostic": "missing_descriptions",
+          "action": "Add sourced purpose and feature descriptions for these products.",
+          "count": 1,
+          "denominator": 1,
+          "unit": "products",
+          "definition": "Empty description; no claim about search discoverability",
+          "examples": [
+            {
+              "product_key": "synthetic:precision",
+              "name": "Synthetic precision",
+              "category_ids": [],
+              "category_path": []
+            }
+          ]
+        }
+      ],
+      "not_measured": {
+        "orphan_categories": "not_measured: products.json has no complete category tree; missing paths do not prove orphan categories",
+        "missing_aliases": "not_measured: requires sourced knowledge and query evaluation",
+        "undiscoverable_products": "not_measured: requires natural-query evaluation"
+      }
+    }
+  }
+}
+```
+
+### Post-fix tiny-finite-rejection
+
+Literal source SHA-256: `89e34f6a4a3790dd4147dfb606e8962b532579350a605db02ae1d1a1eb55e39c`.
+
+```json
+[{"product_key":"synthetic:precision","name":"Synthetic precision","variants":[{"sku": "A", "name": "Synthetic precision", "url": "https://example.test/sku", "currency": "RUR", "price": 1e-400}]}]
+```
+
+Complete actual public outputs:
+
+```json
+{
+  "inspect_product": {
+    "exception": "ValueError",
+    "message": "Unsupported monetary precision at products[0].variants[0].price: source decimal cannot be represented without value loss"
+  },
+  "catalogue_price_population": {
+    "exception": "ValueError",
+    "message": "Unsupported monetary precision at products[0].variants[0].price: source decimal cannot be represented without value loss"
+  },
+  "audit_catalog": {
+    "exception": "ValueError",
+    "message": "Unsupported monetary precision at products[0].variants[0].price: source decimal cannot be represented without value loss"
+  }
+}
+```
+
+### Post-fix nonfinite-rejection
+
+Literal source SHA-256: `c6548754c9ce2798082912f179427b24b494ac049e444467f177b6749ac7133e`.
+
+```json
+[{"product_key":"synthetic:precision","name":"Synthetic precision","variants":[{"sku": "A", "name": "Synthetic precision", "url": "https://example.test/sku", "currency": "RUR", "price": NaN}]}]
+```
+
+Complete actual public outputs:
+
+```json
+{
+  "inspect_product": {
+    "exception": "ValueError",
+    "message": "Nonfinite JSON number: NaN"
+  },
+  "catalogue_price_population": {
+    "exception": "ValueError",
+    "message": "price must be a finite positive number or None"
+  },
+  "audit_catalog": {
+    "exception": "ValueError",
+    "message": "price must be a finite positive number or None"
+  }
+}
+```
+
+### Post-fix assessment and remaining gate
+
+All nine unchanged strict cases pass. Both large-cent and high-significance fractional conflicts now reject explicitly for unsupported monetary decimal precision before models or reports; their inspector, audit and analytics CLI captures above retain the complete rejection output. Supported RUR/RUB subcent and EUR-conflict controls retain the independent exact totals and caller/source immutability checks. Unknown known currency, tiny finite underflow and NaN remain rejected. No production code or oracle was changed by this audit.
+
+Canonical unfiltered `bash scripts/check.sh`: NOT RUN on this integrated branch. No full-suite/install/publication admission was granted; R1002 is reserved for T1367. A2 remains incomplete until a separately admitted canonical exit0. No full-feed or performance claim is made.

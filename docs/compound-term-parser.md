@@ -117,7 +117,9 @@ Selected SHA-256 pins (paths relative to that directory):
 | `canonical/cleanup-independent.json` | `f87e7a5163d097a8091adc055639e53e21e4fc043d525c8de3721da84bf0bd3a` |
 | `guard.diff` | `91729d7b871f23587a8bd07fecbde3f5bf374f27be09a22d26d1fb307b1c518f` |
 
-This author check does not authorize publication. The current task contract
-holds native submission/main validation for resource placement and required
-review by an actual other-vendor runtime. T-1350 still owns product integration
-and complete 466 DEV evidence.
+At the time of this author check, the task contract held native submission/main
+validation for resource placement and review by an actual other-vendor runtime.
+Standing rule #5424 and task message #5425 subsequently waived those holds; the
+current contract requires merging current main, confirming the focused tests,
+running `bash scripts/check.sh` once and submitting through agflow. T-1350 still
+owns product integration and complete 466 DEV evidence.

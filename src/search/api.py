@@ -11,10 +11,11 @@ from pathlib import Path
 from threading import Lock
 from typing import Annotated, Literal
 
-from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import APIRouter, FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, HTMLResponse
 
 from search import project_path
+from search.agent.routes import build_agent_router
 from search.badges import load_badges, selected_feed_badges
 from search.baseline_cache import PUBLIC_CACHE_ERROR_REASON, validate_cached_record
 from search.build import load_products
@@ -202,15 +203,22 @@ def create_app(
         except (OSError, UnicodeError, ValueError):
             app.state.context_profiles_error = True
         suggest("а", snapshot, knowledge_dir=knowledge)
-        # The snapshot and its warmed vocabulary live until shutdown: keep them
+        try:
+            yield
+        finally:
+            # The suggestion cache retains its snapshot; this one is discarded.
+            clear_cache()
+
+    @asynccontextmanager
+    async def settle(app):
+        # Runs after the agent router's startup (parse.prepare_catalogue): the
+        # snapshot and every warmed vocabulary live until shutdown, so keep them
         # out of cyclic-GC traversal (docs/heap.md), then let them be collected.
         settle_long_lived()
         try:
             yield
         finally:
             release_long_lived()
-            # The suggestion cache retains its snapshot; this one is discarded.
-            clear_cache()
 
     app = FastAPI(title="Умный поиск Softline", lifespan=lifespan)
     # Endpoints reach the snapshot through request.app, never by closing over
@@ -322,6 +330,10 @@ def create_app(
             }
             result.update(query=q, constraint_status=_constraint_status(variant, sku_constraints))
         return result
+
+    app.include_router(build_agent_router(knowledge_dir=knowledge))
+    # Router lifespans nest in inclusion order: this one starts after the agent router's.
+    app.include_router(APIRouter(lifespan=settle))
 
     return app
 

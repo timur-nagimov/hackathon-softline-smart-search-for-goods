@@ -25,7 +25,8 @@ from pathlib import Path
 from time import perf_counter
 
 from search import project_path
-from search.agent.llm import get_provider
+from search.agent.contracts import LLMResult
+from search.agent.llm import cost_rub, get_provider
 from search.agent.loop import agent_search
 from search.agent.parse import clear_response_cache, prepare_catalogue, provider_identity
 from search.build import load_products
@@ -393,6 +394,7 @@ class ObservedProvider:
                 "latency_ms": result.latency_ms,
                 "prompt_tokens": result.prompt_tokens,
                 "completion_tokens": result.completion_tokens,
+                "cached_tokens": result.cached_tokens,
                 "cached": result.cached,
             }
         )
@@ -415,8 +417,16 @@ def _operations(traces):
     provider_results = [r for t in traces for r in t.get("provider_results", [])]
     price_in = float(os.environ.get("SEARCH_LLM_PRICE_IN_RUB_PER_1K", "0"))
     price_out = float(os.environ.get("SEARCH_LLM_PRICE_OUT_RUB_PER_1K", "0"))
+    price_cached = os.environ.get("SEARCH_LLM_PRICE_CACHED_RUB_PER_1K")
     recorded_cost = sum(
-        (r["prompt_tokens"] * price_in + r["completion_tokens"] * price_out) / 1000
+        cost_rub(
+            LLMResult(
+                data={}, model="recorded-usage", prompt_tokens=r["prompt_tokens"],
+                completion_tokens=r["completion_tokens"], latency_ms=r["latency_ms"],
+                cached=False, cached_tokens=r.get("cached_tokens", 0),
+            ),
+            price_in, price_out, price_cached,
+        )
         for r in provider_results
     )
     return {
@@ -437,7 +447,9 @@ def _operations(traces):
         "uncached_provider_responses": sum(not r["cached"] for r in provider_results),
         "recorded_usage_cost_rub": recorded_cost,
         "recorded_usage_cost_per_query_rub": safe_ratio(recorded_cost, len(traces)),
-        "token_prices_configured": bool(price_in or price_out),
+        "token_prices_configured": bool(
+            price_in or price_out or (price_cached and float(price_cached))
+        ),
     }
 
 

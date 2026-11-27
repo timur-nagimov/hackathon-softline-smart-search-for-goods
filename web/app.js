@@ -35,9 +35,12 @@
       return ['https:', 'http:'].includes(url.protocol) ? url.href : null;
     } catch { return null; }
   };
-  const price = (value, currency = 'RUR') => typeof value === 'number' && Number.isFinite(value) && value > 0
-    ? `${new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 2}).format(value)} ${['RUR', 'RUB'].includes(currency) ? '₽' : currency}`
+  const price = (value, currency = 'RUR', options = {maximumFractionDigits: 2}) => typeof value === 'number' && Number.isFinite(value) && value > 0
+    ? `${new Intl.NumberFormat('ru-RU', options).format(value)} ${['RUR', 'RUB'].includes(currency) ? '₽' : currency}`
     : 'Цена по запросу';
+  // Preserve source JSON numbers, including tiny/large amounts without exponents.
+  // Computed savings use two decimal places to hide subtraction artifacts.
+  const skuPrice = (value, currency) => price(value, currency, {maximumSignificantDigits: 17});
   const absentNotes = new Set(['', '-', '–', '—', 'n/a', 'другое или отсутствует',
     'не определено', 'не определен', 'не определена', 'не указано']);
   function stockStatus(variant) {
@@ -231,7 +234,7 @@
       const c = badge.conditions;
       if (badge.evidence_status === 'feed' && c && Number.isFinite(c.price)
           && Number.isFinite(c.oldprice) && c.oldprice > c.price && c.price > 0) {
-        badgeNode.append(el('span', `Прежняя цена: ${price(c.oldprice, currency)} · Экономия: ${price(c.oldprice - c.price, currency)}`, 'saving'));
+        badgeNode.append(el('span', `Прежняя цена: ${skuPrice(c.oldprice, currency)} · Экономия: ${price(c.oldprice - c.price, currency, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`, 'saving'));
       }
       evidence(badgeNode, badge); target.append(badgeNode); return badgeNode;
     }
@@ -294,7 +297,7 @@
       });
       if (explicit && changed && (checkConstraints || canHaveDiscount(variant))) refreshSelection(variant, serial);
       imageSlot.replaceChildren(picture(selected.picture || product.picture, product.name));
-      priceBlock.replaceChildren(el('p', price(selected.price, selected.currency), 'price'));
+      priceBlock.replaceChildren(el('p', skuPrice(selected.price, selected.currency), 'price'));
       const notes = salesNotes(variant);
       if (notes) priceBlock.append(notes);
       details.textContent = (selected.params || []).map(p => `${p.name}: ${p.value}${p.unit ? ` ${p.unit}` : ''}`).join('\n');

@@ -99,6 +99,21 @@ def main():
         "empty/unknown IDs return 404. Page selector remains T-1598; profile unification T-1586.",
     )
     update(
+        "§1.3 cached snapshot provenance remains verifiable before replay",
+        "working",
+        "E9: merged adapter validates committed source snippets and their hashes offline. "
+        "Complete archive restoration/replay was verified in historical T-1587, not rerun here.",
+    )
+    update(
+        "F2 novel compound queries, typos, transliteration and negation robustness",
+        "broken",
+        "E2/E3: disjunction, negation and spellings still fail (T-1579/T-1436/T-1558). "
+        "Own inputs include 'резервное копирование без облака' (T-1581), "
+        "'сервер с двумя процессорами' (hardware intent padded with software, T-1559), "
+        "and a seven-user company office request with an academic-only licence first "
+        "(new uncovered DEFECT; E14).",
+    )
+    update(
         "F9.7 synthetic B2B profiles, profile switcher, different results per profile",
         "missing",
         "E2/E3/E8: API procurement profiles work, agent gov/smb/enterprise profiles are separate "
@@ -268,8 +283,9 @@ versus the actual site toggle in E2/E3. The adapter works offline but is not reg
 current API. Historical T-1587 archive restoration/replay remains \
 [here](qa/2026-11-27-1215/site-restore.log); no restoration or acquisition is claimed for this \
 audit. |
-| E10 | [Canonical unfiltered check](qa/2026-11-27-1326/check.log): Ruff plus all pytest tests \
-on the main-merged branch. Exact result is recorded at the end of that log. |
+| E10 | [Initial canonical unfiltered check](qa/2026-11-27-1326/check.log): Ruff and \
+8394 passed in 751.38s. Final main-merged verification is recorded in \
+[check-final.log](qa/2026-11-27-1326/check-final.log). |
 | E11 | [Merged history since prior audit](qa/2026-11-27-1326/merged-history.txt), [open tasks \
 including working](qa/2026-11-27-1326/task-board.txt), final board. |
 | E12 | Read SPEC, AGENTS, architecture and contracts; inspected actual API registration, \
@@ -278,6 +294,10 @@ establish a served user flow. |
 | E13 | E2/E3 contain category-selection request/response, accepted long-token desktop/mobile \
 captures and cleanup evidence. Existing owners T-1620/T-1621 cover those defects. Historical \
 auxiliary inspector evidence is separately labelled below. |
+| E14 | [New buyer-eligibility finding](qa/2026-11-27-1326/audience-finding.md), \
+[full real HTTP source SKU responses](qa/2026-11-27-1326/audience-probes.json), \
+and fixture/full own-04 screenshots: a company office task ranks an academic-only \
+Р7 licence first; an eligible legal-entity family exists. No open task covers this. |
 
 ## Every normative requirement
 """
@@ -314,7 +334,12 @@ agent loop/UI/evaluation/replay T-1457/T-1458/T-1459/T-1468.
 These remain recorded as broken/missing where appropriate, but are excluded from
 new DEFECT lines because they already have open owners.
 
-DEFECTS: none
+DEFECT: Business office requests rank an academic-only licence as suitable. Start
+the documented demo, search «офис для небольшой компании на 7 пользователей»;
+first result is group:222293, selected SKU267744, relevant:true, source parameter
+«Тип организации: Академическая». The available legal-entity family ranks below it.
+Also reproduces for «офис на 10 человек на линуксе»; see E14. Buyer eligibility
+is neither retained nor checked. No open task covers this condition.
 """
     (ROOT / "docs/STATUS.md").write_text(preamble + table + appendix)
     print(counts)

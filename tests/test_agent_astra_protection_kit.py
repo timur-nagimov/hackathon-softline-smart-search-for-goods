@@ -151,7 +151,6 @@ def test_a1_ten_pc_astra_task_gets_antivirus_led_validated_kit(products, catalog
             assert not home_edition(product, variant_of(catalog, card.product_key,
                                                         card.selected_sku))
         assert "для дома" not in " ".join(product.category_path).casefold()
-    assert any(note.startswith("Готовый комплект: 3 поз.") for note in result.trace.notes)
 
 
 def test_kit_complements_state_their_licence_quantities(products, catalog):

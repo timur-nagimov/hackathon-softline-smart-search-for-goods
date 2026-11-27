@@ -9,11 +9,15 @@ import hashlib
 import json
 import re
 from collections import Counter, defaultdict
+from datetime import date
 from pathlib import Path
+
+import yaml
 
 from search import project_path
 from search.build import load_products
 from search.feed import normalize_vendor
+from search.knowledge import load_knowledge
 from search.models import Product
 
 KINDS = {"софт": "software", "электроника": "hardware", "услуга": "service"}
@@ -156,10 +160,9 @@ def _pack(label: str, values: list[str], budget: int) -> tuple[str, bool]:
 def _prompt_groups(data: dict) -> list[tuple[str, float, list[str]]]:
     """Ordered (label, weight, values) groups; software evidence outranks hardware volume.
 
-    Input row order is ignored: every list is sorted here by typed counts then value.
-    Software vendors are those owning a ranked family (summed SKU variants);
-    domestic (Cyrillic-named) vendors by product count alternate with them, since
-    the snapshot gives vendors no kind. Remaining vendors get a separate line.
+    Input row order is ignored. Typed software counts share space with vendor
+    labels named in sourced knowledge, so catalogue size cannot hide those labels.
+    Older snapshots retain their spelling-based fallback.
     """
     categories = sorted(
         data["categories"], key=lambda row: (-row["product_count"], row["name"], row["path"])
@@ -232,6 +235,11 @@ def _typed_groups(data: dict, family_rows: list[dict]) -> tuple[list, list]:
             for tier in others.values():
                 tier.pop(name, None)
     sw_names = sorted(software, key=lambda name: (software[name], name))
+    evidence = _knowledge_vendor_counts(data)
+    named = sorted((name for name in sw_names if evidence[name]),
+                   key=lambda name: (-evidence[name], software[name], name))
+    # Alternate disjoint tiers: both sourced labels and catalogue volume get room.
+    sw_names = _alternate(named, [name for name in sw_names if not evidence[name]])
     other_tiers = [sorted(tier, key=lambda name: (tier[name], name)) for tier in others.values()]
     sw_families = [r for r in family_rows if r.get("kind") == "software"]
     rest = [r for r in family_rows if r.get("kind") != "software"]
@@ -244,6 +252,59 @@ def _typed_groups(data: dict, family_rows: list[dict]) -> tuple[list, list]:
         [("families", 2.6, _spread(sw_families)),
          ("families (hardware/service)", 0.8, other_families)],
     )
+
+
+def _knowledge_vendor_counts(data: dict) -> Counter:
+    """Count distinct sourced relation/identity references to catalogue vendor labels.
+
+    Exact normalized spellings only: a family label can also name a vendor, but
+    this salience signal never asserts family membership or compatibility. Group
+    IDs are not guessed into vendor names. Sourced recommendation reasons may
+    name an exact vendor label too. Proposed knowledge is excluded; repeating
+    aliases for the same relation/identity adds no weight.
+    """
+    labels = defaultdict(set)
+    for row in data["vendors"]:
+        for spelling in (row["name"], *row.get("raw_spellings", [])):
+            labels[normalize_vendor(spelling).casefold()].add(row["name"])
+    references = defaultdict(set)
+    directory = project_path("knowledge")
+    for row in load_knowledge(directory) if directory.is_dir() else []:
+        if row["evidence_status"] == "proposed":
+            continue
+        namespace, _, identity = row["target"].partition(":")
+        values = [row["source"]]
+        if namespace in {"vendor", "family"}:
+            values.append(identity)
+        for value in values:
+            for name in labels.get(normalize_vendor(value).casefold(), ()):
+                references[name].add((row["type"], row["target"]))
+    relations = directory / "relations.yaml"
+    if relations.is_file():
+        document = yaml.safe_load(relations.read_text(encoding="utf-8"))
+        rows = document.get("entries", []) if isinstance(document, dict) else []
+        # Match whole labels in the deliberately authored recommendation reason,
+        # never infer a vendor from a URL, group ID or an unverified caveat.
+        pattern = re.compile(r"(?<!\w)(?:" + "|".join(
+            re.escape(label) for label in sorted(labels, key=lambda s: (-len(s), s)) if label
+        ) + r")(?!\w)")
+        for row in rows:
+            if (not isinstance(row, dict) or row.get("evidence_status") == "proposed"
+                    or row.get("direction") != "source_to_target"
+                    or row.get("type") not in {"alternative", "complements", "compatible_with"}
+                    or not all(isinstance(row.get(key), str) and row[key].strip()
+                               for key in ("source_url", "verified_on", "verified_by",
+                                           "reason", "target"))
+                    or not row["source_url"].startswith(("https://", "http://"))):
+                continue
+            try:
+                date.fromisoformat(row["verified_on"])
+            except ValueError:
+                continue
+            for match in pattern.finditer(row["reason"].casefold()):
+                for name in labels[match.group()]:
+                    references[name].add((row["type"], row["target"]))
+    return Counter({name: len(rows) for name, rows in references.items()})
 
 
 def _legacy_groups(data: dict, family_rows: list[dict]) -> tuple[list, list]:

@@ -1,0 +1,2448 @@
+[
+ {
+  "query": "dr.web",
+  "status": 200,
+  "seconds": 3.037,
+  "intent": "unknown",
+  "constraints": {},
+  "mechanisms": [
+   "normalization"
+  ],
+  "top4": [
+   {
+    "product_key": "group:271197",
+    "name": "Dr.Web Enterprise Security Suite",
+    "vendor": "Доктор Веб",
+    "selected_sku": "532989",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:409060",
+    "name": "Dr.Web Server Security Suite Base Price",
+    "vendor": "Доктор Веб",
+    "selected_sku": "533197",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:4062",
+    "name": "Dr.Web «Малый бизнес» сертифицированный ФСТЭК России (сертификат №3509)",
+    "vendor": "Доктор Веб",
+    "selected_sku": "5314",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:4069",
+    "name": "Dr.Web Desktop Security Suite",
+    "vendor": "Доктор Веб",
+    "selected_sku": "279363",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   }
+  ],
+  "relevant": 10,
+  "recommendations": []
+ },
+ {
+  "query": "drweb",
+  "status": 200,
+  "seconds": 0.914,
+  "intent": "unknown",
+  "constraints": {},
+  "mechanisms": [],
+  "top4": [
+   {
+    "product_key": "group:100419",
+    "name": "Отдел Кадров Плюс",
+    "vendor": "RPintegra",
+    "selected_sku": "101157",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:100420",
+    "name": "Клиент Плюс",
+    "vendor": "RPintegra",
+    "selected_sku": "101151",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:100421",
+    "name": "ДокПартнер",
+    "vendor": "RPintegra",
+    "selected_sku": "101135",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:100422",
+    "name": "Договор Партнер",
+    "vendor": "RPintegra",
+    "selected_sku": "197174",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   }
+  ],
+  "relevant": 0,
+  "recommendations": []
+ },
+ {
+  "query": "dr web",
+  "status": 200,
+  "seconds": 2.049,
+  "intent": "unknown",
+  "constraints": {},
+  "mechanisms": [],
+  "top4": [
+   {
+    "product_key": "group:271197",
+    "name": "Dr.Web Enterprise Security Suite",
+    "vendor": "Доктор Веб",
+    "selected_sku": "532989",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:409060",
+    "name": "Dr.Web Server Security Suite Base Price",
+    "vendor": "Доктор Веб",
+    "selected_sku": "533197",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:4062",
+    "name": "Dr.Web «Малый бизнес» сертифицированный ФСТЭК России (сертификат №3509)",
+    "vendor": "Доктор Веб",
+    "selected_sku": "5314",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:4069",
+    "name": "Dr.Web Desktop Security Suite",
+    "vendor": "Доктор Веб",
+    "selected_sku": "279363",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   }
+  ],
+  "relevant": 10,
+  "recommendations": []
+ },
+ {
+  "query": "доктор веб",
+  "status": 200,
+  "seconds": 3.071,
+  "intent": "vendor",
+  "constraints": {},
+  "mechanisms": [
+   "exact"
+  ],
+  "top4": [
+   {
+    "product_key": "group:271197",
+    "name": "Dr.Web Enterprise Security Suite",
+    "vendor": "Доктор Веб",
+    "selected_sku": "532989",
+    "section": "Точное совпадение",
+    "relevant": true,
+    "explanation": "Найдено по точному названию «Доктор Веб»."
+   },
+   {
+    "product_key": "group:409060",
+    "name": "Dr.Web Server Security Suite Base Price",
+    "vendor": "Доктор Веб",
+    "selected_sku": "533197",
+    "section": "Точное совпадение",
+    "relevant": true,
+    "explanation": "Найдено по точному названию «Доктор Веб»."
+   },
+   {
+    "product_key": "group:4062",
+    "name": "Dr.Web «Малый бизнес» сертифицированный ФСТЭК России (сертификат №3509)",
+    "vendor": "Доктор Веб",
+    "selected_sku": "5314",
+    "section": "Точное совпадение",
+    "relevant": true,
+    "explanation": "Найдено по точному названию «Доктор Веб»."
+   },
+   {
+    "product_key": "group:4069",
+    "name": "Dr.Web Desktop Security Suite",
+    "vendor": "Доктор Веб",
+    "selected_sku": "279363",
+    "section": "Точное совпадение",
+    "relevant": true,
+    "explanation": "Найдено по точному названию «Доктор Веб»."
+   }
+  ],
+  "relevant": 10,
+  "recommendations": []
+ },
+ {
+  "query": "др веб",
+  "status": 200,
+  "seconds": 0.82,
+  "intent": "unknown",
+  "constraints": {},
+  "mechanisms": [],
+  "top4": [
+   {
+    "product_key": "group:100419",
+    "name": "Отдел Кадров Плюс",
+    "vendor": "RPintegra",
+    "selected_sku": "101157",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:100420",
+    "name": "Клиент Плюс",
+    "vendor": "RPintegra",
+    "selected_sku": "101151",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:100421",
+    "name": "ДокПартнер",
+    "vendor": "RPintegra",
+    "selected_sku": "101135",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:100422",
+    "name": "Договор Партнер",
+    "vendor": "RPintegra",
+    "selected_sku": "197174",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   }
+  ],
+  "relevant": 0,
+  "recommendations": []
+ },
+ {
+  "query": "dr.web на 1 год",
+  "status": 200,
+  "seconds": 1.342,
+  "intent": "unknown",
+  "constraints": {
+   "duration_months": 12
+  },
+  "mechanisms": [
+   "normalization"
+  ],
+  "top4": [
+   {
+    "product_key": "group:100419",
+    "name": "Отдел Кадров Плюс",
+    "vendor": "RPintegra",
+    "selected_sku": "101157",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:100420",
+    "name": "Клиент Плюс",
+    "vendor": "RPintegra",
+    "selected_sku": "101151",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:100421",
+    "name": "ДокПартнер",
+    "vendor": "RPintegra",
+    "selected_sku": "101135",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:100422",
+    "name": "Договор Партнер",
+    "vendor": "RPintegra",
+    "selected_sku": "197174",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   }
+  ],
+  "relevant": 0,
+  "recommendations": []
+ },
+ {
+  "query": "kaspersky",
+  "status": 200,
+  "seconds": 0.959,
+  "intent": "unknown",
+  "constraints": {},
+  "mechanisms": [],
+  "top4": [
+   {
+    "product_key": "group:428850",
+    "name": "Kaspersky Softline Expert Services",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "524826",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:123659",
+    "name": "Traffic Inspector Anti-Spam powered by Kaspersky",
+    "vendor": "Смарт-Cофт",
+    "selected_sku": "117027",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:34031",
+    "name": "Traffic Inspector Anti-Virus powered by Kaspersky",
+    "vendor": "Смарт-Cофт",
+    "selected_sku": "117005",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:3935",
+    "name": "Kaspersky Endpoint Security для бизнеса Расширенный",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "413687",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   }
+  ],
+  "relevant": 10,
+  "recommendations": []
+ },
+ {
+  "query": "kasperski",
+  "status": 200,
+  "seconds": 0.834,
+  "intent": "unknown",
+  "constraints": {},
+  "mechanisms": [],
+  "top4": [
+   {
+    "product_key": "group:100419",
+    "name": "Отдел Кадров Плюс",
+    "vendor": "RPintegra",
+    "selected_sku": "101157",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:100420",
+    "name": "Клиент Плюс",
+    "vendor": "RPintegra",
+    "selected_sku": "101151",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:100421",
+    "name": "ДокПартнер",
+    "vendor": "RPintegra",
+    "selected_sku": "101135",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:100422",
+    "name": "Договор Партнер",
+    "vendor": "RPintegra",
+    "selected_sku": "197174",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   }
+  ],
+  "relevant": 0,
+  "recommendations": []
+ },
+ {
+  "query": "kaspersky endpoint security",
+  "status": 200,
+  "seconds": 3.686,
+  "intent": "product",
+  "constraints": {},
+  "mechanisms": [
+   "typo"
+  ],
+  "top4": [
+   {
+    "product_key": "group:4052",
+    "name": "Kaspersky Endpoint Security Cloud",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "222184",
+    "section": "Точное совпадение",
+    "relevant": true,
+    "explanation": "Найдено по исправлению опечатки «kaspersky endpoint security cloud»."
+   },
+   {
+    "product_key": "group:124091",
+    "name": "Kaspersky Security для Microsoft Office 365",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "130085",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   },
+   {
+    "product_key": "group:164360",
+    "name": "NetPolice для Traffic Inspector Next Generation",
+    "vendor": "Смарт-Cофт",
+    "selected_sku": "366962",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   },
+   {
+    "product_key": "group:192868",
+    "name": "Dr.Web Mobile Security Suite",
+    "vendor": "Доктор Веб",
+    "selected_sku": "534016",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   }
+  ],
+  "relevant": 1,
+  "recommendations": []
+ },
+ {
+  "query": "касперский",
+  "status": 200,
+  "seconds": 0.973,
+  "intent": "unknown",
+  "constraints": {},
+  "mechanisms": [],
+  "top4": [
+   {
+    "product_key": "group:124091",
+    "name": "Kaspersky Security для Microsoft Office 365",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "130085",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:173707",
+    "name": "Kaspersky Threat Intelligence Аналитические отчеты об АРТ-угрозах",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "205740",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:173847",
+    "name": "Kaspersky Threat Intelligence Потоки данных об угрозах",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "457551",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:186417",
+    "name": "Kaspersky Automated Security Awareness Platform",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "288419",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   }
+  ],
+  "relevant": 10,
+  "recommendations": []
+ },
+ {
+  "query": "лаборатория касперского",
+  "status": 200,
+  "seconds": 0.445,
+  "intent": "vendor",
+  "constraints": {},
+  "mechanisms": [
+   "exact"
+  ],
+  "top4": [
+   {
+    "product_key": "group:3761",
+    "name": "Kaspersky Small Office Security",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "503646",
+    "section": "Точное совпадение",
+    "relevant": true,
+    "explanation": "Найдено по точному названию «Лаборатория Касперского». Приоритет продукта из проверенного каталожного словаря."
+   },
+   {
+    "product_key": "group:428850",
+    "name": "Kaspersky Softline Expert Services",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "524826",
+    "section": "Точное совпадение",
+    "relevant": true,
+    "explanation": "Найдено по точному названию «Лаборатория Касперского»."
+   },
+   {
+    "product_key": "group:4022",
+    "name": "Расширенная техническая поддержка",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "5192",
+    "section": "Точное совпадение",
+    "relevant": true,
+    "explanation": "Найдено по точному названию «Лаборатория Касперского»."
+   },
+   {
+    "product_key": "group:3935",
+    "name": "Kaspersky Endpoint Security для бизнеса Расширенный",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "413687",
+    "section": "Точное совпадение",
+    "relevant": true,
+    "explanation": "Найдено по точному названию «Лаборатория Касперского»."
+   }
+  ],
+  "relevant": 10,
+  "recommendations": []
+ },
+ {
+  "query": "нужен антивирус для 10 компьютеров на Astra",
+  "status": 200,
+  "seconds": 6.123,
+  "intent": "task",
+  "constraints": {
+   "devices": 10,
+   "os": [
+    "Astra Linux"
+   ]
+  },
+  "mechanisms": [
+   "normalization",
+   "alias"
+  ],
+  "top4": [
+   {
+    "product_key": "group:341274",
+    "name": "Kaspersky Premium + Who Calls",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "416874",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «антивирус». Соответствует области категории."
+   },
+   {
+    "product_key": "group:341263",
+    "name": "Kaspersky Plus + Who Calls",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "416867",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «антивирус». Соответствует области категории."
+   },
+   {
+    "product_key": "group:4143",
+    "name": "Dr.Web Gateway Security Suite",
+    "vendor": "Доктор Веб",
+    "selected_sku": "533820",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «антивирус». Соответствует области категории."
+   },
+   {
+    "product_key": "group:99118",
+    "name": "SECURITY Anti Virus",
+    "vendor": "IceWarp",
+    "selected_sku": "99022",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «антивирус». Соответствует области категории. Ограничения требуют проверки: devices (unknown), os (unknown)."
+   }
+  ],
+  "relevant": 10,
+  "recommendations": [
+   [
+    "ЦБИ Ревизор",
+    "Альтернатива",
+    "EgoSecure Antivirus недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "РЕВЕРС 8000",
+    "Альтернатива",
+    "EgoSecure Antivirus недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Программно-аппаратный комплекс «Shield Multi Service - FW»",
+    "Альтернатива",
+    "EgoSecure Antivirus недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Библиотека NSSCryptoWrapper",
+    "Альтернатива",
+    "EgoSecure Antivirus недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Интегрированная система безопасности «Интеллект»",
+    "Альтернатива",
+    "EgoSecure Antivirus недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Wondershare FamiSafe",
+    "Альтернатива",
+    "EgoSecure Antivirus недоступен; вариант из той же бизнес-категории."
+   ]
+  ]
+ },
+ {
+  "query": "AnyDesk",
+  "status": 200,
+  "seconds": 0.524,
+  "intent": "product",
+  "constraints": {},
+  "mechanisms": [
+   "normalization",
+   "exact"
+  ],
+  "top4": [
+   {
+    "product_key": "group:306539",
+    "name": "AnyDesk",
+    "vendor": "AnyDesk",
+    "selected_sku": "494431",
+    "section": "Точное совпадение",
+    "relevant": true,
+    "explanation": "Найдено по точному названию «anydesk»."
+   },
+   {
+    "product_key": "group:61968",
+    "name": "TeamViewer",
+    "vendor": "TeamViewer GmbH",
+    "selected_sku": "272982",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   },
+   {
+    "product_key": "group:100419",
+    "name": "Отдел Кадров Плюс",
+    "vendor": "RPintegra",
+    "selected_sku": "101157",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:100420",
+    "name": "Клиент Плюс",
+    "vendor": "RPintegra",
+    "selected_sku": "101151",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   }
+  ],
+  "relevant": 1,
+  "recommendations": [
+   [
+    "RuDesktop",
+    "Альтернатива",
+    "Альтернатива для удаленной поддержки: RuDesktop."
+   ],
+   [
+    "RMS Удаленный доступ 7.1",
+    "Альтернатива",
+    "Альтернатива для администрирования удаленных компьютеров: RMS."
+   ]
+  ]
+ },
+ {
+  "query": "anydesk лицензия на 1 год",
+  "status": 200,
+  "seconds": 0.567,
+  "intent": "product",
+  "constraints": {
+   "duration_months": 12
+  },
+  "mechanisms": [
+   "exact"
+  ],
+  "top4": [
+   {
+    "product_key": "group:306539",
+    "name": "AnyDesk",
+    "vendor": "AnyDesk",
+    "selected_sku": "402265",
+    "section": "Точное совпадение",
+    "relevant": true,
+    "explanation": "Найдено по точному названию «anydesk»."
+   },
+   {
+    "product_key": "group:61968",
+    "name": "TeamViewer",
+    "vendor": "TeamViewer GmbH",
+    "selected_sku": "272982",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   },
+   {
+    "product_key": "group:100419",
+    "name": "Отдел Кадров Плюс",
+    "vendor": "RPintegra",
+    "selected_sku": "101157",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:100420",
+    "name": "Клиент Плюс",
+    "vendor": "RPintegra",
+    "selected_sku": "101151",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   }
+  ],
+  "relevant": 1,
+  "recommendations": [
+   [
+    "RuDesktop",
+    "Альтернатива",
+    "Альтернатива для удаленной поддержки: RuDesktop."
+   ],
+   [
+    "RMS Удаленный доступ 7.1",
+    "Альтернатива",
+    "Альтернатива для администрирования удаленных компьютеров: RMS."
+   ]
+  ]
+ },
+ {
+  "query": "zoom",
+  "status": 200,
+  "seconds": 0.885,
+  "intent": "unknown",
+  "constraints": {},
+  "mechanisms": [],
+  "top4": [
+   {
+    "product_key": "group:44659",
+    "name": "Dart PowerWEB Zoom for ASP.NET",
+    "vendor": "Dart Communications",
+    "selected_sku": "46328",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "url:https://store.softline.ru/logitech/981-000875-339447/",
+    "name": "Гарнитура Logitech Zone WIRED, цвет черный",
+    "vendor": "Logitech",
+    "selected_sku": "339447",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "url:https://store.softline.ru/a4tech/a4tech-g500-88687/",
+    "name": "Гарнитура A4tech Bloody G500, цвет красный/черный",
+    "vendor": "A4tech",
+    "selected_sku": "88687",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   },
+   {
+    "product_key": "url:https://store.softline.ru/a4tech/fh100i-stone-black-533518/",
+    "name": "Наушники с микрофоном A4Tech Fstyler FH100i черный 1.8м накладные (FH100I (STONE BLACK))",
+    "vendor": "A4tech",
+    "selected_sku": "533518",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   }
+  ],
+  "relevant": 2,
+  "recommendations": []
+ },
+ {
+  "query": "ms office",
+  "status": 200,
+  "seconds": 0.687,
+  "intent": "software_category",
+  "constraints": {},
+  "mechanisms": [
+   "alias"
+  ],
+  "top4": [
+   {
+    "product_key": "group:391338",
+    "name": "Microsoft Office 2024 для дома и бизнеса",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "473582",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «office». Соответствует области категории. Приоритет продукта из проверенного каталожного словаря."
+   },
+   {
+    "product_key": "group:165034",
+    "name": "Microsoft 365 Family (для семьи)",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "195981",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «office». Соответствует области категории. Приоритет продукта из проверенного каталожного словаря."
+   },
+   {
+    "product_key": "group:391335",
+    "name": "Microsoft Office 2024 для дома и учёбы",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "473568",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «office». Соответствует области категории."
+   },
+   {
+    "product_key": "group:283494",
+    "name": "Microsoft 365 Personal (Персональный)",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "195982",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «office». Соответствует области категории."
+   }
+  ],
+  "relevant": 10,
+  "recommendations": [
+   [
+    "МойОфис Стандартный 3",
+    "Альтернатива",
+    "Альтернатива для редактирования документов: МойОфис."
+   ],
+   [
+    "«Р7-Офис» для юридических лиц",
+    "Альтернатива",
+    "Альтернатива для документов, таблиц и презентаций: Р7-Офис."
+   ],
+   [
+    "Microsoft Project Professional 2024",
+    "Альтернатива",
+    "Microsoft Office Standard 2019 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Microsoft Project Standard 2024",
+    "Альтернатива",
+    "Microsoft Office Standard 2019 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Microsoft Visio Professional 2024",
+    "Альтернатива",
+    "Microsoft Office Standard 2019 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Microsoft Visio Standard 2024",
+    "Альтернатива",
+    "Microsoft Office Standard 2019 недоступен; вариант из той же бизнес-категории."
+   ]
+  ]
+ },
+ {
+  "query": "1с",
+  "status": 200,
+  "seconds": 0.677,
+  "intent": "unknown",
+  "constraints": {},
+  "mechanisms": [],
+  "top4": [
+   {
+    "product_key": "group:312903",
+    "name": "1С-Битрикс24.Маркет",
+    "vendor": "1С-Битрикс",
+    "selected_sku": "486740",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:312889",
+    "name": "1С-Битрикс24",
+    "vendor": "1С-Битрикс",
+    "selected_sku": "406737",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:312923",
+    "name": "1С-Битрикс: Enterprise",
+    "vendor": "1С-Битрикс",
+    "selected_sku": "428800",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:312863",
+    "name": "1С-Битрикc: Управление сайтом",
+    "vendor": "1С-Битрикс",
+    "selected_sku": "383010",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   }
+  ],
+  "relevant": 10,
+  "recommendations": []
+ },
+ {
+  "query": "битрикс24",
+  "status": 200,
+  "seconds": 2.38,
+  "intent": "product",
+  "constraints": {},
+  "mechanisms": [
+   "typo"
+  ],
+  "top4": [
+   {
+    "product_key": "group:312889",
+    "name": "1С-Битрикс24",
+    "vendor": "1С-Битрикс",
+    "selected_sku": "406737",
+    "section": "Точное совпадение",
+    "relevant": true,
+    "explanation": "Найдено по исправлению опечатки «1с битрикс24»."
+   },
+   {
+    "product_key": "group:130154",
+    "name": "Сервис «Фабрика Юзабилити»",
+    "vendor": "Fabuza",
+    "selected_sku": "528710",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   },
+   {
+    "product_key": "group:13149",
+    "name": "SiteEdit Standard",
+    "vendor": "Edgestile",
+    "selected_sku": "274875",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   },
+   {
+    "product_key": "group:13155",
+    "name": "SiteEdit Business",
+    "vendor": "Edgestile",
+    "selected_sku": "15359",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   }
+  ],
+  "relevant": 1,
+  "recommendations": []
+ },
+ {
+  "query": "vpn",
+  "status": 200,
+  "seconds": 1.022,
+  "intent": "unknown",
+  "constraints": {},
+  "mechanisms": [],
+  "top4": [
+   {
+    "product_key": "group:65631",
+    "name": "WinGate VPN 8",
+    "vendor": "Qbik New Zealand Limited",
+    "selected_sku": "63894",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:156823",
+    "name": "РЕВЕРС 8000",
+    "vendor": "SKD",
+    "selected_sku": "506092",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   },
+   {
+    "product_key": "group:190437",
+    "name": "Программное решение Fox-SNC",
+    "vendor": "ЛИССИ-Софт",
+    "selected_sku": "406084",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   },
+   {
+    "product_key": "group:239161",
+    "name": "Интегрированная система безопасности «Интеллект»",
+    "vendor": "ITV",
+    "selected_sku": "489906",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   }
+  ],
+  "relevant": 1,
+  "recommendations": [
+   [
+    "ЦБИ Ревизор",
+    "Альтернатива",
+    "WinGate VPN 8 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "РЕВЕРС 8000",
+    "Альтернатива",
+    "WinGate VPN 8 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Программно-аппаратный комплекс «Shield Multi Service - FW»",
+    "Альтернатива",
+    "WinGate VPN 8 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Библиотека NSSCryptoWrapper",
+    "Альтернатива",
+    "WinGate VPN 8 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Интегрированная система безопасности «Интеллект»",
+    "Альтернатива",
+    "WinGate VPN 8 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Wondershare FamiSafe",
+    "Альтернатива",
+    "WinGate VPN 8 недоступен; вариант из той же бизнес-категории."
+   ]
+  ]
+ },
+ {
+  "query": "межсетевой экран",
+  "status": 200,
+  "seconds": 1.156,
+  "intent": "product",
+  "constraints": {},
+  "mechanisms": [
+   "typo"
+  ],
+  "top4": [
+   {
+    "product_key": "group:38664",
+    "name": "Межсетевой экран ИКС",
+    "vendor": "А-реал Консалтинг",
+    "selected_sku": "186477",
+    "section": "Точное совпадение",
+    "relevant": true,
+    "explanation": "Найдено по исправлению опечатки «межсетевой экран икс»."
+   },
+   {
+    "product_key": "group:112341",
+    "name": "Sawmill Lite",
+    "vendor": "Sawmill",
+    "selected_sku": "203042",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   },
+   {
+    "product_key": "group:14056",
+    "name": "Adiscon RSyslog",
+    "vendor": "Adiscon GmbH",
+    "selected_sku": "16006",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   },
+   {
+    "product_key": "group:153315",
+    "name": "South River Titan FTP",
+    "vendor": "South River Technologies",
+    "selected_sku": "418267",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   }
+  ],
+  "relevant": 1,
+  "recommendations": [
+   [
+    "Adiscon RSyslog",
+    "Альтернатива",
+    "Межсетевой экран ИКС недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "ActFax",
+    "Альтернатива",
+    "Межсетевой экран ИКС недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Brekeke Sip Server 2.x",
+    "Альтернатива",
+    "Межсетевой экран ИКС недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Netic LineUp",
+    "Альтернатива",
+    "Межсетевой экран ИКС недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Netic Network Sensor Manager",
+    "Альтернатива",
+    "Межсетевой экран ИКС недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Netic OverTime",
+    "Альтернатива",
+    "Межсетевой экран ИКС недоступен; вариант из той же бизнес-категории."
+   ]
+  ]
+ },
+ {
+  "query": "видеоконференции",
+  "status": 200,
+  "seconds": 0.74,
+  "intent": "unknown",
+  "constraints": {},
+  "mechanisms": [],
+  "top4": [
+   {
+    "product_key": "url:https://store.softline.ru/logitech/981-000875-339447/",
+    "name": "Гарнитура Logitech Zone WIRED, цвет черный",
+    "vendor": "Logitech",
+    "selected_sku": "339447",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "url:https://store.softline.ru/origo/ou3390snpd-b1-531688/",
+    "name": "Док-станция/ Док-станция USB-C, 4xUSB 3.0, 1xUSB-C/PD 3.0, 1x1000Base-T, 1xHDMI, 1xVGA, слот SD/TF/microSD, 1x3,5мм",
+    "vendor": "ORIGO",
+    "selected_sku": "531688",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "url:https://store.softline.ru/sven/sv-022488-496939/",
+    "name": "Колонки SVEN Саундбар SB-G1450",
+    "vendor": "SVEN",
+    "selected_sku": "496939",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "url:https://store.softline.ru/yealink/uh34-lite-dual-uc-515921/",
+    "name": "Гарнитура проводная/ Yealink UH34 Lite Dual UC [1308049]",
+    "vendor": "Yealink",
+    "selected_sku": "515921",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   }
+  ],
+  "relevant": 10,
+  "recommendations": [
+   [
+    "Конференц-связь Logitech Microphone for MeetUp",
+    "Альтернатива",
+    "Конференц-связь SberDevices SDCP-10-001 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Конференц-связь FANVIL CM60",
+    "Альтернатива",
+    "Конференц-связь SberDevices SDCP-10-001 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Yealink VCM35 (настольный микрофонный массив для терминалов и видеокамер Yealink, AMS - 2 года)",
+    "Альтернатива",
+    "Конференц-связь SberDevices SDCP-10-001 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Конференц-связь Yealink CP935W",
+    "Альтернатива",
+    "Конференц-связь SberDevices SDCP-10-001 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Конференц-связь Yealink CP965",
+    "Альтернатива",
+    "Конференц-связь SberDevices SDCP-10-001 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Конференц-связь Yealink CP925",
+    "Альтернатива",
+    "Конференц-связь SberDevices SDCP-10-001 недоступен; вариант из той же бизнес-категории."
+   ]
+  ]
+ },
+ {
+  "query": "антивирус для linux",
+  "status": 200,
+  "seconds": 4.746,
+  "intent": "software_category",
+  "constraints": {
+   "os": [
+    "Linux"
+   ]
+  },
+  "mechanisms": [
+   "alias"
+  ],
+  "top4": [
+   {
+    "product_key": "group:3707",
+    "name": "Kaspersky Security для почтовых серверов",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "3829",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «антивирус». Соответствует области категории."
+   },
+   {
+    "product_key": "group:4115",
+    "name": "Dr.Web Mail Security Suite",
+    "vendor": "Доктор Веб",
+    "selected_sku": "532656",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «антивирус». Соответствует области категории."
+   },
+   {
+    "product_key": "group:193420",
+    "name": "Dr.Web Security Space",
+    "vendor": "Доктор Веб",
+    "selected_sku": "231538",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «антивирус». Соответствует области категории."
+   },
+   {
+    "product_key": "group:14771",
+    "name": "F-Secure Anti-Virus Linux Server Security",
+    "vendor": "F-Secure",
+    "selected_sku": "16611",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «антивирус». Соответствует области категории."
+   }
+  ],
+  "relevant": 10,
+  "recommendations": [
+   [
+    "Kaspersky Security для интернет-шлюзов",
+    "Альтернатива",
+    "F-Secure Anti-Virus Linux Client Security недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Kaspersky Security для систем хранения данных",
+    "Альтернатива",
+    "F-Secure Anti-Virus Linux Client Security недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Kaspersky Endpoint Security для бизнеса Расширенный",
+    "Альтернатива",
+    "F-Secure Anti-Virus Linux Client Security недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Kaspersky Endpoint Security для бизнеса Стандартный",
+    "Альтернатива",
+    "F-Secure Anti-Virus Linux Client Security недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Kaspersky Total Security для бизнеса",
+    "Альтернатива",
+    "F-Secure Anti-Virus Linux Client Security недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Расширенная техническая поддержка",
+    "Альтернатива",
+    "F-Secure Anti-Virus Linux Client Security недоступен; вариант из той же бизнес-категории."
+   ]
+  ]
+ },
+ {
+  "query": "windows 10 pro",
+  "status": 200,
+  "seconds": 0.967,
+  "intent": "software_category",
+  "constraints": {
+   "os": [
+    "Windows"
+   ]
+  },
+  "mechanisms": [
+   "alias"
+  ],
+  "top4": [
+   {
+    "product_key": "group:310176",
+    "name": "Microsoft Windows 11 Home (Домашняя)",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "380389",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «windows». Соответствует области категории."
+   },
+   {
+    "product_key": "group:286676",
+    "name": "Microsoft Windows 11 Pro (Профессиональная)",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "380385",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «windows». Соответствует области категории."
+   },
+   {
+    "product_key": "group:295882",
+    "name": "Microsoft Windows 10 Pro (GGWA)",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "353874",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «windows». Соответствует области категории."
+   },
+   {
+    "product_key": "group:3564",
+    "name": "Microsoft Windows 10 Enterprise",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "109099",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «windows». Соответствует области категории."
+   }
+  ],
+  "relevant": 10,
+  "recommendations": [
+   [
+    "Astra Linux Special Edition",
+    "Альтернатива",
+    "Для перехода рабочего места на Linux рассмотрите Astra Linux."
+   ],
+   [
+    "Операционная система РЕД ОС",
+    "Альтернатива",
+    "Для рабочего места на Linux рассмотрите РЕД ОС."
+   ],
+   [
+    "Альт Рабочая станция 11",
+    "Альтернатива",
+    "Для офисной работы на Linux рассмотрите Альт Рабочая станция 11."
+   ],
+   [
+    "Microsoft Office 2024 для дома и бизнеса",
+    "Совместимо / может понадобиться",
+    "Для нового рабочего места добавьте приложения для документов и почты."
+   ],
+   [
+    "Kaspersky Small Office Security",
+    "Совместимо / может понадобиться",
+    "Для защиты малого офиса рассмотрите Kaspersky Small Office Security."
+   ],
+   [
+    "Кибер Бэкап Стандартная редакция",
+    "Совместимо / может понадобиться",
+    "Для восстановления данных рабочего места рассмотрите Кибер Бэкап."
+   ]
+  ]
+ },
+ {
+  "query": "мойофис",
+  "status": 200,
+  "seconds": 0.857,
+  "intent": "product",
+  "constraints": {},
+  "mechanisms": [
+   "normalization"
+  ],
+  "top4": [
+   {
+    "product_key": "group:344604",
+    "name": "МойОфис Стандартный 3",
+    "vendor": "МойОфис",
+    "selected_sku": "463500",
+    "section": "Поиск по смыслу",
+    "relevant": true,
+    "explanation": "Найдено по нормализации / алиасу «мой офис». Предложенная интерпретация; область: Named entity only; preserve version, edition, OS, counts, term and renewal constraints."
+   },
+   {
+    "product_key": "group:414853",
+    "name": "МойОфис Стандартный. Сертифицированный",
+    "vendor": "МойОфис",
+    "selected_sku": "502706",
+    "section": "Поиск по смыслу",
+    "relevant": true,
+    "explanation": "Найдено по нормализации / алиасу «мой офис». Предложенная интерпретация; область: Named entity only; preserve version, edition, OS, counts, term and renewal constraints."
+   },
+   {
+    "product_key": "group:300796",
+    "name": "Workspad",
+    "vendor": "Группа Астра",
+    "selected_sku": "540783",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   },
+   {
+    "product_key": "group:316177",
+    "name": "Яндекс 360 для бизнеса",
+    "vendor": "Яндекс",
+    "selected_sku": "500756",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   }
+  ],
+  "relevant": 2,
+  "recommendations": [
+   [
+    "Workspad",
+    "Альтернатива",
+    "МойОфис Стандартный 3 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Яндекс 360 для бизнеса",
+    "Альтернатива",
+    "МойОфис Стандартный 3 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Яндекс 360 для бизнеса. Тариф Корпоративный Максимум",
+    "Альтернатива",
+    "МойОфис Стандартный 3 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Яндекс 360 для бизнеса. Тариф Корпоративный",
+    "Альтернатива",
+    "МойОфис Стандартный 3 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Яндекс 360 для бизнеса. Тариф Корпоративный + Управление Организацией",
+    "Альтернатива",
+    "МойОфис Стандартный 3 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Яндекс 360 для бизнеса. Тариф Корпоративный + Безопасность",
+    "Альтернатива",
+    "МойОфис Стандартный 3 недоступен; вариант из той же бизнес-категории."
+   ]
+  ]
+ },
+ {
+  "query": "р7",
+  "status": 200,
+  "seconds": 0.93,
+  "intent": "unknown",
+  "constraints": {},
+  "mechanisms": [],
+  "top4": [
+   {
+    "product_key": "group:222293",
+    "name": "«Р7-Офис» для высших образовательных учреждений",
+    "vendor": "АО «Р7",
+    "selected_sku": "267744",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:222227",
+    "name": "«Р7-Офис» для юридических лиц",
+    "vendor": "АО «Р7",
+    "selected_sku": "267672",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:330399",
+    "name": "Р7-Офис. Для бизнеса",
+    "vendor": "АО «Р7",
+    "selected_sku": "405988",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:300796",
+    "name": "Workspad",
+    "vendor": "Группа Астра",
+    "selected_sku": "540783",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   }
+  ],
+  "relevant": 3,
+  "recommendations": [
+   [
+    "Workspad",
+    "Альтернатива",
+    "«Р7-Офис» для юридических лиц недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Яндекс 360 для бизнеса",
+    "Альтернатива",
+    "«Р7-Офис» для юридических лиц недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Яндекс 360 для бизнеса. Тариф Корпоративный Максимум",
+    "Альтернатива",
+    "«Р7-Офис» для юридических лиц недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Яндекс 360 для бизнеса. Тариф Корпоративный",
+    "Альтернатива",
+    "«Р7-Офис» для юридических лиц недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Яндекс 360 для бизнеса. Тариф Корпоративный + Управление Организацией",
+    "Альтернатива",
+    "«Р7-Офис» для юридических лиц недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Яндекс 360 для бизнеса. Тариф Корпоративный + Безопасность",
+    "Альтернатива",
+    "«Р7-Офис» для юридических лиц недоступен; вариант из той же бизнес-категории."
+   ]
+  ]
+ },
+ {
+  "query": "МойОфис или Р7-Офис",
+  "status": 200,
+  "seconds": 3.065,
+  "intent": "unknown",
+  "constraints": {
+   "unavailable_identity": "мойофис или р7 офис"
+  },
+  "mechanisms": [
+   "normalization"
+  ],
+  "top4": [
+   {
+    "product_key": "group:100419",
+    "name": "Отдел Кадров Плюс",
+    "vendor": "RPintegra",
+    "selected_sku": "101157",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «мойофис или р7 офис» в каталоге не найден."
+   },
+   {
+    "product_key": "group:100420",
+    "name": "Клиент Плюс",
+    "vendor": "RPintegra",
+    "selected_sku": "101151",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «мойофис или р7 офис» в каталоге не найден."
+   },
+   {
+    "product_key": "group:100421",
+    "name": "ДокПартнер",
+    "vendor": "RPintegra",
+    "selected_sku": "101135",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «мойофис или р7 офис» в каталоге не найден."
+   },
+   {
+    "product_key": "group:100422",
+    "name": "Договор Партнер",
+    "vendor": "RPintegra",
+    "selected_sku": "197174",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «мойофис или р7 офис» в каталоге не найден."
+   }
+  ],
+  "relevant": 0,
+  "recommendations": []
+ },
+ {
+  "query": "сравнить мойофис и р7",
+  "status": 200,
+  "seconds": 0.973,
+  "intent": "vendor",
+  "constraints": {},
+  "mechanisms": [
+   "exact"
+  ],
+  "top4": [
+   {
+    "product_key": "group:344604",
+    "name": "МойОфис Стандартный 3",
+    "vendor": "МойОфис",
+    "selected_sku": "463500",
+    "section": "Точное совпадение",
+    "relevant": true,
+    "explanation": "Найдено по точному названию «МойОфис»."
+   },
+   {
+    "product_key": "group:414853",
+    "name": "МойОфис Стандартный. Сертифицированный",
+    "vendor": "МойОфис",
+    "selected_sku": "502706",
+    "section": "Точное совпадение",
+    "relevant": true,
+    "explanation": "Найдено по точному названию «МойОфис»."
+   },
+   {
+    "product_key": "group:410188",
+    "name": "Squadus",
+    "vendor": "МойОфис",
+    "selected_sku": "497275",
+    "section": "Точное совпадение",
+    "relevant": true,
+    "explanation": "Найдено по точному названию «МойОфис»."
+   },
+   {
+    "product_key": "group:410230",
+    "name": "Сквадус Офис",
+    "vendor": "МойОфис",
+    "selected_sku": "497293",
+    "section": "Точное совпадение",
+    "relevant": true,
+    "explanation": "Найдено по точному названию «МойОфис»."
+   }
+  ],
+  "relevant": 5,
+  "recommendations": [
+   [
+    "Workspad",
+    "Альтернатива",
+    "МойОфис Стандартный 3 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Яндекс 360 для бизнеса",
+    "Альтернатива",
+    "МойОфис Стандартный 3 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Яндекс 360 для бизнеса. Тариф Корпоративный Максимум",
+    "Альтернатива",
+    "МойОфис Стандартный 3 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Яндекс 360 для бизнеса. Тариф Корпоративный",
+    "Альтернатива",
+    "МойОфис Стандартный 3 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Яндекс 360 для бизнеса. Тариф Корпоративный + Управление Организацией",
+    "Альтернатива",
+    "МойОфис Стандартный 3 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Яндекс 360 для бизнеса. Тариф Корпоративный + Безопасность",
+    "Альтернатива",
+    "МойОфис Стандартный 3 недоступен; вариант из той же бизнес-категории."
+   ]
+  ]
+ },
+ {
+  "query": "удалённый доступ вместо teamviewer",
+  "status": 200,
+  "seconds": 0.537,
+  "intent": "product",
+  "constraints": {},
+  "mechanisms": [
+   "normalization",
+   "exact"
+  ],
+  "top4": [
+   {
+    "product_key": "group:61968",
+    "name": "TeamViewer",
+    "vendor": "TeamViewer GmbH",
+    "selected_sku": "272982",
+    "section": "Точное совпадение",
+    "relevant": true,
+    "explanation": "Найдено по точному названию «teamviewer»."
+   },
+   {
+    "product_key": "group:306539",
+    "name": "AnyDesk",
+    "vendor": "AnyDesk",
+    "selected_sku": "494431",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   },
+   {
+    "product_key": "group:100419",
+    "name": "Отдел Кадров Плюс",
+    "vendor": "RPintegra",
+    "selected_sku": "101157",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:100420",
+    "name": "Клиент Плюс",
+    "vendor": "RPintegra",
+    "selected_sku": "101151",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   }
+  ],
+  "relevant": 1,
+  "recommendations": [
+   [
+    "RuDesktop",
+    "Альтернатива",
+    "Альтернатива для удаленной поддержки: RuDesktop."
+   ],
+   [
+    "RMS Удаленный доступ 7.1",
+    "Альтернатива",
+    "Альтернатива для администрирования удаленных компьютеров: RMS."
+   ],
+   [
+    "AnyDesk",
+    "Альтернатива",
+    "TeamViewer недоступен; вариант из той же бизнес-категории."
+   ]
+  ]
+ },
+ {
+  "query": "аналог teamviewer",
+  "status": 200,
+  "seconds": 0.467,
+  "intent": "product",
+  "constraints": {},
+  "mechanisms": [
+   "exact"
+  ],
+  "top4": [
+   {
+    "product_key": "group:61968",
+    "name": "TeamViewer",
+    "vendor": "TeamViewer GmbH",
+    "selected_sku": "272982",
+    "section": "Точное совпадение",
+    "relevant": true,
+    "explanation": "Найдено по точному названию «teamviewer»."
+   },
+   {
+    "product_key": "group:306539",
+    "name": "AnyDesk",
+    "vendor": "AnyDesk",
+    "selected_sku": "494431",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   },
+   {
+    "product_key": "group:100419",
+    "name": "Отдел Кадров Плюс",
+    "vendor": "RPintegra",
+    "selected_sku": "101157",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:100420",
+    "name": "Клиент Плюс",
+    "vendor": "RPintegra",
+    "selected_sku": "101151",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   }
+  ],
+  "relevant": 1,
+  "recommendations": [
+   [
+    "RuDesktop",
+    "Альтернатива",
+    "Альтернатива для удаленной поддержки: RuDesktop."
+   ],
+   [
+    "RMS Удаленный доступ 7.1",
+    "Альтернатива",
+    "Альтернатива для администрирования удаленных компьютеров: RMS."
+   ],
+   [
+    "AnyDesk",
+    "Альтернатива",
+    "TeamViewer недоступен; вариант из той же бизнес-категории."
+   ]
+  ]
+ },
+ {
+  "query": "замена microsoft office",
+  "status": 200,
+  "seconds": 0.719,
+  "intent": "product",
+  "constraints": {},
+  "mechanisms": [
+   "alias"
+  ],
+  "top4": [
+   {
+    "product_key": "group:391338",
+    "name": "Microsoft Office 2024 для дома и бизнеса",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "473582",
+    "section": "Поиск по смыслу",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «microsoft office». Предложенная интерпретация; область: Named entity only; preserve version, edition, OS, counts, term and renewal constraints. Приоритет продукта из проверенного каталожного словаря."
+   },
+   {
+    "product_key": "group:391335",
+    "name": "Microsoft Office 2024 для дома и учёбы",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "473568",
+    "section": "Поиск по смыслу",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «microsoft office». Предложенная интерпретация; область: Named entity only; preserve version, edition, OS, counts, term and renewal constraints."
+   },
+   {
+    "product_key": "group:162222",
+    "name": "Microsoft Office PowerPoint 2021",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "1610",
+    "section": "Поиск по смыслу",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «microsoft office». Предложенная интерпретация; область: Named entity only; preserve version, edition, OS, counts, term and renewal constraints."
+   },
+   {
+    "product_key": "group:24300",
+    "name": "Microsoft Office Professional Plus (Open Value)",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "225357",
+    "section": "Поиск по смыслу",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «microsoft office». Предложенная интерпретация; область: Named entity only; preserve version, edition, OS, counts, term and renewal constraints."
+   }
+  ],
+  "relevant": 10,
+  "recommendations": [
+   [
+    "МойОфис Стандартный 3",
+    "Альтернатива",
+    "Альтернатива для редактирования документов: МойОфис."
+   ],
+   [
+    "«Р7-Офис» для юридических лиц",
+    "Альтернатива",
+    "Альтернатива для документов, таблиц и презентаций: Р7-Офис."
+   ],
+   [
+    "Microsoft 365 Family (для семьи)",
+    "Альтернатива",
+    "Microsoft Office 365 Advanced Security Management недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Microsoft 365 Personal (Персональный)",
+    "Альтернатива",
+    "Microsoft Office 365 Advanced Security Management недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Microsoft Project Professional 2024",
+    "Альтернатива",
+    "Microsoft Office 365 Advanced Security Management недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Microsoft Project Standard 2024",
+    "Альтернатива",
+    "Microsoft Office 365 Advanced Security Management недоступен; вариант из той же бизнес-категории."
+   ]
+  ]
+ },
+ {
+  "query": "outlook",
+  "status": 200,
+  "seconds": 0.913,
+  "intent": "unknown",
+  "constraints": {},
+  "mechanisms": [],
+  "top4": [
+   {
+    "product_key": "group:144111",
+    "name": "Apps4.Pro Planner Outlook",
+    "vendor": "Jiji Technologies",
+    "selected_sku": "272282",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:17067",
+    "name": "MDaemon Connector for Outlook",
+    "vendor": "MDaemon Technologies, Ltd.",
+    "selected_sku": "359850",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:64262",
+    "name": "4Team Outlook Duplicate Remover 3.2",
+    "vendor": "4Team Corporation",
+    "selected_sku": "62797",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:112464",
+    "name": "4Team Folder Backup for Outlook 1.1",
+    "vendor": "4Team Corporation",
+    "selected_sku": "114064",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   }
+  ],
+  "relevant": 10,
+  "recommendations": [
+   [
+    "Lookout OfficeCalendar",
+    "Альтернатива",
+    "4Team Folder Backup for Outlook 1.1 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Scanitto Lite",
+    "Альтернатива",
+    "4Team Folder Backup for Outlook 1.1 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Перфекционист",
+    "Альтернатива",
+    "4Team Folder Backup for Outlook 1.1 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "MobiOffice",
+    "Альтернатива",
+    "4Team Folder Backup for Outlook 1.1 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "OfficeSuite Персональный",
+    "Альтернатива",
+    "4Team Folder Backup for Outlook 1.1 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "OfficeSuite для семьи",
+    "Альтернатива",
+    "4Team Folder Backup for Outlook 1.1 недоступен; вариант из той же бизнес-категории."
+   ]
+  ]
+ },
+ {
+  "query": "photoshop",
+  "status": 200,
+  "seconds": 0.941,
+  "intent": "unknown",
+  "constraints": {},
+  "mechanisms": [],
+  "top4": [
+   {
+    "product_key": "group:46818",
+    "name": "Digital Film Tools Adobe Photoshop Plug-ins",
+    "vendor": "Digital Film Tools, LLC",
+    "selected_sku": "47978",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:569",
+    "name": "Adobe Photoshop",
+    "vendor": "Adobe Systems",
+    "selected_sku": "104950",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:274384",
+    "name": "Adobe Photoshop Pro",
+    "vendor": "Adobe Systems",
+    "selected_sku": "336260",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:402",
+    "name": "Adobe Photoshop Elements",
+    "vendor": "Adobe Systems",
+    "selected_sku": "107478",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   }
+  ],
+  "relevant": 4,
+  "recommendations": [
+   [
+    "CorelDRAW Graphics Suite. Подписка 365-Day",
+    "Альтернатива",
+    "Adobe Photoshop Pro недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Netic MAPnLINK",
+    "Альтернатива",
+    "Adobe Photoshop Pro недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "cebas finalToon 4.0",
+    "Альтернатива",
+    "Adobe Photoshop Pro недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "GraphicRegion Advanced TIFF Editor",
+    "Альтернатива",
+    "Adobe Photoshop Pro недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "cebas Phoenix Fluid Dynamics 4.0",
+    "Альтернатива",
+    "Adobe Photoshop Pro недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "RE:Vision Effects RE:Map",
+    "Альтернатива",
+    "Adobe Photoshop Pro недоступен; вариант из той же бизнес-категории."
+   ]
+  ]
+ },
+ {
+  "query": "автокад",
+  "status": 200,
+  "seconds": 1.846,
+  "intent": "unknown",
+  "constraints": {},
+  "mechanisms": [],
+  "top4": [
+   {
+    "product_key": "group:100419",
+    "name": "Отдел Кадров Плюс",
+    "vendor": "RPintegra",
+    "selected_sku": "101157",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:100420",
+    "name": "Клиент Плюс",
+    "vendor": "RPintegra",
+    "selected_sku": "101151",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:100421",
+    "name": "ДокПартнер",
+    "vendor": "RPintegra",
+    "selected_sku": "101135",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:100422",
+    "name": "Договор Партнер",
+    "vendor": "RPintegra",
+    "selected_sku": "197174",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   }
+  ],
+  "relevant": 0,
+  "recommendations": []
+ },
+ {
+  "query": "компас 3d",
+  "status": 200,
+  "seconds": 1.219,
+  "intent": "unknown",
+  "constraints": {},
+  "mechanisms": [],
+  "top4": [
+   {
+    "product_key": "group:404984",
+    "name": "Комплекты КОМПАС-3D: Механика и КОМПАС-3D: Механика-Плюс",
+    "vendor": "АСКОН",
+    "selected_sku": "535105",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:404996",
+    "name": "Комплекты КОМПАС-3D: Оборудование и КОМПАС-3D: Оборудование-Плюс",
+    "vendor": "АСКОН",
+    "selected_sku": "535116",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:405000",
+    "name": "Комплекты Компас-3D: Приборостроение и Приборостроение-Плюс",
+    "vendor": "АСКОН",
+    "selected_sku": "535092",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:172616",
+    "name": "КОМПАС-3D HOME",
+    "vendor": "АСКОН",
+    "selected_sku": "512893",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   }
+  ],
+  "relevant": 5,
+  "recommendations": []
+ },
+ {
+  "query": "ноутбук lenovo",
+  "status": 200,
+  "seconds": 0.698,
+  "intent": "hardware_category",
+  "constraints": {},
+  "mechanisms": [
+   "alias",
+   "exact"
+  ],
+  "top4": [
+   {
+    "product_key": "url:https://store.softline.ru/lenovo/21sg0033gq-501525/",
+    "name": "Ноутбук LENOVO Thinkbook 14 G8 IRL Intel Core 5 210H (серый)",
+    "vendor": "LENOVO",
+    "selected_sku": "501525",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «ноутбук». Соответствует области категории. Вендор: «LENOVO»."
+   },
+   {
+    "product_key": "url:https://store.softline.ru/lenovo/21sg0034gq-501826/",
+    "name": "Ноутбук LENOVO Thinkbook 14 G8 IRL Intel Core 7 240H (серый)",
+    "vendor": "LENOVO",
+    "selected_sku": "501826",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «ноутбук». Соответствует области категории. Вендор: «LENOVO»."
+   },
+   {
+    "product_key": "url:https://store.softline.ru/lenovo/21sg003dgq-501526/",
+    "name": "Ноутбук LENOVO Thinkbook 14 G8 IRL Intel Core 7 240H (серый)",
+    "vendor": "LENOVO",
+    "selected_sku": "501526",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «ноутбук». Соответствует области категории. Вендор: «LENOVO»."
+   },
+   {
+    "product_key": "url:https://store.softline.ru/lenovo/21sg00h9gq-501527/",
+    "name": "Ноутбук LENOVO Thinkbook 14 G8 IRL Intel Core 5 210H (серый)",
+    "vendor": "LENOVO",
+    "selected_sku": "501527",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «ноутбук». Соответствует области категории. Вендор: «LENOVO»."
+   }
+  ],
+  "relevant": 10,
+  "recommendations": []
+ },
+ {
+  "query": "сервер dell",
+  "status": 200,
+  "seconds": 0.82,
+  "intent": "hardware_category",
+  "constraints": {},
+  "mechanisms": [
+   "alias",
+   "exact"
+  ],
+  "top4": [
+   {
+    "product_key": "group:100419",
+    "name": "Отдел Кадров Плюс",
+    "vendor": "RPintegra",
+    "selected_sku": "101157",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:100420",
+    "name": "Клиент Плюс",
+    "vendor": "RPintegra",
+    "selected_sku": "101151",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:100421",
+    "name": "ДокПартнер",
+    "vendor": "RPintegra",
+    "selected_sku": "101135",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:100422",
+    "name": "Договор Партнер",
+    "vendor": "RPintegra",
+    "selected_sku": "197174",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   }
+  ],
+  "relevant": 0,
+  "recommendations": []
+ },
+ {
+  "query": "сервер depo",
+  "status": 200,
+  "seconds": 0.633,
+  "intent": "hardware_category",
+  "constraints": {},
+  "mechanisms": [
+   "alias",
+   "exact"
+  ],
+  "top4": [
+   {
+    "product_key": "url:https://store.softline.ru/depo/depo-storm-3470u1a-528223/",
+    "name": "Rack-сервер DEPO Storm 3470U1A",
+    "vendor": "DEPO",
+    "selected_sku": "528223",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «сервер». Серверное оборудование по намерению. Вендор: «DEPO»."
+   },
+   {
+    "product_key": "url:https://store.softline.ru/depo/depo-storm-3470z1a-528225/",
+    "name": "Rack-сервер DEPO Storm 3470Z1A",
+    "vendor": "DEPO",
+    "selected_sku": "528225",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «сервер». Серверное оборудование по намерению. Вендор: «DEPO»."
+   },
+   {
+    "product_key": "url:https://store.softline.ru/depo/3470e2a-6-467607/",
+    "name": "Rack-сервер DEPO Storm 3470E2A",
+    "vendor": "DEPO",
+    "selected_sku": "467607",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «сервер». Серверное оборудование по намерению. Вендор: «DEPO»."
+   },
+   {
+    "product_key": "url:https://store.softline.ru/depo/3470e2a-7-467608/",
+    "name": "Rack-сервер DEPO Storm 3470E2A",
+    "vendor": "DEPO",
+    "selected_sku": "467608",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «сервер». Серверное оборудование по намерению. Вендор: «DEPO»."
+   }
+  ],
+  "relevant": 10,
+  "recommendations": []
+ },
+ {
+  "query": "рутокен",
+  "status": 200,
+  "seconds": 0.962,
+  "intent": "unknown",
+  "constraints": {},
+  "mechanisms": [],
+  "top4": [
+   {
+    "product_key": "group:443254",
+    "name": "Рутокен ЭЦП 3.0 3250",
+    "vendor": "Актив",
+    "selected_sku": "538189",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:443262",
+    "name": "Рутокен ЭЦП 3.0 3127",
+    "vendor": "Актив",
+    "selected_sku": "538192",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:447881",
+    "name": "Рутокен ЭЦП 3.0 Flash",
+    "vendor": "Актив",
+    "selected_sku": "542121",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:413744",
+    "name": "Рутокен ЭЦП 3.0 3120",
+    "vendor": "Актив",
+    "selected_sku": "470902",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   }
+  ],
+  "relevant": 10,
+  "recommendations": []
+ },
+ {
+  "query": "secret net",
+  "status": 200,
+  "seconds": 0.963,
+  "intent": "unknown",
+  "constraints": {},
+  "mechanisms": [],
+  "top4": [
+   {
+    "product_key": "group:263917",
+    "name": "Код безопасности: Secret Net LSP",
+    "vendor": "Код безопасности",
+    "selected_sku": "503865",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:42240",
+    "name": "Код безопасности: Secret Net Studio 8",
+    "vendor": "Код безопасности",
+    "selected_sku": "504432",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:167189",
+    "name": "Программа КриптоПро NGate",
+    "vendor": "КриптоПро",
+    "selected_sku": "411876",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   },
+   {
+    "product_key": "group:173707",
+    "name": "Kaspersky Threat Intelligence Аналитические отчеты об АРТ-угрозах",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "205740",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   }
+  ],
+  "relevant": 2,
+  "recommendations": []
+ },
+ {
+  "query": "vipnet",
+  "status": 200,
+  "seconds": 0.827,
+  "intent": "unknown",
+  "constraints": {},
+  "mechanisms": [],
+  "top4": [
+   {
+    "product_key": "group:345586",
+    "name": "КриптоАРМ ViPNet",
+    "vendor": "Digt",
+    "selected_sku": "306700",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:167189",
+    "name": "Программа КриптоПро NGate",
+    "vendor": "КриптоПро",
+    "selected_sku": "411876",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   },
+   {
+    "product_key": "group:173707",
+    "name": "Kaspersky Threat Intelligence Аналитические отчеты об АРТ-угрозах",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "205740",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   },
+   {
+    "product_key": "group:173847",
+    "name": "Kaspersky Threat Intelligence Потоки данных об угрозах",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "457551",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   }
+  ],
+  "relevant": 1,
+  "recommendations": []
+ }
+]

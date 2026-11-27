@@ -132,6 +132,14 @@ _DOMAIN = re.compile(
     r"лицензи\w*|софт|программ\w*|оборудован\w*|ос|pcs?|computers?|software|hardware)\b",
     re.I,
 )
+_SECURITY = re.compile(r"\b(?:защит\w*|защищ\w*|антивирус\w*|безопасност\w*)\b", re.I)
+_OFFICE_PLACE = re.compile(
+    r"\b(?:(?:для|в|во|наш\w*)\s+офис\w*|офиса|офисе|офису|офисом|офисов)\b", re.I,
+)
+_OFFICE_SUITE = re.compile(
+    r"\b(?:офисн\w*\s+(?:пакет\w*|программ\w*)|microsoft\s+office|"
+    r"ворд\s+и\s+эксель)\b", re.I,
+)
 
 _SYSTEM_PROMPT = """\
 Ты разбираешь поисковые запросы интернет-магазина Softline (store.softline.ru): лицензии ПО, \
@@ -638,6 +646,30 @@ def _rules_record(
 ) -> TaskRecord:
     """The rules' record. ``catalogue`` is only called when nothing named was recognized."""
     entities = [e for e in understanding.entities if e["kind"] != "successor"]
+    search_text = " ".join(positive.split())
+    if products and not any(e["kind"] in {"product", "vendor"} for e in entities):
+        # An office can be a workplace. Only an explicit suite name beats a
+        # protection need; do not pass the ambiguous place word to retrieval.
+        semantic = None
+        qualified_missing = understanding.constraints.get("unavailable_identity") and any(
+            understanding.constraints.get(key) for key in ("edition", "version", "year")
+        )
+        if _OFFICE_SUITE.search(positive) and not qualified_missing:
+            semantic = "office-suites"
+        elif _SECURITY.search(positive) and not any(
+            e["kind"] == "category"
+            and e.get("semantic_category") not in {"office-suites", "antivirus"}
+            for e in entities
+        ) and (
+            _OFFICE_PLACE.search(positive)
+            or any(e.get("semantic_category") == "office-suites" for e in entities)
+        ):
+            semantic = "antivirus"
+        if semantic:
+            entities = [{"kind": "category", "semantic_category": semantic, "product_type": "софт"}]
+            search_text = _CATEGORY_LABELS[semantic]
+        elif _OFFICE_PLACE.search(positive):
+            entities = [e for e in entities if e.get("semantic_category") != "office-suites"]
     primary = entities[0] if entities else None
     constraints = _rules_constraints(understanding.constraints, budget)
     excluded = _excluded_vendors(understanding)
@@ -705,7 +737,6 @@ def _rules_record(
         confidence = 0.0
     elif fast_path:
         confidence = 1.0
-    search_text = " ".join(positive.split())
     return TaskRecord.from_dict(
         {
             "query": query,

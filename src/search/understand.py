@@ -1328,12 +1328,132 @@ def understand(
     Cyrillic edition spellings retain mechanical transliteration, without equating plans.
     """
     positive, exclusions, sources = _scoped_negations(query, products, knowledge_dir)
-    result = _understand(positive, products, knowledge_dir)
+    result = _disjunction(positive, products, knowledge_dir) or _understand(
+        positive, products, knowledge_dir
+    )
     result.normalized = normalize(query)
     if exclusions:
         result.constraints["excluded_entities"] = exclusions
         result.sources.extend(source for source in sources if source not in result.sources)
     return result
+
+
+def _disjunction(
+    query: str, products: Sequence[Product], knowledge_dir: str | Path
+) -> QueryUnderstanding | None:
+    """Resolve two choices, protecting literal catalogue/alias separator spans.
+
+    Emit bounded concrete product selectors so ordinary ranking cannot expand a
+    broad family/vendor on one side and crowd the other choice out of the top four.
+    Unknown choices stay visible in the matched evidence used by card explanations.
+    """
+    separators = list(re.finditer(r"\b(?:или|or)\b|/", query, re.IGNORECASE))
+    if not separators:
+        return None
+    # Capacities and dimensions are parts of a specification, not alternatives.
+    if re.search(r"\d\s*/\s*\d", query):
+        return None
+    rows = load_knowledge(knowledge_dir)
+    # Normalization discards '/', so compare raw separator-bearing vocabulary
+    # before deciding whether punctuation is an operator.
+    normalized = normalize(query)
+    literal_names = [p.name for p in products] + [row["source"] for row in rows]
+    if any(re.search(r"\b(?:или|or)\b|/", name, re.IGNORECASE)
+           and (_contains(normalized, normalize(name))
+                or normalize(_purchase_text(query.casefold())) == normalize(name)
+                or _identity(normalized) == normalize(name))
+           for name in literal_names):
+        return None
+    if len(separators) != 1:
+        return None
+    # Reuse the complete identity parser for qualified and repaired names. A
+    # prefix such as "цена" or a leading typo must not turn a literal slash into
+    # an operator. Partial catalogue names can also retain a slash (3G/LTE).
+    whole = _understand(query, products, knowledge_dir)
+    literal_keys = {p.product_key for p in products
+                    if re.search(r"\b(?:или|or)\b|/", p.name, re.IGNORECASE)}
+    if any(e.get("product_key") in literal_keys for e in whole.entities):
+        return None
+    slash_pairs = {normalize(m.group()) for name in literal_names
+                   for m in re.finditer(r"\w+\s*/\s*\w+", name)}
+    if any(normalize(m.group()) in slash_pairs
+           for m in re.finditer(r"\w+\s*/\s*\w+", query)):
+        return None
+    separator = separators[0]
+    parts = [query[:separator.start()].strip(), query[separator.end():].strip()]
+    if not all(parts):
+        return None
+    understood = [_understand(part, products, knowledge_dir) for part in parts]
+    # A shared category ("Dr.Web или Kaspersky антивирус") keeps its full
+    # membership and brand priorities in the ordinary category parser.
+    if any(entity["kind"] == "category" for side in understood for entity in side.entities):
+        return None
+    # A vendor mention alone cannot resolve the model words beside it. Let the
+    # ordinary ranker retain those words instead of selecting arbitrary SKUs.
+    if any(side.intent == "vendor" and not any(
+        _identity(normalize(part)) == _identity(normalize(e.get("matched", "")))
+        for e in side.entities if e["kind"] == "vendor"
+    ) for part, side in zip(parts, understood, strict=True)):
+        return None
+    # Different licence requirements need separate per-choice SKU evaluation;
+    # the shared rank contract currently accepts one common constraint mapping.
+    constraints = [
+        {k: v for k, v in side.constraints.items()
+         if k != "unavailable_identity"
+         and (k != "os" or re.search(_PLATFORM_CLAUSE, normalize(part)))}
+        for part, side in zip(parts, understood, strict=True)
+    ]
+    if any(constraints[0][key] != constraints[1][key]
+           for key in constraints[0].keys() & constraints[1].keys()):
+        return None
+    if any(constraints[0].get(key) != constraints[1].get(key)
+           for key in (constraints[0].keys() | constraints[1].keys()) - {"version", "year"}):
+        return None
+    preferred = {row["target"] for row in rows
+                 if row["evidence_status"] == "catalog_documented"}
+    choices = []
+    for part, side in zip(parts, understood, strict=True):
+        keys = {entity["product_key"] for entity in side.entities
+                if entity["kind"] == "product"}
+        vendors = {entity["vendor"] for entity in side.entities if entity["kind"] == "vendor"}
+        # An exact leading brand/family in catalogue names is sufficient for a
+        # broad choice (e.g. Kaspersky); incidental description mentions are not.
+        members = [] if side.constraints.get("unavailable_identity") else [
+            p for p in products if p.product_key in keys or p.vendor in vendors
+            or (not side.entities and (
+                normalize(p.name).startswith(normalize(part) + " ")
+                or _display_identity(p.name) == normalize(part)
+            ))
+        ]
+        members.sort(key=lambda p: (p.product_key not in preferred, not p.available,
+                                    p.min_price is None))
+        choices.append(members[:2])
+    if not any(choices):
+        return None
+    # A bare term or edition label is not an unknown alternative product. Keep
+    # the whole-query parser's malformed-number and unavailable-plan guards.
+    if any(not members and (
+        conditions or re.search(r"\b(?:plan|edition|тариф|редакция)\b", normalize(part))
+    ) for part, members, conditions in zip(parts, choices, constraints, strict=True)):
+        return None
+    unknown = [part for part, members in zip(parts, choices, strict=True) if not members]
+    # An unresolved phrase can be a compound identity, an unfinished comparison,
+    # or licence prose. Only a bare unknown name gets the A2 missing-half note.
+    if any(not re.fullmatch(r"[^\W\d_]+", part, re.UNICODE) for part in unknown):
+        return None
+    note = "" if not unknown else f"; часть запроса «{unknown[0]}» не распознана в каталоге"
+    entities = {}
+    for members in choices:
+        for product in members:
+            entities.setdefault(product.product_key, {
+                "kind": "product", "product_key": product.product_key,
+                "name": product.name, "matched": product.name + note, "mechanism": "exact",
+            })
+    return QueryUnderstanding(
+        normalized, intent="product", entities=list(entities.values()),
+        constraints={**constraints[0], **constraints[1]}, mechanisms=["exact"],
+        sources=[source for side in understood for source in side.sources],
+    )
 
 
 _NEGATION = re.compile(r"\b(?:(?:не|без|not|without)\s+|кроме(?:\s+|$))", re.IGNORECASE)

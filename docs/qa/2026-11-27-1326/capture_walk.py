@@ -474,6 +474,28 @@ def main():
             page.unroute("**/suggest?*")
             search("сервер", "recovered-after-error")
 
+            # Newly merged API profiles: same query, explicit override, invalid input.
+            report["context_api"] = []
+            for query, context in (
+                ("антивирус", None),
+                ("антивирус", "smallwindowsbusiness"),
+                ("антивирус", "linuxprocurement"),
+                ("антивирус", "manageddevices"),
+                ("антивирус на Linux на 25 пользователей", "smallwindowsbusiness"),
+                ("антивирус", ""),
+                ("антивирус", "unknown-profile"),
+            ):
+                params = {"q": query}
+                if context is not None:
+                    params["context"] = context
+                response = page.request.get(base + "/search", params=params)
+                report["context_api"].append({
+                    "params": params, "status": response.status, "body": response.json(),
+                })
+            page.goto(base + "/search?q=" + quote("антивирус")
+                      + "&context=linuxprocurement")
+            capture("context-api-linux")
+
             edges = [
                 "/search",
                 "/search?q=",

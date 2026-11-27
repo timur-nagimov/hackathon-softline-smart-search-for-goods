@@ -63,6 +63,8 @@ class _RequestIO:
     def _shutdown(sock):
         if sock is not None:
             try:
+                if sock.fileno() < 0:
+                    return
                 # close() alone need not wake a concurrent recv(). The worker owns
                 # close via its Client context; shutdown interrupts reads and writes.
                 sock.shutdown(socket.SHUT_RDWR)
@@ -201,42 +203,46 @@ class OpenAICompatibleProvider:
             headers["OpenAI-Project"] = self.project
         try:
             with httpx.Client(timeout=_remaining(deadline), trust_env=False) as client:
-                for attempt in range(2):
-                    response = client.post(
-                        self.url,
-                        json=payload,
-                        headers=headers,
-                        timeout=_remaining(deadline),
-                        extensions={"trace": io.trace},
-                    )
-                    _remaining(deadline)
-                    if attempt == 0 and response.status_code in (400, 422):
-                        detail = response.text.lower()
-                        if "json_schema" in detail or "response_format" in detail:
-                            payload["response_format"] = {"type": "json_object"}
-                            continue
-                    response.raise_for_status()
-                    body = response.json()
-                    choice = body["choices"][0]
-                    if choice.get("finish_reason") not in (None, "stop"):
-                        raise LLMError("LLM output is incomplete or refused")
-                    data = _json_object(choice["message"]["content"])
-                    _validate(data, schema)
-                    usage = body.get("usage")
-                    if usage is None:
-                        usage = {}
-                    if not isinstance(usage, dict):
-                        raise LLMError("Invalid LLM token usage")
-                    counts = [usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0)]
-                    if any(type(n) is not int or n < 0 for n in counts):
-                        raise LLMError("Invalid LLM token usage")
-                    result = LLMResult(
-                        data, self.model, *counts, (time.monotonic() - started) * 1000, False
-                    )
-                    # A gateway must never smuggle our credential into a replay file.
-                    if self._api_key and self._api_key in _canonical(asdict(result)):
-                        raise LLMError("LLM output contains a credential")
-                    return result
+                try:
+                    for attempt in range(2):
+                        response = client.post(
+                            self.url,
+                            json=payload,
+                            headers=headers,
+                            timeout=_remaining(deadline),
+                            extensions={"trace": io.trace},
+                        )
+                        _remaining(deadline)
+                        if attempt == 0 and response.status_code in (400, 422):
+                            detail = response.text.lower()
+                            if "json_schema" in detail or "response_format" in detail:
+                                payload["response_format"] = {"type": "json_object"}
+                                continue
+                        response.raise_for_status()
+                        body = response.json()
+                        choice = body["choices"][0]
+                        if choice.get("finish_reason") not in (None, "stop"):
+                            raise LLMError("LLM output is incomplete or refused")
+                        data = _json_object(choice["message"]["content"])
+                        _validate(data, schema)
+                        usage = body.get("usage")
+                        if usage is None:
+                            usage = {}
+                        if not isinstance(usage, dict):
+                            raise LLMError("Invalid LLM token usage")
+                        counts = [usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0)]
+                        if any(type(n) is not int or n < 0 for n in counts):
+                            raise LLMError("Invalid LLM token usage")
+                        result = LLMResult(
+                            data, self.model, *counts, (time.monotonic() - started) * 1000, False
+                        )
+                        # A gateway must never smuggle our credential into a replay file.
+                        if self._api_key and self._api_key in _canonical(asdict(result)):
+                            raise LLMError("LLM output contains a credential")
+                        return result
+                finally:
+                    # Detach before Client.__exit__ closes its connection pool.
+                    io.finish()
         except (TimeoutError, httpx.TimeoutException):
             raise LLMError("LLM request timed out") from None
         except (
@@ -298,6 +304,10 @@ class OpenAICompatibleProvider:
             future.cancel()
             io.cancel()
             raise LLMError("LLM request timed out") from None
+        except BaseException:
+            future.cancel()
+            io.cancel()
+            raise
 
 
 class ReplayProvider:

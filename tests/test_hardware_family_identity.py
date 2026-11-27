@@ -297,3 +297,77 @@ def test_a2_all_variants_must_agree_and_calls_are_independent(source_products):
     unknown = hardware_family_identity(source_products["531625"])
     unknown["evidence"].append({"contamination": True})
     assert hardware_family_identity(source_products["531625"])["evidence"] == []
+
+
+@pytest.mark.parametrize("series", ["Storm", "DEPO Storm"])
+@pytest.mark.parametrize("suffix", [".", "-", "..--."])
+def test_t1529_a1_trailing_model_punctuation_preserves_identity(source_products, series, suffix):
+    plain = _config(source_products[SKUS[0]])
+    _param(plain, "Серия сервера", series)
+    punctuated = deepcopy(plain)
+    _title(punctuated, TITLE + suffix)
+    distinct = deepcopy(plain)
+    _title(distinct, TITLE.replace("3470E2A", "3450G4"))
+    products = [plain, punctuated, distinct]
+    snapshots = [p.to_dict() for p in products]
+    identities = [hardware_family_identity(p) for p in products]
+    assert all(i["proven"] for i in identities)
+    assert identities[0]["key"] == identities[1]["key"]
+    assert identities[0]["key"] != identities[2]["key"]
+    assert identities[0]["key"] == hardware_family_identity(source_products[SKUS[0]])["key"]
+    assert identities[1]["evidence"][0]["model"] == {
+        "field": "name", "value": TITLE + suffix, "identity": "3470e2a"
+    }
+    assert identities[1]["evidence"][0]["series"]["value"] == series
+    assert [p.to_dict() for p in products] == snapshots
+
+
+@pytest.mark.parametrize("model", ["AB123-CD", "AB123.CD"])
+def test_t1529_a1_internal_model_punctuation_remains_significant(source_products, model):
+    product = _config(source_products[SKUS[0]])
+    _title(product, TITLE.replace("3470E2A", model))
+    identity = hardware_family_identity(product)
+    assert identity["proven"] is True
+    assert identity["evidence"][0]["model"]["identity"] == model.casefold()
+    _title(product, TITLE.replace("3470E2A", model.replace("-", "").replace(".", "")))
+    assert hardware_family_identity(product)["key"] != identity["key"]
+
+
+@pytest.mark.parametrize("malformed", [{"value": "электроника"}, {}, {"name": "Модель"}])
+def test_t1529_a2_malformed_parameter_returns_unconfirmed_without_mutation(
+    source_products, malformed
+):
+    # Hand-built from a valid Product snapshot; no parser repair can mask the defect.
+    product = Product.from_dict(source_products[SKUS[0]].to_dict())
+    product.variants[0].params.append(deepcopy(malformed))
+    snapshot = product.to_dict()
+    assert hardware_family_identity(product) == {
+        "key": product.product_key, "proven": False, "evidence": []
+    }
+    assert product.to_dict() == snapshot
+
+
+@pytest.mark.parametrize(("vendor", "title", "series"), [
+    ("Инферит", "Rack-сервер INFERIT RS200", None),
+    ("Supermicro", "SuperServer 621P-TRT", "SuperServer"),
+])
+def test_t1529_a3_documented_unsupported_shapes_remain_unproven(
+    source_products, vendor, title, series
+):
+    product = _config(source_products[SKUS[0]])
+    product.vendor = product.raw_fields["vendor"] = vendor
+    product.variants[0].raw_fields["fields"]["vendor"] = [vendor]
+    _title(product, title)
+    _param(product, "Серия сервера", *([] if series is None else [series]))
+    snapshot = product.to_dict()
+    assert hardware_family_identity(product) == {
+        "key": product.product_key, "proven": False, "evidence": []
+    }
+    assert product.to_dict() == snapshot
+
+
+def test_t1529_a3_documentation_states_current_limits():
+    text = (ROOT / "docs/hardware-family-identity.md").read_text()
+    assert "held pending" not in text.casefold()
+    assert "INFERIT" in text and "Инферит" in text
+    assert "SuperServer 621P-TRT" in text

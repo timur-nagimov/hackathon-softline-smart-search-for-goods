@@ -1,0 +1,765 @@
+[
+ {
+  "query": "почта для 25 сотрудников",
+  "status": 200,
+  "seconds": 0.439,
+  "intent": "unknown",
+  "constraints": {
+   "users": 25
+  },
+  "mechanisms": [],
+  "top4": [
+   {
+    "product_key": "group:121231",
+    "name": "Astra Linux Special Edition",
+    "vendor": "Группа Астра",
+    "selected_sku": "531861",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:123659",
+    "name": "Traffic Inspector Anti-Spam powered by Kaspersky",
+    "vendor": "Смарт-Cофт",
+    "selected_sku": "37824",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:124091",
+    "name": "Kaspersky Security для Microsoft Office 365",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "130063",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:165034",
+    "name": "Microsoft 365 Family (для семьи)",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "195981",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   }
+  ],
+  "relevant": 0,
+  "recommendations": []
+ },
+ {
+  "query": "резервное копирование для linux",
+  "status": 200,
+  "seconds": 0.145,
+  "intent": "unknown",
+  "constraints": {
+   "os": [
+    "Linux"
+   ]
+  },
+  "mechanisms": [],
+  "top4": [
+   {
+    "product_key": "group:173614",
+    "name": "Кибер Бэкап Стандартная редакция",
+    "vendor": "Киберпротект",
+    "selected_sku": "530623",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "url:https://store.softline.ru/atlas/atlas-se-535893/",
+    "name": "Сетевая система хранения данных Атлас SE",
+    "vendor": "ATLAS",
+    "selected_sku": "535893",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:173615",
+    "name": "Кибер Бэкап Расширенная редакция",
+    "vendor": "Киберпротект",
+    "selected_sku": "530285",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "url:https://store.softline.ru/atlas/atlas-se-by-beshtau-535894/",
+    "name": "Сетевая система хранения данных Атлас SE by Beshtau",
+    "vendor": "ATLAS",
+    "selected_sku": "535894",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания. Ограничения требуют проверки: os (unknown)."
+   }
+  ],
+  "relevant": 7,
+  "recommendations": [
+   [
+    "Кибер Хранилище",
+    "Совместимо / может понадобиться",
+    "Для резервных копий нужно спланировать хранилище достаточной емкости."
+   ],
+   [
+    "Сетевая система хранения данных ASUSTOR AS6512RD",
+    "Альтернатива",
+    "Сетевая система хранения данных Атлас SE недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Infortrend EonStor GS 3000T 2U/24bay U.2 NVMe AFA,unified Dual controller,4xSFP28,4x host",
+    "Альтернатива",
+    "Сетевая система хранения данных Атлас SE недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "MikroTik RDS2216 Enterprise Rose Data Server",
+    "Альтернатива",
+    "Сетевая система хранения данных Атлас SE недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "HPE Storage MSL 1/8 Gen3 0-drive Tape Autoloader",
+    "Альтернатива",
+    "Сетевая система хранения данных Атлас SE недоступен; вариант из той же бизнес-категории."
+   ]
+  ]
+ },
+ {
+  "query": "электронная подпись для ИП",
+  "status": 200,
+  "seconds": 0.33,
+  "intent": "unknown",
+  "constraints": {},
+  "mechanisms": [
+   "normalization"
+  ],
+  "top4": [
+   {
+    "product_key": "group:121231",
+    "name": "Astra Linux Special Edition",
+    "vendor": "Группа Астра",
+    "selected_sku": "531861",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:123659",
+    "name": "Traffic Inspector Anti-Spam powered by Kaspersky",
+    "vendor": "Смарт-Cофт",
+    "selected_sku": "37824",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:124091",
+    "name": "Kaspersky Security для Microsoft Office 365",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "130063",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:165034",
+    "name": "Microsoft 365 Family (для семьи)",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "195981",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   }
+  ],
+  "relevant": 0,
+  "recommendations": []
+ },
+ {
+  "query": "сервер до 300000 рублей",
+  "status": 200,
+  "seconds": 0.029,
+  "intent": "hardware_category",
+  "constraints": {},
+  "mechanisms": [
+   "alias"
+  ],
+  "top4": [
+   {
+    "product_key": "url:https://store.softline.ru/inferit/ifs-00908-542027/",
+    "name": "Сервер INFERIT RS108 R1G2D24/2x4216/2x16GB/2x240GB/9361-8i/2x800W",
+    "vendor": "Инферит",
+    "selected_sku": "542027",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «сервер». Серверное оборудование по намерению."
+   },
+   {
+    "product_key": "url:https://store.softline.ru/inferit/ifs-00912-542029/",
+    "name": "Сервер INFERIT RS108 R1G2D24/1x4216/2x16GB/4x240GB/9361-8i/2x800W",
+    "vendor": "Инферит",
+    "selected_sku": "542029",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «сервер». Серверное оборудование по намерению."
+   },
+   {
+    "product_key": "url:https://store.softline.ru/inferit/ifs-00886-542031/",
+    "name": "Сервер INFERIT RS108 R1G3D32/2x4314/2x16GB/2x1TB/9361-8i/4x1GbE/2x1200W",
+    "vendor": "Инферит",
+    "selected_sku": "542031",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «сервер». Серверное оборудование по намерению."
+   },
+   {
+    "product_key": "url:https://store.softline.ru/inferit/ifs-00888-542032/",
+    "name": "Сервер INFERIT RS108 R1G3D32/4314/1x16GB/2x1TB/9361-8i/4x1GbE/2x1200W",
+    "vendor": "Инферит",
+    "selected_sku": "542032",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «сервер». Серверное оборудование по намерению."
+   }
+  ],
+  "relevant": 10,
+  "recommendations": []
+ },
+ {
+  "query": "ноутбук lenovo",
+  "status": 200,
+  "seconds": 0.03,
+  "intent": "hardware_category",
+  "constraints": {},
+  "mechanisms": [
+   "alias",
+   "exact"
+  ],
+  "top4": [
+   {
+    "product_key": "url:https://store.softline.ru/lenovo/21sg0033gq-501525/",
+    "name": "Ноутбук LENOVO Thinkbook 14 G8 IRL Intel Core 5 210H (серый)",
+    "vendor": "LENOVO",
+    "selected_sku": "501525",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «ноутбук». Соответствует области категории. Вендор: «LENOVO»."
+   },
+   {
+    "product_key": "url:https://store.softline.ru/lenovo/21sg0034gq-501826/",
+    "name": "Ноутбук LENOVO Thinkbook 14 G8 IRL Intel Core 7 240H (серый)",
+    "vendor": "LENOVO",
+    "selected_sku": "501826",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «ноутбук». Соответствует области категории. Вендор: «LENOVO»."
+   },
+   {
+    "product_key": "url:https://store.softline.ru/lenovo/21sg003dgq-501526/",
+    "name": "Ноутбук LENOVO Thinkbook 14 G8 IRL Intel Core 7 240H (серый)",
+    "vendor": "LENOVO",
+    "selected_sku": "501526",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «ноутбук». Соответствует области категории. Вендор: «LENOVO»."
+   },
+   {
+    "product_key": "url:https://store.softline.ru/lenovo/21sg00h9gq-501527/",
+    "name": "Ноутбук LENOVO Thinkbook 14 G8 IRL Intel Core 5 210H (серый)",
+    "vendor": "LENOVO",
+    "selected_sku": "501527",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «ноутбук». Соответствует области категории. Вендор: «LENOVO»."
+   }
+  ],
+  "relevant": 10,
+  "recommendations": []
+ },
+ {
+  "query": "коммутатор 24 порта",
+  "status": 200,
+  "seconds": 0.314,
+  "intent": "hardware_category",
+  "constraints": {},
+  "mechanisms": [
+   "alias"
+  ],
+  "top4": [
+   {
+    "product_key": "group:121231",
+    "name": "Astra Linux Special Edition",
+    "vendor": "Группа Астра",
+    "selected_sku": "531861",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:123659",
+    "name": "Traffic Inspector Anti-Spam powered by Kaspersky",
+    "vendor": "Смарт-Cофт",
+    "selected_sku": "37824",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:124091",
+    "name": "Kaspersky Security для Microsoft Office 365",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "130063",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:165034",
+    "name": "Microsoft 365 Family (для семьи)",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "195981",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   }
+  ],
+  "relevant": 0,
+  "recommendations": []
+ },
+ {
+  "query": "Р7 офис для 30 пользователей на год",
+  "status": 200,
+  "seconds": 0.289,
+  "intent": "unknown",
+  "constraints": {
+   "users": 30,
+   "unavailable_identity": "р7 офис на год"
+  },
+  "mechanisms": [
+   "normalization"
+  ],
+  "top4": [
+   {
+    "product_key": "group:121231",
+    "name": "Astra Linux Special Edition",
+    "vendor": "Группа Астра",
+    "selected_sku": "531861",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «р7 офис на год» в каталоге не найден."
+   },
+   {
+    "product_key": "group:123659",
+    "name": "Traffic Inspector Anti-Spam powered by Kaspersky",
+    "vendor": "Смарт-Cофт",
+    "selected_sku": "37824",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «р7 офис на год» в каталоге не найден."
+   },
+   {
+    "product_key": "group:124091",
+    "name": "Kaspersky Security для Microsoft Office 365",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "130063",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «р7 офис на год» в каталоге не найден."
+   },
+   {
+    "product_key": "group:165034",
+    "name": "Microsoft 365 Family (для семьи)",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "195981",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «р7 офис на год» в каталоге не найден."
+   }
+  ],
+  "relevant": 0,
+  "recommendations": []
+ },
+ {
+  "query": "КриптоПро CSP 5.0 для macOS",
+  "status": 200,
+  "seconds": 0.041,
+  "intent": "product",
+  "constraints": {
+   "version": "5.0",
+   "os": [
+    "macOS"
+   ]
+  },
+  "mechanisms": [
+   "normalization"
+  ],
+  "top4": [
+   {
+    "product_key": "group:22268",
+    "name": "Программа КриптоПро CSP 5.0",
+    "vendor": "КриптоПро",
+    "selected_sku": "411620",
+    "section": "Точное совпадение",
+    "relevant": true,
+    "explanation": "Найдено по нормализации / алиасу «крипто про csp»."
+   },
+   {
+    "product_key": "group:173707",
+    "name": "Kaspersky Threat Intelligence Аналитические отчеты об АРТ-угрозах",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "205735",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   },
+   {
+    "product_key": "group:173847",
+    "name": "Kaspersky Threat Intelligence Потоки данных об угрозах",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "205829",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   },
+   {
+    "product_key": "group:188229",
+    "name": "Рутокен ОТР",
+    "vendor": "Актив",
+    "selected_sku": "224311",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   }
+  ],
+  "relevant": 1,
+  "recommendations": [
+   [
+    "Рутокен ЭЦП (Rutoken)",
+    "Совместимо / может понадобиться",
+    "Для хранения ключей электронной подписи рассмотрите Рутокен ЭЦП."
+   ]
+  ]
+ },
+ {
+  "query": "антивирус без продления",
+  "status": 200,
+  "seconds": 0.079,
+  "intent": "software_category",
+  "constraints": {
+   "license_type": "renewal"
+  },
+  "mechanisms": [
+   "alias"
+  ],
+  "top4": [
+   {
+    "product_key": "group:3761",
+    "name": "Kaspersky Small Office Security",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "503622",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «антивирус». Соответствует области категории. Приоритет продукта из проверенного каталожного словаря."
+   },
+   {
+    "product_key": "group:437421",
+    "name": "MaxPatrol Endpoint Protection Platform",
+    "vendor": "Positive Technologies",
+    "selected_sku": "531245",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «антивирус». Соответствует области категории. Приоритет продукта из проверенного каталожного словаря."
+   },
+   {
+    "product_key": "group:3667",
+    "name": "Kaspersky Anti-Virus for xSP",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "3622",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «антивирус». Соответствует области категории."
+   },
+   {
+    "product_key": "group:192868",
+    "name": "Dr.Web Mobile Security Suite",
+    "vendor": "Доктор Веб",
+    "selected_sku": "456079",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «антивирус». Соответствует области категории. Ограничения требуют проверки: license_type (unknown)."
+   }
+  ],
+  "relevant": 10,
+  "recommendations": []
+ },
+ {
+  "query": "RuDesktop",
+  "status": 200,
+  "seconds": 0.289,
+  "intent": "product",
+  "constraints": {},
+  "mechanisms": [
+   "normalization",
+   "exact"
+  ],
+  "top4": [
+   {
+    "product_key": "group:360667",
+    "name": "RuDesktop",
+    "vendor": "RuDesktop",
+    "selected_sku": "487234",
+    "section": "Точное совпадение",
+    "relevant": true,
+    "explanation": "Найдено по точному названию «rudesktop»."
+   },
+   {
+    "product_key": "group:33846",
+    "name": "RMS Удаленный доступ 7.1",
+    "vendor": "TektonIT",
+    "selected_sku": "173820",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   },
+   {
+    "product_key": "group:121231",
+    "name": "Astra Linux Special Edition",
+    "vendor": "Группа Астра",
+    "selected_sku": "531861",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:123659",
+    "name": "Traffic Inspector Anti-Spam powered by Kaspersky",
+    "vendor": "Смарт-Cофт",
+    "selected_sku": "37824",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   }
+  ],
+  "relevant": 1,
+  "recommendations": [
+   [
+    "Kaspersky Small Office Security",
+    "Совместимо / может понадобиться",
+    "При удаленной поддержке малого офиса отдельно спланируйте защиту управляемых компьютеров."
+   ]
+  ]
+ },
+ {
+  "query": "office 2024 на Mac",
+  "status": 200,
+  "seconds": 0.036,
+  "intent": "software_category",
+  "constraints": {
+   "year": 2024
+  },
+  "mechanisms": [
+   "normalization",
+   "alias"
+  ],
+  "top4": [
+   {
+    "product_key": "group:391338",
+    "name": "Microsoft Office 2024 для дома и бизнеса",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "473582",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «office». Соответствует области категории. Приоритет продукта из проверенного каталожного словаря."
+   },
+   {
+    "product_key": "group:391335",
+    "name": "Microsoft Office 2024 для дома и учёбы",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "473568",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «office». Соответствует области категории."
+   },
+   {
+    "product_key": "group:283494",
+    "name": "Microsoft 365 Personal (Персональный)",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "195982",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «office». Соответствует области категории. Ограничения требуют проверки: year (unknown)."
+   },
+   {
+    "product_key": "group:165034",
+    "name": "Microsoft 365 Family (для семьи)",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "195981",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «office». Соответствует области категории. Ограничения требуют проверки: year (unknown)."
+   }
+  ],
+  "relevant": 10,
+  "recommendations": [
+   [
+    "МойОфис Стандартный 3",
+    "Альтернатива",
+    "Альтернатива для редактирования документов: МойОфис."
+   ],
+   [
+    "«Р7-Офис» для юридических лиц",
+    "Альтернатива",
+    "Альтернатива для документов, таблиц и презентаций: Р7-Офис."
+   ]
+  ]
+ },
+ {
+  "query": "МТС Линк Вебинары",
+  "status": 200,
+  "seconds": 0.397,
+  "intent": "vendor",
+  "constraints": {},
+  "mechanisms": [
+   "normalization",
+   "exact"
+  ],
+  "top4": [
+   {
+    "product_key": "group:414326",
+    "name": "МТС Линк Optimum 30",
+    "vendor": "МТС Линк",
+    "selected_sku": "535950",
+    "section": "Точное совпадение",
+    "relevant": true,
+    "explanation": "Найдено по точному названию «МТС Линк»."
+   },
+   {
+    "product_key": "group:447242",
+    "name": "МТС Линк Стандарт",
+    "vendor": "МТС Линк",
+    "selected_sku": "541589",
+    "section": "Точное совпадение",
+    "relevant": true,
+    "explanation": "Найдено по точному названию «МТС Линк»."
+   },
+   {
+    "product_key": "group:447243",
+    "name": "МТС Линк Про",
+    "vendor": "МТС Линк",
+    "selected_sku": "541591",
+    "section": "Точное совпадение",
+    "relevant": true,
+    "explanation": "Найдено по точному названию «МТС Линк»."
+   },
+   {
+    "product_key": "group:121231",
+    "name": "Astra Linux Special Edition",
+    "vendor": "Группа Астра",
+    "selected_sku": "531861",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   }
+  ],
+  "relevant": 3,
+  "recommendations": []
+ },
+ {
+  "query": "vpn",
+  "status": 200,
+  "seconds": 0.517,
+  "intent": "unknown",
+  "constraints": {},
+  "mechanisms": [],
+  "top4": [
+   {
+    "product_key": "group:121231",
+    "name": "Astra Linux Special Edition",
+    "vendor": "Группа Астра",
+    "selected_sku": "531861",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:123659",
+    "name": "Traffic Inspector Anti-Spam powered by Kaspersky",
+    "vendor": "Смарт-Cофт",
+    "selected_sku": "37824",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:124091",
+    "name": "Kaspersky Security для Microsoft Office 365",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "130063",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:165034",
+    "name": "Microsoft 365 Family (для семьи)",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "195981",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   }
+  ],
+  "relevant": 0,
+  "recommendations": []
+ },
+ {
+  "query": "межсетевой экран",
+  "status": 200,
+  "seconds": 0.229,
+  "intent": "unknown",
+  "constraints": {},
+  "mechanisms": [],
+  "top4": [
+   {
+    "product_key": "group:123659",
+    "name": "Traffic Inspector Anti-Spam powered by Kaspersky",
+    "vendor": "Смарт-Cофт",
+    "selected_sku": "37824",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:34031",
+    "name": "Traffic Inspector Anti-Virus powered by Kaspersky",
+    "vendor": "Смарт-Cофт",
+    "selected_sku": "37789",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:121231",
+    "name": "Astra Linux Special Edition",
+    "vendor": "Группа Астра",
+    "selected_sku": "531861",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:124091",
+    "name": "Kaspersky Security для Microsoft Office 365",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "130063",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   }
+  ],
+  "relevant": 2,
+  "recommendations": []
+ }
+]

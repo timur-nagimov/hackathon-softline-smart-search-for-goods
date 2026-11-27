@@ -180,6 +180,17 @@ def _evidence(row) -> str:
             f'{_text(date)}</p>')
 
 
+def _stock_status(variant) -> str:
+    """Stock text from the raw feed attribute; absence is not evidence of no stock."""
+    raw = (variant.get("raw_fields") or {}).get("attributes", {}).get("available")
+    source = raw.strip().lower() if isinstance(raw, str) else ""
+    if source == "true":
+        return "В наличии (по данным фида)"
+    if source == "false":
+        return "Нет в наличии по данным фида"
+    return "Наличие уточняется"
+
+
 def _card(card) -> str:
     variant = next((v for v in card.get("variants", [])
                     if v.get("sku") == card.get("selected_sku")), {})
@@ -207,7 +218,7 @@ def _card(card) -> str:
                              f'<span>{_text(note)}</span></p>')
     parts.append(f'<p>{_link(card.get("url"), "Страница варианта в магазине")}</p>')
     if variant:
-        parts.append(f'<p>{"В наличии" if variant.get("available") else "Нет в наличии"}</p>')
+        parts.append(f"<p>{_stock_status(variant)}</p>")
     for badge in card.get("badges", []):
         parts.append(f'<p class="badge">{_text(badge.get("label", ""))}</p>')
         if isinstance(badge.get("conditions"), str):

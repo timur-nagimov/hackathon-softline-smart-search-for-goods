@@ -188,7 +188,7 @@ def test_a2_source_zero_and_missing_rows_stay_unknown_in_both_clis(tmp_path):
     assert cli["scenarios"][0]["modeled_incremental_revenue"]["daily"] is None
 
 
-def test_a2_fractional_source_amounts_are_not_rounded_in_report(tmp_path):
+def test_a2_fractional_source_amounts_stay_exact_in_json_and_display_kopecks(tmp_path):
     products = [_product("a", ("A", 1234567.89123, "RUB"),
                          ("A", 1234567.89123, "RUR"))]
     cli, report, document = _models(tmp_path, products)
@@ -196,5 +196,5 @@ def test_a2_fractional_source_amounts_are_not_rounded_in_report(tmp_path):
     assert cli["scenarios"][0]["modeled_incremental_revenue"]["daily"] == {
         "low": 1234567.89123, "high": 2469135.78246,
     }
-    assert "1234567.89123 … 2469135.78246" in document.get_element_by_id(
+    assert "1 234 567,89 ₽ … 2 469 135,78 ₽" in document.get_element_by_id(
         "financial").text_content()

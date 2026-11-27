@@ -68,7 +68,9 @@ def test_a1_a2_deployment_does_not_displace_software(products, with_provider, qu
     )
 
 
-@pytest.mark.parametrize("query", ["сервер для офиса", "сервер для корпоративной вики"])
+@pytest.mark.parametrize("query", [
+    "сервер для офиса", "сервер для корпоративной вики", "сервер на Linux",
+])
 def test_a2_requested_servers_stay_hardware(products, query):
     result = agent_search(query, products)
     catalog = {p.product_key: p for p in products}

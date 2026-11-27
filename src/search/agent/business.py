@@ -6,6 +6,7 @@ Run python -m search.agent.business --events events.jsonl --index data/index
 
 import argparse
 import json
+import re
 from collections import Counter, defaultdict
 from html import escape
 from pathlib import Path
@@ -18,8 +19,8 @@ from search.catalogue_prices import catalogue_price_population
 from search.effect import catalogue_effect_scenarios, effect_scenarios
 from search.event_analytics import load_events
 from search.knowledge import evidence, load_knowledge
-from search.normalize import compact
-from search.understand import _family_member
+from search.normalize import compact, normalize
+from search.understand import _EDITION, _family_member, _identity, _without_platform
 
 PROPOSAL = "proposal, needs human check"
 SECTIONS = {
@@ -100,6 +101,44 @@ def _match(query, vocabulary):
             "evidence": vocabulary[label]["evidence"]}
 
 
+def _alias_identity(query, constraints=None):
+    """Keep the observed spelling, removing purchase and platform syntax."""
+    text = normalize(query)
+    platforms = (constraints or {}).get("os", [])
+    if not isinstance(platforms, list):
+        platforms = [platforms]
+    for platform in platforms:
+        if isinstance(platform, str) and normalize(platform):
+            # Remove the requirement clause, preserving OS words in identities
+            # such as Windows Server even when Windows is also a parsed constraint.
+            text = re.sub(
+                rf"\b(?:for|on|under|для|под|на)\s+{re.escape(normalize(platform))}(?!\w)",
+                " ", text,
+            )
+    text = _identity(_without_platform(text))
+    text = re.sub(_EDITION, " ", text)
+    # Agent-parsed editions need not include the explicit 'edition' marker.
+    for key in ("edition", "os_edition"):
+        value = (constraints or {}).get(key)
+        if isinstance(value, str) and normalize(value):
+            text = re.sub(rf"(?<!\w){re.escape(normalize(value))}(?!\w)", " ", text)
+    filler = {"куплю", "хочу", "пожалуйста", "нужно", "лицензии", "лицензию", "лицензий",
+              "buy", "need", "please", "for", "on", "under", "license", "licenses"}
+    return " ".join(word for word in text.split() if word not in filler)
+
+
+def _known_alias(term, match, vocabulary):
+    """A spelling already known for a proposed target needs no new alias."""
+    keys = set(match["target_product_keys"])
+    return any(
+        keys & entry["keys"] and any(
+            compact(_alias_identity(proof["label"])) == compact(term)
+            for proof in entry["evidence"]
+        )
+        for entry in vocabulary.values()
+    )
+
+
 def _failure(event):
     rows = event["result_observations"]
     reasons = []
@@ -145,7 +184,9 @@ def build_report(events_path, products, *, knowledge_dir="knowledge"):
     products = list(products)
     events, diagnostics = load_events(events_path)
     vocabulary = _vocabulary(products, knowledge_dir)
-    matches = {e["query"]: _match(e["query"], vocabulary) for e in events}
+    identities = {e["query"]: _alias_identity(e["query"], e["explicit_constraints"])
+                  for e in events}
+    matches = {query: _match(term, vocabulary) for query, term in identities.items()}
     grouped = defaultdict(list)
     for event in events:
         if _failure(event):
@@ -162,21 +203,28 @@ def build_report(events_path, products, *, knowledge_dir="knowledge"):
                    "examples": examples,
                    "reasons": _counts(reason for e in rows for reason in _failure(e))}
         clusters.append(cluster)
-        for example in examples:
-            match = matches[example["value"]]
-            if match:
-                proposals.append({"cluster_id": cluster_id, "query_term": example["value"],
-                                  "status": PROPOSAL, **match,
-                                  "rationale": "Normalized-string fuzzy similarity to "
-                                  "catalogue identity or sourced alias; not verified equivalence. "
-                                  "Review edition/platform/version and existing aliases first.",
-                                  "example_queries": examples})
         missing = sorted({t for e in rows for t in e["missing_targets"]})
         if missing or not matches[rows[0]["query"]]:
             gaps.append({"cluster_id": cluster_id, "source": source, "count": len(rows),
                          "queries": examples, "missing_targets": missing, "status": PROPOSAL,
                          "reason": "Observed missing identity or no sufficiently similar "
                          "catalogue/alias term. A review signal, not proof of catalogue absence."})
+    # Successful searches can reveal new spellings without a failed-search cluster.
+    cluster_for_query = {(c["source"], example["value"]): c["id"]
+                         for c in clusters for example in c["examples"]}
+    observations = defaultdict(list)
+    for event in events:
+        observations[(event["context"]["source"], event["query"])].append(event)
+    for (source, query), rows in sorted(observations.items()):
+        term, match = identities[query], matches[query]
+        if not match or _known_alias(term, match, vocabulary):
+            continue
+        proposals.append({"cluster_id": cluster_for_query.get((source, query)),
+                          "source": source, "query_term": term, "status": PROPOSAL, **match,
+                          "rationale": "Residual identity spelling has fuzzy similarity to "
+                          "catalogue identity or sourced alias; not verified equivalence. "
+                          "Purchase constraints removed; review target scope first.",
+                          "example_queries": _counts(e["query"] for e in rows)})
     clusters.sort(key=lambda c: (-c["count"], c["id"]))
     model = catalogue_effect_scenarios(products)
     population = catalogue_price_population(products)

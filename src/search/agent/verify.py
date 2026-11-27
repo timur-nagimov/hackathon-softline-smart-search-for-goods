@@ -9,7 +9,7 @@ import re
 from decimal import Decimal, InvalidOperation
 
 from search.agent.contracts import AgentCard, Provider, Rejection, TaskRecord
-from search.agent.tools import vendor_matches
+from search.agent.tools import context_conditions, vendor_matches
 from search.feed import normalize_vendor
 from search.normalize import lemmas, normalize
 from search.platform_evidence import platform_status
@@ -479,6 +479,15 @@ def _category_kind(record: TaskRecord) -> tuple[str | None, bool]:
         # A contradictory sourced category is grounds to distrust the parsed
         # kind, never permission to veto the catalogue's own classification.
         if kind != record.kind:
+            return None, False
+        # A category the query names only in a context clause ('база знаний на
+        # сервере') is a condition of the request, not its object: it corroborates
+        # no kind, however the parse filed it.
+        mentions = [
+            entity for entity in understand(record.query, []).entities
+            if entity.get("name") == category.get("name")
+        ]
+        if mentions and context_conditions(record.query, mentions):
             return None, False
         return kind, category.get("semantic_category") == "office-suites"
     return None, False

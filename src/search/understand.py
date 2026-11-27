@@ -526,9 +526,11 @@ def _expand_astra_se(query: str, products: Sequence[Product], rows: list[dict]) 
         if not request or request[0].split()[:1] != ["se"]:
             continue
         prefix = " ".join(words[: len(words) - len(request[0].split())])
+        identity = _identity(_display_identity(query))
+        # Only names with their own SE token can literally be this identity.
         if f" {prefix} se " not in f" {query} " or any(
-            _identity(_display_identity(product.name)) == _identity(_display_identity(query))
-            for product in products
+            _contains(name, "se") and _identity(_display_identity(name)) == identity
+            for name in map(normalize, (product.name for product in products))
         ):
             return query
         return f" {query} ".replace(f" {prefix} se ", f" {prefix} {_ASTRA_SE} ", 1).strip()

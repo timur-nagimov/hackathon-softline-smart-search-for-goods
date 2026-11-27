@@ -416,9 +416,10 @@ on the same runner.
 
 ## Runner and method
 
-All runs used the runner of attempt T-1628-e2-a4: macOS 26.6.2 arm64, 12 CPUs,
-36 GiB RAM, Python 3.15.0, pytest 9.2.0 and xdist 3.8.0. Other agents shared the
-runner, and its 1-minute load average ranged from 7 to 65 during this work.
+All runs used runner R-1001 (attempt T-1628-e2-a4; per the owner, R-1001 is the
+project's only runner). It has macOS 26.6.2 arm64, 12 CPUs, 36 GiB RAM, Python
+3.15.0, pytest 9.2.0 and xdist 3.8.0. Other agents shared the runner, and its
+1-minute load average ranged from 7 to 65 during this work.
 
 Each run executes the unmodified acceptance command, `bash scripts/check.sh`
 (Ruff, then `pytest -p xdist -n 3 --dist loadgroup --durations=40`). A git-ignored
@@ -455,7 +456,7 @@ Treat the individual pairs with care. Run 2 ran at half run 1's load, and run 4
 ran at a higher load than run 3, so the pairs show -41% and +14%. On this Apple
 Silicon runner even CPU seconds rise under load, because work moves to efficiency
 cores and contends for caches. With the same code (the branch before module
-grouping), one full run took 316 s at load 43 → 15 and another 462 s at load
+grouping), two full profiling runs took 316 s at load 43 → 15 and 462 s at load
 about 33. Main `8979b5a` took 563-699 s on this runner at loads of 35-80. The
 load-independent evidence for the change is the count of fixture builds below.
 The acceptance runs near the end of this section are the branch's final checks.
@@ -553,7 +554,7 @@ the runs' pass counts, with nothing skipped. The `f92f109b` row comes from
 | Tree | Main's test files | Branch's test files |
 | --- | ---: | ---: |
 | Main `2d09da8` (runs 1-4) | 8,667 | 8,669 |
-| Main `f92f109b` (acceptance run) | 9,279 | 9,281 |
+| Main `f92f109b` (acceptance runs) | 9,279 | 9,281 |
 
 The only difference is the two new controls. Each run's pass count equals its
 collection. `src/`, `data/eval/` and the retained archive bytes are unchanged.
@@ -581,14 +582,18 @@ These runs used the same runner and wrapper, with the unmodified
 | Commit | Passed | Wall | Pytest | Tree CPU, user + sys | Largest RSS | Load, 1 min before → after |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `04630be3` | 9,281 | 518.60 s | 517.71 s | 1,100.5 + 75.9 = 1,176.4 s | 2,593 MiB | 31.8 → 20.6 (peaks of 38) |
-| `a918ddca` (final; later commits change only this file) | 9,281 | 586.73 s | 585.31 s | 1,111.3 + 74.5 = 1,185.8 s | 2,672 MiB | 19.4 → 41.6 (45 near the end) |
+| `a918ddca` (last full check) | 9,281 | 586.73 s | 585.31 s | 1,111.3 + 74.5 = 1,185.8 s | 2,672 MiB | 19.4 → 41.6 (45 near the end) |
 
 Both runs exited 0, with Ruff clean and every collected test passing. In the
 first run, the 40 slowest phases are the same tests as in run 2, each about twice
 as slow: the archive hash test took 93.8 s against 48.7 s, and the ranking-corpus
 test 77.2 s against 25.2 s. That run measured load on the shared runner, not new
 expensive tests. Main grew from 8,667 to 9,279 tests between runs 1-4 and this
-merge.
+merge. After the last full check, the branch changed only this file and merged
+main `ec8a5a79` (T-1515: `src/search/rank.py` and its own tests). After that
+merge, Ruff passed, and 311 focused tests passed through the distributed
+scheduler: the five changed test files, T-1515's tests and several listed
+modules.
 
 **Outcome against the 400 s target.** On this runner, the branch's full check is
 within 400 s at moderate load: run 2 took 230 s at load about 10. At loads of

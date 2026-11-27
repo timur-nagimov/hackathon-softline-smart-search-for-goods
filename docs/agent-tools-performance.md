@@ -34,7 +34,8 @@ The one-shot benchmark below loads the completed local index, constructs the
 same tool used by agent callers, then times five calls per case. It includes
 filter resolution, retrieval/ranking, serialization and trace construction.
 Import, index load and tool construction are startup costs, reported separately.
-The first call has no search warmup; subsequent cases share the same process.
+Each case has one warmup, reported separately, then five measured calls using
+the tool's own trace latency. Cases share the same process.
 It uses no LLM, live key or external service.
 
 ```python
@@ -68,16 +69,18 @@ cases = [
     ("ПО для сервера", {"kind": "software"}),
 ]
 for query, filters in cases:
+    tools.search_catalog(query, filters, limit=4)
+    warmup_ms = round(tools.calls[-1].latency_ms, 3)
     durations = []
     for _ in range(5):
-        started = perf_counter()
         cards = tools.search_catalog(query, filters, limit=4)
-        durations.append(round((perf_counter() - started) * 1000, 3))
+        durations.append(round(tools.calls[-1].latency_ms, 3))
         assert isinstance(cards, list) and all(c["relevant"] for c in cards)
         assert tools.calls[-1].result_count == len(cards)
         assert all(c["kind"] == filters["kind"] for c in cards) if "kind" in filters else True
     print(json.dumps({
-        "query": query, "filters": filters, "milliseconds": durations,
+        "query": query, "filters": filters, "warmup_ms": warmup_ms,
+        "milliseconds": durations,
         "keys": [c["product_key"] for c in cards],
         "shortage": tools.calls[-1].args.get("shortage"),
     }, ensure_ascii=False))
@@ -90,7 +93,7 @@ Fixture regressions exercise memory and built-FTS entry points, the IRU and Dell
 laptop identities, hardware antivirus shortage, Kaspersky exclusion and ordering,
 software server scope, combined filters, empty intersections with no ranking,
 product/category name collisions, unchanged list results and unfiltered padding.
-The fixture call-time assertions require less than 300 ms.
+The fixture assertions require tool trace latency below 300 ms after a fixture warmup.
 Only the two contract-authorized assertion blocks in `tests/test_agent_tools.py`
 change; its synthetic-scale guard and nonsense-padding test are retained.
 

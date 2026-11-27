@@ -72,6 +72,31 @@ def _load_vendor_aliases(filename, modified, size, today):
     return rows
 
 
+def _vendor_graph(knowledge_dir):
+    rows = [r for r in load_knowledge(knowledge_dir)
+            if r["type"] in {"alias", "slang", "former_name"}
+            and r["target"].startswith("vendor:")]
+    rows.extend(_vendor_aliases(knowledge_dir))
+    graph = {}
+    for row in rows:
+        source = _vendor_key(row["source"])
+        target = _vendor_key(row["target"].split(":", 1)[1])
+        graph.setdefault(source, set()).add(target)
+        graph.setdefault(target, set()).add(source)
+    return graph
+
+
+def _vendor_equivalents(key, graph):
+    forms = {key}
+    pending = [key]
+    while pending:
+        for alias in graph.get(pending.pop(), ()):
+            if alias not in forms:
+                forms.add(alias)
+                pending.append(alias)
+    return forms
+
+
 def vendor_matches(
     vendor: str, requested: str, *, knowledge_dir="knowledge", vendor_url: str | None = None,
 ) -> bool:
@@ -83,21 +108,7 @@ def vendor_matches(
     """
     key = _vendor_key(normalize_vendor(vendor))
     expected = _vendor_key(normalize_vendor(requested))
-    if key == expected:
-        return True
-    forms = {key}
-    rows = [r for r in load_knowledge(knowledge_dir)
-            if r["type"] in {"alias", "slang", "former_name"}
-            and r["target"].startswith("vendor:")]
-    rows.extend(_vendor_aliases(knowledge_dir))
-    while True:
-        previous = set(forms)
-        for row in rows:
-            aliases = {_vendor_key(row["source"]), _vendor_key(row["target"].split(":", 1)[1])}
-            if forms & aliases:
-                forms.update(aliases)
-        if forms == previous:
-            return expected in forms
+    return key == expected or expected in _vendor_equivalents(key, _vendor_graph(knowledge_dir))
 
 
 def _traced(method):
@@ -209,13 +220,14 @@ class CatalogTools:
             )["results"][:limit]]
         eligible = []
         vendor_allowed = {}
+        include = {_vendor_key(normalize_vendor(v)) for v in filters.get("vendors_include", [])}
+        exclude = {_vendor_key(normalize_vendor(v)) for v in filters.get("vendors_exclude", [])}
+        graph = _vendor_graph(self.knowledge_dir) if include or exclude else {}
         for product in self.products:
-            include = filters.get("vendors_include", [])
-            exclude = filters.get("vendors_exclude", [])
             if product.vendor not in vendor_allowed:
+                forms = _vendor_equivalents(_vendor_key(normalize_vendor(product.vendor)), graph)
                 vendor_allowed[product.vendor] = (
-                    (not include or any(self.vendor_matches(product.vendor, v) for v in include))
-                    and not any(self.vendor_matches(product.vendor, v) for v in exclude)
+                    (not include or bool(include & forms)) and not exclude & forms
                 )
             if not vendor_allowed[product.vendor]:
                 continue

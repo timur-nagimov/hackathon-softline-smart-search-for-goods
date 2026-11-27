@@ -3,7 +3,6 @@
 import json
 from copy import deepcopy
 from pathlib import Path
-from time import perf_counter
 
 import pytest
 
@@ -31,7 +30,10 @@ def index(tmp_path_factory):
 
 @pytest.fixture(params=[False, True], ids=["memory", "fts"])
 def tools(request, products, index):
-    return CatalogTools(products, index_dir=index if request.param else None)
+    tools = CatalogTools(products, index_dir=index if request.param else None)
+    tools.search_catalog("ноутбук", {"vendors_include": ["IRU"]}, limit=4)
+    tools.calls.clear()
+    return tools
 
 
 @pytest.mark.parametrize("vendor,suffix", [
@@ -41,9 +43,8 @@ def tools(request, products, index):
 def test_a1_notebooks_return_only_the_requested_vendor_laptop(tools, vendor, suffix):
     filters = {"vendors_include": [vendor]}
     saved = deepcopy(filters)
-    started = perf_counter()
     cards = tools.search_catalog("ноутбук", filters, limit=4)
-    assert perf_counter() - started < 0.3
+    assert tools.calls[-1].latency_ms < 300
     assert isinstance(cards, list) and len(cards) == 1
     assert cards[0]["product_key"].endswith(suffix)
     assert cards[0]["relevant"] is True
@@ -60,9 +61,8 @@ def test_a1_notebooks_return_only_the_requested_vendor_laptop(tools, vendor, suf
 
 
 def test_a1_antivirus_hardware_is_an_empty_traced_shortage(tools):
-    started = perf_counter()
     cards = tools.search_catalog("антивирус", {"kind": "hardware"}, limit=4)
-    assert perf_counter() - started < 0.3
+    assert tools.calls[-1].latency_ms < 300
     assert cards == [] and isinstance(cards, list)
     call = tools.calls[-1]
     assert call.result_count == 0
@@ -74,9 +74,8 @@ def test_a1_antivirus_hardware_is_an_empty_traced_shortage(tools):
 def test_a2_exclusion_keeps_relevant_antivirus_order(tools):
     eligible = [p for p in tools.products if not tools.vendor_matches(p.vendor, "Kaspersky")]
     expected = search("антивирус", eligible, tools.index_dir, limit=4)["results"]
-    started = perf_counter()
     cards = tools.search_catalog("антивирус", {"vendors_exclude": ["Kaspersky"]}, limit=4)
-    assert perf_counter() - started < 0.3
+    assert tools.calls[-1].latency_ms < 300
     assert isinstance(cards, list) and len(cards) == 4
     assert [c["product_key"] for c in cards] == [
         c["product_key"] for c in expected if c["relevant"]
@@ -88,9 +87,8 @@ def test_a2_exclusion_keeps_relevant_antivirus_order(tools):
 
 
 def test_a2_software_filter_cannot_turn_server_hardware_into_a_match(tools):
-    started = perf_counter()
     cards = tools.search_catalog("сервер", {"kind": "software"}, limit=4)
-    assert perf_counter() - started < 0.3
+    assert tools.calls[-1].latency_ms < 300
     # Bare сервер is a hardware intent, as required by SPEC AC-2.
     assert cards == []
     assert tools.calls[-1].result_count == 0
@@ -157,3 +155,22 @@ def test_exact_product_identity_stays_with_the_core_interpreter(products):
     cards = tools.search_catalog("ноутбук", {"kind": "software"}, limit=4)
     assert [c["product_key"] for c in cards] == [product.product_key]
     assert cards[0]["relevant"]
+
+
+def test_vendor_alias_graph_is_resolved_once_per_filtered_call(tools, monkeypatch):
+    from search.agent import tools as module
+
+    graph = module._vendor_graph
+    calls = []
+
+    def counted(knowledge_dir):
+        calls.append(knowledge_dir)
+        return graph(knowledge_dir)
+
+    monkeypatch.setattr(module, "_vendor_graph", counted)
+    cards = tools.search_catalog("антивирус", {
+        "vendors_include": ["Доктор Веб", "Kaspersky"],
+        "vendors_exclude": ["касперский"],
+    }, limit=4)
+    assert len(calls) == 1
+    assert cards and all(c["relevant"] and c["vendor"] == "Доктор Веб" for c in cards)

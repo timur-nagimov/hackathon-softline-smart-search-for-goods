@@ -101,6 +101,23 @@ passed before a separate postrun pycache bookkeeping exit 1; its final four new
 assertions exited 0. This bounded section run does not replace either history
 or claim a clean full original audit.
 
+## Resumed checkpoint custody
+
+Attempt T-1435-e2-a2 found the formerly staged repair, tests and this note already
+saved by the runner in commit `6fcf7277424f2ba860190b8b17efe195cdc6e3b5`, directly
+after baseline `751fa847664b83352b6bcf69deb4298d07f3c704`. The working tree was clean.
+The complete repair diff was reviewed again; the rank, final test, historical
+parser and API SHA-256 values still match the table above. Owned-file ruff and
+`git diff 751fa84..HEAD --check` passed in this attempt.
+
+Ignored `data/unknown-section-check/` did not transfer to this workspace, and
+the original T1409 commit object is also absent here. The 44+4 passing product
+checks above are inherited evidence from the preceding attempt's committed note
+and handoff, not a new run or locally re-inspected result manifests. No product
+checks were repeated. Integration must recover the exact pinned helper and
+immutable audit inputs before running the outstanding checks; ordinary pytest
+cannot use the preceding attempt's now-absent helper overlay.
+
 evidence A1: All unchanged original 16 unknown-duration section nodes passed in
 four public modes, retaining conservative verdicts and rejecting exact labels.
 Final integrated-main verification remains outstanding.

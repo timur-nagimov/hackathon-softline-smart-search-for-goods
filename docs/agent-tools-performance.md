@@ -158,3 +158,15 @@ disclosed. Shared catalogue-heap/GC work is separately assigned to **T-1603**
 claim that all broad filtered searches meet a 1 s maximum. The strict 1 s
 assertion in the reproducer applies to A1; A2's broader cases print their raw
 latencies and `all_calls_under_1s` verdict.
+
+Final validation on main `80eafee` merged into this branch:
+
+- `uv run --offline --no-sync pytest -q tests/test_agent_tools_filters.py tests/test_agent_tools.py`:
+  **93 passed**, including fixture trace-latency bounds and unchanged nonsense padding.
+- Direct callers: `tests/test_agent_verify.py` and `tests/test_agent_vendor_alias_docs.py`
+  passed with the tool tests (235 tests before the two graph-once cases were added;
+  those two additional cases also passed separately and in the complete check).
+- `bash scripts/check.sh`: Ruff clean; **8,197 passed** in **536.98 s**, exit 0.
+- AST source comparison against `origin/main` confirms that only
+  `test_kind_filter_and_limit` and `test_filtered_retrieval_expands_only_as_needed`
+  changed in the existing `tests/test_agent_tools.py`.

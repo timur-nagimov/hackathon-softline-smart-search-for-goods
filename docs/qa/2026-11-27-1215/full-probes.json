@@ -1,0 +1,566 @@
+[
+  {
+    "query": "почта для 25 сотрудников",
+    "status": 200,
+    "seconds": 4.309,
+    "intent": "unknown",
+    "constraints": {
+      "users": 25
+    },
+    "top4": [
+      {
+        "product_key": "group:100419",
+        "name": "Отдел Кадров Плюс",
+        "vendor": "RPintegra",
+        "selected_sku": "101157",
+        "section": "Популярное в категории",
+        "relevant": false,
+        "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+      },
+      {
+        "product_key": "group:100420",
+        "name": "Клиент Плюс",
+        "vendor": "RPintegra",
+        "selected_sku": "101151",
+        "section": "Популярное в категории",
+        "relevant": false,
+        "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+      },
+      {
+        "product_key": "group:100421",
+        "name": "ДокПартнер",
+        "vendor": "RPintegra",
+        "selected_sku": "101135",
+        "section": "Популярное в категории",
+        "relevant": false,
+        "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+      },
+      {
+        "product_key": "group:100422",
+        "name": "Договор Партнер",
+        "vendor": "RPintegra",
+        "selected_sku": "197174",
+        "section": "Популярное в категории",
+        "relevant": false,
+        "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+      }
+    ]
+  },
+  {
+    "query": "электронная подпись для ИП",
+    "status": 200,
+    "seconds": 1.28,
+    "intent": "unknown",
+    "constraints": {},
+    "top4": [
+      {
+        "product_key": "group:100419",
+        "name": "Отдел Кадров Плюс",
+        "vendor": "RPintegra",
+        "selected_sku": "101157",
+        "section": "Популярное в категории",
+        "relevant": false,
+        "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+      },
+      {
+        "product_key": "group:100420",
+        "name": "Клиент Плюс",
+        "vendor": "RPintegra",
+        "selected_sku": "101151",
+        "section": "Популярное в категории",
+        "relevant": false,
+        "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+      },
+      {
+        "product_key": "group:100421",
+        "name": "ДокПартнер",
+        "vendor": "RPintegra",
+        "selected_sku": "101135",
+        "section": "Популярное в категории",
+        "relevant": false,
+        "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+      },
+      {
+        "product_key": "group:100422",
+        "name": "Договор Партнер",
+        "vendor": "RPintegra",
+        "selected_sku": "197174",
+        "section": "Популярное в категории",
+        "relevant": false,
+        "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+      }
+    ]
+  },
+  {
+    "query": "Р7 офис для 30 пользователей на год",
+    "status": 200,
+    "seconds": 1.861,
+    "intent": "unknown",
+    "constraints": {
+      "users": 30,
+      "unavailable_identity": "р7 офис на год"
+    },
+    "top4": [
+      {
+        "product_key": "group:100419",
+        "name": "Отдел Кадров Плюс",
+        "vendor": "RPintegra",
+        "selected_sku": "101157",
+        "section": "Популярное в категории",
+        "relevant": false,
+        "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «р7 офис на год» в каталоге не найден."
+      },
+      {
+        "product_key": "group:100420",
+        "name": "Клиент Плюс",
+        "vendor": "RPintegra",
+        "selected_sku": "101151",
+        "section": "Популярное в категории",
+        "relevant": false,
+        "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «р7 офис на год» в каталоге не найден."
+      },
+      {
+        "product_key": "group:100421",
+        "name": "ДокПартнер",
+        "vendor": "RPintegra",
+        "selected_sku": "101135",
+        "section": "Популярное в категории",
+        "relevant": false,
+        "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «р7 офис на год» в каталоге не найден."
+      },
+      {
+        "product_key": "group:100422",
+        "name": "Договор Партнер",
+        "vendor": "RPintegra",
+        "selected_sku": "197174",
+        "section": "Популярное в категории",
+        "relevant": false,
+        "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «р7 офис на год» в каталоге не найден."
+      }
+    ]
+  },
+  {
+    "query": "КриптоПро CSP 5.0 для macOS",
+    "status": 200,
+    "seconds": 0.807,
+    "intent": "product",
+    "constraints": {
+      "version": "5.0",
+      "os": [
+        "macOS"
+      ]
+    },
+    "top4": [
+      {
+        "product_key": "group:22268",
+        "name": "Программа КриптоПро CSP 5.0",
+        "vendor": "КриптоПро",
+        "selected_sku": "411620",
+        "section": "Точное совпадение",
+        "relevant": true,
+        "explanation": "Найдено по нормализации / алиасу «крипто про csp»."
+      },
+      {
+        "product_key": "group:167189",
+        "name": "Программа КриптоПро NGate",
+        "vendor": "КриптоПро",
+        "selected_sku": "411876",
+        "section": "Популярное в категории",
+        "relevant": false,
+        "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+      },
+      {
+        "product_key": "group:173707",
+        "name": "Kaspersky Threat Intelligence Аналитические отчеты об АРТ-угрозах",
+        "vendor": "Лаборатория Касперского",
+        "selected_sku": "205740",
+        "section": "Популярное в категории",
+        "relevant": false,
+        "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+      },
+      {
+        "product_key": "group:173847",
+        "name": "Kaspersky Threat Intelligence Потоки данных об угрозах",
+        "vendor": "Лаборатория Касперского",
+        "selected_sku": "457551",
+        "section": "Популярное в категории",
+        "relevant": false,
+        "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+      }
+    ]
+  },
+  {
+    "query": "Серверное ПО",
+    "status": 200,
+    "seconds": 1.5,
+    "intent": "unknown",
+    "constraints": {},
+    "top4": [
+      {
+        "product_key": "url:https://store.softline.ru/aic/xp1-s201va02-539260/",
+        "name": "Серверная платформа/ 2U 8x 2.5\" NVMe + 16x 2.5\" SAS/SATA hot-swap (3x PCIe Gen5 Tri-mode 8-port backplane), 2x 2.5\"",
+        "vendor": "AIC",
+        "selected_sku": "539260",
+        "section": "По тексту",
+        "relevant": true,
+        "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+      },
+      {
+        "product_key": "url:https://store.softline.ru/asus/90sf02i4-m003c0-483475/",
+        "name": "Серверная платформа/ ESC8000-E11P-SKU4/10G/3KW(2+2)/5PCIe/4NVMe",
+        "vendor": "ASUS",
+        "selected_sku": "483475",
+        "section": "По тексту",
+        "relevant": true,
+        "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+      },
+      {
+        "product_key": "url:https://store.softline.ru/depo/1901-64212-1p-2p-4-v-r-531626/",
+        "name": "Стойки серверные DEPO 42U 1901-64212-1P-2P-4М-V-R",
+        "vendor": "DEPO",
+        "selected_sku": "531626",
+        "section": "По тексту",
+        "relevant": true,
+        "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+      },
+      {
+        "product_key": "url:https://store.softline.ru/supermicro/as-2125hs-tnr-bundle3-539251/",
+        "name": "Серверная платформа/ Server AS-2125HS-TNR (bundle3): 2U / 2x AMD EPYC 9004/9005* / 24x DDR5 RDIMM / 24x Hs 2.5\"",
+        "vendor": "SUPERMICRO",
+        "selected_sku": "539251",
+        "section": "По тексту",
+        "relevant": true,
+        "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+      }
+    ]
+  },
+  {
+    "query": "Антивирусы для дома",
+    "status": 200,
+    "seconds": 1.186,
+    "intent": "software_category",
+    "constraints": {},
+    "top4": [
+      {
+        "product_key": "group:437421",
+        "name": "MaxPatrol Endpoint Protection Platform",
+        "vendor": "Positive Technologies",
+        "selected_sku": "531245",
+        "section": "По намерению",
+        "relevant": true,
+        "explanation": "Найдено по морфологии «антивирус». Соответствует области категории. Приоритет продукта из проверенного каталожного словаря."
+      },
+      {
+        "product_key": "group:3761",
+        "name": "Kaspersky Small Office Security",
+        "vendor": "Лаборатория Касперского",
+        "selected_sku": "503646",
+        "section": "По намерению",
+        "relevant": true,
+        "explanation": "Найдено по морфологии «антивирус». Соответствует области категории. Приоритет продукта из проверенного каталожного словаря."
+      },
+      {
+        "product_key": "group:325684",
+        "name": "PRO32 Mobile Security",
+        "vendor": "PRO32",
+        "selected_sku": "518947",
+        "section": "По намерению",
+        "relevant": true,
+        "explanation": "Найдено по морфологии «антивирус». Соответствует области категории."
+      },
+      {
+        "product_key": "group:325686",
+        "name": "PRO32 Total Security",
+        "vendor": "PRO32",
+        "selected_sku": "399199",
+        "section": "По намерению",
+        "relevant": true,
+        "explanation": "Найдено по морфологии «антивирус». Соответствует области категории."
+      }
+    ]
+  },
+  {
+    "query": "Защита информации для смартфонов",
+    "status": 200,
+    "seconds": 1.56,
+    "intent": "unknown",
+    "constraints": {},
+    "top4": [
+      {
+        "product_key": "group:443394",
+        "name": "Kaspersky Secure Mobility Management",
+        "vendor": "Лаборатория Касперского",
+        "selected_sku": "538363",
+        "section": "По тексту",
+        "relevant": true,
+        "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+      },
+      {
+        "product_key": "group:39163",
+        "name": "ЦБИ TERRIER 3.0",
+        "vendor": "Центр безопасности информации (ЦБИ)",
+        "selected_sku": "41262",
+        "section": "По тексту",
+        "relevant": true,
+        "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+      },
+      {
+        "product_key": "group:320003",
+        "name": "SafeMobile",
+        "vendor": "ООО «НИИ СОКБ ЦР",
+        "selected_sku": "535560",
+        "section": "По тексту",
+        "relevant": true,
+        "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+      },
+      {
+        "product_key": "group:152233",
+        "name": "Secret MDM",
+        "vendor": "Код безопасности",
+        "selected_sku": "369462",
+        "section": "По тексту",
+        "relevant": true,
+        "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+      }
+    ]
+  },
+  {
+    "query": "Windows server 2022 16 ядер",
+    "status": 200,
+    "seconds": 1.174,
+    "intent": "software_category",
+    "constraints": {
+      "year": 2022,
+      "os": [
+        "Windows"
+      ]
+    },
+    "top4": [
+      {
+        "product_key": "group:294539",
+        "name": "Microsoft Windows Server Essentials 2022",
+        "vendor": "Microsoft Corporation",
+        "selected_sku": "360283",
+        "section": "По намерению",
+        "relevant": true,
+        "explanation": "Найдено по алиасу «windows server». Соответствует области категории."
+      },
+      {
+        "product_key": "group:281974",
+        "name": "Microsoft Windows Server Datacenter 2022",
+        "vendor": "Microsoft Corporation",
+        "selected_sku": "345105",
+        "section": "По намерению",
+        "relevant": true,
+        "explanation": "Найдено по алиасу «windows server». Соответствует области категории."
+      },
+      {
+        "product_key": "group:161664",
+        "name": "Операционная система Microsoft Windows Server Standard",
+        "vendor": "Microsoft Corporation",
+        "selected_sku": "235429",
+        "section": "Требует проверки ограничений",
+        "relevant": true,
+        "explanation": "Найдено по алиасу «windows server». Соответствует области категории. Ограничения требуют проверки: year (conflict)."
+      },
+      {
+        "product_key": "group:161826",
+        "name": "Операционная система Microsoft Windows Server Essentials 2019",
+        "vendor": "Microsoft Corporation",
+        "selected_sku": "192198",
+        "section": "Требует проверки ограничений",
+        "relevant": true,
+        "explanation": "Найдено по алиасу «windows server». Соответствует области категории. Ограничения требуют проверки: year (conflict)."
+      }
+    ]
+  },
+  {
+    "query": "РЕД ОС",
+    "status": 200,
+    "seconds": 3.43,
+    "intent": "unknown",
+    "constraints": {
+      "os": [
+        "РЕД ОС"
+      ]
+    },
+    "top4": [
+      {
+        "product_key": "group:165644",
+        "name": "Операционная система РЕД ОС",
+        "vendor": "РЕД СОФТ",
+        "selected_sku": "499436",
+        "section": "По тексту",
+        "relevant": true,
+        "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+      },
+      {
+        "product_key": "group:332565",
+        "name": "ГосJava",
+        "vendor": "Лаборатория 50",
+        "selected_sku": "444790",
+        "section": "По тексту",
+        "relevant": true,
+        "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+      },
+      {
+        "product_key": "group:344899",
+        "name": "Хайстекс - миграция между платформами виртуализации",
+        "vendor": "Хайстекс",
+        "selected_sku": "422683",
+        "section": "По тексту",
+        "relevant": true,
+        "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+      },
+      {
+        "product_key": "group:4143",
+        "name": "Dr.Web Gateway Security Suite",
+        "vendor": "Доктор Веб",
+        "selected_sku": "533836",
+        "section": "По тексту",
+        "relevant": true,
+        "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+      }
+    ]
+  },
+  {
+    "query": "Astra Linux 1.8",
+    "status": 200,
+    "seconds": 1.81,
+    "intent": "product",
+    "constraints": {
+      "version": "1.8",
+      "os": [
+        "Astra Linux"
+      ]
+    },
+    "top4": [
+      {
+        "product_key": "group:121231",
+        "name": "Astra Linux Special Edition",
+        "vendor": "Группа Астра",
+        "selected_sku": "517991",
+        "section": "Точное совпадение",
+        "relevant": true,
+        "explanation": "Найдено по алиасу «astra linux»."
+      },
+      {
+        "product_key": "group:165644",
+        "name": "Операционная система РЕД ОС",
+        "vendor": "РЕД СОФТ",
+        "selected_sku": "499436",
+        "section": "Популярное в категории",
+        "relevant": false,
+        "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+      },
+      {
+        "product_key": "group:166587",
+        "name": "РОСА «ХРОМ»",
+        "vendor": "РОСА",
+        "selected_sku": "400742",
+        "section": "Популярное в категории",
+        "relevant": false,
+        "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+      },
+      {
+        "product_key": "group:232593",
+        "name": "ОС ОСнова",
+        "vendor": "АО «НППКТ",
+        "selected_sku": "448626",
+        "section": "Популярное в категории",
+        "relevant": false,
+        "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+      }
+    ]
+  },
+  {
+    "query": "4k монитор",
+    "status": 200,
+    "seconds": 1.664,
+    "intent": "unknown",
+    "constraints": {},
+    "top4": [
+      {
+        "product_key": "url:https://store.softline.ru/origo/ou3390snpd-b1-531688/",
+        "name": "Док-станция/ Док-станция USB-C, 4xUSB 3.0, 1xUSB-C/PD 3.0, 1x1000Base-T, 1xHDMI, 1xVGA, слот SD/TF/microSD, 1x3,5мм",
+        "vendor": "ORIGO",
+        "selected_sku": "531688",
+        "section": "По тексту",
+        "relevant": true,
+        "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+      },
+      {
+        "product_key": "url:https://store.softline.ru/asus/90-xb4000ba00060-538585/",
+        "name": "Рюкзак ASUS NEREUS BACKPACK/10 IN 1/max 16\"/черный",
+        "vendor": "ASUS",
+        "selected_sku": "538585",
+        "section": "Популярное в категории",
+        "relevant": false,
+        "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+      },
+      {
+        "product_key": "url:https://store.softline.ru/digma/ds-051-449083/",
+        "name": "Стыковочная станция Digma DS-051",
+        "vendor": "DIGMA",
+        "selected_sku": "449083",
+        "section": "Популярное в категории",
+        "relevant": false,
+        "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+      },
+      {
+        "product_key": "url:https://store.softline.ru/digma/ds-500-446068/",
+        "name": "Стыковочная станция Digma (DS-500)",
+        "vendor": "DIGMA",
+        "selected_sku": "446068",
+        "section": "Популярное в категории",
+        "relevant": false,
+        "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+      }
+    ]
+  },
+  {
+    "query": "RMS",
+    "status": 200,
+    "seconds": 1.466,
+    "intent": "unknown",
+    "constraints": {},
+    "top4": [
+      {
+        "product_key": "group:33846",
+        "name": "RMS Удаленный доступ 7.1",
+        "vendor": "TektonIT",
+        "selected_sku": "173824",
+        "section": "По тексту",
+        "relevant": true,
+        "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+      },
+      {
+        "product_key": "url:https://store.softline.ru/sven/sv-022488-496939/",
+        "name": "Колонки SVEN Саундбар SB-G1450",
+        "vendor": "SVEN",
+        "selected_sku": "496939",
+        "section": "По тексту",
+        "relevant": true,
+        "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+      },
+      {
+        "product_key": "group:120894",
+        "name": "АССИСТЕНТ",
+        "vendor": "Ассистент",
+        "selected_sku": "535437",
+        "section": "Популярное в категории",
+        "relevant": false,
+        "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+      },
+      {
+        "product_key": "group:360667",
+        "name": "RuDesktop",
+        "vendor": "RuDesktop",
+        "selected_sku": "487234",
+        "section": "Популярное в категории",
+        "relevant": false,
+        "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+      }
+    ]
+  }
+]

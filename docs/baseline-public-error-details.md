@@ -212,3 +212,33 @@ Next: once T-1443 merges and this task is unblocked, fetch and merge current
 `origin/main`, review the resulting task diff, run `bash scripts/check.sh` once,
 and submit with A1/A2 evidence if it passes. Do not modify the shared check,
 other tests or the independent T-1364 oracle to address that external blocker.
+
+## Attempt e2-a6: current-main check passed
+
+T-1443 merged as main `71407baa424a39de439587513b9861fa43a1a8d1`.
+This attempt normally fetched and merged it into the task branch as
+`53f9523468cde4ebdfad5ae8070ca77b2a0408d4`. The current contract and latest
+lead rules 5424/5459/5645 supersede the historical scheduling/publication holds.
+`bash scripts/install.sh` passed with the updated committed lock, installing
+pytest-xdist 3.8.0 and execnet 2.1.2. The full five-file task diff was reviewed
+against A1/A2, and `git diff --check` passed. No production or test changes were
+needed in this attempt.
+
+One unfiltered `/usr/bin/time -p bash scripts/check.sh` at integrated `53f9523`
+exited **0** on macOS with Python 3.15.0. Ruff passed and **all 5,288 tests
+passed**, including all 17 owned regressions, with three xdist workers. Pytest
+reported 601.34 seconds; the external time command reported real 567.31 seconds,
+user 872.87 seconds and sys 72.57 seconds. Both reported timings are retained
+without treating them as interchangeable. Three worker-local upstream
+Starlette/httpx deprecation warnings were reported. The slowest phase was the
+complete historical gzip portability check at 464.14 seconds; it passed.
+
+A1 is verified through the actual HTTP TestClient entry point for metadata and
+raw-original PermissionError redaction, empty unavailable responses and recovery
+on the same client. A2 is verified by the owned OS/decode/malformed-cache cases,
+ordered manual/automated provenance controls, byte-preservation assertions and
+adapter recovery within that complete passing suite. No frozen inputs, shared
+check scripts or independent oracle assertions were changed, and no server was
+left running. Historical ignored artifacts remain unavailable in this checkout;
+their recovery is not claimed. This documentation-only update records the
+successful current-main validation for submission.

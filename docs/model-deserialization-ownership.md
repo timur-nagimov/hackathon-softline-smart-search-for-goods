@@ -26,11 +26,62 @@ Editing nested snapshot containers cannot edit the model, and subsequent model
 edits cannot change an earlier snapshot. Extension fields must contain JSON values;
 this boundary adds no new type coercion or general schema validation.
 
-Deserialization now allocates copies of nested containers. Product reconstruction
+Public deserialization allocates copies of nested containers. Product reconstruction
 copies its non-variant fields once and reconstructs each variant with its own copy;
 it avoids first copying the entire product/variant tree and then copying variants
 again. This incurs allocation and traversal cost relative to retaining references.
-No latency, memory benchmark or speed improvement is claimed.
+
+## Trusted no-copy path for `load_products` (T-1563)
+
+Review #6118 measured that the copy tripled full-catalogue loading (12,538 products
+/ 136,040 SKUs: 9.48 s instead of 2.97 s, peak RSS growth 1360 MiB instead of
+927 MiB), a cost paid by server startup and every eval, bench, analytics and export
+CLI. `search.build.load_products` alone owns the rows it has just decoded: nothing
+else references them and they are discarded after loading. It therefore constructs
+products through private `Product._from_owned_dict` and `Variant._from_owned_dict`.
+These run the same constructors, so validation, defaults, unknown-field rejection
+and error order (variant errors before product errors) stay identical; the only
+difference is that instances adopt the row's nested containers instead of copying
+them. No other caller may use them; every public caller keeps `from_dict` and its
+isolation guarantee. Freshly decoded JSON never shares a container between two
+places, so loaded products still share no containers with each other.
+
+Removing the copy alone was not enough on Python 3.15.0: the guarded monetary
+decoder `_loads_products` walks the whole decoded tree a second time to restore
+deferred float tokens. `load_products` now first decodes with a float hook. When
+every float token is already the shortest `repr` of its float — `build_index`
+writes every float that way — the guard can neither reject nor change any value,
+so those rows are used directly. Any other float token (for example `1.50`, `1e3`
+or a lossy monetary value) makes `load_products` decode again through the unchanged
+`_loads_products`, so its acceptance, values and error messages are exactly as
+before. Malformed JSON raises the same `JSONDecodeError` either way.
+
+The edge-case, parity and spy tests are in `tests/test_fast_catalogue_load.py`.
+Its catalogue-scale test streams a synthetic export with exactly 12,538 products
+and 136,040 SKUs, each SKU with three parameters and nested raw attribute/field
+containers. That export is about 100 MB. Real catalogue strings are longer; the
+values here are ASCII so the decoded payload string uses one byte per character.
+The test times `load_products` and the former public path in process CPU time and
+requires at least a 2× speed-up. It then compares every product field by exact type
+and `repr` hash, holding only one catalogue in memory at a time. Further tests check
+type-strict field equality on edge-case rows and on a `build_index` export of the
+feed fixture, isolation of each loaded product, adoption by the private constructor
+versus isolation by public `from_dict`, and identical errors for 30 invalid exports.
+
+One-shot measurement on 2026-11-27, Python 3.15.0, R1001 (`nagimov-timur-x`; load
+average about 75, so wall time is mostly queueing). Each load ran in a fresh process
+over the same synthetic export (99,844,940 bytes, SHA-256
+`406fd0cf39d52f731025df206a6fe3220f1ce40ba1b56f807c1d8b3b7d2badfc`), three runs each:
+
+| Path | CPU seconds | Wall seconds | RSS growth |
+| --- | --- | --- | --- |
+| `load_products` (no copy, single-pass decode) | 1.43–1.68 | 3.08–4.40 | 638–662 MiB |
+| no copy, guarded decoder kept | 2.76–2.82 | 5.88–6.95 | 580–684 MiB |
+| public `from_dict` (previous `load_products`) | 5.14–5.20 | 10.23–11.42 | 750–816 MiB |
+
+`load_products` is 3.1–3.6× faster in CPU time than the public path; dropping the
+copy alone would give only 1.8–1.9×. These are synthetic figures. The full feed was
+not available in this workspace, so the real catalogue was not re-measured here.
 
 The synthetic tests in `tests/test_models_deserialization_ownership.py` exercise
 input/sibling isolation, nested snapshots, ordered repeated parameters, validation
@@ -156,14 +207,14 @@ were installed successfully with `bash scripts/install.sh`, including the
 pytest-xdist configuration now used by the project check. The runtime is
 Python 3.14.7 on `10.211.59.139-vpn.dhcp.yndx.net`.
 
-The original T1340 regression module and its commit are absent from this migrated
-workspace and vault. Lead #6064 independently identified its full commit as
-`dde7aadea3a278e64643ea9832d7264fb11988cc` and blob as
-`7e7844cc079530010f9acf95114174f137c0b59f`, with the SHA-256 recorded above.
-It was not recreated or rerun here. Its historical 12-test pass remains separate
-evidence. Per #6064, current A2 verification uses the owned snapshot, validation
-and unknown-field regressions; the missing original module does not block
-submission.
+The original T1340 regression module exists at commit
+`dde7aadea3a278e64643ea9832d7264fb11988cc`, blob
+`7e7844cc079530010f9acf95114174f137c0b59f` (5,930 bytes, the SHA-256 recorded
+above); lead #6064 identified it. It passed unchanged during review #6118:
+12 passed on the T-1346 branch, while the same module gave 5 failed / 7 passed on
+the main before T-1346. After T-1563 (no-copy `load_products`), the byte-identical
+module, extracted with `git show` into a temporary directory, again gave
+**12 passed** against T-1563 commit `5f10744`.
 
 The single unfiltered `bash scripts/check.sh` completed successfully: Ruff passed
 and **7033 tests passed, exit 0**, in 523.82 s, with three existing Starlette

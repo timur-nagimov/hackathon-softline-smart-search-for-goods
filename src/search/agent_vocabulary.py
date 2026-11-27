@@ -1,7 +1,7 @@
 """Build deterministic catalogue vocabulary without depending on the parse agent.
 
 Run python -m search.agent_vocabulary --index data/index
---out knowledge/agent_vocabulary.json. Counts describe stock, never demand.
+--out knowledge/agent_vocabulary.json. Counts describe the catalogue, never demand.
 """
 
 import argparse
@@ -125,6 +125,7 @@ def prompt_text(max_chars: int = 4000, *, vocabulary: dict | None = None) -> str
         ("license_types", [row["value"] for row in data["license_types"]]),
         ("os_values", [row["value"] for row in data["os_values"]]),
     ])
+    groups = [(label, values) for label, values in groups if values]
     lines = ["Catalogue vocabulary sample (not exhaustive); counts are not demand."]
     if len(lines[0]) > max_chars:
         return ""

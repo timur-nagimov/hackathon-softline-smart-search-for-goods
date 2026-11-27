@@ -1,12 +1,13 @@
 """Category precedence and compatibility with pre-leaf autocomplete."""
 
-import subprocess
+import gzip
+import json
 from pathlib import Path
-from types import ModuleType
 
 import pytest
 from fastapi.testclient import TestClient
 
+import search.suggest as module
 from search.api import create_app
 from search.feed import parse_feed
 from search.models import Product, Variant
@@ -63,6 +64,26 @@ def test_a1_literal_category_beats_typo_product_scope(client, query, category_id
     assert category["name"] == name
 
 
+def test_literal_categories_precede_expanded_scope_leaves(client):
+    categories = client.get("/suggest", params={"q": "антив"}).json()["categories"]
+    names = [category["name"] for category in categories]
+    assert names.index("Антивирусы для дома") < names.index("Межсетевые экраны")
+    assert names.index("Антивирусы для организаций") < names.index("Межсетевые экраны")
+
+
+@pytest.mark.parametrize("query", ["Рабоч", "Принтеры и МФ"])
+def test_prefix_matches_do_not_run_leaf_typo_matching(catalogue, monkeypatch, query):
+    vocab = module._vocabulary(catalogue, "knowledge")
+    fuzzy = vocab.fuzzy
+
+    def checked_fuzzy(text, terms=None):
+        assert terms is not vocab.leaf_terms
+        return fuzzy(text, terms)
+
+    monkeypatch.setattr(vocab, "fuzzy", checked_fuzzy)
+    assert suggest(query, catalogue)["categories"]
+
+
 def fixture_inputs(products):
     """Lead #6128: all word prefixes (1–8 chars), first-word single deletions."""
     labels = {
@@ -80,27 +101,34 @@ def fixture_inputs(products):
     return sorted(queries)
 
 
-def test_a2_fixture_query_and_product_groups_match_pre_leaf_main(catalogue):
-    # Pinned original code, independent of the implementation under test. Keep
-    # this reference frozen: categories may change; complete other payloads may not.
-    source = subprocess.run(
-        ["git", "show", f"{PRE_LEAVES}:src/search/suggest.py"],
-        cwd=ROOT, check=True, capture_output=True, text=True,
-    ).stdout
-    reference = ModuleType("pre_leaf_suggest")
-    exec(compile(source, f"{PRE_LEAVES}/suggest.py", "exec"), reference.__dict__)
+@pytest.fixture(scope="module")
+def pre_leaf_outputs():
+    # Generated once with git show <PRE_LEAVES>:src/search/suggest.py, loaded
+    # into a separate module, then suggest(q, catalogue) for fixture_inputs.
+    # Keep only queries/products for inputs with either group populated. JSON
+    # uses ensure_ascii=False, sort_keys=True; gzip.compress uses mtime=0.
+    with gzip.open(ROOT / "tests/fixtures/suggest_pre_leaf.json.gz", "rt") as stream:
+        snapshot = json.load(stream)
+    assert snapshot["commit"] == PRE_LEAVES
+    return snapshot["outputs"]
+
+
+def test_a2_fixture_query_and_product_groups_match_pre_leaf_main(catalogue, pre_leaf_outputs):
+    # Frozen baseline only: the current implementation and parser run for real.
     queries = fixture_inputs(catalogue)
     assert len(queries) == 5464
+    assert len(pre_leaf_outputs) == 2395
+    assert set(pre_leaf_outputs) <= set(queries)
     protected = 0
     for query in queries:
-        before = reference.suggest(query, catalogue)
-        if not (before["queries"] or before["products"]):
+        if query not in pre_leaf_outputs:
             continue
+        before = pre_leaf_outputs[query]
         protected += 1
         after = suggest(query, catalogue)
         for group in ("queries", "products"):
             assert after[group] == before[group], (query, group, before[group], after[group])
-    assert protected > 1552
+    assert protected == 2395
 
 
 def test_priced_categories_and_exact_scope_order_with_own_inputs(tmp_path):
@@ -118,6 +146,12 @@ def test_priced_categories_and_exact_scope_order_with_own_inputs(tmp_path):
     assert [c["category_id"] for c in suggest("Wid", products, tmp_path)["categories"]] == [
         "priced", "other",
     ]
+    assert suggest("Wid", products, tmp_path, limit=1)["categories"] == [
+        {"category_id": "priced", "name": "Widgets Beta", "count": 1}
+    ]
+    assert {p["product_key"] for p in suggest("Wid", products, tmp_path)["products"]} == {
+        "unknown", "priced", "other",
+    }
     assert suggest("Widgets A", products, tmp_path)["categories"] == [
         {"category_id": "unknown", "name": "Widgets Alpha", "count": 0}
     ]

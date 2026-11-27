@@ -319,7 +319,7 @@ def suggest(
     # A short category prefix proposes its nearest expression first: «серв»
     # means «сервер», while explicit «серверное п» retains its software scope.
     scoped = [entry for entry in entries if entry["category"]]
-    if scoped and len(text) >= 3:
+    if scoped and len(text) >= 3 and not category_fallback:
         shortest = min(len(compact(entry["query"])) for entry in scoped)
         targets = {
             entry["category"]["target"]

@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from search.agent.contracts import Constraints, TaskRecord
+from search.agent.parse import parse_task
 from search.agent.tools import CatalogTools
 from search.agent.verify import verify
 from search.feed import parse_feed
@@ -153,3 +154,46 @@ def test_a2_optional_and_other_os_requirements(os):
     else:
         assert not rejected and all(c.role == "analog" for c in cards)
         assert all("UnknownOS не подтверждена" in " ".join(c.reasons) for c in cards)
+
+
+@pytest.mark.parametrize("key", ["group:402", "group:556", "group:494", "group:533",
+                                 "group:17623"])
+def test_review_mac_osx_core_matches_survive_real_parse_search_verify(tools, key):
+    product = tools.catalog[key]
+    query = product.name + " для mac os"
+    task, _ = parse_task(query, tools.products)
+    assert task.constraints.os == "macOS" and task.family
+    candidates = tools.search_catalog(query)
+    candidate = next(c for c in candidates if c["product_key"] == key)
+    assert candidate["checks"]["os"] == "match"
+    selected = next(v for v in candidate["variants"]
+                    if v["sku"] == candidate["selected_sku"])
+    assert "Mac OSX" in selected["description"]
+    cards, rejected = verify(task, candidates)
+    card = next(c for c in cards if c.product_key == key)
+    assert card.role == "exact" and card.checks["os"] == "match"
+    assert not any(r.product_key == key for r in rejected)
+
+
+@pytest.mark.parametrize("os,extra", [
+    ("Astra Linux", {"description": "Не поддерживает Windows"}),
+    ("Linux", {"description": "Платформа: Ubuntu/Debian/Windows"}),
+    ("Linux", {"description": "Альт Рабочая станция 10/Windows 10"}),
+    ("macOS", {"title": "Photoshop для Windows и Mac"}),
+    ("macOS", {"title": "Windows/OS X"}),
+    ("Astra Linux", {"description": "Защита детей на Android-смартфонах и ПК"}),
+    ("РЕД ОС", {"description": "Supports Linux"}),
+])
+def test_review_partial_mentions_cannot_prove_other_platforms_only(os, extra):
+    cards, rejected = verify(record(os), [item("uncertain", **extra)])
+    assert not rejected
+    assert len(cards) == 1 and cards[0].role == "analog"
+    assert cards[0].checks["os"] == "unknown"
+
+
+def test_review_explicit_negative_still_overrides_upstream_match():
+    cards, rejected = verify(record("macOS"), [item(
+        "excluded", checks={"os": "match"}, description="Does not support macOS",
+    )])
+    assert not cards
+    assert [(r.product_key, r.reason_code) for r in rejected] == [("excluded", "wrong_platform")]

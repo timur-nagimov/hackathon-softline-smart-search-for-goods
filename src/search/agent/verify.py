@@ -221,7 +221,8 @@ def _checks(record: TaskRecord, item: dict) -> dict[str, str]:
     if record.constraints.budget_rub is not None and checks.get("budget_rub") != "conflict":
         checks["budget_rub"] = _budget(item, record.constraints.budget_rub)
     if record.constraints.os is not None and checks.get("os") != "conflict":
-        platform = _platform(record.constraints.os, item)
+        platform = _platform(record.constraints.os, item,
+                             infer_mismatch=checks.get("os") != "match")
         # Core/select_sku match checks already carry selected-source evidence.
         # Fresh explicit contradictions still override an upstream match.
         if platform != "unknown" or checks.get("os") != "match":
@@ -232,7 +233,7 @@ def _checks(record: TaskRecord, item: dict) -> dict[str, str]:
     }
 
 
-def _platform(requested: str, item: dict) -> str:
+def _platform(requested: str, item: dict, *, infer_mismatch: bool = True) -> str:
     """Assess source assertions without borrowing a sibling SKU's metadata."""
     names = _constraints(normalize(requested)).get("os", [])
     selected = item.get("sku", item.get("selected_sku"))
@@ -267,15 +268,27 @@ def _platform(requested: str, item: dict) -> str:
     related = set(names)
     if related & {"Linux", "Astra Linux"}:
         related.update({"Linux", "Astra Linux"})
-    # Rich feed platform lists include version/edition suffixes outside the
-    # helper's assertion grammar. Their OS names can disprove suitability for
-    # an unrelated OS, but can never establish positive compatibility.
+    # Rich feed platform lists include suffixes outside the assertion grammar.
+    # Partial name recognition must never overturn an upstream positive check.
+    # Only typed lists can supply this weaker exclusion evidence; an incidental
+    # or negative mention in arbitrary prose says nothing about supported OSes.
     mentioned = set()
     for text in [*fields, description, title, _category(item)]:
         text = re.sub(r"\bastralinux\b", "astra linux", text, flags=re.IGNORECASE)
+        # These spellings only prevent false exclusions. They do not certify
+        # support, editions, or compatibility with a particular distribution.
+        text = re.sub(r"\b(?:mac(?:\s+osx?)?|os\s+x)\b", "macOS", text,
+                      flags=re.IGNORECASE)
+        text = re.sub(r"\b(?:ubuntu|debian|альт)\b", "Linux", text, flags=re.IGNORECASE)
         mentioned.update(_constraints(normalize(text)).get("os", []))
-    other = known | mentioned
-    if result == "unknown" and names and other and not related & other:
+    typed_list = bool(fields) or bool(re.search(
+        r"(?:^|[•;\n])\s*(?:платформа|ос|platform|operating system)\s*:",
+        description, flags=re.IGNORECASE,
+    ))
+    other = known | (mentioned if typed_list and infer_mismatch else set())
+    if "РЕД ОС" in related and "Linux" in mentioned:
+        related.add("Linux")
+    if (result == "unknown" and names and other and not related & (other | mentioned)):
         return "conflict"
     return result
 

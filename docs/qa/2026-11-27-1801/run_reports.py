@@ -8,7 +8,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 deadline = time.monotonic() + 600
-while not (HERE / "full-observations.json").exists():
+while not (HERE / "full-agent-observations.json").exists() or not json.loads(
+    (HERE / "full-agent-observations.json").read_text()
+).get("server_reaped"):
     if time.monotonic() > deadline:
         raise RuntimeError("Full browser walk did not finish")
     time.sleep(1)
@@ -23,7 +25,6 @@ while True:
 base = ["uv", "run", "--offline", "--no-sync"]
 browser = base + ["--with", "playwright==1.65.2", "python"]
 commands = [
-    ("capture-agent-full", browser + [str(HERE / "capture_agent.py"), "full"]),
     ("reports", ["bash", str(HERE / "reports.sh")]),
     ("capture-reports", browser + [str(HERE / "capture_reports.py")]),
     (

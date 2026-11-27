@@ -1,5 +1,6 @@
 """Real demo agent walk; no live provider or key. Starts and reaps scripts/demo.sh."""
 
+import faulthandler
 import hashlib
 import json
 import os
@@ -47,6 +48,7 @@ TASKS = [
 
 
 def main():
+    faulthandler.dump_traceback_later(45, repeat=True)
     from playwright.sync_api import sync_playwright
 
     with socket.socket() as reservation:
@@ -106,6 +108,7 @@ def main():
             )
 
             def capture(label, **extra):
+                print("capture " + label, flush=True)
                 filename = f"{prefix}-agent-{len(report['screenshots']) + 1:02d}-{label}.jpg"
                 page.screenshot(path=str(HERE / filename), full_page=True, type="jpeg", quality=55)
                 report["screenshots"].append(
@@ -119,9 +122,13 @@ def main():
                     }
                     | extra
                 )
+                (HERE / f"{prefix}-agent-observations.json").write_text(
+                    json.dumps(report, ensure_ascii=False, indent=1) + "\n"
+                )
 
             def state():
                 return {
+                    "understood": json.loads(page.locator("#understood").inner_text()),
                     "status": page.locator("#status").inner_text(),
                     "cards": [
                         {
@@ -144,15 +151,6 @@ def main():
                     page.locator("#submit").click()
                 page.wait_for_function(
                     "!document.querySelector('#status').textContent.startsWith('Подбираем')"
-                )
-                report.setdefault("responses", []).append(
-                    {
-                        "path": path,
-                        "query": page.locator(
-                            "#task" if path.endswith("clarify") else "#query"
-                        ).input_value(),
-                        "body": pending.value.json(),
-                    }
                 )
                 return pending.value.status
 

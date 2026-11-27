@@ -699,3 +699,44 @@ not establish a controlled wall-time improvement or a 400 s heavy-load bound.
 1.46s setup    tests/test_deployed_api_root_audit.py::test_a1_external_api_assets_and_sourced_aliases_match_checkout_control
 1.44s call     tests/test_heap_settle.py::test_a3_two_lifespans_free_app_and_snapshot_in_a_subprocess
 ```
+
+# T-1713: remove the remaining measured duplicate module setup
+
+Main `654a45c` hit the R-1002 check's 600 s limit at 98%, without a reported
+assertion failure. This is accumulated check cost under contention, rather than
+evidence that T-1702's product fix must be reverted. T-1669's cancelled work
+identified additional module fixtures built on multiple workers; none of those
+groups had reached main. This change extends the existing scheduler list by
+49 measured modules, from 33 to 82. It changes no product code, test body,
+fixture scope, check command, archive verification or worker count.
+
+## Method and scope
+
+Measurements here are from **R-1002**, macOS 26.3.1 arm64, 12 CPUs, Python
+3.14.7, pytest 9.2.0 and xdist 3.8.0. They are separate from T-1669's R-1001
+history and the older measurements above.
+
+A full baseline had collected 9,684 tests when the owner's load-control rule
+(agflow #6981) arrived. It was interrupted with exit 130 at about 18%; it is
+neither timing nor acceptance evidence. Following that rule, subsequent local
+comparisons run only the 49 affected modules; the sole final full check is
+reserved for the completed branch immediately before submission.
+
+The focused command is `bash scripts/check.sh --durations=0 -p check_profile`
+followed by the 49 paths named in the table below. The measurement-only plugin
+lives outside the tracked tree, under `.git/t1713/`. For the before run it
+restores main `654a45c`'s 33-path `SHARED_SETUP_MODULES` through pytest's plugin
+configuration hook, without editing repository files. For the after run it
+leaves the branch's scheduler untouched. Both runs collect the same 2,479
+tests. Around each module fixture setup it records bound references to
+`time.process_time` and `time.monotonic`, its module, fixture name and worker.
+Thus fixture CPU excludes waited-for subprocess CPU and teardown. The wrapper
+records wall time, whole-tree user/system CPU via `RUSAGE_CHILDREN`, largest
+single-process RSS, and five-second load samples.
+
+The added integration regression in `tests/test_check_parallelism.py` invokes
+the real `bash scripts/check.sh` in a temporary project, with all 49 module
+paths and 200 synthetic cases. Exclusive file creation detects duplicate
+fixture setup or duplicate cases; exact filename sets detect omissions. It
+checks both values of a parametrized module fixture, one worker per module,
+and use of all three workers. The pre-existing scheduler controls remain intact.

@@ -52,8 +52,8 @@ LONG_RUNNING_TESTS = (
     "test_a1_external_api_assets_and_sourced_aliases_match_checkout_control",
 )
 
-# Modules whose module-scoped catalogue, index or app fixtures cost about a
-# second or more to build (measured, docs/check-performance.md). Spread test by
+# Modules with measured repeated module-scoped catalogue, index or app setup
+# (docs/check-performance.md). Spread test by
 # test, every worker that ran one of their tests built those fixtures again;
 # scheduled whole, each module builds them once on one worker. Other modules
 # keep one unit per test.

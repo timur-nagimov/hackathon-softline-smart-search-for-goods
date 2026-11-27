@@ -360,7 +360,7 @@ def test_background_verification_failure_errors_both_consumers(check_project, tm
     assert not (results / "archive-second").exists()
 
 
-# T-1669's fixture CPU profile measured duplicate setup in these modules.
+# T-1713's focused fixture CPU profile confirmed duplicate setup in these modules.
 T1713_SHARED_MODULES = (
     "test_agent_absent_product_alternatives",
     "test_agent_absent_product_server_regression",

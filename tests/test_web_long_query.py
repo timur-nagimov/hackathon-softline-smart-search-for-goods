@@ -1,6 +1,7 @@
 """Execute the checkout's app.js in a small DOM with real offline API responses."""
 
 import json
+import shutil
 import subprocess
 from html.parser import HTMLParser
 
@@ -146,6 +147,11 @@ def api():
 
 
 def run_dom(api, queries, **scenario):
+    node = shutil.which("node")
+    assert node is not None, (
+        "Node.js is required to execute app.js DOM acceptance tests; install Node.js "
+        "and put node on PATH before running scripts/check.sh."
+    )
     responses = {}
     for endpoint, query in queries:
         response = api.get(endpoint, params={"q": query})
@@ -153,7 +159,7 @@ def run_dom(api, queries, **scenario):
             "status": response.status_code, "body": response.json(),
         }
     result = subprocess.run(
-        ["node", "-e", DOM_TEST],
+        [node, "-e", DOM_TEST],
         input=json.dumps({
             "elements": Elements(project_path("web/index.html").read_text()).elements,
             "script": project_path("web/app.js").read_text(),

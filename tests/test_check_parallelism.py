@@ -358,3 +358,108 @@ def test_background_verification_failure_errors_both_consumers(check_project, tm
     assert "tampered retained bytes" in result.stdout
     assert not (results / "archive-first").exists()
     assert not (results / "archive-second").exists()
+
+
+# T-1713's focused fixture CPU profile confirmed duplicate setup in these modules.
+T1713_SHARED_MODULES = (
+    "test_agent_absent_product_alternatives",
+    "test_agent_absent_product_server_regression",
+    "test_agent_bundle",
+    "test_agent_clarify",
+    "test_agent_evaluate",
+    "test_agent_parse",
+    "test_agent_parse_cache_identity",
+    "test_agent_parse_prompt",
+    "test_agent_parse_rules_intent",
+    "test_agent_profiles",
+    "test_agent_routes",
+    "test_agent_tools",
+    "test_agent_verify",
+    "test_agent_verify_kind",
+    "test_analytics_readability",
+    "test_api_concurrent_isolation",
+    "test_api_corrupt_fts_startup",
+    "test_api_site_default",
+    "test_audit_request_values",
+    "test_b2b_category_intents",
+    "test_base_software_sku_selection",
+    "test_bundle_declined_roles",
+    "test_business_agent_routes",
+    "test_context",
+    "test_event_lf_framing",
+    "test_events",
+    "test_exact_sku_lookup",
+    "test_export_session",
+    "test_hardware_family_diversity",
+    "test_identity_permutation_boundaries",
+    "test_known_query_regressions",
+    "test_model_boundary_audit",
+    "test_office_application_year_identity",
+    "test_price_availability_priority_audit",
+    "test_qualified_brand_typo",
+    "test_replay_name_sample",
+    "test_router_intent",
+    "test_sku_constraint_audit",
+    "test_suggest",
+    "test_suggest_generic_scope",
+    "test_suggest_plan_identity",
+    "test_transliterated_product_specificity",
+    "test_understand_layout_punctuation",
+    "test_understand_named_server_products",
+    "test_understand_plan_identity",
+    "test_understand_switch_identity",
+    "test_unresolved_negative_identity",
+    "test_variant_discount_selection",
+    "test_web",
+)
+
+
+def test_new_shared_modules_build_once_and_run_every_case_through_check(check_project, tmp_path):
+    """Exercise real xdist dispatch, including a parametrized module fixture."""
+    results = check_project / "results"
+    results.mkdir()
+    expected_setups, expected_cases = set(), set()
+    for module in T1713_SHARED_MODULES:
+        assert f"tests/{module}.py" in SHARED
+        modes = ["memory", "fts"] if module == "test_b2b_category_intents" else ["memory"]
+        for mode in modes:
+            expected_setups.add(f"setup-{module}-{mode}")
+            expected_cases.update(f"case-{module}-{mode}-{number}" for number in range(4))
+        (check_project / f"tests/{module}.py").write_text(
+            "import json\nimport os\nfrom pathlib import Path\n\nimport pytest\n\n\n"
+            f"@pytest.fixture(scope='module', params={modes!r})\n"
+            "def shared(request):\n"
+            "    label = Path(__file__).stem + '-' + request.param\n"
+            "    identity = [os.environ['PYTEST_XDIST_WORKER'], os.getpid()]\n"
+            "    with (Path('results') / ('setup-' + label)).open('x') as output:\n"
+            "        json.dump(identity, output)\n"
+            "    return label, identity\n\n\n"
+            "@pytest.mark.parametrize('number', range(4))\n"
+            "def test_case(shared, number):\n"
+            "    label, identity = shared\n"
+            "    with (Path('results') / f'case-{label}-{number}').open('x') as output:\n"
+            "        json.dump(identity, output)\n",
+            encoding="utf-8",
+        )
+    result = subprocess.run(
+        ["bash", str(check_project / "scripts/check.sh"), "-q"], cwd=tmp_path,
+        env={
+            **{k: v for k, v in os.environ.items() if not k.startswith("PYTEST_XDIST_")},
+            "UV_PROJECT_ENVIRONMENT": str(Path(sys.prefix).resolve()),
+            "UV_PYTHON": sys.executable,
+            "UV_OFFLINE": "1",
+            "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+        },
+        capture_output=True, text=True, timeout=120,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert f"{len(expected_cases)} passed" in result.stdout
+    assert {path.name for path in results.iterdir()} == expected_setups | expected_cases
+    observations = {path.name: json.loads(path.read_text()) for path in results.iterdir()}
+    for case in expected_cases:
+        setup = "setup-" + case.removeprefix("case-").rsplit("-", 1)[0]
+        assert observations[case] == observations[setup]
+    for module in T1713_SHARED_MODULES:
+        assert len({tuple(value) for name, value in observations.items()
+                    if name.startswith(f"setup-{module}-")}) == 1
+    assert {value[0] for value in observations.values()} == {"gw0", "gw1", "gw2"}

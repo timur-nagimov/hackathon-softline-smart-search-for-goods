@@ -11,6 +11,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from search.buyer_eligibility import (
+    ELIGIBLE,
     ORDER,
     PREFERRED,
     RESTRICTED,
@@ -570,16 +571,27 @@ def _buyer_reading(
     buyer: BuyerRequest,
     understanding: QueryUnderstanding,
 ) -> tuple[QueryUnderstanding, str]:
-    """Read the identity without words naming a special buyer ('для вуза', 'для дома').
+    """Read the identity without the words naming the buyer ('для вуза', 'для ООО').
 
-    Those words choose an edition, not a product. The identity read without them is
-    adopted only when the original reading found no product and the catalogue has that
-    buyer's edition among the products found; otherwise an absent identity stays absent.
+    Those words say who buys, not which product. The identity read without them is
+    adopted only when the original reading found no product and the re-read finds it.
+    A special buyer also needs its own edition among the products found, so an absent
+    edition stays absent ('МойОфис для вуза'). A commercial buyer needs a SKU it may buy,
+    and its phrase must not be part of a catalogue name: 'для дома и бизнеса' names the
+    Home & Business edition. Ordering by eligibility is unchanged either way.
     """
-    if not buyer.special_edition or not normalize(buyer.residual) or (
+    commercial = buyer.explicit and not buyer.special_edition
+    if not (buyer.special_edition or commercial) or not normalize(buyer.residual) or (
         understanding.entities and not understanding.constraints.get("unavailable_identity")
     ):
         return understanding, query
+    if commercial:
+        phrases = [phrase.casefold().replace("ё", "е") for phrase in buyer.phrases]
+        if any(
+            phrase in product.name.casefold().replace("ё", "е")
+            for product in products for phrase in phrases
+        ):
+            return understanding, query
     reduced = understand(buyer.residual, products, knowledge_dir)
     if reduced.constraints.get("unavailable_identity"):
         # The product is absent with or without the buyer words: keep the original reading.
@@ -596,8 +608,9 @@ def _buyer_reading(
                 for field in (p.name, p.vendor, " ".join(p.category_path), p.description)
             ) >= 0.6
         ]
+    wanted = {PREFERRED, ELIGIBLE} if commercial else {PREFERRED}
     if not any(
-        eligibility(sku_evidence(v, p), buyer) == PREFERRED for p in candidates for v in p.variants
+        eligibility(sku_evidence(v, p), buyer) in wanted for p in candidates for v in p.variants
     ):
         return understanding, query
     reduced.normalized = understanding.normalized

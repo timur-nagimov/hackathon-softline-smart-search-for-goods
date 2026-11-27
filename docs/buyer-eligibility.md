@@ -103,7 +103,16 @@ explicit. `residual` is the query without its buyer phrases.
   as in 'kaspersky для дома'), the identity is read again from `residual`. That reading is
   adopted only if it finds the product, and the products it finds include that buyer's
   edition. Otherwise the original reading stays, and an absent edition stays honestly absent
-  ('МойОфис для вуза', 'Microsoft Office 2021 для дома и бизнеса', 'р7 офис центра для вуза').
+  ('МойОфис для вуза', 'р7 офис центра для вуза').
+- The same re-read serves an explicit commercial buyer. On main, 'microsoft office для ООО' and
+  'microsoft office для коммерческой организации' read as an absent product and showed 0
+  relevant cards, while 'microsoft office' shows 19. Now the buyer phrase is set aside when
+  the original reading found nothing, the re-read finds the product, and a found SKU is not
+  restricted for this buyer. The matched products are the same as for 'microsoft office';
+  only the strict explicit-buyer order applies. A phrase that is part of a catalogue product
+  name names an edition and is kept ('Microsoft Office 2021 для дома и бизнеса' stays absent:
+  Home & Business exists only as 2024). None of the 16 frozen DEV queries with explicit
+  commercial buyer words takes this path: all of them already resolve their product.
 
 ## Payload
 

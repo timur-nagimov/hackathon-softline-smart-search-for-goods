@@ -237,6 +237,33 @@ def test_absent_edition_stays_absent(catalogue, query):
     assert data["relevant_count"] == 0
 
 
+@pytest.mark.parametrize("query", [
+    "microsoft office для ООО",
+    "microsoft office для коммерческой организации",
+])
+def test_commercial_buyer_words_keep_the_named_product(catalogue, http, query):
+    """On main these read as the absent product «microsoft office для ооо» (0 relevant)."""
+    products, offers = catalogue[0], catalogue[3]
+
+    def shown(text):
+        cards = search(text, products, limit=60)["results"]
+        return {card["product_key"] for card in cards if card["relevant"]}
+
+    # The buyer words change the order only, never which products match.
+    assert shown(query) == shown("microsoft office") and len(shown(query)) > 4
+    for data in responses(catalogue, http, query):
+        assert data["buyer"]["segments"] == [COMMERCIAL] and data["buyer"]["explicit"]
+        assert "unavailable_identity" not in data["understanding"]["constraints"]
+        assert data["relevant_count"] == len(shown(query))
+        relevant = [card for card in data["results"] if card["relevant"]]
+        first = relevant[0]
+        assert first["buyer_eligibility"]["status"] == PREFERRED
+        assert "Коммерческая" in source_values(offers[first["selected_sku"]], "Тип организации")
+        # Strict ordering for an explicit buyer: preferred, then eligible, then restricted.
+        statuses = [card["buyer_eligibility"]["status"] for card in relevant]
+        assert statuses == sorted(statuses, key=[PREFERRED, ELIGIBLE, RESTRICTED].index)
+
+
 @pytest.mark.parametrize("query", ["р7 офис для учебного центра", "р7 офис центра для вуза"])
 def test_unavailable_reduced_reading_keeps_the_original_reading(catalogue, query):
     """A re-read without buyer words is adopted only when it finds the product.

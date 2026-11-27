@@ -172,6 +172,31 @@ class CatalogTools:
             "checks": deepcopy(card.get("constraint_status", {})),
         }
 
+    def _category_candidates(self, query, products):
+        """Intersect an unambiguous sourced category with the eligible snapshot.
+
+        Exact product identities and compound/ambiguous requests stay with the
+        core interpreter. Resolve semantic membership through its shared helper,
+        so a mention of a laptop/server in an accessory cannot create a match.
+        """
+        normalized = normalize(query)
+        rows = [row for row in self.knowledge if normalize(row["source"]) == normalized]
+        if (
+            len(rows) != 1 or rows[0]["type"] not in {"alias", "slang"}
+            or not rows[0]["target"].startswith("category:")
+            or any(normalize(p.name) == normalized for p in products)
+        ):
+            return products
+        definitions = {}
+        for row in self.knowledge:
+            if row["target"].startswith("category:") and "product_type" in row:
+                previous = definitions.get(row["target"])
+                if previous is None or (previous.get("vendor") and not row.get("vendor")):
+                    definitions[row["target"]] = row
+        entities = _resolve(rows[0], products, definitions)
+        keys = {key for entity in entities for key in entity.get("product_keys", [])}
+        return [p for p in products if p.product_key in keys]
+
     @_traced
     def search_catalog(self, query, filters=None, limit=20):
         filters = filters or {}
@@ -202,6 +227,7 @@ class CatalogTools:
             )):
                 continue
             eligible.append(product)
+        eligible = self._category_candidates(query, eligible)
         if not eligible:
             return []
         # Filters define the retrieval universe, before interpretation and scoring.

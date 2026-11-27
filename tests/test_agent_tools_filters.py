@@ -10,6 +10,7 @@ import pytest
 from search.agent.tools import CatalogTools
 from search.build import build_index
 from search.feed import parse_feed
+from search.models import Product
 from search.rank import search
 from search.understand import _semantic_member
 
@@ -137,3 +138,22 @@ def test_empty_eligible_scope_and_nonpositive_limits_are_bounded(tools, monkeypa
     assert tools.search_catalog("ноутбук", {"kind": "hardware"}, limit=0) == []
     assert "shortage" not in tools.calls[-1].args
     assert tools.search_catalog("ноутбук", limit=-1) == []
+
+
+def test_impossible_category_intersection_does_no_ranking(tools, monkeypatch):
+    def unexpected(*args, **kwargs):
+        pytest.fail("An empty semantic-category intersection must not invoke ranking")
+
+    monkeypatch.setattr("search.agent.tools.search", unexpected)
+    assert tools.search_catalog("антивирус", {"kind": "hardware"}, limit=4) == []
+    assert tools.calls[-1].result_count == 0
+    assert tools.calls[-1].args["shortage"]["returned"] == 0
+
+
+def test_exact_product_identity_stays_with_the_core_interpreter(products):
+    # Synthetic collision with sourced category vocabulary, not feed evidence.
+    product = Product("synthetic:category-name", "ноутбук", product_type="софт")
+    tools = CatalogTools([*products, product])
+    cards = tools.search_catalog("ноутбук", {"kind": "software"}, limit=4)
+    assert [c["product_key"] for c in cards] == [product.product_key]
+    assert cards[0]["relevant"]

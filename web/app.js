@@ -85,6 +85,16 @@
     img.addEventListener('error', () => img.replaceWith(missing), {once: true});
     return img;
   }
+  const months = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  function humanDate(value) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})(?:$|[T ])/.exec(String(value));
+    if (!m || Number(m[2]) < 1 || Number(m[2]) > 12) return value;
+    return `${Number(m[3])} ${months[Number(m[2]) - 1]} ${m[1]}`;
+  }
+  function plural(n, one, few, many) {
+    const m100 = n % 100, m10 = n % 10;
+    return m100 >= 11 && m100 <= 14 ? many : m10 === 1 ? one : m10 >= 2 && m10 <= 4 ? few : many;
+  }
   function evidence(parent, record) {
     if (!record) return;
     const line = el('span', undefined, 'evidence');
@@ -95,7 +105,7 @@
       if (url) { label.href = url; label.target = '_blank'; label.rel = 'noopener noreferrer'; }
       line.append(label);
     }
-    if (record.date) line.append(document.createTextNode(`${source ? ' · ' : ''}${record.date}`));
+    if (record.date) line.append(document.createTextNode(`${source ? ' · ' : ''}${humanDate(record.date)}`));
     if (record.verified_by) line.append(document.createTextNode(` · ${record.verified_by}`));
     if (line.textContent) parent.append(line);
   }
@@ -384,9 +394,12 @@
       renderCards($('recommendations'), data.recommendations, seen);
       $('recommendations').hidden = !$('recommendations').childElementCount;
       status.textContent = mode === 'site'
-        ? `«${data.query || q}» · Сохранённая выдача сайта: ${count} наблюдений`
+        ? `«${data.query || q}» · Сохранённая выдача сайта: ${count} ${plural(count, 'наблюдение', 'наблюдения', 'наблюдений')}`
         : count ? `«${data.query || q}» · ${count} продуктов` : 'Продукты не найдены. Попробуйте другое название или задачу.';
-      if (baseline) evidence(status, baseline);
+      if (baseline) {
+        if (mode === 'site') status.append(document.createTextNode(' · Источник: '));
+        evidence(status, baseline);
+      }
       if (data.understanding && mode === 'smart') {
         const u = data.understanding, box = $('understanding'); box.hidden = false;
         box.append(el('p', `Поняли запрос: ${u.normalized || q} · Намерение: ${intents[u.intent] || u.intent || 'не определено'}`));

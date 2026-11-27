@@ -193,3 +193,29 @@ property test took 104.87 s. No implementation, assertion or infrastructure
 changes followed the earlier successful review-correction validation.
 This local result exceeds the hub timeout; if the single retry times out,
 rule #5975 requires a clean-branch block naming performance owner T-1530.
+
+## Validation after T-1530 merged
+
+S-1455 also timed out at the hub, so the branch remained blocked until T-1530
+merged. On resumption, `origin/main` at `5983b9e` was merged as `d9830b9`.
+The helper implementation and all 109 regression cases are unchanged from the
+review correction. The complete three-file owned diff was reviewed again;
+`git diff --check` passed. No ranking or public API integration was added.
+
+Offline Ruff passed. Focused pytest validation of `test_edition_evidence.py`,
+`test_normalize.py`, `test_normalize_invariants.py` and
+`test_normalize_version_boundaries.py` passed **170 tests in 4.06 s**.
+Additional one-shot helper inputs confirmed conservative handling of a novel
+multiword edition with a dotted excluded release, a Russian positive label with
+a certificate number, a trailing title exclusion, and repeated contradictions.
+Original field values remained unchanged in these checks.
+
+One unfiltered `bash scripts/check.sh` at `d9830b9` exited 0: Ruff and
+**7,429 tests passed in 485.73 s**, with three existing Starlette deprecation
+warnings, Python 3.14.7 and three workers. Total command wall time was 487.08 s.
+The slowest phases were the historical archive hash call (136.81 s) and the
+ranking property call (75.70 s). The log and command result are retained in
+ignored `data/edition-evidence-check/t1530-resume/check.log` and `result.json`.
+Only this validation note changed after the successful run. T-1408 still owns
+caller integration and public selected-SKU verification, including accounting
+for the conservative quoted-title behavior documented above.

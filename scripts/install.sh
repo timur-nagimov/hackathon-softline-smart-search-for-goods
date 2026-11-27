@@ -3,23 +3,23 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 # Check-time tools are declared, never installed here: the web DOM tests execute web/app.js
 # with Node.js and the TLS test generates a throwaway certificate with the openssl CLI.
-node_help="Install Node.js 18 or newer yourself, e.g. 'brew install node' (macOS), 'apt-get install nodejs' or from https://nodejs.org, then rerun."
+node_help="Install Node.js 16 or newer yourself, e.g. 'brew install node' (macOS), 'apt-get install nodejs' or from https://nodejs.org, then rerun."
 openssl_help="Install OpenSSL 1.1.1+ or LibreSSL 3+ yourself, e.g. 'brew install openssl' (macOS) or 'apt-get install openssl', then rerun."
 
 if ! command -v node >/dev/null 2>&1; then
-  echo "error: Node.js 18 or newer (verified with v24) is required for the web DOM tests, but 'node' is not on PATH." >&2
+  echo "error: Node.js 16 or newer (verified with v16.20.2 and v24) is required for the web DOM tests, but 'node' is not on PATH." >&2
   echo "$node_help" >&2
   exit 1
 fi
 if ! node_version="$(node --version 2>&1)"; then
-  echo "error: Node.js 18 or newer is required, but 'node --version' failed: ${node_version}" >&2
+  echo "error: Node.js 16 or newer is required, but 'node --version' failed: ${node_version}" >&2
   echo "$node_help" >&2
   exit 1
 fi
 node_major="${node_version#v}"
 node_major="${node_major%%.*}"
-if ! [[ "$node_major" =~ ^[0-9]+$ ]] || [ "$node_major" -lt 18 ]; then
-  echo "error: Node.js 18 or newer is required, but 'node --version' reported: ${node_version}" >&2
+if ! [[ "$node_major" =~ ^[0-9]+$ ]] || [ "$node_major" -lt 16 ]; then
+  echo "error: Node.js 16 or newer is required, but 'node --version' reported: ${node_version}" >&2
   echo "$node_help" >&2
   exit 1
 fi

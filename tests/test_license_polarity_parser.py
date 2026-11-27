@@ -162,3 +162,76 @@ def test_a3_bounded_coordinated_fillers_and_scope_controls(
         "spans": spans,
     }
     assert text.encode("utf-8") == original_bytes
+
+
+@pytest.mark.parametrize(("text", "positive", "excluded", "ambiguous", "phrases"), [
+    # A trailing negative predicate shared by a coordinated list negates every item.
+    ("new licence and renewal are not required", None, ["new", "renewal"], True,
+     ["new licence", "renewal"]),
+    ("продление и новая лицензия не нужны", None, ["new", "renewal"], True,
+     ["продление", "новая лицензия"]),
+    ("the renewal or a new licence is not needed", None, ["new", "renewal"], True,
+     ["renewal", "new licence"]),
+    ("new or renewal licences are not required", None, ["new", "renewal"], True,
+     ["new", "renewal licences"]),
+    ("Kaspersky: новая лицензия или продление не требуются", None, ["new", "renewal"],
+     True, ["новая лицензия", "продление"]),
+    ("ни новая лицензия, ни продление не нужны", None, ["new", "renewal"], True,
+     ["новая лицензия", "продление"]),
+    ("не нужны ни новая лицензия, ни продление", None, ["new", "renewal"], True,
+     ["новая лицензия", "продление"]),
+    ("neither a new licence, nor renewal", None, ["new", "renewal"], True,
+     ["new licence", "renewal"]),
+    # An earlier item with its own adjacent affirmative predicate keeps its polarity.
+    ("нужна новая лицензия и продление не нужно", "new", ["renewal"], False,
+     ["новая лицензия", "продление"]),
+    ("need a new licence and renewal is not required", "new", ["renewal"], False,
+     ["new licence", "renewal"]),
+    ("хотим продление и новая лицензия не нужна", "renewal", ["new"], False,
+     ["продление", "новая лицензия"]),
+    ("new licence; renewal is not required", "new", ["renewal"], False,
+     ["new licence", "renewal"]),
+    ("new licence and not renewal", "new", ["renewal"], False,
+     ["new licence", "renewal"]),
+    # A fresh affirmative predicate after a conjunction starts a positive clause.
+    ("не нужна новая лицензия и нужно продление", "renewal", ["new"], False,
+     ["новая лицензия", "продление"]),
+    ("нужно продление и не нужна новая лицензия", "renewal", ["new"], False,
+     ["продление", "новая лицензия"]),
+    ("не требуется продление и требуется новая лицензия", "new", ["renewal"], False,
+     ["продление", "новая лицензия"]),
+    ("требуется новая лицензия и не требуется продление", "new", ["renewal"], False,
+     ["новая лицензия", "продление"]),
+    ("без продления и требуется новая лицензия", "new", ["renewal"], False,
+     ["продления", "новая лицензия"]),
+    ("not a new licence and need a renewal", "renewal", ["new"], False,
+     ["new licence", "renewal"]),
+    ("without renewal and want new licences", "new", ["renewal"], False,
+     ["renewal", "new licences"]),
+    ("no renewal and requires a new license", "new", ["renewal"], False,
+     ["renewal", "new license"]),
+    # Adjectival list fillers still inherit the negation.
+    ("без новой лицензии и нужного продления", None, ["new", "renewal"], True,
+     ["новой лицензии", "продления"]),
+    ("without new licences and any needed renewal", None, ["new", "renewal"], True,
+     ["new licences", "renewal"]),
+    ("не нужна новая лицензия и не нужно продление", None, ["new", "renewal"], True,
+     ["новая лицензия", "продление"]),
+])
+def test_a1_shared_trailing_negation_and_fresh_affirmative_clauses(
+    text, positive, excluded, ambiguous, phrases,
+):
+    original_bytes = text.encode("utf-8")
+    cursor = 0
+    spans = []
+    for phrase in phrases:
+        start = text.index(phrase, cursor)
+        spans.append([start, start + len(phrase)])
+        cursor = start + len(phrase)
+    assert parse_license_polarity(text) == {
+        "license_type": positive,
+        "excluded_license_types": excluded,
+        "ambiguous": ambiguous,
+        "spans": spans,
+    }
+    assert text.encode("utf-8") == original_bytes

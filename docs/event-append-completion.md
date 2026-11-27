@@ -1,5 +1,9 @@
 # Event append completion (T-1395)
 
+Current status: the task contract and lead message #5458 lifted the historical
+gates recorded below. The final post-merge check passed all 5,880 tests; see the
+a4 verification section. The earlier checkpoints remain as historical evidence.
+
 `search.events.append_event(path, event)` still validates and snapshots the event,
 serializes UTF-8 JSON plus one LF, and appends under the existing process-local
 lock. It now requires `write(payload)` to return an actual integer equal to the
@@ -174,3 +178,43 @@ author validation only. Publication remains blocked by the contract pending
 actual other-vendor reviews and new native placement/admission. There was no
 native validation, submission, push or main trigger. T-1221 still owns later API
 integration; this change makes no API or observed-demand claim.
+
+## Final a4 verification (2026-11-27)
+
+Resumed from clean `751d0f88b4bdd4dcbe769804800886464e37bc84`.
+`git fetch origin main` and `git merge --no-edit origin/main` merged
+`07af805761fc55266ad7a44fe730cdefe2aa75a3` without conflicts, producing
+`165a12677303a1859cd70790c524ebc36c6e3c0a`. The task diff against that main
+contains only this document, `src/search/events.py` and
+`tests/test_event_append_completion.py`; no shared wiring was needed.
+`bash scripts/install.sh` installed the committed lock, including pytest-xdist
+3.8.0 and execnet 2.1.2, before the check.
+
+On host `10.211.59.139-vpn.dhcp.yndx.net`, Python 3.14.7, one unfiltered
+`bash scripts/check.sh` ran from 09:37:01.855320 to 09:46:28.812998 UTC.
+**PASS:** Ruff clean; **5,880 passed, 3 warnings in 563.67s**, exit 0.
+Total command elapsed time was 566.953 seconds. The shell initially rejected
+the logging wrapper's here-document before launching the check; the approved
+retry launched the only check. Pytest used three workers with the committed
+loadgroup scheduler. T-1470 was not in this main pin, and this result does not
+claim validation of its later archive optimization.
+
+A1: the complete run passed all short/zero-write cases using real temporary
+files, both with and without prior records; each failed call attempts one write
+and preserves exactly the accepted bytes.
+
+A2: the complete run passed invalid/stalled progress, write/flush/close error,
+prior-record preservation, damaged-tail refusal, later healthy append and
+Unicode/newline/source round-trip cases. All 20 owned regressions passed through
+the public builder/writer/reader entry points. The historical unchanged strict
+oracle replay above remains separate evidence and was not repeated in a4.
+
+Source and owned-test SHA-256 pins matched before and after the full check:
+`c4578c305293ace186a820a016369f92a533a5083158b73bb7948614df3140c9`
+and `47fe7c57021fe0db5a650547220a0e859a845d011502d182cd5898ba6b9b91e9`,
+respectively. Raw output and command metadata are retained in this attempt's
+ignored `data/event-append-completion-check/a4/check.log` and `result.json`.
+The log SHA-256 is
+`86da7c1ecacfe19683bf8b1c7fe598368b39f2871e421b946c9e23e012e60243`.
+The whole task diff was reviewed against A1/A2; `git diff --check` was clean.
+T-1221 owns subsequent API integration.

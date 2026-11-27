@@ -61,8 +61,11 @@ def test_a1_two_normalized_clusters_and_proposals(tmp_path, catalogue):
     assert [c["count"] for c in clusters] == [3, 2]
     assert [c["normalized_identity"] for c in clusters] == [["group:1"], ["group:2"]]
     proposals = report["content_manager"]["alias_proposals"]
-    assert {key for p in proposals for key in p["target_product_keys"]} == {
-        "group:1", "group:2"}
+    assert {key for p in proposals for key in p["target_product_keys"]} == {"group:1"}
+    # Both МойОфис spellings are already known, while the typo needs review.
+    assert _match("мой офис", _vocabulary(catalogue, "knowledge"))[
+        "target_product_keys"] == ["group:2"]
+    assert all(p["query_term"] not in {"мойофис", "мой офис"} for p in proposals)
     for proposal in proposals:
         assert proposal["status"] == PROPOSAL
         assert proposal["rationale"] and proposal["example_queries"]
@@ -145,10 +148,11 @@ def test_knowledge_alias_resolves_real_product_only(tmp_path, catalogue):
                                                        "target": "group:missing"}]}))
     record(path, "защита рабочих мест")
     report = build_report(path, catalogue, knowledge_dir=knowledge)
-    proposal = report["content_manager"]["alias_proposals"][0]
-    assert proposal["target_product_keys"] == ["group:1"]
-    assert proposal["evidence"][0]["source"] == "https://example.org/source"
-    assert proposal["evidence"][0]["date"] == "2026-11-01"
+    assert report["content_manager"]["alias_proposals"] == []
+    match = _match("защита рабочих мест", _vocabulary(catalogue, knowledge))
+    assert match["target_product_keys"] == ["group:1"]
+    assert match["evidence"][0]["source"] == "https://example.org/source"
+    assert match["evidence"][0]["date"] == "2026-11-01"
 
 
 def test_validation_dedup_and_escaped_untrusted_queries(tmp_path, catalogue):
@@ -248,11 +252,11 @@ def test_a3_committed_family_records_resolve_through_real_cli(tmp_path, family):
     assert set(clusters[0]["normalized_identity"]) == expected
     assert report["content_manager"]["catalogue_gaps"] == []
     proposals = report["content_manager"]["alias_proposals"]
-    assert {p["query_term"] for p in proposals} == set(queries)
-    for proposal in proposals:
-        assert proposal["status"] == PROPOSAL and proposal["rationale"]
-        assert set(proposal["target_product_keys"]) == expected
-    sourced = [proof for proposal in proposals for proof in proposal["evidence"]
+    assert proposals == []
+    vocabulary = _vocabulary(products, "knowledge")
+    matches = [_match(query, vocabulary) for query in queries]
+    assert all(set(match["target_product_keys"]) == expected for match in matches)
+    sourced = [proof for match in matches for proof in match["evidence"]
                if proof.get("to") == target]
     assert sourced
     assert all(proof["scope"] and proof["evidence_status"] and proof["date"]

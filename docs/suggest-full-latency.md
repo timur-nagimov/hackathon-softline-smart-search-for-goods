@@ -44,6 +44,70 @@ All three category probes returned real catalogue categories: `Принтеры 
 Additional probes `Ноутб`, `Антивирусы для`, and `Принтеры` each returned eight products
 and two categories. Payloads were captured after the timed batch.
 
+## API cold startup and first request
+
+The 44.116 s cold component above excludes `load_products`: the product list was
+already loaded, then `clear_cache()` preceded the first `suggest("аст", products)`.
+It covers vocabulary creation (catalogue/vendor/knowledge entries, category membership
+and counts, sorted prefix structures) and the first completion. Load at its start
+was 56.690 / 53.609 / 51.733.
+
+`search.api.create_app` calls `suggest("а", snapshot, knowledge_dir=knowledge)` in
+its lifespan **before yielding**, so this initialization delays startup readiness
+and is absorbed before the first request. A fresh-process full-index TestClient
+probe on the T-1702 merge `75ee7fd5fe0a1b8e0c8f8ef03a882a851eb04f0e`
+verified that actual path without leaving a server running:
+
+- Total lifespan startup: 102.183428 s (includes product loading, index validation,
+  application setup and suggest prewarm).
+- Timed lifespan `suggest("а", ...)`: 84.808510 s.
+- First HTTP `GET /suggest?q=аст`: status 200 with products; its internal
+  suggest call took 0.663292 ms. This is component time, not HTTP roundtrip time.
+
+Load (1/5/15 minutes) was 38.324 / 46.920 / 49.326 before and
+77.838 / 57.880 / 53.309 after. Although this probe started at a lower load,
+load rose during it; the canonical check was concurrent. It is not a controlled
+quiet-machine comparison, and no claim that cold initialization improved is made.
+Startup remains costly and load-sensitive; the required warm p95 passes.
+Raw evidence is retained in `data/suggest-measurement/api-cold.json`.
+
+Reproduce by saving the following as `data/suggest-measurement/api-cold.py` and running
+`uv run --offline --no-sync python data/suggest-measurement/api-cold.py`:
+
+```python
+import json
+import os
+from pathlib import Path
+from time import perf_counter
+
+from fastapi.testclient import TestClient
+
+import search.suggest as module
+from search.api import create_app
+
+original = module.suggest
+calls = []
+def timed(query, *args, **kwargs):
+    start = perf_counter()
+    result = original(query, *args, **kwargs)
+    calls.append({'query': query, 'seconds': perf_counter() - start})
+    return result
+module.suggest = timed
+module.clear_cache()
+load = os.getloadavg()
+start = perf_counter()
+with TestClient(create_app(index_dir='data/full-suggest/index')) as client:
+    startup = perf_counter() - start
+    assert len(calls) == 1 and calls[0]['query'] == 'а'
+    response = client.get('/suggest', params={'q': 'аст'})
+    assert response.status_code == 200 and response.json()['products']
+    result = dict(load_before=load, load_after=os.getloadavg(), startup_seconds=startup,
+                  calls=calls, first_http_payload=response.json())
+Path('data/suggest-measurement/api-cold.json').write_text(
+    json.dumps(result, ensure_ascii=False, indent=2) + '\n')
+print(json.dumps({k:v for k,v in result.items() if k != 'first_http_payload'}, indent=2))
+```
+
 ## Data and build provenance
 
 Downloaded with the fetch command below on 2026-11-27 UTC from the script's default

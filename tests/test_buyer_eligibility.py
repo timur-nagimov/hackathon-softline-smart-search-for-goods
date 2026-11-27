@@ -34,6 +34,7 @@ from search.buyer_eligibility import (
 from search.feed import parse_feed
 from search.models import Product, Variant
 from search.rank import _select_variants, search
+from search.understand import understand
 
 FIXTURE = project_path("tests/fixtures/feed_sample.xml")
 COMMERCIAL_QUERIES = [
@@ -236,6 +237,22 @@ def test_absent_edition_stays_absent(catalogue, query):
     assert data["relevant_count"] == 0
 
 
+@pytest.mark.parametrize("query", ["р7 офис для учебного центра", "р7 офис центра для вуза"])
+def test_unavailable_reduced_reading_keeps_the_original_reading(catalogue, query):
+    """A re-read without buyer words is adopted only when it finds the product.
+
+    'учебный центр' (a training centre) is not an educational institution, so it names
+    no academic buyer; the identity reading then stays exactly as without this helper.
+    """
+    products = catalogue[0]
+    data = search(query, products)
+    original = understand(query, products, project_path("knowledge"))
+    assert data["understanding"]["constraints"]["unavailable_identity"] == (
+        original.constraints["unavailable_identity"]
+    )
+    assert data["relevant_count"] == 0
+
+
 def test_explicit_academic_buyer_orders_a_category(catalogue):
     products = catalogue[0]
     data = search("Кибер Бэкап для школы", products)
@@ -367,6 +384,7 @@ def test_fallback_cards_keep_their_order_and_show_a_restriction(catalogue):
     ("антивирус для образовательных организаций", {ACADEMIC},
      ("для образовательных организаций",), "антивирус"),
     ("лицензия для студентов", {ACADEMIC}, ("для студентов",), "лицензия"),
+    ("офис для учебного заведения", {ACADEMIC}, ("для учебного заведения",), "офис"),
     ("kaspersky для дома", {HOME}, ("для дома",), "kaspersky"),
     ("Microsoft Office для дома и учёбы", {HOME}, ("для дома и учёбы",), "Microsoft Office"),
     ("Microsoft Office для дома и бизнеса", {COMMERCIAL}, ("для дома и бизнеса",),
@@ -395,6 +413,8 @@ def test_buyer_words(query, segments, phrases, residual):
     "Microsoft 365 Business Premium",
     "Microsoft 365 Family",
     "исследование рынка",
+    # A training centre is an organisation, not an educational institution.
+    "р7 офис для учебного центра",
     "",
 ])
 def test_negated_words_and_edition_labels_name_no_buyer(query):

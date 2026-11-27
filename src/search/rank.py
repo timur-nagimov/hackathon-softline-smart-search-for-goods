@@ -581,6 +581,9 @@ def _buyer_reading(
     ):
         return understanding, query
     reduced = understand(buyer.residual, products, knowledge_dir)
+    if reduced.constraints.get("unavailable_identity"):
+        # The product is absent with or without the buyer words: keep the original reading.
+        return understanding, query
     if reduced.entities:
         keys = _resolved_entities(products, reduced.entities)
         candidates = [p for p in products if p.product_key in keys]

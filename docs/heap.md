@@ -23,13 +23,14 @@ An agent `search_catalog` call whose allocations triggered one stalled for
 
 `src/search/api.py` lifespan: after the snapshot is loaded and the suggestion
 vocabulary is warmed (`suggest("а", …)`), it calls `settle_long_lived()` once and then
-serves. On the full feed that single startup collection cost 1,028 ms of CPU and 1,647 ms
-wall at a load average of 25 (`settle_ms` in the measurement report). Every test lifespan
-pays it too. In eight API test files run serially, 153 lifespans spent 8.7 s settling, or
-57 ms each on average, against the 50 s those files took to run. At shutdown it calls
-`release_long_lived()` and `search.suggest.clear_cache()`.
+serves. At shutdown it calls `release_long_lived()` and `search.suggest.clear_cache()`.
 The suggestion cache holds a reference to its snapshot, and this snapshot is being
 discarded; any other live snapshot rebuilds its vocabulary lazily.
+
+Settling costs one full collection at startup. On the full feed it took 1,028 ms of CPU
+and 1,647 ms wall at a load average of 25 (`settle_ms` in the measurement report). Every
+test lifespan pays it too: in eight API test files run serially, 153 lifespans spent 8.7 s
+settling, 57 ms each on average, out of the 50 s those files took.
 
 GC stays enabled with its default thresholds (`gc.get_threshold()` is unchanged;
 there is no `gc.disable()`). Objects allocated after startup, including every request's
@@ -136,16 +137,45 @@ core, not collecting.
 
 ### Why gen2 still runs often: CPython 3.12's heuristic
 
-A separate 12-call census (code `837e7ee`, same data, load average 10–14) records
-`len(gc.get_objects(2))` at each gen2 start. It shows the mechanism:
+A separate 12-call census (code `837e7ee`, same data, load average 10–14) records the
+oldest generation's size, `len(gc.get_objects(2))`, as each full collection starts. It
+shows the mechanism:
 
-| | gen2 per call | objects traversed per gen2 | CPU per gen2 | call CPU |
+| | gen2 per call | gen2 size at start | CPU per gen2 | call CPU |
 |---|---:|---:|---:|---:|
 | before | 0.58 | 2.53–2.78 M | 599–637 ms | 0.60–0.68 s, or 1.30–1.40 s with a gen2 |
 | after | 6.33 | 3–283 k | 0–80 ms | 0.89–1.15 s (first call 0.67 s) |
 
 Total GC CPU in the census fell 13%, from 4,686 to 4,062 ms. At this lower load, the
 average call cost stays about the same, while the slowest call fell from 1.40 to 1.15 s.
+Call CPU here includes the census's own `get_objects` listing. To reproduce it, run this
+with `uv run --offline --no-sync python - before|after`:
+
+```python
+import gc, sys
+from time import thread_time
+from search import heap, project_path
+from search.agent.tools import CatalogTools
+from search.build import load_products
+
+index = project_path("data/full-feed-t1603/.index-gj03lk11")
+tools = CatalogTools(load_products(index), index, project_path("knowledge"))
+call = lambda: tools.search_catalog("антивирус кроме Kaspersky", {"vendors_exclude": ["Kaspersky"]})
+for _ in range(3):
+    call()
+if sys.argv[1] == "after":
+    heap.settle_long_lived()
+full, started = [], {}
+def census(phase, info):
+    if info["generation"] == 2 and phase == "start":
+        started.update(size=len(gc.get_objects(2)), cpu=thread_time())
+    elif info["generation"] == 2:
+        full.append((started["size"], (thread_time() - started["cpu"]) * 1000))
+gc.callbacks.append(census)
+for _ in range(12):
+    call()
+print(len(full) / 12, min(full), max(full))
+```
 
 CPython 3.12 runs a full collection only when the objects promoted since the last one
 exceed a quarter of the oldest generation's size at that collection

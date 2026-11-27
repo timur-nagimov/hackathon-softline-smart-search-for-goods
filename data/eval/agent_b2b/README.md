@@ -49,7 +49,8 @@ contract and its tests, without changing shared application/evaluation code.
   vendor. A match rejects a card globally. `exclude_product_keys` rejects exact identities.
 - `required_product_type`: exact Product.product_type match. `require_complete_server`
   requires a full server (the feed's Rack/microserver categories, not chassis/options).
-- `base_licence_not_add_on`: true rejects selected support-only, training, additional-user,
+- `base_licence_not_add_on`: applies to software cards; it has no effect on hardware.
+  True rejects selected support-only, training, additional-user,
   additional-channel/connection, upgrade-only or other add-on SKUs sold without a base
   entitlement. A valid base renewal is allowed when renewal is requested. Check selected
   SKU name, description and licence parameters, not just the family's display name.
@@ -81,7 +82,8 @@ eligible families in the snapshot. That is a product/catalogue limitation to exp
 
 `manifest.json` freezes the split by ID alone:
 `int(sha256(id UTF-8).hexdigest(), 16) % 100 < 40` selects dev, otherwise test.
-The explicit ID lists are sorted. Hashing does not depend on row ordering or search output.
+The explicit ID lists are sorted: 25 dev and 35 test queries. Hashing does not depend on row
+ordering or search output.
 The manifest records SHA-256 of queries.csv, README.md and catalogue_labels.json. It cannot
 hash itself without a circular definition; its committed Git blob is the manifest's identity.
 

@@ -19,6 +19,7 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import quote, urlsplit
+from urllib.request import urlopen
 
 from playwright.sync_api import sync_playwright
 
@@ -184,8 +185,9 @@ def main():
                 if server.poll() is not None:
                     raise RuntimeError("Demo exited before becoming ready")
                 try:
-                    if page.request.get(base + "/", timeout=1000).status == 200:
-                        break
+                    with urlopen(base + "/", timeout=2) as ready:
+                        if ready.status == 200:
+                            break
                 except Exception:  # noqa: BLE001 - server still starting
                     time.sleep(0.25)
             else:
@@ -297,6 +299,7 @@ def main():
                 return flow
 
             # Landing, responsive layout, keyboard focus and the agent link target.
+            print("browser and demo ready", flush=True)
             page.goto(base, wait_until="networkidle")
             link = page.get_by_role("link", name="Агентский подбор")
             capture(

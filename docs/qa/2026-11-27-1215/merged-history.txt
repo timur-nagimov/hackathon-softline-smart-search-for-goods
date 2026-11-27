@@ -1,3 +1,7 @@
+b196ff8 Merge remote-tracking branch 'origin/main' into agflow/T-1587-e2-demo-check-after-216-tasks
+1ba2691 docs: capture all fixture demo flows and category scope failure
+fdec89a docs: record fixture probes and extend category selection audit
+bdc03d5 docs: prepare T-1587 demo audit and record clean-main setup
 d1918db Merge T-1499: Preserve bounded positive platform evidence from selected SKU text
 49c0120 Merge T-1552: Pin the provider's HTTPS cancellation path with a local TLS test
 804e5c8 Merge T-1522: Demo check after 185 tasks

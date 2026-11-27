@@ -110,8 +110,9 @@ def test_a2_unavailable_release_or_edition_is_not_an_application(entry, query):
         assert all(not c["relevant"] for c in response["results"])
 
 
-def test_a2_native_identity_purchase_and_exclusion(entry):
-    response = entry("Microsoft Office Word 2019 на 2 года кроме Microsoft Office Excel 2021")
+@pytest.mark.parametrize("marker", ["кроме", "без"])
+def test_a2_native_identity_purchase_and_exclusion(entry, marker):
+    response = entry(f"Microsoft Office Word 2019 на 2 года {marker} Microsoft Office Excel 2021")
     parsed = response["understanding"]
     assert parsed["constraints"]["year"] == 2019
     assert parsed["constraints"]["duration_months"] == 24
@@ -123,6 +124,45 @@ def test_a2_native_identity_purchase_and_exclusion(entry):
         assert card["product_key"] == "group:162037"
         assert card["constraint_status"] == {"year": "match", "duration_months": "unknown"}
         assert all(c["product_key"] != "group:162090" for c in response["results"])
+
+
+@pytest.mark.parametrize(("query", "key"), [
+    ("Microsoft Excel 2019", "group:162090"),
+    ("Microsoft Word 2019", "group:162037"),
+    ("Microsoft Outlook 2019", "group:162110"),
+])
+def test_a2_native_source_application_names(entry, query, key):
+    response = entry(query)
+    parsed = response["understanding"]
+    assert parsed["constraints"] == {"year": 2019}
+    assert {e.get("product_key") for e in parsed["entities"]} == {key}
+    if "results" in response:
+        assert response["results"][0]["product_key"] == key
+        assert response["results"][0]["constraint_status"]["year"] == "match"
+
+
+def test_a2_synthetic_native_version_term_and_exact_identity_priority(tmp_path):
+    products = [
+        Product("synthetic:exact", "Neubla Ledger 2025", variants=[Variant(
+            "historical", "Neubla Ledger 2017 версия 5.1 (лицензия)",
+            "https://example.test/historical", params=[
+                {"name": "Срок действия", "value": "24 месяца", "unit": None},
+            ],
+        )]),
+        Product("synthetic:fuzzy", "Nebula Ledger 2017", variants=[Variant(
+            "fuzzy", "Nebula Ledger 2017 версия 9.2", "https://example.test/fuzzy",
+        )]),
+    ]
+    query = "Neubla Ledger 2017 версия 5.1 на 2 года"
+    parsed = understand(query, products, tmp_path)
+    assert parsed.constraints == {"year": 2017, "version": "5.1", "duration_months": 24}
+    assert parsed.entities[0]["product_key"] == "synthetic:exact"
+    card = search(query, products, knowledge_dir=tmp_path)["results"][0]
+    assert card["product_key"] == "synthetic:exact"
+    assert card["selected_sku"] == "historical"
+    assert card["constraint_status"] == {
+        "year": "match", "version": "match", "duration_months": "match",
+    }
 
 
 def test_a2_synthetic_neutral_complete_sku_identity_and_no_compatibility_leak(tmp_path):
@@ -142,3 +182,9 @@ def test_a2_synthetic_neutral_complete_sku_identity_and_no_compatibility_leak(tm
     assert card["constraint_status"] == {"year": "match", "duration_months": "unknown"}
     for query in ("Nebula Ledger 2018", "Nebula Ledger 2016", "Nebula Ledger Galactic 2017"):
         assert not understand(query, products, tmp_path).entities
+
+
+def test_a2_frozen_source_bytes_are_unchanged():
+    manifest = json.loads(project_path("data/eval/sku_constraints_manifest.json").read_text())
+    for name, expected in manifest["frozen_product_corpora"].items():
+        assert hashlib.sha256(project_path(name).read_bytes()).hexdigest() == expected

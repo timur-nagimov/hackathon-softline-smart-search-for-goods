@@ -291,6 +291,29 @@ def _display_identity(text: str) -> str:
     )
 
 
+def _sourced_year_identity(product: Product, query: str, year: int) -> dict | None:
+    """A complete primary SKU title can retain a historical group identity.
+
+    Group display names can name a later release. Neither a support mention nor
+    a number in licensing/compatibility prose proves the requested identity.
+    """
+    identity = _identity(_display_identity(query))
+    if set(re.findall(r"(?<![\w.])20\d{2}(?![\w.])", query)) != {str(year)}:
+        return None
+    if not identity or not set(identity.split()) <= set(
+        _identity(_display_identity(product.name)).split()
+    ):
+        return None
+    for variant in product.variants:
+        primary = re.split(r"[（(]", variant.name, maxsplit=1)[0].strip()
+        if (
+            set(re.findall(r"(?<![\w.])20\d{2}(?![\w.])", normalize(primary))) == {str(year)}
+            and _identity(_display_identity(primary)) == identity
+        ):
+            return {"sku": variant.sku, "name": primary, "source": "каталог"}
+    return None
+
+
 def _family_suffix(text: str, source: str) -> tuple[str, str] | None:
     """Locate a whole family prefix, including separator/transliteration/typo repair."""
     words = _display_identity(_purchase_text(text)).split()
@@ -459,11 +482,14 @@ def _qualified_families(
     if any(
         row is None
         and label in {"exact", "normalization"}
-        and _identity(_display_identity(entities[0]["name"])) == _identity(_display_identity(query))
-        and (
-            not constraints.get("year")
-            or str(constraints["year"]) in normalize(entities[0]["name"]).split()
-        )
+        and (entities[0].get("identity_sku") or (
+            _identity(_display_identity(entities[0]["name"]))
+            == _identity(_display_identity(query))
+            and (
+                not constraints.get("year")
+                or str(constraints["year"]) in normalize(entities[0]["name"]).split()
+            )
+        ))
         for _, _, label, entities, row in candidates
         if entities[0]["kind"] == "product"
     ):
@@ -1264,7 +1290,12 @@ def _understand(
         # with purchase qualifiers. Other products still match platform-free text,
         # so an OS requirement does not become a request for the OS itself.
         product_text = normalized if _entity_text(phrase) != phrase else entity_text
-        if match := _match(product_text, phrase):
+        year_identity = (
+            _sourced_year_identity(product, product_text, result.constraints["year"])
+            if result.constraints.get("year") else None
+        )
+        match = (100, "exact") if year_identity else _match(product_text, phrase)
+        if match:
             score, label = match
             if label == "layout" and not allow_layout:
                 continue
@@ -1280,7 +1311,10 @@ def _understand(
                             "kind": "product",
                             "product_key": product.product_key,
                             "name": product.name,
-                            "matched": phrase,
+                            "matched": (
+                                normalize(year_identity["name"]) if year_identity else phrase
+                            ),
+                            **({"identity_sku": year_identity} if year_identity else {}),
                         }
                     ],
                     None,

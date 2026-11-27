@@ -138,6 +138,28 @@ used; no helper overlay or package-path injection remains. All current owned
 changes were reviewed against the amended contract. No code, fixtures or source
 hashes changed after this passing run; only these validation notes were added.
 
+## Runner timeout and retry
+
+Submission `S-1440` was refused solely because the runner's complete check hit
+its 600-second limit at approximately 64%; no assertion failure was reported.
+The local 6,914-test passing result above remains a completed run, distinct
+from that incomplete runner check.
+
+The runner merged newer main as `287ac80`. On that tree all six prescribed
+A1/A2 acceptance files pass **382 tests** in 32.70 seconds, and the package-path
+injection scan passes. Main `d8244eb` was subsequently merged as `6a617dd`,
+including the accepted archive-fixture isolation and hardware-family helper.
+The task-owned implementation and original runtime assertions are unchanged
+during these merges. No check/test infrastructure was edited for this task.
+
+The merged tree at `6a617dd` then completed `bash scripts/check.sh` locally:
+**Ruff PASS; 7,265 tests passed; three existing Starlette warnings; exit 0;
+872.81 seconds (14 minutes 32 seconds).** This covers A1/A2 alongside the newer
+main tests. The log is `data/krome-exclusion-check/retry-project-check.log`.
+There were no task source or assertion changes during this run; only the
+validation notes changed. The timeout-only refusal is retried once under the
+standing runner policy; a second timeout is owned by T-1530 check performance.
+
 ## Historical bounded checkpoint
 
 Interface: `understand`, `is_excluded` and `positive_query` keep their signatures.

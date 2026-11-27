@@ -63,8 +63,14 @@ def test_search_office_excludes_specialist_apps(office_catalog, query):
         for c in alternatives
     )
     if query == "офис":
-        assert OFFICE_TARGETS <= {c["product_key"] for c in alternatives}
-        assert all(c["evidence_status"] == "functional_alternative" for c in alternatives[:2])
+        # Home suites rank after business licences (SPEC §0), so a sourced alternative
+        # can already be a relevant result; recommend never repeats a shown product.
+        shown = {c["product_key"] for c in response.json()["results"] if c["relevant"]}
+        functional = [c for c in alternatives if c["evidence_status"] == "functional_alternative"]
+        assert OFFICE_TARGETS <= shown | {c["product_key"] for c in functional}
+        assert not shown & {c["product_key"] for c in alternatives}
+        # Sourced functional alternatives precede catalogue-category neighbours.
+        assert functional and alternatives[:len(functional)] == functional
     assert office_catalog == before
 
 

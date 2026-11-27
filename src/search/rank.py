@@ -13,6 +13,7 @@ from pathlib import Path
 from search.knowledge import evidence, load_knowledge
 from search.models import Product, Variant
 from search.normalize import compact, lemmas, normalize
+from search.platform_evidence import platform_status
 from search.understand import is_excluded, positive_query, understand
 
 _POPULAR = "Популярное в категории"
@@ -266,7 +267,6 @@ def _constraint_status(variant: Variant, constraints: dict) -> dict[str, str]:
         if "version" in constraints or "year" in constraints
         else ""
     )
-    text = normalize(" ".join([variant.name, variant.description]))
     for key, requested in constraints.items():
         if key in {"unavailable_identity", "excluded_entities"}:
             continue
@@ -325,22 +325,15 @@ def _constraint_status(variant: Variant, constraints: dict) -> dict[str, str]:
                     else "conflict"
                 )
         elif key == "os":
-            values = _values(variant, r"операцион|совместим.*(?:ос|систем)|платформ") or text
-            platforms = {
-                "Astra Linux": r"astra|астра",
-                "Linux": r"linux|линукс|astra|астра",
-                "Windows": r"windows|винд",
-                "macOS": r"macos|mac os",
-                "Android": r"android|андроид",
-                "РЕД ОС": r"ред ос",
-            }
-            known = [os for os, pattern in platforms.items() if re.search(pattern, values)]
-            if not known:
-                # A platform field may describe architecture (x86-64), not OS.
-                # It must not suppress an explicit OS in the SKU's own text.
-                known = [os for os, pattern in platforms.items() if re.search(pattern, text)]
-            if known:
-                verdict = "match" if all(os in known for os in requested) else "conflict"
+            # Keep clause punctuation and repeated source fields for polarity.
+            fields = [
+                p["value"]
+                for p in variant.params
+                if re.search(r"операцион|совместим.*(?:ос|систем)|платформ", normalize(p["name"]))
+            ]
+            verdict = platform_status(
+                requested, fields, fallback_text=variant.name + "\n" + variant.description
+            )
         status[key] = verdict
     return status
 

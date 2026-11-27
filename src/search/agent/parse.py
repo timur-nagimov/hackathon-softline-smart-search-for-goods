@@ -44,6 +44,8 @@ from math import isfinite
 from pathlib import Path
 from typing import Any
 
+from rapidfuzz import fuzz, process
+
 from search import project_path
 from search.agent.contracts import (
     LICENSE_TYPES,
@@ -59,7 +61,7 @@ from search.agent.llm import OpenAICompatibleProvider, ReplayProvider
 from search.agent_vocabulary import build_vocabulary, prompt_text
 from search.feed import normalize_vendor
 from search.models import Product, QueryUnderstanding
-from search.normalize import compact, normalize
+from search.normalize import compact, lemma, normalize, transliterate
 from search.understand import _STOP, _entity_text, _identity, positive_query, understand
 
 # The provider enforces timeout_s itself; this grace only bounds a provider that does not.
@@ -115,6 +117,20 @@ _BUDGET = re.compile(
 # A lower bound is not a budget: 'от 50 000 руб', 'дороже 1000 р'.
 _LOWER_BOUND = re.compile(r"\b(?:от|дороже|больше|свыше|from|over|above)\s*$", re.IGNORECASE)
 _WORD = re.compile(r"[^\W\d_]{4,}")
+_NEED = re.compile(
+    r"\b(?:нужн\w*|нужен|защитить|защищ\w*|подобра\w*|обеспеч\w*|перевести|"
+    r"рабоч(?:ее|ие|их|его)\s+мест\w*|need|protect|choose)\b", re.I,
+)
+# Renewing, replacing or buying a named product: the query is about that product.
+_PRODUCT_ACTION = re.compile(
+    r"(?:замен\w*|заменить|аналог\w*|альтернатив\w*|вместо|друго\w+|продл\w*|"
+    r"нов\w+\s+лицензи\w*|купить|что\s+купить)", re.I,
+)
+_DOMAIN = re.compile(
+    r"\b(?:пк|компьютер\w*|устройств\w*|рабоч\w*\s+(?:станци\w*|мест\w*)|"
+    r"лицензи\w*|софт|программ\w*|оборудован\w*|ос|pcs?|computers?|software|hardware)\b",
+    re.I,
+)
 
 _SYSTEM_PROMPT = """\
 Ты разбираешь поисковые запросы интернет-магазина Softline (store.softline.ru): лицензии ПО, \
@@ -232,6 +248,14 @@ class _Catalogue:
                 if actual and (key := compact(spelling)):
                     known = self.vendor_names.setdefault(key, [])
                     known += [vendor for vendor in actual if vendor not in known]
+        # Punctuation is often omitted in a brand written in the product title
+        # (Dr.Web -> drweb), even when the vendor's legal name uses another script.
+        for name, vendor, *_ in projection:
+            prefix = name.split()[0] if name.split() else ""
+            if vendor and "." in prefix and len(compact(prefix)) >= 4:
+                known = self.vendor_names.setdefault(compact(prefix), [])
+                if vendor not in known:
+                    known.append(vendor)
         # Word stems of names, vendors and categories: is a query word in the catalogue?
         self.stems = frozenset(
             _stems("\n".join(f"{row[0]} {row[1]} {' '.join(row[4])}" for row in projection))
@@ -479,10 +503,31 @@ def _response_key(
 
 
 def _stems(text: str) -> set[str]:
-    return {word[:6] for word in _WORD.findall(text.casefold())}
+    # Whole lemmas avoid accidental prefix collisions (рецепт / рецептор).
+    return {lemma(word) for word in _WORD.findall(text.casefold())}
 
 
 _GENERIC_STEMS = frozenset(_stems(" ".join(_STOP | _FILLER)))
+
+
+def _brand_vendors(residual: str, catalogue: _Catalogue) -> list[str]:
+    """Resolve a whole brand, with the core understanding's typo threshold.
+
+    Never repair a substring in a longer need or invent a vendor absent from this
+    catalogue. Ambiguous best spellings are left unresolved.
+    """
+    spellings: dict[str, set[str]] = {}
+    for name, vendors in catalogue.vendor_names.items():
+        spellings.setdefault(compact(transliterate(name)), set()).update(vendors)
+    key = compact(transliterate(residual))
+    if key in spellings:
+        return sorted(spellings[key])
+    if len(key) < 5:
+        return []
+    matches = process.extract(key, spellings.keys(), scorer=fuzz.ratio, score_cutoff=84, limit=2)
+    if not matches or (len(matches) > 1 and matches[0][1] - matches[1][1] <= 3):
+        return []
+    return sorted(spellings[matches[0][0]])
 
 
 def _budget(text: str) -> tuple[int | None, str]:
@@ -622,15 +667,26 @@ def _rules_record(
     elif primary and primary["kind"] == "category":
         # understand() calls a software category with seats or devices a task.
         counted = constraints["users"] or constraints["devices"]
-        intent = "task" if understanding.intent == "task" and counted else "category"
+        intent = "task" if (understanding.intent == "task" and counted) or _NEED.search(
+            positive
+        ) else "category"
         kind = _KINDS.get(primary.get("product_type") or "")
         slug = primary.get("semantic_category") or primary.get("name") or ""
         category = _CATEGORY_LABELS.get(slug, slug.replace("-", " ") or None)
         vendors = [e["vendor"] for e in entities if e["kind"] == "category" and e.get("vendor")]
-    elif residual and (vendors := catalogue().vendor_names.get(residual, [])):
+    elif (
+        primary is None
+        and understanding.constraints.get("unavailable_identity")
+        and _PRODUCT_ACTION.search(positive)
+    ):
+        # A known family with an edition or version the catalogue lacks, to renew or replace.
+        intent = "product"
+    elif residual and (vendors := _brand_vendors(residual, catalogue())):
         # A vocabulary brand label ('Kaspersky') names its catalogue vendor.
         intent = "product"
-    elif any(value is not None for value in constraints.values()) or excluded:
+    elif products and _DOMAIN.search(positive) and (
+        _NEED.search(positive) or any(value is not None for value in constraints.values())
+    ):
         intent, confidence = "task", 0.3
     elif words and words & catalogue().stems:
         # Words the catalogue uses but the rules cannot resolve: a need, not nonsense.

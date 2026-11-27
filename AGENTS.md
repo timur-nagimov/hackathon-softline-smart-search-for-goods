@@ -14,6 +14,21 @@ Python 3, managed with uv (pyproject.toml); tests with pytest; ruff when configu
 - `scripts/`: the three commands below. `docs/`: notes, and the spec's originals in `docs/spec/`.
 - `src/search/models.py` and `docs/architecture.md` fix shared data and feature contracts. Read
   them before implementing a feature; coordinate interface changes with the shared-files owner.
+- `src/search/agent/` holds the agent layer: parse, tools, verify, clarify, bundle, profiles,
+  loop, business, LLM provider and telemetry. The rules pipeline remains the fast path and fallback.
+  See [agent architecture](docs/agent-architecture.md) for module responsibilities; task `ownedPaths`
+  determine who may edit each module. `src/search/agent/contracts.py` fixes the shared task-record,
+  provider, tool, result and trace interfaces. Read it before implementing an agent module and
+  coordinate interface changes with its assigned owner.
+- Configure the LLM provider through `SEARCH_LLM_*` environment variables; credentials such as
+  `SEARCH_LLM_API_KEY` belong only in the environment, never in committed files or recordings.
+  See [LLM provider settings](docs/agent-llm.md) (T-1450) for exact supported settings.
+  Without a key, or on provider timeout/error, search falls back to rules and works offline (AC-13).
+  Tests use fake/replay providers without live keys or external network calls.
+- `knowledge/agent_replay/` holds LLM responses for deterministic offline tests and demos.
+  Commit only non-sensitive, deliberately authored demo/test recordings; never arbitrary customer
+  queries, credentials or tokens. Review the recorded requests and responses before committing.
+  Record explicitly during preparation, never during `scripts/check.sh`.
 - `search.project_path()` resolves default data, knowledge and web assets from the checkout,
   independently of cwd. `SEARCH_PROJECT_ROOT` can override that root for a deployed wheel.
 - Raw files and generated caches under `data/` are ignored; `data/eval/` remains versioned.

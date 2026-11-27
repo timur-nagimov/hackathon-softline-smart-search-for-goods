@@ -8,12 +8,18 @@ most two sequential LLM calls (parse and judge). When the judge rejects the name
 a further round finds its analogs with the rules only; the judge's rejections stand. Every
 LLM result the provider returns is counted once, so the trace's tokens and roubles are the
 request's own.
+
+By default a wall budget bounds the request: what starts late is skipped and an LLM call
+gets only what is left of it. The deterministic mode, for recording and replaying demo
+answers, has no budget: the same query, catalogue and provider answers always lead to the
+same sequence of LLM prompts, however long each call takes. Latency is measured either way.
 """
 
 import os
 import re
 import threading
 from collections.abc import Iterable, Mapping, Sequence
+from math import inf
 from pathlib import Path
 from time import perf_counter
 from typing import Any
@@ -49,6 +55,10 @@ _FINISH_RESERVE_S = 0.25
 _ROUND_MIN_S = 0.3
 # The provider enforces its timeout itself; this grace only bounds one that does not.
 _GRACE_S = 0.1
+# Deterministic mode: every LLM call gets this timeout, however long the request has run.
+# The provider's own configured timeout is the one that normally binds; this only bounds a
+# provider without one.
+DETERMINISTIC_TIMEOUT_S = 120.0
 _SEARCH_LIMIT = 12
 _COMPARE_LIMIT = 4
 _SKU_LIMIT = 12
@@ -75,15 +85,18 @@ class _Meter:
     less than ``min_s`` left is not started. Results that arrive after ``close`` (from an
     abandoned call) belong to no trace and are not counted. The wrapped provider's cache
     identity is forwarded, so parse answers cached for it are reused through this wrapper.
+    With ``wait_s`` (deterministic mode) neither the deadline nor the caller's timeout
+    applies: every call gets ``wait_s``, until the wrapper is stopped.
     """
 
-    def __init__(self, inner: Provider, deadline: float):
+    def __init__(self, inner: Provider, deadline: float, *, wait_s: float | None = None):
         self.inner = inner
         self.name = getattr(inner, "name", "provider")
         self.model = getattr(inner, "model", "")
         # None (e.g. a recording replay provider) opts this wrapper out of the cache too.
         self.cache_identity = provider_identity(inner)
         self.deadline = deadline
+        self.wait_s = wait_s
         self.min_s = 0.0
         self.phase = "parse"
         self._lock = threading.Lock()
@@ -95,10 +108,13 @@ class _Meter:
         self, *, system: str, user: str, schema: dict[str, Any], timeout_s: float
     ) -> LLMResult:
         phase = self.phase
-        timeout = min(float(timeout_s), self.deadline - perf_counter())
-        if timeout <= 0 or timeout < self.min_s:
-            self._fail(phase, "не осталось времени в бюджете запроса, LLM не вызывалась")
-            raise LLMError("no wall budget left for an LLM call")
+        if self.wait_s is not None:
+            timeout = self.wait_s
+        else:
+            timeout = min(float(timeout_s), self.deadline - perf_counter())
+            if timeout <= 0 or timeout < self.min_s:
+                self._fail(phase, "не осталось времени в бюджете запроса, LLM не вызывалась")
+                raise LLMError("no wall budget left for an LLM call")
         outcome: dict[str, Any] = {}
 
         def run() -> None:
@@ -260,6 +276,7 @@ class _Run:
         self._excluded: dict[str, bool] = {}
 
     def left(self) -> float:
+        # Infinite in deterministic mode: every check of the time left passes.
         return self.deadline - perf_counter()
 
     def can_start(self, what: str) -> bool:
@@ -785,6 +802,7 @@ def agent_search(
     profile: str | None = None,
     answers: Mapping[str, Any] | None = None,
     max_rounds: int = 3,
+    deterministic: bool = False,
 ) -> AgentResult:
     """Answer ``query`` with at most 4 verified cards, a kit for tasks and the full trace.
 
@@ -792,23 +810,41 @@ def agent_search(
     query wins over it. ``answers`` are the replies to this interaction's clarifying
     questions (one batch): when given, no further question is asked; when None, task and
     category queries return up to 2 questions alongside a best-effort result. Unknown
-    profiles, invalid answers and ``max_rounds`` < 1 raise ValueError. Provider failures,
-    timeouts and the wall budget never raise: the rules and deterministic checks answer.
+    profiles, invalid answers, ``max_rounds`` < 1 and a non-bool ``deterministic`` raise
+    ValueError. Provider failures, timeouts and the wall budget never raise: the rules and
+    deterministic checks answer.
+
+    ``deterministic`` turns the wall budget off, for recording and replaying answers: no
+    round, search, SKU selection, kit or LLM call is skipped or cut short for lack of time,
+    and every LLM call waits up to DETERMINISTIC_TIMEOUT_S, so the provider's own timeout
+    is the one that binds. Only the provider's answers, and its failures, decide the prompts
+    that follow. The trace still measures the latency.
     """
     started = perf_counter()
-    deadline = started + WALL_BUDGET_S
     if isinstance(max_rounds, bool) or not isinstance(max_rounds, int) or max_rounds < 1:
         raise ValueError(f"max_rounds must be a positive integer: {max_rounds!r}")
+    if not isinstance(deterministic, bool):
+        raise ValueError(f"deterministic must be True or False: {deterministic!r}")
+    # Without a deadline no decision below depends on the time left.
+    deadline = inf if deterministic else started + WALL_BUDGET_S
     profiles = load_profiles()
     if profile is not None and profile not in profiles:
         raise ValueError(f"unknown synthetic profile: {profile!r}")
     products = list(products)
-    meter = _Meter(provider, deadline - _ROUND_MIN_S) if provider is not None else None
+    wait_s = DETERMINISTIC_TIMEOUT_S if deterministic else None
+    meter = None
+    if provider is not None:
+        meter = _Meter(provider, deadline - _ROUND_MIN_S, wait_s=wait_s)
     record, meta = parse_task(
-        query, products, knowledge_dir, provider=meter, timeout_s=PARSE_TIMEOUT_S
+        query, products, knowledge_dir, provider=meter, timeout_s=wait_s or PARSE_TIMEOUT_S
     )
     fast_path = bool(meta["fast_path"])
     notes: list[str] = []
+    if deterministic:
+        notes.append(
+            "Детерминированный режим записи и повтора: бюджет времени запроса не действует, "
+            "ни раунд, ни LLM-вызов не зависят от времени; задержка измерена."
+        )
     if fast_path:
         notes.append("Быстрый путь: правила уверенно узнали товар, LLM не вызывалась.")
     notes += [str(note) for note in meta["notes"]]
@@ -849,7 +885,7 @@ def agent_search(
                 exact = set(run.exact())
                 vetoes = run.judge(meter, max_exact=_max_exact(run))
                 # The judge is the last LLM call: what follows uses the rules only.
-                meter.phase, meter.deadline = "closed", perf_counter()
+                meter.phase, meter.deadline, meter.wait_s = "closed", perf_counter(), None
                 lost = exact & {rejection.product_key for rejection in vetoes}
                 emptied = vetoes and not run.cards
                 if record.intent == "product" and not run.exact() and (lost or emptied):

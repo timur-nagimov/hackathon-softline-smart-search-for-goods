@@ -226,3 +226,20 @@ def test_measurement_cli_on_a_built_fixture_index(tmp_path):
     assert report["filters"] == {"vendors_exclude": ["Kaspersky"]}
     assert report["products"] == len(parse_feed(project_path(FIXTURE)))
     assert report["gc_enabled"] and len(report["load_average_before"]) == 3
+
+
+def test_a1_record_names_verified_feed_runnable_commands_and_follow_up():
+    record = project_path("docs/heap.md").read_text(encoding="utf-8")
+    handoff = project_path("docs/data-handoff.md").read_text(encoding="utf-8")
+    sha = "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+    assert sha in handoff and sha in record
+    commands = [
+        line.split("python -m search.heap", 1)[1].split()
+        for line in record.splitlines() if line.startswith("uv run") and "search.heap" in line
+    ]
+    assert len(commands) == 2
+    parsed = [heap._parser().parse_args(command) for command in commands]
+    assert [args.settle for args in parsed] == [False, True]
+    assert all(args.calls == 30 and args.query == "антивирус кроме Kaspersky" for args in parsed)
+    for heading in ("CPU ms", "wall ms", "p50", "p95", "max", "T-1631"):
+        assert heading in record

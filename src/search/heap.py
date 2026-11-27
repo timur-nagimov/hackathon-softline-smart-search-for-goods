@@ -141,11 +141,7 @@ def measure_search_catalog(tools, query, filters, *, calls=30, warm=3, settle=Tr
     }
 
 
-def main(argv: list[str] | None = None) -> None:
-    from search import project_path
-    from search.agent.tools import CatalogTools
-    from search.build import load_products
-
+def _parser() -> ArgumentParser:
     parser = ArgumentParser(description="Measure warm agent catalogue calls and GC pauses.")
     parser.add_argument("--index", required=True, help="Index directory or products.json")
     parser.add_argument("--knowledge", default="knowledge")
@@ -156,7 +152,15 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--warm", type=int, default=3)
     parser.add_argument("--no-settle", dest="settle", action="store_false",
                         help="Measure without settle_long_lived() (the 'before' state)")
-    args = parser.parse_args(argv)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> None:
+    from search import project_path
+    from search.agent.tools import CatalogTools
+    from search.build import load_products
+
+    args = _parser().parse_args(argv)
     path = project_path(args.index)
     products = load_products(path)
     index = (path if path.is_dir() else path.parent).resolve()

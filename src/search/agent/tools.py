@@ -66,7 +66,8 @@ _CAPABILITY = {
     ),
 }
 _UNSUPPORTED = re.compile(
-    r"\b(?:без|нет|не|отсутств\w*|no|not|without|unsupported|false|disabled"
+    r"\b(?:без|нет|не|отсутств\w*|недоступн\w*|отключ[её]н\w*|отключ\w*|выключен\w*|неактивн\w*"
+    r"|нельзя|запрещ\w*|no|not|without|unsupported|unavailable|inactive|off|false|disabled|deny|denied"
     r"|интеграци\w*|integration|коннектор\w*|connector|экспорт\w*|импорт\w*"
     r"|справк\w*|поддержк[иа]\s+производителя|доступ\s+к|справочн\w*|ссылк\w*|help|faq)\b",
     re.I,

@@ -91,6 +91,10 @@ def test_an_alternative_quotes_its_own_catalogue_evidence(source, text):
     {"description": "Без встроенной wiki"},
     {"params": [{"name": "База знаний", "value": "Нет", "unit": None}]},
     {"description": "Справка для пользователя: https://example.test/wiki"},
+    {"description": "База знаний: недоступна"},
+    {"description": "Wiki: отключено"},
+    {"params": [{"name": "База знаний", "value": "отключена", "unit": None}]},
+    {"description": "Knowledge base: unavailable"},
 ])
 def test_explicitly_unavailable_function_is_not_evidence(fields):
     product = synthetic_editor(**fields)

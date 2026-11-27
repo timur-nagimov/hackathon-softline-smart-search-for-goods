@@ -59,3 +59,60 @@ unknown; this helper does not claim complete interpretation of arbitrary terms.
 
 Validation: `uv run --offline --no-sync pytest -q tests/test_duration_evidence.py`.
 All cases are explicitly synthetic source assertions, not claims about feed rows.
+
+## Author validation, 2026-11-27
+
+Recovered clean HEAD `5dea0b6533c7d13aa3b7f277f94277c959fdbb1e` contains
+implementation `bd66eb079040305592bf6fdfea7eba1ff9a9b78f`. Normal merge of approved
+main `b48db3049e34558dcd76aeeca7901a9d6ebcee9e` produced frozen validation HEAD
+`9cb625e5226d3d521b15e1a1e740cbec74da2e20`. Source/test bytes remained unchanged:
+
+| Recovered file | SHA-256 |
+| --- | --- |
+| `src/search/duration_evidence.py` | `de55d1e96df40e0babd6378d686f8ca7a9717de84e4c19ed910d02c8c9788710` |
+| `tests/test_duration_evidence.py` | `746084db041063ad8da599aeb5bd881702173caf89ee4ba2f7059a5452b35b1c` |
+| This document before validation evidence | `af9296f31fe1031fa4f7db674accae23f0920b8808898706aefc39cb181706e9` |
+
+The prior 123 focused tests and scoped Ruff pass were preserved without repeating
+them. After lead predecessor clearance (#4704), the actual R1002 host
+`10.211.59.139-vpn.dhcp.yndx.net`, checkout `T-1414-e2-a2`, existing Python 3.14.7
+and uv 0.13.10 ran **one unfiltered `bash scripts/check.sh`**. Own ALL-host numeric
+PID preflight at 03:12:08.834284Z found runner root 27403, no heavy job and
+631,488,512 bytes in the deduplicated runner tree. The exact 4,842-byte T-1427
+guard (hash below) repeated preflight, froze HEAD and all 1,637 tracked files,
+and enforced 7,000,000,000-byte job / 8,000,000,000-byte runner-union thresholds.
+
+Ruff passed; **5,392 tests passed**, including all duration regressions, with one
+existing Starlette/httpx deprecation warning, in 570.22 seconds. Guard exit was 0,
+wall time 582.803449 seconds, from 03:12:23.607279Z to 03:22:06.411268Z.
+All tracked hashes and HEAD were equal before/after. Independent ALL-host numeric
+process verification at 03:22:11.667366Z found all 174 observed job PIDs and their
+descendants, job PGID 16946, and guard PID/PGID 16942 absent.
+
+Configured polling was 0.5 seconds across 1,064 snapshots. Actual gap minimum /
+median / p95 / p99 / maximum were 0.533973 / 0.545123 / 0.549701 / 0.591563 /
+2.290713 seconds; one gap exceeded one second. Sampled peaks were 5,727,125,504
+job bytes and 6,371,278,848 runner-union bytes. These are sampled observations,
+not continuous memory bounds; no guard stop or retry occurred.
+
+Complete local evidence remains under ignored owned `data/duration-evidence-check/`:
+
+| Evidence path relative to that directory | SHA-256 |
+| --- | --- |
+| `guard.py` | `2485ada3ab865a9f6803cf28e75bb925b8b1cfe1b90ed6ecc906fd07fad80ded` |
+| `preflight-all.json` | `3e862b019546c2a8d5159879daeb8072644636b87ad7975c95728e94afe61bd4` |
+| `canonical/preflight.json` | `db778296f6567ae649d14fb4ece19d7a4b298171a7c5346ebd23bcc2c85f74a2` |
+| `canonical/check.log` | `a8b74a382075ff8f7314421c6a2b43a7aea8033e6f2bb1221e26f7bc0eef65f9` |
+| `canonical/memory.jsonl` | `7cc56ddacce77efb6a3e02228aaa13d0fbf96493e32ad357e7c97335a873f8c7` |
+| `canonical/frozen-before.json` and `frozen-after.json` | `a620fecd74c0a34cba425e7ada5e45f6db452be1200362b54a0d51b7655189f3` |
+| `canonical/result.json` | `e88a51ee0d41f6e5115330de338bbfbb3dc8d292c4d3ccf585d4216137c44ff0` |
+| `canonical/cleanup.json` | `dff98e75569150eaa97b0cdad8cd786ed074a2d1baccbf09d0573d0116e179eb` |
+| `cleanup-final.json` | `efee34b2d75f9c8448c537d48d449a1ee7e3dff1d29408ae9fe5f227de532490` |
+
+A1 is covered by compact RU/EN exclusions, repeated/title vetoes and ordinary
+integer month/year controls. A2 is covered by repeated-field order/nonmutation,
+unknown/fractional/compound forms, perpetual negation, quantifiers and title
+fallback. These establish helper behavior only. T-1415 still owns integration and
+actual selected-SKU/API evidence. Publication remains held for actual Claude
+T-1429/account review, this task's actual other-vendor review and a new native
+validation placement; this author pass does not authorize submission.

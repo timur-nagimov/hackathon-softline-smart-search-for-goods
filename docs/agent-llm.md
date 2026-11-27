@@ -72,8 +72,10 @@ capacity checks, not a vendor latency or production throughput claim.
 | `SEARCH_LLM_MODEL` | Required model name/URI for `openai` |
 | `SEARCH_LLM_API_KEY` | Required bearer credential for `openai` |
 | `SEARCH_LLM_PROJECT` | Optional `OpenAI-Project` header for `openai`; unset or empty sends none |
+| `SEARCH_LLM_REASONING_EFFORT` | Optional request `reasoning_effort`; set `none` for Qwen3.6 35B with reasoning off; unset/empty omits the key |
 | `SEARCH_LLM_TIMEOUT_S` | Positive seconds, default `3` |
 | `SEARCH_LLM_PRICE_IN_RUB_PER_1K` | Nonnegative input price, default `0` |
+| `SEARCH_LLM_PRICE_CACHED_RUB_PER_1K` | Nonnegative cached input price, defaults to the input price |
 | `SEARCH_LLM_PRICE_OUT_RUB_PER_1K` | Nonnegative output price, default `0` |
 | `SEARCH_LLM_REPLAY_DIR` | Default `knowledge/agent_replay` |
 | `SEARCH_LLM_RECORD` | `1` enables recording; otherwise no writes |
@@ -91,7 +93,30 @@ calls the live provider; only recording mode writes it. Use `replay` to prohibit
 network access completely, including on misses. Relative replay paths resolve
 through `search.project_path`, independently of cwd.
 
+## Qwen3.6 35B (current)
+
+The project owner's selected model is **Qwen3.6 35B in Yandex AI Studio**, with
+reasoning disabled via `SEARCH_LLM_REASONING_EFFORT=none`. This optional setting
+is sent unchanged in both the initial request and any structured-format fallback.
+Without it, the provider leaves the model's reasoning behavior at its default.
+The model and prices are operator configuration; tests make no live calls.
+
+```bash
+export SEARCH_LLM_PROVIDER=openai
+export SEARCH_LLM_URL=https://ai.api.cloud.yandex.net/v1
+export SEARCH_LLM_MODEL='gpt://<folder-id>/qwen3.6-35b-a3b'
+export SEARCH_LLM_PROJECT='<folder-id>'
+export SEARCH_LLM_API_KEY='<yandex-api-key>'
+export SEARCH_LLM_REASONING_EFFORT=none
+```
+
+Set `SEARCH_LLM_PRICE_IN_RUB_PER_1K`, `SEARCH_LLM_PRICE_CACHED_RUB_PER_1K`
+and `SEARCH_LLM_PRICE_OUT_RUB_PER_1K` to the configured model prices. The cached
+price defaults to the input price. The tests use synthetic prices, not tariffs.
+
 ## YandexGPT
+
+This was the previous model; the example and verification notes below are historical.
 
 For Yandex AI Studio's OpenAI-compatible endpoint, replace the placeholders
 with a folder ID and an API key for that folder. An API key created in AI Studio
@@ -198,7 +223,8 @@ export SEARCH_LLM_REPLAY_DIR=knowledge/agent_replay
 The filename is SHA-256 of UTF-8 canonical JSON `{system,user,schema}`:
 keys sorted recursively, Unicode unescaped, separators `,` and `:` without
 whitespace. Each pretty JSON file contains `request` and `response`, the latter
-being the complete `LLMResult` dataclass. Writes use an atomic replacement.
+being the complete `LLMResult` dataclass, including `cached_tokens`. Older files
+without that field load with `cached_tokens=0`. Writes use an atomic replacement.
 Replay validates the request and response before returning `cached=True`.
 A missing or corrupt recording raises `LLMError`. Model, project and credentials
 do not participate in the key; use different directories to isolate model experiments.
@@ -207,13 +233,27 @@ are stored. The `model` field keeps the configured model name, so a Yandex
 recording contains the folder ID from its model URI; review that too. A live result or recording containing the configured credential is
 rejected rather than persisted.
 
-`cost_rub(result, price_in, price_out)` computes input tokens × input price / 1000
-plus output tokens × output price / 1000. Cached results cost zero incremental
-rubles, while preserving original token counts and recorded latency. Prices
+`cost_rub(result, price_in, price_out, price_cached=None)` computes
+`((prompt_tokens - cached_tokens) * price_in + cached_tokens * price_cached
++ completion_tokens * price_out) / 1000`. The cached price defaults to the input
+price. `cached_tokens` comes from `usage.prompt_tokens_details.cached_tokens`,
+defaults to zero if absent, and must be an integer from zero to `prompt_tokens`.
+This provider-side prompt cache discount differs from replay: results marked
+`cached=True` cost zero incremental rubles, while preserving original token
+counts and recorded latency. Prices
 are configuration supplied by the operator, not current tariff claims. A zero
 price means unconfigured accounting, not a claim that the service is free.
 Missing gateway usage counts default to zero. Consumers should count cache hits
 separately from live calls and avoid presenting recorded latency as live latency.
+
+`tests/test_agent_parse_prompt.py record <directory>` uses the configured input,
+output and cached prices for its cost report, including when reporting the saved
+responses at the end of recording. That report estimates the original calls'
+cost, rather than charging a replay again. Historical revision measurements keep
+their original `0.8` input/output price for reproducible published tables.
+The loop's trace aggregation and parse response cache copy usage fields
+explicitly; their owners must propagate `cached_tokens` and pass the cached price
+to `cost_rub` before the trace reports provider-cache discounts.
 
 `FakeProvider` accepts a mapping from exact user text to JSON objects, or a
 callable invoked with `system=`, `user=`, `schema=`. It validates responses,

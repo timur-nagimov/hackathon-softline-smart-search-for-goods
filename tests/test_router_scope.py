@@ -4,6 +4,7 @@ import hashlib
 import json
 from copy import deepcopy
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 import pytest
 
@@ -208,4 +209,170 @@ def test_a2_all_source_rows_and_fixture_remain_unchanged_and_evidence_detached(s
         result["evidence"][0]["value"] = "caller mutation"
         result["exclusions"].append("caller mutation")
         assert router_evidence(product) != result
+    assert [p.to_dict() for p in products] == before
+
+
+def test_a2_all_166_historical_classifications_are_preserved(source_rows):
+    # Explicit source identities, independent of the predicate's implementation.
+    negatives = {
+        "58811", "58812", "58813", "58814", "174128", "174129", "174133", "174134",
+        "463791", "463792", "463793", "463794", "463795", "463898", "463899", "463900",
+        "463901", "463902", "85003", "473262", "473263",
+    }
+    assert len(source_rows) == len({r["sku"] for r in source_rows}) == 166
+    assert len(negatives) == 21
+    assert negatives <= {r["sku"] for r in source_rows}
+    for row in source_rows:
+        result = router_evidence(from_source(row))
+        assert result["complete"] == (row["sku"] not in negatives), (row["sku"], result)
+
+
+# Invented products throughout: these are language boundaries, not catalogue evidence.
+DESCRIPTIVE_ROUTERS = [
+    "Wi-Fi роутер НовыйВендор AX910 с поддержкой Wi-Fi6",
+    "Маршрутизатор НовыйВендор R920 с поддержкой Wi-Fi 6E для дома",
+    "Роутер НовыйВендор R930 для дома (антенны 4 шт)",
+    "Wi-Fi роутер НовыйВендор R940 (комплект 3 шт)",
+    "Маршрутизатор НовыйВендор R950 (3 внешние антенны)",
+    "NovelMaker R960 Router with Wi-Fi 7 support for home use",
+    "NovelMaker R970 Router with support for Wi-Fi6 (4 external antennas)",
+    "NovelMaker R980 Router for home (bundle of 2)",
+    "NovelMaker R990 Router (2-pack)",
+]
+
+
+@pytest.mark.parametrize("title", DESCRIPTIVE_ROUTERS)
+def test_a1_synthetic_router_feature_use_and_count_clauses(title):
+    product = synthetic(title)
+    product.variants[0].raw_fields = {"fields": {"name": [title]}}
+    result = router_evidence(product)
+    assert result["complete"], result
+    assert result["exclusions"] == []
+    # Evidence keeps the complete original string, including meaningful clauses.
+    assert [e["value"] for e in result["evidence"] if e["field"].endswith("name")] == [
+        title, title, title,
+    ]
+
+
+@pytest.mark.parametrize("term", [
+    "activation key", "ключ активации", "SmartNet 1Y", "care pack", "memory upgrade 8GB",
+    "апгрейд памяти 16 ГБ", "PoE injector", "PoE-инжектор", "case", "чехол",
+    "SFP", "DRAM", "NIM-2GE", "HWIC-4ESW", "EHWIC-1GE", "PVDM3-16",
+])
+@pytest.mark.parametrize("pattern", ["{term} NovelMaker Router R810", "Роутер R820 {term}"])
+def test_a1_synthetic_accessory_service_and_module_identities(term, pattern):
+    result = router_evidence(synthetic(pattern.format(term=term)))
+    assert not result["complete"]
+    assert "accessory_or_service" in result["exclusions"]
+
+
+@pytest.mark.parametrize("device", [
+    "printer", "laptop", "notebook", "storage", "repeater", "ретранслятор", "повторитель",
+])
+def test_a1_synthetic_other_devices_with_router_words_and_router_leaf(device):
+    result = router_evidence(synthetic(f"NovelMaker R830 Router {device}"))
+    assert not result["complete"]
+    assert "other_device_identity" in result["exclusions"]
+
+
+@pytest.mark.parametrize("title", [
+    "Антенны для дома (4 шт) для роутера R900",
+    "Router R900 (4 antennas) activation key",
+    "Router R900 (bundle of 2) care pack",
+    "Маршрутизатор R900 для дома поддержка 1 год",
+    "Router R900 with support for Wi-Fi6 maintenance",
+    "Роутер R900 с поддержкой Wi-Fi6 (комплект крепления 3 шт)",
+    "Чехол для роутера R900 с поддержкой Wi-Fi6",
+    "Support for home Router R900",
+    "Replacement Router R900 (2-pack)",
+    "NovelMaker R900 for Router with Wi-Fi 7 support",
+    "Для дома маршрутизатор R900 совместимый с другим устройством",
+    "Router R900 for home network equipment",
+    "Router R900 (antennas 4 replacement)",
+    "Router R900 (bundle of 2 modules)",
+    "Router R900 (комплект 3 шт лицензии)",
+])
+def test_a1_synthetic_descriptive_clauses_never_hide_negative_identity(title):
+    result = router_evidence(synthetic(title))
+    assert not result["complete"], result
+    assert result["exclusions"]
+
+
+@pytest.mark.parametrize("value", [
+    "беспроводной маршрутизатор", "Маршрутизатор Wi-Fi", "Wireless router", "Router Wi-Fi",
+])
+@pytest.mark.parametrize("leaf", ["", "Сетевое оборудование"])
+def test_a2_synthetic_explicit_router_device_types(value, leaf):
+    product = synthetic("NovelMaker R860 Router for home", leaf=leaf)
+    product.variants[0].params = [{"name": "Тип устройства", "value": value, "unit": None}]
+    assert router_evidence(product)["complete"]
+
+
+@pytest.mark.parametrize("value", [
+    "Wi-Fi", "беспроводное устройство", "router compatible", "router module", "Wi-Fi printer",
+    "беспроводной маршрутизатор или коммутатор", "Маршрутизатор Wi-Fi неизвестный",
+])
+def test_a2_synthetic_unknown_device_types_cannot_be_rescued_by_router_leaf(value):
+    product = synthetic()
+    product.variants[0].params = [{"name": "Device type", "value": value, "unit": None}]
+    assert "device_type_unconfirmed" in router_evidence(product)["exclusions"]
+
+
+@pytest.mark.parametrize("title", [DESCRIPTIVE_ROUTERS[0], DESCRIPTIVE_ROUTERS[5]])
+@pytest.mark.parametrize("missing", ["type", "corroboration", "identity"])
+def test_a2_synthetic_description_never_replaces_required_source_gates(title, missing):
+    product = synthetic(title)
+    if missing == "type":
+        product.product_type = ""
+    elif missing == "corroboration":
+        product.category_path = []
+    else:
+        product.name = product.variants[0].name = title.replace("роутер", "устройство").replace(
+            "Router", "Device",
+        )
+    assert not router_evidence(product)["complete"]
+
+
+@pytest.mark.parametrize("conflict", ["title", "leaf", "type", "device_type"])
+def test_a2_synthetic_positive_device_type_does_not_override_conflicts(conflict):
+    product = synthetic(leaf="")
+    product.variants[0].params = [
+        {"name": "Тип оборудования", "value": "Маршрутизатор Wi-Fi", "unit": None},
+    ]
+    if conflict == "title":
+        product.name = product.variants[0].name = "NovelMaker R900"
+    elif conflict == "leaf":
+        product.category_path = ["Принтеры"]
+    elif conflict == "type":
+        product.product_type = "софт"
+    else:
+        product.variants[0].params.append({
+            "name": "Тип устройства", "value": "Коммутатор", "unit": None,
+        })
+    assert not router_evidence(product)["complete"]
+
+
+def test_a1_a2_synthetic_parsed_feed_preserves_titles_params_and_decisions(tmp_path):
+    titles = [*DESCRIPTIVE_ROUTERS, "Router R850 activation key", "Роутер R850 PoE-инжектор"]
+    offers = "".join(
+        f'<offer id="synthetic-{index}" available="true"><name>{escape(title)}</name>'
+        f'<url>https://example.invalid/synthetic-{index}</url><categoryId>1</categoryId>'
+        '<param name="Тип продукта">электроника</param>'
+        '<param name="Тип устройства">беспроводной маршрутизатор</param></offer>'
+        for index, title in enumerate(titles)
+    )
+    feed = tmp_path / "synthetic-routers.xml"
+    feed.write_text(
+        '<yml_catalog><shop><categories><category id="1">Сетевое оборудование</category>'
+        f'</categories><offers>{offers}</offers></shop></yml_catalog>', encoding="utf-8",
+    )
+    products = parse_feed(feed)
+    assert len(products) == len(titles)
+    before = deepcopy([p.to_dict() for p in products])
+    for product in products:
+        result = router_evidence(product)
+        assert result["complete"] == (product.name in DESCRIPTIVE_ROUTERS), result
+        assert set(result) == {"complete", "evidence", "exclusions"}
+        assert all(set(entry) == {"field", "value", "reason"} for entry in result["evidence"])
+        assert json.loads(json.dumps(result, ensure_ascii=False)) == result
     assert [p.to_dict() for p in products] == before

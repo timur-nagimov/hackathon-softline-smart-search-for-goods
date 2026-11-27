@@ -55,7 +55,6 @@ _MAX_EXACT = 2
 _KIT_LIMIT = 5
 _KIT_SECTION = "Готовый комплект"
 _GROUPS = ("primary", "analog", "upsell")
-_ROLE_ORDER = {"exact": 0, "analog": 1, "upsell": 2}
 _YEAR = re.compile(r"(?:19|20)\d{2}")
 # Words that open the qualifier a broader query drops: 'на 10 пользователей', 'для Astra Linux'.
 _QUALIFIERS = {
@@ -221,9 +220,11 @@ class _Run:
     """Candidates, cards and trace notes of one agent_search call.
 
     Candidates keep the batch (one tool call's results) and round they came from. The
-    verifier sees the search results, then analogs, then cross-sell and kit items; within
-    each group and round the batches are interleaved, each in the synthetic profile's
-    order, so a profile changes the choice within every need rather than the needs.
+    verifier sees each round's candidates after the earlier rounds', so a broader round
+    only fills free slots; within a round, search results, then analogs, then cross-sell
+    and kit items. Within each group and round the batches are interleaved, each in the
+    synthetic profile's order, so a profile changes the choice within every need rather
+    than the needs.
     """
 
     def __init__(
@@ -255,6 +256,7 @@ class _Run:
         self.rounds = 0
         self.checked = 0  # candidates given to the last verification
         self.unchecked = False  # candidates added since the last verification
+        self.profile_reasons: dict[str, str] = {}  # card key -> synthetic profile's reason
         self._excluded: dict[str, bool] = {}
 
     def left(self) -> float:
@@ -333,8 +335,8 @@ class _Run:
 
     def candidates(self) -> list[dict[str, Any]]:
         ordered = []
-        for group in _GROUPS:
-            for number in sorted({n for g, n, _ in self.batches if g == group}):
+        for number in sorted({n for _, n, _ in self.batches}):
+            for group in _GROUPS:
                 ordered += _interleave(
                     [
                         profile_bias([self.items[key] for key in keys], self.record.segment)
@@ -416,7 +418,9 @@ class _Run:
                 (perf_counter() - started) * 1000,
             )
         )
+        # AgentCard has no place for these candidate fields: keep them in the explanations.
         by_key = {item["product_key"]: item for item in order}
+        self.profile_reasons = {}
         for card in cards:
             item = by_key.get(card.product_key, {})
             reason = str(item.get("reason") or "").strip()
@@ -426,7 +430,9 @@ class _Run:
                 card.reasons.append("Из готового комплекта: " + reason)
             if item.get("profile_reason"):
                 card.reasons.append(str(item["profile_reason"]))
-        self.cards = sorted(cards, key=lambda card: _ROLE_ORDER[card.role])
+                self.profile_reasons[card.product_key] = str(item["profile_reason"])
+        # Exact matches lead; the rest keep the verifier's (round, then group) order.
+        self.cards = sorted(cards, key=lambda card: card.role != "exact")
         self.rejected = rejected
         self.checked = len(order)
 
@@ -576,7 +582,8 @@ def _kit(run: _Run, products: Sequence[Product], knowledge_dir: str | Path) -> N
     items = []
     for card in run.kit:
         key = card["product_key"]
-        if key in run.items or run.left() < _ROUND_MIN_S:
+        known = run.items.get(key)
+        if (known is not None and known.get("relevant") is not False) or run.left() < _ROUND_MIN_S:
             continue
         product = run.tools.get_product(key)
         if not product:
@@ -599,9 +606,10 @@ def _kit(run: _Run, products: Sequence[Product], knowledge_dir: str | Path) -> N
                 "reason": card["why_together"],
             }
         )
+    added = run.add(items, "upsell", "upsell")
     # The kit chose these SKUs for the task; the verifier still checks vendor and SKU.
     run.skus.update(item["product_key"] for item in items)
-    if run.add(items, "upsell", "upsell"):
+    if added:
         run.check()
 
 
@@ -736,7 +744,16 @@ def agent_search(
         if phase == "judge":
             notes.append(f"LLM-судья не ответил ({message}): действуют программные проверки.")
     if any(phase == "judge" for phase, _ in results):
-        notes.append(f"LLM-судья проверил кандидатов одним запросом ({run.checked} на входе).")
+        notes.append(
+            "LLM-судья ответил на один пакет кандидатов, прошедших программные проверки; "
+            "его отказы — среди отклонённых."
+        )
+    for card in run.cards:
+        if card.product_key in run.profile_reasons:
+            notes.append(
+                f"Синтетический профиль {record.segment} учтён для «{card.title}»: "
+                + run.profile_reasons[card.product_key]
+            )
     trace = AgentTrace(
         understood=record,
         fast_path=fast_path,

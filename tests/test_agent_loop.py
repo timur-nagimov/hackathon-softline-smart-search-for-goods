@@ -14,6 +14,7 @@ from search.agent.loop import agent_search
 from search.agent.parse import clear_response_cache
 from search.agent.tools import CatalogTools, vendor_matches
 from search.agent.verify import _family
+from search.build import build_index
 from search.feed import normalize_vendor, parse_feed
 from search.normalize import normalize
 
@@ -312,7 +313,7 @@ def test_stub_judge_rejections_and_tokens_are_traced(products, prices):
     assert sum(call.args["judge"] for call in calls(result, "verify")) == 1
     assert result.trace.llm_calls == 2
     assert result.trace.cost_rub == pytest.approx(cost(PARSE_USAGE, JUDGE_USAGE))
-    assert any(note.startswith("LLM-судья проверил") for note in result.trace.notes)
+    assert any(note.startswith("LLM-судья ответил на один пакет") for note in result.trace.notes)
 
 
 def test_judge_is_skipped_rather_than_started_without_budget(products, monkeypatch):
@@ -546,8 +547,15 @@ def test_profiles_change_results_with_labelled_synthetic_assumptions(products, c
     )
     keys = [[c.product_key for c in r.cards] for r in (plain, smb, enterprise)]
     assert len({tuple(k) for k in keys}) == 3
-    for result in (smb, enterprise):
-        assert any("Синтетическ" in reason for card in result.cards for reason in card.reasons)
+    for name, result in (("smb", smb), ("enterprise", enterprise)):
+        explained = [c for c in result.cards if any("Синтетическ" in r for r in c.reasons)]
+        assert explained
+        # The candidate's profile reason, which AgentCard has no field for, is in the trace.
+        for card in explained:
+            assert any(
+                note.startswith(f"Синтетический профиль {name} учтён для «{card.title}»: ")
+                for note in result.trace.notes
+            )
         # Profile order never skips SKU selection: every shown SKU was checked.
         selected = {call.args["product_key"] for call in calls(result, "select_sku")}
         assert {card.product_key for card in result.cards} <= selected
@@ -617,3 +625,44 @@ def test_result_shape_and_inputs_stay_unchanged(products):
         data["trace"]
     )
     assert data["trace"]["latency_ms"] > 0
+
+
+def test_index_dir_reaches_the_catalogue_tools(products, tmp_path):
+    index = tmp_path / "index"
+    build_index(ROOT / "tests/fixtures/feed_sample.xml", index)
+    plain = agent_search("антивирус кроме Kaspersky", products)
+    indexed = agent_search("антивирус кроме Kaspersky", products, index_dir=index)
+    assert [c.product_key for c in indexed.cards] == [c.product_key for c in plain.cards]
+    assert indexed.trace.rejected == plain.trace.rejected
+
+
+def test_empty_catalogue_answers_honestly(products):
+    result = agent_search("антивирус", [])
+    assert result.cards == [] and result.bundle == []
+    assert any(note.startswith("Подходящих товаров не найдено") for note in result.trace.notes)
+    as_json(result)
+
+
+def test_kit_component_supersedes_its_own_search_padding(products):
+    # This search shows Astra Linux SE only as padding (relevant False); the kit names it
+    # as the workplace base, and that evidence, not the padding, reaches the verifier.
+    query = "офисный пакет для Astra Linux"
+    astra = next(p.product_key for p in products if p.name == "Astra Linux Special Edition")
+    padding = CatalogTools(products).search_catalog(query, None, loop._SEARCH_LIMIT)
+    assert any(c["product_key"] == astra and c["relevant"] is False for c in padding)
+    record = {**deepcopy(ASTRA_RECORD), "search_queries": [query]}
+    result = agent_search(ASTRA_QUERY, products, provider=StubProvider(record))
+    base = next(item for item in result.bundle if item["product_key"] == astra)
+    card = next(card for card in result.cards if card.product_key == astra)
+    assert card.role == "upsell" and card.selected_sku == base["selected_sku"]
+    assert any(reason.startswith("Из готового комплекта:") for reason in card.reasons)
+    assert not any(r.product_key == astra for r in result.trace.rejected)
+    # A broader later round fills free slots only: the round-1 kit cards keep theirs.
+    assert result.trace.rounds >= 2
+    kit_cards = [
+        c.product_key
+        for c in result.cards
+        if c.product_key in {i["product_key"] for i in result.bundle}
+    ]
+    assert len(kit_cards) == len(result.bundle)
+    assert [c.product_key for c in result.cards][: len(kit_cards)] == kit_cards

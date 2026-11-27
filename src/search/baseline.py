@@ -143,10 +143,28 @@ def _evidence():
     return cached[1], fixtures
 
 
+class _ProvenanceFieldError(ValueError):
+    """Public field label without untrusted evidence values or paths."""
+
+    def __init__(self, field):
+        self.field = field
+        super().__init__(f"Capture {field} disagrees with source attribution")
+
+
+def _capture_policy(evidence):
+    """Cross-check the manifest against independently recorded import metadata."""
+    for record in evidence.records.values():
+        for field in ("robots", "authorization"):
+            if record.get(field) != evidence.manifest.get(field):
+                raise _ProvenanceFieldError(field)
+    return evidence.manifest["robots"], evidence.manifest["authorization"]
+
+
 def committed_capture(query):
     """Validated committed capture for ``query``, or None when none is recorded.
 
-    Returns ``{"query", "source_url", "fetched_at", "rows"}`` where ``rows`` are
+    Returns source identity, original_status, recorded repair metadata and ``rows``.
+    The ``rows`` are
     the observed ``{"name", "url"}`` in ranking order. Any evidence that fails
     validation raises ValueError (or another parse error); callers report it as
     unavailable. Shared by the HTTP site mode and the evaluation baseline.
@@ -160,6 +178,7 @@ def committed_capture(query):
     if captured is None:
         return None
     query = captured
+    robots, authorization = _capture_policy(evidence)
     source = evidence.sources.get(query)
     record = None
     if source is not None:
@@ -168,21 +187,24 @@ def committed_capture(query):
         for field in ("source_url", "fetched_at", "sha256", "http_status"):
             if record[field] != source[field]:
                 raise ValueError("Capture metadata disagrees with source attribution")
-        if record["authorization"] != manifest["authorization"]:
-            raise ValueError("Capture authorization disagrees with source attribution")
         snippet = project_path(source["snippet_path"])
     else:
         source = evidence.probes[query]
         # These initial probes predate the final structured imports. Their
         # collector and explicit authorization remain in the source metadata.
-        if (source["saved_by"] != manifest["collector"]
-                or "person3210" not in source["authorization"]
-                or manifest["authorization"]["reference"] != "person:3210"):
-            raise ValueError("Probe acquisition attribution is missing")
+        if source["saved_by"] != manifest["collector"]:
+            raise _ProvenanceFieldError("collector")
+        # Historical probes spell person:<id> as person<id> before a semicolon.
+        # Compare the complete identity token, never a substring of an identity.
+        identity = source["authorization"].split(";", 1)[0].strip()
+        if (identity != authorization["reference"].replace(":", "")
+                or authorization["authorized_by"] != authorization["reference"]):
+            raise _ProvenanceFieldError("authorization")
         validate_provenance({
-            "provenance": "automated_authorized", "http_status": source["http_status"],
-            "collector": source["saved_by"], "robots": {"allowed": False},
-            "authorization": manifest["authorization"], "status": "ok",
+            "provenance": manifest["final_provenance"], "http_status": source["http_status"],
+            "collector": source["saved_by"], "robots": robots,
+            "authorization": authorization, "status": source.get("status"),
+            "results": source.get("results", []),
         })
         snippet = fixtures / source["snippet_path"]
     stamp = datetime.fromisoformat(source["fetched_at"].replace("Z", "+00:00"))
@@ -214,8 +236,15 @@ def committed_capture(query):
         {"name": row["name"], "url": row["url"]} for row in record["results"]
     ]):
         raise ValueError("Observed rows disagree with final ranking")
+    original_status = (record if record is not None else source).get("status")
+    repair = {}
+    if original_status is not None and original_status != "ok":
+        repair = dict(manifest.get("selector_validation", {}))
+        repair.update({field: source[field] for field in ("repaired_by", "repaired_at")
+                       if field in source})
     return {"query": query, "source_url": source["source_url"],
-            "fetched_at": source["fetched_at"], "rows": rows}
+            "fetched_at": source["fetched_at"], "rows": rows,
+            "original_status": original_status, "repair": repair}
 
 
 _PARSE_ERRORS = (OSError, UnicodeError, ValueError, TypeError, KeyError, StopIteration,
@@ -254,7 +283,15 @@ def default_site_response(query, products):
             })
         baseline.update(status="available", reason="Сохранённая выдача сайта",
                         source=capture["source_url"], date=capture["fetched_at"],
-                        original_status="ok", captured_query=capture["query"])
+                        original_status=capture["original_status"], captured_query=capture["query"])
+        if capture["repair"]:
+            baseline.update(repair=capture["repair"],
+                            repaired_by=capture["repair"].get("repaired_by"),
+                            repaired_at=capture["repair"].get("repaired_at"))
+    except _ProvenanceFieldError as error:
+        result["results"] = []
+        baseline.update(status="unavailable_provenance",
+                        reason=f"{PUBLIC_CACHE_ERROR_REASON}: {error.field}")
     except _PARSE_ERRORS:
         result["results"] = []
         baseline.update(status="unavailable_provenance", reason=PUBLIC_CACHE_ERROR_REASON,

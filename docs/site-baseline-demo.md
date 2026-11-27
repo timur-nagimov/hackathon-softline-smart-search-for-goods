@@ -23,6 +23,25 @@ original search URL. Missing queries have status `unavailable_missing` and
 «Нет сохранённого снимка для этого запроса»; corrupt evidence has status
 `unavailable_provenance` and «Недостоверный снимок».
 
+`original_status` comes from the selected recorded import or initial probe,
+independently of whether its validated anchor spans are available now. For
+`сервер` it remains `unavailable_captcha`; the ten repaired rows still equal
+the screenshot's first ten DOM names. `baseline.repair` preserves the manifest's
+`selector_validation` metadata, including `repair_task: T-1347` and the original
+parser failure. `repaired_by` and `repaired_at` copy any recorded source values;
+both are null in the current evidence, which records neither author nor repair
+timestamp. The repair task is not presented as a person or timestamp. The final
+`astra linux` import retains its recorded `ok` status and has no repair metadata.
+
+Robots metadata and scoped authorization come from the manifest and must agree
+with the independently recorded imports. Initial probes pass their recorded
+status and the manifest's robots policy to provenance validation. Their legacy
+authorization token (before the semicolon) must match the manifest reference,
+with colons removed to accommodate its historical spelling. No authorization
+identity is pinned in the adapter. Policy disagreements return
+`unavailable_provenance` with a reason naming `robots` or `authorization`, without
+including untrusted values or filesystem paths.
+
 Each observation retains its site name and ranking position. Names are matched
 by casefold and whitespace folding against the supplied catalogue. Exactly one
 matching product gives a current `product_key` and the observed site URL.
@@ -49,7 +68,7 @@ the loaded catalogue; the ranking and observation timestamp do not.
 Run the adapter acceptance checks with:
 
 ```bash
-uv run --offline --no-sync pytest -q tests/test_site_baseline_default.py
+uv run --offline --no-sync pytest -q tests/test_site_baseline_provenance.py tests/test_site_baseline_default.py
 ```
 
 They build the real fixture index, replay every cohort query, check conservative

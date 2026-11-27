@@ -44,7 +44,7 @@ RECORD_TIMEOUT_S = 20.0
 BASELINE_INSTRUCTIONS_SHA256 = "2e6c762bdbcf3dd867c83f0efde3c6cd618f2f0dbe84a2f1cf4c001a93d925df"
 FIELDS = ("vendors_exclude", "users", "devices", "duration_months", "license_type", "os")
 # Label platform -> what the parsed os must name; a Linux label admits any Linux distribution.
-PLATFORMS = {"Astra Linux": r"astra|астр", "Linux": r"linux|линукс"}
+PLATFORMS = {"Astra Linux": r"astra|астр", "Linux": r"linux|линукс", "macOS": r"mac"}
 
 CONTRACT_QUERY = "антивирус кроме касперского на 10 компов под астру"
 # Own checks outside the frozen set: query -> expected intent and labelled fields.
@@ -61,6 +61,18 @@ OWN_QUERIES = {
         "intent": "comparison"
     },
     "нужно организовать удалённую работу для 15 сотрудников": {"intent": "task", "users": 15},
+    "Kaspersky Endpoint Security для бизнеса Стандартный на 50 узлов продление на 2 года": {
+        "intent": "product",
+        "devices": 50,
+        "duration_months": 24,
+        "license_type": "renewal",
+    },
+    "сервер для 1С на 30 пользователей": {"intent": "category", "users": 30},
+    "антивирус для macOS на 5 устройств": {"intent": "category", "devices": 5, "os": ["macOS"]},
+    "Континент АП 2099 чем заменить": {"intent": "product", "vendors_exclude": []},
+    "Windows 11 Pro или Astra Linux для бухгалтерии": {"intent": "comparison"},
+    "рецепт пирога с вишней": {"intent": "nonsense"},
+    "организовать защищённую почту для 40 сотрудников": {"intent": "task", "users": 40},
 }
 
 

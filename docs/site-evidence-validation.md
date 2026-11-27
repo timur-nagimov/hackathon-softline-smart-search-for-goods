@@ -44,13 +44,29 @@ verified against independently supplied hashes from lead messages #3250/#3366:
 - `products.json`: `f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab`;
 - `search.sqlite3`: `68f6deaae6e917a30c1e9ddffeb55a0606e08544b29d4f10b3d57925c89b04c6`.
 
-Later passes use the small read-only SQLite name/key projection. The initial
+Acquisition passes used the small read-only SQLite name/key projection. The initial
 collector's full JSON load was reported at about 1.52 GiB RSS and exited before
 the browser started. The audit considered 237 distinct normalized observed
 names. Seven names were absent and six ambiguous; all corresponding 24 rows
 retain the actual name, link and ranking position with `product_key: null`.
 Only case and whitespace folding were allowed. No URL similarity, fuzzy match,
 family-ID attribute or expected evaluation label supplied a missing mapping.
+
+On the resumed runner, the historical SQLite object was unavailable. Under the
+contract amendment #5799/#5800, finalization instead uses an ordinary local copy
+of the **same original products.json**, verified before and after copying from
+the completed T-1193 index into `data/site-mapping/products.json`. A streaming
+decoder projects one product at a time, retaining only 12,538 names and keys.
+It does not load the full catalogue's SKU objects together. Current verification
+is recorded separately in `mapping_replay`; `mapping_sqlite_sha256` continues
+to identify the historical acquisition object, not a rebuilt database.
+
+The deterministic projection SHA-256 is
+`1e2c432a705a87c5d33135d090c8b210b93803eabd5099b4605af66bda17ec19`.
+It hashes the ordered projection serialized as UTF-8 JSON with sorted keys,
+`ensure_ascii=False`, compact separators and no trailing newline. Every ordered
+result, mapped/null key and excluded redirect matches the frozen acquisition
+draft retained in the committed archive.
 
 ## Actual server-before screenshot
 
@@ -64,6 +80,7 @@ The [original PNG](assets/server-before.png) and
 **339,242 bytes**, SHA-256
 `f125af8aea6e3715756f645b40856a43e9852a07112a3018711bf90ee4b122e8`.
 Agent A-1355 inspected the actual image with `view_image` before copying it.
+Agent A-1641 re-inspected that unchanged PNG on resumption.
 
 The visible search box and heading say `сервер`; the product count is **389**,
 not the specification's earlier narrative count of 414. The first visible row
@@ -102,29 +119,48 @@ pages must not be called empty; genuine empty-selector validation remains an
 explicit external-evidence gap. Existing synthetic empty regressions belong to
 the parser owner and are not genuine website evidence.
 
-Final imports and runtime replay wait for reviewed **T-1347** and **T-1349** to
-merge. Early ordered JSON and offline-import drafts remain unchanged as dated
-acquisition steps. Final records must import original HTTP HTML directly, use
-`automated_authorized`, retain `robots.allowed: false`, and reference person
-#3210. No final runtime replay, website-quality metric or AC-9 closure is claimed
-by this source acquisition report.
+Reviewed **T-1347** and **T-1349** are merged into the task branch. The offline
+finalizer successfully imported all **155 original HTTP HTML responses** into
+`data/baseline/authorized-A1355/authorized-imported/`, with the original raw SHA,
+source URL and capture time. Records use `automated_authorized`, retain actual
+`robots.allowed: false`, and reference person #3210. Complete-response parser
+output matches every ordered observed name and full URL. Early ordered JSON
+and offline-import drafts remain unchanged as dated acquisition steps.
+
+The real `/search?mode=site` API returned all **155 queries as available**;
+`WebsiteBaseline.observation` returned all **155 as ok**. Both preserved source,
+date and ordered results, including mapped identities and unmapped positions.
+Replay made zero network requests and opened no listening server. Final records
+are [site_results.json](evidence/site_results.json), with source, mapping,
+selector limitations and replay counts in the
+[manifest](evidence/site_results_manifest.json). This supplies website evidence;
+it does not measure comparative search quality or close AC-9's metric targets.
 
 Completed one-shot checks:
 
 ```sh
+.venv/bin/python tests/fixtures/genuine_site/restore.py
+.venv/bin/python tests/fixtures/genuine_site/finalize.py
 .venv/bin/python tests/fixtures/genuine_site/audit.py
-.venv/bin/pytest -q tests/test_genuine_site_evidence.py -k 'probe or widget or captured or routing or dated_server_screenshot'
+.venv/bin/python tests/fixtures/genuine_site/replay.py
+.venv/bin/pytest -q tests/test_genuine_site_evidence.py
 .venv/bin/ruff check tests/fixtures/genuine_site tests/test_genuine_site_evidence.py
 ```
 
-The audit reported 155 available, 14 excluded and 237 observed names. Five
-focused tests and scoped ruff passed. Final focused checks, original-byte
-runtime replay and the required full project check remain pending dependency
-merges and the lead-assigned serial runner slot.
+Restore verifies the committed archive hash before extracting under
+`data/baseline`, refuses changed retained files, and performs no acquisition.
+Before finalization, place an ordinary copy of the full catalogue at
+`data/site-mapping/products.json`; the helper enforces its independently supplied
+SHA above. No historical worker path is required. The archive's original draft
+files remain the comparison inputs even after final records are regenerated.
 
-The source branch has merged main through `c69a82b`. No canonical check was
-started without a runner slot. The finalization and replay helpers are prepared
-for the reviewed dependencies; they have not yet been executed successfully.
+The audit reported 155 available, 14 excluded and 237 observed names. Finalization
+and runtime replay succeeded at integrated revision `f699a7c`. All 155 full
+responses are also checked against the real parser by a portable test that
+restores the pinned archive; the original 807,390-byte server response is checked
+separately against its ten observed anchors. Genuine empty markup remains the
+explicit evidence gap above. Final focused and full project check results are
+recorded below after execution.
 
 ## Raw-source custody
 
@@ -143,8 +179,7 @@ The task's explicit transport exception (#3565/#3566) additionally preserves the
 **exact same archive bytes**, without recompression, as inert
 [`site-acquisition-20261126.blob`](evidence/site-acquisition-20261126.blob), with
 an [acquisition-only manifest](evidence/site-acquisition-20261126.blob.manifest.json).
-The ignored producer archive remains unchanged until consumer receipt. This
-portable artifact contains historical drafts, not a validated final cache.
-No outside-workspace storage or additional capture was performed. Publication
-and final cache integration remain gated by the task's required green checks
-and reviewed parser/provenance dependencies.
+The portable artifact remains acquisition-only and contains historical drafts,
+not the final cache. Its `final_cache_validated: false` describes its unchanged
+contents. The separate final manifest records successful subsequent import and
+replay. No outside-workspace storage or additional capture was performed.

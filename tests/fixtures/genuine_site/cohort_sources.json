@@ -1,6 +1,11 @@
 {
   "collector": "agent:A-1355",
-  "authorization": "person3210; T-1036 updated objective",
+  "authorization": {
+    "kind": "user_instruction",
+    "reference": "person:3210",
+    "authorized_by": "person:3210",
+    "scope": "https://store.softline.ru/search/"
+  },
   "corpus_sha256": "c8f7c5f369a0f205c0f1249d47795555e2fd85c5c251f5383abcd9296884239c",
   "products_sha256": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
   "mapping_sqlite_sha256": "68f6deaae6e917a30c1e9ddffeb55a0606e08544b29d4f10b3d57925c89b04c6",
@@ -2529,5 +2534,5 @@
       "reason": "exact_product_redirect"
     }
   ],
-  "note": "Authorized automated source acquisition; original anchor spans, not complete pages. Final runtime imports await reviewed parser and authorized provenance dependencies."
+  "note": "Authorized automated source acquisition; original anchor spans, not complete pages. Final original-HTTP imports and runtime replay are recorded in site_results_manifest.json."
 }

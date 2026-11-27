@@ -1,11 +1,16 @@
 {
   "collector": "agent:A-1355",
-  "authorization": "person3210; T-1036 updated objective",
+  "authorization": {
+    "kind": "user_instruction",
+    "reference": "person:3210",
+    "authorized_by": "person:3210",
+    "scope": "https://store.softline.ru/search/"
+  },
   "minimum_interval_seconds": 2.0,
   "corpus_sha256": "c8f7c5f369a0f205c0f1249d47795555e2fd85c5c251f5383abcd9296884239c",
   "products_sha256": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
   "products_count": 12538,
-  "import_cache": "data/baseline/authorized-A1355/imported",
+  "import_cache": "data/baseline/authorized-A1355/authorized-imported",
   "original_responses": [
     {
       "query_id": "q-01050842144cba87",
@@ -2534,7 +2539,7 @@
   "available_distinct_test_queries": 155,
   "mapped_rows": 541,
   "unmapped_rows": 24,
-  "note": "Importer raw SHA covers ordered JSON; original response SHA is separate. manual_import is the existing offline importer format, not a human-capture claim.",
+  "note": "Final authorized automated imports preserve actual robots disallow. Import raw SHA covers the complete original HTTP response bytes, also retained per query. Reviewed parser reproduced every row from complete original response bytes. Historical offline-import drafts remain unchanged under data/baseline/authorized-A1355.",
   "mapping_audit": {
     "salutejazz": [
       "group:405419"
@@ -3262,7 +3267,7 @@
   "frozen_test_count": 169,
   "minimum_rows_per_response": 1,
   "maximum_rows_per_response": 10,
-  "audit": "Every ordered row checked against original anchor bytes and unique exact case/whitespace-folded names in the independently hash-verified full index.",
+  "audit": "Every ordered row checked against original anchor bytes and unique exact case/whitespace-folded names in the independently hash-verified full catalogue JSON. mapping_sqlite_sha256 identifies the historical acquisition index; mapping_replay identifies the current audit source.",
   "server_screenshot": {
     "source_url": "https://store.softline.ru/search/?query=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80",
     "final_url": "https://store.softline.ru/search/?query=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80",
@@ -3317,5 +3322,39 @@
       "200": 87,
       "302": 2
     }
+  },
+  "final_provenance": "automated_authorized",
+  "robots": {
+    "source_url": "https://store.softline.ru/robots.txt",
+    "fetched_at": "2026-11-26T20:55:15.664959+00:00",
+    "sha256": "37095455e0a2a30a6055b17aa8116509a0f80baa6452ca80b13a13c2d20c7ec1",
+    "raw_size": 12107,
+    "allowed": false,
+    "decision": "disallowed_search_user_authorized_override"
+  },
+  "mapping_replay": {
+    "verification_type": "exact_original_catalogue_projection",
+    "source_path": "data/site-mapping/products.json",
+    "sha256": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+    "products_count": 12538,
+    "projection_sha256": "1e2c432a705a87c5d33135d090c8b210b93803eabd5099b4605af66bda17ec19",
+    "method": "streamed product_key/name projection of hash-verified original products.json",
+    "historical_sqlite_reused": false
+  },
+  "full_response_parser_matches": 155,
+  "selector_validation": {
+    "result_full_response_matches": 155,
+    "genuine_empty_observed": false,
+    "empty_blocker": "No genuine empty page was observed in the captured cohort. qzxvplm123 and !!!??? each returned five actual AI-assisted product cards; synthetic empty controls do not establish genuine empty markup.",
+    "repair_task": "T-1347",
+    "initial_failure": "Global SmartCaptcha references caused unavailable_captcha; the real result-anchor selector was missing. Exact original and repro sent for repair."
+  },
+  "integrated_revision": "f699a7c88e242c0454487714e70437d91c8f9d13",
+  "runtime_replay": {
+    "api_available_queries": 155,
+    "website_baseline_ok_queries": 155,
+    "source": "retained original HTTP HTML bytes through final automated_authorized cache",
+    "network_requests": 0,
+    "server_started": false
   }
 }

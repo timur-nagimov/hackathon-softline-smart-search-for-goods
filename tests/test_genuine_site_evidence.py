@@ -322,9 +322,11 @@ def test_committed_archive_restores_original_pages_and_real_parser(tmp_path, mon
     assert [(r["query"], r["results"]) for r in draft] == [
         (r["query"], r["results"]) for r in final
     ]
+    final_by_query = {r["query"]: r for r in final}
     for source, record in zip(manifest["original_responses"], draft, strict=True):
         raw = (root / "cohort" / Path(source["original_path"]).name).read_bytes()
         assert hashlib.sha256(raw).hexdigest() == source["sha256"]
+        assert source["sha256"] == final_by_query[record["query"]]["sha256"]
         assert len(raw) == source["raw_size"]
         status, results = parse_results(raw)
         assert status == "ok"
@@ -340,6 +342,13 @@ def test_committed_archive_restores_original_pages_and_real_parser(tmp_path, mon
     assert hashlib.sha256(retained.read_bytes()).hexdigest() == (
         "55bcefd9687d846b642508f98d9d8001e49a92540f5b5eb4fd4f7d7e26f4e8f5"
     )
+    status, parsed = parse_results(retained.read_bytes())
+    assert status == "ok"
+    expected = html.fragments_fromstring((FIXTURES / "server-anchors.html").read_text())
+    assert [{"name": r["name"], "url": r["url"]} for r in parsed] == [
+        {"name": " ".join(a.text_content().split()),
+         "url": urljoin("https://store.softline.ru", a.get("href"))} for a in expected
+    ]
     retained.write_bytes(b"changed evidence")
     with pytest.raises(ValueError, match="Preserve changed acquisition evidence"):
         restore(archive, destination)
@@ -349,3 +358,20 @@ def test_committed_archive_restores_original_pages_and_real_parser(tmp_path, mon
     with pytest.raises(ValueError, match="SHA-256 mismatch"):
         restore(damaged, tmp_path / "absent")
     assert not (tmp_path / "absent").exists()
+
+
+def test_finalizer_requires_preserved_original_drafts(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(FIXTURES))
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("genuine_finalizer", FIXTURES / "finalize.py")
+    helper = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(helper)
+    monkeypatch.setattr(helper, "ROOT", tmp_path / "missing-originals")
+    monkeypatch.setattr(helper, "OUTPUT", tmp_path)
+    final = tmp_path / "site_results.json"
+    final.write_text("[]")
+    with pytest.raises(FileNotFoundError, match="Restore the original acquisition drafts"):
+        helper.main()
+    assert final.read_text() == "[]"
+    assert not (tmp_path / "missing-originals").exists()

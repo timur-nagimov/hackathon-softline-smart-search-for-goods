@@ -23,11 +23,9 @@ EXPECTED_SQLITE = "68f6deaae6e917a30c1e9ddffeb55a0606e08544b29d4f10b3d57925c89b0
 
 def main():
     draft = ROOT / "draft"
-    draft.mkdir(exist_ok=True)
     for name in ("site_results.json", "site_results_manifest.json"):
-        target = draft / name
-        if not target.exists():
-            target.write_bytes((OUTPUT / name).read_bytes())
+        if not (draft / name).is_file():
+            raise FileNotFoundError("Restore the original acquisition drafts with restore.py first")
     records = json.loads((draft / "site_results.json").read_text())
     manifest = json.loads((draft / "site_results_manifest.json").read_text())
     sources = {s["query"]: s for s in manifest["original_responses"]}
@@ -49,7 +47,6 @@ def main():
         assert source["http_status"] == 200
         raw = Path(source["original_path"]).read_bytes()
         assert hashlib.sha256(raw).hexdigest() == source["sha256"]
-        assert source["http_status"] == 200
         assert len(raw) == source["raw_size"]
         assert robots_policy(robots_raw.decode(), source["source_url"])[0] is False
         status, parsed = parse_results(raw)
@@ -83,6 +80,7 @@ def main():
         assert imported["results"] == record["results"]
         assert imported["sha256"] == source["sha256"]
         assert imported["fetched_at"] == source["fetched_at"]
+        assert imported["source_url"] == source["source_url"] == record["source_url"]
         final.append(imported)
     manifest.update(
         import_cache=str(ROOT / "authorized-imported"),

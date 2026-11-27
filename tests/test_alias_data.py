@@ -75,7 +75,14 @@ def test_a1_rows_have_typed_directed_dated_provenance(name):
         )
         assert row["evidence_status"] in STATUSES
         assert row["evidence_status"] in register
-        assert row["verified_by"] == "agent:A-1010"
+        router_ids = {
+            "router-hardware", "router-hardware-genitive-plural", "router-hardware-russian",
+            "router-hardware-english", "router-hardware-english-plural",
+        }
+        assert row["verified_by"] == (
+            "agent:A-1550" if name == "intents.yaml" and row["id"] in router_ids
+            else "agent:A-1010"
+        )
         checked = date.fromisoformat(row["verified_on"])
         assert checked <= date.today()
         if "effective_on" in row:

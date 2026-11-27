@@ -1,3 +1,9 @@
+"""Retain all original case names and version parameters.
+
+Success and missing-Node cases exercise the installer entry point. The remaining
+tool cases call its sourced requirement function, with no uv/install steps.
+"""
+
 import os
 import shlex
 import shutil
@@ -12,7 +18,7 @@ GOOD_OPENSSL = 'echo "OpenSSL 1.1.1w  11 Sep 2023"'
 BROKEN = 'echo "shared library unavailable" >&2; exit 127'
 
 
-def _run_install(
+def _run_install_entrypoint(
     tmp_path: Path, node: str | None = GOOD_NODE, openssl: str | None = GOOD_OPENSSL
 ) -> subprocess.CompletedProcess[str]:
     """Run scripts/install.sh on a PATH holding only stubs; None omits the tool."""
@@ -34,6 +40,25 @@ def _run_install(
     )
 
 
+def _run_install(
+    tmp_path: Path, node: str | None = GOOD_NODE, openssl: str | None = GOOD_OPENSSL
+) -> subprocess.CompletedProcess[str]:
+    """Call the real check with builtin-only tools, avoiding stub interpreters."""
+    definitions = "\n".join(
+        f"{name}() {{ {body}; }}"
+        for name, body in {"node": node, "openssl": openssl}.items()
+        if body is not None
+    )
+    return subprocess.run(
+        [
+            shutil.which("bash"), "--noprofile", "--norc", "-c",
+            'PATH=""; source "$1"; ' + definitions + "\ncheck_requirements",
+            "requirements-test", str(ROOT / "scripts/install.sh"),
+        ],
+        capture_output=True, text=True, timeout=10,
+    )
+
+
 def _refused(result: subprocess.CompletedProcess[str], *words: str) -> None:
     assert result.returncode != 0
     assert "UV_SYNC_REACHED" not in result.stdout
@@ -42,7 +67,7 @@ def _refused(result: subprocess.CompletedProcess[str], *words: str) -> None:
 
 
 def test_install_succeeds_with_node_and_openssl(tmp_path):
-    result = _run_install(tmp_path)
+    result = _run_install_entrypoint(tmp_path)
     assert result.returncode == 0, (result.stdout, result.stderr)
     assert "UV_SYNC_REACHED sync --locked --group dev" in result.stdout
 
@@ -53,7 +78,7 @@ def test_supported_node_versions_pass(tmp_path, version):
 
 
 def test_install_fails_without_node(tmp_path):
-    _refused(_run_install(tmp_path, node=None), "Node.js", "16")
+    _refused(_run_install_entrypoint(tmp_path, node=None), "Node.js", "16")
 
 
 def test_install_fails_with_broken_node(tmp_path):
@@ -93,3 +118,20 @@ def test_agents_md_declares_node():
     text = (ROOT / "AGENTS.md").read_text()
     assert "Node.js 16" in text
     assert "openssl" in text
+
+
+def test_sourcing_install_has_no_side_effects(tmp_path):
+    result = subprocess.run(
+        [
+            shutil.which("bash"), "--noprofile", "--norc", "-c",
+            'cd "$1"; before="$-:$PWD"; PATH=""; '
+            'source "$2" || exit; '
+            '[[ "$before" == "$-:$PWD" ]] || exit 1; '
+            '[[ -z "${node_help+x}${openssl_help+x}" ]] || exit 1; '
+            'declare -F check_requirements >/dev/null',
+            "source-test", str(tmp_path), str(ROOT / "scripts/install.sh"),
+        ],
+        capture_output=True, text=True, timeout=10,
+    )
+    assert result.returncode == 0, (result.stdout, result.stderr)
+    assert result.stdout == result.stderr == ""

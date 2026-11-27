@@ -1,0 +1,219 @@
+{
+  "request": {
+    "system": "Ты разбираешь поисковые запросы интернет-магазина Softline (store.softline.ru): лицензии ПО, подписки, оборудование и услуги для организаций. Верни только JSON-объект по заданной схеме, без пояснений.\n\nПоля:\n- intent — что нужно покупателю:\n  product — назван конкретный продукт, семейство или производитель («Kaspersky Small Office Security», «Astra Linux»);\n  category — нужен вид товара без конкретного продукта («антивирус», «ноутбук», «сервер»);\n  task — описана задача или потребность («защитить 10 ПК на Astra», «рабочее место бухгалтера»);\n  comparison — просят сравнить продукты («Kaspersky или Dr.Web», «что лучше: X или Y»);\n  nonsense — запроса нет: случайные символы, бессмыслица, тема не про покупку ПО, оборудования или услуг.\n- kind — software (ПО, лицензии, подписки), hardware (оборудование), service (услуги) или null.\n- category — категория каталога по-русски в единственном числе: «антивирус», «ноутбук», «офисный пакет»; null, если не ясно.\n- vendors_include — производители, которых покупатель просит явно; иначе [].\n- vendors_exclude — производители, которых покупатель исключает. «кроме X», «не X», «без X», «только не X», «X не предлагать» означают X в vendors_exclude и никогда в vendors_include.\n- family — семейство продукта («Kaspersky Endpoint Security»), edition — редакция («Standard», «Pro»), version — версия или год («2021»); иначе null.\n- constraints — только то, что сказано в запросе, остальное null. Числа пиши целыми числами, не строками:\n  users — число пользователей или сотрудников; devices — число компьютеров, ПК или устройств;\n  duration_months — срок лицензии в месяцах («на год» = 12, «на 2 года» = 24);\n  os — операционная система, на которой будет работать продукт («Astra Linux», «Windows», «РЕД ОС», «Linux», «macOS»);\n  license_type — new (новая лицензия) или renewal (продление);\n  budget_rub — верхняя граница бюджета в рублях («до 50 тыс. руб.» = 50000).\n- segment — gov (госсектор, бюджетное учреждение, импортозамещение), smb (малый бизнес), enterprise (крупная компания) или null, если запрос этого не говорит.\n- search_queries — от 1 до 3 коротких поисковых запросов к каталогу, каждый понятен без исходной фразы. Первый — широкий: вид товара и главное условие («антивирус для Astra Linux»). Остальные — по одному на подходящего кандидата из каталога («Dr.Web Desktop Security Suite»). Не упоминай в них исключённых производителей и не пиши «кроме», «не», «без».\n\nНе выдумывай продукты и условия, которых нет в запросе. Если не уверен в поле, ставь null или []. Называй категории, производителей и семейства так, как они названы в каталоге ниже, когда они подходят; каталог дан выборкой, и отсутствие названия в ней не значит, что товара нет.\n\nКаталог магазина:\nCatalogue vocabulary sample (not exhaustive); counts are not demand.\ncategories software top: \"Антивирусы и безопасность\"; \"Офисные программы\"; \"Операционные системы\"; \"Сеть и интернет\"; \"Программы для программирования\"; \"Программное обеспечение для работы с файлами и дисками\"; \"Управление бизнесом, CRM/ERP\"; \"Программы для работы с текстом\"; \"Системные программы\"; \"Облачные решения (SaaS)\"; \"Программы для удаленного доступа\"; \"Мультимедиа\"; \"Программы САПР и ГИС\"; \"Программное обеспечение для графики и дизайна\"; \"Программное обеспечение для дистанционного обучения\"; \"Программы для образования и науки\"; \"Бухгалтерия. Склад. Кадры\"; \"ИИ\"; \"Карты, навигация, путешествия\"; \"Облачные решения (IaaS)\"; \"Программы для macOS\"; \"Программы для смартфонов\"; \"Сервисные решения\"; \"Электронные книги\"\ncategories software leaf: \"Программы для защиты информации\"; \"Антивирусы для организаций\"; \"Офисные пакеты программ Microsoft Office\"; \"Операционные системы Windows\"; \"Российские операционные системы (Импортозамещение)\"; \"Программы для разработки ПО\"; \"Антивирусы для дома\"; \"Интернет и Сеть\"; \"Программное обеспечение для работы с документами\"; \"Программное обеспечение для резервного копирования\"; \"Связь\"\ncategories hardware top: \"Системы хранения данных\"; \"Компьютеры\"; \"Серверы и опции\"; \"3D Оборудование\"; \"Аксессуары к компьютерной технике\"; \"Бытовая техника\"; \"Дом и дача\"; \"Здоровье\"; \"Комплектующие\"; \"Компьютерная периферия\"; \"Мебель, товары для офиса\"; \"Телефония\"\ncategories hardware leaf: \"Ноутбуки\"; \"Сетевые хранилища (NAS)\"; \"Rack-серверы\"; \"Сетевые системы хранения данных\"; \"Опции к системам хранения\"; \"3D Расходники и комплектующие\"\nvendors: \"МТС Линк\"; \"Microsoft Corporation\"; \"МойОфис\"; \"Актив\"; \"RuDesktop\"; \"Доктор Веб\"; \"Kaspersky\"; \"BaseALT\"; \"Киберпротект\"; \"Content AI (ООО «Контент ИИ», ранее ABBYY Россия)\"; \"AnyDesk\"; \"Adobe Systems\"; \"Astra\"; \"MDaemon Technologies, Ltd.\"; \"Paragon Software Group\"; \"TeamViewer GmbH\"; \"АО «Р7\"; \"ByStorm Software\"; \"Developer Express\"; \"Infragistics\"; \"KWizCom Corporation\"; \"Stimulsoft\"; \"VMware\"; \"Быстрые отчеты\"; \"Смарт-Cофт\"; \"Absoft Corporation\"; \"Arcserve\"; \"DmSoft Technologies\"; \"F-Secure\"; \"Golden Software\"; \"GraphOn Corp.\"; \"Just AI\"; \"Lahey Computer Systems, Inc.\"; \"Netop\"; \"NiceLabel\"; \"ORPALIS\"; \"Positive Technologies\"; \"Qbik New Zealand Limited\"; \"Red Hat\"; \"Retrospect, Inc.\"; \"Softline\"; \"TektonIT\"; \"Telerik\"; \"Timberlake Consultants Limited\"; \"Vision Solutions\"; \"c360 Solutions Incorporated\"; \"АПЕКСОФТ\"; \"КриптоПро\"; \"НПО «Эшелон\"; \"ООО «Компания РАПО\"; \"ООО «Сентор Софтвер\"; \"ООО «Сигнал Формат\"; \"Панорама КБ\"; \"РЕД СОФТ\"; \"Софтлайн Сервисные Решения\"; \"Технологии управления и организационного развития\"; \"Технософт\"\nvendors (hardware/service): \"LENOVO\"; \"QNAP\"; \"DEPO\"; \"Synology\"; \"ASUS\"; \"HP Inc.\"; \"Инферит\"; \"ASUSTOR\"; \"TerraMaster\"; \"ATLAS\"; \"ACER\"; \"Gigabyte\"; \"Cactus\"; \"DIGMA\"; \"Hewlett Packard Enterprise\"; \"INFORTREND\"; \"IRU\"; \"SUPERMICRO\"; \"AIC\"; \"APC\"; \"Accord\"; \"AgeStar\"; \"Aquarius\"; \"BITBLAZE\"; \"Buro\"\nfamilies: \"Astra: Astra Linux Special Edition\"; \"НПО «Эшелон: Эшелон «СКАНЕР-ВС»\"; \"Киберпротект: Кибер Бэкап Расширенная редакция\"; \"КриптоПро: Программа КриптоПро CSP 5.0\"; \"Kaspersky: Kaspersky Small Office Security\"; \"AnyDesk: AnyDesk\"; \"Positive Technologies: MaxPatrol Endpoint Protection Platform\"; \"Absoft Corporation: Absoft Pro Fortran for Windows\"; \"Adobe Systems: Adobe Acrobat Standard\"; \"Arcserve: Arcserve Content Distribution for Windows\"; \"BaseALT: «Альт Виртуализация» 11 редакция PVE\"; \"ByStorm Software: ByStorm FileSure (Audit) Windows\"; \"Content AI (ООО «Контент ИИ», ранее ABBYY Россия): ContentReader PDF 15 Business\"; \"Developer Express: DevExpress WinForms Subscription\"; \"DmSoft Technologies: DmSoft DBForms\"; \"Golden Software: Golden Software Surfer\"\nfamilies (hardware/service): \"DEPO: Rack-сервер DEPO Storm 3470E2A\"; \"LENOVO: Ноутбук LENOVO Thinkbook 14 G8 IRL Intel Core 5 210H (серый)\"; \"ASUS: Ноутбук ASUS ExpertBook B1 B1503CVA Intel Core 7 150U (серый)\"",
+    "user": "Запрос покупателя: нужно организовать удалённую работу для 15 сотрудников",
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "TaskRecord",
+      "type": "object",
+      "properties": {
+        "intent": {
+          "type": "string",
+          "enum": [
+            "product",
+            "category",
+            "task",
+            "comparison",
+            "nonsense"
+          ],
+          "description": "product: a named product; category: a kind of product; task: a need to solve; comparison: products to compare; nonsense: no request"
+        },
+        "kind": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "What is bought",
+          "enum": [
+            "software",
+            "hardware",
+            "service",
+            null
+          ]
+        },
+        "category": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Catalogue category, e.g. 'антивирус'",
+          "minLength": 1
+        },
+        "vendors_include": {
+          "type": "array",
+          "description": "Vendors the user asks for",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "vendors_exclude": {
+          "type": "array",
+          "description": "Vendors the user rules out, e.g. 'кроме Kaspersky'",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "family": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Product family, e.g. 'Kaspersky Endpoint Security'",
+          "minLength": 1
+        },
+        "edition": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Edition, e.g. 'Standard', 'Pro'",
+          "minLength": 1
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Version or year, e.g. '2021'",
+          "minLength": 1
+        },
+        "constraints": {
+          "type": "object",
+          "properties": {
+            "users": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "Number of users or seats",
+              "minimum": 1
+            },
+            "devices": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "Number of computers or devices",
+              "minimum": 1
+            },
+            "duration_months": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "Licence or service term in months",
+              "minimum": 1
+            },
+            "os": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Operating system, e.g. 'Astra Linux', 'Windows'",
+              "minLength": 1
+            },
+            "license_type": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "new licence or renewal",
+              "enum": [
+                "new",
+                "renewal",
+                null
+              ]
+            },
+            "budget_rub": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "Upper budget in roubles",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "users",
+            "devices",
+            "duration_months",
+            "os",
+            "license_type",
+            "budget_rub"
+          ],
+          "additionalProperties": false
+        },
+        "segment": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Buyer: gov (state), smb or enterprise",
+          "enum": [
+            "gov",
+            "smb",
+            "enterprise",
+            null
+          ]
+        },
+        "search_queries": {
+          "type": "array",
+          "description": "1-3 short catalogue search queries",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "intent",
+        "kind",
+        "category",
+        "vendors_include",
+        "vendors_exclude",
+        "family",
+        "edition",
+        "version",
+        "constraints",
+        "segment",
+        "search_queries"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "response": {
+    "data": {
+      "family": null,
+      "vendors_exclude": [],
+      "vendors_include": [],
+      "kind": "software",
+      "category": "Программы для удалённого доступа",
+      "constraints": {
+        "budget_rub": null,
+        "devices": null,
+        "os": null,
+        "license_type": null,
+        "users": 15,
+        "duration_months": null
+      },
+      "search_queries": [
+        "программы для удалённой работы",
+        "решение для удалённой работы 15 сотрудников",
+        "ПО для организации удалённой работы"
+      ],
+      "segment": "smb",
+      "edition": null,
+      "intent": "task",
+      "version": null
+    },
+    "model": "gpt://<folder-id>/yandexgpt-5.1",
+    "prompt_tokens": 2364,
+    "completion_tokens": 131,
+    "latency_ms": 2238.1153750029625,
+    "cached": false
+  }
+}

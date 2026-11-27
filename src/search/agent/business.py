@@ -264,21 +264,65 @@ def build_report(events_path, products, *, knowledge_dir="knowledge"):
 
 def render_html(report):
     """Standalone, inert, responsive report with all dynamic content escaped."""
+    # Lazy import because analytics also uses the unchanged report builder.
+    from search.analytics import (
+        BUSINESS_SECTIONS,
+        _business_analyst,
+        _business_content,
+        _business_demand,
+        _business_money,
+        _details,
+        _table,
+    )
+
+    titles = dict(BUSINESS_SECTIONS)
+    titles.update(status="Статус", source_counts="Источники событий", diagnostics="Диагностика")
+    renderers = dict(
+        zip(
+            SECTIONS,
+            (_business_analyst, _business_content, _business_demand, _business_money),
+            strict=True,
+        )
+    )
     parts = [
-        '<!doctype html><html lang="en"><head><meta charset="utf-8">',
+        '<!doctype html><html lang="ru"><head><meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width,initial-scale=1">',
-        '<title>Business agents</title><style>',
-        'body{font:16px system-ui;max-width:1000px;margin:auto;padding:1rem;'
-        'overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;'
-        'font:14px system-ui}section{border-top:1px solid #aaa;padding:1rem 0}',
-        '</style></head><body><h1>Business agents</h1>',
-        '<p>Local observations and proposals for human review. Financial scenarios '
-        'are assumptions, not measured sales.</p>',
+        "<title>Агенты для бизнеса</title><style>",
+        "body{font:16px system-ui;max-width:1000px;margin:auto;padding:1rem;"
+        "overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;"
+        "font:14px system-ui}section{border-top:1px solid #aaa;padding:1rem 0}",
+        ".scroll{overflow:auto}td,th{padding:8px;text-align:left}",
+        "</style></head><body><h1>Агенты для бизнеса</h1>",
+        "<p>Локальные наблюдения и предложения требуют проверки человеком. "
+        "Финансовые сценарии — допущения, а не измеренные продажи.</p>",
     ]
     for key in ("status", "source_counts", "diagnostics", *SECTIONS):
-        title = SECTIONS.get(key, key)
+        title = titles[key]
         payload = escape(json.dumps(report[key], ensure_ascii=False, indent=2), quote=True)
-        parts.append(f'<section id="{key}"><h2>{title}</h2><pre>{payload}</pre></section>')
+        if key in renderers:
+            overview = renderers[key](report[key])
+        elif key == "status":
+            overview = _table(["Отчёт", "Статус"], [("События поиска", report[key])])
+        elif key == "source_counts":
+            overview = _table(
+                ["Источник", "Событий"], [(row["value"], row["count"]) for row in report[key]]
+            )
+        else:
+            overview = _table(
+                ["Показатель", "Значение"],
+                [
+                    ("Нечитаемые строки", report[key].get("malformed_lines", 0)),
+                    ("Повторные события", report[key].get("duplicate_events", 0)),
+                    ("Конфликты идентификаторов", report[key].get("conflicting_event_ids", 0)),
+                ],
+            )
+        # Preserve the direct raw payload for existing report consumers; the
+        # expandable evidence gives people the same unchanged machine values.
+        parts.append(
+            f'<section id="{key}"><h2>{title}</h2>{overview}<pre hidden>{payload}</pre>'
+            + _details("Исходные данные JSON", report[key])
+            + "</section>"
+        )
     return "\n".join([*parts, "</body></html>"])
 
 

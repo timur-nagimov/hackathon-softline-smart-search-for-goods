@@ -6,6 +6,7 @@ Run python -m search.analytics --index data/index --metrics reports/metrics.json
 import argparse
 import hashlib
 import json
+import math
 from collections import Counter, defaultdict
 from decimal import ROUND_HALF_UP, Decimal
 from html import escape
@@ -22,14 +23,218 @@ SYSTEMS = ("naive", "website", "engine")
 TITLES = {"naive": "Наивная подстрока", "website": "Сайт: кэш", "engine": "Наш поиск"}
 
 
+# Presentation only; original JSON evidence remains unchanged.
+DISPLAY_TEXT = {
+    (
+        'Inspected products; source coverage unspecified'
+    ): (
+        'Проверенные товары; охват источника не указан'
+    ),
+    (
+        'Stratified fixture; not full-catalogue prevalence'
+    ): (
+        'Стратифицированная выборка; не весь каталог'
+    ),
+    (
+        'Full catalogue as declared by source metadata or caller'
+    ): (
+        'Полный каталог по данным источника или пользователя'
+    ),
+    (
+        'Synthetic test population; not catalogue observations'
+    ): (
+        'Синтетическая выборка; не наблюдения каталога'
+    ),
+    'products': 'продукты',
+    'variant_rows': 'варианты',
+    'available': 'доступен',
+    'partial': 'частично доступен',
+    'unavailable_no_events': 'нет событий',
+    'proposal, needs human check': 'предложение, нужна проверка человеком',
+    'empty_results': 'пустая выдача',
+    'zero_relevant': 'нет релевантных товаров',
+    'no_relevant_displayed_card': 'нет показанной релевантной карточки',
+    'weak_constraint_evidence': 'недостаточно подтверждений ограничений',
+    (
+        'No positive known variant prices; basket proxy unavailable'
+    ): (
+        'Нет известных положительных цен; оценка корзины недоступна'
+    ),
+    (
+        'No positive nonconflicting catalogue SKU prices; basket proxy unavailable'
+    ): (
+        'Нет положительных непротиворечивых цен SKU; оценка корзины недоступна'
+    ),
+    'large_families': 'Крупные семейства',
+    'Products with at least 1000 variant rows': 'Товары с не менее чем 1000 строками вариантов',
+    'unknown_price_variants': 'Варианты без известной цены',
+    (
+        'Normalized price is null; includes raw zero and absent prices'
+    ): (
+        'Цена не определена; включая нулевую и отсутствующую цену источника'
+    ),
+    'raw_zero_price_variants': 'Нулевая цена в источнике',
+    (
+        'Explicit raw price equals zero; absent raw price is not zero'
+    ): (
+        'Явная нулевая цена источника; отсутствие цены не считается нулём'
+    ),
+    'all_unknown_price_products': 'Семейства без известных цен',
+    (
+        'Nonempty families with no known positive variant price'
+    ): (
+        'Непустые семейства без известной положительной цены варианта'
+    ),
+    'truncated_name_proxy': 'Признак обрезанного названия',
+    (
+        'Raw name length exactly 119; proxy, not proven truncation'
+    ): (
+        'Название длиной ровно 119 символов; признак, а не доказательство обрезки'
+    ),
+    'duplicate_raw_names': 'Повторы названий вариантов',
+    (
+        'Rows participating in exact nonempty raw_name groups of size >= 2; review '
+        'candidates, not necessarily redundant products'
+    ): (
+        'Строки с одинаковыми непустыми названиями вариантов; кандидаты на проверку, '
+        'не обязательно лишние товары'
+    ),
+    'duplicate_display_names': 'Повторы названий товаров',
+    (
+        'Rows participating in exact nonempty name groups of size >= 2; review '
+        'candidates, not necessarily redundant products'
+    ): (
+        'Строки с одинаковыми непустыми названиями товаров; кандидаты на проверку, не'
+        ' обязательно лишние товары'
+    ),
+    'repeated_skus': 'Повторяющиеся SKU',
+    (
+        'Rows participating in exact nonempty sku groups of size >= 2; review '
+        'candidates, not necessarily redundant products'
+    ): (
+        'Строки с одинаковыми непустыми SKU; кандидаты на проверку, не обязательно '
+        'лишние товары'
+    ),
+    'category_anomalies': 'Аномалии категорий',
+    (
+        'Explicit identity/category or typed-parameter contradictions; rule-based '
+        'candidates, not exhaustive category validation'
+    ): (
+        'Противоречия назначения, категории или параметров типа; проверка правилами '
+        'не является полной валидацией'
+    ),
+    'missing_descriptions': 'Отсутствующие описания',
+    (
+        'Empty description; no claim about search discoverability'
+    ): (
+        'Пустое описание; находимость поиском не проверена'
+    ),
+    (
+        'Expose licence/version filters; retain original SKUs.'
+    ): (
+        'Добавьте фильтры лицензий и версий; сохраните исходные SKU.'
+    ),
+    (
+        'Show price on request; review completeness with supplier.'
+    ): (
+        'Показывайте «Цена по запросу»; уточните полноту данных у поставщика.'
+    ),
+    (
+        'Keep raw zero evidence; display price on request, never free.'
+    ): (
+        'Сохраните исходный ноль; показывайте «Цена по запросу», а не бесплатный '
+        'товар.'
+    ),
+    (
+        'Provide a quote-request route for these families.'
+    ): (
+        'Добавьте возможность запроса цены для этих семейств.'
+    ),
+    (
+        'Review source names; use full family names and parameters.'
+    ): (
+        'Проверьте исходные названия; используйте полные имена семейств и параметры.'
+    ),
+    (
+        'Review names with licence parameters before merging anything.'
+    ): (
+        'Перед объединением проверьте названия и параметры лицензии.'
+    ),
+    (
+        'Disambiguate with model/configuration or licence details.'
+    ): (
+        'Уточните модель, конфигурацию или параметры лицензии.'
+    ),
+    (
+        'Review repeated SKU identities and import grouping before deduplication.'
+    ): (
+        'Перед удалением повторов проверьте идентичность SKU и группировку импорта.'
+    ),
+    (
+        'Review placement; keep raw ancestry separate from semantic type.'
+    ): (
+        'Проверьте размещение; различайте исходную ветку и смысловой тип товара.'
+    ),
+    (
+        'Add sourced purpose and feature descriptions for these products.'
+    ): (
+        'Добавьте описания назначения и функций с проверенными источниками.'
+    ),
+    (
+        'Schema-v1 events do not record exact sections, scores or clicks. No click-'
+        'free or no-exact-card claim is inferred. Relevance is engine evidence, not '
+        'human quality judgment.'
+    ): (
+        'События версии 1 не фиксируют точные секции, оценки или клики. Отсутствие '
+        'кликов или точной карточки не выводится из этих данных. Релевантность '
+        'определяет движок, а не человек.'
+    ),
+    (
+        'Local query counts, not customer demand or popularity. Categories/vendors '
+        'are inferred from relevant displayed families only; unresolved queries are '
+        'not assigned a category/vendor. No events on an unlisted day does not prove '
+        'zero traffic.'
+    ): (
+        'Число локальных запросов не является оценкой клиентского спроса или '
+        'популярности. Категории и вендоры определены только по показанным '
+        'релевантным семействам; неразрешённым запросам они не назначаются. '
+        'Отсутствие дня в списке не доказывает нулевой трафик.'
+    ),
+    (
+        'Within each source, assume the observed failed cluster shares represent the '
+        "model's 40% failures. Sources are independent alternative scenarios: never "
+        'add them. Synthetic counts are not traffic. Recovery/conversion and 500 '
+        'searches/day remain assumptions. Fixing an alias is not demonstrated to '
+        'recover a search or produce a sale.'
+    ): (
+        'Внутри каждого источника доли наблюдаемых кластеров распределяют модельные '
+        '40% неудачных поисков. Источники задают независимые альтернативные сценарии:'
+        ' их нельзя складывать. Синтетические события не являются трафиком. '
+        'Восстановление, конверсия и 500 поисков в день — допущения. Исправление '
+        'алиаса не доказывает восстановление поиска или продажу.'
+    ),
+}
+
+
+def _display(value):
+    if value is None or (isinstance(value, (float, Decimal)) and not math.isfinite(value)):
+        return "—"
+    if isinstance(value, str):
+        if value.strip().lower() in {"none", "null", "nan"}:
+            return "—"
+        return DISPLAY_TEXT.get(value, value)
+    return value
+
+
+
 def _text(value):
-    return escape(str(value), quote=True)
+    return escape(str(_display(value)), quote=True)
 
 
 def _number(value, decimals=2):
     """Format presentation values without modifying the underlying JSON numbers."""
-    if value is None:
-        return "Недоступно"
+    if _display(value) == "—":
+        return "—"
     amount = Decimal(str(value)).quantize(Decimal(1).scaleb(-decimals), rounding=ROUND_HALF_UP)
     places = 0 if amount == amount.to_integral_value() else decimals
     return f"{amount:,.{places}f}".replace(",", "\u202f").replace(".", ",")
@@ -58,7 +263,8 @@ def _cell(value):
 
 def _details(label, value):
     payload = json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False)
-    return f"<details><summary>{_text(label)}</summary><pre>{_text(payload)}</pre></details>"
+    return (f"<details><summary>{_text(label)}</summary>"
+            f"<pre>{escape(payload, quote=True)}</pre></details>")
 
 
 def _table(headers, rows):
@@ -169,7 +375,7 @@ def _catalog_section(audit):
         "Это известные риски классификации; наличие в текущей популяции подтверждают "
         "только примеры диагностики ниже.</p>")
     for key, metric in audit["diagnostics"].items():
-        body += _details(f"Примеры: {key} (не более 10)", metric["examples"])
+        body += _details(f"Примеры: {_display(key)} (не более 10)", metric["examples"])
     return body + _details("Корни и происхождение каталога", {
         "population": audit["population"], "counts": audit["counts"]})
 
@@ -318,7 +524,7 @@ def _failure_section(metrics, splits, failures):
 def _recommendation_section(audit, splits, known_keys):
     body = _table(["Основание", "Действие", "Число / знаменатель"], [
         (r["diagnostic"], r["action"],
-         f"{_number(r['count'])} / {_number(r['denominator'])} {r['unit']}")
+         f"{_number(r['count'])} / {_number(r['denominator'])} {_display(r['unit'])}")
         for r in audit["recommendations"]])
     body += (
         "<p>Для провалов жаргона и переименований проверить алиасы с источниками; "
@@ -399,7 +605,7 @@ BUSINESS_SECTIONS = (
     ("analyst", "Аналитик неудачных поисков: кластеры"),
     ("content_manager", "Контент-менеджер: алиасы и пробелы каталога"),
     ("product_manager", "Продакт: отчёт о спросе"),
-    ("ecom", "E-com: деньги и допущения"),
+    ("ecom", "Электронная торговля: деньги и допущения"),
 )
 
 
@@ -422,12 +628,12 @@ def _business_table(headers, rows, *, group_sizes=None):
 
 
 def _brief(value):
-    value = str(value)
+    value = str(_display(value))
     return value if len(value) <= 180 else value[:177] + "…"
 
 
 def _counted(rows):
-    return _brief("; ".join(f"{row['value']} ({_number(row['count'])})" for row in rows))
+    return _brief("; ".join(f"{_display(row['value'])} ({_number(row['count'])})" for row in rows))
 
 
 def _business_analyst(data):
@@ -510,7 +716,7 @@ def _business_section(report):
         "модель с допущениями, а не измеренные продажи.</p>")
     malformed = report["diagnostics"].get("malformed_lines", 0) if report else 0
     if malformed:
-        body += (f"<p>Нечитаемые строки лога: {_number(malformed)} (malformed lines). "
+        body += (f"<p>Нечитаемые строки лога: {_number(malformed)}. "
                  "Проверьте формат JSONL; использованы только валидные события.</p>")
     if report is not None and report["status"] == "unavailable_no_events" and malformed:
         body += "<p>В логе не найдено читаемых событий поиска.</p>"
@@ -530,7 +736,8 @@ def _business_section(report):
         body += _table(["Источник событий", "Событий"], [
             (row["value"], row["count"]) for row in report["source_counts"]])
         body += _details("Источники событий и диагностика загрузки", {
-            "source_counts": report["source_counts"], "diagnostics": report["diagnostics"]})
+            "status": report["status"], "source_counts": report["source_counts"],
+            "diagnostics": report["diagnostics"]})
         body += "<p class='business-links'>" + " · ".join(
             f"<a href='#business-{key}'>{title}</a>" for key, title in BUSINESS_SECTIONS) + "</p>"
         renderers = (_business_analyst, _business_content, _business_demand, _business_money)

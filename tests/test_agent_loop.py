@@ -432,6 +432,117 @@ def test_absent_product_broadens_to_honest_alternatives(products):
     assert trace.rounds >= 2
     assert result.cards and all(card.role != "exact" for card in result.cards)
     assert not any("Norton" in card.title for card in result.cards)
+    # Each stand-in says it is another product and keeps how the tool found it.
+    tools = CatalogTools(products)
+    for card in result.cards:
+        assert (
+            f"Отличие от запрошенного: это «{card.title}», другой товар каталога, а не "
+            "«Norton 360»; эквивалентность не подтверждена — сравните функции, платформу и "
+            "условия лицензии."
+        ) in card.reasons
+        found = next(reason for reason in card.reasons if reason.startswith("Найден по запросу"))
+        query = found.split("«", 1)[1].split("»", 1)[0]
+        tool = next(c for c in tools.search_catalog(query) if c["product_key"] == card.product_key)
+        assert found == f"Найден по запросу «{query}». {tool['reason']}"
+
+
+def test_judge_rejecting_the_product_turns_to_analogs_without_another_llm_call(products):
+    record = llm_record(
+        "product",
+        ["Microsoft Office Standard 2019"],
+        kind="software",
+        category="офисный пакет",
+        family="Microsoft Office Standard",
+    )
+    wanted = next(p.product_key for p in products if p.name == "Microsoft Office Standard 2019")
+    analogs = {c["product_key"] for c in CatalogTools(products).find_analogs(wanted)}
+    provider = StubProvider(record, reject={wanted})
+    query = "подбери Microsoft Office Standard для моей фирмы"
+    result = agent_search(query, products, provider=provider)
+    trace = result.trace
+    # Parse and one judge batch only: the recovery round asks no LLM.
+    assert [kind for kind, _ in provider.calls] == ["parse", "judge"]
+    tools = [(call.tool, call.args.get("judge")) for call in trace.tool_calls]
+    judged = tools.index(("verify", True))
+    assert ("find_analogs", None) in tools[judged:] and ("verify", False) in tools[judged:]
+    assert [c.args["product_key"] for c in calls(result, "find_analogs")] == [wanted]
+    assert trace.rounds == 2
+    assert result.cards and {card.product_key for card in result.cards} <= analogs
+    assert all(card.role == "analog" for card in result.cards)
+    for card in result.cards:
+        assert any(reason.startswith("Отличие от запрошенного:") for reason in card.reasons)
+    veto = next(r for r in trace.rejected if r.product_key == wanted)
+    assert veto.reason_code == "irrelevant" and veto.reason.startswith("Не соответствует задаче")
+    assert any(
+        note.startswith("LLM-судья отклонил «Microsoft Office Standard 2019»")
+        for note in trace.notes
+    )
+    assert any("без нового вызова LLM" in note for note in trace.notes)
+    assert trace.llm_calls == 2
+    # Without a round left, nothing unjudged is added and the trace says why.
+    clear_response_cache()
+    limited = agent_search(
+        query, products, provider=StubProvider(record, reject={wanted}), max_rounds=1
+    )
+    assert limited.cards == [] and limited.trace.rounds == 1
+    assert calls(limited, "find_analogs") == []
+    assert any(note.startswith("Лимит 1 раунд") for note in limited.trace.notes)
+
+
+def test_judge_rejections_stand_in_every_later_verification(products):
+    name = "Kaspersky Small Office Security"
+    record = llm_record("product", [name], kind="software", category="антивирус", family=name)
+    wanted = next(p.product_key for p in products if p.name == name)
+    tools = CatalogTools(products)
+    # No catalogue analog: recovery broadens, and the broader search finds it again.
+    assert tools.find_analogs(wanted) == []
+    assert tools.search_catalog("антивирус", None, loop._SEARCH_LIMIT)[0]["product_key"] == wanted
+    provider = StubProvider(record, reject={wanted})
+    result = agent_search(f"{name} для офиса", products, provider=provider)
+    trace = result.trace
+    assert [kind for kind, _ in provider.calls] == ["parse", "judge"]
+    judged = next(
+        i for i, c in enumerate(trace.tool_calls) if c.tool == "verify" and c.args["judge"]
+    )
+    after = trace.tool_calls[judged + 1 :]
+    assert any(c.tool == "search_catalog" and c.args["query"] == "антивирус" for c in after)
+    assert result.cards and wanted not in {card.product_key for card in result.cards}
+    assert [r.product_key for r in trace.rejected].count(wanted) == 1
+    for card in result.cards:
+        assert any(f"а не «{name}»" in reason for reason in card.reasons)
+
+
+@pytest.mark.parametrize(
+    "query, record",
+    [
+        (ASTRA_QUERY, ASTRA_RECORD),
+        ("антивирус", llm_record("category", ["антивирус"], kind="software", category="антивирус")),
+        (
+            "Norton 360 Deluxe",
+            llm_record("product", ["Norton 360 Deluxe"], category="антивирус", family="Norton 360"),
+        ),
+        (
+            "Kaspersky Small Office Security или Dr.Web Desktop Security Suite",
+            llm_record(
+                "comparison", ["Kaspersky Small Office Security", "Dr.Web Desktop Security Suite"]
+            ),
+        ),
+    ],
+)
+def test_a_request_makes_at_most_two_llm_calls(products, query, record):
+    reject_all = StubProvider(record)
+    reject_all.reject = {p.product_key for p in products}
+    for provider in (StubProvider(record), reject_all):
+        clear_response_cache()
+        result = agent_search(query, products, provider=provider)
+        assert [kind for kind, _ in provider.calls] in (["parse"], ["parse", "judge"])
+        assert result.trace.llm_calls == len(provider.calls)
+        assert sum(call.args["judge"] for call in calls(result, "verify")) <= 1
+        if provider is reject_all:
+            # Nothing the judge rejected is shown afterwards.
+            assert not {c.product_key for c in result.cards} & {
+                r.product_key for r in result.trace.rejected if r.reason_code == "irrelevant"
+            }
 
 
 def test_year_maps_to_version_for_sku_selection(products):

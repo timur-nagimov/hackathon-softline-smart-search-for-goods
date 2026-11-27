@@ -3,8 +3,11 @@
 ``agent_search`` parses the query (rules fast path or one LLM call), applies the answers to
 clarifying questions and then a synthetic profile, and runs at most ``max_rounds`` tool rounds.
 Each round ends with the deterministic verifier, which decides whether another, broader round
-is needed; the final candidate list gets at most one LLM judge batch. Every LLM result the
-provider returns is counted once, so the trace's tokens and roubles are the request's own.
+is needed; the final candidate list gets at most one LLM judge batch, so a request makes at
+most two sequential LLM calls (parse and judge). When the judge rejects the named product,
+a further round finds its analogs with the rules only; the judge's rejections stand. Every
+LLM result the provider returns is counted once, so the trace's tokens and roubles are the
+request's own.
 """
 
 import os
@@ -190,6 +193,18 @@ def _interleave(batches: Sequence[Sequence[Any]]) -> list[Any]:
     return merged
 
 
+def _difference(title: str, asked: str, query: str | None, reason: str) -> list[str]:
+    """Honest wording for a search result shown in place of an absent or rejected product."""
+    lines = [
+        f"Отличие от запрошенного: это «{title}», другой товар каталога, а не «{asked}»; "
+        "эквивалентность не подтверждена — сравните функции, платформу и условия лицензии."
+    ]
+    if query or reason:
+        found = f"Найден по запросу «{query}»." if query else ""
+        lines.append(" ".join(part for part in (found, reason) if part))
+    return lines
+
+
 def _distinct_vendors(names: Iterable[str], knowledge_dir: str | Path) -> list[str]:
     """One label per vendor identity: alternate spellings of one vendor count once."""
     distinct: list[str] = []
@@ -240,6 +255,10 @@ class _Run:
         self.checked = 0  # candidates given to the last verification
         self.unchecked = False  # candidates added since the last verification
         self.profile_reasons: dict[str, str] = {}  # card key -> synthetic profile's reason
+        # Products the LLM judge rejected: they never return as candidates.
+        self.vetoed: dict[str, Rejection] = {}
+        # The product a product-intent query names; alternatives are explained against it.
+        self.asked: str | None = None
         self._excluded: dict[str, bool] = {}
 
     def left(self) -> float:
@@ -272,7 +291,8 @@ class _Run:
 
     def search(self, query: str, limit: int = _SEARCH_LIMIT) -> list[dict]:
         self.searched.add(query.casefold())
-        return self.tools.search_catalog(query, self.filters(), limit)
+        found = self.tools.search_catalog(query, self.filters(), limit)
+        return [{**item, "found_by": query} for item in found]
 
     def reveal_exclusions(self) -> None:
         """Search the first query once without the exclusion, so its removals are visible.
@@ -292,11 +312,12 @@ class _Run:
 
         A product seen before keeps its first appearance, unless that was only search
         padding (relevant False) and this tool has evidence for it, e.g. as an analog.
+        A product the LLM judge rejected never returns.
         """
         keys = []
         for item in items:
             key = item.get("product_key")
-            if not isinstance(key, str):
+            if not isinstance(key, str) or key in self.vetoed:
                 continue
             if key in self.items:
                 if self.items[key].get("relevant") is not False or item.get("relevant") is False:
@@ -322,12 +343,34 @@ class _Run:
             for group in _GROUPS:
                 ordered += _interleave(
                     [
-                        profile_bias([self.items[key] for key in keys], self.record.segment)
+                        profile_bias(
+                            [self.items[key] for key in keys if key not in self.vetoed],
+                            self.record.segment,
+                        )
                         for g, n, keys in self.batches
                         if g == group and n == number
                     ]
                 )
         return ordered
+
+    def seeds(self) -> list[str]:
+        """What the query meant: relevant search results, even rejected ones, not yet expanded.
+
+        In candidate order (by round, the search queries interleaved), but including the
+        products the verifier or the judge rejected: their analogs are what is wanted.
+        """
+        ordered = []
+        for number in sorted({n for g, n, _ in self.batches if g == "primary"}):
+            ordered += _interleave(
+                [keys for g, n, keys in self.batches if g == "primary" and n == number]
+            )
+        return [
+            key
+            for key in ordered
+            if self.items[key].get("role_hint") is None
+            and self.items[key].get("relevant") is not False
+            and key not in self.expanded
+        ][:_ANALOG_SEEDS]
 
     def select_skus(self, order: Sequence[Mapping[str, Any]], *, best: bool) -> bool:
         """Select the SKU of leading eligible candidates for the record's requirements.
@@ -403,6 +446,8 @@ class _Run:
         )
         # AgentCard has no place for these candidate fields: keep them in the explanations.
         by_key = {item["product_key"]: item for item in order}
+        # Without an exact card, every search result shown stands in for the named product.
+        fallback = self.asked is not None and not any(card.role == "exact" for card in cards)
         self.profile_reasons = {}
         for card in cards:
             item = by_key.get(card.product_key, {})
@@ -411,13 +456,29 @@ class _Run:
                 card.reasons.append("Отличие от запрошенного: " + reason)
             if item.get("section") == _KIT_SECTION and reason:
                 card.reasons.append("Из готового комплекта: " + reason)
+            if fallback and item.get("role_hint") is None and item.get("section") != _KIT_SECTION:
+                card.reasons += _difference(card.title, self.asked, item.get("found_by"), reason)
             if item.get("profile_reason"):
                 card.reasons.append(str(item["profile_reason"]))
                 self.profile_reasons[card.product_key] = str(item["profile_reason"])
         # Exact matches lead; the rest keep the verifier's (round, then group) order.
         self.cards = sorted(cards, key=lambda card: card.role != "exact")
-        self.rejected = rejected
+        shown = {rejection.product_key for rejection in rejected}
+        self.rejected = rejected + [r for key, r in self.vetoed.items() if key not in shown]
         self.checked = len(order)
+
+    def judge(self, provider: Provider, *, max_exact: int) -> list[Rejection]:
+        """The one judge batch over the verified candidates; its rejections become vetoes.
+
+        A rejection the deterministic checks of the same candidates did not make is the
+        judge's: that product stays rejected in every later, deterministic verification.
+        """
+        self.check(max_exact=max_exact)
+        before = {rejection.product_key for rejection in self.rejected}
+        self.check(provider, max_exact=max_exact)
+        vetoes = [r for r in self.rejected if r.product_key not in before | self.vetoed.keys()]
+        self.vetoed.update((rejection.product_key, rejection) for rejection in vetoes)
+        return vetoes
 
     def exact(self) -> list[str]:
         return [card.product_key for card in self.cards if card.role == "exact"]
@@ -439,33 +500,39 @@ class _Run:
 def _product(run: _Run, max_rounds: int) -> None:
     """The named product with its SKU, analogs at once when it is absent, cross-sell after."""
     run.rounds = 1
+    run.asked = run.record.family or run.queries[0]
     for query in run.queries:
         run.add(run.search(query), "primary")
     run.reveal_exclusions()
     run.check(best=True)
     seeds: list[str] = []
     if not run.exact():
-        # Relevant matches, even rejected ones, are what was meant: their analogs follow.
-        seeds = [
-            item["product_key"]
-            for item in run.candidates()
-            if item.get("role_hint") is None and item.get("relevant") is not False
-        ][:_ANALOG_SEEDS]
-        name = run.record.family or run.queries[0]
-        if seeds:
-            run.notes.append(
-                f"Подходящего «{name}» в каталоге нет или он не прошёл проверку: сразу "
-                "показаны аналоги, отличия указаны в карточках."
-            )
-            for key in seeds:
-                run.expanded.add(key)
-                run.add(run.tools.find_analogs(key), "analog", "analog")
-        else:
-            run.notes.append(f"«{name}» в каталоге не найден: поиск не дал точных совпадений.")
+        seeds = _analogs(run)
+        if not seeds:
+            run.notes.append(f"«{run.asked}» в каталоге не найден: поиск не дал точных совпадений.")
     anchors = run.exact() or seeds
     if anchors and len(run.cards) < _MAX_CARDS:
         run.add(run.tools.cross_sell(anchors), "upsell", "upsell")
     run.check()
+    _broaden_product(run, max_rounds)
+
+
+def _analogs(run: _Run) -> list[str]:
+    """Analogs of what the query meant, at once; returns the products they stand in for."""
+    seeds = run.seeds()
+    if seeds:
+        run.notes.append(
+            f"Подходящего «{run.asked}» в каталоге нет или он не прошёл проверку: сразу "
+            "показаны аналоги, отличия указаны в карточках."
+        )
+        for key in seeds:
+            run.expanded.add(key)
+            run.add(run.tools.find_analogs(key), "analog", "analog")
+    return seeds
+
+
+def _broaden_product(run: _Run, max_rounds: int) -> None:
+    """While nothing suitable is left, broader searches; their results are alternatives."""
     while not run.cards and run.rounds < max_rounds and run.can_start("следующий раунд"):
         queries = run.broader_queries()
         if not queries:
@@ -475,6 +542,30 @@ def _product(run: _Run, max_rounds: int) -> None:
         for query in queries:
             run.add(run.search(query), "primary")
         run.check()
+
+
+def _recover_product(run: _Run, max_rounds: int, vetoes: list[Rejection]) -> None:
+    """The judge rejected the named product: analogs at once, without another LLM call.
+
+    The request makes at most two LLM calls (parse and one judge batch), so what this
+    round adds passes the deterministic checks only; the judge's rejections stand.
+    """
+    titles = ", ".join(f"«{run.items[r.product_key].get('title')}»" for r in vetoes[:3])
+    run.notes.append(f"LLM-судья отклонил {titles}: подходящего «{run.asked}» не осталось.")
+    if run.rounds >= max_rounds:
+        run.notes.append(f"Лимит {max_rounds} раунд(ов) исчерпан: аналоги не подбирались.")
+        return
+    if not run.can_start("раунд аналогов"):
+        return
+    if run.seeds():
+        run.rounds += 1
+        run.notes.append(
+            f"Раунд {run.rounds}: аналоги отклонённого без нового вызова LLM; они прошли "
+            "только программные проверки."
+        )
+        _analogs(run)
+        run.check()
+    _broaden_product(run, max_rounds)
 
 
 def _categories(
@@ -709,7 +800,19 @@ def agent_search(
             if left >= JUDGE_MIN_S:
                 meter.phase, meter.min_s = "judge", JUDGE_MIN_S
                 meter.deadline = deadline - _FINISH_RESERVE_S
-                run.check(meter, max_exact=_max_exact(run))
+                exact = set(run.exact())
+                vetoes = run.judge(meter, max_exact=_max_exact(run))
+                # The judge is the last LLM call: what follows uses the rules only.
+                meter.phase, meter.deadline = "closed", perf_counter()
+                lost = exact & {rejection.product_key for rejection in vetoes}
+                emptied = vetoes and not run.cards
+                if record.intent == "product" and not run.exact() and (lost or emptied):
+                    _recover_product(run, max_rounds, vetoes)
+                elif vetoes and len(run.cards) < _MAX_CARDS:
+                    notes.append(
+                        f"LLM-судья отклонил {len(vetoes)} канд.: свободные места не "
+                        "заполняются товарами, которых судья не видел."
+                    )
             else:
                 notes.append(
                     f"LLM-судья пропущен: в бюджете {WALL_BUDGET_S:g} с осталось "

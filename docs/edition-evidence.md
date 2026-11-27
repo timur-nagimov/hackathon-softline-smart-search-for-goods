@@ -21,9 +21,21 @@ edition labels remain unknown. Quoted mentions, `not only` / `не только`
 explicit upgrade/transition language also remain unknown. This is deliberately
 bounded evidence parsing, not universal natural-language understanding.
 Semicolons, sentence punctuation, newlines and contrast words bound clauses;
+periods between digits stay inside dotted versions, including `v1.8` and `12.4.1`.
 commas, colons and brackets retain attached qualifiers such as
 `Special Edition (unsupported)`. A negative belonging to an independently
 separated clause without an edition label does not negate a later label.
+However, a trailing negative or uncertainty clause after observed edition
+evidence makes the outcome unknown: `Special Edition. Not supported` cannot
+confirm the edition. The period in `excl.` stays attached to its exclusion.
+
+Polarity checks preserve the meaning of the original number sign `№` rather
+than treating its Unicode-normalized spelling `No` as English negation. Thus
+registration and certificate numbers do not exclude a positive edition label.
+Actual source `no` still counts as negation. Mixed edition labels and ambiguous
+post-label `not`/`без` conditions remain unknown rather than confidently
+excluding every edition. The bounded vocabulary also recognizes `other than`,
+`excl.`, `вместо`, `недоступна`, `отсутствует` and the unknown marker `N/A`.
 
 Nonempty explicit fields are authoritative: unknown fields cannot be repaired
 by a positive title. Only absent or whitespace-only fields permit title fallback.
@@ -42,6 +54,12 @@ Integration is owned by T-1408. This task deliberately changes no ranking, query
 understanding, API, shared model or existing public-oracle files. The helper's
 focused tests do not demonstrate that the public API already uses it; T-1411's
 independent public-entry tests verify the integration separately.
+
+Raw title fallback has an intentional precision limit: any quote character in
+an edition-bearing clause makes it unknown, even quotes around a brand such as
+`НПО «Эшелон» … Astra Linux Special Edition`. It also leaves quoted edition
+mentions unknown. T-1408 must account for this conservative loss of confirmation
+when supplying raw titles; this helper does not strip quotes or infer their scope.
 
 ## Author validation on the recovered branch
 
@@ -131,3 +149,18 @@ This includes all 49 edition-helper cases covering A1/A2. Three existing
 Starlette TestClient deprecation warnings were reported, one per worker.
 The full owned diff was reviewed and `git diff --check` passed. Integration
 remains owned by T-1408; this helper result does not claim public API wiring.
+
+## S-1414 review correction
+
+The review found that sentence splitting detached exclusions following dotted
+versions, and that Unicode normalization turned `№` into a negation token.
+Both are corrected above, including field and title fallback paths. Trailing
+label-less exclusions now veto confirmation. Existing assertions are unchanged;
+new regressions also cover repeated field order/nonmutation, positive versions,
+certificate numbers with real negative controls, scope ambiguity, additional
+exclusion vocabulary, and the retained quoted-title limitation.
+
+Focused validation: offline Ruff passed for both owned Python files, and
+`uv run --offline --no-sync pytest -q -n 0 tests/test_edition_evidence.py`
+passed all **109 cases**. Earlier source/test SHA-256 pins in this document
+describe the historical recovered implementation, before this review correction.

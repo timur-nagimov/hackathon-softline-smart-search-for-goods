@@ -224,3 +224,26 @@ assertion failures. Under #5975 this task now blocks on T-1530; no further full
 check or submission retry is launched. A1–A3 remain verified by the 178 passing
 focused tests and the earlier complete 6,706-test local pass; the latest hub full
 suite has not completed. All tests and check infrastructure remain unchanged.
+
+## Validation after T-1530 merged
+
+T-1530 is now merged, resolving the timeout-performance dependency. Current main
+`8262f190702680297102923c02983d7042082daa` merged cleanly as
+`4e4ead8e3e0e1e148bb3969048be5ef3d4e30e7f`. The complete task diff still contains
+only this document, `src/search/feed.py` and `tests/test_feed_monetary_precision.py`.
+No implementation or test changes were needed after the review correction.
+
+Focused acceptance and direct-caller checks passed **208 tests in 60.96s**:
+`test_feed_monetary_precision.py`, `test_fetch_data_semantic_validation.py`,
+`test_feed.py`, `test_feed_xml_boundaries.py`, `test_feed_nested_scalar_rejection.py`,
+`test_build.py`, `test_build_semantic_determinism.py` and
+`test_build_knowledge_diagnostics.py`. Repository-wide Ruff passed.
+
+The subsequent single unfiltered `bash scripts/check.sh` exited 0: **Ruff passed;
+7,472 tests passed, 3 upstream deprecation warnings in 552.64s**, with three
+workers. The branch remained unchanged throughout the run. A1 precision rejection
+and build publication protection, A2 supported numbers and source/SKU/XML
+preservation, and A3 malformed-token diagnostics and safe fetch refresh all passed
+through their public entry points. The local log is
+`data/feed-monetary-precision-check/a4-check.log`. The whole owned diff was reviewed;
+no shared wiring, frozen inputs or check infrastructure changed.

@@ -20,6 +20,7 @@ import sys
 import time
 import tracemalloc
 from copy import deepcopy
+from functools import partial
 from itertools import product as combinations
 from pathlib import Path
 
@@ -410,7 +411,12 @@ def run_measure(args):
                         cpu[query, kind, arm].append((time.thread_time_ns() - start) / 1e6)
             print(f"cpu round {repetition + 1}/{args.calls}", flush=True)
         for query in MEASURED:
-            row = report["queries"][query] = {}
+            alone = partial(understand, query, products, knowledge)
+            floor_containers, _ = peak_containers(alone)
+            floor_bytes, _, _ = peak_bytes(alone)
+            row = report["queries"][query] = {"understand_alone": {
+                "peak_containers": floor_containers, "peak_traced_bytes": floor_bytes,
+            }}
             for kind, make in (("own", own), ("whole", whole)):
                 for arm in arms:
                     containers_peak, response = peak_containers(make(arm, query))
@@ -421,15 +427,21 @@ def run_measure(args):
                         "peak_traced_bytes": bytes_peak,
                         "response_containers": containers(response),
                         "response_traced_bytes": retained,
+                        # Own calls start with understand() done, so beyond the
+                        # response this is what rank itself keeps alive at once.
+                        "containers_beyond_response": containers_peak - containers(response),
+                        "response_skus": sum(len(card["variants"])
+                                             for card in response["results"]),
+                        "response_json_bytes": len(canonical(response).encode()),
                     }
                 before, after = row[f"{kind}_before"], row[f"{kind}_after"]
                 row[f"{kind}_ratio"] = {
-                    "cpu_median": round(before["cpu"]["median_ms"] / after["cpu"]["median_ms"], 2),
-                    "peak_containers": round(
-                        before["peak_containers"] / after["peak_containers"], 2),
-                    "peak_traced_bytes": round(
-                        before["peak_traced_bytes"] / after["peak_traced_bytes"], 2),
+                    key: round(before[key] / after[key], 2) if after[key] > 0 else None
+                    for key in ("peak_containers", "peak_traced_bytes",
+                                "containers_beyond_response")
                 }
+                row[f"{kind}_ratio"]["cpu_median"] = round(
+                    before["cpu"]["median_ms"] / after["cpu"]["median_ms"], 2)
             print(query, json.dumps({k: v for k, v in row.items() if k.endswith("ratio")}),
                   flush=True)
     finally:

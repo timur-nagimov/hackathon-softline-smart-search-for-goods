@@ -138,7 +138,11 @@
           node.id = `suggest-${serial}-${index}`; node.setAttribute('role', 'option'); node.setAttribute('aria-selected', 'false');
           if (key === 'products') node.append(picture(row.picture, '', true));
           const text = el('span', query);
-          if (key === 'products') text.append(el('small', price(row.price)));
+          if (key === 'products') {
+            const label = typeof row.price_label === 'string' && row.price_label.trim()
+              ? row.price_label : price(row.price, row.currency);
+            text.append(el('small', label));
+          }
           if (row.explanation) text.append(el('small', row.explanation));
           node.append(text); node.addEventListener('mousedown', event => event.preventDefault());
           node.addEventListener('click', () => choose(index)); group.append(node); choices.push({node, query});

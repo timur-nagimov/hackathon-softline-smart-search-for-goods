@@ -147,6 +147,10 @@ def browser_check():
                 option = show("Synthetic Dollar")
                 expect(option.locator("small").first).to_have_text("25 USD")
                 entry.press("Escape")
+            overrides.update(price_label=None, price=None, currency="USD")
+            option = show("Synthetic Dollar")
+            expect(option.locator("small").first).to_have_text("Цена по запросу")
+            entry.press("Escape")
             overrides.clear()
 
             # Hold actual API responses beyond abort to test stale serial guards.
@@ -170,6 +174,8 @@ def browser_check():
                 "19.75 EUR",
             )
             page.evaluate("currencyPending[0]()")
+            # Drain the obsolete fetch's JSON/render callbacks before asserting.
+            page.evaluate("() => new Promise(r => requestAnimationFrame(r))")
             expect(products.get_by_role("option").first.locator("small").first).to_have_text(
                 "19.75 EUR",
             )

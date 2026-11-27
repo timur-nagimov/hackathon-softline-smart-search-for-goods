@@ -51,6 +51,15 @@ _RENEWAL = r"(?:продлен\w*|renewal|renew)"
 # Both Cyrillic е and э transliterate to e; neither spelling aliases an edition label.
 _EDITION_MARKER = r"(?:edition|[еэ]дитион)"
 _EDITION = rf"\b\w+ {_EDITION_MARKER}\b"
+_PLATFORM = (
+    r"(?:astra linux|астра линукс|astra|астр[аеу]|linux|линукс\w*|"
+    r"(?:windows|винд\w*)(?:\s+\d+(?:\.\d+)*)?"
+    r"(?:\s+(?:pro|home|enterprise|education)(?:\s+edition)?)?|"
+    r"macos|mac os|android|андроид\w*|ред ос)"
+)
+_PLATFORM_CLAUSE = (
+    rf"\b(?:на|под|для|on|under)\s+{_PLATFORM}\b(?: \w+ {_EDITION_MARKER}\b)?"
+)
 _STOP = {"купить", "нужен", "нужна", "нужны", "для", "на", "в", "с", "и", "лицензия"}
 _LEGAL = {
     "ооо",
@@ -168,20 +177,7 @@ def _unavailable_identity(query: str) -> str:
 
 def _without_platform(query: str) -> str:
     """Remove platform clauses without discarding punctuation keyboard keys."""
-    windows_release = (
-        r"(?:\s+\d+(?:\.\d+)*)?"
-        r"(?:\s+(?:pro|home|enterprise|education)(?:\s+edition)?)?"
-    )
-    platform = (
-        r"(?:astra linux|астра линукс|astra|астр[аеу]|linux|линукс\w*|"
-        rf"(?:windows|винд\w*){windows_release}|"
-        r"macos|mac os|android|андроид\w*|ред ос)"
-    )
-    return re.sub(
-        rf"\b(?:на|под|для|on|under)\s+{platform}\b(?: \w+ {_EDITION_MARKER}\b)?",
-        " ",
-        query,
-    )
+    return re.sub(_PLATFORM_CLAUSE, " ", query)
 
 
 @lru_cache(maxsize=65536)
@@ -1238,7 +1234,10 @@ def _scoped_negations(query: str, products: Sequence[Product], knowledge_dir: st
     for number, marker in enumerate(markers):
         next_marker = markers[number + 1].start() if number + 1 < len(markers) else len(query)
         tail = query[marker.end():next_marker]
-        if re.match(r"(?:только|only)\b", tail, re.IGNORECASE):
+        if re.match(r"(?:только|only)\b", tail, re.IGNORECASE) or (
+            marker[0].strip().casefold() == "кроме"
+            and re.match(r"(?:того|этого)\b", tail, re.IGNORECASE)
+        ):
             continue
         best = None
         # Catalogue punctuation belongs to the identity too. Resolve complete
@@ -1262,6 +1261,26 @@ def _scoped_negations(query: str, products: Sequence[Product], knowledge_dir: st
             query[boundary_start:next_marker], re.IGNORECASE,
         )
         scope_end = boundary_start + boundary.end() if boundary else next_marker
+        # A following purchase/platform clause constrains the positive request,
+        # even without a delimiter. Complete sourced names above take priority;
+        # their internal purchase-looking words never split the selector. Edition,
+        # version and year alone remain qualifiers of the negative identity.
+        purchase = (
+            rf"\b(?:(?:for|on|under|для|на)\s+)?"
+            rf"(?:{_COUNT}|{_TERM}|{_NEW_LICENSE}|"
+            rf"(?:{_LICENSE_NOUN}\s+)?{_RENEWAL}\b)"
+        )
+        for clause_pattern in (purchase, _PLATFORM_CLAUSE):
+            for clause_match in re.finditer(
+                clause_pattern, query[suffix_start:scope_end], re.IGNORECASE,
+            ):
+                # 'без продления' negates the noun itself, not the purchase;
+                # only a clause following an identity can end its negative scope.
+                if (best or clause_match.start() > 0) and _constraints(
+                    normalize(clause_match[0]), term_query=clause_match[0],
+                ):
+                    scope_end = suffix_start + clause_match.start()
+                    break
         scoped_spans.append((marker.start(), scope_end))
         if best is None:
             continue  # No fuzzy repair or invented exclusion for unknown names.

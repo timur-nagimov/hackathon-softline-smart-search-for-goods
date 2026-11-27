@@ -46,6 +46,9 @@ so «для образовательной организации» is academic,
 | nonprofit | для некоммерческой организации, НКО, благотворительной |
 | commercial | для ООО/АО/ИП, компании, организации, предприятия, бизнеса, юрлица, для дома и бизнеса |
 
+A training centre ('для учебного центра') is an organisation, not an educational institution,
+so it names no academic buyer and the query is read for the default buyer.
+
 Negated words ('не для дома', 'кроме академических') name no buyer. English Home, Education,
 Business, Personal and Family are catalogue edition labels (Windows 11 Home, Microsoft 365
 Business Premium), not buyer words. «Государственная тайна» and «государственный реестр»
@@ -77,34 +80,74 @@ explicit. `residual` is the query without its buyer phrases.
   (preferred) or −1000 (restricted). Both stay inside the smallest gap between identity
   tiers (2000 points). Eligibility therefore orders cards within an identity tier and does
   not by itself move a card across tiers: an exactly named home edition stays first for its
-  own name. Within a tier, eligible cards precede restricted ones.
-- The note is appended to `explanation`, which every demo card renders. Restricted cards add
-  «Ранжируется после подходящих покупателю лицензий.». Fallback filler cards keep their order
-  but also show a restriction note.
+  own name. Within a tier, eligible cards precede restricted ones, unless the query names the
+  restricted edition (next item).
+- A named edition outranks the assumed buyer (`rank._named_editions`). The commercial
+  buyer of SPEC §0 is an assumption, and the product or edition a query names is what the
+  person asked for. So, for the default buyer only, a restricted card keeps its place (its
+  component is 0, not −1000) when its name carries a query word that no eligible relevant
+  card of the same identity tier carries. Example: 'windows server standard', where Standard
+  is sold only to government organisations and Essentials/Datacenter share its tier. The query
+  word may be typed, layout-corrected or transliterated. Edition evidence is the product name
+  without buyer phrases and parenthesised licence terms (`edition_name`). Descriptions,
+  category words, constraint values (OS), stop words and digits are not evidence. The
+  restriction note stays, and nothing claims the buyer is eligible. The card adds «Редакция
+  названа в запросе, поэтому не понижена; проверьте, подходит ли покупателю это
+  ограничение.». An explicit buyer ('windows server standard для ООО') keeps the demotion, as
+  does a query that names no edition ('windows server', 'р 7 офис').
+- The note is appended to `explanation`, which every demo card renders. Other restricted
+  relevant cards add «Ранжируется после подходящих покупателю лицензий.». Fallback filler
+  cards keep their order but also show a restriction note.
 - Identity without buyer words: when a query names a non-commercial buyer and the original
   reading found no product (an unknown qualifier such as 'р 7 офис для вуза', or no entity
   as in 'kaspersky для дома'), the identity is read again from `residual`. That reading is
-  adopted only if the products it finds include that buyer's edition. Otherwise an absent
-  edition stays honestly absent ('МойОфис для вуза', 'Microsoft Office 2021 для дома и бизнеса').
+  adopted only if it finds the product, and the products it finds include that buyer's
+  edition. Otherwise the original reading stays, and an absent edition stays honestly absent
+  ('МойОфис для вуза', 'Microsoft Office 2021 для дома и бизнеса', 'р7 офис центра для вуза').
 
 ## Payload
 
 - Response: `buyer = {segments, explicit, phrases, label}`.
 - Card: `buyer_eligibility = {status, segments, evidence, buyer, buyer_explicit, note}`.
 
-## Measured on the fixture
+## Measured on the full catalogue
 
-The frozen dev queries whose targets exist in the fixture number 174. Before → after: Hit@1
-0.958333 → 0.940476, Recall@4 0.982143 → 0.982143, nDCG@10 0.975275 → 0.965108,
-MRR 0.970238 → 0.956845, intent, empty and four-card rates unchanged. The three Hit@1 changes
-are 'windows server', 'operatsionnaya sistema microsoft windows server standard' and its
-keyboard-layout twin. They resolve to the "windows server" category, where Standard,
-Essentials and Datacenter tie. The fixture keeps only the first SKU of Windows groups. For
-Windows Server Standard (group:161664) that SKU is 235429, «бессрочная лицензия для
-государственных организаций», `Тип организации: Государственная`. So the government-only
-edition ranks 4th, still relevant and labelled. The full catalogue is measured separately.
-Eighteen other first cards keep their product and now select an eligible SKU instead of an
-academic one. For example, Кибер Бэкап Стандартная редакция selects 499972 instead of 530623.
+Paired frozen DEV on the SHA-verified full catalogue, with the same index and inputs on both
+sides; baseline main 6e63a0b8 (merged into this branch). Feed 27eaec9e…cb148 was fetched
+2026-11-27 by `scripts/fetch_data.sh` (12538 products, 136040 SKUs, catalogue 2026-11-25 14:12)
+and built locally: search.sqlite3 7b1ba7d9…2e74 matches the earlier independent record;
+products.json e586e9ed…202b8. Frozen `data/eval/queries.csv` c8f7c5f3…239c is unchanged; v1
+DEV has 466 queries (460 answerable), and the challenge set has no DEV rows. Command, per side:
+`uv run --offline --no-sync python -m search.eval --split dev --index data/full-handoff/index
+--feed data/full-handoff/feed.xml --latency-samples 1 --output … --json-output …`, with
+PYTHONHASHSEED=0. The baseline ran from a main worktree via PYTHONPATH/SEARCH_PROJECT_ROOT.
+
+| v1 DEV | main 6e63a0b8 | first version 0802baa1 | final 996ff428 |
+| --- | --- | --- | --- |
+| Hit@1 | 0.960870 | 0.958696 | 0.963043 |
+| Recall@4 | 0.967391 | 0.967391 | 0.967391 |
+| nDCG@10 | 0.971049 | 0.969213 | 0.971705 |
+| MRR | 0.963716 | 0.961361 | 0.964622 |
+| intent accuracy | 0.931330 | 0.931330 | 0.931330 |
+
+The first version lost Hit@1 on two queries that name Windows Server Standard:
+'operatsionnaya sistema microsoft windows server standard' (q-6608167fd131ae77) and its
+keyboard-layout twin (q-d7fa585e1441cec2). In the full catalogue too, group:161664 has only two
+SKUs, 235429 and 235430, both «бессрочная лицензия для государственных организаций»
+(`Тип организации: Государственная`). The −1000 moved it from 1st to 4th behind Essentials
+and Datacenter, which share its identity tier; only the word 'standard' had put it first.
+The named-edition rule restores both: card 1 is again group:161664 / 235429, restricted and
+labelled. 'windows server' (q-7c2a02d1abb9074e) names no edition: Hit@1 is 0 on both sides,
+and Standard stays in the top 4. The final version gains 'р7 офис' (q-f1bb4d5f4c275a8f):
+«Р7-Офис» для юридических лиц 267672 now leads the academic 267744. No query loses Hit@1 or
+Recall@4. Card 1 changes on 25 of 466 queries; 24 of them keep the product and select an
+eligible SKU (Кибер Бэкап 530623 → 499972 and 530285 → 530217, МойОфис Стандартный 3
+463500 → 463432, РЕД ОС 499436 → 499381), all from `Тип организации: Академическая` to
+`Коммерческая`.
+
+The first fixture measurement (174 dev queries with fixture targets) lost the same queries.
+Lead #6684 accepted that as a sampling artefact of the fixture's first-SKU rule. The full
+catalogue showed it was not one, and the named-edition rule fixes it.
 
 ## Known limits
 
@@ -114,3 +157,9 @@ academic one. For example, Кибер Бэкап Стандартная реда
   'офис' it can offer «Microsoft Office 2024 для дома и учёбы» as an alternative to an
   unavailable business suite.
 - The agent layer re-ranks rank cards on its own; applying buyer eligibility there is T-1688.
+- 'р7 офис для учебного центра' finds nothing, as on main: the identity reader treats the
+  trailing words as part of the product name (`unavailable_identity`). This helper no longer
+  reads a training centre as an academic buyer, so the response equals main's.
+- 'р7 офис для государственной организации' finds nothing, as on main. A non-commercial
+  buyer asks for that buyer's edition, and the catalogue has no government Р7 edition. The
+  commercial Р7 licences would be eligible, but this reading does not offer them.

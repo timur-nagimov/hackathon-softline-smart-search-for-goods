@@ -123,3 +123,14 @@ triggered in that attempt. Lead reset #5424 and task message #5434 subsequently
 waived those holds. The current task contract requires merging current
 `origin/main`, running plain `bash scripts/check.sh` once, and submitting through
 agflow; the hub performs review and merge.
+
+## Submission validation, 2026-11-27
+
+After runner recovery, `origin/main` was fetched and merged (already up to date
+at `b48db3049e34558dcd76aeeca7901a9d6ebcee9e`). At commit `e6f2067`, one plain,
+unfiltered `bash scripts/check.sh` passed: Ruff passed and all **5,317 tests
+passed in 747.08 s**, including the 48 helper controls for A1 and A2. The runtime
+was Python 3.15.0 with pytest 9.2.0; the sole warning was the existing
+Starlette/httpx deprecation. Source and test files were unchanged from the earlier
+validation. The complete owned diff was reviewed and `git diff --check` passed.
+Parser integration remains outside this helper task.

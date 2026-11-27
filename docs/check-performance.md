@@ -820,3 +820,27 @@ AST comparison against main confirms all 16 existing functions/classes and
 their decorators in that file are identical; only one test was added. No test
 function, parameter or assertion was removed, and no skip, xfail or slow-only
 marker was added. The focused before/after pass counts are identical.
+
+## Final full check and test integrity
+
+With origin/main `654a45c` merged, the single final, uninstrumented
+`bash scripts/check.sh` at head `747fb57` exited **0**: Ruff passed and
+**9,685 tests passed**, with three warnings, in **478.09 s pytest time**
+(**479.04 s total wall time**). This is 120.96 s below R-1002's 600 s limit.
+Whole-tree CPU was 1,235.77 user + 88.50 system = **1,324.27 s**; largest
+single-process RSS was **2,649.7 MiB**. Load was 12.53 → 13.70, mean 16.28,
+range 12.53–23.15. This demonstrates a passing full run at the recorded load,
+not an arbitrary heavy-load guarantee. No second full check was started after
+the owner's one-check rule. After this run, only this documentation was updated.
+
+| Check scope | Main | Branch | Difference |
+| --- | ---: | ---: | --- |
+| Full collection at `654a45c` | 9,684 collected before interruption | 9,685 passed in final run | One added scheduler integration test |
+| Identical affected modules | 2,479 passed | 2,479 passed | None |
+
+The final diff against the merged main touches only `tests/conftest.py`
+(49 additions to the measured module list and its comment),
+`tests/test_check_parallelism.py` (one added test and its module list), and this
+document. Existing assertions, parametrization, fixture implementations, archive
+bytes and product code are unchanged. The complete check executed every
+collected test; none was skipped, deselected, xfailed or removed.

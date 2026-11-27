@@ -90,7 +90,7 @@ On the branch containing merged main `98b5b25`, unfiltered
 `bash scripts/check.sh` passed Ruff and finished with **9229 passed, 2 failed,
 3 warnings in 560.15 s**. Both failures are the rank/API parametrizations of
 `tests/test_price_availability_priority_audit.py::test_genuine_csp_version_and_alternative_assembly`.
-Its line 195 requires plain `AnyDesk` to have price **24586**, the additional-device
+At that revision, line 195 required plain `AnyDesk` to have price **24586**, the additional-device
 offer's source price. The corrected base SKU has source price **37358**. The CSP
 assertions earlier in that test passed. No other test failed.
 
@@ -99,3 +99,9 @@ audit test to this task. Only its AnyDesk expectation changes: both existing
 rank/API parametrizations independently parse raw fixture XML for base SKU
 402265, confirm its licence title and assert the selected SKU, source price and
 source URL. No replacement price is hardcoded. All other assertions remain.
+
+After correction `1f569898` and clean merge `2eba2f46` of main `c2c1453`,
+unfiltered `bash scripts/check.sh` passed Ruff and **9280 tests**, with three
+existing Starlette deprecation warnings, in **522.23 s** (exit 0).
+The focused audit and base-selection files also passed all **108 tests** in
+23.86 s. The final changes after the full run only record these results here.

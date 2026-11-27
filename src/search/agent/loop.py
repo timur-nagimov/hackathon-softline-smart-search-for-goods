@@ -836,6 +836,7 @@ def _rules_floor(
     *,
     answered: str | None,
     latency_ms: float,
+    rules_excluded: Sequence[str] = (),
     judged: bool = False,
 ) -> None:
     """The agent never shows fewer relevant cards than the rules, nor loses their product.
@@ -866,13 +867,22 @@ def _rules_floor(
         for key, item in run.items.items()
         if item.get("relevant") is False and normalize(str(item.get("found_by") or "")) == asked
     }
-    excluded = list(run.record.vendors_exclude)
+    # Exclusions either reading resolved: an LLM that read nonsense resolved none.
+    excluded = list(dict.fromkeys([*run.record.vendors_exclude, *rules_excluded]))
+    if "exclusion" in decision.signs and not excluded and not (
+        response["understanding"]["constraints"].get("excluded_entities")
+    ):
+        # The query excludes something no reading resolved: the rules' cards may show it.
+        return
     eligible = [
         card
         for card in response["results"]
         if card.get("relevant") is True
         and card["product_key"] not in turned_down
-        and not run.excluded(card)
+        and not any(
+            vendor_matches(str(card.get("vendor") or ""), name, knowledge_dir=run.knowledge_dir)
+            for name in excluded
+        )
         and not (excluded and _excluded_brand(card, excluded))
         and "conflict" not in (card.get("constraint_status") or {}).values()
     ][:_MAX_CARDS]
@@ -1061,6 +1071,11 @@ def agent_search(
         query, products, record, index_dir=index_dir, knowledge_dir=knowledge_dir
     )
     decision = route(query, rules["understanding"], record)
+    floor = {
+        "answered": answered,
+        "latency_ms": rules_ms,
+        "rules_excluded": list(record.vendors_exclude),
+    }
     meter = None
     if decision.simple:
         # The rules answer a simple query: no LLM call, whatever provider is connected.
@@ -1103,7 +1118,7 @@ def agent_search(
         names = ", ".join(_distinct_vendors(record.vendors_exclude, knowledge_dir))
         notes.append(f"Исключены производители: {names}; их товары отклоняет проверка.")
     if record.intent == "nonsense":
-        _rules_floor(run, rules, decision, answered=answered, latency_ms=rules_ms)
+        _rules_floor(run, rules, decision, **floor)
         if not run.cards:
             notes.append(
                 "Запрос не похож на товар, категорию или задачу: карточки не подставлены."
@@ -1142,9 +1157,7 @@ def agent_search(
                 )
         _drop_vetoed_kit(run, notes)
         judged = meter is not None and meter.answered("judge")
-        _rules_floor(
-            run, rules, decision, answered=answered, latency_ms=rules_ms, judged=judged
-        )
+        _rules_floor(run, rules, decision, judged=judged, **floor)
         if not run.cards:
             notes.append(
                 "Подходящих товаров не найдено: лучше пустая выдача, чем неподходящие "

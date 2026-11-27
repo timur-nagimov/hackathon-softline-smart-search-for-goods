@@ -17,6 +17,7 @@ from fastapi.responses import FileResponse, HTMLResponse
 from search import project_path
 from search.agent.routes import build_agent_router
 from search.badges import load_badges, selected_feed_badges
+from search.baseline import default_site_response
 from search.baseline_cache import PUBLIC_CACHE_ERROR_REASON, validate_cached_record
 from search.build import load_products
 from search.context import apply_context
@@ -143,7 +144,8 @@ def create_app(
     """Load once; explicit broken index choices fail instead of silently falling back."""
     knowledge = project_path(knowledge_dir)
     web = project_path(web_root).resolve()
-    baseline = project_path(baseline_dir or os.environ.get("SEARCH_BASELINE_DIR", "data/baseline"))
+    explicit_baseline = baseline_dir or os.environ.get("SEARCH_BASELINE_DIR")
+    baseline = project_path(explicit_baseline or "data/baseline")
     profiles_path = project_path(context_profiles_path)
 
     @asynccontextmanager
@@ -266,7 +268,9 @@ def create_app(
             if profile is None:
                 raise HTTPException(404, "Неизвестный демонстрационный профиль")
         if mode == "site":
-            return _site_response(q, baseline)
+            if explicit_baseline:
+                return _site_response(q, baseline)
+            return default_site_response(q, state.products)
         response = state.search(q, state.products, index_dir=state.index, knowledge_dir=knowledge)
         recent = state.query_constraints
         with state.constraints_lock:

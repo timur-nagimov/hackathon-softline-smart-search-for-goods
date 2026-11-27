@@ -279,19 +279,30 @@ def test_a2_existing_fixture_and_synthetic_switch_scopes_stay_separate():
     assert products == before
 
 
+@pytest.fixture(scope="module")
+def suggestion_catalogue():
+    return parse_feed(ROOT / "tests/fixtures/feed_sample.xml")
+
+
+@pytest.fixture(scope="module")
+def suggestion_client(suggestion_catalogue):
+    with TestClient(create_app(products=suggestion_catalogue)) as client:
+        yield client
+
+
 @pytest.mark.parametrize("query", ["Бэк", "Бэкэ"])
 @pytest.mark.parametrize("http", [False, True])
-def test_layout_prefix_with_one_remaining_letter_does_not_narrow_to_routers(query, http):
+def test_layout_prefix_with_one_remaining_letter_does_not_narrow_to_routers(
+    query, http, suggestion_catalogue, suggestion_client,
+):
     # Independent pre-router main oracle, checked with its original knowledge.
     # These preserve the prior groups; they do not claim backup relevance.
-    products = parse_feed(ROOT / "tests/fixtures/feed_sample.xml")
     if http:
-        with TestClient(create_app(products=products)) as client:
-            response = client.get("/suggest", params={"q": query})
-            assert response.status_code == 200
-            result = response.json()
+        response = suggestion_client.get("/suggest", params={"q": query})
+        assert response.status_code == 200
+        result = response.json()
     else:
-        result = suggest(query, products)
+        result = suggest(query, suggestion_catalogue)
     assert [entry["query"] for entry in result["queries"]] == [
         "RuDesktop", "Retrospect for Windows", "RMS Удаленный доступ 7.1",
         "Red Hat High Availability", "Rack-сервер DEPO Storm 3470E2A",
@@ -306,3 +317,23 @@ def test_layout_prefix_with_one_remaining_letter_does_not_narrow_to_routers(quer
         "url:https://store.softline.ru/depo/depo-storm-3470g2a-528224/",
     ]
     assert all(entry["mechanism"] == "layout" for entry in result["queries"])
+
+
+@pytest.mark.parametrize("query", ["router", "routers", "маршрутизатор", "роутер", "hjenth"])
+@pytest.mark.parametrize("http", [False, True])
+def test_complete_router_suggestions_keep_russian_english_and_layout_scope(
+    query, http, suggestion_catalogue, suggestion_client,
+):
+    products = suggestion_catalogue
+    expected = {p.product_key for p in products if any(v.sku == "84937" for v in p.variants)}
+    assert len(expected) == 1
+    if http:
+        response = suggestion_client.get("/suggest", params={"q": query})
+        assert response.status_code == 200
+        result = response.json()
+    else:
+        result = suggest(query, products)
+    assert result["queries"]
+    assert {entry["product_key"] for entry in result["products"]} == expected
+    assert all(entry["mechanism"] == ("layout" if query == "hjenth" else "alias")
+               for entry in result["queries"])

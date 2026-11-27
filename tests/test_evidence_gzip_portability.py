@@ -120,18 +120,39 @@ def test_rehashed_payloads_require_integrity_and_complete_delta(tiny_pair, mutat
         PACK["verify"](destination)
 
 
-def test_original_complete_pair_retains_exact_historical_hashes(
-    verified_review_pair, exact_byte_compressor,
-):
+def test_streaming_digests_equal_materialized_encoding_and_archive():
+    # Several 64 KiB chunks, string tokens longer than one chunk, Unicode and
+    # nesting: streamed digests must equal hashes of encode() and compress().
+    long_text = "длинный ответ " * 6000
+    body = [
+        {"query": f"запрос-{i}", "note": long_text if i % 31 == 0 else "короткий",
+         "nested": [{"value": i, "flag": i % 2 == 0, "missing": None}] * 3}
+        for i in range(466)
+    ]
+    raw = PACK["encode"](body)
+    assert len(raw) > 20 * 64 * 1024
+    assert PACK["response_hashes"](body) == (PACK["sha"](raw), PACK["sha"](PACK["compress"](raw)))
+    changed = copy.deepcopy(body)
+    changed[465]["note"] = "изменённый"
+    assert PACK["response_hashes"](changed)[0] != PACK["sha"](raw)
+
+
+def test_original_complete_pair_retains_exact_historical_hashes(verified_review_pair):
     before, after = verified_review_pair()
-    compress = exact_byte_compressor(PACK["compress"])
     assert len(before) == len(after) == 466
+    # Stream each complete body's canonical bytes into both digests instead of
+    # materializing and recompressing 1.3 GB. Encoding is a pure function of the
+    # objects, so a body whose members are the very same objects is digested once.
+    digests = {}
     for body in (before, after):
-        raw = PACK["encode"](body)
-        assert PACK["sha"](raw) == (
+        members = tuple(map(id, body))
+        if members not in digests:
+            digests[members] = PACK["response_hashes"](body)
+        raw_hash, archive_hash = digests[members]
+        assert raw_hash == (
             "d15303486c7c0363a7b37e5958988c57f816ab9a937854b14b45a3cc93c70f54"
         )
-        assert PACK["sha"](compress(raw)) == (
+        assert archive_hash == (
             "c004c14ecbf3a7c6641f0323ff09998e80c9d8c7f7af7efa8386cc153d3ab6b1"
         )
 

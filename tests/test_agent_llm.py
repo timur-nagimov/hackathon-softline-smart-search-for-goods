@@ -19,6 +19,7 @@ import pytest
 from search import project_path
 from search.agent.contracts import TASK_RECORD_JSON_SCHEMA, LLMError, Provider, TaskRecord
 from search.agent.llm import (
+    _REQUEST_CAPACITY,
     FakeProvider,
     OpenAICompatibleProvider,
     ReplayProvider,
@@ -105,6 +106,181 @@ def gateway():
 
 def live(gateway, **kwargs):
     return OpenAICompatibleProvider(gateway["url"], "synthetic-model", SECRET, **kwargs)
+
+
+@pytest.fixture
+def deadline_gateway():
+    """Controllable chunked gateway; stop and join every handler on teardown."""
+    stop = threading.Event()
+    state = {
+        "requests": [], "lock": threading.Condition(), "stop": stop,
+        "resume": threading.Event(),
+    }
+
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+        def do_POST(self):
+            payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            spec = json.loads(payload["messages"][1]["content"])
+            disconnected = threading.Event()
+            with state["lock"]:
+                state["requests"].append(disconnected)
+                state["lock"].notify_all()
+            try:
+                if stop.wait(spec.get("delay", 0)):
+                    return
+                if spec.get("hold"):
+                    state["resume"].wait(3)
+                if "header_cadence" in spec:
+                    self.wfile.write(b"HTTP/1.0 200 OK\r\n")
+                    until = time.monotonic() + 3
+                    while time.monotonic() < until and not stop.is_set():
+                        self.wfile.write(b"X-Heartbeat: synthetic\r\n")
+                        self.wfile.flush()
+                        stop.wait(spec["header_cadence"])
+                self.send_response(200)
+                self.send_header("Transfer-Encoding", "chunked")
+                self.end_headers()
+                if "cadence" in spec:
+                    until = time.monotonic() + 3
+                    while time.monotonic() < until and not stop.is_set():
+                        self.wfile.write(b"1\r\n \r\n")
+                        self.wfile.flush()
+                        stop.wait(spec["cadence"])
+                encoded = json.dumps(envelope()).encode()
+                self.wfile.write(
+                    f"{len(encoded):x}\r\n".encode() + encoded + b"\r\n0\r\n\r\n"
+                )
+                self.wfile.flush()
+            except (BrokenPipeError, ConnectionResetError):
+                disconnected.set()
+
+    class Server(ThreadingHTTPServer):
+        # Admit the test's simultaneous local connections without listen-backlog delays.
+        request_queue_size = 64
+        daemon_threads = False
+
+    server = Server(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=server.serve_forever, kwargs={"poll_interval": 0.01})
+    thread.start()
+    state["url"] = f"http://127.0.0.1:{server.server_port}/v1"
+    try:
+        yield state
+    finally:
+        stop.set()
+        state["resume"].set()
+        server.shutdown()
+        server.server_close()
+        thread.join()
+
+
+def deadline_call(provider, spec, timeout, inside_async):
+    request = {**REQUEST, "user": json.dumps(spec)}
+
+    async def caller():
+        return provider.complete_json(**request, timeout_s=timeout)
+
+    return asyncio.run(caller()) if inside_async else provider.complete_json(
+        **request, timeout_s=timeout
+    )
+
+
+@pytest.mark.parametrize("inside_async", [False, True])
+@pytest.mark.parametrize("spec", [{"cadence": 0.02}, {"cadence": 0.07}, {"header_cadence": 0.04}])
+def test_dripping_body_releases_connection_at_absolute_deadline(
+    deadline_gateway, spec, inside_async
+):
+    provider = live(deadline_gateway)
+    baseline = set(threading.enumerate())
+    started = time.monotonic()
+    with pytest.raises(LLMError, match="timed out") as caught:
+        deadline_call(provider, spec, 0.3, inside_async)
+    assert time.monotonic() - started < 0.5
+    assert SECRET not in "".join(traceback.format_exception(caught.value))
+    (disconnected,) = deadline_gateway["requests"]
+    # Observe peer closure well before the 3-second body ends.
+    assert disconnected.wait(0.4)
+    workers = [
+        t for t in set(threading.enumerate()) - baseline if t.name == "search-llm-request"
+    ]
+    for worker in workers:
+        worker.join(timeout=0.3)
+        assert not worker.is_alive()
+    started = time.monotonic()
+    result = deadline_call(provider, {"delay": 0.02}, 0.3, inside_async)
+    assert result.data == task_data() and time.monotonic() - started < 0.3
+
+
+@pytest.mark.parametrize("inside_async", [False, True])
+@pytest.mark.parametrize("count,delay,timeout", [(8, 0.6, 1), (12, 0.15, 0.8)])
+def test_healthy_concurrent_completions(deadline_gateway, count, delay, timeout, inside_async):
+    start = threading.Barrier(count)
+
+    def call(_):
+        provider = live(deadline_gateway)
+        start.wait(timeout=3)
+        began = time.monotonic()
+        result = deadline_call(provider, {"delay": delay}, timeout, inside_async)
+        assert time.monotonic() - began < timeout
+        assert result.data == task_data()
+        assert (result.prompt_tokens, result.completion_tokens) == (123, 45)
+
+    with ThreadPoolExecutor(max_workers=count) as pool:
+        list(pool.map(call, range(count)))
+    assert len(deadline_gateway["requests"]) == count
+
+
+@pytest.mark.parametrize("inside_async", [False, True])
+def test_http_capacity_overload_is_bounded_and_recovers(deadline_gateway, inside_async):
+    # Fill the documented process budget with connected work, not a fake semaphore.
+    provider = live(deadline_gateway)
+    with ThreadPoolExecutor(max_workers=_REQUEST_CAPACITY) as pool:
+        pending = [
+            pool.submit(deadline_call, provider, {"hold": True}, 3, inside_async)
+            for _ in range(_REQUEST_CAPACITY)
+        ]
+        try:
+            with deadline_gateway["lock"]:
+                assert deadline_gateway["lock"].wait_for(
+                    lambda: len(deadline_gateway["requests"]) == _REQUEST_CAPACITY, timeout=2
+                )
+            active = {t for t in threading.enumerate() if t.name == "search-llm-request"}
+            assert len(active) == _REQUEST_CAPACITY and all(t.daemon for t in active)
+            for _ in range(3):
+                started = time.monotonic()
+                with pytest.raises(LLMError, match="timed out") as caught:
+                    deadline_call(provider, {"query": SECRET + REQUEST["user"]}, 0.08, inside_async)
+                assert time.monotonic() - started < 0.3
+                rendered = "".join(traceback.format_exception(caught.value))
+                assert SECRET not in rendered and REQUEST["user"] not in rendered
+                current = {t for t in threading.enumerate() if t.name == "search-llm-request"}
+                assert current == active
+                assert len(deadline_gateway["requests"]) == _REQUEST_CAPACITY
+        finally:
+            deadline_gateway["resume"].set()
+        assert all(future.result().data == task_data() for future in pending)
+    assert deadline_call(provider, {}, 0.3, inside_async).data == task_data()
+
+
+@pytest.mark.parametrize("inside_async", [False, True])
+def test_overdue_streams_release_the_whole_http_budget(deadline_gateway, inside_async):
+    start = threading.Barrier(_REQUEST_CAPACITY)
+
+    def call(_):
+        start.wait(timeout=3)
+        with pytest.raises(LLMError, match="timed out"):
+            deadline_call(live(deadline_gateway), {"cadence": 0.025}, 0.3, inside_async)
+
+    with ThreadPoolExecutor(max_workers=_REQUEST_CAPACITY) as pool:
+        list(pool.map(call, range(_REQUEST_CAPACITY)))
+    assert len(deadline_gateway["requests"]) == _REQUEST_CAPACITY
+    for disconnected in deadline_gateway["requests"]:
+        assert disconnected.wait(0.4)
+    # Every previous stream was scheduled to last three seconds.
+    result = deadline_call(live(deadline_gateway), {"delay": 0.05}, 0.3, inside_async)
+    assert result.data == task_data()
 
 
 def test_record_and_offline_replay(gateway, tmp_path):

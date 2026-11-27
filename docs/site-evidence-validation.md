@@ -159,8 +159,27 @@ and runtime replay succeeded at integrated revision `f699a7c`. All 155 full
 responses are also checked against the real parser by a portable test that
 restores the pinned archive; the original 807,390-byte server response is checked
 separately against its ten observed anchors. Genuine empty markup remains the
-explicit evidence gap above. Final focused and full project check results are
-recorded below after execution.
+explicit evidence gap above.
+
+Focused verification passed: all 12 evidence tests in 8.76 seconds, plus the
+subsequent original-draft refusal regression in 0.10 seconds; scoped Ruff passed.
+The required unfiltered `bash scripts/check.sh` at frozen revision `25e5a3b`
+merged main `a476fbe`, with the committed lock installed, finished **exit 1**:
+Ruff passed; **5,875 tests passed, one failed**, with three existing dependency
+deprecation warnings, in **598.85 seconds**. All 13 tests in
+`tests/test_genuine_site_evidence.py` passed in that full run.
+
+The sole failure is
+`tests/fixtures/baseline_imported/test_acquisition_audit.py:88`,
+`test_a2_screenshot_explicitly_absent_and_not_substituted_by_denial`. Its
+historical absence audit asserts that `docs/assets/server-before.png` does not
+exist (and next asserts the verified copy does not exist). This contradicts
+T-1036 A2 and SPEC AC-12, which require the genuine screenshot now retained at
+that path. That test is outside this task's ownership. The screenshot and all
+existing assertions remain intact; no test was weakened, skipped or deleted.
+The exact failure was returned to the lead in message #5843 for an owner-led
+resolution of the historical audit. T-1036 cannot meet the full-green-check
+requirement while both contradictory requirements remain in force.
 
 ## Raw-source custody
 

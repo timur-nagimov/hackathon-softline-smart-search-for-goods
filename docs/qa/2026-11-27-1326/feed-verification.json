@@ -1,0 +1,10 @@
+{
+  "path": "data/feed.xml",
+  "bytes": 291988701,
+  "expected_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+  "actual_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+  "expected_source": "docs/data-handoff.md",
+  "regular_consumer_owned_file": true,
+  "acquired": "2026-11-27 via scripts/fetch_data.sh",
+  "catalogue_date": "2026-11-25"
+}

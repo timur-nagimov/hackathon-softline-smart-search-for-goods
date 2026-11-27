@@ -1,0 +1,2 @@
+browser and demo ready
+{"checked_head": "c542d38280742bb192233160dadbabeab8bf0a48", "server_reaped": true, "listener_connect_errno": 61, "page_errors": [], "console_errors": ["Failed to load resource: the server responded with a status of 404 (Not Found)", "Failed to load resource: the server responded with a status of 404 (Not Found)", "Failed to load resource: the server responded with a status of 404 (Not Found)", "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"], "screens": 36, "overflow": []}

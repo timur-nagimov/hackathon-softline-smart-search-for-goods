@@ -45,8 +45,7 @@ metadata links, and pointer switches both during startup and after app retention
 The alternate source in publication controls contains the genuine fixture rows with
 one additional XML whitespace byte; identical rows/counts still have unknown scope.
 
-This bounded implementation checkpoint does not replace final integration gates:
-reviewed T-1253/T-1338 prerequisites, architecture refresh by the assigned owner,
-canonical/native and actual-other-vendor review, integration with the completed API
-phases, merge of origin/main and the project check remain for the authorized final
-integration phase. No full-suite or full-feed result is claimed here.
+Integration preserves the API's optional synthetic context, agent routes and pinned
+FTS validation. T-1291's final verification is the project check after merging
+origin/main, as specified by its current contract. No full-feed measurement is
+claimed by these fixture tests.

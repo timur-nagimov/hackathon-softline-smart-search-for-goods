@@ -7,11 +7,12 @@ import argparse
 import hashlib
 import json
 from collections import Counter, defaultdict
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from html import escape
 from pathlib import Path
 
 from search import project_path
+from search.agent.business import build_report
 from search.build import load_products
 from search.catalog_audit import POPULATIONS, audit_catalog
 from search.effect import catalogue_effect_scenarios
@@ -25,6 +26,36 @@ def _text(value):
     return escape(str(value), quote=True)
 
 
+def _number(value, decimals=2):
+    """Format presentation values without modifying the underlying JSON numbers."""
+    if value is None:
+        return "Недоступно"
+    amount = Decimal(str(value)).quantize(Decimal(1).scaleb(-decimals), rounding=ROUND_HALF_UP)
+    places = 0 if amount == amount.to_integral_value() else decimals
+    return f"{amount:,.{places}f}".replace(",", "\u202f").replace(".", ",")
+
+
+def _money(value, *, modelled=True):
+    """Round estimates to rubles; retain kopecks for observed catalogue prices."""
+    return "Недоступно" if value is None else _number(
+        value, decimals=0 if modelled else 2) + " ₽"
+
+
+def _percent(value):
+    return f"{Decimal(str(value)) * 100:.1f}".replace(".", ",") + "%"
+
+
+def _bounds(value, *, money=False):
+    display = _money if money else _number
+    return ("Недоступно" if value is None
+            else f"{display(value['low'])} … {display(value['high'])}")
+
+
+def _cell(value):
+    return _number(value) if isinstance(value, (int, float, Decimal)) and not isinstance(
+        value, bool) else value
+
+
 def _details(label, value):
     payload = json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False)
     return f"<details><summary>{_text(label)}</summary><pre>{_text(payload)}</pre></details>"
@@ -35,13 +66,30 @@ def _table(headers, rows):
         "<div class='scroll'><table><thead><tr>"
         + "".join(f"<th>{_text(h)}</th>" for h in headers)
         + "</tr></thead><tbody>"
-        + "".join("<tr>" + "".join(f"<td>{_text(c)}</td>" for c in row) + "</tr>" for row in rows)
+        + "".join("<tr>" + "".join(f"<td>{_text(_cell(c))}</td>" for c in row) + "</tr>"
+                  for row in rows)
         + "</tbody></table></div>"
     )
 
 
-def _metric(value):
-    return "Недоступно" if value is None else f"{value:.4f}"
+def _metric(value, decimals=2):
+    return ("Недоступно" if value is None else
+            f"{value:,.{decimals}f}".replace(",", "\u202f").replace(".", ","))
+
+
+def _threshold_row(name, threshold):
+    value, target = threshold.get("value"), threshold.get("target")
+    decimals = 2
+    # Show a real difference even when ordinary rounding would hide it.
+    if value is not None and target is not None and value != target:
+        decimals = max(2, -Decimal(str(value)).as_tuple().exponent,
+                       -Decimal(str(target)).as_tuple().exponent)
+        for places in range(2, decimals + 1):
+            if _metric(value, places) != _metric(target, places):
+                decimals = places
+                break
+    return (name, _metric(value, decimals), _metric(target, decimals),
+            {True: "Пройден", False: "Не пройден"}.get(threshold.get("passed"), "Недоступно"))
 
 
 def _splits(metrics):
@@ -165,17 +213,24 @@ def _failure_section(metrics, splits, failures):
         body += f"<h3>{_text(dataset)} / {_text(split)}: до и после</h3>"
         site_counts = data["systems"].get("website", {}).get("aggregate", {}).get("counts", {})
         body += (
-            f"<p>Покрытие сайта: наблюдалось {_text(site_counts.get('observed', 0))} "
-            f"из {_text(site_counts.get('queries', 'неизвестно'))} запросов; "
-            f"недоступно {_text(site_counts.get('unavailable', 'неизвестно'))}. "
+            f"<p>Покрытие сайта: наблюдалось {_text(_cell(site_counts.get('observed', 0)))} "
+            f"из {_text(_cell(site_counts.get('queries', 'неизвестно')))} запросов; "
+            f"недоступно {_text(_cell(site_counts.get('unavailable', 'неизвестно')))}. "
             "Вывод о превосходстве над сайтом требует не менее 100 реальных "
             "test-снимков и сравнения на общем покрытии.</p>")
         rows, phenomena = [], []
+        thresholds = data.get("thresholds", {})
         for system in SYSTEMS:
             result = data["systems"].get(system, {})
             aggregate = result.get("aggregate", {})
-            rows.extend((TITLES[system], m, _metric(aggregate.get(m)),
-                         aggregate.get("denominators", {}).get(m, 0)) for m in METRICS)
+            for metric in METRICS:
+                value = aggregate.get(metric)
+                threshold = thresholds.get(metric)
+                display = (_threshold_row(metric, threshold)[1]
+                           if system == "engine" and threshold and value == threshold.get("value")
+                           else _metric(value))
+                rows.append((TITLES[system], metric, display,
+                             aggregate.get("denominators", {}).get(metric, 0)))
             for tag, summary in result.get("per_phenomenon", {}).items():
                 intent_records = [r for r in result.get("per_query", {}).values()
                                   if tag in r.get("phenomena", [])]
@@ -188,7 +243,8 @@ def _failure_section(metrics, splits, failures):
                                   summary.get("denominators", {}).get("hit_at_1", 0),
                                   summary.get("denominators", {}).get("recall_at_4", 0),
                                   _metric(summary.get("intent_accuracy")),
-                                  f"{correct} / {measured}", eligible, eligible - measured,
+                                  f"{_number(correct)} / {_number(measured)}",
+                                  eligible, eligible - measured,
                                   _metric(summary.get("metric_coverage", {})
                                           .get("intent_accuracy"))))
         body += _table(["Система", "Метрика", "Значение", "Знаменатель"], rows)
@@ -197,9 +253,7 @@ def _failure_section(metrics, splits, failures):
                         "Размечено намерений", "Намерение недоступно", "Покрытие намерения"],
                        phenomena)
         body += _table(["Порог движка", "Измерено", "Цель", "Итог"], [
-            (name, _metric(threshold.get("value")), _metric(threshold.get("target")),
-             {True: "Пройден", False: "Не пройден"}.get(threshold.get("passed"),
-                                                        "Недоступно"))
+            _threshold_row(name, threshold)
             for name, threshold in data.get("thresholds", {}).items()])
         body += _details("Покрытие сайта, сравнения и пороги", {
             "website_evidence": data.get("website_evidence"),
@@ -263,7 +317,8 @@ def _failure_section(metrics, splits, failures):
 
 def _recommendation_section(audit, splits, known_keys):
     body = _table(["Основание", "Действие", "Число / знаменатель"], [
-        (r["diagnostic"], r["action"], f"{r['count']} / {r['denominator']} {r['unit']}")
+        (r["diagnostic"], r["action"],
+         f"{_number(r['count'])} / {_number(r['denominator'])} {r['unit']}")
         for r in audit["recommendations"]])
     body += (
         "<p>Для провалов жаргона и переименований проверить алиасы с источниками; "
@@ -314,9 +369,9 @@ def _financial_section(model):
     population = model["catalogue_price_population"]
     body += _table(["Допущение / показатель", "Значение"], [
         ("Поисков в день (SPEC)", assumptions["searches_per_day"]),
-        ("Доля неудачных (SPEC)", f"{assumptions['failure_rate']:.0%}"),
+        ("Доля неудачных (SPEC)", _percent(assumptions['failure_rate'])),
         ("Конверсия восстановленных (SPEC)",
-         " … ".join(f"{value:.0%}" for value in assumptions["conversion_range"])),
+         " … ".join(_percent(value) for value in assumptions["conversion_range"])),
         ("Горизонт, дней", assumptions["days"]),
         ("Исходных строк вариантов", population["raw_row_count"]),
         ("Повторных строк SKU (сверх первой)", population["duplicate_row_count"]),
@@ -324,31 +379,170 @@ def _financial_section(model):
         ("SKU с положительной непротиворечивой ценой", prices["known_count"]),
         ("SKU только с неизвестной/нулевой ценой", prices["excluded_unknown_count"]),
         ("SKU исключено из-за конфликтов", prices["excluded_conflict_count"]),
-        ("Средняя цена / прокси корзины, RUB", prices["mean"]),
-        ("Медианная цена, RUB", prices["median"]),
+        ("Средняя цена / прокси корзины, RUB", _money(prices["mean"])),
+        ("Медианная цена, RUB", _money(prices["median"], modelled=False)),
         ("Неудачных запросов в день (модель)", model["daily_failed_queries"])])
-
-    def bounds(value):
-        def money(amount):
-            text = format(Decimal(str(amount)), "f")
-            whole, _, fraction = text.partition(".")
-            return whole + "." + fraction.ljust(2, "0")
-
-        return ("Недоступно" if value is None
-                else f"{money(value['low'])} … {money(value['high'])}")
 
     body += _table([
         "Допущение восстановления", "Восстановлено/день", "Заказы/день", "Заказы/период",
         "Выручка RUB/день", "Выручка RUB/период"], [
-        (f"{s['recovery_rate']:.0%}", s["daily_recovered_queries"],
-         bounds(s["modeled_incremental_orders"]["daily"]),
-         bounds(s["modeled_incremental_orders"]["period"]),
-         bounds(s["modeled_incremental_revenue"]["daily"]),
-         bounds(s["modeled_incremental_revenue"]["period"])) for s in model["scenarios"]])
+        (_percent(s['recovery_rate']), s["daily_recovered_queries"],
+         _bounds(s["modeled_incremental_orders"]["daily"]),
+         _bounds(s["modeled_incremental_orders"]["period"]),
+         _bounds(s["modeled_incremental_revenue"]["daily"], money=True),
+         _bounds(s["modeled_incremental_revenue"]["period"], money=True))
+        for s in model["scenarios"]])
     return body + _details("Формулы, источники допущений и ограничения", model)
 
 
-def render_report(products, metrics=None, *, source_population="unspecified", source_metadata=None):
+BUSINESS_SECTIONS = (
+    ("analyst", "Аналитик неудачных поисков: кластеры"),
+    ("content_manager", "Контент-менеджер: алиасы и пробелы каталога"),
+    ("product_manager", "Продакт: отчёт о спросе"),
+    ("ecom", "E-com: деньги и допущения"),
+)
+
+
+def _business_table(headers, rows, *, group_sizes=None):
+    """Bound the overview; complete evidence stays in the adjacent closed details."""
+    if not rows:
+        return "<p>Нет записей в доступных событиях.</p>"
+    limit = min(20, len(rows))
+    if group_sizes is not None:
+        limit = 0
+        for size in group_sizes:
+            if limit + size > 20:
+                break
+            limit += size
+    body = _table(headers, rows[:limit])
+    if len(rows) > limit:
+        body += (f"<p>Показано {_number(limit)} из {_number(len(rows))} строк; "
+                 "все записи — в полном JSON ниже.</p>")
+    return body
+
+
+def _brief(value):
+    value = str(value)
+    return value if len(value) <= 180 else value[:177] + "…"
+
+
+def _counted(rows):
+    return _brief("; ".join(f"{row['value']} ({_number(row['count'])})" for row in rows))
+
+
+def _business_analyst(data):
+    return (
+        f"<p>{_text(data['limitations'])}</p>"
+        + _business_table(["Кластер", "Источник", "Намерение", "Событий", "Причины",
+                           "Примеры запросов"], [
+            (c["id"], c["source"], c["intent"], c["count"], _counted(c["reasons"]),
+             _counted(c["examples"])) for c in data["clusters"]]))
+
+
+def _business_content(data):
+    return (
+        "<h4>Предложения алиасов — нужна проверка человеком</h4>"
+        "<p>Сходство строк не доказывает эквивалентность. Проверьте редакцию, платформу, "
+        "версию и источники в полном JSON перед изменением словаря.</p>"
+        + _business_table(["Кластер", "Запрос", "Кандидат", "Сходство, %", "Товары",
+                           "Статус проверки"], [
+            (p["cluster_id"], _brief(p["query_term"]), _brief(p["matched_term"]),
+             _percent(Decimal(str(p["similarity"])) / 100),
+             _brief(", ".join(p["target_product_keys"])), p["status"])
+            for p in data["alias_proposals"]])
+        + "<h4>Сигналы пробелов каталога — нужна проверка человеком</h4>"
+        "<p>Сигнал для проверки не доказывает отсутствие товара в каталоге.</p>"
+        + _business_table(["Кластер", "Источник", "Событий", "Запросы", "Не найдена цель",
+                           "Статус проверки"], [
+            (g["cluster_id"], g["source"], g["count"], _counted(g["queries"]),
+             _brief("; ".join(g["missing_targets"])) or "Не установлено", g["status"])
+            for g in data["catalogue_gaps"]]))
+
+
+def _business_demand(data):
+    body = "<p>Локальные события по источникам; это не оценка клиентского спроса.</p>"
+    for source, demand in data.items():
+        body += f"<h4>Источник: {_text(source)} — событий: {_number(demand['event_count'])}</h4>"
+        body += f"<p>{_text(demand['interpretation'])}</p>"
+        for key, label in (("intents", "Намерение"), ("categories", "Категория"),
+                           ("vendors", "Вендор")):
+            body += _business_table([label, "Событий в этом источнике"], [
+                (_brief(row["value"]), row["count"]) for row in demand[key]])
+        body += _business_table(["День UTC", "Событий"], [
+            (day["day"], day["event_count"]) for day in demand["by_day"]])
+    return body if data else body + "<p>Нет записей в доступных событиях.</p>"
+
+
+def _business_money(data):
+    model = data["baseline_model"]
+    assumptions, prices = model["assumptions"], model["prices"]
+    body = f"<p>{_text(data['allocation_assumption'])}</p>"
+    body += _table(["Допущение / показатель", "Значение"], [
+        ("Поисков/день (допущение)", assumptions["searches_per_day"]),
+        ("Неудачных (допущение)", _percent(assumptions['failure_rate'])),
+        ("Конверсия восстановленных (допущение)",
+         " … ".join(_percent(v) for v in assumptions["conversion_range"])),
+        ("Горизонт, дней", assumptions["days"]),
+        ("SKU с известной ценой / всего",
+         f"{_number(prices['known_count'])} / {_number(prices['total_count'])}"),
+        ("Средняя цена SKU / прокси корзины, RUB", _money(prices["mean"])),
+        ("Выручка недоступна: причина", prices["unavailable_reason"] or "—")])
+    models = [("Базовый сценарий", "Модель SPEC", None, model)] + [
+        (row["cluster_id"], row["source"], row["assumed_share_of_failures"], row["model"])
+        for row in data["top_cluster_scenarios"]]
+    rows = [
+        (label, source, "—" if share is None else _percent(share),
+         _percent(scenario['recovery_rate']), scenario["daily_recovered_queries"],
+         _bounds(scenario["modeled_incremental_orders"]["period"]),
+         _bounds(scenario["modeled_incremental_revenue"]["period"], money=True))
+        for label, source, share, money in models for scenario in money["scenarios"]]
+    return body + _business_table([
+        "Сценарий", "Источник (не суммировать)", "Доля провалов (допущение)",
+        "Восстановление (допущение)", "Восстановлено/день", "Заказы/период",
+        "Выручка RUB/период"], rows,
+        group_sizes=[len(money["scenarios"]) for _, _, _, money in models])
+
+
+def _business_section(report):
+    body = (
+        "<p>Предложения требуют проверки человеком перед изменением словаря или каталога. "
+        "Синтетические события не являются клиентским трафиком. Деньги — сценарная "
+        "модель с допущениями, а не измеренные продажи.</p>")
+    malformed = report["diagnostics"].get("malformed_lines", 0) if report else 0
+    if malformed:
+        body += (f"<p>Нечитаемые строки лога: {_number(malformed)} (malformed lines). "
+                 "Проверьте формат JSONL; использованы только валидные события.</p>")
+    if report is not None and report["status"] == "unavailable_no_events" and malformed:
+        body += "<p>В логе не найдено читаемых событий поиска.</p>"
+    if report is None or (report["status"] == "unavailable_no_events" and not malformed):
+        body += (
+            "<p>Нет доступных событий поиска. Запишите JSONL: для каждого ответа поиска "
+            "создайте событие через search.events.build_event(query, response, elapsed_ms, "
+            "context={'source': 'observed_demo'}), затем search.events.append_event(path, event). "
+            "Для синтетических данных укажите context.source='fixture' или 'mock'. "
+            "Повторите python -m search.analytics --events events.jsonl "
+            "с теми же --index, --metrics и --output.</p>")
+    if report is not None:
+        body += _table(["Статус", "Значение"], [("Отчёт", report["status"])])
+        if report["status"] == "partial":
+            body += ("<p>Данные неполные: использованы только валидные уникальные события. "
+                     "Проверьте диагностику JSONL и сохраните исходный лог для разбора.</p>")
+        body += _table(["Источник событий", "Событий"], [
+            (row["value"], row["count"]) for row in report["source_counts"]])
+        body += _details("Источники событий и диагностика загрузки", {
+            "source_counts": report["source_counts"], "diagnostics": report["diagnostics"]})
+        body += "<p class='business-links'>" + " · ".join(
+            f"<a href='#business-{key}'>{title}</a>" for key, title in BUSINESS_SECTIONS) + "</p>"
+        renderers = (_business_analyst, _business_content, _business_demand, _business_money)
+        for (key, title), render in zip(BUSINESS_SECTIONS, renderers, strict=True):
+            body += (f"<div id='business-{key}'><h3>{title}</h3>" + render(report[key])
+                     + _details("Полный JSON: " + title, report[key]) + "</div>")
+    # Preserve the original five sections and their anchors as a group.
+    return "<article id='business-agents'><h2>Агенты для бизнеса</h2>" + body + "</article>"
+
+
+def render_report(products, metrics=None, *, source_population="unspecified", source_metadata=None,
+                  business_report=None):
     """Render escaped HTML; missing evidence remains visibly unavailable."""
     audit = audit_catalog(products, source_population=source_population,
                           source_metadata=source_metadata)
@@ -375,14 +569,16 @@ def render_report(products, metrics=None, *, source_population="unspecified", so
         "summary{cursor:pointer;font-weight:600}details{margin:12px 0}a{color:#164d81}"
         "</style><header><h1>Аналитика умного поиска Softline</h1>"
         f"<p>Популяция: {_text(audit['population']['label'])}. "
-        f"Продуктов: {audit['counts']['products']}; "
-        f"вариантов: {audit['counts']['variant_rows']}.</p>"
+        f"Продуктов: {_number(audit['counts']['products'])}; "
+        f"вариантов: {_number(audit['counts']['variant_rows'])}.</p>"
         "<p>Наблюдения каталога, результаты размеченного корпуса и сценарные деньги "
         "имеют разные источники и знаменатели.</p></header><nav>"
         + " · ".join(f"<a href='#{key}'>{title}</a>" for key, title, _ in sections)
-        + "</nav><main>"
+        + " <span class='business-nav'> · "
+        "<a href='#business-agents'>Агенты для бизнеса</a></span></nav><main>"
         + "".join(f"<section id='{key}'><h2>{title}</h2>{body}</section>"
                   for key, title, body in sections)
+        + _business_section(business_report)
         + "</main></html>")
 
 
@@ -391,8 +587,30 @@ def main():
     parser.add_argument("--index", type=Path, default=project_path("data/index"))
     parser.add_argument("--metrics", type=Path, default=project_path("reports/metrics.json"))
     parser.add_argument("--output", type=Path, default=project_path("reports/analytics.html"))
+    parser.add_argument("--events", type=Path, help="Optional schema-v1 search events JSONL")
+    parser.add_argument("--knowledge", type=Path, default=project_path("knowledge"))
     parser.add_argument("--source-population", choices=POPULATIONS)
     args = parser.parse_args()
+    if args.events is not None and not args.events.is_file():
+        parser.error(f"--events {args.events}: expected an existing JSONL file, "
+                     "not a missing path or directory. Label synthetic events "
+                     "context.source='fixture' or 'mock'.")
+    inputs = [("--events", args.events), ("--metrics", args.metrics),
+              ("--index", args.index)]
+    if args.index.is_dir():
+        inputs.append(("--index", args.index / "products.json"))
+    directory = args.index if args.index.is_dir() else args.index.parent
+    inputs.append(("--index", directory / "metadata.json"))
+    for option, path in inputs:
+        if path is not None and (
+            path.resolve() == args.output.resolve()
+            or (path.exists() and args.output.exists() and path.samefile(args.output))
+        ):
+            parser.error(f"{option} and --output must be different files (input and output paths)")
+    knowledge_dir = project_path(args.knowledge)
+    if not knowledge_dir.is_dir():
+        parser.error(f"--knowledge {args.knowledge}: expected an existing knowledge directory "
+                     f"(resolved: {knowledge_dir}).")
     try:
         products = load_products(args.index)
         directory = args.index if args.index.is_dir() else args.index.parent
@@ -418,8 +636,13 @@ def main():
         metadata["analytics_metrics"] = {
             "path": str(args.metrics),
             "sha256": hashlib.sha256(args.metrics.read_bytes()).hexdigest()}
+        business = (build_report(args.events, products, knowledge_dir=knowledge_dir)
+                    if args.events is not None else None)
+        if business is not None and business["diagnostics"]["input_status"] != "available":
+            raise ValueError(f"--events {args.events}: cannot read JSONL input "
+                             f"({business['diagnostics'].get('error', 'unavailable')})")
         output = render_report(products, metrics, source_population=population,
-                               source_metadata=metadata)
+                               source_metadata=metadata, business_report=business)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(output, encoding="utf-8")
     except (OSError, ValueError, KeyError, TypeError) as exc:

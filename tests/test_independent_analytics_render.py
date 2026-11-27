@@ -104,7 +104,7 @@ def assert_report(report, all_unknown):
         "website": {"status": "unavailable", "reason": UNUSUAL}}
     assert baseline["website_evidence"] == {"status": "unavailable", "reason": PAYLOAD}
     assert table_rows(failures, "Порог движка") == [
-        [PAYLOAD, "Недоступно", "0.8000", "Недоступно"]]
+        [PAYLOAD, "Недоступно", "0,80", "Недоступно"]]
     assert any(isinstance(value, dict) and value.get("command") == PAYLOAD for value in evidence)
     assert any(isinstance(value, dict) and value.get("limitations") == [PAYLOAD, UNUSUAL]
                for value in evidence)
@@ -115,12 +115,12 @@ def assert_report(report, all_unknown):
     assert values["Уникальных SKU (знаменатель)"] == "5"
     assert values["SKU с положительной непротиворечивой ценой"] == ("0" if all_unknown else "2")
     assert values["SKU только с неизвестной/нулевой ценой"] == ("5" if all_unknown else "3")
-    assert values["Средняя цена / прокси корзины, RUB"] == ("None" if all_unknown else "30.0")
+    assert values["Средняя цена / прокси корзины, RUB"] == ("Недоступно" if all_unknown else "30 ₽")
     scenarios = table_rows(financial, "Допущение восстановления")
     # Independently: 500*.4*.1 = 20 recoveries/day, 1-2 orders, mean (12+48)/2=30.
-    assert scenarios[0] == ["10%", "20.0", "1.00 … 2.00", "30.00 … 60.00",
-                            "Недоступно" if all_unknown else "30.00 … 60.00",
-                            "Недоступно" if all_unknown else "900.00 … 1800.00"]
+    assert scenarios[0] == ["10,0%", "20", "1 … 2", "30 … 60",
+                            "Недоступно" if all_unknown else "30 ₽ … 60 ₽",
+                            "Недоступно" if all_unknown else "900 ₽ … 1 800 ₽"]
     assert "Сценарная модель, не измерение и не обещание роста выручки" in financial.text_content()
     assert "не фактический средний чек" in financial.text_content()
     model = next(value for value in evidence

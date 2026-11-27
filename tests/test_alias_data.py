@@ -31,6 +31,12 @@ STATUSES = {
     "proposed",
 }
 
+B2B_INTENT_IDS = {
+    "b2b-firewall-ru", "b2b-firewall-en", "b2b-ngfw", "b2b-utm", "b2b-vpn",
+    "b2b-antispam", "b2b-dlp", "b2b-backup", "b2b-vulnerability-search",
+    "b2b-vulnerability-scanner-ru", "b2b-vulnerability-scanner-en",
+}
+
 
 def read_rows(name):
     document = yaml.safe_load((KNOWLEDGE / name).read_text(encoding="utf-8"))
@@ -75,7 +81,15 @@ def test_a1_rows_have_typed_directed_dated_provenance(name):
         )
         assert row["evidence_status"] in STATUSES
         assert row["evidence_status"] in register
-        assert row["verified_by"] == "agent:A-1010"
+        router_ids = {
+            "router-hardware", "router-hardware-genitive-plural", "router-hardware-russian",
+            "router-hardware-english", "router-hardware-english-plural",
+        }
+        assert row["verified_by"] == (
+            "agent:A-1864" if name == "intents.yaml" and row["id"] in B2B_INTENT_IDS
+            else "agent:A-1550" if name == "intents.yaml" and row["id"] in router_ids
+            else "agent:A-1010"
+        )
         checked = date.fromisoformat(row["verified_on"])
         assert checked <= date.today()
         if "effective_on" in row:
@@ -109,6 +123,9 @@ def test_a1_evidence_does_not_promote_proposed_slang_to_observation():
 
 
 def test_a1_catalog_group_ids_are_documented_not_invented():
+    from test_b2b_category_intents import SCOPES, SOURCE_ROWS
+
+    witness = {r["product_key"]: r for r in SOURCE_ROWS}
     profile = (ROOT / "docs/spec/feed-profile.md").read_text(encoding="utf-8")
     spec = (ROOT / "SPEC.md").read_text(encoding="utf-8")
     for row in ALIASES + INTENTS:
@@ -117,6 +134,13 @@ def test_a1_catalog_group_ids_are_documented_not_invented():
             keys = [row["target"], *keys]
         for key in keys:
             assert re.fullmatch(r"group:[1-9]\d*", key)
+            if row in INTENTS and row["id"] in B2B_INTENT_IDS:
+                # New catalogue vocabulary has its own retained source sample;
+                # the original organiser groups keep both original document pins.
+                assert key in SCOPES[row["target"].removeprefix("category:")]
+                assert key in witness
+                assert witness[key]["category_ids"] and witness[key]["variants"]
+                continue
             assert key.removeprefix("group:") in profile
             assert key.removeprefix("group:") in spec
 

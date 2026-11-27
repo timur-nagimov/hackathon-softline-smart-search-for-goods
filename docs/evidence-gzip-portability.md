@@ -48,6 +48,16 @@ The directly executed unchanged
 `test_a3_review_pair_reconstructs_both_complete_artifacts` also passed. No
 assertions were disabled; no original test, artifact or manifest was edited.
 
+T-1530 keeps both literal hashes and the 466-response length check. The complete
+pair's digests now come from the verifier's streaming `response_hashes`. That
+function runs the same canonical chunks through the same pinned `GzipFile` writer,
+so the test no longer materializes 1.3 GB per body and recompresses it. A body
+whose members are the very objects of an already digested body reuses that
+digest. `test_streaming_digests_equal_materialized_encoding_and_archive` checks
+that streamed digests equal the hashes of `encode` and `compress` on a multi-chunk
+Unicode payload with string tokens longer than one chunk. See
+[check performance](check-performance.md) for timings.
+
 After merging origin/main `d3af49f` via `31f7476`, the canonical
 `bash scripts/check.sh` passed ruff and all 4,503 tests in 430.18 seconds on
 Python 3.14.7, with one existing Starlette/httpx deprecation warning. The final

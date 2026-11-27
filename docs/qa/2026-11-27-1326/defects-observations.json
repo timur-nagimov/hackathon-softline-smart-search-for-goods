@@ -1,0 +1,145 @@
+{
+ "checked_head": "53fdcf694ca640a20dfb559e9e0b3851da6cabf5",
+ "started_at": "2026-11-27T16:36:55.195693+00:00",
+ "command": [
+  "bash",
+  "scripts/demo.sh",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "57799"
+ ],
+ "screenshots": [
+  {
+   "file": "defects-01-suggest-1.jpg",
+   "horizontal_overflow": false,
+   "sha256": "7ed7c6eaf70517e99bd1a2f7d5d70618521de33a3e53a337fc17215144ea498e",
+   "prefix": "бэкап",
+   "visible": false,
+   "options": 0,
+   "products": []
+  },
+  {
+   "file": "defects-02-suggest-2.jpg",
+   "horizontal_overflow": false,
+   "sha256": "da3a1475e360918b59def4806ea696f28b93f299e5f8a910994307d46c2618b4",
+   "prefix": "endpoint",
+   "visible": false,
+   "options": 0,
+   "products": []
+  },
+  {
+   "file": "defects-03-suggest-3.jpg",
+   "horizontal_overflow": false,
+   "sha256": "4a11d5e9b47f43069460d8fe5e2b0e7a97bef8f8895939d0094394037381a6ed",
+   "prefix": "линукс",
+   "visible": false,
+   "options": 0,
+   "products": []
+  },
+  {
+   "file": "defects-04-suggest-4.jpg",
+   "horizontal_overflow": false,
+   "sha256": "3f40081ad223b0b8ecc89751603cde363578d1e969ba54400b3147a752391317",
+   "prefix": "бэк",
+   "visible": true,
+   "options": 24,
+   "products": [
+    "RTLS",
+    "RAIDIX",
+    "Razuna",
+    "ruSBSS",
+    "Rodstar",
+    "REFRIVOL"
+   ]
+  },
+  {
+   "file": "defects-05-search-1.jpg",
+   "horizontal_overflow": false,
+   "sha256": "f9a61a9e5eb1a05e89bd057e5015ad63db70e246b3e7e12083540ec1146fc73b",
+   "query": "astra linux и мойофис",
+   "status": "«astra linux и мойофис» · 10 продуктов",
+   "understood": "Поняли запрос: astra linux и мойофис · Намерение: не определено\n\nОграничения: ОС: Astra Linux",
+   "cards": [
+    "Отдел Кадров Плюс",
+    "Клиент Плюс",
+    "ДокПартнер",
+    "Договор Партнер"
+   ]
+  },
+  {
+   "file": "defects-06-search-2.jpg",
+   "horizontal_overflow": false,
+   "sha256": "e8ebca82c55ab93c67bbd29c2a5776cf49bd225ef561bc384b87f7549f6c0e0e",
+   "query": "Kaspersky Endpoint Security и Microsoft Office Word 2019",
+   "status": "«Kaspersky Endpoint Security и Microsoft Office Word 2019» · 10 продуктов",
+   "understood": "Поняли запрос: kaspersky endpoint security и microsoft office word 2019 · Намерение: продукт\n\nОграничения: Год: 2019\n\nМеханизмы: нормализация, алиас\n\nhttps://www.microsoft.com/en-us/microsoft-365 · 2026-11-26 · agent:A-1010",
+   "cards": [
+    "Microsoft Office Word 2021",
+    "Microsoft Office Word for Mac 2021",
+    "Microsoft Office Standard 2019",
+    "Microsoft Office Outlook 2021"
+   ]
+  },
+  {
+   "file": "defects-07-search-3.jpg",
+   "horizontal_overflow": false,
+   "sha256": "c38031c4b8b34095d934010c2a43de9849bae134e01c905b2a6916e941d67d7f",
+   "query": "антивирус и офис для 10 пользователей",
+   "status": "«антивирус и офис для 10 пользователей» · 10 продуктов",
+   "understood": "Поняли запрос: антивирус и офис для 10 пользователей · Намерение: задача\n\nОграничения: Пользователи: 10\n\nМеханизмы: алиас\n\nкаталог · 2026-11-26 · agent:A-1010",
+   "cards": [
+    "Kaspersky Small Office Security",
+    "Kaspersky Security для систем хранения данных",
+    "SECURITY Anti Virus",
+    "Symantec Mail Security for Microsoft Exchange"
+   ]
+  },
+  {
+   "file": "defects-08-search-4.jpg",
+   "horizontal_overflow": false,
+   "sha256": "e55cff6bf2e61fe7cb92aeedba66334f91d2ef32b29a0eda634384e4e0c5d1df",
+   "query": "нужен антивирус для 10 компьютеров на Astra",
+   "status": "«нужен антивирус для 10 компьютеров на Astra» · 10 продуктов",
+   "understood": "Поняли запрос: нужен антивирус для 10 компьютеров на astra · Намерение: задача\n\nОграничения: Устройства: 10; ОС: Astra Linux\n\nМеханизмы: нормализация, алиас\n\nкаталог · 2026-11-26 · agent:A-1010",
+   "cards": [
+    "Kaspersky Premium + Who Calls",
+    "Kaspersky Plus + Who Calls",
+    "Dr.Web Gateway Security Suite",
+    "SECURITY Anti Virus"
+   ]
+  },
+  {
+   "file": "defects-09-search-5.jpg",
+   "horizontal_overflow": false,
+   "sha256": "8e3e15f4c62260d010acb588a6ac1d302000ffb73e3060c396f6e0c3bc0e8027",
+   "query": "офис для ООО на 7 пользователей",
+   "status": "«офис для ООО на 7 пользователей» · 10 продуктов",
+   "understood": "Поняли запрос: офис для ооо на 7 пользователей · Намерение: задача\n\nОграничения: Пользователи: 7\n\nМеханизмы: нормализация, жаргон\n\nкаталог · 2026-11-26 · agent:A-1010",
+   "cards": [
+    "«Р7-Офис» для высших образовательных учреждений",
+    "«Р7-Офис» для юридических лиц",
+    "Microsoft Office 2024 для дома и учёбы",
+    "Microsoft Office 2024 для дома и бизнеса"
+   ]
+  },
+  {
+   "file": "defects-10-search-6.jpg",
+   "horizontal_overflow": false,
+   "sha256": "c1c3092a5ffb517ce85c0b4be14aa0e4f7c202a40cc215c8295bc3541bf4f74b",
+   "query": "кроме",
+   "status": "«кроме» · 10 продуктов",
+   "understood": "Поняли запрос: кроме · Намерение: не определено\n\nМеханизмы: нормализация",
+   "cards": [
+    "Цветное МФУ Xerox VersaLink C7120/C7125/C7130 (обязательно добавить к-т инициализации)",
+    "Кресло Бюрократ CH-250-V",
+    "Шредер Fellowes PowerShred LX85",
+    "Кресло Бюрократ CH-993-LOW-V"
+   ]
+  }
+ ],
+ "page_errors": [],
+ "server_reaped": true,
+ "listener_connect_errno": 61,
+ "finished_at": "2026-11-27T16:38:27.513025+00:00"
+}

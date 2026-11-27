@@ -8,12 +8,40 @@ import yaml
 
 from search import project_path
 from search.badges import _feed_observation_date, _public_url, load_badges
+from search.families import hardware_family_identity
 from search.normalize import normalize
-from search.understand import _constraints, _entity_text, _purchase_text, understand
+from search.rank import _configuration_match
+from search.understand import _constraints, _entity_text, _purchase_text, is_excluded, understand
 
 
 def _normalize(value):
     return " ".join(re.findall(r"\w+", value.casefold().replace("ё", "е")))
+
+
+def _office_suite(product):
+    """Recognize suite identities, not apps/add-ons mentioning Office in their names."""
+    name = _normalize(product.name)
+    family = re.match(
+        r"^(?:(?:облачная платформа )?microsoft (?:office|365)|мойофис|р7 офис|"
+        r"wps office|libreoffice|"
+        r"openoffice|apache openoffice|onlyoffice|softmaker office)(?: |$)",
+        name,
+    )
+    if family is None:
+        return False
+    # A broad catalogue category includes Word, Project, Visio and management
+    # tools too. Only edition/platform/audience qualifiers preserve suite identity.
+    qualifiers = {
+        "standard", "professional", "plus", "home", "business", "student", "and",
+        "for", "mac", "windows", "linux", "apps", "enterprise", "premium", "basic",
+        "family", "personal", "open", "value", "e3", "e5", "f3", "ltsc",
+        "стандартный", "стандартная", "профессиональный", "профессиональная",
+        "сертифицированный", "для", "дома", "домашний", "и", "бизнеса", "учебы",
+        "семьи", "персональный", "юридических", "лиц", "образовательных", "учреждений",
+        "высших", "настольная", "версия", "корпоративная", "корпоративный",
+        "бизнес", "стандарт", "базовый", "премиум",
+    }
+    return all(token.isdecimal() or token in qualifiers for token in name[family.end():].split())
 
 
 def _family_context(fragment):
@@ -163,7 +191,10 @@ def _card(product, row, templates, directory, now, constraints):
     reason = row["reason"]
     if row.get("source_status") == "not_in_feed":
         reason = f"{row['source_name']} отсутствует в каталоге. {reason}"
-    explanation = f"{reason} {row['caveat']}"
+    caveat = row["caveat"]
+    if relation == "alternative" and "проверьте" not in caveat.casefold():
+        caveat += " Проверьте функции, платформу и лицензию; эквивалентность не подтверждена."
+    explanation = f"{reason} {caveat}"
     if status:
         labels = {
             "duration_months": "Срок действия",
@@ -202,7 +233,7 @@ def _card(product, row, templates, directory, now, constraints):
         else "Совместимо / может понадобиться",
         "explanation": explanation,
         "reason": reason,
-        "caveat": row["caveat"],
+        "caveat": caveat,
         "relation": relation,
         "source": row["source_url"],
         "date": row["verified_on"],
@@ -243,8 +274,9 @@ def recommend(query, products, matched_keys, knowledge_dir="knowledge", *, now=N
     normalized = _normalize(query)
     # Purchase terms can transfer between functional alternatives; identity and
     # platform constraints describe the requested source, not its replacement.
+    requested = understand(query, products, directory).constraints
     constraints = {
-        key: value for key, value in understand(query, products, directory).constraints.items()
+        key: value for key, value in requested.items()
         if key in {"duration_months", "users", "devices", "license_type"}
     }
     # Only explicit leading product names establish identities here. Understanding
@@ -278,10 +310,14 @@ def recommend(query, products, matched_keys, knowledge_dir="knowledge", *, now=N
             ):
                 rows.append(row)
     cards, seen = [], set(matched)
+    seen_families = {hardware_family_identity(catalog[key])["key"] for key in matched}
     for row in rows:
         target = row["target"]
         relation = row.get("type")
-        if target in seen or not _evidence(row, now.date()):
+        identity = hardware_family_identity(catalog[target])
+        if (target in seen or identity["key"] in seen_families
+                or is_excluded(catalog[target], requested.get("excluded_entities", []))
+                or not _evidence(row, now.date())):
             continue
         if relation in {"alternative", "complements"}:
             expected = {"alternative": "functional_alternative", "complements": "task_template"}
@@ -299,21 +335,41 @@ def recommend(query, products, matched_keys, knowledge_dir="knowledge", *, now=N
         ]
         card = _card(catalog[target], row, templates, directory, now, constraints)
         if card:
+            if identity["proven"]:
+                card["family_identity"] = identity
             cards.append(card)
             seen.add(target)
     # Honest category alternatives for a real, unavailable product without a
     # curated replacement. Functional category IDs are kept separate from names.
+    # Office categories mix suites, individual apps and administrative add-ons.
+    # Guard every source in those categories, including names that are not suites.
+    # Resolve IDs from this catalogue rather than depending on fixed feed IDs.
+    office_categories = {
+        category
+        for product in products
+        if _office_suite(product) or any(
+            "офисные пакеты" in _normalize(label) for label in product.category_path
+        )
+        for category in product.category_ids
+    }
+    # Broad Office searches can also match Outlook in a separate mail category.
+    # Those incidental sources must not bypass the requested suite scope either.
+    office_request = any(set(catalog[key].category_ids) & office_categories for key in matched)
     for key in sorted(matched):
         source = catalog[key]
         if source.available or _variant(source) is None:
             continue
         for product in products:
+            identity = hardware_family_identity(product)
             if (
                 product.product_key in seen
+                or identity["key"] in seen_families
+                or is_excluded(product, requested.get("excluded_entities", []))
                 or not product.available
                 or product.product_type != source.product_type
                 or not set(product.category_ids) & set(source.category_ids)
                 or _variant(product) is None
+                or (office_request and not _office_suite(product))
             ):
                 continue
             observations = {
@@ -344,6 +400,22 @@ def recommend(query, products, matched_keys, knowledge_dir="knowledge", *, now=N
                 row["caveat"] += " Дата общего наблюдения каталога неизвестна."
             card = _card(product, row, [], directory, now, constraints)
             if card:
+                if identity["proven"]:
+                    card["family_identity"] = identity
                 cards.append(card)
                 seen.add(product.product_key)
-    return cards
+    # Validate each candidate first. An earlier conflicting configuration must
+    # not consume the family slot ahead of a later matching selected SKU.
+    families = {}
+    for card in cards:
+        key = card.get("family_identity", {}).get("key", card["product_key"])
+        status = card.get("constraint_status", {})
+        priority = (
+            -sum(v == "conflict" for v in status.values()),
+            -sum(v == "unknown" for v in status.values()),
+            _configuration_match(catalog[card["product_key"]], card["selected_sku"], query)
+            if "family_identity" in card else 0,
+        )
+        if key not in families or priority > families[key][0]:
+            families[key] = (priority, card)
+    return [card for _, card in families.values()]

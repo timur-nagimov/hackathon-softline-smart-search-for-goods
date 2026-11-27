@@ -439,14 +439,12 @@ def test_a3_retained_comparison_records_complete_fixed_input_quality_pair():
         assert metrics["before"]["counts"]["queries"] == 466
 
 
-def test_a3_review_pair_reconstructs_both_complete_artifacts():
+def test_a3_review_pair_reconstructs_both_complete_artifacts(verified_review_pair):
     import json
-    import runpy
 
     directory = project_path("docs/alternative-purchase-terms/review-fix")
     summary = json.loads((directory / "comparison.json").read_text())
-    verifier = runpy.run_path(str(directory / "pack.py"))["verify"]
-    before, after = verifier(directory)
+    before, after = verified_review_pair()
     assert before == after
     assert summary["changed_complete_responses"] == 0
     assert summary["selected_sku_changes"] == []

@@ -10,9 +10,11 @@ from collections.abc import Sequence
 from functools import lru_cache
 from pathlib import Path
 
+from search.families import hardware_family_identity
 from search.knowledge import evidence, load_knowledge
 from search.models import Product, Variant
 from search.normalize import compact, lemmas, normalize
+from search.router_scope import router_evidence
 from search.understand import is_excluded, positive_query, understand
 
 _POPULAR = "Популярное в категории"
@@ -26,6 +28,19 @@ _SERVER = re.compile(
     r"^(?:(?:rack|tower|стоечный|напольный) )?"
     r"(?:сервер|микросервер|server|microserver|superserver)\b"
 )
+# Commercial offer roles, not product identities or new/renewal entitlement.
+# Explicit title evidence wins over a generic feed label such as «Полная версия».
+_SOFTWARE_ADDONS = {
+    "connection": r"\b(?:additional (?:concurrent )?connections?|дополнительн\w* подключени\w*)\b",
+    "user": r"\b(?:additional users?|дополнительн\w* пользовател\w*)\b",
+    "device": r"\b(?:additional (?:managed )?devices?|дополнительн\w* устройств\w*)\b",
+    "ip": r"\b(?:additional ip(?: addresses?)?|дополнительн\w* ip(?: адрес\w*)?)\b",
+    "seat": r"\b(?:additional seats?|дополнительн\w* рабоч\w* мест\w*)\b",
+    "licence": r"\b(?:additional licen[cs]es?|дополнительн\w* лицензи\w*)\b",
+    "namespace": r"\b(?:custom namespace|namespace|пространств\w* имен)\b",
+    "upgrade": r"\b(?:upgrade(?: only)?|только обновлени\w*)\b",
+    "addon": r"\b(?:add on|addon|дополнени[еяй])\b",
+}
 _MECHANISMS = {
     "exact": "точному названию",
     "alias": "алиасу",
@@ -345,8 +360,82 @@ def _constraint_status(variant: Variant, constraints: dict) -> dict[str, str]:
     return status
 
 
-def _select_variants(product: Product, constraints: dict) -> tuple[list[Variant], dict]:
+@lru_cache(maxsize=32768)
+def _software_offer_evidence(title: str, license_values: str) -> tuple[frozenset[str], bool]:
+    """Read only this SKU's title/type fields; missing evidence stays unknown.
+
+    Technical support is deliberately neutral. Neither a sibling nor a product
+    name/description can establish what is being purchased in this offer.
+    """
+    text = normalize(title + " " + license_values)
+    addons = frozenset(
+        role for role, pattern in _SOFTWARE_ADDONS.items() if re.search(pattern, text)
+    )
+    base = not addons and bool(re.search(
+        r"\b(?:лицензи(?:я|и|ю|й|ей)|licen[cs]e|полная версия|full version)\b",
+        text,
+    ))
+    return addons, base
+
+
+# Unresolved query modifiers keep their own без/не/кроме scope. Punctuation and
+# contrastive conjunctions end that scope; a later modifier cannot negate an earlier one.
+_POLARITY_CLAUSES = re.compile(r"[,;\n.!?]|\b(?:но|а|but|однако)\b", re.I)
+_POLARITY_NEGATION = re.compile(
+    r"\b(?:(?:без|without|no)\b|not\b(?! only\b)|не\b(?! только\b)|"
+    r"кроме\b(?! (?:того|этого)\b))"
+)
+
+
+@lru_cache(maxsize=4096)
+def _software_query_roles(query: str) -> tuple[frozenset[str], frozenset[str]]:
+    """Read polarity of commercial modifiers, independently of product exclusions.
+
+    A resolved excluded identity is already removed by positive_query. Unresolved
+    commercial nouns still retain their own без/не/кроме scope. This does not
+    interpret licence new/renewal entitlement.
+    """
+    requested, excluded = set(), set()
+    for clause in _POLARITY_CLAUSES.split(query):
+        text = normalize(clause)
+        for role, pattern in _SOFTWARE_ADDONS.items():
+            for mention in re.finditer(pattern, text):
+                negative = _POLARITY_NEGATION.search(text[:mention.start()])
+                (excluded if negative else requested).add(role)
+    return frozenset(requested), frozenset(excluded)
+
+
+@lru_cache(maxsize=4096)
+def _configuration_polarity(query: str) -> tuple[str, str]:
+    """Split normalized query text into requested and negated (без/не/кроме) parts."""
+    requested, negated = [], []
+    for clause in _POLARITY_CLAUSES.split(query):
+        text = normalize(clause)
+        marker = _POLARITY_NEGATION.search(text)
+        requested.append(text[:marker.start()] if marker else text)
+        negated.append(text[marker.end():] if marker else "")
+    # A separator no normalized value contains keeps a value inside one clause.
+    return f" {' | '.join(requested)} ", f" {' | '.join(negated)} "
+
+
+def _offer_role_matches(requested: frozenset[str], roles: frozenset[str]) -> bool:
+    return bool(requested & roles or ("addon" in requested and roles))
+
+
+def _select_variants(
+    product: Product, constraints: dict, query: str = ""
+) -> tuple[list[Variant], dict]:
     evaluated = [(v, _constraint_status(v, constraints)) for v in product.variants]
+    offers = {
+        v.sku: _software_offer_evidence(v.name, _values(v, r"тип лиценз|license type|тип поставки"))
+        for v in product.variants
+    } if product.product_type == "софт" else {}
+    requested, excluded = _software_query_roles(query)
+    prefer_base = (
+        not requested
+        and any(base for _, base in offers.values())
+        and any(roles for roles, _ in offers.values())
+    )
 
     def order(item: tuple) -> tuple:
         variant, status = item
@@ -358,10 +447,18 @@ def _select_variants(product: Product, constraints: dict) -> tuple[list[Variant]
         )
         conflicts = list(status.values()).count("conflict")
         unknown = list(status.values()).count("unknown")
+        roles, base = offers.get(variant.sku, (frozenset(), False))
+        role_order = 0
+        if requested and offers:
+            role_order = int(not _offer_role_matches(requested, roles))
+        elif prefer_base:
+            role_order = 0 if base else 2 if roles else 1
         return (
             identity_conflicts,
             conflicts,
             unknown,
+            _offer_role_matches(excluded, roles),
+            role_order,
             not variant.available,
             variant.price is None,
             variant.price or float("inf"),
@@ -422,6 +519,33 @@ def _resolved_entities(products: Sequence[Product], entities: list[dict]) -> dic
                 if product.vendor == entity.get("vendor"):
                     matched.setdefault(product.product_key, entity)
     return matched
+
+
+def _configuration_match(product: Product, sku: str | None, query: str) -> int:
+    """Break a proven model's configuration tie using explicitly requested source values.
+
+    This does not establish relevance or a constraint verdict. Numeric values alone
+    (RAM sizes, counts) are ambiguous and cannot select a configuration here. A value
+    or identifier mentioned under без/не/кроме counts against its configuration.
+    """
+    variant = next((v for v in product.variants if v.sku == sku), None)
+    if variant is None:
+        return 0
+    identifiers = [value for raw in (variant.sku, variant.vendor_code or "")
+                   if (value := normalize(raw))]
+    values = [
+        value for p in variant.params
+        if p["name"] not in {"Тип продукта", "Серия сервера", "Модель", "Модель сервера"}
+        and (value := normalize(p["value"])) and re.search(r"[a-zа-я]", value)
+    ]
+
+    def mentioned(text: str) -> int:
+        return 1000 * any(f" {value} " in text for value in identifiers) + sum(
+            len(value.split()) for value in values if f" {value} " in text
+        )
+
+    requested, negated = _configuration_polarity(query)
+    return mentioned(requested) - mentioned(negated)
 
 
 def search(
@@ -527,6 +651,10 @@ def search(
                     reason += f" Вендор: «{entity['vendor']}»."
                 if entity.get("semantic_category") == "servers" and not _complete_server(product):
                     relevant = False
+                if entity.get("semantic_category") == "routers" and not router_evidence(product)[
+                    "complete"
+                ]:
+                    relevant = False
         elif not unavailable_identity and (not entities or accessory):
             # In-memory retrieval mirrors field priority, with token coverage to avoid
             # incidental single-word matches in multiword unrelated requests.
@@ -579,7 +707,7 @@ def search(
             if unavailable_identity:
                 reason += f" Запрошенный продукт «{unavailable_identity}» в каталоге не найден."
         variants, status = (
-            _select_variants(product, constraints)
+            _select_variants(product, constraints, retrieval_query)
             if relevant
             else (
                 sorted(
@@ -595,6 +723,22 @@ def search(
             )
         )
         selected = variants[0] if variants else None
+        if relevant and selected and product.product_type == "софт":
+            roles, _ = _software_offer_evidence(
+                selected.name, _values(selected, r"тип лиценз|license type|тип поставки")
+            )
+            if roles:
+                reason += (
+                    " Выбран дополнительный вариант / переход по данным SKU; "
+                    "базовая лицензия этим предложением не подтверждена."
+                )
+            requested, excluded = _software_query_roles(retrieval_query)
+            if requested and not _offer_role_matches(requested, roles):
+                reason += " Запрошенный тип дополнения выбранным SKU не подтвержден."
+                section = "Требует проверки ограничений"
+            if _offer_role_matches(excluded, roles):
+                reason += " Выбранный SKU содержит исключённый тип дополнения."
+                section = "Требует проверки ограничений"
         if not relevant and edition:
             status["edition"] = edition
             if edition != "match":
@@ -688,14 +832,59 @@ def search(
             contextual.append((relevant, score, key, card))
         scored = contextual
     scored.sort(key=lambda item: (-item[0], -item[1], item[2]))
+    catalog = {p.product_key: p for p in products}
+    families = {}
+    for item in scored:
+        relevant, score, key, card = item
+        identity = hardware_family_identity(catalog[key])
+        family = identity["key"]
+        if identity["proven"]:
+            card["family_identity"] = identity
+        # Relevance and selected-SKU constraints precede configuration and commerce.
+        # A source value only breaks ties among configurations of this proven model.
+        status = card["constraint_status"]
+        priority = (
+            relevant,
+            card["score_components"]["identity"],
+            -sum(v == "conflict" for v in status.values()),
+            -sum(v == "unknown" for v in status.values()),
+            _configuration_match(catalog[key], card["selected_sku"], retrieval_query)
+            if identity["proven"] else 0,
+            score,
+        )
+        if family not in families or priority > families[family][0]:
+            families[family] = (priority, item)
+    # Only relevant configurations count: a family with a relevant member keeps a
+    # relevant representative, and collapsed fallback filler says nothing about the query.
+    suppressed = sum(item[0] for item in scored)
+    scored = [item for _, item in families.values()]
+    scored.sort(key=lambda item: (-item[0], -item[1], item[2]))
+    suppressed -= sum(item[0] for item in scored)
+    suitable_families = sum(
+        relevant and all(v == "match" for v in card["constraint_status"].values())
+        for relevant, _, _, card in scored
+    )
+    # Labelled fallback cards still pad the response; they are never counted as
+    # suitable families, so the shortage stays visible on the relevant cards.
+    shortage = suppressed and understanding.intent == "hardware_category" and suitable_families < 4
     count = max(4, limit) if query else max(0, limit)
     results = [item[3] for item in scored[:count]]
     for card in results:
         card["variants"] = [v.to_dict() for v in card["variants"]]
+        if shortage and card["relevant"]:
+            card["explanation"] += (
+                f" В каталоге подтверждено подходящих семейств: {suitable_families}; "
+                "конфигурации одной модели не считаются разными семействами."
+            )
     return {
         "query": query,
         "understanding": understanding.to_dict(),
         "results": results,
         "recommendations": [],
         "relevant_count": sum(item[0] for item in scored),
+        **({"family_diversity": {
+            "suppressed_configurations": suppressed,
+            "suitable_family_count": suitable_families,
+            "shortage": bool(shortage),
+        }} if suppressed else {}),
     }

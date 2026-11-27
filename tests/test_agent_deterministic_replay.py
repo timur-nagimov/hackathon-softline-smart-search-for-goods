@@ -89,7 +89,8 @@ class PacedProvider:
 
     ``sleep_s`` is spent on the wall clock. ``clock_s`` moves ``clock`` forward instead, so
     the loop sees a provider that slow at no real cost. ``reject`` lists the product keys
-    the judge calls irrelevant. Every prompt is kept by its key, before the wait.
+    the judge calls irrelevant. Every prompt is kept by its key, before the wait, and every
+    call's timeout as it was given.
     """
 
     name = "paced-stub"
@@ -103,9 +104,11 @@ class PacedProvider:
         self.clock_s = clock_s
         self.reject = set(reject)
         self.prompts = []
+        self.timeouts = []
 
     def complete_json(self, *, system, user, schema, timeout_s):
         self.prompts.append(prompt_key(system, user, schema))
+        self.timeouts.append(timeout_s)
         if self.sleep_s:
             time.sleep(self.sleep_s)
         if self.clock is not None:
@@ -196,6 +199,8 @@ def test_a1_a_provider_sleeping_past_the_budget_gets_the_same_prompts(
     # Parse and the judge, both waited for although each takes longer than the budget.
     assert slow.prompts == prompts
     assert outcome(result) == expected
+    # Neither the budget nor the judge's 3 s limits a call: the provider's own timeout does.
+    assert slow.timeouts == [loop.DETERMINISTIC_TIMEOUT_S] * 2
     trace = result.trace
     assert trace.understood.source == "llm" and trace.llm_calls == 2
     assert any(call.tool == "verify" and call.args["judge"] for call in trace.tool_calls)
@@ -238,7 +243,8 @@ def test_a1_the_default_mode_does_not_wait_for_a_slow_parse(products, monkeypatc
     slow = PacedProvider(sleep_s=5.0)
     result = agent_search(ASTRA_QUERY, products, provider=slow)
     trace = result.trace
-    assert len(slow.prompts) == 1
+    # The parse got only what was left of the budget, and was not waited for beyond it.
+    assert len(slow.prompts) == 1 and slow.timeouts[0] < loop.WALL_BUDGET_S
     assert trace.understood.source == "rules_fallback" and trace.llm_calls == 0
     assert any(note.startswith("Разбор LLM не использован") for note in trace.notes)
     assert result.cards and not deterministic_note(result)
@@ -306,6 +312,7 @@ def test_a2_a_slow_recording_replays_offline_with_the_recorded_cards(
             assert trace["llm_calls"] == trace["cache_hits"] == 2
     # The live prompts are exactly the prompts the stored passes ask.
     assert [key for row in rows for key in row["request_keys"]] == slow.prompts
+    assert set(slow.timeouts) == {loop.DETERMINISTIC_TIMEOUT_S}
 
     # Replay at the product's budget, with no key and no network: every response is found.
     drop_provider(monkeypatch)

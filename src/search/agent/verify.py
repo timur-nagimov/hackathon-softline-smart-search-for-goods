@@ -550,6 +550,18 @@ def verify(
         if code is None and _addon(record, item):
             code = "addon_not_base"
             reason = "Дополнение, поддержка или продление вместо базовой лицензии."
+        if (
+            code is None
+            and record.intent in {"category", "task"}
+            and record.kind in {"software", "hardware", "service"}
+            and item.get("kind") in {"software", "hardware", "service"}
+            and item["kind"] != record.kind
+        ):
+            # A category/task asks for this kind even when retrieval labels a
+            # candidate as an analog or upsell. Named-product cross-sell may
+            # legitimately mix hardware and software; unknown kinds prove no conflict.
+            code = "irrelevant"
+            reason = "Тип товара не соответствует типу, указанному в задаче."
         if code is None and item.get("relevant") is False:
             # search_catalog keeps the core's padding flag; analog and upsell
             # items carry no flag and are judged by the checks above.

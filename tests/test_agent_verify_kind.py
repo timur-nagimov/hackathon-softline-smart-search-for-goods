@@ -11,6 +11,7 @@ from search.agent.loop import agent_search
 from search.agent.tools import CatalogTools
 from search.agent.verify import verify
 from search.feed import parse_feed
+from search.models import Product, Variant
 from search.rank import _capacity
 
 
@@ -30,7 +31,9 @@ class OfficeProvider:
             data = TaskRecord(
                 "", "category", kind="software", category="офисный пакет",
                 constraints=Constraints(os="Linux", users=10),
-                search_queries=["офис Linux", "МойОфис", "Р7-Офис"],
+                # Reproduce a noisy retrieval plan from the pitch: hardware
+                # reaches the verifier alongside genuine office software.
+                search_queries=["VoIP-шлюз D-LINK DVG-5008SG", "офис Linux", "МойОфис"],
             ).to_dict()
             for field in ("query", "source", "confidence"):
                 data.pop(field)
@@ -76,6 +79,10 @@ def test_a1_agent_search_returns_office_software_with_selected_seat_evidence(
             assert "Совместимость с Linux не подтверждена" in " ".join(card.reasons)
     if provider:
         assert provider.judged
+        hardware = {p.product_key for p in products if p.product_type == "электроника"}
+        assert any(r.product_key in hardware and r.reason_code == "irrelevant"
+                   for r in result.trace.rejected)
+        assert not hardware.intersection(provider.judged)
 
 
 @pytest.mark.parametrize("role", [None, "analog", "upsell"])
@@ -150,3 +157,35 @@ def test_a2_product_cross_sell_and_untyped_task_can_mix_kinds():
     ]:
         cards, rejected = verify(record, items)
         assert len(cards) == 2 and not rejected
+
+
+def test_a1_linux_and_seat_checks_belong_to_selected_sku():
+    product = Product(
+        "office", "Example Office", category_path=["Офисные программы"],
+        variants=[
+            Variant("win-1", "Example Office для Windows, 1 пользователь", "/win", params=[
+                {"name": "ОС", "value": "Windows", "unit": None},
+            ]),
+            Variant("linux-10", "Example Office для Linux, 10 пользователей", "/linux", params=[
+                {"name": "ОС", "value": "Linux", "unit": None},
+            ]),
+            Variant("linux-1", "Example Office для Linux, 1 пользователь", "/linux-1", params=[
+                {"name": "ОС", "value": "Linux", "unit": None},
+            ]),
+        ],
+    )
+    tools = CatalogTools([product])
+    record = TaskRecord("офис на 10 человек на линуксе", "category", kind="software",
+                        category="офисный пакет", constraints=Constraints(os="Linux", users=10))
+    item = tools._item({"product_key": product.product_key})
+    item.update(tools.select_sku(product.product_key, {"os": "Linux", "users": 10}))
+    # Keep full variant evidence so an upstream OS match cannot mask a
+    # contradiction when the selected SKU changes to a Windows edition.
+    item["variants"] = [v.to_dict() for v in product.variants]
+    cards, rejected = verify(record, [item])
+    assert not rejected and cards[0].selected_sku == "linux-10"
+    assert cards[0].checks == {"os": "match", "users": "match"}
+    item["sku"] = "win-1"
+    assert verify(record, [item])[1][0].reason_code == "wrong_platform"
+    item.update(sku="linux-1", checks={"os": "match", "users": "conflict"})
+    assert verify(record, [item])[1][0].reason_code == "constraint_conflict"

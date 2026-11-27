@@ -54,19 +54,22 @@ def test_a1_threshold_difference_survives_rounding(inputs, value, target, passed
     products, _, _, _ = inputs
     thresholds = {"recall_at_4": {"value": value, "target": target, "passed": passed}}
     metrics = {"schema_version": 1, "quality": {"datasets": {"synthetic": {"splits": {
-        "test": {"systems": {}, "thresholds": thresholds}}}}}}
+        "test": {"systems": {"engine": {"aggregate": {"recall_at_4": value}}},
+                 "thresholds": thresholds}}}}}}
     document = html.fromstring(render_report(products, metrics))
     row = document.xpath("//tr[td[1]='recall_at_4' and td[4]='%s']/td" % (
         "Пройден" if passed else "Не пройден"))[0:4]
     assert row[1].text != row[2].text
     assert "." not in row[1].text + row[2].text
+    aggregate = document.xpath("//tr[td[1]='Наш поиск' and td[2]='recall_at_4']/td[3]")
+    assert [cell.text for cell in aggregate] == [row[1].text]
     details = document.xpath("//details[summary='Покрытие сайта, сравнения и пороги']/pre")
     assert json.loads(details[0].text)["thresholds"] == thresholds
 
 
 @pytest.mark.parametrize("contents,malformed", [
     ("\n\n  \n", 0), (" \t\r\n\t", 0), ("garbage\ngarbage\n", 2),
-    ("\n  \ngarbage\n", 1),
+    ("\n  \ngarbage\n", 1), ("\u00a0\n\u2003\t", 0), ("\u00a0garbage\n", 1),
 ])
 def test_a2_empty_and_unreadable_logs(tmp_path, inputs, contents, malformed):
     _, _, _, command = inputs
@@ -89,7 +92,9 @@ def test_a2_empty_and_unreadable_logs(tmp_path, inputs, contents, malformed):
         assert diagnostics["issues"] == [{"line": 3, "kind": "malformed"}]
 
 
-@pytest.mark.parametrize("source", ["metrics", "index", "index_directory"])
+@pytest.mark.parametrize("source", [
+    "metrics", "index", "index_directory", "index_metadata", "index_file_metadata",
+])
 @pytest.mark.parametrize("alias", ["same", "dot", "symlink", "hardlink"])
 def test_a2_cli_preserves_inputs(tmp_path, inputs, source, alias):
     _, index, metrics, command = inputs
@@ -100,6 +105,16 @@ def test_a2_cli_preserves_inputs(tmp_path, inputs, source, alias):
         index.rename(directory / "products.json")
         original_path = directory / "products.json"
         command[command.index("--index") + 1] = str(directory)
+    elif source == "index_metadata":
+        directory = tmp_path / "index"
+        directory.mkdir()
+        index.rename(directory / "products.json")
+        original_path = directory / "metadata.json"
+        original_path.write_text('{"source_population":"synthetic"}')
+        command[command.index("--index") + 1] = str(directory)
+    elif source == "index_file_metadata":
+        original_path = index.parent / "metadata.json"
+        original_path.write_text('{"source_population":"synthetic"}')
     original = original_path.read_bytes()
     output = original_path
     if alias == "dot":

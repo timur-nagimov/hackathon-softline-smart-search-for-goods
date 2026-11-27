@@ -219,11 +219,18 @@ def _failure_section(metrics, splits, failures):
             "Вывод о превосходстве над сайтом требует не менее 100 реальных "
             "test-снимков и сравнения на общем покрытии.</p>")
         rows, phenomena = [], []
+        thresholds = data.get("thresholds", {})
         for system in SYSTEMS:
             result = data["systems"].get(system, {})
             aggregate = result.get("aggregate", {})
-            rows.extend((TITLES[system], m, _metric(aggregate.get(m)),
-                         aggregate.get("denominators", {}).get(m, 0)) for m in METRICS)
+            for metric in METRICS:
+                value = aggregate.get(metric)
+                threshold = thresholds.get(metric)
+                display = (_threshold_row(metric, threshold)[1]
+                           if system == "engine" and threshold and value == threshold.get("value")
+                           else _metric(value))
+                rows.append((TITLES[system], metric, display,
+                             aggregate.get("denominators", {}).get(metric, 0)))
             for tag, summary in result.get("per_phenomenon", {}).items():
                 intent_records = [r for r in result.get("per_query", {}).values()
                                   if tag in r.get("phenomena", [])]
@@ -592,6 +599,8 @@ def main():
               ("--index", args.index)]
     if args.index.is_dir():
         inputs.append(("--index", args.index / "products.json"))
+    directory = args.index if args.index.is_dir() else args.index.parent
+    inputs.append(("--index", directory / "metadata.json"))
     for option, path in inputs:
         if path is not None and (
             path.resolve() == args.output.resolve()

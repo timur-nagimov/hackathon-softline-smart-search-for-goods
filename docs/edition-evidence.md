@@ -164,3 +164,11 @@ Focused validation: offline Ruff passed for both owned Python files, and
 `uv run --offline --no-sync pytest -q -n 0 tests/test_edition_evidence.py`
 passed all **109 cases**. Earlier source/test SHA-256 pins in this document
 describe the historical recovered implementation, before this review correction.
+
+Final validation after merging `origin/main` at `5da6138` (merge `0e9aa2c`):
+`bash scripts/install.sh` passed, then one unfiltered `bash scripts/check.sh`
+at `dcad70e` exited 0. Ruff and **6,712 tests passed in 564.77 s**, including
+all 109 helper cases, on Python 3.14.7 with three workers. Three existing
+Starlette deprecation warnings were reported. The complete three-file owned
+diff was reviewed; no existing assertions were changed, and `git diff --check`
+passed. T-1408 was notified of the quoted-title limitation in message #5935.

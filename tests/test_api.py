@@ -142,8 +142,12 @@ def test_site_cache_provenance_unmapped_and_same_query(products, tmp_path, produ
         }
         assert data["query"] == "сервер"
         row = data["results"][0]
-        assert row["product_key"] == product_key
+        expected_identity = hashlib.sha256(
+            b"synthetic observation\nhttps://store.softline.ru/a/"
+        ).hexdigest()
+        assert row["product_key"] == "unmapped-site:" + expected_identity
         assert row["name"] == "Synthetic observation"
+        assert row["url"] == "https://store.softline.ru/a/"
         assert "price" not in row and "variants" not in row
         missing = client.get("/search", params={"q": "серверы", "mode": "site"}).json()
         assert missing["baseline"]["status"] == "unavailable_missing"

@@ -1102,9 +1102,10 @@ def _scoped_negations(query: str, products: Sequence[Product], knowledge_dir: st
             target = (entity["product_key"] if kind == "product" else entity["vendor"]
                       if kind == "vendor" else {"product_keys": entity["product_keys"]})
             add(row["source"], kind, target, evidence(row))
-    exclusions, sources = [], []
-    for marker in markers:
-        tail = query[marker.end():]
+    exclusions, sources, scoped_spans = [], [], []
+    for number, marker in enumerate(markers):
+        next_marker = markers[number + 1].start() if number + 1 < len(markers) else len(query)
+        tail = query[marker.end():next_marker]
         if re.match(r"(?:только|only)\b", tail, re.IGNORECASE):
             continue
         best = None
@@ -1116,8 +1117,22 @@ def _scoped_negations(query: str, products: Sequence[Product], knowledge_dir: st
             phrase = normalize(clause[:end.end()])
             if phrase in vocabulary:
                 best = (end.end(), vocabulary[phrase])
+        # Polarity does not depend on resolving a catalogue selector. Unknown
+        # negative names and their qualifiers cannot describe the positive item.
+        # Resolve complete known names first so their own punctuation stays intact;
+        # only then find an explicit clause boundary, preserving decimal commas.
+        suffix_start = marker.end() + (best[0] if best else 0)
+        boundary_start = suffix_start
+        if best and query[suffix_start - 1] in ",;":
+            boundary_start -= 1  # A resolved raw span may include its final delimiter.
+        boundary = re.search(
+            r"(?<!\d),|,(?!\d)|[;\n]|\b(?:but|а|но)\b",
+            query[boundary_start:next_marker], re.IGNORECASE,
+        )
+        scope_end = boundary_start + boundary.end() if boundary else next_marker
+        scoped_spans.append((suffix_start if best else marker.start(), scope_end))
         if best is None:
-            continue
+            continue  # No fuzzy repair or invented exclusion for unknown names.
         length, selectors = best
         priority = max(item[0] for item in selectors)
         matched = query[marker.start():marker.end() + length]
@@ -1129,6 +1144,8 @@ def _scoped_negations(query: str, products: Sequence[Product], knowledge_dir: st
                 exclusions.append(exclusion)
             if source and source not in sources:
                 sources.append(source)
+    for start, end in reversed(scoped_spans):
+        query = query[:start] + " " + query[end:]
     return positive_query(query, exclusions), exclusions, sources
 
 

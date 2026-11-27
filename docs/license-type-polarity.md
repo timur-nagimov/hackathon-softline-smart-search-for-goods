@@ -121,6 +121,38 @@ The shell initially could not create its heredoc temporary file in the sandbox;
 the same bounded command succeeded with tool-granted escalation. Scoped Ruff and
 `git diff --check` passed. No server was left running.
 
+Diff review then found an ordinary positive source case worth preserving:
+`Новая лицензия с поддержкой` explicitly asserts a new licence despite also
+mentioning support. A support/upgrade/migration label alone still cannot assert
+new/renewal, but auxiliary words no longer override a consistent positive type.
+Eight additional RU/EN new/renewal controls cover this correction. One further
+bounded replay, justified by that source change, verified both original hashes
+again and ran the same two test files:
+
+```
+120 passed, 1 warning in 1.22s
+```
+
+Final focused evidence is 92 new controls plus 28 unchanged independent audit
+controls. The whole new diff against `38b04120` was reviewed; the earlier query
+source/tests have no diff. The final dedicated source controls and rank file pass
+scoped Ruff and whitespace checks.
+
+* A1: isolated RU/EN mixed-polarity/inverse and negative-only requests select an
+  explicitly allowed SKU consistently in memory, fresh FTS and real HTTP. Unknown
+  entitlement stays unknown in direct and cached selection. Genuine catalogue
+  and reviewed merged-runtime acceptance remain unverified.
+* A2: isolated disjunction/contradiction cannot confirm a type or make an excluded
+  SKU relevant. Backend interpretations and selected-SKU verdicts agree, and raw
+  synthetic catalogue serialization is unchanged. Frozen 466 DEV complete
+  before/after responses and official no-regression metrics remain unverified.
+* A3: the original 28 strict source audit controls and new source controls pass,
+  including the exact source `Новая лицензия, не продление` under a positive
+  renewal request on `/search` and direct/cached `/variant-badges`. Repeated
+  contradictory fields, inverses, title conflicts and unknown controls cannot
+  match; ordinary positive evidence and SKU/price/URL binding survive. Reviewed
+  runtime/genuine-source/final integration acceptance remain unverified.
+
 This is isolated checkpoint evidence, not final A1/A2/A3 acceptance. Reviewed
 T-1232/T-1350/T-1375/query/current-main/router/capacity integration, ordinary imports
 without injection, genuine catalogue controls, frozen 466 DEV complete responses

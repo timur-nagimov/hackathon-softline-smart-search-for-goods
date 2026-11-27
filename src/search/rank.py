@@ -286,7 +286,7 @@ def _license_status(variant: Variant, constraints: dict) -> dict[str, str]:
     ambiguous |= len(positive) > 1 or bool(positive & excluded)
     # A negative-only statement, unknown field, or family/description text cannot
     # establish the opposite type. A populated field cannot hide a title conflict.
-    asserted = next(iter(positive)) if len(positive) == 1 and not ambiguous and not other else None
+    asserted = next(iter(positive)) if len(positive) == 1 and not ambiguous else None
     status = {}
     if "license_type" in keys:
         requested = constraints["license_type"]

@@ -106,6 +106,9 @@ report is rejected or audit CLI filesystem-error diagnostics owned by T-1313.
 
 ## Integration gate
 
+The following scheduling note records the original focused audit checkpoint;
+the admitted canonical result follows below.
+
 The first focused invocation found no installed pytest in this checkout. Running
 `uv sync --offline --frozen` installed the committed lock locally and the focused
 invocation then passed. No dependency/configuration file changed.
@@ -115,3 +118,70 @@ no full suite has been started. Full canonical green remains required for submit
 Lead message #3274 explicitly withholds admission and directs a committed handoff
 and blocked status until scheduling permits the check. Current `origin/main` is
 the observed revision; merging it requires no application changes.
+
+## Admitted canonical integration — 2026-11-27 UTC
+
+Auditor A-1524 ran the single replacement authorized by ROOT #4958/#4959 on
+actual R1002, `10.211.59.139-vpn.dhcp.yndx.net`, using existing CPython 3.14.7
+(Clang 21.0.0). Frozen HEAD was
+`14bd1c076af92210c5fd6e329b6293fdcabccb90`, containing original audit
+`b75f28de05471381e06bac61760678c8fe2a1e06` and merged authoritative main
+`b48db3049e34558dcd76aeeca7901a9d6ebcee9e`. No focused test was repeated,
+dependency installed, or test/configuration/input changed in this attempt.
+
+The earlier a3 run was externally interrupted and remains **incomplete**, never
+PASS. Its terminal, full historical process cleanup and freeze evidence could
+not be recovered after runner migration. The reported runner journal and
+absence of its known PIDs do not establish those missing observations.
+
+Fresh complete numeric process-table preflight at 05:35:26.823190Z measured
+1,101,660,160 B across PID-deduplicated physical-runner descendants, root 27403,
+with no heavy job. The exact committed T-1427 R1002 guard (4,842 B, SHA-256
+`2485ada3ab865a9f6803cf28e75bb925b8b1cfe1b90ed6ecc906fd07fad80ded`)
+rechecked at 05:35:36.104479Z: 1,183,563,776 B and no heavy job. Initial shell
+heredoc setup was sandbox-blocked; the same setup and required process reads
+succeeded with escalation. No environment or configuration change followed.
+
+The command was unfiltered `bash scripts/check.sh`. **Ruff and all 5,275 tests
+passed, exit 0**, including all six audit tests through their public API/CLI
+entry points. Pytest took 610.62 s with one existing Starlette TestClient
+deprecation warning. Guard wall time was 623.996692 s, from
+05:35:36.104925Z to 05:46:00.102892Z. Guard PID was 54584; check PGID 54590;
+uv 54599 and pytest 54600. Neither the 7e9 B job nor 8e9 B union guard fired.
+Sampled peaks were 4,674,666,496 B job and 5,962,858,496 B runner union.
+
+Polling was configured at 0.5 s, with 1,135 snapshots. Actual gaps in seconds:
+min 0.537623, median 0.547927, p95 0.551070, p99 0.568086, max **3.302965**.
+Exactly one gap exceeded 1 s, elapsed 540.530300 to 543.833266 s. This sampling
+deviation is disclosed; sampled peaks do not prove continuous memory bounds.
+No automatic rerun followed.
+
+All 1,636 tracked file hashes and HEAD were equal before/after. Independently
+reading the complete numeric host process table at 05:46:19.059431Z (762 rows)
+found all 196 observed job PIDs, their surviving descendants, job PGID 54590,
+and guard PID/PGID 54584 absent. This cleanup is separate from the guard's own
+cleanup result. The source/test pins below match the pre-run handoff:
+
+| File | SHA-256 |
+| --- | --- |
+| `src/search/compare_reports.py` | `3aa701110bf293837a6a973dbb20ba6f16f3fca3e8fd504d11728119def09947` |
+| `src/search/metrics.py` | `ab6b0ff3a6dd7df1f8c1084e3beb87137a4ca6c07db598ae1e5dec6d5eb63fcb` |
+| `tests/test_independent_comparison_determinism.py` | `3b33cd67a8a0379b864ed6b10404332b8af0b1ffe3696ece8197df6640b960a7` |
+
+Ignored evidence is retained under
+`data/comparison-determinism-check/canonical-a7/`:
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `check.log` | 16879 | `3dc39406c70c7a3fb59cfe0c8c1cf6bb328a2b5b3e6d088d04c147ef2e0791d4` |
+| `memory.jsonl` | 321128 | `d086b414190cfbc94a201484aa327b8d7500484fd55556ac1567a60f79940ea3` |
+| `result.json` | 29657 | `c11d25dfef0b88a386c99fc0b382cd103c62239f04ff9fe0853599b8fce1a6c0` |
+| `preflight.json` | 2918 | `da271fb8ec8f099e82db619a39d5a1f88f20d39734cb21cd5d134b68def15e54` |
+| `frozen-before.json` / `frozen-after.json` | 204745 each | `59d090e19d31a5a56f6ba7cc26fbefaa60f52ce1d68020b5fc8f210372ea7c1d` |
+| `cleanup.json` | 2270 | `ae3ae6234568f280bb362c622334968d84fc662d83ad8f1ac11e25bd1068c06e` |
+| `cleanup-final.json` | 2339 | `4289a0567b8342a425265bba5d7c5a09d66dc0e4357eef51c1d8ab6833881d94` |
+
+This final update is documentation only. Publication remains blocked pending
+the required actual-Claude T-1429/account review, runtime-verified other-vendor
+task review and new native placement. No submission, push or main check was
+triggered. No new retrieval-quality or financial claim follows from this audit.

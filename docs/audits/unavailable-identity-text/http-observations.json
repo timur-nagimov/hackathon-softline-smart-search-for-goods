@@ -1,0 +1,109 @@
+[
+  {
+    "entry": "http",
+    "query": "  rOion Invoice Pro Edtion new license for 11 users on 3 years without Atlas Backup  ",
+    "normalized": "roion invoice pro edtion new license for 11 users on 3 years without atlas backup",
+    "constraints": {
+      "edition": "pro edition",
+      "duration_months": 36,
+      "users": 11,
+      "license_type": "new",
+      "unavailable_identity": "orion invoice pro edition",
+      "excluded_entities": [
+        {
+          "kind": "product",
+          "target": "synthetic:3",
+          "matched": "without Atlas Backup"
+        }
+      ]
+    },
+    "mechanisms": [
+      "typo",
+      "normalization"
+    ],
+    "relevant_count": 0,
+    "first_explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «orion invoice pro edition» в каталоге не найден. Запрошенная редакция «pro edition» противоречит редакции товара."
+  },
+  {
+    "entry": "http",
+    "query": "Orion Invoice Pro Edition new license for 11 users on 3 years without Atlas Backup",
+    "normalized": "orion invoice pro edition new license for 11 users on 3 years without atlas backup",
+    "constraints": {
+      "edition": "pro edition",
+      "duration_months": 36,
+      "users": 11,
+      "license_type": "new",
+      "unavailable_identity": "orion invoice pro edition",
+      "excluded_entities": [
+        {
+          "kind": "product",
+          "target": "synthetic:3",
+          "matched": "without Atlas Backup"
+        }
+      ]
+    },
+    "mechanisms": [
+      "normalization"
+    ],
+    "relevant_count": 0,
+    "first_explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «orion invoice pro edition» в каталоге не найден. Запрошенная редакция «pro edition» противоречит редакции товара."
+  },
+  {
+    "entry": "http",
+    "query": "rOion Invoice 2031 Home on 4 devices",
+    "normalized": "roion invoice 2031 home on 4 devices",
+    "constraints": {
+      "year": 2031,
+      "devices": 4,
+      "unavailable_identity": "orion invoice 2031 home"
+    },
+    "mechanisms": [
+      "normalization",
+      "typo"
+    ],
+    "relevant_count": 0,
+    "first_explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «orion invoice 2031 home» в каталоге не найден."
+  },
+  {
+    "entry": "http",
+    "query": "rOion Invoice PlatinumPlus",
+    "normalized": "roion invoice platinumplus",
+    "constraints": {
+      "unavailable_identity": "orion invoice platinumplus"
+    },
+    "mechanisms": [
+      "normalization",
+      "typo"
+    ],
+    "relevant_count": 0,
+    "first_explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «orion invoice platinumplus» в каталоге не найден."
+  },
+  {
+    "entry": "http",
+    "query": "щкшщт штмщшсу зкщ увшешщт",
+    "normalized": "щкшщт штмщшсу зкщ увшешщт",
+    "constraints": {
+      "edition": "pro edition",
+      "unavailable_identity": "orion invoice pro edition"
+    },
+    "mechanisms": [
+      "layout"
+    ],
+    "relevant_count": 0,
+    "first_explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «orion invoice pro edition» в каталоге не найден. Запрошенная редакция «pro edition» противоречит редакции товара."
+  },
+  {
+    "entry": "http-available",
+    "query": "  Orion Invoice Basic Edition  ",
+    "normalized": "orion invoice basic edition",
+    "constraints": {
+      "edition": "basic edition"
+    },
+    "mechanisms": [
+      "normalization",
+      "exact"
+    ],
+    "relevant_count": 1,
+    "first_explanation": "Найдено по точному названию «orion invoice basic edition»."
+  }
+]

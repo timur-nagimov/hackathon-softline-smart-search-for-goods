@@ -1,7 +1,8 @@
 # Retained verifier memory investigation (T-1427)
 
 Status: bounded split-key dictionary implementation authorized in 4542/4543;
-historical isolated node passed below; **full suite remains unverified**.
+historical isolated node and full canonical both passed below;
+**native publication remains separately gated**.
 Actual runner: `10.211.59.139-vpn.dhcp.yndx.net` (R1002). Interpreter:
 CPython 3.14.7, Clang 21.0.0, existing `.venv/bin/python`; no dependency,
 environment, runner, original test, archive, manifest, or catalogue changes.
@@ -203,7 +204,64 @@ Ignored evidence under `data/evidence-verifier-peak-memory/isolated/`:
 | frozen-before.json / frozen-after.json | 204508 each | `b744bf53599bab9a934032a98f70523f9c62427a2958ad31e78a05206fc11f08` |
 
 Full canonical and publication require separate admission. No full run or
-submission has started; this doc-only evidence update changes no tested source.
+submission had started at that isolated checkpoint; the full result follows.
+
+## Admitted unfiltered canonical check
+
+Formal admission 4563/4564 bound one author check to clean
+`99953f7a4acde18b3c60d9bd42bf04d119a3c31d`, which differs from the isolated
+head only in this evidence document. Pack/test/guard pins remained identical.
+Fresh actual R1002 preflight at 01:26:06.821414Z found no heavy job and
+779,288,576 B PID-deduplicated runner RSS. Guard PID 89517; check PGID 89521;
+uv 89526; pytest 89527. The command was unfiltered `bash scripts/check.sh`.
+
+**Ruff and all 5,269 tests passed, exit 0**, with one existing Starlette
+TestClient deprecation warning. Pytest took 574.80 s; the complete monitored
+command took 586.392848 s (2026-11-27T01:26:06.821844Z→01:35:53.215491Z).
+The unchanged historical node passed within the full suite as well as isolated.
+The exact 7e9 job / 8e9 runner-union guards did not fire. Sampled maxima:
+job **5,634,949,120 B**, runner union **6,338,969,600 B**. These are this
+frozen run's results, not an attribution of T1367's earlier stop.
+
+Configured polling: 0.5 s; 1,069 snapshots. Actual gap distribution: min
+0.533691 s, median 0.544615 s, p95 0.551699 s, p99 0.590376 s, maximum
+**3.287003 s**. Exactly one gap exceeded 1 s: elapsed
+411.376561→414.663563 s. The scheduling deviation was reported to the lead
+in 4577; sampled maxima do not establish a continuous bound. No automatic
+rerun followed either completed check.
+
+All 1,634 tracked file hashes and HEAD were equal before/after. Freeze JSON
+SHA-256: `4aeeb2a06fe6b098b008bfa64d4711e2fcbab1663aa82f58bd8ad3dd57eef3fb`;
+sorted canonical freeze aggregate:
+`e3ce8280dd1ce07bed8559a117a5c995b2f24bdaafc14ce372342dfdd3226155`.
+Guard cleanup at 01:35:53.247790Z found no remaining sampled job PID,
+descendant or process group. Independent complete numeric ps afterwards
+also found every sampled PID, descendant, job group and guard 89517 absent.
+The ignored `cleanup-final.json` records the complete sampled PID list and
+an empty remaining set. Original tests, archives, manifests, hashes and
+custody files remain byte-identical; only the three owned files changed.
+
+Ignored canonical evidence files:
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| check.log | 16799 | `875e4693cb99112740e0af70f0c1ac52a33fcdb180cb9aafc8ec33a79beceb28` |
+| memory.jsonl | 256104 | `836c9c1b310055fba72754c57cb099e3383b28cbf4ecba625541e30d11660f38` |
+| result.json | 27904 | `ca7db7232c231c7332366433779c48c0d3e02cd7524746cd8c5b7f454287f6b7` |
+| cleanup.json | 2072 | `6249a4ecdffdd368383b9a1e35c288c017a1b229e8f81425a3dbad33da589886` |
+| preflight.json | 1567 | `a9726d86c09138461b4b9a8325aef5c4a1f9ed7747e312ecb1576b9e7a5240ec` |
+| frozen-before.json / frozen-after.json | 204508 each | `4aeeb2a06fe6b098b008bfa64d4711e2fcbab1663aa82f58bd8ad3dd57eef3fb` |
+
+The final update is documentation only. Native submission/publication remains
+on hold until separate admission; no install, extra full check or manual push
+was performed.
+
+Additional rejected-candidate fresh-process RSS rows, retained durably:
+
+| Candidate | Baseline RSS B (all runs) | Candidate RSS B (all runs) |
+| --- | --- | --- |
+| 16 MiB string pool, parse | 164904960, 164823040, 164855808, 164904960, 164855808 | 166313984, 166363136, 166412288, 166379520, 166395904 |
+| Exact encoder preallocation, previous retained | 220938240, 221134848, 220856320 | 249135104, 249004032, 249249792 |
 
 ### extract.py
 

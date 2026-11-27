@@ -898,11 +898,15 @@ def _rules_floor(
         )
     else:
         if not judged:
-            # A product the rules found relevant matches the query: it is no stand-in.
+            # A search result the rules found relevant matches the query: no stand-in.
             confirmed = []
             for card in run.cards:
                 exact = sum(c.role == "exact" for c in run.cards)
-                if card.role == "analog" and card.product_key in by_key and exact < max_exact:
+                if (
+                    card.product_key in by_key
+                    and exact < max_exact
+                    and _confirmable(run, card, product=bool(named))
+                ):
                     _confirm(card, by_key[card.product_key])
                     confirmed.append(card)
             if confirmed:
@@ -922,18 +926,24 @@ def _rules_floor(
         if (decision.simple or len(named) == 1) and (
             first is None or first.product_key != top["product_key"]
         ):
-            # The rules' first card leads: as the agent shows it, or as the rules do.
+            # The rules' first card leads: as the agent shows it, or as the rules do. One
+            # the agent shows with a caveat (a stand-in, an unconfirmed check) keeps it.
             shown = next((c for c in run.cards if c.product_key == top["product_key"]), None)
-            if shown is None:
-                shown = _rules_card(top)
-            else:
-                run.cards.remove(shown)
-                _confirm(shown, top)
-            run.cards.insert(0, shown)
-            # The exact places stay limited: the agent's last exact card gives way.
-            exact = [card for card in run.cards if card.role == "exact"]
-            run.cards = [card for card in run.cards if card not in exact[max_exact:]]
-            actions.append(f"первым показан товар, который узнали правила: «{shown.title}»")
+            if (
+                shown is None
+                or shown.role == "exact"
+                or _confirmable(run, shown, product=bool(named))
+            ):
+                if shown is None:
+                    shown = _rules_card(top)
+                else:
+                    run.cards.remove(shown)
+                    _confirm(shown, top)
+                run.cards.insert(0, shown)
+                # The exact places stay limited: the agent's last exact card gives way.
+                exact = [card for card in run.cards if card.role == "exact"]
+                run.cards = [card for card in run.cards if card not in exact[max_exact:]]
+                actions.append(f"первым показан товар, который узнали правила: «{shown.title}»")
     if not actions:
         return
     # Exact matches lead, each group in its order.
@@ -949,14 +959,36 @@ def _titles(cards: Iterable[Mapping[str, Any]]) -> str:
     return ", ".join(f"«{card.get('name')}»" for card in cards)
 
 
+_STAND_IN = ("Отличие от запрошенного", "Найден по запросу")
+
+
+def _confirmable(run: _Run, card: AgentCard, *, product: bool) -> bool:
+    """An analog the verifier called so only for want of a named family or category.
+
+    Never one found as another product's analog or a kit item, never one with a
+    requirement its SKU does not confirm. When the rules named a product, never a card
+    shown in its place; when they named a vendor or category, the agent's wording of its
+    search results as stand-ins for the query's words ('каспер') does not hold.
+    """
+    item = run.items.get(card.product_key, {})
+    return (
+        card.role == "analog"
+        and item.get("role_hint") is None
+        and item.get("section") != _KIT_SECTION
+        and all(value == "match" for value in card.checks.values())
+        and not (product and any(reason.startswith(_STAND_IN) for reason in card.reasons))
+    )
+
+
 def _confirm(card: AgentCard, rules: Mapping[str, Any]) -> None:
     """An agent card the rules found relevant becomes an exact match, said as such."""
     if card.role == "exact":
         return
     card.role = "exact"
-    stand_in = ("Альтернатива:", "Отличие от запрошенного", "Найден по запросу")
     card.reasons = _rules_card(rules).reasons + [
-        reason for reason in card.reasons if not reason.startswith(stand_in)
+        reason
+        for reason in card.reasons
+        if not reason.startswith(("Альтернатива:", *_STAND_IN))
     ]
 
 

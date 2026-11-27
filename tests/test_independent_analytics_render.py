@@ -104,7 +104,7 @@ def assert_report(report, all_unknown):
         "website": {"status": "unavailable", "reason": UNUSUAL}}
     assert baseline["website_evidence"] == {"status": "unavailable", "reason": PAYLOAD}
     assert table_rows(failures, "Порог движка") == [
-        [PAYLOAD, "Недоступно", "0.80", "Недоступно"]]
+        [PAYLOAD, "Недоступно", "0,80", "Недоступно"]]
     assert any(isinstance(value, dict) and value.get("command") == PAYLOAD for value in evidence)
     assert any(isinstance(value, dict) and value.get("limitations") == [PAYLOAD, UNUSUAL]
                for value in evidence)

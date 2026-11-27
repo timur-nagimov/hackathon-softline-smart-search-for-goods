@@ -58,7 +58,7 @@ def test_a1_five_sections_twelve_observed_failure_analyses_and_missing_site(prod
     assert len(failures) == 12
     for failure in failures:
         text = failure.text_content()
-        assert "0.00" in text and "1.00" in text
+        assert "0,00" in text and "1,00" in text
         assert "недоступно" in text and "group:1" in text
     assert "unavailable_robots" in report and "не нулевая точность сайта" in report
     assert not doc.xpath("//script|//link|//iframe|//img")

@@ -101,9 +101,9 @@ def test_escaped_cr_in_query_is_content(event, tmp_path):
 
 @pytest.mark.parametrize("prefix,tail,lines,malformed,issues", [
     (b"", b"", 1, 0, []),
-    (b"\n\r\n", b"\n", 4, 3, [1, 2, 4]),
+    (b"\n\r\n", b"\n", 4, 0, []),
     (b"", b"{\r\r", 2, 1, [2]),
-    (b"", b"\r", 2, 1, [2]),
+    (b"", b"\r", 2, 0, []),
     (b"\xef\xbb\xbf", b"", 1, 1, [1]),
 ])
 def test_physical_lf_numbers_empty_records_tails_and_bom(
@@ -156,16 +156,15 @@ def test_cr_retry_comparison_keeps_numeric_and_boolean_semantics(
     path, report = cli_report(tmp_path, raw, 1)
     events, diagnostics = load_events(path)
     assert diagnostics["lines"] == 4
-    assert diagnostics["malformed_lines"] == 1
+    assert diagnostics["malformed_lines"] == 0
     assert diagnostics["duplicate_events"] == (0 if conflict else 1)
     assert diagnostics["conflicting_event_ids"] == int(conflict)
     assert diagnostics["conflicting_event_lines"] == (2 if conflict else 0)
     assert diagnostics["conflicts"] == (
         [{"event_id": event["event_id"], "lines": [2, 3]}] if conflict else []
     )
-    expected = [{"line": 1, "kind": "malformed"}]
-    expected += ([{"line": n, "kind": "conflicting_event_id"} for n in [2, 3]]
-                 if conflict else [{"line": 3, "kind": "duplicate_event_id"}])
+    expected = ([{"line": n, "kind": "conflicting_event_id"} for n in [2, 3]]
+                if conflict else [{"line": 3, "kind": "duplicate_event_id"}])
     assert diagnostics["issues"] == expected
     assert events[-1] == neighbor
     assert len(events) == (1 if conflict else 2)

@@ -55,7 +55,7 @@ still prevented completion. Its retained `project-check.log` is an incomplete
 diagnostic, never a passing check. Final validation follows the source recovery
 and parser correction.
 
-## Final canonical check
+## First completed canonical check, before bounded integration repair
 
 On `37fab4e` (with subsequent documentation-only commits), the completed
 `bash scripts/check.sh` passes Ruff and finishes **6,895 passed, 6 failed**,
@@ -87,9 +87,56 @@ assertions pass unchanged, and direct scans find no package-path injection or
 helper overlay under the four owned data directories. Final submission still
 requires a passing full check.
 
-gap: Resolve the five additional runtime failures under the lead's integration scope decision, preserving their current assertions.
-gap: The provenance test owner must resolve its fixed-verifier expectation without falsifying the router source provenance.
-gap: Run the canonical check after authorized repairs and submit the complete stack only when it passes.
+The amended contract subsequently authorized the precise repairs below; the
+six failures above remain recorded as the original diagnostic.
+
+## Bounded integration repair
+
+Commit `3166f2c` pins `agent:A-1550` only for the exact five inherited router IDs
+in `intents.yaml`: `router-hardware`, `router-hardware-genitive-plural`,
+`router-hardware-russian`, `router-hardware-english`, and
+`router-hardware-english-plural`. Every original row still requires
+`agent:A-1010`. All other typed, directed, dated and sourced checks remain.
+The knowledge authors themselves are unchanged and match original `c0b570c8`.
+
+Commit `631825f` repairs the three parser causes, with no rank/tool/suggestion
+source changes:
+
+- Complete Windows release/edition platform phrases leave identity matching,
+  while the original query and independent purchase/version/OS constraints stay.
+- Raw trailing uppercase `AND`/`OR` syntax alone does not invent an unavailable
+  group plan. Complete sourced names containing those words keep precedence;
+  lowercase words and unknown plan labels remain meaningful requirements.
+- A matching sourced OS edition does not require a year in its group display
+  name. The year remains a selected-SKU constraint. Unsupported SKU years still
+  produce conflicts and cannot yield matching suggestions.
+
+The four complete formerly failing test modules pass **188 tests** in 25.86
+seconds with their original runtime assertions. The seven stacked integration
+and retrieval files, including thirteen new boundary controls, pass **802 tests**
+in 49.78 seconds. These include the original Word, SCAD, router, literal-alias
+and unavailable-identity cases. Scoped Ruff and `git diff --check` pass.
+
+## Final passing validation
+
+The complete repaired tree at `631825f` passes `bash scripts/check.sh`:
+**Ruff PASS; 6,914 tests passed; three existing Starlette warnings; exit 0;
+683.47 seconds (11 minutes 23 seconds).** The actual local runtime is retained
+without claiming a faster runner time. The log is
+`data/krome-exclusion-check/repaired-project-check.log`.
+
+Evidence A1: the passing full check includes the unchanged Word 2019 / 24-month
+Excel-exclusion controls, both exact SCAD identities, complete-router top-four
+results and exclusion of modules 473262/473263 from complete-router relevance.
+The original SCAD witness remains exactly 100,305 bytes with SHA-256
+`eb141708edd8a0c694cb6c577ed4a9438102bfd6564eb9aefeddbcd1d80d935b`.
+
+Evidence A2: the full check includes qualified-brand and unresolved-negative
+controls and both original literal-alias assertions. The exact Utility query
+also passes the direct public-search probe. Ordinary merged helper imports are
+used; no helper overlay or package-path injection remains. All current owned
+changes were reviewed against the amended contract. No code, fixtures or source
+hashes changed after this passing run; only these validation notes were added.
 
 ## Historical bounded checkpoint
 

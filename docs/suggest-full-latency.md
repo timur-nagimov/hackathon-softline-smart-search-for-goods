@@ -76,7 +76,11 @@ Main `77b8cb86` was merged after measurement. None of the measured suggest/parse
 normalization, ranking, API, model or knowledge files changed in that merge.
 The owned production/test diff and complete report were reviewed. The rebuilt
 SQLite `PRAGMA integrity_check` returned `ok`; its FTS table has 12,538 rows.
-The final full project check is pending below; no live LLM calls were made.
+Final `bash scripts/check.sh` exited 0: Ruff passed and **9,893 tests passed**
+(3 warnings) in **388.81 s**. This includes the full acceptance test files and
+the unchanged suggestion identity, scope, snapshot and audit regressions. No
+tests were weakened or skipped, and no live LLM calls were made. The log is
+retained at `data/suggest-measurement/check-review-final.log`.
 
 ## Provenance and reproduction
 

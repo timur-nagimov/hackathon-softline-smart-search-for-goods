@@ -1350,17 +1350,34 @@ def _disjunction(
     separators = list(re.finditer(r"\b(?:или|or)\b|/", query, re.IGNORECASE))
     if not separators:
         return None
+    # Capacities and dimensions are parts of a specification, not alternatives.
+    if re.search(r"\d\s*/\s*\d", query):
+        return None
     rows = load_knowledge(knowledge_dir)
     # Normalization discards '/', so compare raw separator-bearing vocabulary
     # before deciding whether punctuation is an operator.
     normalized = normalize(query)
     literal_names = [p.name for p in products] + [row["source"] for row in rows]
     if any(re.search(r"\b(?:или|or)\b|/", name, re.IGNORECASE)
-           and (normalize(_purchase_text(query.casefold())) == normalize(name)
+           and (_contains(normalized, normalize(name))
+                or normalize(_purchase_text(query.casefold())) == normalize(name)
                 or _identity(normalized) == normalize(name))
            for name in literal_names):
         return None
     if len(separators) != 1:
+        return None
+    # Reuse the complete identity parser for qualified and repaired names. A
+    # prefix such as "цена" or a leading typo must not turn a literal slash into
+    # an operator. Partial catalogue names can also retain a slash (3G/LTE).
+    whole = _understand(query, products, knowledge_dir)
+    literal_keys = {p.product_key for p in products
+                    if re.search(r"\b(?:или|or)\b|/", p.name, re.IGNORECASE)}
+    if any(e.get("product_key") in literal_keys for e in whole.entities):
+        return None
+    slash_pairs = {normalize(m.group()) for name in literal_names
+                   for m in re.finditer(r"\w+\s*/\s*\w+", name)}
+    if any(normalize(m.group()) in slash_pairs
+           for m in re.finditer(r"\w+\s*/\s*\w+", query)):
         return None
     separator = separators[0]
     parts = [query[:separator.start()].strip(), query[separator.end():].strip()]
@@ -1370,6 +1387,13 @@ def _disjunction(
     # A shared category ("Dr.Web или Kaspersky антивирус") keeps its full
     # membership and brand priorities in the ordinary category parser.
     if any(entity["kind"] == "category" for side in understood for entity in side.entities):
+        return None
+    # A vendor mention alone cannot resolve the model words beside it. Let the
+    # ordinary ranker retain those words instead of selecting arbitrary SKUs.
+    if any(side.intent == "vendor" and not any(
+        _identity(normalize(part)) == _identity(normalize(e.get("matched", "")))
+        for e in side.entities if e["kind"] == "vendor"
+    ) for part, side in zip(parts, understood, strict=True)):
         return None
     # Different licence requirements need separate per-choice SKU evaluation;
     # the shared rank contract currently accepts one common constraint mapping.
@@ -1381,6 +1405,9 @@ def _disjunction(
     ]
     if any(constraints[0][key] != constraints[1][key]
            for key in constraints[0].keys() & constraints[1].keys()):
+        return None
+    if any(constraints[0].get(key) != constraints[1].get(key)
+           for key in (constraints[0].keys() | constraints[1].keys()) - {"version", "year"}):
         return None
     preferred = {row["target"] for row in rows
                  if row["evidence_status"] == "catalog_documented"}
@@ -1410,6 +1437,10 @@ def _disjunction(
     ) for part, members, conditions in zip(parts, choices, constraints, strict=True)):
         return None
     unknown = [part for part, members in zip(parts, choices, strict=True) if not members]
+    # An unresolved phrase can be a compound identity, an unfinished comparison,
+    # or licence prose. Only a bare unknown name gets the A2 missing-half note.
+    if any(not re.fullmatch(r"[^\W\d_]+", part, re.UNICODE) for part in unknown):
+        return None
     note = "" if not unknown else f"; часть запроса «{unknown[0]}» не распознана в каталоге"
     entities = {}
     for members in choices:

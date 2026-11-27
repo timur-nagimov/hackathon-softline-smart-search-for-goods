@@ -141,3 +141,63 @@ def test_a2_frozen_interpretations_are_unchanged(catalogue, monkeypatch):
     actual = [understand(query, products).to_dict() for query in queries]
     monkeypatch.setattr(module, "_disjunction", lambda *args: None)
     assert actual == [understand(query, products).to_dict() for query in queries]
+
+
+@pytest.fixture(scope="module")
+def http_client(catalogue, tmp_path_factory):
+    products, index = catalogue
+    with TestClient(create_app(products=products, index_dir=index,
+                               baseline_dir=tmp_path_factory.mktemp("slash-baseline"))) as client:
+        yield client
+
+
+@pytest.mark.parametrize("query", [
+    "LENOVO Thinkbook 16/512",
+    "Lenovo Thinkbook 16 16/512",
+    "Lenovo 8/256",
+    "Acer Aspire 8/512",
+    "ASUS 32/1024",
+    "LENOVO Thinkbook или Kaspersky",
+    "цена Infortrend JBOD 2U/25bay (GS) dual redundant controller expansion enclosure "
+    "8x 12Gb SAS ports, 2x(PSU+FAN",
+    "HPE Storage MSL 1/8 Gen3 0-drive Tape",
+    "TP-LINK 3G/LTE",
+    "Lahey/GNU Fortran (LGF Shasta)",
+    "MaxPatrol EPP или SIEM пока не решил",
+    "AnyDesk на 2 года или TeamViewer",
+])
+def test_a2_specs_literal_fragments_and_ambiguous_phrases_keep_http_baseline(
+    http_client, monkeypatch, query,
+):
+    response = http_client.get("/search", params={"q": query})
+    assert response.status_code == 200
+    module = importlib.import_module("search.understand")
+    monkeypatch.setattr(module, "_disjunction", lambda *args: None)
+    baseline = http_client.get("/search", params={"q": query})
+    assert baseline.status_code == 200
+    assert response.json() == baseline.json()
+    assert all("не распознана" not in card["explanation"] for card in response.json()["results"])
+    if query == "LENOVO Thinkbook 16/512":
+        assert "thinkbook" in response.json()["results"][0]["name"].casefold()
+
+
+@pytest.mark.parametrize("query", [
+    "цена Lahey/GNU Fortran (LGF Shasta)",
+    "alhey/gnu fortran (lgf shasta)",
+])
+def test_a2_synthetic_full_name_with_prefix_or_typo_keeps_http_identity(
+    catalogue, tmp_path, monkeypatch, query,
+):
+    products, _ = catalogue
+    # Explicit synthetic supplement: this name is absent from the fixture.
+    whole = Product("synthetic:lahey-gnu", "Lahey/GNU Fortran (LGF Shasta)")
+    with TestClient(create_app(products=[*products, whole], baseline_dir=tmp_path)) as client:
+        response = client.get("/search", params={"q": query})
+        assert response.status_code == 200
+        module = importlib.import_module("search.understand")
+        monkeypatch.setattr(module, "_disjunction", lambda *args: None)
+        baseline = client.get("/search", params={"q": query})
+        assert baseline.status_code == 200
+        assert response.json() == baseline.json()
+        assert response.json()["results"][0]["product_key"] == whole.product_key
+        assert response.json()["relevant_count"] == 1

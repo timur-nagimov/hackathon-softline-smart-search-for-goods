@@ -71,7 +71,7 @@ human-verified knowledge. `verified_on` on a proposed row means design review on
 
 ## Sources consulted
 
-Every URL used in a row is listed here. Dates below are consultation/review dates, **2026-11-26**
+Every URL used in an `aliases.yaml` / `intents.yaml` row is listed here; see the URL table in [Agent catalogue vendor aliases](#agent-catalogue-vendor-aliases-separate-sidecar) for the separate sidecar. Dates below are consultation/review dates, **2026-11-26**
 unless a publication/effective date is explicitly stated. Only short facts are retained; no bulk
 copies of forum posts or vendor documentation are redistributed.
 

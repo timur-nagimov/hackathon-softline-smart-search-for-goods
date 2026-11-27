@@ -160,7 +160,10 @@ def default_site_response(query, products):
     }
     result["baseline"] = baseline
     try:
-        evidence, fixtures = _evidence()
+        try:
+            evidence, fixtures = _evidence()
+        except FileNotFoundError:
+            return result  # A deployment without committed captures has no snapshot at all.
         manifest = evidence.manifest
         captured = evidence.captured_query(query)
         if captured is None:

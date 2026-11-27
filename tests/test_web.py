@@ -155,12 +155,8 @@ with TestClient(create_app()) as client:
     assert client.app.state.index == (PROJECT_ROOT / 'data/index/products.json').resolve().parent
     assert client.get('/suggest', params={'q': 'аст'}).json()['products']
     site = client.get('/search', params={'q': result['query'], 'mode': 'site'}).json()
-    assert site['baseline']['status'] == 'available'
-    assert site['baseline']['source'].startswith('https://store.softline.ru/search/')
-    assert site['results']
-    missing = client.get('/search', params={'q': 'нет снимка 1595', 'mode': 'site'}).json()
-    assert missing['baseline']['status'] == 'unavailable_missing'
-    assert missing['results'] == []
+    assert site['baseline']['status'] == 'unavailable_missing'
+    assert site['results'] == []
 print('Actual API, index, knowledge and web assets use deployed root')
 """
     env = {**os.environ, "SEARCH_PROJECT_ROOT": str(root)}

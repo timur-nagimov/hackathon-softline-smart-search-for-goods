@@ -7,6 +7,7 @@ import io
 import json
 import re
 import shutil
+import sys
 from pathlib import Path
 
 
@@ -123,7 +124,30 @@ def read_responses(path, chunk_size=256 * 1024):
             raise ValueError("expected an array of responses")
 
 
-def _decode_response(element):
+class _StringPool:
+    """Bound cross-row immutable reuse; owned only by one array read."""
+
+    def __init__(self, max_bytes=16 * 1024 * 1024, max_entries=65536):
+        self.strings = {}
+        self.bytes = 0
+        self.max_bytes = max_bytes
+        self.max_entries = max_entries
+
+    def share(self, value):
+        found = self.strings.get(value)
+        if found is not None:
+            return found
+        # Include a conservative dictionary-entry allowance as well as the
+        # actual Unicode object size; the entry limit also bounds table growth.
+        cost = sys.getsizeof(value) + 72
+        if (self.bytes + cost <= self.max_bytes
+                and len(self.strings) < self.max_entries):
+            self.strings[value] = value
+            self.bytes += cost
+        return value
+
+
+def _decode_response(element, shared_strings=None):
     # Catalogue attributes recur across many variants in the same response.
     strings = {}
 
@@ -134,7 +158,11 @@ def _decode_response(element):
             entries = current.items() if isinstance(current, dict) else enumerate(current)
             for key, value in entries:
                 if isinstance(value, str):
-                    current[key] = strings.setdefault(value, value)
+                    found = strings.get(value)
+                    if found is None:
+                        found = shared_strings.share(value) if shared_strings is not None else value
+                        strings[value] = found
+                    current[key] = found
                 elif isinstance(value, list):
                     pending.append(value)
                 # The JSON decoder already called this hook for each nested dict.
@@ -148,6 +176,7 @@ def _decode_response(element):
 
 def _read_array(chunk, chunks):
     responses, parts = [], []
+    shared_strings = _StringPool()
     depth = 0
     in_string = escaped = False
     while True:
@@ -171,7 +200,7 @@ def _read_array(chunk, chunks):
                 element = "".join(parts)
                 # Only the empty array may end without an element.
                 if responses or token == "," or element.strip(_JSON_SPACE):
-                    responses.append(_decode_response(element))
+                    responses.append(_decode_response(element, shared_strings))
                 parts.clear()
                 del element
                 start = mark.end()

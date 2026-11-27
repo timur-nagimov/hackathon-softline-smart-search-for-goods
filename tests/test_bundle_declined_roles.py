@@ -141,3 +141,43 @@ def test_review_direct_refusals_still_omit_companions(products, suffix):
     cards = bundle("Нужно резервное копирование. " + suffix, products)
     assert [c["product_key"] for c in cards] == ["group:173614"]
     assert "Не добавлены роли: хранилище" in cards[0]["applicability_limits"]
+
+
+@pytest.mark.parametrize("suffix", [
+    "хранилище не надо", "хранилище покупать не надо", "хранилище имеется",
+    "Хранилище есть.", "У нас есть хранилище.", "Хранилищем уже располагаем",
+    "storage already in place", "no storage needed",
+])
+def test_review_storage_ownership_and_refusal_variants(products, suffix):
+    cards = bundle("Нужно резервное копирование. " + suffix, products)
+    assert [c["product_key"] for c in cards] == ["group:173614"]
+    assert "Не добавлены роли: хранилище" in cards[0]["applicability_limits"]
+
+
+@pytest.mark.parametrize("suffix", [
+    "Хранилище уже есть, но оно переполнено, нужно новое",
+    "Хранилище уже есть? Если нет, добавьте.",
+])
+def test_review_replacement_and_ownership_question_keep_storage(products, suffix):
+    cards = bundle("Нужно резервное копирование. " + suffix, products)
+    assert {c["product_key"] for c in cards} == {"group:173614", "group:412674"}
+    assert all("Не добавлены роли" not in c["applicability_limits"] for c in cards)
+
+
+@pytest.mark.parametrize("suffix", ["антивирус уже есть", "без антивируса"])
+def test_review_protection_role_aliases(products, suffix):
+    cards = bundle("Нужен удалённый доступ. " + suffix, products)
+    assert [c["product_key"] for c in cards] == ["group:360667"]
+    assert "Не добавлены роли: защита" in cards[0]["applicability_limits"]
+
+
+def test_review_requested_product_name_keeps_its_role(products):
+    # Synthetic availability: both office candidates are unavailable in the feed.
+    available = deepcopy(products)
+    for product in available:
+        if product.product_key == "group:344604":
+            for variant in product.variants:
+                variant.available = True
+    cards = bundle("Рабочее место на Astra. Офис не нужен, но нужен МойОфис", available)
+    assert "офис" in {c["role"] for c in cards}
+    assert all("Не добавлены роли: офис" not in c["applicability_limits"] for c in cards)

@@ -41,6 +41,7 @@ _ROLE_ALIASES = {
     "носитель ключа": ("токен", "token", "tokens", "key carrier"),
     "криптопровайдер": ("csp", "crypto provider"),
     "СЗИ": ("криптопровайдер", "csp", "электронная подпись", "подпись"),
+    "защита": ("антивирус", "antivirus", "protection"),
 }
 _WORKPLACE_TASK = r"рабоч\w* мест\w*|\bworkplace\b"
 _CATEGORY_HINTS = {
@@ -186,7 +187,7 @@ def _relation_roles(cards, template_id):
     return roles
 
 
-def _declined_roles(query, roles):
+def _declined_roles(query, roles, catalog):
     """Keep the template base; interpret explicit companion ownership/refusal locally.
 
     Templates currently order the required base first, as in anchor selection below.
@@ -198,13 +199,34 @@ def _declined_roles(query, roles):
         name = role["role"]
         words = [name, *_ROLE_ALIASES.get(name, ())]
         words += [key.replace("_", " ") for key, label in _ROLE_NAMES.items() if label == name]
+        for key in role["product_keys"]:
+            if key not in catalog:
+                continue
+            title = normalize(catalog[key].name)
+            words.append(title)
+            # A buyer may name the product without its edition suffix. Shared
+            # vendor prefixes match several roles and are kept as ambiguous.
+            prefix = title.split()[0] if title else ""
+            if len(prefix) >= 4:
+                words.append(prefix)
         aliases[name] = {lemmas(word) for word in words}
     declined, requested = set(), set()
-    for clause in re.split(
-            r"[.!?;,\n]|\b(?:но|а|but|and|и)\b|(?=\b(?:без|without)\b)", query.casefold()):
+    # An ownership question is not evidence of ownership. Retain sentence
+    # punctuation until questions have been excluded, then interpret clauses.
+    clauses = [clause for sentence in re.findall(r"[^.!?;\n]+[.!?;\n]?", query.casefold())
+               if not sentence.rstrip().endswith("?")
+               for clause in re.split(
+                   r"[,.;\n]|\b(?:но|а|but|and|и)\b|(?=\b(?:без|without)\b)", sentence)]
+    previous = set()
+    for clause in clauses:
         text = " " + lemmas(clause) + " "
         mentioned = {name for name, words in aliases.items()
                      if any(" " + word + " " in text for word in words)}
+        if not mentioned and re.search(
+                r"\b(?:нужно|нужный|need|want) (?:новый|new|another)\b", text):
+            requested.update(previous)
+        if mentioned:
+            previous = mentioned
         if len(mentioned) != 1:
             continue
         # Absence is a request to fill a gap, not a reason to omit a component.
@@ -224,16 +246,23 @@ def _declined_roles(query, roles):
             rf"(?:don t|do not) (?:need|want)) "
             rf"(?:(?:купить|покупать|(?:to )?buy) )?{object_words}\b|"
             rf"\b{role_words} (?:is |are )?(?:не (?:нужно|нужный|требоваться)|"
-            rf"not (?:needed|required))\b"
+            rf"not (?:needed|required))\b|"
+            rf"\b{role_words} (?:покупать )?не надо\b|"
+            rf"\bне надо (?:покупать )?{object_words}\b|"
+            rf"\bno {object_words} (?:is )?(?:needed|required)\b"
         )
         # Bare "without storage" declines a component. A longer clause can
         # instead explain why it is indispensable ("without it ... useless").
         bare_without = re.fullmatch(
             rf"\s*(?:без|without) {object_words}(?: please)?\s*", text
         )
-        if bare_without or re.search(refusal, text) or re.search(
-                r"\bуже (?:есть|иметься|купить|приобрести)\b|"
-                r"\balready (?:have|own)\b", text):
+        ownership = (
+            rf"\b(?:уже )?(?:есть|иметься) {object_words}\b|"
+            rf"\b{role_words} (?:уже )?(?:есть|иметься|располагать)\b|"
+            rf"\b{role_words} (?:is )?already in place\b|"
+            r"\bуже (?:купить|приобрести)\b|\balready (?:have|own)\b"
+        )
+        if bare_without or re.search(refusal, text) or re.search(ownership, text):
             declined.update(mentioned)
         elif re.search(r"\b(?:нужно|нужный|требоваться|купить|need|want|buy)\b", text):
             requested.update(mentioned)
@@ -369,7 +398,7 @@ def build_bundle(record: TaskRecord, anchor_keys: list[str], products,
         ))
         remaining = record.constraints.budget_rub
         result, seen, filled_roles = [], set(), set()
-        omitted = _declined_roles(record.query, roles)
+        omitted = _declined_roles(record.query, roles, catalog)
         for role in roles:
             if not _evidence(role, now.date()) or role["role"] in filled_roles:
                 continue

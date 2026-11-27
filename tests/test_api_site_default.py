@@ -1,6 +1,5 @@
 """HTTP site mode reads the committed captures by default, with no env or writes."""
 
-import hashlib
 import json
 import shutil
 
@@ -125,29 +124,49 @@ def test_evidence_json_and_name_map_are_built_once(products, monkeypatch):
 
 def test_eval_baseline_and_http_read_the_same_validated_inputs(products, tmp_path):
     query = "astra linux"
-    record = committed(query)
-    root = tmp_path / "cache"
-    root.mkdir()
-    snippet = project_path(next(
-        row["snippet_path"]
-        for row in json.loads(
-            project_path("docs/evidence/site_results_manifest.json").read_text()
-        )["original_responses"] if row["query"] == query))
-    shutil.copy(snippet, root / "raw.html")
-    imported = {
-        "query": query, "fetched_at": record["fetched_at"], "source_url": record["source_url"],
-        "status": "ok", "provenance": "manual_import", "saved_by": "test",
-        "raw_path": "raw.html", "sha256": hashlib.sha256(snippet.read_bytes()).hexdigest(),
-        "results": [{"name": row["name"], "url": row["url"]} for row in record["results"]],
-    }
-    (root / "record.json").write_text(json.dumps(imported))
-    ranking, evidence = WebsiteBaseline([root], products).observation(query)
+    # The default reader of the eval CLI, on the real default root.
+    ranking, evidence = WebsiteBaseline([project_path("data/baseline")], products).observation(
+        query
+    )
     http = site(products, query)
     assert evidence["status"] == "ok"
     assert evidence["fetched_at"] == http["baseline"]["date"]
     assert evidence["source_url"] == http["baseline"]["source"]
     assert [card["name"] for card in ranking["results"]] == [
         row["name"] for row in http["results"]]
+    assert evidence["mapped"] == sum(row["product_key"] is not None for row in http["results"])
     for card, row in zip(ranking["results"], http["results"], strict=True):
         if row["product_key"] is not None:
             assert card["product_key"] == row["product_key"]
+        else:
+            assert card["product_key"].startswith("unmapped-site:")
+
+
+def test_eval_default_reader_reports_missing_and_tampered(products, tmp_path, monkeypatch):
+    import search.baseline as module
+
+    default_root = project_path("data/baseline")
+    missing = WebsiteBaseline([default_root], products).observation("нет снимка 1595")
+    assert missing == (None, {"status": "unavailable_missing", "mapped": 0, "results": 0})
+    # An explicit missing root wins: no committed fallback.
+    explicit = WebsiteBaseline([tmp_path / "none"], products).observation("astra linux")
+    assert explicit == (None, {"status": "unavailable_missing", "mapped": 0, "results": 0})
+    for relative in ("docs/evidence", "tests/fixtures/genuine_site"):
+        shutil.copytree(project_path(relative), tmp_path / relative,
+                        ignore=shutil.ignore_patterns("*.blob", "__pycache__"))
+    monkeypatch.setattr(module, "project_path", lambda path: tmp_path / path)
+    for path in (tmp_path / "tests/fixtures/genuine_site").rglob("*.html"):
+        path.write_bytes(path.read_bytes() + b"tampered")
+    reader = WebsiteBaseline([tmp_path / "data/baseline"], products)
+    ranking, evidence = reader.observation("astra linux")
+    assert ranking is None
+    assert evidence["status"] == "unavailable_provenance"
+
+
+def test_explicit_eval_cache_with_records_wins_over_committed_captures(products, tmp_path):
+    query = "astra linux"
+    root = tmp_path / "cache"
+    root.mkdir()
+    (root / "other.json").write_text(json.dumps({"query": "other", "status": "ok"}))
+    # A root that holds records but none for this query does not borrow committed ones.
+    assert WebsiteBaseline([root], products).observation(query)[0] is None

@@ -6,7 +6,13 @@ from pathlib import Path
 
 import pytest
 
-from search.agent.contracts import TASK_RECORD_JSON_SCHEMA, Constraints, LLMResult, TaskRecord
+from search.agent.contracts import (
+    TASK_RECORD_JSON_SCHEMA,
+    Constraints,
+    LLMError,
+    LLMResult,
+    TaskRecord,
+)
 from search.agent.loop import agent_search
 from search.agent.tools import CatalogTools
 from search.agent.verify import verify
@@ -23,8 +29,10 @@ def products():
 class OfficeProvider:
     """Parse the need explicitly; approve everything the deterministic gate sends."""
 
-    def __init__(self):
+    def __init__(self, record=None, *, judge_error=False):
         self.judged = []
+        self.record = record
+        self.judge_error = judge_error
 
     def complete_json(self, *, system, user, schema, timeout_s):
         if schema == TASK_RECORD_JSON_SCHEMA:
@@ -37,7 +45,11 @@ class OfficeProvider:
             ).to_dict()
             for field in ("query", "source", "confidence"):
                 data.pop(field)
+            if self.record is not None:
+                data = deepcopy(self.record)
         else:
+            if self.judge_error:
+                raise LLMError("judge timeout")
             items = json.loads(user)["candidates"]
             self.judged.extend(item["product_key"] for item in items)
             data = {"items": [
@@ -191,3 +203,65 @@ def test_a1_linux_and_seat_checks_belong_to_selected_sku():
     assert verify(record, [item])[1][0].reason_code == "wrong_platform"
     item.update(sku="linux-1", checks={"os": "match", "users": "conflict"})
     assert verify(record, [item])[1][0].reason_code == "constraint_conflict"
+
+
+@pytest.mark.parametrize("judge_error", [False, True])
+@pytest.mark.parametrize("prefix,query,min_cards,expected_title", [
+    ("8026bcc1242f", "нужны видеовстречи для компании", 4,
+     "Облачная платформа Microsoft 365 Business Basic"),
+    ("1fb6909f8d97", "ищем уязвимости в корпоративной сети", 2,
+     "MaxPatrol Endpoint Protection Platform"),
+])
+def test_review_recorded_service_tasks_keep_catalogue_solutions(
+    products, prefix, query, min_cards, expected_title, judge_error,
+):
+    replay = Path(__file__).parents[1] / "knowledge/agent_replay/parse_dev/r3"
+    recording = json.loads(next(replay.glob(prefix + "*.json")).read_text())
+    record = recording["response"]["data"]
+    assert record["kind"] == "service"
+    result = agent_search(
+        query, products, provider=OfficeProvider(record, judge_error=judge_error),
+    )
+    assert result.trace.understood.kind == "service"
+    assert len(result.cards) >= min_cards
+    assert expected_title in {card.title for card in result.cards}
+    assert not any("Тип товара" in r.reason for r in result.trace.rejected)
+
+
+@pytest.mark.parametrize("query,category,search_query,min_cards", [
+    ("токен для электронной подписи", "токен", "Рутокен", 4),
+    ("usb токен рутокен", "USB токен", "Рутокен", 4),
+    ("межсетевой экран для офиса", "межсетевой экран", "межсетевой экран", 2),
+])
+def test_review_uncorroborated_hardware_parse_keeps_software_labelled_solutions(
+    products, query, category, search_query, min_cards,
+):
+    record = TaskRecord(
+        "", "category", kind="hardware", category=category, search_queries=[search_query],
+    ).to_dict()
+    for field in ("query", "source", "confidence"):
+        record.pop(field)
+    result = agent_search(query, products, provider=OfficeProvider(record))
+    assert len(result.cards) >= min_cards
+    catalog = {p.product_key: p for p in products}
+    assert all(catalog[c.product_key].product_type == "софт" for c in result.cards)
+    assert not any("Тип товара" in r.reason for r in result.trace.rejected)
+
+
+def test_review_hardware_task_can_offer_software_cross_sell():
+    record = TaskRecord("сервер для офиса", "task", kind="hardware", category="сервер")
+    items = [
+        {"product_key": "server", "title": "Rack server", "kind": "hardware"},
+        {"product_key": "os", "title": "Server OS", "kind": "software", "role_hint": "upsell"},
+    ]
+    cards, rejected = verify(record, items)
+    assert [c.product_key for c in cards] == ["server", "os"]
+    assert cards[1].role == "upsell" and not rejected
+
+
+def test_review_unknown_category_does_not_make_llm_kind_a_veto():
+    record = TaskRecord("средство для рабочего процесса", "task", kind="hardware",
+                        category="средство для рабочего процесса")
+    item = {"product_key": "solution", "title": "Workflow", "kind": "software"}
+    cards, rejected = verify(record, [item])
+    assert len(cards) == 1 and not rejected

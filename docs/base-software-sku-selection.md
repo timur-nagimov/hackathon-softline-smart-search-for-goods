@@ -31,6 +31,12 @@ The full feed was copied to an ordinary consumer-owned ignored `data/feed.xml`
 and verified against independently supplied SHA-256
 `27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148`.
 This does not change the frozen evaluation corpus or assert full-feed metrics.
+One-shot `TestClient(create_app(products=parse_feed("data/feed.xml")))` against
+the real `/search` route confirmed TeamViewer Business 272986, KSOS base 503607,
+Scanner primary 537495, CSP base 411620, explicit CSP update 197894 and new
+workplace 411620. Short `kaspersky cross-grade` retained a source-labelled
+cross-grade (Kaspersky Security for Microsoft Office 365, 130133). The command
+exited normally and left no server running.
 Dedicated regression coverage lives in `tests/test_base_sku_crossgrade_upgrade.py`;
 the existing 58 T-1515 tests also remain required.
 

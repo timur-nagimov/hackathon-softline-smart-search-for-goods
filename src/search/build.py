@@ -17,7 +17,7 @@ from pathlib import Path
 import yaml
 
 from search import project_path
-from search.feed import parse_feed
+from search.feed import parse_feed_with_categories
 from search.knowledge import _load as _load_sourced_knowledge
 from search.models import Product
 from search.monetary_json import _loads_products
@@ -148,7 +148,7 @@ def build_index(
             for name in names
         ):
             raise ValueError("Output is nonempty and not a managed index; choose a new path")
-    products = parse_feed(feed)
+    products, categories = parse_feed_with_categories(feed)
     aliases, knowledge = _aliases(
         Path(aliases_path) if aliases_path else project_path("knowledge/aliases.yaml")
     )
@@ -197,6 +197,11 @@ def build_index(
             "products": len(products),
             "variants": sum(len(p.variants) for p in products),
             "products_by_type": dict(Counter(p.product_type for p in products)),
+            "category_parents": {
+                category.id: category.parent_id
+                for category in categories.values()
+                if category.parent_id
+            },
             "source_bytes": Path(feed).stat().st_size,
             "source_sha256": digest.hexdigest(),
             "source": str(Path(feed).absolute()),

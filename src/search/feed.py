@@ -125,6 +125,11 @@ def _variant(offer) -> Variant:
 
 
 def parse_feed(path: str | Path) -> list[Product]:
+    products, _ = parse_feed_with_categories(path)
+    return products
+
+
+def parse_feed_with_categories(path: str | Path) -> tuple[list[Product], dict[str, Category]]:
     """Release XML subtrees; accept inert shops.dtd, never load it or entities."""
     categories: dict[str, Category] = {}
     products: dict[str, Product] = {}
@@ -214,4 +219,4 @@ def parse_feed(path: str | Path) -> list[Product]:
             del element.getparent()[0]
     if not products:
         raise ValueError("Catalogue contains no offers")
-    return list(products.values())
+    return list(products.values()), categories

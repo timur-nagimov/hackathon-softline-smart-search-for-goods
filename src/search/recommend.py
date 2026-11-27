@@ -8,8 +8,10 @@ import yaml
 
 from search import project_path
 from search.badges import _feed_observation_date, _public_url, load_badges
+from search.families import hardware_family_identity
 from search.normalize import normalize
-from search.understand import _constraints, _entity_text, _purchase_text, understand
+from search.rank import _configuration_match
+from search.understand import _constraints, _entity_text, _purchase_text, is_excluded, understand
 
 
 def _normalize(value):
@@ -272,8 +274,9 @@ def recommend(query, products, matched_keys, knowledge_dir="knowledge", *, now=N
     normalized = _normalize(query)
     # Purchase terms can transfer between functional alternatives; identity and
     # platform constraints describe the requested source, not its replacement.
+    requested = understand(query, products, directory).constraints
     constraints = {
-        key: value for key, value in understand(query, products, directory).constraints.items()
+        key: value for key, value in requested.items()
         if key in {"duration_months", "users", "devices", "license_type"}
     }
     # Only explicit leading product names establish identities here. Understanding
@@ -307,10 +310,14 @@ def recommend(query, products, matched_keys, knowledge_dir="knowledge", *, now=N
             ):
                 rows.append(row)
     cards, seen = [], set(matched)
+    seen_families = {hardware_family_identity(catalog[key])["key"] for key in matched}
     for row in rows:
         target = row["target"]
         relation = row.get("type")
-        if target in seen or not _evidence(row, now.date()):
+        identity = hardware_family_identity(catalog[target])
+        if (target in seen or identity["key"] in seen_families
+                or is_excluded(catalog[target], requested.get("excluded_entities", []))
+                or not _evidence(row, now.date())):
             continue
         if relation in {"alternative", "complements"}:
             expected = {"alternative": "functional_alternative", "complements": "task_template"}
@@ -328,6 +335,8 @@ def recommend(query, products, matched_keys, knowledge_dir="knowledge", *, now=N
         ]
         card = _card(catalog[target], row, templates, directory, now, constraints)
         if card:
+            if identity["proven"]:
+                card["family_identity"] = identity
             cards.append(card)
             seen.add(target)
     # Honest category alternatives for a real, unavailable product without a
@@ -351,8 +360,11 @@ def recommend(query, products, matched_keys, knowledge_dir="knowledge", *, now=N
         if source.available or _variant(source) is None:
             continue
         for product in products:
+            identity = hardware_family_identity(product)
             if (
                 product.product_key in seen
+                or identity["key"] in seen_families
+                or is_excluded(product, requested.get("excluded_entities", []))
                 or not product.available
                 or product.product_type != source.product_type
                 or not set(product.category_ids) & set(source.category_ids)
@@ -388,6 +400,22 @@ def recommend(query, products, matched_keys, knowledge_dir="knowledge", *, now=N
                 row["caveat"] += " Дата общего наблюдения каталога неизвестна."
             card = _card(product, row, [], directory, now, constraints)
             if card:
+                if identity["proven"]:
+                    card["family_identity"] = identity
                 cards.append(card)
                 seen.add(product.product_key)
-    return cards
+    # Validate each candidate first. An earlier conflicting configuration must
+    # not consume the family slot ahead of a later matching selected SKU.
+    families = {}
+    for card in cards:
+        key = card.get("family_identity", {}).get("key", card["product_key"])
+        status = card.get("constraint_status", {})
+        priority = (
+            -sum(v == "conflict" for v in status.values()),
+            -sum(v == "unknown" for v in status.values()),
+            _configuration_match(catalog[card["product_key"]], card["selected_sku"], query)
+            if "family_identity" in card else 0,
+        )
+        if key not in families or priority > families[key][0]:
+            families[key] = (priority, card)
+    return [card for _, card in families.values()]

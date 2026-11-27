@@ -10,6 +10,30 @@ from search.models import Product, Variant
 from search.rank import search
 from search.understand import understand
 
+# ('сервер', 'DEPO') model families, read from the fixture's raw offers. Within a group
+# every offer has the same <name>, <vendor>DEPO</vendor>, <categoryId> and
+# <param name="Серия сервера">; only the CPU configuration differs (T-1244).
+DEPO_SERVER_FAMILIES = [
+    # 438239/438240/438241: <name>Rack-сервер DEPO Storm 3470S2A</name>, Серия сервера Storm
+    {"url:https://store.softline.ru/depo/3470s2a-1-438239/",
+     "url:https://store.softline.ru/depo/3470s2a-2-438240/",
+     "url:https://store.softline.ru/depo/3470s2a-3-438241/"},
+    # 467607/467608/467609: <name>Rack-сервер DEPO Storm 3470E2A</name>, Серия сервера Storm
+    {"url:https://store.softline.ru/depo/3470e2a-6-467607/",
+     "url:https://store.softline.ru/depo/3470e2a-7-467608/",
+     "url:https://store.softline.ru/depo/3470e2a-8-467609/"},
+    # 467610/528225: <name>Rack-сервер DEPO Storm 3470Z1A</name>, Серия сервера Storm
+    {"url:https://store.softline.ru/depo/3470z1a-4-467610/",
+     "url:https://store.softline.ru/depo/depo-storm-3470z1a-528225/"},
+    # 528223: <name>Rack-сервер DEPO Storm 3470U1A</name>, Серия сервера Storm
+    {"url:https://store.softline.ru/depo/depo-storm-3470u1a-528223/"},
+    # 528224: <name>Rack-сервер DEPO Storm 3470G2A</name>, Серия сервера Storm
+    {"url:https://store.softline.ru/depo/depo-storm-3470g2a-528224/"},
+    # 531625: <name>Микросервер DEPO Stream 1040C2X</name>, Серия сервера Stream
+    {"url:https://store.softline.ru/depo/"
+     "1040c2x-op-n3060-4gb3sl1-1dt240-cc-4glan-bkt-car1s-531625/"},
+]
+
 
 @pytest.fixture(scope="module")
 def genuine(tmp_path_factory):
@@ -71,8 +95,15 @@ def test_a2_genuine_vendor_category_intersection(entry, category, vendor, source
     assert entities and all(e["kind"] == "category" for e in entities)
     assert {k for e in entities for k in e["product_keys"]} == expected
     relevant = {c["product_key"] for c in response["results"] if c["relevant"]}
-    assert relevant == expected
-    assert response["relevant_count"] == len(expected)
+    if (category, source_vendor) == ("сервер", "DEPO"):
+        # Configurations of one model collapse to a single relevant card per family.
+        assert set().union(*DEPO_SERVER_FAMILIES) == expected
+        assert relevant <= expected
+        assert [len(relevant & family) for family in DEPO_SERVER_FAMILIES] == [1] * 6
+        assert response["relevant_count"] == len(DEPO_SERVER_FAMILIES)
+    else:
+        assert relevant == expected
+        assert response["relevant_count"] == len(expected)
     assert len(response["results"]) >= 4
     for card in response["results"]:
         assert card["relevant"] == (card["product_key"] in expected)

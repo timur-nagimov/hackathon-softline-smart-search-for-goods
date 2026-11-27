@@ -20,6 +20,14 @@
     if (n > 0 && n < (cost ? 0.01 : 0.1)) return n.toLocaleString("ru-RU", {notation: "scientific", maximumFractionDigits: 2});
     return n.toLocaleString("ru-RU", {minimumFractionDigits: cost && n !== 0 ? 2 : 0, maximumFractionDigits: cost ? 2 : 1});
   }
+  function plural(n, one, few, many) {
+    const abs = Math.abs(n), last = abs % 10, tens = abs % 100;
+    if (tens >= 11 && tens <= 14) return many;
+    if (last === 1) return one;
+    return last >= 2 && last <= 4 ? few : many;
+  }
+  const families = n => `${n} ${plural(n, "семейство", "семейства", "семейств")}`;
+  const emptyHint = "Ничего не нашли — уточните запрос, например «антивирус для 50 компьютеров» или «офисный пакет для Linux».";
   const rub = value => `${number(value, true)} ₽`;
   const ms = value => `${number(value)} мс`;
   function metrics(parent, pairs) {
@@ -67,7 +75,7 @@
   function renderResult(result) {
     $("result-panel").hidden = false;
     $("cards").replaceChildren(...result.cards.map(item => card(item)));
-    $("result-note").textContent = result.cards.length < 4 ? `Подходящих семейств: ${result.cards.length}. Объяснения и ограничения — в следе агента.` : "Четыре семейства с объяснением выбора. Условия выбранного варианта — в карточке.";
+    $("result-note").textContent = !result.cards.length ? emptyHint : result.cards.length < 4 ? `Подходящих: ${families(result.cards.length)}. Объяснения и ограничения — в следе агента.` : "Четыре семейства с объяснением выбора. Условия выбранного варианта — в карточке.";
     $("bundle-panel").hidden = !result.bundle.length;
     $("bundle").replaceChildren(...result.bundle.map(item => card(item, true)));
     const t = result.trace;
@@ -138,7 +146,7 @@
       const result = current.mode === "task" ? await json("/agent/clarify", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({q: current.q, profile: current.profile, ...(answers !== undefined ? {answers} : {})})}) : await json(`/agent/search?${new URLSearchParams({q: current.q, ...(current.profile ? {profile: current.profile} : {})})}`);
       renderResult(result);
       renderQuestions(result.clarifying_questions);
-      $("status").textContent = result.clarifying_questions.length ? "Предварительная подборка готова. Уточните условия." : `Подборка готова: ${result.cards.length} семейств.`;
+      $("status").textContent = !result.cards.length ? emptyHint : result.clarifying_questions.length ? "Предварительная подборка готова. Уточните условия." : `Подборка готова: ${families(result.cards.length)}.`;
       await refreshStats();
     } catch (error) { $("status").textContent = error.message; $("status").dataset.error = "true"; }
     finally {

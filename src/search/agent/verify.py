@@ -9,11 +9,11 @@ import re
 from decimal import Decimal, InvalidOperation
 
 from search.agent.contracts import AgentCard, Provider, Rejection, TaskRecord
-from search.agent.tools import vendor_matches
+from search.agent.tools import context_conditions, vendor_matches
 from search.feed import normalize_vendor
 from search.normalize import lemmas, normalize
 from search.platform_evidence import platform_status
-from search.understand import _constraints
+from search.understand import _constraints, understand
 
 _LABELS = {
     "edition": "редакция",
@@ -347,6 +347,11 @@ def _platform(requested: str, item: dict, *, infer_mismatch: bool = True) -> str
     result = status(names)
     known = {os for os in ("Windows", "macOS", "Linux", "Astra Linux", "Android", "РЕД ОС")
              if status([os]) == "match"}
+    if not lists:
+        # Apply the same bounded title grammar to exclusion evidence. In
+        # particular, 'for Mac' proves a different OS even though the shared
+        # constraint parser only recognises the canonical macOS spelling.
+        known.update(os for os in _OS_PATTERNS if _titled([os], title))
     source_mentions = any(_constraints(normalize(text)).get("os")
                           for text in [*fields, description, title])
     if result == "unknown" and not known and not fields and not source_mentions:
@@ -454,6 +459,54 @@ def _exact(record: TaskRecord, item: dict) -> bool:
     return item.get("section") == "Точное совпадение" or _contains(title, normalize(record.query))
 
 
+def _category_kind(record: TaskRecord) -> tuple[str | None, bool]:
+    """Corroborate a binary kind with sourced category rules, not the LLM alone.
+
+    A service task can be solved by a software subscription. Unknown categories
+    (including tokens filed as software in the feed) prove no kind conflict.
+    Use the primary category only: 'сервер для офиса' asks for server hardware.
+    """
+    if record.intent not in {"category", "task"} or record.kind not in {"software", "hardware"}:
+        return None, False
+    for text in (record.category, record.query):
+        if not text:
+            continue
+        entities = understand(text, []).entities
+        if not entities or entities[0].get("kind") != "category":
+            continue
+        category = entities[0]
+        kind = {"софт": "software", "электроника": "hardware"}.get(category.get("product_type"))
+        # A contradictory sourced category is grounds to distrust the parsed
+        # kind, never permission to veto the catalogue's own classification.
+        if kind != record.kind:
+            return None, False
+        # A category the query names only in a context clause ('база знаний на
+        # сервере') is a condition of the request, not its object: it corroborates
+        # no kind, however the parse filed it.
+        mentions = [
+            entity for entity in understand(record.query, []).entities
+            if entity.get("name") == category.get("name")
+        ]
+        if mentions and context_conditions(record.query, mentions):
+            return None, False
+        return kind, category.get("semantic_category") == "office-suites"
+    return None, False
+
+
+def _candidate_kind(item: dict) -> str | None:
+    if item.get("kind") is not None:
+        return item["kind"]
+    # The shared catalogue contract fixes software keys as group:<id> and
+    # hardware keys as url:<offer-url>. Kit cards retain these identities even
+    # when they omit kind; arbitrary legacy keys still supply no type evidence.
+    key = item["product_key"]
+    if key.startswith("group:"):
+        return "software"
+    if key.startswith("url:"):
+        return "hardware"
+    return None
+
+
 def _judge(record: TaskRecord, items: list[dict], provider: Provider) -> dict[str, str]:
     """Accept only a complete, unambiguous batch; malformed answers change nothing."""
     try:
@@ -517,6 +570,7 @@ def verify(
     if max_cards < 0 or max_exact < 0:
         raise ValueError("max_cards and max_exact must be nonnegative")
     remaining, rejected, families, keys = [], [], set(), set()
+    required_kind, office = _category_kind(record)
     evaluated = [(item, _checks(record, item)) for item in candidates]
     if record.constraints.os:
         # Prefer a proven configuration before family deduplication as well as
@@ -550,6 +604,18 @@ def verify(
         if code is None and _addon(record, item):
             code = "addon_not_base"
             reason = "Дополнение, поддержка или продление вместо базовой лицензии."
+        if (
+            code is None
+            and required_kind is not None
+            and _candidate_kind(item) in {"software", "hardware"}
+            and _candidate_kind(item) != required_kind
+            and (office or item.get("role_hint") != "upsell")
+        ):
+            # Hardware is not an office-suite alternative, even under an upsell
+            # label. Other categories can have genuine cross-kind complements
+            # (server hardware plus backup/OS software).
+            code = "irrelevant"
+            reason = "Тип товара не соответствует типу, указанному в задаче."
         if code is None and item.get("relevant") is False:
             # search_catalog keeps the core's padding flag; analog and upsell
             # items carry no flag and are judged by the checks above.

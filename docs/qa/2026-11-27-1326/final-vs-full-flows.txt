@@ -1,0 +1,673 @@
+  empty-submit | intent: None | excl: None | cons: None
+   status: Введите запрос для поиска.
+  whitespace-submit | intent: None | excl: None | cons: None
+   status: Введите запрос для поиска.
+  organiser-01-astra-linux | intent: product | excl: None | cons: {'os': ['Astra Linux']}
+   status: «astra linux» · 10 продуктов
+    new Astra Linux Special Edition|Точное совпадение|R
+    new Операционная система РЕД ОС|Популярное в категории|-
+    new РОСА «ХРОМ»|Популярное в категории|-
+    new ОС ОСнова|Популярное в категории|-
+  organiser-02-microsoft-office-для-дома-и | intent: product | excl: None | cons: {}
+   status: «Microsoft Office для дома и бизнеса» · 10 продуктов
+    new Microsoft Office 2024 для дома и бизнеса|Точное совпадение|R
+    new Microsoft 365 Family (для семьи)|Популярное в категории|-
+    new Microsoft 365 Personal (Персональный)|Популярное в категории|-
+    new Microsoft Office 2024 для дома и учёбы|Популярное в категории|-
+  organiser-03-kaspersky-small-office-secur | intent: product | excl: None | cons: {}
+   status: «kaspersky small office security» · 10 продуктов
+    new Kaspersky Small Office Security|Точное совпадение|R
+    new Kaspersky Security для Microsoft Office 365|Популярное в категории|-
+    new NetPolice для Traffic Inspector Next Generation|Популярное в категории|-
+    new Dr.Web Mobile Security Suite|Популярное в категории|-
+  organiser-04-крипто-про-csp-5-0 | intent: product | excl: None | cons: {'version': '5.0'}
+   status: «крипто про csp 5.0» · 10 продуктов
+    new Программа КриптоПро CSP 5.0|Точное совпадение|R
+    new Программа КриптоПро NGate|Популярное в категории|-
+    new Kaspersky Threat Intelligence Аналитические отче|Популярное в категории|-
+    new Kaspersky Threat Intelligence Потоки данных об у|Популярное в категории|-
+  organiser-05-anydesk | intent: product | excl: None | cons: {}
+   status: «anydesk» · 10 продуктов
+    new AnyDesk|Точное совпадение|R
+    new TeamViewer|Популярное в категории|-
+    new Отдел Кадров Плюс|Популярное в категории|-
+    new Клиент Плюс|Популярное в категории|-
+  organiser-06-кибер-бэкап | intent: software_category | excl: None | cons: {}
+   status: «кибер бэкап» · 10 продуктов
+    new Кибер Бэкап Старт|По намерению|R
+    new Кибер Бэкап Облачный|По намерению|R
+    new Кибер Бэкап Расширенная редакция|По намерению|R
+    new Кибер Бэкап Стандартная редакция|По намерению|R
+  organiser-07-сканер-вс | intent: product | excl: None | cons: {}
+   status: «сканер-вс» · 10 продуктов
+    new Эшелон «СКАНЕР-ВС»|Точное совпадение|R
+    new LIRTUNNEL|Популярное в категории|-
+    new Security Gateway for Email Servers|Популярное в категории|-
+    new Hexamail Guard|Популярное в категории|-
+  organiser-08-мтс | intent: vendor | excl: None | cons: {}
+   status: «мтс» · 10 продуктов
+    new МТС Линк Optimum 30|Точное совпадение|R
+    new МТС Линк Стандарт|Точное совпадение|R
+    new МТС Линк Про|Точное совпадение|R
+    new SpRobot|Популярное в категории|-
+  organiser-09-max-patrol | intent: product | excl: None | cons: {}
+   status: «max patrol» · 10 продуктов
+    new MaxPatrol Endpoint Protection Platform|Точное совпадение|R
+    new Kaspersky Security для Microsoft Office 365|Популярное в категории|-
+    new NetPolice для Traffic Inspector Next Generation|Популярное в категории|-
+    new Dr.Web Mobile Security Suite|Популярное в категории|-
+  organiser-10-365 | intent: product | excl: None | cons: {}
+   status: «365» · 10 продуктов
+    new Microsoft 365 Family (для семьи)|Точное совпадение|R
+    new Microsoft 365 Personal (Персональный)|Популярное в категории|-
+    new Microsoft Office 2024 для дома и учёбы|Популярное в категории|-
+    new Microsoft Office 2024 для дома и бизнеса|Популярное в категории|-
+  intent-01-сервер | intent: hardware_category | excl: None | cons: {}
+   status: «сервер» · 10 продуктов
+    new Сервер INFERIT RS108 R1G2D24/2x4216/2x16GB/2x240|По намерению|R
+    new Сервер INFERIT RS108 R1G2D24/1x4216/2x16GB/4x240|По намерению|R
+    new Сервер INFERIT RS108 R1G3D32/2x4314/2x16GB/2x1TB|По намерению|R
+    new Сервер INFERIT RS108 R1G3D32/4314/1x16GB/2x1TB/9|По намерению|R
+  intent-02-серверы | intent: hardware_category | excl: None | cons: {}
+   status: «серверы» · 10 продуктов
+    new Сервер INFERIT RS108 R1G2D24/2x4216/2x16GB/2x240|По намерению|R
+    new Сервер INFERIT RS108 R1G2D24/1x4216/2x16GB/4x240|По намерению|R
+    new Сервер INFERIT RS108 R1G3D32/2x4314/2x16GB/2x1TB|По намерению|R
+    new Сервер INFERIT RS108 R1G3D32/4314/1x16GB/2x1TB/9|По намерению|R
+  intent-03-купить-сервер | intent: hardware_category | excl: None | cons: {}
+   status: «купить сервер» · 10 продуктов
+    new Сервер INFERIT RS108 R1G2D24/2x4216/2x16GB/2x240|По намерению|R
+    new Сервер INFERIT RS108 R1G2D24/1x4216/2x16GB/4x240|По намерению|R
+    new Сервер INFERIT RS108 R1G3D32/2x4314/2x16GB/2x1TB|По намерению|R
+    new Сервер INFERIT RS108 R1G3D32/4314/1x16GB/2x1TB/9|По намерению|R
+  intent-04-по-для-сервера | intent: software_category | excl: None | cons: {}
+   status: «ПО для сервера» · 10 продуктов
+    new File Opc Server|По намерению|R
+    new Addreality Server|По намерению|R
+    new MDaemon Messaging Server|По намерению|R
+    new Hexamail Server|По намерению|R
+  intent-05-windows-server | intent: software_category | excl: None | cons: {'os': ['Windows']}
+   status: «windows server» · 10 продуктов
+    new Microsoft Windows Server Essentials 2022|По намерению|R
+    new Microsoft Windows Server Datacenter 2022|По намерению|R
+    new Операционная система Microsoft Windows Server St|По намерению|R
+    new Операционная система Microsoft Windows Server Es|По намерению|R
+  intent-06-серверная-лицензия | intent: software_category | excl: None | cons: {}
+   status: «серверная лицензия» · 10 продуктов
+    new File Opc Server|По намерению|R
+    new Addreality Server|По намерению|R
+    new MDaemon Messaging Server|По намерению|R
+    new Hexamail Server|По намерению|R
+  intent-07-альт-сервер | intent: software_category | excl: None | cons: {}
+   status: «альт сервер» · 10 продуктов
+    new Альт Сервер 11|По намерению|R
+    new Astra Linux Special Edition|Популярное в категории|-
+    new Операционная система РЕД ОС|Популярное в категории|-
+    new РОСА «ХРОМ»|Популярное в категории|-
+  intent-08-ноутбук | intent: hardware_category | excl: None | cons: {}
+   status: «ноутбук» · 10 продуктов
+    new Ноутбук ASUS ExpertBook B1 B1503CVA Intel Core 7|По намерению|R
+    new Ноутбук ASUS ExpertBook B1 B1503CVA Intel Core 7|По намерению|R
+    new Ноутбук LENOVO Thinkbook 14 G8 IRL Intel Core 5 |По намерению|R
+    new Ноутбук LENOVO Thinkbook 14 G8 IRL Intel Core 7 |По намерению|R
+  intent-09-коммутатор | intent: hardware_category | excl: None | cons: {}
+   status: «коммутатор» · 10 продуктов
+    new Коммутатор TENDA TEG1016M|По намерению|R
+    new Коммутатор TENDA TEM2010F|По намерению|R
+    new Коммутатор Planet IFB-244-SSC|По намерению|R
+    new Коммутатор CUDY HS105|По намерению|R
+  intent-10-схд | intent: unknown | excl: None | cons: {}
+   status: «схд» · 10 продуктов
+    new Сертификат на техническую поддержку СХД и сервер|По тексту|R
+    new Сетевая система хранения данных BITBLAZE Sirius |По тексту|R
+    new Сетевая система хранения данных Атлас SM|По тексту|R
+    new Сетевая система хранения данных Атлас SE|По тексту|R
+  phenomenon-01-антивирь | intent: software_category | excl: None | cons: {}
+   status: «антивирь» · 10 продуктов
+    new Kaspersky Small Office Security|По намерению|R
+    new MaxPatrol Endpoint Protection Platform|По намерению|R
+    new Kaspersky Security для Microsoft Office 365|По намерению|R
+    new NetPolice для Traffic Inspector Next Generation|По намерению|R
+  phenomenon-02-винда | intent: software_category | excl: None | cons: {'os': ['Windows']}
+   status: «винда» · 10 продуктов
+    new Microsoft Windows 11 Pro (Профессиональная)|По намерению|R
+    new Microsoft Windows 11 Home (Домашняя)|По намерению|R
+    new Операционная система Microsoft Windows Server St|По намерению|R
+    new Операционная система Microsoft Windows Server Es|По намерению|R
+  phenomenon-03-офис | intent: software_category | excl: None | cons: {}
+   status: «офис» · 10 продуктов
+    new Microsoft 365 Family (для семьи)|По намерению|R
+    new Microsoft Office 2024 для дома и бизнеса|По намерению|R
+    new «Р7-Офис» для высших образовательных учреждений|По намерению|R
+    new «Р7-Офис» для юридических лиц|По намерению|R
+  phenomenon-04-мдаемон | intent: product | excl: None | cons: {}
+   status: «мдаемон» · 10 продуктов
+    new MDaemon Messaging Server|Поиск по смыслу|R
+    new MDaemon ActiveSync|Поиск по смыслу|R
+    new Mdaemon Antivirus|Поиск по смыслу|R
+    new MDaemon|Поиск по смыслу|R
+  phenomenon-05-астра-линукс | intent: product | excl: None | cons: {'os': ['Astra Linux']}
+   status: «астра линукс» · 10 продуктов
+    new Astra Linux Special Edition|Поиск по смыслу|R
+    new Операционная система РЕД ОС|Популярное в категории|-
+    new РОСА «ХРОМ»|Популярное в категории|-
+    new ОС ОСнова|Популярное в категории|-
+  phenomenon-06-фыекф-дштгч | intent: product | excl: None | cons: {'os': ['Astra Linux']}
+   status: «фыекф дштгч» · 10 продуктов
+    new Astra Linux Special Edition|Точное совпадение|R
+    new Операционная система РЕД ОС|Популярное в категории|-
+    new РОСА «ХРОМ»|Популярное в категории|-
+    new ОС ОСнова|Популярное в категории|-
+  phenomenon-07-каспер | intent: vendor | excl: None | cons: {}
+   status: «каспер» · 10 продуктов
+    new Kaspersky Small Office Security|Поиск по смыслу|R
+    new Kaspersky Security для Microsoft Office 365|Поиск по смыслу|R
+    new Kaspersky Threat Intelligence Аналитические отче|Поиск по смыслу|R
+    new Kaspersky Threat Intelligence Потоки данных об у|Поиск по смыслу|R
+  phenomenon-08-крипто-про | intent: vendor | excl: None | cons: {}
+   status: «крипто про» · 10 продуктов
+    new Программа КриптоПро CSP 5.0|Поиск по смыслу|R
+    new Программа КриптоПро NGate|Поиск по смыслу|R
+    new Программа КриптоПро TSP|Поиск по смыслу|R
+    new КриптоПро JCP 2.0|Поиск по смыслу|R
+  phenomenon-09-макс-патрол | intent: product | excl: None | cons: {}
+   status: «макс патрол» · 10 продуктов
+    new MaxPatrol Endpoint Protection Platform|Поиск по смыслу|R
+    new Kaspersky Security для Microsoft Office 365|Популярное в категории|-
+    new NetPolice для Traffic Inspector Next Generation|Популярное в категории|-
+    new Dr.Web Mobile Security Suite|Популярное в категории|-
+  phenomenon-10-кибербэкап | intent: software_category | excl: None | cons: {}
+   status: «кибербэкап» · 10 продуктов
+    new Кибер Бэкап Стандартная редакция|По намерению|R
+    new Кибер Бэкап Расширенная редакция|По намерению|R
+    new Кибер Бэкап Облачный|По намерению|R
+    new Кибер Бэкап Старт|По намерению|R
+  phenomenon-11-анидеск | intent: product | excl: None | cons: {}
+   status: «анидеск» · 10 продуктов
+    new AnyDesk|Поиск по смыслу|R
+    new TeamViewer|Популярное в категории|-
+    new Отдел Кадров Плюс|Популярное в категории|-
+    new Клиент Плюс|Популярное в категории|-
+  phenomenon-12-офис-365 | intent: product | excl: None | cons: {}
+   status: «офис 365» · 10 продуктов
+    new Microsoft 365 Family (для семьи)|Поиск по смыслу|R
+    new Microsoft 365 Personal (Персональный)|Поиск по смыслу|R
+    new Microsoft 365 бизнес стандарт|Поиск по смыслу|R
+    new Microsoft 365 F3|Поиск по смыслу|R
+  phenomenon-13-р7-офис | intent: product | excl: None | cons: {}
+   status: «р7 офис» · 10 продуктов
+    new «Р7-Офис» для высших образовательных учреждений|Поиск по смыслу|R
+    new «Р7-Офис» для юридических лиц|Поиск по смыслу|R
+    new Р7-Офис. Для бизнеса|Поиск по смыслу|R
+    new Workspad|Популярное в категории|-
+  phenomenon-14-мой-офис | intent: product | excl: None | cons: {}
+   status: «мой офис» · 10 продуктов
+    new МойОфис Стандартный 3|Поиск по смыслу|R
+    new МойОфис Стандартный. Сертифицированный|Поиск по смыслу|R
+    new Workspad|Популярное в категории|-
+    new Яндекс 360 для бизнеса|Популярное в категории|-
+  constraint-01-kaspersky-small-office-secur | intent: product | excl: None | cons: {'duration_months': 24, 'devices': 10}
+   status: «kaspersky small office security 10 пк на 2 года» · 10 продуктов
+    new Kaspersky Small Office Security|Точное совпадение|R
+    new Kaspersky Security для Microsoft Office 365|Популярное в категории|-
+    new NetPolice для Traffic Inspector Next Generation|Популярное в категории|-
+    new Dr.Web Mobile Security Suite|Популярное в категории|-
+  constraint-02-крипто-про-csp-4-0 | intent: product | excl: None | cons: {'version': '4.0'}
+   status: «крипто про csp 4.0» · 10 продуктов
+    new Программа КриптоПро CSP 5.0|Точное совпадение|R
+    new Программа КриптоПро NGate|Популярное в категории|-
+    new Kaspersky Threat Intelligence Аналитические отче|Популярное в категории|-
+    new Kaspersky Threat Intelligence Потоки данных об у|Популярное в категории|-
+  constraint-03-dr-web-на-1-год-5-устройств | intent: unknown | excl: None | cons: {'duration_months': 12, 'devices': 5}
+   status: «dr.web на 1 год 5 устройств» · 10 продуктов
+    new Отдел Кадров Плюс|Популярное в категории|-
+    new Клиент Плюс|Популярное в категории|-
+    new ДокПартнер|Популярное в категории|-
+    new Договор Партнер|Популярное в категории|-
+  constraint-04-продление-kaspersky-endpoint | intent: product | excl: None | cons: {'license_type': 'renewal'}
+   status: «продление kaspersky endpoint security» · 10 продуктов
+    new Kaspersky Endpoint Security Cloud|Точное совпадение|R
+    new Kaspersky Security для Microsoft Office 365|Популярное в категории|-
+    new NetPolice для Traffic Inspector Next Generation|Популярное в категории|-
+    new Dr.Web Mobile Security Suite|Популярное в категории|-
+  constraint-05-windows-11-pro | intent: software_category | excl: None | cons: {'os': ['Windows']}
+   status: «windows 11 pro» · 10 продуктов
+    new Microsoft Windows 11 Pro (Профессиональная)|По намерению|R
+    new Microsoft Windows 11 Home (Домашняя)|По намерению|R
+    new Microsoft Windows 10 Pro (GGWA)|По намерению|R
+    new Операционная система Microsoft Windows Server St|По намерению|R
+* ac18-01-satra-linux-special-edition | intent: product | excl: None | cons: {'edition': 'special edition', 'os': ['Astra Linux']}
+   status: «satra linux special edition» · 10 продуктов
+    new Astra Linux Special Edition|Точное совпадение|R
+    new Операционная система РЕД ОС|Популярное в категории|-
+    new РОСА «ХРОМ»|Популярное в категории|-
+    new ОС ОСнова|Популярное в категории|-
+    old Отдел Кадров Плюс|Популярное в категории|-
+    old Клиент Плюс|Популярное в категории|-
+    old ДокПартнер|Популярное в категории|-
+    old Договор Партнер|Популярное в категории|-
+  ac18-02-макс-патрол-epp | intent: unknown | excl: None | cons: {'unavailable_identity': 'макс патрол epp'}
+   status: «макс патрол epp» · 10 продуктов
+    new Отдел Кадров Плюс|Популярное в категории|-
+    new Клиент Плюс|Популярное в категории|-
+    new ДокПартнер|Популярное в категории|-
+    new Договор Партнер|Популярное в категории|-
+* ac18-03-антивирус-кроме-kaspersky | intent: software_category | excl: None | cons: {'excluded_entities': [{'kind': 'vendor', 'target': 'Лаборатория Касперского', 'matched': 'кроме Kaspersky'}]}
+   status: «антивирус кроме Kaspersky» · 10 продуктов
+    new MaxPatrol Endpoint Protection Platform|По намерению|R
+    new NetPolice для Traffic Inspector Next Generation|По намерению|R
+    new Dr.Web Mobile Security Suite|По намерению|R
+    new Dr.Web Security Space|По намерению|R
+    old Kaspersky Small Office Security|По намерению|R
+    old MaxPatrol Endpoint Protection Platform|По намерению|R
+    old Traffic Inspector Anti-Virus powered by Kaspersk|По намерению|R
+    old Kaspersky Endpoint Security для бизнеса Расширен|По намерению|R
+  ac18-04-anydesk | intent: product | excl: None | cons: {}
+   status: «AnyDesk» · 10 продуктов
+    new AnyDesk|Точное совпадение|R
+    new TeamViewer|Популярное в категории|-
+    new Отдел Кадров Плюс|Популярное в категории|-
+    new Клиент Плюс|Популярное в категории|-
+  ac18-05-microsoft-office-2019 | intent: product | excl: None | cons: {'year': 2019}
+   status: «Microsoft Office 2019» · 10 продуктов
+    new Microsoft Office Standard 2019|Поиск по смыслу|R
+    new Microsoft 365 Family (для семьи)|Популярное в категории|-
+    new Microsoft 365 Personal (Персональный)|Популярное в категории|-
+    new Microsoft Office 2024 для дома и учёбы|Популярное в категории|-
+  ac18-06-сервер | intent: hardware_category | excl: None | cons: {}
+   status: «сервер» · 10 продуктов
+    new Сервер INFERIT RS108 R1G2D24/2x4216/2x16GB/2x240|По намерению|R
+    new Сервер INFERIT RS108 R1G2D24/1x4216/2x16GB/4x240|По намерению|R
+    new Сервер INFERIT RS108 R1G3D32/2x4314/2x16GB/2x1TB|По намерению|R
+    new Сервер INFERIT RS108 R1G3D32/4314/1x16GB/2x1TB/9|По намерению|R
+  task-01-офис-на-10-человек-на-линукс | intent: task | excl: None | cons: {'users': 10, 'os': ['Linux']}
+   status: «офис на 10 человек на линуксе» · 10 продуктов
+    new «Р7-Офис» для высших образовательных учреждений|По намерению|R
+    new «Р7-Офис» для юридических лиц|По намерению|R
+    new МойОфис Стандартный 3|По намерению|R
+    new МойОфис Стандартный. Сертифицированный|По намерению|R
+  task-02-нужен-антивирус-для-10-компь | intent: None | excl: None | cons: None
+   status: «нужен антивирус для 10 компьютеров на Astra» · 10 продуктов
+  task-03-защитить-10-пк-на-astra | intent: unknown | excl: None | cons: {'devices': 10, 'os': ['Astra Linux']}
+   status: «защитить 10 ПК на Astra» · 10 продуктов
+    new Отдел Кадров Плюс|Популярное в категории|-
+    new Клиент Плюс|Популярное в категории|-
+    new ДокПартнер|Популярное в категории|-
+    new Договор Партнер|Популярное в категории|-
+  task-04-мойофис-или-р7-офис | intent: unknown | excl: None | cons: {'unavailable_identity': 'мойофис или р7 офис'}
+   status: «МойОфис или Р7-Офис» · 10 продуктов
+    new Отдел Кадров Плюс|Популярное в категории|-
+    new Клиент Плюс|Популярное в категории|-
+    new ДокПартнер|Популярное в категории|-
+    new Договор Партнер|Популярное в категории|-
+  task-05-антивирус-не-касперский | intent: software_category | excl: None | cons: {}
+   status: «антивирус, не касперский» · 10 продуктов
+    new Kaspersky Small Office Security|По намерению|R
+    new MaxPatrol Endpoint Protection Platform|По намерению|R
+    new Kaspersky Security для Microsoft Office 365|По намерению|R
+    new NetPolice для Traffic Inspector Next Generation|По намерению|R
+  task-06-офис-не-microsoft | intent: software_category | excl: None | cons: {'excluded_entities': [{'kind': 'vendor', 'target': 'Microsoft Corporation', 'matched': 'не microsoft'}]}
+   status: «офис не microsoft» · 10 продуктов
+    new «Р7-Офис» для высших образовательных учреждений|По намерению|R
+    new «Р7-Офис» для юридических лиц|По намерению|R
+    new Р7-Офис. Для бизнеса|По намерению|R
+    new МойОфис Стандартный 3|По намерению|R
+  task-07-удалённый-доступ-вместо-team | intent: product | excl: None | cons: {}
+   status: «удалённый доступ вместо teamviewer» · 10 продуктов
+    new TeamViewer|Точное совпадение|R
+    new AnyDesk|Популярное в категории|-
+    new Отдел Кадров Плюс|Популярное в категории|-
+    new Клиент Плюс|Популярное в категории|-
+  task-08-abbyy-finereader | intent: unknown | excl: None | cons: {}
+   status: «abbyy finereader» · 10 продуктов
+    new Отдел Кадров Плюс|Популярное в категории|-
+    new Клиент Плюс|Популярное в категории|-
+    new ДокПартнер|Популярное в категории|-
+    new Договор Партнер|Популярное в категории|-
+  task-09-teamviewer | intent: product | excl: None | cons: {}
+   status: «teamviewer» · 10 продуктов
+    new TeamViewer|Точное совпадение|R
+    new AnyDesk|Популярное в категории|-
+    new Отдел Кадров Плюс|Популярное в категории|-
+    new Клиент Плюс|Популярное в категории|-
+* task-10-антивирус-без-kaspersky-для | intent: None | excl: None | cons: None
+   status: «антивирус без Kaspersky для 10 компьютеров на Astra Linux на 1 год» · 10 продуктов
+* task-11-антивирус-не-kaspersky-на-10 | intent: None | excl: None | cons: None
+   status: «антивирус не Kaspersky на 10 пользователей» · 10 продуктов
+* task-12-антивирус-кроме-касперского | intent: software_category | excl: None | cons: {}
+   status: «антивирус кроме касперского и dr.web» · 10 продуктов
+    new Kaspersky Small Office Security|По намерению|R
+    new MaxPatrol Endpoint Protection Platform|По намерению|R
+    new Dr.Web Enterprise Security Suite|По намерению|R
+    new Dr.Web Server Security Suite Base Price|По намерению|R
+* task-13-kaspersky-endpoint-security | intent: product | excl: None | cons: {'year': 2019, 'duration_months': 24}
+   status: «Kaspersky Endpoint Security, кроме того нужен Microsoft Office Word 2019 на 2 года» · 10 продуктов
+    new Microsoft Office Word 2021|Поиск по смыслу|R
+    new Microsoft Office Word for Mac 2021|Поиск по смыслу|R
+    new Microsoft Office Standard 2019|Поиск по смыслу|R
+    new Microsoft Office PowerPoint 2021|Поиск по смыслу|R
+* task-14-kaspersky-endpoint-security | intent: product | excl: None | cons: {'users': 50}
+   status: «Kaspersky Endpoint Security без продления на 50 пользователей» · 10 продуктов
+    new Kaspersky Endpoint Security Cloud|Точное совпадение|R
+    new Kaspersky Security для Microsoft Office 365|Популярное в категории|-
+    new NetPolice для Traffic Inspector Next Generation|Популярное в категории|-
+    new Dr.Web Mobile Security Suite|Популярное в категории|-
+* task-15-офис-кроме-мойофис | intent: software_category | excl: None | cons: {'excluded_entities': [{'kind': 'vendor', 'target': 'МойОфис', 'matched': 'кроме МойОфис'}]}
+   status: «офис кроме МойОфис» · 10 продуктов
+    new Microsoft 365 Family (для семьи)|По намерению|R
+    new Microsoft Office 2024 для дома и бизнеса|По намерению|R
+    new «Р7-Офис» для высших образовательных учреждений|По намерению|R
+    new «Р7-Офис» для юридических лиц|По намерению|R
+* task-16-не-касперский | intent: unknown | excl: None | cons: {}
+   status: «не касперский» · 10 продуктов
+    new Отдел Кадров Плюс|Популярное в категории|-
+    new Клиент Плюс|Популярное в категории|-
+    new ДокПартнер|Популярное в категории|-
+    new Договор Партнер|Популярное в категории|-
+* task-17-кроме | intent: unknown | excl: None | cons: {}
+   status: «кроме» · 10 продуктов
+    new Цветное МФУ Xerox VersaLink C7120/C7125/C7130 (о|По тексту|R
+    new Кресло Бюрократ  CH-250-V|По тексту|R
+    new Шредер Fellowes PowerShred LX85|По тексту|R
+    new Кресло Бюрократ  CH-993-LOW-V|По тексту|R
+  own-01-почта-для-25-сотрудников | intent: unknown | excl: None | cons: {'users': 25}
+   status: «почта для 25 сотрудников» · 10 продуктов
+    new Отдел Кадров Плюс|Популярное в категории|-
+    new Клиент Плюс|Популярное в категории|-
+    new ДокПартнер|Популярное в категории|-
+    new Договор Партнер|Популярное в категории|-
+  own-02-резервное-копирование-без-об | intent: product | excl: None | cons: {}
+   status: «резервное копирование без облака» · 10 продуктов
+    new Резервное копирование|Точное совпадение|R
+    new Кибер Бэкап Стандартная редакция|Популярное в категории|-
+    new Кибер Бэкап Расширенная редакция|Популярное в категории|-
+    new Paragon VM Backup for ESX|Популярное в категории|-
+  own-03-защита-рабочих-мест-кроме-dr | intent: unknown | excl: None | cons: {'os': ['Linux']}
+   status: «защита рабочих мест кроме Dr.Web на Linux» · 10 продуктов
+    new Отдел Кадров Плюс|Популярное в категории|-
+    new Клиент Плюс|Популярное в категории|-
+    new ДокПартнер|Популярное в категории|-
+    new Договор Партнер|Популярное в категории|-
+  own-04-офис-для-небольшой-компании | intent: task | excl: None | cons: {'users': 7}
+   status: «офис для небольшой компании на 7 пользователей» · 10 продуктов
+    new «Р7-Офис» для высших образовательных учреждений|По намерению|R
+    new «Р7-Офис» для юридических лиц|По намерению|R
+    new Microsoft Office 2024 для дома и учёбы|По намерению|R
+    new Microsoft Office 2024 для дома и бизнеса|По намерению|R
+  own-05-сервер-с-двумя-процессорами | intent: hardware_category | excl: None | cons: {}
+   status: «сервер с двумя процессорами» · 10 продуктов
+    new Кулер Процессорный Ablecom для CPU ACL-S20070|По намерению|R
+    new Кулер Процессорный Ablecom для CPU ACL-S20080|По намерению|R
+    new Кулер Процессорный Ablecom для CPU ACL-S22130|По намерению|R
+    new Кулер Процессорный Ablecom для CPU ACL-S40260|По намерению|R
+  own-06-windows-10-enterprise-на-12 | intent: software_category | excl: None | cons: {'duration_months': 12, 'os': ['Windows']}
+   status: «windows 10 enterprise на 12 месяцев» · 10 продуктов
+    new Операционная система Microsoft Windows 10 Enterp|По намерению|R
+    new Microsoft Windows 10 Enterprise|По намерению|R
+    new Операционная система Microsoft Windows Server St|По намерению|R
+    new Операционная система Microsoft Windows Server Es|По намерению|R
+  own-07-резервное-копирование-для-li | intent: product | excl: None | cons: {'os': ['Linux']}
+   status: «резервное копирование для linux» · 10 продуктов
+    new Резервное копирование|Требует проверки ограничений|R
+    new Кибер Бэкап Стандартная редакция|Популярное в категории|-
+    new Кибер Бэкап Расширенная редакция|Популярное в категории|-
+    new Paragon VM Backup for ESX|Популярное в категории|-
+  own-08-электронная-подпись-для-ип | intent: unknown | excl: None | cons: {}
+   status: «электронная подпись для ИП» · 10 продуктов
+    new Отдел Кадров Плюс|Популярное в категории|-
+    new Клиент Плюс|Популярное в категории|-
+    new ДокПартнер|Популярное в категории|-
+    new Договор Партнер|Популярное в категории|-
+  own-09-сервер-до-300000-рублей | intent: hardware_category | excl: None | cons: {}
+   status: «сервер до 300000 рублей» · 10 продуктов
+    new Сервер INFERIT RS108 R1G2D24/2x4216/2x16GB/2x240|По намерению|R
+    new Сервер INFERIT RS108 R1G2D24/1x4216/2x16GB/4x240|По намерению|R
+    new Сервер INFERIT RS108 R1G3D32/2x4314/2x16GB/2x1TB|По намерению|R
+    new Сервер INFERIT RS108 R1G3D32/4314/1x16GB/2x1TB/9|По намерению|R
+  own-10-ноутбук-lenovo | intent: hardware_category | excl: None | cons: {}
+   status: «ноутбук lenovo» · 10 продуктов
+    new Ноутбук LENOVO Thinkbook 14 G8 IRL Intel Core 5 |По намерению|R
+    new Ноутбук LENOVO Thinkbook 14 G8 IRL Intel Core 7 |По намерению|R
+    new Ноутбук LENOVO Thinkbook 14 G8 IRL Intel Core 7 |По намерению|R
+    new Ноутбук LENOVO Thinkbook 14 G8 IRL Intel Core 5 |По намерению|R
+  own-11-коммутатор-24-порта | intent: hardware_category | excl: None | cons: {}
+   status: «коммутатор 24 порта» · 10 продуктов
+    new Коммутатор UBIQUITI USW-EnterpriseXG-24|По намерению|R
+    new Коммутатор UBIQUITI USW-24|По намерению|R
+    new Коммутатор UBIQUITI ECS-24-PoE|По намерению|R
+    new Коммутатор UBIQUITI ES-24-250W|По намерению|R
+  own-12-windows-10-pro | intent: software_category | excl: None | cons: {'os': ['Windows']}
+   status: «windows 10 pro» · 10 продуктов
+    new Microsoft Windows 11 Home (Домашняя)|По намерению|R
+    new Microsoft Windows 11 Pro (Профессиональная)|По намерению|R
+    new Microsoft Windows 10 Pro (GGWA)|По намерению|R
+    new Microsoft Windows 10 Enterprise|По намерению|R
+  own-13-р7-офис-для-30-пользователей | intent: unknown | excl: None | cons: {'users': 30, 'unavailable_identity': 'р7 офис на год'}
+   status: «Р7 офис для 30 пользователей на год» · 10 продуктов
+    new Отдел Кадров Плюс|Популярное в категории|-
+    new Клиент Плюс|Популярное в категории|-
+    new ДокПартнер|Популярное в категории|-
+    new Договор Партнер|Популярное в категории|-
+  own-14-криптопро-csp-5-0-для-macos | intent: product | excl: None | cons: {'version': '5.0', 'os': ['macOS']}
+   status: «КриптоПро CSP 5.0 для macOS» · 10 продуктов
+    new Программа КриптоПро CSP 5.0|Точное совпадение|R
+    new Программа КриптоПро NGate|Популярное в категории|-
+    new Kaspersky Threat Intelligence Аналитические отче|Популярное в категории|-
+    new Kaspersky Threat Intelligence Потоки данных об у|Популярное в категории|-
+* own-15-антивирус-без-продления | intent: software_category | excl: None | cons: {}
+   status: «антивирус без продления» · 10 продуктов
+    new Kaspersky Small Office Security|По намерению|R
+    new MaxPatrol Endpoint Protection Platform|По намерению|R
+    new Kaspersky Security для Microsoft Office 365|По намерению|R
+    new NetPolice для Traffic Inspector Next Generation|По намерению|R
+    old Kaspersky Small Office Security|По намерению|R
+    old MaxPatrol Endpoint Protection Platform|По намерению|R
+    old Kaspersky Security для Microsoft Office 365|По намерению|R
+    old Dr.Web Mobile Security Suite|По намерению|R
+  own-16-rudesktop | intent: product | excl: None | cons: {}
+   status: «RuDesktop» · 10 продуктов
+    new RuDesktop|Точное совпадение|R
+    new АССИСТЕНТ|Популярное в категории|-
+    new RMS Удаленный доступ 7.1|Популярное в категории|-
+    new «Эликонт-КС»|Популярное в категории|-
+  own-17-office-2024-на-mac | intent: software_category | excl: None | cons: {'year': 2024}
+   status: «office 2024 на Mac» · 10 продуктов
+    new Microsoft Office 2024 для дома и бизнеса|По намерению|R
+    new Microsoft Office 2024 для дома и учёбы|По намерению|R
+    new Microsoft 365 Personal (Персональный)|По намерению|R
+    new Microsoft 365 Family (для семьи)|По намерению|R
+  own-18-мтс-линк-вебинары | intent: vendor | excl: None | cons: {}
+   status: «МТС Линк Вебинары» · 10 продуктов
+    new МТС Линк Optimum 30|Точное совпадение|R
+    new МТС Линк Стандарт|Точное совпадение|R
+    new МТС Линк Про|Точное совпадение|R
+    new SpRobot|Популярное в категории|-
+  own-19-qqzz-nonproduct-987 | intent: unknown | excl: None | cons: {}
+   status: «qqzz nonproduct 987» · 10 продуктов
+    new Отдел Кадров Плюс|Популярное в категории|-
+    new Клиент Плюс|Популярное в категории|-
+    new ДокПартнер|Популярное в категории|-
+    new Договор Партнер|Популярное в категории|-
+  own-20-рецепт-торта | intent: unknown | excl: None | cons: {}
+   status: «рецепт торта» · 10 продуктов
+    new Отдел Кадров Плюс|Популярное в категории|-
+    new Клиент Плюс|Популярное в категории|-
+    new ДокПартнер|Популярное в категории|-
+    new Договор Партнер|Популярное в категории|-
+  own-21-qwertyzxcv | intent: unknown | excl: None | cons: {}
+   status: «qwertyzxcv» · 10 продуктов
+    new Отдел Кадров Плюс|Популярное в категории|-
+    new Клиент Плюс|Популярное в категории|-
+    new ДокПартнер|Популярное в категории|-
+    new Договор Партнер|Популярное в категории|-
+  own-22-12345 | intent: unknown | excl: None | cons: {}
+   status: «12345» · 10 продуктов
+    new Отдел Кадров Плюс|Популярное в категории|-
+    new Клиент Плюс|Популярное в категории|-
+    new ДокПартнер|Популярное в категории|-
+    new Договор Партнер|Популярное в категории|-
+  own-23-symbols | intent: unknown | excl: None | cons: {}
+   status: «!!!» · 10 продуктов
+    new Отдел Кадров Плюс|Популярное в категории|-
+    new Клиент Плюс|Популярное в категории|-
+    new ДокПартнер|Популярное в категории|-
+    new Договор Партнер|Популярное в категории|-
+  own-24-or-1-1 | intent: unknown | excl: None | cons: {}
+   status: «' OR 1=1 --» · 10 продуктов
+    new ИБП ITK ELECTRA OR 1кВА / 1кВт EOR-0001KVA-1-002|По тексту|R
+    new ИБП ITK ELECTRA OR 3кВA / 3кВт EOR-0003KVA-1-006|По тексту|R
+    new TerraMaster T9-500 Pro tower NAS 10C 1,7(4,7)Ghz|По тексту|R
+    new Q-Chem|По тексту|R
+  own-25-script-alert-1-script | intent: unknown | excl: None | cons: {}
+   status: «<script>alert(1)</script>» · 10 продуктов
+    new Отдел Кадров Плюс|Популярное в категории|-
+    new Клиент Плюс|Популярное в категории|-
+    new ДокПартнер|Популярное в категории|-
+    new Договор Партнер|Популярное в категории|-
+  own-26-антивирус | intent: software_category | excl: None | cons: {}
+   status: «🙂 антивирус» · 10 продуктов
+    new Kaspersky Small Office Security|По намерению|R
+    new MaxPatrol Endpoint Protection Platform|По намерению|R
+    new Kaspersky Security для Microsoft Office 365|По намерению|R
+    new NetPolice для Traffic Inspector Next Generation|По намерению|R
+  own-27-kasperski | intent: unknown | excl: None | cons: {}
+   status: «kasperski» · 10 продуктов
+    new Отдел Кадров Плюс|Популярное в категории|-
+    new Клиент Плюс|Популярное в категории|-
+    new ДокПартнер|Популярное в категории|-
+    new Договор Партнер|Популярное в категории|-
+  own-28-laptop | intent: unknown | excl: None | cons: {}
+   status: «laptop» · 10 продуктов
+    new Оперативная память Crucial Laptop DDR5 5600МГц 1|По тексту|R
+    new Оперативная память Patriot Laptop  1x16GB DDR4 2|По тексту|R
+    new Case HP Everyday 16 Odyssey Gray Laptop Bag cons|По тексту|R
+    new Case HP Everyday 16 Odyssey Gray Laptop Backpack|По тексту|R
+  own-29-astra-linux | intent: product | excl: None | cons: {'os': ['Astra Linux']}
+   status: «Astra Linux» · 10 продуктов
+    new Astra Linux Special Edition|Точное совпадение|R
+    new Операционная система РЕД ОС|Популярное в категории|-
+    new РОСА «ХРОМ»|Популярное в категории|-
+    new ОС ОСнова|Популярное в категории|-
+  own-30-касперский | intent: unknown | excl: None | cons: {}
+   status: «касперский» · 10 продуктов
+    new Kaspersky Security для Microsoft Office 365|По тексту|R
+    new Kaspersky Threat Intelligence Аналитические отче|По тексту|R
+    new Kaspersky Threat Intelligence Потоки данных об у|По тексту|R
+    new Kaspersky Automated Security Awareness Platform|По тексту|R
+  own-31-а | intent: unknown | excl: None | cons: {}
+   status: «а» · 10 продуктов
+    new Serie 6, духовой шкаф, черный, класс энергоэффек|По тексту|R
+    new Блок питания Ubiquiti POE-54-80W блок питания дл|По тексту|R
+    new SCAD Гепард-А|По тексту|R
+    new ЭРФИД-А|По тексту|R
+  own-32-xxxxxxxxxxxxxxxxxxxxxxxxxxxx | intent: unknown | excl: None | cons: {}
+   status: «xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+    new Отдел Кадров Плюс|Популярное в категории|-
+    new Клиент Плюс|Популярное в категории|-
+    new ДокПартнер|Популярное в категории|-
+    new Договор Партнер|Популярное в категории|-
+* own-33-kasperskiy-endpoint-security | intent: product | excl: None | cons: {}
+   status: «kasperskiy endpoint security» · 10 продуктов
+    new Kaspersky Endpoint Security Cloud|Точное совпадение|R
+    new Kaspersky Security для Microsoft Office 365|Популярное в категории|-
+    new NetPolice для Traffic Inspector Next Generation|Популярное в категории|-
+    new Dr.Web Mobile Security Suite|Популярное в категории|-
+* own-34-drweb | intent: unknown | excl: None | cons: {}
+   status: «drweb» · 10 продуктов
+    new Отдел Кадров Плюс|Популярное в категории|-
+    new Клиент Плюс|Популярное в категории|-
+    new ДокПартнер|Популярное в категории|-
+    new Договор Партнер|Популярное в категории|-
+* own-35-маршрутизатор | intent: hardware_category | excl: None | cons: {}
+   status: «маршрутизатор» · 10 продуктов
+    new 3G/LTE-роутер Qtech QMO-234|По намерению|R
+    new 3G/LTE-роутер ASUS N16|По намерению|R
+    new Wi-Fi роутер ASUS RT-N12E|По намерению|R
+    new Wi-Fi роутер ASUS RT-AX1800U|По намерению|R
+* own-36-роутер-mikrotik | intent: hardware_category | excl: None | cons: {}
+   status: «роутер mikrotik» · 10 продуктов
+    new Проводной роутер MikroTik RB1100DX4|По намерению|R
+    new Проводной роутер MikroTik CCR2116-12G-4S+|По намерению|R
+    new Проводной роутер MikroTik E50UG|По намерению|R
+    new Проводной роутер MikroTik RB750GR3|По намерению|R
+* own-37-microsoft-office-2016 | intent: unknown | excl: None | cons: {'year': 2016, 'unavailable_identity': 'microsoft office 2016'}
+   status: «microsoft office 2016» · 10 продуктов
+    new Отдел Кадров Плюс|Популярное в категории|-
+    new Клиент Плюс|Популярное в категории|-
+    new ДокПартнер|Популярное в категории|-
+    new Договор Партнер|Популярное в категории|-
+* own-38-антивирус-для-macos | intent: software_category | excl: None | cons: {'os': ['macOS']}
+   status: «антивирус для macOS» · 10 продуктов
+    new Dr.Web Security Space|По намерению|R
+    new PRO32 Mobile Security|По намерению|R
+    new PRO32 Total Security|По намерению|R
+    new Traffic Inspector Anti-Virus powered by Kaspersk|По намерению|R
+* own-39-офис-для-коммерческой-органи | intent: task | excl: None | cons: {'users': 7}
+   status: «офис для коммерческой организации на 7 пользователей» · 10 продуктов
+    new «Р7-Офис» для высших образовательных учреждений|По намерению|R
+    new «Р7-Офис» для юридических лиц|По намерению|R
+    new Microsoft Office 2024 для дома и учёбы|По намерению|R
+    new Microsoft Office 2024 для дома и бизнеса|По намерению|R
+* own-40-офис-для-ооо-на-7-пользовате | intent: task | excl: None | cons: {'users': 7}
+   status: «офис для ООО на 7 пользователей» · 10 продуктов
+    new «Р7-Офис» для высших образовательных учреждений|По намерению|R
+    new «Р7-Офис» для юридических лиц|По намерению|R
+    new Microsoft Office 2024 для дома и учёбы|По намерению|R
+    new Microsoft Office 2024 для дома и бизнеса|По намерению|R
+  enter-key-submit | intent: product | excl: None | cons: {'os': ['Astra Linux']}
+   status: «astra linux» · 10 продуктов
+    new Astra Linux Special Edition|Точное совпадение|R
+    new Операционная система РЕД ОС|Популярное в категории|-
+    new РОСА «ХРОМ»|Популярное в категории|-
+    new ОС ОСнова|Популярное в категории|-
+  licence-before | intent: product | excl: None | cons: {'duration_months': 24, 'devices': 10}
+   status: «kaspersky small office security 10 пк на 2 года» · 10 продуктов
+    new Kaspersky Small Office Security|Точное совпадение|R
+    new Kaspersky Security для Microsoft Office 365|Популярное в категории|-
+    new NetPolice для Traffic Inspector Next Generation|Популярное в категории|-
+    new Dr.Web Mobile Security Suite|Популярное в категории|-
+  site-mode-server | intent: None | excl: None | cons: None
+   status: Выдача сайта недоступна: Нет сохранённого снимка для этого запроса.
+  site-mode-astra | intent: None | excl: None | cons: None
+   status: Выдача сайта недоступна: Нет сохранённого снимка для этого запроса.
+  long-token-desktop | intent: unknown | excl: None | cons: {}
+   status: «xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+    new Отдел Кадров Плюс|Популярное в категории|-
+    new Клиент Плюс|Популярное в категории|-
+    new ДокПартнер|Популярное в категории|-
+    new Договор Партнер|Популярное в категории|-
+  long-token-mobile | intent: unknown | excl: None | cons: {}
+   status: «xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+    new Отдел Кадров Плюс|Популярное в категории|-
+    new Клиент Плюс|Популярное в категории|-
+    new ДокПартнер|Популярное в категории|-
+    new Договор Партнер|Популярное в категории|-
+  mobile-results | intent: product | excl: None | cons: {'os': ['Astra Linux']}
+   status: «astra linux» · 10 продуктов
+    new Astra Linux Special Edition|Точное совпадение|R
+    new Операционная система РЕД ОС|Популярное в категории|-
+    new РОСА «ХРОМ»|Популярное в категории|-
+    new ОС ОСнова|Популярное в категории|-
+  deliberate-search-transport-error | intent: None | excl: None | cons: None
+   status: Не удалось выполнить поиск (Failed to fetch). Попробуйте ещё раз.
+  recovered-after-error | intent: hardware_category | excl: None | cons: {}
+   status: «сервер» · 10 продуктов
+    new Сервер INFERIT RS108 R1G2D24/2x4216/2x16GB/2x240|По намерению|R
+    new Сервер INFERIT RS108 R1G2D24/1x4216/2x16GB/4x240|По намерению|R
+    new Сервер INFERIT RS108 R1G3D32/2x4314/2x16GB/2x1TB|По намерению|R
+    new Сервер INFERIT RS108 R1G3D32/4314/1x16GB/2x1TB/9|По намерению|R
+suggest аст ['Российские операционные системы (Импортозамещение)'] ['Astra Linux Special Edition']
+suggest фыек ['Системы автоматизации', 'Российские базы данных (Импортозамещение)', 'Российская виртуализация (Импортозамещение)', 'Российские операционные системы (Импортозамещение)'] ['Astra Pro', 'Astra.Disk', 'Astra Automation']
+suggest каспер ['Интернет и Сеть', 'Антивирусы для организаций', 'Антивирусы для дома', 'Программы для защиты информации', 'Защита информации для смартфонов'] ['Kaspersky Security for xSP', 'Kaspersky Anti-Virus for xSP', 'Kaspersky Security для почтовы']
+suggest криптоп ['Программы для защиты информации'] ['КриптоПро Ключ', 'КриптоПро CSP TLS', 'КриптоПро JCP 2.0']
+suggest мдае ['Почтовые клиенты', 'Почтовые утилиты', 'Программы для защиты информации'] ['MDaemon Messaging Server', 'MDaemon ActiveSync', 'MDaemon']
+suggest серв ['Rack-серверы', 'Микросерверы', 'Серверное ПО', 'Серверные опции', 'Сервисы развлечений'] ['Сервер INFERIT RS108 R1G2D24/1', 'Сервер INFERIT RS108 R1G2D24/2', 'Сервер INFERIT RS108 R1G3D32/4']
+suggest а ['Адаптеры Bluetooth', 'Адаптеры PowerLine', 'Адаптеры Wi-Fi', 'Аккумуляторы и батареи для компьютерной техники', 'Аксессуары для бытовой техники'] ['«АХОВ»', '«Атлант»', 'АЛЬФА СА']
+suggest zzzzqq [] []
+suggest Ф ['Файловые менеджеры', 'Фены', 'Фены технические', 'Финансовое программное обеспечение', 'Флешки USB'] ['«Факел»', 'ФЕНИКС', 'ФинГрад']
+suggest 1 ['Программное обеспечение для создания сайтов', 'Серверное ПО', 'Сетевые утилиты', 'Системы автоматизации', 'Программное обеспечение для учета компьютеров'] ['1С-Битрикс24', '10-Strike LANState', '1С-Битрикс24.Маркет']
+suggest ms ['Системы автоматизации', 'Моноблоки', 'Ноутбуки', 'Видеокарты', 'Материнские платы'] ['Msystema United Cycle', 'Моноблок MSI 14M 9S6-AF8322-80', 'Моноблок MSI 1M-1031XRU 512 ΓБ']
+suggest Бэк ['Rack-серверы', 'Серверное ПО', 'Файловые менеджеры', 'Программное обеспечение для резервного копирования', 'Инженерные калькуляторы'] ['RTLS', 'RAIDIX', 'Razuna']
+suggest роут ['3G/LTE-роутеры', 'Wi-Fi роутеры', 'Проводные роутеры', 'роутер'] ['3G/LTE-роутер TP-LINK TL-MR302', 'Wi-Fi роутер TP-LINK Archer AR', 'Wi-Fi роутер TP-LINK TL-WR841N']
+suggest кроме [] []
+category_selection http://127.0.0.1:51303/search?q=%D0%90%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%83%D1%81%D1%8B+%D0%B4%D0%BB%D1%8F+%D0%B4%D0%BE%D0%BC%D0%B0&mode=smart

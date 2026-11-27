@@ -29,6 +29,60 @@ INTENDED_ADDITIONS = {
 }
 
 
+# T-1581: complete differential on all 2395 protected inputs. Only these exact
+# sourced query insertions and four product insertions are permitted. The 8-card
+# cap displaces the last query only for (П / П / п; every other old field stays exact.
+B2B_ADDITIONS = {'(П': ('b2b-vulnerability-search', 7, 'alias'),
+ 'V': ('b2b-vulnerability-scanner-en', 3, 'alias'),
+ '«СК': ('b2b-vulnerability-scanner-ru', 2, 'alias'),
+ '«СКА': ('b2b-vulnerability-scanner-ru', 2, 'alias'),
+ '«СКАН': ('b2b-vulnerability-scanner-ru', 2, 'alias'),
+ '«СКАНЕ': ('b2b-vulnerability-scanner-ru', 2, 'alias'),
+ '«СКАНЕР': ('b2b-vulnerability-scanner-ru', 2, 'alias'),
+ '«СКАНЕР-': ('b2b-vulnerability-scanner-ru', 2, 'alias'),
+ 'Ан': ('b2b-antispam', 2, 'alias'),
+ 'П': ('b2b-vulnerability-search', 7, 'alias'),
+ 'ПО': ('b2b-vulnerability-search', 2, 'alias'),
+ 'По': ('b2b-vulnerability-search', 2, 'alias'),
+ 'РЕ': ('b2b-backup', 1, 'alias'),
+ 'Ре': ('b2b-backup', 1, 'alias'),
+ 'Санер': ('b2b-vulnerability-scanner-ru', 2, 'typo'),
+ 'Ск': ('b2b-vulnerability-scanner-ru', 2, 'alias'),
+ 'Ска': ('b2b-vulnerability-scanner-ru', 2, 'alias'),
+ 'Скаер': ('b2b-vulnerability-scanner-ru', 2, 'typo'),
+ 'Скан': ('b2b-vulnerability-scanner-ru', 2, 'alias'),
+ 'Скане': ('b2b-vulnerability-scanner-ru', 2, 'alias'),
+ 'Сканер': ('b2b-vulnerability-scanner-ru', 2, 'alias'),
+ 'Сканеры': ('b2b-vulnerability-scanner-ru', 2, 'typo'),
+ 'Сканеы': ('b2b-vulnerability-scanner-ru', 2, 'typo'),
+ 'Сканр': ('b2b-vulnerability-scanner-ru', 2, 'typo'),
+ 'Скнер': ('b2b-vulnerability-scanner-ru', 2, 'typo'),
+ 'Стан': ('b2b-vulnerability-scanner-ru', 2, 'typo'),
+ 'Экан': ('b2b-vulnerability-scanner-ru', 4, 'typo'),
+ 'канер': ('b2b-vulnerability-scanner-ru', 2, 'typo'),
+ 'п': ('b2b-vulnerability-search', 7, 'alias'),
+ 'по': ('b2b-vulnerability-search', 2, 'alias'),
+ 'ре': ('b2b-backup', 1, 'alias'),
+ 'ск': ('b2b-vulnerability-scanner-ru', 2, 'alias'),
+ 'скла': ('b2b-vulnerability-scanner-ru', 2, 'typo'),
+ 'стан': ('b2b-vulnerability-scanner-ru', 2, 'typo')}
+
+B2B_PRODUCT_ADDITIONS = {
+    "V": (3, "group:46421", "519523"),
+    "РЕ": (1, "group:158326", "246022"),
+    "Ре": (1, "group:158326", "246022"),
+    "ре": (1, "group:158326", "246022"),
+}
+
+# The broader backup alias is visited before the old vendor-scoped alias.
+# These twelve cards change only their evidence; identity, SKU and price stay exact.
+B2B_PROVENANCE_UPDATES = {
+    "РЕ": ("group:173614", "group:173615", "group:442025", "group:444870"),
+    "Ре": ("group:173614", "group:173615", "group:442025", "group:444870"),
+    "ре": ("group:173614", "group:173615", "group:442025", "group:444870"),
+}
+
+
 @pytest.fixture(scope="module")
 def catalogue():
     return parse_feed(ROOT / "tests/fixtures/feed_sample.xml")
@@ -136,11 +190,14 @@ def test_a2_fixture_query_and_product_groups_match_pre_leaf_main(catalogue, pre_
         row["source"]: row for row in load_knowledge(ROOT / "knowledge")
         if row["type"] == "alias" and row["target"] == "category:routers"
     }
+    b2b_aliases = {row["id"]: row for row in load_knowledge(ROOT / "knowledge")
+                   if row["id"] in {value[0] for value in B2B_ADDITIONS.values()}}
     queries = fixture_inputs(catalogue)
     assert len(queries) == 5464
     assert len(pre_leaf_outputs) == 2395
     assert set(pre_leaf_outputs) <= set(queries)
     protected = 0
+    b2b_inputs = 0
     for query in queries:
         if query not in pre_leaf_outputs:
             continue
@@ -166,6 +223,34 @@ def test_a2_fixture_query_and_product_groups_match_pre_leaf_main(catalogue, pre_
                     "explanation": "Алиас", "mechanism": "alias",
                     "sources": [evidence(router_aliases["маршрутизатор"])],
                 })
+        if query in B2B_ADDITIONS:
+            row_id, position, mechanism = B2B_ADDITIONS[query]
+            row = b2b_aliases[row_id]
+            explanation = "Алиас" if mechanism == "alias" else "Исправлена опечатка"
+            expected_queries.insert(position, {
+                "query": row["source"], "explanation": explanation, "mechanism": mechanism,
+                "sources": [evidence(row)],
+            })
+            expected_queries = expected_queries[:8]
+            if query in B2B_PRODUCT_ADDITIONS:
+                position, key, sku = B2B_PRODUCT_ADDITIONS[query]
+                product = products_by_key[key]
+                variant = next(v for v in product.variants if v.sku == sku)
+                assert key in row.get("product_keys", []) or (
+                    row.get("category_id") in product.category_ids
+                )
+                expected_products.insert(position, {
+                    "product_key": key, "name": product.name, "price": variant.price,
+                    "url": variant.url, "picture": variant.picture or product.picture,
+                    "explanation": explanation, "mechanism": mechanism,
+                    "sources": [evidence(row)],
+                })
+            for key in B2B_PROVENANCE_UPDATES.get(query, ()):
+                card = next(c for c in expected_products if c["product_key"] == key)
+                assert row_id == "b2b-backup"
+                assert card["sources"][0]["to"] == "category:cyber-backup"
+                card["sources"] = [evidence(row)]
+            b2b_inputs += 1
         assert after["queries"] == expected_queries, (query, "queries", before, after)
         # The snapshot predates exact price labels. Preserve every other field,
         # including the numeric price and selected SKU URL, without rewriting it.
@@ -187,6 +272,9 @@ def test_a2_fixture_query_and_product_groups_match_pre_leaf_main(catalogue, pre_
                 expected_label = f"{decimal_price_text(card['price'])} {suffix}"
             assert card["price_label"] == expected_label, (query, card, expected_label)
     assert protected == 2395
+    assert b2b_inputs == len(B2B_ADDITIONS) == 34
+    assert len(B2B_PRODUCT_ADDITIONS) == 4
+    assert sum(map(len, B2B_PROVENANCE_UPDATES.values())) == 12
 
 
 def test_priced_categories_and_exact_scope_order_with_own_inputs(tmp_path):

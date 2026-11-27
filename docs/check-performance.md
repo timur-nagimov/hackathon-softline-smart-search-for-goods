@@ -405,3 +405,442 @@ long ones.
 1.65s call     tests/test_audit_report_oracle.py::test_a1_a2_comparison_cli_valid_and_rehashed_denominator_error_preserve_inputs
 1.62s call     tests/test_index_failure_isolation.py::test_a1_a2_cli_rejects_novel_corruption_and_recovers[category_cycle-Category cycle at]
 ```
+
+# T-1628: build each module's shared fixtures once
+
+The hub check of T-1419 (S-1546) hit the 600 s limit, and local full runs took
+570-622 s for about 8,300 tests. The target is a full check of at most 400 s with
+three workers that still runs every test. This section profiles the check, changes
+only scheduling, fixture scope and one stub, and measures main against the branch
+on the same runner.
+
+## Runner and method
+
+All runs used runner R-1001 (attempt T-1628-e2-a4; per the owner, R-1001 is the
+project's only runner). It has macOS 26.6.2 arm64, 12 CPUs, 36 GiB RAM, Python
+3.15.0, pytest 9.2.0 and xdist 3.8.0. Other agents shared the runner, and its
+1-minute load average ranged from 7 to 65 during this work.
+
+Each run executes the unmodified acceptance command, `bash scripts/check.sh`
+(Ruff, then `pytest -p xdist -n 3 --dist loadgroup --durations=40`). A git-ignored
+Python wrapper records the following:
+
+- wall time on a monotonic clock;
+- whole-tree CPU from `getrusage(RUSAGE_CHILDREN)`: user plus system time of every
+  waited-for descendant, which covers the controller, workers, the background
+  archive verifier and CLI children;
+- the peak RSS of the largest single process, not a sum;
+- the load average before and after.
+
+`/usr/bin/time -l` is unavailable in the sandbox because its `sysctl` call is
+denied.
+
+"Before" checks out main `2d09da8`'s versions of the five test files this branch
+changes into the same checkout and virtual environment. "After" is the branch
+`6f9747ef` with main `2d09da8` merged. `src/`, data and every other file are
+identical in both. The runs alternated before, after, before, after, so that load
+drift affects both sides.
+
+| Run | Order | Passed | Wall | Pytest | Tree CPU, user + sys | Largest RSS | Load, 1 min before → after |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Before (main files) | 1 | 8,667 | 392.85 s | 391.92 s | 927.8 + 69.0 = 996.8 s | 2,918 MiB | 20.6 → 19.2 |
+| After (branch) | 2 | 8,669 | 230.31 s | 229.58 s | 669.4 + 45.2 = 714.6 s | 2,851 MiB | 10.4 → 9.3 |
+| Before (main files) | 3 | 8,667 | 351.42 s | 350.60 s | 866.1 + 61.7 = 927.8 s | 2,878 MiB | 7.7 → 36.1 |
+| After (branch) | 4 | 8,669 | 402.04 s | 401.07 s | 868.5 + 65.8 = 934.3 s | 2,598 MiB | 29.2 → 31.6 |
+
+Every run exited 0, and every collected test passed; none was skipped or
+deselected. The means are 372.1 s wall and 962.3 CPU seconds before, and
+316.2 s and 824.5 CPU seconds after: 15% less wall time and 14% less CPU.
+
+Treat the individual pairs with care. Run 2 ran at half run 1's load, and run 4
+ran at a higher load than run 3, so the pairs show -41% and +14%. On this Apple
+Silicon runner even CPU seconds rise under load, because work moves to efficiency
+cores and contends for caches. With the same code (the branch before module
+grouping), two full profiling runs took 316 s at load 43 → 15 and 462 s at load
+about 33. Main `8979b5a` took 563-699 s on this runner at loads of 35-80. The
+load-independent evidence for the change is the count of fixture builds below.
+The acceptance runs near the end of this section are the branch's final checks.
+
+## Where the time went
+
+A measurement-only pytest plugin (`-p`, git-ignored, not part of the check)
+recorded the following for each test: wall time, the process's own CPU,
+waited-for subprocess CPU, GC pauses (`gc.callbacks`), and the time inside shared
+helpers. It ran a full distributed run of the branch before module grouping (load
+about 33, 462 s). Across the three workers it measured:
+
+| Cost | Calls | Worker seconds |
+| --- | ---: | ---: |
+| Test phases (wall) | 8,667 tests | 1,352.0 |
+| `rank.search` | 4,055 | 135.7 |
+| `feed.parse_feed` | 459 | 109.4 |
+| `build.build_index` | 174 | 77.9 |
+| `heap.settle_long_lived` (full collection + freeze per app lifespan) | 350 | 73.8 |
+| All GC pauses (including those settles) | | 176.7 |
+| CPU of subprocesses (CLI tests) | | 237.6 |
+| `setup` phases (`--durations=0`) | | 246.1 |
+
+Most expensive setup repeated once per worker. `RetainedArchiveScheduling._split_scope`
+returned each node ID as its own unit, so a module's tests were spread over all
+three workers. Each worker that ran one of them built the module's module-scoped
+catalogue, index or app fixtures again, which counted as about three builds per
+module. Workers were balanced within 2 s, so the scheduler did not leave capacity
+unused. Its distribution itself multiplied the setup work.
+
+Interpreter start-up was not the problem. Importing `search.bench` takes 74 ms and
+`search.api` 223 ms. The CLI tests' subprocess time is their real work at their
+real entry point, so those tests were left as they are.
+
+## Changes
+
+1. **One unit per module with shared setup.** `SHARED_SETUP_MODULES` in
+   `tests/conftest.py` lists 33 modules. For each one, the profile measured
+   about a second or more of module-scoped setup repeated once per worker.
+   `_split_scope` maps their tests to the module path, so each module runs on
+   one worker and builds its fixtures once. The archive tests stay in
+   `retained_archive`, and other modules keep one unit per test. xdist sorts
+   units by size, so these modules are handed out first. A unit ranks by the best
+   `LONG_RUNNING_TESTS` entry among its tests, so a module holding a measured
+   long test still starts first. Node IDs, collection and the order of tests
+   inside a module are unchanged. Running a module's tests consecutively in one
+   process is plain pytest's behaviour.
+   With grouping alone, at load about 25 (319 s), `build_index` fell from 174
+   calls (77.9 worker seconds) to 149 calls (33.7 s). `parse_feed` fell from
+   459 calls (109.4 s) to 422 calls (62.6 s). Setup phases fell from 246.1 s to
+   124.3 s, and settles from 350 to 332.
+2. **Two per-test feed parses.** `tests/test_business_agent_routes.py` (25 tests)
+   and `tests/test_analytics_readability.py` (31 tests) parsed
+   `feed_sample.xml` in function-scoped fixtures, which cost 14.5 and 11.8 worker
+   seconds of setup. Each module now parses once and pickles the result, and every
+   test unpickles its own objects (26 ms against 157 ms CPU for a parse). A copy
+   equals a fresh parse field by field (all 348 products, `to_dict` and `vars`),
+   and no two tests share an object. The analytics fixture writes the same
+   `products.json` text as before.
+3. **One curl stub per module** in `tests/test_independent_fetch_publication.py`.
+   On this macOS runner, the first execution of each newly written executable
+   costs 0.7-3 s. Writing the stub once per module took the file from 12-32 worker
+   seconds to about 2 s (attempt a1).
+4. **Tried and dropped.**
+   - Raising the young-generation GC threshold to 20,000 cut GC time on a serial
+     sample from 19.1 s to 6.3 s. It fails
+     `test_heap_settle.py::test_a3_two_lifespans_free_app_and_snapshot_in_a_subprocess`
+     (T-1603), which requires a child's default threshold to equal the worker's.
+   - Clearing FastAPI's per-endpoint `lru_cache`s after each test mattered while
+     endpoints closed over their app. T-1603 now reaches state through
+     `request.app`, and a serial A/B on 389 app-heavy tests gave 60.9 s with the
+     hook and 57.6 s without it.
+
+New controls in `tests/test_check_parallelism.py` cover the following: a listed
+module becomes one unit, a module unit holding a measured long test starts
+first, unlisted modules stay one unit per test, every listed path exists, and
+the archive tests never join a module unit. Before these were added,
+the existing scheduler controls passed unchanged with grouping in place.
+
+## Integrity review (A2)
+
+`git diff origin/main -- tests` changes five files:
+
+- `tests/conftest.py`: `SHARED_SETUP_MODULES`, `_split_scope` and the unit ranking.
+- `tests/test_independent_fetch_publication.py`: module-scoped curl stub.
+- `tests/test_business_agent_routes.py`, `tests/test_analytics_readability.py`:
+  fixture scope only (module parse, per-test copy); test bodies are unchanged.
+- `tests/test_check_parallelism.py`: two added tests; existing tests unchanged.
+
+No test function is removed or renamed, and no skip, xfail, slow-only marker or
+deselection is added. No parametrisation is reduced. The `2d09da8` row comes from
+the runs' pass counts, with nothing skipped. The `f92f109b` row comes from
+`pytest --collect-only -q`, with main's five files checked out and then restored.
+
+| Tree | Main's test files | Branch's test files |
+| --- | ---: | ---: |
+| Main `2d09da8` (runs 1-4) | 8,667 | 8,669 |
+| Main `f92f109b` (acceptance runs) | 9,279 | 9,281 |
+
+The only difference is the two new controls. Each run's pass count equals its
+collection. `src/`, `data/eval/` and the retained archive bytes are unchanged.
+
+## Remaining costs (not changed here)
+
+- `/search` on the fixture catalogue returns 2.7 MB of JSON for AnyDesk queries.
+  FastAPI's `jsonable_encoder` takes about 75 of the 125 ms per request
+  (`src/search/api.py`, product code).
+- `settle_long_lived` runs `gc.collect()` over the whole worker heap for every
+  app lifespan: 332-350 lifespans and 51-74 worker seconds per run.
+- About 420 remaining `parse_feed` calls in other modules' function- or
+  module-scoped fixtures. A shared per-worker parse with a per-test copy would
+  replace most of them.
+- The archive group: the background verifier uses 120-190 CPU seconds alongside
+  the workers, and the historical-hash test takes 49-72 s.
+- Real-time waits: the deadline tests in `test_agent_llm.py` and `test_agent_loop.py`
+  wait 3-4 s each by design.
+
+## Acceptance runs (branch with main `f92f109b` merged)
+
+These runs used the same runner and wrapper, with the unmodified
+`bash scripts/check.sh` and a clean tracked tree.
+
+| Commit | Passed | Wall | Pytest | Tree CPU, user + sys | Largest RSS | Load, 1 min before → after |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `04630be3` | 9,281 | 518.60 s | 517.71 s | 1,100.5 + 75.9 = 1,176.4 s | 2,593 MiB | 31.8 → 20.6 (peaks of 38) |
+| `a918ddca` (last full check) | 9,281 | 586.73 s | 585.31 s | 1,111.3 + 74.5 = 1,185.8 s | 2,672 MiB | 19.4 → 41.6 (45 near the end) |
+
+Both runs exited 0, with Ruff clean and every collected test passing. In the
+first run, the 40 slowest phases are the same tests as in run 2, each about twice
+as slow: the archive hash test took 93.8 s against 48.7 s, and the ranking-corpus
+test 77.2 s against 25.2 s. That run measured load on the shared runner, not new
+expensive tests. Main grew from 8,667 to 9,279 tests between runs 1-4 and this
+merge. After the last full check, the branch changed only this file and merged
+main `ec8a5a79` (T-1515: `src/search/rank.py` and its own tests). After that
+merge, Ruff passed, and 311 focused tests passed through the distributed
+scheduler: the five changed test files, T-1515's tests and several listed
+modules.
+
+**Outcome against the 400 s target.** On this runner, the branch's full check is
+within 400 s at moderate load: run 2 took 230 s at load about 10. At loads of
+about 30-45 it took 402-587 s (run 4 and both acceptance runs), which is close
+to the hub's 600 s limit. The changes here remove repeated fixture work and
+average 14% less CPU across the paired runs. That does not make the check safe
+under heavy load, which is still the dominant factor. The remaining costs listed
+above are the next candidates. The largest are the per-lifespan full GC collection
+in `settle_long_lived` and the 2.7 MB fixture responses, both in `src/`.
+
+The accepted hub bound was amended to **480 s**. Submission S-1608, head
+`7146fd89`, passed the hub check in **451 s**, as confirmed by review T-1667
+(agflow #6641). The hub load was not recorded. This submitted-head result is
+separate from the revision- and load-labelled local measurements above; it does
+not establish a controlled wall-time improvement or a 400 s heavy-load bound.
+
+### Before: 40 slowest test phases (run 1, main files)
+
+```text
+71.56s call     tests/test_evidence_gzip_portability.py::test_original_complete_pair_retains_exact_historical_hashes
+59.88s call     tests/test_ranking_properties.py::test_all_corpus_and_seeded_random_queries_have_four_honest_cards
+20.33s setup    tests/test_negation_punctuation_retention.py::test_a1_complete_retained_official_evaluations_and_source_controls
+17.25s call     tests/test_optical_range_review_retention.py::test_a1_offline_export_replays_all_corrected_bodies_and_official_metrics
+17.21s call     tests/test_optical_evidence_retention.py::test_original_capture_is_complete_and_byte_exact
+16.50s call     tests/test_genuine_site_evidence.py::test_committed_archive_restores_original_pages_and_real_parser
+10.66s call     tests/test_eval.py::test_real_fixture_cli_twice_with_route_timings_and_report_roundtrip
+10.55s call     tests/test_suggest_category_ranking.py::test_a2_fixture_query_and_product_groups_match_pre_leaf_main
+9.47s call     tests/test_bench_provenance.py::test_a2_isolated_semantic_dependency_changes
+5.62s call     tests/test_deployed_api_root_audit.py::test_a1_external_api_assets_and_sourced_aliases_match_checkout_control
+5.12s call     tests/test_install_node_requirement.py::test_install_succeeds_with_node_and_openssl
+5.03s call     tests/test_deployed_api_root_audit.py::test_a2_same_root_fixture_fallback_is_labelled_and_smoke_exits
+4.40s call     tests/test_capacity_evidence.py::test_a1_genuine_sample_capacity_ranges_preserve_all_previous_verdicts
+4.06s call     tests/test_agent_loop.py::test_a2_provider_sleeping_past_the_budget_still_returns_in_time[slow1]
+3.93s call     tests/test_export_quantity_conditions.py::test_a1_genuine_cli_quantity_terms_and_complete_payload
+3.88s setup    tests/test_fast_catalogue_load.py::test_a1_load_products_is_twice_as_fast_as_public_from_dict_at_catalogue_scale
+3.53s call     tests/test_recommend_alternative_terms.py::test_a3_review_pair_reconstructs_both_complete_artifacts
+3.47s call     tests/test_agent_loop.py::test_a2_provider_sleeping_past_the_budget_still_returns_in_time[slow0]
+3.27s call     tests/test_audit_report_oracle.py::test_a1_a2_comparison_cli_valid_and_rehashed_denominator_error_preserve_inputs
+3.22s call     tests/test_documentation.py::test_pitch_queries_through_real_http
+3.21s call     tests/test_bench_provenance.py::test_a2_json_only_and_absent_optional_knowledge
+3.15s call     tests/test_agent_loop.py::test_cached_answers_are_counted_once_and_cost_nothing
+3.12s call     tests/test_heap_settle.py::test_a3_probe_detects_frozen_or_cached_retention
+3.12s call     tests/test_agent_llm.py::test_overdue_streams_release_the_whole_http_budget[False]
+3.11s call     tests/test_agent_llm.py::test_overdue_streams_release_the_whole_http_budget[True]
+3.09s call     tests/test_build.py::test_a3_failed_first_publication_can_be_retried
+3.03s call     tests/test_bench_provenance.py::test_a1_built_fixture_cli_hashes_and_samples
+3.02s setup    tests/test_api_concurrent_isolation.py::test_a1_overlapping_searches_retain_serial_identity_and_sku[version-year]
+3.01s call     tests/test_agent_llm.py::test_stalled_dns_obeys_public_deadline[True]
+3.01s call     tests/test_agent_llm.py::test_stalled_dns_obeys_public_deadline[False]
+2.94s call     tests/test_recommend_observation_dates.py::test_real_search_preserves_catalogue_observations[Adobe Acrobat Standard-group:437]
+2.92s setup    tests/test_api_concurrent_isolation.py::test_a1_overlapping_searches_retain_serial_identity_and_sku[edition-term]
+2.85s call     tests/test_deployed_api_root_audit.py::test_a2_missing_asset_returns_404_without_cwd_substitution[index.html-/]
+2.78s call     tests/test_deployed_api_root_audit.py::test_a2_missing_asset_returns_404_without_cwd_substitution[app.js-/app.js]
+2.78s setup    tests/test_api_concurrent_isolation.py::test_a1_overlapping_searches_retain_serial_identity_and_sku[absent-plan]
+2.73s call     tests/test_deployed_api_root_audit.py::test_a2_missing_asset_returns_404_without_cwd_substitution[style.css-/style.css]
+2.72s setup    tests/test_family_diversity_audit.py::test_a1_sixteen_actual_top4_responses_join_original_xml
+2.69s call     tests/test_export_session.py::test_a2_bad_sqlite_and_mismatched_catalogue_fail
+2.67s setup    tests/test_family_diversity_audit.py::test_a1_laptop_distinctness_has_explicit_source_series
+2.63s call     tests/test_suggest_categories.py::test_a2_fixture_benchmark_rejects_one_slow_query
+```
+
+### After: 40 slowest test phases (run 2, branch)
+
+```text
+48.74s call     tests/test_evidence_gzip_portability.py::test_original_complete_pair_retains_exact_historical_hashes
+25.20s call     tests/test_ranking_properties.py::test_all_corpus_and_seeded_random_queries_have_four_honest_cards
+9.36s setup    tests/test_negation_punctuation_retention.py::test_a1_complete_retained_official_evaluations_and_source_controls
+8.10s call     tests/test_optical_range_review_retention.py::test_a1_offline_export_replays_all_corrected_bodies_and_official_metrics
+8.05s call     tests/test_optical_evidence_retention.py::test_original_capture_is_complete_and_byte_exact
+7.47s call     tests/test_suggest_category_ranking.py::test_a2_fixture_query_and_product_groups_match_pre_leaf_main
+6.98s call     tests/test_genuine_site_evidence.py::test_committed_archive_restores_original_pages_and_real_parser
+5.73s call     tests/test_eval.py::test_real_fixture_cli_twice_with_route_timings_and_report_roundtrip
+4.96s call     tests/test_install_node_requirement.py::test_install_succeeds_with_node_and_openssl
+4.49s call     tests/test_deployed_api_root_audit.py::test_a1_external_api_assets_and_sourced_aliases_match_checkout_control
+4.32s call     tests/test_bench_provenance.py::test_a2_isolated_semantic_dependency_changes
+4.30s call     tests/test_deployed_api_root_audit.py::test_a2_same_root_fixture_fallback_is_labelled_and_smoke_exits
+3.49s call     tests/test_agent_loop.py::test_a2_provider_sleeping_past_the_budget_still_returns_in_time[slow1]
+3.34s call     tests/test_agent_loop.py::test_a2_provider_sleeping_past_the_budget_still_returns_in_time[slow0]
+3.12s call     tests/test_agent_llm.py::test_overdue_streams_release_the_whole_http_budget[True]
+3.10s call     tests/test_agent_llm.py::test_overdue_streams_release_the_whole_http_budget[False]
+3.01s call     tests/test_agent_llm.py::test_stalled_dns_obeys_public_deadline[True]
+3.01s call     tests/test_agent_llm.py::test_stalled_dns_obeys_public_deadline[False]
+2.64s call     tests/test_recommend_alternative_terms.py::test_a3_review_pair_reconstructs_both_complete_artifacts
+2.53s call     tests/test_suggest_categories.py::test_a2_fixture_benchmark_rejects_one_slow_query
+2.51s call     tests/test_skeleton.py::test_check_script_detects_failures_in_temporary_project[def test_probe():\n    assert 3 * 7 == 21\n-0-1 passed]
+2.39s call     tests/test_export_quantity_conditions.py::test_a1_genuine_cli_quantity_terms_and_complete_payload
+2.33s setup    tests/test_fast_catalogue_load.py::test_a1_load_products_is_twice_as_fast_as_public_from_dict_at_catalogue_scale
+2.32s call     tests/test_deployed_api_root_audit.py::test_a2_missing_asset_returns_404_without_cwd_substitution[app.js-/app.js]
+2.31s call     tests/test_deployed_api_root_audit.py::test_a2_missing_asset_returns_404_without_cwd_substitution[index.html-/]
+2.17s call     tests/test_deployed_api_root_audit.py::test_a2_missing_asset_returns_404_without_cwd_substitution[style.css-/style.css]
+2.17s call     tests/test_heap_settle.py::test_a3_probe_detects_frozen_or_cached_retention
+2.14s call     tests/test_capacity_evidence.py::test_a1_genuine_sample_capacity_ranges_preserve_all_previous_verdicts
+1.93s call     tests/test_documentation.py::test_pitch_queries_through_real_http
+1.79s setup    tests/test_family_diversity_audit.py::test_a1_sixteen_actual_top4_responses_join_original_xml
+1.78s call     tests/test_web.py::test_actual_api_and_assets_use_project_root_from_unrelated_cwd
+1.76s setup    tests/test_suggest_categories.py::test_a1_printers_http_prefix_layout_typo_and_first_letter[\u041f\u0440\u0438\u043d\u0442\u0435\u0440\u044b \u0438 \u041c\u0424]
+1.61s call     tests/test_independent_fetch_publication.py::test_a1_a2_public_fetch_preserves_inputs[partial-sigterm-143-None]
+1.51s call     tests/test_api_concurrent_isolation.py::test_a1_overlapping_searches_retain_serial_identity_and_sku[edition-term]
+1.50s call     tests/test_recommend_observation_dates.py::test_real_search_preserves_catalogue_observations[Adobe Acrobat Standard-group:437]
+1.49s call     tests/test_export_session.py::test_a2_bad_sqlite_and_mismatched_catalogue_fail
+1.48s call     tests/test_eval.py::test_route_latency_uses_real_index_lifespan_not_injected_memory_mode
+1.46s call     tests/test_project_root_boundaries.py::test_a2_explicit_index_bypasses_invalid_default_root[True-bench]
+1.46s setup    tests/test_deployed_api_root_audit.py::test_a1_external_api_assets_and_sourced_aliases_match_checkout_control
+1.44s call     tests/test_heap_settle.py::test_a3_two_lifespans_free_app_and_snapshot_in_a_subprocess
+```
+
+# T-1713: remove the remaining measured duplicate module setup
+
+Main `654a45c` hit the R-1002 check's 600 s limit at 98%, without a reported
+assertion failure. This is accumulated check cost under contention, rather than
+evidence that T-1702's product fix must be reverted. T-1669's cancelled work
+identified additional module fixtures built on multiple workers; none of those
+groups had reached main. This change extends the existing scheduler list by
+49 measured modules, from 33 to 82. It changes no product code, existing test body,
+fixture scope, check command, archive verification or worker count.
+
+## Method and scope
+
+Measurements here are from **R-1002**, macOS 26.3.1 arm64, 12 CPUs, Python
+3.14.7, pytest 9.2.0 and xdist 3.8.0. They are separate from T-1669's R-1001
+history and the older measurements above.
+
+A full baseline had collected 9,684 tests when the owner's load-control rule
+(agflow #6981) arrived. It was interrupted with exit 130 at about 18%; it is
+neither timing nor acceptance evidence. Following that rule, subsequent local
+comparisons run only the 49 affected modules; the sole final full check is
+reserved for the completed branch immediately before submission.
+
+The focused command is `bash scripts/check.sh --durations=0 -p check_profile`
+followed by the 49 paths named in the table below. The measurement-only plugin
+lives outside the tracked tree, under `.git/t1713/`. For the before run it
+restores main `654a45c`'s 33-path `SHARED_SETUP_MODULES` through pytest's plugin
+configuration hook, without editing repository files. For the after run it
+leaves the branch's scheduler untouched. Both runs collect the same 2,479
+tests. Around each module fixture setup it records bound references to
+`time.process_time` and `time.monotonic`, its module, fixture name and worker.
+Thus fixture CPU excludes waited-for subprocess CPU and teardown. The wrapper
+records wall time, whole-tree user/system CPU via `RUSAGE_CHILDREN`, largest
+single-process RSS, and five-second load samples.
+
+The added integration regression in `tests/test_check_parallelism.py` invokes
+the real `bash scripts/check.sh` in a temporary project, with all 49 module
+paths and 200 synthetic cases. Exclusive file creation detects duplicate
+fixture setup or duplicate cases; exact filename sets detect omissions. It
+checks both values of a parametrized module fixture, one worker per module,
+and use of all three workers. The pre-existing scheduler controls remain intact.
+
+## Focused results
+
+Both runs passed all **2,479 tests**, with no skips or deselections. Mean load
+was similar, 22.99 before and 23.50 after. Total tree CPU fell **13.2%**, from
+431.94 to 375.06 s; wall time fell only **2.3%**, from 225.56 to 220.42 s.
+Whole-module scheduling can leave a longer final unit in this focused subset,
+so the CPU reduction is the stronger result. These are not full-suite timings
+or a guarantee against arbitrary runner contention.
+
+| Run | Wall | Tree CPU, user + system | Largest process RSS | Load start → end; mean [min, max] |
+| --- | ---: | ---: | ---: | --- |
+| Main scheduler, 33 groups | 225.56 s | 410.87 + 21.08 = 431.94 s | 491.5 MiB | 22.04 → 22.51; 22.99 [19.69, 27.20] |
+| Branch scheduler, 82 groups | 220.42 s | 355.72 + 19.33 = 375.06 s | 556.3 MiB | 20.96 → 25.88; 23.50 [20.53, 28.28] |
+
+Across the affected modules, module fixture builds fell **188 → 64**, and their
+setup CPU fell **68.98 → 23.86 s** (45.12 s saved). A build counts one fixture
+instance, including each parameter value; modules with multiple fixtures still
+have multiple builds. Each after-run fixture instance runs on one worker.
+The table records the measured saving for every newly grouped module; small
+CPU deltas include load and GC noise, while build counts establish reuse.
+
+| Module (`tests/test_…py`) | Fixture builds before → after | Setup CPU before → after | CPU saved |
+| --- | ---: | ---: | ---: |
+| agent_absent_product_alternatives | 6 → 2 | 0.61 → 0.26 s | 0.35 s |
+| agent_absent_product_server_regression | 3 → 1 | 0.81 → 0.20 s | 0.62 s |
+| agent_bundle | 3 → 1 | 0.70 → 0.16 s | 0.53 s |
+| agent_clarify | 3 → 1 | 0.81 → 0.24 s | 0.57 s |
+| agent_evaluate | 6 → 2 | 1.67 → 0.61 s | 1.06 s |
+| agent_parse | 3 → 1 | 0.76 → 0.28 s | 0.47 s |
+| agent_parse_cache_identity | 3 → 1 | 0.67 → 0.26 s | 0.41 s |
+| agent_parse_prompt | 3 → 1 | 0.73 → 0.27 s | 0.46 s |
+| agent_parse_rules_intent | 3 → 1 | 1.04 → 0.32 s | 0.73 s |
+| agent_profiles | 3 → 1 | 0.73 → 0.26 s | 0.46 s |
+| agent_routes | 3 → 1 | 0.81 → 0.23 s | 0.58 s |
+| agent_tools | 3 → 1 | 0.65 → 0.19 s | 0.46 s |
+| agent_verify | 6 → 2 | 0.76 → 0.24 s | 0.52 s |
+| agent_verify_kind | 3 → 1 | 0.95 → 0.28 s | 0.66 s |
+| analytics_readability | 3 → 1 | 1.48 → 0.60 s | 0.89 s |
+| api_concurrent_isolation | 3 → 1 | 2.72 → 1.04 s | 1.68 s |
+| api_corrupt_fts_startup | 3 → 1 | 0.37 → 0.12 s | 0.24 s |
+| api_site_default | 3 → 1 | 2.22 → 0.61 s | 1.61 s |
+| audit_request_values | 3 → 1 | 1.70 → 0.40 s | 1.30 s |
+| b2b_category_intents | 9 → 3 | 6.76 → 2.24 s | 4.52 s |
+| base_software_sku_selection | 3 → 1 | 2.75 → 0.80 s | 1.96 s |
+| bundle_declined_roles | 3 → 1 | 0.55 → 0.28 s | 0.27 s |
+| business_agent_routes | 3 → 1 | 1.40 → 0.30 s | 1.10 s |
+| context | 3 → 1 | 0.96 → 0.37 s | 0.60 s |
+| event_lf_framing | 3 → 1 | 0.85 → 0.30 s | 0.55 s |
+| events | 3 → 1 | 0.73 → 0.66 s | 0.07 s |
+| exact_sku_lookup | 3 → 1 | 0.68 → 0.23 s | 0.45 s |
+| export_session | 3 → 1 | 1.81 → 0.63 s | 1.19 s |
+| hardware_family_diversity | 3 → 1 | 3.16 → 1.03 s | 2.13 s |
+| identity_permutation_boundaries | 3 → 1 | 0.52 → 0.29 s | 0.23 s |
+| known_query_regressions | 12 → 4 | 6.22 → 2.19 s | 4.04 s |
+| model_boundary_audit | 3 → 1 | 0.68 → 0.24 s | 0.44 s |
+| office_application_year_identity | 6 → 2 | 1.66 → 0.38 s | 1.29 s |
+| price_availability_priority_audit | 6 → 2 | 0.76 → 0.21 s | 0.54 s |
+| qualified_brand_typo | 3 → 1 | 0.74 → 0.33 s | 0.41 s |
+| replay_name_sample | 3 → 1 | 1.82 → 0.56 s | 1.25 s |
+| router_intent | 8 → 3 | 3.57 → 1.43 s | 2.14 s |
+| sku_constraint_audit | 4 → 2 | 0.55 → 0.31 s | 0.24 s |
+| suggest | 2 → 1 | 0.51 → 0.34 s | 0.17 s |
+| suggest_generic_scope | 6 → 2 | 3.81 → 1.35 s | 2.46 s |
+| suggest_plan_identity | 3 → 1 | 0.55 → 0.29 s | 0.26 s |
+| transliterated_product_specificity | 6 → 2 | 0.86 → 0.28 s | 0.59 s |
+| understand_layout_punctuation | 3 → 1 | 0.67 → 0.29 s | 0.38 s |
+| understand_named_server_products | 3 → 1 | 0.93 → 0.17 s | 0.76 s |
+| understand_plan_identity | 3 → 1 | 0.87 → 0.28 s | 0.59 s |
+| understand_switch_identity | 3 → 1 | 1.17 → 0.23 s | 0.95 s |
+| unresolved_negative_identity | 3 → 1 | 2.06 → 0.66 s | 1.40 s |
+| variant_discount_selection | 3 → 1 | 0.61 → 0.29 s | 0.32 s |
+| web | 3 → 1 | 0.56 → 0.33 s | 0.23 s |
+
+`uv run --offline --no-sync pytest -q -n 0 tests/test_check_parallelism.py`
+passed **10 tests in 5.54 s**, including the 200-case integration control. An
+AST comparison against main confirms all 16 existing functions/classes and
+their decorators in that file are identical; only one test was added. No test
+function, parameter or assertion was removed, and no skip, xfail or slow-only
+marker was added. The focused before/after pass counts are identical.
+
+## Final full check and test integrity
+
+With origin/main `654a45c` merged, the single final, uninstrumented
+`bash scripts/check.sh` at head `747fb57` exited **0**: Ruff passed and
+**9,685 tests passed**, with three warnings, in **478.09 s pytest time**
+(**479.04 s total wall time**). This is 120.96 s below R-1002's 600 s limit.
+Whole-tree CPU was 1,235.77 user + 88.50 system = **1,324.27 s**; largest
+single-process RSS was **2,649.7 MiB**. Load was 12.53 → 13.70, mean 16.28,
+range 12.53–23.15. This demonstrates a passing full run at the recorded load,
+not an arbitrary heavy-load guarantee. No second full check was started after
+the owner's one-check rule. After this run, only this documentation was updated.
+
+| Check scope | Main | Branch | Difference |
+| --- | ---: | ---: | --- |
+| Full collection at `654a45c` | 9,684 collected before interruption | 9,685 passed in final run | One added scheduler integration test |
+| Identical affected modules | 2,479 passed | 2,479 passed | None |
+
+The final diff against the merged main touches only `tests/conftest.py`
+(49 additions to the measured module list and its comment),
+`tests/test_check_parallelism.py` (one added test and its module list), and this
+document. Existing assertions, parametrization, fixture implementations, archive
+bytes and product code are unchanged. The complete check executed every
+collected test; none was skipped, deselected, xfailed or removed.

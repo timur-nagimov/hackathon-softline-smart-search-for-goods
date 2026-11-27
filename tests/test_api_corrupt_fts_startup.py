@@ -204,9 +204,14 @@ def test_a2_readonly_escaped_path_validates_once_and_serves(copied_index, monkey
     connections = []
     handles = []
     closed = []
+    issued = []
     connect = sqlite3.connect
 
     class ObservedConnection(sqlite3.Connection):
+        def execute(self, sql, parameters=()):
+            issued.append(sql)
+            return super().execute(sql, parameters)
+
         def close(self):
             super().close()
             closed.append(self)
@@ -231,11 +236,10 @@ def test_a2_readonly_escaped_path_validates_once_and_serves(copied_index, monkey
                 ((copied_index / "search.sqlite3").as_uri() + "?mode=ro",), {"uri": True}
             )
             assert handles[0] in closed
-            startup_queries = [sql for sql in statements if not sql.startswith("--")]
             assert all(
                 sql.startswith("SELECT ") and sql.endswith(("LIMIT 0", "LIMIT 1"))
-                for sql in startup_queries
-            )
+                for sql in issued
+            ), issued
             first = observe(client)
             assert first[0]["results"][0]["score_components"]["full_text"] > 0
             for _ in range(2):

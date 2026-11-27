@@ -100,6 +100,19 @@ requests, each top-level startup SQL statement is a bounded SELECT, and only
 one sample projection/ranking query occurs across repeated HTTP requests.
 Every new control compares source hash/mode manifests before and after startup.
 
+After merging `origin/main` at `5a4b03d` in `68095fc`, focused validation passed:
+
+```bash
+uv run --offline --no-sync ruff check src/search/api.py tests/test_api_corrupt_fts_startup.py
+uv run --offline --no-sync pytest -q tests/test_api_corrupt_fts_startup.py tests/test_api.py tests/test_api_generation_pinning.py tests/test_api_concurrent_isolation.py tests/test_api_query_transport.py
+```
+
+Ruff passed; **186 tests passed in 74.93s**, with one existing Starlette/httpx
+warning. This includes all 24 startup controls and the direct API, pinning,
+concurrency and transport regressions. The connection-close observer runs in
+the SQLite-owning thread; the issued-query observer excludes SQLite's internal
+configuration reads from the application-query bound assertion.
+
 ## Original integration evidence
 
 Read the original T-1302 narrative and diagnostic evidence directly from

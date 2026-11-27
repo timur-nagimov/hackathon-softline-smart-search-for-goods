@@ -98,6 +98,10 @@ It hashes each `git ls-files -z` path, NUL and binary content SHA-256 in order.
 The immediate terminal snapshot still listed uv/pytest while termination settled;
 two subsequent independent `ps -p 84497,84502,84508,84509` checks returned no
 rows (exit 1), confirming cleanup. No server or monitor remains running.
+At `2026-11-27T01:01:55.734361Z`, a further full numeric process snapshot
+found no sampled job/guard PID, descendant or member of check process group
+84502. `cleanup-final.json` retains the complete sampled PID list and empty
+remaining-process list.
 
 Ignored records under `data/baseline-public-error-check/`:
 
@@ -111,6 +115,7 @@ Ignored records under `data/baseline-public-error-check/`:
 | `result.json` | 581 | `0adcd3ad093bfd8443fcadad13e5d9513a5d4393d2af92c56e0272609707c970` |
 | `inputs-before.json` / `inputs-after.json` | 237277 each | `023cd567a2dc14cec7664d370fc467ceb6d03374bc30f94fca6830f1cb2c272c` |
 | `cleanup.txt` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `cleanup-final.json` | 1135 | `beff5124a83073843b471a68beee367a5391e78f7951ce7b07c5d6bf0c1fa919` |
 
 A1 and A2 retain the prior 138-case focused evidence and the 17 passing owned
 cases in this attempt. Required full-check completion is **not verified**.

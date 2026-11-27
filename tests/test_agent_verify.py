@@ -17,8 +17,13 @@ def candidate(key, title, vendor="Vendor", **extra):
 
 
 @pytest.fixture(scope="module")
-def tools():
-    return CatalogTools(parse_feed(Path(__file__).parent / "fixtures/feed_sample.xml"))
+def products():
+    return parse_feed(Path(__file__).parent / "fixtures/feed_sample.xml")
+
+
+@pytest.fixture(scope="module")
+def tools(products):
+    return CatalogTools(products)
 
 
 class Judge:
@@ -195,6 +200,61 @@ def test_a1_known_sku_suffixes_are_removed_without_erasing_model_numbers():
     assert [(r.product_key, r.reason_code) for r in rejected] == [("2", "duplicate_family")]
 
 
+def test_a1_real_inferit_slash_configurations_collapse_to_one_model(tools):
+    # Review T-1516: R1G3D32/2x4314/2x16GB/... and R1G3D32/4314/1x16GB/... are one model.
+    items = tools.search_catalog("INFERIT RS108", limit=4)
+    first, second = "ifs-00886-542031", "ifs-00888-542032"
+    assert [first in items[0]["product_key"], second in items[1]["product_key"]] == [True, True]
+    record = TaskRecord("INFERIT RS108", "product", family="INFERIT RS108")
+    cards, rejected = verify(record, items)
+    assert [(c.title.split("/")[0], c.role) for c in cards] == [
+        ("Сервер INFERIT RS108 R1G3D32", "exact"),
+        ("Сервер INFERIT RS108 R1G2D24", "exact"),
+        ("Сервер INFERIT RS212 R1G3D32", "analog"),
+    ]
+    assert [(r.reason_code, second in r.product_key) for r in rejected] == [
+        ("duplicate_family", True)
+    ]
+
+
+def test_a1_every_real_inferit_server_keeps_its_model_code(products):
+    servers = [candidate(p.product_key, p.name, p.vendor) for p in products if "INFERIT" in p.name]
+    assert len(servers) == 7
+    cards, rejected = verify(TaskRecord("сервер INFERIT", "category"), servers, max_cards=7)
+    models = {s["title"].split("/")[0] for s in servers}
+    assert len(models) == 5
+    assert {c.title.split("/")[0] for c in cards} == models and len(cards) == 5
+    assert [r.reason_code for r in rejected] == ["duplicate_family"] * 2
+
+
+def test_a1_multiplied_configurations_collapse_but_slash_model_names_stay():
+    items = [
+        candidate("r740a", "DELL PowerEdge R740 2x16GB 2x480GB", "Dell"),
+        candidate("r740b", "DELL PowerEdge R740 2x32GB 4x960GB", "Dell"),
+        candidate("r740c", "DELL PowerEdge R740 2х Xeon 4210 1х 64ГБ", "Dell"),
+        candidate("r750", "DELL PowerEdge R750 2x16GB 2x480GB", "Dell"),
+        candidate("msl18", "HPE Storage MSL 1/8 Gen3 Tape Autoloader", "HPE"),
+        candidate("msl224", "HPE Storage MSL 2/24 Gen3 Tape Library", "HPE"),
+        candidate("lte", "3G/LTE-роутер TP-LINK TL-MR3020", "TP-LINK"),
+        candidate("5800", "Процессор AMD Ryzen 7 5800X3D BOX", "AMD"),
+        candidate("7800", "Процессор AMD Ryzen 7 7800X3D BOX", "AMD"),
+    ]
+    cards, rejected = verify(TaskRecord("оборудование", "category"), items, max_cards=9)
+    assert [c.product_key for c in cards] == [
+        "r740a",
+        "r750",
+        "msl18",
+        "msl224",
+        "lte",
+        "5800",
+        "7800",
+    ]
+    assert [(r.product_key, r.reason_code) for r in rejected] == [
+        ("r740b", "duplicate_family"),
+        ("r740c", "duplicate_family"),
+    ]
+
+
 @pytest.mark.parametrize(
     "suffix",
     [
@@ -242,6 +302,118 @@ def test_a2_negated_addon_request_still_requires_base_licence(query):
         TaskRecord(query, "product"), [candidate("1", "AnyDesk дополнительный пользователь")]
     )
     assert not cards and rejected[0].reason_code == "addon_not_base"
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "AnyDesk Standard base licence with Windows support",
+        "AnyDesk Standard licence that supports Linux",
+        "AnyDesk Standard with support for Astra Linux",
+        "AnyDesk Standard macOS support",
+        "AnyDesk Standard licence without support",
+    ],
+)
+def test_a2_platform_support_wording_is_not_a_support_service_request(query):
+    # Review T-1516: OS support describes the base product; it does not ask for a service.
+    record = TaskRecord(
+        query,
+        "product",
+        family="AnyDesk",
+        constraints=Constraints(os="Windows", license_type="new"),
+    )
+    support = candidate(
+        "support-only",
+        "AnyDesk техническая поддержка",
+        "AnyDesk",
+        checks={"os": "match", "license_type": "unknown"},
+    )
+    base = candidate("base", "AnyDesk Standard", "AnyDesk", checks={"os": "match"})
+    cards, rejected = verify(record, [support, base])
+    assert [(r.product_key, r.reason_code) for r in rejected] == [
+        ("support-only", "addon_not_base")
+    ]
+    assert [(c.product_key, c.role) for c in cards] == [("base", "exact")]
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "AnyDesk Standard с технической поддержкой",
+        "AnyDesk Standard лицензия, включая техподдержку",
+        "AnyDesk Standard including technical support",
+        "AnyDesk Standard licence, support included",
+    ],
+)
+def test_a2_support_included_in_request_does_not_permit_support_only_sku(query):
+    support = candidate("support-only", "AnyDesk техническая поддержка", "AnyDesk")
+    base = candidate("base", "AnyDesk Standard", "AnyDesk")
+    cards, rejected = verify(TaskRecord(query, "product", family="AnyDesk"), [support, base])
+    assert [(r.product_key, r.reason_code) for r in rejected] == [
+        ("support-only", "addon_not_base")
+    ]
+    assert [(c.product_key, c.role) for c in cards] == [("base", "exact")]
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "AnyDesk Standard, 1 год, с технической поддержкой",
+        "AnyDesk Standard лицензия со стандартной техподдержкой",
+        "AnyDesk Standard licence with 12 months technical support",
+        "AnyDesk Standard (support included)",
+    ],
+)
+def test_a2_base_product_with_included_support_is_not_an_addon(title):
+    record = TaskRecord("AnyDesk Standard лицензия", "product", family="AnyDesk")
+    described = candidate(
+        "d", "AnyDesk Standard", "AnyDesk", description="Техническая поддержка и продление"
+    )
+    cards, rejected = verify(record, [candidate("b", title, "AnyDesk"), described])
+    assert not rejected
+    assert [(c.product_key, c.role) for c in cards] == [("b", "exact"), ("d", "exact")]
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "AnyDesk technical support for Windows",
+        "AnyDesk support",
+        "техподдержка AnyDesk",
+        "AnyDesk техническая поддержка Windows",
+    ],
+)
+def test_a2_explicit_support_service_request_allows_support_product(query):
+    item = candidate("s", "AnyDesk техническая поддержка", "AnyDesk")
+    cards, rejected = verify(TaskRecord(query, "product", family="AnyDesk"), [item])
+    assert [c.product_key for c in cards] == ["s"] and not rejected
+
+
+def test_a2_platform_support_in_title_is_not_an_addon():
+    item = candidate("w", "GO-Global Host with Windows Server support", "GraphOn")
+    cards, rejected = verify(TaskRecord("GO-Global Host", "product"), [item])
+    assert [c.product_key for c in cards] == ["w"] and not rejected
+
+
+@pytest.mark.parametrize(
+    "query,family",
+    [
+        ("GraphOn GO-Global for Windows", "GraphOn GO-Global"),
+        ("Red Hat High Availability", "Red Hat High Availability"),
+    ],
+)
+def test_a2_real_system_extensions_category_is_not_an_addon(tools, query, family):
+    items = tools.search_catalog(query, limit=4)
+    assert items[0]["category"][-1] == "Расширения системы"
+    cards, rejected = verify(TaskRecord(query, "product", family=family), items)
+    assert cards and cards[0].product_key == items[0]["product_key"]
+    assert cards[0].role == "exact"
+    assert "addon_not_base" not in {r.reason_code for r in rejected}
+    # A real support service in the same catalogue is still not a base licence.
+    service = tools.search_catalog("Сертификат на техническую поддержку Microsoft", limit=1)
+    assert service[0]["category"][-1] == "Техническая поддержка программного обеспечения"
+    office = TaskRecord("Microsoft Office", "product", family="Microsoft Office")
+    assert verify(office, service)[1][0].reason_code == "addon_not_base"
 
 
 @pytest.mark.parametrize(

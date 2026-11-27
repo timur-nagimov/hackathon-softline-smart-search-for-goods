@@ -46,6 +46,17 @@ _JUDGE_SCHEMA = {
     "required": ["items"],
     "additionalProperties": False,
 }
+_ADDON = re.compile(
+    r"\b(?:дополнительн\w*|расширени\w*|add on|addon|extension|техническ\w* поддержк\w*"
+    r"|техподдержк\w*|(?:technical|tech) support|support(?:s|ed)?)\b"
+)
+_PLATFORM = re.compile(
+    r"windows|linux|macos|mac|android|ios|astra|астра|ред|альт|ubuntu|debian|os|ос"
+    r"|платформ\w*|систем\w*|x64|x86|arm\w*"
+)
+_NEGATIONS = {"без", "не", "кроме", "исключая", "without", "no", "not", "except", "excluding"}
+_INCLUDED_BEFORE = {"с", "со", "включая", "вкл", "плюс", "with", "including", "incl", "plus"}
+_INCLUDED_AFTER = {"included", "включена", "включено", "включен"}
 # Enough for a relevance judgement within the 3 s budget; SKU lists, scores
 # and sources stay out of the prompt.
 _JUDGE_FIELDS = ("product_key", "title", "vendor", "category", "section", "role_hint", "checks")
@@ -75,6 +86,11 @@ def _family(item: dict, vendor: str) -> str:
     configs = re.finditer(
         r"\b(?:cpu|ram|озу|процессор|intel|xeon|amd\s+epyc|epyc|ssd|hdd|nvme)\b"
         r"|\b\d+(?:[.,]\d+)?\s*(?:gb|tb|гб|тб)\b"
+        # Multiplied parts (2x16GB, 2x4314, 2х Xeon) and a slash-delimited
+        # chain led by a CPU or part number (R1G3D32/4314/1x16GB/...). Model
+        # codes stay: 5800X3D is no count, MSL 1/8 and 2U/24bay no chain.
+        r"|\b\d{1,2}\s*[xх×](?=\s*\d|\s)"
+        r"|/\s*\d{3,}\b"
         r"|\b(?:sku|артикул|конфигурация)\s*[:#-]?",
         title,
     )
@@ -123,15 +139,39 @@ def _checks(record: TaskRecord, item: dict) -> dict[str, str]:
     }
 
 
+def _addon_mentions(text: str):
+    """Add-on or support-service wording, without incidental support wording.
+
+    'Windows support' is platform compatibility; 'с технической поддержкой' or
+    'support included' describes what a base product includes, not a support-only
+    purchase. Neither makes a product an add-on nor permits one in a request.
+    """
+    for mention in _ADDON.finditer(text):
+        word = mention.group()
+        before = text[: mention.start()].split()[-3:]
+        after = text[mention.end() :].split()[:3]
+        if "support" in word or "поддерж" in word:
+            if word.startswith("support") and any(_PLATFORM.fullmatch(w) for w in before + after):
+                continue
+            if _INCLUDED_BEFORE.intersection(before) or _INCLUDED_AFTER.intersection(after[:1]):
+                continue
+        yield mention
+
+
+def _addon_text(*parts: str) -> str:
+    # The feed files standalone system software under «Расширения системы»
+    # (e.g. GraphOn GO-Global); that taxonomy label does not mean an add-on.
+    return normalize(" ".join(parts)).replace("расширения системы", " ")
+
+
 def _addon(record: TaskRecord, item: dict) -> bool:
-    text = normalize(_title(item) + " " + _category(item))
-    request = normalize(record.query + " " + (record.category or ""))
-    addon = r"дополнительн\w*|расширени\w*|add on|addon|extension|техническ\w* поддержк\w*|support"
-    for mention in re.finditer(addon, request):
+    text = _addon_text(_title(item), _category(item))
+    request = _addon_text(record.query, record.category or "")
+    for mention in _addon_mentions(request):
         before = request[: mention.start()].split()
-        if not any(word in {"без", "не", "кроме", "исключая"} for word in before[-3:]):
+        if not any(word in _NEGATIONS for word in before[-3:]):
             return False
-    if re.search(addon, text):
+    if any(_addon_mentions(text)):
         return True
     return record.constraints.license_type != "renewal" and bool(
         re.search(r"\b(?:продлени\w*|renewal|renew)\b", text)

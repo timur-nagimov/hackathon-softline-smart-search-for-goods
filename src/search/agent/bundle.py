@@ -14,7 +14,7 @@ from search.badges import _feed_observation_date, _public_url, load_badges
 from search.normalize import normalize
 from search.rank import _constraint_status, _entity_match
 from search.recommend import recommend
-from search.understand import _constraints, _vendor_forms, _vendor_key, understand
+from search.understand import _constraints, _vendor_forms, _vendor_key, is_excluded, understand
 
 _HINTS = {
     "workplace": r"рабоч\w* мест\w*|workplace|astra|астра",
@@ -68,12 +68,14 @@ def _vendor_matches(product, names):
 
 def _checks(variant, constraints):
     status = _constraint_status(variant, constraints)
+    title = normalize(variant.name)
+    windows_title = "windows" in title and not re.search(r"linux|линукс|astra|астра", title)
+    if windows_title and constraints.get("os") in (["Astra Linux"], ["Linux"], ["РЕД ОС"]):
+        status["os"] = "conflict"
     # Generic Linux evidence does not certify an Astra build, but neither does
     # it contradict Astra. Explicit Windows-only SKUs still conflict.
     if constraints.get("os") == ["Astra Linux"] and status.get("os") == "conflict":
         linux = _constraint_status(variant, {"os": ["Linux"]})
-        title = normalize(variant.name)
-        windows_title = "windows" in title and not re.search(r"linux|линукс|astra|астра", title)
         if linux["os"] == "match" and not windows_title:
             status["os"] = "unknown"
     return status
@@ -85,7 +87,9 @@ def _select(product, record, *, identity=False, workplace=False):
         if value is not None and key != "budget_rub"
     }
     if "os" in constraints:
-        constraints["os"] = [constraints["os"]]
+        constraints["os"] = _constraints(normalize(constraints["os"])).get(
+            "os", [constraints["os"]]
+        )
     # Identity belongs to the requested anchor, never to its other components.
     # Each component also retains its own catalogue version/edition identity.
     own = _constraints(normalize(product.name))
@@ -115,7 +119,8 @@ def _select(product, record, *, identity=False, workplace=False):
         if workplace:
             purpose = " ".join(normalize(p["value"]) for p in variant.params
                                if normalize(p["name"]) == "назначение")
-            if re.search(r"сервер|server", purpose or normalize(variant.name)):
+            if re.search(r"сервер|server|виртуализац|vmware|hyper v",
+                         purpose or normalize(variant.name)):
                 continue
         status = _checks(variant, constraints)
         if "conflict" in status.values():
@@ -182,6 +187,11 @@ def build_bundle(record: TaskRecord, anchor_keys: list[str], products,
             for entity in interpretation.entities
         )]
     category = normalize((record.category or "").removeprefix("category:"))
+    categories = {category}
+    if category:
+        categories.update(normalize(entity["semantic_category"]) for entity in understand(
+            record.category, products, directory
+        ).entities if entity.get("semantic_category"))
     query = normalize(record.query)
     if not anchors and record.constraints.os == "Windows" and re.search(
             _HINTS["workplace"], query + " " + category):
@@ -201,9 +211,9 @@ def build_bundle(record: TaskRecord, anchor_keys: list[str], products,
         roles = [r for r in roles if isinstance(r, dict) and _evidence(r, now.date())]
         if not roles:
             continue
-        category_match = category and category in {
+        category_match = bool(categories & {
             normalize(c) for c in template.get("trigger_categories", []) if isinstance(c, str)
-        }
+        })
         anchor_match = any(key in r["product_keys"] for key in anchors for r in roles)
         hint = bool(re.search(_HINTS.get(template.get("id"), r"(?!)"),
                               query + " " + category))
@@ -260,12 +270,13 @@ def build_bundle(record: TaskRecord, anchor_keys: list[str], products,
         if not anchors and record.intent == "task":
             # Category-selected first role is the anchor for an anchorless task.
             anchors = [key for key in roles[0]["product_keys"] if key in catalog][:1]
-        result, seen = [], set()
+        result, seen, filled_roles = [], set(), set()
         for role in roles:
-            if not _evidence(role, now.date()):
+            if not _evidence(role, now.date()) or role["role"] in filled_roles:
                 continue
             # CSP is optional signing crypto, never a general NSD/VPN control.
-            if role["role"] == "СЗИ" and re.search(r"\bvpn\b|\bнсд\b", query):
+            if role["role"] == "СЗИ" and re.search(
+                    r"\bvpn\b|\bнсд\b|без подпис\w*|подпис\w* не нуж\w*", query):
                 continue
             if (template_id == "remote_access" and role["role"] == "защита"
                     and record.constraints.os in {"Astra Linux", "Linux", "РЕД ОС"}):
@@ -273,7 +284,8 @@ def build_bundle(record: TaskRecord, anchor_keys: list[str], products,
             for key in role["product_keys"]:
                 product = catalog.get(key)
                 if (product is None or key in seen
-                        or _vendor_matches(product, record.vendors_exclude)):
+                        or _vendor_matches(product, record.vendors_exclude)
+                        or is_excluded(product, extracted.get("excluded_entities", []))):
                     continue
                 # Vendor inclusion scopes the anchor; complements can have their
                 # own vendors. Exclusions apply to every component.
@@ -304,6 +316,7 @@ def build_bundle(record: TaskRecord, anchor_keys: list[str], products,
                     "section": "Может понадобиться для задачи",
                 })
                 seen.add(key)
+                filled_roles.add(role["role"])
                 break
             if len(result) >= limit:
                 break

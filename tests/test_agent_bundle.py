@@ -147,7 +147,21 @@ def test_new_protection_cannot_use_fixture_epp_renewals(products):
     assert [c["product_key"] for c in cards] == ["group:46421"]
 
 
-@pytest.mark.parametrize("query", ["VPN для рабочего места на Astra", "СЗИ от НСД на Astra"])
+def test_astra_workplace_does_not_substitute_windows_or_virtualization_backup(products):
+    cards = build_bundle(task(), [], products)
+    # Fixture has Windows workstation and virtualization/server backup SKUs,
+    # which cannot be sold as an Astra workstation licence.
+    assert "group:173614" not in {c["product_key"] for c in cards}
+    assert len(cards) >= 3
+
+
+def test_human_category_vocabulary_resolves_against_existing_scope(products):
+    cards = build_bundle(task("оснастить отдел", category="офисные программы"), [], products)
+    assert len(cards) >= 3 and all(c["template_id"] == "workplace" for c in cards)
+
+
+@pytest.mark.parametrize("query", ["VPN для рабочего места на Astra", "СЗИ от НСД на Astra",
+                                  "рабочее место на Astra без подписи"])
 def test_signing_crypto_is_not_general_szi(products, query):
     cards = build_bundle(task(query, category="workplace"), [], products)
     assert cards and all(c["role"] != "СЗИ" for c in cards)
@@ -241,6 +255,58 @@ def test_absent_unavailable_excluded_roles_and_duplicate_keys(synthetic):
     assert build_bundle(record, [], [product], path) == []
     product.variants[0].available = True
     record.vendors_exclude = ["Synthetic Vendor"]
+    assert build_bundle(record, [], [product], path) == []
+
+
+def test_component_identity_does_not_inherit_anchor_version(synthetic):
+    product, data, path, write = synthetic
+    product.name = "Synthetic remote версии 5.0"
+    product.variants[0].name = "Synthetic remote версии 5.0"
+    second = deepcopy(product)
+    second.product_key = "synthetic:second"
+    second.name = second.variants[0].name = "Synthetic protection версии 3.0"
+    second.variants[0].sku = "second"
+    role = deepcopy(data["templates"][0]["roles"][0])
+    role.update(role="защита", product_keys=[second.product_key])
+    data["templates"][0]["roles"].append(role)
+    write()
+    record = task("Synthetic task", category="remote_access", version="5.0")
+    cards = build_bundle(record, [product.product_key], [product, second], path)
+    assert {c["product_key"] for c in cards} == {product.product_key, second.product_key}
+    assert all(c["checks"]["version"] == "match" for c in cards)
+    product.variants[0].name = "Synthetic remote версии 4.0"
+    cards = build_bundle(record, [product.product_key], [product, second], path)
+    assert [c["product_key"] for c in cards] == [second.product_key]
+
+
+def test_first_eligible_alternative_and_one_product_per_role(synthetic):
+    product, data, path, write = synthetic
+    second = deepcopy(product)
+    second.product_key, second.vendor = "synthetic:second", "Other Vendor"
+    second.variants[0].sku = "second"
+    role = data["templates"][0]["roles"][0]
+    role["product_keys"].append(second.product_key)
+    repeated = deepcopy(role)
+    repeated["product_keys"] = [second.product_key]
+    data["templates"][0]["roles"].append(repeated)
+    write()
+    record = task("Synthetic task", category="remote_access")
+    cards = build_bundle(record, [], [product, second], path)
+    assert [c["product_key"] for c in cards] == [product.product_key]
+    record.vendors_exclude = [product.vendor]
+    cards = build_bundle(record, [], [product, second], path)
+    assert [c["product_key"] for c in cards] == [second.product_key]
+
+
+def test_generic_linux_is_unverified_for_astra_but_windows_title_conflicts(synthetic):
+    product, _, path, _ = synthetic
+    product.variants[0].description = "Платформа: Linux/Windows"
+    record = task("Synthetic task", category="remote_access",
+                  constraints=Constraints(os="Astra Linux"))
+    cards = build_bundle(record, [], [product], path)
+    assert cards[0]["checks"]["os"] == "unknown"
+    assert cards[0]["compatibility"] == "check_required"
+    product.variants[0].name = "Synthetic tool for Windows"
     assert build_bundle(record, [], [product], path) == []
 
 

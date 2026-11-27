@@ -1,14 +1,22 @@
 # Literal alias identity audit — T1438
 
+Current contract: user-relayed amendment #5443 adopts research delivery. The active
+test file now has the 11 passing controls on current main. The full original 50
+strict guards and all original assertions are preserved unchanged in
+`regression_cases.py` as copyable report material for T-1440/T-1441. This authorized
+ownership split supersedes the earlier blocked-delivery plan described below.
+No existing shared/predecessor test was changed. `cases.json` now also includes
+all 50 ordinary-import observations on current main `b48db30`, with fix-task owners.
+
 Interface: no application interface or production file changes. The owned pytest
-module contains strict unresolved guards. Current `run.py` uses ordinary imports
+module contains the passing audit controls. Current `run.py` uses ordinary imports
 from the checked-out package. Historical audit commit `53082d9` used exact,
 hash-checked originals under the authorization then in force; the lead reset
 #5424 ended that overlay workflow. No further overlay runs are authorized.
 `cases.json` records ten complete minimal inputs, expected contracts, baseline
 parser responses and checkpoint responses from five real entry paths. `pins.json`
-records source and retained log byte lengths/SHA-256. This is a blocked research
-checkpoint, not a passing acceptance result.
+records source and retained log byte lengths/SHA-256. Historical unresolved runtime
+findings remain research evidence and do not claim that the production fixes pass.
 
 ## Evidence and priority contract
 
@@ -110,6 +118,28 @@ The tiny FTS fixtures include actual supplied aliases in the alias column.
 
 ## Novel strict controls and observed outcomes
 
+Current-main evidence, collected after the amendment with ordinary package imports:
+the complete original 50 guards gave **11 PASS / 39 FAIL in 2.40 s**. These are
+separate from the historical mixed-runtime counts. Every input and its expected
+and actual response is in `cases.json` under `current_main_b48db30`. Fix ownership:
+
+| Current-main discrepancy | Fix owner | Failing entry paths |
+| --- | --- | --- |
+| Two complete Beacon aliases lose to shorter Beacon product | T-1441 | All 5 for each alias (10 failures) |
+| Complete `Archive без Quartz Kit` creates a Quartz exclusion | T-1440 | All 5 |
+| Complete `Studio кроме Lantern Pack` alias plus independent Quartz exclusion/term loses identity and fails to parse the independent `кроме` clause | T-1440 for syntax, T-1441 for identity | All 5 |
+| Equal-scope alias targets silently depend on row order | T-1441 | Both orders through all 5 (10 failures) |
+| Documented Office alias loses to synthetic embedded `Office` | T-1441 | All 5 |
+| Documented Office alias plus 2031 yields year-conflict card with `relevant=true` | T-1441 source-scope triage, involving rank owner if required | Memory, FTS and both HTTP paths (4 failures) |
+
+On current main, complete literal `кроме` product names and the full literal-name
+collision guards pass all five paths; the genuine year-preservation parser guard
+also passes (11 total). Current main lacks the new independent `кроме` grammar,
+so the qualified-alias case has **no Quartz exclusion**, unlike the historical
+T1436 checkpoint. It still retains duration 24 and selects the shorter Lantern.
+No false `кроме` exclusion is claimed on this main snapshot. Baseline mixed-source
+observations below must not be substituted for these current-main results.
+
 Every row below was exercised through all five checkpoint paths. Exact products,
 alias rows (including order), input hashes, expected outputs, parser responses,
 and compact selected-card evidence are in `cases.json`.
@@ -170,6 +200,10 @@ not a fresh all-50 run. Baseline nine parser controls gave **3 PASS / 6 FAIL /
 49 deselected** (0.31 s). No baseline multi-entry result is claimed. One existing
 Starlette/httpx deprecation warning appears. Scoped ruff and diff-check pass.
 No failures were skipped, weakened, deleted or converted to expected failures.
+That statement describes the historical diagnostic phase. Under the later explicit
+research amendment, all 50 exact guards were transferred intact into report
+material; the 39 failures are assigned to fix-task regression ownership, not
+claimed as green or silently discarded.
 
 Evidence capture used `LITERAL_ALIAS_AUDIT_OBSERVATIONS=<own ignored JSONL path>`.
 Retained logs: `checkpoint.log`, `checkpoint-recorded.log`, `baseline-novel.log`,
@@ -200,7 +234,13 @@ and submit only when acceptance holds. Ordinary future focused verification is
 Production repairs still require the owners of `understand.py` and `rank.py`;
 this research task does not acquire ownership from the reset.
 
+The first canonical check started before the contract amendment and was interrupted
+when the active test scope changed: 1203 passed, then KeyboardInterrupt after
+77.45 s. This is an **incomplete** run, not a passing canonical check. Its log is
+retained as `canonical-check.log`. The final canonical check runs after the
+amended research split; its result is recorded below when complete.
+
 gap: Dedicated parser successor must protect complete literal `без` identities without erasing independent exclusions.
 gap: Subsequent parser successor must resolve full alias coverage and evidence ambiguity while preserving literal full-name priority and hard qualifiers.
 gap: Rank owner must assess the older mixed-base `relevant=true`/year-conflict observation against current reviewed runtime.
-gap: Formal production dependencies and canonical scripts/check.sh must pass before submission; reset #5424 waived the earlier vendor/native/466-DEV admission gates.
+gap: T-1440/T-1441 must add their assigned report cases as regression tests with their production fixes; the research report does not claim those fixes are complete.

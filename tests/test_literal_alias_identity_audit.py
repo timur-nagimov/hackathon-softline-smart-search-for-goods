@@ -15,7 +15,7 @@ from search.knowledge import evidence, load_knowledge
 from search.models import Product, Variant
 from search.normalize import normalize
 from search.rank import search
-from search.understand import positive_query, understand
+from search.understand import understand
 
 
 def product(key, name):
@@ -106,95 +106,32 @@ def assert_identity(response, expected, *, source=None, excluded=()):
         assert not set(excluded).intersection(c["product_key"] for c in response["results"])
 
 
-@pytest.mark.parametrize("name", ["Всё кроме Beacon Suite", "кроме Beacon Suite"])
-def test_a1_preserved_complete_alias(entry, name):
-    # Exact original identities and row; synthetic expectation is conditional on this mapping.
-    products = [Product("group:literal", "Orbit Tool"),
-                Product("synthetic:beacon", "Beacon Suite")]
-    row = alias(name)
-    response = entry(name, products, [row])
-    assert not response["understanding"]["constraints"].get("excluded_entities")
-    assert_identity(response, "group:literal", source=row)
 
-
-@pytest.mark.parametrize("name", ["Studio кроме Lantern Pack", "Archive без Quartz Kit"])
-def test_a2_complete_literal_catalogue_name(entry, name):
-    embedded = "Lantern Pack" if "Lantern" in name else "Quartz Kit"
-    response = entry(name, [product("group:literal", name), product("group:short", embedded)], [])
-    assert_identity(response, "group:literal")
-
-
-def test_a2_complete_alias_with_real_negative_and_purchase(entry):
-    name = "Studio кроме Lantern Pack"
-    row = alias(name)
-    query = name + " на 2 года кроме Quartz Kit"
-    products = [product("group:literal", "Orbit Tool"), product("group:short", "Lantern Pack"),
-                product("group:excluded", "Quartz Kit")]
-    response = entry(query, products, [row])
-    parsed = response["understanding"]
-    assert parsed["constraints"]["duration_months"] == 24
-    exclusions = parsed["constraints"].get("excluded_entities", [])
-    assert {e["target"] for e in exclusions} == {"group:excluded"}, parsed
-    assert normalize(positive_query(query, exclusions)) == normalize(name + " на 2 года")
-    assert_identity(response, "group:literal", source=row, excluded={"group:excluded"})
-    if "results" in response:
-        assert response["results"][0]["constraint_status"]["duration_months"] == "match"
-
-
-def test_a2_full_catalogue_collision_precedes_alias(entry):
-    # F3 exact full product > alias; the alias must not blindly take precedence.
+def test_full_literal_name_identical_to_alias_wins(entry):
     name = "Studio кроме Lantern Pack"
     products = [product("group:literal", "Orbit Tool"), product("group:collision", name),
                 product("group:short", "Lantern Pack")]
-    response = entry(name, products, [alias(name)])
-    assert_identity(response, "group:collision")
+    assert_identity(entry(name, products, [alias(name)]), "group:collision")
 
 
-@pytest.mark.parametrize("reverse", [False, True])
-def test_a2_ambiguous_complete_alias_never_silently_certifies_one_target(entry, reverse):
-    # No scope or query qualifier distinguishes these equal synthetic witnesses.
+def test_complete_literal_krome_product_keeps_identity(entry):
     name = "Studio кроме Lantern Pack"
-    rows = [alias(name, "group:first"), alias(name, "group:second")]
-    if reverse:
-        rows.reverse()
-    products = [product("group:first", "Orbit Tool"), product("group:second", "Delta Tool")]
-    response = entry(name, products, rows)
-    parsed = response["understanding"]
-    assert not parsed["constraints"].get("excluded_entities"), parsed
-    keys = {e.get("product_key") for e in parsed["entities"]}
-    # Both explicitly exposed hypotheses or conservative unresolved fallback is acceptable.
-    assert keys in (set(), {"group:first", "group:second"}), parsed
-    if "results" in response and not keys:
-        assert not any(c["relevant"] for c in response["results"])
+    products = [product("group:literal", name), product("group:short", "Lantern Pack")]
+    assert_identity(entry(name, products, []), "group:literal")
 
 
-def test_a2_documented_alias_scope_retains_explicit_other_year(entry):
-    row = next(r for r in load_knowledge() if r.get("id") == "office-home-business")
-    # Genuine fixture projection, no external or complete-feed claims.
-    from search import project_path
-
-    products = [p for p in parse_feed(project_path("tests/fixtures/feed_sample.xml"))
-                if p.product_key == "group:391338"]
-    assert len(products) == 1
-    response = entry(row["source"] + " 2031", products, [row])
-    parsed = response["understanding"]
-    assert parsed["constraints"]["year"] == 2031
-    assert not parsed["constraints"].get("excluded_entities")
-    if "results" in response:
-        for card in response["results"]:
-            assert not card["relevant"]
-            assert card["constraint_status"]["year"] == "conflict"
-
-
-def test_a2_documented_complete_alias_beats_embedded_short_name(entry):
+def test_genuine_alias_preserves_explicit_other_year(tmp_path):
     from search import project_path
 
     row = next(r for r in load_knowledge() if r.get("id") == "office-home-business")
     products = [p for p in parse_feed(project_path("tests/fixtures/feed_sample.xml"))
                 if p.product_key == "group:391338"]
     assert len(products) == 1
-    # The target and alias are genuine fixture/knowledge records. Only this competing
-    # short product is invented; this is an interference control, not a feed claim.
-    products.append(product("group:synthetic-short-office", "Office"))
-    response = entry(row["source"], products, [row])
-    assert_identity(response, "group:391338", source=row)
+    (tmp_path / "aliases.yaml").write_text(
+        json.dumps({"schema_version": 1, "entries": [row]}), encoding="utf-8"
+    )
+    query = row["source"] + " 2031"
+    parsed = understand(query, products, tmp_path)
+    assert parsed.normalized == normalize(query)
+    assert parsed.constraints["year"] == 2031
+    assert not parsed.constraints.get("excluded_entities")

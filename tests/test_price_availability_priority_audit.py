@@ -8,6 +8,7 @@ import hashlib
 import json
 from copy import deepcopy
 from pathlib import Path
+from xml.etree import ElementTree
 
 import pytest
 from fastapi.testclient import TestClient
@@ -192,7 +193,13 @@ def test_genuine_csp_version_and_alternative_assembly(public_entry, genuine_cata
     assert card["price"] == 1850
     response = public_entry("AnyDesk", genuine_catalog)
     assert response["results"][0]["product_key"] == "group:306539"
-    assert response["results"][0]["price"] == 24586
+    # Independent source oracle: the plain request selects a base licence, not an add-on.
+    base = ElementTree.parse(FIXTURE).find(".//offer[@id='402265']")
+    assert base is not None
+    assert "лицензия на 1 год" in base.findtext("name")
+    assert response["results"][0]["selected_sku"] == base.get("id")
+    assert response["results"][0]["price"] == float(base.findtext("price"))
+    assert response["results"][0]["url"] == base.findtext("url")
     teamviewer = next(c for c in response["results"] if c["product_key"] == "group:61968")
     assert teamviewer["price"] is None and not teamviewer["relevant"]
     # Rank deliberately delegates relation assembly to the API; test that real assembly too.

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Агентский подбор — Софтлайн</title>
+  <link rel="stylesheet" href="/agent/assets/agent.css">
+  <script src="/agent/assets/agent.js" defer></script>
+</head>
+<body>
+<header><a href="/" class="brand">Софтлайн</a><span>Лаборатория умного поиска</span></header>
+<main>
+  <nav aria-label="Навигация по демо"><a href="/">Поиск</a><a href="/agent" aria-current="page">Агентский подбор</a><a href="/agent/business">Агенты для бизнеса</a></nav>
+  <p class="eyebrow">От запроса к решению</p>
+  <h1>Подберём под вашу задачу</h1>
+  <p class="intro">Условия, проверка вариантов и объяснение выбора — в одном ответе.</p>
+  <form id="agent-form">
+    <fieldset class="modes"><legend>Как искать</legend>
+      <label><input type="radio" name="mode" value="search" checked> Поиск товара</label>
+      <label><input type="radio" name="mode" value="task"> Опишите задачу</label>
+    </fieldset>
+    <div id="search-mode"><label for="query">Что ищете?</label><input id="query" maxlength="1000" placeholder="Например, антивирус кроме Kaspersky" autocomplete="off"></div>
+    <div id="task-mode" hidden><label for="task">Опишите задачу</label><textarea id="task" maxlength="1000" rows="3" placeholder="Нужна защита для офиса"></textarea><p class="hint">До двух уточнений, затем подборка или готовый комплект.</p></div>
+    <div class="form-footer"><div><label for="profile">Синтетический профиль</label><select id="profile"><option value="">Без профиля</option></select></div><button id="submit" type="submit">Подобрать решение</button></div>
+    <p id="profile-note" class="hint">Профили — допущения для демонстрации, не история клиента.</p>
+  </form>
+  <p id="status" role="status" aria-live="polite">Введите товар или задачу.</p>
+  <section id="questions-panel" hidden aria-labelledby="questions-title"><h2 id="questions-title">Уточним условия</h2><form id="answers-form"><div id="questions"></div><button type="submit">Показать подборку</button><button type="button" id="skip">Продолжить без уточнений</button></form></section>
+  <section id="result-panel" hidden aria-labelledby="results-title"><h2 id="results-title">Подборка</h2><p id="result-note" class="hint"></p><div id="cards" class="cards"></div></section>
+  <section id="bundle-panel" hidden aria-labelledby="bundle-title"><h2 id="bundle-title">Готовый комплект</h2><p class="hint">Почему вместе и что проверить перед покупкой.</p><div id="bundle" class="cards"></div></section>
+  <details id="trace" hidden><summary>Как думал агент</summary><div id="trace-metrics" class="metrics"></div><p class="hint">Инкрементальная стоимость вызовов по настроенному тарифу, не фактический счёт. Кэш/replay = 0 ₽ даже с токенами: это не означает бесплатный live inference.</p><h3>Что понял</h3><pre id="understood"></pre><h3>Инструменты и время</h3><ol id="tools"></ol><h3>Отклонено при проверке</h3><ul id="rejections"></ul><h3>Объяснения и режим провайдера</h3><ul id="notes"></ul></details>
+  <section id="aggregate" aria-labelledby="stats-title"><h2 id="stats-title">Экономика этого демо</h2><p class="hint">Реальные запросы этого демо (actual_demo_requests), не спрос клиентов и не оценочный набор. Счётчики за время работы приложения; задержки — по недавним наблюдениям, nearest rank.</p><p id="stats-samples"></p><div id="stats-metrics" class="metrics"></div><p id="stats-status" role="status"></p></section>
+  <noscript>Для интерактивного подбора включите JavaScript. JSON доступен по /agent/search?q=astra%20linux.</noscript>
+</main>
+<footer>Демонстрационный подбор. Совместимость и условия лицензий проверяйте по объяснениям и выбранному SKU.</footer>
+</body>
+</html>

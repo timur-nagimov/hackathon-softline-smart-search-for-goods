@@ -52,6 +52,47 @@ LONG_RUNNING_TESTS = (
     "test_a1_external_api_assets_and_sourced_aliases_match_checkout_control",
 )
 
+# Modules whose module-scoped catalogue, index or app fixtures cost about a
+# second or more to build (measured, docs/check-performance.md). Spread test by
+# test, every worker that ran one of their tests built those fixtures again;
+# scheduled whole, each module builds them once on one worker. Other modules
+# keep one unit per test.
+SHARED_SETUP_MODULES = frozenset({
+    "tests/test_agent_loop.py",
+    "tests/test_agent_tools_filters.py",
+    "tests/test_api.py",
+    "tests/test_api_query_transport.py",
+    "tests/test_audit_event_tail.py",
+    "tests/test_bench_provenance.py",
+    "tests/test_cli_index_diagnostics.py",
+    "tests/test_deployed_api_root_audit.py",
+    "tests/test_export_quantity_conditions.py",
+    "tests/test_family_diversity_audit.py",
+    "tests/test_fts_identity_boundaries.py",
+    "tests/test_hardware_optical_measurement_identity.py",
+    "tests/test_hardware_vendor_scope.py",
+    "tests/test_heap_settle.py",
+    "tests/test_inspect_product.py",
+    "tests/test_negation_retrieval.py",
+    "tests/test_office_alternatives.py",
+    "tests/test_official_queries.py",
+    "tests/test_project_root_boundaries.py",
+    "tests/test_rank_variant_identity.py",
+    "tests/test_rank_version_precision.py",
+    "tests/test_recommend.py",
+    "tests/test_recommend_alternative_terms.py",
+    "tests/test_recommend_purchase_clauses.py",
+    "tests/test_skeleton.py",
+    "tests/test_suggest_categories.py",
+    "tests/test_suggest_category_ranking.py",
+    "tests/test_unavailable_identity_retrieval.py",
+    "tests/test_understand.py",
+    "tests/test_understand_fractional_duration.py",
+    "tests/test_understand_scope_regressions.py",
+    "tests/test_web_quantity_conditions.py",
+    "tests/test_web_unavailable_identity.py",
+})
+
 _REVIEW_PAIR_INPUT = "verified_review_pair_directory"
 _CHILD_FLAG = "--verify-review-pair"
 
@@ -176,8 +217,12 @@ class RetainedArchiveScheduling(LoadScopeScheduling):
     def _split_scope(self, nodeid):
         # Group by the collected ID directly. xdist 3.8's marker grouping writes
         # pytest's former private _nodeid field, which pytest 9.2 no longer reads.
-        # Leave all IDs intact and every other case independently schedulable.
-        return ARCHIVE_SCOPE if nodeid in RETAINED_ARCHIVE_TESTS else nodeid
+        # Leave all IDs intact; listed modules run whole, and every other case
+        # stays independently schedulable.
+        if nodeid in RETAINED_ARCHIVE_TESTS:
+            return ARCHIVE_SCOPE
+        module = nodeid.split("::", 1)[0]
+        return module if module in SHARED_SETUP_MODULES else nodeid
 
     def schedule(self):
         if self.collection is None and self.registered_collections:
@@ -189,11 +234,12 @@ class RetainedArchiveScheduling(LoadScopeScheduling):
 
     def _assign_work_unit(self, node):
         if not self._ordered:
-            # Stable: the archive unit first, then measured long tests, then the rest.
+            # Stable: the archive unit first, then units holding measured long
+            # tests, then the rest (xdist has put larger units first).
             rank = {nodeid: index for index, nodeid in enumerate(LONG_RUNNING_TESTS)}
             ordered = sorted(self.workqueue.items(), key=lambda item: (
                 -1 if item[0] == ARCHIVE_SCOPE
-                else rank.get(item[0].split("[", 1)[0], len(rank))
+                else min(rank.get(nodeid.split("[", 1)[0], len(rank)) for nodeid in item[1])
             ))
             self.workqueue.clear()
             self.workqueue.update(ordered)

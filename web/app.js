@@ -8,11 +8,14 @@
   let composing = false, committedInput = null;
   const queryLimit = 1000, queryNotice = $('query-notice');
   const validationMessage = 'Не удалось обработать запрос. Используйте не более 1000 символов и удалите управляющие символы.';
+  const cutNotice = 'Запрос сокращён до 1000 символов';
+  // Announce a cut only when something other than whitespace was removed.
+  const announceCut = removed => { if (removed.join('').trim()) queryNotice.textContent = cutNotice; };
   function limitQuery() {
     const characters = Array.from(input.value);
     if (characters.length <= queryLimit) return;
     input.value = characters.slice(0, queryLimit).join('');
-    queryNotice.textContent = 'Запрос сокращён до 1000 символов';
+    announceCut(characters.slice(queryLimit));
   }
   function responseError(response) {
     const error = new Error(response.status === 422 ? validationMessage : `HTTP ${response.status}`);
@@ -413,18 +416,25 @@
     if (input.value.trim()) timer = setTimeout(suggest, 180);
   }
   input.addEventListener('paste', event => {
-    const text = event.clipboardData?.getData('text/plain');
-    if (text === undefined || composing) return;
+    const raw = event.clipboardData?.getData('text/plain');
+    if (raw === undefined || composing) return;
+    const text = raw.replace(/\r\n|[\r\n\u2028\u2029]/g, ' ');
     const start = input.selectionStart ?? input.value.length;
     const end = input.selectionEnd ?? start;
-    const value = input.value.slice(0, start) + text + input.value.slice(end);
-    if (Array.from(value).length <= queryLimit) return;
-    // Native maxlength truncates paste before input fires; announce that change here.
+    const head = input.value.slice(0, start), tail = input.value.slice(end);
+    const pasted = Array.from(text);
+    const room = Math.max(0, queryLimit - Array.from(head).length - Array.from(tail).length);
+    if (text === raw && pasted.length <= room) return;
+    // Cut only the pasted text; the user's own text around the caret stays.
     event.preventDefault();
+    const kept = pasted.slice(0, room).join('');
+    const value = head + kept + tail;
+    if (value === input.value) return;
     input.value = value;
     committedInput = null;
     scheduleSuggestions();
-    const caret = Math.min(start + text.length, input.value.length);
+    announceCut(pasted.slice(room));
+    const caret = head.length + kept.length;
     input.setSelectionRange(caret, caret);
   });
   input.addEventListener('compositionstart', () => {

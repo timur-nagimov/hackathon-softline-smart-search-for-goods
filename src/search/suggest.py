@@ -13,6 +13,7 @@ from search import project_path
 from search.knowledge import load_knowledge
 from search.models import Product
 from search.normalize import compact, correct_layout, normalize, transliterate
+from search.price_labels import decimal_price_text
 from search.rank import _select_variants
 from search.understand import _constraints, _entity_text, _identity, understand
 
@@ -81,8 +82,11 @@ class _Vocabulary:
                         3 if row["type"] == "successor" else 1,
                         resolved.sources,
                         entity if entity["kind"] == "category" else None,
+                        generic_category=row.get("generic_category", False),
                     )
-            if not added:
+            # An absent category cannot scope suggestions; an empty term would
+            # instead suppress layout fallback for prefixes such as «U» → «Г».
+            if not added and not row["target"].startswith("category:"):
                 # Recognition survives a missing catalogue target. Otherwise an
                 # explicit different edition (e.g. MaxPatrol VM) could fall through
                 # to fuzzy EPP candidates and be misrepresented as a spelling error.
@@ -119,7 +123,8 @@ class _Vocabulary:
         }
         self.leaf_terms = sorted(self.leaves)
 
-    def add(self, phrase, keys, mechanism, priority, sources=None, category=None):
+    def add(self, phrase, keys, mechanism, priority, sources=None, category=None,
+            generic_category=False):
         if term := compact(phrase):
             self.entries.setdefault(term, []).append(
                 {
@@ -129,6 +134,7 @@ class _Vocabulary:
                     "priority": priority,
                     "sources": sources or [],
                     "category": category,
+                    "generic_category": generic_category,
                 }
             )
 
@@ -273,16 +279,27 @@ def suggest(
     vocab = _vocabulary(products, knowledge_dir)
     terms = vocab.prefix(text)
     correction = None
+    # Category scoping counts the letters that actually matched: punctuation
+    # keys compact away in a layout fix, so «Бэк» completes the one letter «r».
+    # A longer transliteration never makes a short input scope.
+    scope_length = len(text)
+    scope_text = normalize(query)
     if not terms:
         for direction in ("ru_to_en", "en_to_ru"):
-            terms = vocab.prefix(compact(correct_layout(query, direction)))
+            corrected = compact(correct_layout(query, direction))
+            terms = vocab.prefix(corrected)
             if terms:
                 correction = "layout"
+                scope_length = min(scope_length, len(corrected))
+                scope_text = normalize(correct_layout(query, direction))
                 break
     if not terms:
         transformed = compact(transliterate(query))
         terms = vocab.prefix(transformed) if transformed != text else []
         correction = "translit" if terms else None
+        if terms:
+            scope_length = min(scope_length, len(transformed))
+            scope_text = normalize(transliterate(query))
     entries = [entry for term in terms for entry in vocab.entries[term]]
     leaves = _leaf_categories(query, vocab, allow_typo=not entries, with_mechanism=True)
     direct_leaves = [category for category in leaves if category["mechanism"] != "typo"]
@@ -318,8 +335,16 @@ def suggest(
             correction = None
     # A short category prefix proposes its nearest expression first: «серв»
     # means «сервер», while explicit «серверное п» retains its software scope.
-    scoped = [entry for entry in entries if entry["category"]]
-    if scoped and len(text) >= 3 and not category_fallback:
+    # Generic multiword categories must not narrow an ambiguous first word:
+    # «Ска» / «сканер» can mean hardware; «сканер уяз» names the software task.
+    scoped = [
+        entry for entry in entries if entry["category"] and (
+            not entry.get("generic_category")
+            or compact(entry["query"]) == compact(scope_text)
+            or scope_text.startswith(normalize(entry["query"]).split()[0] + " ")
+        )
+    ]
+    if scoped and scope_length >= 3 and not category_fallback:
         shortest = min(len(compact(entry["query"])) for entry in scoped)
         targets = {
             entry["category"]["target"]
@@ -410,7 +435,7 @@ def suggest(
                     "price": variant.price,
                     "price_label": "Цена по запросу"
                     if variant.price is None
-                    else f"{variant.price:g} {currency}",
+                    else f"{decimal_price_text(variant.price)} {currency}",
                     "url": variant.url,
                     "picture": variant.picture or p.picture,
                     "explanation": explanation,
@@ -426,7 +451,7 @@ def suggest(
     server_scope = any(entry["category"]["target"] == "category:servers" for entry in scoped)
     candidates = (
         [*own_categories, *direct, *output["categories"], *typos]
-        if server_scope and len(text) >= 3 and not category_fallback
+        if server_scope and scope_length >= 3 and not category_fallback
         else [*direct, *own_categories, *output["categories"], *typos]
     )
     categories = []

@@ -13,6 +13,7 @@ from pathlib import Path
 from search.knowledge import evidence, load_knowledge
 from search.models import Product, Variant
 from search.normalize import compact, lemmas, normalize
+from search.router_scope import router_evidence
 from search.understand import is_excluded, positive_query, understand
 
 _POPULAR = "Популярное в категории"
@@ -26,6 +27,19 @@ _SERVER = re.compile(
     r"^(?:(?:rack|tower|стоечный|напольный) )?"
     r"(?:сервер|микросервер|server|microserver|superserver)\b"
 )
+# Commercial offer roles, not product identities or new/renewal entitlement.
+# Explicit title evidence wins over a generic feed label such as «Полная версия».
+_SOFTWARE_ADDONS = {
+    "connection": r"\b(?:additional (?:concurrent )?connections?|дополнительн\w* подключени\w*)\b",
+    "user": r"\b(?:additional users?|дополнительн\w* пользовател\w*)\b",
+    "device": r"\b(?:additional (?:managed )?devices?|дополнительн\w* устройств\w*)\b",
+    "ip": r"\b(?:additional ip(?: addresses?)?|дополнительн\w* ip(?: адрес\w*)?)\b",
+    "seat": r"\b(?:additional seats?|дополнительн\w* рабоч\w* мест\w*)\b",
+    "licence": r"\b(?:additional licen[cs]es?|дополнительн\w* лицензи\w*)\b",
+    "namespace": r"\b(?:custom namespace|namespace|пространств\w* имен)\b",
+    "upgrade": r"\b(?:upgrade(?: only)?|только обновлени\w*)\b",
+    "addon": r"\b(?:add on|addon|дополнени[еяй])\b",
+}
 _MECHANISMS = {
     "exact": "точному названию",
     "alias": "алиасу",
@@ -345,8 +359,66 @@ def _constraint_status(variant: Variant, constraints: dict) -> dict[str, str]:
     return status
 
 
-def _select_variants(product: Product, constraints: dict) -> tuple[list[Variant], dict]:
+@lru_cache(maxsize=32768)
+def _software_offer_evidence(title: str, license_values: str) -> tuple[frozenset[str], bool]:
+    """Read only this SKU's title/type fields; missing evidence stays unknown.
+
+    Technical support is deliberately neutral. Neither a sibling nor a product
+    name/description can establish what is being purchased in this offer.
+    """
+    text = normalize(title + " " + license_values)
+    addons = frozenset(
+        role for role, pattern in _SOFTWARE_ADDONS.items() if re.search(pattern, text)
+    )
+    base = not addons and bool(re.search(
+        r"\b(?:лицензи(?:я|и|ю|й|ей)|licen[cs]e|полная версия|full version)\b",
+        text,
+    ))
+    return addons, base
+
+
+@lru_cache(maxsize=4096)
+def _software_query_roles(query: str) -> tuple[frozenset[str], frozenset[str]]:
+    """Read polarity of commercial modifiers, independently of product exclusions.
+
+    A resolved excluded identity is already removed by positive_query. Unresolved
+    commercial nouns still retain their own без/не/кроме scope. Punctuation and
+    contrastive conjunctions end that scope; a later modifier cannot negate an
+    earlier one. This does not interpret licence new/renewal entitlement.
+    """
+    requested, excluded = set(), set()
+    clauses = re.split(r"[,;\n.!?]|\b(?:но|а|but|однако)\b", query, flags=re.I)
+    for clause in clauses:
+        text = normalize(clause)
+        for role, pattern in _SOFTWARE_ADDONS.items():
+            for mention in re.finditer(pattern, text):
+                prefix = text[:mention.start()]
+                negative = re.search(
+                    r"\b(?:(?:без|without|no)\b|not\b(?! only\b)|не\b(?! только\b)|"
+                    r"кроме\b(?! (?:того|этого)\b))", prefix,
+                )
+                (excluded if negative else requested).add(role)
+    return frozenset(requested), frozenset(excluded)
+
+
+def _offer_role_matches(requested: frozenset[str], roles: frozenset[str]) -> bool:
+    return bool(requested & roles or ("addon" in requested and roles))
+
+
+def _select_variants(
+    product: Product, constraints: dict, query: str = ""
+) -> tuple[list[Variant], dict]:
     evaluated = [(v, _constraint_status(v, constraints)) for v in product.variants]
+    offers = {
+        v.sku: _software_offer_evidence(v.name, _values(v, r"тип лиценз|license type|тип поставки"))
+        for v in product.variants
+    } if product.product_type == "софт" else {}
+    requested, excluded = _software_query_roles(query)
+    prefer_base = (
+        not requested
+        and any(base for _, base in offers.values())
+        and any(roles for roles, _ in offers.values())
+    )
 
     def order(item: tuple) -> tuple:
         variant, status = item
@@ -358,10 +430,18 @@ def _select_variants(product: Product, constraints: dict) -> tuple[list[Variant]
         )
         conflicts = list(status.values()).count("conflict")
         unknown = list(status.values()).count("unknown")
+        roles, base = offers.get(variant.sku, (frozenset(), False))
+        role_order = 0
+        if requested and offers:
+            role_order = int(not _offer_role_matches(requested, roles))
+        elif prefer_base:
+            role_order = 0 if base else 2 if roles else 1
         return (
             identity_conflicts,
             conflicts,
             unknown,
+            _offer_role_matches(excluded, roles),
+            role_order,
             not variant.available,
             variant.price is None,
             variant.price or float("inf"),
@@ -527,6 +607,10 @@ def search(
                     reason += f" Вендор: «{entity['vendor']}»."
                 if entity.get("semantic_category") == "servers" and not _complete_server(product):
                     relevant = False
+                if entity.get("semantic_category") == "routers" and not router_evidence(product)[
+                    "complete"
+                ]:
+                    relevant = False
         elif not unavailable_identity and (not entities or accessory):
             # In-memory retrieval mirrors field priority, with token coverage to avoid
             # incidental single-word matches in multiword unrelated requests.
@@ -579,7 +663,7 @@ def search(
             if unavailable_identity:
                 reason += f" Запрошенный продукт «{unavailable_identity}» в каталоге не найден."
         variants, status = (
-            _select_variants(product, constraints)
+            _select_variants(product, constraints, retrieval_query)
             if relevant
             else (
                 sorted(
@@ -595,6 +679,22 @@ def search(
             )
         )
         selected = variants[0] if variants else None
+        if relevant and selected and product.product_type == "софт":
+            roles, _ = _software_offer_evidence(
+                selected.name, _values(selected, r"тип лиценз|license type|тип поставки")
+            )
+            if roles:
+                reason += (
+                    " Выбран дополнительный вариант / переход по данным SKU; "
+                    "базовая лицензия этим предложением не подтверждена."
+                )
+            requested, excluded = _software_query_roles(retrieval_query)
+            if requested and not _offer_role_matches(requested, roles):
+                reason += " Запрошенный тип дополнения выбранным SKU не подтвержден."
+                section = "Требует проверки ограничений"
+            if _offer_role_matches(excluded, roles):
+                reason += " Выбранный SKU содержит исключённый тип дополнения."
+                section = "Требует проверки ограничений"
         if not relevant and edition:
             status["edition"] = edition
             if edition != "match":

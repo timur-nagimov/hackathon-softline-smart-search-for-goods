@@ -79,6 +79,16 @@ def test_parallel_check_runs_every_case_once_with_bounded_workers(check_project,
 
 
 def test_check_keeps_offline_tools_and_forwards_arguments(check_project, tmp_path):
+    """Loaded-run validation (2026-11-27): 20/20 runs passed, 108 tests each.
+
+    Method: keep 12 Python subprocesses executing ``while True: pass`` alive
+    throughout a 20-iteration loop of ``uv run --offline --no-sync pytest -q
+    -n 0 tests/test_agent_llm.py tests/test_check_parallelism.py``; terminate
+    and join the load processes in finally. No retries or skips were used.
+
+    The subprocess bound is a hang guard, not a performance requirement: allow
+    interpreter startup under contention, then check every argument exactly.
+    """
     binaries = tmp_path / "bin"
     binaries.mkdir()
     calls = tmp_path / "calls.jsonl"
@@ -98,7 +108,7 @@ def test_check_keeps_offline_tools_and_forwards_arguments(check_project, tmp_pat
              "CHECK_CALLS": str(calls)},
         capture_output=True,
         text=True,
-        timeout=10,
+        timeout=120,
     )
     assert result.returncode == 0, result.stdout + result.stderr
     assert [json.loads(line) for line in calls.read_text().splitlines()] == [
@@ -202,6 +212,43 @@ def test_scheduler_does_not_start_background_without_collected_archive():
     background = _Background()
     _scheduled(["tests/test_a.py::test_short", "tests/test_b.py::test_short"], background)
     assert background.starts == 0
+
+
+SHARED = CONFTEST["SHARED_SETUP_MODULES"]
+LONG_SHARED = next(
+    test for test in CONFTEST["LONG_RUNNING_TESTS"] if test.split("::")[0] in SHARED
+)
+LONG_MODULE = LONG_SHARED.split("::")[0]
+PLAIN_MODULE = next(module for module in sorted(SHARED) if not any(
+    test.startswith(f"{module}::") for test in CONFTEST["LONG_RUNNING_TESTS"]
+))
+
+
+def test_scheduler_runs_each_shared_setup_module_as_one_unit():
+    collection = [
+        "tests/test_a.py::test_short[0]", f"{PLAIN_MODULE}::test_one",
+        "tests/test_a.py::test_short[1]", f"{PLAIN_MODULE}::test_two[x]",
+        f"{LONG_MODULE}::test_short", f"{LONG_SHARED}[p]", "tests/test_b.py::test_short",
+    ]
+    _, _, sent = _scheduled(collection)
+    # A listed module's tests share one worker, so its module fixtures are built
+    # once; a unit holding a measured long test starts first. Unlisted modules
+    # stay one unit per test, as before.
+    assert _names(sent, collection) == [
+        [f"{LONG_MODULE}::test_short", f"{LONG_SHARED}[p]"],
+        [f"{PLAIN_MODULE}::test_one", f"{PLAIN_MODULE}::test_two[x]"],
+        ["tests/test_a.py::test_short[0]"], ["tests/test_a.py::test_short[1]"],
+        ["tests/test_b.py::test_short"],
+    ]
+
+
+def test_shared_setup_modules_exist_and_never_absorb_the_archive_tests():
+    assert all((ROOT / module).is_file() for module in SHARED)
+    scheduler = CONFTEST["RetainedArchiveScheduling"](_Config())
+    for test in CONFTEST["RETAINED_ARCHIVE_TESTS"]:
+        assert scheduler._split_scope(test) == "retained_archive"
+    assert scheduler._split_scope(f"{PLAIN_MODULE}::test_one") == PLAIN_MODULE
+    assert scheduler._split_scope("tests/test_a.py::test_short") == "tests/test_a.py::test_short"
 
 
 def _background_project(check_project, tmp_path, verify_body):

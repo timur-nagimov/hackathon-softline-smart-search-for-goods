@@ -175,3 +175,83 @@ def test_a3_question_repetitions_scopes_order_and_input_bytes():
     assert platform_status(["Linux"], ["Linux?; Windows not supported"]) == "unknown"
     assert platform_status(["Windows"], ["Linux?; Windows not supported"]) == "conflict"
     assert ([field.encode() for field in fields], [name.encode() for name in requested]) == original
+
+
+@pytest.mark.parametrize(
+    ("requested", "fields", "title", "description"),
+    [
+        (["Linux"], [], "Synthetic Nimbus на Linux", ""),
+        (["Linux"], [], "MaxPatrol VM 2.0 Linux на 15 пользователей на 2 года продление", ""),
+        (["Linux"], ["x86-64"], "Platform Tool Linux", ""),
+        (["Astra Linux"], [], "MaxPatrol VM", "Платформа Astra Linux"),
+        (["macOS"], ["x64"], "Orion Studio for macOS", ""),
+        (["Android"], [], "Nebula Agent Android на 9 устройств", ""),
+    ],
+)
+def test_t1499_a1_selected_title_and_explicit_description(requested, fields, title, description):
+    assert platform_status(requested, fields, description, selected_title=title) == "match"
+    for negative in (f"{requested[0]} not supported", f"Не поддерживает {requested[0]}"):
+        assert platform_status(requested, [*fields, negative], description,
+                               selected_title=title) == "conflict"
+        assert platform_status(requested, fields, negative, selected_title=title) == "conflict"
+
+
+def test_t1499_a1_exact_genuine_selected_sku_sources():
+    from search import project_path
+    from search.feed import parse_feed
+
+    variants = {v.sku: v for p in parse_feed(project_path("tests/fixtures/feed_sample.xml"))
+                for v in p.variants if v.sku in {"517991", "531861"}}
+    for sku, expected in (("517991", "match"), ("531861", "unknown")):
+        variant = variants[sku]
+        fields = [p["value"] for p in variant.params
+                  if p["name"] == "Совместимая архитектура/платформа"]
+        assert fields == ["x86-64"]
+        assert platform_status(["Astra Linux"], fields, variant.description,
+                               selected_title=variant.name) == expected
+        assert platform_status(["Astra Linux"], [*fields, "Astra Linux не поддерживается"],
+                               variant.description, selected_title=variant.name) == "conflict"
+
+
+@pytest.mark.parametrize("title", [
+    "Synthetic Nimbus на Linux?", "Synthetic Nimbus Linux？",
+    'Synthetic Nimbus "Linux"', "Synthetic Nimbus «Linux»",
+    "Synthetic Nimbus if Linux", "Synthetic Nimbus Linux if supported",
+    "Synthetic Nimbus Linux support planned", "Synthetic Nimbus Linux support unknown",
+    "Synthetic Nimbus compatibility discussion Linux", "Guide to Linux",
+    "Synthetic Nimbus mentions Linux", "Synthetic Nimbus Linux migration guide",
+    "Linux utility", "Astra Linux competitor", "Synthetic NimbusLinux",
+])
+def test_t1499_a2_title_ambiguity_cannot_confirm(title):
+    assert platform_status(["Linux"], [], selected_title=title) == "unknown"
+
+
+@pytest.mark.parametrize("description", [
+    "Платформа Linux?", "Платформа: Linux？", 'Платформа: "Linux"',
+    "Если платформа Linux", "Платформа Linux при наличии поддержки",
+    "Обсуждение совместимости Linux", "Документация о Linux",
+    "Идентификатор другого товара: Linux", "Linux utility",
+])
+def test_t1499_a2_description_is_not_a_title(description):
+    assert platform_status(["Linux"], [], description) == "unknown"
+    assert platform_status(["Linux"], [], description, selected_title="Orion Studio") == "unknown"
+
+
+@pytest.mark.parametrize("fields", [["Windows"], ["Linux?"], ["Unknown platform"],
+                                   ["Linux support planned"], ["FreeBSD"]])
+def test_t1499_a2_informative_fields_block_title_positive(fields):
+    assert platform_status(["Linux"], fields, "Платформа: Linux",
+                           selected_title="Orion Studio Linux") == "unknown"
+
+
+def test_t1499_a2_title_and_description_are_separate_and_inputs_survive():
+    fields = ["x86-64", ""]
+    original = fields.copy()
+    assert platform_status(["Linux"], fields, "Linux",
+                           selected_title="Orion Studio for") == "unknown"
+    assert platform_status(["Linux"], fields, "Orion Studio Linux") == "unknown"
+    assert platform_status(["Linux"], fields, selected_title="Orion Studio Linux") == "match"
+    assert platform_status(["Linux"], ["Windows"], selected_title="Orion Studio Windows") == "unknown"
+    assert platform_status(["Linux"], fields, "Linux?",
+                           selected_title="Orion Studio Linux") == "unknown"
+    assert fields == original

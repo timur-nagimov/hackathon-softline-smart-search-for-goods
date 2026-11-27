@@ -139,8 +139,28 @@ Original evidence is retained under ignored `data/model-deserialization-check/`:
 | `cleanup-physical.json` | 212013 | `ac5818b0af6c5e1b698cb0f9571ddd4f024f3544da27f910e405e71a930e99b8` |
 | `recovery-pins.json` | 713 | `5038812ceef71e2ae340ac3bb4742342c74f99539bdc1a632c5d3c82b10d7415` |
 
-This final evidence update is documentation only. Submission/native publication
-remains blocked by the task's actual Claude T1429/account review, its own actual
-other-vendor review verified by runtime, and new native placement. No submit,
-push or main trigger is authorized. After reviewed merge, T1338 still owns
-architecture coordination for this strengthened boundary.
+That attempt ended with a documentation-only evidence update and publication
+blocked by external review and placement gates. The current task objective and
+lead #5460 subsequently lifted those gates under standing rule #5424: merge
+current main, run the project check once and submit. Shared architecture
+documentation remains the architecture owner's responsibility.
+
+## Submission integration, 2026-11-27
+
+Attempt T-1346-e2-a4 merged main
+`87e19d92a747e6aa1becf9f63acdfbb6e773a7b4` cleanly as
+`61c9d8154efbae0eb75c7aeb5479441faf8dd6e9`. The entire task diff was reviewed;
+only the model, its owned regression module and this note differ from main.
+Model and regression bytes remain identical to `404bc57`. Locked dependencies
+were installed successfully with `bash scripts/install.sh`, including the
+pytest-xdist configuration now used by the project check. The runtime is
+Python 3.14.7 on `10.211.59.139-vpn.dhcp.yndx.net`.
+
+The original T1340 regression module and its commit are absent from this migrated
+workspace and vault. Lead #6064 independently identified its full commit as
+`dde7aadea3a278e64643ea9832d7264fb11988cc` and blob as
+`7e7844cc079530010f9acf95114174f137c0b59f`, with the SHA-256 recorded above.
+It was not recreated or rerun here. Its historical 12-test pass remains separate
+evidence. Per #6064, current A2 verification uses the owned snapshot, validation
+and unknown-field regressions; the missing original module does not block
+submission.

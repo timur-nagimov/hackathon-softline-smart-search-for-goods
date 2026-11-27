@@ -11,7 +11,6 @@ from search import project_path
 from search.api import create_app
 from search.feed import parse_feed
 
-
 ALIAS_IDS = {
     "drweb-brand", "drweb-merged", "drweb-cyrillic", "drweb-russian-name",
     "kaspersky-brand", "kaspersky-russian-name", "kaspersky-genitive",

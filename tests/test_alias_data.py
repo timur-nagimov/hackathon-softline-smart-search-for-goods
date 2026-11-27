@@ -37,6 +37,11 @@ B2B_INTENT_IDS = {
     "b2b-vulnerability-scanner-ru", "b2b-vulnerability-scanner-en",
 }
 
+ANTIVIRUS_ALIAS_IDS = {
+    "drweb-brand", "drweb-merged", "drweb-cyrillic", "drweb-russian-name",
+    "kaspersky-brand", "kaspersky-russian-name", "kaspersky-genitive",
+}
+
 
 def read_rows(name):
     document = yaml.safe_load((KNOWLEDGE / name).read_text(encoding="utf-8"))
@@ -86,7 +91,8 @@ def test_a1_rows_have_typed_directed_dated_provenance(name):
             "router-hardware-english", "router-hardware-english-plural",
         }
         assert row["verified_by"] == (
-            "agent:A-1864" if name == "intents.yaml" and row["id"] in B2B_INTENT_IDS
+            "agent:A-1923" if name == "aliases.yaml" and row["id"] in ANTIVIRUS_ALIAS_IDS
+            else "agent:A-1864" if name == "intents.yaml" and row["id"] in B2B_INTENT_IDS
             else "agent:A-1550" if name == "intents.yaml" and row["id"] in router_ids
             else "agent:A-1010"
         )

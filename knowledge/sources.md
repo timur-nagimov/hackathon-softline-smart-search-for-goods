@@ -110,6 +110,26 @@ Validation entry point: `uv run pytest tests/test_alias_data.py` (offline, no ap
 Tests validate this data interface, not runtime ranking or full-feed membership. Consumers must
 verify family resolution, constraint extraction and explanatory ranking through their own entry points.
 
+## Rules antivirus spelling interpretations
+
+Reviewed **2026-11-27** by **agent:A-1923** against the committed
+[feed fixture](../tests/fixtures/feed_sample.xml) and its
+[provenance](../tests/fixtures/feed_provenance.json). The already registered
+https://store.softline.ru/drweb/ and https://store.softline.ru/kaspersky/ vendor URLs,
+SKU `5314` (`group:4062`) and SKU `503646` (`group:3761`) establish the brand/vendor
+identities described below. No fresh website observation or full-feed check is claimed.
+
+The rules rows `drweb-brand`, `drweb-merged`, `drweb-cyrillic`, `drweb-russian-name`
+map `Dr.Web`, `drweb`, `др веб`, `доктор веб` to `vendor:Доктор Веб`.
+Rows `kaspersky-brand`, `kaspersky-russian-name`, `kaspersky-genitive` map
+`Kaspersky`, `касперский`, `касперского` to `vendor:Лаборатория Касперского`.
+The Russian surname forms are interpretations of the canonical vendor surname;
+merged and Cyrillic spellings are agent-designed query interpretations. All seven
+rows use `proposed`: catalogue identity evidence does not establish observed customer
+usage. Keyboard-layout errors and synthetic typos remain test inputs, resolved by the
+existing algorithms, rather than verified vocabulary rows. Vendor interpretation
+does not select an edition or override term, platform, licence or count requirements.
+
 ## Agent catalogue vendor aliases (separate sidecar)
 
 [agent_vendor_aliases.yaml](agent_vendor_aliases.yaml) has its own `schema_version: 1` and

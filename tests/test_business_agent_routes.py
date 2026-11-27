@@ -222,3 +222,38 @@ def test_a2_error_html_never_exposes_raw_exception(tmp_path, products, monkeypat
     assert response.status_code == page.status_code == 503
     assert raw_error not in response.text and escape(raw_error) not in page.text
     assert "ValueError" in page.text
+
+
+def test_a2_unreadable_log_returns_input_diagnostics(tmp_path, products, monkeypatch):
+    path = tmp_path / "events.jsonl"
+    path.touch()
+
+    def denied(*args):
+        raise PermissionError("private path")
+
+    monkeypatch.setattr("search.event_analytics.read_event_bytes", denied)
+    with client_for(products, events_path=path) as client:
+        response = client.get("/agent/business/report")
+        page = client.get("/agent/business")
+    assert response.status_code == page.status_code == 503
+    report = response.json()
+    assert report["diagnostics"]["input_status"] == "unavailable"
+    assert report["diagnostics"]["error"] == "PermissionError"
+    assert report["product_manager"] == {} and report["source_counts"] == []
+    assert "private path" not in page.text
+
+
+def test_a2_relative_configuration_is_independent_of_cwd(tmp_path, products, monkeypatch):
+    record(tmp_path / "events.jsonl", products, "anydesk")
+    knowledge = project_path("knowledge")
+    # Set the existing path resolver's root as a deployed application would.
+    monkeypatch.setattr("search.PROJECT_ROOT", tmp_path)
+    working = tmp_path / "different-cwd"
+    working.mkdir()
+    monkeypatch.chdir(working)
+    with client_for(products, events_path="events.jsonl",
+                    knowledge_dir=knowledge) as client:
+        response = client.get("/agent/business/report")
+    assert response.status_code == 200
+    assert response.json() == build_report(tmp_path / "events.jsonl", products,
+                                           knowledge_dir=knowledge)

@@ -1,3 +1,8 @@
+e1a6b24a Merge T-1640: Apply the final judge's vetoes to the ready kit, not only to the cards
+c2c14534 Merge T-1545: Tune the LLM parse prompt for intent on the B2B dev set (live, R-1001)
+cbd1045e Merge T-1458: Agent API and page: /agent with trace, 'Describe your task', profile switcher
+98b5b256 Merge T-1468: Record and replay the 15-query agent pitch through a one-shot CLI
+f2168dce Merge T-1646: Verifier: recognise explicit Astra/Linux platform listings and keep upsell items as upsell
 4a010523 Merge T-1436: Integrate the stacked understand.py identity fixes (T-1235/1432/1236/1243/1270/1436) into main
 2d09da81 Merge T-1639: Mark the merged agent modules as merged in the agent architecture doc
 69485bb4 Merge T-1604: Trim the install Node-requirement test from ~45 s serial

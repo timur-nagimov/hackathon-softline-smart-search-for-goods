@@ -47,6 +47,22 @@
     "listener_connect_errno": 61,
     "page_errors": []
   },
+  "agent-merge": {
+    "checked_head": "70aea666a479526fffb16f91bcd0433c69956b80",
+    "screens": 3,
+    "flows": 0,
+    "server_reaped": true,
+    "listener_connect_errno": 61,
+    "page_errors": []
+  },
+  "preview-agent": {
+    "checked_head": "70aea666a479526fffb16f91bcd0433c69956b80",
+    "screens": 19,
+    "flows": 0,
+    "server_reaped": true,
+    "listener_connect_errno": 61,
+    "page_errors": []
+  },
   "report": {
     "screens": 20,
     "errors": []
@@ -60,7 +76,7 @@
     "queries": 18,
     "suggestions": 17
   },
-  "screens_total": 528,
+  "screens_total": 550,
   "ledger": {
     "working": 67,
     "broken": 27,

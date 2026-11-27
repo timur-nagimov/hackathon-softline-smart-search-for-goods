@@ -136,13 +136,33 @@ bash scripts/check.sh
   (bench) / 12.620 ms (evaluator), search p95 1561.796 ms (bench) / 2086.654 ms
   (evaluator) / 2562.560 ms (HTTP). Load average was 20–31 on this shared host, so
   these latencies are loaded-host values. 20 report screens, no page errors.
-- `verify_artifacts.py` now checks all **528** screenshot hashes (fixture, full,
-  post-merge, retry, final, defects, both report sets), the ledger (**114 rows:
-  67 working, 27 broken, 20 missing**) and the pinned feed hash.
+- `verify_artifacts.py` now checks all **550** screenshot hashes (fixture, full,
+  post-merge, retry, final, defects, agent-merge, preview-agent, both report sets),
+  the ledger (**114 rows: 67 working, 27 broken, 20 missing**) and the pinned feed hash.
 - `update_status.py` reproduces the ledger only up to E16; the E17–E19 rows were
   edited by hand from the observations above.
 
-New uncovered defects on 4a01052 (details and steps in `docs/STATUS.md`): buyer
+Main then moved to **e1a6b24** (T-1458 agent page and router, T-1468 replay CLI,
+T-1545, T-1640, T-1646). Only agent modules, `web/agent/` and the new script changed,
+so the served rules path is the one walked above. Checks on the merged branch:
+
+```bash
+bash scripts/demo.sh --smoke                                   # smoke-a4.log
+uv run --offline --no-sync --with playwright==1.65.2 python docs/qa/2026-11-27-1326/capture_agent_merge.py
+bash docs/qa/2026-11-27-1326/agent_cli.sh                      # agent-cli.log
+uv run --offline --no-sync --with playwright==1.65.2 python docs/qa/2026-11-27-1326/preview_agent.py
+```
+
+- The real demo serves no `/agent` route (all 404) and the landing link
+  «Агентский подбор» opens a 404: nothing mounts the router yet (T-1638).
+- The replay CLI's dry-run works; replay without recordings exits 1 with a clear
+  Russian list of unrecorded queries (recordings are T-1647).
+- `preview_agent.py` mounts the router in a QA-only server exactly as
+  `tests/test_agent_routes.py` does, without a key, to preview the page a jury
+  will see after T-1638: 19 screens, 14 runs, no page errors or overflow.
+
+New uncovered defects on 4a01052/e1a6b24 (details and steps in `docs/STATUS.md`): buyer
 eligibility (still), suggestions missing in-name words and a false layout fix for
-«бэк», two products joined by «и», raw «None»/English text in reports, and a bare
-«кроме» returning chairs marked relevant.
+«бэк», two products joined by «и», raw «None»/English text in reports, wrong plurals
+and an empty «ready» result on the agent page, and a bare «кроме» returning chairs
+marked relevant.

@@ -174,3 +174,21 @@ this checkout lacked the ignored evidence directory; creating it resolved that.
 The new check log is retained locally at
 `data/feed-monetary-precision-check/a3-check.log`. Historical run evidence above
 describes earlier checkouts and remains unchanged.
+
+## Review correction: validate monetary syntax before conversion
+
+Review T-1521 found that Decimal silently removed malformed underscores before
+the previous exception-path syntax check. The new `1_e_2` controls reproduced
+this through both monetary fields: all six parser/build/fetch cases failed before
+the correction. Numeric syntax is now validated before Decimal construction.
+Malformed tokens retain the concise `could not convert` diagnostic; nonfinite
+values retain the invalid-price diagnostic and unsupported numeric precision
+remains distinct.
+
+The existing parser/build and first-download/refresh fetch tests now additionally
+cover `1_e_2`, `1__2`, `1._2`, `+_17.17`, `17_.17` and `1e_2` for both fields,
+with all original source/output preservation assertions retained. Supported
+exponents and trailing-zero forms remain covered by the existing positive cases.
+The monetary suite plus unchanged fetch semantic/feed/XML suites passed
+**178 tests in 22.43s**, and owned-file Ruff passed. Main `5da6138` merged cleanly
+as `7e60637`; the locked dependency install succeeded.

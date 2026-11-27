@@ -195,14 +195,15 @@ def test_a2_real_cli_exact_large_integer_and_fraction_roundtrip(tmp_path):
     assert product["variants"][0]["oldprice"] == Decimal("20.20")
 
 
+@pytest.mark.parametrize("token", ["broken", "1_e_2", "1__2", "1._2", "+_17.17", "17_.17", "1e_2"])
 @pytest.mark.parametrize("field", ["price", "oldprice"])
-def test_a3_malformed_token_keeps_conversion_diagnostic_and_output(tmp_path, field):
+def test_a3_malformed_token_keeps_conversion_diagnostic_and_output(tmp_path, field, token):
     source = feed(tmp_path)
     output = tmp_path / "index"
     assert cli(source, output).returncode == 0
     generation = (output / ".current").resolve()
     snapshot = {p.name: p.read_bytes() for p in generation.iterdir()}
-    source = feed(tmp_path, **{field: "broken"})
+    source = feed(tmp_path, **{field: token})
     before = source.read_bytes()
     with localcontext() as context:
         context.traps[InvalidOperation] = False
@@ -214,7 +215,7 @@ def test_a3_malformed_token_keeps_conversion_diagnostic_and_output(tmp_path, fie
         assert not context.traps[InvalidOperation]
     result = cli(source, output)
     assert result.returncode != 0
-    assert f"could not convert catalogue price: 'broken' in <{field}>" in result.stderr
+    assert f"could not convert catalogue price: {token!r} in <{field}>" in result.stderr
     assert "Unsupported catalogue monetary precision" not in result.stderr
     assert not result.stdout
     assert (output / ".current").resolve() == generation
@@ -226,14 +227,15 @@ def test_a3_malformed_token_keeps_conversion_diagnostic_and_output(tmp_path, fie
 
 
 @pytest.mark.parametrize("field", ["price", "oldprice"])
+@pytest.mark.parametrize("token", ["broken", "1_e_2", "1__2", "1._2", "+_17.17", "17_.17", "1e_2"])
 @pytest.mark.parametrize("existing", [False, True], ids=["first-download", "refresh"])
-def test_a3_fetch_rejects_malformed_money_without_publication(tmp_path, field, existing):
+def test_a3_fetch_rejects_malformed_money_without_publication(tmp_path, field, existing, token):
     source = feed(tmp_path)
     destination = tmp_path / "published.xml"
     good = source.read_bytes()
     if existing:
         destination.write_bytes(good)
-    source = feed(tmp_path, **{field: "broken"})
+    source = feed(tmp_path, **{field: token})
     before = source.read_bytes()
     script = Path(__file__).resolve().parents[1] / "scripts/fetch_data.sh"
     result = subprocess.run(
@@ -242,7 +244,7 @@ def test_a3_fetch_rejects_malformed_money_without_publication(tmp_path, field, e
         capture_output=True, text=True, timeout=20,
     )
     assert result.returncode != 0
-    assert f"could not convert catalogue price: 'broken' in <{field}>" in result.stderr
+    assert f"could not convert catalogue price: {token!r} in <{field}>" in result.stderr
     assert "Feed validation failed" in result.stderr and "Traceback" not in result.stderr
     assert "Validated feed saved" not in result.stdout
     if existing:

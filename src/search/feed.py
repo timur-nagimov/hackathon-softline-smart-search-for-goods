@@ -28,13 +28,17 @@ def _price(value: str | None) -> int | float | None:
     # process Decimal context. Even finite Decimal exponents can be enormous.
     if len(token) > 1024:
         raise ValueError(diagnostic)
+    # Decimal removes underscores even where float and monetary syntax reject
+    # them. Validate the original token before Decimal can normalize it.
+    if not re.fullmatch(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?", token):
+        if re.fullmatch(r"[+-]?(?:inf(?:inity)?|s?nan\d*)", token, flags=re.I):
+            raise ValueError(f"Invalid catalogue price: {token[:80]!r}")
+        raise ValueError(f"could not convert catalogue price: {token[:80]!r}")
     try:
         with localcontext() as context:
             context.traps[InvalidOperation] = True
             source = Decimal(token)
     except InvalidOperation:
-        if not re.fullmatch(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?", token):
-            raise ValueError(f"could not convert catalogue price: {token[:80]!r}") from None
         raise ValueError(diagnostic) from None
     if not source.is_finite() or source < 0:
         raise ValueError(f"Invalid catalogue price: {token[:80]!r}")

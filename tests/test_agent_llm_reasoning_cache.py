@@ -6,6 +6,7 @@ from dataclasses import asdict
 import httpx
 import pytest
 
+from search import project_path
 from search.agent.contracts import LLMError, LLMResult
 from search.agent.llm import ReplayProvider, cost_rub, get_provider
 
@@ -79,6 +80,24 @@ def test_missing_cached_price_defaults_to_input_price(monkeypatch):
     assert provider.price_cached_rub_per_1k == 0.2
     assert cost_rub(result, 0.2, 0.3) == pytest.approx(0.23)
     assert cost_rub(result, 0.2, 0.3, provider.price_cached_rub_per_1k) == pytest.approx(0.23)
+
+
+def test_documented_qwen_configuration(monkeypatch):
+    requests = transport(monkeypatch)
+    doc = project_path("docs/agent-llm.md").read_text()
+    section = doc.split("\n## Qwen3.6 35B (current)\n", 1)[1].split("\n## ", 1)[0]
+    assert "Qwen3.6 35B in Yandex AI Studio" in section
+    assert "SEARCH_LLM_PRICE_CACHED_RUB_PER_1K" in section
+    block = section.split("```bash\n", 1)[1].split("```", 1)[0]
+    env = dict(line.removeprefix("export ").split("=", 1) for line in block.splitlines())
+    env = {name: value.strip("'") for name, value in env.items()}
+    assert env["SEARCH_LLM_REASONING_EFFORT"] == "none"
+    assert env["SEARCH_LLM_MODEL"] == "gpt://<folder-id>/qwen3.6-35b-a3b"
+    env.update(SEARCH_LLM_API_KEY="synthetic-key", SEARCH_LLM_PROJECT="synthetic-folder")
+    result = get_provider(env).complete_json(**REQUEST)
+    assert result.cached_tokens == 800
+    assert requests[0]["reasoning_effort"] == "none"
+    assert requests[0]["model"] == env["SEARCH_LLM_MODEL"]
 
 
 @pytest.mark.parametrize("details", [{}, None, {"other_tokens": 12}])

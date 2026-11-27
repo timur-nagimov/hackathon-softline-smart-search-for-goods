@@ -93,13 +93,30 @@ calls the live provider; only recording mode writes it. Use `replay` to prohibit
 network access completely, including on misses. Relative replay paths resolve
 through `search.project_path`, independently of cwd.
 
-## Qwen3.6 35B in Yandex AI Studio
+## Qwen3.6 35B (current)
 
 The project owner's selected model is **Qwen3.6 35B in Yandex AI Studio**, with
 reasoning disabled via `SEARCH_LLM_REASONING_EFFORT=none`. This optional setting
 is sent unchanged in both the initial request and any structured-format fallback.
 Without it, the provider leaves the model's reasoning behavior at its default.
 The model and prices are operator configuration; tests make no live calls.
+
+```bash
+export SEARCH_LLM_PROVIDER=openai
+export SEARCH_LLM_URL=https://ai.api.cloud.yandex.net/v1
+export SEARCH_LLM_MODEL='gpt://<folder-id>/qwen3.6-35b-a3b'
+export SEARCH_LLM_PROJECT='<folder-id>'
+export SEARCH_LLM_API_KEY='<yandex-api-key>'
+export SEARCH_LLM_REASONING_EFFORT=none
+```
+
+Set `SEARCH_LLM_PRICE_IN_RUB_PER_1K`, `SEARCH_LLM_PRICE_CACHED_RUB_PER_1K`
+and `SEARCH_LLM_PRICE_OUT_RUB_PER_1K` to the configured model prices. The cached
+price defaults to the input price. The tests use synthetic prices, not tariffs.
+
+## YandexGPT
+
+This was the previous model; the example and verification notes below are historical.
 
 For Yandex AI Studio's OpenAI-compatible endpoint, replace the placeholders
 with a folder ID and an API key for that folder. An API key created in AI Studio
@@ -109,11 +126,10 @@ comes with a service account holding the `ai.languageModels.user` role and the
 ```bash
 export SEARCH_LLM_PROVIDER=openai
 export SEARCH_LLM_URL=https://ai.api.cloud.yandex.net/v1
-export SEARCH_LLM_MODEL='gpt://<folder-id>/qwen3.6-35b-a3b'
+export SEARCH_LLM_MODEL='gpt://<folder-id>/yandexgpt-5.1'
 export SEARCH_LLM_PROJECT='<folder-id>'
 export SEARCH_LLM_API_KEY='<yandex-api-key>'
 export SEARCH_LLM_TIMEOUT_S=3
-export SEARCH_LLM_REASONING_EFFORT=none
 export SEARCH_LLM_REPLAY_DIR=knowledge/agent_replay
 export SEARCH_LLM_RECORD=1
 ```
@@ -122,11 +138,14 @@ Use the same folder ID in the model URI and in `SEARCH_LLM_PROJECT`. The
 official chat-completions example sends it as `OpenAI-Project: <folder_ID>`,
 and the authentication page asks for the folder ID wherever an example uses
 that header or the SDK's `project` parameter.
-The 3-second timeout is this project's budget, not a measured provider latency.
-Older committed recordings used YandexGPT; their model fields remain historical
-evidence. Set all three price variables listed above to the prices
-for the configured model before recording. The A1 test uses input/cached/output
-prices `0.2`/`0.05`/`0.3` solely as synthetic accounting examples, not tariffs.
+`yandexgpt-5.1` is YandexGPT Pro 5.1, listed without a deprecation notice in the
+model table and used by the official structured-output chat-completions
+example. Do not use the earlier example model, YandexGPT Lite 5
+(`gpt://<folder-id>/yandexgpt-5-lite`): it was deprecated and decommissioned
+on 2026-11-15. Yandex suggests DeepSeek V4.1 Flash (`deepseek-v4.1-flash`) or,
+for speed, Qwen3.6 35B (`qwen3.6-35b-a3b`) as replacements. SPEC F9 asks for
+a Russian model at the pitch, so this example stays on YandexGPT. The 3-second
+timeout is this project's budget, not a measured Yandex latency.
 
 These points were verified on 2026-11-27 against the official documentation
 only. No authenticated call was made, and these questions remain open:

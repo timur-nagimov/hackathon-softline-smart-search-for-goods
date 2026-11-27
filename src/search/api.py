@@ -259,9 +259,7 @@ def create_app(
                 raise HTTPException(404, "Неизвестный демонстрационный профиль")
         if mode == "site":
             return _site_response(q, baseline)
-        response = state.search(
-            q, state.products, index_dir=state.index, knowledge_dir=knowledge
-        )
+        response = state.search(q, state.products, index_dir=state.index, knowledge_dir=knowledge)
         recent = state.query_constraints
         with state.constraints_lock:
             recent.pop(q, None)

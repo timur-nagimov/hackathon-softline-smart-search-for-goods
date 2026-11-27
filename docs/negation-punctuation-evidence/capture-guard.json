@@ -1,0 +1,16 @@
+{
+  "command": [
+    "uv",
+    "run",
+    "--offline",
+    "--no-sync",
+    "python",
+    "data/negation/punctuation-review/capture.py"
+  ],
+  "child_exit_code": 0,
+  "guard_stop": null,
+  "elapsed_seconds": 382.8024100000039,
+  "peak_tree_rss_bytes": 2826338304,
+  "limit_bytes": 7000000000,
+  "timeout_seconds": 900
+}

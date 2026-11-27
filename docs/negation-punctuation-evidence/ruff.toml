@@ -1,0 +1,8 @@
+extend = "../../pyproject.toml"
+
+[lint.per-file-ignores]
+# Frozen producer sources must retain their original bytes and style.
+"capture.py" = ["ALL"]
+"guard.py" = ["ALL"]
+"before_rank.py" = ["ALL"]
+"before_understand.py" = ["ALL"]

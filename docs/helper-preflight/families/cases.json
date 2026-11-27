@@ -1600,7 +1600,7 @@
     {
       "id": "proof-independent-of-unknown-twin",
       "rationale": "The duplicate-type twin has the identical vendor/title/model yet remains unknown; it must neither inherit nor revoke the other Product's independent proof.",
-      "novelty": "Author order tests use an unsupported Stream microserver; this twin differs only by duplicate evidence/cardinality.",
+      "novelty": "Author order tests use an unsupported Stream microserver; this independent-offer twin has the same complete model evidence except duplicate type cardinality. SKU/URL/key remain internally consistent.",
       "inputs": [
         {
           "product_key": "url:https://example.test/preflight/proof-independent",
@@ -1681,9 +1681,9 @@
           "product_type": "электроника",
           "variants": [
             {
-              "sku": "proof-independent",
+              "sku": "independent-unknown",
               "name": "Rack-сервер Review Works Axis RV-12",
-              "url": "https://example.test/preflight/proof-independent",
+              "url": "https://example.test/preflight/independent-unknown",
               "price": null,
               "oldprice": null,
               "currency": "RUR",
@@ -1710,7 +1710,7 @@
               "description": "Labelled synthetic review input",
               "raw_fields": {
                 "attributes": {
-                  "id": "proof-independent"
+                  "id": "independent-unknown"
                 },
                 "fields": {
                   "vendor": [
@@ -1720,7 +1720,7 @@
                     "Rack-сервер Review Works Axis RV-12"
                   ],
                   "url": [
-                    "https://example.test/preflight/proof-independent"
+                    "https://example.test/preflight/independent-unknown"
                   ],
                   "categoryId": [
                     "86563"

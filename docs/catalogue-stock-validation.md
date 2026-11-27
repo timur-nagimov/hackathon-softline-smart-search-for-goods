@@ -61,12 +61,13 @@ Required reviewed merges of T-1402 and T-1406 remain external gates. The origina
 T-1399 audit at `5a265ce` must be replayed unchanged after integration:
 `tests/test_json_stock_type_boundaries.py`, 11495 bytes, SHA-256
 `344c1908c958b99b24a6f79627768e12c15474a99cadf4cb8bd94b543cf9af82`.
-That oracle is absent from this attempt's Git database; its source and historical
-negative observations have not been modified or replaced by these new tests.
+That oracle was absent from the implementation attempt's Git database. Its exact
+source was subsequently recovered by lossless producer relay for the diagnostic
+below; historical negative observations remain unchanged.
 
 The HUMAN4939 implementation phase permits only dedicated tiny focused tests.
 It expressly withholds full-suite, native submission and publication admission.
-`bash scripts/check.sh`, integrated independent audit replay and final acceptance
+`bash scripts/check.sh`, merged-checkout independent audit replay and final acceptance
 therefore remain unverified until the required reviewed prerequisites and actual
 physical-runner clearance arrive. A diagnostic run with an exact helper overlay,
 if performed, is evidence about the branch implementation only and does not
@@ -107,13 +108,72 @@ warning was the existing Starlette TestClient/httpx deprecation.
   passed without changing the existing decoder.
 
 Before/after snapshots confirmed identical HEAD, all 35 tracked application
-source/dedicated-test hashes, and the original helper length/hash. The ignored
-directory retains `before.json`, `after.json`, `summary.json`, the exact helper,
+source/dedicated-test hashes, and the original helper length/hash. That attempt's
+ignored directory retained `before.json`, `after.json`, `summary.json`, the exact helper,
 harness, generated tiny inputs and `pytest.log`. The log SHA-256 is
 `fbf290271f1523d347f17d58daf4c291fd25d4f8dd5ad8e09d8a3442c40e3f28`.
 No production or test repair was necessary.
 
 Final A1/A2 acceptance remains pending the reviewed prerequisite merges,
-unchanged T-1399 oracle replay, canonical check and required native/actual
+merged-checkout T-1399 oracle replay, canonical check and required native/actual
 other-vendor review clearance listed above. No full suite, feed run, dependency
 installation or publication was performed in this diagnostic phase.
+
+## Unchanged independent audit diagnostic, 2026-11-27
+
+At clean HEAD `960cc38d1279f308b1b341ba58f72dbddd0e4518`, the current task
+contract admitted one replay of the original T-1399 audit. Producer packets
+#5078/#5080/#5082/#5084/#5086 were independently concatenated and decoded:
+15,328 base64 characters became exactly 11,495 bytes, matching the pinned
+`5a265ce2f7b61c695a86c48aa65fe4cb34ce4089` oracle SHA-256 above. Readback
+matched and the owned ignored copy was made mode 0444. Consumer acknowledgements
+#5121/#5122 preceded execution. Source inspection confirmed no additional input
+files: the original fixture generates all 29 tiny synthetic catalogues itself.
+
+This fresh worktree did not retain the preceding attempt's ignored artifacts.
+The original T-1402 helper was recovered again from packet #4986, independently
+verified against its 1,265-byte/SHA-256 pin, and kept read-only. The prior 79-test
+diagnostic was not repeated. No tracked application or test source changed.
+
+```text
+uv run --offline --no-sync python data/catalogue-stock-integration-check/run_strict_diagnostic.py
+174 passed, 1 warning in 3.00s
+```
+
+The single process loaded the exact helper as `search.catalogue_stock` using
+`importlib`, then ran `pytest.main` on the byte-for-byte original audit only.
+All other search modules came from this checkout's `src/search`. A pytest plugin
+captured the existing fixture results without changing the oracle or adding
+consumer calls. `--record` was never invoked; historical evidence was untouched.
+Execution used existing dependencies on host `10.211.59.139-vpn.dhcp.yndx.net`,
+Python 3.14.7, from 06:15:14.388668 to 06:15:17.862959 UTC, exit 0. Harness wall
+time was 3.5415 seconds including evidence capture. The warning was the existing
+Starlette TestClient/httpx deprecation.
+
+- A1: all 22 malformed catalogues were rejected by the actual loader,
+  file-backed API startup and inspector. All seven Boolean/default controls
+  were accepted, including rank, suggest and all three HTTP endpoints. The
+  original 25-failure/149-pass baseline remains historical evidence.
+- A2: all 29 input byte hashes were preserved. Valid selected-SKU stock alone
+  controlled the availability bonus and feed badge: false/missing SKU stock
+  yielded zero/no badge even with aggregate true; SKU true yielded +2/one badge
+  even with aggregate false or missing. Selected prices, URLs, raw evidence,
+  caller models and API catalogue preservation passed the unchanged oracles.
+  Monetary/order coverage remains in the preceding dedicated 79-test result.
+
+Before/after HEAD, clean status, all 35 tracked application/dedicated-test hashes,
+helper and oracle length/hash were identical. Retained owned ignored artifacts:
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `strict-before.json`, `strict-after.json` (identical) | `4e1fcef0099c6397afb9bf2bde1ec39ab520575ecaddf8e51f225469c68d161e` |
+| `strict-observations.json` (29 full records, 125,759 bytes) | `42dc551498a58607fcbc2d83e4c6191a741c3d969a1527ab84f618b38447b104` |
+| `strict-pytest.log` | `9833f07afb98add107b59fa2f1b1c84fbf1f51ebc4300ee69aeef69f4b2a919e` |
+| `run_strict_diagnostic.py` | `7a99bba5810b7e87bf3f08ee4149052f661d8ed0f3c074040d3b5aa4f51b763a` |
+| `strict-summary.json` | `c35de53844caffe6e803e332c31d6798a870bfc1493af353ab45023d26f97fd4` |
+
+This is an exact-source overlay diagnostic of the branch implementation. Required
+reviewed prerequisite merges, current-main replay, admitted canonical
+`bash scripts/check.sh`, and native/actual other-vendor reviews remain pending.
+The current bounded contract requires blocking after this evidence commit and
+prohibits another suite run or submission/publication. No source repair was needed.

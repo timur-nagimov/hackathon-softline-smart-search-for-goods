@@ -1,0 +1,44 @@
+{
+  "artifacts": [
+    {
+      "path": "docs/qa/source_duration_negative_evidence/replay-a1560/after.json",
+      "bytes": 233632,
+      "sha256": "c0c093deab898bf97267b2b5e063d4769e73117232c586567413ed1b81f0ac2d"
+    },
+    {
+      "path": "docs/qa/source_duration_negative_evidence/replay-a1560/before.json",
+      "bytes": 220084,
+      "sha256": "2c7b89b2f413ad6e0cc4b56363eaee02f4c76f9fb47a2e02c62242a284e0f963"
+    },
+    {
+      "path": "docs/qa/source_duration_negative_evidence/replay-a1560/memory-fts-outcomes.json",
+      "bytes": 698156,
+      "sha256": "71ab8a69c0bd1e1eaac4d008444cfb1a9a39f7562f3f9f006ccf7d0833e84363"
+    },
+    {
+      "path": "docs/qa/source_duration_negative_evidence/replay-a1560/pytest.log",
+      "bytes": 14323,
+      "sha256": "b0e59e2949c5c72c0ec68314e35e991db23ca6bffe1f1f4d19d6d8276463b351"
+    },
+    {
+      "path": "docs/qa/source_duration_negative_evidence/replay-a1560/read-script.txt",
+      "bytes": 4938,
+      "sha256": "3f9d42418abc45c490b5b74f0f265367d48fb67118ee9b09ca325d60fd2b2e27"
+    },
+    {
+      "path": "docs/qa/source_duration_negative_evidence/replay-a1560/reports.json",
+      "bytes": 85578,
+      "sha256": "361d94194082563544a5b0b3ee777094cb8ff9ac41ed4c88da959b27156418eb"
+    },
+    {
+      "path": "docs/qa/source_duration_negative_evidence/replay-a1560/result.json",
+      "bytes": 247,
+      "sha256": "0b50b1a7cb0ce46da7af5901d46554181d6def791b4876b4bef035ad45682a56"
+    }
+  ],
+  "retained_responses": 40,
+  "identical_raw_preservation_repeats": 40,
+  "missing_full_http_responses": true,
+  "runtime_executable_after_equal": true,
+  "history": "Original78FAIL46PASS preserved; staged23FAIL101PASS includes1 recorderfailure and22 productassertions; no retries."
+}

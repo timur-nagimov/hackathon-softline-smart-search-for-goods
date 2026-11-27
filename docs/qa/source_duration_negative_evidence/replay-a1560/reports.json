@@ -1,0 +1,2234 @@
+[
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-ru-negative]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-ru-negative]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-ru-negative]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-en-negative]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-en-negative]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-en-negative]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-ru-compact]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-ru-compact]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-ru-compact]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-en-compact]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-en-compact]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-en-compact]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-title-negative]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-title-negative]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-title-negative]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-title-unsupported]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-title-unsupported]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-title-unsupported]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-description-conflict]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-description-conflict]",
+    "when": "call",
+    "outcome": "failed",
+    "longrepr": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:89: in check_outcome\n    assert card[\"constraint_status\"][\"duration_months\"] in case[\"allowed_search_status\"]\nE   AssertionError: assert 'match' in ['unknown', 'conflict']"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-description-conflict]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-repeat-positive-negative]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-repeat-positive-negative]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-repeat-positive-negative]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-repeat-negative-positive]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-repeat-negative-positive]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-repeat-negative-positive]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-eighteen-not-twelve]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-eighteen-not-twelve]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-eighteen-not-twelve]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-eighteen-positive]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-eighteen-positive]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-eighteen-positive]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-negative-not-other]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-negative-not-other]",
+    "when": "call",
+    "outcome": "failed",
+    "longrepr": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-negative-not-other]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-empty-title-negative]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-empty-title-negative]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-empty-title-negative]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-positive]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-positive]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-positive]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-unknown]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-unknown]",
+    "when": "call",
+    "outcome": "failed",
+    "longrepr": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-unknown]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-positive-title]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-positive-title]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-positive-title]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-perpetual]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-perpetual]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-perpetual]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-compound-source]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-compound-source]",
+    "when": "call",
+    "outcome": "failed",
+    "longrepr": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-compound-source]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-compound-no-fragment]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-compound-no-fragment]",
+    "when": "call",
+    "outcome": "failed",
+    "longrepr": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-compound-no-fragment]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-selection]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-selection]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-selection]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a2_raw_order_and_source_bytes_survive_public_entries[memory]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a2_raw_order_and_source_bytes_survive_public_entries[memory]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a2_raw_order_and_source_bytes_survive_public_entries[memory]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-ru-negative]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-ru-negative]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-ru-negative]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-en-negative]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-en-negative]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-en-negative]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-ru-compact]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-ru-compact]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-ru-compact]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-en-compact]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-en-compact]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-en-compact]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-title-negative]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-title-negative]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-title-negative]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-title-unsupported]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-title-unsupported]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-title-unsupported]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-description-conflict]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-description-conflict]",
+    "when": "call",
+    "outcome": "failed",
+    "longrepr": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:89: in check_outcome\n    assert card[\"constraint_status\"][\"duration_months\"] in case[\"allowed_search_status\"]\nE   AssertionError: assert 'match' in ['unknown', 'conflict']"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-description-conflict]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-repeat-positive-negative]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-repeat-positive-negative]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-repeat-positive-negative]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-repeat-negative-positive]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-repeat-negative-positive]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-repeat-negative-positive]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-eighteen-not-twelve]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-eighteen-not-twelve]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-eighteen-not-twelve]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-eighteen-positive]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-eighteen-positive]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-eighteen-positive]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-negative-not-other]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-negative-not-other]",
+    "when": "call",
+    "outcome": "failed",
+    "longrepr": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-negative-not-other]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-empty-title-negative]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-empty-title-negative]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-empty-title-negative]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-positive]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-positive]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-positive]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-unknown]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-unknown]",
+    "when": "call",
+    "outcome": "failed",
+    "longrepr": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-unknown]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-positive-title]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-positive-title]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-positive-title]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-perpetual]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-perpetual]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-perpetual]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-compound-source]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-compound-source]",
+    "when": "call",
+    "outcome": "failed",
+    "longrepr": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-compound-source]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-compound-no-fragment]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-compound-no-fragment]",
+    "when": "call",
+    "outcome": "failed",
+    "longrepr": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-compound-no-fragment]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-selection]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-selection]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-selection]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a2_raw_order_and_source_bytes_survive_public_entries[fts]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a2_raw_order_and_source_bytes_survive_public_entries[fts]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a2_raw_order_and_source_bytes_survive_public_entries[fts]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-ru-negative]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-ru-negative]",
+    "when": "call",
+    "outcome": "failed",
+    "longrepr": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\n                        ^^^^^^^^^^^\ntests/test_source_duration_negative_evidence.py:52: in run\n    return {\"search\": response.json(), \"direct\": direct.json(),\ndocs/qa/source_duration_negative_evidence/replay-staging/replay.py:79: in profile\n    'entry': frame.f_locals['request'].param, 'actual': arg})\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\nE   KeyError: \"local variable ''request'' is not defined\""
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-ru-negative]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-en-negative]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-en-negative]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-en-negative]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-ru-compact]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-ru-compact]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-ru-compact]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-en-compact]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-en-compact]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-en-compact]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-title-negative]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-title-negative]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-title-negative]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-title-unsupported]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-title-unsupported]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-title-unsupported]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-description-conflict]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-description-conflict]",
+    "when": "call",
+    "outcome": "failed",
+    "longrepr": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:89: in check_outcome\n    assert card[\"constraint_status\"][\"duration_months\"] in case[\"allowed_search_status\"]\nE   AssertionError: assert 'match' in ['unknown', 'conflict']"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-description-conflict]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-repeat-positive-negative]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-repeat-positive-negative]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-repeat-positive-negative]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-repeat-negative-positive]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-repeat-negative-positive]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-repeat-negative-positive]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-eighteen-not-twelve]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-eighteen-not-twelve]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-eighteen-not-twelve]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-eighteen-positive]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-eighteen-positive]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-eighteen-positive]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-negative-not-other]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-negative-not-other]",
+    "when": "call",
+    "outcome": "failed",
+    "longrepr": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-negative-not-other]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-empty-title-negative]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-empty-title-negative]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-empty-title-negative]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-positive]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-positive]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-positive]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-unknown]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-unknown]",
+    "when": "call",
+    "outcome": "failed",
+    "longrepr": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-unknown]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-positive-title]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-positive-title]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-positive-title]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-perpetual]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-perpetual]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-perpetual]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-compound-source]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-compound-source]",
+    "when": "call",
+    "outcome": "failed",
+    "longrepr": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-compound-source]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-compound-no-fragment]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-compound-no-fragment]",
+    "when": "call",
+    "outcome": "failed",
+    "longrepr": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-compound-no-fragment]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-selection]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-selection]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-selection]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a2_raw_order_and_source_bytes_survive_public_entries[http-memory]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a2_raw_order_and_source_bytes_survive_public_entries[http-memory]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a2_raw_order_and_source_bytes_survive_public_entries[http-memory]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-ru-negative]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-ru-negative]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-ru-negative]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-en-negative]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-en-negative]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-en-negative]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-ru-compact]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-ru-compact]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-ru-compact]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-en-compact]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-en-compact]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-en-compact]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-title-negative]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-title-negative]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-title-negative]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-title-unsupported]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-title-unsupported]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-title-unsupported]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-description-conflict]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-description-conflict]",
+    "when": "call",
+    "outcome": "failed",
+    "longrepr": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:89: in check_outcome\n    assert card[\"constraint_status\"][\"duration_months\"] in case[\"allowed_search_status\"]\nE   AssertionError: assert 'match' in ['unknown', 'conflict']"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-description-conflict]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-repeat-positive-negative]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-repeat-positive-negative]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-repeat-positive-negative]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-repeat-negative-positive]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-repeat-negative-positive]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-repeat-negative-positive]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-eighteen-not-twelve]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-eighteen-not-twelve]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-eighteen-not-twelve]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-eighteen-positive]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-eighteen-positive]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-eighteen-positive]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-negative-not-other]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-negative-not-other]",
+    "when": "call",
+    "outcome": "failed",
+    "longrepr": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-negative-not-other]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-empty-title-negative]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-empty-title-negative]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-empty-title-negative]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-positive]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-positive]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-positive]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-unknown]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-unknown]",
+    "when": "call",
+    "outcome": "failed",
+    "longrepr": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-unknown]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-positive-title]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-positive-title]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-positive-title]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-perpetual]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-perpetual]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-perpetual]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-compound-source]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-compound-source]",
+    "when": "call",
+    "outcome": "failed",
+    "longrepr": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-compound-source]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-compound-no-fragment]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-compound-no-fragment]",
+    "when": "call",
+    "outcome": "failed",
+    "longrepr": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-compound-no-fragment]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-selection]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-selection]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-selection]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a2_raw_order_and_source_bytes_survive_public_entries[http-fts]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a2_raw_order_and_source_bytes_survive_public_entries[http-fts]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a2_raw_order_and_source_bytes_survive_public_entries[http-fts]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-ru-negative]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-ru-negative]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-ru-negative]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-en-negative]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-en-negative]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-en-negative]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-ru-compact]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-ru-compact]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-ru-compact]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-en-compact]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-en-compact]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-en-compact]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-title-negative]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-title-negative]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-title-negative]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-title-unsupported]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-title-unsupported]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-title-unsupported]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-description-conflict]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-description-conflict]",
+    "when": "call",
+    "outcome": "failed",
+    "longrepr": "tests/test_source_duration_negative_evidence.py:104: in test_a1_a2_selection_claims_independently\n    check_selection(case, selection_entry(case))\ntests/test_source_duration_negative_evidence.py:69: in check_selection\n    assert selected_evidence[\"constraint_status\"][\"duration_months\"] in (\nE   AssertionError: assert 'match' in ['unknown', 'conflict']"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-description-conflict]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-repeat-positive-negative]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-repeat-positive-negative]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-repeat-positive-negative]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-repeat-negative-positive]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-repeat-negative-positive]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-repeat-negative-positive]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-eighteen-not-twelve]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-eighteen-not-twelve]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-eighteen-not-twelve]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-eighteen-positive]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-eighteen-positive]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-eighteen-positive]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-negative-not-other]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-negative-not-other]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-negative-not-other]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-empty-title-negative]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-empty-title-negative]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-empty-title-negative]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-positive]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-positive]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-positive]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-unknown]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-unknown]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-unknown]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-positive-title]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-positive-title]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-positive-title]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-perpetual]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-perpetual]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-perpetual]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-compound-source]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-compound-source]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-compound-source]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-compound-no-fragment]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-compound-no-fragment]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-compound-no-fragment]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-selection]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-selection]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-selection]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-ru-negative]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-ru-negative]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-ru-negative]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-en-negative]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-en-negative]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-en-negative]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-ru-compact]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-ru-compact]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-ru-compact]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-en-compact]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-en-compact]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-en-compact]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-title-negative]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-title-negative]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-title-negative]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-title-unsupported]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-title-unsupported]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-title-unsupported]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-description-conflict]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-description-conflict]",
+    "when": "call",
+    "outcome": "failed",
+    "longrepr": "tests/test_source_duration_negative_evidence.py:104: in test_a1_a2_selection_claims_independently\n    check_selection(case, selection_entry(case))\ntests/test_source_duration_negative_evidence.py:69: in check_selection\n    assert selected_evidence[\"constraint_status\"][\"duration_months\"] in (\nE   AssertionError: assert 'match' in ['unknown', 'conflict']"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-description-conflict]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-repeat-positive-negative]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-repeat-positive-negative]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-repeat-positive-negative]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-repeat-negative-positive]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-repeat-negative-positive]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-repeat-negative-positive]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-eighteen-not-twelve]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-eighteen-not-twelve]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-eighteen-not-twelve]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-eighteen-positive]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-eighteen-positive]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-eighteen-positive]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-negative-not-other]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-negative-not-other]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-negative-not-other]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-empty-title-negative]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-empty-title-negative]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-empty-title-negative]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-positive]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-positive]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-positive]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-unknown]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-unknown]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-unknown]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-positive-title]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-positive-title]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-positive-title]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-perpetual]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-perpetual]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-perpetual]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-compound-source]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-compound-source]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-compound-source]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-compound-no-fragment]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-compound-no-fragment]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-compound-no-fragment]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-selection]",
+    "when": "setup",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-selection]",
+    "when": "call",
+    "outcome": "passed",
+    "longrepr": "None"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-selection]",
+    "when": "teardown",
+    "outcome": "passed",
+    "longrepr": "None"
+  }
+]

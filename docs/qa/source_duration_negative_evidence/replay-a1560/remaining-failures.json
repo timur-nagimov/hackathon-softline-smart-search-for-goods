@@ -1,0 +1,2737 @@
+[
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-description-conflict]",
+    "kind": "duration-verdict",
+    "case": {
+      "id": "description-conflict",
+      "acceptance": [
+        "A1",
+        "A2"
+      ],
+      "synthetic": true,
+      "product_key": "group:106",
+      "sku": "synthetic:description-conflict",
+      "query": "Synthetic Meridian Description Conflict на 12 месяцев",
+      "months": 12,
+      "expected_selected_sku": "synthetic:description-conflict",
+      "allowed_search_status": [
+        "unknown",
+        "conflict"
+      ],
+      "allowed_selection_status": [
+        "unknown",
+        "conflict"
+      ],
+      "rationale": "Selected SKU description directly contradicts its positive term field."
+    },
+    "raw_product": {
+      "product_key": "group:106",
+      "name": "Synthetic Meridian Description Conflict",
+      "vendor": "",
+      "vendor_url": null,
+      "category_ids": [
+        "1"
+      ],
+      "category_path": [
+        "Synthetic applications"
+      ],
+      "product_type": "софт",
+      "variants": [
+        {
+          "sku": "synthetic:description-conflict",
+          "name": "Synthetic Meridian Description Conflict",
+          "url": "https://example.test/synthetic:description-conflict",
+          "price": 1.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "12 месяцев",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "Срок действия: не 12 месяцев",
+          "raw_fields": {
+            "attributes": {
+              "id": "synthetic:description-conflict",
+              "group_id": "106",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "Synthetic Meridian Description Conflict"
+              ],
+              "url": [
+                "https://example.test/synthetic:description-conflict"
+              ],
+              "categoryId": [
+                "1"
+              ],
+              "price": [
+                "1"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "description": [
+                "Срок действия: не 12 месяцев"
+              ]
+            }
+          }
+        }
+      ],
+      "min_price": 1.0,
+      "available": true,
+      "picture": null,
+      "description": "Срок действия: не 12 месяцев",
+      "raw_fields": {
+        "vendor": "",
+        "catalog_date": "2026-11-27 12:00",
+        "group_id": "106",
+        "complete_server": false
+      }
+    },
+    "expected": {
+      "status": [
+        "unknown",
+        "conflict"
+      ],
+      "nonmatch_section_must_differ_from": "Точное совпадение"
+    },
+    "actual": {
+      "selected_sku": "synthetic:description-conflict",
+      "constraint_status": {
+        "duration_months": "match"
+      },
+      "section": "Точное совпадение",
+      "explanation": "Найдено по точному названию «synthetic meridian description conflict»."
+    },
+    "full_http_payload_retained": false,
+    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:89: in check_outcome\n    assert card[\"constraint_status\"][\"duration_months\"] in case[\"allowed_search_status\"]\nE   AssertionError: assert 'match' in ['unknown', 'conflict']"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-negative-not-other]",
+    "kind": "unknown-section-presentation",
+    "case": {
+      "id": "negative-not-other",
+      "acceptance": [
+        "A1",
+        "A2"
+      ],
+      "synthetic": true,
+      "product_key": "group:111",
+      "sku": "synthetic:negative-not-other",
+      "query": "Synthetic Meridian Negative Not Other на 18 месяцев",
+      "months": 18,
+      "expected_selected_sku": "synthetic:negative-not-other",
+      "allowed_search_status": [
+        "unknown"
+      ],
+      "allowed_selection_status": [
+        "unknown"
+      ],
+      "rationale": "Excluding 12 alone supplies no positive period to compare with requested 18."
+    },
+    "raw_product": {
+      "product_key": "group:111",
+      "name": "Synthetic Meridian Negative Not Other",
+      "vendor": "",
+      "vendor_url": null,
+      "category_ids": [
+        "1"
+      ],
+      "category_path": [
+        "Synthetic applications"
+      ],
+      "product_type": "софт",
+      "variants": [
+        {
+          "sku": "synthetic:negative-not-other",
+          "name": "Synthetic Meridian Negative Not Other",
+          "url": "https://example.test/synthetic:negative-not-other",
+          "price": 1.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "не 12 месяцев",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {
+            "attributes": {
+              "id": "synthetic:negative-not-other",
+              "group_id": "111",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "Synthetic Meridian Negative Not Other"
+              ],
+              "url": [
+                "https://example.test/synthetic:negative-not-other"
+              ],
+              "categoryId": [
+                "1"
+              ],
+              "price": [
+                "1"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "description": [
+                ""
+              ]
+            }
+          }
+        }
+      ],
+      "min_price": 1.0,
+      "available": true,
+      "picture": null,
+      "description": "",
+      "raw_fields": {
+        "vendor": "",
+        "catalog_date": "2026-11-27 12:00",
+        "group_id": "111",
+        "complete_server": false
+      }
+    },
+    "expected": {
+      "status": [
+        "unknown"
+      ],
+      "nonmatch_section_must_differ_from": "Точное совпадение"
+    },
+    "actual": {
+      "selected_sku": "synthetic:negative-not-other",
+      "constraint_status": {
+        "duration_months": "unknown"
+      },
+      "section": "Точное совпадение",
+      "explanation": "Найдено по точному названию «synthetic meridian negative not other». Ограничения требуют проверки: duration_months (unknown)."
+    },
+    "full_http_payload_retained": false,
+    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-unknown]",
+    "kind": "unknown-section-presentation",
+    "case": {
+      "id": "unknown",
+      "acceptance": [
+        "A1",
+        "A2"
+      ],
+      "synthetic": true,
+      "product_key": "group:114",
+      "sku": "synthetic:unknown",
+      "query": "Synthetic Meridian Unknown на 12 месяцев",
+      "months": 12,
+      "expected_selected_sku": "synthetic:unknown",
+      "allowed_search_status": [
+        "unknown"
+      ],
+      "allowed_selection_status": [
+        "unknown"
+      ],
+      "rationale": "Unknown source metadata cannot prove the requested term."
+    },
+    "raw_product": {
+      "product_key": "group:114",
+      "name": "Synthetic Meridian Unknown",
+      "vendor": "",
+      "vendor_url": null,
+      "category_ids": [
+        "1"
+      ],
+      "category_path": [
+        "Synthetic applications"
+      ],
+      "product_type": "софт",
+      "variants": [
+        {
+          "sku": "synthetic:unknown",
+          "name": "Synthetic Meridian Unknown",
+          "url": "https://example.test/synthetic:unknown",
+          "price": 1.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "не определено",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {
+            "attributes": {
+              "id": "synthetic:unknown",
+              "group_id": "114",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "Synthetic Meridian Unknown"
+              ],
+              "url": [
+                "https://example.test/synthetic:unknown"
+              ],
+              "categoryId": [
+                "1"
+              ],
+              "price": [
+                "1"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "description": [
+                ""
+              ]
+            }
+          }
+        }
+      ],
+      "min_price": 1.0,
+      "available": true,
+      "picture": null,
+      "description": "",
+      "raw_fields": {
+        "vendor": "",
+        "catalog_date": "2026-11-27 12:00",
+        "group_id": "114",
+        "complete_server": false
+      }
+    },
+    "expected": {
+      "status": [
+        "unknown"
+      ],
+      "nonmatch_section_must_differ_from": "Точное совпадение"
+    },
+    "actual": {
+      "selected_sku": "synthetic:unknown",
+      "constraint_status": {
+        "duration_months": "unknown"
+      },
+      "section": "Точное совпадение",
+      "explanation": "Найдено по точному названию «synthetic meridian unknown». Ограничения требуют проверки: duration_months (unknown)."
+    },
+    "full_http_payload_retained": false,
+    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-compound-source]",
+    "kind": "unknown-section-presentation",
+    "case": {
+      "id": "compound-source",
+      "acceptance": [
+        "A1",
+        "A2"
+      ],
+      "synthetic": true,
+      "product_key": "group:117",
+      "sku": "synthetic:compound-source",
+      "query": "Synthetic Meridian Compound Source на 18 месяцев",
+      "months": 18,
+      "expected_selected_sku": "synthetic:compound-source",
+      "allowed_search_status": [
+        "unknown",
+        "conflict",
+        "match"
+      ],
+      "allowed_selection_status": [
+        "unknown",
+        "conflict",
+        "match"
+      ],
+      "rationale": "Compound source control does not require new free-text grammar; separate fragment requests are checked independently."
+    },
+    "raw_product": {
+      "product_key": "group:117",
+      "name": "Synthetic Meridian Compound Source",
+      "vendor": "",
+      "vendor_url": null,
+      "category_ids": [
+        "1"
+      ],
+      "category_path": [
+        "Synthetic applications"
+      ],
+      "product_type": "софт",
+      "variants": [
+        {
+          "sku": "synthetic:compound-source",
+          "name": "Synthetic Meridian Compound Source",
+          "url": "https://example.test/synthetic:compound-source",
+          "price": 1.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "1 год и 6 месяцев",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {
+            "attributes": {
+              "id": "synthetic:compound-source",
+              "group_id": "117",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "Synthetic Meridian Compound Source"
+              ],
+              "url": [
+                "https://example.test/synthetic:compound-source"
+              ],
+              "categoryId": [
+                "1"
+              ],
+              "price": [
+                "1"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "description": [
+                ""
+              ]
+            }
+          }
+        }
+      ],
+      "min_price": 1.0,
+      "available": true,
+      "picture": null,
+      "description": "",
+      "raw_fields": {
+        "vendor": "",
+        "catalog_date": "2026-11-27 12:00",
+        "group_id": "117",
+        "complete_server": false
+      }
+    },
+    "expected": {
+      "status": [
+        "unknown",
+        "conflict",
+        "match"
+      ],
+      "nonmatch_section_must_differ_from": "Точное совпадение"
+    },
+    "actual": {
+      "selected_sku": "synthetic:compound-source",
+      "constraint_status": {
+        "duration_months": "unknown"
+      },
+      "section": "Точное совпадение",
+      "explanation": "Найдено по точному названию «synthetic meridian compound source». Ограничения требуют проверки: duration_months (unknown)."
+    },
+    "full_http_payload_retained": false,
+    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[memory-compound-no-fragment]",
+    "kind": "unknown-section-presentation",
+    "case": {
+      "id": "compound-no-fragment",
+      "acceptance": [
+        "A1",
+        "A2"
+      ],
+      "synthetic": true,
+      "product_key": "group:118",
+      "sku": "synthetic:compound-no-fragment",
+      "query": "Synthetic Meridian Compound No Fragment на 12 месяцев",
+      "months": 12,
+      "expected_selected_sku": "synthetic:compound-no-fragment",
+      "allowed_search_status": [
+        "unknown",
+        "conflict"
+      ],
+      "allowed_selection_status": [
+        "unknown",
+        "conflict"
+      ],
+      "rationale": "One fragment of a compound term cannot certify a standalone 12-month purchase."
+    },
+    "raw_product": {
+      "product_key": "group:118",
+      "name": "Synthetic Meridian Compound No Fragment",
+      "vendor": "",
+      "vendor_url": null,
+      "category_ids": [
+        "1"
+      ],
+      "category_path": [
+        "Synthetic applications"
+      ],
+      "product_type": "софт",
+      "variants": [
+        {
+          "sku": "synthetic:compound-no-fragment",
+          "name": "Synthetic Meridian Compound No Fragment",
+          "url": "https://example.test/synthetic:compound-no-fragment",
+          "price": 1.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "1 год и 6 месяцев",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {
+            "attributes": {
+              "id": "synthetic:compound-no-fragment",
+              "group_id": "118",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "Synthetic Meridian Compound No Fragment"
+              ],
+              "url": [
+                "https://example.test/synthetic:compound-no-fragment"
+              ],
+              "categoryId": [
+                "1"
+              ],
+              "price": [
+                "1"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "description": [
+                ""
+              ]
+            }
+          }
+        }
+      ],
+      "min_price": 1.0,
+      "available": true,
+      "picture": null,
+      "description": "",
+      "raw_fields": {
+        "vendor": "",
+        "catalog_date": "2026-11-27 12:00",
+        "group_id": "118",
+        "complete_server": false
+      }
+    },
+    "expected": {
+      "status": [
+        "unknown",
+        "conflict"
+      ],
+      "nonmatch_section_must_differ_from": "Точное совпадение"
+    },
+    "actual": {
+      "selected_sku": "synthetic:compound-no-fragment",
+      "constraint_status": {
+        "duration_months": "unknown"
+      },
+      "section": "Точное совпадение",
+      "explanation": "Найдено по точному названию «synthetic meridian compound no fragment». Ограничения требуют проверки: duration_months (unknown)."
+    },
+    "full_http_payload_retained": false,
+    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-description-conflict]",
+    "kind": "duration-verdict",
+    "case": {
+      "id": "description-conflict",
+      "acceptance": [
+        "A1",
+        "A2"
+      ],
+      "synthetic": true,
+      "product_key": "group:106",
+      "sku": "synthetic:description-conflict",
+      "query": "Synthetic Meridian Description Conflict на 12 месяцев",
+      "months": 12,
+      "expected_selected_sku": "synthetic:description-conflict",
+      "allowed_search_status": [
+        "unknown",
+        "conflict"
+      ],
+      "allowed_selection_status": [
+        "unknown",
+        "conflict"
+      ],
+      "rationale": "Selected SKU description directly contradicts its positive term field."
+    },
+    "raw_product": {
+      "product_key": "group:106",
+      "name": "Synthetic Meridian Description Conflict",
+      "vendor": "",
+      "vendor_url": null,
+      "category_ids": [
+        "1"
+      ],
+      "category_path": [
+        "Synthetic applications"
+      ],
+      "product_type": "софт",
+      "variants": [
+        {
+          "sku": "synthetic:description-conflict",
+          "name": "Synthetic Meridian Description Conflict",
+          "url": "https://example.test/synthetic:description-conflict",
+          "price": 1.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "12 месяцев",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "Срок действия: не 12 месяцев",
+          "raw_fields": {
+            "attributes": {
+              "id": "synthetic:description-conflict",
+              "group_id": "106",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "Synthetic Meridian Description Conflict"
+              ],
+              "url": [
+                "https://example.test/synthetic:description-conflict"
+              ],
+              "categoryId": [
+                "1"
+              ],
+              "price": [
+                "1"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "description": [
+                "Срок действия: не 12 месяцев"
+              ]
+            }
+          }
+        }
+      ],
+      "min_price": 1.0,
+      "available": true,
+      "picture": null,
+      "description": "Срок действия: не 12 месяцев",
+      "raw_fields": {
+        "vendor": "",
+        "catalog_date": "2026-11-27 12:00",
+        "group_id": "106",
+        "complete_server": false
+      }
+    },
+    "expected": {
+      "status": [
+        "unknown",
+        "conflict"
+      ],
+      "nonmatch_section_must_differ_from": "Точное совпадение"
+    },
+    "actual": {
+      "selected_sku": "synthetic:description-conflict",
+      "constraint_status": {
+        "duration_months": "match"
+      },
+      "section": "Точное совпадение",
+      "explanation": "Найдено по точному названию «synthetic meridian description conflict»."
+    },
+    "full_http_payload_retained": false,
+    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:89: in check_outcome\n    assert card[\"constraint_status\"][\"duration_months\"] in case[\"allowed_search_status\"]\nE   AssertionError: assert 'match' in ['unknown', 'conflict']"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-negative-not-other]",
+    "kind": "unknown-section-presentation",
+    "case": {
+      "id": "negative-not-other",
+      "acceptance": [
+        "A1",
+        "A2"
+      ],
+      "synthetic": true,
+      "product_key": "group:111",
+      "sku": "synthetic:negative-not-other",
+      "query": "Synthetic Meridian Negative Not Other на 18 месяцев",
+      "months": 18,
+      "expected_selected_sku": "synthetic:negative-not-other",
+      "allowed_search_status": [
+        "unknown"
+      ],
+      "allowed_selection_status": [
+        "unknown"
+      ],
+      "rationale": "Excluding 12 alone supplies no positive period to compare with requested 18."
+    },
+    "raw_product": {
+      "product_key": "group:111",
+      "name": "Synthetic Meridian Negative Not Other",
+      "vendor": "",
+      "vendor_url": null,
+      "category_ids": [
+        "1"
+      ],
+      "category_path": [
+        "Synthetic applications"
+      ],
+      "product_type": "софт",
+      "variants": [
+        {
+          "sku": "synthetic:negative-not-other",
+          "name": "Synthetic Meridian Negative Not Other",
+          "url": "https://example.test/synthetic:negative-not-other",
+          "price": 1.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "не 12 месяцев",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {
+            "attributes": {
+              "id": "synthetic:negative-not-other",
+              "group_id": "111",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "Synthetic Meridian Negative Not Other"
+              ],
+              "url": [
+                "https://example.test/synthetic:negative-not-other"
+              ],
+              "categoryId": [
+                "1"
+              ],
+              "price": [
+                "1"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "description": [
+                ""
+              ]
+            }
+          }
+        }
+      ],
+      "min_price": 1.0,
+      "available": true,
+      "picture": null,
+      "description": "",
+      "raw_fields": {
+        "vendor": "",
+        "catalog_date": "2026-11-27 12:00",
+        "group_id": "111",
+        "complete_server": false
+      }
+    },
+    "expected": {
+      "status": [
+        "unknown"
+      ],
+      "nonmatch_section_must_differ_from": "Точное совпадение"
+    },
+    "actual": {
+      "selected_sku": "synthetic:negative-not-other",
+      "constraint_status": {
+        "duration_months": "unknown"
+      },
+      "section": "Точное совпадение",
+      "explanation": "Найдено по точному названию «synthetic meridian negative not other». Ограничения требуют проверки: duration_months (unknown)."
+    },
+    "full_http_payload_retained": false,
+    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-unknown]",
+    "kind": "unknown-section-presentation",
+    "case": {
+      "id": "unknown",
+      "acceptance": [
+        "A1",
+        "A2"
+      ],
+      "synthetic": true,
+      "product_key": "group:114",
+      "sku": "synthetic:unknown",
+      "query": "Synthetic Meridian Unknown на 12 месяцев",
+      "months": 12,
+      "expected_selected_sku": "synthetic:unknown",
+      "allowed_search_status": [
+        "unknown"
+      ],
+      "allowed_selection_status": [
+        "unknown"
+      ],
+      "rationale": "Unknown source metadata cannot prove the requested term."
+    },
+    "raw_product": {
+      "product_key": "group:114",
+      "name": "Synthetic Meridian Unknown",
+      "vendor": "",
+      "vendor_url": null,
+      "category_ids": [
+        "1"
+      ],
+      "category_path": [
+        "Synthetic applications"
+      ],
+      "product_type": "софт",
+      "variants": [
+        {
+          "sku": "synthetic:unknown",
+          "name": "Synthetic Meridian Unknown",
+          "url": "https://example.test/synthetic:unknown",
+          "price": 1.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "не определено",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {
+            "attributes": {
+              "id": "synthetic:unknown",
+              "group_id": "114",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "Synthetic Meridian Unknown"
+              ],
+              "url": [
+                "https://example.test/synthetic:unknown"
+              ],
+              "categoryId": [
+                "1"
+              ],
+              "price": [
+                "1"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "description": [
+                ""
+              ]
+            }
+          }
+        }
+      ],
+      "min_price": 1.0,
+      "available": true,
+      "picture": null,
+      "description": "",
+      "raw_fields": {
+        "vendor": "",
+        "catalog_date": "2026-11-27 12:00",
+        "group_id": "114",
+        "complete_server": false
+      }
+    },
+    "expected": {
+      "status": [
+        "unknown"
+      ],
+      "nonmatch_section_must_differ_from": "Точное совпадение"
+    },
+    "actual": {
+      "selected_sku": "synthetic:unknown",
+      "constraint_status": {
+        "duration_months": "unknown"
+      },
+      "section": "Точное совпадение",
+      "explanation": "Найдено по точному названию «synthetic meridian unknown». Ограничения требуют проверки: duration_months (unknown)."
+    },
+    "full_http_payload_retained": false,
+    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-compound-source]",
+    "kind": "unknown-section-presentation",
+    "case": {
+      "id": "compound-source",
+      "acceptance": [
+        "A1",
+        "A2"
+      ],
+      "synthetic": true,
+      "product_key": "group:117",
+      "sku": "synthetic:compound-source",
+      "query": "Synthetic Meridian Compound Source на 18 месяцев",
+      "months": 18,
+      "expected_selected_sku": "synthetic:compound-source",
+      "allowed_search_status": [
+        "unknown",
+        "conflict",
+        "match"
+      ],
+      "allowed_selection_status": [
+        "unknown",
+        "conflict",
+        "match"
+      ],
+      "rationale": "Compound source control does not require new free-text grammar; separate fragment requests are checked independently."
+    },
+    "raw_product": {
+      "product_key": "group:117",
+      "name": "Synthetic Meridian Compound Source",
+      "vendor": "",
+      "vendor_url": null,
+      "category_ids": [
+        "1"
+      ],
+      "category_path": [
+        "Synthetic applications"
+      ],
+      "product_type": "софт",
+      "variants": [
+        {
+          "sku": "synthetic:compound-source",
+          "name": "Synthetic Meridian Compound Source",
+          "url": "https://example.test/synthetic:compound-source",
+          "price": 1.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "1 год и 6 месяцев",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {
+            "attributes": {
+              "id": "synthetic:compound-source",
+              "group_id": "117",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "Synthetic Meridian Compound Source"
+              ],
+              "url": [
+                "https://example.test/synthetic:compound-source"
+              ],
+              "categoryId": [
+                "1"
+              ],
+              "price": [
+                "1"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "description": [
+                ""
+              ]
+            }
+          }
+        }
+      ],
+      "min_price": 1.0,
+      "available": true,
+      "picture": null,
+      "description": "",
+      "raw_fields": {
+        "vendor": "",
+        "catalog_date": "2026-11-27 12:00",
+        "group_id": "117",
+        "complete_server": false
+      }
+    },
+    "expected": {
+      "status": [
+        "unknown",
+        "conflict",
+        "match"
+      ],
+      "nonmatch_section_must_differ_from": "Точное совпадение"
+    },
+    "actual": {
+      "selected_sku": "synthetic:compound-source",
+      "constraint_status": {
+        "duration_months": "unknown"
+      },
+      "section": "Точное совпадение",
+      "explanation": "Найдено по точному названию «synthetic meridian compound source». Ограничения требуют проверки: duration_months (unknown)."
+    },
+    "full_http_payload_retained": false,
+    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[fts-compound-no-fragment]",
+    "kind": "unknown-section-presentation",
+    "case": {
+      "id": "compound-no-fragment",
+      "acceptance": [
+        "A1",
+        "A2"
+      ],
+      "synthetic": true,
+      "product_key": "group:118",
+      "sku": "synthetic:compound-no-fragment",
+      "query": "Synthetic Meridian Compound No Fragment на 12 месяцев",
+      "months": 12,
+      "expected_selected_sku": "synthetic:compound-no-fragment",
+      "allowed_search_status": [
+        "unknown",
+        "conflict"
+      ],
+      "allowed_selection_status": [
+        "unknown",
+        "conflict"
+      ],
+      "rationale": "One fragment of a compound term cannot certify a standalone 12-month purchase."
+    },
+    "raw_product": {
+      "product_key": "group:118",
+      "name": "Synthetic Meridian Compound No Fragment",
+      "vendor": "",
+      "vendor_url": null,
+      "category_ids": [
+        "1"
+      ],
+      "category_path": [
+        "Synthetic applications"
+      ],
+      "product_type": "софт",
+      "variants": [
+        {
+          "sku": "synthetic:compound-no-fragment",
+          "name": "Synthetic Meridian Compound No Fragment",
+          "url": "https://example.test/synthetic:compound-no-fragment",
+          "price": 1.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "1 год и 6 месяцев",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {
+            "attributes": {
+              "id": "synthetic:compound-no-fragment",
+              "group_id": "118",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "Synthetic Meridian Compound No Fragment"
+              ],
+              "url": [
+                "https://example.test/synthetic:compound-no-fragment"
+              ],
+              "categoryId": [
+                "1"
+              ],
+              "price": [
+                "1"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "description": [
+                ""
+              ]
+            }
+          }
+        }
+      ],
+      "min_price": 1.0,
+      "available": true,
+      "picture": null,
+      "description": "",
+      "raw_fields": {
+        "vendor": "",
+        "catalog_date": "2026-11-27 12:00",
+        "group_id": "118",
+        "complete_server": false
+      }
+    },
+    "expected": {
+      "status": [
+        "unknown",
+        "conflict"
+      ],
+      "nonmatch_section_must_differ_from": "Точное совпадение"
+    },
+    "actual": {
+      "selected_sku": "synthetic:compound-no-fragment",
+      "constraint_status": {
+        "duration_months": "unknown"
+      },
+      "section": "Точное совпадение",
+      "explanation": "Найдено по точному названию «synthetic meridian compound no fragment». Ограничения требуют проверки: duration_months (unknown)."
+    },
+    "full_http_payload_retained": false,
+    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-ru-negative]",
+    "kind": "recorder",
+    "case": {
+      "id": "ru-negative",
+      "acceptance": [
+        "A1",
+        "A2"
+      ],
+      "synthetic": true,
+      "product_key": "group:100",
+      "sku": "synthetic:ru-negative",
+      "query": "Synthetic Meridian Ru Negative на 12 месяцев",
+      "months": 12,
+      "expected_selected_sku": "synthetic:ru-negative",
+      "allowed_search_status": [
+        "unknown",
+        "conflict"
+      ],
+      "allowed_selection_status": [
+        "unknown",
+        "conflict"
+      ],
+      "rationale": "Separated Russian negation explicitly excludes the requested term."
+    },
+    "raw_product": {
+      "product_key": "group:100",
+      "name": "Synthetic Meridian Ru Negative",
+      "vendor": "",
+      "vendor_url": null,
+      "category_ids": [
+        "1"
+      ],
+      "category_path": [
+        "Synthetic applications"
+      ],
+      "product_type": "софт",
+      "variants": [
+        {
+          "sku": "synthetic:ru-negative",
+          "name": "Synthetic Meridian Ru Negative",
+          "url": "https://example.test/synthetic:ru-negative",
+          "price": 1.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "не 12 месяцев",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {
+            "attributes": {
+              "id": "synthetic:ru-negative",
+              "group_id": "100",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "Synthetic Meridian Ru Negative"
+              ],
+              "url": [
+                "https://example.test/synthetic:ru-negative"
+              ],
+              "categoryId": [
+                "1"
+              ],
+              "price": [
+                "1"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "description": [
+                ""
+              ]
+            }
+          }
+        }
+      ],
+      "min_price": 1.0,
+      "available": true,
+      "picture": null,
+      "description": "",
+      "raw_fields": {
+        "vendor": "",
+        "catalog_date": "2026-11-27 12:00",
+        "group_id": "100",
+        "complete_server": false
+      }
+    },
+    "expected": {
+      "status": [
+        "unknown",
+        "conflict"
+      ],
+      "nonmatch_section_must_differ_from": "Точное совпадение"
+    },
+    "actual": {
+      "harness_exception": "KeyError: local variable request is not defined"
+    },
+    "full_http_payload_retained": false,
+    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\n                        ^^^^^^^^^^^\ntests/test_source_duration_negative_evidence.py:52: in run\n    return {\"search\": response.json(), \"direct\": direct.json(),\ndocs/qa/source_duration_negative_evidence/replay-staging/replay.py:79: in profile\n    'entry': frame.f_locals['request'].param, 'actual': arg})\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\nE   KeyError: \"local variable ''request'' is not defined\""
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-description-conflict]",
+    "kind": "duration-verdict",
+    "case": {
+      "id": "description-conflict",
+      "acceptance": [
+        "A1",
+        "A2"
+      ],
+      "synthetic": true,
+      "product_key": "group:106",
+      "sku": "synthetic:description-conflict",
+      "query": "Synthetic Meridian Description Conflict на 12 месяцев",
+      "months": 12,
+      "expected_selected_sku": "synthetic:description-conflict",
+      "allowed_search_status": [
+        "unknown",
+        "conflict"
+      ],
+      "allowed_selection_status": [
+        "unknown",
+        "conflict"
+      ],
+      "rationale": "Selected SKU description directly contradicts its positive term field."
+    },
+    "raw_product": {
+      "product_key": "group:106",
+      "name": "Synthetic Meridian Description Conflict",
+      "vendor": "",
+      "vendor_url": null,
+      "category_ids": [
+        "1"
+      ],
+      "category_path": [
+        "Synthetic applications"
+      ],
+      "product_type": "софт",
+      "variants": [
+        {
+          "sku": "synthetic:description-conflict",
+          "name": "Synthetic Meridian Description Conflict",
+          "url": "https://example.test/synthetic:description-conflict",
+          "price": 1.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "12 месяцев",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "Срок действия: не 12 месяцев",
+          "raw_fields": {
+            "attributes": {
+              "id": "synthetic:description-conflict",
+              "group_id": "106",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "Synthetic Meridian Description Conflict"
+              ],
+              "url": [
+                "https://example.test/synthetic:description-conflict"
+              ],
+              "categoryId": [
+                "1"
+              ],
+              "price": [
+                "1"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "description": [
+                "Срок действия: не 12 месяцев"
+              ]
+            }
+          }
+        }
+      ],
+      "min_price": 1.0,
+      "available": true,
+      "picture": null,
+      "description": "Срок действия: не 12 месяцев",
+      "raw_fields": {
+        "vendor": "",
+        "catalog_date": "2026-11-27 12:00",
+        "group_id": "106",
+        "complete_server": false
+      }
+    },
+    "expected": {
+      "status": [
+        "unknown",
+        "conflict"
+      ],
+      "nonmatch_section_must_differ_from": "Точное совпадение"
+    },
+    "actual": {
+      "selected_sku": "synthetic:description-conflict",
+      "constraint_status": {
+        "duration_months": "match"
+      },
+      "section": "Точное совпадение",
+      "explanation": "Найдено по точному названию «synthetic meridian description conflict»."
+    },
+    "full_http_payload_retained": false,
+    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:89: in check_outcome\n    assert card[\"constraint_status\"][\"duration_months\"] in case[\"allowed_search_status\"]\nE   AssertionError: assert 'match' in ['unknown', 'conflict']"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-negative-not-other]",
+    "kind": "unknown-section-presentation",
+    "case": {
+      "id": "negative-not-other",
+      "acceptance": [
+        "A1",
+        "A2"
+      ],
+      "synthetic": true,
+      "product_key": "group:111",
+      "sku": "synthetic:negative-not-other",
+      "query": "Synthetic Meridian Negative Not Other на 18 месяцев",
+      "months": 18,
+      "expected_selected_sku": "synthetic:negative-not-other",
+      "allowed_search_status": [
+        "unknown"
+      ],
+      "allowed_selection_status": [
+        "unknown"
+      ],
+      "rationale": "Excluding 12 alone supplies no positive period to compare with requested 18."
+    },
+    "raw_product": {
+      "product_key": "group:111",
+      "name": "Synthetic Meridian Negative Not Other",
+      "vendor": "",
+      "vendor_url": null,
+      "category_ids": [
+        "1"
+      ],
+      "category_path": [
+        "Synthetic applications"
+      ],
+      "product_type": "софт",
+      "variants": [
+        {
+          "sku": "synthetic:negative-not-other",
+          "name": "Synthetic Meridian Negative Not Other",
+          "url": "https://example.test/synthetic:negative-not-other",
+          "price": 1.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "не 12 месяцев",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {
+            "attributes": {
+              "id": "synthetic:negative-not-other",
+              "group_id": "111",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "Synthetic Meridian Negative Not Other"
+              ],
+              "url": [
+                "https://example.test/synthetic:negative-not-other"
+              ],
+              "categoryId": [
+                "1"
+              ],
+              "price": [
+                "1"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "description": [
+                ""
+              ]
+            }
+          }
+        }
+      ],
+      "min_price": 1.0,
+      "available": true,
+      "picture": null,
+      "description": "",
+      "raw_fields": {
+        "vendor": "",
+        "catalog_date": "2026-11-27 12:00",
+        "group_id": "111",
+        "complete_server": false
+      }
+    },
+    "expected": {
+      "status": [
+        "unknown"
+      ],
+      "nonmatch_section_must_differ_from": "Точное совпадение"
+    },
+    "actual": {
+      "selected_sku": "synthetic:negative-not-other",
+      "constraint_status": {
+        "duration_months": "unknown"
+      },
+      "section": "Точное совпадение",
+      "explanation": "Найдено по точному названию «synthetic meridian negative not other». Ограничения требуют проверки: duration_months (unknown)."
+    },
+    "full_http_payload_retained": false,
+    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-unknown]",
+    "kind": "unknown-section-presentation",
+    "case": {
+      "id": "unknown",
+      "acceptance": [
+        "A1",
+        "A2"
+      ],
+      "synthetic": true,
+      "product_key": "group:114",
+      "sku": "synthetic:unknown",
+      "query": "Synthetic Meridian Unknown на 12 месяцев",
+      "months": 12,
+      "expected_selected_sku": "synthetic:unknown",
+      "allowed_search_status": [
+        "unknown"
+      ],
+      "allowed_selection_status": [
+        "unknown"
+      ],
+      "rationale": "Unknown source metadata cannot prove the requested term."
+    },
+    "raw_product": {
+      "product_key": "group:114",
+      "name": "Synthetic Meridian Unknown",
+      "vendor": "",
+      "vendor_url": null,
+      "category_ids": [
+        "1"
+      ],
+      "category_path": [
+        "Synthetic applications"
+      ],
+      "product_type": "софт",
+      "variants": [
+        {
+          "sku": "synthetic:unknown",
+          "name": "Synthetic Meridian Unknown",
+          "url": "https://example.test/synthetic:unknown",
+          "price": 1.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "не определено",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {
+            "attributes": {
+              "id": "synthetic:unknown",
+              "group_id": "114",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "Synthetic Meridian Unknown"
+              ],
+              "url": [
+                "https://example.test/synthetic:unknown"
+              ],
+              "categoryId": [
+                "1"
+              ],
+              "price": [
+                "1"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "description": [
+                ""
+              ]
+            }
+          }
+        }
+      ],
+      "min_price": 1.0,
+      "available": true,
+      "picture": null,
+      "description": "",
+      "raw_fields": {
+        "vendor": "",
+        "catalog_date": "2026-11-27 12:00",
+        "group_id": "114",
+        "complete_server": false
+      }
+    },
+    "expected": {
+      "status": [
+        "unknown"
+      ],
+      "nonmatch_section_must_differ_from": "Точное совпадение"
+    },
+    "actual": {
+      "selected_sku": "synthetic:unknown",
+      "constraint_status": {
+        "duration_months": "unknown"
+      },
+      "section": "Точное совпадение",
+      "explanation": "Найдено по точному названию «synthetic meridian unknown». Ограничения требуют проверки: duration_months (unknown)."
+    },
+    "full_http_payload_retained": false,
+    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-compound-source]",
+    "kind": "unknown-section-presentation",
+    "case": {
+      "id": "compound-source",
+      "acceptance": [
+        "A1",
+        "A2"
+      ],
+      "synthetic": true,
+      "product_key": "group:117",
+      "sku": "synthetic:compound-source",
+      "query": "Synthetic Meridian Compound Source на 18 месяцев",
+      "months": 18,
+      "expected_selected_sku": "synthetic:compound-source",
+      "allowed_search_status": [
+        "unknown",
+        "conflict",
+        "match"
+      ],
+      "allowed_selection_status": [
+        "unknown",
+        "conflict",
+        "match"
+      ],
+      "rationale": "Compound source control does not require new free-text grammar; separate fragment requests are checked independently."
+    },
+    "raw_product": {
+      "product_key": "group:117",
+      "name": "Synthetic Meridian Compound Source",
+      "vendor": "",
+      "vendor_url": null,
+      "category_ids": [
+        "1"
+      ],
+      "category_path": [
+        "Synthetic applications"
+      ],
+      "product_type": "софт",
+      "variants": [
+        {
+          "sku": "synthetic:compound-source",
+          "name": "Synthetic Meridian Compound Source",
+          "url": "https://example.test/synthetic:compound-source",
+          "price": 1.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "1 год и 6 месяцев",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {
+            "attributes": {
+              "id": "synthetic:compound-source",
+              "group_id": "117",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "Synthetic Meridian Compound Source"
+              ],
+              "url": [
+                "https://example.test/synthetic:compound-source"
+              ],
+              "categoryId": [
+                "1"
+              ],
+              "price": [
+                "1"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "description": [
+                ""
+              ]
+            }
+          }
+        }
+      ],
+      "min_price": 1.0,
+      "available": true,
+      "picture": null,
+      "description": "",
+      "raw_fields": {
+        "vendor": "",
+        "catalog_date": "2026-11-27 12:00",
+        "group_id": "117",
+        "complete_server": false
+      }
+    },
+    "expected": {
+      "status": [
+        "unknown",
+        "conflict",
+        "match"
+      ],
+      "nonmatch_section_must_differ_from": "Точное совпадение"
+    },
+    "actual": {
+      "selected_sku": "synthetic:compound-source",
+      "constraint_status": {
+        "duration_months": "unknown"
+      },
+      "section": "Точное совпадение",
+      "explanation": "Найдено по точному названию «synthetic meridian compound source». Ограничения требуют проверки: duration_months (unknown)."
+    },
+    "full_http_payload_retained": false,
+    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-memory-compound-no-fragment]",
+    "kind": "unknown-section-presentation",
+    "case": {
+      "id": "compound-no-fragment",
+      "acceptance": [
+        "A1",
+        "A2"
+      ],
+      "synthetic": true,
+      "product_key": "group:118",
+      "sku": "synthetic:compound-no-fragment",
+      "query": "Synthetic Meridian Compound No Fragment на 12 месяцев",
+      "months": 12,
+      "expected_selected_sku": "synthetic:compound-no-fragment",
+      "allowed_search_status": [
+        "unknown",
+        "conflict"
+      ],
+      "allowed_selection_status": [
+        "unknown",
+        "conflict"
+      ],
+      "rationale": "One fragment of a compound term cannot certify a standalone 12-month purchase."
+    },
+    "raw_product": {
+      "product_key": "group:118",
+      "name": "Synthetic Meridian Compound No Fragment",
+      "vendor": "",
+      "vendor_url": null,
+      "category_ids": [
+        "1"
+      ],
+      "category_path": [
+        "Synthetic applications"
+      ],
+      "product_type": "софт",
+      "variants": [
+        {
+          "sku": "synthetic:compound-no-fragment",
+          "name": "Synthetic Meridian Compound No Fragment",
+          "url": "https://example.test/synthetic:compound-no-fragment",
+          "price": 1.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "1 год и 6 месяцев",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {
+            "attributes": {
+              "id": "synthetic:compound-no-fragment",
+              "group_id": "118",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "Synthetic Meridian Compound No Fragment"
+              ],
+              "url": [
+                "https://example.test/synthetic:compound-no-fragment"
+              ],
+              "categoryId": [
+                "1"
+              ],
+              "price": [
+                "1"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "description": [
+                ""
+              ]
+            }
+          }
+        }
+      ],
+      "min_price": 1.0,
+      "available": true,
+      "picture": null,
+      "description": "",
+      "raw_fields": {
+        "vendor": "",
+        "catalog_date": "2026-11-27 12:00",
+        "group_id": "118",
+        "complete_server": false
+      }
+    },
+    "expected": {
+      "status": [
+        "unknown",
+        "conflict"
+      ],
+      "nonmatch_section_must_differ_from": "Точное совпадение"
+    },
+    "actual": {
+      "selected_sku": "synthetic:compound-no-fragment",
+      "constraint_status": {
+        "duration_months": "unknown"
+      },
+      "section": "Точное совпадение",
+      "explanation": "Найдено по точному названию «synthetic meridian compound no fragment». Ограничения требуют проверки: duration_months (unknown)."
+    },
+    "full_http_payload_retained": false,
+    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-description-conflict]",
+    "kind": "duration-verdict",
+    "case": {
+      "id": "description-conflict",
+      "acceptance": [
+        "A1",
+        "A2"
+      ],
+      "synthetic": true,
+      "product_key": "group:106",
+      "sku": "synthetic:description-conflict",
+      "query": "Synthetic Meridian Description Conflict на 12 месяцев",
+      "months": 12,
+      "expected_selected_sku": "synthetic:description-conflict",
+      "allowed_search_status": [
+        "unknown",
+        "conflict"
+      ],
+      "allowed_selection_status": [
+        "unknown",
+        "conflict"
+      ],
+      "rationale": "Selected SKU description directly contradicts its positive term field."
+    },
+    "raw_product": {
+      "product_key": "group:106",
+      "name": "Synthetic Meridian Description Conflict",
+      "vendor": "",
+      "vendor_url": null,
+      "category_ids": [
+        "1"
+      ],
+      "category_path": [
+        "Synthetic applications"
+      ],
+      "product_type": "софт",
+      "variants": [
+        {
+          "sku": "synthetic:description-conflict",
+          "name": "Synthetic Meridian Description Conflict",
+          "url": "https://example.test/synthetic:description-conflict",
+          "price": 1.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "12 месяцев",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "Срок действия: не 12 месяцев",
+          "raw_fields": {
+            "attributes": {
+              "id": "synthetic:description-conflict",
+              "group_id": "106",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "Synthetic Meridian Description Conflict"
+              ],
+              "url": [
+                "https://example.test/synthetic:description-conflict"
+              ],
+              "categoryId": [
+                "1"
+              ],
+              "price": [
+                "1"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "description": [
+                "Срок действия: не 12 месяцев"
+              ]
+            }
+          }
+        }
+      ],
+      "min_price": 1.0,
+      "available": true,
+      "picture": null,
+      "description": "Срок действия: не 12 месяцев",
+      "raw_fields": {
+        "vendor": "",
+        "catalog_date": "2026-11-27 12:00",
+        "group_id": "106",
+        "complete_server": false
+      }
+    },
+    "expected": {
+      "status": [
+        "unknown",
+        "conflict"
+      ],
+      "nonmatch_section_must_differ_from": "Точное совпадение"
+    },
+    "actual": {
+      "selected_sku": "synthetic:description-conflict",
+      "constraint_status": {
+        "duration_months": "match"
+      },
+      "section": "Точное совпадение",
+      "explanation": "Найдено по точному названию «synthetic meridian description conflict»."
+    },
+    "full_http_payload_retained": false,
+    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:89: in check_outcome\n    assert card[\"constraint_status\"][\"duration_months\"] in case[\"allowed_search_status\"]\nE   AssertionError: assert 'match' in ['unknown', 'conflict']"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-negative-not-other]",
+    "kind": "unknown-section-presentation",
+    "case": {
+      "id": "negative-not-other",
+      "acceptance": [
+        "A1",
+        "A2"
+      ],
+      "synthetic": true,
+      "product_key": "group:111",
+      "sku": "synthetic:negative-not-other",
+      "query": "Synthetic Meridian Negative Not Other на 18 месяцев",
+      "months": 18,
+      "expected_selected_sku": "synthetic:negative-not-other",
+      "allowed_search_status": [
+        "unknown"
+      ],
+      "allowed_selection_status": [
+        "unknown"
+      ],
+      "rationale": "Excluding 12 alone supplies no positive period to compare with requested 18."
+    },
+    "raw_product": {
+      "product_key": "group:111",
+      "name": "Synthetic Meridian Negative Not Other",
+      "vendor": "",
+      "vendor_url": null,
+      "category_ids": [
+        "1"
+      ],
+      "category_path": [
+        "Synthetic applications"
+      ],
+      "product_type": "софт",
+      "variants": [
+        {
+          "sku": "synthetic:negative-not-other",
+          "name": "Synthetic Meridian Negative Not Other",
+          "url": "https://example.test/synthetic:negative-not-other",
+          "price": 1.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "не 12 месяцев",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {
+            "attributes": {
+              "id": "synthetic:negative-not-other",
+              "group_id": "111",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "Synthetic Meridian Negative Not Other"
+              ],
+              "url": [
+                "https://example.test/synthetic:negative-not-other"
+              ],
+              "categoryId": [
+                "1"
+              ],
+              "price": [
+                "1"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "description": [
+                ""
+              ]
+            }
+          }
+        }
+      ],
+      "min_price": 1.0,
+      "available": true,
+      "picture": null,
+      "description": "",
+      "raw_fields": {
+        "vendor": "",
+        "catalog_date": "2026-11-27 12:00",
+        "group_id": "111",
+        "complete_server": false
+      }
+    },
+    "expected": {
+      "status": [
+        "unknown"
+      ],
+      "nonmatch_section_must_differ_from": "Точное совпадение"
+    },
+    "actual": {
+      "selected_sku": "synthetic:negative-not-other",
+      "constraint_status": {
+        "duration_months": "unknown"
+      },
+      "section": "Точное совпадение",
+      "explanation": "Найдено по точному названию «synthetic meridian negative not other». Ограничения требуют проверки: duration_months (unknown)."
+    },
+    "full_http_payload_retained": false,
+    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-unknown]",
+    "kind": "unknown-section-presentation",
+    "case": {
+      "id": "unknown",
+      "acceptance": [
+        "A1",
+        "A2"
+      ],
+      "synthetic": true,
+      "product_key": "group:114",
+      "sku": "synthetic:unknown",
+      "query": "Synthetic Meridian Unknown на 12 месяцев",
+      "months": 12,
+      "expected_selected_sku": "synthetic:unknown",
+      "allowed_search_status": [
+        "unknown"
+      ],
+      "allowed_selection_status": [
+        "unknown"
+      ],
+      "rationale": "Unknown source metadata cannot prove the requested term."
+    },
+    "raw_product": {
+      "product_key": "group:114",
+      "name": "Synthetic Meridian Unknown",
+      "vendor": "",
+      "vendor_url": null,
+      "category_ids": [
+        "1"
+      ],
+      "category_path": [
+        "Synthetic applications"
+      ],
+      "product_type": "софт",
+      "variants": [
+        {
+          "sku": "synthetic:unknown",
+          "name": "Synthetic Meridian Unknown",
+          "url": "https://example.test/synthetic:unknown",
+          "price": 1.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "не определено",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {
+            "attributes": {
+              "id": "synthetic:unknown",
+              "group_id": "114",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "Synthetic Meridian Unknown"
+              ],
+              "url": [
+                "https://example.test/synthetic:unknown"
+              ],
+              "categoryId": [
+                "1"
+              ],
+              "price": [
+                "1"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "description": [
+                ""
+              ]
+            }
+          }
+        }
+      ],
+      "min_price": 1.0,
+      "available": true,
+      "picture": null,
+      "description": "",
+      "raw_fields": {
+        "vendor": "",
+        "catalog_date": "2026-11-27 12:00",
+        "group_id": "114",
+        "complete_server": false
+      }
+    },
+    "expected": {
+      "status": [
+        "unknown"
+      ],
+      "nonmatch_section_must_differ_from": "Точное совпадение"
+    },
+    "actual": {
+      "selected_sku": "synthetic:unknown",
+      "constraint_status": {
+        "duration_months": "unknown"
+      },
+      "section": "Точное совпадение",
+      "explanation": "Найдено по точному названию «synthetic meridian unknown». Ограничения требуют проверки: duration_months (unknown)."
+    },
+    "full_http_payload_retained": false,
+    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-compound-source]",
+    "kind": "unknown-section-presentation",
+    "case": {
+      "id": "compound-source",
+      "acceptance": [
+        "A1",
+        "A2"
+      ],
+      "synthetic": true,
+      "product_key": "group:117",
+      "sku": "synthetic:compound-source",
+      "query": "Synthetic Meridian Compound Source на 18 месяцев",
+      "months": 18,
+      "expected_selected_sku": "synthetic:compound-source",
+      "allowed_search_status": [
+        "unknown",
+        "conflict",
+        "match"
+      ],
+      "allowed_selection_status": [
+        "unknown",
+        "conflict",
+        "match"
+      ],
+      "rationale": "Compound source control does not require new free-text grammar; separate fragment requests are checked independently."
+    },
+    "raw_product": {
+      "product_key": "group:117",
+      "name": "Synthetic Meridian Compound Source",
+      "vendor": "",
+      "vendor_url": null,
+      "category_ids": [
+        "1"
+      ],
+      "category_path": [
+        "Synthetic applications"
+      ],
+      "product_type": "софт",
+      "variants": [
+        {
+          "sku": "synthetic:compound-source",
+          "name": "Synthetic Meridian Compound Source",
+          "url": "https://example.test/synthetic:compound-source",
+          "price": 1.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "1 год и 6 месяцев",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {
+            "attributes": {
+              "id": "synthetic:compound-source",
+              "group_id": "117",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "Synthetic Meridian Compound Source"
+              ],
+              "url": [
+                "https://example.test/synthetic:compound-source"
+              ],
+              "categoryId": [
+                "1"
+              ],
+              "price": [
+                "1"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "description": [
+                ""
+              ]
+            }
+          }
+        }
+      ],
+      "min_price": 1.0,
+      "available": true,
+      "picture": null,
+      "description": "",
+      "raw_fields": {
+        "vendor": "",
+        "catalog_date": "2026-11-27 12:00",
+        "group_id": "117",
+        "complete_server": false
+      }
+    },
+    "expected": {
+      "status": [
+        "unknown",
+        "conflict",
+        "match"
+      ],
+      "nonmatch_section_must_differ_from": "Точное совпадение"
+    },
+    "actual": {
+      "selected_sku": "synthetic:compound-source",
+      "constraint_status": {
+        "duration_months": "unknown"
+      },
+      "section": "Точное совпадение",
+      "explanation": "Найдено по точному названию «synthetic meridian compound source». Ограничения требуют проверки: duration_months (unknown)."
+    },
+    "full_http_payload_retained": false,
+    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_source_duration_claims[http-fts-compound-no-fragment]",
+    "kind": "unknown-section-presentation",
+    "case": {
+      "id": "compound-no-fragment",
+      "acceptance": [
+        "A1",
+        "A2"
+      ],
+      "synthetic": true,
+      "product_key": "group:118",
+      "sku": "synthetic:compound-no-fragment",
+      "query": "Synthetic Meridian Compound No Fragment на 12 месяцев",
+      "months": 12,
+      "expected_selected_sku": "synthetic:compound-no-fragment",
+      "allowed_search_status": [
+        "unknown",
+        "conflict"
+      ],
+      "allowed_selection_status": [
+        "unknown",
+        "conflict"
+      ],
+      "rationale": "One fragment of a compound term cannot certify a standalone 12-month purchase."
+    },
+    "raw_product": {
+      "product_key": "group:118",
+      "name": "Synthetic Meridian Compound No Fragment",
+      "vendor": "",
+      "vendor_url": null,
+      "category_ids": [
+        "1"
+      ],
+      "category_path": [
+        "Synthetic applications"
+      ],
+      "product_type": "софт",
+      "variants": [
+        {
+          "sku": "synthetic:compound-no-fragment",
+          "name": "Synthetic Meridian Compound No Fragment",
+          "url": "https://example.test/synthetic:compound-no-fragment",
+          "price": 1.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "1 год и 6 месяцев",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "",
+          "raw_fields": {
+            "attributes": {
+              "id": "synthetic:compound-no-fragment",
+              "group_id": "118",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "Synthetic Meridian Compound No Fragment"
+              ],
+              "url": [
+                "https://example.test/synthetic:compound-no-fragment"
+              ],
+              "categoryId": [
+                "1"
+              ],
+              "price": [
+                "1"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "description": [
+                ""
+              ]
+            }
+          }
+        }
+      ],
+      "min_price": 1.0,
+      "available": true,
+      "picture": null,
+      "description": "",
+      "raw_fields": {
+        "vendor": "",
+        "catalog_date": "2026-11-27 12:00",
+        "group_id": "118",
+        "complete_server": false
+      }
+    },
+    "expected": {
+      "status": [
+        "unknown",
+        "conflict"
+      ],
+      "nonmatch_section_must_differ_from": "Точное совпадение"
+    },
+    "actual": {
+      "selected_sku": "synthetic:compound-no-fragment",
+      "constraint_status": {
+        "duration_months": "unknown"
+      },
+      "section": "Точное совпадение",
+      "explanation": "Найдено по точному названию «synthetic meridian compound no fragment». Ограничения требуют проверки: duration_months (unknown)."
+    },
+    "full_http_payload_retained": false,
+    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-memory-description-conflict]",
+    "kind": "duration-verdict",
+    "case": {
+      "id": "description-conflict",
+      "acceptance": [
+        "A1",
+        "A2"
+      ],
+      "synthetic": true,
+      "product_key": "group:106",
+      "sku": "synthetic:description-conflict",
+      "query": "Synthetic Meridian Description Conflict на 12 месяцев",
+      "months": 12,
+      "expected_selected_sku": "synthetic:description-conflict",
+      "allowed_search_status": [
+        "unknown",
+        "conflict"
+      ],
+      "allowed_selection_status": [
+        "unknown",
+        "conflict"
+      ],
+      "rationale": "Selected SKU description directly contradicts its positive term field."
+    },
+    "raw_product": {
+      "product_key": "group:106",
+      "name": "Synthetic Meridian Description Conflict",
+      "vendor": "",
+      "vendor_url": null,
+      "category_ids": [
+        "1"
+      ],
+      "category_path": [
+        "Synthetic applications"
+      ],
+      "product_type": "софт",
+      "variants": [
+        {
+          "sku": "synthetic:description-conflict",
+          "name": "Synthetic Meridian Description Conflict",
+          "url": "https://example.test/synthetic:description-conflict",
+          "price": 1.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "12 месяцев",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "Срок действия: не 12 месяцев",
+          "raw_fields": {
+            "attributes": {
+              "id": "synthetic:description-conflict",
+              "group_id": "106",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "Synthetic Meridian Description Conflict"
+              ],
+              "url": [
+                "https://example.test/synthetic:description-conflict"
+              ],
+              "categoryId": [
+                "1"
+              ],
+              "price": [
+                "1"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "description": [
+                "Срок действия: не 12 месяцев"
+              ]
+            }
+          }
+        }
+      ],
+      "min_price": 1.0,
+      "available": true,
+      "picture": null,
+      "description": "Срок действия: не 12 месяцев",
+      "raw_fields": {
+        "vendor": "",
+        "catalog_date": "2026-11-27 12:00",
+        "group_id": "106",
+        "complete_server": false
+      }
+    },
+    "expected": {
+      "status": [
+        "unknown",
+        "conflict"
+      ],
+      "nonmatch_section_must_differ_from": "Точное совпадение"
+    },
+    "actual": {
+      "duration_months": "match",
+      "evidence": "pytest assertion observed match; direct assertion fails before cached assertion; full HTTP payload unavailable"
+    },
+    "full_http_payload_retained": false,
+    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "assertion": "tests/test_source_duration_negative_evidence.py:104: in test_a1_a2_selection_claims_independently\n    check_selection(case, selection_entry(case))\ntests/test_source_duration_negative_evidence.py:69: in check_selection\n    assert selected_evidence[\"constraint_status\"][\"duration_months\"] in (\nE   AssertionError: assert 'match' in ['unknown', 'conflict']"
+  },
+  {
+    "nodeid": "tests/test_source_duration_negative_evidence.py::test_a1_a2_selection_claims_independently[http-fts-description-conflict]",
+    "kind": "duration-verdict",
+    "case": {
+      "id": "description-conflict",
+      "acceptance": [
+        "A1",
+        "A2"
+      ],
+      "synthetic": true,
+      "product_key": "group:106",
+      "sku": "synthetic:description-conflict",
+      "query": "Synthetic Meridian Description Conflict на 12 месяцев",
+      "months": 12,
+      "expected_selected_sku": "synthetic:description-conflict",
+      "allowed_search_status": [
+        "unknown",
+        "conflict"
+      ],
+      "allowed_selection_status": [
+        "unknown",
+        "conflict"
+      ],
+      "rationale": "Selected SKU description directly contradicts its positive term field."
+    },
+    "raw_product": {
+      "product_key": "group:106",
+      "name": "Synthetic Meridian Description Conflict",
+      "vendor": "",
+      "vendor_url": null,
+      "category_ids": [
+        "1"
+      ],
+      "category_path": [
+        "Synthetic applications"
+      ],
+      "product_type": "софт",
+      "variants": [
+        {
+          "sku": "synthetic:description-conflict",
+          "name": "Synthetic Meridian Description Conflict",
+          "url": "https://example.test/synthetic:description-conflict",
+          "price": 1.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "12 месяцев",
+              "unit": null
+            }
+          ],
+          "picture": null,
+          "vendor_code": null,
+          "description": "Срок действия: не 12 месяцев",
+          "raw_fields": {
+            "attributes": {
+              "id": "synthetic:description-conflict",
+              "group_id": "106",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "Synthetic Meridian Description Conflict"
+              ],
+              "url": [
+                "https://example.test/synthetic:description-conflict"
+              ],
+              "categoryId": [
+                "1"
+              ],
+              "price": [
+                "1"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "description": [
+                "Срок действия: не 12 месяцев"
+              ]
+            }
+          }
+        }
+      ],
+      "min_price": 1.0,
+      "available": true,
+      "picture": null,
+      "description": "Срок действия: не 12 месяцев",
+      "raw_fields": {
+        "vendor": "",
+        "catalog_date": "2026-11-27 12:00",
+        "group_id": "106",
+        "complete_server": false
+      }
+    },
+    "expected": {
+      "status": [
+        "unknown",
+        "conflict"
+      ],
+      "nonmatch_section_must_differ_from": "Точное совпадение"
+    },
+    "actual": {
+      "duration_months": "match",
+      "evidence": "pytest assertion observed match; direct assertion fails before cached assertion; full HTTP payload unavailable"
+    },
+    "full_http_payload_retained": false,
+    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "assertion": "tests/test_source_duration_negative_evidence.py:104: in test_a1_a2_selection_claims_independently\n    check_selection(case, selection_entry(case))\ntests/test_source_duration_negative_evidence.py:69: in check_selection\n    assert selected_evidence[\"constraint_status\"][\"duration_months\"] in (\nE   AssertionError: assert 'match' in ['unknown', 'conflict']"
+  }
+]

@@ -1,0 +1,111 @@
+"""One original-oracle replay; no production or test patches."""
+import hashlib
+import importlib
+import json
+import os
+import platform
+import runpy
+import socket
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path.cwd()
+BASE = ROOT / 'docs/qa/source_duration_negative_evidence'
+STAGE = BASE / 'replay-staging'
+ORACLE = ROOT / 'tests/test_source_duration_negative_evidence.py'
+ORIGINAL = '7ecd5ea121a27eb39e4b8d4bd43370c3bfb9f162'
+
+def pin(path):
+    path = Path(path)
+    data = path.read_bytes()
+    return {'path': str(path), 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+
+def dump(name, value):
+    (STAGE / name).write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n')
+
+def modules():
+    result = {}
+    for name, module in sorted(sys.modules.copy().items()):
+        path = getattr(module, '__file__', None)
+        if path and Path(path).is_file():
+            result[name] = pin(path)
+    return result
+
+def custody():
+    paths = [ORACLE, *sorted((ROOT / 'src/search').glob('*.py')),
+             *sorted((ROOT / 'knowledge').rglob('*')),
+             *sorted(STAGE.glob('*.py'))]
+    old_paths = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', ORIGINAL,
+        'docs/qa/source_duration_negative_evidence'], text=True).splitlines()
+    for relative in old_paths:
+        path = ROOT / relative
+        assert path.read_bytes() == subprocess.check_output(['git', 'show', ORIGINAL + ':' + relative])
+        paths.append(path)
+    assert ORACLE.read_bytes() == subprocess.check_output(['git', 'show', ORIGINAL + ':' + str(ORACLE.relative_to(ROOT))])
+    return {str(p): pin(p) for p in paths if p.is_file()}
+
+import search
+search.__path__.insert(0, str(STAGE))
+import pytest
+import search.api
+import search.rank
+import search.understand
+import search.duration_evidence
+namespace = runpy.run_path(str(ORACLE), run_name='custody_original_oracle')
+before = {'host': socket.gethostname(), 'cwd': str(ROOT), 'python': sys.version,
+          'executable': pin(Path(sys.executable).resolve()), 'platform': platform.platform(),
+          'head': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+          'custody': custody(), 'modules': modules(), 'cases': namespace['CASES'],
+          'base_api_context': 'Original ab5141a/7ecd5ea tracked API and context; exact staged 208b8318 rank, fb823f0 helper, b48 parser. Diagnostic only; no current-main merge.'}
+if sys.argv[1] == 'prepare':
+    dump('before.json', before)
+    print(json.dumps({'imports': {n: before['modules'][n] for n in ('search.api', 'search.context', 'search.rank', 'search.understand', 'search.duration_evidence')}, 'original_case_count': len(namespace['CASES']), 'runtime_modules': len(before['modules']), 'custody_files': len(before['custody'])}, indent=2))
+    raise SystemExit(0)
+
+assert sys.argv[1] == 'run'
+assert not (STAGE / 'run-started').exists(), 'Replay already started; no retry'
+(STAGE / 'run-started').write_text(str(time.time()))
+prepared = json.loads((STAGE / 'before.json').read_text())
+assert before['custody'] == prepared['custody']
+outcomes = []
+reports = []
+active = {'nodeid': None}
+
+def profile(frame, event, arg):
+    if event == 'return' and frame.f_code.co_filename == str(ORACLE) and frame.f_code.co_name == 'run' and isinstance(arg, dict) and 'search' in arg:
+        outcomes.append({'nodeid': active['nodeid'], 'case': frame.f_locals['case'],
+                         'entry': frame.f_locals['request'].param, 'actual': arg})
+
+class Evidence:
+    def pytest_runtest_setup(self, item):
+        active['nodeid'] = item.nodeid
+
+    def pytest_runtest_logreport(self, report):
+        reports.append({'nodeid': report.nodeid, 'when': report.when,
+                        'outcome': report.outcome, 'longrepr': str(report.longrepr)})
+
+started = time.monotonic()
+sys.setprofile(profile)
+try:
+    exit_code = pytest.main(['-q', str(ORACLE), '--tb=short'], plugins=[Evidence()])
+finally:
+    sys.setprofile(None)
+elapsed = time.monotonic() - started
+after = {'custody': custody(), 'modules': modules()}
+assert after['custody'] == before['custody']
+for name, original_pin in before['modules'].items():
+    assert pin(original_pin['path']) == original_pin, name
+dump('after.json', after)
+dump('outcomes.json', outcomes)
+dump('reports.json', reports)
+counts = {status: sum(r['when'] == 'call' and r['outcome'] == status for r in reports)
+          for status in ('passed', 'failed', 'skipped')}
+dump('result.json', {'exit_code': int(exit_code), 'seconds': elapsed,
+                    'counts': counts, 'retained_complete_outcomes': len(outcomes),
+                    'source_oracle_custody_equal': True,
+                    'all_preflight_imported_files_equal': True})
+print(json.dumps({'exit_code': int(exit_code), 'seconds': elapsed, 'counts': counts,
+                  'retained_complete_outcomes': len(outcomes)}))
+raise SystemExit(int(exit_code))

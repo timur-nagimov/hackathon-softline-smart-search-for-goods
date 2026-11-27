@@ -1,0 +1,12 @@
+{
+  "exit_code": 1,
+  "seconds": 2.465734541998245,
+  "counts": {
+    "passed": 101,
+    "failed": 23,
+    "skipped": 0
+  },
+  "retained_complete_outcomes": 80,
+  "source_oracle_custody_equal": true,
+  "all_preflight_imported_files_equal": true
+}

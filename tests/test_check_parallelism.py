@@ -19,6 +19,7 @@ def check_project(tmp_path):
     (project / "tests").mkdir()
     for name in ("pyproject.toml", "uv.lock", "scripts/check.sh"):
         shutil.copyfile(ROOT / name, project / name)
+    shutil.copyfile(ROOT / "tests/conftest.py", project / "tests/conftest.py")
     return project
 
 
@@ -35,6 +36,19 @@ def test_parallel_check_runs_every_case_once_with_bounded_workers(check_project,
         "    assert number * number >= 0\n",
         encoding="utf-8",
     )
+    for module, function, label in (
+        ("test_evidence_gzip_portability",
+         "test_original_complete_pair_retains_exact_historical_hashes", "archive-first"),
+        ("test_recommend_alternative_terms",
+         "test_a3_review_pair_reconstructs_both_complete_artifacts", "archive-second"),
+    ):
+        (check_project / f"tests/{module}.py").write_text(
+            "import json\nimport os\nfrom pathlib import Path\n\n\n"
+            f"def {function}():\n"
+            f"    with (Path('results') / '{label}').open('x') as output:\n"
+            "        json.dump([os.environ['PYTEST_XDIST_WORKER'], os.getpid()], output)\n",
+            encoding="utf-8",
+        )
     environment = {
         **os.environ,
         "UV_PROJECT_ENVIRONMENT": str(Path(sys.prefix).resolve()),
@@ -51,11 +65,16 @@ def test_parallel_check_runs_every_case_once_with_bounded_workers(check_project,
         timeout=30,
     )
     assert result.returncode == 0, result.stdout + result.stderr
-    assert "16 passed" in result.stdout
-    assert {path.name for path in results.iterdir()} == {str(number) for number in range(16)}
+    assert "18 passed" in result.stdout
+    assert {path.name for path in results.iterdir()} == (
+        {str(number) for number in range(16)} | {"archive-first", "archive-second"}
+    )
     observations = [json.loads(path.read_text()) for path in results.iterdir()]
     assert {worker for worker, _ in observations} == {"gw0", "gw1", "gw2", "gw3"}
     assert len({pid for _, pid in observations}) == 4
+    assert json.loads((results / "archive-first").read_text()) == json.loads(
+        (results / "archive-second").read_text()
+    )
 
 
 def test_check_keeps_offline_tools_and_forwards_arguments(check_project, tmp_path):
@@ -84,5 +103,5 @@ def test_check_keeps_offline_tools_and_forwards_arguments(check_project, tmp_pat
     assert [json.loads(line) for line in calls.read_text().splitlines()] == [
         ["run", "--offline", "--no-sync", "ruff", "check", "."],
         ["run", "--offline", "--no-sync", "pytest", "-p", "xdist", "-n", "4",
-         "--durations=40", "-q", "tests/path with spaces.py"],
+         "--dist", "loadgroup", "--durations=40", "-q", "tests/path with spaces.py"],
     ]

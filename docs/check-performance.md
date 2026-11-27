@@ -72,3 +72,26 @@ pytest phase durations, not a claim that every listed phase is an independent te
 1.28s call     tests/test_deployed_api_root_audit.py::test_a2_wrong_root_or_index_never_uses_cwd_catalogue[file]
 1.28s call     tests/test_deployed_api_root_audit.py::test_a2_wrong_root_or_index_never_uses_cwd_catalogue[empty]
 ```
+
+## Parallel scheduling and memory control
+
+The first four-worker trial used ordinary load scheduling. `time bash scripts/check.sh`
+passed all **5,271 tests** in **209.395 s** (`pytest`: **208.75 s**), but aggregate
+RSS reached **9,162,032 KiB (8.74 GiB)** when the two complete archive checks overlapped.
+That trial met the time target but exceeded the intended memory budget.
+
+The check now loads xdist explicitly (`-p xdist`), bounds it to four workers (`-n 4`),
+and uses `--dist loadgroup`. `tests/conftest.py` assigns exactly the two historical
+archive test IDs above to the same `xdist_group`. Both original tests execute in
+full on one worker, while other tests remain available to all workers. This also
+starts the expensive group early rather than leaving it behind the short tests.
+No verifier return values, decoded responses or mutable fixtures are cached.
+
+The new command regression runs 18 synthetic cases through the real shell entry
+point from an unrelated directory, records every case exclusively, proves all four
+worker processes run, and proves both archive-shaped probes share one process.
+It also checks offline/no-sync flags and argument forwarding. The unchanged
+`tests/test_skeleton.py` controls still prove Ruff failures, assertion failures and
+empty collection produce nonzero exits, even with plugin autoload disabled.
+Focused validation: **29 passed** via
+`uv run --offline --no-sync pytest -q tests/test_check_parallelism.py tests/test_skeleton.py`.

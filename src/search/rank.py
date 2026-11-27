@@ -580,11 +580,14 @@ def search(
         )
         selected = variants[0] if variants else None
         if not relevant and edition:
-            status["edition"] = edition
-            if edition != "match":
+            selected_edition = (
+                _variant_edition(selected, constraints["edition"]) if selected else "unknown"
+            )
+            status["edition"] = selected_edition
+            if selected_edition != "match":
                 reason += f" Запрошенная редакция «{constraints['edition']}» " + (
                     "противоречит редакции товара."
-                    if edition == "conflict"
+                    if selected_edition == "conflict"
                     else "для этого товара не подтверждена."
                 )
         if relevant:

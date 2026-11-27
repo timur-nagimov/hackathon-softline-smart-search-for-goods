@@ -211,7 +211,7 @@ def test_a3_positive_edition_precedes_cheaper_negated_source(public_paths):
 
 
 def test_a3_fallback_card_cannot_borrow_positive_sibling_edition(public_paths):
-    public_paths(
+    payload = public_paths(
         f"{FAMILY} Special Edition",
         [
             ("negative", FAMILY, [parameter("not Special Edition", "Редакция")], 1),
@@ -220,3 +220,6 @@ def test_a3_fallback_card_cannot_borrow_positive_sibling_edition(public_paths):
         {"edition": "conflict"},
         selected="negative",
     )
+    card = payload["results"][0]
+    assert not card["relevant"]
+    assert "противоречит редакции товара" in card["explanation"]

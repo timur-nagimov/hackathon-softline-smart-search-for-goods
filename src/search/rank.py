@@ -13,6 +13,7 @@ from pathlib import Path
 from search.knowledge import evidence, load_knowledge
 from search.models import Product, Variant
 from search.normalize import compact, lemmas, normalize
+from search.release_evidence import release_status
 from search.understand import is_excluded, positive_query, understand
 
 _POPULAR = "Популярное в категории"
@@ -272,36 +273,15 @@ def _constraint_status(variant: Variant, constraints: dict) -> dict[str, str]:
             continue
         verdict = "unknown"
         if key in {"version", "year"}:
-            values = _values(
-                variant, r"верси|version" if key == "version" else r"год|year|верси|version"
+            pattern = r"верси|version" if key == "version" else r"год|year|верси|version"
+            # Keep original punctuation, negators and repeated fields. Digit
+            # presence alone cannot certify a selected SKU's purchased release.
+            fields = [
+                p["value"] for p in variant.params if re.search(pattern, normalize(p["name"]))
+            ]
+            verdict = release_status(
+                requested, kind=key, fields=fields, identity_title=identity_title
             )
-            if key == "version":
-                # Integer versions need explicit evidence: an unrelated seat count
-                # in the title must not become a version merely because it is numeric.
-                observed = set(re.findall(r"\b\d+(?:\.\d+)*\b", values))
-                observed.update(re.findall(r"\b\d+\.\d+(?:\.\d+)*\b", identity_title))
-                observed.update(
-                    re.findall(
-                        r"\b(?:версия|версии|version)\s+(\d+(?:\.\d+)*)\b", identity_title
-                    )
-                )
-            else:
-                observed = set(
-                    re.findall(r"(?<![\w.])20\d{2}(?![\w.])", values + " " + identity_title)
-                )
-            # Placeholder parameters must not mask the SKU title. Combine both
-            # evidence sources, including repeated params; a matching number cannot
-            # erase an explicit contradiction elsewhere. Group names are not proof.
-            if observed:
-                expected = str(requested)
-                matches = observed == {expected}
-                if key == "version" and expected.isdecimal() and len(observed) == 1:
-                    # A major-only request accepts that major's releases, without
-                    # treating 15.x as 5 or inventing a requested minor. Distinct
-                    # purchased releases remain contradictory; dotted requests
-                    # retain exact equality rather than numeric/string prefixes.
-                    matches = int(next(iter(observed)).split(".")[0]) == int(expected)
-                verdict = "match" if matches else "conflict"
         elif key == "edition":
             verdict = _variant_edition(variant, requested)
         elif key == "duration_months":

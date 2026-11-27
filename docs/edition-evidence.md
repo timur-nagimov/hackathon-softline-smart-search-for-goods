@@ -42,3 +42,69 @@ Integration is owned by T-1408. This task deliberately changes no ranking, query
 understanding, API, shared model or existing public-oracle files. The helper's
 focused tests do not demonstrate that the public API already uses it; T-1411's
 independent public-entry tests verify the integration separately.
+
+## Author validation on the recovered branch
+
+Recovered implementation `87baf120a5b20c3c230d327505ed9fadc021b68e` and merged
+green main `b48db3049e34558dcd76aeeca7901a9d6ebcee9e` into frozen author head
+`3fcfd78f521820d630afd1574da14afec6b2968b`. No implementation changes or focused
+test repeats followed recovery. Recovered SHA-256 pins:
+
+| File | SHA-256 |
+| --- | --- |
+| src/search/edition_evidence.py | `45b6f0cbe33b22418f25e124e64e61f20c11472e0cf5c9aae1be0b638cde208d` |
+| tests/test_edition_evidence.py | `6077ec2604d3fa449d756975ebdca2c4900ecb6e3c053989f36d9bb2e8f70e6a` |
+| docs/edition-evidence.md before this evidence update | `b325fa178f336f57262c144681e4ce2c72664efbdbed3a793e31647a334d3df8` |
+
+Lead admissions 4651/4665 authorized one serial author check after predecessor
+T-1420 cleanup. Actual host was `nagimov-timur-x` (R1001), using the existing
+CPython 3.15.0 / Clang 21.0.0 environment. No installation, feed acquisition,
+evaluation run, environment change or publication was performed. Independent
+whole-host numeric process preflight at 2026-11-27T02:35:54.603770Z found no
+heavy jobs and a PID-deduplicated runner union of 1,212,547,072 B. The guard's
+fresh preflight at 02:36:04.566619Z found no heavy jobs and 1,294,204,928 B.
+
+The guard was extracted from the committed `docs/evidence-verifier-peak-memory.md`
+appendix, changing only the runner limit from 8e9 to 10e9 B. Its 4,843 bytes have
+SHA-256 `73ae787e3d5e50d69c0bd89bd8c3e16f367cd6befb41d70664ed6129928bd8b1`.
+Exact limits were 7,000,000,000 B job / 10,000,000,000 B physical runner union.
+The single unfiltered command was `bash scripts/check.sh` (session 19076).
+
+**Exit 0: Ruff and all 5,318 tests passed**, including the 49 helper cases for
+A1/A2. Pytest took 576.21 s with one existing Starlette TestClient deprecation
+warning. The complete monitored command took 590.101479 s, from
+2026-11-27T02:36:04.567121Z to 02:45:54.667934Z. No guard limit fired.
+Sampled maxima were 5,485,969,408 B job / 6,714,146,816 B runner union.
+
+Configured polling was 0.5 s, with 1,094 snapshots. Actual gaps (seconds):
+minimum 0.526016, median 0.536640, p95 0.542797, p99 0.579532, maximum
+2.308655. Exactly one gap exceeded 1 s, at elapsed
+500.703364584→503.012019875 s. Percentiles use the nearest-rank convention.
+The deviation was disclosed in 4675 and accepted as sampled evidence in 4676;
+sampled maxima do not establish continuous RSS bounds. No retry followed.
+
+All 1,637 tracked SHA-256 values and HEAD were identical before/after the check.
+A separate whole-host numeric process snapshot at 02:45:55.109246Z confirmed
+all 178 observed job PIDs, descendants, job PGID 71201 and guard PID 71197
+absent. Both guard cleanup and independent cleanup reported an empty remaining
+set. The source/tests retain the pins above; this follow-up changes only this doc.
+
+Ignored evidence is retained under `data/edition-evidence-check/canonical/`:
+
+| File | SHA-256 |
+| --- | --- |
+| check.log | `844e07c2e02d040c8491a27b5eb95440abd0c4d0865c446a2e2c538079b87f5a` |
+| memory.jsonl | `19688794de40de493f89a6cd140bed2e48fdea6662518742b431ae9e7929f608` |
+| result.json | `b363930973cd61e6edb2e82b88b3b4c7c59adadb4f5d6dfcde4fc8574b3c19c6` |
+| preflight.json | `4ab89d09d8bddc16136f4c2652db131b76bd2ec6c062a7d6e466fa94c6bbb249` |
+| frozen-before.json / frozen-after.json | `b047e00f3cbe47319572cba9d57a04e9a10a03926011ea34cfd3ee7a470312c1` |
+| cleanup.json | `cd5a176b16f213917dc0e469338b3d540b5e1b5b128da6555812267837cf2c3e` |
+| cleanup-final.json | `48745b9e23dc56aa0d557e86d0ff04166ae9e159ad3c271f423cb0fcbffc0f88` |
+| cleanup-final-ps.txt | `9fac5755f8df04fe92d02fc8a96d523a9717613fc62fb3b9f98be6f4874f318d` |
+| summary.json | `353b3e8d8748bad9e57980922bf5d12102fc20bc3e0058dea15a5edf89c8db5e` |
+
+Native submission/publication remains held by the task contract pending actual
+Claude T-1429/account-capacity review, this task's actual other-vendor review,
+and new explicit native placement. This helper validation makes no public API,
+selected-SKU integration or full 466-query dev evaluation claim. T-1408 remains
+the sole integration owner.

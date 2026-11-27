@@ -236,6 +236,27 @@ def pytest_sessionfinish(session):
         background.close()
 
 
+# FastAPI memoizes callable classification in process-wide LRU caches (4,096
+# entries each) keyed by the endpoint function itself. create_app's endpoints
+# are closures over their app, so every app a test built, with its catalogue
+# snapshot, stayed reachable: a worker held about 80 catalogues by the end, and
+# each full GC pass scanned them all.
+_FASTAPI_CALL_CACHES = (
+    "_is_gen_callable_cached", "_is_async_gen_callable_cached", "_is_coroutine_callable_cached",
+)
+
+
+@pytest.hookimpl(trylast=True)
+def pytest_runtest_teardown(item, nextitem):
+    # After the test's own fixtures (and a finished module's) are torn down.
+    # The caches are pure, so clearing them only costs a recomputation.
+    models = sys.modules.get("fastapi.dependencies.models")
+    for name in _FASTAPI_CALL_CACHES:
+        cache_clear = getattr(getattr(models, name, None), "cache_clear", None)
+        if cache_clear is not None:
+            cache_clear()
+
+
 def pytest_terminal_summary(terminalreporter):
     # Runner tails can omit the first traceback. Retain only these synthetic
     # child diagnostics, never the complete inherited environment.

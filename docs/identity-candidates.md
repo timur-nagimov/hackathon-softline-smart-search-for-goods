@@ -134,3 +134,25 @@ was Python 3.15.0 with pytest 9.2.0; the sole warning was the existing
 Starlette/httpx deprecation. Source and test files were unchanged from the earlier
 validation. The complete owned diff was reviewed and `git diff --check` passed.
 Parser integration remains outside this helper task.
+
+## Resumed submission validation, 2026-11-27
+
+After T-1443 merged, the committed lock installed successfully and plain
+`bash scripts/check.sh` passed at `239b381`: Ruff and **5,774 tests**, in
+551.74 s. New main commits then arrived. Main `07af805` was merged, and the lead
+provided accepted T-1470 commit
+`54e1af7df74a2dc8fe60f79dd978f62d21e002fa` because the runner's main ref lagged
+that dependency. Its fetched hash was verified before merging. The intervening
+5,908-test run was deliberately stopped at 32% to incorporate this dependency;
+it is not counted as a pass. Its process group was confirmed empty before restart.
+
+On the combined committed tree `57c5a96951935e0f0b09a44c60886ea3dc3ab277`,
+one unfiltered `bash scripts/check.sh` exited 0: Ruff and **5,911 tests passed in
+392.37 s**, including all 48 helper controls. Runtime was Python 3.14.7,
+pytest 9.2.0 and three xdist workers. Three existing Starlette/httpx deprecation
+warnings were reported. A1 covers qualified brand correction, longer sourced
+transliterated names, a separate Veeam family and exact priority. A2 covers
+unknown qualifications, years/versions, excess edits, raw offsets, deterministic
+evidence and mutation isolation. Helper source and tests remain unchanged.
+The complete owned diff was reviewed and `git diff --check` passed; no shared
+parser/rank wiring was added.

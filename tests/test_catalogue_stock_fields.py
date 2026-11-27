@@ -78,6 +78,22 @@ def test_a2_malformed_variant_element_reports_index(value):
     assert json.dumps(record) == encoded
 
 
+@pytest.mark.parametrize("variants", ["bad", [None], [{"available": 1}, {"available": "x"}]])
+def test_a2_product_stock_is_checked_before_variants(variants):
+    record = {"available": 0, "variants": variants}
+    before = deepcopy(record)
+    with pytest.raises(ValueError, match=r"^product\.available must be a Boolean$"):
+        validate_stock_fields(record)
+    assert record == before
+
+
+def test_a2_first_invalid_variant_stops_validation():
+    record = {"available": True, "variants": [{"available": True}, {"available": None},
+                                              {"available": 2}, "later"]}
+    with pytest.raises(ValueError, match=r"^product\.variants\[1\]\.available must be"):
+        validate_stock_fields(record)
+
+
 @pytest.mark.parametrize("record", [None, [], True, 1, "product"])
 def test_a2_malformed_product_has_structural_error(record):
     with pytest.raises(ValueError, match=r"^product must be an object$"):

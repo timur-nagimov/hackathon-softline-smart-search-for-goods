@@ -463,15 +463,24 @@ def _qualified_families(
     requests = []
     longest_source = 0
     for row in rows:
-        if row["type"] not in {"alias", "slang"} or not row["target"].startswith("family:"):
+        if row["type"] not in {"alias", "slang"} or not row["target"].startswith(
+            ("family:", "group:")
+        ):
             continue
         source = normalize(row["source"])
         if not (request := _family_suffix(query, source)):
             continue
         tail, correction = request
-        family = row["target"].split(":", 1)[1]
+        group = row["target"].startswith("group:")
+        family = source if group else row["target"].split(":", 1)[1]
+        if group and not any(
+            _family_suffix(entity["name"], source)
+            for entity in _resolve(row, products, definitions)
+        ):
+            # Abbreviations remain explicit aliases, not invented name prefixes.
+            continue
         # OS editions/platform clauses already have their own explicit guard.
-        if _constraints(normalize(family)).get("os"):
+        if not group and _constraints(normalize(family)).get("os"):
             continue
         longest_source = max(longest_source, len(compact(source)))
         # Purchase/platform clauses are already extracted independently. A task
@@ -483,6 +492,8 @@ def _qualified_families(
         qualifier = _family_label(_edition_context_tail(tail, constraints))
         year = constraints.get("year")
         if not qualifier and not year:
+            if group:
+                continue
             # A complete specific sourced family (e.g. a named plan) may itself
             # be absent. Keep available complete families at their original tier;
             # shorter generic aliases must not reinterpret their display labels.
@@ -538,6 +549,72 @@ def _qualified_families(
             label = mechanism(row) if correction == "normalization" else correction
             narrowed.append((100, length, label, entities, row))
     return narrowed, True
+
+
+def _identity_brand_repair(
+    query: str, products: Sequence[Product], rows: list[dict], definitions: dict,
+) -> tuple[str, dict] | None:
+    """Use complete supplied-name proposals to repair only a leading brand.
+
+    The untouched suffix still passes through the ordinary qualification guards.
+    Proposals inside later clauses never rewrite another requested identity.
+    """
+    from search.identity_candidates import candidate_identities
+
+    text = _entity_text(query)
+    # Reuse the existing vocabulary shortlist and source-prefix resolver. The
+    # helper receives those identities rather than scanning the full catalogue.
+    shortlisted = {
+        entity["product_key"]
+        for candidate in _fuzzy(_identity(text), products, rows, definitions)
+        for entity in candidate[3] if entity["kind"] == "product"
+    }
+    aliases = {}
+    for row in rows:
+        if row["type"] not in {"alias", "slang"} or not row["target"].startswith(
+            ("family:", "group:")
+        ) or not _family_suffix(text, normalize(row["source"])):
+            continue
+        for entity in _resolve(row, products, definitions):
+            key = entity["product_key"]
+            shortlisted.add(key)
+            aliases.setdefault(key, []).append(row["source"])
+    identities = [
+        {"product_key": product.product_key, "name": product.name,
+         "aliases": aliases.get(product.product_key, [])}
+        for product in products if product.product_key in shortlisted
+    ]
+    proposals = [
+        proposal for proposal in candidate_identities(text, identities)
+        if all(word in _STOP for word in text[:proposal["start"]].split())
+    ]
+    # A complete unedited identity keeps priority over every typo proposal.
+    if any(
+        not proposal["evidence"]["correction"]
+        and _family_label(text) == _family_label(normalize(proposal["source_name"]))
+        for proposal in proposals
+    ):
+        return None
+    for proposal in proposals:
+        if proposal["mechanism"] != "typo":
+            continue
+        start = proposal["start"]
+        end = text.index(" ", start) if " " in text[start:] else len(text)
+        # Preserve every token after the initial brand, including unknown labels,
+        # years and version syntax. Mechanical script conversion is the helper's.
+        brand = normalize(proposal["source_name"]).split()[0]
+        if query[:end] == text[:end]:
+            corrected = query[:start] + brand + query[end:]
+            proposal["sources"] = [
+                evidence(row) for row in rows
+                if row["type"] in {"alias", "slang"}
+                and row["target"].startswith(("family:", "group:"))
+                and _family_suffix(corrected, normalize(row["source"]))
+                and any(entity.get("product_key") == proposal["product_key"]
+                        for entity in _resolve(row, products, definitions))
+            ]
+            return corrected, proposal
+    return None
 
 
 def _layout_query(
@@ -1061,7 +1138,9 @@ def _understand(
     knowledge_dir: str | Path,
     *,
     allow_layout: bool = True,
+    allow_brand: bool = True,
     preserved_constraints: dict | None = None,
+    term_query: str | None = None,
 ) -> QueryUnderstanding:
     normalized = normalize(query)
     rows = load_knowledge(knowledge_dir) if query.strip() else []
@@ -1069,7 +1148,8 @@ def _understand(
     result = QueryUnderstanding(
         normalized,
         constraints={
-            **_constraints(interpreted, term_query=query), **(preserved_constraints or {}),
+            **_constraints(interpreted, term_query=query if term_query is None else term_query),
+            **(preserved_constraints or {}),
         },
     )
     if interpreted != normalized:
@@ -1089,6 +1169,36 @@ def _understand(
             if previous is None or (previous.get("vendor") and not row.get("vendor")):
                 definitions[row["target"]] = row
     rows = _english_category_terms(rows, definitions)
+    if allow_brand and (repair := _identity_brand_repair(interpreted, products, rows, definitions)):
+        corrected_query, proposal = repair
+        corrected = _understand(
+            corrected_query, products, knowledge_dir, allow_layout=allow_layout,
+            allow_brand=False,
+            term_query=query if term_query is None else term_query,
+            # Raw numeric syntax was parsed before normalization. Recompute OS
+            # identity from the corrected brand while retaining those raw values.
+            preserved_constraints={key: value for key, value in result.constraints.items()
+                                   if key != "os"},
+        )
+        if proposal["source_kind"] == "name" and _family_label(
+            _edition_context_tail(_entity_text(corrected_query), corrected.constraints)
+        ) != _family_label(_edition_context_tail(
+            normalize(proposal["source_name"]), corrected.constraints
+        )):
+            # A full-name span cannot prove a trailing unknown plan or label.
+            corrected.entities = []
+            corrected.intent = "unknown"
+            corrected.constraints["unavailable_identity"] = _unavailable_identity(corrected_query)
+        corrected.normalized = normalized
+        corrected.sources.extend(source for source in proposal["sources"]
+                                 if source not in corrected.sources)
+        corrected.mechanisms = list(dict.fromkeys([*result.mechanisms, "typo",
+                                                   *corrected.mechanisms]))
+        for entity in corrected.entities:
+            if entity.get("product_key") == proposal["product_key"]:
+                entity["mechanism"] = "typo"
+                entity["identity_correction"] = proposal
+        return corrected
     entity_text = _entity_text(interpreted)
     identity = _identity(entity_text)
     edition = result.constraints.get("edition")
@@ -1214,6 +1324,7 @@ def _understand(
                 knowledge_dir,
                 allow_layout=False,
                 preserved_constraints=result.constraints,
+                term_query=term_query,
             )
             result.intent = corrected.intent
             result.entities = corrected.entities

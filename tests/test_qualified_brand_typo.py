@@ -28,7 +28,9 @@ def test_a1_genuine_brand_repairs(genuine, brand):
 
 
 @pytest.mark.parametrize("brand", ["astra", "atsra"])
-@pytest.mark.parametrize("suffix", ["common edition", "unknown plan", "special edition 2099 unknown"])
+@pytest.mark.parametrize("suffix", [
+    "common edition", "unknown plan", "special edition 2099 unknown",
+])
 def test_a1_absent_qualification_stays_absent(genuine, brand, suffix):
     result = understand(f"{brand} linux {suffix}", genuine)
     assert result.entities == []
@@ -68,9 +70,9 @@ def neutral(request, tmp_path):
 @pytest.mark.parametrize("suffix", ["Basic Edition", "Basic Edtion", "2024 Team"])
 def test_a2_neutral_identity_and_purchase_requirements(neutral, suffix):
     products, knowledge, family, typo = neutral
-    result = understand(typo + " " + suffix + " version 5.0 new license for 7 users "
-                         "on 2 years for 3 devices on Windows without Independent", products,
-                         knowledge)
+    query = (typo + " " + suffix + " version 5.0 new license for 7 users "
+             "on 2 years for 3 devices on Windows without Independent")
+    result = understand(query, products, knowledge)
     expected = "synthetic:year" if "2024" in suffix else "synthetic:basic"
     assert result.entities[0]["product_key"] == expected
     assert result.entities[0]["mechanism"] == "typo"
@@ -86,7 +88,7 @@ def test_a2_neutral_identity_and_purchase_requirements(neutral, suffix):
     exclusions = result.constraints["excluded_entities"]
     assert is_excluded(products[2], exclusions)
     assert not is_excluded(products[0], exclusions)
-    assert "without Independent" not in positive_query(result.normalized, exclusions)
+    assert "without Independent" not in positive_query(query, exclusions)
     assert any(source["from"] == family for source in result.sources)
 
 
@@ -126,3 +128,36 @@ def test_a2_unsourced_catalogue_identity_and_mutation(tmp_path):
     assert result.constraints["users"] == 9
     assert "unavailable_identity" not in result.constraints
     assert [product.to_dict() for product in products] == before
+
+
+@pytest.mark.parametrize("brand", ["microsoft", "microsfot"])
+@pytest.mark.parametrize("year", [2024, 2021])
+def test_a2_genuine_second_family_year(genuine, brand, year):
+    result = understand(f"{brand} office {year} для дома и бизнеса на 4 устройства", genuine)
+    assert result.constraints["year"] == year
+    assert result.constraints["devices"] == 4
+    if year == 2021:
+        assert result.entities == []
+        assert result.constraints["unavailable_identity"]
+    else:
+        assert result.entities[0]["product_key"] == "group:391338"
+        assert "unavailable_identity" not in result.constraints
+
+
+@pytest.mark.parametrize("clause", ["-2 years", "2/5 years", "2e3 years"])
+def test_a2_brand_repair_preserves_raw_invalid_term(genuine, clause):
+    result = understand("atsra linux special edition on " + clause, genuine)
+    assert "duration_months" not in result.constraints
+
+
+@pytest.mark.parametrize("brand", ["astra", "atsra"])
+def test_a1_common_marker_with_multiclause_version_year(genuine, brand):
+    result = understand(
+        f"{brand} linux version 5.0 2021 common edtion on 7 devices on 2 years", genuine,
+    )
+    assert result.entities == []
+    assert result.constraints.items() >= {
+        "version": "5.0", "year": 2021, "edition": "common edition",
+        "devices": 7, "duration_months": 24,
+    }.items()
+    assert result.constraints["unavailable_identity"]

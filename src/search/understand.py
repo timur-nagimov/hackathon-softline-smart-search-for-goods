@@ -202,6 +202,17 @@ def _prefer_specific(candidates: list, query: str, recognized: list[str]) -> lis
         for candidate in candidates
         if (match := _match(query, phrase(candidate))) and match[0] >= 95
     ]
+    # A complete sourced literal-кроме alias already protected that token from
+    # negation syntax. Its embedded shorter product cannot replace that identity.
+    # Keep full literal catalogue-name collisions and unrelated alias rules intact.
+    literal_aliases = [
+        phrase(candidate)
+        for candidate in candidates
+        if candidate[4] and candidate[4]["type"] in {"alias", "slang"}
+        and candidate[4]["target"].startswith("group:")
+        and "кроме" in phrase(candidate).split()
+        and phrase(candidate) == query
+    ]
     # The helper sees only names already admitted by the ordinary matcher, not
     # the full catalogue or unsourced aliases. It must confirm the complete name;
     # a fuzzy first-token repair cannot displace a literal shorter identity.
@@ -238,6 +249,11 @@ def _prefer_specific(candidates: list, query: str, recognized: list[str]) -> lis
             len(longer) > len(shorter := compact(transliterate(phrase(candidate))))
             and longer.startswith(shorter)
             for longer in sourced
+        )
+        and not (
+            candidate[4] is None and candidate[3][0]["kind"] == "product"
+            and any(len(longer) > len(phrase(candidate)) and _contains(longer, phrase(candidate))
+                    for longer in literal_aliases)
         )
     ]
 

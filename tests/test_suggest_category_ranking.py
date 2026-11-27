@@ -10,12 +10,23 @@ from fastapi.testclient import TestClient
 import search.suggest as module
 from search.api import create_app
 from search.feed import parse_feed
+from search.knowledge import evidence, load_knowledge
 from search.models import Product, Variant
 from search.price_labels import decimal_price_text
 from search.suggest import suggest
 
 ROOT = Path(__file__).resolve().parents[1]
 PRE_LEAVES = "5a4b03d552fb5b565181c7ac2188e6b1c0241e2a"
+# T-1436's sourced intents add only these exact records for these exact inputs
+# (lead 6303/6306, complete differential and records from T-1436 in 6308/6310).
+INTENDED_ADDITIONS = {
+    "«Ма": {"queries": ("маршрутизатор", "маршрутизаторов"),
+            "products": ("url:https://store.softline.ru/tp-link/tl-mr3020-84937/",)},
+    "Ма": {"queries": ("маршрутизатор", "маршрутизаторов"),
+           "products": ("url:https://store.softline.ru/tp-link/tl-mr3020-84937/",)},
+    "ма": {"queries": ("маршрутизатор", "маршрутизаторов"),
+           "products": ("url:https://store.softline.ru/tp-link/tl-mr3020-84937/",)},
+}
 
 
 @pytest.fixture(scope="module")
@@ -121,6 +132,10 @@ def test_a2_fixture_query_and_product_groups_match_pre_leaf_main(catalogue, pre_
                 for card in cards]
 
     products_by_key = {product.product_key: product for product in catalogue}
+    router_aliases = {
+        row["source"]: row for row in load_knowledge(ROOT / "knowledge")
+        if row["type"] == "alias" and row["target"] == "category:routers"
+    }
     queries = fixture_inputs(catalogue)
     assert len(queries) == 5464
     assert len(pre_leaf_outputs) == 2395
@@ -132,10 +147,29 @@ def test_a2_fixture_query_and_product_groups_match_pre_leaf_main(catalogue, pre_
         before = pre_leaf_outputs[query]
         protected += 1
         after = suggest(query, catalogue)
-        assert after["queries"] == before["queries"], (query, "queries", before, after)
+        expected_queries = list(before["queries"])
+        expected_products = without_labels(before["products"])
+        allowed = INTENDED_ADDITIONS.get(query)
+        if allowed and any(item["query"] in allowed["queries"] for item in after["queries"]):
+            # Permit all exact append-only records together, before or after
+            # T-1436 lands. Partial additions, replacements and reordering fail.
+            expected_queries.extend({
+                "query": term, "explanation": "Алиас", "mechanism": "alias",
+                "sources": [evidence(router_aliases[term])],
+            } for term in allowed["queries"])
+            for key in allowed["products"]:
+                product = products_by_key[key]
+                variant = next(v for v in product.variants if v.sku == "84937")
+                expected_products.append({
+                    "product_key": key, "name": product.name, "price": variant.price,
+                    "url": variant.url, "picture": variant.picture or product.picture,
+                    "explanation": "Алиас", "mechanism": "alias",
+                    "sources": [evidence(router_aliases["маршрутизатор"])],
+                })
+        assert after["queries"] == expected_queries, (query, "queries", before, after)
         # The snapshot predates exact price labels. Preserve every other field,
         # including the numeric price and selected SKU URL, without rewriting it.
-        assert without_labels(after["products"]) == without_labels(before["products"]), (
+        assert without_labels(after["products"]) == expected_products, (
             query, "products", before["products"], after["products"]
         )
         for card in after["products"]:

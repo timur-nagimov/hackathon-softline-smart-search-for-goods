@@ -135,7 +135,8 @@ returns `2338810 ₽`. A direct one-shot comparison confirmed all other product
 fields and the query group were identical. Lead message 6271 assigned
 `tests/test_suggest_category_ranking.py` to this task and authorized the updated
 comparison: all 2,395 retained query/product outputs still match every field
-except `price_label`; every current label is separately checked against
+except `price_label` and the precise T1436 additions described below. Every
+label is checked against
 `decimal_price_text` of its numeric price and the selected source currency,
 including the unknown-price wording. The frozen gzip snapshot is unchanged.
 
@@ -145,3 +146,28 @@ The remaining full-run failure was the warm per-query p95 assertion in
 No timing test was changed. Scoped Ruff passed, and the two price/category
 regression files passed all 25 tests in 29.43 s (one existing warning).
 The lead authorized one full rerun after these integration corrections.
+
+That rerun on committed `3e1820e` passed Ruff and **8,300 tests**, with three
+existing Starlette/httpx deprecation warnings, in 600.18 s (exit 0). The log is
+`data/suggestion-price-labels-check/attempt-a3/check-rerun.log`, SHA-256
+`57385f77cb1a25223708c5b8150abec1746847a7cbe4a2c4f7dfe5e384cfab3e`.
+
+While that run was active, lead messages 6287/6303/6306 requested an exact
+allowlist for the forthcoming T1436 router vocabulary. T1436 supplied the
+complete differential and exact records in 6308/6310. Only JSON inputs
+`["«Ма", "Ма", "ма"]` (Cyrillic letters) may append exactly the queries
+`маршрутизатор`, `маршрутизаторов` and product
+`url:https://store.softline.ru/tp-link/tl-mr3020-84937/`. Their order and all
+existing fields remain fixed. Added query metadata must equal the sourced
+router alias evidence; added product fields must match the original parsed
+SKU 84937 and its alias evidence. Both query additions and the product addition
+must appear together; partial additions, replacements and reordering fail.
+No exception exists for `Бэк`, which T1436 must preserve.
+
+This late change affects only the regression comparison; no application code,
+knowledge or frozen snapshot changed after the passing full-run input. The
+final edited regression files passed all **25 tests** in 31.65 s, with one
+existing warning, after the full run. Scoped Ruff and `git diff --check` passed.
+The future router additions have been checked against T1436's supplied records;
+the current main checkout does not yet include those aliases, so T1436 must run
+its actual combined integration after this task merges.

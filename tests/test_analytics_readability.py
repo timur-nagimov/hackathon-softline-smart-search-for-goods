@@ -1,6 +1,7 @@
 """Readable presentation through the renderer and actual analytics CLI."""
 
 import json
+import pickle
 import re
 import subprocess
 import sys
@@ -17,11 +18,20 @@ from search.feed import parse_feed
 ROOT = Path(__file__).resolve().parents[1]
 
 
-@pytest.fixture
-def inputs(tmp_path):
+@pytest.fixture(scope="module")
+def parsed_feed():
+    # Only bytes and text are shared; parsing is the slow part (157 ms vs 26 ms CPU).
     products = parse_feed(ROOT / "tests/fixtures/feed_sample.xml")
+    return pickle.dumps(products), json.dumps([p.to_dict() for p in products])
+
+
+@pytest.fixture
+def inputs(tmp_path, parsed_feed):
+    snapshot, exported = parsed_feed
+    # Every test gets its own objects, exactly as a fresh parse returns them.
+    products = pickle.loads(snapshot)
     index = tmp_path / "products.json"
-    index.write_text(json.dumps([p.to_dict() for p in products]))
+    index.write_text(exported)
     metrics = tmp_path / "metrics.json"
     metrics.write_text(json.dumps({"schema_version": 1, "quality": {"datasets": {}}}))
     command = [sys.executable, "-m", "search.analytics", "--index", str(index),

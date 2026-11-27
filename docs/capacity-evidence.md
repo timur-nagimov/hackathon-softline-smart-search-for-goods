@@ -138,6 +138,37 @@ Only this validation note was added after the check; source and tests stayed
 unchanged. These results establish helper behavior, without claiming T-1417's
 future runtime integration is already delivered.
 
+## Validation after the T-1530 check-performance fix
+
+Main `89f9d1ce4cb3483f1ba14f53ac34bfa9152c6e36` was merged as
+`6e4c033cb0fb4b0a1fabff97d1a8e931d485610b`. The helper, tests and this
+document were unchanged from `7d393b3` during validation. Whole-repository Ruff
+passed. The focused helper and selected-SKU tests,
+`tests/test_capacity_evidence.py` and `tests/test_rank_term_capacity_evidence.py`,
+passed **545 cases in 8.46s**.
+
+A separate direct invocation checked a positive 31–61-user range against an
+explicitly excluded 29–41-user range, with neutral missing metadata and an
+unrelated installation-media exclusion. It rejected 30, 31, 37, 41 and 62,
+matched 43 and 61, and preserved the original parameters. A 37-device title
+also retained its match alongside `not specified` metadata.
+
+One complete `bash scripts/check.sh` passed Ruff and **7,777 tests**, but exited
+1 after **526.65s** because
+`tests/test_suggest_categories.py::test_a2_fixture_benchmark_p95` exceeded the
+50 ms limit for at least one query. Its overall p95 assertion passed. All 422
+helper cases passed, including the 36,208 original-sample comparisons (8.07s).
+The unchanged failing test then passed in isolation in **1.92s**, reporting
+overall fixture p95 **1.882 ms** across 180 calls. This does not turn the failed
+complete run into a passing check. Both runs reported the existing
+Starlette/httpx dependency warning; no suggestion code or tests changed here.
+
+The complete-run log is retained at
+`data/capacity-evidence-check/resume-a5/check.log`, SHA-256
+`a2fc67259ebd919e7fcbbb9ac60e7e3035aa198c427a8e3ce24653d091ded8d5`.
+The unrelated suggestion validation failure was reported to the lead for
+coordination with its owner before another submission.
+
 ## Historical canonical author check (before placeholder repair)
 
 After recovering implementation commits

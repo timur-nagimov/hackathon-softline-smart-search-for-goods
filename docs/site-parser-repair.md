@@ -82,3 +82,28 @@ The process exited 0. The external timer emitted `real 281.43`, `user 378.10`,
 `sys 25.47`; these differing timer readings are retained as emitted, without
 claiming they agree. Code, tests and source fixtures stayed frozen throughout;
 this result attribution was added afterward as a documentation-only change.
+
+Later lead evidence in agflow #3702 supersedes the pending complete-body check:
+agent A-1383 independently executed corrected revision
+`92db90c43317cf2055063c8529e2c9ddc365da77` against the retained ordinary
+807390-byte original, after verifying its SHA-256 above. It returned `ok`, with
+all ten names and complete query-position URLs equal to independently expected
+values. The lead also verified visible chrome challenges, invisible metadata and
+the real offline `Capture.get` stop behavior. This is attributed independent
+evidence, not a local complete-body replay. The same message corrects S-1321's
+status to failed after its interrupted publication; it is no longer pending.
+
+On continuation, current `origin/main` at `b48db30` merged without conflict in
+`a0444ea`. The parser Git blob remains
+`5994b41fd3ed0ce82ceaaeb68140286ebde2ac40`, identical to independently verified
+`92db90c`; its tests and source fixtures are also unchanged from that revision.
+The focused command
+`uv run --offline --no-sync pytest -q tests/test_genuine_baseline_parser.py tests/test_baseline_capture.py tests/test_capture_cache_provenance.py tests/test_capture_cached_rows.py tests/test_baseline_cache_integrity.py`
+passed all 179 tests in 0.75 seconds. Scoped Ruff and `git diff --check` passed,
+and the complete task diff was reviewed. No live requests were made.
+
+A new full project check remains required after integration. Standing rule #5525
+requires waiting for T-1443's check-timeout repair before running it and submitting;
+T-1443 was still active at this checkpoint. Historical full-suite passes above do
+not establish a pass on the newly integrated main. Genuine-empty validation still
+belongs to T-1036 because no genuine empty page has been observed.

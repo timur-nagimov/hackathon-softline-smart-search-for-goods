@@ -18,7 +18,6 @@ from search import project_path
 from search.agent import llm, parse, routes
 from search.agent.business import build_report
 from search.agent.contracts import TASK_RECORD_JSON_SCHEMA, LLMError, LLMResult
-from search.agent.routes import build_agent_router
 from search.agent.telemetry import AgentTelemetry
 from search.api import create_app
 from search.events import append_event, build_event
@@ -45,10 +44,7 @@ def products():
 
 
 def app_for(products, *, knowledge_dir="knowledge"):
-    app = create_app(products=products, knowledge_dir=knowledge_dir)
-    # Production wiring is owned by T-1638; mount once here until it lands.
-    app.include_router(build_agent_router(knowledge_dir=knowledge_dir))
-    return app
+    return create_app(products=products, knowledge_dir=knowledge_dir)
 
 
 @pytest.fixture

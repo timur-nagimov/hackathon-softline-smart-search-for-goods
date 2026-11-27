@@ -1277,6 +1277,12 @@ def _disjunction(
         choices.append(members[:2])
     if not any(choices):
         return None
+    # A bare term or edition label is not an unknown alternative product. Keep
+    # the whole-query parser's malformed-number and unavailable-plan guards.
+    if any(not members and (
+        conditions or re.search(r"\b(?:plan|edition|тариф|редакция)\b", normalize(part))
+    ) for part, members, conditions in zip(parts, choices, constraints, strict=True)):
+        return None
     unknown = [part for part, members in zip(parts, choices, strict=True) if not members]
     note = "" if not unknown else f"; часть запроса «{unknown[0]}» не распознана в каталоге"
     entities = {}

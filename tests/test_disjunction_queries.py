@@ -107,6 +107,20 @@ def test_a1_identical_choices_are_deduplicated(catalogue):
     assert len({card["product_key"] for card in response["results"]}) >= 4
 
 
+@pytest.mark.parametrize("query", ["AnyDesk на /1.5 года", "AnyDesk / 2 года"])
+def test_a2_bare_term_is_not_an_unknown_product_choice(entry, query):
+    response = entry(query)
+    assert "duration_months" not in response["understanding"]["constraints"]
+    assert all("не распознана" not in card["explanation"] for card in response["results"])
+
+
+@pytest.mark.parametrize("query", ["AnyDesk OR Unknown Plan", "AnyDesk or Unreleased Edition"])
+def test_a2_unknown_plan_suffix_keeps_whole_identity_guard(entry, query):
+    parsed = entry(query)["understanding"]
+    assert parsed["entities"] == []
+    assert "unavailable_identity" in parsed["constraints"]
+
+
 def test_a2_frozen_interpretations_are_unchanged(catalogue, monkeypatch):
     products, _ = catalogue
     module = importlib.import_module("search.understand")

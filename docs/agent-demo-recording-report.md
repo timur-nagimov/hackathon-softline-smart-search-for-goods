@@ -172,8 +172,9 @@ The wrapper deletes every SEARCH_LLM_* variable and blocks socket connect,
 connect_ex, create_connection and DNS before running the actual CLI in replay mode.
 Final replay exited 0, printed fifteen JSON outcomes and produced empty stderr:
 no missing-response message or buyer-outcome mismatch. The retained
-revision is essential for historical behavior; current-main compatibility must
-be checked separately, without re-recording completed queries.
+revision is essential for historical behavior. Under amended contract #7285 and
+lead #7286/#7290, this is historical delivery. T-1699 must refresh on final main
+before T-1689/T-1157 or publication; current-main success is not claimed.
 
 All fourteen requests/responses were reviewed: seven approved query parses and
 seven judgments over public catalogue candidates. The four new requests reuse
@@ -187,8 +188,114 @@ not the owner's separate model-benchmark recordings.
 The existing recorder/deterministic suite passes 33 tests; all nine focused
 pitch tests pass, including unchanged completeness/publicity/accounting checks,
 thirteen-row/ten-response preservation and replacement-limit/cached-usage checks.
-The novel unrecorded query control refuses live access. Current-main replay and
-full check results will be added after merging main and verification.
+The novel unrecorded query control refuses live access. After merging origin/main
+`bb4ea4de` into `a395409d`, the affected suite passed all 42 tests. One full
+`bash scripts/check.sh` is running under a 20-minute process limit.
+
+## Exact current-main drift (historical replay boundary)
+
+Merged origin/main `bb4ea4de`, merge commit `a395409d`: the actual CLI with
+all SEARCH_LLM_* removed and sockets/DNS blocked prints fifteen outcomes,
+**exit 1**, with buyer-outcome mismatch messages only for rows **1, 4, 7**.
+There are **zero missing-record messages**. All fifteen card/SKU/role/bundle/path
+selections equal the historical manifest. A separate offline CLI diagnostic
+compares every buyer-outcome field and confirms only the five reasons arrays
+below differ; no request-key/response-hash mismatch occurs. Rows 2, 3, 5, 6,
+8–15 have no buyer-outcome drift. Current-main replay does not pass.
+
+T-1716's `_sourced_upsell` change replaces the generic first explanation with
+the sourced reason, source URL and checked date. Paths below use zero-based card
+indices in result.cards; every quoted array is exact recorded/current text.
+No historical result or response was rewritten to hide these differences.
+
+Row 1, `astra linux`, `result.cards[1].reasons`:
+
+```json
+{
+  "recorded": [
+    "Может понадобиться для задачи; совместимость требует проверки.",
+    "Не проверены условия: операционная система.",
+    "Совместимость с Astra Linux не подтверждена; совместимость требует проверки."
+  ],
+  "current_main": [
+    "Для работы с документами на рабочем месте рассмотрите МойОфис. Общие требования упоминают Astra; для МойОфис Стандартный 3 проверьте точную редакцию ОС и руководство версии. Сертификат этой пары не проверен.",
+    "Источник: https://support.myoffice.ru/docs/getting-started/system-requirements/",
+    "Проверено: 2026-11-26",
+    "Не проверены условия: операционная система.",
+    "Совместимость с Astra Linux не подтверждена; совместимость требует проверки."
+  ]
+}
+```
+
+Row 1, `astra linux`, `result.cards[2].reasons`:
+
+```json
+{
+  "recorded": [
+    "Может понадобиться для задачи; совместимость требует проверки.",
+    "Не проверены условия: операционная система.",
+    "Совместимость с Astra Linux не подтверждена; совместимость требует проверки."
+  ],
+  "current_main": [
+    "Для документов и таблиц рассмотрите Р7-Офис. Платформы Linux указаны вендором; поддержку вашей версии Р7 и Astra, архитектуры и макросов нужно проверить.",
+    "Источник: https://r7-office.ru/",
+    "Проверено: 2026-11-26",
+    "Не проверены условия: операционная система.",
+    "Совместимость с Astra Linux не подтверждена; совместимость требует проверки."
+  ]
+}
+```
+
+Row 1, `astra linux`, `result.cards[3].reasons`:
+
+```json
+{
+  "recorded": [
+    "Может понадобиться для задачи; совместимость требует проверки.",
+    "Не проверены условия: операционная система.",
+    "Совместимость с Astra Linux не подтверждена; совместимость требует проверки."
+  ],
+  "current_main": [
+    "Для удаленной поддержки рабочего места рассмотрите RuDesktop. Проверьте версии Astra и клиента, права доступа, аудит и единицы лицензирования; точная конфигурация не сертифицирована этой записью.",
+    "Источник: https://rudesktop.ru/",
+    "Проверено: 2026-11-26",
+    "Не проверены условия: операционная система.",
+    "Совместимость с Astra Linux не подтверждена; совместимость требует проверки."
+  ]
+}
+```
+
+Row 4, `крипто про csp 5.0`, `result.cards[1].reasons`:
+
+```json
+{
+  "recorded": [
+    "Может понадобиться для задачи; совместимость требует проверки.",
+    "Не проверены условия: версия."
+  ],
+  "current_main": [
+    "Для хранения ключей электронной подписи рассмотрите Рутокен ЭЦП. Уточните модель токена, драйвер, версию CSP и ОС. Токен не означает наличие сертификата подписи или права на CSP.",
+    "Источник: https://cryptopro.ru/products/equipment/usbtokens/rutoken",
+    "Проверено: 2026-11-26",
+    "Не проверены условия: версия."
+  ]
+}
+```
+
+Row 7, `сканер-вс`, `result.cards[1].reasons`:
+
+```json
+{
+  "recorded": [
+    "Может понадобиться для задачи; совместимость требует проверки."
+  ],
+  "current_main": [
+    "После выявления уязвимостей отдельно спланируйте защиту рабочих мест. Сканер-ВС выявляет уязвимости, а EPP выполняет другую роль. Проверьте ОС, агенты и политики; автоматическая интеграция не подтверждена.",
+    "Источник: https://npo-echelon.ru/scaner_vs/",
+    "Проверено: 2026-11-26"
+  ]
+}
+```
 
 ---
 

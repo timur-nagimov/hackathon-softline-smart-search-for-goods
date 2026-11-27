@@ -42,6 +42,61 @@ uv run --offline --no-sync python scripts/record_agent_demo.py --mode replay --i
 
 Модель запоминается в манифесте, и повтор отвергает ответы другой модели. URI модели Yandex содержит folder ID. Это не секрет, но проверьте его вместе с остальным текстом.
 
+## Историческая запись питча T-1647
+
+Коммитированные `knowledge/agent_replay/pitch/` закреплены за ревизией
+`78f491ecf9add87be3159707081087d02f32abcc`. Владелец потребовал сохранить уже
+готовые строки и ответы; текущий main изменил пояснения допродаж. Поэтому это
+историческая запись: её полный успешный replay выполняется на закреплённом коде.
+На main `bb4ea4de` отдельно проверено 15 результатов, exit 1: различаются
+buyer outcomes строк 1, 4, 7, без отсутствующих ответов. Точные изменения —
+в [отчёте](agent-demo-recording-report.md). T-1699 обязан обновить запись на
+финальном main перед показом; T-1157 зависит от этого обновления.
+
+Из корня checkout с установленными зависимостями и полным проверенным индексом
+`data/index` создайте отдельный checkout исходного кода один раз:
+
+```bash
+git worktree add --detach data/recording-revision 78f491ecf9add87be3159707081087d02f32abcc
+```
+
+Следующая команда использует именно этот код и коммитированные ответы, удаляет
+настройки LLM и запрещает сокеты/DNS. Она не записывает новые ответы и не требует
+ключа; feed/products hash и counts должны совпадать с манифестом.
+
+```bash
+uv run --offline --no-sync python - <<'PY'
+import os
+import runpy
+import socket
+import sys
+from pathlib import Path
+
+base = Path.cwd()
+recorded = base / "data/recording-revision"
+for name in list(os.environ):
+    if name.startswith("SEARCH_LLM_"):
+        del os.environ[name]
+os.environ["SEARCH_PROJECT_ROOT"] = str(recorded)
+sys.path[:0] = [str(recorded / "src"), str(recorded)]
+def refuse(*args, **kwargs):
+    raise RuntimeError("network forbidden during replay")
+socket.socket.connect = refuse
+socket.socket.connect_ex = refuse
+socket.create_connection = refuse
+socket.getaddrinfo = refuse
+socket.gethostbyname = refuse
+sys.argv = [str(recorded / "scripts/record_agent_demo.py"), "--mode", "replay",
+            "--index", str(base / "data/index"),
+            "--out-dir", str(base / "knowledge/agent_replay/pitch")]
+runpy.run_path(sys.argv[0], run_name="__main__")
+PY
+```
+
+Ожидается 15 JSON-строк, пустой stderr и exit 0. Эта запись не подтверждает
+качество или задержку финального продукта: сохранились нулевой результат Notion,
+один участник сравнения Dr.Web/Kaspersky и неизвестные условия Linux/мест.
+
 ## Секреты, частные запросы и git
 
 - Ключ задаётся только переменной окружения. Команда не пишет его ни в вывод, ни в файлы: строка или ответ, где встречается значение `SEARCH_LLM_API_KEY`, останавливает запись, а в сообщениях об ошибках ключ заменяется на `[скрыто]`.

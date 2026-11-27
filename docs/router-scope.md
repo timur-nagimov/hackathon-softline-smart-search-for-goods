@@ -146,3 +146,20 @@ limit. No tests were skipped or weakened. The router-only suite historically
 took 0.83 s. Shared suite/runtime changes require separately assigned ownership;
 the lead was asked to arrange that fix or adjust the runner limit in message
 #5522. A successful hub check remains required before acceptance.
+
+### Resumed validation after T-1443, 2026-11-27
+
+Merged current available `origin/main` (`cc4bcfe`) in
+`dc2e51e5a638f3315817cd7940b79fcee309f10e` and installed its committed lock with
+`bash scripts/install.sh`. One plain `bash scripts/check.sh` exited 0: Ruff passed
+and **5834 tests passed**, including all 108 router tests, in **562.02 s** with
+three existing Starlette/httpx deprecation warnings. This was below the hub's
+600-second check limit. The original witness retained its exact size and SHA above.
+Local log: `data/router-scope-check/attempt-a6/check.log`, SHA-256
+`c5f7ce96a028251ce55386ce0ba829651203c79e589b067ed8e7c8ec7de41f5a`.
+
+During this check the lead announced accepted T-1470 archive-work reuse. The local
+vault's main ref lagged that merge; messages #5819/#5820 authorize a dependency
+merge of exact accepted head `54e1af7df74a2dc8fe60f79dd978f62d21e002fa` before
+final validation. The pass above predates that dependency and does not claim to
+validate it. No router implementation, source witness or test assertions changed.

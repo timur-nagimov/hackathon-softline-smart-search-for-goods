@@ -2,17 +2,21 @@
 
 Entity identity dominates retrieval; SKU constraints are evaluated independently of
 identity. Fallback never contributes to ``relevant_count`` or claims a relation.
+Every product is scored as a light record; full cards are built only for the
+returned family representatives (docs/rank-lazy-cards.md).
 """
 
 import re
 import sqlite3
 from collections.abc import Sequence
+from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
+from typing import NamedTuple
 
 from search.families import hardware_family_identity
 from search.knowledge import evidence, load_knowledge
-from search.models import Product, Variant
+from search.models import Product, QueryUnderstanding, Variant
 from search.normalize import compact, lemmas, normalize
 from search.router_scope import router_evidence
 from search.understand import is_excluded, positive_query, understand
@@ -52,6 +56,21 @@ _MECHANISMS = {
     "typo": "исправлению опечатки",
     "former_name": "бывшему названию",
 }
+# Identity tiers stay apart under constraint penalties.
+_TIERS = {
+    "exact": 1000,
+    "alias": 800,
+    "slang": 800,
+    "normalization": 800,
+    "morphology": 780,
+    "layout": 780,
+    "translit": 760,
+    "former_name": 720,
+    "typo": 600,
+}
+_FALLBACK_REASON = (
+    "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+)
 
 
 def _complete_server(product: Product) -> bool:
@@ -548,6 +567,305 @@ def _configuration_match(product: Product, sku: str | None, query: str) -> int:
     return mentioned(requested) - mentioned(negated)
 
 
+def _fallback_order(variant: Variant) -> tuple:
+    return (
+        not variant.available, variant.price is None, variant.price or float("inf"), variant.sku
+    )
+
+
+def _fallback_score(product: Product) -> float:
+    """Availability and known-price score of the first SKU by ``_fallback_order``.
+
+    No SKU list is ordered: the first SKU is in stock exactly when any is, and its
+    price is known exactly when its stock class (in-stock SKUs if any) has a price.
+    """
+    available = any(v.available for v in product.variants)
+    priced = any(v.price for v in product.variants if v.available or not available)
+    return (2.0 if available else 0.0) + (1.0 if priced else 0.0)
+
+
+def _fallback_status(product: Product, constraints: dict) -> dict[str, str]:
+    """Fallback SKUs are unverified; only the product's edition evidence is reported."""
+    status = {key: "unknown" for key in constraints}
+    if "edition" in constraints:
+        status["edition"] = _product_edition(product, constraints["edition"])
+    return status
+
+
+@dataclass(frozen=True, slots=True)
+class _Request:
+    """One query's interpretation, shared by light scoring and card building."""
+
+    query: str
+    retrieval_query: str
+    understanding: QueryUnderstanding
+    curated: dict
+    constraints: dict
+    entities: list
+    accessory: re.Match | None
+    unavailable_identity: str | None
+    fts: dict[str, float]
+    fts_complete: set[str]
+    tokens: frozenset[str]
+    resolved: dict[str, dict]
+
+
+class _Match(NamedTuple):
+    """A relevant product's score evidence, kept until its card is built."""
+
+    entity: dict | None
+    branch: str
+    components: dict[str, float]
+    variants: list[Variant]
+    status: dict[str, str]
+    selected: Variant | None
+
+
+def _assess(product: Product, entity: dict | None, request: _Request) -> _Match | None:
+    """Relevance and score components without card text; None when not relevant."""
+    identity = full_text = intent = 0.0
+    relevant, branch = False, ""
+    if entity and not request.unavailable_identity:
+        relevant, branch = True, "entity"
+        identity = float(100 * _TIERS.get(entity.get("mechanism", "exact"), 700))
+        if entity["kind"] == "successor":
+            identity = 40000.0
+        elif entity["kind"] == "category":
+            intent = 50.0
+            if entity.get("semantic_category") == "servers" and not _complete_server(product):
+                relevant = False
+            if entity.get("semantic_category") == "routers" and not router_evidence(product)[
+                "complete"
+            ]:
+                relevant = False
+    elif not request.unavailable_identity and (not request.entities or request.accessory):
+        # In-memory retrieval mirrors field priority, with token coverage to avoid
+        # incidental single-word matches in multiword unrelated requests.
+        tokens = request.tokens
+        if tokens:
+            fields = (
+                product.name,
+                product.vendor,
+                " ".join(product.category_path),
+                product.description,
+            )
+            coverage = [len(tokens & _words(field)) / len(tokens) for field in fields]
+            if max(coverage) >= 0.6 or product.product_key in request.fts_complete:
+                # Scoped entity results take precedence; other lexical results are candidates.
+                relevant = not request.entities
+                if relevant:
+                    lexical = max(
+                        weight * value
+                        for weight, value in zip((40, 20, 8, 4), coverage, strict=True)
+                    )
+                    full_text = lexical + request.fts.get(product.product_key, 0)
+                    branch = "text"
+        if request.accessory:
+            relevant = bool(
+                product.product_type == "электроника"
+                and lemmas(request.accessory[0]) in lemmas(product.name)
+            )
+            if relevant:
+                intent = 80.0
+                branch = "accessory"
+    if not relevant:
+        return None
+    constraints = request.constraints
+    if "edition" in constraints and _product_edition(product, constraints["edition"]) != "match":
+        return None
+    variants, status = _select_variants(product, constraints, request.retrieval_query)
+    selected = variants[0] if variants else None
+    components = {
+        "identity": identity,
+        "full_text": full_text,
+        "intent": intent,
+        "constraints": 0.0,
+        "availability": 0.0,
+        "known_price": 0.0,
+    }
+    if (
+        product.product_key in request.curated
+        and entity
+        and (entity["kind"] in {"vendor", "category"} or entity.get("family"))
+        and all(value == "match" for value in status.values())
+    ):
+        components["catalog_preference"] = 50.0
+    components["full_text"] += request.fts.get(product.product_key, 0) if entity else 0
+    components["constraints"] = sum(
+        {"match": 10, "unknown": -20, "conflict": -150}[value] for value in status.values()
+    )
+    # The fallback policy also favours purchasable, priced catalogue entries.
+    # It is deterministic availability curation, never a sales-popularity score.
+    components["availability"] = 2.0 if selected and selected.available else 0.0
+    components["known_price"] = 1.0 if selected and selected.price else 0.0
+    return _Match(entity, branch, components, variants, status, selected)
+
+
+def _matched_text(product: Product, match: _Match, request: _Request) -> tuple[str, str]:
+    entity = match.entity
+    if match.branch == "text":
+        return (
+            "По тексту",
+            "Полнотекстовое совпадение; название важнее вендора, категории и описания.",
+        )
+    if match.branch == "accessory":
+        return (
+            "По намерению",
+            f"Аксессуар / компонент «{request.accessory[0]}» по запросу; не готовый сервер.",
+        )
+    mechanism = entity.get("mechanism", "exact")
+    section = _EXACT
+    reason = (
+        f"Найдено по {_MECHANISMS.get(mechanism, mechanism)} "
+        f"«{entity.get('matched', request.query)}»."
+    )
+    if entity.get("evidence_status") == "proposed":
+        section = "Поиск по смыслу"
+        reason += " Предложенная интерпретация; область: " + entity.get("scope", "название")
+    if entity["kind"] == "successor":
+        section = "Альтернатива"
+        reason = "Преемник продукта; проверьте редакцию и условия перехода."
+    elif entity["kind"] == "category":
+        section = "По намерению"
+        reason += (
+            " Серверное оборудование по намерению."
+            if (entity.get("semantic_category") == "servers")
+            else " Соответствует области категории."
+        )
+        if entity.get("product_type") == "электроника" and entity.get("vendor"):
+            reason += f" Вендор: «{entity['vendor']}»."
+    return section, reason
+
+
+def _relevant_text(product: Product, match: _Match, request: _Request) -> tuple[str, str]:
+    section, reason = _matched_text(product, match, request)
+    selected, status, constraints = match.selected, match.status, request.constraints
+    if selected and product.product_type == "софт":
+        roles, _ = _software_offer_evidence(
+            selected.name, _values(selected, r"тип лиценз|license type|тип поставки")
+        )
+        if roles:
+            reason += (
+                " Выбран дополнительный вариант / переход по данным SKU; "
+                "базовая лицензия этим предложением не подтверждена."
+            )
+        requested, excluded = _software_query_roles(request.retrieval_query)
+        if requested and not _offer_role_matches(requested, roles):
+            reason += " Запрошенный тип дополнения выбранным SKU не подтвержден."
+            section = "Требует проверки ограничений"
+        if _offer_role_matches(excluded, roles):
+            reason += " Выбранный SKU содержит исключённый тип дополнения."
+            section = "Требует проверки ограничений"
+    if "catalog_preference" in match.components:
+        reason += " Приоритет продукта из проверенного каталожного словаря."
+    if status.get("version") == "match" and str(constraints["version"]).isdecimal():
+        reason += (
+            " Версия SKU соответствует запрошенной основной версии "
+            f"«{constraints['version']}»."
+        )
+    if any(value != "match" for value in status.values()):
+        reason += (
+            " Ограничения требуют проверки: "
+            + ", ".join(f"{key} ({value})" for key, value in status.items() if value != "match")
+            + "."
+        )
+        if "conflict" in status.values():
+            section = "Требует проверки ограничений"
+    return section, reason
+
+
+def _card(record: tuple, request: _Request, anchors: set[str], proven: dict) -> dict:
+    """The full public card for one returned representative."""
+    _, _, key, product, match = record
+    if match is not None:
+        entity, components = match.entity, match.components
+        variants, status, selected = match.variants, match.status, match.selected
+        section, reason = _relevant_text(product, match, request)
+    else:
+        entity, constraints = request.resolved.get(key), request.constraints
+        section, reason = _POPULAR, _FALLBACK_REASON
+        if request.unavailable_identity:
+            reason += (
+                f" Запрошенный продукт «{request.unavailable_identity}» в каталоге не найден."
+            )
+        variants = sorted(product.variants, key=_fallback_order)
+        status = _fallback_status(product, constraints)
+        selected = variants[0] if variants else None
+        if "edition" in constraints and status["edition"] != "match":
+            reason +=f" Запрошенная редакция «{constraints['edition']}» " + (
+                "противоречит редакции товара."
+                if status["edition"] == "conflict"
+                else "для этого товара не подтверждена."
+            )
+        components = {
+            "identity": 0.0,
+            "full_text": 0.0,
+            "intent": 0.0,
+            "constraints": 0.0,
+            "availability": 2.0 if selected and selected.available else 0.0,
+            "known_price": 1.0 if selected and selected.price else 0.0,
+        }
+    if re.search(r"рабочая станция|workstation", normalize(product.name)) and any(
+        "сервер" in normalize(c) for c in product.category_path
+    ):
+        reason += " Конфликт категории фида: название указывает рабочую станцию; это не сервер."
+    # Raw ancestry of retrieved products informs fallback padding only, never
+    # semantic server membership.
+    if match is None and anchors and not anchors.isdisjoint(product.category_ids):
+        components["category_context"] = 8.0
+        reason += " Та же функциональная категория каталога."
+    understanding = request.understanding
+    card = {
+        "product_key": product.product_key,
+        "name": product.name,
+        "vendor": product.vendor,
+        "product_type": product.product_type,
+        "category_ids": list(product.category_ids),
+        "section": section,
+        "explanation": reason,
+        "score": sum(components.values()),
+        "score_components": components,
+        "relevant": match is not None,
+        "constraint_status": status,
+        "variants": [v.to_dict() for v in variants],
+        "selected_sku": selected.sku if selected else None,
+        "price": selected.price if selected else None,
+        "url": selected.url if selected else None,
+        "picture": (selected.picture if selected else None) or product.picture,
+        "badges": [],
+        "sources": (
+            understanding.sources + [request.curated[product.product_key]]
+            if components.get("catalog_preference")
+            else understanding.sources
+            if entity
+            else []
+        ),
+    }
+    if key in proven:
+        card["family_identity"] = proven[key]
+    return card
+
+
+def _priority(record: tuple, request: _Request, proven: dict) -> tuple:
+    """Family representative order: relevance and SKU constraints before commerce."""
+    not_relevant, negative_score, key, product, match = record
+    if match is None:
+        identity, status = 0.0, _fallback_status(product, request.constraints)
+        selected = min(product.variants, key=_fallback_order) if product.variants else None
+    else:
+        identity, status, selected = match.components["identity"], match.status, match.selected
+    # A source value only breaks ties among configurations of this proven model.
+    return (
+        not not_relevant,
+        identity,
+        -sum(v == "conflict" for v in status.values()),
+        -sum(v == "unknown" for v in status.values()),
+        _configuration_match(product, selected.sku if selected else None, request.retrieval_query)
+        if key in proven else 0,
+        -negative_score,
+    )
+
+
 def search(
     query: str,
     products: Sequence[Product],
@@ -593,284 +911,68 @@ def search(
         understanding.intent = "hardware_category"
     fts, fts_complete = ({}, set()) if unavailable_identity else _fts(retrieval_query, index_dir)
     resolved = _resolved_entities(products, entities)
-    tokens = _words(normalized) - _STOP
-    scored = []
+    request = _Request(
+        query, retrieval_query, understanding, curated, constraints, entities, accessory,
+        unavailable_identity, fts, fts_complete, _words(normalized) - _STOP, resolved,
+    )
+    # Light records only: (not relevant, -score, key, product, match or None).
+    # Keys are unique, so records sort exactly like (-relevant, -score, key).
+    text_scope = not unavailable_identity and (not entities or accessory)
+    records, fallback = [], []
     for product in products:
         if is_excluded(product, exclusions):
             continue
         entity = resolved.get(product.product_key)
-        mechanism = entity.get("mechanism", "exact") if entity else None
-        components = {
-            "identity": 0.0,
-            "full_text": 0.0,
-            "intent": 0.0,
-            "constraints": 0.0,
-            "availability": 0.0,
-            "known_price": 0.0,
-        }
-        section = _POPULAR
-        reason = "Подборка реального каталога; совпадение с запросом не подтверждено. "
-        reason += "«Популярное» — резервная подборка, без данных о продажах."
-        relevant = False
-        if entity and not unavailable_identity:
-            relevant = True
-            tier = {
-                "exact": 1000,
-                "alias": 800,
-                "slang": 800,
-                "normalization": 800,
-                "morphology": 780,
-                "layout": 780,
-                "translit": 760,
-                "former_name": 720,
-                "typo": 600,
-            }
-            # Keep identity tiers apart under constraint penalties.
-            components["identity"] = float(100 * tier.get(mechanism, 700))
-            section = _EXACT
-            reason = (
-                f"Найдено по {_MECHANISMS.get(mechanism, mechanism)} "
-                f"«{entity.get('matched', query)}»."
-            )
-            if entity.get("evidence_status") == "proposed":
-                section = "Поиск по смыслу"
-                reason += " Предложенная интерпретация; область: " + entity.get("scope", "название")
-            if entity["kind"] == "successor":
-                section = "Альтернатива"
-                components["identity"] = 40000.0
-                reason = "Преемник продукта; проверьте редакцию и условия перехода."
-            elif entity["kind"] == "category":
-                section = "По намерению"
-                components["intent"] = 50.0
-                reason += (
-                    " Серверное оборудование по намерению."
-                    if (entity.get("semantic_category") == "servers")
-                    else " Соответствует области категории."
-                )
-                if entity.get("product_type") == "электроника" and entity.get("vendor"):
-                    reason += f" Вендор: «{entity['vendor']}»."
-                if entity.get("semantic_category") == "servers" and not _complete_server(product):
-                    relevant = False
-                if entity.get("semantic_category") == "routers" and not router_evidence(product)[
-                    "complete"
-                ]:
-                    relevant = False
-        elif not unavailable_identity and (not entities or accessory):
-            # In-memory retrieval mirrors field priority, with token coverage to avoid
-            # incidental single-word matches in multiword unrelated requests.
-            fields = [
-                product.name,
-                product.vendor,
-                " ".join(product.category_path),
-                product.description,
-            ]
-            coverage = [
-                len(tokens & _words(field)) / len(tokens) if tokens else 0 for field in fields
-            ]
-            lexical = max(
-                (weight * value for weight, value in zip((40, 20, 8, 4), coverage, strict=True)),
-                default=0,
-            )
-            if tokens and (max(coverage) >= 0.6 or product.product_key in fts_complete):
-                # Scoped entity results take precedence; other lexical results are candidates.
-                relevant = not entities
-                if relevant:
-                    components["full_text"] = lexical + fts.get(product.product_key, 0)
-                    section = "По тексту"
-                    reason = (
-                        "Полнотекстовое совпадение; название важнее вендора, категории и описания."
-                    )
-            if accessory:
-                relevant = bool(
-                    product.product_type == "электроника"
-                    and lemmas(accessory[0]) in lemmas(product.name)
-                )
-                if relevant:
-                    components["intent"] = 80.0
-                    section = "По намерению"
-                    reason = (
-                        f"Аксессуар / компонент «{accessory[0]}» по запросу; не готовый сервер."
-                    )
-        edition = (
-            _product_edition(product, constraints["edition"]) if "edition" in constraints else None
+        match = (
+            _assess(product, entity, request)
+            if (entity and not unavailable_identity) or text_scope
+            else None
         )
-        if edition in {"conflict", "unknown"}:
-            relevant = False
-        if not relevant:
-            components["identity"] = 0.0
-            components["intent"] = 0.0
-            components["full_text"] = 0.0
-            section = _POPULAR
-            reason = (
-                "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
-            )
-            if unavailable_identity:
-                reason += f" Запрошенный продукт «{unavailable_identity}» в каталоге не найден."
-        variants, status = (
-            _select_variants(product, constraints, retrieval_query)
-            if relevant
-            else (
-                sorted(
-                    product.variants,
-                    key=lambda v: (
-                        not v.available,
-                        v.price is None,
-                        v.price or float("inf"),
-                        v.sku,
-                    ),
-                ),
-                {k: "unknown" for k in constraints},
-            )
-        )
-        selected = variants[0] if variants else None
-        if relevant and selected and product.product_type == "софт":
-            roles, _ = _software_offer_evidence(
-                selected.name, _values(selected, r"тип лиценз|license type|тип поставки")
-            )
-            if roles:
-                reason += (
-                    " Выбран дополнительный вариант / переход по данным SKU; "
-                    "базовая лицензия этим предложением не подтверждена."
-                )
-            requested, excluded = _software_query_roles(retrieval_query)
-            if requested and not _offer_role_matches(requested, roles):
-                reason += " Запрошенный тип дополнения выбранным SKU не подтвержден."
-                section = "Требует проверки ограничений"
-            if _offer_role_matches(excluded, roles):
-                reason += " Выбранный SKU содержит исключённый тип дополнения."
-                section = "Требует проверки ограничений"
-        if not relevant and edition:
-            status["edition"] = edition
-            if edition != "match":
-                reason += f" Запрошенная редакция «{constraints['edition']}» " + (
-                    "противоречит редакции товара."
-                    if edition == "conflict"
-                    else "для этого товара не подтверждена."
-                )
-        if relevant:
-            if (
-                product.product_key in curated
-                and entity
-                and (entity["kind"] in {"vendor", "category"} or entity.get("family"))
-                and all(value == "match" for value in status.values())
-            ):
-                components["catalog_preference"] = 50.0
-                reason += " Приоритет продукта из проверенного каталожного словаря."
-            components["full_text"] += fts.get(product.product_key, 0) if entity else 0
-            components["constraints"] = sum(
-                {"match": 10, "unknown": -20, "conflict": -150}[value] for value in status.values()
-            )
-            if status.get("version") == "match" and str(constraints["version"]).isdecimal():
-                reason += (
-                    " Версия SKU соответствует запрошенной основной версии "
-                    f"«{constraints['version']}»."
-                )
-            if any(value != "match" for value in status.values()):
-                reason += (
-                    " Ограничения требуют проверки: "
-                    + ", ".join(
-                        f"{key} ({value})" for key, value in status.items() if value != "match"
-                    )
-                    + "."
-                )
-                if "conflict" in status.values():
-                    section = "Требует проверки ограничений"
-        # The fallback policy also favours purchasable, priced catalogue entries.
-        # It is deterministic availability curation, never a sales-popularity score.
-        components["availability"] = 2.0 if selected and selected.available else 0.0
-        components["known_price"] = 1.0 if selected and selected.price else 0.0
-        if re.search(r"рабочая станция|workstation", normalize(product.name)) and any(
-            "сервер" in normalize(c) for c in product.category_path
-        ):
-            reason += " Конфликт категории фида: название указывает рабочую станцию; это не сервер."
-        score = sum(components.values())
-        scored.append(
-            (
-                relevant,
-                score,
-                product.product_key,
-                {
-                    "product_key": product.product_key,
-                    "name": product.name,
-                    "vendor": product.vendor,
-                    "product_type": product.product_type,
-                    "category_ids": list(product.category_ids),
-                    "section": section,
-                    "explanation": reason,
-                    "score": score,
-                    "score_components": components,
-                    "relevant": relevant,
-                    "constraint_status": status,
-                    "variants": variants,
-                    "selected_sku": selected.sku if selected else None,
-                    "price": selected.price if selected else None,
-                    "url": selected.url if selected else None,
-                    "picture": (selected.picture if selected else None) or product.picture,
-                    "badges": [],
-                    "sources": (
-                        understanding.sources + [curated[product.product_key]]
-                        if components.get("catalog_preference")
-                        else understanding.sources
-                        if entity
-                        else []
-                    ),
-                },
-            )
-        )
+        if match is None:
+            fallback.append(product)
+        else:
+            records.append((False, -sum(match.components.values()), product.product_key,
+                            product, match))
     # Prefer the actual functional categories of retrieved products for padding.
-    # Raw ancestry informs this fallback only, never semantic server membership.
-    anchor_categories = {
-        category for relevant, _, _, card in scored if relevant for category in card["category_ids"]
-    }
-    if anchor_categories:
-        contextual = []
-        for relevant, score, key, card in scored:
-            if not relevant and anchor_categories.intersection(card["category_ids"]):
-                card["score_components"]["category_context"] = 8.0
-                card["score"] = score = sum(card["score_components"].values())
-                card["explanation"] += " Та же функциональная категория каталога."
-            contextual.append((relevant, score, key, card))
-        scored = contextual
-    scored.sort(key=lambda item: (-item[0], -item[1], item[2]))
-    catalog = {p.product_key: p for p in products}
-    families = {}
-    for item in scored:
-        relevant, score, key, card = item
-        identity = hardware_family_identity(catalog[key])
+    anchors = {category for record in records for category in record[3].category_ids}
+    for product in fallback:
+        score = _fallback_score(product)
+        if anchors and not anchors.isdisjoint(product.category_ids):
+            score += 8.0
+        records.append((True, -score, product.product_key, product, None))
+    records.sort()
+    # Relevance and selected-SKU constraints precede configuration and commerce.
+    # Unproven identities are their own product key, so priorities are computed
+    # only when a second member of a family appears.
+    representatives, priorities, proven = {}, {}, {}
+    for record in records:
+        identity = hardware_family_identity(record[3])
         family = identity["key"]
         if identity["proven"]:
-            card["family_identity"] = identity
-        # Relevance and selected-SKU constraints precede configuration and commerce.
-        # A source value only breaks ties among configurations of this proven model.
-        status = card["constraint_status"]
-        priority = (
-            relevant,
-            card["score_components"]["identity"],
-            -sum(v == "conflict" for v in status.values()),
-            -sum(v == "unknown" for v in status.values()),
-            _configuration_match(catalog[key], card["selected_sku"], retrieval_query)
-            if identity["proven"] else 0,
-            score,
-        )
-        if family not in families or priority > families[family][0]:
-            families[family] = (priority, item)
+            proven[record[2]] = identity
+        if family not in representatives:
+            representatives[family] = record
+            continue
+        if family not in priorities:
+            priorities[family] = _priority(representatives[family], request, proven)
+        priority = _priority(record, request, proven)
+        if priority > priorities[family]:
+            representatives[family], priorities[family] = record, priority
     # Only relevant configurations count: a family with a relevant member keeps a
     # relevant representative, and collapsed fallback filler says nothing about the query.
-    suppressed = sum(item[0] for item in scored)
-    scored = [item for _, item in families.values()]
-    scored.sort(key=lambda item: (-item[0], -item[1], item[2]))
-    suppressed -= sum(item[0] for item in scored)
+    suppressed = sum(not record[0] for record in records)
+    records = sorted(representatives.values())
+    suppressed -= sum(not record[0] for record in records)
     suitable_families = sum(
-        relevant and all(v == "match" for v in card["constraint_status"].values())
-        for relevant, _, _, card in scored
+        not record[0] and all(v == "match" for v in record[4].status.values())
+        for record in records
     )
     # Labelled fallback cards still pad the response; they are never counted as
     # suitable families, so the shortage stays visible on the relevant cards.
     shortage = suppressed and understanding.intent == "hardware_category" and suitable_families < 4
     count = max(4, limit) if query else max(0, limit)
-    results = [item[3] for item in scored[:count]]
+    results = [_card(record, request, anchors, proven) for record in records[:count]]
     for card in results:
-        card["variants"] = [v.to_dict() for v in card["variants"]]
         if shortage and card["relevant"]:
             card["explanation"] += (
                 f" В каталоге подтверждено подходящих семейств: {suitable_families}; "
@@ -881,7 +983,7 @@ def search(
         "understanding": understanding.to_dict(),
         "results": results,
         "recommendations": [],
-        "relevant_count": sum(item[0] for item in scored),
+        "relevant_count": sum(not record[0] for record in records),
         **({"family_diversity": {
             "suppressed_configurations": suppressed,
             "suitable_family_count": suitable_families,

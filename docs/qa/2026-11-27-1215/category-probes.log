@@ -1,0 +1,9 @@
+/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1587-e2-a1/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+Серверное ПО                             unknown rel=3 0.369s | MDaemon Connector for Outlook[По тексту]; Double-Take Availability для Windo[По тексту]; Microsoft Core CAL[По тексту]; Astra Linux Special Edition[Популярное,irr]
+Rack-серверы                             hardware_category rel=10 0.069s | Rack-сервер DEPO Storm 3470U1A[По намерен]; Rack-сервер DEPO Storm 3470Z1A[По намерен]; Rack-сервер DEPO Storm 3470E2A[По намерен]; Rack-сервер DEPO Storm 3470E2A[По намерен]
+Офисные пакеты программ Microsoft Office product rel=10 0.116s | Microsoft Office 2024 для дома и б[Поиск по с]; Microsoft Office 2024 для дома и у[Поиск по с]; Microsoft Office PowerPoint 2021[Поиск по с]; Microsoft Office Professional Plus[Поиск по с]
+Антивирусы для дома                      software_category rel=10 0.098s | MaxPatrol Endpoint Protection Plat[По намерен]; Kaspersky Small Office Security[По намерен]; Dr.Web Security Space[По намерен]; Kaspersky Standard[По намерен]
+Российские операционные системы (Импорто unknown rel=9 0.346s | Операционная система РЕД ОС[По тексту]; Альт Оркестрация 11[По тексту]; Альт Домен 11[По тексту]; Альт Сервер 11[По тексту]
+Защита информации для смартфонов         unknown rel=10 0.101s | Kaspersky Secure Mobility Manageme[По тексту]; Рутокен ЭЦП 3.0 3250[По тексту]; Рутокен ЭЦП 3.0 3127[По тексту]; Рутокен ЭЦП 3.0 Flash[По тексту]
+Почтовые клиенты                         unknown rel=4 0.341s | MDaemon[По тексту]; MDaemon Messaging Server[По тексту]; Microsoft Office Outlook 2021[По тексту]; Microsoft Office Outlook for Mac 2[По тексту]

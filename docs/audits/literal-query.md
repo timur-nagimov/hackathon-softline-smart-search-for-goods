@@ -86,3 +86,37 @@ The new assertions cover A1; this pinned, reproducible report covers A2.
 Full `bash scripts/check.sh` has **not been run**: a lead-assigned R1002 serial
 slot is required and has been requested. Focused green does not establish the
 mandatory canonical gate. Scheduling wait is outside the 25-minute active budget.
+
+## Recovery preparation — 2026-11-27
+
+Agent A-1507 recovered original audit commit
+`b6a39115963339e8ce9df212a61407c9f908d4a4` and normally merged authoritative
+green main `b48db3049e34558dcd76aeeca7901a9d6ebcee9e`, without conflicts, at
+merge commit `0804852234ec653648847586c661c4fcb58f5e9e`.
+The entire owned diff was reviewed; the test bytes remain unchanged (SHA-256
+`ae17cc42fc0bf774bcd7480909e617b125f1ba747687587a31f2212c5ea6e948`).
+This is preparation, not evidence that the merged revision passes checks.
+
+Actual host is now `nagimov-timur-x` (R1001), checkout
+`/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1343-e2-a2`.
+The existing environment reports Python 3.15.0 and uv 0.13.8; `.venv/bin/ruff`
+and `.venv/bin/pytest` are present. No installation or test was repeated.
+The historical measurements above are retained; the prior handoff separately
+records the final focused run as 11 passed in 0.47s, exit 0, and Ruff exit 0.
+No new quality or resource result is claimed.
+
+Current contract and lead messages #4867/#4868 supersede the historical queue:
+R1001 admission requires T-1341 then T-1342 author checks to terminate, all-seen
+PID/PGID and guard cleanup, and explicit ROOT release. None has been relayed to
+this attempt. Preparation pins are retained in the owned ignored directory
+`data/literal-query-check/`; the future run must freshly freeze HEAD and all
+tracked bytes and perform its own physical-host preflight after release.
+Use the committed T-1427 guard appendix, with the prescribed R1001 union limit
+change only (10 GB), 7 GB job limit and configured 0.5-second polling. Retain
+actual sampling gaps, sampled maxima, terminal results and independent cleanup.
+There is no current admission to run `bash scripts/check.sh`.
+
+A1 remains supported only by the historical focused run, not reverified on the
+merged revision. A2 now also records this preparation and pending gate. The task
+must remain blocked pending scheduled author validation; publication additionally
+requires the specified actual other-vendor review and new native placement.

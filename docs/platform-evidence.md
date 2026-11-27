@@ -197,6 +197,19 @@ completion within the hub's separate 600-second limit. The local log is
 `.pytest_cache/T-1499-review-check.log`. The whole final three-file diff was read,
 `git diff --check` passed, and no original test or shared wiring was changed.
 
+### Recovery after runner restart
+
+S-1443 was refused after the hub check received SIGKILL at 41% of 7,001 tests;
+Ruff had passed and no assertion failure was reported. Lead message #6002
+confirmed the R-1002 restart caused the kill and directed a main merge, focused
+acceptance check and resubmission, without another local full run. This restart
+does not count as the single retry allowed for an ordinary timeout-only refusal.
+
+After merging `origin/main` `91f651d`, the focused public-helper suite passed
+**224 tests in 0.45s**; owned-path Ruff and `git diff --check` passed. The helper
+and tests remain unchanged from repair `445b615`; only main merges and validation
+documentation changed since the green 6,872-test full run recorded above.
+
 ## Examples and checks
 
 | Requested | Fields | Result |

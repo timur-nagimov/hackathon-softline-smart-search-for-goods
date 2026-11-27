@@ -63,8 +63,41 @@ A2 coverage:
   context-independent card claims. All catalogues and recommendation relations
   in these tests are explicitly synthetic; no server persists.
 
-Full project check: pending completion of the current unfiltered
-`bash scripts/check.sh` run. Its result will be recorded before submission.
+The unfiltered `bash scripts/check.sh` completed with Ruff passing and
+**14 failed, 5,920 passed, 3 warnings in 565.25s**, exit 1. This is not a green
+submission. The failures group as follows:
+
+| Existing test module | Failures | Observed integration issue |
+| --- | ---: | --- |
+| `test_api_concurrent_isolation.py` | 1 | Genuine Astra OS evidence becomes unknown |
+| `test_context.py` | 2 | Genuine profile ordering ties; Windows-only/Linux expectation is conflict rather than helper unknown |
+| `test_export_session.py` | 1 | Changed Astra selection loses the expected selected-SKU discount |
+| `test_price_availability_priority_audit.py` | 4 | Embedded `Synthetic Nimbus на Linux` becomes unknown; cheap Windows sibling can win |
+| `test_rank.py` | 3 | Embedded SKU platform name or `Платформа Astra Linux` description becomes unknown |
+| `test_rank_performance_parity.py` | 1 | Embedded positive Linux purchase description becomes unknown |
+| `test_variant_discount_selection.py` | 1 | Astra selects SKU 531861 rather than expected 517991 |
+| `test_web_badge_presentation.py` | 1 | Changed Astra selection has no expected discount badge |
+
+After this run, origin main `a476fbe` (including accepted T-1470 commit
+`54e1af7df74a2dc8fe60f79dd978f62d21e002fa`) was merged in `47b7b16`, and the
+committed lock was installed again. A focused ordinary-import reproduction ran
+the complete dedicated suite plus the three failing rank tests and the
+Windows-only context test: **4 failed, 74 passed in 3.48s**, exit 1. T-1470
+therefore does not resolve the semantic integration failures.
+
+The helper requires whole fallback support clauses and treats incidental title
+mentions conservatively. Existing rank tests require matches for embedded
+positive SKU OS text, including `Platform Tool Linux` with architecture-only
+metadata and `MaxPatrol VM 2.0 Linux на 15 пользователей на 2 года продление`.
+Separately, `test_context_cannot_borrow_support_from_unselected_sibling[True]`
+requires conflict for a Windows-only field requested as Linux; the helper
+contract requires unknown for an unmentioned requested platform. No assertion
+or helper semantics were changed to force a pass. Lead decision request #5833
+records these exact examples and the need for an owner-authorized resolution.
+
+Local complete check logs are retained in ignored
+`.pytest_cache/T-1397-check.log` and
+`.pytest_cache/T-1397-integration-recheck.log`.
 
 ## Earlier diagnostic evidence
 

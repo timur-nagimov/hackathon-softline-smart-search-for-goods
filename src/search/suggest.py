@@ -88,6 +88,36 @@ class _Vocabulary:
                 # to fuzzy EPP candidates and be misrepresented as a spelling error.
                 self.entries.setdefault(compact(row["source"]), [])
         self.terms = sorted(self.entries)
+        # Keep category completion independent: adding a category must not change
+        # product/query matching, fuzzy precedence or semantic category scoping.
+        self.leaves: dict[str, list[dict]] = {}
+        self.category_members: dict[str, set[str]] = {}
+        for product in products:
+            if product.category_ids and product.category_path:
+                # The feed retains the first offer's path; later offers may add
+                # further category IDs without adding corresponding path names.
+                category_id = product.category_ids[0]
+                name = product.category_path[-1]
+                term = compact(name)
+                category = {"category_id": category_id, "name": name}
+                if term and category not in self.leaves.setdefault(term, []):
+                    self.leaves[term].append(category)
+        for product in products:
+            for category_id in product.category_ids:
+                self.category_members.setdefault(category_id, set()).add(product.product_key)
+        for entries in self.entries.values():
+            for entry in entries:
+                if category := entry["category"]:
+                    category_id = category.get("category_id") or category["target"]
+                    self.category_members.setdefault(category_id, set()).update(entry["keys"])
+        priced = {
+            p.product_key for p in products if any(v.price is not None for v in p.variants)
+        }
+        self.category_counts = {
+            category_id: len(keys & priced)
+            for category_id, keys in self.category_members.items()
+        }
+        self.leaf_terms = sorted(self.leaves)
 
     def add(self, phrase, keys, mechanism, priority, sources=None, category=None):
         if term := compact(phrase):
@@ -102,17 +132,18 @@ class _Vocabulary:
                 }
             )
 
-    def prefix(self, text):
-        return self.terms[
-            bisect_left(self.terms, text) : bisect_left(self.terms, text + chr(0x10FFFF))
+    def prefix(self, text, terms=None):
+        terms = self.terms if terms is None else terms
+        return terms[
+            bisect_left(terms, text) : bisect_left(terms, text + chr(0x10FFFF))
         ]
 
-    def fuzzy(self, text):
+    def fuzzy(self, text, terms=None):
         if len(text) < 4 or not text.isalpha():
             return []
         threshold = 1 if len(text) < 9 else 2
         matches = []
-        for term in self.terms:
+        for term in self.terms if terms is None else terms:
             if len(term) < len(text):
                 continue
             distance = min(
@@ -177,6 +208,30 @@ def _resolved_entries(query, resolved, vocab):
     return entries
 
 
+def _leaf_categories(query, vocab, *, with_mechanism=False):
+    text = compact(query)
+    terms = vocab.prefix(text, vocab.leaf_terms)
+    mechanism = "exact"
+    if not terms:
+        for direction in ("ru_to_en", "en_to_ru"):
+            terms = vocab.prefix(compact(correct_layout(query, direction)), vocab.leaf_terms)
+            if terms:
+                mechanism = "layout"
+                break
+    if not terms:
+        transformed = compact(transliterate(query))
+        terms = vocab.prefix(transformed, vocab.leaf_terms) if transformed != text else []
+        if terms:
+            mechanism = "translit"
+    if not terms:
+        terms = vocab.fuzzy(text, vocab.leaf_terms)
+        mechanism = "typo"
+    return [
+        {**category, **({"mechanism": mechanism} if with_mechanism else {})}
+        for term in terms for category in vocab.leaves[term]
+    ]
+
+
 def _vocabulary(products, knowledge_dir):
     directory = project_path(knowledge_dir)
     stamp = tuple(
@@ -230,6 +285,22 @@ def suggest(
         correction = "translit" if terms else None
     entries = [entry for term in terms for entry in vocab.entries[term]]
     constraints = _constraints(normalize(query))
+    if not entries:
+        # A literal category completion can supply its catalogue members when
+        # the existing product/alias matcher has no suggestions of its own.
+        entries = [
+            {
+                "query": category["name"],
+                "keys": sorted(vocab.category_members[category["category_id"]]),
+                "mechanism": category["mechanism"],
+                "priority": 0,
+                "sources": [],
+                "category": {**category, "target": category["category_id"]},
+            }
+            for category in _leaf_categories(query, vocab, with_mechanism=True)
+        ]
+        if entries:
+            correction = None
     if not entries:
         resolved = vocab.resolve(query, knowledge_dir)
         if resolved.constraints.get("unavailable_identity"):
@@ -305,10 +376,16 @@ def suggest(
             if category:
                 categories = [(category.get("category_id") or category["target"], entry["query"])]
             elif p.category_ids and p.category_path:
-                categories = [(p.category_ids[-1], p.category_path[-1])]
+                categories = [(p.category_ids[0], p.category_path[-1])]
             for category_id, name in categories:
                 if category_id not in seen_categories and len(output["categories"]) < limit:
-                    output["categories"].append({"category_id": category_id, "name": name})
+                    output["categories"].append(
+                        {
+                            "category_id": category_id,
+                            "name": name,
+                            "count": vocab.category_counts.get(category_id, 0),
+                        }
+                    )
                     seen_categories.add(category_id)
             if key in seen_products or len(output["products"]) >= limit or not p.variants:
                 continue
@@ -332,4 +409,13 @@ def suggest(
                 }
             )
             seen_products.add(key)
+    categories = []
+    seen_categories = set()
+    for category in [*_leaf_categories(query, vocab), *output["categories"]]:
+        category_id = category["category_id"]
+        if category_id in seen_categories or not vocab.category_members.get(category_id):
+            continue
+        categories.append({**category, "count": vocab.category_counts[category_id]})
+        seen_categories.add(category_id)
+    output["categories"] = categories[:limit]
     return deepcopy(output)

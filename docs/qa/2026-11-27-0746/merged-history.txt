@@ -1,0 +1,73 @@
+b48db30 Merge T-1427: Reduce retained archive verifier memory after the guarded check stop
+84a1054 Merge T-1366: Reject silently rounded monetary JSON evidence
+0cc3553 Merge T-1345: Preserve corrected punctuation negation comparison separately
+3fcbff8 Merge T-1232: Preserve scoped vendor and category negations in retrieval
+dad92d3 Merge T-1356: Publish exact corrected punctuation evidence transport
+70d4a83 Merge T-1368: Keep analytics failure identity scoped to its dataset
+ab5141a Merge T-1355: Fix main: the check fails after T-1314
+b90c404 Merge T-1323: Reduce repeated full-response archive verification work
+743d1c8 Merge T-1314: Reject nested XML scalar fields before publishing a catalogue
+c69a82b Merge T-1334: Frame observed event records strictly on LF delimiters
+78b4dbb Merge T-1320: Audit analytics report rendering with unusual source text
+b999d8d Merge T-1324: Hide commercial observations whose timezone conversion overflows
+d8dc773 Merge T-1311: Audit suggestion candidate invariance and bounded cache behavior
+4dc5c05 Merge T-1299: Retain the corrected optical-range full-response comparison
+019ad17 Merge T-1309: Audit exact selected-price and source-value round trips
+b230867 Merge T-1317: Audit feed acquisition preservation through the real script
+ec1a50d Merge T-1308: Audit evaluation metrics with independent small ranked examples
+b870b27 Merge T-1300: Audit API duplicate and boundary query values
+0278f83 Merge T-1305: Audit measured event ingestion with partial and mixed records
+955b45e Merge T-1293: Preserve the complete optical-fix comparison as portable evidence
+4b88025 Merge T-1260: Keep optical measurements in hardware names out of software version constraints
+e34b264 Merge T-1292: Pin evidence gzip settings across Python versions
+3c3a269 Merge T-1289: Preserve saved site result rows without inferred catalogue claims
+d3af49f Merge T-1288: Exclude conflicting event UUIDs from measured analytics
+65bff37 Merge T-1204: Preserve transferable purchase terms in alternative SKU selection
+2d7e9ef Merge T-1248: Audit readers during atomic index generation publication
+03b4f5a Merge T-1189: Respect explicit vendor within hardware intent
+93e6f1d Merge T-1281: Distinguish colliding licence option labels with original SKU identity
+c90c17b Merge T-1252: Pin each API catalogue and FTS reader to one completed index generation
+b3ce29c Merge T-1274: Preserve the verified original source audit as a portable evidence archive
+3c5dc68 Merge T-1276: Count catalogue price evidence once per SKU in financial scenarios
+424ff96 Merge T-1279: Preserve selected-SKU quantity conditions in offline search export
+ca758ab Merge T-1278: Show selected-SKU feed quantity conditions beside live prices
+6debedc Merge T-1125: Refresh independent SKU audit after variant fixes
+ef3943b Merge T-1216: Apply explicitly synthetic B2B context to search choices
+7caf094 Merge T-1206: Refresh SKU-specific explanations after licence selection
+6e84615 Merge T-1263: Trace genuine catalogue compatibility candidates to exact vendor matrix scope
+a9e0c0d Merge T-1267: Replay the fixed catalogue-name sample with a verified local index
+afb3c61 Merge T-1239: Reduce repeated pure normalization work in first-use query resolution
+af453bb Merge T-1249: Keep contradictory repeated SKU capacities from becoming confirmed ranges
+d1f21f1 Merge T-1183: Extract fractional-year query terms without losing versions
+8fc6cd4 Merge T-1261: Diagnose repeated large-evidence publication timeouts without altering the runner
+695929d Merge T-1256: Measure a fixed cross-catalogue sample of original product-name reachability
+e1c42b4 Merge T-1214: Reduce first-use resolved suggestion latency with full payload parity
+9d95139 Merge T-1240: Audit four-family diversity against original catalogue evidence
+663a3a1 Merge T-1247: Audit real API and web assets with explicit project root outside checkout
+3481e15 Merge T-1219: Report operating-cost scenarios from measured CPU samples
+20fd4dc Merge T-1212: Measure catalogue self-name search reachability
+57bbd21 Merge T-1234: Audit source-priced and available family priority
+8727278 Merge T-1220: Build local search-event analytics for business diagnosis
+e31b4de Merge T-1195: Export a source-backed search session for offline demo review
+3475a52 Merge T-1213: Curate organizer answers into actionable product requirements
+0f45e4e Merge T-1190: Show selected variant's own verified discount
+eb91f1f Merge T-1132: Reduce full-catalog search latency with measured parity
+b9c9266 Merge T-1196: Compare two measured evaluation reports with provenance guards
+702640b Merge T-1208: Verify high-impact dictionary evidence against primary sources
+d54396f Merge T-1107: Include vendor-prefixed switch hardware in semantic scope
+8eff8c7 Merge T-1199: Record complete semantic provenance in component benchmarks
+196a81c Merge T-1203: Reject semantically invalid raw-feed refresh before publication
+c2ea66c Merge T-1200: Audit query encoding through HTTP transport
+6db2aae Merge T-1149: Suggest valid translated plan identities without losing specificity
+a705206 Merge T-1198: Browse directed knowledge evidence without flattening relations
+1806eb4 Merge T-1194: Audit concurrent HTTP search request isolation
+1569197 Merge T-1202: Preserve observation dates for catalogue-derived alternatives
+d7f8c7b Merge T-1197: Inspect product licence variants with original source evidence
+848ec3d Merge T-1201: Preserve strict cache-audit failure oracle with negative controls
+969bf86 Merge T-1184: Keep unavailable identity metadata out of shopper constraints
+59a41ba Merge T-1144: Audit SQLite retrieval syntax and hard identity boundaries
+8803f7f Merge T-1153: Preserve unresolved qualified identity through retrieval
+b21ff4f Merge T-1191: Expose measured intent failures in analytics
+2a2af5d Merge T-1188: Keep sourced alternatives when purchase constraints are added
+e0e33f2 Merge T-1181: Demo check after 81 tasks
+f172dbc Merge T-1185: Preserve badge observation dates and enforce promo freshness

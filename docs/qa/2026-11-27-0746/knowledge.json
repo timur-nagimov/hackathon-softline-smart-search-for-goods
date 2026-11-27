@@ -1,0 +1,138 @@
+{
+  "entries": [
+    {
+      "collection": "aliases/intents",
+      "record": {
+        "direction": "source_to_target",
+        "evidence_status": "catalog_documented",
+        "id": "mts-organiser",
+        "mechanism": "alias",
+        "note": "Supplied SPEC §1.2 and feed-profile §7; no independent full-feed verification.",
+        "scope": "Organiser conferencing context; groups 414326, 447242, 447243, not all MTS services.",
+        "source": "мтс",
+        "source_url": "catalog",
+        "target": "vendor:МТС Линк",
+        "type": "alias",
+        "verified_by": "agent:A-1010",
+        "verified_on": "2026-11-26"
+      }
+    },
+    {
+      "collection": "aliases/intents",
+      "record": {
+        "direction": "source_to_target",
+        "effective_on": "2023-10-19",
+        "evidence_status": "official_observed",
+        "id": "webinar-history-1",
+        "note": "Official transition; excludes unrelated MTS services.",
+        "scope": "Former Webinar Group brand only; retain historical SKU names and exact historical matches.",
+        "source": "Webinar",
+        "source_url": "https://help.mts-link.ru/article/19379",
+        "target": "vendor:МТС Линк",
+        "type": "former_name",
+        "verified_by": "agent:A-1010",
+        "verified_on": "2026-11-26"
+      }
+    },
+    {
+      "collection": "aliases/intents",
+      "record": {
+        "direction": "source_to_target",
+        "effective_on": "2023-10-19",
+        "evidence_status": "official_observed",
+        "id": "webinar-history-2",
+        "note": "Official transition; excludes unrelated MTS services.",
+        "scope": "Former Webinar Group brand only; retain historical SKU names and exact historical matches.",
+        "source": "Webinar.ru",
+        "source_url": "https://help.mts-link.ru/article/19379",
+        "target": "vendor:МТС Линк",
+        "type": "former_name",
+        "verified_by": "agent:A-1010",
+        "verified_on": "2026-11-26"
+      }
+    },
+    {
+      "collection": "aliases/intents",
+      "record": {
+        "direction": "source_to_target",
+        "effective_on": "2023-10-19",
+        "evidence_status": "official_observed",
+        "id": "webinar-history-3",
+        "note": "Official transition; excludes unrelated MTS services.",
+        "scope": "Former Webinar Group brand only; retain historical SKU names and exact historical matches.",
+        "source": "Webinar Group",
+        "source_url": "https://help.mts-link.ru/article/19379",
+        "target": "vendor:МТС Линк",
+        "type": "former_name",
+        "verified_by": "agent:A-1010",
+        "verified_on": "2026-11-26"
+      }
+    }
+  ],
+  "filter": {
+    "mode": "casefold_json_substring",
+    "query": "мтс",
+    "type": null
+  },
+  "inputs": [
+    {
+      "path": "aliases.yaml",
+      "sha256": "9ccb3701532c0864ff9ec465b3b7dcc0a46d486f950a27012579b3e8ba11dfbf"
+    },
+    {
+      "path": "intents.yaml",
+      "sha256": "0b3410e37848a08a01c09200bb1d0112a6c4139c608e0250115e0b5a4bfa6d92"
+    },
+    {
+      "path": "relations.yaml",
+      "sha256": "470745eaa3bd94439ae566027aa0950e7a5b85cf423f587140c1c26828c715d3"
+    }
+  ],
+  "matched_entries": 4,
+  "schema_version": 1,
+  "task_templates": [
+    {
+      "caveat": "Выбор и лицензирование каждого компонента проверяются отдельно.",
+      "entry_ids": [
+        "windows_office",
+        "windows_protection",
+        "windows_backup"
+      ],
+      "id": "workplace",
+      "reason": "ОС, офисные приложения, защита и резервное копирование для рабочего места."
+    },
+    {
+      "caveat": "Сертификат, модель носителя и права CSP проверяются отдельно.",
+      "entry_ids": [
+        "csp_token"
+      ],
+      "id": "signing",
+      "reason": "Криптопровайдер и носитель ключа для электронной подписи."
+    },
+    {
+      "caveat": "Режимы доступа, ОС и безопасность требуют настройки.",
+      "entry_ids": [
+        "remote_protection"
+      ],
+      "id": "remote_access",
+      "reason": "Удаленная поддержка с отдельно спланированной защитой компьютеров."
+    },
+    {
+      "caveat": "Емкость, протоколы и успешное восстановление нужно проверить.",
+      "entry_ids": [
+        "backup_storage"
+      ],
+      "id": "backup_storage",
+      "reason": "Резервное копирование с целевым хранилищем."
+    },
+    {
+      "caveat": "Сканер и EPP не заменяют друг друга и не обещают интеграцию.",
+      "entry_ids": [
+        "scanner_protection"
+      ],
+      "id": "vulnerability_protection",
+      "reason": "Анализ уязвимостей и отдельная защита рабочих мест."
+    }
+  ],
+  "total_entries": 83
+}

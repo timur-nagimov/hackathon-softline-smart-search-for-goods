@@ -257,6 +257,27 @@ def pytest_runtest_teardown(item, nextitem):
             cache_clear()
 
 
+# Tests allocate catalogue copies, apps and responses that live for one test.
+# At CPython's default young threshold (2,000) many survive into the old
+# generation and trigger full collections; ten times that lets most die by
+# reference counting first. A serial 923-test sample spent 19.1 s in GC with
+# the default and 6.3 s with this, for 40 MiB more peak RSS.
+GC_YOUNG_THRESHOLD = 20_000
+_PREVIOUS_GC_THRESHOLD = pytest.StashKey[tuple]()
+
+
+def pytest_configure(config):
+    threshold = gc.get_threshold()
+    config.stash[_PREVIOUS_GC_THRESHOLD] = threshold
+    gc.set_threshold(max(threshold[0], GC_YOUNG_THRESHOLD), *threshold[1:])
+
+
+def pytest_unconfigure(config):
+    previous = config.stash.get(_PREVIOUS_GC_THRESHOLD, None)
+    if previous is not None:
+        gc.set_threshold(*previous)
+
+
 def pytest_terminal_summary(terminalreporter):
     # Runner tails can omit the first traceback. Retain only these synthetic
     # child diagnostics, never the complete inherited environment.

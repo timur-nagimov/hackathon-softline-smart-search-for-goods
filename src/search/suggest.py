@@ -208,7 +208,7 @@ def _resolved_entries(query, resolved, vocab):
     return entries
 
 
-def _leaf_categories(query, vocab, *, with_mechanism=False):
+def _leaf_categories(query, vocab, *, allow_typo=True, with_mechanism=False):
     text = compact(query)
     terms = vocab.prefix(text, vocab.leaf_terms)
     mechanism = "exact"
@@ -223,7 +223,7 @@ def _leaf_categories(query, vocab, *, with_mechanism=False):
         terms = vocab.prefix(transformed, vocab.leaf_terms) if transformed != text else []
         if terms:
             mechanism = "translit"
-    if not terms:
+    if not terms and allow_typo:
         terms = vocab.fuzzy(text, vocab.leaf_terms)
         mechanism = "typo"
     return [
@@ -284,23 +284,9 @@ def suggest(
         terms = vocab.prefix(transformed) if transformed != text else []
         correction = "translit" if terms else None
     entries = [entry for term in terms for entry in vocab.entries[term]]
+    leaves = _leaf_categories(query, vocab, allow_typo=not entries, with_mechanism=True)
+    direct_leaves = [category for category in leaves if category["mechanism"] != "typo"]
     constraints = _constraints(normalize(query))
-    if not entries:
-        # A literal category completion can supply its catalogue members when
-        # the existing product/alias matcher has no suggestions of its own.
-        entries = [
-            {
-                "query": category["name"],
-                "keys": sorted(vocab.category_members[category["category_id"]]),
-                "mechanism": category["mechanism"],
-                "priority": 0,
-                "sources": [],
-                "category": {**category, "target": category["category_id"]},
-            }
-            for category in _leaf_categories(query, vocab, with_mechanism=True)
-        ]
-        if entries:
-            correction = None
     if not entries:
         resolved = vocab.resolve(query, knowledge_dir)
         if resolved.constraints.get("unavailable_identity"):
@@ -313,6 +299,23 @@ def suggest(
             terms = vocab.fuzzy(text)
             correction = "typo" if terms else None
             entries = [entry for term in terms for entry in vocab.entries[term]]
+    category_fallback = not entries
+    if category_fallback:
+        # A literal category completion can supply its catalogue members when
+        # the existing product/alias matcher has no suggestions of its own.
+        entries = [
+            {
+                "query": category["name"],
+                "keys": sorted(vocab.category_members[category["category_id"]]),
+                "mechanism": category["mechanism"],
+                "priority": 0,
+                "sources": [],
+                "category": {**category, "target": category["category_id"]},
+            }
+            for category in leaves
+        ]
+        if entries:
+            correction = None
     # A short category prefix proposes its nearest expression first: «серв»
     # means «сервер», while explicit «серверное п» retains its software scope.
     scoped = [entry for entry in entries if entry["category"]]
@@ -346,6 +349,7 @@ def suggest(
     entries.sort(key=lambda e: (e["priority"], len(compact(e["query"])), e["query"]))
     seen_queries, seen_categories, seen_products = set(), set(), set()
     selected = {}
+    own_categories = []
     for entry in entries:
         keys = entry["keys"]
         if any(key in constraints for key in ("version", "year", "edition")):
@@ -372,12 +376,18 @@ def suggest(
         category = entry["category"]
         for key in keys:
             p = vocab.by_key[key]
+            category_allowed = mechanism != "typo" or not direct_leaves
+            if (category_allowed and not category_fallback
+                    and p.category_ids and p.category_path):
+                own_categories.append({
+                    "category_id": p.category_ids[0], "name": p.category_path[-1],
+                })
             categories = []
             if category:
                 categories = [(category.get("category_id") or category["target"], entry["query"])]
             elif p.category_ids and p.category_path:
                 categories = [(p.category_ids[0], p.category_path[-1])]
-            for category_id, name in categories:
+            for category_id, name in categories if category_allowed else []:
                 if category_id not in seen_categories and len(output["categories"]) < limit:
                     output["categories"].append(
                         {
@@ -409,13 +419,27 @@ def suggest(
                 }
             )
             seen_products.add(key)
+    # The shortest sourced scope governs ambiguous prefixes such as «серв».
+    # Its products' own leaves precede incidental literal matches (Серверное ПО).
+    direct = direct_leaves
+    typos = [c for c in leaves if c["mechanism"] == "typo"]
+    server_scope = any(entry["category"]["target"] == "category:servers" for entry in scoped)
+    candidates = (
+        [*own_categories, *direct, *output["categories"], *typos]
+        if server_scope and len(text) >= 3 and not category_fallback
+        else [*direct, *own_categories, *output["categories"], *typos]
+    )
     categories = []
     seen_categories = set()
-    for category in [*_leaf_categories(query, vocab), *output["categories"]]:
+    for category in candidates:
         category_id = category["category_id"]
         if category_id in seen_categories or not vocab.category_members.get(category_id):
             continue
-        categories.append({**category, "count": vocab.category_counts[category_id]})
+        categories.append({
+            "category_id": category_id, "name": category["name"],
+            "count": vocab.category_counts[category_id],
+        })
         seen_categories.add(category_id)
-    output["categories"] = categories[:limit]
+    priced = [category for category in categories if category["count"] > 0]
+    output["categories"] = (priced or categories)[:limit]
     return deepcopy(output)

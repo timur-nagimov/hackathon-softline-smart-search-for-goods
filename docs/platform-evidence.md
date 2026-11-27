@@ -189,6 +189,14 @@ The negative-title scan is designed for short feed SKU names and can grow
 quadratically on long synthetic inputs. T-1397 was informed of these retained
 nonblocking limitations; no caller or catalogue changes were made here.
 
+After repair commit `445b615`, `origin/main` `4933de8` was merged via `4fdf60d`.
+One unfiltered `bash scripts/check.sh` on `4fdf60d` exited **0**: Ruff passed and
+**6,872 tests passed**, with three existing Starlette deprecation warnings, in
+**657.95s**. This is the actual measured pytest duration; it does not promise
+completion within the hub's separate 600-second limit. The local log is
+`.pytest_cache/T-1499-review-check.log`. The whole final three-file diff was read,
+`git diff --check` passed, and no original test or shared wiring was changed.
+
 ## Examples and checks
 
 | Requested | Fields | Result |

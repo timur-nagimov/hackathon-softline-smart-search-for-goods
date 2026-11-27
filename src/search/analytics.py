@@ -411,7 +411,8 @@ def render_report(products, metrics=None, *, source_population="unspecified", so
         "<p>Наблюдения каталога, результаты размеченного корпуса и сценарные деньги "
         "имеют разные источники и знаменатели.</p></header><nav>"
         + " · ".join(f"<a href='#{key}'>{title}</a>" for key, title, _ in sections)
-        + " · <a href='#business-agents'>Агенты для бизнеса</a></nav><main>"
+        + " <span class='business-nav'> · "
+        "<a href='#business-agents'>Агенты для бизнеса</a></span></nav><main>"
         + "".join(f"<section id='{key}'><h2>{title}</h2>{body}</section>"
                   for key, title, body in sections)
         + _business_section(business_report)

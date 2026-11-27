@@ -37,7 +37,8 @@ def run_report(tmp_path, command):
     output = (tmp_path / "analytics.html").read_text(encoding="utf-8")
     doc = html.fromstring(output)
     assert doc.xpath("//section/@id") == ORIGINAL_SECTIONS
-    assert doc.xpath("//nav/a/@href") == [
+    assert doc.xpath("//nav/a/@href") == [f"#{key}" for key in ORIGINAL_SECTIONS]
+    assert doc.xpath("//nav//a/@href") == [
         *(f"#{key}" for key in ORIGINAL_SECTIONS), "#business-agents"]
     assert doc.get_element_by_id("business-agents").xpath("./h2/text()") == [
         "Агенты для бизнеса"]

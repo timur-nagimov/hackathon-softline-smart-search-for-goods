@@ -163,3 +163,25 @@ vault's main ref lagged that merge; messages #5819/#5820 authorize a dependency
 merge of exact accepted head `54e1af7df74a2dc8fe60f79dd978f62d21e002fa` before
 final validation. The pass above predates that dependency and does not claim to
 validate it. No router implementation, source witness or test assertions changed.
+
+### Final dependency-integrated validation, 2026-11-27
+
+Fetched the accepted T-1470 branch and verified its head equals the exact SHA
+above. Merged available `origin/main` (`07af805`) in `5f3c1ab`, then merged that
+accepted dependency in `e29c8566a8c8ea6c3bf25bc230ed2d7517b03521`, following
+the lead's vault-sync correction. These are dependency merges, with no edits to
+their shared files. `bash scripts/install.sh` succeeded with the committed lock.
+
+One plain `bash scripts/check.sh` on `e29c856` exited 0: Ruff passed and
+**5971 tests passed**, including all 108 router tests, in **364.20 s** with
+three existing Starlette/httpx deprecation warnings. No tests were skipped,
+weakened or deleted. This validates A1's genuine and novel router controls and
+module/accessory/service/software exclusions, plus A2's unknown/conflicting
+evidence, other-device rejection, source immutability and detached results.
+The original witness remains exactly 283063 bytes with its pinned SHA above.
+
+Local final log: `data/router-scope-check/attempt-a6/check-final.log`, SHA-256
+`e508a2cac69c37f02396520dd64eafd4d0d667ab1ffad34a5ee55646b6688083`.
+The hub's independent check and review remain the submission gates. T-1236
+continues to own full-catalogue query/rank/FTS/API integration and the fixed
+466 DEV comparison; this task provides only the pure helper and its evidence.

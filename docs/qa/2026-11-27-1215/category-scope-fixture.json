@@ -1,0 +1,57 @@
+{
+  "selected_category": {
+    "category_id": "3775",
+    "name": "Антивирусы для дома",
+    "count": 6
+  },
+  "top4": [
+    {
+      "name": "MaxPatrol Endpoint Protection Platform",
+      "product_key": "group:437421",
+      "categories": [
+        "650"
+      ],
+      "category_path": [
+        "Антивирусы и безопасность",
+        "Антивирусы для организаций"
+      ],
+      "inside_selected_category": false
+    },
+    {
+      "name": "Kaspersky Small Office Security",
+      "product_key": "group:3761",
+      "categories": [
+        "650"
+      ],
+      "category_path": [
+        "Антивирусы и безопасность",
+        "Антивирусы для организаций"
+      ],
+      "inside_selected_category": false
+    },
+    {
+      "name": "Dr.Web Security Space",
+      "product_key": "group:193420",
+      "categories": [
+        "3775"
+      ],
+      "category_path": [
+        "Антивирусы и безопасность",
+        "Антивирусы для дома"
+      ],
+      "inside_selected_category": true
+    },
+    {
+      "name": "Kaspersky Standard",
+      "product_key": "group:341252",
+      "categories": [
+        "3775"
+      ],
+      "category_path": [
+        "Антивирусы и безопасность",
+        "Антивирусы для дома"
+      ],
+      "inside_selected_category": true
+    }
+  ]
+}

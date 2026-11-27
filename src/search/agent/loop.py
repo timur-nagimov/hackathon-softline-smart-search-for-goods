@@ -270,10 +270,22 @@ class _Run:
         )
         return False
 
+    def includes(self) -> list[str]:
+        """Requested vendors as a search filter: only for category and task searches.
+
+        A product or comparison query already names what it wants, and the verifier
+        rejects an exact match from any other vendor. As a filter, the vendor would make
+        search_catalog widen its ranking until the limit fills with that vendor's other,
+        unrelated products: five full-catalogue rankings for one named product.
+        """
+        if self.record.intent in {"category", "task"}:
+            return list(self.record.vendors_include)
+        return []
+
     def filters(self) -> dict[str, list[str]]:
         filters = {}
-        if self.record.vendors_include:
-            filters["vendors_include"] = list(self.record.vendors_include)
+        if self.includes():
+            filters["vendors_include"] = self.includes()
         if self.record.vendors_exclude:
             filters["vendors_exclude"] = list(self.record.vendors_exclude)
         return filters
@@ -314,7 +326,7 @@ class _Run:
         if self.left() < _ROUND_MIN_S:
             self.notes.append("Бюджет исчерпан: отклонённые исключением товары не показаны.")
             return
-        include = list(self.record.vendors_include)
+        include = self.includes()
         filters = {"vendors_include": include} if include else None
         found = self.tools.search_catalog(self.queries[0], filters, _SEARCH_LIMIT)
         self.add([item for item in found if self.excluded(item)], "primary")

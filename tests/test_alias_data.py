@@ -86,7 +86,12 @@ def test_a1_rows_have_typed_directed_dated_provenance(name):
             "router-hardware-english", "router-hardware-english-plural",
         }
         assert row["verified_by"] == (
-            "agent:A-1864" if name == "intents.yaml" and row["id"] in B2B_INTENT_IDS
+            "agent:A-1899" if name == "aliases.yaml" and row["id"] in {
+                "av-drweb-brand", "av-drweb-joined", "av-drweb-ru-spaced",
+                "av-drweb-ru-name", "av-kaspersky-brand", "av-kaspersky-ru-lemma",
+                "av-kaspersky-ru-genitive",
+            }
+            else "agent:A-1864" if name == "intents.yaml" and row["id"] in B2B_INTENT_IDS
             else "agent:A-1550" if name == "intents.yaml" and row["id"] in router_ids
             else "agent:A-1010"
         )

@@ -149,6 +149,21 @@ neither universal legal/product equivalence, current availability, licence entit
 nor equivalence of editions, versions, platforms or SKU conditions. They do not promote
 the separate proposed `каспер` slang entry to verified customer vocabulary.
 
+### Rules-search brand forms (T-1558)
+
+The seven `av-*` rows in `aliases.yaml` reuse the two retained catalogue identity
+references above, reviewed locally on 2026-11-27 by `agent:A-1899`. `Dr.Web` and
+`drweb` normalize the SKU brand to the complete vendor `Доктор Веб`; `др веб`
+transliterates that brand, and `доктор веб` repeats the catalogue vendor name.
+`Kaspersky` maps the SKU brand to `Лаборатория Касперского`; `касперский` and
+`касперского` are the nominative and genitive surname forms of that vendor.
+These are scoped identity transformations, not observations of customer queries
+or evidence that different editions are interchangeable. The existing registered
+vendor URLs identify the fixture evidence, not a fresh website consultation.
+Synthetic `kasperski`, `касперски`, and wrong-layout `вкцуи` appear only in
+`tests/test_antivirus_brand_spellings.py`; the existing typo/layout interpreter
+resolves them from the canonical rows.
+
 Read-only verification from the checkout root (offline; checks both pairs, local links,
 fixture hash/rows/dates, documented fields and a non-pair through the real helper):
 

@@ -92,6 +92,41 @@ Focused verification using existing dependencies:
 .venv/bin/pytest -q tests/test_router_scope.py
 ```
 
-Full canonical `bash scripts/check.sh`, merge of current origin/main and publication require
-separate actual-runner serial admission. Focused helper tests do not certify T-1236 search
-integration, real full-catalogue HTTP/FTS behavior or the fixed 466 DEV quality comparison.
+### Author canonical verification, 2026-11-27
+
+One admitted, unfiltered `bash scripts/check.sh` passed on actual R1002
+(`10.211.59.139-vpn.dhcp.yndx.net`, existing CPython 3.14.7 environment).
+Frozen HEAD `6601c7fdea979c4ed3072760eea659ea1f7931d8` normally merges original helper
+commit `7a1ece8239660e68c395d586016e9cbc7066f139` with pinned green main
+`b48db3049e34558dcd76aeeca7901a9d6ebcee9e`. Ruff passed; **5377 tests passed**
+(including all 108 router tests), with one existing dependency deprecation warning,
+in 572.96 s. Command exit was 0; guard elapsed was 585.488149 s, finishing
+at `2026-11-27T05:31:40.987120Z`. Historical focused verification was not repeated separately.
+
+The exact committed T-1427 appendix guard was 4842 bytes, SHA-256
+`2485ada3ab865a9f6803cf28e75bb925b8b1cfe1b90ed6ecc906fd07fad80ded`,
+with 7e9-byte job and 8e9-byte runner-union thresholds. Independent complete numeric
+host preflight at `05:21:44.720925Z` found no heavy job and PID-deduplicated runner
+RSS 635666432 bytes; the guard's immediate preflight also passed. Across 1068 snapshots,
+**sampled** job/runner-union RSS maxima were 6134677504/6699368448 bytes.
+No guard threshold fired. Configured polling was 0.5 s; 1067 observed gaps had
+min/median/p95/p99/max 0.535150/0.545791/0.550036/0.591835/2.209133 s.
+Exactly one gap exceeded 1 s; bins <=0.55, (0.55,0.6], (0.6,1], >1 s contained
+1012, 54, 0, 1 gaps. These samples establish no continuous RSS bound; the late sample
+is retained, and no retry was performed.
+
+All 1638 tracked hashes and HEAD matched across independent and guard before/after
+freezes, SHA-256 `1679429f10f5276305845050de3b5f398390f63b44d77f632d349e1b4e38359e`.
+The original source witness retained its exact size and hash above. Independent full-host
+numeric cleanup at `05:31:44.738977Z` found all 175 observed job PIDs, descendants,
+job PGID 50680 and guard PID/PGID 50676 absent. Cleanup evidence SHA-256:
+`1fe4ab717cfca158f2843a14cf406e6deb9f70907892b78cf943a9b5c290cf0b`.
+Ignored local artifacts are under `data/router-scope-check/author-a1517/`;
+`summary.json` records the gap distribution and artifact sizes/hashes. Check log SHA-256:
+`bdbeb1c89d68d273f910fa504f7d2c42b205deed4679dd60cacc7f323e866e58`;
+memory trace SHA-256: `0f0a14f9645823605973f9fafe8e9ebab674e7ab9b4720b65f819f728b243f10`.
+
+This author pass is scheduling evidence. Publication remains held for actual Claude
+T-1429/account review, this task's runtime-verified other-vendor review and new native
+placement. T-1236 still owns search integration, real full-catalogue HTTP/FTS behavior
+and the fixed 466 DEV quality comparison; this helper check does not certify those.

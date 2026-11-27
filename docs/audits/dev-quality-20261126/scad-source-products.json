@@ -1,0 +1,2750 @@
+{
+  "source_products_sha256": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+  "policy": "Unchanged complete product dictionaries selected by key from independently SHA-verified original full catalogue; not synthetic.",
+  "products": [
+    {
+      "product_key": "group:254115",
+      "name": "SCAD",
+      "vendor": "SCAD Soft",
+      "vendor_url": "https://store.softline.ru/scad-soft/",
+      "category_ids": [
+        "5768"
+      ],
+      "category_path": [
+        "Программы САПР и ГИС",
+        "Базовые программы"
+      ],
+      "product_type": "софт",
+      "variants": [
+        {
+          "sku": "310629",
+          "name": "SCAD Soft SCAD (дополнительные функции комплекса), Вычисление спектров ответа",
+          "url": "https://store.softline.ru/scad-soft/-310629/",
+          "price": 17000.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Компоненты пакетов",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Способ доставки",
+              "value": "Физический",
+              "unit": null
+            },
+            {
+              "name": "Тип организации",
+              "value": "Коммерческая",
+              "unit": null
+            },
+            {
+              "name": "Лицензионная программа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Модель лицензирования",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "бессрочная",
+              "unit": null
+            },
+            {
+              "name": "Пользователь",
+              "value": "не определено",
+              "unit": null
+            },
+            {
+              "name": "Номер записи в реестре отечественного ПО",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Сертификаты и стандарты",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Совместимая архитектура/платформа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип лицензии",
+              "value": "Add-on",
+              "unit": null
+            },
+            {
+              "name": "Версия",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Тип поставки",
+              "value": "физическая",
+              "unit": null
+            }
+          ],
+          "picture": "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png",
+          "vendor_code": null,
+          "description": "Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: add-on • Минимальная покупка: от 1 шт.",
+          "raw_fields": {
+            "attributes": {
+              "id": "310629",
+              "group_id": "254115",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "SCAD Soft SCAD (дополнительные функции комплекса), Вычисление спектров ответа"
+              ],
+              "vendor": [
+                "SCAD Soft"
+              ],
+              "vendorUrl": [
+                "https://store.softline.ru/scad-soft/"
+              ],
+              "vendorCode": [
+                ""
+              ],
+              "url": [
+                "https://store.softline.ru/scad-soft/-310629/"
+              ],
+              "price": [
+                "17000"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "categoryId": [
+                "5768"
+              ],
+              "picture": [
+                "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png"
+              ],
+              "delivery": [
+                "true"
+              ],
+              "pickup": [
+                "false"
+              ],
+              "description": [
+                "Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: add-on • Минимальная покупка: от 1 шт."
+              ],
+              "group_id": [
+                "254115"
+              ]
+            }
+          }
+        },
+        {
+          "sku": "310630",
+          "name": "SCAD Soft SCAD (дополнительные функции комплекса), Нелинейный процессор (расчет геометрически нелинейных задач)",
+          "url": "https://store.softline.ru/scad-soft/-310630/",
+          "price": 39000.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Компоненты пакетов",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Способ доставки",
+              "value": "Физический",
+              "unit": null
+            },
+            {
+              "name": "Тип организации",
+              "value": "Коммерческая",
+              "unit": null
+            },
+            {
+              "name": "Лицензионная программа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Модель лицензирования",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "бессрочная",
+              "unit": null
+            },
+            {
+              "name": "Пользователь",
+              "value": "не определено",
+              "unit": null
+            },
+            {
+              "name": "Номер записи в реестре отечественного ПО",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Сертификаты и стандарты",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Совместимая архитектура/платформа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип лицензии",
+              "value": "Add-on",
+              "unit": null
+            },
+            {
+              "name": "Версия",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Тип поставки",
+              "value": "физическая",
+              "unit": null
+            }
+          ],
+          "picture": "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png",
+          "vendor_code": null,
+          "description": "Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: add-on • Минимальная покупка: от 1 шт.",
+          "raw_fields": {
+            "attributes": {
+              "id": "310630",
+              "group_id": "254115",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "SCAD Soft SCAD (дополнительные функции комплекса), Нелинейный процессор (расчет геометрически нелинейных задач)"
+              ],
+              "vendor": [
+                "SCAD Soft"
+              ],
+              "vendorUrl": [
+                "https://store.softline.ru/scad-soft/"
+              ],
+              "vendorCode": [
+                ""
+              ],
+              "url": [
+                "https://store.softline.ru/scad-soft/-310630/"
+              ],
+              "price": [
+                "39000"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "categoryId": [
+                "5768"
+              ],
+              "picture": [
+                "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png"
+              ],
+              "delivery": [
+                "true"
+              ],
+              "pickup": [
+                "false"
+              ],
+              "description": [
+                "Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: add-on • Минимальная покупка: от 1 шт."
+              ],
+              "group_id": [
+                "254115"
+              ]
+            }
+          }
+        },
+        {
+          "sku": "310632",
+          "name": "SCAD Soft SCAD (дополнительные функции комплекса), Амплитудно-частотные характеристики",
+          "url": "https://store.softline.ru/scad-soft/-310632/",
+          "price": 28000.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Компоненты пакетов",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Способ доставки",
+              "value": "Физический",
+              "unit": null
+            },
+            {
+              "name": "Тип организации",
+              "value": "Коммерческая",
+              "unit": null
+            },
+            {
+              "name": "Лицензионная программа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Модель лицензирования",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "бессрочная",
+              "unit": null
+            },
+            {
+              "name": "Пользователь",
+              "value": "не определено",
+              "unit": null
+            },
+            {
+              "name": "Номер записи в реестре отечественного ПО",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Сертификаты и стандарты",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Совместимая архитектура/платформа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип лицензии",
+              "value": "Add-on",
+              "unit": null
+            },
+            {
+              "name": "Версия",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Тип поставки",
+              "value": "физическая",
+              "unit": null
+            }
+          ],
+          "picture": "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png",
+          "vendor_code": null,
+          "description": "Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: add-on • Минимальная покупка: от 1 шт.",
+          "raw_fields": {
+            "attributes": {
+              "id": "310632",
+              "group_id": "254115",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "SCAD Soft SCAD (дополнительные функции комплекса), Амплитудно-частотные характеристики"
+              ],
+              "vendor": [
+                "SCAD Soft"
+              ],
+              "vendorUrl": [
+                "https://store.softline.ru/scad-soft/"
+              ],
+              "vendorCode": [
+                ""
+              ],
+              "url": [
+                "https://store.softline.ru/scad-soft/-310632/"
+              ],
+              "price": [
+                "28000"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "categoryId": [
+                "5768"
+              ],
+              "picture": [
+                "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png"
+              ],
+              "delivery": [
+                "true"
+              ],
+              "pickup": [
+                "false"
+              ],
+              "description": [
+                "Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: add-on • Минимальная покупка: от 1 шт."
+              ],
+              "group_id": [
+                "254115"
+              ]
+            }
+          }
+        },
+        {
+          "sku": "310633",
+          "name": "SCAD Soft SCAD (дополнительные функции комплекса), Вариации моделей",
+          "url": "https://store.softline.ru/scad-soft/-310633/",
+          "price": 28000.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Компоненты пакетов",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Способ доставки",
+              "value": "Физический",
+              "unit": null
+            },
+            {
+              "name": "Тип организации",
+              "value": "Коммерческая",
+              "unit": null
+            },
+            {
+              "name": "Лицензионная программа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Модель лицензирования",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "бессрочная",
+              "unit": null
+            },
+            {
+              "name": "Пользователь",
+              "value": "не определено",
+              "unit": null
+            },
+            {
+              "name": "Номер записи в реестре отечественного ПО",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Сертификаты и стандарты",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Совместимая архитектура/платформа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип лицензии",
+              "value": "Add-on",
+              "unit": null
+            },
+            {
+              "name": "Версия",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Тип поставки",
+              "value": "физическая",
+              "unit": null
+            }
+          ],
+          "picture": "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png",
+          "vendor_code": null,
+          "description": "Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: add-on • Минимальная покупка: от 1 шт.",
+          "raw_fields": {
+            "attributes": {
+              "id": "310633",
+              "group_id": "254115",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "SCAD Soft SCAD (дополнительные функции комплекса), Вариации моделей"
+              ],
+              "vendor": [
+                "SCAD Soft"
+              ],
+              "vendorUrl": [
+                "https://store.softline.ru/scad-soft/"
+              ],
+              "vendorCode": [
+                ""
+              ],
+              "url": [
+                "https://store.softline.ru/scad-soft/-310633/"
+              ],
+              "price": [
+                "28000"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "categoryId": [
+                "5768"
+              ],
+              "picture": [
+                "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png"
+              ],
+              "delivery": [
+                "true"
+              ],
+              "pickup": [
+                "false"
+              ],
+              "description": [
+                "Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: add-on • Минимальная покупка: от 1 шт."
+              ],
+              "group_id": [
+                "254115"
+              ]
+            }
+          }
+        },
+        {
+          "sku": "310634",
+          "name": "SCAD Soft SCAD (дополнительные функции комплекса), Монтаж",
+          "url": "https://store.softline.ru/scad-soft/-310634/",
+          "price": 40000.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Компоненты пакетов",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Способ доставки",
+              "value": "Физический",
+              "unit": null
+            },
+            {
+              "name": "Тип организации",
+              "value": "Коммерческая",
+              "unit": null
+            },
+            {
+              "name": "Лицензионная программа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Модель лицензирования",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "бессрочная",
+              "unit": null
+            },
+            {
+              "name": "Пользователь",
+              "value": "не определено",
+              "unit": null
+            },
+            {
+              "name": "Номер записи в реестре отечественного ПО",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Сертификаты и стандарты",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Совместимая архитектура/платформа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип лицензии",
+              "value": "Add-on",
+              "unit": null
+            },
+            {
+              "name": "Версия",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Тип поставки",
+              "value": "физическая",
+              "unit": null
+            }
+          ],
+          "picture": "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png",
+          "vendor_code": null,
+          "description": "Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: add-on • Минимальная покупка: от 1 шт.",
+          "raw_fields": {
+            "attributes": {
+              "id": "310634",
+              "group_id": "254115",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "SCAD Soft SCAD (дополнительные функции комплекса), Монтаж"
+              ],
+              "vendor": [
+                "SCAD Soft"
+              ],
+              "vendorUrl": [
+                "https://store.softline.ru/scad-soft/"
+              ],
+              "vendorCode": [
+                ""
+              ],
+              "url": [
+                "https://store.softline.ru/scad-soft/-310634/"
+              ],
+              "price": [
+                "40000"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "categoryId": [
+                "5768"
+              ],
+              "picture": [
+                "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png"
+              ],
+              "delivery": [
+                "true"
+              ],
+              "pickup": [
+                "false"
+              ],
+              "description": [
+                "Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: add-on • Минимальная покупка: от 1 шт."
+              ],
+              "group_id": [
+                "254115"
+              ]
+            }
+          }
+        },
+        {
+          "sku": "310635",
+          "name": "SCAD Soft SCAD (дополнительные функции комплекса), Огнестойкость",
+          "url": "https://store.softline.ru/scad-soft/-310635/",
+          "price": 17000.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Компоненты пакетов",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Способ доставки",
+              "value": "Физический",
+              "unit": null
+            },
+            {
+              "name": "Тип организации",
+              "value": "Коммерческая",
+              "unit": null
+            },
+            {
+              "name": "Лицензионная программа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Модель лицензирования",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "бессрочная",
+              "unit": null
+            },
+            {
+              "name": "Пользователь",
+              "value": "не определено",
+              "unit": null
+            },
+            {
+              "name": "Номер записи в реестре отечественного ПО",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Сертификаты и стандарты",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Совместимая архитектура/платформа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип лицензии",
+              "value": "Add-on",
+              "unit": null
+            },
+            {
+              "name": "Версия",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Тип поставки",
+              "value": "физическая",
+              "unit": null
+            }
+          ],
+          "picture": "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png",
+          "vendor_code": null,
+          "description": "Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: add-on • Минимальная покупка: от 1 шт.",
+          "raw_fields": {
+            "attributes": {
+              "id": "310635",
+              "group_id": "254115",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "SCAD Soft SCAD (дополнительные функции комплекса), Огнестойкость"
+              ],
+              "vendor": [
+                "SCAD Soft"
+              ],
+              "vendorUrl": [
+                "https://store.softline.ru/scad-soft/"
+              ],
+              "vendorCode": [
+                ""
+              ],
+              "url": [
+                "https://store.softline.ru/scad-soft/-310635/"
+              ],
+              "price": [
+                "17000"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "categoryId": [
+                "5768"
+              ],
+              "picture": [
+                "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png"
+              ],
+              "delivery": [
+                "true"
+              ],
+              "pickup": [
+                "false"
+              ],
+              "description": [
+                "Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: add-on • Минимальная покупка: от 1 шт."
+              ],
+              "group_id": [
+                "254115"
+              ]
+            }
+          }
+        },
+        {
+          "sku": "310636",
+          "name": "SCAD Soft SCAD (активация на устройстве защиты возможности удаленной работы, только на сетевом ключе для постоянных",
+          "url": "https://store.softline.ru/scad-soft/-310636/",
+          "price": 6000.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Версия",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Совместимая архитектура/платформа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "бессрочная",
+              "unit": null
+            },
+            {
+              "name": "Способ доставки",
+              "value": "Физический",
+              "unit": null
+            },
+            {
+              "name": "Номер записи в реестре отечественного ПО",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Компоненты пакетов",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип лицензии",
+              "value": "Дистрибутив",
+              "unit": null
+            },
+            {
+              "name": "Лицензионная программа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Модель лицензирования",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип организации",
+              "value": "Коммерческая",
+              "unit": null
+            },
+            {
+              "name": "Пользователь",
+              "value": "не определено",
+              "unit": null
+            },
+            {
+              "name": "Сертификаты и стандарты",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Тип поставки",
+              "value": "физическая",
+              "unit": null
+            }
+          ],
+          "picture": "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png",
+          "vendor_code": null,
+          "description": "Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: дистрибутив • Минимальная покупка: от 1 шт.",
+          "raw_fields": {
+            "attributes": {
+              "id": "310636",
+              "group_id": "254115",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "SCAD Soft SCAD (активация на устройстве защиты возможности удаленной работы, только на сетевом ключе для постоянных"
+              ],
+              "vendor": [
+                "SCAD Soft"
+              ],
+              "vendorUrl": [
+                "https://store.softline.ru/scad-soft/"
+              ],
+              "vendorCode": [
+                ""
+              ],
+              "url": [
+                "https://store.softline.ru/scad-soft/-310636/"
+              ],
+              "price": [
+                "6000"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "categoryId": [
+                "5768"
+              ],
+              "picture": [
+                "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png"
+              ],
+              "delivery": [
+                "true"
+              ],
+              "pickup": [
+                "false"
+              ],
+              "description": [
+                "Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: дистрибутив • Минимальная покупка: от 1 шт."
+              ],
+              "group_id": [
+                "254115"
+              ]
+            }
+          }
+        },
+        {
+          "sku": "462291",
+          "name": "SCAD Soft SCAD++ (дополнительные функции комплекса), Нелинейный процессор (расчет физически нелинейных задач)",
+          "url": "https://store.softline.ru/scad-soft/-462291/",
+          "price": 39000.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Версия",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Совместимая архитектура/платформа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "бессрочная",
+              "unit": null
+            },
+            {
+              "name": "Способ доставки",
+              "value": "Электронный",
+              "unit": null
+            },
+            {
+              "name": "Номер записи в реестре отечественного ПО",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Компоненты пакетов",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип лицензии",
+              "value": "Add-on",
+              "unit": null
+            },
+            {
+              "name": "Лицензионная программа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Модель лицензирования",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип организации",
+              "value": "Коммерческая",
+              "unit": null
+            },
+            {
+              "name": "Пользователь",
+              "value": "не определено",
+              "unit": null
+            },
+            {
+              "name": "Сертификаты и стандарты",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Тип поставки",
+              "value": "электронная",
+              "unit": null
+            }
+          ],
+          "picture": "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png",
+          "vendor_code": null,
+          "description": "Срок действия: бессрочная лицензия • Тип лицензии: add-on • Минимальная покупка: от 1 шт.",
+          "raw_fields": {
+            "attributes": {
+              "id": "462291",
+              "group_id": "254115",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "SCAD Soft SCAD++ (дополнительные функции комплекса), Нелинейный процессор (расчет физически нелинейных задач)"
+              ],
+              "vendor": [
+                "SCAD Soft"
+              ],
+              "vendorUrl": [
+                "https://store.softline.ru/scad-soft/"
+              ],
+              "vendorCode": [
+                ""
+              ],
+              "url": [
+                "https://store.softline.ru/scad-soft/-462291/"
+              ],
+              "price": [
+                "39000"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "categoryId": [
+                "5768"
+              ],
+              "picture": [
+                "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png"
+              ],
+              "delivery": [
+                "false"
+              ],
+              "pickup": [
+                "false"
+              ],
+              "description": [
+                "Срок действия: бессрочная лицензия • Тип лицензии: add-on • Минимальная покупка: от 1 шт."
+              ],
+              "group_id": [
+                "254115"
+              ]
+            }
+          }
+        },
+        {
+          "sku": "462304",
+          "name": "SCAD Soft SCAD++ (пакет плагинов РешК для расчета решетчатых башен),",
+          "url": "https://store.softline.ru/scad-soft/-462304/",
+          "price": 39000.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Компоненты пакетов",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Способ доставки",
+              "value": "Физический",
+              "unit": null
+            },
+            {
+              "name": "Тип организации",
+              "value": "Коммерческая",
+              "unit": null
+            },
+            {
+              "name": "Лицензионная программа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Модель лицензирования",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "бессрочная",
+              "unit": null
+            },
+            {
+              "name": "Тип лицензии",
+              "value": "Полная версия",
+              "unit": null
+            },
+            {
+              "name": "Пользователь",
+              "value": "не определено",
+              "unit": null
+            },
+            {
+              "name": "Номер записи в реестре отечественного ПО",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Сертификаты и стандарты",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Совместимая архитектура/платформа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Версия",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Тип поставки",
+              "value": "физическая",
+              "unit": null
+            }
+          ],
+          "picture": "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png",
+          "vendor_code": null,
+          "description": "Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: полная версия • Минимальная покупка: от 1 шт.",
+          "raw_fields": {
+            "attributes": {
+              "id": "462304",
+              "group_id": "254115",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "SCAD Soft SCAD++ (пакет плагинов РешК для расчета решетчатых башен),"
+              ],
+              "vendor": [
+                "SCAD Soft"
+              ],
+              "vendorUrl": [
+                "https://store.softline.ru/scad-soft/"
+              ],
+              "vendorCode": [
+                ""
+              ],
+              "url": [
+                "https://store.softline.ru/scad-soft/-462304/"
+              ],
+              "price": [
+                "39000"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "categoryId": [
+                "5768"
+              ],
+              "picture": [
+                "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png"
+              ],
+              "delivery": [
+                "true"
+              ],
+              "pickup": [
+                "false"
+              ],
+              "description": [
+                "Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+              ],
+              "group_id": [
+                "254115"
+              ]
+            }
+          }
+        },
+        {
+          "sku": "525189",
+          "name": "SCAD Soft SCAD++, Универсальный комплект (лицензия), Универсальный комплект S 64",
+          "url": "https://store.softline.ru/scad-soft/-525189/",
+          "price": 121000.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Способ доставки",
+              "value": "Электронный",
+              "unit": null
+            },
+            {
+              "name": "Компоненты пакетов",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип организации",
+              "value": "Коммерческая",
+              "unit": null
+            },
+            {
+              "name": "Лицензионная программа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Модель лицензирования",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "бессрочная",
+              "unit": null
+            },
+            {
+              "name": "Тип лицензии",
+              "value": "Полная версия",
+              "unit": null
+            },
+            {
+              "name": "Пользователь",
+              "value": "не определено",
+              "unit": null
+            },
+            {
+              "name": "Номер записи в реестре отечественного ПО",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Сертификаты и стандарты",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Совместимая архитектура/платформа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Версия",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Тип поставки",
+              "value": "электронная",
+              "unit": null
+            }
+          ],
+          "picture": "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png",
+          "vendor_code": null,
+          "description": "Срок действия: бессрочная лицензия • Тип лицензии: полная версия • Минимальная покупка: от 1 шт.",
+          "raw_fields": {
+            "attributes": {
+              "id": "525189",
+              "group_id": "254115",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "SCAD Soft SCAD++, Универсальный комплект (лицензия), Универсальный комплект S 64"
+              ],
+              "vendor": [
+                "SCAD Soft"
+              ],
+              "vendorUrl": [
+                "https://store.softline.ru/scad-soft/"
+              ],
+              "vendorCode": [
+                ""
+              ],
+              "url": [
+                "https://store.softline.ru/scad-soft/-525189/"
+              ],
+              "price": [
+                "121000"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "categoryId": [
+                "5768"
+              ],
+              "picture": [
+                "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png"
+              ],
+              "delivery": [
+                "false"
+              ],
+              "pickup": [
+                "false"
+              ],
+              "description": [
+                "Срок действия: бессрочная лицензия • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+              ],
+              "group_id": [
+                "254115"
+              ]
+            }
+          }
+        },
+        {
+          "sku": "525190",
+          "name": "SCAD Soft SCAD++, Универсальный комплект (лицензия), Универсальный комплект S 392",
+          "url": "https://store.softline.ru/scad-soft/-525190/",
+          "price": 199000.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Способ доставки",
+              "value": "Электронный",
+              "unit": null
+            },
+            {
+              "name": "Компоненты пакетов",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип организации",
+              "value": "Коммерческая",
+              "unit": null
+            },
+            {
+              "name": "Лицензионная программа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Модель лицензирования",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "бессрочная",
+              "unit": null
+            },
+            {
+              "name": "Тип лицензии",
+              "value": "Полная версия",
+              "unit": null
+            },
+            {
+              "name": "Пользователь",
+              "value": "не определено",
+              "unit": null
+            },
+            {
+              "name": "Номер записи в реестре отечественного ПО",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Сертификаты и стандарты",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Совместимая архитектура/платформа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Версия",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Тип поставки",
+              "value": "электронная",
+              "unit": null
+            }
+          ],
+          "picture": "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png",
+          "vendor_code": null,
+          "description": "Срок действия: бессрочная лицензия • Тип лицензии: полная версия • Минимальная покупка: от 1 шт.",
+          "raw_fields": {
+            "attributes": {
+              "id": "525190",
+              "group_id": "254115",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "SCAD Soft SCAD++, Универсальный комплект (лицензия), Универсальный комплект S 392"
+              ],
+              "vendor": [
+                "SCAD Soft"
+              ],
+              "vendorUrl": [
+                "https://store.softline.ru/scad-soft/"
+              ],
+              "vendorCode": [
+                ""
+              ],
+              "url": [
+                "https://store.softline.ru/scad-soft/-525190/"
+              ],
+              "price": [
+                "199000"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "categoryId": [
+                "5768"
+              ],
+              "picture": [
+                "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png"
+              ],
+              "delivery": [
+                "false"
+              ],
+              "pickup": [
+                "false"
+              ],
+              "description": [
+                "Срок действия: бессрочная лицензия • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+              ],
+              "group_id": [
+                "254115"
+              ]
+            }
+          }
+        },
+        {
+          "sku": "525191",
+          "name": "SCAD Soft SCAD++, Универсальный комплект (лицензия), Универсальный комплект S Pro",
+          "url": "https://store.softline.ru/scad-soft/-525191/",
+          "price": 277000.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Способ доставки",
+              "value": "Электронный",
+              "unit": null
+            },
+            {
+              "name": "Компоненты пакетов",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип организации",
+              "value": "Коммерческая",
+              "unit": null
+            },
+            {
+              "name": "Лицензионная программа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Модель лицензирования",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "бессрочная",
+              "unit": null
+            },
+            {
+              "name": "Тип лицензии",
+              "value": "Полная версия",
+              "unit": null
+            },
+            {
+              "name": "Пользователь",
+              "value": "не определено",
+              "unit": null
+            },
+            {
+              "name": "Номер записи в реестре отечественного ПО",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Сертификаты и стандарты",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Совместимая архитектура/платформа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Версия",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Тип поставки",
+              "value": "электронная",
+              "unit": null
+            }
+          ],
+          "picture": "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png",
+          "vendor_code": null,
+          "description": "Срок действия: бессрочная лицензия • Тип лицензии: полная версия • Минимальная покупка: от 1 шт.",
+          "raw_fields": {
+            "attributes": {
+              "id": "525191",
+              "group_id": "254115",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "SCAD Soft SCAD++, Универсальный комплект (лицензия), Универсальный комплект S Pro"
+              ],
+              "vendor": [
+                "SCAD Soft"
+              ],
+              "vendorUrl": [
+                "https://store.softline.ru/scad-soft/"
+              ],
+              "vendorCode": [
+                ""
+              ],
+              "url": [
+                "https://store.softline.ru/scad-soft/-525191/"
+              ],
+              "price": [
+                "277000"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "categoryId": [
+                "5768"
+              ],
+              "picture": [
+                "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png"
+              ],
+              "delivery": [
+                "false"
+              ],
+              "pickup": [
+                "false"
+              ],
+              "description": [
+                "Срок действия: бессрочная лицензия • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+              ],
+              "group_id": [
+                "254115"
+              ]
+            }
+          }
+        },
+        {
+          "sku": "525192",
+          "name": "SCAD Soft SCAD++ (пакет плагинов КладК для расчета кирпичных или каменных зданий),",
+          "url": "https://store.softline.ru/scad-soft/-525192/",
+          "price": 39000.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Способ доставки",
+              "value": "Электронный",
+              "unit": null
+            },
+            {
+              "name": "Компоненты пакетов",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип организации",
+              "value": "Коммерческая",
+              "unit": null
+            },
+            {
+              "name": "Лицензионная программа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Модель лицензирования",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "бессрочная",
+              "unit": null
+            },
+            {
+              "name": "Тип лицензии",
+              "value": "Полная версия",
+              "unit": null
+            },
+            {
+              "name": "Пользователь",
+              "value": "не определено",
+              "unit": null
+            },
+            {
+              "name": "Номер записи в реестре отечественного ПО",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Сертификаты и стандарты",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Совместимая архитектура/платформа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Версия",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Тип поставки",
+              "value": "электронная",
+              "unit": null
+            }
+          ],
+          "picture": "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png",
+          "vendor_code": null,
+          "description": "Срок действия: бессрочная лицензия • Тип лицензии: полная версия • Минимальная покупка: от 1 шт.",
+          "raw_fields": {
+            "attributes": {
+              "id": "525192",
+              "group_id": "254115",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "SCAD Soft SCAD++ (пакет плагинов КладК для расчета кирпичных или каменных зданий),"
+              ],
+              "vendor": [
+                "SCAD Soft"
+              ],
+              "vendorUrl": [
+                "https://store.softline.ru/scad-soft/"
+              ],
+              "vendorCode": [
+                ""
+              ],
+              "url": [
+                "https://store.softline.ru/scad-soft/-525192/"
+              ],
+              "price": [
+                "39000"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "categoryId": [
+                "5768"
+              ],
+              "picture": [
+                "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png"
+              ],
+              "delivery": [
+                "false"
+              ],
+              "pickup": [
+                "false"
+              ],
+              "description": [
+                "Срок действия: бессрочная лицензия • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+              ],
+              "group_id": [
+                "254115"
+              ]
+            }
+          }
+        },
+        {
+          "sku": "525196",
+          "name": "SCAD Soft SCAD++, Пакет плагинов КладК к вычислительному комплексу для расчета кирпичных или каменных зданий (лицензия",
+          "url": "https://store.softline.ru/scad-soft/-525196/",
+          "price": 17000.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Способ доставки",
+              "value": "Электронный",
+              "unit": null
+            },
+            {
+              "name": "Компоненты пакетов",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип организации",
+              "value": "Коммерческая",
+              "unit": null
+            },
+            {
+              "name": "Лицензионная программа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Модель лицензирования",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип лицензии",
+              "value": "Полная версия",
+              "unit": null
+            },
+            {
+              "name": "Пользователь",
+              "value": "не определено",
+              "unit": null
+            },
+            {
+              "name": "Номер записи в реестре отечественного ПО",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Сертификаты и стандарты",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "12 мес.",
+              "unit": null
+            },
+            {
+              "name": "Совместимая архитектура/платформа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Версия",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Тип поставки",
+              "value": "электронная",
+              "unit": null
+            }
+          ],
+          "picture": "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png",
+          "vendor_code": null,
+          "description": "Срок действия: 12 мес. • Тип лицензии: полная версия • Минимальная покупка: от 1 шт.",
+          "raw_fields": {
+            "attributes": {
+              "id": "525196",
+              "group_id": "254115",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "SCAD Soft SCAD++, Пакет плагинов КладК к вычислительному комплексу для расчета кирпичных или каменных зданий (лицензия"
+              ],
+              "vendor": [
+                "SCAD Soft"
+              ],
+              "vendorUrl": [
+                "https://store.softline.ru/scad-soft/"
+              ],
+              "vendorCode": [
+                ""
+              ],
+              "url": [
+                "https://store.softline.ru/scad-soft/-525196/"
+              ],
+              "price": [
+                "17000"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "categoryId": [
+                "5768"
+              ],
+              "picture": [
+                "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png"
+              ],
+              "delivery": [
+                "false"
+              ],
+              "pickup": [
+                "false"
+              ],
+              "description": [
+                "Срок действия: 12 мес. • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+              ],
+              "group_id": [
+                "254115"
+              ]
+            }
+          }
+        },
+        {
+          "sku": "525197",
+          "name": "SCAD Soft SCAD++, Пакет плагинов РешК к вычислительному комплексу для расчета решетчатых башен (лицензия на 1 год),",
+          "url": "https://store.softline.ru/scad-soft/-525197/",
+          "price": 17000.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Способ доставки",
+              "value": "Электронный",
+              "unit": null
+            },
+            {
+              "name": "Компоненты пакетов",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип организации",
+              "value": "Коммерческая",
+              "unit": null
+            },
+            {
+              "name": "Лицензионная программа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Модель лицензирования",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип лицензии",
+              "value": "Полная версия",
+              "unit": null
+            },
+            {
+              "name": "Пользователь",
+              "value": "не определено",
+              "unit": null
+            },
+            {
+              "name": "Номер записи в реестре отечественного ПО",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Сертификаты и стандарты",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "12 мес.",
+              "unit": null
+            },
+            {
+              "name": "Совместимая архитектура/платформа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Версия",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Тип поставки",
+              "value": "электронная",
+              "unit": null
+            }
+          ],
+          "picture": "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png",
+          "vendor_code": null,
+          "description": "Срок действия: 12 мес. • Тип лицензии: полная версия • Минимальная покупка: от 1 шт.",
+          "raw_fields": {
+            "attributes": {
+              "id": "525197",
+              "group_id": "254115",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "SCAD Soft SCAD++, Пакет плагинов РешК к вычислительному комплексу для расчета решетчатых башен (лицензия на 1 год),"
+              ],
+              "vendor": [
+                "SCAD Soft"
+              ],
+              "vendorUrl": [
+                "https://store.softline.ru/scad-soft/"
+              ],
+              "vendorCode": [
+                ""
+              ],
+              "url": [
+                "https://store.softline.ru/scad-soft/-525197/"
+              ],
+              "price": [
+                "17000"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "categoryId": [
+                "5768"
+              ],
+              "picture": [
+                "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png"
+              ],
+              "delivery": [
+                "false"
+              ],
+              "pickup": [
+                "false"
+              ],
+              "description": [
+                "Срок действия: 12 мес. • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+              ],
+              "group_id": [
+                "254115"
+              ]
+            }
+          }
+        },
+        {
+          "sku": "525198",
+          "name": "SCAD Soft Расширенное абонентское обслуживание (ПИ) за 1 рабочее место (в независимости от конфигурации и размерности",
+          "url": "https://store.softline.ru/scad-soft/-525198/",
+          "price": 61000.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Способ доставки",
+              "value": "Электронный",
+              "unit": null
+            },
+            {
+              "name": "Компоненты пакетов",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип организации",
+              "value": "Коммерческая",
+              "unit": null
+            },
+            {
+              "name": "Лицензионная программа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Модель лицензирования",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Пользователь",
+              "value": "не определено",
+              "unit": null
+            },
+            {
+              "name": "Тип лицензии",
+              "value": "Техподдержка",
+              "unit": null
+            },
+            {
+              "name": "Номер записи в реестре отечественного ПО",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Сертификаты и стандарты",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "12 мес.",
+              "unit": null
+            },
+            {
+              "name": "Совместимая архитектура/платформа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Версия",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Тип поставки",
+              "value": "электронная",
+              "unit": null
+            }
+          ],
+          "picture": "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png",
+          "vendor_code": null,
+          "description": "Срок действия: 12 мес. • Тип лицензии: техподдержка • Минимальная покупка: от 1 шт.",
+          "raw_fields": {
+            "attributes": {
+              "id": "525198",
+              "group_id": "254115",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "SCAD Soft Расширенное абонентское обслуживание (ПИ) за 1 рабочее место (в независимости от конфигурации и размерности"
+              ],
+              "vendor": [
+                "SCAD Soft"
+              ],
+              "vendorUrl": [
+                "https://store.softline.ru/scad-soft/"
+              ],
+              "vendorCode": [
+                ""
+              ],
+              "url": [
+                "https://store.softline.ru/scad-soft/-525198/"
+              ],
+              "price": [
+                "61000"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "categoryId": [
+                "5768"
+              ],
+              "picture": [
+                "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png"
+              ],
+              "delivery": [
+                "false"
+              ],
+              "pickup": [
+                "false"
+              ],
+              "description": [
+                "Срок действия: 12 мес. • Тип лицензии: техподдержка • Минимальная покупка: от 1 шт."
+              ],
+              "group_id": [
+                "254115"
+              ]
+            }
+          }
+        },
+        {
+          "sku": "525199",
+          "name": "SCAD Soft SCAD++, Универсальный комплект (лицензия), SCAD Pro (лицензия на 6 месяцев)",
+          "url": "https://store.softline.ru/scad-soft/-525199/",
+          "price": 99000.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Способ доставки",
+              "value": "Электронный",
+              "unit": null
+            },
+            {
+              "name": "Компоненты пакетов",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип организации",
+              "value": "Коммерческая",
+              "unit": null
+            },
+            {
+              "name": "Лицензионная программа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Модель лицензирования",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип лицензии",
+              "value": "Полная версия",
+              "unit": null
+            },
+            {
+              "name": "Пользователь",
+              "value": "не определено",
+              "unit": null
+            },
+            {
+              "name": "Номер записи в реестре отечественного ПО",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Сертификаты и стандарты",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "6 мес.",
+              "unit": null
+            },
+            {
+              "name": "Совместимая архитектура/платформа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Версия",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Тип поставки",
+              "value": "электронная",
+              "unit": null
+            }
+          ],
+          "picture": "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png",
+          "vendor_code": null,
+          "description": "Срок действия: 6 мес. • Тип лицензии: полная версия • Минимальная покупка: от 1 шт.",
+          "raw_fields": {
+            "attributes": {
+              "id": "525199",
+              "group_id": "254115",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "SCAD Soft SCAD++, Универсальный комплект (лицензия), SCAD Pro (лицензия на 6 месяцев)"
+              ],
+              "vendor": [
+                "SCAD Soft"
+              ],
+              "vendorUrl": [
+                "https://store.softline.ru/scad-soft/"
+              ],
+              "vendorCode": [
+                ""
+              ],
+              "url": [
+                "https://store.softline.ru/scad-soft/-525199/"
+              ],
+              "price": [
+                "99000"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "categoryId": [
+                "5768"
+              ],
+              "picture": [
+                "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png"
+              ],
+              "delivery": [
+                "false"
+              ],
+              "pickup": [
+                "false"
+              ],
+              "description": [
+                "Срок действия: 6 мес. • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+              ],
+              "group_id": [
+                "254115"
+              ]
+            }
+          }
+        }
+      ],
+      "min_price": 6000.0,
+      "available": true,
+      "picture": "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png",
+      "description": "Срок действия: бессрочная лицензия • Платформа: Windows • Тип лицензии: add-on • Минимальная покупка: от 1 шт.",
+      "raw_fields": {
+        "vendor": "SCAD Soft",
+        "catalog_date": "2026-11-25 14:12",
+        "group_id": "254115",
+        "complete_server": false
+      }
+    },
+    {
+      "product_key": "group:33803",
+      "name": "SCAD Арбат",
+      "vendor": "SCAD Soft",
+      "vendor_url": "https://store.softline.ru/scad-soft/",
+      "category_ids": [
+        "6718"
+      ],
+      "category_path": [
+        "Программы САПР и ГИС",
+        "Строительное программное обеспечение"
+      ],
+      "product_type": "софт",
+      "variants": [
+        {
+          "sku": "525215",
+          "name": "SCAD Soft SCAD Арбат (коробочная версия),",
+          "url": "https://store.softline.ru/scad-soft/-525215/",
+          "price": 25000.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Версия",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Совместимая архитектура/платформа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "бессрочная",
+              "unit": null
+            },
+            {
+              "name": "Способ доставки",
+              "value": "Физический",
+              "unit": null
+            },
+            {
+              "name": "Номер записи в реестре отечественного ПО",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Компоненты пакетов",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип лицензии",
+              "value": "Полная версия",
+              "unit": null
+            },
+            {
+              "name": "Лицензионная программа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Модель лицензирования",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип организации",
+              "value": "Коммерческая",
+              "unit": null
+            },
+            {
+              "name": "Пользователь",
+              "value": "не определено",
+              "unit": null
+            },
+            {
+              "name": "Сертификаты и стандарты",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Тип поставки",
+              "value": "физическая",
+              "unit": null
+            }
+          ],
+          "picture": "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png",
+          "vendor_code": null,
+          "description": "Срок действия: бессрочная лицензия • Тип лицензии: полная версия • Минимальная покупка: от 1 шт.",
+          "raw_fields": {
+            "attributes": {
+              "id": "525215",
+              "group_id": "33803",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "SCAD Soft SCAD Арбат (коробочная версия),"
+              ],
+              "vendor": [
+                "SCAD Soft"
+              ],
+              "vendorUrl": [
+                "https://store.softline.ru/scad-soft/"
+              ],
+              "vendorCode": [
+                ""
+              ],
+              "url": [
+                "https://store.softline.ru/scad-soft/-525215/"
+              ],
+              "price": [
+                "25000"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "categoryId": [
+                "6718"
+              ],
+              "picture": [
+                "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png"
+              ],
+              "delivery": [
+                "true"
+              ],
+              "pickup": [
+                "false"
+              ],
+              "description": [
+                "Срок действия: бессрочная лицензия • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+              ],
+              "group_id": [
+                "33803"
+              ]
+            }
+          }
+        }
+      ],
+      "min_price": 25000.0,
+      "available": true,
+      "picture": "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png",
+      "description": "Срок действия: бессрочная лицензия • Тип лицензии: полная версия • Минимальная покупка: от 1 шт.",
+      "raw_fields": {
+        "vendor": "SCAD Soft",
+        "catalog_date": "2026-11-25 14:12",
+        "group_id": "33803",
+        "complete_server": false
+      }
+    },
+    {
+      "product_key": "group:33818",
+      "name": "SCAD Декор",
+      "vendor": "SCAD Soft",
+      "vendor_url": "https://store.softline.ru/scad-soft/",
+      "category_ids": [
+        "6718"
+      ],
+      "category_path": [
+        "Программы САПР и ГИС",
+        "Строительное программное обеспечение"
+      ],
+      "product_type": "софт",
+      "variants": [
+        {
+          "sku": "525217",
+          "name": "SCAD Soft SCAD Декор (коробочная версия),",
+          "url": "https://store.softline.ru/scad-soft/-525217/",
+          "price": 24000.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Компоненты пакетов",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Способ доставки",
+              "value": "Физический",
+              "unit": null
+            },
+            {
+              "name": "Лицензионная программа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "бессрочная",
+              "unit": null
+            },
+            {
+              "name": "Модель лицензирования",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип лицензии",
+              "value": "Полная версия",
+              "unit": null
+            },
+            {
+              "name": "Пользователь",
+              "value": "не определено",
+              "unit": null
+            },
+            {
+              "name": "Тип организации",
+              "value": "Коммерческая",
+              "unit": null
+            },
+            {
+              "name": "Номер записи в реестре отечественного ПО",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Сертификаты и стандарты",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Совместимая архитектура/платформа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Версия",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Тип поставки",
+              "value": "физическая",
+              "unit": null
+            }
+          ],
+          "picture": "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png",
+          "vendor_code": null,
+          "description": "Срок действия: бессрочная лицензия • Тип лицензии: полная версия • Минимальная покупка: от 1 шт.",
+          "raw_fields": {
+            "attributes": {
+              "id": "525217",
+              "group_id": "33818",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "SCAD Soft SCAD Декор (коробочная версия),"
+              ],
+              "vendor": [
+                "SCAD Soft"
+              ],
+              "vendorUrl": [
+                "https://store.softline.ru/scad-soft/"
+              ],
+              "vendorCode": [
+                ""
+              ],
+              "url": [
+                "https://store.softline.ru/scad-soft/-525217/"
+              ],
+              "price": [
+                "24000"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "categoryId": [
+                "6718"
+              ],
+              "picture": [
+                "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png"
+              ],
+              "delivery": [
+                "true"
+              ],
+              "pickup": [
+                "false"
+              ],
+              "description": [
+                "Срок действия: бессрочная лицензия • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+              ],
+              "group_id": [
+                "33818"
+              ]
+            }
+          }
+        }
+      ],
+      "min_price": 24000.0,
+      "available": true,
+      "picture": "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png",
+      "description": "Срок действия: бессрочная лицензия • Тип лицензии: полная версия • Минимальная покупка: от 1 шт.",
+      "raw_fields": {
+        "vendor": "SCAD Soft",
+        "catalog_date": "2026-11-25 14:12",
+        "group_id": "33818",
+        "complete_server": false
+      }
+    },
+    {
+      "product_key": "group:33800",
+      "name": "SCAD Кристалл",
+      "vendor": "SCAD Soft",
+      "vendor_url": "https://store.softline.ru/scad-soft/",
+      "category_ids": [
+        "6718"
+      ],
+      "category_path": [
+        "Программы САПР и ГИС",
+        "Строительное программное обеспечение"
+      ],
+      "product_type": "софт",
+      "variants": [
+        {
+          "sku": "525221",
+          "name": "SCAD Soft SCAD Кристалл (коробочная версия),",
+          "url": "https://store.softline.ru/scad-soft/-525221/",
+          "price": 30000.0,
+          "oldprice": null,
+          "currency": "RUR",
+          "available": true,
+          "params": [
+            {
+              "name": "Компоненты пакетов",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Способ доставки",
+              "value": "Физический",
+              "unit": null
+            },
+            {
+              "name": "Лицензионная программа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Срок действия",
+              "value": "бессрочная",
+              "unit": null
+            },
+            {
+              "name": "Модель лицензирования",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип лицензии",
+              "value": "Полная версия",
+              "unit": null
+            },
+            {
+              "name": "Пользователь",
+              "value": "не определено",
+              "unit": null
+            },
+            {
+              "name": "Тип организации",
+              "value": "Коммерческая",
+              "unit": null
+            },
+            {
+              "name": "Номер записи в реестре отечественного ПО",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Сертификаты и стандарты",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Совместимая архитектура/платформа",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Версия",
+              "value": "другое или отсутствует",
+              "unit": null
+            },
+            {
+              "name": "Тип продукта",
+              "value": "софт",
+              "unit": null
+            },
+            {
+              "name": "Тип поставки",
+              "value": "физическая",
+              "unit": null
+            }
+          ],
+          "picture": "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png",
+          "vendor_code": null,
+          "description": "Срок действия: бессрочная лицензия • Тип лицензии: полная версия • Минимальная покупка: от 1 шт.",
+          "raw_fields": {
+            "attributes": {
+              "id": "525221",
+              "group_id": "33800",
+              "available": "true"
+            },
+            "fields": {
+              "name": [
+                "SCAD Soft SCAD Кристалл (коробочная версия),"
+              ],
+              "vendor": [
+                "SCAD Soft"
+              ],
+              "vendorUrl": [
+                "https://store.softline.ru/scad-soft/"
+              ],
+              "vendorCode": [
+                ""
+              ],
+              "url": [
+                "https://store.softline.ru/scad-soft/-525221/"
+              ],
+              "price": [
+                "30000"
+              ],
+              "currencyId": [
+                "RUR"
+              ],
+              "categoryId": [
+                "6718"
+              ],
+              "picture": [
+                "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png"
+              ],
+              "delivery": [
+                "true"
+              ],
+              "pickup": [
+                "false"
+              ],
+              "description": [
+                "Срок действия: бессрочная лицензия • Тип лицензии: полная версия • Минимальная покупка: от 1 шт."
+              ],
+              "group_id": [
+                "33800"
+              ]
+            }
+          }
+        }
+      ],
+      "min_price": 30000.0,
+      "available": true,
+      "picture": "https://img.softline.com/mcf/c607dfe982920b735a6e81a0c5d356fc/2ebd75d3288292ebdc02/scale-dec-168x168.png",
+      "description": "Срок действия: бессрочная лицензия • Тип лицензии: полная версия • Минимальная покупка: от 1 шт.",
+      "raw_fields": {
+        "vendor": "SCAD Soft",
+        "catalog_date": "2026-11-25 14:12",
+        "group_id": "33800",
+        "complete_server": false
+      }
+    }
+  ]
+}

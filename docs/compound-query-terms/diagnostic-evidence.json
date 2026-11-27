@@ -1,0 +1,29 @@
+{
+  "kind": "isolated diagnostic only; final acceptance remains blocked",
+  "base": "b48db3049e34558dcd76aeeca7901a9d6ebcee9e",
+  "helper_commit": "12ac292b6f09ea1c8ac66486e836350b5b8e509c",
+  "helper_sha256": "16fe91dbd2a8b5d5ad3133eef410110acbc617274007797f26ffd1bf0b55bdd7",
+  "sha256": {
+    "src/search/understand.py": "fbde846c756b5e60e1a127b9e721367d3fe851107d5e1703cafa5a8c0d49e043",
+    "tests/test_compound_query_terms.py": "73c8ba1840549a94b79b78d82ef04a4c0aff9bf066d4a70d3384569d71aeb622",
+    "docs/compound-query-terms/diagnostic.py": "afa1761571bed06d1df93e27254b36144e10b0933f375a5416721854a02fb74a",
+    "docs/compound-query-terms/baseline.txt": "477116821b9704a84c13f01630da8607ea3d9176a4d13fe24967470a1d2b516c",
+    "docs/compound-query-terms/diagnostic-first.txt": "da95cdd9db8800ce61b8dfdf87bd9ad44a289397f22aef34b0c70b8624575084",
+    "docs/compound-query-terms/diagnostic-final.txt": "588c85d9ae7bcbc665886d8d92dcbc1d407656bff1dff794075b9f46afad163e"
+  },
+  "baseline": {
+    "failed": 29,
+    "passed": 23,
+    "seconds": 7.04
+  },
+  "first_diagnostic": {
+    "passed": 52,
+    "seconds": 0.49
+  },
+  "final_diagnostic": {
+    "passed": 62,
+    "seconds": 0.59
+  },
+  "a3": "not verified; heavy capture not admitted",
+  "full_project_check": "not run; not admitted"
+}

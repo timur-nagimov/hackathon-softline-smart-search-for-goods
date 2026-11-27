@@ -201,3 +201,32 @@ def test_a2_layout_keeps_raw_compound_requirement(catalog, tmp_path):
     assert parsed.constraints == {"duration_months": 18}
     assert parsed.entities[0]["product_key"] == "synthetic:source"
     assert "layout" in parsed.mechanisms
+
+
+@pytest.mark.parametrize("term,months", [
+    ("на 0.5 года и 6 месяцев", 12),
+    ("на 1 год и 2024 месяцев", 2036),
+    ("на 1.5e- 1 2027 года и 6 месяцев", None),
+    ("на ½ года и 6 месяцев", None),
+    ("на 1 год или 2.75 месяцев", None),
+])
+@pytest.mark.parametrize("order", ["before", "after"])
+def test_a2_unicode_offset_changes_and_numeric_suffixes(tmp_path, term, months, order):
+    # NFKC expands the ligature, casefold expands dotted I; helper spans refer
+    # to the raw text and must be applied before either transformation.
+    name = "İris ﬂux"
+    product = Product("synthetic:unicode", name)
+    identity = f"{name} CSP03.009.07 2024 для 17 пользователей и 9 устройств"
+    query = f"{identity} {term}" if order == "after" else f"{term} {identity}"
+    expected = {"version": "03.009.07", "year": 2024, "users": 17, "devices": 9}
+    if months is not None:
+        expected["duration_months"] = months
+    parsed = understand(query, [product], tmp_path)
+    assert parsed.constraints == expected
+    assert parsed.entities[0]["product_key"] == product.product_key
+    with TestClient(create_app(
+        products=[product], knowledge_dir=tmp_path, baseline_dir=tmp_path / "baseline",
+    )) as api:
+        response = api.get("/search", params={"q": query})
+    assert response.status_code == 200
+    assert response.json()["understanding"]["constraints"] == expected

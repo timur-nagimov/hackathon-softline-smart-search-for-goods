@@ -1,0 +1,89 @@
+{
+  "record_type": "Read-only recovery pins; no new test execution or current-main quality claim",
+  "host": "nagimov-timur-x",
+  "cwd": "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1392-e2-a2",
+  "runtime": {
+    "python": "3.15.0",
+    "uv": "0.13.8",
+    "ruff": "0.17.6"
+  },
+  "original_test_commit": "84b768a668e464911f443a8d882a59c4475c5c8e",
+  "original_evidence_commit": "838b6f3e2b3feef015ef7922c7471c2a74651f12",
+  "merged_main": "b48db3049e34558dcd76aeeca7901a9d6ebcee9e",
+  "integrated_head": "567881371f2b9ffa77a84f623ff5af00f9347810",
+  "original_owned_files_equal": true,
+  "pins": {
+    "data/effect-currency-check/guard.py": {
+      "bytes": 4843,
+      "sha256": "73ae787e3d5e50d69c0bd89bd8c3e16f367cd6befb41d70664ed6129928bd8b1"
+    },
+    "docs/qa/effect_currency_populations/README.md": {
+      "bytes": 5797,
+      "sha256": "81a8e0c941336ed8d9a055100b07371998ef43dfeeac00ea02b0c460875e9b6e"
+    },
+    "docs/qa/effect_currency_populations/actual.json": {
+      "bytes": 2774,
+      "sha256": "40b51af8241e9d8548061cf86cde8d63c8dd820ea2aa451f34eb3b73a982852e"
+    },
+    "docs/qa/effect_currency_populations/expected.json": {
+      "bytes": 1226,
+      "sha256": "6db28bf5e3f1ec10ed83df78388f3209d12ed20ceb7d4cb1ee4f0d69aecee97c",
+      "matches_original_source_pin": true
+    },
+    "docs/qa/effect_currency_populations/source-hashes.json": {
+      "bytes": 1153,
+      "sha256": "45b61356c433731ad5cc7f8fffc99bc0b7efd818a94c9dfe997933354209d82c"
+    },
+    "docs/qa/effect_currency_populations/synthetic.xml": {
+      "bytes": 2743,
+      "sha256": "cd3132a2bfbfeab89a36ceb121b59680b65fd097221a0440317a46903de3ee92",
+      "matches_original_source_pin": true
+    },
+    "pyproject.toml": {
+      "bytes": 735,
+      "sha256": "fcbcbe040a5597e9e1fc2699453f9a587463ac8b1ba7ef98da77d26fcac148aa"
+    },
+    "scripts/check.sh": {
+      "bytes": 301,
+      "sha256": "be3d1ba0ceb24880e5ac4edcb69d23d1f4e6707df0a03e1747dc08d46577091d"
+    },
+    "src/search/build.py": {
+      "bytes": 8777,
+      "sha256": "64b7c07e866113ccb51f17c0da477d183f102c66d883415017e4168a54d84eda",
+      "matches_original_source_pin": false
+    },
+    "src/search/catalogue_prices.py": {
+      "bytes": 3884,
+      "sha256": "cfd3aca8ebe98b4d106b0b0960d5d95b75549426b472fcb82f7c6b5ec167a46c",
+      "matches_original_source_pin": true
+    },
+    "src/search/effect.py": {
+      "bytes": 9785,
+      "sha256": "f48db27c764cac60f069e60d485e11fb35afdcf5df4257bf2d207bfc98cf64d1",
+      "matches_original_source_pin": true
+    },
+    "src/search/feed.py": {
+      "bytes": 7355,
+      "sha256": "de72c5943b6f0ac9aa0c24208694dbb3970e20ab4f262526fad9683be902ef05",
+      "matches_original_source_pin": true
+    },
+    "src/search/models.py": {
+      "bytes": 2878,
+      "sha256": "c3723d587994b8188c6610137556f6d9ca17d0dfd57b8bd32f418af487d962db",
+      "matches_original_source_pin": true
+    },
+    "src/search/monetary_json.py": {
+      "bytes": 2523,
+      "sha256": "7f5fa9160d45aa13fef2da9dd649e0c60c75598c46df49f23e77afe652d28cc1"
+    },
+    "tests/test_effect_currency_populations.py": {
+      "bytes": 7285,
+      "sha256": "35f004e690508e195306f6ecf9de774578839a757f10839cac252ac261e43285",
+      "matches_original_source_pin": true
+    },
+    "uv.lock": {
+      "bytes": 137155,
+      "sha256": "586800279ba9475ea1276fdac4a231f1fcac5dffeb5718dc7ec0886235257ead"
+    }
+  }
+}

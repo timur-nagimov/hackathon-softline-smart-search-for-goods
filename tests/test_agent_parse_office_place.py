@@ -78,3 +78,25 @@ def test_provider_error_uses_security_fallback(products):
     actual, meta = parse_task(query, products, provider=FailedProvider())
     assert actual == expected
     assert meta["error"] == "LLMError: offline failure"
+
+
+@pytest.mark.parametrize(("query", "kind", "category", "category_ids"), [
+    ("нужен защищённый сервер для офиса", "hardware", "сервер", {"86563", "87268"}),
+    ("резервное копирование для защиты офиса", "software", "backup", {"1033"}),
+    ("защищённый ноутбук для офиса", "hardware", "ноутбук", {"70824"}),
+])
+def test_security_words_preserve_requested_category(products, query, kind, category, category_ids):
+    record, _ = parse_task(query, products, provider=None)
+    assert record.kind == kind
+    assert record.category == category
+    assert record.search_queries == [query]
+
+    result = agent_search(query, products, provider=None, deterministic=True)
+    assert result.trace.understood.to_dict() == record.to_dict()
+    assert result.trace.llm_calls == 0
+    assert len(result.cards) == 4
+    by_key = {product.product_key: product for product in products}
+    assert all(category_ids.intersection(by_key[card.product_key].category_ids)
+               for card in result.cards)
+    if category == "сервер":
+        assert all(by_key[card.product_key].raw_fields["complete_server"] for card in result.cards)

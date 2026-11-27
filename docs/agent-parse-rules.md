@@ -60,7 +60,10 @@ The rules fallback distinguishes `для офиса`, `в офисе` and inflec
 from a request for office software. A place alone no longer selects `офисный пакет`.
 Protection words (`защита`, `защитить`, `защищать`, `антивирус`, `безопасность`) select
 `антивирус` when the otherwise recognized category is office software or the office is a
-place. Existing named products/vendors and unavailable product identities retain priority.
+place, unless another non-office category is already recognized. Explicit server,
+notebook and backup requests retain their category, product type and retrieval text even
+when protection words describe their purpose. Existing named products/vendors and
+unavailable product identities retain priority.
 An explicit suite phrase (`офисный пакет`, `офисные программы`, `Microsoft Office`,
 `ворд и эксель`) selects office software; bare `офис` keeps its existing suite meaning.
 These rules require a nonempty catalogue, preserving the empty-catalogue behavior.

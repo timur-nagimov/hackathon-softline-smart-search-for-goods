@@ -656,7 +656,11 @@ def _rules_record(
         )
         if _OFFICE_SUITE.search(positive) and not qualified_missing:
             semantic = "office-suites"
-        elif _SECURITY.search(positive) and (
+        elif _SECURITY.search(positive) and not any(
+            e["kind"] == "category"
+            and e.get("semantic_category") not in {"office-suites", "antivirus"}
+            for e in entities
+        ) and (
             _OFFICE_PLACE.search(positive)
             or any(e.get("semantic_category") == "office-suites" for e in entities)
         ):

@@ -4,6 +4,9 @@ import asyncio
 import hashlib
 import json
 import socket
+import subprocess
+import sys
+import textwrap
 import threading
 import time
 import traceback
@@ -57,6 +60,7 @@ def gateway():
             payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             state["requests"].append((self.path, self.headers["Authorization"], payload))
             mode = state["mode"]
+            time.sleep(state.get("response_delay", 0))
             if mode == "delay":
                 time.sleep(5)
             if mode == "fallback" and payload["response_format"]["type"] == "json_schema":
@@ -325,6 +329,7 @@ def test_repeated_dns_timeouts_have_bounded_workers_and_recover(monkeypatch, gat
             rendered = "".join(traceback.format_exception(caught.value))
             assert SECRET not in rendered and REQUEST["user"] not in rendered
         assert 1 <= len(workers) <= 4
+        assert all(worker.daemon for worker in workers)
         assert len(set(threading.enumerate()) - baseline) <= 4
         assert list(tmp_path.iterdir()) == []
     finally:
@@ -333,6 +338,45 @@ def test_repeated_dns_timeouts_have_bounded_workers_and_recover(monkeypatch, gat
             worker.join(timeout=1)
     monkeypatch.setattr(socket, "getaddrinfo", original)
     assert live(gateway).complete_json(**REQUEST, timeout_s=1).data == task_data()
+
+
+def test_stalled_dns_does_not_delay_process_exit():
+    code = textwrap.dedent('''
+        import socket
+        import time
+        from search.agent.contracts import LLMError
+        from search.agent.llm import OpenAICompatibleProvider
+
+        def stalled(*args, **kwargs):
+            time.sleep(3)
+            raise OSError("synthetic resolver failure")
+
+        socket.getaddrinfo = stalled
+        provider = OpenAICompatibleProvider("http://synthetic.invalid/v1", "test", "test-key")
+        started = time.monotonic()
+        try:
+            provider.complete_json(system="", user="", schema={}, timeout_s=0.5)
+        except LLMError:
+            assert time.monotonic() - started < 1
+        else:
+            raise AssertionError("expected a timeout")
+        print("bounded timeout and exit")
+    ''')
+    result = subprocess.run(
+        [sys.executable, "-c", code], capture_output=True, text=True, timeout=2, check=True
+    )
+    assert result.stdout.strip() == "bounded timeout and exit"
+    assert result.stderr == ""
+
+
+@pytest.mark.parametrize("configured,caller", [(3, 0.5), (0.5, 2)])
+def test_format_negotiation_shares_the_deadline(gateway, configured, caller):
+    gateway.update(mode="fallback", response_delay=0.3)
+    started = time.monotonic()
+    with pytest.raises(LLMError, match="timed out"):
+        live(gateway, timeout_s=configured).complete_json(**REQUEST, timeout_s=caller)
+    assert time.monotonic() - started < 0.9
+    assert len(gateway["requests"]) == 2
 
 
 @pytest.mark.parametrize("usage", ["absent", None, {"total_tokens": 17}, {"completion_tokens": 9}])
@@ -377,7 +421,9 @@ def test_fence_does_not_relax_json_or_schema(gateway, content):
         live(gateway).complete_json(**REQUEST, timeout_s=1)
 
 
-@pytest.mark.parametrize("usage", [[], "invalid", 0, {"prompt_tokens": None}, {"completion_tokens": True}])
+@pytest.mark.parametrize(
+    "usage", [[], "invalid", 0, {"prompt_tokens": None}, {"completion_tokens": True}]
+)
 def test_invalid_usage_stays_invalid(gateway, usage):
     body = envelope()
     body["usage"] = usage

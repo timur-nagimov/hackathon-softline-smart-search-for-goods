@@ -12,8 +12,8 @@ On that merged tree, `bash scripts/check.sh` completes successfully:
 **Ruff PASS; 7,599 tests passed; three existing Starlette warnings; exit 0;
 564.41 seconds (9 minutes 24 seconds).** The local log is
 `data/krome-exclusion-check/resumed-project-check.log`. This is a completed local
-run, distinct from the two earlier incomplete hub checks and the pending new
-hub check. No further local full run is needed for this documentation-only note.
+run, distinct from the incomplete hub checks below. No further local full run
+is needed for this documentation-only note.
 
 The focused command also passes **990 tests**, one existing warning, in
 78.12 seconds:
@@ -54,6 +54,14 @@ The whole task diff was reviewed against the amended contract; every changed
 path is owned, rank retains only its inherited five-line router integration,
 and `git diff --check` passes. No shared wiring line or check-infrastructure
 edit was introduced by this task.
+
+Submission `S-1506` was refused in message #6177 solely for the 600-second hub
+timeout, at approximately 89%, with no assertion failure reported. The runner
+automatically merged newer main as `f5deda3`; the completed local 7,599-test run
+above predates that merge and is not claimed as a full check of that newer tree.
+The lead was asked for the applicable retry-or-block decision in message #6178,
+given the two historical refusals and the explicitly authorized T-1530 resume.
+No check infrastructure or assertion changes were made in response.
 
 ## Initial integration history
 

@@ -58,6 +58,8 @@ def test_a2_public_recordings_and_full_catalogue_report(manifest):
     assert manifest["recorded_at"][:10] in report
     for row in manifest["queries"]:
         assert row["query"] in report
+        for card in row["result"]["cards"][:4]:
+            assert card["title"] in report
     for path in PITCH.rglob("*.json"):
         text = path.read_text()
         assert "Bearer " not in text

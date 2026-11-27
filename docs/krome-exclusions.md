@@ -61,9 +61,32 @@ regressions now reproduce this for `Бэк` and `Бэкэ`, through `suggest()` 
 prior groups are preserved as an independent oracle, without claiming that those
 old fallback products establish backup relevance.
 
-Final validation and resubmission require the coordinated suggestion repair and
-T-1419 comparison update, followed by a main merge and canonical check. The
-canonical result above is a completed failing run, not a passing gate.
+The canonical result above is a completed failing run, not a passing gate.
+
+### Effective-prefix suggestion repair
+
+T-1419 merged its exact `«Ма`/`Ма`/`ма` allowance into the frozen comparison,
+and the lead then assigned `src/search/suggest.py` to this task. After merging
+main `8b98a9c`, `suggest()` measures both existing category-scoping thresholds
+(`>= 3` characters) on the shorter of the compact input and the compact prefix
+that actually matched after a layout or transliteration fix. A layout fix that
+compacts to one letter, such as `Бэк` to `r`, therefore no longer narrows
+completions to the router scope. A lengthening transliteration (`ш` to `sh`)
+cannot make a short input scope. Category prefixes of three or
+more matched letters scope as before, whether typed directly (`серв`, `роутер`)
+or through a layout fix (`hjenth` to `роутер`).
+
+The four `Бэк`/`Бэкэ` regressions and ten router/layout controls pass. The
+snapshot audit (`snapshot-control.py`) re-ran all 2,395 protected inputs: only
+`«Ма`, `Ма` and `ма` differ, each only by the permitted append-only
+`маршрутизатор`, `маршрутизаторов` and TP-Link 84937 records. A separate
+differential (`effective-prefix-differential.py`) loads the unpatched merged
+`suggest.py` as a second module and compares every group, including categories,
+for all 5,464 fixture inputs plus ten extra layout and category inputs. Only
+`Бэк` and `Бэкэ` change, back to their prior completions; they also regain the
+backup-software category. `short-input-sweep.py` compares every one- and
+two-letter Cyrillic and Latin input (3,540) across the unpatched, bounded and
+unbounded matched-length versions. All three return identical output.
 
 ## Resumed integration after T-1530
 

@@ -178,7 +178,10 @@ SKUs too (`regress-t1515-observations.json`, 9 screens): product line-ups unchan
 AnyDesk now defaults to its base licence, while KSOS keeps a Cross-grade, Сканер-ВС
 moves to an upgrade and TeamViewer to the ServiceCamp add-on (new DEFECT). The check
 on this last merge passed: Ruff clean, **9337 passed**, 3 upstream deprecation
-warnings, 473.25 s, exit 0 (`check-a4-t1515.log`).
+warnings, 473.25 s, exit 0 (`check-a4-t1515.log`). Main then merged T-1628 (13654d2:
+tests/ and docs/check-performance.md only, no served code); the check on that merge
+passed: Ruff clean, **9339 passed**, 3 upstream deprecation warnings, 488.67 s, exit 0
+(`check-a4-t1628.log`).
 
 New uncovered defects on 4a01052–ec8a5a7 (details and steps in `docs/STATUS.md`): buyer
 eligibility (still), cross-grade/upgrade default SKUs, suggestions missing in-name words and a false layout fix for

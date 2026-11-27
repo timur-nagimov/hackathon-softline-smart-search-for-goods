@@ -1,8 +1,8 @@
 # Requirement evidence ledger
 
 Demo check **T-1622**, 2026-11-27. Started from clean main **49c03e6** and merged
-origin/main before validation. Final checked main revision: **ec8a5a7** (branch merge
-ea63c90); complete walk on **4a01052** (branch merge 53fdcf6). Normative scope:
+origin/main before validation. Final checked main revision: **13654d2** (T-1628, tests
+and docs only, on top of ec8a5a7); complete walk on **4a01052** (branch merge 53fdcf6). Normative scope:
 [SPEC §§0–7](../SPEC.md); appended source research is reference material.
 Between 4a01052 and e1a6b24 only agent modules, `web/agent/` and the new
 `scripts/record_agent_demo.py` changed (T-1458, T-1468, T-1545, T-1640, T-1646); the
@@ -17,8 +17,8 @@ feed, rebuilt the full index, walked **every screen again** (E17), probed new in
 over HTTP and regenerated evaluation, analytics, business report and benchmark (E18).
 Rows below cite E17/E18 where the final revision changed or confirmed them. Earlier
 E2–E16 measurements keep their own revisions; none is relabelled as a later run.
-S-1568 and S-1577 were refused only because the hub's check timed out (T-1628 owns
-check duration); no assertion failed. E19 is the canonical check of this final merge.
+S-1568 and S-1577 were refused only because the hub's check timed out (T-1628, now
+merged, shortens the check); no assertion failed. E19 is the canonical check of this final merge.
 
 **working** means observed within the stated scope; **broken** means observed behavior
 contradicts the requirement; **missing** means unavailable through the product (including
@@ -53,7 +53,7 @@ All current artifacts below are under [this audit](qa/2026-11-27-1326/README.md)
 | E16 | [Timeout-retry focused checks](qa/2026-11-27-1326/check-retry-focused.log), [actual retry demo walk](qa/2026-11-27-1326/retry-observations.json) and retry-*.jpg cover main 7f5f435. Long tokens wrap and long paste preserves the existing prefix/suffix. 234 focused tests pass; 36 screens have no overflow or page exceptions. The [retry task board](qa/2026-11-27-1326/task-board-retry.txt) has no eligibility owner. |
 | E17 | Final main 4a01052. [Fetch](qa/2026-11-27-1326/final-fetch.log): SHA 27eaec9e…cb148 matches docs/data-handoff.md. [Build](qa/2026-11-27-1326/final-build-full.log): 12,538 products/136,040 SKUs, 38.261s, peak RSS 1.616GB. [Complete real full walk](qa/2026-11-27-1326/final-observations.json): 145 screens (final-*.jpg), 113 flows, every earlier query plus new exclusion, router, year, platform and buyer probes. No page exceptions or horizontal overflow; server reaped and port refused. [Flow diff against E3](qa/2026-11-27-1326/final-vs-full-flows.txt). [HTTP projections](qa/2026-11-27-1326/final-probes.json) for task-intent responses the walk cannot parse, plus 17 suggestion prefixes. [Defect screens](qa/2026-11-27-1326/defects-observations.json) (defects-*.jpg). |
 | E18 | [Final report run](qa/2026-11-27-1326/final_reports.sh) on 4a01052: [evaluation](qa/2026-11-27-1326/final-full-metrics.md) ([JSON](qa/2026-11-27-1326/final-full-metrics.json)), [analytics](qa/2026-11-27-1326/final-analytics-full.html), [mock-event analytics](qa/2026-11-27-1326/final-analytics-full-events.html), [business report](qa/2026-11-27-1326/final-business/business_agents.html), [warm benchmark](qa/2026-11-27-1326/final-full-bench.json); missing events/bad index exit 2 without HTML. [20 report screens](qa/2026-11-27-1326/final-report-observations.json) (final-report-*.jpg), no page errors/overflow. Host load average was 20–31 during measurement; latencies are loaded shared-runner values. |
-| E19 | [Canonical check](qa/2026-11-27-1326/check-a4.log) of this branch with main e1a6b24 merged: Ruff clean, 9245 passed, 3 upstream deprecation warnings, 576.92s, exit 0. [Recheck after T-1462](qa/2026-11-27-1326/check-a4-final.log) with main f92f109 merged (HEAD 75c995f): Ruff clean, 9279 passed, 3 upstream deprecation warnings, 585.19s, exit 0. [Last check after T-1515](qa/2026-11-27-1326/check-a4-t1515.log) with main ec8a5a7 merged (HEAD 1ba9774): Ruff clean, 9337 passed, 3 upstream deprecation warnings, 473.25s, exit 0. |
+| E19 | [Canonical check](qa/2026-11-27-1326/check-a4.log) of this branch with main e1a6b24 merged: Ruff clean, 9245 passed, 3 upstream deprecation warnings, 576.92s, exit 0. [Recheck after T-1462](qa/2026-11-27-1326/check-a4-final.log) with main f92f109 merged (HEAD 75c995f): Ruff clean, 9279 passed, 3 upstream deprecation warnings, 585.19s, exit 0. [Last check after T-1515](qa/2026-11-27-1326/check-a4-t1515.log) with main ec8a5a7 merged (HEAD 1ba9774): Ruff clean, 9337 passed, 3 upstream deprecation warnings, 473.25s, exit 0. [Check with T-1628 merged](qa/2026-11-27-1326/check-a4-t1628.log) (main 13654d2; only tests/ and docs/check-performance.md changed): Ruff clean, 9339 passed, 3 upstream deprecation warnings, 488.67s, exit 0. |
 | E20 | Main e1a6b24. [Served routes through scripts/demo.sh](qa/2026-11-27-1326/agent-merge-observations.json) (agent-merge-*.jpg): the landing link «Агентский подбор» and every /agent, /agent/profiles, /agent/search, /agent/business route return 404 (T-1638 owns the one mounting line); [smoke](qa/2026-11-27-1326/smoke-a4.log) passes. [Replay CLI](qa/2026-11-27-1326/agent-cli.log): dry-run works, replay without recordings exits 1 with a Russian list of unrecorded queries (recordings T-1647), empty/missing query files and bad modes fail clearly. [Agent page preview](qa/2026-11-27-1326/preview-agent-observations.json) (preview-agent-*.jpg, QA-only mount identical to tests/test_agent_routes.py, no key): 19 screens, no page errors or overflow; 3 profiles change the «антивирус» results; task mode asks ≤2 questions with options and answers refine the cards; trace shows fast path, rounds, LLM calls, tokens, cost, cache, latency, tools and rejections; economics panel aggregates. Not the product's entry point until T-1638. |
 | E21 | Main f92f109 (T-1462). [Regression replay](qa/2026-11-27-1326/regress-observations.json) through scripts/demo.sh: 100 walked smart-mode queries; of the 97 whose top four E17 recorded (task-intent pages record none), all are identical except «макс патрол epp», now MaxPatrol Endpoint Protection Platform first (regress-01.jpg). No page errors; server reaped. [Re-probe of every DEFECT query and suggestion prefix](qa/2026-11-27-1326/t1462-probes.json) on the same merge: all DEFECT lines below still reproduce. Main ec8a5a7 (T-1515): [replay with selected SKUs](qa/2026-11-27-1326/regress-t1515-observations.json) (regress-t1515-*.jpg): product line-ups unchanged; default SKU changed for AnyDesk (100-device add-on 494431 → «лицензия на 1 год, Solo» 402265), Сканер-ВС (extra-IP add-on 519523 → upgrade 487069), TeamViewer (Salesforce Add-on 272982 → ServiceCamp 272983) and Windows 10 Enterprise (buy-out fee → 1-month E3/E5). Kaspersky Small Office Security still defaults to Cross-grade 503646. |
 
@@ -223,7 +223,7 @@ suffix qualifiers T-1655; licence evidence T-1350/T-1357/T-1397/T-1408/T-1415/T-
 exclusions in upsell and readable UI T-1233 and source binding T-1253; raw card
 labels T-1583; event logging T-1221; baseline T-1595/T-1398; catalogue label
 T-1291; suggestions T-1564/T-1600; category selection T-1620;
-challenge intent T-1626; check duration T-1628; Office
+challenge intent T-1626; Office
 year alternatives T-1237; final reports/pitch T-1155/T-1156/T-1157; agent router
 mounting T-1638, evaluation T-1459, pitch recordings T-1647, business page wording
 T-1660, «защита для офиса» T-1641, fallback intents T-1580.

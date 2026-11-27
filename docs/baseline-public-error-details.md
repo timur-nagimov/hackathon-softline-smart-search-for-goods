@@ -123,3 +123,69 @@ The contract prohibits an automatic retry after a guard stop. Lead scheduling
 amendment 4487 also holds native publication until explicit release. This task
 therefore requires a lead resource/recovery decision before further heavy work
 or submission; it does not weaken tests or change unrelated archive code.
+
+## Fresh admitted canonical after T-1427: passed
+
+Lead admission 4616 authorized one author check after the authoritative main
+`b48db304` pass. Attempt e2-a4 recovered clean integrated revision
+`ecd083098983dc7d4ca705648eeb36970c9b068e`, containing T-1427, and reviewed
+the whole owned diff. All five owned files matched the previous implementation
+and report hashes. The existing Python 3.14.7 environment was usable; 31 installed
+locked package versions matched (Windows-only colorama was absent). No install,
+focused repeat, environment/configuration change or source/test edit occurred.
+
+The checkout was
+`/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1367-e2-a4`
+on actual R1002, `10.211.59.139-vpn.dhcp.yndx.net`. Historical ignored logs and
+the independent oracle staging were unavailable in this fresh checkout. Their
+committed historical report above is preserved; those bytes were not recreated
+and their recovery is not claimed. A fresh 4,842-byte guard was extracted exactly
+from the committed `docs/evidence-verifier-peak-memory.md` appendix, with SHA-256
+`2485ada3ab865a9f6803cf28e75bb925b8b1cfe1b90ed6ecc906fd07fad80ded`.
+
+Fresh numeric process preflight at `2026-11-27T02:05:53.963604Z` found no heavy
+job and 690,274,304 bytes in the PID-deduplicated physical runner 27403 tree.
+The guard repeated preflight at `02:06:03.729334Z`: no heavy job and
+764,313,600 bytes, below the exact 2,000,000,000-byte idle limit. Session was
+29419, guard PID 99122, check PID/process group 99127, uv 99133 and pytest 99134.
+
+The single unfiltered `bash scripts/check.sh` ran from
+`2026-11-27T02:06:03.729763Z` to `02:15:46.076538Z` and exited **0**;
+the guard also exited **0**. Ruff passed and **all 5,286 tests passed**, including
+all 17 owned regressions, in 570.21 seconds (external wall 582.3461293750443
+seconds). One upstream Starlette/httpx deprecation warning was reported.
+The formerly failing gzip portability phase and the verifier memory tests passed.
+
+Across 1,063 snapshots, sampled job RSS peaked at **5,644,140,544 bytes** and
+the PID-deduplicated runner/job union at **6,320,701,440 bytes**, below the exact
+7,000,000,000/8,000,000,000-byte guard thresholds. Configured polling was
+0.5 seconds. The 1,062 actual gaps were minimum 0.5332365420181304, median
+0.5446419790387154, nearest-rank p95 0.5492236251011491, p99
+0.5909002090338618 and maximum **2.808178958017379 seconds**; **one gap exceeded
+one second**. This scheduling/monitoring deviation is retained: these are sampled
+maxima, not continuous memory bounds. No threshold stop or automatic retry occurred.
+
+All **1,636 tracked file hashes and HEAD matched** before and after the run,
+and were independently rechecked before this documentation-only update.
+The guard's terminal cleanup was empty. An independent full numeric process
+snapshot at `2026-11-27T02:16:07.894032Z` found no sampled job PID, guard PID
+99122 or member of check process group 99127 remaining.
+
+Fresh ignored artifacts are under
+`data/baseline-public-error-check/a4-preparation/author-canonical/`:
+
+| Record | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `check.log` | 16879 | `6faae2cc12c7ebe335af9ace259b20c50d3db88ca2d91ed42358905a8eecab51` |
+| `memory.jsonl` | 252909 | `ca3fefbe78d9429d70c227f30f19ec745ad887c804b2a4829853c3beb80f2305` |
+| `preflight.json` | 1587 | `3dcc111790b75826bfdd9a7bb923a7ea7dbdabd55bc81c4186299a75ab610bb9` |
+| `result.json` | 27549 | `d4aefc4e3a71937a1c28a0595d3eddeab8619f67506d266a9b84345a76ee45e8` |
+| `frozen-before.json` / `frozen-after.json` | 204740 each | `37194a8a860e413a7d7af9a2134c310351b847658b658b7d5a1f1d4c51b37175` |
+| `gap-summary.json` | 187 | `9cec0638fb29a39a5d1c09ea1aafdc34e876b3682735644b08c3af08dbdc6836` |
+| `cleanup.json` | 1846 | `7649ef0cdf692842f8e9c61f2a50cc8242c7f2b25b709aa8278a5a69a838eb02` |
+| `cleanup-independent.json` | 1868 | `4d3c59694260eca42dc41dfb006391df42b6ccb2d4f5542fc7fd7fc370dca1d9` |
+
+A1 and A2 now also have the successful full-suite evidence above. Publication
+remains explicitly held by the contract: actual Claude T-1429 review, new native
+admission and this task's actual other-vendor review remain external gates.
+Author validation does not authorize submission or acceptance.

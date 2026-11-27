@@ -101,8 +101,9 @@ def test_a2_synthetic_direct_and_http_exact_amount_and_unchanged_response(
     direct = suggest(query, products, knowledge_dir=tmp_path)
     assert list(direct) == ["queries", "categories", "products"]
     assert [c["product_key"] for c in direct["products"]] == [p.product_key for p in products]
+    # The unavailable second SKU still gives this family a known price for category counts.
     assert direct["categories"] == [
-        {"category_id": "synthetic:category", "name": "Synthetic category"}
+        {"category_id": "synthetic:category", "name": "Synthetic category", "count": 1}
     ]
     assert [c["query"] for c in direct["queries"]] == [p.name for p in products]
     for card, product in zip(direct["products"], products, strict=True):

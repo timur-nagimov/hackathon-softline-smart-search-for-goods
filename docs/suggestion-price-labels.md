@@ -107,8 +107,41 @@ host snapshot are under `data/suggestion-price-labels-check/canonical/`;
 | Both `frozen-*.json` | `6c8124b1b353904a47367c4e22ceb0804ebd1ce84c2d0a878bff3e8a0ad54bf9` |
 | `cleanup-independent.json` | `5bdc4b8d75fdf4e45ce07a999d9f96909a8b4b9a27facf4e129beb3213c9f2c0` |
 
-No focused check was repeated, and no full-feed, DEV, benchmark, native validation
-or publication run was performed. The updated contract permits this documentation
-update after author success, then requires a publication hold for actual Claude
-T1429/account review, this task's actual other-vendor review, and new native
-placement. Author success does not authorize `submit` or automatic main checks.
+No focused check was repeated during that attempt, and no full-feed, DEV,
+benchmark, native validation or publication run was performed. That attempt
+ended with a publication hold, subsequently lifted by standing rule 5424 and
+lead message 5455. The current task contract requires main integration, the
+full check and submission without those historical gates.
+
+## Current main integration
+
+Attempt a3 merged `origin/main` `7b2068d87279b31fffec7fc2d4444ae3842bc9c3`
+cleanly at `c5dfa249e65dc1ba85bc55edc690d7b5fe559321`. The updated committed
+lock was installed with `bash scripts/install.sh`, adding pytest-xdist/execnet.
+The full `bash scripts/check.sh` passed Ruff but exited 1 with 12 failures,
+8,288 passes and three existing deprecation warnings in 528.52 s. Log:
+`data/suggestion-price-labels-check/attempt-a3/check.log`, SHA-256
+`5c506afb557107ea9ec17345626db3ff2dc2d9ff0ca8d7fbf77f44f55290a53f`.
+
+Ten synthetic cases expected the earlier category shape; their strict expected
+mapping now includes main's documented `count: 1`. Even the unknown selected
+price controls have a second, unavailable, positive-price variant; category
+counts include that family regardless of availability. All original price,
+shape, order and nonmutation assertions remain.
+
+The pre-leaf frozen comparison also rejected the required exact labels: for
+query `(I`, numeric `2338810` had frozen label `2.33881e+06 ₽`, while the fix
+returns `2338810 ₽`. A direct one-shot comparison confirmed all other product
+fields and the query group were identical. Lead message 6271 assigned
+`tests/test_suggest_category_ranking.py` to this task and authorized the updated
+comparison: all 2,395 retained query/product outputs still match every field
+except `price_label`; every current label is separately checked against
+`decimal_price_text` of its numeric price and the selected source currency,
+including the unknown-price wording. The frozen gzip snapshot is unchanged.
+
+The remaining full-run failure was the warm per-query p95 assertion in
+`tests/test_suggest_categories.py`. One isolated timing-only retry passed:
+180 measured calls, aggregate p95 3.057 ms, all per-query bounds passing.
+No timing test was changed. Scoped Ruff passed, and the two price/category
+regression files passed all 25 tests in 29.43 s (one existing warning).
+The lead authorized one full rerun after these integration corrections.

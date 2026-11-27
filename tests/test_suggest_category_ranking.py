@@ -11,6 +11,7 @@ import search.suggest as module
 from search.api import create_app
 from search.feed import parse_feed
 from search.models import Product, Variant
+from search.price_labels import decimal_price_text
 from search.suggest import suggest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -115,6 +116,11 @@ def pre_leaf_outputs():
 
 def test_a2_fixture_query_and_product_groups_match_pre_leaf_main(catalogue, pre_leaf_outputs):
     # Frozen baseline only: the current implementation and parser run for real.
+    def without_labels(cards):
+        return [{key: value for key, value in card.items() if key != "price_label"}
+                for card in cards]
+
+    products_by_key = {product.product_key: product for product in catalogue}
     queries = fixture_inputs(catalogue)
     assert len(queries) == 5464
     assert len(pre_leaf_outputs) == 2395
@@ -126,8 +132,26 @@ def test_a2_fixture_query_and_product_groups_match_pre_leaf_main(catalogue, pre_
         before = pre_leaf_outputs[query]
         protected += 1
         after = suggest(query, catalogue)
-        for group in ("queries", "products"):
-            assert after[group] == before[group], (query, group, before[group], after[group])
+        assert after["queries"] == before["queries"], (query, "queries", before, after)
+        # The snapshot predates exact price labels. Preserve every other field,
+        # including the numeric price and selected SKU URL, without rewriting it.
+        assert without_labels(after["products"]) == without_labels(before["products"]), (
+            query, "products", before["products"], after["products"]
+        )
+        for card in after["products"]:
+            if card["price"] is None:
+                expected_label = "Цена по запросу"
+            else:
+                product = products_by_key[card["product_key"]]
+                currencies = {
+                    variant.currency for variant in product.variants
+                    if variant.url == card["url"] and variant.price == card["price"]
+                }
+                assert len(currencies) == 1, (query, card, currencies)
+                currency = currencies.pop()
+                suffix = "₽" if currency in {"RUR", "RUB"} else currency
+                expected_label = f"{decimal_price_text(card['price'])} {suffix}"
+            assert card["price_label"] == expected_label, (query, card, expected_label)
     assert protected == 2395
 
 

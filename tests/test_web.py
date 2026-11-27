@@ -1,6 +1,7 @@
 """Serve the actual independently owned UI through its production API routes."""
 
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -105,7 +106,13 @@ def test_normal_demo_runs_real_asgi_app_and_forwards_options(monkeypatch, capsys
     assert calls == [("0.0.0.0", 8129)]
     output = capsys.readouterr().out
     assert "http://0.0.0.0:8129/" in output
-    assert "0–1 мин" in output and "4–5 мин" in output
+    timings = re.findall(
+        r"^\| (\d+:\d+–\d+:\d+) \|",
+        project_path("docs/pitch.md").read_text(encoding="utf-8"),
+        flags=re.MULTILINE,
+    )
+    assert f"Сценарий: {timings[0]} → {timings[-1]}" in output
+    assert "0–1 мин" not in output
 
 
 @pytest.mark.parametrize("port", ["-1", "0", "65536"])

@@ -5,6 +5,8 @@ SPEC.md is the source of truth: it says what to build. The originals it was made
 ## Stack
 
 Python 3, managed with uv (pyproject.toml); tests with pytest; ruff when configured.
+Node.js 18 or newer and an `openssl` CLI (OpenSSL 1.1.1+ or LibreSSL 3+) on PATH are required at check time:
+the web DOM tests execute `web/app.js` with Node.js, and the TLS test generates a throwaway certificate with openssl.
 
 ## Where things go
 
@@ -14,6 +16,21 @@ Python 3, managed with uv (pyproject.toml); tests with pytest; ruff when configu
 - `scripts/`: the three commands below. `docs/`: notes, and the spec's originals in `docs/spec/`.
 - `src/search/models.py` and `docs/architecture.md` fix shared data and feature contracts. Read
   them before implementing a feature; coordinate interface changes with the shared-files owner.
+- `src/search/agent/` holds the agent layer: parse, tools, verify, clarify, bundle, profiles,
+  loop, business, LLM provider and telemetry. The rules pipeline remains the fast path and fallback.
+  See [agent architecture](docs/agent-architecture.md) for module responsibilities; task `ownedPaths`
+  determine who may edit each module. `src/search/agent/contracts.py` fixes the shared task-record,
+  provider, tool, result and trace interfaces. Read it before implementing an agent module and
+  coordinate interface changes with its assigned owner.
+- Configure the LLM provider through `SEARCH_LLM_*` environment variables; credentials such as
+  `SEARCH_LLM_API_KEY` belong only in the environment, never in committed files or recordings.
+  See [LLM provider settings](docs/agent-llm.md) (T-1450) for exact supported settings.
+  Without a key, or on provider timeout/error, search falls back to rules and works offline (AC-13).
+  Tests use fake/replay providers without live keys or external network calls.
+- `knowledge/agent_replay/` holds LLM responses for deterministic offline tests and demos.
+  Commit only non-sensitive, deliberately authored demo/test recordings; never arbitrary customer
+  queries, credentials or tokens. Review the recorded requests and responses before committing.
+  Record explicitly during preparation, never during `scripts/check.sh`.
 - `search.project_path()` resolves default data, knowledge and web assets from the checkout,
   independently of cwd. `SEARCH_PROJECT_ROOT` can override that root for a deployed wheel.
 - Raw files and generated caches under `data/` are ignored; `data/eval/` remains versioned.
@@ -30,11 +47,15 @@ Python 3, managed with uv (pyproject.toml); tests with pytest; ruff when configu
 ## Commands
 
 - `bash scripts/install.sh`: installs the dependencies. The runner runs it before agents start.
+  It exits non-zero if Node.js or openssl is missing and does not install it.
 - `bash scripts/check.sh`: the linters and the tests. It must pass before you submit.
 - `bash scripts/demo.sh`: shows the product as a person would see it.
 
 Install uses the committed uv lock including dev tools. Check runs ruff and pytest offline
-without syncing; no tests collected is a failure. Demo forwards arguments (`--host`, `--port`,
+without syncing, with pytest-xdist bounded to three workers and the 40 slowest test phases reported.
+The two complete retained-archive checks share one worker to bound peak memory;
+no tests collected is a failure. Check forwards pytest arguments (use `-n 0` for serial debugging).
+Demo forwards arguments (`--host`, `--port`,
 `--smoke`); smoke prints the landing response once and exits without starting a server.
 
 ## Definition of done

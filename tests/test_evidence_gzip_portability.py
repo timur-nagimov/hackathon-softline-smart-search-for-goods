@@ -120,14 +120,86 @@ def test_rehashed_payloads_require_integrity_and_complete_delta(tiny_pair, mutat
         PACK["verify"](destination)
 
 
-def test_original_complete_pair_retains_exact_historical_hashes():
-    before, after = PACK["verify"](DIRECTORY)
+def test_streaming_digests_equal_materialized_encoding_and_archive():
+    # Several 64 KiB chunks, string tokens longer than one chunk, Unicode and
+    # nesting: streamed digests must equal hashes of encode() and compress().
+    long_text = "длинный ответ " * 6000
+    body = [
+        {"query": f"запрос-{i}", "note": long_text if i % 31 == 0 else "короткий",
+         "nested": [{"value": i, "flag": i % 2 == 0, "missing": None}] * 3}
+        for i in range(466)
+    ]
+    raw = PACK["encode"](body)
+    assert len(raw) > 20 * 64 * 1024
+    assert PACK["response_hashes"](body) == (PACK["sha"](raw), PACK["sha"](PACK["compress"](raw)))
+    changed = copy.deepcopy(body)
+    changed[465]["note"] = "изменённый"
+    assert PACK["response_hashes"](changed)[0] != PACK["sha"](raw)
+
+
+def test_original_complete_pair_retains_exact_historical_hashes(verified_review_pair):
+    before, after = verified_review_pair()
     assert len(before) == len(after) == 466
+    # Stream each complete body's canonical bytes into both digests instead of
+    # materializing and recompressing 1.3 GB. Encoding is a pure function of the
+    # objects, so a body whose members are the very same objects is digested once.
+    digests = {}
     for body in (before, after):
-        raw = PACK["encode"](body)
-        assert PACK["sha"](raw) == (
+        members = tuple(map(id, body))
+        if members not in digests:
+            digests[members] = PACK["response_hashes"](body)
+        raw_hash, archive_hash = digests[members]
+        assert raw_hash == (
             "d15303486c7c0363a7b37e5958988c57f816ab9a937854b14b45a3cc93c70f54"
         )
-        assert PACK["sha"](PACK["compress"](raw)) == (
+        assert archive_hash == (
             "c004c14ecbf3a7c6641f0323ff09998e80c9d8c7f7af7efa8386cc153d3ab6b1"
         )
+
+
+@pytest.mark.parametrize("padding", [0, 1024 * 1024 + 17])
+def test_exact_byte_cache_reuses_only_equal_complete_bytes(exact_byte_compressor, padding):
+    calls = []
+
+    def compress(raw):
+        calls.append(raw)
+        return PACK["compress"](raw)
+
+    cached = exact_byte_compressor(compress)
+    original = PACK["encode"]([{"aaa_padding": "x" * padding, "nested": {"value": "original"}}])
+    equal = bytes(bytearray(original))
+    assert equal is not original
+    compressed = cached(original)
+    assert cached(equal) == compressed
+    assert calls == [original]
+    # Same-length changed bytes must miss, irrespective of manifest/hash claims.
+    corrupt = original.replace(b"original", b"tampered")
+    assert len(corrupt) == len(original)
+    changed = cached(corrupt)
+    assert gzip.decompress(changed) == corrupt
+    assert changed != compressed
+    assert cached(original) == compressed
+    assert calls == [original, corrupt, original]
+    shorter = original[:-1]
+    assert gzip.decompress(cached(shorter)) == shorter
+    assert calls == [original, corrupt, original, shorter]
+
+
+def test_snapshot_consumer_mutation_cannot_poison_original_hash(response_snapshot):
+    before = [{"query": str(i), "nested": [{"note": "исходный"}]} for i in range(466)]
+    after = copy.deepcopy(before)
+    after[465]["nested"][0]["note"] = "изменённый"
+    expected = [PACK["sha"](PACK["encode"](body)) for body in (before, after)]
+    read = response_snapshot(before, after)
+    # Mutate both the producer and every level of a consumer's reconstructed pair.
+    before[0]["nested"][0]["note"] = "producer mutation"
+    left, right = read()
+    left[0]["nested"][0]["note"] = "consumer mutation"
+    right[465]["nested"].append({"extra": True})
+    left.pop()
+    right.clear()
+    fresh = read()
+    assert len(fresh[0]) == len(fresh[1]) == 466
+    assert [PACK["sha"](PACK["encode"](body)) for body in fresh] == expected
+    assert fresh[0][0]["nested"][0]["note"] == "исходный"
+    assert fresh[1][465]["nested"] == [{"note": "изменённый"}]

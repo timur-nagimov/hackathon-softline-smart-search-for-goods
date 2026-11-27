@@ -30,7 +30,7 @@ RESTRICTED = "restricted"
 # Sort rank of each status: an edition made for the named buyer, then usable, then restricted.
 ORDER = {PREFERRED: 0, ELIGIBLE: 1, RESTRICTED: 2}
 
-# Licence wording ("только для ...") and the buyer it was offered to.
+# Card-note wording: whom a licence is for, and who the buyer is.
 _LICENCE = {
     COMMERCIAL: "для коммерческих организаций",
     ACADEMIC: "для образовательных организаций",

@@ -53,8 +53,11 @@ assert len(rows) == 114
 for number in range(1, 20):
     assert any(row[0] == f"| AC-{number}" for row in rows)
 
+scope_base = subprocess.check_output(
+    ["git", "merge-base", "HEAD", "origin/main"], cwd=ROOT, text=True
+).strip()
 changed = subprocess.check_output(
-    ["git", "diff", "--name-only", "-z", "origin/main"], cwd=ROOT, text=True
+    ["git", "diff", "--name-only", "-z", scope_base], cwd=ROOT, text=True
 ).rstrip("\0").split("\0")
 untracked = subprocess.check_output(
     ["git", "ls-files", "--others", "--exclude-standard", "-z"], cwd=ROOT, text=True
@@ -70,6 +73,7 @@ result = {
     "ledger_rows": len(rows),
     "statuses": dict(Counter(row[1] for row in rows)),
     "allowed_paths_only": True,
+    "scope_base": scope_base,
     "changed_paths": len(changed),
     "feed": json.loads((HERE / "feed-verification.json").read_text()),
 }

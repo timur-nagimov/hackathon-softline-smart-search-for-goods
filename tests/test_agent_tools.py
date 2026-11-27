@@ -130,7 +130,12 @@ def test_missing_alias_file_and_false_url_do_not_invent_vendors(tmp_path):
 ])
 def test_kind_filter_and_limit(tools, kind, source_type):
     cards = tools.search_catalog("сервер", {"kind": kind}, limit=3)
-    assert len(cards) == min(3, sum(p.product_type == source_type for p in tools.products))
+    expected = search("сервер", [p for p in tools.products if p.product_type == source_type],
+                      limit=3)["results"]
+    assert [c["product_key"] for c in cards] == [
+        c["product_key"] for c in expected if c["relevant"]
+    ][:3]
+    assert all(c["relevant"] for c in cards)
     assert all(c["kind"] == kind for c in cards)
     assert all(tools.catalog[c["product_key"]].product_type == source_type for c in cards)
 
@@ -412,9 +417,8 @@ def test_filtered_retrieval_expands_only_as_needed(tools, monkeypatch):
     expected = [c for c in search("антивирус", tools.products, limit=len(tools.products))["results"]
                 if tools.vendor_matches(c["vendor"], "Dr.Web")][:3]
     assert [c["product_key"] for c in cards] == [c["product_key"] for c in expected]
-    assert limits[0] == 6
-    assert all(b == min(len(tools.products), a * 2)
-               for a, b in zip(limits, limits[1:], strict=False))
+    assert all(c["relevant"] for c in cards)
+    assert limits == [6]  # One bounded ranking pass; no expanding global prefix.
 
 
 @pytest.mark.parametrize("vendor", ["касперский", "Касперский", "КАСПЕРСКИЙ"])

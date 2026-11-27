@@ -11,7 +11,7 @@ import yaml
 from search import project_path
 from search.agent.contracts import TaskRecord
 from search.badges import _feed_observation_date, _public_url, load_badges
-from search.normalize import normalize
+from search.normalize import lemmas, normalize
 from search.rank import _constraint_status, _entity_match
 from search.recommend import recommend
 from search.understand import (
@@ -34,6 +34,14 @@ _ROLE_NAMES = {
     "office": "офис", "endpoint_protection": "защита", "backup": "резервное копирование",
     "signature_token": "носитель ключа", "remote_access": "удалённый доступ",
     "storage": "хранилище",
+}
+# Semantic role vocabulary, independent of catalogue brands and identities.
+_ROLE_ALIASES = {
+    "хранилище": ("storage",),
+    "носитель ключа": ("токен", "token", "tokens", "key carrier"),
+    "криптопровайдер": ("csp", "crypto provider"),
+    "СЗИ": ("криптопровайдер", "csp", "электронная подпись", "подпись"),
+    "защита": ("антивирус", "antivirus", "protection"),
 }
 _WORKPLACE_TASK = r"рабоч\w* мест\w*|\bworkplace\b"
 _CATEGORY_HINTS = {
@@ -179,6 +187,89 @@ def _relation_roles(cards, template_id):
     return roles
 
 
+def _declined_roles(query, roles, catalog):
+    """Keep the template base; interpret explicit companion ownership/refusal locally.
+
+    Templates currently order the required base first, as in anchor selection below.
+    Do not let a refusal in a neighbouring clause apply to an unrelated role.
+    Ambiguous or explicitly missing components remain candidates.
+    """
+    aliases = {}
+    for role in roles:
+        name = role["role"]
+        words = [name, *_ROLE_ALIASES.get(name, ())]
+        words += [key.replace("_", " ") for key, label in _ROLE_NAMES.items() if label == name]
+        for key in role["product_keys"]:
+            if key not in catalog:
+                continue
+            title = normalize(catalog[key].name)
+            words.append(title)
+            # A buyer may name the product without its edition suffix. Shared
+            # vendor prefixes match several roles and are kept as ambiguous.
+            prefix = title.split()[0] if title else ""
+            if len(prefix) >= 4:
+                words.append(prefix)
+        aliases[name] = {lemmas(word) for word in words}
+    declined, requested = set(), set()
+    # An ownership question is not evidence of ownership. Retain sentence
+    # punctuation until questions have been excluded, then interpret clauses.
+    clauses = [clause for sentence in re.findall(r"[^.!?;\n]+[.!?;\n]?", query.casefold())
+               if not sentence.rstrip().endswith("?")
+               for clause in re.split(
+                   r"[,.;\n]|\b(?:но|а|but|and|и)\b|(?=\b(?:без|without)\b)", sentence)]
+    previous = set()
+    for clause in clauses:
+        text = " " + lemmas(clause) + " "
+        mentioned = {name for name, words in aliases.items()
+                     if any(" " + word + " " in text for word in words)}
+        if not mentioned and re.search(
+                r"\b(?:нужно|нужный|need|want) (?:новый|new|another)\b", text):
+            requested.update(previous)
+        if mentioned:
+            previous = mentioned
+        if len(mentioned) != 1:
+            continue
+        # Absence is a request to fill a gap, not a reason to omit a component.
+        if re.search(r"\b(?:нет|не хватать|не иметь|не быть|еще не|пока не)\b|"
+                     r"\b(?:don t|do not|not) (?:already )?(?:have|own)\b|"
+                     r"\b(?:no|without) .*(?:yet|available)\b", text):
+            requested.update(mentioned)
+            continue
+        name = next(iter(mentioned))
+        role_words = "(?:" + "|".join(re.escape(word) for word in aliases[name]) + ")"
+        # Refusal must govern the role itself. "Don't want to overpay for
+        # storage" describes a price preference, not a refusal of storage.
+        modifiers = r"(?:(?:a|an|the|new|another|additional|новый|еще|один|подходящий) )*"
+        object_words = modifiers + role_words
+        refusal = (
+            rf"\b(?:не (?:хотеть|нужно|нужный|требоваться)|"
+            rf"(?:don t|do not) (?:need|want)) "
+            rf"(?:(?:купить|покупать|(?:to )?buy) )?{object_words}\b|"
+            rf"\b{role_words} (?:is |are )?(?:не (?:нужно|нужный|требоваться)|"
+            rf"not (?:needed|required))\b|"
+            rf"\b{role_words} (?:покупать )?не надо\b|"
+            rf"\bне надо (?:покупать )?{object_words}\b|"
+            rf"\bno {object_words} (?:is )?(?:needed|required)\b"
+        )
+        # Bare "without storage" declines a component. A longer clause can
+        # instead explain why it is indispensable ("without it ... useless").
+        bare_without = re.fullmatch(
+            rf"\s*(?:без|without) {object_words}(?: please)?\s*", text
+        )
+        ownership = (
+            rf"\b(?:уже )?(?:есть|иметься) {object_words}\b|"
+            rf"\b{role_words} (?:уже )?(?:есть|иметься|располагать)\b|"
+            rf"\b{role_words} (?:is )?already in place\b|"
+            r"\bуже (?:купить|приобрести)\b|\balready (?:have|own)\b"
+        )
+        if bare_without or re.search(refusal, text) or re.search(ownership, text):
+            declined.update(mentioned)
+        elif re.search(r"\b(?:нужно|нужный|требоваться|купить|need|want|buy)\b", text):
+            requested.update(mentioned)
+    return [role["role"] for role in roles[1:]
+            if role["role"] in declined - requested and role.get("required") is not True]
+
+
 def build_bundle(record: TaskRecord, anchor_keys: list[str], products,
                  knowledge_dir="knowledge", *, limit=5) -> list[dict]:
     """Return a proposed kit of real, distinct products, at most one per role.
@@ -307,8 +398,11 @@ def build_bundle(record: TaskRecord, anchor_keys: list[str], products,
         ))
         remaining = record.constraints.budget_rub
         result, seen, filled_roles = [], set(), set()
+        omitted = _declined_roles(record.query, roles, catalog)
         for role in roles:
             if not _evidence(role, now.date()) or role["role"] in filled_roles:
+                continue
+            if role["role"] in omitted:
                 continue
             # CSP is optional signing crypto, never a general NSD/VPN control.
             if role["role"] == "СЗИ" and re.search(
@@ -367,5 +461,10 @@ def build_bundle(record: TaskRecord, anchor_keys: list[str], products,
         if record.constraints.budget_rub is not None and any(c["price"] is None for c in result):
             for card in result:
                 card["caveat"] += " Бюджет комплекта не подтверждён: есть цена по запросу."
+        if result and omitted:
+            result[0]["applicability_limits"] += (
+                " Не добавлены роли: " + ", ".join(dict.fromkeys(omitted))
+                + " — по запросу уже есть или не нужны."
+            )
         return result
     return []

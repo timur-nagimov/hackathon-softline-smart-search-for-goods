@@ -3,6 +3,7 @@
 import json
 import re
 from datetime import UTC, datetime, timedelta
+from decimal import Decimal, localcontext
 from math import isfinite
 from pathlib import Path
 from urllib.parse import urlparse
@@ -430,12 +431,29 @@ def badges_for_variant(product, variant, *, promos=(), prices=(), now=None):
             or not _catalog_matches(own, product, variant, row, now)
         ):
             continue
-        delta = competitor["price"] - own["price"]
+        own_decimal = Decimal(str(own["price"]))
+        competitor_decimal = Decimal(str(competitor["price"]))
+        # Align source decimal places without the ambient context rounding large
+        # integer inputs or widely separated exponents during subtraction.
+        with localcontext() as context:
+            context.prec = max(own_decimal.adjusted(), competitor_decimal.adjusted()) - min(
+                own_decimal.as_tuple().exponent, competitor_decimal.as_tuple().exponent
+            ) + 2
+            savings = competitor_decimal - own_decimal
+        # Preserve JSON numbers; integral savings can retain every digit as int.
+        delta = int(savings) if savings == savings.to_integral_value() else float(savings)
+        if not isfinite(delta) or Decimal(str(delta)) != savings:
+            # The public numeric contract cannot carry every exact fraction.
+            # Hide unsupported precision rather than contradict the label.
+            continue
+        amount = format(savings, "f")
+        if "." in amount:
+            amount = amount.rstrip("0").rstrip(".")
         unit = "₽" if variant.currency in {"RUR", "RUB"} else variant.currency
         badges.append(
             {
                 "label": (
-                    f"На {checked:%d.%m.%Y} дешевле предложения {row['store']} на {delta:g} {unit}"
+                    f"На {checked:%d.%m.%Y} дешевле предложения {row['store']} на {amount} {unit}"
                 ),
                 "source": row["source_url"],
                 "date": checked.isoformat(),

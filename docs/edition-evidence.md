@@ -116,3 +116,18 @@ on Python 3.14.7 and exited 0: Ruff passed and **5,318 tests passed** in
 Starlette TestClient deprecation warning was reported. The working tree and
 diff whitespace check were clean after completion. This evidence update changes
 only documentation; no implementation or tests changed after validation.
+
+## Validation after the check-speed dependency merged
+
+Submission S-1339 was refused because the hub's earlier serial check exceeded
+its 600-second timeout. After T-1443 merged, current `origin/main` at `eb6dce3`
+was merged into this branch as `ca209b6`. `bash scripts/install.sh` successfully
+installed the updated committed lock, including pytest-xdist 3.8.0 and execnet
+2.1.2. No helper implementation or test assertions changed.
+
+One unfiltered `bash scripts/check.sh` at `ca209b6` exited 0: Ruff passed and
+**6,201 tests passed in 490.27 s**, using three workers on Python 3.14.7.
+This includes all 49 edition-helper cases covering A1/A2. Three existing
+Starlette TestClient deprecation warnings were reported, one per worker.
+The full owned diff was reviewed and `git diff --check` passed. Integration
+remains owned by T-1408; this helper result does not claim public API wiring.

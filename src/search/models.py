@@ -62,6 +62,11 @@ class Variant:
     def from_dict(cls, data: dict[str, Any]) -> Self:
         return cls(**deepcopy(data))
 
+    @classmethod
+    def _from_owned_dict(cls, data: dict[str, Any]) -> Self:
+        """Adopt nested containers of a mapping only the caller holds; see Product."""
+        return cls(**data)
+
 
 @dataclass
 class Product:
@@ -90,6 +95,17 @@ class Product:
         # Each variant owns its copy; do not also copy its tree with the product fields.
         fields = deepcopy({key: value for key, value in data.items() if key != "variants"})
         fields["variants"] = [Variant.from_dict(v) for v in data.get("variants", [])]
+        return cls(**fields)
+
+    @classmethod
+    def _from_owned_dict(cls, data: dict[str, Any]) -> Self:
+        """Trusted no-copy from_dict for freshly decoded JSON that no one else references.
+
+        Validation, defaults, unknown-field rejection and error order match from_dict,
+        but the instance adopts the input's nested containers; never reuse the input.
+        """
+        fields = {key: value for key, value in data.items() if key != "variants"}
+        fields["variants"] = [Variant._from_owned_dict(v) for v in data.get("variants", [])]
         return cls(**fields)
 
 

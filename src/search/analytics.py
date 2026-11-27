@@ -349,6 +349,107 @@ def _financial_section(model):
     return body + _details("Формулы, источники допущений и ограничения", model)
 
 
+BUSINESS_SECTIONS = (
+    ("analyst", "Аналитик неудачных поисков: кластеры"),
+    ("content_manager", "Контент-менеджер: алиасы и пробелы каталога"),
+    ("product_manager", "Продакт: отчёт о спросе"),
+    ("ecom", "E-com: деньги и допущения"),
+)
+
+
+def _business_table(headers, rows):
+    """Bound the overview; complete evidence stays in the adjacent closed details."""
+    if not rows:
+        return "<p>Нет записей в доступных событиях.</p>"
+    body = _table(headers, rows[:20])
+    if len(rows) > 20:
+        body += f"<p>Показано 20 из {len(rows)} строк; все записи — в полном JSON ниже.</p>"
+    return body
+
+
+def _brief(value):
+    value = str(value)
+    return value if len(value) <= 180 else value[:177] + "…"
+
+
+def _counted(rows):
+    return _brief("; ".join(f"{row['value']} ({row['count']})" for row in rows))
+
+
+def _business_analyst(data):
+    return (
+        f"<p>{_text(data['limitations'])}</p>"
+        + _business_table(["Кластер", "Источник", "Намерение", "Событий", "Причины",
+                           "Примеры запросов"], [
+            (c["id"], c["source"], c["intent"], c["count"], _counted(c["reasons"]),
+             _counted(c["examples"])) for c in data["clusters"]]))
+
+
+def _business_content(data):
+    return (
+        "<h4>Предложения алиасов — нужна проверка человеком</h4>"
+        "<p>Сходство строк не доказывает эквивалентность. Проверьте редакцию, платформу, "
+        "версию и источники в полном JSON перед изменением словаря.</p>"
+        + _business_table(["Кластер", "Запрос", "Кандидат", "Сходство, %", "Товары",
+                           "Статус проверки"], [
+            (p["cluster_id"], _brief(p["query_term"]), _brief(p["matched_term"]),
+             p["similarity"], _brief(", ".join(p["target_product_keys"])), p["status"])
+            for p in data["alias_proposals"]])
+        + "<h4>Сигналы пробелов каталога — нужна проверка человеком</h4>"
+        "<p>Сигнал для проверки не доказывает отсутствие товара в каталоге.</p>"
+        + _business_table(["Кластер", "Источник", "Событий", "Запросы", "Не найдена цель",
+                           "Статус проверки"], [
+            (g["cluster_id"], g["source"], g["count"], _counted(g["queries"]),
+             _brief("; ".join(g["missing_targets"])) or "Не установлено", g["status"])
+            for g in data["catalogue_gaps"]]))
+
+
+def _business_demand(data):
+    body = "<p>Локальные события по источникам; это не оценка клиентского спроса.</p>"
+    for source, demand in data.items():
+        body += f"<h4>Источник: {_text(source)} — событий: {_text(demand['event_count'])}</h4>"
+        body += f"<p>{_text(demand['interpretation'])}</p>"
+        for key, label in (("intents", "Намерение"), ("categories", "Категория"),
+                           ("vendors", "Вендор")):
+            body += _business_table([label, "Событий в этом источнике"], [
+                (_brief(row["value"]), row["count"]) for row in demand[key]])
+        body += _business_table(["День UTC", "Событий"], [
+            (day["day"], day["event_count"]) for day in demand["by_day"]])
+    return body if data else body + "<p>Нет записей в доступных событиях.</p>"
+
+
+def _business_money(data):
+    def bounds(value):
+        return ("Недоступно" if value is None
+                else f"{value['low']:,.2f} … {value['high']:,.2f}")
+
+    model = data["baseline_model"]
+    assumptions, prices = model["assumptions"], model["prices"]
+    body = f"<p>{_text(data['allocation_assumption'])}</p>"
+    body += _table(["Допущение / показатель", "Значение"], [
+        ("Поисков/день (допущение)", assumptions["searches_per_day"]),
+        ("Неудачных (допущение)", f"{assumptions['failure_rate']:.0%}"),
+        ("Конверсия восстановленных (допущение)",
+         " … ".join(f"{v:.0%}" for v in assumptions["conversion_range"])),
+        ("Горизонт, дней", assumptions["days"]),
+        ("SKU с известной ценой / всего", f"{prices['known_count']} / {prices['total_count']}"),
+        ("Средняя цена SKU / прокси корзины, RUB", prices["mean"]),
+        ("Выручка недоступна: причина", prices["unavailable_reason"] or "—")])
+    models = [("Базовый сценарий", "Модель SPEC", None, model)] + [
+        (row["cluster_id"], row["source"], row["assumed_share_of_failures"], row["model"])
+        for row in data["top_cluster_scenarios"]]
+    rows = [
+        (label, source, "—" if share is None else f"{share:.1%}",
+         f"{scenario['recovery_rate']:.0%}", scenario["daily_recovered_queries"],
+         bounds(scenario["modeled_incremental_orders"]["period"]),
+         bounds(scenario["modeled_incremental_revenue"]["period"]))
+        for label, source, share, money in models for scenario in money["scenarios"]]
+    return body + _business_table([
+        "Сценарий", "Источник (не суммировать)", "Доля провалов (допущение)",
+        "Восстановление (допущение)", "Восстановлено/день", "Заказы/период",
+        "Выручка RUB/период"], rows)
+
+
 def _business_section(report):
     body = (
         "<p>Предложения требуют проверки человеком перед изменением словаря или каталога. "
@@ -364,16 +465,19 @@ def _business_section(report):
             "с теми же --index, --metrics и --output.</p>")
     if report is not None:
         body += _table(["Статус", "Значение"], [("Отчёт", report["status"])])
+        if report["status"] == "partial":
+            body += ("<p>Данные неполные: использованы только валидные уникальные события. "
+                     "Проверьте диагностику JSONL и сохраните исходный лог для разбора.</p>")
+        body += _table(["Источник событий", "Событий"], [
+            (row["value"], row["count"]) for row in report["source_counts"]])
         body += _details("Источники событий и диагностика загрузки", {
             "source_counts": report["source_counts"], "diagnostics": report["diagnostics"]})
-        for key, title in (
-            ("analyst", "Аналитик неудачных поисков: кластеры"),
-            ("content_manager", "Контент-менеджер: алиасы и пробелы каталога"),
-            ("product_manager", "Продакт: отчёт о спросе"),
-            ("ecom", "E-com: деньги и допущения"),
-        ):
-            payload = json.dumps(report[key], ensure_ascii=False, indent=2, allow_nan=False)
-            body += f"<div id='business-{key}'><h3>{title}</h3><pre>{_text(payload)}</pre></div>"
+        body += "<p class='business-links'>" + " · ".join(
+            f"<a href='#business-{key}'>{title}</a>" for key, title in BUSINESS_SECTIONS) + "</p>"
+        renderers = (_business_analyst, _business_content, _business_demand, _business_money)
+        for (key, title), render in zip(BUSINESS_SECTIONS, renderers, strict=True):
+            body += (f"<div id='business-{key}'><h3>{title}</h3>" + render(report[key])
+                     + _details("Полный JSON: " + title, report[key]) + "</div>")
     # Preserve the original five sections and their anchors as a group.
     return "<article id='business-agents'><h2>Агенты для бизнеса</h2>" + body + "</article>"
 
@@ -428,6 +532,14 @@ def main():
     parser.add_argument("--knowledge", type=Path, default=project_path("knowledge"))
     parser.add_argument("--source-population", choices=POPULATIONS)
     args = parser.parse_args()
+    if args.events is not None and not args.events.is_file():
+        parser.error(f"--events {args.events}: expected an existing JSONL file, "
+                     "not a missing path or directory. Label synthetic events "
+                     "context.source='fixture' or 'mock'.")
+    knowledge_dir = project_path(args.knowledge)
+    if not knowledge_dir.is_dir():
+        parser.error(f"--knowledge {args.knowledge}: expected an existing knowledge directory "
+                     f"(resolved: {knowledge_dir}).")
     try:
         products = load_products(args.index)
         directory = args.index if args.index.is_dir() else args.index.parent
@@ -453,8 +565,11 @@ def main():
         metadata["analytics_metrics"] = {
             "path": str(args.metrics),
             "sha256": hashlib.sha256(args.metrics.read_bytes()).hexdigest()}
-        business = (build_report(args.events, products, knowledge_dir=args.knowledge)
-                    if args.events is not None and args.events.is_file() else None)
+        business = (build_report(args.events, products, knowledge_dir=knowledge_dir)
+                    if args.events is not None else None)
+        if business is not None and business["diagnostics"]["input_status"] != "available":
+            raise ValueError(f"--events {args.events}: cannot read JSONL input "
+                             f"({business['diagnostics'].get('error', 'unavailable')})")
         output = render_report(products, metrics, source_population=population,
                                source_metadata=metadata, business_report=business)
         args.output.parent.mkdir(parents=True, exist_ok=True)

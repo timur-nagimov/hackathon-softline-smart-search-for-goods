@@ -164,3 +164,14 @@ It was not recreated or rerun here. Its historical 12-test pass remains separate
 evidence. Per #6064, current A2 verification uses the owned snapshot, validation
 and unknown-field regressions; the missing original module does not block
 submission.
+
+The single unfiltered `bash scripts/check.sh` completed successfully: Ruff passed
+and **7033 tests passed, exit 0**, in 523.82 s, with three existing Starlette
+TestClient deprecation warnings (one per worker). The run started at merge
+`61c9d815`; documentation-only commit `31c3716` was made while it ran. Source,
+tests and dependency configuration were unchanged throughout. This includes the
+owned A1 input/sibling ownership and exact-value regressions and the owned A2
+snapshot, validation and unknown-field regressions. No tests were changed,
+deselected or skipped for this run. The log is retained at
+`data/model-deserialization-check/current-a4/check.log` (13595 bytes, SHA-256
+`f1abc6e3a2414e27c58d489d5f07a0f356726b0cd8a70761c164168655a7bd83`).

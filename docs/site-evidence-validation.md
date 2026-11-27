@@ -175,11 +175,22 @@ The sole failure is
 historical absence audit asserts that `docs/assets/server-before.png` does not
 exist (and next asserts the verified copy does not exist). This contradicts
 T-1036 A2 and SPEC AC-12, which require the genuine screenshot now retained at
-that path. That test is outside this task's ownership. The screenshot and all
-existing assertions remain intact; no test was weakened, skipped or deleted.
-The exact failure was returned to the lead in message #5843 for an owner-led
-resolution of the historical audit. T-1036 cannot meet the full-green-check
-requirement while both contradictory requirements remain in force.
+that path. The exact failure was returned to the lead in message #5843. The
+amended contract (#5847/#5850/#5851) assigned the exact historical screenshot
+test for a dated-snapshot repair. It now pins the unchanged audit's SHA-256
+`eae87c49471ff7cc89be550305078b31f429b30a86c8d2ca64f9d5adba9b281b`,
+date, author, intended screenshot paths, empty import inventory and 169 missing
+responses. All historical screenshot metadata, denial, split and provenance
+assertions remain. Its absence finding describes that audit, without imposing
+absence on the checkout after authorized acquisition.
+
+The separate genuine-image test pins the independently retained PNG hash and
+size, identical verified copy, dimensions, capture time, live collector, source
+URL and first eight observed software names. Replacing both image and metadata
+with denial or generated content cannot satisfy the original PNG hash.
+Agent A-1657 visually re-inspected the unchanged image during this repair.
+Focused historical and genuine checks passed together: **16 passed**, one
+existing Starlette dependency warning, in **12.75 seconds**; scoped Ruff passed.
 
 ## Raw-source custody
 

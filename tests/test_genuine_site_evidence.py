@@ -199,15 +199,31 @@ def test_a2_actual_dated_server_screenshot():
     assert raw == verified
     assert raw[:8] == b"\x89PNG\r\n\x1a\n"
     assert struct.unpack(">II", raw[16:24]) == (1440, 1600)
-    assert hashlib.sha256(raw).hexdigest() == screenshot["sha256"]
-    assert len(raw) == screenshot["size"]
+    # Pin the independently retained original, so changing both the PNG and its
+    # metadata cannot admit a denial image or a generated replacement.
+    assert hashlib.sha256(raw).hexdigest() == screenshot["sha256"] == (
+        "f125af8aea6e3715756f645b40856a43e9852a07112a3018711bf90ee4b122e8"
+    )
+    assert len(raw) == screenshot["size"] == 339242
+    assert screenshot["path"] == "docs/assets/server-before.png"
+    assert screenshot["verified_path"] == "docs/assets/server-before-verified.png"
     assert datetime.fromisoformat(screenshot["captured_at"]).utcoffset() is not None
+    assert screenshot["captured_at"] == "2026-11-26T21:20:28.397277+00:00"
+    assert screenshot["collector"] == "agent:A-1355; Playwright Chromium live navigation"
+    assert screenshot["final_url"] == screenshot["source_url"]
+    assert urlsplit(screenshot["source_url"]).netloc == "store.softline.ru"
+    assert urlsplit(screenshot["source_url"]).path == "/search/"
     assert parse_qs(urlsplit(screenshot["source_url"]).query)["query"] == ["сервер"]
     assert screenshot["http_status"] == 200
     assert screenshot["visually_verified_by"] == "agent:A-1355"
     assert screenshot["browser_closed"] is True
     assert screenshot["visual_observation"]
     assert screenshot["visible_result_count"] == 389
+    assert screenshot["observed_heading"] == "По запросу «сервер» найдено"
+    assert screenshot["dom_result_names"][:8] == [
+        "Альт СП 10", "РЕД Виртуализация", "«Альт Домен»", "Wondershare PDFelement",
+        "С-Терра Клиент", "Кибер Бэкап Расширенная редакция", "CryptExpert", "Альт Сервер 11",
+    ]
 
 
 def test_selector_validation_preserves_the_genuine_empty_evidence_gap():

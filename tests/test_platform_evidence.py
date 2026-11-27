@@ -312,3 +312,10 @@ def test_t1499_a2_title_platform_quotes_and_edition_quotes_have_distinct_scope()
 ])
 def test_t1499_a2_conditional_title_negatives_are_not_assertions(title):
     assert platform_status(["Linux"], [], selected_title=title) == "unknown"
+
+
+@pytest.mark.parametrize("title", [
+    "@999@, Linux not supported", "＠999＠, Linux not supported", "@0@ / Linux",
+])
+def test_t1499_a2_literal_parser_markers_stay_unknown(title):
+    assert platform_status(["Linux"], [], selected_title=title) == "unknown"

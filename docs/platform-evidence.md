@@ -130,11 +130,13 @@ Astra Linux, and the sibling title never supplies evidence. These IDs appear onl
 in fixture tests/documentation, never as parser conditions.
 
 Focused validation: `uv run --offline --no-sync pytest -q
-tests/test_platform_evidence.py` passed **154 tests** (the original 98 controls
-unchanged plus 56 new cases) in 0.34s; owned-path ruff passed. Tests cover every
+tests/test_platform_evidence.py` passed **157 tests** (the original 98 controls
+unchanged plus 59 new cases); owned-path ruff passed. Tests cover every
 canonical platform, exact source strings via the real feed parser, explicit
 negation vetoes, field precedence, source separation, quoted/questioned/
 conditional titles, detached assertions, scope, ordering and input preservation.
+Literal internal-marker syntax in titles is unresolved, including fullwidth
+spellings after normalization, and cannot be mistaken for parsed platform IDs.
 T-1397 owns caller wiring and complete integration validation.
 
 ## Examples and checks

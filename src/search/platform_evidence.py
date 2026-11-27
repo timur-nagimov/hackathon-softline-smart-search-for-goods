@@ -146,6 +146,7 @@ def _evidence(text: str, *, bare: bool, descriptive: bool = False) -> dict[str, 
 
 def _title_evidence(text: str) -> dict[str, set[str]]:
     text = unicodedata.normalize("NFKC", text).casefold().replace("ё", "е")
+    reserved_marker = bool(re.search(r"@\d+@", text))
     names: list[str] = []
 
     def replace(match: re.Match) -> str:
@@ -154,7 +155,7 @@ def _title_evidence(text: str) -> dict[str, set[str]]:
 
     template = " ".join(_NAMES.sub(replace, text).split()).strip()
     evidence = {name: {"unknown"} for name in names}
-    if not names or "?" in template:
+    if not names or "?" in template or reserved_marker:
         return evidence
     start = template.index("@0@")
     prefix = template[:start].strip()

@@ -458,7 +458,7 @@ cores and contends for caches. With the same code (the branch before module
 grouping), one full run took 316 s at load 43 → 15 and another 462 s at load
 about 33. Main `8979b5a` took 563-699 s on this runner at loads of 35-80. The
 load-independent evidence for the change is the count of fixture builds below.
-The acceptance run at the end of this section is the branch's final check.
+The acceptance runs near the end of this section are the branch's final checks.
 
 ## Where the time went
 
@@ -546,8 +546,16 @@ the existing scheduler controls passed unchanged with grouping in place.
 - `tests/test_check_parallelism.py`: two added tests; existing tests unchanged.
 
 No test function is removed or renamed, and no skip, xfail, slow-only marker or
-deselection is added. No parametrisation is reduced. Collection rises from 8,667
-on main to 8,669 (the two new controls), and each run's pass count equals its
+deselection is added. No parametrisation is reduced. The `2d09da8` row comes from
+the runs' pass counts, with nothing skipped. The `f92f109b` row comes from
+`pytest --collect-only -q`, with main's five files checked out and then restored.
+
+| Tree | Main's test files | Branch's test files |
+| --- | ---: | ---: |
+| Main `2d09da8` (runs 1-4) | 8,667 | 8,669 |
+| Main `f92f109b` (acceptance run) | 9,279 | 9,281 |
+
+The only difference is the two new controls. Each run's pass count equals its
 collection. `src/`, `data/eval/` and the retained archive bytes are unchanged.
 
 ## Remaining costs (not changed here)
@@ -564,6 +572,22 @@ collection. `src/`, `data/eval/` and the retained archive bytes are unchanged.
   the workers, and the historical-hash test takes 49-72 s.
 - Real-time waits: the deadline tests in `test_agent_llm.py` and `test_agent_loop.py`
   wait 3-4 s each by design.
+
+## Acceptance runs (branch with main `f92f109b` merged)
+
+These runs used the same runner and wrapper, with the unmodified
+`bash scripts/check.sh` and a clean tracked tree.
+
+| Commit | Passed | Wall | Pytest | Tree CPU, user + sys | Largest RSS | Load, 1 min before → after |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `04630be3` | 9,281 | 518.60 s | 517.71 s | 1,100.5 + 75.9 = 1,176.4 s | 2,593 MiB | 31.8 → 20.6 (peaks of 38) |
+
+Both runs exited 0, with Ruff clean and every collected test passing. In the
+first run, the 40 slowest phases are the same tests as in run 2, each about twice
+as slow: the archive hash test took 93.8 s against 48.7 s, and the ranking-corpus
+test 77.2 s against 25.2 s. That run measured load on the shared runner, not new
+expensive tests. Main grew from 8,667 to 9,279 tests between runs 1-4 and this
+merge.
 
 ### Before: 40 slowest test phases (run 1, main files)
 

@@ -120,20 +120,24 @@ def test_rehashed_payloads_require_integrity_and_complete_delta(tiny_pair, mutat
         PACK["verify"](destination)
 
 
-def test_original_complete_pair_retains_exact_historical_hashes():
-    before, after = PACK["verify"](DIRECTORY)
+def test_original_complete_pair_retains_exact_historical_hashes(
+    verified_review_pair, exact_byte_compressor,
+):
+    before, after = verified_review_pair()
+    compress = exact_byte_compressor(PACK["compress"])
     assert len(before) == len(after) == 466
     for body in (before, after):
         raw = PACK["encode"](body)
         assert PACK["sha"](raw) == (
             "d15303486c7c0363a7b37e5958988c57f816ab9a937854b14b45a3cc93c70f54"
         )
-        assert PACK["sha"](PACK["compress"](raw)) == (
+        assert PACK["sha"](compress(raw)) == (
             "c004c14ecbf3a7c6641f0323ff09998e80c9d8c7f7af7efa8386cc153d3ab6b1"
         )
 
 
-def test_exact_byte_cache_reuses_only_equal_complete_bytes(exact_byte_compressor):
+@pytest.mark.parametrize("padding", [0, 1024 * 1024 + 17])
+def test_exact_byte_cache_reuses_only_equal_complete_bytes(exact_byte_compressor, padding):
     calls = []
 
     def compress(raw):
@@ -141,13 +145,13 @@ def test_exact_byte_cache_reuses_only_equal_complete_bytes(exact_byte_compressor
         return PACK["compress"](raw)
 
     cached = exact_byte_compressor(compress)
-    original = PACK["encode"]([{"nested": {"value": "original"}}])
+    original = PACK["encode"]([{"aaa_padding": "x" * padding, "nested": {"value": "original"}}])
     equal = bytes(bytearray(original))
     assert equal is not original
     compressed = cached(original)
     assert cached(equal) == compressed
     assert calls == [original]
-    # Same-length changed bytes must miss, even when a caller claims the old hash.
+    # Same-length changed bytes must miss, irrespective of manifest/hash claims.
     corrupt = original.replace(b"original", b"tampered")
     assert len(corrupt) == len(original)
     changed = cached(corrupt)

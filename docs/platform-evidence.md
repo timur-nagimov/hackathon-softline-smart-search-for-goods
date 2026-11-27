@@ -210,6 +210,14 @@ After merging `origin/main` `91f651d`, the focused public-helper suite passed
 and tests remain unchanged from repair `445b615`; only main merges and validation
 documentation changed since the green 6,872-test full run recorded above.
 
+S-1449 subsequently hit the hub's 600-second timeout at 49% of 7,058 tests,
+without reported assertion failures. For the single ordinary retry allowed by
+standing rules #5975/#5996, `origin/main` `ecc52b0` was merged via `d892f1c`.
+The unchanged helper passed **224 focused tests in 1.18s**; owned-path Ruff and
+`git diff --check` passed. No additional local full run was made. If this retry
+also times out, the task must block on check-performance task T-1530 with a clean
+branch; the earlier restart kill remains excluded from this retry count.
+
 ## Examples and checks
 
 | Requested | Fields | Result |

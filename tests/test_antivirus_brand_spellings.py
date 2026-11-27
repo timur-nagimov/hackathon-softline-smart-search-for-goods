@@ -36,8 +36,9 @@ def client(products, tmp_path_factory):
     ("вкцуи", "Доктор Веб"), ("kasperski", "Лаборатория Касперского"),
     ("касперски", "Лаборатория Касперского"),
     ("касперский антивирус", "Лаборатория Касперского"),
-    # Additional case/separator, layout, and generated typo controls.
-    ("ДР—ВЕБ!", "Доктор Веб"), ("drwbe", "Доктор Веб"),
+    # Additional case/separator and layout controls. The short-name adjacent
+    # transposition regression (drwbe) is retained in T-1705's acceptance contract.
+    ("ДР—ВЕБ!", "Доктор Веб"),
     ("лфызукылн", "Лаборатория Касперского"),
 ])
 def test_a1_brand_is_first_relevant_card(client, products, query, vendor):

@@ -202,3 +202,96 @@ integrations (T-1204/1252/1292/1367/1338/1398), actual other-vendor runtime-veri
 review, actual Claude T-1429/account review, restored original path ownership after T-1233,
 and new native placement/admission remain final gates. No submission, push or native/main
 validation was triggered.
+
+## Attempt A8 bounded API assembly
+
+The current contract supersedes A7's documentation-only ownership for a bounded
+API assembly phase. Base `56e2cb86ffe823834a521924b12c61716f08b3e0` was clean.
+Actual runtime is Codex/OpenAI on R-1002, hostname
+`10.211.59.139-vpn.dhcp.yndx.net`; this provides no actual-Claude review evidence.
+Only `src/search/api.py`, the new `tests/test_api_phase_integration.py`, this
+document and ignored task evidence were changed. No main merge, installation,
+full check, full-feed measurement, independent review or publication occurred.
+
+The API changes were read from these exact independent checkpoint snapshots and
+assembled as feature hunks, preserving the historical `selected_sources` wiring:
+
+| Feature | Exact source commit |
+| --- | --- |
+| Current-catalogue site identities | `fa918b2803d22de9361166253de5edb5cbaf7946` |
+| Actual smart-search events | `b2e920d0d6de70f716a1654b4f08fdec2d39405d` |
+| Catalogue-resolved exclusions | `474c74980a3a87f8cfdbf7013475bda7eaad1da5` |
+| Pinned catalogue scope | `170949d1d9d3bced35bac23b2451efc6846b02a2` |
+| Optional synthetic context | `a860f9448bdd94c19d6c4b6d97475ca6ae00bfd2` |
+| Present-FTS startup validation | `4b27609de8f0d94fe819dc78da138aac505fb373` |
+
+`create_app` accepts the completed checkpoints' `event_log`, `event_source` and
+`context_profiles_path` arguments. `/search?context=<id>` applies the existing
+context helper once to the completed response. Exclusions filter engine cards
+before selecting recommendation sources and filter the generated recommendations
+again before context. Actual selected source SKU bindings remain request-local.
+Logging receives the same final response that is returned, including the synthetic
+context notice. Site mode and rejected profile requests do not record smart events.
+Site identities use the app's copied catalogue. Present FTS is probed read-only at
+startup; intentionally absent FTS still supports JSON retrieval. Source scope uses
+the same resolved generation as products and FTS, preserving `catalog.fixture`.
+
+Two prerequisite helpers are absent from this tracked base. Their exact original
+blobs were staged read-only under the owned ignored directory, without editing
+neighbour tracked paths:
+
+| Helper | Bytes | SHA-256 |
+| --- | --- | --- |
+| `fa918b2:src/search/baseline.py` | 9304 | `a7b7eba2e2a6e492b8bdad4a21bca9b7bbb7fcbc696b6a91943863d02f5e7a0c` |
+| `170949d:src/search/catalogue_scope.py` | 4828 | `f363e2dd73d68ad7545f0c1c6d3dcaee3dba9b179bc8007e23410f4c916698db` |
+
+One new dedicated subset ran in one existing Python process:
+
+```sh
+.venv/bin/python -c 'import pathlib,search,pytest; search.__path__.insert(0,str(pathlib.Path("data/selected-source-binding-check/assembly-a8/overlay/search").resolve())); raise SystemExit(pytest.main(["-q","tests/test_api_phase_integration.py"]))'
+```
+
+Result: **4 passed in 3.69 seconds**, exit 0, one existing Starlette warning.
+The spies in the combined test wrap and call the real context/event builders;
+ranking, recommendations, event appends and HTTP handling execute normally.
+The file-backed scope control builds the genuine fixture through `build_index`,
+uses actual FTS and JSON-only lifespans, moves the public generation pointer,
+and checks corrupt present SQLite rejection without modifying its bytes.
+
+Evidence A1: the combined interleaving control selects src1/version1 and emits
+its exact target certificate, selects src2/version2 and suppresses it, then
+returns to src1 without profile leakage. A cheaper target outside the matrix
+suppresses certification under both synthetic profiles. Manual target selection
+returns no certificate or previous sibling's discount.
+
+Evidence A2: explicit Microsoft exclusion removes both fallback cards and generated
+complements before context; four allowed families remain. The logged response equals
+the returned completed payload, with actual query/count/order/context and one event
+per successful smart search. An ambiguous current site title ignores the stale
+stored mapping while preserving observed name/URL/source/date. Caller catalogue and
+returned evidence mutation do not contaminate subsequent requests. Pinned scope,
+source SHA, selected commercial evidence and JSON-only support hold together.
+
+Owned Ruff and `git diff --check` pass. All 1,634 inherited tracked inputs outside
+the owned API/document are byte-identical before and after; both overlay hashes
+also remain equal. Original recommend SHA remains
+`08dd54d8f7c06d31c0ecad2b2b6caf025d254165d89465d23ef6e2e7afd49eb4`,
+and the historical binding-test SHA remains
+`246c88591aa0996c21f0131cdc79e656c691e9d44fefcfe648001135c13b727a`.
+Assembly API SHA is `ef37c737408b887e3c9a7c9c7f8113ad9a44837678d52110a69d82de50c4842a`;
+new test SHA is `67f734f3f8fd30b4f916a7559bcc17b365a6388d4b3e96b6fd0652df4c67c764`.
+Manifests and the retained console-result summary are under ignored
+`data/selected-source-binding-check/assembly-a8/`.
+
+This is branch assembly proof with exact overlays, not merged prerequisite or
+final acceptance proof. Without prerequisite helper integration, this tracked
+branch cannot import the assembled API on its own. Original independent audit
+object `0ef0612` and A7's ignored audit directory are absent in this attempt;
+its historical byte-verified result is preserved above and was not repeated.
+Restore its exact pinned custody before the later required independent rerun.
+All final reviewed prerequisite integrations/signoffs, T-1367 privacy handling,
+T-1338 architecture refresh, original strict oracles, current-main public API/FTS/SKU
+checks, 466-query DEV if required, canonical check, actual other-vendor review,
+actual Claude T-1429/account review, original ownership restoration and new native
+placement/admission remain gates. The current contract requires handoff and block;
+no submit or main/native trigger is authorized.

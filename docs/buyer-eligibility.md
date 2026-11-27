@@ -131,13 +131,16 @@ DEV has 466 queries (460 answerable), and the challenge set has no DEV rows. Com
 --feed data/full-handoff/feed.xml --latency-samples 1 --output … --json-output …`, with
 PYTHONHASHSEED=0. The baseline ran from a main worktree via PYTHONPATH/SEARCH_PROJECT_ROOT.
 
-| v1 DEV | main 6e63a0b8 | first version 0802baa1 | final 996ff428 |
-| --- | --- | --- | --- |
-| Hit@1 | 0.960870 | 0.958696 | 0.963043 |
-| Recall@4 | 0.967391 | 0.967391 | 0.967391 |
-| nDCG@10 | 0.971049 | 0.969213 | 0.971705 |
-| MRR | 0.963716 | 0.961361 | 0.964622 |
-| intent accuracy | 0.931330 | 0.931330 | 0.931330 |
+| v1 DEV | main 6e63a0b8 | first version 0802baa1 | 996ff428 | main 77b8cb86 | ecf452f9 |
+| --- | --- | --- | --- | --- | --- |
+| Hit@1 | 0.960870 | 0.958696 | 0.963043 | 0.960870 | 0.963043 |
+| Recall@4 | 0.967391 | 0.967391 | 0.967391 | 0.967391 | 0.967391 |
+| nDCG@10 | 0.971049 | 0.969213 | 0.971705 | 0.971049 | 0.971705 |
+| MRR | 0.963716 | 0.961361 | 0.964622 | 0.963716 | 0.964622 |
+| intent accuracy | 0.931330 | 0.931330 | 0.931330 | 0.931330 | 0.931330 |
+
+The last two columns repeat the pair after main 77b8cb86 (T-1677 changes `understand.py`)
+was merged into the branch as ecf452f9.
 
 The first version lost Hit@1 on two queries that name Windows Server Standard:
 'operatsionnaya sistema microsoft windows server standard' (q-6608167fd131ae77) and its

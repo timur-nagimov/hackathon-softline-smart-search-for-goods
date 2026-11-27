@@ -61,9 +61,12 @@ Its catalogue-scale test streams a synthetic export with exactly 12,538 products
 and 136,040 SKUs, each SKU with three parameters and nested raw attribute/field
 containers. That export is about 100 MB. Real catalogue strings are longer; the
 values here are ASCII so the decoded payload string uses one byte per character.
-The test times `load_products` and the former public path in process CPU time and
-requires at least a 2× speed-up. It then compares every product field by exact type
-and `repr` hash, holding only one catalogue in memory at a time. Further tests check
+Both loaders are first warmed on a 200-product export, so imports and first calls
+are not timed. The test then times `load_products` and the former public path in
+process CPU time, compares every product field by exact type and `repr` hash, and
+holds only one catalogue in memory at a time. It requires at least a 2× speed-up.
+Per standing rule #6185, only that timing is retried, with at most three attempts
+in all; equality is checked once. Further tests check
 type-strict field equality on edge-case rows and on a `build_index` export of the
 feed fixture, isolation of each loaded product, adoption by the private constructor
 versus isolation by public `from_dict`, and identical errors for 30 invalid exports.

@@ -120,6 +120,8 @@ def target_card(response, expected, *, sku="subject", price=137):
     [
         pytest.param([term("не12месяцев")], "", 12, "conflict", id="attached-ru"),
         pytest.param([term("not12months")], "", 12, "conflict", id="attached-en"),
+        pytest.param([term("не12", "месяцев")], "", 12, "conflict", id="excluded-unit-ru"),
+        pytest.param([term("not12", "months")], "", 12, "conflict", id="excluded-unit-en"),
         pytest.param([term("не 12 месяцев")], "", 12, "conflict", id="negative-ru"),
         pytest.param([term("not 12 months")], "", 12, "conflict", id="negative-en"),
         pytest.param([term("12 months not supported")], "", 12, "conflict", id="inverse-en"),
@@ -161,6 +163,10 @@ def target_card(response, expected, *, sku="subject", price=137):
         pytest.param([], "", 12, "unknown", id="no-evidence"),
         pytest.param([term("12 months"), term("неизвестно")], "", 12, "match",
                      id="legacy-opaque-repeat"),
+        pytest.param([term("неизвестно"), term("12 months")], "", 12, "match",
+                     id="legacy-opaque-repeat-reversed"),
+        pytest.param([term("12", "months"), term("1", "year")], "", 12, "match",
+                     id="equivalent-unit-repeats"),
         pytest.param([term("12 months")], "unknown 12 months", 12, "unknown",
                      id="uncertain-title"),
         pytest.param([term("12 months")], "not18months; 12 months", 12, "unknown",
@@ -215,6 +221,35 @@ def test_group_title_never_certifies_unknown_selected_sku(catalog):
     products, index = catalog([variant()], family=FAMILY + " 12 months")
     response = search(FAMILY + " на 12 месяцев", products, index_dir=index)
     target_card(response, "unknown")
+
+
+@pytest.mark.parametrize("bad", ["not12months", "не12месяцев", "perpetual", ""])
+def test_fallback_card_does_not_inherit_positive_sibling_duration(catalog, bad):
+    products, index = catalog([
+        variant("cheaper", fields=[term(bad)], price=1),
+        variant("correct", fields=[term("12 months")]),
+    ])
+    before = deepcopy(products)
+    query = "Synthetic Juniper на 12 месяцев"
+
+    def check_fallback(response):
+        card = next(p for p in response["results"] if p["product_key"] == KEY)
+        assert not card["relevant"]
+        assert card["constraint_status"] == {"duration_months": "unknown"}
+        assert (card["selected_sku"], card["price"], card["url"]) == (
+            "cheaper", 1, "https://example.test/synthetic-saffron/cheaper",
+        )
+
+    check_fallback(search(query, products, index_dir=index))
+    options = {"index_dir": index} if index else {"products": products}
+    with TestClient(create_app(**options)) as client:
+        expected = {"duration_months": "conflict" if bad else "unknown"}
+        assert selection(client, "cheaper", query) == expected
+        response = client.get("/search", params={"q": query})
+        assert response.status_code == 200
+        check_fallback(response.json())
+        assert selection(client, "cheaper", query) == expected
+    assert products == before
 
 
 def test_other_constraints_stay_independent(catalog):

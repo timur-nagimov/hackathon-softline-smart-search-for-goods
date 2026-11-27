@@ -141,7 +141,9 @@ def profile_bias(candidates: list[dict[str, Any]], profile_id: str | None) -> li
     for candidate, price in zip(result, prices, strict=True):
         reasons = [p["reason"] for p in preferences if _matches(candidate, p)]
         score = len(reasons)
-        if budget and price is not None and max_price is not None and price < max_price:
+        if budget and price is not None and (
+            (max_price is not None and price < max_price) or None in prices
+        ):
             reasons.append(budget["reason"])
         if reasons:
             candidate["profile_reason"] = " ".join(reasons)

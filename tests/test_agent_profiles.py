@@ -204,6 +204,7 @@ def test_invalid_prices_are_never_treated_as_cheap(price):
         [{"name": "Unknown", "price": price}, {"name": "Known", "price": 200}], "smb"
     )
     assert [c["name"] for c in result] == ["Known", "Unknown"]
+    assert result[0]["profile_reason"]
 
 
 def test_bias_does_not_upgrade_explicit_windows_conflict():

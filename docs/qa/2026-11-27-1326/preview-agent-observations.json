@@ -1,0 +1,696 @@
+{
+ "checked_head": "70aea666a479526fffb16f91bcd0433c69956b80",
+ "mounted_like": "tests/test_agent_routes.py",
+ "llm": "none (SEARCH_LLM_* unset)",
+ "screenshots": [
+  {
+   "file": "preview-agent-01-landing.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "6d2dbae22e2556ebee61f58e14e2f718919d91b065b788e96e914fbcb2bd889f",
+   "profiles": [
+    "Без профиля",
+    "Госсектор / импортозамещение (синтетика)",
+    "Малый бизнес (синтетика)",
+    "Крупная компания (синтетика)"
+   ]
+  },
+  {
+   "file": "preview-agent-02-empty-submit.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "2e7c847bdafe08c87270cda2f7554c7b084cecf30e05cda26406706bed9b80f9",
+   "status": "Введите товар или опишите задачу."
+  },
+  {
+   "file": "preview-agent-03-search-антивирус-кроме-kaspersk.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "09bdc9392a46fc0bc4216610e4ae3e28ef247b3e71d1a3dd159610028b39740b",
+   "query": "антивирус кроме Kaspersky"
+  },
+  {
+   "file": "preview-agent-04-search-сервер.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "12886311263e61754e173a2c5d6d0304a1159cc49066a979d99712523c4781cc",
+   "query": "сервер"
+  },
+  {
+   "file": "preview-agent-05-search-офис-для-коммерческой-ор.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "81f346fcaf23649eee6e996e950f145128c9fce5de292a3e9d8b78b089aa73a3",
+   "query": "офис для коммерческой организации на 7 пользователей"
+  },
+  {
+   "file": "preview-agent-06-search-qwertyzxcv.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "c5cbe899381dd635e755e8a1e9b3d4e5cace492a8cab38e69ea541d8529e01ff",
+   "query": "qwertyzxcv"
+  },
+  {
+   "file": "preview-agent-07-search-astra-linux-и-мойофис.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "1942b666c03dd168cef2c35f864a3c4a6584862cc82d9f87c1006ca9e843aaa1",
+   "query": "astra linux и мойофис"
+  },
+  {
+   "file": "preview-agent-08-search-xxxxxxxxxxxxxxxxxxxxxxxx.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "a83d4f1e5b1819455c5e0798cdc04d1ccbbb9be85447d2383aa83414a842c43f",
+   "query": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "file": "preview-agent-09-trace-open.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "7a8abc1f27859ec28df098234e507cdbb3dfefaca6ca07e6bd912c40aa67200b",
+   "understood": "{\n  \"query\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "file": "preview-agent-10-profile-none.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "dd007b2bbaa607019f27e2b3f8315abcbed217dc5d8d88ae7855e41800e4b151",
+   "profile": ""
+  },
+  {
+   "file": "preview-agent-11-profile-gov.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "a4673c730624f2419d5dacd6d4eed782df8fab8f43c351f98e82943306920ec2",
+   "profile": "gov"
+  },
+  {
+   "file": "preview-agent-12-profile-smb.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "b29b758685e8f47f9cd676cf010e5e463d69b25e08478bec6d500b204e8afa78",
+   "profile": "smb"
+  },
+  {
+   "file": "preview-agent-13-profile-enterprise.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "5581c7963e8e32693c510a7b2233dc6487f0814c5b6511efc80cd5008204a137",
+   "profile": "enterprise"
+  },
+  {
+   "file": "preview-agent-14-task-1-questions.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "c3a0f93e72993255cdf9184d9927d18b8b8f879bbb0221f73d9a6e65f4f15442",
+   "query": "Нужна защита для офиса"
+  },
+  {
+   "file": "preview-agent-15-task-1-answered.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "05798d35220f45a998e7a315fcc737f84c3fca88674e0ca9aec8206a3c5a5a33",
+   "query": "Нужна защита для офиса"
+  },
+  {
+   "file": "preview-agent-16-task-2-questions.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "bb874d1315fbc2d8c175edf515a7065b6920a0388c8f4ba4999d002941508b05",
+   "query": "офис на 10 человек на линуксе"
+  },
+  {
+   "file": "preview-agent-17-task-2-skipped.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "5ef5dde15b6a292dbe73ad1f9a99291da0ba52f75bcb553af9ae86f89a1021e1",
+   "query": "офис на 10 человек на линуксе"
+  },
+  {
+   "file": "preview-agent-18-mobile-after-task.jpg",
+   "url": "/agent",
+   "horizontal_overflow": false,
+   "sha256": "eca294027b63aa01ef3981c1cb22b67386ec92287f45d9a8c408ad1bc9d7b04b"
+  },
+  {
+   "file": "preview-agent-19-business-link.jpg",
+   "url": "/agent/business",
+   "horizontal_overflow": false,
+   "sha256": "46f447c3be09168db8e20b84f66cbeb25436cb5e5c4c98dc4c1474aa7e2d955c",
+   "status": 503,
+   "body": "Business agents unavailable\n\nNo events log configured.\n\nRecord local schema-v1 JSONL with search.events.build_event and search.events.append_event, then configure events_path in build_business_router. Use context.source='observed_demo' for manual demo observations; label synthetic records 'fixture' "
+  }
+ ],
+ "runs": [
+  {
+   "mode": "search",
+   "query": "антивирус кроме Kaspersky",
+   "http_status": 200,
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "MaxPatrol Endpoint Protection Platform",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Точное",
+     "title": "NetPolice для Traffic Inspector Next Generation",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Dr.Web Mobile Security Suite",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Dr.Web Security Space",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [],
+   "trace": "",
+   "rejected": 1
+  },
+  {
+   "mode": "search",
+   "query": "сервер",
+   "http_status": 200,
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "Сервер INFERIT RS108 R1G2D24/2x4216/2x16GB/2x240GB/9361-8i/2x800W",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Точное",
+     "title": "Сервер INFERIT RS108 R1G3D32/2x4314/2x16GB/2x1TB/9361-8i/4x1GbE/2x1200W",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Сервер INFERIT RS110 R1G2D24/2x4216/4x32GB/2x960GB/6x1.8ТB/9361-8i/2x800W",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Rack-сервер DEPO Storm 3470U1A",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [],
+   "trace": "",
+   "rejected": 5
+  },
+  {
+   "mode": "search",
+   "query": "офис для коммерческой организации на 7 пользователей",
+   "http_status": 200,
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "Microsoft Office 2024 для дома и учёбы",
+     "checks": [
+      "Пользователи: нужно проверить"
+     ]
+    },
+    {
+     "role": "Точное",
+     "title": "Microsoft Office 2024 для дома и бизнеса",
+     "checks": [
+      "Пользователи: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "«Р7-Офис» для высших образовательных учреждений",
+     "checks": [
+      "Пользователи: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "«Р7-Офис» для юридических лиц",
+     "checks": [
+      "Пользователи: нужно проверить"
+     ]
+    }
+   ],
+   "bundle": [
+    "Astra Linux Special Edition",
+    "Программа КриптоПро CSP 5.0",
+    "RuDesktop"
+   ],
+   "questions": [],
+   "trace": "",
+   "rejected": 1
+  },
+  {
+   "mode": "search",
+   "query": "qwertyzxcv",
+   "http_status": 200,
+   "status": "Подборка готова: 0 семейств.",
+   "cards": [],
+   "bundle": [],
+   "questions": [],
+   "trace": "",
+   "rejected": 1
+  },
+  {
+   "mode": "search",
+   "query": "astra linux и мойофис",
+   "http_status": 200,
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Допродажа",
+     "title": "Astra Linux Special Edition",
+     "checks": [
+      "ОС: подтверждено",
+      "Редакция: подтверждено",
+      "Тип лицензии: подтверждено"
+     ]
+    },
+    {
+     "role": "Допродажа",
+     "title": "Программа КриптоПро CSP 5.0",
+     "checks": [
+      "ОС: подтверждено",
+      "Версия: подтверждено",
+      "Тип лицензии: подтверждено"
+     ]
+    },
+    {
+     "role": "Допродажа",
+     "title": "RuDesktop",
+     "checks": [
+      "ОС: нужно проверить",
+      "Тип лицензии: нужно проверить"
+     ]
+    },
+    {
+     "role": "Допродажа",
+     "title": "МойОфис Стандартный 3",
+     "checks": [
+      "ОС: нужно проверить"
+     ]
+    }
+   ],
+   "bundle": [
+    "Astra Linux Special Edition",
+    "Программа КриптоПро CSP 5.0",
+    "RuDesktop"
+   ],
+   "questions": [],
+   "trace": "",
+   "rejected": 24
+  },
+  {
+   "mode": "search",
+   "query": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "http_status": 200,
+   "status": "Подборка готова: 0 семейств.",
+   "cards": [],
+   "bundle": [],
+   "questions": [],
+   "trace": "",
+   "rejected": 1
+  },
+  {
+   "mode": "search",
+   "query": "антивирус",
+   "profile": "",
+   "http_status": 200,
+   "profile_note": "Профили — допущения для демонстрации, не история клиента.",
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "Kaspersky Small Office Security",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Точное",
+     "title": "MaxPatrol Endpoint Protection Platform",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Kaspersky Security для Microsoft Office 365",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "NetPolice для Traffic Inspector Next Generation",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [],
+   "trace": "Быстрый путь Нет Раунды 1 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 376,9 мс",
+   "rejected": 1
+  },
+  {
+   "mode": "search",
+   "query": "антивирус",
+   "profile": "gov",
+   "http_status": 200,
+   "profile_note": "Синтетический B2B-профиль: российское ПО и ОС; реестр и ФСТЭК только по свидетельствам кандидата.",
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "Kaspersky Small Office Security",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Точное",
+     "title": "Kaspersky Security для Microsoft Office 365",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Dr.Web Mobile Security Suite",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Dr.Web Security Space",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [],
+   "trace": "Быстрый путь Нет Раунды 1 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 376,5 мс",
+   "rejected": 1
+  },
+  {
+   "mode": "search",
+   "query": "антивирус",
+   "profile": "smb",
+   "http_status": 200,
+   "profile_note": "Синтетический B2B-профиль: 5–25 пользователей, ограниченный бюджет, простые лицензии.",
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "Kaspersky Small Office Security",
+     "checks": [
+      "Пользователи: подтверждено"
+     ]
+    },
+    {
+     "role": "Точное",
+     "title": "Dr.Web Mobile Security Suite",
+     "checks": [
+      "Пользователи: подтверждено"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Dr.Web CureNet!",
+     "checks": [
+      "Пользователи: подтверждено"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Dr.Web Security Space",
+     "checks": [
+      "Пользователи: нужно проверить"
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [],
+   "trace": "Быстрый путь Нет Раунды 1 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 714,4 мс",
+   "rejected": 1
+  },
+  {
+   "mode": "search",
+   "query": "антивирус",
+   "profile": "enterprise",
+   "http_status": 200,
+   "profile_note": "Синтетический B2B-профиль: много пользователей, серверные и корпоративные редакции, поддержка.",
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "Dr.Web Enterprise Security Suite",
+     "checks": [
+      "Пользователи: нужно проверить"
+     ]
+    },
+    {
+     "role": "Точное",
+     "title": "Kaspersky Small Office Security",
+     "checks": [
+      "Пользователи: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "MaxPatrol Endpoint Protection Platform",
+     "checks": [
+      "Пользователи: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Kaspersky Security для Microsoft Office 365",
+     "checks": [
+      "Пользователи: нужно проверить"
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [],
+   "trace": "Быстрый путь Нет Раунды 1 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 663,3 мс",
+   "rejected": 2
+  },
+  {
+   "mode": "task",
+   "query": "Нужна защита для офиса",
+   "http_status": 200,
+   "status": "Предварительная подборка готова. Уточните условия.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "Microsoft 365 Family (для семьи)",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Точное",
+     "title": "Microsoft Office 2024 для дома и бизнеса",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Microsoft 365 Personal (Персональный)",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "Microsoft Office 2024 для дома и учёбы",
+     "checks": [
+      "Дополнительные условия не подтверждены."
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [
+    "Для какой операционной системы нужно решение?",
+    "Сколько пользователей нужно обеспечить лицензиями?"
+   ],
+   "trace": "Быстрый путь Нет Раунды 1 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 282,5 мс",
+   "rejected": 1
+  },
+  {
+   "mode": "task-answered",
+   "query": "Нужна защита для офиса",
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Точное",
+     "title": "Microsoft Office 2024 для дома и бизнеса",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: подтверждено"
+     ]
+    },
+    {
+     "role": "Точное",
+     "title": "Microsoft Office 2024 для дома и учёбы",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: подтверждено"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "МойОфис Стандартный. Сертифицированный",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: подтверждено"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "МойОфис Стандартный 3",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    }
+   ],
+   "bundle": [],
+   "questions": [],
+   "trace": "Быстрый путь Нет Раунды 1 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 295,4 мс",
+   "rejected": 3
+  },
+  {
+   "mode": "task",
+   "query": "офис на 10 человек на линуксе",
+   "http_status": 200,
+   "status": "Предварительная подборка готова. Уточните условия.",
+   "cards": [
+    {
+     "role": "Аналог",
+     "title": "«Р7-Офис» для высших образовательных учреждений",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "«Р7-Офис» для юридических лиц",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "МойОфис Стандартный 3",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "МойОфис Стандартный. Сертифицированный",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    }
+   ],
+   "bundle": [
+    "Astra Linux Special Edition",
+    "Программа КриптоПро CSP 5.0",
+    "RuDesktop"
+   ],
+   "questions": [
+    "Каков максимальный бюджет в рублях?"
+   ],
+   "trace": "Быстрый путь Нет Раунды 1 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 512,2 мс",
+   "rejected": 1
+  },
+  {
+   "mode": "task-skipped",
+   "query": "офис на 10 человек на линуксе",
+   "status": "Подборка готова: 4 семейств.",
+   "cards": [
+    {
+     "role": "Аналог",
+     "title": "«Р7-Офис» для высших образовательных учреждений",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "«Р7-Офис» для юридических лиц",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "МойОфис Стандартный 3",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    },
+    {
+     "role": "Аналог",
+     "title": "МойОфис Стандартный. Сертифицированный",
+     "checks": [
+      "Пользователи: нужно проверить",
+      "ОС: нужно проверить"
+     ]
+    }
+   ],
+   "bundle": [
+    "Astra Linux Special Edition",
+    "Программа КриптоПро CSP 5.0",
+    "RuDesktop"
+   ],
+   "questions": [],
+   "trace": "Быстрый путь Нет Раунды 1 LLM: ответы 0 Токены вход / выход 0 / 0 Инкрементальная стоимость 0 ₽ Попадания в кэш 0 Задержка 409 мс",
+   "rejected": 1
+  }
+ ],
+ "page_errors": [],
+ "server_reaped": true,
+ "listener_connect_errno": 61
+}

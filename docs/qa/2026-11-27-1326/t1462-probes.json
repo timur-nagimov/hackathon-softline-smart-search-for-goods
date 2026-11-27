@@ -1,0 +1,7506 @@
+{
+ "checked_head": "75c995fe48332c5ee8e3769a6e1d96fd63d7236f",
+ "command": [
+  "bash",
+  "scripts/demo.sh",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "52116"
+ ],
+ "probes": [
+  {
+   "query": "нужен антивирус для 10 компьютеров на Astra",
+   "status": 200,
+   "understanding": {
+    "normalized": "нужен антивирус для 10 компьютеров на astra",
+    "intent": "task",
+    "constraints": {
+     "devices": 10,
+     "os": [
+      "Astra Linux"
+     ]
+    },
+    "mechanisms": [
+     "normalization",
+     "alias"
+    ]
+   },
+   "result_count": 10,
+   "top4": [
+    {
+     "product_key": "group:341274",
+     "name": "Kaspersky Premium + Who Calls",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории.",
+     "selected_sku": "416874",
+     "constraint_status": {
+      "devices": "match",
+      "os": "match"
+     },
+     "price": 4749.18,
+     "selected_variant": {
+      "sku": "416874",
+      "name": "Kaspersky Premium + Who Calls лицензия Base Download Pack Russian Edition на 1 год и на 10 устройств",
+      "params": [
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "Физлицо",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Для дома",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 4749.18,
+      "available": true
+     }
+    },
+    {
+     "product_key": "group:341263",
+     "name": "Kaspersky Plus + Who Calls",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории.",
+     "selected_sku": "416867",
+     "constraint_status": {
+      "devices": "match",
+      "os": "match"
+     },
+     "price": 4249.13,
+     "selected_variant": {
+      "sku": "416867",
+      "name": "Kaspersky Plus + Who Calls лицензия Base Download Pack Russian Edition на 1 год и на 10 устройств",
+      "params": [
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "Физлицо",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Для дома",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 4249.13,
+      "available": true
+     }
+    },
+    {
+     "product_key": "group:4143",
+     "name": "Dr.Web Gateway Security Suite",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории.",
+     "selected_sku": "533820",
+     "constraint_status": {
+      "devices": "match",
+      "os": "match"
+     },
+     "price": 7879.82,
+     "selected_variant": {
+      "sku": "533820",
+      "name": "Доктор Веб Dr.Web Gateway Security Suite, Антивирус + Центр Управления продление лицензии на 1 год на 10 ПК",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Продление",
+        "unit": null
+       },
+       {
+        "name": "К-во пользователей до",
+        "value": "10",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "Юрлицо",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 7879.82,
+      "available": true
+     }
+    },
+    {
+     "product_key": "group:99118",
+     "name": "SECURITY Anti Virus",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории. Ограничения требуют проверки: devices (unknown), os (unknown).",
+     "selected_sku": "99022",
+     "constraint_status": {
+      "devices": "unknown",
+      "os": "unknown"
+     },
+     "price": null,
+     "selected_variant": {
+      "sku": "99022",
+      "name": "IceWarp SECURITY Anti Virus лицензии, включают 1 год обновлений количество пользователей",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Продление",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "К-во пользователей до",
+        "value": "10",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": null,
+      "available": false
+     }
+    }
+   ],
+   "recommendations": [
+    {
+     "product_key": "group:39146",
+     "name": "ЦБИ Ревизор",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:156823",
+     "name": "РЕВЕРС 8000",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:61040",
+     "name": "Программно-аппаратный комплекс «Shield Multi Service - FW»",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:275603",
+     "name": "Библиотека NSSCryptoWrapper",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:239161",
+     "name": "Интегрированная система безопасности «Интеллект»",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:308871",
+     "name": "Wondershare FamiSafe",
+     "section": "Альтернатива"
+    }
+   ],
+   "projection": "Top four cards with selected SKU; siblings omitted."
+  },
+  {
+   "query": "антивирус без Kaspersky для 10 компьютеров на Astra Linux на 1 год",
+   "status": 200,
+   "understanding": {
+    "normalized": "антивирус без kaspersky для 10 компьютеров на astra linux на 1 год",
+    "intent": "task",
+    "constraints": {
+     "duration_months": 12,
+     "devices": 10,
+     "os": [
+      "Astra Linux"
+     ],
+     "excluded_entities": [
+      {
+       "kind": "vendor",
+       "target": "Лаборатория Касперского",
+       "matched": "без Kaspersky"
+      }
+     ]
+    },
+    "mechanisms": [
+     "normalization",
+     "alias"
+    ]
+   },
+   "result_count": 10,
+   "top4": [
+    {
+     "product_key": "group:4143",
+     "name": "Dr.Web Gateway Security Suite",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории.",
+     "selected_sku": "533820",
+     "constraint_status": {
+      "duration_months": "match",
+      "devices": "match",
+      "os": "match"
+     },
+     "price": 7879.82,
+     "selected_variant": {
+      "sku": "533820",
+      "name": "Доктор Веб Dr.Web Gateway Security Suite, Антивирус + Центр Управления продление лицензии на 1 год на 10 ПК",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Продление",
+        "unit": null
+       },
+       {
+        "name": "К-во пользователей до",
+        "value": "10",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "Юрлицо",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 7879.82,
+      "available": true
+     }
+    },
+    {
+     "product_key": "group:434609",
+     "name": "UserGate Stream Antivirus",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории. Ограничения требуют проверки: devices (unknown), os (unknown).",
+     "selected_sku": "528075",
+     "constraint_status": {
+      "duration_months": "match",
+      "devices": "unknown",
+      "os": "unknown"
+     },
+     "price": 39100,
+     "selected_variant": {
+      "sku": "528075",
+      "name": "UserGate Подписка Stream Antivirus для защиты от вредоносного ПО, 1 год, цена за 1 подписку",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Подписка",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 39100,
+      "available": true
+     }
+    },
+    {
+     "product_key": "group:436226",
+     "name": "Сертификат на комплексную техническую поддержку продуктов виртуализации, резервному копированию, баз данных и антивирусного ПО",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории. Ограничения требуют проверки: devices (unknown), os (unknown).",
+     "selected_sku": "529705",
+     "constraint_status": {
+      "duration_months": "match",
+      "devices": "unknown",
+      "os": "unknown"
+     },
+     "price": 250000,
+     "selected_variant": {
+      "sku": "529705",
+      "name": "«Софтлайн Сервисные Решения» Сертификат на комплексную техническую поддержку продуктов виртуализации, резервному",
+      "params": [
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 250000,
+      "available": true
+     }
+    },
+    {
+     "product_key": "group:437421",
+     "name": "MaxPatrol Endpoint Protection Platform",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории. Ограничения требуют проверки: devices (unknown), os (unknown).",
+     "selected_sku": "531245",
+     "constraint_status": {
+      "duration_months": "match",
+      "devices": "unknown",
+      "os": "unknown"
+     },
+     "price": 1360,
+     "selected_variant": {
+      "sku": "531245",
+      "name": "Positive Technologies MaxPatrol Endpoint Protection Platform конфигурация Endpoint Protection, для обеспечения",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Продление",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 1360,
+      "available": true
+     }
+    }
+   ],
+   "recommendations": [
+    {
+     "product_key": "group:39146",
+     "name": "ЦБИ Ревизор",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:156823",
+     "name": "РЕВЕРС 8000",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:61040",
+     "name": "Программно-аппаратный комплекс «Shield Multi Service - FW»",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:275603",
+     "name": "Библиотека NSSCryptoWrapper",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:239161",
+     "name": "Интегрированная система безопасности «Интеллект»",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:308871",
+     "name": "Wondershare FamiSafe",
+     "section": "Альтернатива"
+    }
+   ],
+   "projection": "Top four cards with selected SKU; siblings omitted."
+  },
+  {
+   "query": "антивирус не Kaspersky на 10 пользователей",
+   "status": 200,
+   "understanding": {
+    "normalized": "антивирус не kaspersky на 10 пользователей",
+    "intent": "task",
+    "constraints": {
+     "users": 10,
+     "excluded_entities": [
+      {
+       "kind": "vendor",
+       "target": "Лаборатория Касперского",
+       "matched": "не Kaspersky"
+      }
+     ]
+    },
+    "mechanisms": [
+     "normalization",
+     "alias"
+    ]
+   },
+   "result_count": 10,
+   "top4": [
+    {
+     "product_key": "group:99118",
+     "name": "SECURITY Anti Virus",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории.",
+     "selected_sku": "99022",
+     "constraint_status": {
+      "users": "match"
+     },
+     "price": null,
+     "selected_variant": {
+      "sku": "99022",
+      "name": "IceWarp SECURITY Anti Virus лицензии, включают 1 год обновлений количество пользователей",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Продление",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "К-во пользователей до",
+        "value": "10",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": null,
+      "available": false
+     }
+    },
+    {
+     "product_key": "group:3606",
+     "name": "Symantec Mail Security for Microsoft Exchange",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории.",
+     "selected_sku": "231961",
+     "constraint_status": {
+      "users": "match"
+     },
+     "price": null,
+     "selected_variant": {
+      "sku": "231961",
+      "name": "NortonLifeLock Symantec Mail Security for Microsoft Exchange AntiVirus And Antispam коммерческая лицензия Количество",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "К-во пользователей до",
+        "value": "24",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "Не определено",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": null,
+      "available": false
+     }
+    },
+    {
+     "product_key": "group:59831",
+     "name": "IKARUS anti.virus",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории.",
+     "selected_sku": "59105",
+     "constraint_status": {
+      "users": "match"
+     },
+     "price": null,
+     "selected_variant": {
+      "sku": "59105",
+      "name": "IKARUS Security Software GmbH anti.virus лицензия Количество пользователей",
+      "params": [
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "Не определено",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "К-во пользователей до",
+        "value": "25",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": null,
+      "available": false
+     }
+    },
+    {
+     "product_key": "group:39340",
+     "name": "Norman Endpoint Protection",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории.",
+     "selected_sku": "41394",
+     "constraint_status": {
+      "users": "match"
+     },
+     "price": null,
+     "selected_variant": {
+      "sku": "41394",
+      "name": "Norman Endpoint Protection (продление лицензии версии Advanced на 2 года), 10 пользователей",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "К-во пользователей до",
+        "value": "10",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Продление",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "24 мес.",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": null,
+      "available": false
+     }
+    }
+   ],
+   "recommendations": [
+    {
+     "product_key": "group:3707",
+     "name": "Kaspersky Security для почтовых серверов",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:3723",
+     "name": "Kaspersky Security для интернет-шлюзов",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:3804",
+     "name": "Kaspersky Security для систем хранения данных",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:3935",
+     "name": "Kaspersky Endpoint Security для бизнеса Расширенный",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:3953",
+     "name": "Kaspersky Endpoint Security для бизнеса Стандартный",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:3971",
+     "name": "Kaspersky Total Security для бизнеса",
+     "section": "Альтернатива"
+    }
+   ],
+   "projection": "Top four cards with selected SKU; siblings omitted."
+  },
+  {
+   "query": "антивирус кроме Kaspersky",
+   "status": 200,
+   "understanding": {
+    "normalized": "антивирус кроме kaspersky",
+    "intent": "software_category",
+    "constraints": {
+     "excluded_entities": [
+      {
+       "kind": "vendor",
+       "target": "Лаборатория Касперского",
+       "matched": "кроме Kaspersky"
+      }
+     ]
+    },
+    "mechanisms": [
+     "normalization",
+     "alias"
+    ]
+   },
+   "result_count": 10,
+   "top4": [
+    {
+     "product_key": "group:437421",
+     "name": "MaxPatrol Endpoint Protection Platform",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории. Приоритет продукта из проверенного каталожного словаря.",
+     "selected_sku": "531245",
+     "constraint_status": {},
+     "price": 1360,
+     "selected_variant": {
+      "sku": "531245",
+      "name": "Positive Technologies MaxPatrol Endpoint Protection Platform конфигурация Endpoint Protection, для обеспечения",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Продление",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 1360,
+      "available": true
+     }
+    },
+    {
+     "product_key": "group:164360",
+     "name": "NetPolice для Traffic Inspector Next Generation",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории.",
+     "selected_sku": "366962",
+     "constraint_status": {},
+     "price": 8700,
+     "selected_variant": {
+      "sku": "366962",
+      "name": "Смарт-Cофт NetPolice School для Traffic Inspector Next Generation лицензия на 1 год 20 учетных записей",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Академическая",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 8700,
+      "available": true
+     }
+    },
+    {
+     "product_key": "group:192868",
+     "name": "Dr.Web Mobile Security Suite",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории.",
+     "selected_sku": "534016",
+     "constraint_status": {},
+     "price": 2188.84,
+     "selected_variant": {
+      "sku": "534016",
+      "name": "Доктор Веб Dr.Web Mobile Security Suite Комплексная защита + Центр управления продление лицензии на 1 год на 1 год на 5",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Продление",
+        "unit": null
+       },
+       {
+        "name": "К-во пользователей до",
+        "value": "5",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Центр управления",
+        "value": "Да",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "Физлицо",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Для дома",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Некоммерческая",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 2188.84,
+      "available": true
+     }
+    },
+    {
+     "product_key": "group:193420",
+     "name": "Dr.Web Security Space",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории.",
+     "selected_sku": "512330",
+     "constraint_status": {},
+     "price": 517.5,
+     "selected_variant": {
+      "sku": "512330",
+      "name": "Доктор Веб Dr.Web Security Space (продление для мобильных устройств на 1 год), на 1 устройство",
+      "params": [
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Назначение",
+        "value": "Для дома",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Продление",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "Мобильное устройство",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "Физлицо",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 517.5,
+      "available": true
+     }
+    }
+   ],
+   "recommendations": [],
+   "projection": "Top four cards with selected SKU; siblings omitted."
+  },
+  {
+   "query": "антивирус кроме касперского и dr.web",
+   "status": 200,
+   "understanding": {
+    "normalized": "антивирус кроме касперского и dr web",
+    "intent": "software_category",
+    "constraints": {},
+    "mechanisms": [
+     "normalization",
+     "alias"
+    ]
+   },
+   "result_count": 10,
+   "top4": [
+    {
+     "product_key": "group:3761",
+     "name": "Kaspersky Small Office Security",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории. Приоритет продукта из проверенного каталожного словаря.",
+     "selected_sku": "503646",
+     "constraint_status": {},
+     "price": 991.8,
+     "selected_variant": {
+      "sku": "503646",
+      "name": "Kaspersky Small Office Security Cross-grade на лицензию для ПК, мобильных устройств и файловых серверов, own VPN,",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "К-во пользователей до",
+        "value": "24",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "Юрлицо",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Миграция",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 991.8,
+      "available": true
+     }
+    },
+    {
+     "product_key": "group:437421",
+     "name": "MaxPatrol Endpoint Protection Platform",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории. Приоритет продукта из проверенного каталожного словаря.",
+     "selected_sku": "531245",
+     "constraint_status": {},
+     "price": 1360,
+     "selected_variant": {
+      "sku": "531245",
+      "name": "Positive Technologies MaxPatrol Endpoint Protection Platform конфигурация Endpoint Protection, для обеспечения",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Продление",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 1360,
+      "available": true
+     }
+    },
+    {
+     "product_key": "group:271197",
+     "name": "Dr.Web Enterprise Security Suite",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории.",
+     "selected_sku": "532989",
+     "constraint_status": {},
+     "price": 1450,
+     "selected_variant": {
+      "sku": "532989",
+      "name": "Доктор Веб Медиапакет Dr.Web Enterprise Security Suite сертифицированный ФСТЭК России (сертификат № 3509) цена за 1",
+      "params": [
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Физический",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "Не определено",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "Юрлицо",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Дистрибутив",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "физическая",
+        "unit": null
+       }
+      ],
+      "price": 1450,
+      "available": true
+     }
+    },
+    {
+     "product_key": "group:409060",
+     "name": "Dr.Web Server Security Suite Base Price",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории.",
+     "selected_sku": "533197",
+     "constraint_status": {},
+     "price": 4225,
+     "selected_variant": {
+      "sku": "533197",
+      "name": "Доктор Веб Антивирус + Центр Управления продление лицензии на 1 год на 1 год на 1 ПК",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Продление",
+        "unit": null
+       },
+       {
+        "name": "К-во пользователей до",
+        "value": "1",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 4225,
+      "available": true
+     }
+    }
+   ],
+   "recommendations": [],
+   "projection": "Top four cards with selected SKU; siblings omitted."
+  },
+  {
+   "query": "антивирус, не касперский",
+   "status": 200,
+   "understanding": {
+    "normalized": "антивирус не касперский",
+    "intent": "software_category",
+    "constraints": {},
+    "mechanisms": [
+     "normalization",
+     "alias"
+    ]
+   },
+   "result_count": 10,
+   "top4": [
+    {
+     "product_key": "group:3761",
+     "name": "Kaspersky Small Office Security",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории. Приоритет продукта из проверенного каталожного словаря.",
+     "selected_sku": "503646",
+     "constraint_status": {},
+     "price": 991.8,
+     "selected_variant": {
+      "sku": "503646",
+      "name": "Kaspersky Small Office Security Cross-grade на лицензию для ПК, мобильных устройств и файловых серверов, own VPN,",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "К-во пользователей до",
+        "value": "24",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "Юрлицо",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Миграция",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 991.8,
+      "available": true
+     }
+    },
+    {
+     "product_key": "group:437421",
+     "name": "MaxPatrol Endpoint Protection Platform",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории. Приоритет продукта из проверенного каталожного словаря.",
+     "selected_sku": "531245",
+     "constraint_status": {},
+     "price": 1360,
+     "selected_variant": {
+      "sku": "531245",
+      "name": "Positive Technologies MaxPatrol Endpoint Protection Platform конфигурация Endpoint Protection, для обеспечения",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Продление",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 1360,
+      "available": true
+     }
+    },
+    {
+     "product_key": "group:124091",
+     "name": "Kaspersky Security для Microsoft Office 365",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории.",
+     "selected_sku": "130085",
+     "constraint_status": {},
+     "price": 1031.04,
+     "selected_variant": {
+      "sku": "130085",
+      "name": "Kaspersky Security для Microsoft Office 365 лицензия для академических учреждений на 1 год. Количество почтовых ящиков",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Академическая",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "Юрлицо",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "Физлицо",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 1031.04,
+      "available": true
+     }
+    },
+    {
+     "product_key": "group:164360",
+     "name": "NetPolice для Traffic Inspector Next Generation",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории.",
+     "selected_sku": "366962",
+     "constraint_status": {},
+     "price": 8700,
+     "selected_variant": {
+      "sku": "366962",
+      "name": "Смарт-Cофт NetPolice School для Traffic Inspector Next Generation лицензия на 1 год 20 учетных записей",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Академическая",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 8700,
+      "available": true
+     }
+    }
+   ],
+   "recommendations": [],
+   "projection": "Top four cards with selected SKU; siblings omitted."
+  },
+  {
+   "query": "офис не microsoft",
+   "status": 200,
+   "understanding": {
+    "normalized": "офис не microsoft",
+    "intent": "software_category",
+    "constraints": {
+     "excluded_entities": [
+      {
+       "kind": "vendor",
+       "target": "Microsoft Corporation",
+       "matched": "не microsoft"
+      }
+     ]
+    },
+    "mechanisms": [
+     "normalization",
+     "slang"
+    ]
+   },
+   "result_count": 10,
+   "top4": [
+    {
+     "product_key": "group:222293",
+     "name": "«Р7-Офис» для высших образовательных учреждений",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории.",
+     "selected_sku": "267744",
+     "constraint_status": {},
+     "price": null,
+     "selected_variant": {
+      "sku": "267744",
+      "name": "АО «Р7» «Р7-Офис» для высших образовательных учреждений (именные лицензии), Профессиональный (Десктопная + Серверная",
+      "params": [
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Академическая",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": null,
+      "available": false
+     }
+    },
+    {
+     "product_key": "group:222227",
+     "name": "«Р7-Офис» для юридических лиц",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории.",
+     "selected_sku": "267672",
+     "constraint_status": {},
+     "price": null,
+     "selected_variant": {
+      "sku": "267672",
+      "name": "АО «Р7» «Р7-Офис» для юридических лиц (именные корпоративные лицензии), Профессиональный (Десктопная версия), лицензия",
+      "params": [
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Язык интерфейса",
+        "value": "Русский",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": null,
+      "available": false
+     }
+    },
+    {
+     "product_key": "group:330399",
+     "name": "Р7-Офис. Для бизнеса",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории.",
+     "selected_sku": "405988",
+     "constraint_status": {},
+     "price": null,
+     "selected_variant": {
+      "sku": "405988",
+      "name": "АО «Р7» для бизнеса, Электронная лицензия для 15 пользователей, на 1 год",
+      "params": [
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "К-во пользователей до",
+        "value": "15",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Язык интерфейса",
+        "value": "Русский",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": null,
+      "available": false
+     }
+    },
+    {
+     "product_key": "group:344604",
+     "name": "МойОфис Стандартный 3",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории.",
+     "selected_sku": "463500",
+     "constraint_status": {},
+     "price": 295,
+     "selected_variant": {
+      "sku": "463500",
+      "name": "МойОфис Стандартный 3 (лицензия на обновление для образовательных организаций), на 1 год",
+      "params": [
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Обновление",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "НКО",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Академическая",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 295,
+      "available": false
+     }
+    }
+   ],
+   "recommendations": [],
+   "projection": "Top four cards with selected SKU; siblings omitted."
+  },
+  {
+   "query": "офис кроме МойОфис",
+   "status": 200,
+   "understanding": {
+    "normalized": "офис кроме мойофис",
+    "intent": "software_category",
+    "constraints": {
+     "excluded_entities": [
+      {
+       "kind": "vendor",
+       "target": "МойОфис",
+       "matched": "кроме МойОфис"
+      }
+     ]
+    },
+    "mechanisms": [
+     "normalization",
+     "slang"
+    ]
+   },
+   "result_count": 10,
+   "top4": [
+    {
+     "product_key": "group:165034",
+     "name": "Microsoft 365 Family (для семьи)",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории. Приоритет продукта из проверенного каталожного словаря.",
+     "selected_sku": "195981",
+     "constraint_status": {},
+     "price": 11250,
+     "selected_variant": {
+      "sku": "195981",
+      "name": "Microsoft 365 для семьи (Family) 6GQ-00084: подписка на 6 пользователей, 1 год",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "ПК",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Язык интерфейса",
+        "value": "Русская версия",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "ESD",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "Физлицо",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Назначение",
+        "value": "Для дома",
+        "unit": null
+       },
+       {
+        "name": "Разрядность",
+        "value": "32",
+        "unit": "bit"
+       },
+       {
+        "name": "Разрядность",
+        "value": "64",
+        "unit": "bit"
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 11250,
+      "available": true
+     }
+    },
+    {
+     "product_key": "group:391338",
+     "name": "Microsoft Office 2024 для дома и бизнеса",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории. Приоритет продукта из проверенного каталожного словаря.",
+     "selected_sku": "473582",
+     "constraint_status": {},
+     "price": 36584,
+     "selected_variant": {
+      "sku": "473582",
+      "name": "Microsoft Office для дома и бизнеса 2024, Электронная лицензия на 1 ПК, бессрочная",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "Не определено",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Язык интерфейса",
+        "value": "Русская версия",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Full",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 36584,
+      "available": true
+     }
+    },
+    {
+     "product_key": "group:222293",
+     "name": "«Р7-Офис» для высших образовательных учреждений",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории.",
+     "selected_sku": "267744",
+     "constraint_status": {},
+     "price": null,
+     "selected_variant": {
+      "sku": "267744",
+      "name": "АО «Р7» «Р7-Офис» для высших образовательных учреждений (именные лицензии), Профессиональный (Десктопная + Серверная",
+      "params": [
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Академическая",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": null,
+      "available": false
+     }
+    },
+    {
+     "product_key": "group:222227",
+     "name": "«Р7-Офис» для юридических лиц",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории.",
+     "selected_sku": "267672",
+     "constraint_status": {},
+     "price": null,
+     "selected_variant": {
+      "sku": "267672",
+      "name": "АО «Р7» «Р7-Офис» для юридических лиц (именные корпоративные лицензии), Профессиональный (Десктопная версия), лицензия",
+      "params": [
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Язык интерфейса",
+        "value": "Русский",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": null,
+      "available": false
+     }
+    }
+   ],
+   "recommendations": [
+    {
+     "product_key": "group:344604",
+     "name": "МойОфис Стандартный 3",
+     "section": "Альтернатива"
+    }
+   ],
+   "projection": "Top four cards with selected SKU; siblings omitted."
+  },
+  {
+   "query": "Kaspersky Endpoint Security, кроме того нужен Microsoft Office Word 2019 на 2 года",
+   "status": 200,
+   "understanding": {
+    "normalized": "kaspersky endpoint security кроме того нужен microsoft office word 2019 на 2 года",
+    "intent": "product",
+    "constraints": {
+     "year": 2019,
+     "duration_months": 24
+    },
+    "mechanisms": [
+     "normalization",
+     "alias"
+    ]
+   },
+   "result_count": 10,
+   "top4": [
+    {
+     "product_key": "group:162037",
+     "name": "Microsoft Office Word 2021",
+     "section": "Поиск по смыслу",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «microsoft office». Предложенная интерпретация; область: Named entity only; preserve version, edition, OS, counts, term and renewal constraints. Ограничения требуют проверки: duration_months (unknown).",
+     "selected_sku": "1520",
+     "constraint_status": {
+      "year": "match",
+      "duration_months": "unknown"
+     },
+     "price": null,
+     "selected_variant": {
+      "sku": "1520",
+      "name": "Microsoft Office Word 2019 (лицензия Open License + Software Assurance, LicSAPk), Single Level C",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "Не определено",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Язык интерфейса",
+        "value": "Мультиязычный",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": null,
+      "available": false
+     }
+    },
+    {
+     "product_key": "group:162743",
+     "name": "Microsoft Office Word for Mac 2021",
+     "section": "Поиск по смыслу",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «microsoft office». Предложенная интерпретация; область: Named entity only; preserve version, edition, OS, counts, term and renewal constraints. Ограничения требуют проверки: duration_months (unknown).",
+     "selected_sku": "193177",
+     "constraint_status": {
+      "year": "match",
+      "duration_months": "unknown"
+     },
+     "price": null,
+     "selected_variant": {
+      "sku": "193177",
+      "name": "Microsoft Office Word for Mac 2019 (лицензия ),  Single OLP NL",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "Не определено",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Язык интерфейса",
+        "value": "Русская версия",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": null,
+      "available": false
+     }
+    },
+    {
+     "product_key": "group:161788",
+     "name": "Microsoft Office Standard 2019",
+     "section": "Поиск по смыслу",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «microsoft office». Предложенная интерпретация; область: Named entity only; preserve version, edition, OS, counts, term and renewal constraints. Ограничения требуют проверки: duration_months (unknown).",
+     "selected_sku": "192180",
+     "constraint_status": {
+      "year": "match",
+      "duration_months": "unknown"
+     },
+     "price": null,
+     "selected_variant": {
+      "sku": "192180",
+      "name": "Microsoft Office Standard 2019 (лицензия OpenLicensePack), Single OLP NL",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "Не определено",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Язык интерфейса",
+        "value": "Русская версия",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": null,
+      "available": false
+     }
+    },
+    {
+     "product_key": "group:162222",
+     "name": "Microsoft Office PowerPoint 2021",
+     "section": "Поиск по смыслу",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «microsoft office». Предложенная интерпретация; область: Named entity only; preserve version, edition, OS, counts, term and renewal constraints. Ограничения требуют проверки: duration_months (unknown).",
+     "selected_sku": "1610",
+     "constraint_status": {
+      "year": "match",
+      "duration_months": "unknown"
+     },
+     "price": null,
+     "selected_variant": {
+      "sku": "1610",
+      "name": "Microsoft Office PowerPoint 2019 (для академических организаций: Продление Software Assurance), Single NoLevel",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "Не определено",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Продление",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Академическая",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Язык интерфейса",
+        "value": "Мультиязычный",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": null,
+      "available": false
+     }
+    }
+   ],
+   "recommendations": [
+    {
+     "product_key": "group:165034",
+     "name": "Microsoft 365 Family (для семьи)",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:283494",
+     "name": "Microsoft 365 Personal (Персональный)",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:391335",
+     "name": "Microsoft Office 2024 для дома и учёбы",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:391338",
+     "name": "Microsoft Office 2024 для дома и бизнеса",
+     "section": "Альтернатива"
+    }
+   ],
+   "projection": "Top four cards with selected SKU; siblings omitted."
+  },
+  {
+   "query": "кроме",
+   "status": 200,
+   "understanding": {
+    "normalized": "кроме",
+    "intent": "unknown",
+    "constraints": {},
+    "mechanisms": [
+     "normalization"
+    ]
+   },
+   "result_count": 10,
+   "top4": [
+    {
+     "product_key": "url:https://store.softline.ru/xerox/c7101v-d-429607/",
+     "name": "Цветное МФУ Xerox VersaLink C7120/C7125/C7130 (обязательно добавить к-т инициализации)",
+     "section": "По тексту",
+     "relevant": true,
+     "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания.",
+     "selected_sku": "429607",
+     "constraint_status": {},
+     "price": 194401,
+     "selected_variant": {
+      "sku": "429607",
+      "name": "Цветное МФУ Xerox VersaLink C7120/C7125/C7130 (обязательно добавить к-т инициализации)",
+      "params": [
+       {
+        "name": "Тип продукта",
+        "value": "электроника",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "физическая",
+        "unit": null
+       }
+      ],
+      "price": 194401,
+      "available": true
+     }
+    },
+    {
+     "product_key": "url:https://store.softline.ru/byurokrat/ch-250-v-black-254864/",
+     "name": "Кресло Бюрократ  CH-250-V",
+     "section": "По тексту",
+     "relevant": true,
+     "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания.",
+     "selected_sku": "254864",
+     "constraint_status": {},
+     "price": 8854,
+     "selected_variant": {
+      "sku": "254864",
+      "name": "Кресло Бюрократ  CH-250-V",
+      "params": [
+       {
+        "name": "Тип механизма качания",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип кресла",
+        "value": "Кресло",
+        "unit": null
+       },
+       {
+        "name": "Особенности кресла",
+        "value": "Без подлокотников",
+        "unit": null
+       },
+       {
+        "name": "Ограничение по весу",
+        "value": "250",
+        "unit": "кг"
+       },
+       {
+        "name": "Товар для геймеров",
+        "value": "Нет",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "электроника",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "физическая",
+        "unit": null
+       }
+      ],
+      "price": 8854,
+      "available": true
+     }
+    },
+    {
+     "product_key": "url:https://store.softline.ru/fellowes/fs-44008-338530/",
+     "name": "Шредер Fellowes PowerShred LX85",
+     "section": "По тексту",
+     "relevant": true,
+     "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания.",
+     "selected_sku": "338530",
+     "constraint_status": {},
+     "price": 30749,
+     "selected_variant": {
+      "sku": "338530",
+      "name": "Шредер Fellowes PowerShred LX85",
+      "params": [
+       {
+        "name": "Тип продукта",
+        "value": "электроника",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "физическая",
+        "unit": null
+       }
+      ],
+      "price": 30749,
+      "available": true
+     }
+    },
+    {
+     "product_key": "url:https://store.softline.ru/byurokrat/ch-993-low-v-grey-156988/",
+     "name": "Кресло Бюрократ  CH-993-LOW-V",
+     "section": "По тексту",
+     "relevant": true,
+     "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания.",
+     "selected_sku": "156988",
+     "constraint_status": {},
+     "price": 12103,
+     "selected_variant": {
+      "sku": "156988",
+      "name": "Кресло Бюрократ  CH-993-LOW-V",
+      "params": [
+       {
+        "name": "Тип механизма качания",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Особенности кресла",
+        "value": "Низкая спинка",
+        "unit": null
+       },
+       {
+        "name": "Тип кресла",
+        "value": "Кресло",
+        "unit": null
+       },
+       {
+        "name": "Ограничение по весу",
+        "value": "100",
+        "unit": "кг"
+       },
+       {
+        "name": "Товар для геймеров",
+        "value": "Нет",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "электроника",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "физическая",
+        "unit": null
+       }
+      ],
+      "price": 12103,
+      "available": true
+     }
+    }
+   ],
+   "recommendations": [],
+   "projection": "Top four cards with selected SKU; siblings omitted."
+  },
+  {
+   "query": "офис для коммерческой организации на 7 пользователей",
+   "status": 200,
+   "understanding": {
+    "normalized": "офис для коммерческой организации на 7 пользователей",
+    "intent": "task",
+    "constraints": {
+     "users": 7
+    },
+    "mechanisms": [
+     "slang"
+    ]
+   },
+   "result_count": 10,
+   "top4": [
+    {
+     "product_key": "group:222293",
+     "name": "«Р7-Офис» для высших образовательных учреждений",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории. Ограничения требуют проверки: users (unknown).",
+     "selected_sku": "267744",
+     "constraint_status": {
+      "users": "unknown"
+     },
+     "price": null,
+     "selected_variant": {
+      "sku": "267744",
+      "name": "АО «Р7» «Р7-Офис» для высших образовательных учреждений (именные лицензии), Профессиональный (Десктопная + Серверная",
+      "params": [
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Академическая",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": null,
+      "available": false
+     }
+    },
+    {
+     "product_key": "group:222227",
+     "name": "«Р7-Офис» для юридических лиц",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории. Ограничения требуют проверки: users (unknown).",
+     "selected_sku": "267672",
+     "constraint_status": {
+      "users": "unknown"
+     },
+     "price": null,
+     "selected_variant": {
+      "sku": "267672",
+      "name": "АО «Р7» «Р7-Офис» для юридических лиц (именные корпоративные лицензии), Профессиональный (Десктопная версия), лицензия",
+      "params": [
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Язык интерфейса",
+        "value": "Русский",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": null,
+      "available": false
+     }
+    },
+    {
+     "product_key": "group:391335",
+     "name": "Microsoft Office 2024 для дома и учёбы",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории. Ограничения требуют проверки: users (unknown).",
+     "selected_sku": "473568",
+     "constraint_status": {
+      "users": "unknown"
+     },
+     "price": 16547,
+     "selected_variant": {
+      "sku": "473568",
+      "name": "Microsoft Office для дома 2024, Электронная лицензия на 1 ПК, бессрочная",
+      "params": [
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "Не определено",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Full",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Язык интерфейса",
+        "value": "Русская версия",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 16547,
+      "available": true
+     }
+    },
+    {
+     "product_key": "group:391338",
+     "name": "Microsoft Office 2024 для дома и бизнеса",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории. Ограничения требуют проверки: users (unknown).",
+     "selected_sku": "473582",
+     "constraint_status": {
+      "users": "unknown"
+     },
+     "price": 36584,
+     "selected_variant": {
+      "sku": "473582",
+      "name": "Microsoft Office для дома и бизнеса 2024, Электронная лицензия на 1 ПК, бессрочная",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "Не определено",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Язык интерфейса",
+        "value": "Русская версия",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Full",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 36584,
+      "available": true
+     }
+    }
+   ],
+   "recommendations": [
+    {
+     "product_key": "group:165034",
+     "name": "Microsoft 365 Family (для семьи)",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:283494",
+     "name": "Microsoft 365 Personal (Персональный)",
+     "section": "Альтернатива"
+    }
+   ],
+   "projection": "Top four cards with selected SKU; siblings omitted."
+  },
+  {
+   "query": "офис для ООО на 7 пользователей",
+   "status": 200,
+   "understanding": {
+    "normalized": "офис для ооо на 7 пользователей",
+    "intent": "task",
+    "constraints": {
+     "users": 7
+    },
+    "mechanisms": [
+     "normalization",
+     "slang"
+    ]
+   },
+   "result_count": 10,
+   "top4": [
+    {
+     "product_key": "group:222293",
+     "name": "«Р7-Офис» для высших образовательных учреждений",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории. Ограничения требуют проверки: users (unknown).",
+     "selected_sku": "267744",
+     "constraint_status": {
+      "users": "unknown"
+     },
+     "price": null,
+     "selected_variant": {
+      "sku": "267744",
+      "name": "АО «Р7» «Р7-Офис» для высших образовательных учреждений (именные лицензии), Профессиональный (Десктопная + Серверная",
+      "params": [
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Академическая",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": null,
+      "available": false
+     }
+    },
+    {
+     "product_key": "group:222227",
+     "name": "«Р7-Офис» для юридических лиц",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории. Ограничения требуют проверки: users (unknown).",
+     "selected_sku": "267672",
+     "constraint_status": {
+      "users": "unknown"
+     },
+     "price": null,
+     "selected_variant": {
+      "sku": "267672",
+      "name": "АО «Р7» «Р7-Офис» для юридических лиц (именные корпоративные лицензии), Профессиональный (Десктопная версия), лицензия",
+      "params": [
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Язык интерфейса",
+        "value": "Русский",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": null,
+      "available": false
+     }
+    },
+    {
+     "product_key": "group:391335",
+     "name": "Microsoft Office 2024 для дома и учёбы",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории. Ограничения требуют проверки: users (unknown).",
+     "selected_sku": "473568",
+     "constraint_status": {
+      "users": "unknown"
+     },
+     "price": 16547,
+     "selected_variant": {
+      "sku": "473568",
+      "name": "Microsoft Office для дома 2024, Электронная лицензия на 1 ПК, бессрочная",
+      "params": [
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "Не определено",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Full",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Язык интерфейса",
+        "value": "Русская версия",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 16547,
+      "available": true
+     }
+    },
+    {
+     "product_key": "group:391338",
+     "name": "Microsoft Office 2024 для дома и бизнеса",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории. Ограничения требуют проверки: users (unknown).",
+     "selected_sku": "473582",
+     "constraint_status": {
+      "users": "unknown"
+     },
+     "price": 36584,
+     "selected_variant": {
+      "sku": "473582",
+      "name": "Microsoft Office для дома и бизнеса 2024, Электронная лицензия на 1 ПК, бессрочная",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "Не определено",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Язык интерфейса",
+        "value": "Русская версия",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Full",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 36584,
+      "available": true
+     }
+    }
+   ],
+   "recommendations": [
+    {
+     "product_key": "group:165034",
+     "name": "Microsoft 365 Family (для семьи)",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:283494",
+     "name": "Microsoft 365 Personal (Персональный)",
+     "section": "Альтернатива"
+    }
+   ],
+   "projection": "Top four cards with selected SKU; siblings omitted."
+  },
+  {
+   "query": "офис на 10 человек на линуксе",
+   "status": 200,
+   "understanding": {
+    "normalized": "офис на 10 человек на линуксе",
+    "intent": "task",
+    "constraints": {
+     "users": 10,
+     "os": [
+      "Linux"
+     ]
+    },
+    "mechanisms": [
+     "slang"
+    ]
+   },
+   "result_count": 10,
+   "top4": [
+    {
+     "product_key": "group:222293",
+     "name": "«Р7-Офис» для высших образовательных учреждений",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории. Ограничения требуют проверки: users (unknown), os (unknown).",
+     "selected_sku": "267744",
+     "constraint_status": {
+      "users": "unknown",
+      "os": "unknown"
+     },
+     "price": null,
+     "selected_variant": {
+      "sku": "267744",
+      "name": "АО «Р7» «Р7-Офис» для высших образовательных учреждений (именные лицензии), Профессиональный (Десктопная + Серверная",
+      "params": [
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Академическая",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": null,
+      "available": false
+     }
+    },
+    {
+     "product_key": "group:222227",
+     "name": "«Р7-Офис» для юридических лиц",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории. Ограничения требуют проверки: users (unknown), os (unknown).",
+     "selected_sku": "267672",
+     "constraint_status": {
+      "users": "unknown",
+      "os": "unknown"
+     },
+     "price": null,
+     "selected_variant": {
+      "sku": "267672",
+      "name": "АО «Р7» «Р7-Офис» для юридических лиц (именные корпоративные лицензии), Профессиональный (Десктопная версия), лицензия",
+      "params": [
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Язык интерфейса",
+        "value": "Русский",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": null,
+      "available": false
+     }
+    },
+    {
+     "product_key": "group:344604",
+     "name": "МойОфис Стандартный 3",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории. Ограничения требуют проверки: users (unknown), os (unknown).",
+     "selected_sku": "463500",
+     "constraint_status": {
+      "users": "unknown",
+      "os": "unknown"
+     },
+     "price": 295,
+     "selected_variant": {
+      "sku": "463500",
+      "name": "МойОфис Стандартный 3 (лицензия на обновление для образовательных организаций), на 1 год",
+      "params": [
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Обновление",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "НКО",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Академическая",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 295,
+      "available": false
+     }
+    },
+    {
+     "product_key": "group:414853",
+     "name": "МойОфис Стандартный. Сертифицированный",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории. Ограничения требуют проверки: users (unknown), os (unknown).",
+     "selected_sku": "502706",
+     "constraint_status": {
+      "users": "unknown",
+      "os": "unknown"
+     },
+     "price": 2800,
+     "selected_variant": {
+      "sku": "502706",
+      "name": "МойОфис Стандартный, сертифицированный ФСТЭК (сертификат техподдержки уровня Премиальный для 1 экземпляра ПО на 1 год),",
+      "params": [
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "Юрлицо",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "НКО",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Техподдержка",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 2800,
+      "available": false
+     }
+    }
+   ],
+   "recommendations": [
+    {
+     "product_key": "group:165034",
+     "name": "Microsoft 365 Family (для семьи)",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:283494",
+     "name": "Microsoft 365 Personal (Персональный)",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:391335",
+     "name": "Microsoft Office 2024 для дома и учёбы",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:391338",
+     "name": "Microsoft Office 2024 для дома и бизнеса",
+     "section": "Альтернатива"
+    }
+   ],
+   "projection": "Top four cards with selected SKU; siblings omitted."
+  },
+  {
+   "query": "антивирус для macOS",
+   "status": 200,
+   "understanding": {
+    "normalized": "антивирус для macos",
+    "intent": "software_category",
+    "constraints": {
+     "os": [
+      "macOS"
+     ]
+    },
+    "mechanisms": [
+     "normalization",
+     "alias"
+    ]
+   },
+   "result_count": 10,
+   "top4": [
+    {
+     "product_key": "group:193420",
+     "name": "Dr.Web Security Space",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории.",
+     "selected_sku": "512330",
+     "constraint_status": {
+      "os": "match"
+     },
+     "price": 517.5,
+     "selected_variant": {
+      "sku": "512330",
+      "name": "Доктор Веб Dr.Web Security Space (продление для мобильных устройств на 1 год), на 1 устройство",
+      "params": [
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Назначение",
+        "value": "Для дома",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Продление",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "Мобильное устройство",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "Физлицо",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 517.5,
+      "available": true
+     }
+    },
+    {
+     "product_key": "group:325684",
+     "name": "PRO32 Mobile Security",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории. Ограничения требуют проверки: os (unknown).",
+     "selected_sku": "518947",
+     "constraint_status": {
+      "os": "unknown"
+     },
+     "price": 1390,
+     "selected_variant": {
+      "sku": "518947",
+      "name": "PRO32 Mobile Security лицензия на 5 лет и на 1 устройство",
+      "params": [
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "Физлицо",
+        "unit": null
+       },
+       {
+        "name": "Назначение",
+        "value": "Для дома",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "60 мес.",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "К-во узлов",
+        "value": "1",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 1390,
+      "available": true
+     }
+    },
+    {
+     "product_key": "group:325686",
+     "name": "PRO32 Total Security",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории. Ограничения требуют проверки: os (unknown).",
+     "selected_sku": "399199",
+     "constraint_status": {
+      "os": "unknown"
+     },
+     "price": 1399,
+     "selected_variant": {
+      "sku": "399199",
+      "name": "PRO32 Total Security лицензии на 1 год и на 1 устройство",
+      "params": [
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "Физлицо",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "Юрлицо",
+        "unit": null
+       },
+       {
+        "name": "Назначение",
+        "value": "Для дома",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "К-во узлов",
+        "value": "1",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 1399,
+      "available": true
+     }
+    },
+    {
+     "product_key": "group:34031",
+     "name": "Traffic Inspector Anti-Virus powered by Kaspersky",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории. Ограничения требуют проверки: os (unknown).",
+     "selected_sku": "117005",
+     "constraint_status": {
+      "os": "unknown"
+     },
+     "price": 4285,
+     "selected_variant": {
+      "sku": "117005",
+      "name": "Смарт-Cофт Kaspersky Gate Antivirus для Traffic Inspector (продление Anti-Virus Special на 1 год), 5 учетных записей",
+      "params": [
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "Не определено",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 4285,
+      "available": true
+     }
+    }
+   ],
+   "recommendations": [
+    {
+     "product_key": "group:4059",
+     "name": "Kaspersky Safe Kids",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:196438",
+     "name": "Dr.Web Katana",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:341252",
+     "name": "Kaspersky Standard",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:341263",
+     "name": "Kaspersky Plus + Who Calls",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:341274",
+     "name": "Kaspersky Premium + Who Calls",
+     "section": "Альтернатива"
+    }
+   ],
+   "projection": "Top four cards with selected SKU; siblings omitted."
+  },
+  {
+   "query": "satra linux special edition",
+   "status": 200,
+   "understanding": {
+    "normalized": "satra linux special edition",
+    "intent": "product",
+    "constraints": {
+     "edition": "special edition",
+     "os": [
+      "Astra Linux"
+     ]
+    },
+    "mechanisms": [
+     "typo",
+     "exact"
+    ]
+   },
+   "result_count": 10,
+   "top4": [
+    {
+     "product_key": "group:121231",
+     "name": "Astra Linux Special Edition",
+     "section": "Точное совпадение",
+     "relevant": true,
+     "explanation": "Найдено по исправлению опечатки «astra linux special edition».",
+     "selected_sku": "517991",
+     "constraint_status": {
+      "edition": "match",
+      "os": "match"
+     },
+     "price": 3100,
+     "selected_variant": {
+      "sku": "517991",
+      "name": "Astra Linux Special Edition 1.8, x86-64, «Орел», для рабочей станции, тип Базовая, на 12 мес. (для МСП)",
+      "params": [
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Техподдержка",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "Юрлицо",
+        "unit": null
+       },
+       {
+        "name": "Язык интерфейса",
+        "value": "Русская версия",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "369",
+        "unit": null
+       },
+       {
+        "name": "Назначение",
+        "value": "Рабочая станция",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "x86-64",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "Без сертификата",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "Орел",
+        "unit": null
+       },
+       {
+        "name": "Срок техподдержки",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Тип техподдержки",
+        "value": "Базовая",
+        "unit": null
+       },
+       {
+        "name": "Размер организации",
+        "value": "Малый и средний бизнес",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 3100,
+      "available": true
+     }
+    },
+    {
+     "product_key": "group:165644",
+     "name": "Операционная система РЕД ОС",
+     "section": "Популярное в категории",
+     "relevant": false,
+     "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенная редакция «special edition» для этого товара не подтверждена. Та же функциональная категория каталога.",
+     "selected_sku": "499436",
+     "constraint_status": {
+      "edition": "unknown",
+      "os": "unknown"
+     },
+     "price": 305,
+     "selected_variant": {
+      "sku": "499436",
+      "name": "РЕД СОФТ РЕД ОС (техническая поддержка для образовательных учреждений на 1 год), для дошкольного и среднего",
+      "params": [
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Техподдержка",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Академическая",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "Юрлицо",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "x86-64",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Язык интерфейса",
+        "value": "Русский",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 305,
+      "available": true
+     }
+    },
+    {
+     "product_key": "group:166587",
+     "name": "РОСА «ХРОМ»",
+     "section": "Популярное в категории",
+     "relevant": false,
+     "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенная редакция «special edition» для этого товара не подтверждена. Та же функциональная категория каталога.",
+     "selected_sku": "400742",
+     "constraint_status": {
+      "edition": "unknown",
+      "os": "unknown"
+     },
+     "price": 2119,
+     "selected_variant": {
+      "sku": "400742",
+      "name": "РОСА «ХРОМ» (стандартная техническая поддержка на 1 год  для коммерческих организаций), рабочая станция",
+      "params": [
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Техподдержка",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "1607",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 2119,
+      "available": true
+     }
+    },
+    {
+     "product_key": "group:232593",
+     "name": "ОС ОСнова",
+     "section": "Популярное в категории",
+     "relevant": false,
+     "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенная редакция «special edition» для этого товара не подтверждена. Та же функциональная категория каталога.",
+     "selected_sku": "448626",
+     "constraint_status": {
+      "edition": "unknown",
+      "os": "unknown"
+     },
+     "price": 610,
+     "selected_variant": {
+      "sku": "448626",
+      "name": "АО «НППКТ» ОСОБ ОСнова. Комплект документации, Формуляр",
+      "params": [
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Дистрибутив",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "5913",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "Не определено",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Физический",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "физическая",
+        "unit": null
+       }
+      ],
+      "price": 610,
+      "available": true
+     }
+    }
+   ],
+   "recommendations": [
+    {
+     "product_key": "group:344604",
+     "name": "МойОфис Стандартный 3",
+     "section": "Совместимо / может понадобиться"
+    },
+    {
+     "product_key": "group:222227",
+     "name": "«Р7-Офис» для юридических лиц",
+     "section": "Совместимо / может понадобиться"
+    },
+    {
+     "product_key": "group:173614",
+     "name": "Кибер Бэкап Стандартная редакция",
+     "section": "Совместимо / может понадобиться"
+    },
+    {
+     "product_key": "group:360667",
+     "name": "RuDesktop",
+     "section": "Совместимо / может понадобиться"
+    }
+   ],
+   "projection": "Top four cards with selected SKU; siblings omitted."
+  },
+  {
+   "query": "Kaspersky Endpoint Security и Microsoft Office Word 2019",
+   "status": 200,
+   "understanding": {
+    "normalized": "kaspersky endpoint security и microsoft office word 2019",
+    "intent": "product",
+    "constraints": {
+     "year": 2019
+    },
+    "mechanisms": [
+     "normalization",
+     "alias"
+    ]
+   },
+   "result_count": 10,
+   "top4": [
+    {
+     "product_key": "group:162037",
+     "name": "Microsoft Office Word 2021",
+     "section": "Поиск по смыслу",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «microsoft office». Предложенная интерпретация; область: Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+     "selected_sku": "1520",
+     "constraint_status": {
+      "year": "match"
+     },
+     "price": null,
+     "selected_variant": {
+      "sku": "1520",
+      "name": "Microsoft Office Word 2019 (лицензия Open License + Software Assurance, LicSAPk), Single Level C",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "Не определено",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Язык интерфейса",
+        "value": "Мультиязычный",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": null,
+      "available": false
+     }
+    },
+    {
+     "product_key": "group:162743",
+     "name": "Microsoft Office Word for Mac 2021",
+     "section": "Поиск по смыслу",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «microsoft office». Предложенная интерпретация; область: Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+     "selected_sku": "193177",
+     "constraint_status": {
+      "year": "match"
+     },
+     "price": null,
+     "selected_variant": {
+      "sku": "193177",
+      "name": "Microsoft Office Word for Mac 2019 (лицензия ),  Single OLP NL",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "Не определено",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Язык интерфейса",
+        "value": "Русская версия",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": null,
+      "available": false
+     }
+    },
+    {
+     "product_key": "group:161788",
+     "name": "Microsoft Office Standard 2019",
+     "section": "Поиск по смыслу",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «microsoft office». Предложенная интерпретация; область: Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+     "selected_sku": "192180",
+     "constraint_status": {
+      "year": "match"
+     },
+     "price": null,
+     "selected_variant": {
+      "sku": "192180",
+      "name": "Microsoft Office Standard 2019 (лицензия OpenLicensePack), Single OLP NL",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "Не определено",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Язык интерфейса",
+        "value": "Русская версия",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": null,
+      "available": false
+     }
+    },
+    {
+     "product_key": "group:162110",
+     "name": "Microsoft Office Outlook 2021",
+     "section": "Поиск по смыслу",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «microsoft office». Предложенная интерпретация; область: Named entity only; preserve version, edition, OS, counts, term and renewal constraints.",
+     "selected_sku": "1580",
+     "constraint_status": {
+      "year": "match"
+     },
+     "price": null,
+     "selected_variant": {
+      "sku": "1580",
+      "name": "Microsoft Office Outlook 2019 (лицензия Open License + Software Assurance, LicSAPk), Single No Level",
+      "params": [
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "Не определено",
+        "unit": null
+       },
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Язык интерфейса",
+        "value": "Мультиязычный",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": null,
+      "available": false
+     }
+    }
+   ],
+   "recommendations": [
+    {
+     "product_key": "group:165034",
+     "name": "Microsoft 365 Family (для семьи)",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:283494",
+     "name": "Microsoft 365 Personal (Персональный)",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:391335",
+     "name": "Microsoft Office 2024 для дома и учёбы",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:391338",
+     "name": "Microsoft Office 2024 для дома и бизнеса",
+     "section": "Альтернатива"
+    }
+   ],
+   "projection": "Top four cards with selected SKU; siblings omitted."
+  },
+  {
+   "query": "astra linux и мойофис",
+   "status": 200,
+   "understanding": {
+    "normalized": "astra linux и мойофис",
+    "intent": "unknown",
+    "constraints": {
+     "os": [
+      "Astra Linux"
+     ],
+     "unavailable_identity": "astra linux и мойофис"
+    },
+    "mechanisms": []
+   },
+   "result_count": 10,
+   "top4": [
+    {
+     "product_key": "group:100419",
+     "name": "Отдел Кадров Плюс",
+     "section": "Популярное в категории",
+     "relevant": false,
+     "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «astra linux и мойофис» в каталоге не найден.",
+     "selected_sku": "101157",
+     "constraint_status": {
+      "os": "unknown"
+     },
+     "price": 3538,
+     "selected_variant": {
+      "sku": "101157",
+      "name": "RPintegra Отдел Кадров Плюс (дополнительный пользователь), Количество пользователей",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "К-во пользователей до",
+        "value": "1",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "Не определено",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 3538,
+      "available": true
+     }
+    },
+    {
+     "product_key": "group:100420",
+     "name": "Клиент Плюс",
+     "section": "Популярное в категории",
+     "relevant": false,
+     "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «astra linux и мойофис» в каталоге не найден.",
+     "selected_sku": "101151",
+     "constraint_status": {
+      "os": "unknown"
+     },
+     "price": 1586,
+     "selected_variant": {
+      "sku": "101151",
+      "name": "RPintegra Клиент Плюс (дополнительный пользователь), Количество пользователей",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "К-во пользователей до",
+        "value": "1",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "Не определено",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 1586,
+      "available": true
+     }
+    },
+    {
+     "product_key": "group:100421",
+     "name": "ДокПартнер",
+     "section": "Популярное в категории",
+     "relevant": false,
+     "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «astra linux и мойофис» в каталоге не найден.",
+     "selected_sku": "101135",
+     "constraint_status": {
+      "os": "unknown"
+     },
+     "price": 1586,
+     "selected_variant": {
+      "sku": "101135",
+      "name": "RPintegra ДокПартнер (версия Максимум), Лицензия. Дополнительный пользователь",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "К-во пользователей до",
+        "value": "1",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "бессрочная",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "Юрлицо",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "Физлицо",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "НКО",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 1586,
+      "available": true
+     }
+    },
+    {
+     "product_key": "group:100422",
+     "name": "Договор Партнер",
+     "section": "Популярное в категории",
+     "relevant": false,
+     "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «astra linux и мойофис» в каталоге не найден.",
+     "selected_sku": "197174",
+     "constraint_status": {
+      "os": "unknown"
+     },
+     "price": 3538,
+     "selected_variant": {
+      "sku": "197174",
+      "name": "RPintegra Договор Партнер (дополнительные лицензии), Дополнительный пользователь Количество пользователей более 7 (за 1",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "К-во пользователей до",
+        "value": "1",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "Не определено",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "Юрлицо",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "Физлицо",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "НКО",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 3538,
+      "available": true
+     }
+    }
+   ],
+   "recommendations": [],
+   "projection": "Top four cards with selected SKU; siblings omitted."
+  },
+  {
+   "query": "антивирус и офис для 10 пользователей",
+   "status": 200,
+   "understanding": {
+    "normalized": "антивирус и офис для 10 пользователей",
+    "intent": "task",
+    "constraints": {
+     "users": 10
+    },
+    "mechanisms": [
+     "alias"
+    ]
+   },
+   "result_count": 10,
+   "top4": [
+    {
+     "product_key": "group:3761",
+     "name": "Kaspersky Small Office Security",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории. Приоритет продукта из проверенного каталожного словаря.",
+     "selected_sku": "503644",
+     "constraint_status": {
+      "users": "match"
+     },
+     "price": 1105.2,
+     "selected_variant": {
+      "sku": "503644",
+      "name": "Kaspersky Small Office Security Cross-grade на лицензию для ПК, мобильных устройств и файловых серверов, own VPN,",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "К-во пользователей до",
+        "value": "14",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "Юрлицо",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Миграция",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 1105.2,
+      "available": true
+     }
+    },
+    {
+     "product_key": "group:3804",
+     "name": "Kaspersky Security для систем хранения данных",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории.",
+     "selected_sku": "4096",
+     "constraint_status": {
+      "users": "match"
+     },
+     "price": 556.2,
+     "selected_variant": {
+      "sku": "4096",
+      "name": "Kaspersky Security для систем хранения данных продление академической лицензии на 1 год. Количество пользователей",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Академическая",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Продление",
+        "unit": null
+       },
+       {
+        "name": "К-во пользователей до",
+        "value": "14",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": 556.2,
+      "available": true
+     }
+    },
+    {
+     "product_key": "group:99118",
+     "name": "SECURITY Anti Virus",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории.",
+     "selected_sku": "99022",
+     "constraint_status": {
+      "users": "match"
+     },
+     "price": null,
+     "selected_variant": {
+      "sku": "99022",
+      "name": "IceWarp SECURITY Anti Virus лицензии, включают 1 год обновлений количество пользователей",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Продление",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "12 мес.",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "К-во пользователей до",
+        "value": "10",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": null,
+      "available": false
+     }
+    },
+    {
+     "product_key": "group:3606",
+     "name": "Symantec Mail Security for Microsoft Exchange",
+     "section": "По намерению",
+     "relevant": true,
+     "explanation": "Найдено по алиасу «антивирус». Соответствует области категории.",
+     "selected_sku": "231961",
+     "constraint_status": {
+      "users": "match"
+     },
+     "price": null,
+     "selected_variant": {
+      "sku": "231961",
+      "name": "NortonLifeLock Symantec Mail Security for Microsoft Exchange AntiVirus And Antispam коммерческая лицензия Количество",
+      "params": [
+       {
+        "name": "Способ доставки",
+        "value": "Электронный",
+        "unit": null
+       },
+       {
+        "name": "Пользователь",
+        "value": "не определено",
+        "unit": null
+       },
+       {
+        "name": "Тип лицензии",
+        "value": "Полная версия",
+        "unit": null
+       },
+       {
+        "name": "Тип организации",
+        "value": "Коммерческая",
+        "unit": null
+       },
+       {
+        "name": "К-во пользователей до",
+        "value": "24",
+        "unit": null
+       },
+       {
+        "name": "Компоненты пакетов",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Срок действия",
+        "value": "Не определено",
+        "unit": null
+       },
+       {
+        "name": "Лицензионная программа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Модель лицензирования",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Номер записи в реестре отечественного ПО",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Сертификаты и стандарты",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Совместимая архитектура/платформа",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Версия",
+        "value": "другое или отсутствует",
+        "unit": null
+       },
+       {
+        "name": "Тип продукта",
+        "value": "софт",
+        "unit": null
+       },
+       {
+        "name": "Тип поставки",
+        "value": "электронная",
+        "unit": null
+       }
+      ],
+      "price": null,
+      "available": false
+     }
+    }
+   ],
+   "recommendations": [
+    {
+     "product_key": "group:3707",
+     "name": "Kaspersky Security для почтовых серверов",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:3723",
+     "name": "Kaspersky Security для интернет-шлюзов",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:3935",
+     "name": "Kaspersky Endpoint Security для бизнеса Расширенный",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:3953",
+     "name": "Kaspersky Endpoint Security для бизнеса Стандартный",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:3971",
+     "name": "Kaspersky Total Security для бизнеса",
+     "section": "Альтернатива"
+    },
+    {
+     "product_key": "group:4022",
+     "name": "Расширенная техническая поддержка",
+     "section": "Альтернатива"
+    }
+   ],
+   "projection": "Top four cards with selected SKU; siblings omitted."
+  }
+ ],
+ "suggestions": [
+  {
+   "prefix": "Бэк",
+   "status": 200,
+   "corrected": null,
+   "queries": [
+    "RTLS",
+    "RAIDIX",
+    "Razuna",
+    "ruSBSS",
+    "Rodstar"
+   ],
+   "categories": [
+    "Rack-серверы",
+    "Серверное ПО",
+    "Файловые менеджеры",
+    "Программное обеспечение для резервного копирования",
+    "Инженерные калькуляторы"
+   ],
+   "products": [
+    "RTLS",
+    "RAIDIX",
+    "Razuna",
+    "ruSBSS",
+    "Rodstar",
+    "REFRIVOL"
+   ]
+  },
+  {
+   "prefix": "бэк",
+   "status": 200,
+   "corrected": null,
+   "queries": [
+    "RTLS",
+    "RAIDIX",
+    "Razuna",
+    "ruSBSS",
+    "Rodstar"
+   ],
+   "categories": [
+    "Rack-серверы",
+    "Серверное ПО",
+    "Файловые менеджеры",
+    "Программное обеспечение для резервного копирования",
+    "Инженерные калькуляторы"
+   ],
+   "products": [
+    "RTLS",
+    "RAIDIX",
+    "Razuna",
+    "ruSBSS",
+    "Rodstar",
+    "REFRIVOL"
+   ]
+  },
+  {
+   "prefix": "бэка",
+   "status": 200,
+   "corrected": null,
+   "queries": [],
+   "categories": [],
+   "products": []
+  },
+  {
+   "prefix": "бэкап",
+   "status": 200,
+   "corrected": null,
+   "queries": [],
+   "categories": [],
+   "products": []
+  },
+  {
+   "prefix": "кибер бэк",
+   "status": 200,
+   "corrected": null,
+   "queries": [
+    "Кибер Бэкап Старт",
+    "Кибер Бэкап Облачный",
+    "Кибер Бэкап Расширенная редакция",
+    "Кибер Бэкап Стандартная редакция",
+    "кибер бэкап"
+   ],
+   "categories": [
+    "Программное обеспечение для резервного копирования"
+   ],
+   "products": [
+    "Кибер Бэкап Старт",
+    "Кибер Бэкап Облачный",
+    "Кибер Бэкап Расширенная редакция",
+    "Кибер Бэкап Стандартная редакция"
+   ]
+  },
+  {
+   "prefix": "Кибер",
+   "status": 200,
+   "corrected": null,
+   "queries": [
+    "Кибер Бэкап Старт",
+    "Кибер Бэкап Облачный",
+    "Кибер Бэкап Расширенная редакция",
+    "Кибер Бэкап Стандартная редакция",
+    "кибер бэкап"
+   ],
+   "categories": [
+    "Программное обеспечение для резервного копирования"
+   ],
+   "products": [
+    "Кибер Бэкап Старт",
+    "Кибер Бэкап Облачный",
+    "Кибер Бэкап Расширенная редакция",
+    "Кибер Бэкап Стандартная редакция"
+   ]
+  },
+  {
+   "prefix": "ms",
+   "status": 200,
+   "corrected": null,
+   "queries": [
+    "Msystema United Cycle",
+    "MSI",
+    "Msystema"
+   ],
+   "categories": [
+    "Системы автоматизации",
+    "Моноблоки",
+    "Ноутбуки",
+    "Видеокарты",
+    "Материнские платы"
+   ],
+   "products": [
+    "Msystema United Cycle",
+    "Моноблок MSI 14M 9S6-AF8322-804 512 ΓБ",
+    "Моноблок MSI 1M-1031XRU 512 ΓБ",
+    "Ноутбук MSI B14WFK-617XRU Intel Core i7-14650HX (черный)",
+    "Моноблок MSI 1M-683XRU 512 ΓБ",
+    "Моноблок MSI 1M-1032XRU 512 ΓБ"
+   ]
+  },
+  {
+   "prefix": "мс оф",
+   "status": 200,
+   "corrected": null,
+   "queries": [
+    "Софтлайн Диск",
+    "СофтЛаб-НСК Форвард Т",
+    "Софтлайн Бизнес Коммуникации",
+    "СофтБаланс",
+    "СофтЛаб-НСК"
+   ],
+   "categories": [
+    "Управление бизнесом (IaaS)",
+    "Графические редакторы",
+    "Системы автоматизации",
+    "Техническая поддержка программного обеспечения",
+    "Техническая поддержка оборудования"
+   ],
+   "products": [
+    "Софтлайн Диск",
+    "СофтЛаб-НСК Форвард Т",
+    "Софтлайн Бизнес Коммуникации",
+    "ДАЛИОН: АВТО",
+    "Ваучер Softline услуги по инфраструктуре заказчика",
+    "Сертификат на техническую поддержку программного обеспечения Microsoft"
+   ]
+  },
+  {
+   "prefix": "роут",
+   "status": 200,
+   "corrected": null,
+   "queries": [
+    "роутер"
+   ],
+   "categories": [
+    "3G/LTE-роутеры",
+    "Wi-Fi роутеры",
+    "Проводные роутеры",
+    "роутер"
+   ],
+   "products": [
+    "3G/LTE-роутер TP-LINK TL-MR3020",
+    "Wi-Fi роутер TP-LINK Archer ARCHER C50",
+    "Wi-Fi роутер TP-LINK TL-WR841N",
+    "Wi-Fi роутер TP-LINK TL-WR840N",
+    "Проводной роутер TP-LINK TL-R480T",
+    "Wi-Fi роутер ZyXEL UAG4100 802.11a/b/g/n Dual Radio Hotspot with Built-in WLAN controller"
+   ]
+  },
+  {
+   "prefix": "linux",
+   "status": 200,
+   "corrected": null,
+   "queries": [
+    "Linux Mint",
+    "Linux CentOS",
+    "Linux Fedora",
+    "Linux Frenzy",
+    "Linux Gentoo"
+   ],
+   "categories": [
+    "Операционные системы Linux & Unix",
+    "Программы для разработки ПО",
+    "Другие утилиты",
+    "Программное обеспечение для работы с документами"
+   ],
+   "products": [
+    "Linux Mint",
+    "Linux CentOS",
+    "Linux Fedora",
+    "Linux Frenzy",
+    "Linux Gentoo",
+    "Linux Ubuntu"
+   ]
+  },
+  {
+   "prefix": "линукс",
+   "status": 200,
+   "corrected": null,
+   "queries": [],
+   "categories": [],
+   "products": []
+  },
+  {
+   "prefix": "endpoint",
+   "status": 200,
+   "corrected": null,
+   "queries": [],
+   "categories": [],
+   "products": []
+  },
+  {
+   "prefix": "офис",
+   "status": 200,
+   "corrected": null,
+   "queries": [
+    "офис",
+    "офис 365",
+    "офисные программы"
+   ],
+   "categories": [
+    "Офисные пакеты программ Microsoft Office",
+    "Российское офисное ПО (Импортозамещение)",
+    "офис"
+   ],
+   "products": [
+    "Microsoft Office Standard for Mac 2021",
+    "Microsoft Office Professional Plus 2021",
+    "Microsoft Office Standard 2019",
+    "Microsoft Office Professional Plus (Open Value)",
+    "Облачная платформа Microsoft 365 Business Basic",
+    "Microsoft 365 корпоративный (Enterprise)"
+   ]
+  },
+  {
+   "prefix": "антивирус",
+   "status": 200,
+   "corrected": null,
+   "queries": [
+    "антивирус"
+   ],
+   "categories": [
+    "Антивирусы для дома",
+    "Антивирусы для организаций",
+    "Интернет и Сеть",
+    "Межсетевые экраны",
+    "Программное обеспечение для контроля доступа"
+   ],
+   "products": [
+    "Symantec Ghost Solution Suite",
+    "Symantec Endpoint Protection",
+    "Kaspersky Anti-Virus for xSP",
+    "Kaspersky Security для почтовых серверов",
+    "Kaspersky Security для интернет-шлюзов",
+    "Kaspersky Security для систем хранения данных"
+   ]
+  },
+  {
+   "prefix": "резервн",
+   "status": 200,
+   "corrected": null,
+   "queries": [
+    "резервное копирование киберпротект"
+   ],
+   "categories": [
+    "Программное обеспечение для резервного копирования"
+   ],
+   "products": [
+    "Кибер Бэкап Стандартная редакция",
+    "Кибер Бэкап Расширенная редакция",
+    "Кибер Бэкап Облачный",
+    "Кибер Бэкап Старт"
+   ]
+  },
+  {
+   "prefix": "backup",
+   "status": 200,
+   "corrected": null,
+   "queries": [
+    "BackupSolutions"
+   ],
+   "categories": [
+    "Программное обеспечение для резервного копирования"
+   ],
+   "products": [
+    "Bacula Enterprise Edition"
+   ]
+  },
+  {
+   "prefix": "бекап",
+   "status": 200,
+   "corrected": null,
+   "queries": [],
+   "categories": [],
+   "products": []
+  }
+ ],
+ "server_reaped": true,
+ "listener_connect_errno": 61
+}

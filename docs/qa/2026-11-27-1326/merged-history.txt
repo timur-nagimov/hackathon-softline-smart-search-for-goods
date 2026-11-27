@@ -1,0 +1,15 @@
+49c03e6 Merge T-1587: Demo check after 216 tasks
+785d122 Merge T-1588: Drop optional bundle roles the buyer says they already have or don't want
+6565860 Merge T-1576: Make CatalogTools.search_catalog fast and relevant under selective filters
+71ee8ca Merge T-1589: Show one truthful stock status for the selected SKU in the live UI and the export
+94921e0 Merge T-1605: Fix main: the check fails after T-1561
+c76744a Merge T-1584: Format money and large numbers in the analytics report
+2983d86 Merge T-1590: Make the suggest per-query p95 test robust to a loaded runner
+2cb9b17 Merge T-1577: Make the site toggle show the committed genuine captures on the README path
+7b2068d Merge T-1510: Expose business-agent reports through a composable HTTP router
+3093a3c Merge T-1561: Declare the Node.js check-time requirement in AGENTS.md and install.sh
+78bcf97 Merge T-1563: Restore fast catalogue loading with a private no-copy path for freshly decoded JSON
+a147b48 Merge T-1565: Rank category suggestions after real prefix matches and priced categories first
+b4c9c9d Merge T-1509: Make business analytics readable and diagnose invalid input paths
+80eafee Merge T-1217: Integrate optional synthetic context into the demo API
+3f1be8d Merge T-1423: Reject unsupported monetary precision before XML catalogue import

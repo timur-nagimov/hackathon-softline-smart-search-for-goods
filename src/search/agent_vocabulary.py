@@ -17,6 +17,8 @@ from search.models import Product
 
 KINDS = {"софт": "software", "электроника": "hardware", "услуга": "service"}
 OS_PARAMS = frozenset({"ос", "операционная система", "поддерживаемые ос", "платформа"})
+# Current catalogue brands; retain the original company spellings in each row.
+VENDOR_BRANDS = {"Лаборатория Касперского": "Kaspersky", "Группа Астра": "Astra"}
 
 
 def _ordered_counts(counts: Counter) -> list[dict]:
@@ -38,7 +40,8 @@ def build_vocabulary(products: list[Product], *, source: dict) -> dict:
     families = defaultdict(lambda: {"product_count": 0, "variant_count": 0})
     licenses, operating_systems = Counter(), Counter()
     for product in products:
-        vendor = normalize_vendor(product.vendor)
+        cleaned_vendor = normalize_vendor(product.vendor)
+        vendor = VENDOR_BRANDS.get(cleaned_vendor, cleaned_vendor)
         vendors[vendor]["product_count"] += 1
         vendors[vendor]["raw_spellings"].add(product.raw_fields.get("vendor", product.vendor))
         kind = KINDS[product.product_type]

@@ -32,12 +32,17 @@ def test_a1_fixture_cli_determinism_and_counts(tmp_path):
     assert data["categories"]
     assert {row["kind"] for row in data["categories"]} <= {"software", "hardware", "service"}
     assert {row["level"] for row in data["categories"]} == {"top", "leaf"}
+    vendors = {row["name"]: row for row in data["vendors"]}
+    assert "«Лаборатория Касперского»" in vendors["Kaspersky"]["raw_spellings"]
+    assert "Группа Астра" in vendors["Astra"]["raw_spellings"]
     assert data["source"]["feed_sha256"] == hashlib.sha256(FIXTURE.read_bytes()).hexdigest()
     assert data["source"]["catalog_date"] == "2026-11-25 14:12"
     assert data["source"]["products_sha256"] == hashlib.sha256(
         (index / "products.json").read_bytes()
     ).hexdigest()
     assert data == build_vocabulary(list(reversed(products)), source=data["source"])
+    for limit in (100, 500, 4000):
+        assert len(prompt_text(limit, vocabulary=data)) <= limit
 
 
 def test_observed_values_raw_vendors_kinds_and_family_limit():
@@ -77,8 +82,8 @@ def test_a2_committed_full_catalogue_provenance_and_prompt(monkeypatch, tmp_path
     assert len(data["source"]["products_sha256"]) == 64
     assert data["product_count"] == 12538
     assert data["variant_count"] == 136040
-    vendors = " ".join(row["name"] for row in data["vendors"]).casefold()
-    for name in ("kaspersky", "astra", "мойофис"):
+    vendors = {row["name"] for row in data["vendors"]}
+    for name in ("Kaspersky", "Astra", "МойОфис"):
         assert name in vendors
     text = prompt_text(4000)
     assert len(text) <= 4000

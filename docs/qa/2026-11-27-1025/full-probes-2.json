@@ -1,0 +1,852 @@
+[
+ {
+  "query": "windows 10",
+  "status": 200,
+  "seconds": 1.059,
+  "intent": "software_category",
+  "constraints": {
+   "os": [
+    "Windows"
+   ]
+  },
+  "mechanisms": [
+   "alias"
+  ],
+  "top4": [
+   {
+    "product_key": "group:310176",
+    "name": "Microsoft Windows 11 Home (Домашняя)",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "380389",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «windows». Соответствует области категории."
+   },
+   {
+    "product_key": "group:286676",
+    "name": "Microsoft Windows 11 Pro (Профессиональная)",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "380385",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «windows». Соответствует области категории."
+   },
+   {
+    "product_key": "group:3564",
+    "name": "Microsoft Windows 10 Enterprise",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "109099",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «windows». Соответствует области категории."
+   },
+   {
+    "product_key": "group:295882",
+    "name": "Microsoft Windows 10 Pro (GGWA)",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "353874",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «windows». Соответствует области категории."
+   }
+  ],
+  "relevant": 10,
+  "recommendations": [
+   [
+    "Astra Linux Special Edition",
+    "Альтернатива",
+    "Для перехода рабочего места на Linux рассмотрите Astra Linux."
+   ],
+   [
+    "Операционная система РЕД ОС",
+    "Альтернатива",
+    "Для рабочего места на Linux рассмотрите РЕД ОС."
+   ],
+   [
+    "Альт Рабочая станция 11",
+    "Альтернатива",
+    "Для офисной работы на Linux рассмотрите Альт Рабочая станция 11."
+   ],
+   [
+    "Microsoft Office 2024 для дома и бизнеса",
+    "Совместимо / может понадобиться",
+    "Для нового рабочего места добавьте приложения для документов и почты."
+   ],
+   [
+    "Kaspersky Small Office Security",
+    "Совместимо / может понадобиться",
+    "Для защиты малого офиса рассмотрите Kaspersky Small Office Security."
+   ],
+   [
+    "Кибер Бэкап Стандартная редакция",
+    "Совместимо / может понадобиться",
+    "Для восстановления данных рабочего места рассмотрите Кибер Бэкап."
+   ]
+  ]
+ },
+ {
+  "query": "windows 10 pro",
+  "status": 200,
+  "seconds": 1.237,
+  "intent": "software_category",
+  "constraints": {
+   "os": [
+    "Windows"
+   ]
+  },
+  "mechanisms": [
+   "alias"
+  ],
+  "top4": [
+   {
+    "product_key": "group:310176",
+    "name": "Microsoft Windows 11 Home (Домашняя)",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "380389",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «windows». Соответствует области категории."
+   },
+   {
+    "product_key": "group:286676",
+    "name": "Microsoft Windows 11 Pro (Профессиональная)",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "380385",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «windows». Соответствует области категории."
+   },
+   {
+    "product_key": "group:295882",
+    "name": "Microsoft Windows 10 Pro (GGWA)",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "353874",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «windows». Соответствует области категории."
+   },
+   {
+    "product_key": "group:3564",
+    "name": "Microsoft Windows 10 Enterprise",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "109099",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «windows». Соответствует области категории."
+   }
+  ],
+  "relevant": 10,
+  "recommendations": [
+   [
+    "Astra Linux Special Edition",
+    "Альтернатива",
+    "Для перехода рабочего места на Linux рассмотрите Astra Linux."
+   ],
+   [
+    "Операционная система РЕД ОС",
+    "Альтернатива",
+    "Для рабочего места на Linux рассмотрите РЕД ОС."
+   ],
+   [
+    "Альт Рабочая станция 11",
+    "Альтернатива",
+    "Для офисной работы на Linux рассмотрите Альт Рабочая станция 11."
+   ],
+   [
+    "Microsoft Office 2024 для дома и бизнеса",
+    "Совместимо / может понадобиться",
+    "Для нового рабочего места добавьте приложения для документов и почты."
+   ],
+   [
+    "Kaspersky Small Office Security",
+    "Совместимо / может понадобиться",
+    "Для защиты малого офиса рассмотрите Kaspersky Small Office Security."
+   ],
+   [
+    "Кибер Бэкап Стандартная редакция",
+    "Совместимо / может понадобиться",
+    "Для восстановления данных рабочего места рассмотрите Кибер Бэкап."
+   ]
+  ]
+ },
+ {
+  "query": "windows 11 home",
+  "status": 200,
+  "seconds": 0.817,
+  "intent": "software_category",
+  "constraints": {
+   "os": [
+    "Windows"
+   ]
+  },
+  "mechanisms": [
+   "alias"
+  ],
+  "top4": [
+   {
+    "product_key": "group:310176",
+    "name": "Microsoft Windows 11 Home (Домашняя)",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "380389",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «windows». Соответствует области категории."
+   },
+   {
+    "product_key": "group:286676",
+    "name": "Microsoft Windows 11 Pro (Профессиональная)",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "380385",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «windows». Соответствует области категории."
+   },
+   {
+    "product_key": "group:24361",
+    "name": "Microsoft Windows E3 (Open Value)",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "28274",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «windows». Соответствует области категории."
+   },
+   {
+    "product_key": "group:294539",
+    "name": "Microsoft Windows Server Essentials 2022",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "360283",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «windows». Соответствует области категории."
+   }
+  ],
+  "relevant": 10,
+  "recommendations": [
+   [
+    "Astra Linux Special Edition",
+    "Альтернатива",
+    "Для перехода рабочего места на Linux рассмотрите Astra Linux."
+   ],
+   [
+    "Операционная система РЕД ОС",
+    "Альтернатива",
+    "Для рабочего места на Linux рассмотрите РЕД ОС."
+   ],
+   [
+    "Альт Рабочая станция 11",
+    "Альтернатива",
+    "Для офисной работы на Linux рассмотрите Альт Рабочая станция 11."
+   ],
+   [
+    "Microsoft Office 2024 для дома и бизнеса",
+    "Совместимо / может понадобиться",
+    "Для нового рабочего места добавьте приложения для документов и почты."
+   ],
+   [
+    "Kaspersky Small Office Security",
+    "Совместимо / может понадобиться",
+    "Для защиты малого офиса рассмотрите Kaspersky Small Office Security."
+   ],
+   [
+    "Кибер Бэкап Стандартная редакция",
+    "Совместимо / может понадобиться",
+    "Для восстановления данных рабочего места рассмотрите Кибер Бэкап."
+   ]
+  ]
+ },
+ {
+  "query": "office 2021",
+  "status": 200,
+  "seconds": 0.615,
+  "intent": "software_category",
+  "constraints": {
+   "year": 2021
+  },
+  "mechanisms": [
+   "alias"
+  ],
+  "top4": [
+   {
+    "product_key": "group:162056",
+    "name": "Microsoft Office Standard for Mac 2021",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "350959",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «office». Соответствует области категории."
+   },
+   {
+    "product_key": "group:161807",
+    "name": "Microsoft Office Professional Plus 2021",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "350938",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «office». Соответствует области категории."
+   },
+   {
+    "product_key": "group:284105",
+    "name": "Microsoft Office Standard 2021",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "348457",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «office». Соответствует области категории."
+   },
+   {
+    "product_key": "group:3170",
+    "name": "Microsoft Office Профессиональный 2021",
+    "vendor": "Microsoft Corporation",
+    "selected_sku": "350759",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «office». Соответствует области категории."
+   }
+  ],
+  "relevant": 10,
+  "recommendations": [
+   [
+    "Microsoft Office 2024 для дома и учёбы",
+    "Альтернатива",
+    "Microsoft Office Professional Plus 2021 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Microsoft Office 2024 для дома и бизнеса",
+    "Альтернатива",
+    "Microsoft Office Professional Plus 2021 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Microsoft Project Professional 2024",
+    "Альтернатива",
+    "Microsoft Office Professional Plus 2021 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Microsoft Project Standard 2024",
+    "Альтернатива",
+    "Microsoft Office Professional Plus 2021 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Microsoft Visio Professional 2024",
+    "Альтернатива",
+    "Microsoft Office Professional Plus 2021 недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Microsoft Visio Standard 2024",
+    "Альтернатива",
+    "Microsoft Office Professional Plus 2021 недоступен; вариант из той же бизнес-категории."
+   ]
+  ]
+ },
+ {
+  "query": "kaspersky endpoint security",
+  "status": 200,
+  "seconds": 3.069,
+  "intent": "product",
+  "constraints": {},
+  "mechanisms": [
+   "typo"
+  ],
+  "top4": [
+   {
+    "product_key": "group:4052",
+    "name": "Kaspersky Endpoint Security Cloud",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "222184",
+    "section": "Точное совпадение",
+    "relevant": true,
+    "explanation": "Найдено по исправлению опечатки «kaspersky endpoint security cloud»."
+   },
+   {
+    "product_key": "group:124091",
+    "name": "Kaspersky Security для Microsoft Office 365",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "130085",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   },
+   {
+    "product_key": "group:164360",
+    "name": "NetPolice для Traffic Inspector Next Generation",
+    "vendor": "Смарт-Cофт",
+    "selected_sku": "366962",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   },
+   {
+    "product_key": "group:192868",
+    "name": "Dr.Web Mobile Security Suite",
+    "vendor": "Доктор Веб",
+    "selected_sku": "534016",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   }
+  ],
+  "relevant": 1,
+  "recommendations": []
+ },
+ {
+  "query": "kaspersky endpoint security для бизнеса",
+  "status": 200,
+  "seconds": 1.996,
+  "intent": "unknown",
+  "constraints": {},
+  "mechanisms": [],
+  "top4": [
+   {
+    "product_key": "group:3935",
+    "name": "Kaspersky Endpoint Security для бизнеса Расширенный",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "413687",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:419620",
+    "name": "Kaspersky Endpoint Security для бизнеса Расширенный Плюс",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "503591",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:3953",
+    "name": "Kaspersky Endpoint Security для бизнеса Стандартный",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "4941",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "group:4052",
+    "name": "Kaspersky Endpoint Security Cloud",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "222184",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   }
+  ],
+  "relevant": 5,
+  "recommendations": []
+ },
+ {
+  "query": "сервер hp",
+  "status": 200,
+  "seconds": 0.641,
+  "intent": "hardware_category",
+  "constraints": {},
+  "mechanisms": [
+   "alias",
+   "exact"
+  ],
+  "top4": [
+   {
+    "product_key": "group:100419",
+    "name": "Отдел Кадров Плюс",
+    "vendor": "RPintegra",
+    "selected_sku": "101157",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:100420",
+    "name": "Клиент Плюс",
+    "vendor": "RPintegra",
+    "selected_sku": "101151",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:100421",
+    "name": "ДокПартнер",
+    "vendor": "RPintegra",
+    "selected_sku": "101135",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:100422",
+    "name": "Договор Партнер",
+    "vendor": "RPintegra",
+    "selected_sku": "197174",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   }
+  ],
+  "relevant": 0,
+  "recommendations": []
+ },
+ {
+  "query": "сервер dell",
+  "status": 200,
+  "seconds": 0.691,
+  "intent": "hardware_category",
+  "constraints": {},
+  "mechanisms": [
+   "alias",
+   "exact"
+  ],
+  "top4": [
+   {
+    "product_key": "group:100419",
+    "name": "Отдел Кадров Плюс",
+    "vendor": "RPintegra",
+    "selected_sku": "101157",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:100420",
+    "name": "Клиент Плюс",
+    "vendor": "RPintegra",
+    "selected_sku": "101151",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:100421",
+    "name": "ДокПартнер",
+    "vendor": "RPintegra",
+    "selected_sku": "101135",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   },
+   {
+    "product_key": "group:100422",
+    "name": "Договор Партнер",
+    "vendor": "RPintegra",
+    "selected_sku": "197174",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет."
+   }
+  ],
+  "relevant": 0,
+  "recommendations": []
+ },
+ {
+  "query": "ноутбук dell",
+  "status": 200,
+  "seconds": 0.529,
+  "intent": "hardware_category",
+  "constraints": {},
+  "mechanisms": [
+   "alias",
+   "exact"
+  ],
+  "top4": [
+   {
+    "product_key": "url:https://store.softline.ru/dell/pro14-5653-532884/",
+    "name": "Ноутбук Dell Technologies Pro 14 Intel Core Ultra 5 235U (неизвестно)",
+    "vendor": "Dell Technologies",
+    "selected_sku": "532884",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «ноутбук». Соответствует области категории. Вендор: «Dell Technologies»."
+   },
+   {
+    "product_key": "url:https://store.softline.ru/acer/nx-egyer-00r-496936/",
+    "name": "Ноутбук ACER Extensa 15 EX215-55-37JW Intel Core i3-1215U (серый)",
+    "vendor": "ACER",
+    "selected_sku": "496936",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   },
+   {
+    "product_key": "url:https://store.softline.ru/acer/nx-jjjaa-004-541868/",
+    "name": "Ноутбук Acer Aspire GO 15 AG15-21PT-R5GQ 15.6&quot;, IPS, AMD Ryzen 5 7520U 2.8ГГц, 4-ядерный, 8Гб DDR5, 512Гб SSD, AMD",
+    "vendor": "ACER",
+    "selected_sku": "541868",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   },
+   {
+    "product_key": "url:https://store.softline.ru/acer/nx-kdeer-00m-496935/",
+    "name": "Ноутбук ACER Aspire 3 A315-24P-R6N2 AMD Ryzen 5 7520U (серебристый)",
+    "vendor": "ACER",
+    "selected_sku": "496935",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   }
+  ],
+  "relevant": 1,
+  "recommendations": []
+ },
+ {
+  "query": "dell",
+  "status": 200,
+  "seconds": 0.626,
+  "intent": "unknown",
+  "constraints": {},
+  "mechanisms": [],
+  "top4": [
+   {
+    "product_key": "url:https://store.softline.ru/dell/403-bcrz-487307/",
+    "name": "DELL BOSS-N1 controller card + with 2 M.2 960GB NVMe",
+    "vendor": "Dell Technologies",
+    "selected_sku": "487307",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "url:https://store.softline.ru/dell/wh5d2-487341/",
+    "name": "Салазки/ Dell Caddy 3.5\" Gen14/15 SAS/SATA",
+    "vendor": "Dell Technologies",
+    "selected_sku": "487341",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "url:https://store.softline.ru/dell/210-bgtx-444775/",
+    "name": "Монитор Dell Technologies U4924DW 49.0-inch серебристый",
+    "vendor": "Dell Technologies",
+    "selected_sku": "444775",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   },
+   {
+    "product_key": "url:https://store.softline.ru/dell/412-aavet-441406/",
+    "name": "Dell Technologies Heat Sink 412-AAVEt",
+    "vendor": "Dell Technologies",
+    "selected_sku": "441406",
+    "section": "По тексту",
+    "relevant": true,
+    "explanation": "Полнотекстовое совпадение; название важнее вендора, категории и описания."
+   }
+  ],
+  "relevant": 10,
+  "recommendations": []
+ },
+ {
+  "query": "МойОфис или Р7-Офис",
+  "status": 200,
+  "seconds": 1.198,
+  "intent": "unknown",
+  "constraints": {
+   "unavailable_identity": "мойофис или р7 офис"
+  },
+  "mechanisms": [
+   "normalization"
+  ],
+  "top4": [
+   {
+    "product_key": "group:100419",
+    "name": "Отдел Кадров Плюс",
+    "vendor": "RPintegra",
+    "selected_sku": "101157",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «мойофис или р7 офис» в каталоге не найден."
+   },
+   {
+    "product_key": "group:100420",
+    "name": "Клиент Плюс",
+    "vendor": "RPintegra",
+    "selected_sku": "101151",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «мойофис или р7 офис» в каталоге не найден."
+   },
+   {
+    "product_key": "group:100421",
+    "name": "ДокПартнер",
+    "vendor": "RPintegra",
+    "selected_sku": "101135",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «мойофис или р7 офис» в каталоге не найден."
+   },
+   {
+    "product_key": "group:100422",
+    "name": "Договор Партнер",
+    "vendor": "RPintegra",
+    "selected_sku": "197174",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Запрошенный продукт «мойофис или р7 офис» в каталоге не найден."
+   }
+  ],
+  "relevant": 0,
+  "recommendations": []
+ },
+ {
+  "query": "astra linux или ред ос",
+  "status": 200,
+  "seconds": 2.597,
+  "intent": "product",
+  "constraints": {
+   "os": [
+    "Astra Linux",
+    "РЕД ОС"
+   ]
+  },
+  "mechanisms": [
+   "alias"
+  ],
+  "top4": [
+   {
+    "product_key": "group:121231",
+    "name": "Astra Linux Special Edition",
+    "vendor": "Группа Астра",
+    "selected_sku": "532043",
+    "section": "Точное совпадение",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «astra linux». Ограничения требуют проверки: os (unknown)."
+   },
+   {
+    "product_key": "group:165644",
+    "name": "Операционная система РЕД ОС",
+    "vendor": "РЕД СОФТ",
+    "selected_sku": "499436",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   },
+   {
+    "product_key": "group:166587",
+    "name": "РОСА «ХРОМ»",
+    "vendor": "РОСА",
+    "selected_sku": "400742",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   },
+   {
+    "product_key": "group:232593",
+    "name": "ОС ОСнова",
+    "vendor": "АО «НППКТ",
+    "selected_sku": "448626",
+    "section": "Популярное в категории",
+    "relevant": false,
+    "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога."
+   }
+  ],
+  "relevant": 1,
+  "recommendations": [
+   [
+    "МойОфис Стандартный 3",
+    "Совместимо / может понадобиться",
+    "Для работы с документами на рабочем месте рассмотрите МойОфис."
+   ],
+   [
+    "«Р7-Офис» для юридических лиц",
+    "Совместимо / может понадобиться",
+    "Для документов и таблиц рассмотрите Р7-Офис."
+   ],
+   [
+    "Кибер Бэкап Стандартная редакция",
+    "Совместимо / может понадобиться",
+    "Для восстановления рабочего места после сбоя рассмотрите резервное копирование."
+   ],
+   [
+    "RuDesktop",
+    "Совместимо / может понадобиться",
+    "Для удаленной поддержки рабочего места рассмотрите RuDesktop."
+   ]
+  ]
+ },
+ {
+  "query": "антивирус для astra linux",
+  "status": 200,
+  "seconds": 4.046,
+  "intent": "software_category",
+  "constraints": {
+   "os": [
+    "Astra Linux"
+   ]
+  },
+  "mechanisms": [
+   "alias"
+  ],
+  "top4": [
+   {
+    "product_key": "group:341252",
+    "name": "Kaspersky Standard",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "474870",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «антивирус». Соответствует области категории."
+   },
+   {
+    "product_key": "group:341263",
+    "name": "Kaspersky Plus + Who Calls",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "416865",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «антивирус». Соответствует области категории."
+   },
+   {
+    "product_key": "group:341274",
+    "name": "Kaspersky Premium + Who Calls",
+    "vendor": "Лаборатория Касперского",
+    "selected_sku": "416872",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «антивирус». Соответствует области категории."
+   },
+   {
+    "product_key": "group:4143",
+    "name": "Dr.Web Gateway Security Suite",
+    "vendor": "Доктор Веб",
+    "selected_sku": "533836",
+    "section": "По намерению",
+    "relevant": true,
+    "explanation": "Найдено по алиасу «антивирус». Соответствует области категории."
+   }
+  ],
+  "relevant": 10,
+  "recommendations": [
+   [
+    "Kaspersky Security для почтовых серверов",
+    "Альтернатива",
+    "Symantec Ghost Solution Suite недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Kaspersky Security для интернет-шлюзов",
+    "Альтернатива",
+    "Symantec Ghost Solution Suite недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Kaspersky Security для систем хранения данных",
+    "Альтернатива",
+    "Symantec Ghost Solution Suite недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Kaspersky Endpoint Security для бизнеса Стандартный",
+    "Альтернатива",
+    "Symantec Ghost Solution Suite недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Kaspersky Total Security для бизнеса",
+    "Альтернатива",
+    "Symantec Ghost Solution Suite недоступен; вариант из той же бизнес-категории."
+   ],
+   [
+    "Расширенная техническая поддержка",
+    "Альтернатива",
+    "Symantec Ghost Solution Suite недоступен; вариант из той же бизнес-категории."
+   ]
+  ]
+ }
+]

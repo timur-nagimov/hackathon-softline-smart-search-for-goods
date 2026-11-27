@@ -90,9 +90,11 @@ def test_a1_real_hardware_is_rejected_before_permissive_judge(products, role):
     tools = CatalogTools(products)
     hardware = [
         p for p in products if p.product_type == "электроника"
-        and any(word in p.name for word in ("Atlas", "VoIP", "D-LINK", "Grandstream"))
+        and any(word in p.name for word in ("Атлас", "VoIP", "TP-LINK", "Grandstream"))
     ]
     assert hardware and any("VoIP" in p.name for p in hardware)
+    assert any("Атлас SE" in p.name for p in hardware)
+    assert any("TP-LINK" in p.name for p in hardware)
     items = [tools._item({"product_key": p.product_key}) for p in hardware]
     office = next(p for p in products if p.name == "МойОфис Стандартный 3")
     items.append(tools._item({"product_key": office.product_key}))

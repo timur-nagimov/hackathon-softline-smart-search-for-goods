@@ -2,7 +2,7 @@
  {
   "query": "windows 10 pro",
   "status": 200,
-  "seconds": 0.283,
+  "seconds": 0.226,
   "intent": "software_category",
   "constraints": {
    "os": [
@@ -87,7 +87,7 @@
  {
   "query": "drweb",
   "status": 200,
-  "seconds": 0.238,
+  "seconds": 0.212,
   "intent": "unknown",
   "constraints": {},
   "mechanisms": [],
@@ -135,7 +135,7 @@
  {
   "query": "dr.web на 1 год",
   "status": 200,
-  "seconds": 0.193,
+  "seconds": 0.192,
   "intent": "unknown",
   "constraints": {
    "duration_months": 12
@@ -187,7 +187,7 @@
  {
   "query": "kasperski",
   "status": 200,
-  "seconds": 0.222,
+  "seconds": 0.267,
   "intent": "unknown",
   "constraints": {},
   "mechanisms": [],
@@ -235,7 +235,7 @@
  {
   "query": "kaspersky",
   "status": 200,
-  "seconds": 0.033,
+  "seconds": 0.038,
   "intent": "unknown",
   "constraints": {},
   "mechanisms": [],
@@ -283,7 +283,7 @@
  {
   "query": "антивирус, не касперский",
   "status": 200,
-  "seconds": 0.086,
+  "seconds": 0.085,
   "intent": "software_category",
   "constraints": {},
   "mechanisms": [
@@ -334,7 +334,7 @@
  {
   "query": "аналог teamviewer",
   "status": 200,
-  "seconds": 0.211,
+  "seconds": 0.156,
   "intent": "product",
   "constraints": {},
   "mechanisms": [
@@ -400,7 +400,7 @@
  {
   "query": "замена microsoft office",
   "status": 200,
-  "seconds": 0.035,
+  "seconds": 0.032,
   "intent": "product",
   "constraints": {},
   "mechanisms": [
@@ -471,7 +471,7 @@
  {
   "query": "МойОфис или Р7-Офис",
   "status": 200,
-  "seconds": 0.167,
+  "seconds": 0.168,
   "intent": "unknown",
   "constraints": {
    "unavailable_identity": "мойофис или р7 офис"
@@ -523,7 +523,7 @@
  {
   "query": "межсетевой экран",
   "status": 200,
-  "seconds": 0.141,
+  "seconds": 0.165,
   "intent": "unknown",
   "constraints": {},
   "mechanisms": [],
@@ -571,7 +571,7 @@
  {
   "query": "офис",
   "status": 200,
-  "seconds": 0.024,
+  "seconds": 0.022,
   "intent": "software_category",
   "constraints": {},
   "mechanisms": [

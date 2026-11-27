@@ -12,6 +12,7 @@ import os
 import signal
 import socket
 import subprocess
+import sys
 import time
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
@@ -28,12 +29,21 @@ SHELL = (
 )
 
 
+def top4(cards, with_sku):
+    if with_sku:
+        return [f"{card['name']} [SKU {card['selected_sku']}]" for card in cards[:4]]
+    return [card["name"] for card in cards[:4]]
+
+
 def main():
+    # Optional: output prefix, and "sku" to compare selected SKUs as well (used for T-1515).
+    prefix = sys.argv[1] if len(sys.argv) > 1 else "regress"
+    with_sku = sys.argv[2:3] == ["sku"]
     walk = json.loads((HERE / "final-observations.json").read_text())
     before = {}
     for flow in walk["flows"]:
         if flow["mode"] == "smart" and flow["query"].strip() and "…(" not in flow["query"]:
-            before.setdefault(flow["query"], [card["name"] for card in flow["top4"]])
+            before.setdefault(flow["query"], top4(flow["top4"], with_sku))
     with socket.socket() as reservation:
         reservation.bind(("127.0.0.1", 0))
         port = reservation.getsockname()[1]
@@ -42,7 +52,7 @@ def main():
     head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     report = {"checked_head": head, "compared_with": walk["checked_head"], "queries": 0,
               "changed": [], "screenshots": [], "page_errors": []}
-    log = (HERE / "regress-t1462-server.log").open("w")
+    log = (HERE / f"{prefix}-server.log").open("w")
     server = subprocess.Popen(command, cwd=ROOT, stdout=log, stderr=log, start_new_session=True)
     try:
         for _ in range(480):
@@ -59,7 +69,7 @@ def main():
         for query, old in before.items():
             with urlopen(base + "/search?" + urlencode({"q": query}), timeout=180) as response:
                 body = json.load(response)
-            new = [card["name"] for card in body["results"][:4]]
+            new = top4(body["results"], with_sku)
             report["queries"] += 1
             # The walk records no JSON for task-intent pages; compare only recorded top fours.
             if old and new != old:
@@ -89,7 +99,7 @@ def main():
                     page.locator("#search-form button").click()
                 page.wait_for_function(
                     "!document.querySelector('#status').textContent.startsWith('Ищем')")
-                filename = f"regress-{number:02d}.jpg"
+                filename = f"{prefix}-{number:02d}.jpg"
                 page.screenshot(path=str(HERE / filename), full_page=True, type="jpeg",
                                 quality=55)
                 report["screenshots"].append({
@@ -107,7 +117,7 @@ def main():
         report["server_reaped"] = server.poll() is not None
         with socket.socket() as probe:
             report["listener_connect_errno"] = probe.connect_ex(("127.0.0.1", port))
-        (HERE / "regress-observations.json").write_text(
+        (HERE / f"{prefix}-observations.json").write_text(
             json.dumps(report, ensure_ascii=False, indent=1) + "\n")
     print(json.dumps({k: report[k] for k in ("checked_head", "queries", "server_reaped",
                                               "listener_connect_errno", "page_errors")}

@@ -1,15 +1,16 @@
 # Requirement evidence ledger
 
 Demo check **T-1622**, 2026-11-27. Started from clean main **49c03e6** and merged
-origin/main before validation. Final checked main revision: **f92f109** (branch merge
-6b0460c); complete walk on **4a01052** (branch merge 53fdcf6). Normative scope:
+origin/main before validation. Final checked main revision: **ec8a5a7** (branch merge
+ea63c90); complete walk on **4a01052** (branch merge 53fdcf6). Normative scope:
 [SPEC §§0–7](../SPEC.md); appended source research is reference material.
 Between 4a01052 and e1a6b24 only agent modules, `web/agent/` and the new
 `scripts/record_agent_demo.py` changed (T-1458, T-1468, T-1545, T-1640, T-1646); the
 served rules path is identical, and E20 rechecks the served routes, the replay CLI and
 a preview of the still-unmounted agent page. Main f92f109 then merged T-1462
-(understand.py); E21 replays all 100 walked queries through the real demo against
-E17 and screenshots the one that changed.
+(understand.py) and ec8a5a7 merged T-1515 (rank.py base-SKU choice); E21 replays all
+100 walked queries through the real demo against E17 after each, including selected
+SKUs after T-1515, and screenshots every changed flow.
 Attempt a4 merged the late a1/a2 work and main 4a01052 (T-1436, T-1603, T-1615, T-1625,
 T-1585, T-1604, T-1633, T-1639). On that revision it re-fetched and SHA-verified the
 feed, rebuilt the full index, walked **every screen again** (E17), probed new inputs
@@ -24,7 +25,7 @@ contradicts the requirement; **missing** means unavailable through the product (
 unserved libraries and explicitly optional omissions). Inventory: **114 rows;
 67 working, 27 broken, 20 missing** (F5 suggest p95 moved from broken to working
 on the final measurement). [Artifact verification](qa/2026-11-27-1326/artifact-verification.json)
-checks all 551 screenshot hashes, the ledger counts and the pinned feed hash.
+checks all 560 screenshot hashes, the ledger counts and the pinned feed hash.
 No production fix, added test, skipped test, weakened assertion or shared wiring.
 Historical evidence is labelled; it is not a claim of fresh measurement.
 
@@ -52,15 +53,15 @@ All current artifacts below are under [this audit](qa/2026-11-27-1326/README.md)
 | E16 | [Timeout-retry focused checks](qa/2026-11-27-1326/check-retry-focused.log), [actual retry demo walk](qa/2026-11-27-1326/retry-observations.json) and retry-*.jpg cover main 7f5f435. Long tokens wrap and long paste preserves the existing prefix/suffix. 234 focused tests pass; 36 screens have no overflow or page exceptions. The [retry task board](qa/2026-11-27-1326/task-board-retry.txt) has no eligibility owner. |
 | E17 | Final main 4a01052. [Fetch](qa/2026-11-27-1326/final-fetch.log): SHA 27eaec9e…cb148 matches docs/data-handoff.md. [Build](qa/2026-11-27-1326/final-build-full.log): 12,538 products/136,040 SKUs, 38.261s, peak RSS 1.616GB. [Complete real full walk](qa/2026-11-27-1326/final-observations.json): 145 screens (final-*.jpg), 113 flows, every earlier query plus new exclusion, router, year, platform and buyer probes. No page exceptions or horizontal overflow; server reaped and port refused. [Flow diff against E3](qa/2026-11-27-1326/final-vs-full-flows.txt). [HTTP projections](qa/2026-11-27-1326/final-probes.json) for task-intent responses the walk cannot parse, plus 17 suggestion prefixes. [Defect screens](qa/2026-11-27-1326/defects-observations.json) (defects-*.jpg). |
 | E18 | [Final report run](qa/2026-11-27-1326/final_reports.sh) on 4a01052: [evaluation](qa/2026-11-27-1326/final-full-metrics.md) ([JSON](qa/2026-11-27-1326/final-full-metrics.json)), [analytics](qa/2026-11-27-1326/final-analytics-full.html), [mock-event analytics](qa/2026-11-27-1326/final-analytics-full-events.html), [business report](qa/2026-11-27-1326/final-business/business_agents.html), [warm benchmark](qa/2026-11-27-1326/final-full-bench.json); missing events/bad index exit 2 without HTML. [20 report screens](qa/2026-11-27-1326/final-report-observations.json) (final-report-*.jpg), no page errors/overflow. Host load average was 20–31 during measurement; latencies are loaded shared-runner values. |
-| E19 | [Canonical check](qa/2026-11-27-1326/check-a4.log) of this branch with main e1a6b24 merged: Ruff clean, 9245 passed, 3 upstream deprecation warnings, 576.92s, exit 0. [Recheck after T-1462](qa/2026-11-27-1326/check-a4-final.log) with main f92f109 merged (HEAD 75c995f): Ruff clean, 9279 passed, 3 upstream deprecation warnings, 585.19s, exit 0. |
+| E19 | [Canonical check](qa/2026-11-27-1326/check-a4.log) of this branch with main e1a6b24 merged: Ruff clean, 9245 passed, 3 upstream deprecation warnings, 576.92s, exit 0. [Recheck after T-1462](qa/2026-11-27-1326/check-a4-final.log) with main f92f109 merged (HEAD 75c995f): Ruff clean, 9279 passed, 3 upstream deprecation warnings, 585.19s, exit 0. [Last check after T-1515](qa/2026-11-27-1326/check-a4-t1515.log) with main ec8a5a7 merged. |
 | E20 | Main e1a6b24. [Served routes through scripts/demo.sh](qa/2026-11-27-1326/agent-merge-observations.json) (agent-merge-*.jpg): the landing link «Агентский подбор» and every /agent, /agent/profiles, /agent/search, /agent/business route return 404 (T-1638 owns the one mounting line); [smoke](qa/2026-11-27-1326/smoke-a4.log) passes. [Replay CLI](qa/2026-11-27-1326/agent-cli.log): dry-run works, replay without recordings exits 1 with a Russian list of unrecorded queries (recordings T-1647), empty/missing query files and bad modes fail clearly. [Agent page preview](qa/2026-11-27-1326/preview-agent-observations.json) (preview-agent-*.jpg, QA-only mount identical to tests/test_agent_routes.py, no key): 19 screens, no page errors or overflow; 3 profiles change the «антивирус» results; task mode asks ≤2 questions with options and answers refine the cards; trace shows fast path, rounds, LLM calls, tokens, cost, cache, latency, tools and rejections; economics panel aggregates. Not the product's entry point until T-1638. |
-| E21 | Main f92f109 (T-1462). [Regression replay](qa/2026-11-27-1326/regress-observations.json) through scripts/demo.sh: 100 walked smart-mode queries; of the 97 whose top four E17 recorded (task-intent pages record none), all are identical except «макс патрол epp», now MaxPatrol Endpoint Protection Platform first (regress-01.jpg). No page errors; server reaped. [Re-probe of every DEFECT query and suggestion prefix](qa/2026-11-27-1326/t1462-probes.json) on the same merge: all DEFECT lines below still reproduce. |
+| E21 | Main f92f109 (T-1462). [Regression replay](qa/2026-11-27-1326/regress-observations.json) through scripts/demo.sh: 100 walked smart-mode queries; of the 97 whose top four E17 recorded (task-intent pages record none), all are identical except «макс патрол epp», now MaxPatrol Endpoint Protection Platform first (regress-01.jpg). No page errors; server reaped. [Re-probe of every DEFECT query and suggestion prefix](qa/2026-11-27-1326/t1462-probes.json) on the same merge: all DEFECT lines below still reproduce. Main ec8a5a7 (T-1515): [replay with selected SKUs](qa/2026-11-27-1326/regress-t1515-observations.json) (regress-t1515-*.jpg): product line-ups unchanged; default SKU changed for AnyDesk (100-device add-on 494431 → «лицензия на 1 год, Solo» 402265), Сканер-ВС (extra-IP add-on 519523 → upgrade 487069), TeamViewer (Salesforce Add-on 272982 → ServiceCamp 272983) and Windows 10 Enterprise (buy-out fee → 1-month E3/E5). Kaspersky Small Office Security still defaults to Cross-grade 503646. |
 
 ## Every normative requirement
 
 | Requirement | Status | Current evidence / limit |
 | --- | --- | --- |
-| AC-1 | working | E2/E3/E17: all ten organiser queries put the expected product first on fixture and full; «кибер бэкап» top 4 are the four 1033 Киберпротект groups; «мтс» shows the three МТС Линк products first. |
+| AC-1 | working | E2/E3/E17/E21: all ten organiser queries put the expected product first on fixture and full; «кибер бэкап» top 4 are the four 1033 Киберпротект groups; «мтс» shows the three МТС Линк products first. The default SKU shown for KSOS and Сканер-ВС is a cross-grade/upgrade (separate DEFECT). |
 | AC-2 | working | E2/E3/E17: «сервер», «серверы», «купить сервер» top 4 are complete INFERIT servers; «ПО для сервера», «windows server», «серверная лицензия», «альт сервер» return software. Family diversity is AC-4. |
 | AC-3 | working | E2/E3/E17: all fourteen mandatory forms put the expected product in top4 and name the alias/layout/transliteration mechanism. The novel spelling 'kasperski' still fails (T-1558); that does not change the fourteen mandatory-case result. |
 | AC-4 | broken | E2/E3/E17: every nonempty query returns ≥4 distinct keys with section and reason; nonsense gets «Популярное». But «сервер» top 4 is four INFERIT RS108 configurations and «ноутбук» two ASUS B1503CVA + two Lenovo Thinkbook (T-1244). |
@@ -99,7 +100,7 @@ All current artifacts below are under [this audit](qa/2026-11-27-1326/README.md)
 | F2 optional JSON-schema LLM, pluggable provider/env, timeout/rules fallback | missing | E8/E10/E20: parse/provider/fallback, loop and the T-1458 page work as merged code; the preview falls back to rules without a key. The actual demo exposes no agent route until T-1638 mounts it. |
 | F3 exact entities + weighted BM25 name>vendor>alias>category>description + fuzzy candidates | working | E3: exact/alias/typo/full-text sections and score components visible. |
 | F3 explainable exact>alias>typo>FTS>optional semantic score; intent, constraints, stock and known price components | broken | E2/E3: score components and reasons are visible; Windows version selection T-1578 and raw English constraint keys T-1583 remain wrong. |
-| F3 deduplicated products, variants within card, matching selected SKU and price “от”/unknown | working | E2/E3: one card per product; selected SKU changes price, URL and claims. Default cross-grade SKU for KSOS is T-1515's base-SKU scope. |
+| F3 deduplicated products, variants within card, matching selected SKU and price “от”/unknown | working | E2/E3/E21: one card per product; selected SKU changes price, URL and claims. T-1515 merged a base-SKU preference, but defaults for KSOS (Cross-grade), Сканер-ВС (upgrade) and TeamViewer (ServiceCamp) are still not base licences (DEFECT). |
 | F3 ≥4 distinct real products for every nonempty query; exact/alternative/compatible/popular sections and reason per card | broken | E2/E3: at least four distinct keys always; model duplicates T-1244, disjunctions T-1579 and replacement-intent mislabelling T-1549 prevent honest family diversity/relevance. |
 | F4 certified compatibility only from certificate/matrix; no “frequently bought” without order data | working | E3: compatibility labelled «может понадобиться» with sources; no «часто покупают». |
 | F4 five templates with reasons: OS/office/AV/backup, CSP/token, remote access, backup/storage, scanner/endpoint | working | E3/E8: templates appear with reasons in results and in bundle kits. |
@@ -151,7 +152,7 @@ All current artifacts below are under [this audit](qa/2026-11-27-1326/README.md)
 | §1.3 supplied feed commercial snapshot sufficient, source/date kept; no live-market claim | working | E2/E3: snapshot date 2026-11-25 shown with badges. |
 | §1.3 optional explicitly synthetic category/segment/procurement context | working | E2/E3/E17: context=smallwindowsbusiness/linuxprocurement/manageddevices reorders the same query and is labelled synthetic. Explicit query constraints override preferences; empty/unknown IDs return 404. Page selector remains T-1598; profile unification T-1586. |
 | F2 novel compound queries, typos, transliteration and negation robustness | broken | E2/E3/E17: disjunction and spellings still fail (T-1579/T-1558); Latin-name negation now works (T-1436 merged). New on 4a01052: «astra linux и мойофис» returns only padding, «Kaspersky Endpoint Security и Microsoft Office Word 2019» drops Kaspersky, «антивирус и офис для 10 пользователей» drops office (new DEFECT); bare «кроме» returns chairs/shredders marked relevant by full text (new low DEFECT). Own inputs include 'резервное копирование без облака' (T-1581), 'сервер с двумя процессорами' (hardware intent padded with software, T-1559), and a seven-user company office request with an academic-only licence first (new uncovered DEFECT; E14). |
-| F3 appropriate priced/available SKU before unpriced/unavailable, without overriding hard relevance | broken | E2/E3: price/stock preferred among matches, but hard version relevance is overridden for Windows. |
+| F3 appropriate priced/available SKU before unpriced/unavailable, without overriding hard relevance | broken | E2/E3/E21: price/stock preferred among matches, but hard version relevance is overridden for Windows (T-1578), and the cheapest priced SKU wins even when it is a cross-grade or upgrade (KSOS 991,8 ₽ Cross-grade, Сканер-ВС 3 795 ₽ upgrade; DEFECT). |
 | F4 programmatic selected-SKU version/edition/OS/term/seats/new-renewal proof; unknown caveated | broken | E2/E3/E17: per-SKU claims shown and unknown caveated, but in raw English keys (T-1583); conflicting/unknown claims T-1435/1253. OS «match» claims checked on 4a01052 cite the SKU description (AstraLinux, Apple Mac OS). Buyer type («Академическая», «Для дома»/«Физлицо») is never checked (DEFECT). |
 | F6 real demo events separate from synthetic evaluation queries | missing | E7: the business agents read a JSONL log, but the API records no events (T-1221); this audit used mock-labelled events. |
 | §4 required offline canonical ruff and pytest check passes before submission | working | E10/E19. |
@@ -160,7 +161,7 @@ All current artifacts below are under [this audit](qa/2026-11-27-1326/README.md)
 | AC-15 | broken | E18: challenge intent=0.885714 on 4a01052 (E5 before: 0.857143); target 0.90. Existing improvement task T-1626. |
 | AC-16 | missing | data/eval/agent_b2b has 60 free B2B queries with dev/test; agent-versus-rules and zero-unsuitable measurement is T-1459. |
 | AC-17 | broken | E18 on 4a01052, host load average 20–31: warm bench rules search p95=1561.796ms, broader evaluator=2086.654ms, HTTP=2562.560ms (E6 before: 882.432/5116.586/3769.597ms). T-1603 GC settling is merged. Served agent path remains unavailable (/agent 404 on e1a6b24, T-1638); the E20 preview's rules-fallback agent p95 was 4058.5ms over 11 requests; agent measurement is T-1459. |
-| AC-18 | broken | E17/E21: «satra linux special edition» → Astra Linux Special Edition first; «макс патрол epp» → MaxPatrol Endpoint Protection Platform first (T-1462 merged); «антивирус кроме Kaspersky» → no Kaspersky product in the top 4; «Microsoft Office 2019» found; «AnyDesk» first. Still failing on the served page: «сервер» repeats one INFERIT RS108 model (T-1244); AnyDesk SKU T-1515. |
+| AC-18 | broken | E17/E21: «satra linux special edition» → Astra Linux Special Edition first; «макс патрол epp» → MaxPatrol Endpoint Protection Platform first (T-1462 merged); «антивирус кроме Kaspersky» → no Kaspersky product in the top 4; «Microsoft Office 2019» found; «AnyDesk» first and, after T-1515, its base «лицензия на 1 год, Solo» SKU is selected. Still failing on the served page: «сервер» repeats one INFERIT RS108 model (T-1244). |
 | AC-19 | missing | E17/E20: /agent is 404 through scripts/demo.sh on e1a6b24, so no trace/economics, task mode, bundles or profile switcher is served. T-1458 merged the page; the QA preview (E20) shows all of them working without a key. Mounting is T-1638; profile unification T-1586/T-1598. |
 | F9 scheme and module table in docs/agent-architecture.md | working | E12. |
 | F9.1 parse agent: strict JSON schema, ~3s timeout, normalized-query cache, complete task record | missing | E8/E10/E20: library schema/cache/fallback behavior is exercised and the preview trace shows the complete task record («Что понял»), but the served product has no agent route (T-1638). |
@@ -211,11 +212,14 @@ All current artifacts below are under [this audit](qa/2026-11-27-1326/README.md)
   /search keeps the procurement contexts: two profile systems, owned by T-1586.
 - Last merge f92f109 adds T-1462's understand.py fixes; E21 shows it changes only
   «макс патрол epp» among the walked queries and leaves every DEFECT reproducible.
+- Last merge ec8a5a7 adds T-1515's base-SKU preference in rank.py. E21 shows it
+  fixes AnyDesk's default SKU but leaves KSOS on a Cross-grade, Сканер-ВС on an
+  upgrade and TeamViewer on an add-on licence (new DEFECT; no open owner now).
 
 Open-task coverage: version T-1578; disjunction T-1579; category vocabulary
 T-1581; spellings and Cyrillic brand exclusions T-1558; replacements T-1549;
-hardware model families T-1244/T-1617/T-1618 and vendor hardware T-1559; base SKU
-T-1515; licence evidence T-1350/T-1357/T-1397/T-1408/T-1415/T-1417/T-1434/T-1435;
+hardware model families T-1244/T-1617/T-1618 and vendor hardware T-1559; AnyDesk
+suffix qualifiers T-1655; licence evidence T-1350/T-1357/T-1397/T-1408/T-1415/T-1417/T-1434/T-1435;
 exclusions in upsell and readable UI T-1233 and source binding T-1253; raw card
 labels T-1583; event logging T-1221; baseline T-1595/T-1398; catalogue label
 T-1291; suggestions T-1564/T-1600; category selection T-1620;
@@ -238,6 +242,14 @@ or «офис для ООО на 7 пользователей»; card 1 is group
 «Тип организации: Для дома»). The merged agent page (E20 preview) puts «Microsoft
 Office 2024 для дома и учёбы» first for the commercial request. Buyer eligibility
 is neither parsed nor checked (E14, E17 final-probes.json, defects-08/09, preview-agent-05).
+
+DEFECT: Organiser queries still default to a cross-grade or upgrade SKU after T-1515.
+Start the documented demo and search «kaspersky small office security»: the card
+selects SKU 503646 «…Cross-grade на лицензию…» at 991,8 ₽. Search «сканер-вс»: it
+selects SKU 487069 «Обновление до 7-й версии…» at 3 795 ₽, although available base
+SKU 486957 «Основная лицензия Enterprise на 1 год … на 256 IP активов» exists. Search
+«teamviewer»: it selects SKU 272983 «лицензия ServiceCamp» instead of 272986
+«(лицензия), Business». AnyDesk is fixed (E21 regress-t1515-02/07, final-009).
 
 DEFECT: Suggestions miss words inside product names and invent a layout fix.
 Type «бэкап», «бекап», «endpoint» or «линукс» in the search box: no suggestion list

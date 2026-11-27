@@ -136,8 +136,8 @@ bash scripts/check.sh
   (bench) / 12.620 ms (evaluator), search p95 1561.796 ms (bench) / 2086.654 ms
   (evaluator) / 2562.560 ms (HTTP). Load average was 20–31 on this shared host, so
   these latencies are loaded-host values. 20 report screens, no page errors.
-- `verify_artifacts.py` now checks all **551** screenshot hashes (fixture, full,
-  post-merge, retry, final, defects, agent-merge, preview-agent, regress, both report sets),
+- `verify_artifacts.py` now checks all **560** screenshot hashes (fixture, full,
+  post-merge, retry, final, defects, agent-merge, preview-agent, regress, regress-t1515, both report sets),
   the ledger (**114 rows: 67 working, 27 broken, 20 missing**) and the pinned feed hash.
 - `update_status.py` reproduces the ledger only up to E16; the E17–E19 rows were
   edited by hand from the observations above.
@@ -172,8 +172,15 @@ defect query and suggestion prefix on that merge (`t1462-probes.json`): all stil
 reproduce. The check repeated on that merge passed: Ruff clean, **9279 passed**,
 3 upstream deprecation warnings, 585.19 s, exit 0 (`check-a4-final.log`).
 
-New uncovered defects on 4a01052–f92f109 (details and steps in `docs/STATUS.md`): buyer
-eligibility (still), suggestions missing in-name words and a false layout fix for
+Main then merged **T-1515** (ec8a5a7, `rank.py` base-SKU preference).
+`regress_t1462.py regress-t1515 sku` replays the same 100 queries comparing selected
+SKUs too (`regress-t1515-observations.json`, 9 screens): product line-ups unchanged;
+AnyDesk now defaults to its base licence, while KSOS keeps a Cross-grade, Сканер-ВС
+moves to an upgrade and TeamViewer to the ServiceCamp add-on (new DEFECT). The check
+on this last merge is `check-a4-t1515.log`.
+
+New uncovered defects on 4a01052–ec8a5a7 (details and steps in `docs/STATUS.md`): buyer
+eligibility (still), cross-grade/upgrade default SKUs, suggestions missing in-name words and a false layout fix for
 «бэк», two products joined by «и», raw «None»/English text in reports, wrong plurals
 and an empty «ready» result on the agent page, and a bare «кроме» returning chairs
 marked relevant.

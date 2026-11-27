@@ -71,6 +71,14 @@
     "listener_connect_errno": 61,
     "page_errors": []
   },
+  "regress-t1515": {
+    "checked_head": "ea63c90b3225cc78cf0a1e94cfd6f3645b5f1965",
+    "screens": 9,
+    "flows": 0,
+    "server_reaped": true,
+    "listener_connect_errno": 61,
+    "page_errors": []
+  },
   "report": {
     "screens": 20,
     "errors": []
@@ -84,7 +92,7 @@
     "queries": 18,
     "suggestions": 17
   },
-  "screens_total": 551,
+  "screens_total": 560,
   "ledger": {
     "working": 67,
     "broken": 27,

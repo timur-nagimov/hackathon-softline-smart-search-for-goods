@@ -16,7 +16,7 @@ def digest(path):
 def main():
     reports = {}
     for scope in ("fixture", "full", "post-merge", "retry", "final", "defects", "agent-merge",
-                  "preview-agent", "regress"):
+                  "preview-agent", "regress", "regress-t1515"):
         report = json.loads((HERE / f"{scope}-observations.json").read_text())
         assert report["server_reaped"] and report["listener_connect_errno"] != 0
         assert not report["page_errors"]
@@ -29,7 +29,8 @@ def main():
             "listener_connect_errno": report["listener_connect_errno"],
             "page_errors": report["page_errors"],
         }
-        if scope in ("final", "defects", "agent-merge", "preview-agent", "regress"):
+        if scope in ("final", "defects", "agent-merge", "preview-agent", "regress",
+                     "regress-t1515"):
             assert not any(shot["horizontal_overflow"] for shot in report["screenshots"])
         if scope == "agent-merge":
             # The real demo of the newest merge still serves no agent route (T-1638).

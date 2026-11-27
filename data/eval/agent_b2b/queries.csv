@@ -1,0 +1,61 @@
+id,query,category,intent
+b2b-001,антивирус кроме Kaspersky,negation,software_category
+b2b-002,не касперский а защита рабочих станций для компании,negation,software_category
+b2b-003,удалённый доступ кроме AnyDesk,negation,software_category
+b2b-004,офисный пакет без Microsoft,negation,software_category
+b2b-005,сервер не программное обеспечение,negation,hardware_category
+b2b-006,бэкап кроме Acronis для бизнеса,negation,software_category
+b2b-007,российская ОС но не Astra,negation,software_category
+b2b-008,не TeamViewer нужен удалённый доступ,negation,software_category
+b2b-009,офис без подписки Microsoft 365,negation,software_category
+b2b-010,сканер уязвимостей кроме MaxPatrol,negation,software_category
+b2b-011,Office 2019,compound,product
+b2b-012,satra linux special edition,compound,product
+b2b-013,макс патрол epp,compound,product
+b2b-014,сервер depo,compound,hardware_category
+b2b-015,AnyDesk лицензия не дополнение,compound,product
+b2b-016,КриптоПро CSP 5.0 новая лицензия на рабочее место,compound,product
+b2b-017,КриптоПро CSP 5.0 продление на год,compound,product
+b2b-018,Office для дома и бизнеса 2024 для Windows бессрочно,compound,product
+b2b-019,Касперский small office новая лицензия на 10 ПК на год,compound,product
+b2b-020,Dr.Web для 10 компьютеров на два года продление,compound,product
+b2b-021,AnyDesk новая лицензия на год до 50000 рублей,compound,product
+b2b-022,МойОфис для 10 пользователей на Linux новая лицензия,compound,product
+b2b-023,Р7 офис для Linux на 20 сотрудников на год,compound,product
+b2b-024,Windows Server 2022 Standard новая лицензия,compound,product
+b2b-025,КриптоПро CSP 4.0 для сервера бессрочная лицензия,compound,product
+b2b-026,нужно защитить 10 ПК на Astra,task,task
+b2b-027,офис на 10 человек на линуксе,task,task
+b2b-028,нужно подписывать документы электронной подписью,task,task
+b2b-029,хотим делать резервные копии серверов,task,task
+b2b-030,организовать удалённую помощь сотрудникам,task,task
+b2b-031,нужны видеовстречи для компании,task,task
+b2b-032,ищем уязвимости в корпоративной сети,task,task
+b2b-033,распознавать сканы договоров в бухгалтерии,task,task
+b2b-034,перевести рабочие станции с Windows на российскую ОС,task,task
+b2b-035,защитить рабочие места от вредоносного ПО,task,task
+b2b-036,хранить резервные копии на отдельном устройстве,task,task
+b2b-037,купить физический сервер для офиса,task,task
+b2b-038,почтовый сервер для организации,task,task
+b2b-039,сделать PDF из документов и редактировать его,task,task
+b2b-040,доступ к рабочим компьютерам из дома,task,task
+b2b-041,Office 2099 для бизнеса если нет предложите аналог,absent,product
+b2b-042,AnyDesk Quantum Enterprise 2099 нужен аналог,absent,product
+b2b-043,Astra Linux Special Edition 2099 чем заменить,absent,product
+b2b-044,КриптоПро CSP 99.0 если нет подберите замену,absent,product
+b2b-045,MaxPatrol EPP 2099 нужен доступный аналог,absent,product
+b2b-046,MDaemon 2099 предложите другой почтовый сервер,absent,product
+b2b-047,Р7 Офис 2099 нужна альтернатива,absent,product
+b2b-048,МойОфис 2099 что купить вместо него,absent,product
+b2b-049,Кибер Бэкап 2099 подберите другой бэкап,absent,product
+b2b-050,ContentReader PDF 2099 нужен аналог для OCR,absent,product
+b2b-051,сравнить МойОфис и Р7 для компании,comparison,software_category
+b2b-052,AnyDesk или RuDesktop для удалённой поддержки,comparison,software_category
+b2b-053,Astra Linux или РЕД ОС для рабочих мест,comparison,software_category
+b2b-054,Касперский или Dr.Web для защиты офиса,comparison,software_category
+b2b-055,Office 2024 или Microsoft 365 для бизнеса,comparison,software_category
+b2b-056,Кибер Бэкап или Veeam для резервного копирования,comparison,software_category
+b2b-057,ContentReader или FineReader для распознавания договоров,comparison,software_category
+b2b-058,MaxPatrol или Сканер ВС для поиска уязвимостей,comparison,software_category
+b2b-059,RMS или RuDesktop для администраторов,comparison,software_category
+b2b-060,Альт или РЕД ОС вместо Windows в компании,comparison,software_category

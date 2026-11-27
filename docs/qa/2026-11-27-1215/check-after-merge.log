@@ -1,0 +1,76 @@
+All checks passed!
+============================= test session starts ==============================
+platform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1587-e2-a1
+configfile: pyproject.toml
+plugins: xdist-3.8.0, anyio-4.16.0
+created: 3/3 workers
+3 workers [1028 items]
+
+........................................................................ [  7%]
+........................................................................ [ 14%]
+........................................................................ [ 21%]
+........................................................................ [ 28%]
+........................................................................ [ 35%]
+........................................................................ [ 42%]
+........................................................................ [ 49%]
+........................................................................ [ 56%]
+........................................................................ [ 63%]
+........................................................................ [ 70%]
+........................................................................ [ 77%]
+........................................................................ [ 84%]
+........................................................................ [ 91%]
+........................................................................ [ 98%]
+....................                                                     [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1587-e2-a1/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 40 durations =============================
+3.43s call     tests/test_capacity_evidence.py::test_a1_genuine_sample_capacity_ranges_preserve_all_previous_verdicts
+3.23s call     tests/test_documentation.py::test_pitch_queries_through_real_http
+2.02s call     tests/test_web.py::test_actual_api_and_assets_use_project_root_from_unrelated_cwd
+1.87s call     tests/test_documentation.py::test_real_fixture_documented_entry_commands
+1.36s call     tests/test_api.py::test_injected_snapshot_is_independent_of_caller_mutations
+1.33s call     tests/test_agent_verify.py::test_a2_fixture_brand_sweep_adds_only_documented_third_party_engines[\u0414\u043e\u043a\u0442\u043e\u0440 \u0412\u0435\u0431-engines2]
+1.26s call     tests/test_agent_verify.py::test_a2_fixture_brand_sweep_adds_only_documented_third_party_engines[Microsoft-engines1]
+1.07s call     tests/test_api.py::test_real_built_index_uses_fts_and_explicit_path_overrides_environment
+0.91s call     tests/test_agent_verify.py::test_a2_fixture_brand_sweep_adds_only_documented_third_party_engines[Kaspersky-engines0]
+0.87s call     tests/test_api.py::test_empty_and_markup_inputs_are_json_not_executable[/search]
+0.87s setup    tests/test_api.py::test_real_search_cardinality_explanations_and_semantic_flags[\u0441\u0435\u0440\u0432\u0435\u0440]
+0.84s setup    tests/test_api.py::test_real_search_cardinality_explanations_and_semantic_flags[\u043a\u0443\u043f\u0438\u0442\u044c \u0441\u0435\u0440\u0432\u0435\u0440]
+0.77s call     tests/test_api.py::test_index_loaded_once_env_and_cwd_independent
+0.74s call     tests/test_api.py::test_badges_bound_to_actual_selected_variant
+0.70s call     tests/test_web.py::test_fixture_fallback_is_labeled_on_page_and_api
+0.67s setup    tests/test_suggest.py::test_a1_real_grouped_prefixes[\u043a\u0430\u0441\u043f\u0435\u0440-Kaspersky]
+0.65s setup    tests/test_suggest_categories.py::test_a1_printers_http_prefix_layout_typo_and_first_letter[Ghbynths]
+0.61s setup    tests/test_agent_parse.py::test_exact_fixture_title_is_answered_by_rules_without_llm[\u041c\u043e\u0439\u041e\u0444\u0438\u0441 \u0421\u0442\u0430\u043d\u0434\u0430\u0440\u0442\u043d\u044b\u0439 3-\u041c\u043e\u0439\u041e\u0444\u0438\u0441-software]
+0.53s call     tests/test_api.py::test_malformed_cache_is_explicitly_unavailable[change4]
+0.53s setup    tests/test_suggest_categories.py::test_a1_printers_http_prefix_layout_typo_and_first_letter[\u041f\u0440\u0438\u043d\u0442\u0435\u0440\u044b \u0438 \u041c\u0424]
+0.51s call     tests/test_api.py::test_site_replay_rejects_invalid_imported_evidence[missing_hash]
+0.49s call     tests/test_api.py::test_offline_runtime_does_not_open_network_connections
+0.49s call     tests/test_web.py::test_asset_allowlist_does_not_expose_checkout[/knowledge/aliases.yaml]
+0.46s call     tests/test_agent_parse.py::test_hung_provider_is_abandoned_at_the_deadline
+0.45s call     tests/test_agent_profiles.py::test_real_catalogue_register_number_boosts_only_its_selected_sku
+0.45s call     tests/test_api.py::test_site_replay_rejects_invalid_imported_evidence[record_symlink]
+0.45s call     tests/test_agent_parse.py::test_failed_or_rejected_answers_are_asked_again[hung]
+0.44s call     tests/test_agent_parse.py::test_cache_identity_lets_wrappers_share_and_unknown_identities_never_cache
+0.42s call     tests/test_agent_parse.py::test_concurrent_requests_share_one_consistent_cache
+0.40s call     tests/test_api.py::test_malformed_cache_is_explicitly_unavailable[change1]
+0.39s call     tests/test_documentation.py::test_fetch_entry_preserves_genuine_fixture_bytes
+0.39s call     tests/test_api.py::test_malformed_cache_is_explicitly_unavailable[change0]
+0.39s call     tests/test_agent_parse.py::test_subset_catalogue_never_reuses_the_full_catalogues_answer
+0.38s setup    tests/test_web.py::test_asset_allowlist_does_not_expose_checkout[/products.json]
+0.37s setup    tests/test_suggest_categories.py::test_a2_leaf_vocabulary_preserves_other_groups[\u0430\u0441\u0442]
+0.35s call     tests/test_agent_parse.py::test_unseen_query_and_profile_combinations_each_ask_once
+0.32s call     tests/test_api.py::test_malformed_cache_is_explicitly_unavailable[change5]
+0.31s call     tests/test_api.py::test_unavailable_cache_never_exposes_rows[unavailable_robots]
+0.31s call     tests/test_agent_parse.py::test_a_dead_providers_serial_never_passes_to_an_object_at_its_address
+0.31s call     tests/test_api.py::test_site_replay_rejects_invalid_imported_evidence[missing_saved_by]
+====================== 1028 passed, 3 warnings in 26.12s =======================
+
+exit=0

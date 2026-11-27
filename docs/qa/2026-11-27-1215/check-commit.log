@@ -1,0 +1,4 @@
+[agflow/T-1587-e2-demo-check-after-216-tasks a6f3601] docs: record green canonical check on merged main
+ 3 files changed, 260 insertions(+)
+ create mode 100644 docs/qa/2026-11-27-1215/category-scope.json
+ create mode 100644 docs/qa/2026-11-27-1215/check-final.log

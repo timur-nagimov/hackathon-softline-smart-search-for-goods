@@ -1,0 +1,11 @@
+{
+  "path": "data/feed.xml",
+  "regular_consumer_owned_file": true,
+  "bytes": 291988701,
+  "expected_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+  "actual_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+  "expected_source": "docs/data-handoff.md; original full-feed audit 2026-11-26-1225",
+  "catalogue_date": "2026-11-25",
+  "acquired": "2026-11-27 via scripts/fetch_data.sh",
+  "source": "https://drive.usercontent.google.com/download?id=1l0PIJWQ6u7nwymZhp-A2tVTTkg7ugg2E&export=download&confirm=t"
+}

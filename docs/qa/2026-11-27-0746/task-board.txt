@@ -1,0 +1,78 @@
+T-1036 [blocked] p7 Import genuine site test responses and inspect server screenshot · waiting on T-1347, T-1349
+T-1155 [blocked] p8 Refresh final evaluation after reviewed search fixes · waiting on T-1436, T-1350, T-1287, T-1237, T-1205, T-1036, T-1401, T-1269, T-1423, T-1346
+T-1156 [blocked] p8 Regenerate analytics from final measured search · waiting on T-1155
+T-1157 [blocked] p8 Synchronize final pitch and README with measured reports · waiting on T-1155, T-1156, T-1221, T-1275, T-1325
+T-1205 [blocked] p7 Preserve selected currency in suggestion prices · waiting on T-1419, T-1233
+T-1209 [blocked] p8 Audit remaining development-set intent and relevance errors · waiting on T-1436
+T-1217 [blocked] p7 Integrate optional synthetic context into the demo API · waiting on T-1315
+T-1218 [blocked] p7 Audit negation and compound B2B query correctness · waiting on T-1436
+T-1221 [blocked] p7 Record actual demo search events through the API · waiting on T-1291, T-1395
+T-1233 [blocked] p7 Enforce query exclusions across upsell and demo presentation · waiting on T-1398
+T-1237 [blocked] p7 Keep functional Office alternatives when requested year is absent · waiting on T-1380, T-1253
+T-1244 [blocked] p7 Keep hardware configurations of one proven model out of separate top-four families · waiting on T-1377, T-1357
+T-1246 [blocked] p8 Verify recommendation compatibility claims against selected SKU characteristics · waiting on T-1253
+T-1253 [blocked] p7 Bind compatibility certificates to the actual selected source SKU · waiting on T-1233
+T-1266 [blocked] p8 Verify the final integrated search, upsell and evidence demo against current SPEC · waiting on T-1155, T-1156, T-1157, T-1253, T-1275, T-1338
+T-1269 [blocked] p7 Reduce remaining first-use suggestion resolution work without changing payloads · waiting on T-1436, T-1419
+T-1275 [blocked] p8 Refresh the frozen SKU audit after final identity and runtime fixes · waiting on T-1155
+T-1287 [blocked] p7 Resolve exact source SKU queries to their own product and offer · waiting on T-1376, T-1244
+T-1291 [blocked] p7 Label built fixture indexes with their verified catalogue scope · waiting on T-1217
+T-1302 [blocked] p8 Audit index readers under read-only and relocated assets · waiting on T-1443
+T-1303 [blocked] p8 Audit failed rebuild cleanup with an existing good index · waiting on T-1443
+T-1304 [blocked] p8 Audit real command-line error exits and output protection · waiting on T-1312
+T-1312 [blocked] p9 Reject hard-linked knowledge export destinations before writing · waiting on T-1443
+T-1315 [blocked] p8 Reject corrupt present FTS indexes with a clear startup diagnostic · waiting on T-1367
+T-1319 [blocked] p8 Audit saved search session escaping and link fidelity · waiting on T-1333
+T-1325 [ready] p7 Preserve historical S1304 negation comparison unchanged · it waits for its dependencies
+T-1333 [blocked] p9 Keep empty-userinfo URLs inert in saved session exports · waiting on T-1443
+T-1338 [blocked] p8 Refresh architecture contracts from the working application · waiting on T-1436, T-1253, T-1287, T-1350
+T-1340 [blocked] p8 Audit product and variant permutation isolation in public serialization · waiting on T-1346
+T-1346 [blocked] p8 Give deserialized model instances independent nested ownership · waiting on T-1443
+T-1347 [blocked] p7 Parse genuine site results without global CAPTCHA false positives · waiting on T-1443
+T-1349 [blocked] p7 Represent explicitly authorized automated baseline captures truthfully · waiting on T-1347, T-1367
+T-1350 [blocked] p7 Preserve compound year-and-month licence terms · waiting on T-1374, T-1436
+T-1357 [blocked] p7 Preserve licence-type negation in SKU selection · waiting on T-1375, T-1417, T-1436
+T-1363 [blocked] p8 Audit catalogue monetary precision across read-only tools · waiting on T-1443
+T-1364 [blocked] p8 Audit API errors without leaking internal exception details · waiting on T-1367
+T-1365 [blocked] p8 Audit analytics grouping against adversarial display labels · waiting on T-1443
+T-1367 [blocked] p2 Keep cached baseline IO exception details out of public responses · waiting on T-1443
+T-1374 [blocked] p7 Parse bounded compound licence duration spans independently · waiting on T-1443
+T-1376 [blocked] p8 Resolve exact catalogue SKU identities with an isolated lookup helper · waiting on T-1443
+T-1378 [blocked] p7 Prepare source-driven qualified identity candidates independently · waiting on T-1443
+T-1379 [blocked] p7 Prepare a conservative complete-router source predicate · waiting on T-1443
+T-1380 [blocked] p7 Prepare verified alternative-family proposals for absent identities · waiting on T-1443
+T-1386 [blocked] p8 Audit event writer failure atomicity and truthful diagnostics · waiting on T-1395
+T-1391 [blocked] p8 Audit cached site observation title and SKU ambiguity · waiting on T-1398
+T-1395 [blocked] p7 Detect incomplete event appends before reporting success · waiting on T-1443
+T-1396 [blocked] p2 Parse positive and negative source platform evidence conservatively · waiting on T-1443
+T-1397 [blocked] p7 Respect source platform exclusions in selected SKU and context claims · waiting on T-1396
+T-1398 [blocked] p7 Remap cached site identities against the API catalogue snapshot · waiting on T-1221
+T-1399 [blocked] p7 Audit malformed JSON stock types before catalogue confirmation · waiting on T-1401
+T-1400 [blocked] p8 Audit duplicate JSON members before source identity loss · waiting on T-1406
+T-1401 [blocked] p7 Reject non-Boolean stock evidence when loading a catalogue · waiting on T-1402, T-1406
+T-1403 [blocked] p8 Audit negative version and year claims in selected source fields · waiting on T-1408
+T-1404 [blocked] p8 Audit licence polarity inside selected source metadata · waiting on T-1357
+T-1405 [blocked] p9 Preserve duplicate JSON-member detection in a pure decoding hook · waiting on T-1443
+T-1406 [blocked] p7 Reject contradictory duplicate catalogue JSON members before public use · waiting on T-1405
+T-1407 [blocked] p9 Interpret positive and negative source release evidence conservatively · waiting on T-1443
+T-1408 [blocked] p7 Respect source release and edition exclusions in SKU confirmations · waiting on T-1407, T-1412, T-1397
+T-1409 [blocked] p8 Audit negative duration statements in selected SKU evidence · waiting on T-1435
+T-1410 [blocked] p8 Audit negative seat and device counts in source titles · waiting on T-1417
+T-1411 [blocked] p8 Audit source edition exclusions before licence confirmation · waiting on T-1408
+T-1412 [blocked] p7 Interpret explicit source edition exclusions conservatively · waiting on T-1443
+T-1414 [blocked] p9 Interpret positive and negative source licence terms conservatively · waiting on T-1443
+T-1415 [blocked] p7 Respect source duration exclusions in selected SKU claims · waiting on T-1414, T-1408
+T-1416 [blocked] p7 Interpret source capacity exclusions with preserved range semantics · waiting on T-1443
+T-1417 [blocked] p7 Respect excluded seat and device counts in selected SKU claims · waiting on T-1416, T-1435
+T-1419 [blocked] p8 Preserve exact ordinary prices in suggestion display labels · waiting on T-1443
+T-1420 [blocked] p8 Preserve exact decimal savings in comparison badges · waiting on T-1443
+T-1423 [blocked] p7 Reject unsupported monetary precision before XML catalogue import · waiting on T-1443
+T-1431 [blocked] p7 Replace unsupported platform exclusion assumptions with source-faithful regression · waiting on T-1397
+T-1433 [blocked] p8 Verify conflicting constraints after specific product identity recovery · waiting on T-1436, T-1357, T-1415, T-1417
+T-1434 [blocked] p7 Respect selected-SKU description contradictions in duration evidence · waiting on T-1415
+T-1435 [blocked] p8 Keep unknown constraints out of exact-match card sections · waiting on T-1434
+T-1436 [blocked] p8 Integrate the stacked understand.py identity fixes (T-1235/1432/1236/1243/1270/1436) into main · waiting on T-1378, T-1379, T-1437
+T-1437 [blocked] p8 Resolve unavailable-identity text contract behind preserved typo regressions · waiting on T-1443
+T-1438 [blocked] p8 Audit exact alias priority for literal exclusion-like product names · waiting on T-1443
+T-1440 [blocked] p7 Protect complete literal product names from query-negation markers · waiting on T-1438, T-1436
+T-1441 [blocked] p8 Resolve full aliases deterministically without promoting unsupported evidence · waiting on T-1440, T-1438

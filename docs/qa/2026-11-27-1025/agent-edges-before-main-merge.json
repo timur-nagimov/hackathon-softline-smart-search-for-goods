@@ -1,0 +1,175 @@
+{
+ "clarify_intents": [
+  {
+   "query": "рецепт торта",
+   "intent": "task",
+   "fast_path": false,
+   "questions": [
+    "Для какой операционной системы нужно решение?",
+    "Сколько пользователей нужно обеспечить лицензиями?"
+   ]
+  },
+  {
+   "query": "погода в москве",
+   "intent": "nonsense",
+   "fast_path": false,
+   "questions": []
+  },
+  {
+   "query": "нужно защитить ПК",
+   "intent": "nonsense",
+   "fast_path": false,
+   "questions": []
+  },
+  {
+   "query": "защитить компьютеры",
+   "intent": "task",
+   "fast_path": false,
+   "questions": [
+    "Для какой операционной системы нужно решение?",
+    "Сколько устройств нужно обеспечить лицензиями?"
+   ]
+  },
+  {
+   "query": "подобрать софт для бухгалтерии",
+   "intent": "task",
+   "fast_path": false,
+   "questions": [
+    "Для какой операционной системы нужно решение?",
+    "Сколько пользователей нужно обеспечить лицензиями?"
+   ]
+  },
+  {
+   "query": "drweb",
+   "intent": "nonsense",
+   "fast_path": false,
+   "questions": []
+  },
+  {
+   "query": "kasperski",
+   "intent": "task",
+   "fast_path": false,
+   "questions": [
+    "Для какой операционной системы нужно решение?",
+    "Сколько пользователей нужно обеспечить лицензиями?"
+   ]
+  },
+  {
+   "query": "нужен офис",
+   "intent": "category",
+   "fast_path": false,
+   "questions": [
+    "Для какой операционной системы нужно решение?",
+    "Сколько пользователей нужно обеспечить лицензиями?"
+   ]
+  }
+ ],
+ "llm_path": {
+  "error": null,
+  "notes": [],
+  "source": "llm",
+  "intent": "task",
+  "category": "Антивирусы",
+  "search_queries": [
+   "антивирус для astra linux",
+   "защита рабочих станций astra"
+  ],
+  "constraints": {
+   "users": null,
+   "devices": 10,
+   "duration_months": null,
+   "os": "Astra Linux",
+   "license_type": null,
+   "budget_rub": null
+  }
+ },
+ "tool_latency": [
+  {
+   "query": "сервер",
+   "filters": {
+    "kind": "hardware"
+   },
+   "seconds": 0.316,
+   "titles": [
+    "Сервер INFERIT RS108 R1G2D24/2x4216/2x16GB/2x240GB/9361-8i/2x800W",
+    "Сервер INFERIT RS108 R1G2D24/1x4216/2x16GB/4x240GB/9361-8i/2x800W",
+    "Сервер INFERIT RS108 R1G3D32/2x4314/2x16GB/2x1TB/9361-8i/4x1GbE/2x1200W",
+    "Сервер INFERIT RS108 R1G3D32/4314/1x16GB/2x1TB/9361-8i/4x1GbE/2x1200W"
+   ]
+  },
+  {
+   "query": "антивирус",
+   "filters": {
+    "kind": "software"
+   },
+   "seconds": 0.229,
+   "titles": [
+    "Kaspersky Small Office Security",
+    "MaxPatrol Endpoint Protection Platform",
+    "Kaspersky Security для Microsoft Office 365",
+    "NetPolice для Traffic Inspector Next Generation"
+   ]
+  },
+  {
+   "query": "антивирус",
+   "filters": {
+    "vendors_include": [
+     "Доктор Веб"
+    ]
+   },
+   "seconds": 0.37,
+   "titles": [
+    "Dr.Web Mobile Security Suite",
+    "Dr.Web Security Space",
+    "Dr.Web Katana",
+    "Dr.Web Enterprise Security Suite"
+   ]
+  },
+  {
+   "query": "ноутбук",
+   "filters": {
+    "vendors_include": [
+     "Dell Technologies"
+    ]
+   },
+   "seconds": 12.025,
+   "titles": [
+    "Ноутбук Dell Technologies Pro 14 Intel Core Ultra 5 235U (неизвестно)",
+    "Заглушка OCP/ OCP blank filler for G15",
+    "Standard Fan for PE R550 / R750XS ( 121-BBBJ, 750-ADDY) - CusKit",
+    "Вентиляторы/ Very High Performance Fan Gold Grade R750, R7525, R750xs"
+   ]
+  },
+  {
+   "query": "офис",
+   "filters": {
+    "vendors_exclude": [
+     "Microsoft Corporation"
+    ]
+   },
+   "seconds": 0.625,
+   "titles": [
+    "«Р7-Офис» для высших образовательных учреждений",
+    "«Р7-Офис» для юридических лиц",
+    "Р7-Офис. Для бизнеса",
+    "МойОфис Стандартный 3"
+   ]
+  },
+  {
+   "query": "антивирус для astra linux",
+   "filters": {
+    "kind": "software",
+    "vendors_exclude": [
+     "Kaspersky"
+    ]
+   },
+   "seconds": 0.94,
+   "titles": [
+    "Dr.Web Gateway Security Suite",
+    "Symantec Ghost Solution Suite",
+    "PRO32 Mobile Security",
+    "PRO32 Total Security"
+   ]
+  }
+ ]
+}

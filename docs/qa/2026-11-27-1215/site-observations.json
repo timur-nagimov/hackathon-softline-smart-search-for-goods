@@ -1,0 +1,163 @@
+{
+ "command": [
+  "bash",
+  "scripts/demo.sh",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "65270"
+ ],
+ "env": {
+  "SEARCH_BASELINE_DIR": "data/baseline/authorized-A1355/authorized-imported"
+ },
+ "screens": [],
+ "flows": [
+  {
+   "query": "astra linux",
+   "mode": "site",
+   "file": "site-01-site.jpg",
+   "baseline": {
+    "status": "available",
+    "reason": "Сохранённая выдача сайта",
+    "source": "https://store.softline.ru/search/?query=astra+linux",
+    "date": "2026-11-26T21:00:57.966287+00:00",
+    "original_status": "ok"
+   },
+   "status_text": "«astra linux» · Сохранённая выдача сайта: 10 наблюденийhttps://store.softline.ru/search/?query=astra+linux · 2026-11-26T21:00:57.966287+00:00",
+   "cards": 10,
+   "first": [
+    "Программа КриптоПро CSP 5.0",
+    "Astra Linux Special Edition",
+    "ГИС Панорама Мини",
+    "Профессиональная ГИС «Панорама»"
+   ],
+   "horizontal_overflow": false,
+   "sha256": "4abb7c36c336709cad2bf81f6fddfa9786de44b6224321703386cb6c0d1d95fa"
+  },
+  {
+   "query": "astra linux",
+   "mode": "smart",
+   "file": "site-01-smart.jpg",
+   "baseline": null,
+   "status_text": "«astra linux» · 10 продуктов",
+   "cards": 10,
+   "first": [
+    "Astra Linux Special Edition",
+    "Операционная система РЕД ОС",
+    "РОСА «ХРОМ»",
+    "ОС ОСнова"
+   ],
+   "horizontal_overflow": false,
+   "sha256": "420b8f2af3c0a59a0c0f9695dfa17579c9aecb283a60da12986e9c1cee8f7127"
+  },
+  {
+   "query": "антивирь",
+   "mode": "site",
+   "file": "site-02-site.jpg",
+   "baseline": {
+    "status": "available",
+    "reason": "Сохранённая выдача сайта",
+    "source": "https://store.softline.ru/search/?query=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%8C",
+    "date": "2026-11-26T21:08:40.615389+00:00",
+    "original_status": "ok"
+   },
+   "status_text": "«антивирь» · Сохранённая выдача сайта: 10 наблюденийhttps://store.softline.ru/search/?query=%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%8C · 2026-11-26T21:08:40.615389+00:00",
+   "cards": 10,
+   "first": [
+    "Mdaemon Antivirus",
+    "UserGate Stream Antivirus",
+    "Traffic Inspector Anti-Virus powered by Kaspersky",
+    "Traffic Inspector Anti-Spam powered by Kaspersky"
+   ],
+   "horizontal_overflow": false,
+   "sha256": "04bc9f3adead3a2f67c179a4d4f46453bfc32f95093554b38591817d0a534cfe"
+  },
+  {
+   "query": "антивирь",
+   "mode": "smart",
+   "file": "site-02-smart.jpg",
+   "baseline": null,
+   "status_text": "«антивирь» · 10 продуктов",
+   "cards": 10,
+   "first": [
+    "Kaspersky Small Office Security",
+    "MaxPatrol Endpoint Protection Platform",
+    "Kaspersky Security для Microsoft Office 365",
+    "NetPolice для Traffic Inspector Next Generation"
+   ],
+   "horizontal_overflow": false,
+   "sha256": "cc935412d721f14ad2af589406c9afefb408a8860f008dac5acae8d137ce9b02"
+  },
+  {
+   "query": "max patrol",
+   "mode": "site",
+   "file": "site-03-site.jpg",
+   "baseline": {
+    "status": "available",
+    "reason": "Сохранённая выдача сайта",
+    "source": "https://store.softline.ru/search/?query=max+patrol",
+    "date": "2026-11-26T21:10:28.872160+00:00",
+    "original_status": "ok"
+   },
+   "status_text": "«max patrol» · Сохранённая выдача сайта: 1 наблюденийhttps://store.softline.ru/search/?query=max+patrol · 2026-11-26T21:10:28.872160+00:00",
+   "cards": 1,
+   "first": [
+    "Max Patrol VM"
+   ],
+   "horizontal_overflow": false,
+   "sha256": "329baab32ebd4ce2ee1cb7bbfecead93fc8332a21cc0a59006bc5dbe3d671cf7"
+  },
+  {
+   "query": "max patrol",
+   "mode": "smart",
+   "file": "site-03-smart.jpg",
+   "baseline": null,
+   "status_text": "«max patrol» · 10 продуктов",
+   "cards": 10,
+   "first": [
+    "MaxPatrol Endpoint Protection Platform",
+    "Kaspersky Security для Microsoft Office 365",
+    "NetPolice для Traffic Inspector Next Generation",
+    "Dr.Web Mobile Security Suite"
+   ],
+   "horizontal_overflow": false,
+   "sha256": "45d5599597c757f5b0a9856198302332d1967e172b0ceec095bc2dbc7cff30a8"
+  },
+  {
+   "query": "сервер",
+   "mode": "site",
+   "file": "site-04-site.jpg",
+   "baseline": {
+    "status": "unavailable_missing",
+    "reason": "Нет сохранённого снимка для этого запроса",
+    "source": null,
+    "date": null,
+    "original_status": null
+   },
+   "status_text": "Выдача сайта недоступна: Нет сохранённого снимка для этого запроса.",
+   "cards": 0,
+   "first": [],
+   "horizontal_overflow": false,
+   "sha256": "71fe48f65dcdb7d1a11d00cdb2062d56ffd790b37fd333eac6c37e6029c0443f"
+  },
+  {
+   "query": "сервер",
+   "mode": "smart",
+   "file": "site-04-smart.jpg",
+   "baseline": null,
+   "status_text": "«сервер» · 10 продуктов",
+   "cards": 10,
+   "first": [
+    "Сервер INFERIT RS108 R1G2D24/2x4216/2x16GB/2x240GB/9361-8i/2x800W",
+    "Сервер INFERIT RS108 R1G2D24/1x4216/2x16GB/4x240GB/9361-8i/2x800W",
+    "Сервер INFERIT RS108 R1G3D32/2x4314/2x16GB/2x1TB/9361-8i/4x1GbE/2x1200W",
+    "Сервер INFERIT RS108 R1G3D32/4314/1x16GB/2x1TB/9361-8i/4x1GbE/2x1200W"
+   ],
+   "horizontal_overflow": false,
+   "sha256": "828ea438461a2d3b9d0912b0aabbb8f55c37a2cff020454bb445a790a4b268b4"
+  }
+ ],
+ "page_errors": [],
+ "server_reaped": true,
+ "listener_connect_errno": 61
+}

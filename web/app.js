@@ -6,6 +6,22 @@
   let searchSerial = 0, suggestSerial = 0, searchController, suggestController, timer;
   let choices = [], active = -1;
   let composing = false, committedInput = null;
+  const queryLimit = 1000, queryNotice = $('query-notice');
+  const validationMessage = 'Не удалось обработать запрос. Используйте не более 1000 символов и удалите управляющие символы.';
+  const cutNotice = 'Запрос сокращён до 1000 символов';
+  // Announce a cut only when something other than whitespace was removed.
+  const announceCut = removed => { if (removed.join('').trim()) queryNotice.textContent = cutNotice; };
+  function limitQuery() {
+    const characters = Array.from(input.value);
+    if (characters.length <= queryLimit) return;
+    input.value = characters.slice(0, queryLimit).join('');
+    announceCut(characters.slice(queryLimit));
+  }
+  function responseError(response) {
+    const error = new Error(response.status === 422 ? validationMessage : `HTTP ${response.status}`);
+    error.status = response.status;
+    return error;
+  }
   const el = (tag, text, cls) => {
     const node = document.createElement(tag);
     if (text !== undefined) node.textContent = text;
@@ -24,6 +40,13 @@
     : 'Цена по запросу';
   const absentNotes = new Set(['', '-', '–', '—', 'n/a', 'другое или отсутствует',
     'не определено', 'не определен', 'не определена', 'не указано']);
+  function stockStatus(variant) {
+    const raw = variant?.raw_fields?.attributes?.available;
+    const source = typeof raw === 'string' ? raw.trim().toLowerCase() : '';
+    if (source === 'true') return 'В наличии (по данным фида)';
+    if (source === 'false') return 'Нет в наличии по данным фида';
+    return 'Наличие уточняется';
+  }
   function salesNotes(variant) {
     const source = variant?.raw_fields?.fields?.sales_notes;
     if (!Array.isArray(source)) return null;
@@ -116,13 +139,14 @@
   }
   async function suggest() {
     if (composing) return;
+    limitQuery();
     const q = input.value.trim(), serial = ++suggestSerial;
     suggestController?.abort();
     if (!q) { closeSuggestions(); return; }
     suggestController = new AbortController();
     try {
       const response = await fetch(`/suggest?${new URLSearchParams({q})}`, {signal: suggestController.signal});
-      if (!response.ok) throw new Error();
+      if (!response.ok) throw responseError(response);
       const data = await response.json();
       if (composing || serial !== suggestSerial || q !== input.value.trim()) return;
       closeSuggestions(); suggestions.replaceChildren();
@@ -149,7 +173,10 @@
       input.setAttribute('aria-expanded', String(choices.length > 0));
     } catch (error) {
       if (error.name !== 'AbortError' && serial === suggestSerial) {
-        closeSuggestions(); status.textContent = 'Подсказки недоступны. Введите запрос и нажмите «Найти».';
+        closeSuggestions();
+        status.className = error.status === 422 ? 'error' : '';
+        status.textContent = error.status === 422 ? validationMessage
+          : 'Подсказки недоступны. Введите запрос и нажмите «Найти».';
       }
     }
   }
@@ -271,7 +298,7 @@
       const notes = salesNotes(variant);
       if (notes) priceBlock.append(notes);
       details.textContent = (selected.params || []).map(p => `${p.name}: ${p.value}${p.unit ? ` ${p.unit}` : ''}`).join('\n');
-      if (variant) details.append(document.createTextNode(`${details.textContent ? '\n' : ''}SKU: ${variant.sku} · ${variant.available ? 'В наличии' : 'Наличие уточняется'}`));
+      if (variant) details.append(document.createTextNode(`${details.textContent ? '\n' : ''}SKU: ${variant.sku} · ${stockStatus(variant)}`));
       const url = safeURL(selected.url);
       if (url) {
         const link = el('a', 'Открыть товар ↗'); link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer'; linkSlot.replaceChildren(link);
@@ -331,6 +358,7 @@
   const mechanismLabels = {normalization: 'нормализация', alias: 'алиас', slang: 'жаргон', former_name: 'бывшее название', layout: 'раскладка', translit: 'транслитерация', morphology: 'морфология', typo: 'опечатка', exact: 'точное совпадение'};
   async function runSearch() {
     if (composing) return;
+    limitQuery();
     cancelSuggestions();
     const serial = ++searchSerial, q = input.value.trim();
     searchController?.abort();
@@ -341,7 +369,7 @@
     status.textContent = `Ищем «${q}»…`; searchController = new AbortController();
     try {
       const response = await fetch(`/search?${new URLSearchParams({q, mode})}`, {signal: searchController.signal});
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      if (!response.ok) throw responseError(response);
       const data = await response.json();
       if (serial !== searchSerial) return;
       const baseline = data.baseline;
@@ -370,7 +398,9 @@
       }
     } catch (error) {
       if (serial !== searchSerial || error.name === 'AbortError') return;
-      status.className = 'error'; status.textContent = `Не удалось выполнить поиск (${error.message}). Попробуйте ещё раз.`;
+      status.className = 'error';
+      status.textContent = error.status === 422 ? validationMessage
+        : `Не удалось выполнить поиск (${error.message}). Попробуйте ещё раз.`;
     }
   }
   function queryEdited() {
@@ -380,9 +410,33 @@
     status.textContent = input.value.trim() ? 'Нажмите «Найти» или выберите подсказку.' : 'Введите запрос для поиска.';
   }
   function scheduleSuggestions() {
+    queryNotice.textContent = '';
+    limitQuery();
     queryEdited();
     if (input.value.trim()) timer = setTimeout(suggest, 180);
   }
+  input.addEventListener('paste', event => {
+    const raw = event.clipboardData?.getData('text/plain');
+    if (raw === undefined || composing) return;
+    const text = raw.replace(/\r\n|[\r\n\u2028\u2029]/g, ' ');
+    const start = input.selectionStart ?? input.value.length;
+    const end = input.selectionEnd ?? start;
+    const head = input.value.slice(0, start), tail = input.value.slice(end);
+    const pasted = Array.from(text);
+    const room = Math.max(0, queryLimit - Array.from(head).length - Array.from(tail).length);
+    if (text === raw && pasted.length <= room) return;
+    // Cut only the pasted text; the user's own text around the caret stays.
+    event.preventDefault();
+    const kept = pasted.slice(0, room).join('');
+    const value = head + kept + tail;
+    if (value === input.value) return;
+    input.value = value;
+    committedInput = null;
+    scheduleSuggestions();
+    announceCut(pasted.slice(room));
+    const caret = head.length + kept.length;
+    input.setSelectionRange(caret, caret);
+  });
   input.addEventListener('compositionstart', () => {
     composing = true; committedInput = null;
     queryEdited();

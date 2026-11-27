@@ -80,13 +80,25 @@ def test_a1_real_capture_entry_point_reports_missing_for_entire_cohort(
 
 
 def test_a2_screenshot_explicitly_absent_and_not_substituted_by_denial():
+    # This immutable audit predates authorized acquisition. Its absence finding
+    # describes that snapshot, while genuine_site checks the later live capture.
+    assert hashlib.sha256((HERE / "audit.json").read_bytes()).hexdigest() == (
+        "eae87c49471ff7cc89be550305078b31f429b30a86c8d2ca64f9d5adba9b281b"
+    )
+    assert AUDIT["audited_at"] == "2026-11-26"
+    assert AUDIT["audited_by"] == "agent:A-1025"
     screenshot = AUDIT["screenshot"]
     assert screenshot["status"] == "absent"
     assert screenshot["query"] == "сервер" and screenshot["split"] == "dev"
     assert screenshot["content_inspected"] is False
     assert screenshot["fetched_at"] is screenshot["saved_by"] is screenshot["sha256"] is None
-    assert not (ROOT / screenshot["original_path"]).exists()
-    assert not (ROOT / screenshot["verified_path"]).exists()
+    assert screenshot["original_path"] == "docs/assets/server-before.png"
+    assert screenshot["verified_path"] == "docs/assets/server-before-verified.png"
+    assert AUDIT["imported_records"] == []
+    with (HERE / "missing-test-queries.csv").open(newline="") as stream:
+        inventory = list(csv.DictReader(stream))
+    assert len(inventory) == AUDIT["missing_test_responses"] == 169
+    assert {row["evidence_status"] for row in inventory} == {"missing_not_supplied"}
     with (ROOT / "data/eval/queries.csv").open(newline="") as stream:
         row = next(r for r in csv.DictReader(stream) if r["query"] == "сервер")
     assert row["split"] == "dev"

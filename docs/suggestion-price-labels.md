@@ -171,3 +171,34 @@ existing warning, after the full run. Scoped Ruff and `git diff --check` passed.
 The future router additions have been checked against T1436's supplied records;
 the current main checkout does not yet include those aliases, so T1436 must run
 its actual combined integration after this task merges.
+
+## Submission S-1546 follow-up
+
+The hub merged main `49c03e6` into the submitted branch at
+`145961291c3a9d1a0de523f723e4476247faba94`. Its full check timed out at
+600 s, around 85%, with one failure indicator but no traceback in the supplied
+tail. This is a refused submission, not a passing hub check.
+
+On that exact merged commit, all 52 tests in `test_suggestion_price_labels.py`,
+`test_suggest_category_ranking.py` and `test_suggest_categories.py` passed in
+44.09 s. The reported failure was not reproduced; its identity cannot be
+determined from the hub's progress-only tail.
+
+Current main `8979b5ae8ad3add4d0dba3cb9614a39e646136b5` was then merged
+cleanly at `7bb9ad81bbf30c7932661bb9ff248adc678fedc1`. Scoped Ruff and all
+**150 tests** in these seven files passed (73.89 s, one existing warning):
+
+- `tests/test_suggest.py`
+- `tests/test_suggest_categories.py`
+- `tests/test_suggest_category_ranking.py`
+- `tests/test_suggest_first_use_performance.py`
+- `tests/test_suggest_snapshot_isolation.py`
+- `tests/test_suggest_plan_identity.py`
+- `tests/test_suggestion_price_labels.py`
+
+No further product or test change was needed. Lead message 6350 assigns the
+global check-duration problem to P0 task T1628 and requests one resubmission,
+with the hub performing the next full run. The earlier local 8,300-test full
+pass remains historical evidence, not a claim of a full pass on this newer
+merge. If the hub times out again, report it to the lead for a T1628 dependency
+instead of retrying blindly.

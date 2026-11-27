@@ -139,4 +139,5 @@ and `_LONG_QUERY` from the test module, and asserted equal outputs:
 The suite times only the short query and requires at least 10x, leaving room for
 noise under the parallel check. Most of the remaining long-query time is
 prefix normalization in offset recovery. It was left unchanged to keep exact
-Unicode offsets.
+Unicode offsets. After merging main, `bash scripts/check.sh` passed Ruff and 6,993
+tests in 421 s, including all 55 helper controls.

@@ -23,6 +23,10 @@ RULE_FIELDS = {
     "license_type", "duration_months", "users", "devices", "budget_rub",
     "deduplicate_model", "require_complete_server", "absent_identity",
 }
+DEPO_MODELS = [
+    "DEPO Storm 3470E2A", "DEPO Storm 3470G2A", "DEPO Storm 3470S2A",
+    "DEPO Storm 3470U1A", "DEPO Storm 3470Z1A", "DEPO Stream 1040C2X",
+]
 
 
 def read_set():
@@ -60,6 +64,12 @@ def test_a1_schema_coverage_and_labels():
         assert set(rules) == RULE_FIELDS
         assert rules["base_licence_not_add_on"] is True
         assert isinstance(rules["require_complete_server"], bool)
+        models = rules["deduplicate_model"]
+        assert models is None or (
+            isinstance(models, list) and models
+            and all(isinstance(model, str) and model.strip() for model in models)
+            and len(set(models)) == len(models)
+        )
         for field in ("required_edition", "required_platform", "required_version",
                       "excluded_vendor_patterns", "exclude_product_keys"):
             assert isinstance(rules[field], list)
@@ -83,7 +93,7 @@ def test_a1_known_defects_have_specific_guards():
         "Office 2019": ("required_version", ["2019"]),
         "satra linux special edition": ("required_edition", ["Special Edition"]),
         "макс патрол epp": ("required_edition", ["EPP"]),
-        "сервер depo": ("deduplicate_model", "DEPO Storm 3470E2A"),
+        "сервер depo": ("deduplicate_model", DEPO_MODELS),
         "AnyDesk лицензия не дополнение": ("base_licence_not_add_on", True),
         "антивирус кроме Kaspersky": ("excluded_vendor_patterns", ["kaspersky|каспер"]),
     }
@@ -92,8 +102,52 @@ def test_a1_known_defects_have_specific_guards():
     assert json.loads(by_query["сервер depo"]["unsuitable_rules"])["require_complete_server"]
 
 
+@pytest.mark.parametrize("query_id", ["b2b-001", "b2b-002"])
+def test_a1_kaspersky_brand_exclusion_covers_other_vendors(query_id):
+    rows, _ = read_set()
+    rules = json.loads(next(row for row in rows if row["id"] == query_id)["unsuitable_rules"])
+    # Genuine reviewed catalogue records: vendor-only matching misses all three.
+    for key, vendor in (("group:34031", "Смарт-Cофт"),
+                        ("group:65615", "Qbik New Zealand Limited"),
+                        ("group:123659", "Смарт-Cофт")):
+        assert not any(re.search(pattern, vendor, re.I)
+                       for pattern in rules["excluded_vendor_patterns"])
+        assert key in rules["exclude_product_keys"]
+
+
+@pytest.mark.parametrize("query_id", ["b2b-005", "b2b-014", "b2b-037"])
+def test_a1_every_depo_configuration_collapses_to_its_model(query_id):
+    rows, _ = read_set()
+    row = next(row for row in rows if row["id"] == query_id)
+    rules = json.loads(row["unsuitable_rules"])
+    labels = json.loads((DATA / "catalogue_labels.json").read_text())
+    assert rules["deduplicate_model"] == DEPO_MODELS
+    grouped = Counter()
+    family_by_key = {}
+    for key in json.loads(row["acceptable_product_keys"]):
+        name = " ".join(labels[key]["name"].split())
+        matches = [model for model in rules["deduplicate_model"]
+                   if re.search(r"(?<!\w)" + re.escape(model) + r"(?!\w)", name, re.I)]
+        assert len(matches) == 1, name
+        grouped[matches[0]] += 1
+        family_by_key[key] = matches[0]
+    assert grouped["DEPO Storm 3470S2A"] == 3
+    assert grouped["DEPO Storm 3470E2A"] == 3
+    assert grouped["DEPO Storm 3470Z1A"] == 2
+    # Review counterexample: three S2A URLs and one E2A URL are two model families.
+    top_four = [f"url:https://store.softline.ru/depo/3470s2a-{number}-{sku}/"
+                for number, sku in ((1, 438239), (2, 438240), (3, 438241))]
+    top_four.append("url:https://store.softline.ru/depo/3470e2a-6-467607/")
+    assert len({family_by_key[key] for key in top_four}) == 2
+    for suffix in ("depo-race-st918-535372/", "depo-race-st948-535373/"):
+        assert "url:https://store.softline.ru/depo/" + suffix in rules["exclude_product_keys"]
+
+
 def test_a1_split_and_file_hashes():
     rows, manifest = read_set()
+    assert manifest["schema_version"] == 2
+    assert manifest["dataset_revision"] == "1.1"
+    assert manifest["rule_correction"]["review"] == "T-1471 / S-1350"
     assert manifest["split_algorithm"] == (
         "int(sha256(id UTF-8).hexdigest(), 16) % 100 < 40 => dev; else test"
     )

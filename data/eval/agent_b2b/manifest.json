@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "frozen": true,
   "row_count": 60,
   "label_author": "agflow A-1590 / T-1448",
@@ -82,8 +82,14 @@
     ]
   },
   "files": {
-    "queries.csv": "eb4c16c131729a58018855e2e0bd34da9efe2a848f58ad48f77b66ef492b731f",
-    "README.md": "92773b9cce92ae9fb6f9b2a626e1d24f9b4498be380f65594b67013233e930d8",
+    "queries.csv": "f3a64f1210e8891f6f18eb7dfb027a2a63d78980a25b07ebb7134cf0f9d98b6a",
+    "README.md": "cf8cd256c37e944a4bfe8be17801d24ca513a771091b72bc2dd3a62f30fe400c",
     "catalogue_labels.json": "e57967bd4e55a2c220c5c98eba5d73c033442d021a5016a68715be64fbd5ca10"
+  },
+  "dataset_revision": "1.1",
+  "rule_correction": {
+    "review": "T-1471 / S-1350",
+    "author": "agflow A-1598 / T-1448",
+    "reason": "Reject Kaspersky-powered families under other vendors; deduplicate all labelled DEPO models and exclude misclassified workstations. Authored query fields and split unchanged."
   }
 }

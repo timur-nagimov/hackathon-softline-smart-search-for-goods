@@ -179,7 +179,57 @@ No existing test, independent oracle or frozen label was weakened or changed.
 `.venv/bin/python -B -m pytest -q tests/test_platform_evidence.py` passed all
 98 tests in 0.05s. Owned-path `ruff check` and `git diff --check` also passed.
 
-The earlier full-check and native submission results remain historical. The
-amended objective revokes full-check/publication admission after this source
-change; the corrected implementation needs a new admitted full check before
-resubmission. Only bounded helper tests and owned-path lint run during repair.
+The earlier full-check and native submission results remain historical. After
+this source change, the amended objective revoked the previous admission.
+Only bounded helper tests and owned-path lint ran during repair.
+
+## Corrected author validation, 2026-11-27 UTC
+
+The corrected commit `2f373ee6af47b3d2b3c43efbdd553d0faa05c5fb` was merged
+with current `origin/main` at `84a10540`, producing checked commit
+`d54cfdb91a0f92aabf917c6f84e325507f5c0424`. Helper and test bytes were
+unchanged: SHA-256 `10a0d1f66a022d3977b95d899c0197831b90dd142901bf2cf42749c4fd99f61a`
+and `0475814a0ffe791c26c1b453c7d07c599e5f805c3c41ff2ba8f2a1e068b0e650`,
+respectively. Existing dependencies were usable; no install or standalone
+focused-test repeat was performed.
+
+Under the new author-check-only R1001 admission, fresh whole-host process
+inspection found no heavy job on `nagimov-timur-x`. Runner root PID 28926 and
+all descendants, counted once per PID, sampled 1,278,115,840 bytes at launch.
+The checkout was
+`/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1396-e2-a3`.
+One unfiltered `bash scripts/check.sh` exited **0**: ruff passed and **5,354
+tests passed**, including all 98 helper regressions for A1/A2/A3, in 565.75s.
+The only warning was the existing Starlette test-client deprecation warning.
+Session 2908 reaped check root PID 50756. Recorded UTC start/end were
+`01:24:18.406113` / `01:33:57.431493`; monotonic command wall time was
+578.955452s. No guard stop or timeout occurred. All tracked input hashes,
+their listing and HEAD were identical before/after; no job PID remained and
+cleanup inspection found no heavy job. No server was started.
+
+The external guard used a configured **0.5s** polling period and 1,066
+snapshots. Actual gaps in seconds: min 0.530134, median 0.540867, p95 0.550926,
+p99 0.584920, max **2.083810**, with **one gap over 1s**. The deviation was
+disclosed and accepted by the lead in message 4573; no check was repeated.
+Sampled RSS maxima were **6,559,105,024 bytes** for the job and
+**7,775,354,880 bytes** for the PID-deduplicated runner-plus-job union, below
+the exact 7,000,000,000 / 10,000,000,000-byte guard thresholds. These samples
+do not establish a continuous memory bound. Timeout remained 1,800s.
+
+New raw evidence is retained in the owned ignored directory
+`data/platform-evidence-check/author-d54cfdb/`. The earlier attempt's raw files
+were absent from this resumed checkout; their historical identities above
+remain preserved. New file identities were read back and verified:
+
+| File | SHA-256 |
+| --- | --- |
+| `guard.py` | `4adf7004cbd29de66c1a12ee6ea84b63bbb5d866d7425d79decb7dc7dd2e4cb0` |
+| `check.log` | `333baa98a1370680fa3feb418dd45e65ec274e435c901ba000bbb731113f438a` |
+| `snapshots.jsonl` | `43b667ea5e7b4b39e419aaa950ed64f5be8e3bcf60f5063847cf98f511ad44d5` |
+| `preflight.json` | `79daa3ebc765cb19c1ce35e17c03563db1ce0629ed884278e059165ae4ee4b35` |
+| `inputs-before.json`, `inputs-after.json` | `a317ae35e9b8ae3a5657dd6c85e496de22bea4e429cb19ffb83f74b9a0a992e3` |
+| `terminal.json` | `d4ca3f4b844e72312d608c139a688c367aa1abfa544f3374a68df05b4e065a91` |
+
+The post-check change records documentation only. Publication/native submission
+still requires separate admission under the task contract. T-1397 continues
+to own consumer integration; no shared wiring, oracle or frozen data changed.

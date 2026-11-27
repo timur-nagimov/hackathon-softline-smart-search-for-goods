@@ -3,6 +3,7 @@
 import json
 from copy import deepcopy
 from datetime import UTC, datetime, timedelta
+from decimal import localcontext
 
 import pytest
 
@@ -59,6 +60,7 @@ def synthetic_comparison(own, competitor, currency="RUR"):
         (17.17, 17.18, 0.01, "0.01"),
         (0.1, 0.3, 0.2, "0.2"),
         (1e-9, 3e-9, 2e-9, "0.000000002"),
+        (5e-324, 1e-323, 5e-324, "0." + "0" * 323 + "5"),
         (100, 8325352900, 8325352800, "8325352800"),
         (100, 8325352900.0, 8325352800, "8325352800"),
         (1, 1234567890123456789012345678900,
@@ -125,3 +127,36 @@ def test_file_adapter_preserves_synthetic_source_bytes(tmp_path):
     assert badge["delta"] == 8325252.9
     assert "8325252.9 ₽" in badge["label"]
     assert path.read_bytes() == source
+
+
+def test_savings_ignore_callers_decimal_precision():
+    product, variant, row = synthetic_comparison(0.1, 17.17)
+    with localcontext() as context:
+        context.prec = 2
+        badge, = badges_for_variant(product, variant, prices=[row], now=NOW)
+        assert context.prec == 2
+    assert badge["delta"] == 17.07
+    assert badge["label"].endswith("17.07 ₽")
+
+
+@pytest.mark.parametrize(
+    "own,competitor,expected_integer",
+    [(0.1, 8325352900000000, 8325352899999999), (1e-200, 1e100, 10**100 - 1)],
+)
+def test_unrepresentable_fraction_suppressed_but_integral_and_reversed_controls_hold(
+    own, competitor, expected_integer,
+):
+    product, variant, row = synthetic_comparison(own, competitor)
+    before = deepcopy((product.to_dict(), row))
+    assert badges_for_variant(product, variant, prices=[row], now=NOW) == []
+    assert (product.to_dict(), row) == before
+
+    product, variant, row = synthetic_comparison(competitor, own)
+    assert badges_for_variant(product, variant, prices=[row], now=NOW) == []
+
+    # Same expensive operand still supports an exactly representable integer gap.
+    product, variant, row = synthetic_comparison(1, competitor)
+    badge, = badges_for_variant(product, variant, prices=[row], now=NOW)
+    assert type(badge["delta"]) is int
+    assert badge["delta"] == expected_integer
+    assert badge["label"].endswith(f"{expected_integer} ₽")

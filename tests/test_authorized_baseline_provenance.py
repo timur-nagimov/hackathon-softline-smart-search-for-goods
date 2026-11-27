@@ -189,7 +189,46 @@ def test_a2_http_replay_rejects_damaged_authorized_records(tmp_path):
             result = client.get("/search", params={"q": QUERY, "mode": "site"})
             assert result.status_code == 200
             assert result.json()["baseline"]["status"] == "unavailable_provenance"
+            assert result.json()["baseline"]["reason"] == "Недостоверный снимок"
+            assert all(result.json()["baseline"][field] is None
+                       for field in ("source", "date", "original_status"))
             assert result.json()["results"] == []
+
+
+def test_a2_authorized_raw_read_failure_is_generic_and_recovers(tmp_path, monkeypatch):
+    root, record = imported(tmp_path)
+    target = cache_path(root, QUERY, DATE[:10])
+    raw = target.parent / record["raw_path"]
+    before = target.read_bytes(), raw.read_bytes()
+    original_open = Path.open
+    private = "/synthetic-private/authorized-capture-token"
+
+    def denied(path, *args, **kwargs):
+        if path == raw:
+            raise PermissionError(13, "synthetic private collector detail", private)
+        return original_open(path, *args, **kwargs)
+
+    baseline = WebsiteBaseline([root], [])
+    with TestClient(create_app(products=[], baseline_dir=root)) as client:
+        params = {"q": QUERY, "mode": "site"}
+        valid = client.get("/search", params=params).json()
+        with monkeypatch.context() as patch:
+            patch.setattr(Path, "open", denied)
+            response = client.get("/search", params=params)
+            assert response.status_code == 200
+            assert response.json()["baseline"]["status"] == "unavailable_provenance"
+            assert response.json()["baseline"]["reason"] == "Недостоверный снимок"
+            assert response.json()["results"] == response.json()["recommendations"] == []
+            assert private not in response.text
+            assert "synthetic private collector detail" not in response.text
+            observed, evidence = baseline.observation(QUERY)
+            assert observed is None
+            assert evidence["status"] == "unavailable_provenance"
+            assert evidence["reason"] == "Недостоверный снимок"
+            assert private not in json.dumps(evidence)
+        assert client.get("/search", params=params).json() == valid
+    assert baseline.observation(QUERY)[1]["status"] == "ok"
+    assert (target.read_bytes(), raw.read_bytes()) == before
 
 
 @pytest.mark.parametrize("field,value", [

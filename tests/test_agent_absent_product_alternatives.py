@@ -219,7 +219,8 @@ def test_tool_puts_need_software_first_and_demotes_word_matched_hardware(product
     ) for card in nics)
     call = tools.calls[-1]
     assert call.args["alternatives"] == {
-        "absent": [], "need": "база знаний", "alternatives": 6, "hardware_removed": 2,
+        "absent": [], "need": "база знаний", "alternatives": 6, "context": [],
+        "context_removed": 0, "hardware_removed": 2,
         "note": "программные альтернативы по назначению «база знаний»: 6; оборудование, "
         "совпавшее отдельными словами, не предлагается: 2.",
     }
@@ -294,3 +295,109 @@ def test_another_absent_name_gets_the_same_honest_alternatives(products, catalog
             for r in card.reasons
         )
     assert alternative_calls(result)[0]["absent"] == ["Confluence"]
+
+
+SERVER_QUERY = "Нужен Notion Enterprise для корпоративной базы знаний на сервере"
+
+
+@pytest.mark.parametrize("with_provider", [True, False], ids=["fake-llm", "rules"])
+def test_a1_deployment_server_is_a_condition_not_the_requested_product(
+    products, catalog, with_provider
+):
+    # The core resolves 'сервере' to its complete-server category: that alone used to
+    # return four DEPO servers for knowledge-base software.
+    core = search(SERVER_QUERY, products)
+    assert [e["name"] for e in core["understanding"]["entities"]] == ["servers"]
+    assert all(card["product_type"] == "электроника" for card in core["results"][:4])
+    provider = notion_provider([SERVER_QUERY]) if with_provider else None
+    result = agent_search(SERVER_QUERY, products, provider=provider)
+    assert_software_only(result, catalog)
+    titles = [card.title for card in result.cards]
+    assert titles[0] == "ContentReader PDF 15 Business" and set(titles) <= DOCUMENT_SOFTWARE
+    for card in result.cards:
+        assert card.role == "analog"
+        assert any(ABSENT in reason for reason in card.reasons)
+    call = alternative_calls(result)[0]
+    assert call["absent"] == ["Notion Enterprise"] and call["need"] == "база знаний"
+    # The loop asks for 12 results: every server the core found for them is set aside.
+    assert call["context"] == ["на сервере"] and call["context_removed"] == 12
+    assert "«на сервере» — условие запроса, а не запрошенный товар" in call["note"]
+
+
+@pytest.mark.parametrize("query,context", [
+    ("вики на своём сервере для 50 сотрудников", "на своем сервере"),
+    ("база знаний на сервере", "на сервере"),
+    ("Нужен Notion Enterprise для корпоративной базы знаний на ноутбуках", "на ноутбуках"),
+])
+def test_other_deployment_conditions_are_set_aside_too(products, catalog, query, context):
+    result = agent_search(query, products)
+    assert result.cards
+    assert_software_only(result, catalog)
+    assert {card.title for card in result.cards} <= DOCUMENT_SOFTWARE
+    assert alternative_calls(result)[0]["context"] == [context]
+    tools = CatalogTools(products)
+    cards = tools.search_catalog(query, limit=12)
+    set_aside = [card for card in cards if card["kind"] == "hardware"]
+    assert set_aside and not any(card["relevant"] for card in set_aside)
+    assert all(card["reason"].startswith(
+        f"Не предлагается: «{context}» — условие запроса, а не запрошенный товар;"
+    ) for card in set_aside)
+
+
+def test_a_server_asked_for_outside_a_condition_is_still_a_server(products):
+    query = "сервер для базы знаний"
+    core = search(query, products, limit=4)["results"]
+    tools = CatalogTools(products)
+    cards = tools.search_catalog(query, limit=4)
+    assert [card["product_key"] for card in cards] == [card["product_key"] for card in core]
+    assert all(card["relevant"] and card["kind"] == "hardware" for card in cards)
+    assert "alternatives" not in tools.calls[-1].args
+
+
+@pytest.mark.parametrize("query", [
+    "Astra Linux Special Edition на сервере",
+    "Kaspersky Small Office Security на 5 ПК",
+    "Microsoft Office Standard 2019 под Windows",
+    "МТС Линк для совместной работы",
+])
+def test_named_catalogue_products_with_conditions_stay_with_the_core(products, query):
+    core = search(query, products, limit=4)["results"]
+    tools = CatalogTools(products)
+    cards = tools.search_catalog(query, limit=4)
+    assert [card["product_key"] for card in cards] == [card["product_key"] for card in core]
+    assert [card["relevant"] for card in cards] == [card["relevant"] for card in core]
+    assert "alternatives" not in tools.calls[-1].args
+
+
+def test_a_category_word_inside_a_missing_name_is_part_of_the_name(products):
+    tools = CatalogTools(products)
+    # The core transliterates 'Server' to its complete-server category.
+    entity = search("Confluence Server", products)["understanding"]["entities"][0]
+    assert entity["name"] == "servers"
+    alone = tools.search_catalog("Confluence Server", limit=4)
+    assert alone and not any(card["relevant"] for card in alone)
+    call = tools.calls[-1].args["alternatives"]
+    assert call["absent"] == ["Confluence Server"] and call["context"] == ["Confluence Server"]
+    assert "слова из названия «Confluence Server» не задают категорию товара" in call["note"]
+    cards = tools.search_catalog("Confluence Server для базы знаний", limit=4)
+    assert {card["title"] for card in cards} <= DOCUMENT_SOFTWARE
+    assert all(card["relevant"] and card["absent"] == ["Confluence Server"] for card in cards)
+
+
+@pytest.mark.parametrize("query", [
+    "knowledge base", "wiki", "corporate wiki", "document management", "Wiki-система",
+])
+def test_english_need_phrases_are_needs_not_missing_names(products, query):
+    tools = CatalogTools(products)
+    cards = tools.search_catalog(query, limit=4)
+    assert cards and {card["title"] for card in cards} <= DOCUMENT_SOFTWARE
+    assert tools.calls[-1].args["alternatives"]["absent"] == []
+    assert not any("в каталоге нет" in card["reason"] for card in cards)
+
+
+@pytest.mark.parametrize("query", ["Notion wiki", "wiki Notion для команды"])
+def test_a_need_word_next_to_a_missing_name_leaves_the_name(products, query):
+    tools = CatalogTools(products)
+    cards = tools.search_catalog(query, limit=4)
+    assert tools.calls[-1].args["alternatives"]["absent"] == ["Notion"]
+    assert all(card["reason"].startswith("«Notion» в каталоге нет.") for card in cards)

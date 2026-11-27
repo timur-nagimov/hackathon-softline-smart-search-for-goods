@@ -15,7 +15,7 @@ from search.agent.contracts import ToolCall
 from search.feed import normalize_vendor
 from search.knowledge import load_knowledge
 from search.models import Product
-from search.normalize import lemmas, normalize
+from search.normalize import lemma, lemmas, normalize, transliterate
 from search.rank import _select_variants, search
 from search.recommend import recommend
 from search.understand import _constraints, _family_member, _resolve, _vendor_key
@@ -63,6 +63,14 @@ _REQUEST_WORDS = frozenset("для под или без нужный нужно 
 _BROAD_CATEGORY_WORDS = frozenset(
     "система оборудование решение опция аксессуар комплектующие другой прочий данные".split()
 )
+# Words that open a clause saying where or with what the requested thing runs, or what
+# it excludes: 'на сервере', 'под Windows', 'в облаке', 'без ...'. What such a clause
+# names is a condition of the request, not the thing requested.
+_CONTEXT = frozenset(
+    "на в во под через внутри без кроме on in under via inside without except".split()
+)
+# Words that end such a clause by opening another part of the request.
+_CLAUSE = _CONTEXT | frozenset("для с со и или for with and or".split())
 
 
 def _vendor_aliases(knowledge_dir):
@@ -163,6 +171,43 @@ def _need_phrases():
     )
 
 
+@cache
+def _need_words() -> frozenset[str]:
+    """Latin words of the need phrases: 'knowledge base' states a need, it names no product."""
+    return frozenset(
+        word for _, words, _ in _NEEDS for phrase in words for word in normalize(phrase).split()
+        if _LATIN.search(word)
+    )
+
+
+def _context_clauses(words: list[str]) -> list[str | None]:
+    """Per normalized query word, the context clause holding it, or None.
+
+    A clause opens with a _CONTEXT word and runs until the next _CLAUSE word:
+    'для базы знаний на своём сервере для 50 сотрудников' has one, 'на своем сервере'.
+    """
+    opened: list[int | None] = []
+    current = None
+    for index, word in enumerate(words):
+        if word in _CONTEXT:
+            current = index
+        elif word in _CLAUSE:
+            current = None
+        opened.append(current)
+    return [
+        None if start is None else " ".join(
+            w for w, other in zip(words[start:], opened[start:], strict=True) if other == start
+        )
+        for start in opened
+    ]
+
+
+@lru_cache(maxsize=4096)
+def _forms(stem: str) -> frozenset[str]:
+    """A lemma and its Latin transliteration: 'сервер' also matches 'server'."""
+    return frozenset({stem, transliterate(stem, "ru_to_en")})
+
+
 def _contains_phrase(text: str, phrase: str) -> bool:
     return f" {phrase} " in f" {text} "
 
@@ -203,6 +248,34 @@ def _one_edit(word: str, other: str) -> bool:
 
 def _quoted(names: list[str]) -> str:
     return ", ".join(f"«{name}»" for name in names)
+
+
+def _set_aside(entities, stems, owners) -> list[str] | None:
+    """What holds every mention of the core's entities, or None if one is the request's object.
+
+    ``owners`` gives, per query word, the context clause or absent product name holding
+    it. Each entity's matched phrase is found in the query by its lemmas or their
+    transliteration ('серверы' in 'на сервере', 'сервер' in 'Confluence Server'). An
+    entity that cannot be found there (a typo repair, an alias), or that is mentioned
+    outside a single clause or name, is what the query asks for.
+    """
+    held = []
+    for entity in entities:
+        phrase = [_forms(stem) for stem in lemmas(str(entity.get("matched") or "")).split()]
+        starts = [
+            start for start in range(len(stems) - len(phrase) + 1)
+            if phrase and all(
+                _forms(stems[start + offset]) & forms for offset, forms in enumerate(phrase)
+            )
+        ]
+        if not starts:
+            return None
+        for start in starts:
+            owner = owners[start]
+            if owner is None or any(o != owner for o in owners[start:start + len(phrase)]):
+                return None
+            held.append(owner)
+    return list(dict.fromkeys(held))
 
 
 def _traced(method):
@@ -313,11 +386,15 @@ class CatalogTools:
         A name is a run of Latin words ('Notion Enterprise'); it is absent when one of
         its words occurs in no product name or vendor of this snapshot. A word one
         edit from a catalogue word ('kasperski') may be a typo and never makes a name
-        absent, nor do edition, licence or request words. Cyrillic names cannot be
-        told from ordinary words here and are never reported absent.
+        absent, nor do edition, licence or request words, nor the words of a need
+        ('knowledge base', 'wiki'), which also leave the edges of a name. Cyrillic
+        names cannot be told from ordinary words here and are never reported absent.
+        Returns (name, start, end): the positions of its words in normalize(query).
         """
+        needs = _need_words()
+
         def missing(word):
-            if len(word) < 3 or not _LATIN.search(word) or word in _GENERIC:
+            if len(word) < 3 or not _LATIN.search(word) or word in _GENERIC or word in needs:
                 return False
             if self._name_words is None:  # Built only for a query with a Latin name.
                 self._name_words = {
@@ -328,16 +405,22 @@ class CatalogTools:
                 other[:1] == word[:1] and _one_edit(word, other) for other in known
             ))
 
-        names, run = [], []
+        names, run, position = [], [], 0
         for raw in [*query.split(), ""]:
             words = normalize(raw).split()
+            position += len(words)
             if words and all(_LATIN.search(w) or w.replace(".", "").isdigit() for w in words):
-                run.append((raw.strip("«»\"'“”„,;:!?()[]"), words))
+                run.append((raw.strip("«»\"'“”„,;:!?()[]"), words, position))
                 continue
-            if any(missing(word) for _, words in run for word in words):
-                names.append(" ".join(text for text, _ in run))
+            if any(missing(word) for _, words, _ in run for word in words):
+                while all(word in needs for word in run[-1][1]):
+                    run.pop()
+                while all(word in needs for word in run[0][1]):
+                    run.pop(0)
+                start = run[0][2] - len(run[0][1])
+                names.append((" ".join(text for text, _, _ in run), start, run[-1][2]))
             run = []
-        return list(dict.fromkeys(names))
+        return names
 
     def _need_cards(self, query, needs, products, absent):
         """Software of the needs' category leaves, ranked: category, name words, stock, price.
@@ -395,38 +478,80 @@ class CatalogTools:
         return cards
 
     def _alternative_search(self, query, products, found, filters):
-        """The core's cards, or software alternatives when it understood nothing nameable.
+        """The core's cards, or software alternatives when it understood no requested object.
 
-        When the core resolved no product, vendor or category, a stated need ('база
-        знаний') adds that need's software first, and a named product missing from
-        the catalogue ('Notion Enterprise') is said to be missing in every card shown
-        for it. Then a lexical match on the remaining words is not the product asked
-        for: hardware matched that way ('корпоративной сети', 'база MAC-адресов')
-        stops being relevant, unless the filters ask for hardware or the query names
-        that hardware's category ('сетевой адаптер'). The trace call records the
-        absent names, the need and how many hardware cards left.
+        The core understood the requested object when it resolved a product, vendor or
+        family, or a category named outside context clauses and missing product names,
+        e.g. 'сервер для базы знаний'. A category named only in a context clause
+        ('…базы знаний на сервере', 'под Windows') is a condition of the request, and one
+        inside a missing product's name ('Confluence Server') is part of that name: what
+        the core found for it is not offered.
+
+        Otherwise a stated need ('база знаний') adds that need's software first, and a
+        named product missing from the catalogue ('Notion Enterprise') is said to be
+        missing in every card shown for it. A lexical match on the remaining words is not
+        the product asked for either: hardware matched that way ('корпоративной сети',
+        'база MAC-адресов') stops being relevant, unless the filters ask for hardware or
+        the query names that hardware's category outside a context clause ('сетевой
+        адаптер'). The trace call records the absent names, the need, the clauses and
+        names the core's entities came from and how many cards left.
         """
         cards = found["results"]
         understanding = found["understanding"]
-        if understanding["entities"] or understanding["intent"] != "unknown":
-            return cards
+        entities = understanding["entities"]
+        if not entities and understanding["intent"] != "unknown":
+            return cards  # The core read hardware (an accessory) from the query's words.
+        words = normalize(query).split()
+        stems = [lemma(word) for word in words]
+        clauses = _context_clauses(words)
+        held = _set_aside(entities, stems, clauses) if entities else []
+        spans = None
+        if held is None:
+            # Only a category can be a word of a missing name; a named product is no name
+            # missing from the catalogue. Absent names are looked up only then: they cost
+            # a pass over the catalogue's names.
+            if any(e["kind"] != "category" for e in entities) or not any(
+                _LATIN.search(word) for word in words
+            ):
+                return cards
+            spans = self._absent_names(query)
+            owners = list(clauses)
+            for name, start, end in spans:
+                owners[start:end] = [owner or name for owner in owners[start:end]]
+            held = _set_aside(entities, stems, owners)
+            if held is None:
+                return cards
         needs = _needs(query)
-        absent = self._absent_names(query)
+        absent = list(dict.fromkeys(
+            name for name, _, _ in (self._absent_names(query) if spans is None else spans)
+        ))
         if not needs and not absent:
             return cards
         alternatives = self._need_cards(query, needs, products, absent) if needs else []
         label = ", ".join(label for label, _, _ in needs)
         seen = {card["product_key"] for card in alternatives}
         asked = f"запрошено ПО для «{label}»" if needs else f"{_quoted(absent)} в каталоге нет"
-        words = set(lemmas(query).split())
-        removed, rest = 0, []
+        reasons = []
+        if conditions := [h for h in held if h not in absent]:
+            reasons.append(f"{_quoted(conditions)} — условие запроса, а не запрошенный товар")
+        if names := [h for h in held if h in absent]:
+            reasons.append(f"слова из названия {_quoted(names)} не задают категорию товара")
+        why = "; ".join(reasons)
+        head = {stem for stem, clause in zip(stems, clauses, strict=True) if clause is None}
+        removed, set_aside, rest = 0, 0, []
         for card in cards:
             if card["product_key"] in seen:
                 continue
             path = self.catalog[card["product_key"]].category_path
-            if card["relevant"] and card["product_type"] == _HARDWARE and (
+            if card["relevant"] and held:
+                # With entities, only what they matched is relevant: all of it is set aside.
+                set_aside += 1
+                card = {**card, "relevant": False, "explanation": (
+                    f"Не предлагается: {why}; {asked}. " + card["explanation"]
+                )}
+            elif card["relevant"] and card["product_type"] == _HARDWARE and (
                 filters.get("kind") != "hardware"
-                and not (path and words & _category_words(path[-1]))
+                and not (path and head & _category_words(path[-1]))
             ):
                 removed += 1
                 card = {**card, "relevant": False, "explanation": (
@@ -446,11 +571,14 @@ class CatalogTools:
                 f"программные альтернативы по назначению «{label}»: {len(alternatives)}"
                 if alternatives else f"программ по назначению «{label}» в каталоге не найдено"
             )
+        if held:
+            parts.append(f"{why}; найденное по ним не предлагается: {set_aside}")
         if removed:
             parts.append(f"оборудование, совпавшее отдельными словами, не предлагается: {removed}")
         self._alternatives = {
-            "absent": list(absent), "need": label or None, "alternatives": len(alternatives),
-            "hardware_removed": removed, "note": "; ".join(parts) + ".",
+            "absent": absent, "need": label or None, "alternatives": len(alternatives),
+            "context": held, "context_removed": set_aside, "hardware_removed": removed,
+            "note": "; ".join(parts) + ".",
         }
         return alternatives + sorted(rest, key=lambda card: not card["relevant"])
 

@@ -2,7 +2,9 @@
 
 import pickle
 import runpy
+from contextlib import contextmanager
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import pytest
 from xdist.scheduler import LoadScopeScheduling
@@ -30,6 +32,20 @@ def pytest_xdist_make_scheduler(config, log):
     if config.getoption("dist") == "loadgroup":
         return RetainedArchiveScheduling(config, log)
     return None
+
+
+def pytest_terminal_summary(terminalreporter):
+    # Runner tails can omit the first traceback. Retain only these synthetic
+    # child diagnostics, never the complete inherited environment.
+    for report in terminalreporter.stats.get("failed", []):
+        for name, detail in report.user_properties:
+            if name == "archive_child_diagnostic":
+                path = Path(__file__).resolve().parents[1] / (
+                    "docs/archive-fixture-subprocess-failure.log"
+                )
+                with path.open("a") as stream:
+                    stream.write(f"\n{report.nodeid}\n{detail}\n")
+                terminalreporter.write_line(f"{report.nodeid}:\n{detail[-1800:]}")
 
 
 class _ExactByteCompressor:
@@ -62,9 +78,25 @@ class _ExactByteCompressor:
         return True
 
 
+@contextmanager
+def _scratch_files(parent):
+    """Own instance files, including partially written setup failures."""
+    with TemporaryDirectory(dir=parent, prefix="archive-fixture-") as directory:
+        directory = Path(directory)
+        sequence = 0
+
+        def allocate(label):
+            nonlocal sequence
+            sequence += 1
+            return directory / f"{sequence}-{label}"
+
+        yield allocate
+
+
 @pytest.fixture
 def exact_byte_compressor(tmp_path):
-    return lambda compress: _ExactByteCompressor(tmp_path / "raw-cache", compress)
+    with _scratch_files(tmp_path) as allocate:
+        yield lambda compress: _ExactByteCompressor(allocate("raw-cache"), compress)
 
 
 def _response_snapshot(path, before, after):
@@ -93,16 +125,25 @@ def _response_snapshot(path, before, after):
 
 @pytest.fixture
 def response_snapshot(tmp_path):
-    return lambda before, after: _response_snapshot(tmp_path / "responses", before, after)
+    with _scratch_files(tmp_path) as allocate:
+        yield lambda before, after: _response_snapshot(allocate("responses"), before, after)
 
 
 @pytest.fixture(scope="session")
 def verified_review_pair(tmp_path_factory):
+    from search import project_path
+
     # Run the unmodified verifier once, including retained bytes, manifests,
     # complete response hashes, delta completeness and official metrics.
     directory = Path(__file__).resolve().parents[1] / "docs/alternative-purchase-terms/review-fix"
+    if project_path("docs/alternative-purchase-terms/review-fix").resolve() != directory:
+        raise pytest.UsageError(
+            "verified_review_pair requires SEARCH_PROJECT_ROOT to resolve to the checkout; "
+            "archive consumers also load the checkout's pack.py"
+        )
     pack = runpy.run_path(str(directory / "pack.py"))
     before, after = pack["verify"](directory)
-    return _response_snapshot(
-        tmp_path_factory.mktemp("verified-review-pair") / "responses", before, after,
-    )
+    with _scratch_files(tmp_path_factory.getbasetemp()) as allocate:
+        read = _response_snapshot(allocate("responses"), before, after)
+        del before, after
+        yield read

@@ -1,14 +1,15 @@
 """Opt-in JSON LLM providers and portable, credential-free record/replay files."""
 
-import asyncio
 import hashlib
 import json
 import math
 import os
+import re
 import tempfile
+import threading
 import time
 from collections.abc import Callable, Mapping
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import Future
 from dataclasses import asdict, replace
 from pathlib import Path
 from typing import Any
@@ -24,6 +25,29 @@ from search.agent.contracts import (
     _schema_errors,
     validate_llm_record,
 )
+
+# Shared across provider instances: stalled OS resolvers cannot be cancelled.
+# No work queue, default executor, or non-daemon shutdown joins are used.
+_REQUEST_SLOTS = threading.BoundedSemaphore(4)
+# Folder/project identifiers only: no whitespace, separators or header injection.
+_PROJECT = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
+
+
+def _remaining(deadline: float) -> float:
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        raise TimeoutError
+    return remaining
+
+
+def _json_object(content: str) -> Any:
+    content = content.strip()
+    if content.startswith("```"):
+        lines = content.splitlines()
+        if len(lines) < 3 or lines[0] not in ("```json", "```") or lines[-1] != "```":
+            raise LLMError("LLM output has an invalid JSON fence")
+        content = "\n".join(lines[1:-1])
+    return json.loads(content)
 
 
 def _canonical(value: Any) -> str:
@@ -73,16 +97,26 @@ class OpenAICompatibleProvider:
         price_out_rub_per_1k: float = 0.0,
         *,
         timeout_s: float = 3.0,
+        project: str | None = None,
     ):
+        # None sends no OpenAI-Project header; any explicit value must be an identifier.
+        if project is not None and (
+            not isinstance(project, str)
+            or not _PROJECT.fullmatch(project)
+            or (api_key and api_key in project)
+        ):
+            raise LLMError("Invalid LLM project: use a folder or project ID")
         self.url = url.rstrip("/") + "/chat/completions"
         self.model = model
+        self.project = project
         self._api_key = api_key
         self.timeout_s = _positive(timeout_s, "timeout")
         self.price_in_rub_per_1k = _positive(price_in_rub_per_1k, "input price", zero=True)
         self.price_out_rub_per_1k = _positive(price_out_rub_per_1k, "output price", zero=True)
 
-    async def _complete(self, system: str, user: str, schema: dict, timeout_s: float) -> LLMResult:
-        started = time.monotonic()
+    def _complete(
+        self, system: str, user: str, schema: dict, started: float, deadline: float
+    ) -> LLMResult:
         payload = {
             "model": self.model,
             "messages": [
@@ -102,39 +136,46 @@ class OpenAICompatibleProvider:
                 },
             },
         }
+        headers = {"Authorization": "Bearer " + self._api_key}
+        if self.project is not None:
+            headers["OpenAI-Project"] = self.project
         try:
-            # One wall-clock deadline covers connection, body reads and format negotiation.
-            async with asyncio.timeout(timeout_s):
-                async with httpx.AsyncClient(timeout=timeout_s, trust_env=False) as client:
-                    for attempt in range(2):
-                        response = await client.post(
-                            self.url,
-                            json=payload,
-                            headers={"Authorization": "Bearer " + self._api_key},
-                        )
-                        if attempt == 0 and response.status_code in (400, 422):
-                            detail = response.text.lower()
-                            if "json_schema" in detail or "response_format" in detail:
-                                payload["response_format"] = {"type": "json_object"}
-                                continue
-                        response.raise_for_status()
-                        body = response.json()
-                        choice = body["choices"][0]
-                        if choice.get("finish_reason") not in (None, "stop"):
-                            raise LLMError("LLM output is incomplete or refused")
-                        data = json.loads(choice["message"]["content"])
-                        _validate(data, schema)
-                        usage = body.get("usage", {})
-                        counts = [usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0)]
-                        if any(type(n) is not int or n < 0 for n in counts):
-                            raise LLMError("Invalid LLM token usage")
-                        result = LLMResult(
-                            data, self.model, *counts, (time.monotonic() - started) * 1000, False
-                        )
-                        # A gateway must never smuggle our credential into a replay file.
-                        if self._api_key and self._api_key in _canonical(asdict(result)):
-                            raise LLMError("LLM output contains a credential")
-                        return result
+            with httpx.Client(timeout=_remaining(deadline), trust_env=False) as client:
+                for attempt in range(2):
+                    response = client.post(
+                        self.url,
+                        json=payload,
+                        headers=headers,
+                        timeout=_remaining(deadline),
+                    )
+                    _remaining(deadline)
+                    if attempt == 0 and response.status_code in (400, 422):
+                        detail = response.text.lower()
+                        if "json_schema" in detail or "response_format" in detail:
+                            payload["response_format"] = {"type": "json_object"}
+                            continue
+                    response.raise_for_status()
+                    body = response.json()
+                    choice = body["choices"][0]
+                    if choice.get("finish_reason") not in (None, "stop"):
+                        raise LLMError("LLM output is incomplete or refused")
+                    data = _json_object(choice["message"]["content"])
+                    _validate(data, schema)
+                    usage = body.get("usage")
+                    if usage is None:
+                        usage = {}
+                    if not isinstance(usage, dict):
+                        raise LLMError("Invalid LLM token usage")
+                    counts = [usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0)]
+                    if any(type(n) is not int or n < 0 for n in counts):
+                        raise LLMError("Invalid LLM token usage")
+                    result = LLMResult(
+                        data, self.model, *counts, (time.monotonic() - started) * 1000, False
+                    )
+                    # A gateway must never smuggle our credential into a replay file.
+                    if self._api_key and self._api_key in _canonical(asdict(result)):
+                        raise LLMError("LLM output contains a credential")
+                    return result
         except (TimeoutError, httpx.TimeoutException):
             raise LLMError("LLM request timed out") from None
         except (
@@ -156,16 +197,39 @@ class OpenAICompatibleProvider:
             self.timeout_s, _positive(self.timeout_s if timeout_s is None else timeout_s, "timeout")
         )
 
-        def run():
-            return asyncio.run(self._complete(system, user, schema, timeout))
+        started = time.monotonic()
+        deadline = started + timeout
+        if not _REQUEST_SLOTS.acquire(timeout=timeout):
+            raise LLMError("LLM request timed out")
+        future: Future[LLMResult] = Future()
 
+        def run():
+            try:
+                if future.set_running_or_notify_cancel():
+                    try:
+                        result = self._complete(system, user, schema, started, deadline)
+                    except LLMError as error:
+                        future.set_exception(error)
+                    except Exception:
+                        future.set_exception(LLMError("LLM request failed"))
+                    else:
+                        future.set_result(result)
+            finally:
+                _REQUEST_SLOTS.release()
+
+        # A caller never joins a worker stuck in DNS, even inside an async app.
+        # At most four requests retain resources; saturation uses the same deadline.
+        worker = threading.Thread(target=run, name="search-llm-request", daemon=True)
         try:
-            asyncio.get_running_loop()
+            worker.start()
         except RuntimeError:
-            return run()
-        # The protocol is synchronous, including when called from an async application.
-        with ThreadPoolExecutor(max_workers=1) as executor:
-            return executor.submit(run).result()
+            _REQUEST_SLOTS.release()
+            raise LLMError("LLM request failed") from None
+        try:
+            return future.result(timeout=max(0, deadline - time.monotonic()))
+        except TimeoutError:
+            future.cancel()
+            raise LLMError("LLM request timed out") from None
 
 
 class ReplayProvider:
@@ -266,8 +330,8 @@ class FakeProvider:
 
 
 def get_provider(env: Mapping[str, str] = os.environ) -> Provider | None:
-    kind = env.get("SEARCH_LLM_PROVIDER", "none").lower()
-    if kind == "none":
+    kind = env.get("SEARCH_LLM_PROVIDER", "none").strip().lower()
+    if kind in ("", "none"):
         return None
     replay_dir = env.get("SEARCH_LLM_REPLAY_DIR", "knowledge/agent_replay")
     if kind == "replay":
@@ -285,6 +349,7 @@ def get_provider(env: Mapping[str, str] = os.environ) -> Provider | None:
         _positive(env.get("SEARCH_LLM_PRICE_IN_RUB_PER_1K", "0"), "input price", zero=True),
         _positive(env.get("SEARCH_LLM_PRICE_OUT_RUB_PER_1K", "0"), "output price", zero=True),
         timeout_s=_positive(env.get("SEARCH_LLM_TIMEOUT_S", "3"), "timeout"),
+        project=env.get("SEARCH_LLM_PROJECT") or None,
     )
     record = env.get("SEARCH_LLM_RECORD") == "1"
     if record or "SEARCH_LLM_REPLAY_DIR" in env:

@@ -1,6 +1,7 @@
 # Retained verifier memory investigation (T-1427)
 
-Status: bounded investigation, **no historical-node or full-suite admission/pass**.
+Status: bounded split-key dictionary implementation authorized in 4542/4543;
+**no historical-node or full-suite admission/pass**.
 Actual runner: `10.211.59.139-vpn.dhcp.yndx.net` (R1002). Interpreter:
 CPython 3.14.7, Clang 21.0.0, existing `.venv/bin/python`; no dependency,
 environment, runner, original test, archive, manifest, or catalogue changes.
@@ -84,7 +85,7 @@ independent value storage. The prototype copies each decoded dictionary into
 a fresh instance dictionary, only for bounded repeated key schemas; it does
 not share parsed mutable containers. Classes and schema lookup are read-local.
 The first unbounded-by-key-bytes diagnostic capped 128 schemas and 24 keys.
-Production adoption is pending independent source review and a byte bound.
+That diagnostic preceded the reviewed explicit implementation below.
 
 Three fresh alternating pairs (all exact bytes and prefix SHA):
 
@@ -101,7 +102,54 @@ Tiny diagnostic controls passed exact `type(value) is dict`, independent
 containers across rows and calls, arbitrary Unicode/reserved/NUL keys,
 add/delete/update/clear/nested mutation, and 300 distinct schemas including
 >24-key fallback. Further cap, pop/copy, scalar/list-root, duplicate-key,
-canonical error and class-lifetime controls are required before adoption.
+canonical error and class-lifetime controls were subsequently added below.
+
+## Frozen explicit implementation and controls
+
+Reviewed source adoption (4542/4543) replaces the rejected cross-row string
+pool with `_ShapePool`, created inside each `_read_array`. It admits at most
+128 schemas, 24 keys per schema, and 1 MiB of conservatively charged key,
+tuple and class metadata (4,096 B per class plus full key object sizes).
+Oversized/new schemas fall back to the original ordinary dict. Existing
+per-response string reuse, public encoder, streamed digests and all verifier
+assertions remain unchanged. No tempfile implementation is adopted.
+
+Explicit source SHA-256:
+`4364d5a3d06d8321ba264037afcb6d42049ff7d03cb591cf90af116543712ed9`.
+The pool has no backreference cycle and weakrefs prove it dies on success
+and errors. Dynamic classes have ordinary Python class cycles, which can
+await normal GC; no global reference/cache or forced collection is added.
+Returned dicts retain their independently stored values and key layout,
+without retaining the shape lookup or its classes as a caller-visible cache.
+
+Exact final-source fresh alternating repeated-shape controls:
+
+| Pair | Baseline RSS B | Candidate RSS B | Baseline CPU/wall s | Candidate CPU/wall s |
+| --- | --- | --- | --- | --- |
+| 0 | 202375168 | 178323456 | 2.691143/2.691144 | 2.803018/2.803021 |
+| 1 | 202620928 | 178569216 | 2.819093/2.832103 | 2.943139/2.943139 |
+| 2 | 202506240 | 178585600 | 2.847306/2.847305 | 2.937981/2.937982 |
+
+Median RSS decreases 11.82%, CPU increases 4.22%, wall increases 3.74%.
+All produce the identical 40,313,639-byte prefix and expected SHA.
+There is no additional temporary disk use in the adopted implementation.
+
+Focused actual-source command:
+`.venv/bin/python -m pytest tests/test_evidence_verifier_peak_memory.py tests/test_evidence_verifier_work_reuse.py -q`
+gave **91 passed in 0.50 s**; scoped Ruff and `git diff --check` passed.
+Controls cover changed-arm manifests/raw/gzip/body/delta/changed-path
+tampering between successive calls; all dict/list identities; add/delete/
+update/clear/pop/popitem/setdefault/copy/nested mutations; 300 diverse schemas
+including >128 admissions and >24 keys; charged key-byte fallback; reserved,
+NUL and novel Unicode keys; duplicate JSON keys, scalar/list roots, negative
+zero, lone surrogates and existing canonical JSON error controls. Pool weakrefs
+are dead across calls and parse errors without invoking GC. Rejected-candidate
+identity/preallocation experiments were replaced with final-strategy storage
+and semantic controls; no original test was modified, removed or skipped.
+
+`git fetch origin` and `git merge origin/main` reported already up to date
+at `84a1054` before freezing. Whole owned diff reviewed; existing original
+tests and all archive/manifest bytes remain unchanged in Git.
 
 ## Reproduction code
 
@@ -249,4 +297,223 @@ print(json.dumps(dict(mode=mode, previous=previous is not None, traced=trace, cp
                      retained=retained, traced_peak=peak, rss=rss, raw_bytes=len(expected),
                      source_sha256=hashlib.sha256(source.encode()).hexdigest(),
                      raw_sha256=hashlib.sha256(expected).hexdigest())))
+```
+
+### shape_pool.py
+
+```python
+"""Bounded source prototype, not installed into the historical verifier yet."""
+import sys
+from pathlib import Path
+
+
+class _ShapePool:
+    """Own at most a bounded set of key layouts during one array read."""
+
+    def __init__(self, max_schemas=128, max_keys=24, max_bytes=1024 * 1024):
+        self.shapes = {}
+        self.bytes = 0
+        self.max_schemas = max_schemas
+        self.max_keys = max_keys
+        self.max_bytes = max_bytes
+
+    def compact(self, container):
+        if not container or len(container) > self.max_keys:
+            return container
+        keys = tuple(container)
+        shape = self.shapes.get(keys)
+        if shape is None:
+            if len(self.shapes) >= self.max_schemas:
+                return container
+            # Charge existing key references conservatively as complete Unicode
+            # objects, plus tuple and class/metadata allowance. Entry/key limits
+            # bound metadata even when an input has mostly novel schemas.
+            cost = sys.getsizeof(keys) + sum(sys.getsizeof(k) for k in keys) + 4096
+            if self.bytes + cost > self.max_bytes:
+                return container
+            shape = self.shapes[keys] = type("ResponseFields", (), {})
+            self.bytes += cost
+        # This is an ordinary dict with its own values, not a proxy/subclass.
+        compact = shape().__dict__
+        for key, value in container.items():
+            compact[key] = value
+        return compact
+
+
+def make_candidate():
+    import inspect
+    here = Path(__file__).parent
+    source = (here / 'baseline.py').read_text()
+    source = source.replace('import shutil', 'import shutil\nimport sys')
+    source = source.replace('def _decode_response(element):',
+                            inspect.getsource(_ShapePool) + '\n\ndef _decode_response(element, shapes):')
+    source = source.replace('    responses, parts = [], []',
+                            '    shapes = _ShapePool()\n    responses, parts = [], []')
+    source = source.replace('_decode_response(element))', '_decode_response(element, shapes))')
+    source = source.replace('        return container',
+                            '        return shapes.compact(container) if isinstance(container, dict) else container')
+    # Restrict the replacement to the decoder: the helper's own fallbacks must
+    # return the original ordinary dict without referring to the decoder hook.
+    prefix, suffix = source.split('def _decode_response(element, shapes):', 1)
+    prefix = prefix.replace('        return shapes.compact(container) if isinstance(container, dict) else container',
+                            '        return container')
+    source = prefix + 'def _decode_response(element, shapes):' + suffix
+    (here / 'candidate.py').write_text(source)
+    return source
+
+
+if __name__ == '__main__':
+    make_candidate()
+```
+
+### final-probe.py
+
+```python
+"""Same-interpreter fresh-process comparison against untouched baseline."""
+import hashlib
+import json
+import resource
+import runpy
+import sys
+import time
+import tracemalloc
+from pathlib import Path
+
+here = Path(__file__).parent
+mode = sys.argv[1]
+module = here / 'baseline.py' if mode == 'baseline' else Path(
+    'docs/alternative-purchase-terms/review-fix/pack.py')
+pack = runpy.run_path(str(module))
+trace = '--trace' in sys.argv
+if trace:
+    tracemalloc.start()
+cpu, wall = time.process_time(), time.perf_counter()
+rows = pack['read_responses'](here / 'four-rows.json.gz')
+previous = pack['encode'](rows) if '--previous' in sys.argv else None
+raw = pack['encode'](rows) if '--previous' in sys.argv else None
+cpu, wall = time.process_time() - cpu, time.perf_counter() - wall
+retained, peak = tracemalloc.get_traced_memory() if trace else (None, None)
+if trace:
+    tracemalloc.stop()
+rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+expected = json.dumps(rows, ensure_ascii=False, sort_keys=True, allow_nan=False).encode()
+assert raw is None or raw == previous == expected
+assert hashlib.sha256(expected).hexdigest() == json.loads((here / 'provenance.json').read_text())['raw_sha256']
+print(json.dumps(dict(mode=mode, previous=previous is not None, traced=trace, cpu=cpu, wall=wall,
+                     retained=retained, traced_peak=peak, rss=rss, raw_bytes=len(expected),
+                     source_sha256=hashlib.sha256(module.read_bytes()).hexdigest(),
+                     raw_sha256=hashlib.sha256(expected).hexdigest())))
+```
+
+### guard.py
+
+```python
+"""Run one explicitly admitted command, freezing tracked inputs and guarding RSS."""
+import datetime
+import hashlib
+import json
+import os
+import signal
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+label = sys.argv[1]
+command = sys.argv[2:]
+out = Path(__file__).parent / label
+out.mkdir()
+def write(name, value):
+    (out / name).write_text(json.dumps(value, indent=2) + '\n')
+def now():
+    return datetime.datetime.now(datetime.UTC).isoformat()
+def frozen():
+    names = subprocess.check_output(['git', 'ls-files', '-z']).split(b'\0')
+    hashes = {os.fsdecode(name): hashlib.sha256(Path(os.fsdecode(name)).read_bytes()).hexdigest()
+              for name in names if name}
+    return {'head': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+            'hashes': hashes}
+def snapshot():
+    raw = subprocess.check_output(['ps', '-axo', 'pid=,ppid=,pgid=,rss=,command='], text=True)
+    rows = {}
+    for line in raw.splitlines():
+        fields = line.split(None, 4)
+        if len(fields) == 5:
+            pid, ppid, pgid, rss = map(int, fields[:4])
+            rows[pid] = {'ppid': ppid, 'pgid': pgid, 'rss': rss * 1024, 'command': fields[4]}
+    return rows
+def descendants(rows, roots):
+    found = set(roots) & rows.keys()
+    while True:
+        added = {pid for pid, row in rows.items() if row['ppid'] in found} - found
+        if not added:
+            return found
+        found |= added
+def runner_roots(rows):
+    return {pid for pid, row in rows.items() if 'agflow runner start' in row['command']}
+
+before = frozen()
+write('frozen-before.json', before)
+initial = snapshot()
+roots = runner_roots(initial)
+assert roots, 'physical runner root not found'
+scope = descendants(initial, roots)
+heavy = {pid: initial[pid] for pid in scope if pid != os.getpid() and any(s in initial[pid]['command'] for s in
+         ('/pytest', '-m pytest', 'bash scripts/check.sh', 'search.eval', 'search.bench'))}
+idle = sum(initial[pid]['rss'] for pid in scope)
+write('preflight.json', {'time': now(), 'runner_roots': sorted(roots), 'idle_rss': idle,
+                         'heavy': heavy, 'scope': {pid: initial[pid] for pid in scope}})
+assert not heavy and idle <= 2_000_000_000, 'preflight admission condition failed'
+started = now()
+start = time.monotonic()
+log = (out / 'check.log').open('wb')
+job = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+seen = {job.pid}
+samples, reason = [], None
+with (out / 'memory.jsonl').open('w') as trace:
+    while True:
+        rows = snapshot()
+        job_pids = descendants(rows, {job.pid}) | {
+            pid for pid, row in rows.items() if row['pgid'] == job.pid}
+        seen |= job_pids
+        union = descendants(rows, roots | runner_roots(rows)) | job_pids
+        record = {'time': now(), 'elapsed': time.monotonic() - start,
+                  'job': sum(rows[pid]['rss'] for pid in job_pids),
+                  'union': sum(rows[pid]['rss'] for pid in union),
+                  'job_pids': sorted(job_pids), 'union_pids': sorted(union)}
+        samples.append(record)
+        trace.write(json.dumps(record) + '\n')
+        trace.flush()
+        if record['job'] > 7_000_000_000 or record['union'] > 8_000_000_000:
+            reason = 'job RSS' if record['job'] > 7_000_000_000 else 'runner union RSS'
+            os.killpg(job.pid, signal.SIGTERM)
+            break
+        if job.poll() is not None:
+            break
+        time.sleep(0.5)
+try:
+    code = job.wait(timeout=10)
+except subprocess.TimeoutExpired:
+    os.killpg(job.pid, signal.SIGKILL)
+    code = job.wait()
+log.close()
+after = frozen()
+write('frozen-after.json', after)
+gaps = [b['elapsed'] - a['elapsed'] for a, b in zip(samples, samples[1:])]
+result = {'started': started, 'finished': now(), 'command': command, 'exit_code': code,
+          'guard_reason': reason, 'period': 0.5, 'samples': len(samples),
+          'max_gap': max(gaps, default=0), 'gaps': gaps,
+          'elapsed': time.monotonic() - start, 'job_pgid': job.pid,
+          'sampled_job_peak': max(s['job'] for s in samples),
+          'sampled_union_peak': max(s['union'] for s in samples),
+          'frozen_equal': before == after, 'seen_job_pids': sorted(seen)}
+write('result.json', result)
+print(json.dumps({key: value for key, value in result.items() if key != 'gaps'}), flush=True)
+rows = snapshot()
+remaining = descendants(rows, seen) | {pid for pid, row in rows.items() if row['pgid'] == job.pid}
+write('cleanup.json', {'time': now(), 'remaining': {pid: rows[pid] for pid in remaining},
+                       'seen_job_pids': sorted(seen), 'job_pgid': job.pid})
+assert not remaining, 'job descendants remain; no automatic restart permitted'
+assert before == after, 'tracked inputs or HEAD changed'
+raise SystemExit(0 if code == 0 and reason is None else 75)
 ```

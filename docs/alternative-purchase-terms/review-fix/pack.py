@@ -124,30 +124,40 @@ def read_responses(path, chunk_size=256 * 1024):
             raise ValueError("expected an array of responses")
 
 
-class _StringPool:
-    """Bound cross-row immutable reuse; owned only by one array read."""
+class _ShapePool:
+    """Own at most a bounded set of key layouts during one array read."""
 
-    def __init__(self, max_bytes=16 * 1024 * 1024, max_entries=65536):
-        self.strings = {}
+    def __init__(self, max_schemas=128, max_keys=24, max_bytes=1024 * 1024):
+        self.shapes = {}
         self.bytes = 0
+        self.max_schemas = max_schemas
+        self.max_keys = max_keys
         self.max_bytes = max_bytes
-        self.max_entries = max_entries
 
-    def share(self, value):
-        found = self.strings.get(value)
-        if found is not None:
-            return found
-        # Include a conservative dictionary-entry allowance as well as the
-        # actual Unicode object size; the entry limit also bounds table growth.
-        cost = sys.getsizeof(value) + 72
-        if (self.bytes + cost <= self.max_bytes
-                and len(self.strings) < self.max_entries):
-            self.strings[value] = value
+    def compact(self, container):
+        if not container or len(container) > self.max_keys:
+            return container
+        keys = tuple(container)
+        shape = self.shapes.get(keys)
+        if shape is None:
+            if len(self.shapes) >= self.max_schemas:
+                return container
+            # Charge existing key references conservatively as complete Unicode
+            # objects, plus tuple and class/metadata allowance. Entry/key limits
+            # bound metadata even when an input has mostly novel schemas.
+            cost = sys.getsizeof(keys) + sum(sys.getsizeof(k) for k in keys) + 4096
+            if self.bytes + cost > self.max_bytes:
+                return container
+            shape = self.shapes[keys] = type("ResponseFields", (), {})
             self.bytes += cost
-        return value
+        # This is an ordinary dict with its own values, not a proxy/subclass.
+        compact = shape().__dict__
+        for key, value in container.items():
+            compact[key] = value
+        return compact
 
 
-def _decode_response(element, shared_strings=None):
+def _decode_response(element, shapes):
     # Catalogue attributes recur across many variants in the same response.
     strings = {}
 
@@ -158,15 +168,11 @@ def _decode_response(element, shared_strings=None):
             entries = current.items() if isinstance(current, dict) else enumerate(current)
             for key, value in entries:
                 if isinstance(value, str):
-                    found = strings.get(value)
-                    if found is None:
-                        found = shared_strings.share(value) if shared_strings is not None else value
-                        strings[value] = found
-                    current[key] = found
+                    current[key] = strings.setdefault(value, value)
                 elif isinstance(value, list):
                     pending.append(value)
                 # The JSON decoder already called this hook for each nested dict.
-        return container
+        return shapes.compact(container) if isinstance(container, dict) else container
 
     response = json.loads(element, object_hook=share_strings)
     if isinstance(response, list):
@@ -175,8 +181,8 @@ def _decode_response(element, shared_strings=None):
 
 
 def _read_array(chunk, chunks):
+    shapes = _ShapePool()
     responses, parts = [], []
-    shared_strings = _StringPool()
     depth = 0
     in_string = escaped = False
     while True:
@@ -200,7 +206,7 @@ def _read_array(chunk, chunks):
                 element = "".join(parts)
                 # Only the empty array may end without an element.
                 if responses or token == "," or element.strip(_JSON_SPACE):
-                    responses.append(_decode_response(element, shared_strings))
+                    responses.append(_decode_response(element, shapes))
                 parts.clear()
                 del element
                 start = mark.end()

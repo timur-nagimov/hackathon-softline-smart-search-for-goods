@@ -29,8 +29,8 @@ demo calls them (T-1457/T-1458); their library behaviour is recorded in E8.
 | E7 | Report CLIs ([script](qa/2026-11-27-1025/reports.sh)): [analytics](qa/2026-11-27-1025/analytics-full.html), [with this audit's 100 mock-labelled events](qa/2026-11-27-1025/analytics-full-events.html), [missing events file](qa/2026-11-27-1025/analytics-missing-events.html) (exit 0, section says no events), bad index exit 2, [business CLI](qa/2026-11-27-1025/business/business_agents.html) and its missing-file error. [23 report screens](qa/2026-11-27-1025/report-observations.json), no page errors/overflow. |
 | E8 | Agent libraries on the merged HEAD, no key: [modules](qa/2026-11-27-1025/agent-modules.json), [edges](qa/2026-11-27-1025/agent-edges.json), [verifier](qa/2026-11-27-1025/agent-verify.json); pre-merge runs kept as `*-before-main-merge.json`. Provider modes, parse fallbacks (timeout 0.5 s → 0.84 s wall, error, invalid, valid fake record → `source: llm`), tools, clarify, bundles, profiles, telemetry. |
 | E9 | [Genuine site toggle](qa/2026-11-27-1025/site-observations.json), 8 screens (`site-*.jpg`): after `tests/fixtures/genuine_site/restore.py` + `finalize.py` and `SEARCH_BASELINE_DIR=data/baseline/authorized-A1355/authorized-imported`, «astra linux», «антивирь», «max patrol» show the saved site ranking and switch back; «сервер» stays unavailable. Without that setup every query is unavailable (E2/E3). |
-| E10 | Canonical unfiltered check, Ruff passed and exit 0 both times: on merged HEAD `75699b5` 6986 passed in 526 s wall (log in commit `6866bd1`); after merging main `19b19ae` (T-1483, T-1512, T-1497) [on `5f692f1`](qa/2026-11-27-1025/check.log) ([meta](qa/2026-11-27-1025/check.meta)) 7041 passed, 3 existing warnings, in 460 s. `git diff 5da6138 HEAD` is empty for api/rank/understand/recommend/suggest/badges/normalize/feed/build/knowledge/demo/analytics/eval/bench/baseline modules, `web/`, `scripts/` and the F2–F4 knowledge files. |
-| E11 | [Merged history](qa/2026-11-27-1025/merged-history.txt) since the previous check, twelve later merges listed under «Merged interactions», [open-task board](qa/2026-11-27-1025/task-board.txt). |
+| E10 | Canonical unfiltered check, Ruff passed and exit 0 both times: on merged HEAD `75699b5` 6986 passed in 526 s wall (log in commit `6866bd1`); after merging main `19b19ae` (T-1483, T-1512, T-1497) on `5f692f1` 7041 passed in 460 s (log in commit `5fa65b3`); after merging main `f62219c` (T-1482, T-1513) [on `1e1b9bd`](qa/2026-11-27-1025/check.log) ([meta](qa/2026-11-27-1025/check.meta)) 7056 passed, 3 existing warnings, in 337 s. `git diff 5da6138 HEAD` is empty for api/rank/understand/recommend/suggest/badges/normalize/feed/build/knowledge/demo/analytics/eval/bench/baseline modules, `web/`, `scripts/` and the F2–F4 knowledge files. |
+| E11 | [Merged history](qa/2026-11-27-1025/merged-history.txt) since the previous check, fourteen later merges listed under «Merged interactions», [open-task board](qa/2026-11-27-1025/task-board.txt); the lead opened T-1549/1550/1558/1559 from this check's progress notes. |
 | E12 | Static review of SPEC F9/AC-14…AC-19, docs/agent-architecture.md, src/search/agent/*.py and docs/site-evidence-validation.md. |
 
 ## Every normative requirement
@@ -39,7 +39,7 @@ demo calls them (T-1457/T-1458); their library behaviour is recorded in E8.
 | --- | --- | --- |
 | AC-1 | working | E2/E3: all ten organiser queries put the expected product first on fixture and full; «кибер бэкап» top 4 are the four 1033 Киберпротект groups; «мтс» shows the three МТС Линк products first. |
 | AC-2 | working | E2/E3: «сервер», «серверы», «купить сервер» top 4 are complete INFERIT servers; «ПО для сервера», «windows server», «серверная лицензия», «альт сервер» return software. Family diversity is AC-4. |
-| AC-3 | working | E2/E3: all fourteen forms put the expected product in the top 4 with a named mechanism (alias/layout/translit/typo). Other brand spellings fail (DEFECT drweb/kasperski). |
+| AC-3 | working | E2/E3: all fourteen forms put the expected product in the top 4 with a named mechanism (alias/layout/translit/typo). Other brand spellings fail («drweb», «др веб», «kasperski»: T-1558). |
 | AC-4 | broken | E2/E3: every nonempty query returns ≥4 distinct keys with section and reason; nonsense gets «Популярное». But «сервер» top 4 is four INFERIT RS108 configurations and «ноутбук» two ASUS B1503CVA + two Lenovo Thinkbook (T-1244). |
 | AC-5 | broken | E3: «крипто про csp 5.0» keeps 5.0 over 4.0, and terms/devices are checked per SKU, but «windows 10 pro» ranks Windows 11 Home first (new DEFECT); compound terms and licence-type negation remain T-1350/T-1357; unknown/conflicting SKU claims T-1435. |
 | AC-6 | working | E3: «astra linux» shows МойОфис, Р7-Офис, Кибер Бэкап and RuDesktop (≥2 categories) with source/date; Microsoft Office shows МойОфис and Р7-Офис as alternatives with reasons. Selected-SKU certificate binding remains T-1253. |
@@ -51,7 +51,7 @@ demo calls them (T-1457/T-1458); their library behaviour is recorded in E8.
 | AC-12 | missing | docs/pitch.md still says the «сервер» screenshot is missing and website 0/169, though T-1036 merged docs/assets/server-before.png; pitch refresh is T-1157. |
 | AC-13 | working | E1/E4/E10: README three commands, scripted verified fetch, dated sources, locked offline install and check; no DB service, frontend build or key. |
 | F1 index | working | E1/E4: fixture 348/2263 and full 12538/136040 in 40 s, peak 1.61 GB; grouping, raw parameters, ancestry and SKU URLs retained. |
-| F2 understanding | broken | E3: Windows version, Dr.Web/Kaspersky spellings, «аналог/вместо X», «X или Y» and category phrases like «межсетевой экран» are misread (DEFECT lines); negation/compound gaps remain T-1350/1357/1436/1462. |
+| F2 understanding | broken | E3: Windows version, «X или Y» and category phrases like «межсетевой экран» are misread (DEFECT lines); Dr.Web/Kaspersky spellings T-1558, «аналог/вместо X» T-1549; negation/compound gaps remain T-1350/1357/1436/1462. |
 | F3 ranking | broken | E2/E3: products not SKUs, explainable sections, ≥4 cards; but wrong version ranks first, hardware model duplicates fill top 4 (T-1244) and meaningful queries are padded with irrelevant «Популярное». |
 | F4 recommendations | broken | E3: sourced complements and alternatives work for Astra/Office/AnyDesk; «офис» offers Microsoft Project/Visio as «Альтернатива» to an unavailable Office (DEFECT); exclusions in upsell T-1233; selected-SKU proof T-1253. |
 | F5 suggestions | working | E2/E3/E6: first-character, layout, typo, empty/nonsense prefixes, keyboard and mobile flows; p95 17.7 ms. |
@@ -65,19 +65,19 @@ demo calls them (T-1457/T-1458); their library behaviour is recorded in E8.
 | F1 variants: SKU, ordered repeated licence params/units, versions, price, stock, URL | working | E2/E3: cards list every SKU option with parameters, price, stock and own URL. |
 | F1 aggregate minimum positive price, availability, feed discount evidence | working | E2/E3: «от»/«цена по запросу» and feed discount evidence shown. |
 | F1 `python -m search.build data/feed.xml` → ignored products.json and search.sqlite3 | working | E1/E4. |
-| F2 case, ё→е, punctuation, hyphens/spaces, join/split | working | E2/E3: «крипто про», «сканер-вс», «max patrol», padded spaces. «drweb» (merged Dr.Web) is not joined (DEFECT). |
+| F2 case, ё→е, punctuation, hyphens/spaces, join/split | working | E2/E3: «крипто про», «сканер-вс», «max patrol», padded spaces. «drweb» (merged Dr.Web) is not joined (T-1558). |
 | F2 wrong layout, RU↔EN transliteration, morphology | working | E2/E3: «фыекф дштгч», «мдаемон», «анидеск», «астра линукс». |
 | F2 typed directed alias/slang/former_name/successor/alternative/compatible_with/complements with source/date/checker | working | E2/E3: understanding box cites source, date and checker. |
 | F2 former names retain historical identity; successors distinct; exact ahead of typo | working | E2/E3: «мтс»/Webinar and exact names ahead of typo candidates. |
-| F2 thresholded fuzzy dictionary candidates over names/vendors/aliases | broken | E3: «kasperski» (one letter from Kaspersky) finds nothing; «межсетевой экран» is "corrected" to a product name (DEFECT lines). |
+| F2 thresholded fuzzy dictionary candidates over names/vendors/aliases | broken | E3: «kasperski» (one letter from Kaspersky) finds nothing (T-1558); «межсетевой экран» is "corrected" to a product name (DEFECT). |
 | F2 explicit longer edition/version/product identity and family scope exclude incidental mentions | broken | E3: «windows 10 pro» keeps no version and ranks Windows 11 first (DEFECT); «satra linux special edition», «макс патрол epp» unknown (T-1462). |
-| F2 product, vendor, hardware/software category and task intents from source type/tree | broken | E3: «kaspersky»/«касперский» are not vendor intents; «сервер dell» keeps hardware intent but shows software; «схд», «laptop» unknown (DEFECT lines). |
+| F2 product, vendor, hardware/software category and task intents from source type/tree | broken | E3: «kaspersky»/«касперский» are not vendor intents, so «антивирус, не касперский» excludes nothing (spellings T-1558); «сервер dell» keeps hardware intent but shows software (T-1559); «схд», «laptop», «межсетевой экран» are not category intents (DEFECT). |
 | F2 hard version/year/term/users/devices/OS/new/renewal extracted before fuzzy | broken | E3: «dr.web на 1 год» loses the vendor once a term is added; Windows version dropped; compound terms T-1350. |
 | F2 optional JSON-schema LLM, pluggable provider/env, timeout/rules fallback | missing | E8: parse agent, provider and fallbacks work as libraries; the demo never calls them (T-1457/1458). |
 | F3 exact entities + weighted BM25 name>vendor>alias>category>description + fuzzy candidates | working | E3: exact/alias/typo/full-text sections and score components visible. |
 | F3 explainable exact>alias>typo>FTS>optional semantic score; intent, constraints, stock and known price components | broken | E3: wrong-version exact matches; card text shows raw `devices (unknown)` / `license_type (conflict)` (DEFECT). |
 | F3 deduplicated products, variants within card, matching selected SKU and price “от”/unknown | working | E2/E3: one card per product; selected SKU changes price, URL and claims. Default cross-grade SKU for KSOS is T-1515's base-SKU scope. |
-| F3 ≥4 distinct real products for every nonempty query; exact/alternative/compatible/popular sections and reason per card | broken | E2/E3: ≥4 keys always, but «аналог teamviewer»/«замена microsoft office» label the named product «Точное совпадение» and «МойОфис или Р7-Офис» returns only padding (DEFECT lines); T-1244 duplicates. |
+| F3 ≥4 distinct real products for every nonempty query; exact/alternative/compatible/popular sections and reason per card | broken | E2/E3: ≥4 keys always, but «МойОфис или Р7-Офис» returns only padding (DEFECT); «аналог teamviewer»/«замена microsoft office» label the named product «Точное совпадение» (T-1549); T-1244 duplicates. |
 | F4 certified compatibility only from certificate/matrix; no “frequently bought” without order data | working | E3: compatibility labelled «может понадобиться» with sources; no «часто покупают». |
 | F4 five templates with reasons: OS/office/AV/backup, CSP/token, remote access, backup/storage, scanner/endpoint | working | E3/E8: templates appear with reasons in results and in bundle kits. |
 | F4 Office→МойОфис/Р7; Windows→Astra/РЕД/Альт; TeamViewer/AnyDesk→RuDesktop/RMS; FineReader→ContentReader with suitability caveats | working | E3: all four alternatives observed (FineReader absent → ContentReader). |
@@ -93,7 +93,7 @@ demo calls them (T-1457/T-1458); their library behaviour is recorded in E8.
 | F6.4 missing aliases/descriptions/categories and naturally unfindable products | working | E7: section 4. |
 | F6.5 computation: 500 searches/day, 40% failures, 5–10% conversion, feed basket proxy and model caveats | working | E7: scenarios with caveats; values print as raw floats such as 404346.8391133385 (DEFECT). |
 | F6 all five sections rendered into reports/analytics.html | working | E7: generated to the audit folder; the published reports/analytics.html is the pinned older render without the business section (T-1156). |
-| F7 one unbuilt page with search, live suggestions, ≥4 sectioned cards, badges, reasons and upsell | working | E2/E3. Long inputs over 1000 characters end in «HTTP 422 … Попробуйте ещё раз» (DEFECT). |
+| F7 one unbuilt page with search, live suggestions, ≥4 sectioned cards, badges, reasons and upsell | working | E2/E3. Long inputs over 1000 characters end in «HTTP 422 … Попробуйте ещё раз» (T-1550). |
 | F7 same-query cached site/our-search toggle | broken | E2/E3/E9: works only after an undocumented restore and environment variable; on the README path every query says the site ranking is unavailable, and «сервер» has no imported capture (DEFECT). |
 | F7 demo launches, prints actual address and scenario, forwards host/port, smoke exits once | working | E1/E2. The landing shows the absolute index path (T-1291). |
 | F8 ≥400 query/target key-or-category/intent/phenomenon/dev-test/rationale rows | working | E5: frozen 635-query corpus. |
@@ -120,14 +120,14 @@ demo calls them (T-1457/T-1458); their library behaviour is recorded in E8.
 | §5 freeze 2026-12-01 18:00 UTC; pitch 2026-12-02 | working | SPEC §5 unchanged; delivery not declared. |
 | §6 seven Q&A questions: logs, orders/carts, competitor permission, LLM/keys, weights/demo format, target validation, catalogue completeness | working | Questions retained; answers curated in docs/organizer-answers-20261126.md. |
 | §7 frozen evaluation/baselines before tuning; each improvement measured dev/test; README numbers only from generated report | missing | E5: README numbers come from the pinned report, but the website baseline and agent comparison are not measured (T-1155/1459). |
-| §7 per-result reason and per-relation/badge source/date, honest exact/alternative/compatible/popular sections | broken | E3: substitution and disjunction queries mislabel sections; raw internal keys in reasons (DEFECT lines). |
+| §7 per-result reason and per-relation/badge source/date, honest exact/alternative/compatible/popular sections | broken | E3: disjunction queries claim the product is absent (DEFECT) and substitution queries mislabel sections (T-1549); raw internal keys in reasons (DEFECT). |
 | §7 readable Python, rule tests, YAML knowledge; no invented popularity/stock/promos | working | E2/E3: «Популярное» says no sales data exists; profiles labelled synthetic (E8). |
 | §7 obey robots, no login/captcha bypass, minimal dated snapshots | working | E12: robots disallow overridden only by recorded person authorization; no bypass. |
 | §0 four distinct families; correct edition/platform and compatible upsell | broken | E3/E8: duplicates T-1244 in the demo; wrong Windows version; the verifier passes consumer Kaspersky for «антивирус для astra linux» with platform unknown (T-1499/T-1397 platform evidence). |
 | §0 B2B/software buyer; six judging criteria and operating economics | working | SPEC/pitch keep the framing; telemetry and cost helpers exist (E8). |
 | §1.3 supplied feed commercial snapshot sufficient, source/date kept; no live-market claim | working | E2/E3: snapshot date 2026-11-25 shown with badges. |
 | §1.3 optional explicitly synthetic category/segment/procurement context | missing | E8: two separate synthetic profile sets exist as libraries (DEFECT duplicate profiles); no switcher or API (T-1217/T-1458). |
-| F2 novel compound queries, typos, transliteration and negation robustness | broken | E3: «dr.web на 1 год», «kasperski», «МойОфис или Р7-Офис», «вместо teamviewer», «антивирус, не касперский» fail. |
+| F2 novel compound queries, typos, transliteration and negation robustness | broken | E3: «МойОфис или Р7-Офис» fails (DEFECT); «dr.web на 1 год», «kasperski», «антивирус, не касперский» (T-1558) and «вместо teamviewer» (T-1549) fail. |
 | F3 appropriate priced/available SKU before unpriced/unavailable, without overriding hard relevance | broken | E2/E3: price/stock preferred among matches, but hard version relevance is overridden for Windows. |
 | F4 programmatic selected-SKU version/edition/OS/term/seats/new-renewal proof; unknown caveated | broken | E2/E3: per-SKU claims shown and unknown caveated, but in raw English keys; conflicting/unknown claims T-1435/1253. |
 | F6 real demo events separate from synthetic evaluation queries | missing | E7: the business agents read a JSONL log, but the API records no events (T-1221); this audit used mock-labelled events. |
@@ -156,7 +156,8 @@ demo calls them (T-1457/T-1458); their library behaviour is recorded in E8.
 
 Since the previous check's base `b48db30`, 32 first-parent merges reached main by
 `5da6138` ([history](qa/2026-11-27-1025/merged-history.txt)), then T-1036, T-1508, T-1487,
-T-1453, T-1377, T-1498, T-1494, T-1488, T-1511, T-1497, T-1512 and T-1483. Apart from the agent libraries, analytics
+T-1453, T-1377, T-1498, T-1494, T-1488, T-1511, T-1497, T-1512, T-1483, T-1482 and T-1513
+(the last two touch only the agent prompt vocabulary and an unimported identity helper). Apart from the agent libraries, analytics
 section, site evidence and helpers, none changed the served demo (E10). Interactions found:
 
 - **Duplicate synthetic contexts.** `search.context` with `data/demo_context_profiles.json`
@@ -170,7 +171,7 @@ section, site evidence and helpers, none changed the served demo (E10). Interact
   analytics section (T-1463) and the coming router (T-1510); readability is T-1509.
 - **Agent depends on rules recognition.** `parse_task` only rewrites «кроме/за исключением»;
   «не касперский» needs `understand` to know the vendor, which it does not, so neither the
-  rules nor the verifier exclude Kaspersky for that wording.
+  rules nor the verifier exclude Kaspersky for that wording (vendor spellings: T-1558).
 - **Bundles and F4 relations** share roles without conflict (curated roles win).
 
 Defects owned by open tasks are left out of the new defect lines: T-1244 hardware families;
@@ -180,4 +181,5 @@ API; T-1221 events; T-1233 upsell exclusions; T-1253 certificate binding; T-1291
 path label; T-1350/1357 compound terms and licence negation; T-1435 unknown claims;
 T-1436 «кроме» and qualified typos; T-1445 inspector overflow; T-1499/T-1397 platform
 evidence; T-1509 business readability and missing event paths; T-1419/1205 suggestion
-price labels; T-1468 replay recordings.
+price labels; T-1468 replay recordings; T-1549 «аналог/вместо/замена X»; T-1550 the
+1000-character 422; T-1558 Dr.Web/Kaspersky spellings; T-1559 «сервер dell/hp» padding.

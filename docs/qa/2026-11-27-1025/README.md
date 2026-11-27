@@ -1,7 +1,7 @@
 # Demo check T-1522 (after 185 tasks), 2026-11-27
 
-Clean main `5da6138`, then main `ec53bc9` merged as `75699b5`. The served demo files are
-identical between the two (see [STATUS](../../STATUS.md) E10), so the walks below describe
+Clean main `5da6138`, then main `ec53bc9`, `19b19ae` and `f62219c` merged (last as
+`1e1b9bd`). The served demo files are identical across all of them (see [STATUS](../../STATUS.md) E10), so the walks below describe
 both. Requirement statuses live in [docs/STATUS.md](../../STATUS.md).
 
 ## Screens (231 JPEG captures)
@@ -47,35 +47,31 @@ reproduces most defects on the README fixture index.
 
 ## New defects (not covered by an open task)
 
-Most severe first; each was reproduced through the real API or page.
+Most severe first; each was reproduced through the real API or page. While this check ran,
+the lead opened tasks for four further findings from its progress notes: T-1549
+(«аналог/вместо/замена X» ranks X as the exact match), T-1550 (a query over 1000 characters
+ends in «HTTP 422 … Попробуйте ещё раз»), T-1558 («drweb», «др веб», «dr.web на 1 год»,
+«kasperski» return only padding) and T-1559 («сервер dell/hp» pads a hardware query with
+software). They are not repeated here.
 
 1. «windows 10 pro» / «windows 10»: Windows 11 Home and Windows 11 Pro rank first as
    «По намерению», Windows 10 Pro third; the parse record has no version, and the merged
    verifier passes Windows 11 as exact.
-2. «dr.web на 1 год», «dr.web на 1 год 5 устройств», «drweb», «др веб»: no relevant card,
-   ten «Популярное» paddings, although «dr.web» alone returns ten Dr.Web products.
-3. «kasperski» finds nothing; «kaspersky» and «касперский» are not vendor intents (services
-   and Traffic Inspector first), so «антивирус, не касперский» keeps Kaspersky first and
-   `parse_task` sets no excluded vendor.
-4. The site toggle shows «Выдача сайта недоступна» for every query on the README path although
+2. «МойОфис или Р7-Офис» returns only padding and says the requested product is absent,
+   although «мойофис» and «р7 офис» each work.
+3. The site toggle shows «Выдача сайта недоступна» for every query on the README path although
    155 genuine captures are committed; they need undocumented test-fixture scripts and
    `SEARCH_BASELINE_DIR`, `finalize.py` rewrites a tracked manifest, and «сервер» has no
    imported ranking even then.
-5. `CatalogTools.search_catalog` with selective filters takes 12–27 s and fills the limit with
+4. `CatalogTools.search_catalog` with selective filters takes 12–27 s and fills the limit with
    unrelated items (Dell fans for «ноутбук» + Dell; RAM for «антивирус» + hardware).
-6. Rules-fallback `parse_task` calls «рецепт торта» and «kasperski» tasks (clarify asks OS and
+5. Rules-fallback `parse_task` calls «рецепт торта» and «kasperski» tasks (clarify asks OS and
    users) and «нужно защитить ПК», «drweb» nonsense (no questions).
-7. «сервер dell» / «сервер hp»: hardware intent, but ten software cards («Отдел Кадров Плюс»…)
-   as «Популярное в категории», no server alternatives or absence note.
-8. «аналог teamviewer», «удалённый доступ вместо teamviewer», «замена microsoft office» label
-   the named product «Точное совпадение» first.
-9. «МойОфис или Р7-Офис» returns only padding and says the requested product is absent.
-10. Two independent synthetic profile systems (`search.context` vs `search.agent.profiles`).
-11. «межсетевой экран» is "typo-corrected" to the single product «Межсетевой экран ИКС» and
-    «vpn» finds one product; both then pad with unrelated cards instead of the category.
-12. «офис»: Microsoft Project and Visio offered as «Альтернатива» to an unavailable Office.
-13. Raw internals in visible text: «devices (unknown)», «license_type (conflict)»,
-    «1 наблюдений», source URL glued to the count, ISO timestamp with microseconds.
-14. Analytics F6.5 money table prints raw floats (404346.8391133385 …).
-15. Content-manager alias proposals suggest whole constrained queries as aliases.
-16. A query over 1000 characters ends in «HTTP 422 … Попробуйте ещё раз».
+6. Two independent synthetic profile systems (`search.context` vs `search.agent.profiles`).
+7. «межсетевой экран» is "typo-corrected" to the single product «Межсетевой экран ИКС» and
+   «vpn» finds one product; both then pad with unrelated cards instead of the category.
+8. «офис»: Microsoft Project and Visio offered as «Альтернатива» to an unavailable Office.
+9. Raw internals in visible text: «devices (unknown)», «license_type (conflict)»,
+   «1 наблюдений», source URL glued to the count, ISO timestamp with microseconds.
+10. Analytics F6.5 money table prints raw floats (404346.8391133385 …).
+11. Content-manager alias proposals suggest whole constrained queries as aliases.

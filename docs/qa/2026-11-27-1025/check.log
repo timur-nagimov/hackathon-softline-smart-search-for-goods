@@ -6,7 +6,7 @@ configfile: pyproject.toml
 testpaths: tests
 plugins: xdist-3.8.0, anyio-4.16.0
 created: 3/3 workers
-3 workers [7041 items]
+3 workers [7056 items]
 
 ........................................................................ [  1%]
 ........................................................................ [  2%]
@@ -52,10 +52,10 @@ created: 3/3 workers
 ........................................................................ [ 42%]
 ........................................................................ [ 43%]
 ........................................................................ [ 44%]
+........................................................................ [ 45%]
 ........................................................................ [ 46%]
 ........................................................................ [ 47%]
 ........................................................................ [ 48%]
-........................................................................ [ 49%]
 ........................................................................ [ 50%]
 ........................................................................ [ 51%]
 ........................................................................ [ 52%]
@@ -96,6 +96,7 @@ created: 3/3 workers
 ........................................................................ [ 87%]
 ........................................................................ [ 88%]
 ........................................................................ [ 89%]
+........................................................................ [ 90%]
 ........................................................................ [ 91%]
 ........................................................................ [ 92%]
 ........................................................................ [ 93%]
@@ -104,8 +105,7 @@ created: 3/3 workers
 ........................................................................ [ 96%]
 ........................................................................ [ 97%]
 ........................................................................ [ 98%]
-........................................................................ [ 99%]
-.........................................................                [100%]
+........................................................................ [100%]
 =============================== warnings summary ===============================
 .venv/lib/python3.15/site-packages/fastapi/testclient.py:1
 .venv/lib/python3.15/site-packages/fastapi/testclient.py:1
@@ -115,44 +115,44 @@ created: 3/3 workers
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 ============================= slowest 40 durations =============================
-231.80s setup    tests/test_evidence_gzip_portability.py::test_original_complete_pair_retains_exact_historical_hashes
-167.01s call     tests/test_evidence_gzip_portability.py::test_original_complete_pair_retains_exact_historical_hashes
-83.81s call     tests/test_ranking_properties.py::test_all_corpus_and_seeded_random_queries_have_four_honest_cards
-20.18s call     tests/test_optical_range_review_retention.py::test_a1_offline_export_replays_all_corrected_bodies_and_official_metrics
-16.28s call     tests/test_optical_evidence_retention.py::test_original_capture_is_complete_and_byte_exact
-14.15s setup    tests/test_negation_punctuation_retention.py::test_a1_complete_retained_official_evaluations_and_source_controls
-13.62s call     tests/test_genuine_site_evidence.py::test_committed_archive_restores_original_pages_and_real_parser
-12.19s call     tests/test_eval.py::test_real_fixture_cli_twice_with_route_timings_and_report_roundtrip
-11.82s call     tests/test_recommend_alternative_terms.py::test_a3_review_pair_reconstructs_both_complete_artifacts
-10.93s call     tests/test_bench_provenance.py::test_a2_isolated_semantic_dependency_changes
-6.44s call     tests/test_deployed_api_root_audit.py::test_a2_same_root_fixture_fallback_is_labelled_and_smoke_exits
-5.89s call     tests/test_deployed_api_root_audit.py::test_a1_external_api_assets_and_sourced_aliases_match_checkout_control
-5.84s call     tests/test_build.py::test_a3_failed_first_publication_can_be_retried
-4.74s call     tests/test_api_concurrent_isolation.py::test_a1_overlapping_searches_retain_serial_identity_and_sku[edition-term]
-4.70s call     tests/test_documentation.py::test_pitch_queries_through_real_http
-4.67s call     tests/test_cli_index_diagnostics.py::test_a2_genuine_fixture_outputs[json-directory-bench]
-4.51s call     tests/test_export_quantity_conditions.py::test_a1_genuine_cli_quantity_terms_and_complete_payload
-3.85s call     tests/test_audit_reachability.py::test_a1_genuine_cli_original_names_raw_calls_hashes_and_denominators
-3.71s call     tests/test_eval.py::test_route_latency_uses_real_index_lifespan_not_injected_memory_mode
-3.71s call     tests/test_audit_suggest_invariants.py::test_a1_independently_parsed_fixture_snapshots_and_alternating_queries
-3.62s call     tests/test_build.py::test_a3_failed_rebuild_preserves_generation_and_success_swaps
-3.57s call     tests/test_audit_report_oracle.py::test_a1_a2_comparison_cli_valid_and_rehashed_denominator_error_preserve_inputs
-3.56s call     tests/test_api_concurrent_isolation.py::test_a1_overlapping_searches_retain_serial_identity_and_sku[absent-plan]
-3.49s call     tests/test_skeleton.py::test_smoke_prints_real_landing_and_api_without_binding_socket
-3.47s call     tests/test_bench_provenance.py::test_a1_built_fixture_cli_hashes_and_samples
-3.40s setup    tests/test_family_diversity_audit.py::test_a1_sixteen_actual_top4_responses_join_original_xml
-3.36s call     tests/test_cli_index_diagnostics.py::test_a2_genuine_fixture_outputs[built-bench]
-3.32s call     tests/test_project_root_boundaries.py::test_a1_public_consumers_use_alternate_default_index[bench]
-3.26s call     tests/test_deployed_api_root_audit.py::test_a2_missing_asset_returns_404_without_cwd_substitution[app.js-/app.js]
-3.23s call     tests/test_export_session.py::test_a2_bad_sqlite_and_mismatched_catalogue_fail
-3.21s call     tests/test_recommend_observation_dates.py::test_real_search_preserves_catalogue_observations[Microsoft Office Outlook for Mac 2021-group:162269]
-3.17s call     tests/test_bench_provenance.py::test_a2_json_only_and_absent_optional_knowledge
-3.11s call     tests/test_deployed_api_root_audit.py::test_a2_missing_asset_returns_404_without_cwd_substitution[index.html-/]
-3.05s call     tests/test_project_root_boundaries.py::test_a2_explicit_index_bypasses_invalid_default_root[False-bench]
-3.04s call     tests/test_deployed_api_root_audit.py::test_a2_missing_asset_returns_404_without_cwd_substitution[style.css-/style.css]
-3.03s call     tests/test_router_scope.py::test_a2_all_source_rows_and_fixture_remain_unchanged_and_evidence_detached
-3.03s setup    tests/test_web_quantity_conditions.py::test_public_card_binds_terms_and_price_to_raw_sku[Kaspersky Security for xSP-group:3655-3574-\u041a\u043e\u043b-\u0432\u043e \u043e\u0442 100 \u0434\u043e 149 \u0448\u0442.]
+136.80s setup    tests/test_evidence_gzip_portability.py::test_original_complete_pair_retains_exact_historical_hashes
+110.26s call     tests/test_evidence_gzip_portability.py::test_original_complete_pair_retains_exact_historical_hashes
+53.76s call     tests/test_ranking_properties.py::test_all_corpus_and_seeded_random_queries_have_four_honest_cards
+14.56s setup    tests/test_negation_punctuation_retention.py::test_a1_complete_retained_official_evaluations_and_source_controls
+11.81s call     tests/test_optical_evidence_retention.py::test_original_capture_is_complete_and_byte_exact
+10.76s call     tests/test_optical_range_review_retention.py::test_a1_offline_export_replays_all_corrected_bodies_and_official_metrics
+9.00s call     tests/test_recommend_alternative_terms.py::test_a3_review_pair_reconstructs_both_complete_artifacts
+8.70s call     tests/test_eval.py::test_real_fixture_cli_twice_with_route_timings_and_report_roundtrip
+8.09s call     tests/test_genuine_site_evidence.py::test_committed_archive_restores_original_pages_and_real_parser
+6.00s call     tests/test_bench_provenance.py::test_a2_isolated_semantic_dependency_changes
+5.23s call     tests/test_deployed_api_root_audit.py::test_a1_external_api_assets_and_sourced_aliases_match_checkout_control
+4.92s call     tests/test_deployed_api_root_audit.py::test_a2_same_root_fixture_fallback_is_labelled_and_smoke_exits
+3.16s call     tests/test_export_quantity_conditions.py::test_a1_genuine_cli_quantity_terms_and_complete_payload
+3.06s call     tests/test_api_concurrent_isolation.py::test_a1_overlapping_searches_retain_serial_identity_and_sku[edition-term]
 3.01s call     tests/test_agent_llm.py::test_stalled_dns_obeys_public_deadline[False]
 3.01s call     tests/test_agent_llm.py::test_stalled_dns_obeys_public_deadline[True]
-2.93s call     tests/test_cli_index_diagnostics.py::test_a2_genuine_fixture_outputs[json-file-bench]
-================= 7041 passed, 3 warnings in 458.91s (0:07:38) =================
+2.73s call     tests/test_deployed_api_root_audit.py::test_a2_missing_asset_returns_404_without_cwd_substitution[style.css-/style.css]
+2.66s call     tests/test_export_session.py::test_a2_bad_sqlite_and_mismatched_catalogue_fail
+2.64s call     tests/test_recommend_observation_dates.py::test_real_search_preserves_catalogue_observations[Adobe Acrobat Standard-group:437]
+2.58s call     tests/test_audit_report_oracle.py::test_a1_a2_comparison_cli_valid_and_rehashed_denominator_error_preserve_inputs
+2.58s call     tests/test_independent_fetch_publication.py::test_a1_a2_public_fetch_preserves_inputs[empty-success-1-Feed validation failed]
+2.58s call     tests/test_check_parallelism.py::test_parallel_check_runs_every_case_once_with_bounded_workers
+2.52s call     tests/test_build.py::test_a3_failed_first_publication_can_be_retried
+2.52s call     tests/test_independent_fetch_publication.py::test_a1_a2_public_fetch_preserves_inputs[partial-sigterm-143-None]
+2.46s call     tests/test_deployed_api_root_audit.py::test_a2_missing_asset_returns_404_without_cwd_substitution[index.html-/]
+2.37s call     tests/test_deployed_api_root_audit.py::test_a2_missing_asset_returns_404_without_cwd_substitution[app.js-/app.js]
+2.30s setup    tests/test_family_diversity_audit.py::test_a1_sixteen_actual_top4_responses_join_original_xml
+2.25s setup    tests/test_family_diversity_audit.py::test_a1_laptop_distinctness_has_explicit_source_series
+2.16s call     tests/test_index_fidelity.py::test_a1_every_genuine_offer_survives_public_build_and_persistence
+2.12s setup    tests/test_web_unavailable_identity.py::test_a1_absent_identity_stays_in_api_with_honest_fallback[0]
+2.11s call     tests/test_independent_fetch_publication.py::test_a1_a2_public_fetch_preserves_inputs[truncated-success-1-Premature end of data]
+2.09s call     tests/test_bench_provenance.py::test_a1_built_fixture_cli_hashes_and_samples
+2.07s setup    tests/test_web_quantity_conditions.py::test_public_card_binds_terms_and_price_to_raw_sku[Kaspersky Security for xSP-group:3655-3574-\u041a\u043e\u043b-\u0432\u043e \u043e\u0442 100 \u0434\u043e 149 \u0448\u0442.]
+2.05s setup    tests/test_negation_retrieval.py::test_a2_original_optical_units_survive_negative_context[0-False]
+2.04s call     tests/test_replay_name_sample.py::test_a1_unrelated_cwd_copied_real_index_and_new_observations
+2.01s setup    tests/test_web_quantity_conditions.py::test_public_card_binds_terms_and_price_to_raw_sku[Kaspersky Small Office Security-group:3761-503657-\u041a\u043e\u043b-\u0432\u043e \u043e\u0442 20 \u0434\u043e 24 \u0448\u0442.]
+1.99s call     tests/test_documentation.py::test_pitch_queries_through_real_http
+1.98s call     tests/test_recommend_alternative_terms.py::test_a4_genuine_http_and_direct_share_original_interpretation[Windows 10 \u043d\u0430 -2 \u0433\u043e\u0434\u0430-None]
+1.98s call     tests/test_build.py::test_a3_failed_rebuild_preserves_generation_and_success_swaps
+1.96s call     tests/test_bench_provenance.py::test_a2_json_only_and_absent_optional_knowledge
+================= 7056 passed, 3 warnings in 336.42s (0:05:36) =================

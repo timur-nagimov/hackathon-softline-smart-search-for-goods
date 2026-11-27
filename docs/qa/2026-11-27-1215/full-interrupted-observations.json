@@ -1,0 +1,24 @@
+{
+  "checked_head": "1ba26917a2f2d9f832ee7bf952835d94713f10cc",
+  "started_at": "2026-11-27T12:37:21.750363+00:00",
+  "catalogue": "full",
+  "command": [
+    "bash",
+    "scripts/demo.sh",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "65026"
+  ],
+  "browser": "chrome-headless-shell 1255, --no-sandbox --single-process --no-zygote",
+  "screenshots": [],
+  "flows": [],
+  "suggestions": [],
+  "http_edges": [],
+  "page_errors": [],
+  "console_errors": [],
+  "server_exit": 143,
+  "finished_at": "2026-11-27T12:40:19.861049+00:00",
+  "server_reaped": true,
+  "listener_connect_errno": 61
+}

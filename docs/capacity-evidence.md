@@ -129,6 +129,15 @@ failures against the previous helper; after scoping, two original quantity-field
 controls exposed a missing `К-во` grammatical link, which was corrected without
 changing the tests.
 
+After merging main `26b4d098a0fdc1f1afbe3bac3c87f75a7c6009d0`, checked HEAD
+`992058c293aae12975a47a9611ba6dd18f84dedb` passed one unfiltered
+`bash scripts/check.sh`: Ruff passed and **7,038 tests passed in 607.74s**, with
+three copies of the existing Starlette/httpx deprecation warning. This includes
+all 422 helper cases and the complete sample comparison (5.33s in that run).
+Only this validation note was added after the check; source and tests stayed
+unchanged. These results establish helper behavior, without claiming T-1417's
+future runtime integration is already delivered.
+
 ## Historical canonical author check (before placeholder repair)
 
 After recovering implementation commits

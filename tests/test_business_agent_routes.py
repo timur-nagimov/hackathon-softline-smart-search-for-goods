@@ -55,7 +55,8 @@ def record(path, products, query, *, source="fixture", failure=False):
 def test_a1_real_report_and_same_escaped_html_offline(tmp_path, products):
     path = tmp_path / "demo.jsonl"
     xss = '<script>alert("business")</script><img src=x onerror=alert(1)>'
-    for query in ("астра линукс", "astra linux", "несуществующий квантовый офис", xss):
+    for query in ("астра линукс", "astra linux", "Adobe InCopi",
+                  "несуществующий квантовый офис", xss):
         record(path, products, query, failure=True)
     record(path, products, "anydesk", source="mock")
     expected = build_report(path, products)
@@ -67,9 +68,11 @@ def test_a1_real_report_and_same_escaped_html_offline(tmp_path, products):
     assert response.headers["content-type"].startswith("application/json")
     assert page.headers["content-type"].startswith("text/html")
     assert expected["source_counts"] == [
-        {"value": "fixture", "count": 4}, {"value": "mock", "count": 1}]
+        {"value": "fixture", "count": 5}, {"value": "mock", "count": 1}]
     assert expected["analyst"]["clusters"]
-    assert expected["content_manager"]["alias_proposals"]
+    [proposal] = expected["content_manager"]["alias_proposals"]
+    assert proposal["query_term"] == "adobe incopi"
+    assert proposal["target_product_keys"] == [products[0].product_key]
     assert expected["content_manager"]["catalogue_gaps"]
     assert expected["product_manager"]["mock"]["vendors"]
     assert expected["ecom"]["baseline_model"]["assumptions"]
@@ -219,7 +222,7 @@ def test_a2_non_json_knowledge_values_fail_controlled_in_both_views(
     tmp_path, products, effective_on
 ):
     path = tmp_path / "events.jsonl"
-    record(path, products, "review-alias", failure=True)
+    record(path, products, "review-aliaz", failure=True)
     sourced_alias(tmp_path / "knowledge", effective_on)
     # The default client re-raises server errors, so an escape would fail here.
     with client_for(products, events_path=path, knowledge_dir=tmp_path / "knowledge") as client:
@@ -236,7 +239,7 @@ def test_a2_non_json_knowledge_values_fail_controlled_in_both_views(
 
 def test_a2_quoted_knowledge_date_control_reports_alias_evidence(tmp_path, products):
     path = tmp_path / "events.jsonl"
-    record(path, products, "review-alias", failure=True)
+    record(path, products, "review-aliaz", failure=True)
     sourced_alias(tmp_path / "knowledge", "'2026-11-27'")
     expected = build_report(path, products, knowledge_dir=tmp_path / "knowledge")
     with client_for(products, events_path=path, knowledge_dir=tmp_path / "knowledge") as client:

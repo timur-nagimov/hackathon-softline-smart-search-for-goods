@@ -2,7 +2,9 @@
 
 import json
 from copy import deepcopy
+from dataclasses import replace
 from pathlib import Path
+from time import perf_counter
 
 import pytest
 import yaml
@@ -268,7 +270,7 @@ def test_empty_unknown_and_all_calls_json_serialize(tools):
     assert [c.tool for c in tools.calls] == [
         "search_catalog", "get_product", "select_sku", "find_analogs", "cross_sell",
     ]
-    assert [c.result_count for c in tools.calls] == [0, 0, 1, 0, 0]
+    assert [c.result_count for c in tools.calls] == [0, 0, 0, 0, 0]
     json.dumps({"results": results, "calls": [c.to_dict() for c in tools.calls]}, allow_nan=False)
     assert tools.cross_sell([], limit=0) == []
     assert tools.find_analogs("group:391338", limit=0) == []
@@ -321,3 +323,92 @@ def test_failed_tool_call_still_records_attempt(tools, monkeypatch):
     assert tools.calls[0].tool == "search_catalog"
     assert tools.calls[0].result_count == 0
     assert tools.calls[0].latency_ms >= 0
+
+
+@pytest.mark.parametrize("product_key", ["group:3761", "group:286676"])
+@pytest.mark.parametrize("os", ["Windows", "windows", "WINDOWS", "Windows 11", "Windows 11 Pro"])
+def test_free_string_os_matches_search_endpoint(products, tools, product_key, os):
+    product = tools.catalog[product_key]
+    with TestClient(create_app(products=products)) as client:
+        response = client.get("/search", params={"q": product.name + " для " + os})
+        assert response.status_code == 200
+        card = next(c for c in response.json()["results"] if c["product_key"] == product_key)
+    selected = tools.select_sku(product_key, {"os": os})
+    assert selected["checks"] == {"os": "match"}
+    assert card["constraint_status"]["os"] == "match"
+    assert selected["sku"] == card["selected_sku"]
+    assert selected["price"] == card["price"] and selected["url"] == card["url"]
+
+
+@pytest.mark.parametrize("raw,canonical", [
+    ("астра линукс", ["Astra Linux"]), ("LINUX", ["Linux"]),
+    ("Android 13", ["Android"]), ("Mac OS Sequoia", ["macOS"]),
+    (["windows 11", "LINUX"], ["Windows", "Linux"]),
+])
+def test_os_values_use_core_canonical_platform_evidence(tools, raw, canonical):
+    variants, status = _select_variants(tools.catalog["group:3761"], {"os": canonical})
+    result = tools.select_sku("group:3761", {"os": raw})
+    assert result["checks"] == status
+    assert result["sku"] == variants[0].sku
+
+
+@pytest.mark.parametrize("edition", ["Special Edition", "SPECIAL EDITION", "special", "Special"])
+def test_edition_label_and_case_reuse_core_parser(tools, edition):
+    variants, status = _select_variants(tools.catalog["group:121231"],
+                                        {"edition": "special edition"})
+    result = tools.select_sku("group:121231", {"edition": edition})
+    assert status == {"edition": "match"}
+    assert result["checks"] == status
+    assert result["sku"] == variants[0].sku
+
+
+@pytest.mark.parametrize("constraints", [
+    {"os": "MartianOS"}, {"os": ["Windows", "MartianOS"]}, {"edition": "SE"},
+])
+def test_unrecognized_os_or_edition_remains_unknown(tools, constraints):
+    result = tools.select_sku("group:121231", constraints)
+    assert result["checks"] == {key: "unknown" for key in constraints}
+    assert result["sku"] is not None
+
+
+@pytest.mark.parametrize("filters", [None, {"vendors_exclude": ["Kaspersky"]}])
+def test_real_size_synthetic_catalogue_bounds_serialization(products, filters, monkeypatch):
+    # Explicitly synthetic scale control: fixture x36, 12,528 unique groups.
+    # This is a regression guard, not a production-feed latency measurement.
+    large = [replace(p, product_key=f"{p.product_key}:synthetic:{i}")
+             for i in range(36) for p in products]
+    assert len(large) >= 12000
+    tools = CatalogTools(large)
+    limits = []
+
+    def bounded_search(*args, **kwargs):
+        limits.append(kwargs["limit"])
+        return search(*args, **kwargs)
+
+    monkeypatch.setattr("search.agent.tools.search", bounded_search)
+    started = perf_counter()
+    cards = tools.search_catalog("антивирус", filters, limit=20)
+    elapsed = perf_counter() - started
+    assert len(cards) == 20
+    assert limits[0] == (40 if filters else 20)
+    assert sum(limits) < len(large) // 10
+    assert elapsed < 4
+    if filters:
+        assert all(not tools.vendor_matches(c["vendor"], "Kaspersky") for c in cards)
+
+
+def test_filtered_retrieval_expands_only_as_needed(tools, monkeypatch):
+    limits = []
+
+    def bounded_search(*args, **kwargs):
+        limits.append(kwargs["limit"])
+        return search(*args, **kwargs)
+
+    monkeypatch.setattr("search.agent.tools.search", bounded_search)
+    cards = tools.search_catalog("антивирус", {"vendors_include": ["Dr.Web"]}, limit=3)
+    expected = [c for c in search("антивирус", tools.products, limit=len(tools.products))["results"]
+                if tools.vendor_matches(c["vendor"], "Dr.Web")][:3]
+    assert [c["product_key"] for c in cards] == [c["product_key"] for c in expected]
+    assert limits[0] == 6
+    assert all(b == min(len(tools.products), a * 2)
+               for a, b in zip(limits, limits[1:], strict=False))

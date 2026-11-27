@@ -17,7 +17,7 @@ from search.models import Product
 from search.normalize import normalize
 from search.rank import _select_variants, search
 from search.recommend import recommend
-from search.understand import _resolve, _vendor_key
+from search.understand import _constraints, _resolve, _vendor_key
 
 _KINDS = {"софт": "software", "электроника": "hardware", "услуга": "service"}
 
@@ -109,7 +109,11 @@ def _traced(method):
         finally:
             self.calls.append(ToolCall(
                 method.__name__, snapshot,
-                len(result) if isinstance(result, list) else int(bool(result)),
+                len(result) if isinstance(result, list) else int(
+                    bool(result) and (
+                        method.__name__ != "select_sku" or result.get("sku") is not None
+                    )
+                ),
                 (perf_counter() - started) * 1000,
             ))
 
@@ -160,18 +164,17 @@ class CatalogTools:
         filters = filters or {}
         if limit <= 0:
             return []
-        # Retrieve before filtering so excluded vendors cannot hide eligible
-        # products below the requested result count.
-        cards = search(query, self.products, self.index_dir, self.knowledge_dir,
-                       limit=len(self.products))["results"]
-        results = []
-        for card in cards:
-            product = self.catalog[card["product_key"]]
+        eligible = set()
+        vendor_allowed = {}
+        for product in self.products:
             include = filters.get("vendors_include", [])
             exclude = filters.get("vendors_exclude", [])
-            if include and not any(self.vendor_matches(product.vendor, v) for v in include):
-                continue
-            if any(self.vendor_matches(product.vendor, v) for v in exclude):
+            if product.vendor not in vendor_allowed:
+                vendor_allowed[product.vendor] = (
+                    (not include or any(self.vendor_matches(product.vendor, v) for v in include))
+                    and not any(self.vendor_matches(product.vendor, v) for v in exclude)
+                )
+            if not vendor_allowed[product.vendor]:
                 continue
             if filters.get("kind") and _KINDS.get(product.product_type) != filters["kind"]:
                 continue
@@ -180,10 +183,21 @@ class CatalogTools:
                 *product.category_ids, *product.category_path,
             )):
                 continue
-            results.append(self._item(card))
-            if len(results) == limit:
-                break
-        return results
+            eligible.add(product.product_key)
+        wanted = min(limit, len(eligible))
+        if not wanted:
+            return []
+        # Rank still sees the complete catalogue and filters apply to its output.
+        # Only serialize a bounded prefix, growing it if filters consume that
+        # prefix. In particular, an unfiltered call asks for exactly limit cards.
+        count = min(len(self.products), max(4, limit * (2 if filters else 1)))
+        while True:
+            cards = search(query, self.products, self.index_dir, self.knowledge_dir,
+                           limit=count)["results"]
+            selected = [c for c in cards if c["product_key"] in eligible]
+            if len(selected) >= wanted or len(cards) < count or count >= len(self.products):
+                return [self._item(c) for c in selected[:limit]]
+            count = min(len(self.products), count * 2)
 
     @_traced
     def get_product(self, product_key):
@@ -209,7 +223,8 @@ class CatalogTools:
         [product]) supplies the real identity card; _select_variants is the exact
         path search uses. Apply structured requirements there without translating
         them to free text and reparsing (which could lose edition or unknown keys).
-        TaskRecord's scalar os maps to rank's list. Budget annotates the chosen
+        Free-text OS and edition values use understand's own constraint parser;
+        unsupported values stay unknown. Budget annotates the chosen
         SKU, never substituting another currency or another SKU's price.
         """
         requested = {k: v for k, v in constraints.items() if v is not None}
@@ -220,8 +235,26 @@ class CatalogTools:
             card = search(product.name, [product], knowledge_dir=self.knowledge_dir)["results"][0]
             candidate = Product.from_dict({**product.to_dict(), "variants": card["variants"]})
             core = {k: v for k, v in requested.items() if k != "budget_rub"}
-            if isinstance(core.get("os"), str):
-                core["os"] = [core["os"]]
+            if "os" in core:
+                values = core.pop("os")
+                values = [values] if isinstance(values, str) else values
+                parsed = [_constraints(normalize(v)).get("os") for v in values]
+                if parsed and all(parsed):
+                    core["os"] = list(dict.fromkeys(os for group in parsed for os in group))
+            if "edition" in core:
+                value = normalize(core.pop("edition"))
+                edition = _constraints(value).get("edition")
+                # A structured edition can be a label without its syntax word.
+                # Only complete catalogue edition labels justify that expansion;
+                # an unfamiliar abbreviation such as SE remains unknown.
+                if edition is None:
+                    proposed = _constraints(value + " edition").get("edition")
+                    known = {_constraints(normalize(p.name)).get("edition")
+                             for p in [product, *product.variants]}
+                    if proposed in known:
+                        edition = proposed
+                if edition is not None:
+                    core["edition"] = edition
             variants, status = _select_variants(candidate, core)
             checks.update(status)
             selected = variants[0] if variants else None

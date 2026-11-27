@@ -88,5 +88,67 @@ The tests specify every field and independently locate expected phrase spans,
 including repeats, negative-only input, reordered clauses, disjunction, conflicting
 clauses, quoted identities, unknown input, and unchanged Unicode source strings.
 These tests do not claim downstream SKU/API/FTS or full-catalogue verification.
-The required project-wide `bash scripts/check.sh` remains subject to the lead's
-actual-runner serial admission and the T-1355 verification gate.
+
+## Author verification on merged main
+
+On 2026-11-27, the unchanged A3 repair
+`bf3ad7158d4673e44efe7824f2f9e4f6e79f1933` was recovered and main
+`b48db3049e34558dcd76aeeca7901a9d6ebcee9e` merged normally into frozen check
+HEAD `893a16d07d0948cfc83ae4c05f1c52d4f037fc85`. Only this helper, its tests
+and this document differ from that main. Whole owned diff reviewed; no shared
+wiring, install, source/test change or repeated focused run was needed.
+
+Author-only admission in task instructions and lead messages 4721/4727 followed
+T-1414 terminal and process cleanup. Actual host was R1002,
+`10.211.59.139-vpn.dhcp.yndx.net`, cwd task attempt `T-1375-e2-a3`, existing
+Python 3.14.7. A complete numeric host preflight at 03:25:06.401798Z found
+739 PIDs, no heavy job, and PID-deduplicated runner-root 27403 RSS
+634,683,392 B; the guard's immediate preflight measured 716,193,792 B.
+
+One unfiltered `bash scripts/check.sh` passed **Ruff and all 5,337 tests**,
+exit 0, with one existing Starlette TestClient deprecation warning. Pytest took
+593.62 s; guarded wall time was 607.292451 s, from 03:25:15.765006Z to
+03:35:23.058017Z. The full run included all 68 public-helper cases:
+
+- A1: RU/EN mixed/inverse/reordered clauses, negative-only exclusions and
+  independently specified original Unicode offsets passed.
+- A2: disjunction, contradictions, simple positives, unknown input, unchanged
+  caller text and independent mutable results passed.
+- A3: both formal coordinated-filler regressions, novel RU/EN and shared-noun
+  forms, and punctuation/contrast/unrelated-word/opaque-quote controls passed.
+
+The exact 4,842-byte guard from the appendix in
+`docs/evidence-verifier-peak-memory.md` was recovered with SHA-256
+`2485ada3ab865a9f6803cf28e75bb925b8b1cfe1b90ed6ecc906fd07fad80ded`.
+Its 7e9 B job / 8e9 B runner-union thresholds did not fire. **Sampled** RSS
+maxima were 5,639,340,032 B job and 6,283,526,144 B runner union.
+Configured polling was 0.5 s, with 1,105 snapshots. Actual gaps in seconds:
+min 0.534263, median 0.545763, p95 0.549941, p99 0.591179, max **3.827136**.
+Exactly one exceeded 1 s, elapsed 528.336723 to 532.163860. This scheduling
+gap was reported; samples do not prove a continuous memory bound. No retry ran.
+
+All 1,637 tracked file hashes and HEAD matched before/after. Independent complete
+numeric host process readback found all 182 observed job PIDs, descendants,
+job PGID 19851 and guard PID/PGID 19841 absent (183 PIDs including the guard).
+Both guard cleanup and independent cleanup recorded an empty remaining set.
+
+Retained evidence under ignored `data/license-polarity-check/canonical/`:
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| check.log | 16959 | `89e60b8c0343aca407e8ffa6cec0aff54f12d6b2898744238c8d622fe8be9e12` |
+| memory.jsonl | 264726 | `67b22cc730c6a13eb4e8e0530a26291fd1a64cb9e58c8b58c148a7c79cdeaaa1` |
+| result.json | 28820 | `359332b81e0fc28c6131eadc5259b4e06056104014048141300af2c11172d5f4` |
+| frozen-before.json / frozen-after.json | 204834 each | `12e3ac6785aee269c96961cfe429a076b11b3e991f7bfde99234cbf18910acc5` |
+| preflight.json | 1560 | `a50db02f8ff387541f694a07956c6411340449e1fd09a296e4ace753c02007d9` |
+| cleanup.json | 2116 | `da01db078b20491217e54d628fa0ab4d4cf79b06c75a419e067903ae093ddc40` |
+| cleanup-final.json | 2174 | `43be75d35da55a18ef7a458989f586dc18c815ba34e43b1f6414e391ed8a74be` |
+
+Frozen source SHA-256 is
+`e75935b20094ea50c88d99e6965c2d3bdfa1978ddd7ae4902055aaf4ab4119d8`;
+test SHA-256 is
+`d044ea3e96324ec327292000a1157d1550e7c9d0207f4b1c97e4d88db4d885c3`.
+This final update changes documentation only. Native publication remains blocked
+by the task's independent review and new runner-placement gates; no submission,
+native validation or push was triggered. T-1357 still owns selected-SKU,
+memory/FTS/API and 466-DEV integration; helper verification does not establish it.

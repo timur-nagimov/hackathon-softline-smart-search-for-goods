@@ -1,0 +1,4 @@
+usage: python -m search.agent.business [-h] --events EVENTS [--index INDEX]
+                                       [--knowledge KNOWLEDGE] [--out OUT]
+python -m search.agent.business: error: Events file missing: docs/qa/2026-11-27-1025/no-such-events.jsonl. Produce a JSONL log with search.events.build_event and append_event from search responses; label synthetic records context.source='fixture' or 'mock'.
+exit=2 seconds=1

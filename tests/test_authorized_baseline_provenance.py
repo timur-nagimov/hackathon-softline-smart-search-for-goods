@@ -211,19 +211,23 @@ def assert_unavailable(root, record):
     assert WebsiteBaseline([root], []).observation(QUERY)[0] is None
 
 
+@pytest.mark.parametrize("http_status", [200, 429])
 @pytest.mark.parametrize("authorization", BAD_AUTHORIZATIONS)
-def test_a2_malformed_authorization_rejects_import_and_all_replay(tmp_path, authorization):
+def test_a2_malformed_authorization_rejects_import_and_all_replay(
+    tmp_path, authorization, http_status
+):
     with pytest.raises(ValueError):
-        imported(tmp_path, changes={"authorization": authorization})
+        imported(tmp_path, changes={"authorization": authorization, "http_status": http_status})
     assert not (tmp_path / "cache").exists()
-    root, record = imported(tmp_path)
+    root, record = imported(tmp_path, changes={"http_status": http_status})
     record["authorization"] = authorization
     assert_unavailable(root, record)
 
 
+@pytest.mark.parametrize("http_status", [200, 403])
 @pytest.mark.parametrize("field", ["authorization", "collector", "robots", "http_status"])
-def test_a2_missing_new_mode_metadata_is_unavailable(tmp_path, field):
-    root, record = imported(tmp_path)
+def test_a2_missing_new_mode_metadata_is_unavailable(tmp_path, field, http_status):
+    root, record = imported(tmp_path, changes={"http_status": http_status})
     del record[field]
     assert_unavailable(root, record)
 
@@ -283,6 +287,75 @@ def test_a2_authorized_raw_read_failure_is_generic_and_recovers(tmp_path, monkey
         assert client.get("/search", params=params).json() == valid
     assert baseline.observation(QUERY)[1]["status"] == "ok"
     assert (target.read_bytes(), raw.read_bytes()) == before
+
+
+@pytest.mark.parametrize("http_status", [100, 199, 201, 204, 301, 304, 399, 400, 499, 500, 599])
+def test_a2_only_http_200_can_authorize_an_observation(tmp_path, http_status):
+    root, record = imported(tmp_path, changes={"http_status": http_status})
+    assert record["status"] == f"unavailable_http_{http_status}"
+    assert record["results"] == [] and replay(root) == record
+    # Even an alleged successful empty ranking is not available under a non-200 status.
+    record["status"] = "ok"
+    assert_unavailable(root, record)
+
+
+@pytest.mark.parametrize("http_status", [None, True, False, 200.0, 403.0, "429", -1, 0, 99,
+                                        600, 1000, [], {}])
+def test_a2_malformed_http_statuses_are_rejected_on_import_and_unavailable_replay(
+    tmp_path, http_status
+):
+    with pytest.raises(ValueError):
+        imported(tmp_path, changes={"http_status": http_status})
+    assert not (tmp_path / "cache").exists()
+    root, record = imported(tmp_path, changes={"http_status": 429})
+    record["http_status"] = http_status
+    assert_unavailable(root, record)
+
+
+@pytest.mark.parametrize("status,results", [
+    ("ok", []),
+    ("ok", [{**ROWS[0], "product_key": "group:1371"}]),
+    ("unavailable_http_403", [{**ROWS[0], "product_key": "group:1371"}]),
+])
+def test_a2_failed_records_cannot_be_promoted_to_empty_or_nonempty_rankings(
+    tmp_path, status, results
+):
+    root, record = imported(tmp_path, changes={"http_status": 403})
+    record.update(status=status, results=results)
+    assert_unavailable(root, record)
+    with TestClient(create_app(products=[], baseline_dir=root)) as client:
+        response = client.get("/search", params={"q": QUERY, "mode": "site"})
+    assert response.status_code == 200
+    assert response.json()["baseline"]["status"] == "unavailable_provenance"
+    assert response.json()["baseline"]["reason"] == "Недостоверный снимок"
+    assert response.json()["results"] == response.json()["recommendations"] == []
+
+
+@pytest.mark.parametrize("damage", ["raw_bytes", "query", "url", "authorization", "raw_metadata"])
+def test_a2_failed_record_tampering_is_generic_in_public_responses(tmp_path, damage):
+    root, record = imported(tmp_path, changes={"http_status": 429})
+    target = cache_path(root, QUERY, DATE[:10])
+    private = "synthetic-private-collector-token"
+    if damage == "raw_bytes":
+        (target.parent / record["raw_path"]).write_bytes(HTML + private.encode())
+    elif damage == "query":
+        record["query"] = private
+    elif damage == "url":
+        record["source_url"] = source_url(private)
+    elif damage == "authorization":
+        record["authorization"] = {**AUTHORIZATION, "scope": private}
+    else:
+        del record["raw_path"], record["sha256"]
+    assert_unavailable(root, record)
+    with TestClient(create_app(products=[], baseline_dir=root)) as client:
+        response = client.get("/search", params={"q": QUERY, "mode": "site"})
+    assert response.status_code == 200
+    assert response.json()["baseline"]["status"] == "unavailable_provenance"
+    assert response.json()["baseline"]["reason"] == "Недостоверный снимок"
+    assert all(response.json()["baseline"][field] is None
+               for field in ("source", "date", "original_status"))
+    assert response.json()["results"] == response.json()["recommendations"] == []
+    assert private not in response.text
 
 
 @pytest.mark.parametrize("field,value", [

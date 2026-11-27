@@ -7,7 +7,8 @@ Default `automated` observations still require HTTP 200 and `robots.allowed=true
 
 An `automated_authorized` observation requires:
 
-- HTTP status 200 and a nonblank string identifying the actual automated collector;
+- an integer HTTP status in 100–599 (booleans, floats and strings are refused) and
+  a nonblank string identifying the actual automated collector;
 - a `robots` object with the actual boolean `allowed` decision;
 - `authorization` with `kind="user_instruction"`, nonblank string `reference` and
   `authorized_by`, and exact `scope="https://store.softline.ru/search/"`;
@@ -46,6 +47,27 @@ record = import_authorized(
 This example describes metadata for a retained capture; it does not acquire the file.
 Use its real date, collector, HTTP status and robots evidence. An unrecognized page or
 challenge remains explicitly unavailable under the shared result parser.
+
+For an original non-200 response, pass its actual status, for example `http_status=403`
+or `http_status=429`, to the same API. It stores `status="unavailable_http_403"` or
+`"unavailable_http_429"` and `results=[]`, retaining the original body bytes/hash,
+query, URL, date, collector, robots decision and person instruction. All non-200
+statuses in the accepted range follow this rule, including redirects and server
+failures. The importer never parses these bodies into results, even if they contain
+product links or an explicit empty-result marker. HTTP 200 retains the existing
+parser behavior: recognized results and genuine empty pages are observations;
+captcha and unrecognized pages are unavailable.
+
+Authorized unavailable records require the same structured authorization and retained
+original/hash as authorized successful observations during cache/API validation.
+They cannot be promoted to successful rankings, including empty rankings, while
+their HTTP status remains non-200. `WebsiteBaseline` returns no observation for
+unavailable records, so evaluation cannot count their names or rankings. Its existing
+unavailable path may retain a damaged record's unavailable classification; malformed
+records still cannot become observations. Cache/API validation rejects malformed
+metadata and tampered query, URL or bytes with the existing generic public error.
+Validation is structural and hash based; it does not authenticate metadata against
+an independent capture authority.
 
 HTML input is copied byte for byte, without decoding or reserialization. `sha256` hashes
 those exact HTTP body bytes. The authorized importer rejects `.json` transcriptions;

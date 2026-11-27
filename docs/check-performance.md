@@ -604,6 +604,12 @@ under heavy load, which is still the dominant factor. The remaining costs listed
 above are the next candidates. The largest are the per-lifespan full GC collection
 in `settle_long_lived` and the 2.7 MB fixture responses, both in `src/`.
 
+The accepted hub bound was amended to **480 s**. Submission S-1608, head
+`7146fd89`, passed the hub check in **451 s**, as confirmed by review T-1667
+(agflow #6641). The hub load was not recorded. This submitted-head result is
+separate from the revision- and load-labelled local measurements above; it does
+not establish a controlled wall-time improvement or a 400 s heavy-load bound.
+
 ### Before: 40 slowest test phases (run 1, main files)
 
 ```text

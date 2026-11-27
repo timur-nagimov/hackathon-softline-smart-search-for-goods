@@ -68,3 +68,55 @@ Run the focused synthetic controls with
 owned Python paths with the existing ruff binary. The controls cover the required
 Astra/SCAD cases, a separate Veeam family, exact precedence, unknown qualifiers,
 versions/years, malformed input, raw offsets, aliases, ordering and mutation.
+
+## Author validation, 2026-11-27
+
+The single admitted unfiltered `bash scripts/check.sh` passed on actual R1002
+(`10.211.59.139-vpn.dhcp.yndx.net`, Python 3.14.7, ruff 0.17.6): Ruff passed and
+**5,317 tests passed**, with one Starlette/httpx deprecation warning, in 600.34 s.
+This includes all 48 helper controls: A1 covers supplied Special Edition, longer
+SCAD transliteration, the Veeam family and exact priority; A2 covers unsupported
+qualifiers, years, versions, excess edits, raw offsets, provenance, ordering and
+mutation isolation. The earlier focused 48-test/ruff results were preserved
+without a separate repeat. Shared integration remains T-1235/T-1243 work.
+
+The frozen commit was `ef12db53b19e3958354ae909d40cda6a5cca24d5`, a normal merge
+of authoritative main `b48db3049e34558dcd76aeeca7901a9d6ebcee9e`. All 1,637
+tracked file hashes and HEAD matched before and after. Source and test SHA-256
+remained `71c379f442aa46c5db02561e26ffdf06351af04f323c1763b259b7267f1e4931`
+and `4cbb061224471ae9e5ebee9bf45471a99e03f2f102857a5c9e2dce352f44922d`;
+the pre-evidence document was
+`29ba7c94dc5812e4b72aff8cd2564642e0d5190c819ec4aeec0dbf0882546400`.
+
+The exact 4,842-byte committed guard had SHA-256
+`2485ada3ab865a9f6803cf28e75bb925b8b1cfe1b90ed6ecc906fd07fad80ded`,
+7,000,000,000-byte job and 8,000,000,000-byte runner-union thresholds. Own complete
+host numeric PID-deduplicated preflight at 05:05:16.009213 UTC found no heavy
+jobs and 558,874,624 bytes of runner-tree RSS; guard preflight at
+05:05:30.376312 UTC found no heavy jobs and 640,679,936 bytes. The guard exited
+0 without a stop, from 05:05:30.376745 to 05:15:43.313656 UTC, wall 612.935881 s.
+
+Configured polling was 0.5 s. There were 1,112 snapshots and 1,111 actual gaps:
+minimum 0.536891 s, median 0.547377 s, nearest-rank p95 0.555410 s, p99 0.591641 s,
+maximum 4.194664 s. Exactly one gap exceeded 1 s. Sampled RSS maxima were
+5,539,020,800 bytes for the job and 5,969,526,784 bytes for the PID-deduplicated
+runner union. These samples establish neither continuous RSS bounds nor a
+performance improvement. The late sample is retained; the check was not rerun.
+
+After terminal completion, an independent complete host numeric snapshot at
+05:15:46.469624 UTC found none of all 174 observed job PIDs, their descendants,
+job PGID 46899, guard PID/PGID 46893 remaining. Raw guard output, all gap samples,
+freeze manifests and the independent snapshot remain in ignored
+`data/identity-candidates-check/author-a1515/`. Key SHA-256 digests:
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `canonical/check.log` | `46e98e216b62356a430c7aaf94727a150b40d66b688ca83a2afbb1a516a98008` |
+| `canonical/result.json` | `ed6eceffdcc4efb16e7337cbd598eebb429417f467223fee28d9dba2ae09be4e` |
+| `canonical/memory.jsonl` | `d480754281a55f3a645ad124f7b7df9f978d39624acb0e47015e7bae332f588e` |
+| Both frozen manifests | `a7f52723af51e60e6ed59254beb463863c9dcd2ceaf92f58999be197479eaacf` |
+| `independent-cleanup.json` | `9b76c8010ccd026b50882821771cc15639aa869b8ebf6b4a4d7faff12f63c224` |
+
+Author validation is complete. Publication remains held for actual Claude
+T-1429/account review, this task's runtime-verified other-vendor review and new
+native placement. No submission, native push or main check was triggered.

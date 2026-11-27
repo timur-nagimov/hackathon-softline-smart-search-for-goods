@@ -83,3 +83,21 @@ treats some equivalent suffix forms as unavailable product identities, e.g.
 `AnyDesk Additional Concurrent connection`. This existing identity-parser issue
 was reported to the lead; this task does not bypass its identity guard.
 No full-feed quality, performance or current live-price claim is made here.
+
+## Full-check contract conflict
+
+On the branch containing merged main `98b5b25`, unfiltered
+`bash scripts/check.sh` passed Ruff and finished with **9229 passed, 2 failed,
+3 warnings in 560.15 s**. Both failures are the rank/API parametrizations of
+`tests/test_price_availability_priority_audit.py::test_genuine_csp_version_and_alternative_assembly`.
+Its line 195 requires plain `AnyDesk` to have price **24586**, the additional-device
+offer's source price. The corrected base SKU has source price **37358**. The CSP
+assertions earlier in that test passed. No other test failed.
+
+Keeping the old AnyDesk price while selecting the base SKU would violate the
+task's exact source-price/URL requirement and SPEC F3/AC-18. Keeping the add-on
+would violate A1. The existing audit test is outside this task's owned paths and
+was preserved unchanged. The task instructions require declaring impossible when
+an existing test contradicts SPEC, rather than weakening/skipping/deleting it.
+The lead must arrange a separate correction of that stale audit oracle before
+this implementation can obtain a green full check and be submitted.

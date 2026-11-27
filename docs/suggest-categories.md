@@ -27,8 +27,10 @@ file or index is loaded per keystroke.
 Leaf completion uses the existing prefix, keyboard-layout, transliteration and
 bounded typo matching operations over a separate cached vocabulary. Matching
 leaves appear first, deduplicated by category ID, followed by existing category
-suggestions, within the requested limit. This vocabulary does not participate
-in product/query matching or alter semantic scoping. Catalogue snapshots share
+suggestions, within the requested limit. When existing product/alias matching
+finds no entries, a category match also supplies its actual member products and
+category-name query completion. Existing product/query matches retain their
+order and scope. Catalogue snapshots share
 the existing cache lifecycle; call `clear_cache()` after in-place edits.
 
 Verify with:

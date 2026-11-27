@@ -26,7 +26,7 @@ def client(catalogue, tmp_path_factory):
         yield client
 
 
-@pytest.mark.parametrize("query", ["Принтеры и МФ", "Ghbynths", "Принтреы", "П"])
+@pytest.mark.parametrize("query", ["Принтеры и МФ", "Принтеры и МФУ", "Ghbynths", "Принтреы", "П"])
 def test_a1_printers_http_prefix_layout_typo_and_first_letter(client, catalogue, query):
     response = client.get("/suggest", params={"q": query})
     assert response.status_code == 200
@@ -38,6 +38,13 @@ def test_a1_printers_http_prefix_layout_typo_and_first_letter(client, catalogue,
     assert {"category_id": "93995", "name": "Принтеры и МФУ", "count": len(expected)} in (
         response.json()["categories"]
     )
+
+
+@pytest.mark.parametrize("query", ["Принтеры и МФ", "Принтеры и МФУ", "Ghbynths", "Принтреы"])
+def test_a1_category_only_match_also_supplies_products(client, catalogue, query):
+    expected = {p.product_key for p in catalogue if "93995" in p.category_ids}
+    result = client.get("/suggest", params={"q": query}).json()
+    assert any(p["product_key"] in expected for p in result["products"])
 
 
 @pytest.mark.parametrize(

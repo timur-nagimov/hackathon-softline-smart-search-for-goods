@@ -208,20 +208,28 @@ def _resolved_entries(query, resolved, vocab):
     return entries
 
 
-def _leaf_categories(query, vocab):
+def _leaf_categories(query, vocab, *, with_mechanism=False):
     text = compact(query)
     terms = vocab.prefix(text, vocab.leaf_terms)
+    mechanism = "exact"
     if not terms:
         for direction in ("ru_to_en", "en_to_ru"):
             terms = vocab.prefix(compact(correct_layout(query, direction)), vocab.leaf_terms)
             if terms:
+                mechanism = "layout"
                 break
     if not terms:
         transformed = compact(transliterate(query))
         terms = vocab.prefix(transformed, vocab.leaf_terms) if transformed != text else []
+        if terms:
+            mechanism = "translit"
     if not terms:
         terms = vocab.fuzzy(text, vocab.leaf_terms)
-    return [category for term in terms for category in vocab.leaves[term]]
+        mechanism = "typo"
+    return [
+        {**category, **({"mechanism": mechanism} if with_mechanism else {})}
+        for term in terms for category in vocab.leaves[term]
+    ]
 
 
 def _vocabulary(products, knowledge_dir):
@@ -277,6 +285,22 @@ def suggest(
         correction = "translit" if terms else None
     entries = [entry for term in terms for entry in vocab.entries[term]]
     constraints = _constraints(normalize(query))
+    if not entries:
+        # A literal category completion can supply its catalogue members when
+        # the existing product/alias matcher has no suggestions of its own.
+        entries = [
+            {
+                "query": category["name"],
+                "keys": sorted(vocab.category_members[category["category_id"]]),
+                "mechanism": category["mechanism"],
+                "priority": 0,
+                "sources": [],
+                "category": {**category, "target": category["category_id"]},
+            }
+            for category in _leaf_categories(query, vocab, with_mechanism=True)
+        ]
+        if entries:
+            correction = None
     if not entries:
         resolved = vocab.resolve(query, knowledge_dir)
         if resolved.constraints.get("unavailable_identity"):

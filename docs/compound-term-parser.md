@@ -141,3 +141,13 @@ The helper and tests are unchanged; this attempt updated only this document.
 The whole three-file diff was reviewed before submission. A1 is covered by exact
 arithmetic and original-offset tests; A2 by bounded rejection, unchanged-input
 and single/nonterm deferral tests. Product integration remains T-1350's task.
+
+Submission S-1338 was refused because the hub's R-1002 check exceeded its
+600-second timeout, reaching approximately 76% without reporting a test failure.
+The local complete pass above took 660.99 seconds. The helper is referenced only
+by its own 82 tests, which took 0.04 seconds in the focused run; it is not yet
+wired into the other application paths. Current main remains `b48db30`.
+Lead message #5525 assigns shared check performance to T-1443 and directs tasks
+with this timeout-only rejection to wait for that fix without retrying or editing
+the check or other tests. Next: after T-1443 merges and the lead unblocks T-1374,
+merge current main and submit again, following the updated task instructions.

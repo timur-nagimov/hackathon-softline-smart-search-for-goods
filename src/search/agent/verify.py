@@ -13,7 +13,7 @@ from search.agent.tools import vendor_matches
 from search.feed import normalize_vendor
 from search.normalize import lemmas, normalize
 from search.platform_evidence import platform_status
-from search.understand import _constraints
+from search.understand import _constraints, understand
 
 _LABELS = {
     "edition": "редакция",
@@ -454,6 +454,31 @@ def _exact(record: TaskRecord, item: dict) -> bool:
     return item.get("section") == "Точное совпадение" or _contains(title, normalize(record.query))
 
 
+def _category_kind(record: TaskRecord) -> tuple[str | None, bool]:
+    """Corroborate a binary kind with sourced category rules, not the LLM alone.
+
+    A service task can be solved by a software subscription. Unknown categories
+    (including tokens filed as software in the feed) prove no kind conflict.
+    Use the primary category only: 'сервер для офиса' asks for server hardware.
+    """
+    if record.intent not in {"category", "task"} or record.kind not in {"software", "hardware"}:
+        return None, False
+    for text in (record.category, record.query):
+        if not text:
+            continue
+        entities = understand(text, []).entities
+        if not entities or entities[0].get("kind") != "category":
+            continue
+        category = entities[0]
+        kind = {"софт": "software", "электроника": "hardware"}.get(category.get("product_type"))
+        # A contradictory sourced category is grounds to distrust the parsed
+        # kind, never permission to veto the catalogue's own classification.
+        if kind != record.kind:
+            return None, False
+        return kind, category.get("semantic_category") == "office-suites"
+    return None, False
+
+
 def _judge(record: TaskRecord, items: list[dict], provider: Provider) -> dict[str, str]:
     """Accept only a complete, unambiguous batch; malformed answers change nothing."""
     try:
@@ -517,6 +542,7 @@ def verify(
     if max_cards < 0 or max_exact < 0:
         raise ValueError("max_cards and max_exact must be nonnegative")
     remaining, rejected, families, keys = [], [], set(), set()
+    required_kind, office = _category_kind(record)
     evaluated = [(item, _checks(record, item)) for item in candidates]
     if record.constraints.os:
         # Prefer a proven configuration before family deduplication as well as
@@ -552,14 +578,14 @@ def verify(
             reason = "Дополнение, поддержка или продление вместо базовой лицензии."
         if (
             code is None
-            and record.intent in {"category", "task"}
-            and record.kind in {"software", "hardware", "service"}
-            and item.get("kind") in {"software", "hardware", "service"}
-            and item["kind"] != record.kind
+            and required_kind is not None
+            and item.get("kind") in {"software", "hardware"}
+            and item["kind"] != required_kind
+            and (office or item.get("role_hint") != "upsell")
         ):
-            # A category/task asks for this kind even when retrieval labels a
-            # candidate as an analog or upsell. Named-product cross-sell may
-            # legitimately mix hardware and software; unknown kinds prove no conflict.
+            # Hardware is not an office-suite alternative, even under an upsell
+            # label. Other categories can have genuine cross-kind complements
+            # (server hardware plus backup/OS software).
             code = "irrelevant"
             reason = "Тип товара не соответствует типу, указанному в задаче."
         if code is None and item.get("relevant") is False:

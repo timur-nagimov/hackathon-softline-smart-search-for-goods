@@ -15,7 +15,7 @@ from fastapi.responses import FileResponse, HTMLResponse
 
 from search import project_path
 from search.badges import load_badges, selected_feed_badges
-from search.baseline_cache import validate_cached_record
+from search.baseline_cache import PUBLIC_CACHE_ERROR_REASON, validate_cached_record
 from search.build import load_products
 from search.feed import parse_feed
 from search.models import Product
@@ -73,9 +73,10 @@ def _site_response(query: str, root: Path) -> dict:
             for row in record["results"]
         ]
         baseline.update(status="available", reason="Сохранённая выдача сайта")
-    except (OSError, UnicodeError, ValueError, RuntimeError) as error:
+    except (OSError, UnicodeError, ValueError, RuntimeError):
         baseline.update(
-            status="unavailable_provenance", reason=f"Недостоверный снимок: {error}"
+            status="unavailable_provenance", reason=PUBLIC_CACHE_ERROR_REASON,
+            source=None, date=None, original_status=None,
         )
     return result
 

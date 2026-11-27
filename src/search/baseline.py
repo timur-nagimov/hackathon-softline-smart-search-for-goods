@@ -13,6 +13,12 @@ from urllib.parse import parse_qs, urlsplit
 
 from lxml import etree
 
+from search.baseline_cache import (
+    PUBLIC_CACHE_ERROR_REASON,
+    validate_cached_record,
+    validate_provenance,
+)
+
 
 def sha256(path):
     digest = hashlib.sha256()
@@ -131,14 +137,13 @@ class WebsiteBaseline:
             raw = (path.parent / record["raw_path"]).resolve()
             if not raw.is_relative_to(path.parent.resolve()) or sha256(raw) != record["sha256"]:
                 return "unavailable_raw_hash"
-            if record.get("provenance") == "manual_import":
-                saved_by = record.get("saved_by")
-                if not isinstance(saved_by, str) or not saved_by.strip():
+            validate_provenance(record)
+            if record.get("provenance") == "automated_authorized":
+                if path.name != hashlib.sha256(record["query"].encode()).hexdigest() + ".json":
                     return "unavailable_provenance"
-            elif record.get("provenance") != "automated" or not (
-                record.get("http_status") == 200 and record.get("robots", {}).get("allowed") is True
-            ):
-                return "unavailable_provenance"
+                validate_cached_record(
+                    record, query=record["query"], day=path.parent.name, folder=path.parent
+                )
             if not isinstance(record["results"], list) or any(
                 not isinstance(card, dict)
                 or not isinstance(card.get("name"), str)
@@ -170,10 +175,14 @@ class WebsiteBaseline:
 
         candidates.sort(key=order)
         status, path, record = candidates[-1]
+        try:
+            cache_hash = sha256(path)
+        except (OSError, UnicodeError, RuntimeError):
+            status, cache_hash = "unavailable_provenance", None
         evidence = {
             "status": status,
             "path": str(path),
-            "cache_sha256": sha256(path),
+            "cache_sha256": cache_hash,
             "fetched_at": record.get("fetched_at"),
             "source_url": record.get("source_url"),
             "provenance": record.get("provenance"),
@@ -181,6 +190,8 @@ class WebsiteBaseline:
             "mapped": 0,
             "results": 0,
         }
+        if status == "unavailable_provenance":
+            evidence["reason"] = PUBLIC_CACHE_ERROR_REASON
         if status != "ok":
             return None, evidence
         cards = []

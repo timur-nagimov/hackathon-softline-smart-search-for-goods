@@ -1,8 +1,10 @@
-"""Private products.json decoder guarding the existing int/float money contract."""
+"""Private products.json decoder guarding source members and exact money."""
 
 import json
 from decimal import Decimal, InvalidOperation
 from math import isfinite
+
+from search.source_json import unique_object_pairs
 
 
 class _FloatToken(str):
@@ -38,14 +40,17 @@ def _restore_numbers(value):
 
 
 def _loads_products(payload: str | bytes, **decoder_options):
-    """Reject monetary decimal loss before returning any decoded product rows.
+    """Reject duplicate members and monetary loss before returning product rows.
 
     Only Product.min_price and Variant.price/oldprice are monetary evidence.
     Integers keep json's exact int decoding. Fractional/exponent tokens must equal
     Decimal(str(float(token))), the existing downstream decimal-value semantics;
     this intentionally accepts 0.1 without requiring exact binary representation.
-    Other JSON data retains normal decoding, and caller strictness hooks survive.
+    Every object, including raw metadata, must have unique decoded member names.
+    Caller strictness hooks (including the inspector's duplicate hook) survive.
+    Other JSON data retains normal decoding.
     """
+    decoder_options.setdefault("object_pairs_hook", unique_object_pairs)
     rows = json.loads(payload, parse_float=_FloatToken, **decoder_options)
     if isinstance(rows, list):
         for index, row in enumerate(rows):

@@ -67,13 +67,13 @@ def test_a1_novel_intent_only_error_has_distinct_expected_prediction_and_perfect
     assert len(articles) == 1
     assert ["Наш поиск", "task", "product", "Ошибка намерения"] in _table_rows(
         articles[0], "Ожидаемое намерение")
-    assert ["Наш поиск", "1.0000", "1.0000", "1", "измерено"] in _table_rows(
+    assert ["Наш поиск", "1.00", "1.00", "1", "измерено"] in _table_rows(
         articles[0], "Hit@1")
     assert "Цель найдена на первой позиции." in articles[0].text_content()
     assert "не доказывает причинность" in articles[0].text_content()
     for tag in ("task", "natural"):
-        assert [tag, "Наш поиск", "1.0000", "1.0000", "1", "1", "0.0000",
-                "0 / 1", "1", "0", "1.0000"] in _table_rows(doc, "Точность намерения")
+        assert [tag, "Наш поиск", "1.00", "1.00", "1", "1", "0.00",
+                "0 / 1", "1", "0", "1.00"] in _table_rows(doc, "Точность намерения")
     assert metrics == before
     assert metrics["quality_sha256"] in doc.text_content()
 
@@ -89,12 +89,12 @@ def test_a1_published_dev_task_zero_of_four_is_visible_without_changing_inputs()
     doc = _document(metrics)
     task = next(row for row in _table_rows(doc, "Точность намерения")
                 if row[:2] == ["task", "Наш поиск"])
-    assert task[6:] == ["0.0000", "0 / 4", "4", "0", "1.0000"]
+    assert task[6:] == ["0.00", "0 / 4", "4", "0", "1.00"]
     article = next(a for a in doc.xpath("//article[@class='failure']")
                    if "q-4338e0419ce90e66" in a.text_content())
     assert ["Наш поиск", "task", "product", "Ошибка намерения"] in _table_rows(
         article, "Ожидаемое намерение")
-    assert ["Наш поиск", "1.0000", "1.0000", "10", "измерено"] in _table_rows(
+    assert ["Наш поиск", "1.00", "1.00", "10", "измерено"] in _table_rows(
         article, "Hit@1")
     assert metrics == before
     assert source.read_bytes() == source_before
@@ -129,12 +129,12 @@ def test_a2_mixed_errors_missing_predictions_and_unavailable_site_have_measured_
     mixed = next(a for a in articles if "; mixed." in a.text_content())
     assert ["Наш поиск", "task", "product", "Ошибка намерения"] in _table_rows(
         mixed, "Ожидаемое намерение")
-    assert ["Наш поиск", "0.0000", "0.0000", "1", "измерено"] in _table_rows(mixed, "Hit@1")
+    assert ["Наш поиск", "0.00", "0.00", "1", "измерено"] in _table_rows(mixed, "Hit@1")
     summaries = _table_rows(doc, "Точность намерения")
     engine = next(row for row in summaries if row[:2] == ["task", "Наш поиск"])
     site = next(row for row in summaries if row[:2] == ["task", "Сайт: кэш"])
-    assert engine[6:] == ["0.3333", "1 / 3", "5", "2", "0.6000"]
-    assert site[6:] == ["Недоступно", "0 / 0", "5", "5", "0.0000"]
+    assert engine[6:] == ["0.33", "1 / 3", "5", "2", "0.60"]
+    assert site[6:] == ["Недоступно", "0 / 0", "5", "5", "0.00"]
 
 
 @pytest.mark.parametrize("intent", ["task", None])
@@ -145,8 +145,8 @@ def test_a2_correct_or_unmeasured_intents_do_not_create_errors(intent):
     assert "Измеренные разборы провалов: 0" in doc.text_content()
     engine = next(row for row in _table_rows(doc, "Точность намерения")
                   if row[:2] == ["task", "Наш поиск"])
-    expected = ["1.0000", "1 / 1", "1", "0", "1.0000"] if intent else [
-        "Недоступно", "0 / 0", "1", "1", "0.0000"]
+    expected = ["1.00", "1 / 1", "1", "0", "1.00"] if intent else [
+        "Недоступно", "0 / 0", "1", "1", "0.00"]
     assert engine[6:] == expected
 
 

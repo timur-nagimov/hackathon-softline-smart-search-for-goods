@@ -15,10 +15,10 @@ fast path and none failed.
 
 | Revision | Dev intent | Dev fields | p95 latency | Cost of the dev run |
 |---|---|---|---|---|
-| `baseline` (main c9e0537) | 20/25 = 0.80 | 138/150 = 0.92 | 2398 ms | 49.85 ₽ |
-| `r1` | 22/25 = 0.88 | 146/150 = 0.97 | 3466 ms | 60.28 ₽ |
-| `r2` (withdrawn) | 24/25 = 0.96 | 146/150 = 0.97 | 2873 ms | 61.71 ₽ |
-| `r3` (committed) | 24/25 = 0.96 | 146/150 = 0.97 | 2457 ms | 61.17 ₽ |
+| `baseline` (main c9e0537) | 20/25 = 0.80 | 139/150 = 0.93 | 2398 ms | 49.85 ₽ |
+| `r1` | 22/25 = 0.88 | 149/150 = 0.99 | 3466 ms | 60.28 ₽ |
+| `r2` (withdrawn) | 24/25 = 0.96 | 149/150 = 0.99 | 2873 ms | 61.71 ₽ |
+| `r3` (committed) | 24/25 = 0.96 | 149/150 = 0.99 | 2457 ms | 61.17 ₽ |
 
 - **Dev intent**: the parsed intent equals the row's label. Comparison rows count as
   `comparison`, both catalogue-category intents as `category`.
@@ -73,14 +73,12 @@ that no quoted example of three or more words is part of any test query.
 
 - **«офис на 10 человек на линуксе»**: labelled task, parsed as category. The model reads
   «офис» as an office suite.
-- **Three `os` misses come from the rules, not the model.** When the model leaves `os` empty,
-  `parse_task` fills it from `search.understand`:
-  - «satra linux special edition» gets Linux;
-  - «Astra Linux Special Edition 2099 чем заменить» gets Astra Linux, the product's own name;
-  - «перевести рабочие станции с Windows на российскую ОС» gets Windows, the system being
-    left.
-
-  No prompt change can fix these.
+- **Three `os` misses came from the rules, not the model** (fixed in T-1658). When the model
+  leaves `os` empty, `parse_task` fills it from `search.understand` only if the query states a
+  platform requirement («для/под/на X», not a migration «с X на»). Before, «satra linux special
+  edition» got Linux, «Astra Linux Special Edition 2099 чем заменить» got Astra Linux (the
+  product's own name) and «перевести рабочие станции с Windows на российскую ОС» got Windows
+  (the system being left).
 - **«перевести рабочие станции с Windows на российскую ОС»**: the model still excludes
   Microsoft. The label has no exclusion.
 

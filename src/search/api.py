@@ -11,7 +11,7 @@ from pathlib import Path
 from threading import Lock
 from typing import Annotated, Literal
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, HTMLResponse
 
 from search import project_path
@@ -20,6 +20,7 @@ from search.baseline_cache import PUBLIC_CACHE_ERROR_REASON, validate_cached_rec
 from search.build import load_products
 from search.context import apply_context
 from search.feed import parse_feed
+from search.heap import release_long_lived, settle_long_lived
 from search.models import Product
 from search.recommend import recommend
 
@@ -147,7 +148,7 @@ def create_app(
     @asynccontextmanager
     async def lifespan(app):
         from search.rank import search
-        from search.suggest import suggest
+        from search.suggest import clear_cache, suggest
 
         chosen = index_dir if index_dir is not None else os.environ.get("SEARCH_INDEX_DIR")
         default = project_path("data/index")
@@ -201,9 +202,20 @@ def create_app(
         except (OSError, UnicodeError, ValueError):
             app.state.context_profiles_error = True
         suggest("а", snapshot, knowledge_dir=knowledge)
-        yield
+        # The snapshot and its warmed vocabulary live until shutdown: keep them
+        # out of cyclic-GC traversal (docs/heap.md), then let them be collected.
+        settle_long_lived()
+        try:
+            yield
+        finally:
+            release_long_lived()
+            # The suggestion cache retains its snapshot; this one is discarded.
+            clear_cache()
 
     app = FastAPI(title="Умный поиск Softline", lifespan=lifespan)
+    # Endpoints reach the snapshot through request.app, never by closing over
+    # app: FastAPI caches endpoint callables module-wide, which would otherwise
+    # keep every discarded app and its catalogue alive (docs/heap.md).
 
     def asset_path(name: str) -> Path:
         target = (web / name).resolve()
@@ -212,9 +224,9 @@ def create_app(
         return target
 
     @app.get("/", response_class=HTMLResponse)
-    def landing():
+    def landing(request: Request):
         page = asset_path("index.html").read_text(encoding="utf-8")
-        label = html.escape(app.state.catalog["label"])
+        label = html.escape(request.app.state.catalog["label"])
         return page.replace("<main>", f'<main><p role="note" class="catalog-note">{label}</p>', 1)
 
     def asset(name: str):
@@ -230,35 +242,35 @@ def create_app(
 
     @app.get("/search")
     def search_endpoint(
+        request: Request,
         q: QueryText = "",
         mode: Literal["smart", "site"] = "smart",
         context: QueryText | None = None,
     ):
+        state = request.app.state
         profile = None
         if context is not None:
             if mode != "smart":
                 raise HTTPException(400, "Демонстрационный профиль доступен только в умном поиске")
-            if app.state.context_profiles_error:
+            if state.context_profiles_error:
                 raise HTTPException(503, "Демонстрационные профили недоступны: ошибка файла данных")
-            profile = app.state.context_profiles.get(context)
+            profile = state.context_profiles.get(context)
             if profile is None:
                 raise HTTPException(404, "Неизвестный демонстрационный профиль")
         if mode == "site":
             return _site_response(q, baseline)
-        response = app.state.search(
-            q, app.state.products, index_dir=app.state.index, knowledge_dir=knowledge
-        )
-        recent = app.state.query_constraints
-        with app.state.constraints_lock:
+        response = state.search(q, state.products, index_dir=state.index, knowledge_dir=knowledge)
+        recent = state.query_constraints
+        with state.constraints_lock:
             recent.pop(q, None)
             recent[q] = deepcopy(response["understanding"]["constraints"])
             if len(recent) > _RECENT_QUERY_LIMIT:
                 del recent[next(iter(recent))]
         matched = [card["product_key"] for card in response["results"] if card.get("relevant")]
         if not response.get("recommendations"):
-            response["recommendations"] = recommend(q, app.state.products, matched, knowledge)
+            response["recommendations"] = recommend(q, state.products, matched, knowledge)
         for card in response["results"]:
-            product = app.state.by_key.get(card["product_key"])
+            product = state.by_key.get(card["product_key"])
             variant = (
                 next((v for v in product.variants if v.sku == card.get("selected_sku")), None)
                 if product
@@ -266,10 +278,10 @@ def create_app(
             )
             if variant is not None and not card.get("badges"):
                 card["badges"] = load_badges(product, variant, knowledge_dir=knowledge)
-        response["catalog"] = app.state.catalog
+        response["catalog"] = state.catalog
         if profile is not None:
             try:
-                response = apply_context(response, app.state.products, profile)
+                response = apply_context(response, state.products, profile)
             except ValueError as error:
                 raise HTTPException(
                     503, "Демонстрационный профиль недоступен: некорректные синтетические данные"
@@ -278,12 +290,16 @@ def create_app(
         return response
 
     @app.get("/suggest")
-    def suggest_endpoint(q: QueryText = ""):
-        return app.state.suggest(q, app.state.products, knowledge_dir=knowledge)
+    def suggest_endpoint(request: Request, q: QueryText = ""):
+        state = request.app.state
+        return state.suggest(q, state.products, knowledge_dir=knowledge)
 
     @app.get("/variant-badges")
-    def variant_badges_endpoint(product_key: QueryText, sku: QueryText, q: QueryText | None = None):
-        product = app.state.by_key.get(product_key)
+    def variant_badges_endpoint(
+        request: Request, product_key: QueryText, sku: QueryText, q: QueryText | None = None
+    ):
+        state = request.app.state
+        product = state.by_key.get(product_key)
         variant = next((v for v in product.variants if v.sku == sku), None) if product else None
         if variant is None:
             raise HTTPException(404, "Product or SKU not found")
@@ -296,11 +312,11 @@ def create_app(
             from search.rank import _constraint_status
             from search.understand import understand
 
-            with app.state.constraints_lock:
-                constraints = app.state.query_constraints.get(q)
+            with state.constraints_lock:
+                constraints = state.query_constraints.get(q)
             if constraints is None:
                 # Direct links and evicted queries use the same interpreter as search.
-                constraints = understand(q, app.state.products, knowledge).constraints
+                constraints = understand(q, state.products, knowledge).constraints
             sku_constraints = {
                 key: value for key, value in constraints.items() if key != "unavailable_identity"
             }

@@ -1,0 +1,78 @@
+T-1155 [blocked] p8 Refresh final evaluation after reviewed search fixes · waiting on T-1436, T-1350, T-1287, T-1237, T-1205, T-1401, T-1269
+T-1156 [blocked] p8 Regenerate analytics from final measured search · waiting on T-1155
+T-1157 [blocked] p3 Synchronize final pitch and README with measured reports · waiting on T-1156, T-1458, T-1459, T-1468
+T-1205 [blocked] p7 Preserve selected currency in suggestion prices · waiting on T-1233
+T-1221 [blocked] p4 Record actual demo search events through the API · waiting on T-1291
+T-1233 [blocked] p7 Enforce query exclusions across upsell and demo presentation · waiting on T-1398, T-1244
+T-1237 [blocked] p7 Keep functional Office alternatives when requested year is absent · waiting on T-1253
+T-1244 [blocked] p2 Keep hardware configurations of one proven model out of separate top-four families · waiting on T-1515
+T-1253 [blocked] p7 Bind compatibility certificates to the actual selected source SKU · waiting on T-1233
+T-1266 [blocked] p8 Verify the final integrated search, upsell and evidence demo against current SPEC · waiting on T-1155, T-1156, T-1157, T-1253
+T-1269 [blocked] p7 Reduce remaining first-use suggestion resolution work without changing payloads · waiting on T-1436
+T-1287 [blocked] p7 Resolve exact source SKU queries to their own product and offer · waiting on T-1244, T-1357
+T-1291 [ready] p4 Label built fixture indexes with their verified catalogue scope · its owned paths overlap those of T-1603
+T-1312 [ready] p9 Reject hard-linked knowledge export destinations before writing · no runner can take it: R-1001 full; R-1002 full
+T-1333 [ready] p9 Keep empty-userinfo URLs inert in saved session exports · no runner can take it: R-1001 full; R-1002 full
+T-1350 [blocked] p7 Preserve compound year-and-month licence terms · waiting on T-1436
+T-1357 [blocked] p7 Preserve licence-type negation in SKU selection · waiting on T-1417, T-1436
+T-1397 [blocked] p7 Respect source platform exclusions in selected SKU and context claims · waiting on T-1244
+T-1398 [blocked] p2 Remap cached site identities against the API catalogue snapshot · waiting on T-1221
+T-1401 [blocked] p7 Reject non-Boolean stock evidence when loading a catalogue · waiting on T-1406
+T-1405 [ready] p9 Preserve duplicate JSON-member detection in a pure decoding hook · no runner can take it: R-1001 full; R-1002 full
+T-1406 [blocked] p7 Reject contradictory duplicate catalogue JSON members before public use · waiting on T-1405
+T-1407 [ready] p9 Interpret positive and negative source release evidence conservatively · no runner can take it: R-1001 full; R-1002 full
+T-1408 [blocked] p7 Respect source release and edition exclusions in SKU confirmations · waiting on T-1407, T-1397
+T-1414 [ready] p9 Interpret positive and negative source licence terms conservatively · no runner can take it: R-1001 full; R-1002 full
+T-1415 [blocked] p7 Respect source duration exclusions in selected SKU claims · waiting on T-1414, T-1408
+T-1417 [blocked] p7 Respect excluded seat and device counts in selected SKU claims · waiting on T-1435
+T-1434 [blocked] p7 Respect selected-SKU description contradictions in duration evidence · waiting on T-1415
+T-1435 [blocked] p8 Keep unknown constraints out of exact-match card sections · waiting on T-1434
+T-1436 [claimed] p2 Integrate the stacked understand.py identity fixes (T-1235/1432/1236/1243/1270/1436) into main · A-1798
+T-1440 [blocked] p7 Protect complete literal product names from query-negation markers · waiting on T-1436
+T-1441 [blocked] p8 Resolve full aliases deterministically without promoting unsupported evidence · waiting on T-1440
+T-1458 [ready] p1 Agent API and page: /agent with trace, 'Describe your task', profile switcher · its owned paths overlap those of T-1603
+T-1459 [ready] p1 Agent evaluation: agent vs rules on test, challenge and the B2B set, with unsuitable-in-top-4 and latency · it waits up to 13 s for its preferred vendor codex: R-1001 full; R-1002 full
+T-1462 [blocked] p2 Fix 'satra linux special edition' and 'макс патрол epp' regressions in query understanding · waiting on T-1436
+T-1468 [ready] p3 Record and replay the 15-query agent pitch through a one-shot CLI · it waits up to 13 s for its preferred vendor claude: R-1001 full; R-1002 full
+T-1505 [ready] p9 Condense event append documentation to the current behavior contract · no runner can take it: R-1001 full; R-1002 full
+T-1515 [blocked] p1 Prefer a base software SKU over add-ons on the public rules search · waiting on T-1436
+T-1527 [ready] p9 Accept harmless variants of one surrounding JSON response fence · its owned paths overlap those of T-1633
+T-1533 [ready] p8 Keep archive fixture failure diagnostics out of the tracked tree · its owned paths overlap those of T-1628
+T-1545 [blocked] p2 Tune the LLM parse prompt for intent on the B2B dev set (live, R-1001) · Required live R-1001 execution unavailable: no confirmed R-1001 placement and ~/.softline-search/yandexgpt.env absent from both attempt home and /Use…
+T-1549 [blocked] p3 Treat 'аналог/замена/вместо X' as a request for X's alternatives on the rules path · waiting on T-1436
+T-1558 [blocked] p4 Find Dr.Web and Kaspersky under common spellings and typos · waiting on T-1436
+T-1559 [blocked] p4 Keep software out of vendor-scoped hardware results ('сервер dell') · waiting on T-1244
+T-1562 [working] p8 Document the deserialization ownership contract in docs/architecture.md · A-1799
+T-1564 [blocked] p5 Measure suggest p95 on the full index with category suggestions, and fix if over 50 ms · waiting on T-1436
+T-1572 [working] p8 Tie cached site record status to its recorded HTTP status in every mode · A-1791
+T-1578 [blocked] p2 Honour the requested Windows version ('windows 10 pro' must not rank Windows 11 first) · waiting on T-1436
+T-1579 [blocked] p3 Answer 'X или Y' queries with both products · waiting on T-1436
+T-1580 [blocked] p2 Fix the rules-fallback parse intents (nonsense vs task) for 'Опишите задачу' · waiting on T-1628
+T-1581 [blocked] p3 Recognize B2B category phrases ('межсетевой экран', 'vpn') as categories · waiting on T-1436
+T-1583 [ready] p4 Replace raw internal labels in visible card and site text with Russian wording · its owned paths overlap those of T-1436
+T-1585 [working] p5 Content-manager agent proposes only identity aliases, not whole constrained queries · A-1776
+T-1586 [blocked] p3 Unify the two synthetic profile systems into one · waiting on T-1458
+T-1595 [ready] p2 Wire the committed site-capture baseline into the API's site mode · its owned paths overlap those of T-1603
+T-1596 [blocked] p6 Parse bare 'mac'/'мак' as the macOS platform constraint · waiting on T-1436
+T-1598 [blocked] p6 Add a synthetic buyer-profile selector to the main search page · waiting on T-1586
+T-1600 [blocked] p4 Keep suggestion categories tied to the matched scope and the shown products · waiting on T-1564
+T-1603 [working] p3 Stop cyclic-GC pauses over the long-lived catalogue heap · A-1763
+T-1604 [working] p7 Trim the install Node-requirement test from ~45 s serial · A-1788
+T-1612 [blocked] p7 Read site-capture provenance from the evidence instead of rebuilding it in code · waiting on T-1595
+T-1613 [blocked] p5 Business report reads the demo's own event log when no separate source is set · waiting on T-1458, T-1221
+T-1614 [working] p8 Show the selected SKU's exact ordinary price in the main web card · A-1800
+T-1615 [submitted] p6 Make analytics numbers readable and consistent without false precision · A-1786
+T-1617 [blocked] p3 Group proven same-model hardware configurations (INFERIT platforms, same-MPN laptops) into one family · waiting on T-1244
+T-1618 [blocked] p5 Show other offers of the same proven model inside the result card · waiting on T-1617
+T-1620 [ready] p3 Keep the selected category scope when a category suggestion is clicked · its owned paths overlap those of T-1603
+T-1622 [working] p1 Demo check after 234 tasks · A-1783
+T-1624 [ready] p8 Make the catalogue-load test portable and diagnosable · no runner can take it: R-1001 full; R-1002 full
+T-1625 [submitted] p3 Verifier: don't pass products with unproven platform as exact when the buyer requires an OS · A-1785
+T-1626 [blocked] p3 Raise challenge-set intent accuracy to the 0.90 target without tuning on test · waiting on T-1436, T-1581, T-1579
+T-1627 [ready] p8 Harden badge savings at extreme values and trim its doc to the contract · no runner can take it: R-1001 full; R-1002 full
+T-1628 [working] p0 Bring the full check back well under the hub's 600 s timeout · A-1787
+T-1629 [blocked] p3 Parse agent keeps the rules' explicit vendor exclusions when the LLM lists only some · waiting on T-1580
+T-1631 [blocked] p2 Build result cards only for the top candidates in rank.search · waiting on T-1436
+T-1633 [working] p1 Make two load-sensitive tests robust on loaded runners · A-1793
+T-1636 [working] p1 Review of T-1625 (S-1558): Verifier: don't pass products with unproven platform as exact when the buyer requires an OS · A-1796
+T-1637 [claimed] p1 Review of T-1615 (S-1559): Make analytics numbers readable and consistent without false precision · A-1797

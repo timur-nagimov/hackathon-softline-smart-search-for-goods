@@ -1,0 +1,32 @@
+
+$ python scripts/record_agent_demo.py --mode dry-run
+{"mode": "dry-run", "index": "data/index", "out_dir": "data/agent-demo-replay", "configured": {"SEARCH_LLM_PROVIDER": false, "SEARCH_LLM_MODEL": false, "SEARCH_LLM_URL": false, "SEARCH_LLM_API_KEY": false}, "queries": ["astra linux", "Microsoft Office для дома и бизнеса", "kaspersky small office security", "крипто про csp 5.0", "anydesk", "кибер бэкап", "сканер-вс", "мтс", "max patrol", "365", "антивирус кроме Kaspersky", "нужно защитить 10 ПК на Astra Linux", "Notion Enterprise для корпоративной базы знаний", "офис на 10 человек на линуксе", "kaspersky или dr.web для 50 пользователей"]}
+exit=0
+
+$ python scripts/record_agent_demo.py --mode replay
+В data/agent-demo-replay нет manifest.json. Нет записи для запросов: «astra linux», «Microsoft Office для дома и бизнеса», «kaspersky small office security», «крипто про csp 5.0», «anydesk», «кибер бэкап», «сканер-вс», «мтс», «max patrol», «365», «антивирус кроме Kaspersky», «нужно защитить 10 ПК на Astra Linux», «Notion Enterprise для корпоративной базы знаний», «офис на 10 человек на линуксе», «kaspersky или dr.web для 50 пользователей».
+exit=1
+
+$ python scripts/record_agent_demo.py --mode replay --out-dir docs/qa/2026-11-27-1326/no-such-replay
+В docs/qa/2026-11-27-1326/no-such-replay нет manifest.json. Нет записи для запросов: «astra linux», «Microsoft Office для дома и бизнеса», «kaspersky small office security», «крипто про csp 5.0», «anydesk», «кибер бэкап», «сканер-вс», «мтс», «max patrol», «365», «антивирус кроме Kaspersky», «нужно защитить 10 ПК на Astra Linux», «Notion Enterprise для корпоративной базы знаний», «офис на 10 человек на линуксе», «kaspersky или dr.web для 50 пользователей».
+exit=1
+
+$ python scripts/record_agent_demo.py --mode dry-run --queries <tmp>
+Список запросов пуст.
+exit=1
+
+$ python scripts/record_agent_demo.py --mode dry-run --queries <tmp>
+{"mode": "dry-run", "index": "data/index", "out_dir": "data/agent-demo-replay", "configured": {"SEARCH_LLM_PROVIDER": false, "SEARCH_LLM_MODEL": false, "SEARCH_LLM_URL": false, "SEARCH_LLM_API_KEY": false}, "queries": ["антивирус для 10 ПК на Astra"]}
+exit=0
+
+$ python scripts/record_agent_demo.py --mode dry-run --queries docs/qa/2026-11-27-1326/no-such-queries.txt
+[Errno 2] No such file or directory: 'docs/qa/2026-11-27-1326/no-such-queries.txt'
+exit=1
+
+$ python scripts/record_agent_demo.py --mode bogus
+usage: record_agent_demo.py [-h] --mode {dry-run,record,replay}
+                            [--index INDEX] [--out-dir OUT_DIR]
+                            [--queries QUERIES]
+                            [--absent-family ABSENT_FAMILY]
+record_agent_demo.py: error: argument --mode: invalid choice: 'bogus' (choose from 'dry-run', 'record', 'replay')
+exit=2

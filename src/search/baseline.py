@@ -90,12 +90,146 @@ def _name(value):
     return " ".join(value.casefold().split())
 
 
+_NAMES = {}
+_EVIDENCE = {}
+
+
+def catalogue_name_map(products):
+    """Folded product name -> product keys; built once per loaded catalogue object."""
+    cached = _NAMES.get("last")
+    if cached is not None and cached[0] is products:
+        return cached[1]
+    by_name = defaultdict(set)
+    for product in products:
+        by_name[_name(product.name)].add(product.product_key)
+    _NAMES["last"] = (products, by_name)
+    return by_name
+
+
+class _Evidence:
+    """Committed evidence parsed once per snapshot of its three JSON files."""
+
+    def __init__(self, manifest, records, probes):
+        self.manifest = manifest
+        self.records = {row["query"]: row for row in records}
+        self.sources = {row["query"]: row for row in manifest["original_responses"]}
+        self.probes = {row["query"]: row for row in probes}
+        self.folded = defaultdict(list)
+        for query in (*self.sources, *self.probes):
+            if query not in self.folded[_name(query)]:
+                self.folded[_name(query)].append(query)
+
+    def captured_query(self, query):
+        """The recorded query for an exact or case/whitespace-folded match, else None."""
+        if query in self.sources or query in self.probes:
+            return query
+        found = self.folded.get(_name(query), [])
+        return found[0] if len(found) == 1 else None
+
+
+def _evidence():
+    fixtures = project_path("tests/fixtures/genuine_site")
+    paths = (project_path("docs/evidence/site_results_manifest.json"),
+             project_path("docs/evidence/site_results.json"), fixtures / "sources.json")
+    identity = []
+    for path in paths:
+        stat = path.stat()
+        identity.append((str(path), stat.st_mtime_ns, stat.st_size))
+    identity = tuple(identity)
+    cached = _EVIDENCE.get("last")
+    if cached is None or cached[0] != identity:
+        loaded = [json.loads(path.read_text(encoding="utf-8")) for path in paths]
+        _EVIDENCE["last"] = cached = (identity, _Evidence(*loaded))
+    return cached[1], fixtures
+
+
+def committed_capture(query):
+    """Validated committed capture for ``query``, or None when none is recorded.
+
+    Returns ``{"query", "source_url", "fetched_at", "rows"}`` where ``rows`` are
+    the observed ``{"name", "url"}`` in ranking order. Any evidence that fails
+    validation raises ValueError (or another parse error); callers report it as
+    unavailable. Shared by the HTTP site mode and the evaluation baseline.
+    """
+    try:
+        evidence, fixtures = _evidence()
+    except FileNotFoundError:
+        return None  # A deployment without committed captures has no snapshot at all.
+    manifest = evidence.manifest
+    captured = evidence.captured_query(query)
+    if captured is None:
+        return None
+    query = captured
+    source = evidence.sources.get(query)
+    record = None
+    if source is not None:
+        record = evidence.records[query]
+        validate_provenance(record)
+        for field in ("source_url", "fetched_at", "sha256", "http_status"):
+            if record[field] != source[field]:
+                raise ValueError("Capture metadata disagrees with source attribution")
+        if record["authorization"] != manifest["authorization"]:
+            raise ValueError("Capture authorization disagrees with source attribution")
+        snippet = project_path(source["snippet_path"])
+    else:
+        source = evidence.probes[query]
+        # These initial probes predate the final structured imports. Their
+        # collector and explicit authorization remain in the source metadata.
+        if (source["saved_by"] != manifest["collector"]
+                or "person3210" not in source["authorization"]
+                or manifest["authorization"]["reference"] != "person:3210"):
+            raise ValueError("Probe acquisition attribution is missing")
+        validate_provenance({
+            "provenance": "automated_authorized", "http_status": source["http_status"],
+            "collector": source["saved_by"], "robots": {"allowed": False},
+            "authorization": manifest["authorization"], "status": "ok",
+        })
+        snippet = fixtures / source["snippet_path"]
+    stamp = datetime.fromisoformat(source["fetched_at"].replace("Z", "+00:00"))
+    url = urlsplit(source["source_url"])
+    if (stamp.tzinfo is None or source["http_status"] != 200
+            or url.scheme != "https" or url.netloc != "store.softline.ru"
+            or url.path != "/search/" or parse_qs(url.query).get("query") != [query]):
+        raise ValueError("Invalid source identity")
+    if not snippet.resolve().is_relative_to(fixtures.resolve()):
+        raise ValueError("Capture snippet must stay inside committed fixtures")
+    raw = snippet.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != source["snippet_sha256"]:
+        raise ValueError("Capture snippet SHA-256 mismatch")
+    rows = []
+    for anchor in html.fragments_fromstring(raw.decode("utf-8")):
+        if (not isinstance(anchor, etree._Element) or anchor.tag != "a"
+                or "b-product-item__description" not in anchor.get("class", "").split()):
+            raise ValueError("Invalid observed result anchor")
+        name = " ".join(anchor.text_content().split())
+        target = urljoin(source["source_url"], anchor.get("href", ""))
+        parsed = urlsplit(target)
+        if (not name or not anchor.get("href") or parsed.scheme != "https"
+                or parsed.netloc != "store.softline.ru"):
+            raise ValueError("Invalid observed result")
+        rows.append({"name": name, "url": target})
+    if not rows:
+        raise ValueError("Source spans do not establish an empty ranking")
+    if record is not None and (record["status"] != "ok" or rows != [
+        {"name": row["name"], "url": row["url"]} for row in record["results"]
+    ]):
+        raise ValueError("Observed rows disagree with final ranking")
+    return {"query": query, "source_url": source["source_url"],
+            "fetched_at": source["fetched_at"], "rows": rows}
+
+
+_PARSE_ERRORS = (OSError, UnicodeError, ValueError, TypeError, KeyError, StopIteration,
+                 AttributeError, RuntimeError, etree.LxmlError)
+
+
 def default_site_response(query, products):
     """Read committed source spans, without restoring caches or changing evidence.
 
     The returned shape is the API's site-mode response. Stored catalogue keys are
     deliberately ignored: only a unique exact name in ``products`` supplies a
     link/key. Source spans are attributed snippets, not full HTTP responses.
+    The lookup folds case and whitespace; ``baseline.captured_query`` names the
+    query as it was recorded.
     """
     result = {"query": query, "understanding": {}, "results": [], "recommendations": []}
     baseline = {
@@ -105,88 +239,23 @@ def default_site_response(query, products):
     }
     result["baseline"] = baseline
     try:
-        manifest = json.loads(project_path("docs/evidence/site_results_manifest.json").read_text(
-            encoding="utf-8"
-        ))
-        records = json.loads(project_path("docs/evidence/site_results.json").read_text(
-            encoding="utf-8"
-        ))
-        fixtures = project_path("tests/fixtures/genuine_site")
-        probes = json.loads((fixtures / "sources.json").read_text(encoding="utf-8"))
-        sources = manifest["original_responses"]
-        source = next((row for row in sources if row["query"] == query), None)
-        record = None
-        if source is not None:
-            record = next(row for row in records if row["query"] == query)
-            validate_provenance(record)
-            for field in ("source_url", "fetched_at", "sha256", "http_status"):
-                if record[field] != source[field]:
-                    raise ValueError("Capture metadata disagrees with source attribution")
-            if record["authorization"] != manifest["authorization"]:
-                raise ValueError("Capture authorization disagrees with source attribution")
-            snippet = project_path(source["snippet_path"])
-        else:
-            source = next((row for row in probes if row["query"] == query), None)
-            if source is None:
-                return result
-            # These initial probes predate the final structured imports. Their
-            # collector and explicit authorization remain in the source metadata.
-            if (source["saved_by"] != manifest["collector"]
-                    or "person3210" not in source["authorization"]
-                    or manifest["authorization"]["reference"] != "person:3210"):
-                raise ValueError("Probe acquisition attribution is missing")
-            validate_provenance({
-                "provenance": "automated_authorized", "http_status": source["http_status"],
-                "collector": source["saved_by"], "robots": {"allowed": False},
-                "authorization": manifest["authorization"], "status": "ok",
-            })
-            snippet = fixtures / source["snippet_path"]
-        stamp = datetime.fromisoformat(source["fetched_at"].replace("Z", "+00:00"))
-        url = urlsplit(source["source_url"])
-        if (stamp.tzinfo is None or source["http_status"] != 200
-                or url.scheme != "https" or url.netloc != "store.softline.ru"
-                or url.path != "/search/" or parse_qs(url.query).get("query") != [query]):
-            raise ValueError("Invalid source identity")
-        if not snippet.resolve().is_relative_to(fixtures.resolve()):
-            raise ValueError("Capture snippet must stay inside committed fixtures")
-        raw = snippet.read_bytes()
-        if hashlib.sha256(raw).hexdigest() != source["snippet_sha256"]:
-            raise ValueError("Capture snippet SHA-256 mismatch")
-        rows = []
-        for anchor in html.fragments_fromstring(raw.decode("utf-8")):
-            if (not isinstance(anchor, etree._Element) or anchor.tag != "a"
-                    or "b-product-item__description" not in anchor.get("class", "").split()):
-                raise ValueError("Invalid observed result anchor")
-            name = " ".join(anchor.text_content().split())
-            target = urljoin(source["source_url"], anchor.get("href", ""))
-            parsed = urlsplit(target)
-            if (not name or not anchor.get("href") or parsed.scheme != "https"
-                    or parsed.netloc != "store.softline.ru"):
-                raise ValueError("Invalid observed result")
-            rows.append({"name": name, "url": target})
-        if not rows:
-            raise ValueError("Source spans do not establish an empty ranking")
-        if record is not None and (record["status"] != "ok" or rows != [
-            {"name": row["name"], "url": row["url"]} for row in record["results"]
-        ]):
-            raise ValueError("Observed rows disagree with final ranking")
-        by_name = defaultdict(set)
-        for product in products:
-            by_name[_name(product.name)].add(product.product_key)
-        for row in rows:
-            keys = by_name[_name(row["name"])]
+        capture = committed_capture(query)
+        if capture is None:
+            return result
+        by_name = catalogue_name_map(products)
+        for row in capture["rows"]:
+            keys = by_name.get(_name(row["name"]), ())
             key = next(iter(keys)) if len(keys) == 1 else None
             result["results"].append({
                 "name": row["name"], "product_key": key,
                 "url": row["url"] if key is not None else None,
                 "section": "Выдача сайта", "explanation": "Сохранённое наблюдение выдачи сайта",
-                "source": source["source_url"], "date": source["fetched_at"],
+                "source": capture["source_url"], "date": capture["fetched_at"],
             })
         baseline.update(status="available", reason="Сохранённая выдача сайта",
-                        source=source["source_url"], date=source["fetched_at"],
-                        original_status="ok")
-    except (OSError, UnicodeError, ValueError, TypeError, KeyError, StopIteration,
-            AttributeError, RuntimeError, etree.LxmlError):
+                        source=capture["source_url"], date=capture["fetched_at"],
+                        original_status="ok", captured_query=capture["query"])
+    except _PARSE_ERRORS:
         result["results"] = []
         baseline.update(status="unavailable_provenance", reason=PUBLIC_CACHE_ERROR_REASON,
                         source=None, date=None, original_status=None)
@@ -202,10 +271,12 @@ class WebsiteBaseline:
     """
 
     def __init__(self, roots, products):
-        self.by_name = defaultdict(set)
-        for product in products:
-            self.by_name[_name(product.name)].add(product.product_key)
+        self.by_name = catalogue_name_map(products)
         self.records = defaultdict(list)
+        default = project_path("data/baseline").resolve()
+        # Only the default root falls back to the committed captures; an explicit
+        # cache root always wins, even when it is empty or missing.
+        self.use_committed = any(Path(root).resolve() == default for root in roots)
         for root in roots:
             root = Path(root)
             paths = [root] if root.is_file() else sorted(root.rglob("*.json"))
@@ -261,11 +332,41 @@ class WebsiteBaseline:
             return "unavailable_provenance"
         return "ok"
 
+    def _committed(self, query):
+        try:
+            capture = committed_capture(query)
+        except _PARSE_ERRORS:
+            return None, {"status": "unavailable_provenance", "mapped": 0, "results": 0,
+                          "reason": PUBLIC_CACHE_ERROR_REASON}
+        if capture is None:
+            return None, {"status": "unavailable_missing", "mapped": 0, "results": 0}
+        evidence = {
+            "status": "ok", "path": None, "cache_sha256": None,
+            "fetched_at": capture["fetched_at"], "source_url": capture["source_url"],
+            "provenance": "committed_capture", "raw_sha256": None,
+            "mapped": 0, "results": len(capture["rows"]),
+        }
+        cards = []
+        for row in capture["rows"]:
+            keys = self.by_name.get(_name(row["name"]), set())
+            if len(keys) == 1:
+                key = next(iter(keys))
+                evidence["mapped"] += 1
+            else:
+                identity = (_name(row["name"]) + "\n" + row["url"]).encode()
+                key = "unmapped-site:" + hashlib.sha256(identity).hexdigest()
+            cards.append({**row, "product_key": key, "category_ids": [], "category_path": []})
+        return {"results": cards}, evidence
+
     def observation(self, query):
         candidates = [
             (self._validate(path, record), path, record)
             for path, record in self.records.get(query, [])
         ]
+        if not candidates and self.use_committed and not self.records:
+            # No dated cache under the default root (clean checkout): use the committed
+            # captures, validated exactly as HTTP site mode validates them.
+            return self._committed(query)
         if not candidates:
             return None, {"status": "unavailable_missing", "mapped": 0, "results": 0}
 

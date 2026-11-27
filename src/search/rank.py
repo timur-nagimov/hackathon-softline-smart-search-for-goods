@@ -378,28 +378,44 @@ def _software_offer_evidence(title: str, license_values: str) -> tuple[frozenset
     return addons, base
 
 
+# Unresolved query modifiers keep their own без/не/кроме scope. Punctuation and
+# contrastive conjunctions end that scope; a later modifier cannot negate an earlier one.
+_POLARITY_CLAUSES = re.compile(r"[,;\n.!?]|\b(?:но|а|but|однако)\b", re.I)
+_POLARITY_NEGATION = re.compile(
+    r"\b(?:(?:без|without|no)\b|not\b(?! only\b)|не\b(?! только\b)|"
+    r"кроме\b(?! (?:того|этого)\b))"
+)
+
+
 @lru_cache(maxsize=4096)
 def _software_query_roles(query: str) -> tuple[frozenset[str], frozenset[str]]:
     """Read polarity of commercial modifiers, independently of product exclusions.
 
     A resolved excluded identity is already removed by positive_query. Unresolved
-    commercial nouns still retain their own без/не/кроме scope. Punctuation and
-    contrastive conjunctions end that scope; a later modifier cannot negate an
-    earlier one. This does not interpret licence new/renewal entitlement.
+    commercial nouns still retain their own без/не/кроме scope. This does not
+    interpret licence new/renewal entitlement.
     """
     requested, excluded = set(), set()
-    clauses = re.split(r"[,;\n.!?]|\b(?:но|а|but|однако)\b", query, flags=re.I)
-    for clause in clauses:
+    for clause in _POLARITY_CLAUSES.split(query):
         text = normalize(clause)
         for role, pattern in _SOFTWARE_ADDONS.items():
             for mention in re.finditer(pattern, text):
-                prefix = text[:mention.start()]
-                negative = re.search(
-                    r"\b(?:(?:без|without|no)\b|not\b(?! only\b)|не\b(?! только\b)|"
-                    r"кроме\b(?! (?:того|этого)\b))", prefix,
-                )
+                negative = _POLARITY_NEGATION.search(text[:mention.start()])
                 (excluded if negative else requested).add(role)
     return frozenset(requested), frozenset(excluded)
+
+
+@lru_cache(maxsize=4096)
+def _configuration_polarity(query: str) -> tuple[str, str]:
+    """Split normalized query text into requested and negated (без/не/кроме) parts."""
+    requested, negated = [], []
+    for clause in _POLARITY_CLAUSES.split(query):
+        text = normalize(clause)
+        marker = _POLARITY_NEGATION.search(text)
+        requested.append(text[:marker.start()] if marker else text)
+        negated.append(text[marker.end():] if marker else "")
+    # A separator no normalized value contains keeps a value inside one clause.
+    return f" {' | '.join(requested)} ", f" {' | '.join(negated)} "
 
 
 def _offer_role_matches(requested: frozenset[str], roles: frozenset[str]) -> bool:
@@ -509,25 +525,27 @@ def _configuration_match(product: Product, sku: str | None, query: str) -> int:
     """Break a proven model's configuration tie using explicitly requested source values.
 
     This does not establish relevance or a constraint verdict. Numeric values alone
-    (RAM sizes, counts) are ambiguous and cannot select a configuration here.
+    (RAM sizes, counts) are ambiguous and cannot select a configuration here. A value
+    or identifier mentioned under без/не/кроме counts against its configuration.
     """
     variant = next((v for v in product.variants if v.sku == sku), None)
     if variant is None:
         return 0
-    requested = f" {normalize(query)} "
-    identifiers = [variant.sku, variant.vendor_code or ""]
-    exact_identifier = any(
-        (value := normalize(raw)) and f" {value} " in requested for raw in identifiers
-    )
+    identifiers = [value for raw in (variant.sku, variant.vendor_code or "")
+                   if (value := normalize(raw))]
     values = [
-        p["value"] for p in variant.params
+        value for p in variant.params
         if p["name"] not in {"Тип продукта", "Серия сервера", "Модель", "Модель сервера"}
+        and (value := normalize(p["value"])) and re.search(r"[a-zа-я]", value)
     ]
-    return 1000 * exact_identifier + sum(
-        len(value.split()) for raw in values
-        if (value := normalize(raw)) and re.search(r"[a-zа-я]", value)
-        and f" {value} " in requested
-    )
+
+    def mentioned(text: str) -> int:
+        return 1000 * any(f" {value} " in text for value in identifiers) + sum(
+            len(value.split()) for value in values if f" {value} " in text
+        )
+
+    requested, negated = _configuration_polarity(query)
+    return mentioned(requested) - mentioned(negated)
 
 
 def search(

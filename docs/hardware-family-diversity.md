@@ -23,8 +23,12 @@ before selecting one representative per family. Representatives preserve
 relevance and identity priority and prefer fewer conflicting/unknown selected-SKU
 constraints. Within one proven family, an explicitly requested original
 SKU/article or a complete textual source parameter value can select its
-configuration ahead of commercial tie breakers. Pure numeric parameter values
-cannot establish configuration fit. This comparison supplies no new constraint
+configuration ahead of commercial tie breakers. A value or identifier mentioned
+under `без`/`не`/`кроме` (`without`/`not`/`no`) counts against its configuration
+instead: `сервер Depo без Xeon Gold` keeps a Xeon Silver configuration of each mixed
+model and `кроме 467609` never selects 467609. Scope follows the software-modifier
+rule: punctuation and `но`/`а`/`but`/`однако` end it, and `не только`/`кроме того`
+are not negations. Pure numeric parameter values cannot establish configuration fit. This comparison supplies no new constraint
 or compatibility verdict. The chosen cards retain their original scores and
 source-selected variants.
 
@@ -70,6 +74,9 @@ exercises memory search, a fresh FTS index, injected HTTP and indexed HTTP:
 - Separately labelled synthetic copies add unseen CPU configurations, explicit
   distinct models and another vendor: four suitable models give one Storm card
   in the top four, and other-vendor cards follow as labelled fallback.
+- Negated CPU series and SKUs (`без`/`кроме`/`не`, plus `кроме того` and
+  `Xeon Gold, но не 467609` controls) never pick the excluded configuration, on
+  the full fixture, the synthetic catalogue and recommendations.
 - Exact SKU and CPU requests, selected-SKU term constraints, software groups,
   insufficient family evidence, recommendation constraints, exclusions, category
   alternatives, source fidelity and catalogue non-mutation have strict controls.

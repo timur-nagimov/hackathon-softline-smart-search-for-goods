@@ -202,12 +202,59 @@ def test_a1_four_suitable_distinct_models_precede_other_families(entry, catalogs
     ("сервер Depo Xeon Gold", {"467608", "467609"}),
     ("сервер Depo Synthetic Quantum QX91", {"synthetic-cpu"}),
     ("сервер Depo 467609", {"467609"}),
+    # Negated source mentions count against their configuration, never for it.
+    ("сервер Depo без Xeon Gold", {"467607", "synthetic-cpu"}),
+    ("сервер Depo кроме Xeon Gold", {"467607", "synthetic-cpu"}),
+    ("сервер Depo не Xeon Gold", {"467607", "synthetic-cpu"}),
+    ("сервер Depo без Synthetic Quantum QX91", {"467607", "467608", "467609"}),
+    ("сервер Depo кроме 467609", {"467607", "467608", "synthetic-cpu"}),
+    ("сервер Depo Xeon Gold, но не 467609", {"467608"}),
+    ("сервер Depo кроме того Xeon Gold", {"467608", "467609"}),
 ])
 def test_a2_requested_source_configuration_survives_family_selection(entry, catalogs, query, skus):
     response = entry("synthetic", query)
     card, = [c for c in response["results"] if c["name"] == "Rack-сервер DEPO Storm 3470E2A"]
     assert card["selected_sku"] in skus
     assert_source_cards(response["results"], catalogs["synthetic"][0])
+
+
+# Genuine fixture models offered with both CPU series (source 'Серия процессора').
+MIXED_CPU_MODELS = {f"Rack-сервер DEPO Storm {m}" for m in ("3470E2A", "3470S2A", "3470Z1A")}
+
+
+@pytest.mark.parametrize("query,forbidden", [
+    ("сервер Depo без Xeon Gold", "Xeon Gold"),
+    ("сервер Depo кроме Xeon Gold", "Xeon Gold"),
+    ("сервер Depo не Xeon Gold", "Xeon Gold"),
+    ("сервер Depo без Xeon Silver", "Xeon Silver"),
+])
+def test_a2_full_fixture_negated_cpu_never_represents_a_mixed_model(entry, catalogs, query,
+                                                                   forbidden):
+    products, _ = catalogs["full"]
+    catalog = {p.product_key: p for p in products}
+    response = entry("full", query)
+    cards = [c for c in response["results"] if c["name"] in MIXED_CPU_MODELS]
+    assert sorted(c["name"] for c in cards) == sorted(MIXED_CPU_MODELS)
+    for card in cards:
+        variant, = [v for v in catalog[card["product_key"]].variants
+                    if v.sku == card["selected_sku"]]
+        cpu = [p["value"] for p in variant.params if p["name"] == "Серия процессора"]
+        assert cpu and forbidden not in cpu
+    assert_source_cards(response["results"], products)
+
+
+@pytest.mark.parametrize("query,skus", [
+    ("сервер Depo кроме 467609", {"467607", "467608"}),
+    ("сервер Depo Xeon Gold, но не 467609", {"467608"}),
+    ("сервер Depo Xeon Gold", {"467608", "467609"}),
+    ("сервер Depo 467609", {"467609"}),
+])
+def test_a2_full_fixture_excluded_sku_never_represents_its_model(entry, catalogs, query, skus):
+    products, _ = catalogs["full"]
+    response = entry("full", query)
+    card, = [c for c in response["results"] if c["name"] == "Rack-сервер DEPO Storm 3470E2A"]
+    assert card["selected_sku"] in skus
+    assert_source_cards(response["results"], products)
 
 
 def test_a2_unproven_models_and_software_groups_stay_distinct(catalogs):
@@ -291,6 +338,25 @@ def test_a2_recommendation_configuration_and_constraints_precede_family(catalogs
     cards = recommend("сервер Synthetic Quantum QX91", ordered,
                       [stream.product_key], knowledge, now=NOW)
     assert len(cards) == 1 and cards[0]["selected_sku"] == "synthetic-cpu"
+
+
+@pytest.mark.parametrize("query,skus", [
+    ("сервер без Xeon Gold", {"467607", "synthetic-cpu"}),
+    ("сервер кроме Xeon Silver", {"467608", "467609", "synthetic-cpu"}),
+    ("сервер без Synthetic Quantum QX91", {"467607", "467608", "467609"}),
+    ("сервер Xeon Gold кроме 467608", {"467609"}),
+    ("сервер не 467607", {"467608", "467609", "synthetic-cpu"}),
+])
+def test_a2_recommendation_negated_configuration_never_represents_family(catalogs, tmp_path,
+                                                                         query, skus):
+    products = catalogs["synthetic"][0]
+    stream = next(p for p in products if p.variants[0].sku == "531625")
+    ordered = [stream] + [p for p in products if p is not stream]
+    storm = [p for p in products if p.name == "Rack-сервер DEPO Storm 3470E2A"]
+    knowledge = relations(tmp_path, ordered, storm)
+    cards = recommend(query, ordered, [stream.product_key], knowledge, now=NOW)
+    assert len(cards) == 1 and cards[0]["selected_sku"] in skus
+    assert_source_cards(cards, products)
 
 
 def test_a2_recommendation_exclusion_does_not_consume_other_family(catalogs, tmp_path):

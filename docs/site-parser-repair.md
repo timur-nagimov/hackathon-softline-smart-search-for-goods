@@ -107,3 +107,22 @@ requires waiting for T-1443's check-timeout repair before running it and submitt
 T-1443 was still active at this checkpoint. Historical full-suite passes above do
 not establish a pass on the newly integrated main. Genuine-empty validation still
 belongs to T-1036 because no genuine empty page has been observed.
+
+After T-1443 merged, continuation A-1610 integrated `origin/main` at
+`71407baa424a39de439587513b9861fa43a1a8d1` without conflict as
+`bbc07dda3337929ee238de5762a2ca8c513d2552`, then installed the committed lock
+with `bash scripts/install.sh`. One unfiltered
+`/usr/bin/time -p bash scripts/check.sh` on that frozen revision exited 0:
+Ruff passed and all 5322 tests passed in 368.17 seconds using three workers.
+The command timer reported `real 369.89`, `user 852.20`, `sys 54.18`;
+three dependency deprecation warnings came from FastAPI's TestClient import.
+This resolves the T-1443 wait and current-main check requirement above.
+
+The complete owned diff was reviewed and `git diff --check` passed. Parser,
+test and fixture bytes remain identical to `92db90c`; the parser blob is still
+`5994b41fd3ed0ce82ceaaeb68140286ebde2ac40`. The independently hash-verified
+complete-response proof in #3702 therefore applies to this unchanged parser;
+the local full suite also passed the genuine-fragment/top-ten and offline
+`Capture.get` review regressions. Only this validation note was added after
+the check. No live requests were made. Genuine-empty validation remains with
+T-1036; no genuine empty response has been observed.

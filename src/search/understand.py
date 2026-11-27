@@ -11,6 +11,7 @@ from urllib.parse import unquote, urlsplit
 from rapidfuzz import fuzz, process
 from rapidfuzz.distance import DamerauLevenshtein
 
+from search.compound_terms import parse_compound_duration
 from search.knowledge import evidence, load_knowledge, mechanism
 from search.models import Product, QueryUnderstanding
 from search.normalize import compact, correct_layout, lemmas, normalize, transliterate
@@ -84,7 +85,16 @@ def _constraints(query: str, *, term_query: str | None = None) -> dict:
             result["os_edition"] = transliterate(match[0])
     # Normalization discards signs and malformed separators. Inspect raw purchase
     # syntax first; only the remaining text can supply a product version/year.
-    numeric_text = unicodedata.normalize("NFKC", term_query if term_query is not None else query)
+    raw_terms = term_query if term_query is not None else query
+    compound = parse_compound_duration(raw_terms)
+    numeric_text = raw_terms
+    if compound is not None:
+        # Both accepted and rejected regions belong to purchase syntax. Apply
+        # original offsets before normalization can change their string lengths;
+        # none of their numeric suffixes may become a product version or year.
+        for start, end in reversed(compound["spans"]):
+            numeric_text = numeric_text[:start] + " " + numeric_text[end:]
+    numeric_text = unicodedata.normalize("NFKC", numeric_text)
     numeric_text = numeric_text.casefold()
     version_text = re.sub(_TERM, " ", numeric_text)
     version_text = re.sub(
@@ -102,7 +112,11 @@ def _constraints(query: str, *, term_query: str | None = None) -> dict:
         result["version"] = match[1]
     if match := re.search(r"\b(20\d{2})\b", version_text):
         result["year"] = int(match[1])
-    if (match := re.search(_TERM, numeric_text)) and re.fullmatch(r"\d+(?:[.,]\d+)?", match[1]):
+    if compound is not None:
+        # A recognized rejected compound must never retry its first single term.
+        if not compound["ambiguous"]:
+            result["duration_months"] = compound["duration_months"]
+    elif (match := re.search(_TERM, numeric_text)) and re.fullmatch(r"\d+(?:[.,]\d+)?", match[1]):
         months = Fraction(match[1].replace(",", ".")) * (
             1 if match[2].startswith(("ме", "month")) else 12
         )

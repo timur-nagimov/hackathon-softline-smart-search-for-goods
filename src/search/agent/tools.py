@@ -2,11 +2,14 @@
 
 from copy import deepcopy
 from datetime import date
-from functools import wraps
+from functools import lru_cache, wraps
 from inspect import signature
+from pathlib import Path
 from time import perf_counter
-from urllib.parse import unquote, urlsplit
 
+import yaml
+
+from search import project_path
 from search.agent.contracts import ToolCall
 from search.feed import normalize_vendor
 from search.knowledge import load_knowledge
@@ -14,41 +17,78 @@ from search.models import Product
 from search.normalize import normalize
 from search.rank import _select_variants, search
 from search.recommend import recommend
-from search.understand import _resolve, _vendor_forms, _vendor_key
+from search.understand import _resolve, _vendor_key
 
 _KINDS = {"софт": "software", "электроника": "hardware", "услуга": "service"}
 
 
-def vendor_matches(vendor, requested, *, knowledge_dir="knowledge", vendor_url=None):
-    """Compare complete names using sourced aliases and a corroborated vendor URL.
+def _vendor_aliases(knowledge_dir):
+    path = project_path(knowledge_dir) / "agent_vendor_aliases.yaml"
+    if not path.is_file():
+        return []
+    stat = path.stat()
+    return _load_vendor_aliases(str(path), stat.st_mtime_ns, stat.st_size, date.today())
 
-    A bilingual storefront slug needs a vendor-target knowledge row whose evidence
-    hostname contains that exact brand label. An arbitrary URL cannot rename a
-    vendor. Unknown names retain exact normalized matching.
+
+@lru_cache(maxsize=16)
+def _load_vendor_aliases(filename, modified, size, today):
+    try:
+        data = yaml.safe_load(Path(filename).read_text(encoding="utf-8"))
+    except (OSError, ValueError, yaml.YAMLError):
+        return []
+    if not isinstance(data, dict) or data.get("schema_version") != 1:
+        return []
+    entries = data.get("entries")
+    if not isinstance(entries, list):
+        return []
+    rows = []
+    for row in entries:
+        if not isinstance(row, dict) or not all(
+            isinstance(row.get(k), str) and row[k].strip()
+            for k in ("source", "target", "source_url", "verified_on", "verified_by",
+                      "catalog_reference", "catalog_date", "product_key", "sku")
+        ):
+            continue
+        try:
+            verified = date.fromisoformat(row["verified_on"])
+            observed = date.fromisoformat(row["catalog_date"][:10])
+        except ValueError:
+            continue
+        if (
+            row.get("type") == "alias" and row.get("direction") == "source_to_target"
+            and row.get("evidence_status") == "catalog_documented"
+            and row["target"].startswith("vendor:") and row["target"][7:].strip()
+            and row["source_url"].startswith(("https://", "http://"))
+            and observed <= verified <= today
+        ):
+            rows.append(row)
+    return rows
+
+
+def vendor_matches(
+    vendor: str, requested: str, *, knowledge_dir="knowledge", vendor_url: str | None = None,
+) -> bool:
+    """Compare complete vendor forms and verified catalogue alias pairs.
+
+    URL-free bilingual pairs have explicit source records in knowledge. The
+    optional URL is accepted as catalogue metadata; aliases still need explicit
+    knowledge. Arbitrary domains and substrings never create equivalences.
     """
     key = _vendor_key(normalize_vendor(vendor))
     expected = _vendor_key(normalize_vendor(requested))
     if key == expected:
         return True
-    forms = {_vendor_key(n) for n in _vendor_forms(Product(
-        "", "", vendor=vendor, vendor_url=vendor_url,
-    ))}
-    url = urlsplit(vendor_url or "")
-    slug = normalize(unquote(url.path.rstrip("/").rsplit("/", 1)[-1]))
+    forms = {key}
     rows = [r for r in load_knowledge(knowledge_dir)
             if r["type"] in {"alias", "slang", "former_name"}
             and r["target"].startswith("vendor:")]
+    rows.extend(_vendor_aliases(knowledge_dir))
     while True:
         previous = set(forms)
         for row in rows:
             aliases = {_vendor_key(row["source"]), _vendor_key(row["target"].split(":", 1)[1])}
             if forms & aliases:
                 forms.update(aliases)
-                host = urlsplit(row["source_url"]).hostname or ""
-                if url.scheme in {"http", "https"} and url.netloc and slug and (
-                    slug in host.split(".")
-                ):
-                    forms.add(_vendor_key(slug))
         if forms == previous:
             return expected in forms
 

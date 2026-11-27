@@ -60,6 +60,8 @@ def test_public_vendor_helper_is_grounded_and_has_no_trace(tools):
     assert vendor_matches("Программы и лицензии Microsoft Corporation", "microsoft")
     assert vendor_matches("Unknown Vendor", "UNKNOWN vendor")
     assert not vendor_matches("Unknown Vendor", "Vendor")
+    assert not vendor_matches("Unknown Vendor", "Unknown",
+                              vendor_url="https://example.test/unknown/")
     assert not vendor_matches("Unknown Vendor", "Kaspersky",
                               vendor_url="https://example.test/kaspersky/")
     assert vendor_matches("Лаборатория Касперского", "Kaspersky",
@@ -67,6 +69,55 @@ def test_public_vendor_helper_is_grounded_and_has_no_trace(tools):
     assert not vendor_matches("Лаборатория Касперского", "Dr.Web",
                               vendor_url="https://example.test/dr-web/")
     assert tools.calls == []
+
+
+@pytest.mark.parametrize("vendor,alias", [
+    ("Лаборатория Касперского", "Kaspersky"), ("Доктор Веб", "Dr.Web"),
+])
+def test_url_free_bilingual_vendor_pairs_are_exact(vendor, alias):
+    assert vendor_matches(vendor, alias)
+    assert vendor_matches(alias, vendor)
+    assert not vendor_matches(vendor + " Consulting", alias)
+    assert not vendor_matches("Another " + alias, vendor)
+    assert not vendor_matches(vendor, alias + " Partner")
+
+
+def test_vendor_alias_provenance_binds_real_catalogue_rows(products):
+    root = Path(__file__).resolve().parents[1]
+    data = yaml.safe_load((root / "knowledge/agent_vendor_aliases.yaml").read_text())
+    assert data["schema_version"] == 1 and len(data["entries"]) == 2
+    catalog = {p.product_key: p for p in products}
+    for row in data["entries"]:
+        product = catalog[row["product_key"]]
+        assert row["source_url"] == product.vendor_url
+        assert row["target"] == "vendor:" + product.vendor
+        assert row["catalog_date"] == product.raw_fields["catalog_date"]
+        assert row["catalog_reference"] == "tests/fixtures/feed_sample.xml"
+        assert row["sku"] in {v.sku for v in product.variants}
+        assert row["source"].casefold() in product.name.casefold()
+        assert row["verified_on"] and row["verified_by"] and row["scope"]
+        assert row["direction"] == "source_to_target"
+        assert row["evidence_status"] == "catalog_documented"
+
+
+@pytest.mark.parametrize("missing", [
+    "source_url", "verified_on", "verified_by", "catalog_date", "catalog_reference", "sku",
+])
+def test_incomplete_vendor_alias_evidence_cannot_establish_equivalence(tmp_path, missing):
+    source = Path(__file__).resolve().parents[1] / "knowledge/agent_vendor_aliases.yaml"
+    data = yaml.safe_load(source.read_text())
+    for row in data["entries"]:
+        row.pop(missing)
+    (tmp_path / "agent_vendor_aliases.yaml").write_text(yaml.safe_dump(data))
+    assert not vendor_matches("Лаборатория Касперского", "Kaspersky", knowledge_dir=tmp_path)
+    assert not vendor_matches("Доктор Веб", "Dr.Web", knowledge_dir=tmp_path)
+
+
+def test_missing_alias_file_and_false_url_do_not_invent_vendors(tmp_path):
+    assert not vendor_matches("Лаборатория Касперского", "Kaspersky",
+                              knowledge_dir=tmp_path,
+                              vendor_url="https://example.test/kaspersky/")
+    assert vendor_matches("Acme Corporation", "Acme", knowledge_dir=tmp_path)
 
 
 @pytest.mark.parametrize("kind,source_type", [
@@ -236,3 +287,37 @@ def test_every_successful_tool_result_json_serializes(tools):
                tools.find_analogs("group:391338"), tools.cross_sell(["group:121231"])]
     json.dumps(results, allow_nan=False)
     assert [c.result_count for c in tools.calls] == [2, 1, 1, len(results[3]), len(results[4])]
+
+
+def test_cross_sell_preserves_eligible_feed_badge_and_hides_invalid_discount(products):
+    # Synthetic commercial conditions on a real linked fixture product.
+    snapshot = deepcopy(products)
+    target = next(p for p in snapshot if p.product_key == "group:344604")
+    target.variants = [target.variants[0]]
+    variant = target.variants[0]
+    variant.price, variant.oldprice, variant.available = 500, 1000, True
+    target.raw_fields["catalog_date"] = "2020-01-01 00:00"
+    tools = CatalogTools(snapshot)
+    card = next(c for c in tools.cross_sell(["group:121231"])
+                if c["product_key"] == target.product_key)
+    assert card["badges"]
+    assert card["badges"] == load_badges(target, variant)
+    assert card["badges"][0]["conditions"]["sku"] == variant.sku
+    assert card["badges"][0]["date"] == "2020-01-01"
+    variant.oldprice = 400
+    card = next(c for c in tools.cross_sell(["group:121231"])
+                if c["product_key"] == target.product_key)
+    assert card["badges"] == []
+
+
+def test_failed_tool_call_still_records_attempt(tools, monkeypatch):
+    def fail(*args, **kwargs):
+        raise RuntimeError("synthetic core failure")
+
+    monkeypatch.setattr("search.agent.tools.search", fail)
+    with pytest.raises(RuntimeError, match="synthetic core failure"):
+        tools.search_catalog("unseen query")
+    assert len(tools.calls) == 1
+    assert tools.calls[0].tool == "search_catalog"
+    assert tools.calls[0].result_count == 0
+    assert tools.calls[0].latency_ms >= 0

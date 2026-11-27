@@ -32,7 +32,8 @@ def _decode_rows(payload: str):
     walks the whole tree to restore floats. A token that is already the shortest
     repr of its float, as json.dump writes every float in build_index, passes that
     check and restores to the same float, so such payloads decode straight to floats.
-    Any other float token falls back to the guarded decoder and its exact errors.
+    Any other float token falls back to the guarded decoder and its exact errors;
+    malformed JSON raises the same JSONDecodeError on either path.
     """
     shortest = True
 

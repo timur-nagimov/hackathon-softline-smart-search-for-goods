@@ -136,8 +136,8 @@ bash scripts/check.sh
   (bench) / 12.620 ms (evaluator), search p95 1561.796 ms (bench) / 2086.654 ms
   (evaluator) / 2562.560 ms (HTTP). Load average was 20–31 on this shared host, so
   these latencies are loaded-host values. 20 report screens, no page errors.
-- `verify_artifacts.py` now checks all **550** screenshot hashes (fixture, full,
-  post-merge, retry, final, defects, agent-merge, preview-agent, both report sets),
+- `verify_artifacts.py` now checks all **551** screenshot hashes (fixture, full,
+  post-merge, retry, final, defects, agent-merge, preview-agent, regress, both report sets),
   the ledger (**114 rows: 67 working, 27 broken, 20 missing**) and the pinned feed hash.
 - `update_status.py` reproduces the ledger only up to E16; the E17–E19 rows were
   edited by hand from the observations above.
@@ -161,7 +161,15 @@ uv run --offline --no-sync --with playwright==1.65.2 python docs/qa/2026-11-27-1
   `tests/test_agent_routes.py` does, without a key, to preview the page a jury
   will see after T-1638: 19 screens, 14 runs, no page errors or overflow.
 
-New uncovered defects on 4a01052/e1a6b24 (details and steps in `docs/STATUS.md`): buyer
+The canonical check with e1a6b24 merged passed: Ruff clean, **9245 passed**, 3
+upstream deprecation warnings, 576.92 s, exit 0 (`check-a4.log`).
+
+Main then merged **T-1462** (f92f109, `understand.py`). `regress_t1462.py` replays all
+100 walked smart-mode queries through the real demo and diffs the top four against
+the final walk: only «макс патрол epp» changed, now MaxPatrol Endpoint Protection
+Platform first (`regress-01.jpg`). The check is repeated on that merge (`check-a4-final.log`).
+
+New uncovered defects on 4a01052–f92f109 (details and steps in `docs/STATUS.md`): buyer
 eligibility (still), suggestions missing in-name words and a false layout fix for
 «бэк», two products joined by «и», raw «None»/English text in reports, wrong plurals
 and an empty «ready» result on the agent page, and a bare «кроме» returning chairs

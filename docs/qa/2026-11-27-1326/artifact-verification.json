@@ -63,6 +63,14 @@
     "listener_connect_errno": 61,
     "page_errors": []
   },
+  "regress": {
+    "checked_head": "6b0460c42db6772fb31a501389f854946a06b720",
+    "screens": 1,
+    "flows": 0,
+    "server_reaped": true,
+    "listener_connect_errno": 61,
+    "page_errors": []
+  },
   "report": {
     "screens": 20,
     "errors": []
@@ -76,7 +84,7 @@
     "queries": 18,
     "suggestions": 17
   },
-  "screens_total": 550,
+  "screens_total": 551,
   "ledger": {
     "working": 67,
     "broken": 27,

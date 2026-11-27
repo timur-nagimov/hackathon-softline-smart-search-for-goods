@@ -1,13 +1,15 @@
 # Requirement evidence ledger
 
 Demo check **T-1622**, 2026-11-27. Started from clean main **49c03e6** and merged
-origin/main before validation. Final checked main revision: **e1a6b24** (branch merge
-70aea66); complete walk on **4a01052** (branch merge 53fdcf6). Normative scope:
+origin/main before validation. Final checked main revision: **f92f109** (branch merge
+6b0460c); complete walk on **4a01052** (branch merge 53fdcf6). Normative scope:
 [SPEC §§0–7](../SPEC.md); appended source research is reference material.
 Between 4a01052 and e1a6b24 only agent modules, `web/agent/` and the new
 `scripts/record_agent_demo.py` changed (T-1458, T-1468, T-1545, T-1640, T-1646); the
 served rules path is identical, and E20 rechecks the served routes, the replay CLI and
-a preview of the still-unmounted agent page.
+a preview of the still-unmounted agent page. Main f92f109 then merged T-1462
+(understand.py); E21 replays all 100 walked queries through the real demo against
+E17 and screenshots the one that changed.
 Attempt a4 merged the late a1/a2 work and main 4a01052 (T-1436, T-1603, T-1615, T-1625,
 T-1585, T-1604, T-1633, T-1639). On that revision it re-fetched and SHA-verified the
 feed, rebuilt the full index, walked **every screen again** (E17), probed new inputs
@@ -22,7 +24,7 @@ contradicts the requirement; **missing** means unavailable through the product (
 unserved libraries and explicitly optional omissions). Inventory: **114 rows;
 67 working, 27 broken, 20 missing** (F5 suggest p95 moved from broken to working
 on the final measurement). [Artifact verification](qa/2026-11-27-1326/artifact-verification.json)
-checks all 550 screenshot hashes, the ledger counts and the pinned feed hash.
+checks all 551 screenshot hashes, the ledger counts and the pinned feed hash.
 No production fix, added test, skipped test, weakened assertion or shared wiring.
 Historical evidence is labelled; it is not a claim of fresh measurement.
 
@@ -50,8 +52,9 @@ All current artifacts below are under [this audit](qa/2026-11-27-1326/README.md)
 | E16 | [Timeout-retry focused checks](qa/2026-11-27-1326/check-retry-focused.log), [actual retry demo walk](qa/2026-11-27-1326/retry-observations.json) and retry-*.jpg cover main 7f5f435. Long tokens wrap and long paste preserves the existing prefix/suffix. 234 focused tests pass; 36 screens have no overflow or page exceptions. The [retry task board](qa/2026-11-27-1326/task-board-retry.txt) has no eligibility owner. |
 | E17 | Final main 4a01052. [Fetch](qa/2026-11-27-1326/final-fetch.log): SHA 27eaec9e…cb148 matches docs/data-handoff.md. [Build](qa/2026-11-27-1326/final-build-full.log): 12,538 products/136,040 SKUs, 38.261s, peak RSS 1.616GB. [Complete real full walk](qa/2026-11-27-1326/final-observations.json): 145 screens (final-*.jpg), 113 flows, every earlier query plus new exclusion, router, year, platform and buyer probes. No page exceptions or horizontal overflow; server reaped and port refused. [Flow diff against E3](qa/2026-11-27-1326/final-vs-full-flows.txt). [HTTP projections](qa/2026-11-27-1326/final-probes.json) for task-intent responses the walk cannot parse, plus 17 suggestion prefixes. [Defect screens](qa/2026-11-27-1326/defects-observations.json) (defects-*.jpg). |
 | E18 | [Final report run](qa/2026-11-27-1326/final_reports.sh) on 4a01052: [evaluation](qa/2026-11-27-1326/final-full-metrics.md) ([JSON](qa/2026-11-27-1326/final-full-metrics.json)), [analytics](qa/2026-11-27-1326/final-analytics-full.html), [mock-event analytics](qa/2026-11-27-1326/final-analytics-full-events.html), [business report](qa/2026-11-27-1326/final-business/business_agents.html), [warm benchmark](qa/2026-11-27-1326/final-full-bench.json); missing events/bad index exit 2 without HTML. [20 report screens](qa/2026-11-27-1326/final-report-observations.json) (final-report-*.jpg), no page errors/overflow. Host load average was 20–31 during measurement; latencies are loaded shared-runner values. |
-| E19 | [Final canonical check](qa/2026-11-27-1326/check-a4.log) of this branch with main e1a6b24 merged. |
+| E19 | [Canonical check](qa/2026-11-27-1326/check-a4.log) of this branch with main e1a6b24 merged: Ruff clean, 9245 passed, 3 upstream deprecation warnings, 576.92s, exit 0. [Recheck after T-1462](qa/2026-11-27-1326/check-a4-final.log) with main f92f109 merged. |
 | E20 | Main e1a6b24. [Served routes through scripts/demo.sh](qa/2026-11-27-1326/agent-merge-observations.json) (agent-merge-*.jpg): the landing link «Агентский подбор» and every /agent, /agent/profiles, /agent/search, /agent/business route return 404 (T-1638 owns the one mounting line); [smoke](qa/2026-11-27-1326/smoke-a4.log) passes. [Replay CLI](qa/2026-11-27-1326/agent-cli.log): dry-run works, replay without recordings exits 1 with a Russian list of unrecorded queries (recordings T-1647), empty/missing query files and bad modes fail clearly. [Agent page preview](qa/2026-11-27-1326/preview-agent-observations.json) (preview-agent-*.jpg, QA-only mount identical to tests/test_agent_routes.py, no key): 19 screens, no page errors or overflow; 3 profiles change the «антивирус» results; task mode asks ≤2 questions with options and answers refine the cards; trace shows fast path, rounds, LLM calls, tokens, cost, cache, latency, tools and rejections; economics panel aggregates. Not the product's entry point until T-1638. |
+| E21 | Main f92f109 (T-1462). [Regression replay](qa/2026-11-27-1326/regress-observations.json) through scripts/demo.sh: 100 walked smart-mode queries, top four identical to E17 except «макс патрол epp», now MaxPatrol Endpoint Protection Platform first (regress-01.jpg). No page errors; server reaped. |
 
 ## Every normative requirement
 
@@ -90,7 +93,7 @@ All current artifacts below are under [this audit](qa/2026-11-27-1326/README.md)
 | F2 typed directed alias/slang/former_name/successor/alternative/compatible_with/complements with source/date/checker | working | E2/E3: understanding box cites source, date and checker. |
 | F2 former names retain historical identity; successors distinct; exact ahead of typo | working | E2/E3: «мтс»/Webinar and exact names ahead of typo candidates. |
 | F2 thresholded fuzzy dictionary candidates over names/vendors/aliases | broken | E3: the novel one-letter brand spelling 'kasperski' finds no relevant product (T-1558). Fuzzy mechanisms operate on the mandatory cases but miss this case. |
-| F2 explicit longer edition/version/product identity and family scope exclude incidental mentions | broken | E17: «satra linux special edition» now puts Astra Linux Special Edition first. «windows 10 pro» still ranks Windows 11 Home first (T-1578); «макс патрол epp» stays unknown with padding (T-1462). |
+| F2 explicit longer edition/version/product identity and family scope exclude incidental mentions | broken | E17/E21: «satra linux special edition» puts Astra Linux Special Edition first and, after T-1462, «макс патрол epp» puts MaxPatrol Endpoint Protection Platform first. «windows 10 pro» still ranks Windows 11 Home first (T-1578). |
 | F2 product, vendor, hardware/software category and task intents from source type/tree | broken | E3/E17: «антивирус кроме Kaspersky» now excludes the vendor, but 'антивирус, не касперский' and «антивирус кроме касперского и dr.web» exclude nothing (T-1558); «маршрутизатор»/«роутер mikrotik» get router intent; 'сервер с двумя процессорами' has hardware intent but software padding (T-1559). 'схд' and 'laptop' are not category intents. Broader B2B vocabulary is T-1581. |
 | F2 hard version/year/term/users/devices/OS/new/renewal extracted before fuzzy | broken | E3/E17: «dr.web на 1 год 5 устройств» still loses the vendor once a term is added (T-1558); Windows version dropped; compound terms T-1350. |
 | F2 optional JSON-schema LLM, pluggable provider/env, timeout/rules fallback | missing | E8/E10/E20: parse/provider/fallback, loop and the T-1458 page work as merged code; the preview falls back to rules without a key. The actual demo exposes no agent route until T-1638 mounts it. |
@@ -157,7 +160,7 @@ All current artifacts below are under [this audit](qa/2026-11-27-1326/README.md)
 | AC-15 | broken | E18: challenge intent=0.885714 on 4a01052 (E5 before: 0.857143); target 0.90. Existing improvement task T-1626. |
 | AC-16 | missing | data/eval/agent_b2b has 60 free B2B queries with dev/test; agent-versus-rules and zero-unsuitable measurement is T-1459. |
 | AC-17 | broken | E18 on 4a01052, host load average 20–31: warm bench rules search p95=1561.796ms, broader evaluator=2086.654ms, HTTP=2562.560ms (E6 before: 882.432/5116.586/3769.597ms). T-1603 GC settling is merged. Served agent path remains unavailable (/agent 404 on e1a6b24, T-1638); the E20 preview's rules-fallback agent p95 was 4058.5ms over 11 requests; agent measurement is T-1459. |
-| AC-18 | broken | E17 on 4a01052: «satra linux special edition» → Astra Linux Special Edition first; «антивирус кроме Kaspersky» → no Kaspersky product in the top 4; «Microsoft Office 2019» found; «AnyDesk» first. Still failing: «сервер» repeats one INFERIT RS108 model (T-1244), «макс патрол epp» stays unknown with padding (T-1462); AnyDesk SKU T-1515. |
+| AC-18 | broken | E17/E21: «satra linux special edition» → Astra Linux Special Edition first; «макс патрол epp» → MaxPatrol Endpoint Protection Platform first (T-1462 merged); «антивирус кроме Kaspersky» → no Kaspersky product in the top 4; «Microsoft Office 2019» found; «AnyDesk» first. Still failing on the served page: «сервер» repeats one INFERIT RS108 model (T-1244); AnyDesk SKU T-1515. |
 | AC-19 | missing | E17/E20: /agent is 404 through scripts/demo.sh on e1a6b24, so no trace/economics, task mode, bundles or profile switcher is served. T-1458 merged the page; the QA preview (E20) shows all of them working without a key. Mounting is T-1638; profile unification T-1586/T-1598. |
 | F9 scheme and module table in docs/agent-architecture.md | working | E12. |
 | F9.1 parse agent: strict JSON schema, ~3s timeout, normalized-query cache, complete task record | missing | E8/E10/E20: library schema/cache/fallback behavior is exercised and the preview trace shows the complete task record («Что понял»), but the served product has no agent route (T-1638). |
@@ -213,8 +216,8 @@ hardware model families T-1244/T-1617/T-1618 and vendor hardware T-1559; base SK
 T-1515; licence evidence T-1350/T-1357/T-1397/T-1408/T-1415/T-1417/T-1434/T-1435;
 exclusions in upsell and readable UI T-1233 and source binding T-1253; raw card
 labels T-1583; event logging T-1221; baseline T-1595/T-1398; catalogue label
-T-1291; suggestions T-1564/T-1600; category selection T-1620; regressions
-«макс патрол epp» T-1462; challenge intent T-1626; check duration T-1628; Office
+T-1291; suggestions T-1564/T-1600; category selection T-1620;
+challenge intent T-1626; check duration T-1628; Office
 year alternatives T-1237; final reports/pitch T-1155/T-1156/T-1157; agent router
 mounting T-1638, evaluation T-1459, pitch recordings T-1647, business page wording
 T-1660, «защита для офиса» T-1641, fallback intents T-1580.

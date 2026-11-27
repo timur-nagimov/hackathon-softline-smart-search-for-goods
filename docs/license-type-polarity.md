@@ -16,7 +16,7 @@ enforce exclusions and ambiguity conservatively on actual selected SKU evidence.
 Unknown source metadata must remain unknown. An explicit exclusion must never
 produce a relevant or matching SKU. Disjunction must not become renewal-only.
 
-## Bounded implementation phase
+## Prior query-only implementation phase
 
 HUMAN4939/4961 allows only the licence-query part of `understand.py`, this doc,
 and `tests/test_license_type_polarity.py`. `rank.py` remains outside this phase's
@@ -53,7 +53,7 @@ do not yet establish full negative-only/ambiguity/source-SKU enforcement.
 ## Remaining final gates
 
 * Reviewed prerequisite merges and ordinary-runtime replay without injection.
-* Later formally owned rank integration, including source-side A3 and explicit
+* Reviewed integration of the bounded rank source-side repair below, including
   negative-only/ambiguous/unknown enforcement on search and variant selection.
 * Own durable full-feed/index custody with independently verified hashes; fixed
   466 DEV complete before/after responses and official metrics without regression.
@@ -61,6 +61,73 @@ do not yet establish full negative-only/ambiguity/source-SKU enforcement.
   `bash scripts/check.sh`, canonical/native validation and actual other-vendor review.
 
 This phase permits no full suite, feed/DEV run, install, native push or submit.
+
+## Bounded source-entitlement checkpoint (A-1555)
+
+The updated T-1357 contract and lead messages 5233/5235 assign only the licence
+evidence/status/eligibility branches of `rank.py`, new source tests, and this note.
+The earlier query checkpoint `38b04120d1c66f9230262d666b645e4830ecf29a` and its
+53 tests remain unchanged; current parser ownership belongs to T-1243.
+
+`_constraint_status()` now uses the original shared polarity parser on each raw
+licence-type field separately and on the actual selected SKU title. Repeated
+fields retain their boundaries and order. A whole type-field label `Полная`,
+`Новая`, `Первичная`, `full`, or `new` supplies its omitted licence noun locally;
+the source string is unchanged. There is no duplicated negation grammar. A
+populated field no longer hides a contradictory SKU title. Product names,
+descriptions, cheap siblings and query interpretation do not prove entitlement.
+
+A match requires a consistent explicit positive source assertion. Negative-only
+source text never supplies its opposite type. Conflicting or disjunctive source
+assertions remain unconfirmed. `excluded_license_types` matches only an explicitly
+asserted allowed type; an excluded type conflicts. Ambiguous requests remain
+unknown. The narrow licence eligibility guard keeps a card with an unfulfilled
+licence requirement out of relevant results while preserving the selected SKU,
+its price, URL and the independent constraints. Such cards retain the section
+requiring constraint verification.
+
+Tests-first commit: `3b53465`. The new synthetic controls separate plain positive
+requests with difficult source fields from compound request/source cases. They
+exercise in-memory search, a freshly persisted SQLite FTS catalogue, real HTTP
+`/search`, direct and cached `/variant-badges`, contextual evidence, four distinct
+families, unchanged raw catalogue serialization, and selected SKU/price/URL binding.
+
+Actual runtime: Codex/OpenAI on `nagimov-timur-x`, Darwin arm64, existing Python
+3.15 environment. This is not an actual Claude or other-vendor review. The local
+tracked helper is still unmerged. A single bounded diagnostic process recovered
+the original helper with `git show bf3ad7158d4673e44efe7824f2f9e4f6e79f1933:src/search/license_polarity.py`,
+independently checked 6,357 bytes and SHA-256
+`e75935b20094ea50c88d99e6965c2d3bdfa1978ddd7ae4902055aaf4ab4119d8`,
+then loaded the exact read-only ignored file into
+`sys.modules["search.license_polarity"]`. No rank/API substitute was injected.
+
+The independent T-1404 test source was recovered unchanged from
+`41a0cde:tests/test_source_licence_negative_evidence.py`, 9,578 bytes, SHA-256
+`b014efd26772d3263fa010081320d3cd2c9b3686e582cb5c621ed59cd741b7ea`.
+Both recovered files are read-only under `docs/__pycache__/t1357/` and ignored.
+The diagnostic called:
+
+```
+pytest.main(["tests/test_source_license_polarity.py",
+             "docs/__pycache__/t1357/test_source_licence_negative_evidence.py",
+             "-q", "--tb=short"])
+112 passed, 1 warning in 8.46s
+```
+
+That is 84 new controls plus the original 28 strict T-1404 controls. The latter
+also cover recommendations and contextual recommendations without edits to those
+modules. The warning concerns the environment's Starlette/httpx deprecation.
+The shell initially could not create its heredoc temporary file in the sandbox;
+the same bounded command succeeded with tool-granted escalation. Scoped Ruff and
+`git diff --check` passed. No server was left running.
+
+This is isolated checkpoint evidence, not final A1/A2/A3 acceptance. Reviewed
+T-1232/T-1350/T-1375/query/current-main/router/capacity integration, ordinary imports
+without injection, genuine catalogue controls, frozen 466 DEV complete responses
+and official metrics, canonical unfiltered `scripts/check.sh`, actual other-vendor
+and Claude-account review, and new native validation remain required. The bounded
+contract explicitly requires a blocked handoff after committing useful work;
+it prohibits full suite/feed/DEV/install/publication during this phase.
 
 ## Isolated after evidence (not final acceptance)
 

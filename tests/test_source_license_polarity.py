@@ -12,7 +12,6 @@ from search.context import apply_context
 from search.models import Product, Variant
 from search.rank import search
 
-
 # Independent expected (new, renewal) verdicts for raw selected-SKU assertions.
 SOURCE_CASES = [
     (["Новая лицензия, не продление"], "Prism Journal", "match", "conflict"),

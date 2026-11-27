@@ -11,6 +11,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from search.knowledge import evidence, load_knowledge
+from search.license_polarity import parse_license_polarity
 from search.models import Product, Variant
 from search.normalize import compact, lemmas, normalize
 from search.understand import is_excluded, positive_query, understand
@@ -255,12 +256,62 @@ def _duration_status(variant: Variant, requested: int) -> str:
     return "unknown"
 
 
+def _license_status(variant: Variant, constraints: dict) -> dict[str, str]:
+    """Require a consistent explicit assertion on this SKU, preserving raw clauses."""
+    keys = {"license_type", "excluded_license_types", "license_type_ambiguous"} & constraints.keys()
+    if not keys:
+        return {}
+    fields = [
+        p["value"] for p in variant.params
+        if re.search(r"тип лиценз|licen[cs]e type|type of licen[cs]e", normalize(p["name"]))
+    ]
+    positive = set()
+    excluded = set()
+    ambiguous = False
+    other = False
+    for index, raw in enumerate([*fields, variant.name]):
+        # A whole type-field label supplies its omitted noun. Never expand a
+        # substring in a title or rewrite negation/coordination: the shared parser
+        # owns clause grammar. Repeated fields remain independent assertions.
+        if index < len(fields) and re.fullmatch(
+            r"полная|новая|первичная|full|new", raw.strip(), re.IGNORECASE,
+        ):
+            raw += " license" if raw.isascii() else " лицензия"
+        polarity = parse_license_polarity(raw)
+        if polarity["license_type"]:
+            positive.add(polarity["license_type"])
+        excluded.update(polarity["excluded_license_types"])
+        ambiguous |= polarity["ambiguous"]
+        other |= bool(re.search(r"миграц|обновлен|поддержк|upgrade|cross grade", normalize(raw)))
+    ambiguous |= len(positive) > 1 or bool(positive & excluded)
+    # A negative-only statement, unknown field, or family/description text cannot
+    # establish the opposite type. A populated field cannot hide a title conflict.
+    asserted = next(iter(positive)) if len(positive) == 1 and not ambiguous and not other else None
+    status = {}
+    if "license_type" in keys:
+        requested = constraints["license_type"]
+        status["license_type"] = (
+            "conflict" if requested in excluded else
+            "match" if asserted == requested else
+            "conflict" if asserted or (other and not positive and not ambiguous) else "unknown"
+        )
+    if "excluded_license_types" in keys:
+        forbidden = set(constraints["excluded_license_types"])
+        status["excluded_license_types"] = (
+            "conflict" if positive & forbidden else "match" if asserted else "unknown"
+        )
+    if "license_type_ambiguous" in keys:
+        # Either/or and contradictory requests cannot certify one positive type.
+        status["license_type_ambiguous"] = "unknown"
+    return status
+
+
 def _constraint_status(variant: Variant, constraints: dict) -> dict[str, str]:
     """Three-valued evidence: missing metadata never proves suitability."""
     if not constraints:
         return {}
     status = {}
-    name = normalize(variant.name)
+    license_status = _license_status(variant, constraints)
     identity_title = (
         _sku_identity_title(variant.name)
         if "version" in constraints or "year" in constraints
@@ -310,20 +361,8 @@ def _constraint_status(variant: Variant, constraints: dict) -> dict[str, str]:
             capacity = _capacity(variant, key)
             if capacity:
                 verdict = "match" if capacity[0] <= requested <= capacity[1] else "conflict"
-        elif key == "license_type":
-            values = _values(variant, r"тип лиценз") or name
-            renewal = bool(re.search(r"продлен|renew", values))
-            new = bool(re.search(r"полная|full|новая|new", values))
-            other = bool(re.search(r"миграц|обновлен|поддержк|upgrade|cross grade", values))
-            if renewal or new or other:
-                verdict = (
-                    "match"
-                    if (
-                        (requested == "renewal" and renewal)
-                        or (requested == "new" and new and not renewal)
-                    )
-                    else "conflict"
-                )
+        elif key in license_status:
+            verdict = license_status[key]
         elif key == "os":
             values = _values(variant, r"операцион|совместим.*(?:ос|систем)|платформ") or text
             platforms = {
@@ -631,6 +670,15 @@ def search(
                 )
                 if "conflict" in status.values():
                     section = "Требует проверки ограничений"
+            if any(
+                status.get(key) != "match"
+                for key in ("license_type", "excluded_license_types", "license_type_ambiguous")
+                if key in constraints
+            ):
+                # Preserve the chosen SKU and its price/URL, but never count
+                # excluded, unasserted or ambiguous licence entitlement as relevant.
+                relevant = False
+                section = "Требует проверки ограничений"
         # The fallback policy also favours purchasable, priced catalogue entries.
         # It is deterministic availability curation, never a sales-popularity score.
         components["availability"] = 2.0 if selected and selected.available else 0.0

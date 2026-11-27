@@ -81,10 +81,8 @@ class _Meter:
         self.inner = inner
         self.name = getattr(inner, "name", "provider")
         self.model = getattr(inner, "model", "")
-        identity = provider_identity(inner)
-        if identity is not None:
-            # Left unset otherwise: this per-request object then never shares answers.
-            self.cache_identity = identity
+        # None (e.g. a recording replay provider) opts this wrapper out of the cache too.
+        self.cache_identity = provider_identity(inner)
         self.deadline = deadline
         self.min_s = 0.0
         self.phase = "parse"

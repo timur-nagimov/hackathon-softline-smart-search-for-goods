@@ -355,6 +355,17 @@ def test_cached_answers_are_counted_once_and_cost_nothing(products, prices):
     assert replayed.trace.cost_rub == 0.0
 
 
+def test_a_provider_that_opts_out_of_the_cache_is_asked_every_time(products):
+    # E.g. a recording replay provider: every request text must reach it.
+    provider = StubProvider(ASTRA_RECORD)
+    provider.cache_identity = None
+    first = agent_search(ASTRA_QUERY, products, provider=provider)
+    second = agent_search(ASTRA_QUERY, products, provider=provider)
+    assert [kind for kind, _ in provider.calls] == ["parse", "judge", "parse", "judge"]
+    assert first.trace.cache_hits == second.trace.cache_hits == 0
+    assert not any("кэша" in note for note in second.trace.notes)
+
+
 def test_invalid_prices_leave_cost_unpriced_with_a_note(products, monkeypatch):
     monkeypatch.setenv("SEARCH_LLM_PRICE_IN_RUB_PER_1K", "-1")
     result = agent_search(ASTRA_QUERY, products, provider=StubProvider(ASTRA_RECORD))

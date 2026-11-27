@@ -46,8 +46,13 @@ Unavailable and invalid inputs are explicit in both views:
 | --- | --- | --- |
 | No configured log | 503 | `status: unavailable`, reason, recording guidance |
 | Missing/directory/unreadable log, unavailable catalogue, or broken knowledge | 503 | Controlled unavailable response; no raw parser errors or local paths |
+| Report not strict JSON, e.g. unquoted YAML date/timestamp or `.nan` in knowledge evidence | 503 | Controlled unavailable response naming the exception type, a hint to quote such values, and recording guidance |
 | Empty valid log | 503 | Core `unavailable_no_events` report plus recording guidance |
 | Malformed events, unknown source, duplicate or conflicting event IDs | 422 | Core report and diagnostics plus recording guidance; status remains `partial` or `unavailable_no_events` |
+
+Knowledge evidence such as `effective_on` is copied into the report verbatim, so
+both views first check that the whole report serializes as strict JSON (the same
+rule as `JSONResponse` and the business CLI); a failure never becomes HTTP 500.
 
 Partially valid reports retain their validated observations for inspection, with
 a non-success HTTP status. Invalid records never become demand. Financial

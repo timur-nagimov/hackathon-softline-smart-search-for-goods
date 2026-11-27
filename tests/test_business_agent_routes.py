@@ -196,6 +196,60 @@ def test_a2_broken_knowledge_input_has_controlled_failure(tmp_path, products, ki
     assert "product_manager" not in report.json()
 
 
+def sourced_alias(knowledge, effective_on):
+    knowledge.mkdir()
+    (knowledge / "aliases.yaml").write_text(f"""schema_version: 1
+entries:
+  - type: alias
+    source: review-alias
+    target: 'group:121231'
+    direction: source_to_target
+    source_url: 'https://example.org/vendor'
+    verified_on: '2026-11-27'
+    verified_by: review
+    evidence_status: sourced
+    scope: identity
+    note: 'Deliberately authored review input'
+    effective_on: {effective_on}
+""", encoding="utf-8")
+
+
+@pytest.mark.parametrize("effective_on", ["2026-11-27", "2026-11-27T10:00:00Z", ".nan"])
+def test_a2_non_json_knowledge_values_fail_controlled_in_both_views(
+    tmp_path, products, effective_on
+):
+    path = tmp_path / "events.jsonl"
+    record(path, products, "review-alias", failure=True)
+    sourced_alias(tmp_path / "knowledge", effective_on)
+    # The default client re-raises server errors, so an escape would fail here.
+    with client_for(products, events_path=path, knowledge_dir=tmp_path / "knowledge") as client:
+        report = client.get("/agent/business/report")
+        page = client.get("/agent/business")
+    assert report.status_code == page.status_code == 503
+    assert report.json()["status"] == "unavailable"
+    assert "not valid JSON" in report.json()["reason"]
+    assert "build_event" in report.json()["guidance"] and "append_event" in page.text
+    assert "quote dates" in page.text
+    assert "product_manager" not in report.json() and "review-alias" not in page.text
+    assert str(tmp_path) not in report.text + page.text
+
+
+def test_a2_quoted_knowledge_date_control_reports_alias_evidence(tmp_path, products):
+    path = tmp_path / "events.jsonl"
+    record(path, products, "review-alias", failure=True)
+    sourced_alias(tmp_path / "knowledge", "'2026-11-27'")
+    expected = build_report(path, products, knowledge_dir=tmp_path / "knowledge")
+    with client_for(products, events_path=path, knowledge_dir=tmp_path / "knowledge") as client:
+        report = client.get("/agent/business/report")
+        page = client.get("/agent/business")
+    assert report.status_code == page.status_code == 200
+    assert report.json() == expected and page.text == render_html(expected)
+    [proposal] = expected["content_manager"]["alias_proposals"]
+    assert proposal["target_product_keys"] == ["group:121231"]
+    assert {"from": "review-alias", "effective_on": "2026-11-27"}.items() <= (
+        proposal["evidence"][0].items())
+
+
 def test_a2_missing_app_catalogue_is_controlled(tmp_path, products):
     path = tmp_path / "events.jsonl"
     record(path, products, "anydesk")

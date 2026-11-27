@@ -1,5 +1,6 @@
 """Composable HTTP views over the offline business report; paths are app configuration."""
 
+import json
 from html import escape
 from pathlib import Path
 
@@ -49,6 +50,15 @@ def build_business_router(
             # Do not expose local paths, raw log data or parser exception text.
             return unavailable(
                 f"Cannot build report from configured inputs ({type(exc).__name__})."
+            )
+        try:
+            # Knowledge evidence is copied verbatim, so YAML can contribute values
+            # such as unquoted dates. Both views need strict JSON, as JSONResponse does.
+            json.dumps(report, ensure_ascii=False, allow_nan=False)
+        except (TypeError, ValueError) as exc:
+            return unavailable(
+                f"Report from configured inputs is not valid JSON ({type(exc).__name__}); "
+                "quote dates and other non-JSON values in knowledge YAML."
             )
         if report["status"] == "available":
             return report, 200

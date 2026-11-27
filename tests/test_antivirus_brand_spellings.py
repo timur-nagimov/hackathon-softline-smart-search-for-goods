@@ -36,9 +36,10 @@ def client(products, tmp_path_factory):
     ("drweb", "Доктор Веб"), ("др веб", "Доктор Веб"),
     ("доктор веб", "Доктор Веб"), ("dr.web на 1 год", "Доктор Веб"),
     ("вкцуи", "Доктор Веб"),
+    ("dr.web антивирус", "Доктор Веб"),
     ("касперский антивирус", "Лаборатория Касперского"),
-    # Additional case/separator control. Kaspersky Latin/translit/layout and
-    # short-name transpositions are retained in T-1705's parser scope.
+    # Additional case/separator control. Compound alias-brand ranking and short
+    # transpositions remain outside this sourced vocabulary integration.
     ("ДР—ВЕБ!", "Доктор Веб"),
 ])
 def test_a1_brand_is_first_relevant_card(client, products, query, vendor):
@@ -58,6 +59,9 @@ def test_a1_brand_is_first_relevant_card(client, products, query, vendor):
 
 @pytest.mark.parametrize("query,vendor", [
     ("антивирус кроме drweb", "Доктор Веб"),
+    ("антивирус без Dr.Web", "Доктор Веб"),
+    ("антивирус без drweb", "Доктор Веб"),
+    ("антивирус кроме доктор веб", "Доктор Веб"),
     ("антивирус без др веб", "Доктор Веб"),
     ("антивирус кроме касперского", "Лаборатория Касперского"),
     ("антивирус без касперского", "Лаборатория Касперского"),

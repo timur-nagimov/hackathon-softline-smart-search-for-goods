@@ -1209,10 +1209,14 @@ def _content_words(name: str) -> str:
 
 
 def _leading_name(product: Product, words: list[str]) -> bool:
-    """The display name starts with these complete words, optionally after its vendor."""
+    """A name starts with these complete words, optionally after its vendor.
+
+    A quoted catalogue title such as «Континент» is the product's own name too.
+    """
     name = _display_identity(product.name).split()
     vendor = [word for word in normalize(product.vendor).split() if word not in _LEGAL]
     forms = [name, name[len(vendor):]] if vendor and name[:len(vendor)] == vendor else [name]
+    forms += [normalize(title).split() for title in re.findall(r"«([^«»]+)»", product.name)]
     return any(form[:len(words)] == words for form in forms)
 
 

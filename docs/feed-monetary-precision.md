@@ -217,3 +217,10 @@ and `git diff --check` was clean. The focused log is
 
 This is the single timeout retry allowed by #5975. A second timeout-only hub
 refusal requires blocking on check-performance task T-1530, preserving all tests.
+
+The single retry S-1450 was also refused solely for the 600-second hub check
+timeout. Its reported run collected 7,035 items and reached 49% without reported
+assertion failures. Under #5975 this task now blocks on T-1530; no further full
+check or submission retry is launched. A1–A3 remain verified by the 178 passing
+focused tests and the earlier complete 6,706-test local pass; the latest hub full
+suite has not completed. All tests and check infrastructure remain unchanged.

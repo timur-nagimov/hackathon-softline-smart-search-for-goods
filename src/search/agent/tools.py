@@ -114,6 +114,14 @@ def _traced(method):
             result = method(self, *args, **kwargs)
             return result
         finally:
+            if (
+                method.__name__ == "search_catalog" and snapshot.get("filters")
+                and isinstance(result, list) and len(result) < max(0, snapshot["limit"])
+            ):
+                snapshot["shortage"] = {
+                    "requested": snapshot["limit"], "returned": len(result),
+                    "note": "Недостаточно релевантных товаров с заданными фильтрами.",
+                }
             self.calls.append(ToolCall(
                 method.__name__, snapshot,
                 len(result) if isinstance(result, list) else int(
@@ -169,7 +177,12 @@ class CatalogTools:
         filters = filters or {}
         if limit <= 0:
             return []
-        eligible = set()
+        if not filters:
+            return [self._item(c) for c in search(
+                query, self.products, self.index_dir, self.knowledge_dir,
+                limit=max(4, limit),
+            )["results"][:limit]]
+        eligible = []
         vendor_allowed = {}
         for product in self.products:
             include = filters.get("vendors_include", [])
@@ -188,21 +201,14 @@ class CatalogTools:
                 *product.category_ids, *product.category_path,
             )):
                 continue
-            eligible.add(product.product_key)
-        wanted = min(limit, len(eligible))
-        if not wanted:
+            eligible.append(product)
+        if not eligible:
             return []
-        # Rank still sees the complete catalogue and filters apply to its output.
-        # Only serialize a bounded prefix, growing it if filters consume that
-        # prefix. In particular, an unfiltered call asks for exactly limit cards.
-        count = min(len(self.products), max(4, limit * (2 if filters else 1)))
-        while True:
-            cards = search(query, self.products, self.index_dir, self.knowledge_dir,
-                           limit=count)["results"]
-            selected = [c for c in cards if c["product_key"] in eligible]
-            if len(selected) >= wanted or len(cards) < count or count >= len(self.products):
-                return [self._item(c) for c in selected[:limit]]
-            count = min(len(self.products), count * 2)
+        # Filters define the retrieval universe, before interpretation and scoring.
+        # The core's four-card fallback remains for unfiltered callers only.
+        cards = search(query, eligible, self.index_dir, self.knowledge_dir,
+                       limit=max(4, limit * 2))["results"]
+        return [self._item(c) for c in cards if c.get("relevant")][:limit]
 
     @_traced
     def get_product(self, product_key):

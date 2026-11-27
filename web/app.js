@@ -5,6 +5,7 @@
   const input = $('query'), suggestions = $('suggestions'), status = $('status');
   let searchSerial = 0, suggestSerial = 0, searchController, suggestController, timer;
   let choices = [], active = -1;
+  let selectedCategory = null, categoryChip;
   let composing = false, committedInput = null;
   const queryLimit = 1000, queryNotice = $('query-notice');
   const validationMessage = 'Не удалось обработать запрос. Используйте не более 1000 символов и удалите управляющие символы.';
@@ -134,8 +135,32 @@
     }
   }
   function choose(index) {
-    if (!choices[index]) return;
-    input.value = choices[index].query; runSearch();
+    const choice = choices[index];
+    if (!choice) return;
+    selectedCategory = choice.category;
+    committedInput = null;
+    input.value = choice.query; runSearch();
+  }
+  function showCategory(category) {
+    if (category && !categoryChip) {
+      categoryChip = el('button');
+      categoryChip.id = 'category-scope';
+      categoryChip.type = 'button';
+      categoryChip.setAttribute('style', 'margin-top:8px;padding:4px 12px;border:1px solid var(--line);border-radius:1em;background:white');
+      categoryChip.addEventListener('click', () => {
+        selectedCategory = null;
+        input.focus();
+        runSearch();
+      });
+      $('search-form').after(categoryChip);
+    }
+    if (categoryChip) {
+      categoryChip.hidden = !category;
+      if (category) {
+        categoryChip.textContent = `Категория: ${category.name} ×`;
+        categoryChip.setAttribute('aria-label', `Снять фильтр категории «${category.name}»`);
+      }
+    }
   }
   async function suggest() {
     if (composing) return;
@@ -165,7 +190,9 @@
           if (key === 'products') text.append(el('small', price(row.price)));
           if (row.explanation) text.append(el('small', row.explanation));
           node.append(text); node.addEventListener('mousedown', event => event.preventDefault());
-          node.addEventListener('click', () => choose(index)); group.append(node); choices.push({node, query});
+          const category = key === 'categories' && row.category_id
+            ? {id: String(row.category_id), name: row.name, query} : null;
+          node.addEventListener('click', () => choose(index)); group.append(node); choices.push({node, query, category});
         });
         suggestions.append(group);
       }
@@ -249,7 +276,10 @@
       selectionController = new AbortController();
       try {
         const params = new URLSearchParams({product_key: product.product_key, sku: variant.sku});
-        if (checkConstraints) params.set('q', search.query);
+        if (checkConstraints) {
+          params.set('q', search.query);
+          if (search.category) params.set('category', search.category);
+        }
         const response = await fetch(`/variant-badges?${params}`, {signal: selectionController.signal});
         if (!response.ok) return;
         const data = await response.json();
@@ -364,21 +394,27 @@
     searchController?.abort();
     $('results').replaceChildren(); $('recommendations').replaceChildren(); $('recommendations').hidden = true;
     $('understanding').replaceChildren(); $('understanding').hidden = true; status.className = '';
-    if (!q) { status.textContent = 'Введите запрос для поиска.'; return; }
     const mode = document.querySelector('input[name="mode"]:checked').value;
+    if (selectedCategory && selectedCategory.query !== input.value) selectedCategory = null;
+    const category = mode === 'smart' ? selectedCategory : null;
+    showCategory(category);
+    if (!q) { status.textContent = 'Введите запрос для поиска.'; return; }
+    const params = new URLSearchParams({q, mode});
+    if (category) params.set('category', category.id);
     status.textContent = `Ищем «${q}»…`; searchController = new AbortController();
     try {
-      const response = await fetch(`/search?${new URLSearchParams({q, mode})}`, {signal: searchController.signal});
+      const response = await fetch(`/search?${params}`, {signal: searchController.signal});
       if (!response.ok) throw responseError(response);
       const data = await response.json();
       if (serial !== searchSerial) return;
+      if (category && data.category !== category.id) throw new Error('Сервер не подтвердил выбранную категорию');
       const baseline = data.baseline;
       if (mode === 'site' && (!baseline || baseline.status !== 'available')) {
         status.textContent = `Выдача сайта недоступна: ${baseline?.reason || 'нет подтверждённого сохранённого снимка для этого запроса'}.`;
         evidence(status, baseline); return;
       }
       const seen = new Set();
-      const cardSearch = mode === 'smart' ? {...data.understanding, query: q} : null;
+      const cardSearch = mode === 'smart' ? {...data.understanding, query: q, category: category?.id} : null;
       renderCards($('results'), data.results, seen, mode === 'site', cardSearch);
       const count = $('results').querySelectorAll('.card').length;
       renderCards($('recommendations'), data.recommendations, seen);
@@ -404,6 +440,7 @@
     }
   }
   function queryEdited() {
+    selectedCategory = null; showCategory(null);
     cancelSuggestions(); ++searchSerial; searchController?.abort();
     $('results').replaceChildren(); $('recommendations').hidden = true; $('understanding').hidden = true;
     status.className = '';

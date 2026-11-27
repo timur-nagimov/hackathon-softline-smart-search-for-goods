@@ -1,0 +1,137 @@
+All checks passed!
+============================= test session starts ==============================
+platform darwin -- Python 3.15.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1442-e2-a2
+configfile: pyproject.toml
+testpaths: tests
+plugins: xdist-3.8.0, anyio-4.16.0
+created: 3/3 workers
+3 workers [5496 items]
+
+........................................................................ [  1%]
+........................................................................ [  2%]
+........................................................................ [  3%]
+........................................................................ [  5%]
+........................................................................ [  6%]
+........................................................................ [  7%]
+........................................................................ [  9%]
+........................................................................ [ 10%]
+........................................................................ [ 11%]
+........................................................................ [ 13%]
+........................................................................ [ 14%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 18%]
+........................................................................ [ 19%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 23%]
+........................................................................ [ 24%]
+........................................................................ [ 26%]
+........................................................................ [ 27%]
+........................................................................ [ 28%]
+........................................................................ [ 30%]
+........................................................................ [ 31%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 35%]
+........................................................................ [ 36%]
+........................................................................ [ 37%]
+........................................................................ [ 39%]
+........................................................................ [ 40%]
+........................................................................ [ 41%]
+........................................................................ [ 43%]
+........................................................................ [ 44%]
+........................................................................ [ 45%]
+........................................................................ [ 47%]
+........................................................................ [ 48%]
+........................................................................ [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 52%]
+........................................................................ [ 53%]
+........................................................................ [ 55%]
+........................................................................ [ 56%]
+........................................................................ [ 57%]
+........................................................................ [ 58%]
+........................................................................ [ 60%]
+........................................................................ [ 61%]
+........................................................................ [ 62%]
+........................................................................ [ 64%]
+........................................................................ [ 65%]
+........................................................................ [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 69%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+........................................................................ [ 73%]
+........................................................................ [ 74%]
+........................................................................ [ 75%]
+........................................................................ [ 77%]
+........................................................................ [ 78%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 82%]
+........................................................................ [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 86%]
+........................................................................ [ 87%]
+........................................................................ [ 89%]
+........................................................................ [ 90%]
+........................................................................ [ 91%]
+........................................................................ [ 93%]
+........................................................................ [ 94%]
+........................................................................ [ 95%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+........................................................................ [ 99%]
+........................                                                 [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.15/site-packages/fastapi/testclient.py:1
+.venv/lib/python3.15/site-packages/fastapi/testclient.py:1
+.venv/lib/python3.15/site-packages/fastapi/testclient.py:1
+  /Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1442-e2-a2/.venv/lib/python3.15/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 40 durations =============================
+279.96s call     tests/test_evidence_gzip_portability.py::test_original_complete_pair_retains_exact_historical_hashes
+178.28s call     tests/test_recommend_alternative_terms.py::test_a3_review_pair_reconstructs_both_complete_artifacts
+57.15s call     tests/test_ranking_properties.py::test_all_corpus_and_seeded_random_queries_have_four_honest_cards
+17.70s setup    tests/test_negation_punctuation_retention.py::test_a1_complete_retained_official_evaluations_and_source_controls
+15.90s call     tests/test_optical_evidence_retention.py::test_original_capture_is_complete_and_byte_exact
+13.39s call     tests/test_optical_range_review_retention.py::test_a1_offline_export_replays_all_corrected_bodies_and_official_metrics
+9.85s call     tests/test_eval.py::test_real_fixture_cli_twice_with_route_timings_and_report_roundtrip
+6.67s call     tests/test_bench_provenance.py::test_a2_isolated_semantic_dependency_changes
+5.97s call     tests/test_deployed_api_root_audit.py::test_a1_external_api_assets_and_sourced_aliases_match_checkout_control
+5.15s call     tests/test_export_quantity_conditions.py::test_a1_genuine_cli_quantity_terms_and_complete_payload
+4.98s call     tests/test_deployed_api_root_audit.py::test_a2_same_root_fixture_fallback_is_labelled_and_smoke_exits
+3.48s call     tests/test_documentation.py::test_pitch_queries_through_real_http
+3.40s setup    tests/test_family_diversity_audit.py::test_a1_sixteen_actual_top4_responses_join_original_xml
+3.31s call     tests/test_web_variant_option_labels.py::test_public_search_preserves_the_distinct_offers_behind_colliding_names
+3.15s setup    tests/test_family_diversity_audit.py::test_a1_laptop_distinctness_has_explicit_source_series
+3.15s setup    tests/test_web_unavailable_identity.py::test_a1_absent_identity_stays_in_api_with_honest_fallback[0]
+3.12s call     tests/test_deployed_api_root_audit.py::test_a2_missing_asset_returns_404_without_cwd_substitution[index.html-/]
+3.03s call     tests/test_api_concurrent_isolation.py::test_a1_overlapping_searches_retain_serial_identity_and_sku[edition-term]
+3.00s call     tests/test_deployed_api_root_audit.py::test_a2_missing_asset_returns_404_without_cwd_substitution[app.js-/app.js]
+2.92s call     tests/test_deployed_api_root_audit.py::test_a2_missing_asset_returns_404_without_cwd_substitution[style.css-/style.css]
+2.75s call     tests/test_fetch_data_semantic_validation.py::test_a2_valid_genuine_refresh_parses_and_builds
+2.75s call     tests/test_recommend_observation_dates.py::test_real_search_preserves_catalogue_observations[Stimulsoft PDF Forms-group:378725]
+2.58s call     tests/test_eval.py::test_route_latency_uses_real_index_lifespan_not_injected_memory_mode
+2.48s setup    tests/test_web.py::test_ui_served_with_same_query_toggle_and_license_fields
+2.47s call     tests/test_cli_index_diagnostics.py::test_a2_genuine_fixture_outputs[json-directory-bench]
+2.26s call     tests/test_unavailable_identity_retrieval.py::test_a5_numbers_before_genuine_edition_label[sqlite-True-editoin-\u0432\u0435\u0440\u0441\u0438\u0438 1.7-1.7-expected2]
+2.24s call     tests/test_understand_fractional_duration.py::test_a2_invalid_or_nonintegral_terms_are_unparsed[http-memory-0.99999999999999999999999999999]
+2.24s call     tests/test_skeleton.py::test_landing_serves_real_asgi_request_then_closes[/missing-404]
+2.21s call     tests/test_independent_fetch_publication.py::test_a1_a2_public_fetch_preserves_inputs[valid-success-0-None]
+2.21s call     tests/test_understand_fractional_duration.py::test_a2_invalid_or_nonintegral_terms_are_unparsed[http-sqlite-1e2]
+2.20s call     tests/test_unavailable_identity_retrieval.py::test_a1_genuine_absent_identity_survives_retrieval[sqlite--microsfot 365 Business Premium]
+2.19s call     tests/test_audit_report_oracle.py::test_a1_a2_comparison_cli_valid_and_rehashed_denominator_error_preserve_inputs
+2.18s call     tests/test_bench_provenance.py::test_a1_built_fixture_cli_hashes_and_samples
+2.18s call     tests/test_bench_provenance.py::test_a2_json_only_and_absent_optional_knowledge
+2.16s call     tests/test_web.py::test_actual_api_and_assets_use_project_root_from_unrelated_cwd
+2.11s call     tests/test_independent_fetch_publication.py::test_a1_a2_public_fetch_preserves_inputs[truncated-success-1-Premature end of data]
+2.07s setup    tests/test_understand_fractional_duration.py::test_a1_a2_genuine_public_search[memory-AnyDesk \u043d\u0430 1,5 \u0433\u043e\u0434\u0430-18-None-group:306539]
+2.06s call     tests/test_replay_name_sample.py::test_a1_unrelated_cwd_copied_real_index_and_new_observations
+2.05s call     tests/test_check_parallelism.py::test_parallel_check_runs_every_case_once_with_bounded_workers
+2.02s call     tests/test_export_session.py::test_a1_cli_matches_assembled_search_and_hashes
+================= 5496 passed, 3 warnings in 469.85s (0:07:49) =================

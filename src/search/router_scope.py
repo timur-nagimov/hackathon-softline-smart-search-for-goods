@@ -16,13 +16,17 @@ _ACCESSORY = re.compile(
     r"трансивер\w*|антенн\w*|креплен\w*|направляющ\w*|комплект\w*|"
     r"вентилятор\w*|аккумулятор\w*|корпус\w*|крышк\w*|поддерж\w*|техподдерж\w*|"
     r"обслуживани\w*|услуг\w*|гаранти\w*|программ\w*|прошивк\w*|"
-    r"лиценз\w*|подписк\w*|продлен\w*)\b|"
-    r"\b(?:power suppl\w*|блок\w* питания|операционн\w* систем\w*)\b"
+    r"лиценз\w*|подписк\w*|продлен\w*|smartnet|injectors?|инжектор\w*|"
+    r"cases?|чехл\w*|чехол)\b|"
+    r"\b(?:power suppl\w*|блок\w* питания|операционн\w* систем\w*|"
+    r"activation keys?|ключ\w* активаци\w*|care packs?|memory upgrades?|"
+    r"(?:апгрейд|расширени\w*|увеличени\w*) памяти)\b"
 )
 _OTHER_DEVICE = re.compile(
     r"\b(?:servers?|microservers?|switch\w*|workstations?|modems?|"
     r"сервер\w*|микросервер\w*|коммутатор\w*|модем\w*|"
-    r"ноутбук\w*|принтер\w*|хранилищ\w*)\b|"
+    r"ноутбук\w*|принтер\w*|хранилищ\w*|printers?|laptops?|notebooks?|storage|"
+    r"repeaters?|ретранслятор\w*|повторител\w*)\b|"
     r"\b(?:access points?|wireless bridges?|точк\w* доступа|рабоч\w* станци\w*)\b"
 )
 _INCIDENTAL = re.compile(
@@ -33,11 +37,53 @@ _ROUTER_CATEGORY = re.compile(
     r"(?:routers?|маршрутизаторы?|роутеры?)"
 )
 _DEVICE_PARAMS = frozenset({"тип устройства", "тип оборудования", "тип", "device type"})
+# Device-type values are singular and can put Wi-Fi after the noun. Keep this
+# separate from the functional-leaf grammar rather than accepting arbitrary prose.
+_ROUTER_DEVICE_TYPE = re.compile(
+    r"(?:(?:беспроводной|проводной|wireless|wired)\s+)?"
+    r"(?:router|маршрутизатор|роутер)(?:\s+wi fi)?"
+)
+# Match standalone module labels in the original title. Normalizing punctuation
+# first would also reject genuine model suffixes such as ER-X-SFP in the witness.
+_MODULE_IDENTITY = re.compile(r"(?<![\w-])(?:sfp|dram|nim|hwic|ehwic|wic|aim|pvdm\d*)\b", re.I)
+_WIFI = r"wi fi(?:\s*[4-7]e?)?"
+_FEATURE_SUPPORT = re.compile(
+    rf"\b(?:с поддержкой {_WIFI}|with (?:support for {_WIFI}|{_WIFI} support))\b"
+)
+_HOME_USE = re.compile(r"\b(?:для дома(?: и офиса)?|for home(?: use)?)\s*$")
+_COUNT_DETAIL = re.compile(
+    r"(?:антенн(?:а|ы)? [1-9][0-9]*(?: шт)?|"
+    r"[1-9][0-9]* (?:внешн(?:ие|их) )?антенн(?:а|ы)?(?: шт)?|"
+    r"antennas? [1-9][0-9]*|[1-9][0-9]* (?:external )?antennas?|"
+    r"комплект [1-9][0-9]* шт|(?:bundle|pack)(?: of)? [1-9][0-9]*|"
+    r"[1-9][0-9]* (?:pack|pcs|units?|шт))"
+)
 
 
 def _normal(value: str) -> str:
     value = unicodedata.normalize("NFKC", value).casefold().replace("ё", "е")
     return " ".join(re.sub(r"[^\w]+", " ", value).split())
+
+
+def _title_identity(title: str) -> str:
+    """Ignore only bounded router descriptions, retaining every other identity word."""
+    text = unicodedata.normalize("NFKC", title)
+
+    def count_detail(match: re.Match) -> str:
+        if (_ROUTER.search(_normal(text[:match.start()]))
+                and _COUNT_DETAIL.fullmatch(_normal(match[1]))):
+            return " "
+        return match[0]
+
+    normalized = _normal(re.sub(r"\(([^()]*)\)", count_detail, text))
+    router = _ROUTER.search(normalized)
+    if router:
+        # A service or a reference preceding the noun is never a router feature.
+        prefix, suffix = normalized[:router.end()], normalized[router.end():]
+        suffix = _FEATURE_SUPPORT.sub(" ", suffix)
+        suffix = _HOME_USE.sub(" ", suffix)
+        normalized = prefix + suffix
+    return normalized
 
 
 def router_evidence(product: Product) -> dict:
@@ -77,7 +123,8 @@ def router_evidence(product: Product) -> dict:
                 record(field, param["value"],
                        "delivery_unconfirmed" if value != "физическая" else "")
             elif key in _DEVICE_PARAMS:
-                is_router = bool(_ROUTER_CATEGORY.fullmatch(value))
+                is_router = bool(_ROUTER_CATEGORY.fullmatch(value)
+                                 or _ROUTER_DEVICE_TYPE.fullmatch(value))
                 record(field, param["value"], "" if is_router else "device_type_unconfirmed")
                 corroborated |= is_router
             elif key in {"модель", "модель устройства", "model"}:
@@ -88,12 +135,13 @@ def router_evidence(product: Product) -> dict:
 
     for field, title in titles:
         normalized = _normal(title)
+        identity = _title_identity(title)
         reason = ""
-        if _ACCESSORY.search(normalized):
+        if _ACCESSORY.search(identity) or _MODULE_IDENTITY.search(title):
             reason = "accessory_or_service"
-        elif _OTHER_DEVICE.search(normalized):
+        elif _OTHER_DEVICE.search(identity):
             reason = "other_device_identity"
-        elif _INCIDENTAL.search(normalized):
+        elif _INCIDENTAL.search(identity):
             reason = "incidental_router_reference"
         elif not _ROUTER.search(normalized):
             reason = "router_identity_missing"

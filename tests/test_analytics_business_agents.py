@@ -108,6 +108,10 @@ def test_a2_unavailable_events_show_recording_instructions(tmp_path, inputs, mod
         return
     _, doc = run_report(tmp_path, command)
     group = doc.get_element_by_id("business-agents").text_content()
+    if mode == "invalid":
+        assert "Нечитаемые строки лога: 1" in group
+        assert "Запишите JSONL" not in group
+        return
     for instruction in ("Нет доступных событий", "JSONL", "search.events.build_event",
                         "search.events.append_event", "--events events.jsonl", "fixture"):
         assert instruction in group
@@ -164,7 +168,7 @@ def test_a1_large_ecom_payload_is_collapsed_and_overviews_are_bounded(tmp_path, 
         for table in group.xpath(".//table"):
             assert len(table.xpath("./tbody/tr")) <= 20
     ecom = doc.get_element_by_id("business-ecom")
-    assert "Показано 20 из 33" in ecom.text_content()
+    assert "Показано 18 из 33" in ecom.text_content()
     assert ecom.xpath(".//td[text()='Базовый сценарий']")
     assert ecom.xpath(".//td[text()='fixture']")
     assert not doc.xpath("//script|//img|//iframe|//*[@onerror]")

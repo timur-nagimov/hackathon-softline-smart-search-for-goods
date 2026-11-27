@@ -209,9 +209,25 @@ def assert_search_truth(data, fixture_index):
         assert card["url"] == offer.findtext("url")
         assert_sources(card.get("sources", []), records)
         if "provenance" in card:
-            assert card["provenance"] in records
-            assert card["source"] == card["provenance"]["source_url"]
-            assert card["date"] == card["provenance"]["verified_on"]
+            provenance = card["provenance"]
+            if provenance.get("verified_by") == "catalog":
+                # A catalogue-category alternative is evidenced by the feed, not by a
+                # knowledge record: check both observations against the raw XML.
+                observations = provenance["catalog_observations"]
+                assert provenance["evidence_status"] == "catalog_category"
+                assert provenance["source"] == observations["source"]["product_key"]
+                assert provenance["target"] == observations["target"]["product_key"]
+                assert provenance["target"] == card["product_key"]
+                for observed in observations.values():
+                    owner = by_key[observed["product_key"]]
+                    assert observed["sku"] in {v.sku for v in owner.variants}
+                    assert observed["url"] == offers[observed["sku"]].findtext("url")
+                assert provenance["source_url"] == observations["source"]["url"]
+                assert set(by_key[provenance["source"]].category_ids) & set(product.category_ids)
+            else:
+                assert provenance in records
+            assert card["source"] == provenance["source_url"]
+            assert card["date"] == provenance["verified_on"]
 
 
 def assert_query_identity(data):

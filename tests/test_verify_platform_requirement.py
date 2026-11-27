@@ -27,7 +27,9 @@ def tools():
 
 
 def test_a1_fixture_search_requires_platform_evidence(tools):
-    items = tools.search_catalog("антивирус для astra linux", limit=20)
+    # group:3723 has only an academic SKU in the fixture, so it ranks after the licences a
+    # commercial buyer may use (32nd); the limit keeps it as a Windows-only witness.
+    items = tools.search_catalog("антивирус для astra linux", limit=32)
     before = deepcopy(items)
     cards, rejected = verify(record(), items, max_cards=20)
     assert items == before

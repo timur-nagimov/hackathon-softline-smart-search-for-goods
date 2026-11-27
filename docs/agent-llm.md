@@ -34,6 +34,37 @@ agent contracts (types, properties, required, additionalProperties, enum, string
 minimum length, numeric bounds, array lengths/items) and task vendor consistency.
 Use schemas in that vocabulary.
 
+The process has a fixed budget of **16 daemon request workers and sockets**,
+shared by all live provider instances and replay misses. This is a modest
+thread/socket budget for the synchronous adapter (at most 128 MiB of virtual
+stack reservation on platforms with 8 MiB thread stacks), independent of CPU
+count or caller count. At most **four workers may be connecting**, including
+uncancellable OS DNS resolution. The caller reserves that connection slot
+before creating a worker; successful TCP connection immediately returns it,
+so waiting for a healthy HTTP response does not block other connections.
+The remaining request budget allows connected HTTP calls to overlap; it does
+not limit normal concurrency to four or promise unlimited throughput.
+
+Admission waits use the same absolute deadline as the HTTP operation. No
+background work queue, executor or per-request timer thread is created. If
+either budget stays full, the caller gets the same secret-safe timeout error
+and can use rules. Four stuck resolvers can still prevent new connections;
+they retain at most four daemon workers until the OS returns, then capacity
+recovers, and they never delay process exit.
+
+At the caller deadline, the adapter shuts down the connected socket exposed
+by HTTPX's trace extension (updated after TLS upgrade). This interrupts body
+and header reads even when a gateway keeps sending chunks within each read
+timeout. The worker closes its HTTP client and returns its request slot as
+soon as the interrupted operation unwinds. DNS cannot be interrupted, and
+connection/TLS operations without an exposed socket retain their underlying
+connect timeout; the caller never joins them. Calls made from an already
+running event loop use the same synchronous protocol and deadline behavior.
+Offline gateway tests exercise 8 responses delayed by 0.6 seconds within a
+1-second deadline, 12 delayed by 0.15 seconds within 0.8 seconds, full-budget
+overload/recovery, and slow streams with two chunk cadences. These are local
+capacity checks, not a vendor latency or production throughput claim.
+
 | Variable | Value/default |
 | --- | --- |
 | `SEARCH_LLM_PROVIDER` | `none` (default), `openai`, `replay` |

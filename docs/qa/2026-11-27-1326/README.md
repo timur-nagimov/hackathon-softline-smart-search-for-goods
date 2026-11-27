@@ -167,7 +167,10 @@ upstream deprecation warnings, 576.92 s, exit 0 (`check-a4.log`).
 Main then merged **T-1462** (f92f109, `understand.py`). `regress_t1462.py` replays all
 100 walked smart-mode queries through the real demo and diffs the top four against
 the final walk: only «макс патрол epp» changed, now MaxPatrol Endpoint Protection
-Platform first (`regress-01.jpg`). The check is repeated on that merge (`check-a4-final.log`).
+Platform first (`regress-01.jpg`). `probe_final.py t1462-probe` re-probes every
+defect query and suggestion prefix on that merge (`t1462-probes.json`): all still
+reproduce. The check repeated on that merge passed: Ruff clean, **9279 passed**,
+3 upstream deprecation warnings, 585.19 s, exit 0 (`check-a4-final.log`).
 
 New uncovered defects on 4a01052–f92f109 (details and steps in `docs/STATUS.md`): buyer
 eligibility (still), suggestions missing in-name words and a false layout fix for

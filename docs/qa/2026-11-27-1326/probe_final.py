@@ -13,6 +13,7 @@ import os
 import signal
 import socket
 import subprocess
+import sys
 import time
 from pathlib import Path
 from urllib.parse import urlencode
@@ -44,6 +45,8 @@ PREFIXES = [
     "Бэк", "бэк", "бэка", "бэкап", "кибер бэк", "Кибер", "ms", "мс оф", "роут",
     "linux", "линукс", "endpoint", "офис", "антивирус", "резервн", "backup", "бекап",
 ]
+# Optional first argument names the output (default final-probe → final-probes.json).
+OUTPUT = sys.argv[1] if len(sys.argv) > 1 else "final-probe"
 KEYS = ("product_key", "name", "section", "relevant", "explanation", "selected_sku",
         "constraint_status", "price")
 VARIANT_KEYS = ("sku", "name", "params", "price", "available")
@@ -57,7 +60,7 @@ def main():
     command = ["bash", "scripts/demo.sh", "--host", "127.0.0.1", "--port", str(port)]
     head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     report = {"checked_head": head, "command": command, "probes": []}
-    log = (HERE / "final-probe-server.log").open("w")
+    log = (HERE / f"{OUTPUT}-server.log").open("w")
     server = subprocess.Popen(command, cwd=ROOT, stdout=log, stderr=log, start_new_session=True)
     try:
         for _ in range(480):
@@ -124,7 +127,7 @@ def main():
         report["server_reaped"] = server.poll() is not None
         with socket.socket() as probe:
             report["listener_connect_errno"] = probe.connect_ex(("127.0.0.1", port))
-        (HERE / "final-probes.json").write_text(
+        (HERE / f"{OUTPUT}s.json").write_text(
             json.dumps(report, ensure_ascii=False, indent=1) + "\n"
         )
     print(json.dumps({k: report[k] for k in ("checked_head", "server_reaped",

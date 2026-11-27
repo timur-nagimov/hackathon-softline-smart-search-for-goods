@@ -88,6 +88,17 @@ backup-software category. `short-input-sweep.py` compares every one- and
 two-letter Cyrillic and Latin input (3,540) across the unpatched, bounded and
 unbounded matched-length versions. All three return identical output.
 
+The prescribed A1 command passes **278 tests** and A2 passes **210 tests**; no
+`__path__.append` remains. The canonical check on `3ee740d` completed with
+**Ruff PASS; 8,972 passed, two failed; three existing warnings; 575.14
+seconds** (`effective-prefix-project-check.log`). Both failures are
+`tests/test_agent_llm.py::test_overdue_streams_release_the_whole_http_budget`
+(`[False]`, `[True]`): 15 and 12 of 16 concurrent fake-gateway requests arrived
+within its 0.3-second deadline. This branch changes neither that test nor the
+LLM provider. Run alone five times, it failed in four runs on the unmodified
+origin/main `8b98a9c` worktree and in three runs on this branch. T-1633 owns
+this load-sensitive test; it was not edited here.
+
 ## Resumed integration after T-1530
 
 The previous timeout block below is historical. T-1530 merged into main as

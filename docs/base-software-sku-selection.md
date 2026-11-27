@@ -1,0 +1,69 @@
+# Base software offers on public rules search
+
+`search.rank.search` keeps its public signature and card fields. Its existing
+`_select_variants` accepts an optional query string, while two-argument callers
+remain valid. SKU-local `_software_offer_evidence(title, license_values)` returns
+commercial add-on roles and a base-licence cue. It does not evaluate new/renewal
+entitlement: T-1357 retains ownership of that licence-polarity integration.
+No shared wiring, API, agent, knowledge, frozen evaluation or frontend changes.
+
+## Source witnesses
+
+The committed `tests/fixtures/feed_sample.xml` has SHA-256
+`33f98a92f94d4fa871f8dc2ee99bbfda8f709eef32926c0d96cf9b1c2c99f678`.
+These are fixture observations, not a new live price acquisition:
+
+| AnyDesk SKU | Actual title evidence | Price | Source URL |
+| --- | --- | ---: | --- |
+| 402265 | `(лицензия на 1 год), Solo` | 37358 | https://store.softline.ru/anydesk/-402265/ |
+| 494431 | `Standard Additional Managed Devices (bundle of 100)` | 24586 | https://store.softline.ru/anydesk/-494431/ |
+| 404142 | `Additional Concurrent connection), Standard` | 49362 | https://store.softline.ru/anydesk/-404142/ |
+| 404144 | `Custom Namespace), Standard` | 41738 | https://store.softline.ru/anydesk/-404144/ |
+
+Both base and add-on witnesses have `Тип лицензии=Полная версия`. The previous
+commercial ordering selected 494431 for plain `AnyDesk` because it was cheaper.
+The selected offer is now 402265, with that SKU's exact price and URL, across
+memory search, a fresh persisted SQLite FTS index and the real `/search` route.
+The unchanged demo `app.js` renders its source price, link and SKU using the
+ordinary HTTP response fields. All 11 source variants remain selectable.
+
+## Selection policy
+
+For software, read the selected SKU's title and licence/delivery-type parameters.
+Recognize explicit additional connections, users, devices, namespaces, upgrades
+and add-ons with general English/Russian commercial phrases. A title stating an
+add-on overrides a generic full-version parameter. Never borrow evidence from
+the product title, description or another variant. Technical-support metadata
+alone is neutral; it does not mark genuine Astra offers as add-ons.
+
+Existing version/year/edition ordering and all constraint conflicts/unknowns
+precede the role preference. Among equally suitable variants, a plain request
+prefers an evidenced licence over an explicit add-on when both exist. Unknown
+offers retain unknown evidence. Without both base and add-on evidence, the
+existing commercial ordering remains. Explicit renewal uses the existing licence
+constraint evaluator and bypasses this default preference. Explicit add-on
+requests prefer the corresponding role; generic `дополнение` accepts any explicit
+add-on role. Stock, known price, price and SKU remain the final tie breakers.
+
+If an add-on is selected, the existing explanation field states that the SKU
+does not confirm a base licence. The rule neither creates a base SKU nor asserts
+base entitlement for an unknown/add-on-only family. It leaves catalogue objects,
+variant parameters, selected-SKU prices and URLs intact.
+
+## Verification and limits
+
+`uv run --offline --no-sync pytest -q tests/test_base_software_sku_selection.py`
+passes 38 tests, covering A1 and A2. Source witnesses are independently read from
+the XML. Authored unseen families exercise titles and parameters, including
+fresh feed build → persisted FTS → HTTP. Genuine Astra/Office controls retain
+517991/473582. Individual version, capacity, platform and term constraints and a
+compound edition/renewal request override the preference. Add-on-only, unknown,
+sibling evidence and source immutability controls are included. The Node DOM
+test executes the unchanged real demo assets with the actual HTTP response.
+
+The query interpreter already recognizes prefix forms such as
+`additional connection AnyDesk` and `Custom Namespace AnyDesk`. It currently
+treats some equivalent suffix forms as unavailable product identities, e.g.
+`AnyDesk Additional Concurrent connection`. This existing identity-parser issue
+was reported to the lead; this task does not bypass its identity guard.
+No full-feed quality, performance or current live-price claim is made here.

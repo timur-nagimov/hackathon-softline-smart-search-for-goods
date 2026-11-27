@@ -5,6 +5,7 @@ seat metadata; preferences never establish relevance, registry status or compati
 """
 
 import re
+from collections.abc import Iterator
 from copy import deepcopy
 from math import isfinite
 from typing import Any
@@ -46,18 +47,25 @@ def _profile(profile_id: str | None) -> dict[str, Any] | None:
 
 
 def apply_profile(record: TaskRecord, profile_id: str | None) -> TaskRecord:
-    """Copy and fill missing defaults, preserving explicit fields and source/confidence.
+    """Apply the selected profile to a copy and record each synthetic assumption.
 
-    An explicit segment selects its own defaults over a conflicting UI profile. None
-    disables defaults; unknown ids fail. All inserted values are synthetic assumptions.
+    Switching or disabling profiles removes previous unedited defaults. An explicit
+    segment takes precedence over the UI selection. Source and confidence are preserved.
     """
     profile = _profile(profile_id)
-    result = ProfiledTaskRecord.from_dict(record.to_dict())
-    result.profile_defaults = deepcopy(getattr(record, "profile_defaults", {}))
+    data = record.to_dict()
+    if isinstance(record, ProfiledTaskRecord):
+        # Recompute only values this API inserted. An edited value is now explicit.
+        for path, note in record.profile_defaults.items():
+            fields = data if path == "segment" else data["constraints"]
+            name = path.removeprefix("constraints.")
+            if name in fields and fields[name] == note["value"]:
+                fields[name] = None
+    result = ProfiledTaskRecord.from_dict(data)
     if profile is None:
         return result
-    if record.segment is not None:
-        profile = _profile(record.segment)
+    if result.segment is not None:
+        profile = _profile(result.segment)
     else:
         result.segment = profile["id"]
         result.profile_defaults["segment"] = {
@@ -77,21 +85,23 @@ def apply_profile(record: TaskRecord, profile_id: str | None) -> TaskRecord:
     return result
 
 
-def _selected(candidate: dict[str, Any]) -> dict[str, Any]:
-    return next(
-        (
-            v
-            for v in candidate.get("variants") or []
-            if v.get("sku") == candidate.get("selected_sku") and v.get("sku") is not None
-        ),
-        {},
-    )
+def _selected_params(candidate: dict[str, Any]) -> Iterator[dict[str, Any]]:
+    sku = candidate.get("selected_sku")
+    if sku is None:
+        return
+    for variant in candidate.get("variants") or ():
+        if isinstance(variant, dict) and variant.get("sku") == sku:
+            yield from (p for p in variant.get("params") or () if isinstance(p, dict))
+            return
 
 
 def _users(candidate: dict[str, Any]) -> int | None:
-    value = candidate.get("users", (candidate.get("constraints") or {}).get("users"))
+    value = candidate.get("users")
+    constraints = candidate.get("constraints")
+    if value is None and isinstance(constraints, dict):
+        value = constraints.get("users")
     if value is None:
-        for param in _selected(candidate).get("params") or []:
+        for param in _selected_params(candidate):
             if param.get("name") == "К-во пользователей до":
                 raw = str(param.get("value", ""))
                 if raw.isdecimal():
@@ -114,7 +124,7 @@ def _matches(candidate: dict[str, Any], preference: dict[str, Any]) -> bool:
             and bool(evidence.get("source"))
         ):
             return True
-        for param in _selected(candidate).get("params") or []:
+        for param in _selected_params(candidate):
             value = str(param.get("value") or "").strip()
             if preference["flag"] == "russian_register":
                 if param.get("name") == "Номер записи в реестре отечественного ПО" and re.search(
@@ -163,6 +173,7 @@ def profile_bias(candidates: list[dict[str, Any]], profile_id: str | None) -> li
     budget = next((p for p in preferences if p.get("price") == "lower"), None)
     prices = [_price(candidate) for candidate in result]
     max_price = max((price for price in prices if price is not None), default=None)
+    has_unpriced = None in prices
     ranked = []
     for candidate, price in zip(result, prices, strict=True):
         suitability = _suitability(candidate)
@@ -174,7 +185,7 @@ def profile_bias(candidates: list[dict[str, Any]], profile_id: str | None) -> li
         if (
             budget
             and price is not None
-            and ((max_price is not None and price < max_price) or None in prices)
+            and ((max_price is not None and price < max_price) or has_unpriced)
         ):
             reasons.append(budget["reason"])
         if reasons:

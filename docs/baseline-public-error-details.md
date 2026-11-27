@@ -189,3 +189,26 @@ A1 and A2 now also have the successful full-suite evidence above. Publication
 remains explicitly held by the contract: actual Claude T-1429 review, new native
 admission and this task's actual other-vendor review remain external gates.
 Author validation does not authorize submission or acceptance.
+
+## Attempt e2-a5: awaiting check timeout repair
+
+At `2026-11-27T07:57:09Z`, the branch was clean at `7fa6cb2` and a fresh
+`git fetch origin` followed by `git merge origin/main` reported already up to
+date with main `b48db304`. The complete five-file task diff was reviewed against
+the contract; `git diff --check` passed. Production code and all 17 owned test
+cases remain unchanged from the passing check above. No new test run, dependency
+installation or artifact recovery is claimed in this attempt.
+
+The current task objective and lead rules 5424/5459 supersede the historical
+publication holds above: after merging current main, run `bash scripts/check.sh`
+once and submit. The newer standing rule 5525 adds an external timeout blocker:
+the hub stops checks after 600 seconds, while the expanded suite takes about
+660 seconds. T-1443 owns the performance repair; it is ready and unassigned,
+and has not merged. Rule 5525 directs this task to finish available work and
+block with reason `waiting on T-1443` until that repair merges. Accordingly this
+attempt does not launch a redundant full check or submit under the known blocker.
+
+Next: once T-1443 merges and this task is unblocked, fetch and merge current
+`origin/main`, review the resulting task diff, run `bash scripts/check.sh` once,
+and submit with A1/A2 evidence if it passes. Do not modify the shared check,
+other tests or the independent T-1364 oracle to address that external blocker.

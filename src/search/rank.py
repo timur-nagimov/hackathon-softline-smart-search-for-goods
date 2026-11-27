@@ -8,7 +8,7 @@ returned family representatives (docs/rank-lazy-cards.md).
 
 import re
 import sqlite3
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -121,11 +121,17 @@ def _fts(query: str, index_dir: str | Path | None) -> tuple[dict[str, float], se
     return {key: 20 * (-score / (1 + abs(score))) for key, score in rows}, complete
 
 
+@lru_cache(maxsize=4096)
+def _field_matches(name: str, pattern: str) -> bool:
+    # A few hundred parameter names recur across every SKU of the catalogue.
+    return bool(re.search(pattern, normalize(name)))
+
+
 def _values(variant: Variant, pattern: str) -> str:
     return " ".join(
         normalize(p["value"] + " " + (p.get("unit") or ""))
         for p in variant.params
-        if re.search(pattern, normalize(p["name"]))
+        if _field_matches(p["name"], pattern)
     )
 
 
@@ -441,9 +447,10 @@ def _offer_role_matches(requested: frozenset[str], roles: frozenset[str]) -> boo
     return bool(requested & roles or ("addon" in requested and roles))
 
 
-def _select_variants(
-    product: Product, constraints: dict, query: str = ""
-) -> tuple[list[Variant], dict]:
+def _variant_evidence(
+    product: Product, constraints: dict, query: str
+) -> tuple[list[tuple[Variant, dict]], Callable[[tuple], tuple]]:
+    """Every SKU with its constraint verdicts, and the purchase order over them."""
     evaluated = [(v, _constraint_status(v, constraints)) for v in product.variants]
     offers = {
         v.sku: _software_offer_evidence(v.name, _values(v, r"тип лиценз|license type|тип поставки"))
@@ -484,10 +491,26 @@ def _select_variants(
             variant.sku,
         )
 
+    return evaluated, order
+
+
+def _select_variants(
+    product: Product, constraints: dict, query: str = ""
+) -> tuple[list[Variant], dict]:
+    evaluated, order = _variant_evidence(product, constraints, query)
     evaluated.sort(key=order)
     return [v for v, _ in evaluated], evaluated[0][1] if evaluated else {
         k: "unknown" for k in constraints
     }
+
+
+def _first_variant(product: Product, constraints: dict, query: str) -> tuple[Variant | None, dict]:
+    """``_select_variants``'s first SKU and its verdicts, without ordering the others."""
+    evaluated, order = _variant_evidence(product, constraints, query)
+    if not evaluated:
+        return None, {k: "unknown" for k in constraints}
+    # min keeps the first of equal keys, exactly like the stable sort.
+    return min(evaluated, key=order)
 
 
 def _entity_match(product: Product, entity: dict) -> bool:
@@ -579,9 +602,15 @@ def _fallback_score(product: Product) -> float:
     No SKU list is ordered: the first SKU is in stock exactly when any is, and its
     price is known exactly when its stock class (in-stock SKUs if any) has a price.
     """
-    available = any(v.available for v in product.variants)
-    priced = any(v.price for v in product.variants if v.available or not available)
-    return (2.0 if available else 0.0) + (1.0 if priced else 0.0)
+    available = priced = False
+    for variant in product.variants:
+        if variant.available:
+            if variant.price:
+                return 3.0
+            available = True
+        elif variant.price:
+            priced = True
+    return 2.0 if available else 1.0 if priced else 0.0
 
 
 def _fallback_status(product: Product, constraints: dict) -> dict[str, str]:
@@ -616,7 +645,6 @@ class _Match(NamedTuple):
     entity: dict | None
     branch: str
     components: dict[str, float]
-    variants: list[Variant]
     status: dict[str, str]
     selected: Variant | None
 
@@ -673,8 +701,7 @@ def _assess(product: Product, entity: dict | None, request: _Request) -> _Match 
     constraints = request.constraints
     if "edition" in constraints and _product_edition(product, constraints["edition"]) != "match":
         return None
-    variants, status = _select_variants(product, constraints, request.retrieval_query)
-    selected = variants[0] if variants else None
+    selected, status = _first_variant(product, constraints, request.retrieval_query)
     components = {
         "identity": identity,
         "full_text": full_text,
@@ -698,7 +725,7 @@ def _assess(product: Product, entity: dict | None, request: _Request) -> _Match 
     # It is deterministic availability curation, never a sales-popularity score.
     components["availability"] = 2.0 if selected and selected.available else 0.0
     components["known_price"] = 1.0 if selected and selected.price else 0.0
-    return _Match(entity, branch, components, variants, status, selected)
+    return _Match(entity, branch, components, status, selected)
 
 
 def _matched_text(product: Product, match: _Match, request: _Request) -> tuple[str, str]:
@@ -774,12 +801,14 @@ def _relevant_text(product: Product, match: _Match, request: _Request) -> tuple[
     return section, reason
 
 
-def _card(record: tuple, request: _Request, anchors: set[str], proven: dict) -> dict:
+def _card(record: tuple, request: _Request, anchors: set[str]) -> dict:
     """The full public card for one returned representative."""
     _, _, key, product, match = record
     if match is not None:
         entity, components = match.entity, match.components
-        variants, status, selected = match.variants, match.status, match.selected
+        # The complete purchase order of SKUs; its first is the scored match.selected.
+        variants, status = _select_variants(product, request.constraints, request.retrieval_query)
+        selected = variants[0] if variants else None
         section, reason = _relevant_text(product, match, request)
     else:
         entity, constraints = request.resolved.get(key), request.constraints
@@ -792,7 +821,7 @@ def _card(record: tuple, request: _Request, anchors: set[str], proven: dict) -> 
         status = _fallback_status(product, constraints)
         selected = variants[0] if variants else None
         if "edition" in constraints and status["edition"] != "match":
-            reason +=f" Запрошенная редакция «{constraints['edition']}» " + (
+            reason += f" Запрошенная редакция «{constraints['edition']}» " + (
                 "противоречит редакции товара."
                 if status["edition"] == "conflict"
                 else "для этого товара не подтверждена."
@@ -841,12 +870,14 @@ def _card(record: tuple, request: _Request, anchors: set[str], proven: dict) -> 
             else []
         ),
     }
-    if key in proven:
-        card["family_identity"] = proven[key]
+    # Family evidence is rebuilt fresh from the source fields for returned cards only.
+    identity = hardware_family_identity(product)
+    if identity["proven"]:
+        card["family_identity"] = identity
     return card
 
 
-def _priority(record: tuple, request: _Request, proven: dict) -> tuple:
+def _priority(record: tuple, request: _Request, proven: set[str]) -> tuple:
     """Family representative order: relevance and SKU constraints before commerce."""
     not_relevant, negative_score, key, product, match = record
     if match is None:
@@ -944,12 +975,12 @@ def search(
     # Relevance and selected-SKU constraints precede configuration and commerce.
     # Unproven identities are their own product key, so priorities are computed
     # only when a second member of a family appears.
-    representatives, priorities, proven = {}, {}, {}
+    representatives, priorities, proven = {}, {}, set()
     for record in records:
         identity = hardware_family_identity(record[3])
         family = identity["key"]
         if identity["proven"]:
-            proven[record[2]] = identity
+            proven.add(record[2])
         if family not in representatives:
             representatives[family] = record
             continue
@@ -971,7 +1002,10 @@ def search(
     # suitable families, so the shortage stays visible on the relevant cards.
     shortage = suppressed and understanding.intent == "hardware_category" and suitable_families < 4
     count = max(4, limit) if query else max(0, limit)
-    results = [_card(record, request, anchors, proven) for record in records[:count]]
+    returned, relevant_count = records[:count], sum(not record[0] for record in records)
+    # Per-product records are released before any card or SKU list exists.
+    del records, representatives, priorities, fallback
+    results = [_card(record, request, anchors) for record in returned]
     for card in results:
         if shortage and card["relevant"]:
             card["explanation"] += (
@@ -983,7 +1017,7 @@ def search(
         "understanding": understanding.to_dict(),
         "results": results,
         "recommendations": [],
-        "relevant_count": sum(not record[0] for record in records),
+        "relevant_count": relevant_count,
         **({"family_diversity": {
             "suppressed_configurations": suppressed,
             "suitable_family_count": suitable_families,

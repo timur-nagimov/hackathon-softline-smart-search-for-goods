@@ -104,8 +104,7 @@ def test_a1_returned_cards_are_a_prefix_of_every_ranked_representative(catalog, 
 def test_a1_a2_full_cards_sku_lists_and_selection_only_for_needed_products(
     catalog, monkeypatch, query
 ):
-    calls = {"card": 0, "to_dict": 0, "select": 0}
-    card, to_dict, select = rank._card, Variant.to_dict, rank._select_variants
+    calls = {"card": 0, "to_dict": 0, "evidence": 0, "select": 0}
 
     def counted(name, function):
         def wrapper(*args, **kwargs):
@@ -113,17 +112,21 @@ def test_a1_a2_full_cards_sku_lists_and_selection_only_for_needed_products(
             return function(*args, **kwargs)
         return wrapper
 
-    monkeypatch.setattr(rank, "_card", counted("card", card))
-    monkeypatch.setattr(Variant, "to_dict", counted("to_dict", to_dict))
-    monkeypatch.setattr(rank, "_select_variants", counted("select", select))
+    monkeypatch.setattr(rank, "_card", counted("card", rank._card))
+    monkeypatch.setattr(Variant, "to_dict", counted("to_dict", Variant.to_dict))
+    monkeypatch.setattr(rank, "_variant_evidence", counted("evidence", rank._variant_evidence))
+    monkeypatch.setattr(rank, "_select_variants", counted("select", rank._select_variants))
     response = sample(catalog, query, limit=4)
     seen = dict(calls)
-    assert seen["card"] == len(response["results"]) == 4
-    assert seen["to_dict"] == sum(len(c["variants"]) for c in response["results"])
-    # Only products relevant before family collapse evaluate SKU constraints.
+    returned = response["results"]
+    assert seen["card"] == len(returned) == 4
+    assert seen["to_dict"] == sum(len(c["variants"]) for c in returned)
+    # Ordered SKU lists exist only for returned relevant cards; every other product
+    # relevant before family collapse evaluates its SKUs once, for the score.
+    assert seen["select"] == sum(c["relevant"] for c in returned)
     everything = sample(catalog, query, limit=len(catalog) + 1)
     suppressed = everything.get("family_diversity", {}).get("suppressed_configurations", 0)
-    assert seen["select"] == everything["relevant_count"] + suppressed
+    assert seen["evidence"] == everything["relevant_count"] + suppressed + seen["select"]
 
 
 def test_a1_fallback_score_matches_the_first_fallback_sku():
@@ -142,6 +145,20 @@ def test_a1_fallback_score_matches_the_first_fallback_sku():
             )
             assert rank._fallback_score(product) == expected
             assert (min(variants, key=rank._fallback_order) if variants else None) is first
+
+
+@pytest.mark.parametrize(("constraints", "query"), [
+    ({}, ""),
+    ({}, "anydesk additional connection"),
+    ({"version": "5.0", "duration_months": 12, "license_type": "new"}, "csp 5.0 без продления"),
+    ({"users": 25, "os": ["Linux"], "edition": "standard edition"}, "не upgrade"),
+])
+def test_a1_scored_sku_is_the_first_of_the_card_order(catalog, constraints, query):
+    for product in catalog:
+        variants, status = rank._select_variants(product, constraints, query)
+        selected, scored = rank._first_variant(product, constraints, query)
+        assert selected is (variants[0] if variants else None)
+        assert scored == status
 
 
 def peak_containers(function):

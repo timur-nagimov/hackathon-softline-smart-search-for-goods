@@ -1,5 +1,9 @@
 """The production app mounts the agent router with its own knowledge source."""
 
+import os
+import subprocess
+import sys
+
 from fastapi.testclient import TestClient
 
 from search import api
@@ -48,3 +52,14 @@ def test_custom_knowledge_dir_reaches_agent_router(monkeypatch, tmp_path):
     monkeypatch.setattr(api, "build_agent_router", spy)
     create_app(knowledge_dir=tmp_path)
     assert [path.resolve() for path in seen] == [tmp_path.resolve()]
+
+
+def test_importing_api_reads_no_knowledge_file_under_wrong_root(tmp_path):
+    result = subprocess.run(
+        [sys.executable, "-c", "import search.api, search.agent.profiles"],
+        env={**os.environ, "SEARCH_PROJECT_ROOT": str(tmp_path)},
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    assert result.returncode == 0, result.stderr

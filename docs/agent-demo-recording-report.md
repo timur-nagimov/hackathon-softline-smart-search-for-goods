@@ -1,5 +1,15 @@
 # Qwen pitch recording: partial, stopped at the three-second limit
 
+Owner #7257 (lead #7259/#7261) has resolved the second stop and authorized
+**only rows 14–15**. Preserve all thirteen completed rows and ten responses;
+parse stops above 3 s, judge above 6 s, positive reported reasoning tokens,
+parse above 300 output tokens, or judge above 1500 output tokens. The task
+and global budgets remain unchanged. The existing 3338 ms judge event below
+is historical evidence, not an active prohibition under this replacement rule.
+The new attempt restored its own regular-file catalogue copy and verified all
+four supplied hashes and SQLite integrity before preparing the guarded resume
+at the original `78f491ec` revision. No new live call has occurred at this point.
+
 **A1 is not complete. Do not use this partial set as the final demo.** The initial run stopped under #7169/#7170 (exit 130). Owner #7193 authorized only its five unfinished rows. That continuation stopped automatically (exit 86) when row 13's judge took **3338.347 ms**, exceeding the replacement three-second limit. No further live calls or restart followed. A later offline-only settlement completed row 13 from the two retained responses and stopped before row 14's missing response, with no live provider and sockets/DNS blocked (exit 87). The manifest remains `complete=false`, with **13 completed rows and ten saved provider responses**. Rows 14–15 have no completed recording.
 
 Owner #7193 authorized continuation of only rows 11–15, reusing the ten completed rows and all six saved responses. The old approximately-200-token stop was superseded: stop further live calls if any call exceeds 3 seconds, reported reasoning tokens exceed zero, parse output exceeds 300 tokens, or judge output exceeds 1500 tokens. The Qwen task cap remains 25 RUB including the partial run; the global cap is 300 RUB.

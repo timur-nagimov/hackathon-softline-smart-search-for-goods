@@ -31,7 +31,7 @@ from search.eval import corpus
 from search.feed import normalize_vendor
 from search.metrics import evaluate, percentile95, safe_ratio
 from search.normalize import normalize
-from search.rank import _constraint_status, search
+from search.rank import _capacity, _constraint_status, search
 
 FEED_SHA256 = "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
 RULE_FIELDS = {
@@ -251,6 +251,13 @@ def audit_cards(row, cards, by_key, evidence):
                 field = "year" if re.fullmatch(r"20\d{2}", version) else "version"
                 checks["version:" + version] = _constraint_status(variant, {field: version})[field]
             checks.update(_constraint_status(variant, constraints))
+            # Fixed packs can cover a smaller requested installation. A catalogue
+            # sales range is not a fixed pack; retain the core range checks there.
+            for name in ("users", "devices"):
+                if rules[name] is not None:
+                    capacity = _capacity(variant, name)
+                    if capacity and capacity[0] == capacity[1] and capacity[1] >= rules[name]:
+                        checks[name] = "match"
             for requested in rules["required_platform"]:
                 platforms = {
                     "Astra Linux": ["Astra Linux", "Астра Линукс"],
@@ -286,9 +293,20 @@ def audit_cards(row, cards, by_key, evidence):
                     if price <= rules["budget_rub"]
                     else "conflict"
                 )
+                ranged_capacity = any(
+                    (capacity := _capacity(variant, name)) and capacity[0] != capacity[1]
+                    for name in ("users", "devices")
+                    if rules[name] is not None
+                )
+                if ranged_capacity:
+                    checks["budget_rub"] = "unknown"
         if rules["absent_identity"]:
             exact = card.get("role") == "exact" or card.get("section") == "Точное совпадение"
             checks["absent_exact_claim"] = "conflict" if exact else "match"
+        if key in row["analog"]:
+            disclosed = card.get("role") == "analog" or card.get("section") == "Альтернатива"
+            caveat = card.get("reasons") or card.get("explanation")
+            checks["analog_disclosure"] = "match" if disclosed and caveat else "conflict"
         violations = [name for name, value in checks.items() if value != "match"]
         records.append(
             {
@@ -482,7 +500,7 @@ def evaluate_population(rows, products, *, index, knowledge, provider, evidence=
     rankings = {s: {} for s in ("agent", "rules")}
     records = {s: {} for s in rankings}
     traces = {s: [] for s in rankings}
-    for row in rows:
+    for number, row in enumerate(rows, 1):
         qid, query = row["query_id"], row["query"]
         if provider:
             provider.results.clear()
@@ -506,7 +524,13 @@ def evaluate_population(rows, products, *, index, knowledge, provider, evidence=
         started = perf_counter()
         response = search(query, products, index_dir=index, knowledge_dir=knowledge)
         rule_trace = {"latency_ms": (perf_counter() - started) * 1000, "fast_path": True}
-        rankings["rules"][qid] = response
+        rankings["rules"][qid] = {
+            "results": [
+                {"product_key": c["product_key"], "relevant": c.get("relevant")}
+                for c in response["results"]
+            ],
+            "understanding": {"intent": response["understanding"]["intent"]},
+        }
         traces["rules"].append(rule_trace)
         for system, cards, timing in (
             ("agent", agent_cards, trace),
@@ -528,6 +552,8 @@ def evaluate_population(rows, products, *, index, knowledge, provider, evidence=
             if evidence is not None:
                 record.update(b2b_record(row, cards, by_key, evidence))
             records[system][qid] = record
+        if number % 25 == 0:
+            print(f"  {number}/{len(rows)} queries measured", file=sys.stderr, flush=True)
     systems = {}
     for system in rankings:
         quality = evaluate(rows, rankings[system], products=metadata)

@@ -211,13 +211,23 @@ def _prefer_specific(candidates: list, query: str, recognized: list[str]) -> lis
         if row is None and label in {"exact", "normalization", "translit"}
         for entity in entities if entity["kind"] == "product"
     }
-    sourced = [
+    sourced = {
         compact(transliterate(proposal["source_name"]))
         for proposal in candidate_identities(query, identities.values())
         if not proposal["evidence"]["correction"]
-    ]
+    }
+    # Retain the displaced prefix's priority. Otherwise an incidental exact
+    # category token inside the longer name can win after its short name leaves.
+    priorities = {
+        longer: max((candidate[0] for candidate in candidates
+                     if len(longer) > len(shorter := compact(transliterate(phrase(candidate))))
+                     and longer.startswith(shorter)), default=0)
+        for longer in sourced
+    }
     return [
-        candidate
+        (max(candidate[0], priorities.get(compact(transliterate(phrase(candidate))), 0)),
+         *candidate[1:])
+        if candidate[4] is None and candidate[3][0]["kind"] == "product" else candidate
         for candidate in candidates
         if not any(
             len(compact(longer)) > len(compact(phrase(candidate)))

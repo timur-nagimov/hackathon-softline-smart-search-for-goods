@@ -5,6 +5,8 @@ SPEC.md is the source of truth: it says what to build. The originals it was made
 ## Stack
 
 Python 3, managed with uv (pyproject.toml); tests with pytest; ruff when configured.
+Node.js 16 or newer and an `openssl` CLI (OpenSSL 1.1.1+ or LibreSSL 3+) on PATH are required at check time:
+the web DOM tests execute `web/app.js` with Node.js, and the TLS test generates a throwaway certificate with openssl.
 
 ## Where things go
 
@@ -45,6 +47,7 @@ Python 3, managed with uv (pyproject.toml); tests with pytest; ruff when configu
 ## Commands
 
 - `bash scripts/install.sh`: installs the dependencies. The runner runs it before agents start.
+  It exits non-zero if Node.js or openssl is missing and does not install it.
 - `bash scripts/check.sh`: the linters and the tests. It must pass before you submit.
 - `bash scripts/demo.sh`: shows the product as a person would see it.
 

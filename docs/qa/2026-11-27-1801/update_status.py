@@ -80,7 +80,8 @@ overrides = {
         "broken",
         "W/A: rules keep >=4 keys and honest nonsense padding; multiple "
         "INFERIT configurations still represent one model (T-1617). Agent nonsense "
-        "returns zero cards, covered by T-1686/T-1696.",
+        "can return zero cards (T-1686/T-1696), while full-feed recipe becomes a "
+        "culinary-software task with questions (new DEFECT).",
     ),
     "AC-5": (
         "broken",

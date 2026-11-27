@@ -107,6 +107,17 @@ def test_a1_identical_choices_are_deduplicated(catalogue):
     assert len({card["product_key"] for card in response["results"]}) >= 4
 
 
+def test_a2_shared_category_keeps_members_and_brand_priorities(entry):
+    response = entry("dr.web или kaspersky антивирус")
+    parsed = response["understanding"]
+    assert parsed["intent"] == "software_category"
+    category = next(e for e in parsed["entities"] if e["kind"] == "category" and "brand" not in e)
+    assert len(category["product_keys"]) > 4
+    assert response["relevant_count"] == len(category["product_keys"])
+    assert all(card["name"].startswith(("Dr.Web", "Kaspersky"))
+               for card in response["results"][:4])
+
+
 @pytest.mark.parametrize("query", ["AnyDesk на /1.5 года", "AnyDesk / 2 года"])
 def test_a2_bare_term_is_not_an_unknown_product_choice(entry, query):
     response = entry(query)

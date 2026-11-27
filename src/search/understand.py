@@ -1367,6 +1367,10 @@ def _disjunction(
     if not all(parts):
         return None
     understood = [_understand(part, products, knowledge_dir) for part in parts]
+    # A shared category ("Dr.Web или Kaspersky антивирус") keeps its full
+    # membership and brand priorities in the ordinary category parser.
+    if any(entity["kind"] == "category" for side in understood for entity in side.entities):
+        return None
     # Different licence requirements need separate per-choice SKU evaluation;
     # the shared rank contract currently accepts one common constraint mapping.
     constraints = [

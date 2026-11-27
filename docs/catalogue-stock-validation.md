@@ -71,3 +71,49 @@ therefore remain unverified until the required reviewed prerequisites and actual
 physical-runner clearance arrive. A diagnostic run with an exact helper overlay,
 if performed, is evidence about the branch implementation only and does not
 establish a reviewed integrated checkout or final acceptance.
+
+## Exact-helper diagnostic, 2026-11-27
+
+The recovered producer packet #4986/#4987 was independently decoded into the
+owned ignored `data/catalogue-stock-integration-check/catalogue_stock.py`:
+1,265 bytes, matching the original helper SHA-256 above. The file was made
+read-only; no tracked helper was created. Consumer checksum acknowledgements
+were sent to T-1402 and the lead before execution.
+
+One process ran the existing dedicated tests at implementation HEAD
+`f74962efdfc5e8ed0c85961545faf47b9b4ebfe0`:
+
+```text
+uv run --offline --no-sync python data/catalogue-stock-integration-check/run_diagnostic.py
+79 passed, 1 warning in 2.60s
+```
+
+The ignored harness loaded the exact original helper using `importlib`, registered
+it as `search.catalogue_stock`, and called `pytest.main` for only
+`tests/test_catalogue_stock_validation.py`. Other application imports came from
+this checkout's `src`. This was a source-overlay diagnostic, not a merged-main
+run. It used existing dependencies on host `10.211.59.139-vpn.dhcp.yndx.net`,
+Python 3.14.7, from 05:41:43.114411 to 05:41:45.949504 UTC (exit 0). The single
+warning was the existing Starlette TestClient/httpx deprecation.
+
+- A1 diagnostic evidence: 52 malformed stock-token/level/order cases passed
+  through actual loader rejection, inspector rejection and file-backed API
+  startup rejection. The later-invalid-row case also proved that no model was
+  constructed before all stock fields were validated.
+- A2 diagnostic evidence: 18 Boolean/missing/order cases passed through actual
+  loader, search, suggestion, API search/suggestion/variant badges and inspector.
+  Selected-SKU stock evidence, source bytes/default absence and aggregate
+  contradictions were preserved. Eight monetary acceptance/rejection controls
+  passed without changing the existing decoder.
+
+Before/after snapshots confirmed identical HEAD, all 35 tracked application
+source/dedicated-test hashes, and the original helper length/hash. The ignored
+directory retains `before.json`, `after.json`, `summary.json`, the exact helper,
+harness, generated tiny inputs and `pytest.log`. The log SHA-256 is
+`fbf290271f1523d347f17d58daf4c291fd25d4f8dd5ad8e09d8a3442c40e3f28`.
+No production or test repair was necessary.
+
+Final A1/A2 acceptance remains pending the reviewed prerequisite merges,
+unchanged T-1399 oracle replay, canonical check and required native/actual
+other-vendor review clearance listed above. No full suite, feed run, dependency
+installation or publication was performed in this diagnostic phase.

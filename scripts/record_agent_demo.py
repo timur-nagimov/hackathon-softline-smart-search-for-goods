@@ -34,6 +34,17 @@ PROVIDER_SETTINGS = (
     "SEARCH_LLM_URL",
     "SEARCH_LLM_API_KEY",
 )
+# Live latency can cut a pass short (a skipped or timed-out judge) that a cached replay
+# finishes, so record repeats a query until one pass is answered entirely from disk.
+MAX_PASSES = 4
+ECONOMICS = (
+    "llm_calls",
+    "cache_hits",
+    "prompt_tokens",
+    "completion_tokens",
+    "cost_rub",
+    "latency_ms",
+)
 
 
 def catalogue_provenance(index_dir: Path, products, knowledge_dir: Path) -> dict:
@@ -206,12 +217,16 @@ class DemoProvider(ReplayProvider):
         super().__init__(path, inner=inner, record=inner is not None)
         self.expected_model = expected_model
         self.requests = []
+        self.live = []
         self.failures = []
+        self.errors = []
 
     def complete_json(self, *, system, user, schema, timeout_s=3.0):
         prompt = {"system": system, "user": user, "schema": schema}
         key = hashlib.sha256(_canonical(prompt).encode("utf-8")).hexdigest()
         self.requests.append(key)
+        if self.inner is not None and not (self.replay_dir / (key + ".json")).exists():
+            self.live.append(key)
         try:
             response = super().complete_json(
                 system=system, user=user, schema=schema, timeout_s=timeout_s
@@ -219,19 +234,26 @@ class DemoProvider(ReplayProvider):
             if response.model != self.expected_model:
                 raise LLMError("Модель ответа отличается от модели записи.")
             return response
-        except LLMError:
+        except LLMError as error:
             self.failures.append(key)
+            self.errors.append(str(error))
             raise
 
 
 def live_provider():
     env = dict(os.environ)
-    if env.get("SEARCH_LLM_PROVIDER", "").lower().strip() != "openai" or not all(
-        env.get(name) for name in PROVIDER_SETTINGS[1:]
-    ):
+    # Names only: a misplaced credential must never be echoed back from a setting's value.
+    problems = (
+        []
+        if env.get("SEARCH_LLM_PROVIDER", "").strip().lower() == "openai"
+        else ["SEARCH_LLM_PROVIDER не равен openai"]
+    )
+    problems += [f"{name} не задан" for name in PROVIDER_SETTINGS[1:] if not env.get(name)]
+    if problems:
         raise ValueError(
-            "Для record нужны SEARCH_LLM_PROVIDER=openai, URL, модель и API key "
-            "(SEARCH_LLM_API_KEY). Без ключа используйте dry-run или replay."
+            f"Провайдер для record не настроен: {', '.join(problems)}. Задайте в окружении "
+            "SEARCH_LLM_PROVIDER=openai, SEARCH_LLM_URL, SEARCH_LLM_MODEL (модель) и ключ "
+            "SEARCH_LLM_API_KEY. Без ключа работают dry-run и replay сохранённой записи."
         )
     env.pop("SEARCH_LLM_RECORD", None)
     env.pop("SEARCH_LLM_REPLAY_DIR", None)
@@ -264,6 +286,11 @@ def write_manifest(path, manifest):
             temporary.replace(path)
         finally:
             temporary.unlink(missing_ok=True)
+
+
+def unrecorded(queries, recorded):
+    names = ", ".join(f"«{query}»" for query in queries if query not in recorded)
+    return f"Нет записи для запросов: {names}."
 
 
 def selections(result):
@@ -409,14 +436,19 @@ def execute(args, pitch, by_query, queries, out, inner):
     path = out / "manifest.json"
     previous = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
     if not recording and previous is None:
-        raise ValueError(f"Нет записи manifest.json для запроса «{queries[0]}».")
+        raise ValueError(f"В {out} нет manifest.json. {unrecorded(queries, [])}")
     if previous is not None and (
         not isinstance(previous, dict)
         or previous.get("schema_version") != 1
-        or previous.get("inputs") != queries
         or not isinstance(previous.get("queries"), list)
     ):
-        raise ValueError("Список запросов отличается от записи. Проверьте --queries и --out-dir.")
+        raise ValueError(f"Некорректный {path}. Выберите другой --out-dir.")
+    if previous is not None and previous.get("inputs") != queries:
+        recorded = previous.get("inputs") if isinstance(previous.get("inputs"), list) else []
+        absent = unrecorded(queries, recorded) + " " if set(queries) - set(recorded) else ""
+        raise ValueError(
+            f"{absent}Список запросов отличается от записи. Проверьте --queries и --out-dir."
+        )
     if recording and previous is None and (out / "responses").exists():
         raise ValueError("В каталоге уже есть ответы без manifest.json. Выберите новый --out-dir.")
     index = (args.index / "products.json").resolve(strict=True).parent
@@ -485,18 +517,27 @@ def execute(args, pitch, by_query, queries, out, inner):
             )
         ):
             raise ValueError(f"Некорректная запись запроса «{query}» в manifest.json.")
-        provider = DemoProvider(responses, inner, model)
-        missing = (
-            []
-            if recording or not prior
-            else [
-                key for key in prior["request_keys"] if not (responses / (key + ".json")).is_file()
-            ]
-        )
-        result = agent_search(
-            query, products, provider=provider, index_dir=fts, knowledge_dir=knowledge
-        ).to_dict()
-        trace = result["trace"]
+        needed = [] if recording or not prior else list(prior["request_keys"])
+        passes = []
+        # Replay is one pass without a live provider; record stores its first settled pass.
+        for _ in range(MAX_PASSES if recording else 1):
+            provider = DemoProvider(responses, inner, model)
+            result = agent_search(
+                query, products, provider=provider, index_dir=fts, knowledge_dir=knowledge
+            ).to_dict()
+            trace = result["trace"]
+            finished = len(provider.requests) == trace["llm_calls"]
+            settled = finished and not provider.live and not provider.failures
+            passes.append(
+                {"live_calls": len(provider.live), **{name: trace[name] for name in ECONOMICS}}
+            )
+            if settled:
+                break
+        missing = [
+            key
+            for key in dict.fromkeys([*needed, *provider.requests])
+            if not (responses / (key + ".json")).is_file()
+        ]
         hashes = {
             key: sha256(responses / (key + ".json"))
             for key in provider.requests
@@ -510,10 +551,16 @@ def execute(args, pitch, by_query, queries, out, inner):
             else "rules_fallback"
         )
         problem = None
-        if missing or provider.failures or len(hashes) != len(set(provider.requests)):
-            problem = "Ответ провайдера не записан, повреждён или недоступен."
-        elif len(provider.requests) != trace["llm_calls"]:
+        if missing and not recording:
+            files = ", ".join(f"responses/{key}.json" for key in missing)
+            problem = f"Нет записанного ответа модели: {files}."
+        elif provider.failures or missing:
+            errors = "; ".join(dict.fromkeys(provider.errors)) or "ответ не сохранён"
+            problem = f"Ответ провайдера не записан, повреждён или недоступен ({errors})."
+        elif not finished:
             problem = "Не все вызовы провайдера завершились в бюджете времени."
+        elif recording and not settled:
+            problem = f"За {MAX_PASSES} прохода повтор из записи так и не обошёлся без модели."
         elif not recording and (not prior or not prior["usable"]):
             problem = "Нет завершённой записи запроса."
         elif (
@@ -535,6 +582,8 @@ def execute(args, pitch, by_query, queries, out, inner):
             "result": result,
             "request_keys": provider.requests,
             "response_sha256": hashes,
+            # The first pass carries the live model's latency, tokens and cost.
+            "recording_passes": passes,
             "observed_at": datetime.now(UTC).isoformat(),
             "usable": problem is None,
             "issue": problem,
@@ -548,6 +597,8 @@ def execute(args, pitch, by_query, queries, out, inner):
                 {
                     "query": query,
                     "path": route,
+                    "llm_calls": trace["llm_calls"],
+                    "cache_hits": trace["cache_hits"],
                     "cards": selections(result)[0],
                     "bundle": selections(result)[1],
                     "draft_differences": diffs,

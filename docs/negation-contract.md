@@ -20,10 +20,11 @@ This later documentation/transport commit changes no source or tests. T-1345
 owns independent reconstruction and receipt; producer originals remain until
 that ACK. Historical S-1304 evidence below remains separate and immutable.
 
-The corrected final `scripts/check.sh` has **not run yet**. The latest task
-amendment and lead messages 4245/4259 supersede scheduling hold 3400/3402 and
-admit one unfiltered canonical on actual R1002 after idle/process preflight.
-The historical check below is not a corrected-tree pass.
+The corrected final `scripts/check.sh` **passed Ruff and all 5,165 tests** on
+`83a1ad1b80c96a8458a99eb48127612e6dcbc65d`. The latest task amendment and lead
+messages 4245/4259 superseded scheduling hold 3400/3402 and admitted this single
+unfiltered canonical on actual R1002 after idle/process preflight. The historical
+check below remains separate from this corrected-tree pass.
 
 Attempt e2-a2 integrated current main `dad92d3` at
 `d47b33d109ce8d0bc246b2b71c19c03cefc805ba`, including the reviewed archive memory
@@ -46,8 +47,8 @@ no heavy check/capture process, and 650,428,416 idle runner RSS bytes, below the
 2,000,000,000-byte admission ceiling. The existing locked virtual environment
 is usable; no installation or dependency change is needed.
 
-The external guard in ignored `data/negation-check/guard.py` samples PID/parent/RSS
-and process-group membership every 0.5 seconds. It counts each PID once for the
+The external guard in ignored `data/negation-check/guard.py` requests PID/parent/RSS
+and process-group samples with a configured 0.5-second polling sleep. It counts each PID once for the
 check tree and once for the union of runner/check trees, including surviving
 check-group members. Exact decimal limits are 7,000,000,000 check bytes and
 8,000,000,000 union bytes; timeout is 900 seconds. A threshold stop or timeout
@@ -56,6 +57,70 @@ SHA-256 values before/after the run. The source/test tree stays frozen during
 the check; only this owned document will subsequently record its terminal result.
 RSS summation may count shared mappings in multiple processes, and sampling
 cannot observe peaks between samples.
+
+### Corrected integrated canonical: terminal record
+
+The one unfiltered `bash scripts/check.sh` started at
+2026-11-26 23:54:00.267119 UTC and finished at
+2026-11-27 00:03:24.851609 UTC. Frozen revision was
+`83a1ad1b80c96a8458a99eb48127612e6dcbc65d`, runner PID 27403, external guard
+PID 64837, check PID/process group 64843, tool session 29843. The final launch
+preflight measured 652,181,504 idle runner bytes and no heavy job. The existing
+CPython 3.14.7 locked environment ran without installation; `PYTHONHASHSEED=0`
+and task-owned `TMPDIR=data/negation-check/tmp` were set. No test filter ran.
+
+Ruff passed. Pytest reported **5,165 passed, one dependency deprecation warning,
+in 551.71 seconds**. All 87 scoped-negation regressions passed, including the
+original-source exact IRU exclusion in memory/fresh SQLite and neutral complete
+punctuated identity/positive-constraint controls. The retained gzip archive
+verification stage also passed. The child and external guard exited zero,
+without memory stop or timeout. Total monitored wall time was
+564.5855845829938 seconds over 1,027 samples. Sampled peaks were
+6,342,295,552 check-tree bytes and 6,997,262,336 runner/check union bytes, below
+the exact 7,000,000,000 / 8,000,000,000-byte bounds.
+
+All **1,603 tracked input hashes matched** before and after, and HEAD stayed
+unchanged. The guard recorded no remaining check-group PIDs; an independent
+post-completion `ps` probe found none of guard/check/uv/pytest PIDs
+64837/64843/64848/64849. Session 29843 completed. The subsequent terminal-record
+edit changes only this document; production, tests, configuration and frozen
+inputs remain identical to the passing revision. No capture, DEV measurement,
+focused check or canonical was repeated in this attempt.
+
+The configured sampling sleep was 0.5 seconds. Actual snapshot intervals were
+at most one second except for **one 3.787099916022271-second gap**, between
+elapsed 436.8727687499486 and 440.65986866597086 seconds. Surrounding check RSS
+was 3,951,869,952 / 3,952,443,392 bytes; union RSS was
+4,627,775,488 / 4,641,538,048 bytes. No claim is made about unobserved peaks in
+that interval. This observed timing deviation was reported to the lead in 4331
+before submission. Lead review 4332 and the subsequent formal task amendment
+accept the configured polling period with actual scheduling jitter disclosed;
+this is a sampled monitor, not a continuously bounded RSS guarantee. Thresholds
+were unchanged and no retry was requested or launched. From the existing 1,026
+intervals, median was 0.54532927100081 seconds, nearest-rank p95 was
+0.5514188329689205 seconds and p99 was 0.5914347080979496 seconds. Exactly one
+interval exceeded one second; the maximum was 3.787099916022271 seconds.
+
+Ignored original logs remain under `data/negation-check/` in this attempt.
+Their compact immutable identifiers are:
+
+| Record | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `guard.py` | 6280 | `01adf589c1a8ecbadea2635b0e970dda10daa7e8ae4a28f6737ca0d24d6658a7` |
+| `check.log` | 16399 | `fc2a2f48ea6581c2a267e7c1efdb093d4c2c91a1a1611d35789a173c186de3c0` |
+| `memory.jsonl` | 272806 | `35bef32732975677a8d70061f6312adf21274afb4765f05ba64224fa285812c5` |
+| `start.json` | 692 | `36c20dfc26324146a841a348d00b7eaf7a806d1c0b18f3df135179abcfc0ef63` |
+| `result.json` | 354 | `b7d3aa3d2e380fdbf9514d8eacda8be69248ff8ec7e2ea10f46fbaae2ba4c634` |
+| `inputs-before.json` | 197397 | `595c82bc9e1bac709b4280079ffb7734bd432f5b9bd5c0ed2f203dfe863edc99` |
+| `inputs-after.json` | 197397 | `595c82bc9e1bac709b4280079ffb7734bd432f5b9bd5c0ed2f203dfe863edc99` |
+| `preflight.json` | 457 | `22543127b50ac8b6421bf5bf5ba294f219c358d43a0729219293ffac5d219fbe` |
+
+The corrected capture remains attributed to `b63759f` / production `a7d2510`,
+baseline `2405300` understanding on that same capture runtime. The integrated
+canonical above validates the later merged tree; it does not recapture or
+reinterpret that earlier 466-pair measurement. T-1345's independent receipt
+4247 closes source custody, while its complete reconstruction/verification and
+T-1233/T-1218 integration work remain their owners' duties.
 
 `search.understand.understand` preserves the normalized original query and adds
 `constraints.excluded_entities` only when an explicit RU `не` / `без` or EN

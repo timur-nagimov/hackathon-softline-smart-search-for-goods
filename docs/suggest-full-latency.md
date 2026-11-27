@@ -147,6 +147,11 @@ committed results and reproduction scripts remain available here. Per lead #7088
 this resume does not rebuild the feed or duplicate the previous local full check;
 the submission runner performs the final full check.
 
+Final resume verification: main `91197106` (including T-1713) merged as `60bf889f`;
+the acceptance command below passed all 47 tests in 9.53 s, and `ruff check .`
+passed. Before that final scheduler-fixture merge, the same suggest tests plus
+`tests/test_agent_loop.py` passed all 103 tests in 57.68 s. No live LLM calls ran.
+
 `uv run --offline --no-sync pytest -q tests/test_suggest_categories.py tests/test_suggest.py`:
 47 passed (9.93 s). All existing benchmark queries retain their existing payload
 regressions; this task does not modify `suggest.py`, so A2's optimization equivalence

@@ -1,0 +1,399 @@
+{
+  "result": {
+    "started": "2026-11-27T04:06:17.390340+00:00",
+    "finished": "2026-11-27T04:16:21.492970+00:00",
+    "command": [
+      "bash",
+      "scripts/check.sh"
+    ],
+    "exit_code": 0,
+    "guard_reason": null,
+    "period": 0.5,
+    "samples": 1098,
+    "max_gap": 3.2503091669641435,
+    "elapsed": 604.1018224998843,
+    "job_pgid": 31250,
+    "sampled_job_peak": 5594136576,
+    "sampled_union_peak": 5993381888,
+    "frozen_equal": true,
+    "seen_job_pid_count": 178
+  },
+  "guard_pids": [
+    31246
+  ],
+  "guard_sha256": "2485ada3ab865a9f6803cf28e75bb925b8b1cfe1b90ed6ecc906fd07fad80ded",
+  "actual_gap_seconds": {
+    "min": 0.5356699160765857,
+    "median": 0.5468542920425534,
+    "p95": 0.5546242499258369,
+    "p99": 0.593498749891296,
+    "max": 3.2503091669641435,
+    "count_over_one_second": 1,
+    "gaps_over_one_second": [
+      3.2503091669641435
+    ],
+    "intervals_over_one_second": [
+      {
+        "from_elapsed": 505.8185098748654,
+        "to_elapsed": 509.06881904182956,
+        "seconds": 3.2503091669641435
+      }
+    ]
+  },
+  "tracked_file_count": 1642,
+  "tracked_and_head_equal": true,
+  "cleanup": {
+    "time": "2026-11-27T04:16:24.854126+00:00",
+    "guard_pids": [
+      31246
+    ],
+    "job_pgid": 31250,
+    "all_seen_job_pids": [
+      31250,
+      31252,
+      31257,
+      31258,
+      31280,
+      31551,
+      31561,
+      31576,
+      31637,
+      31644,
+      31652,
+      31658,
+      31665,
+      31672,
+      31683,
+      31701,
+      31704,
+      31710,
+      31712,
+      31716,
+      31718,
+      31722,
+      31726,
+      31730,
+      31738,
+      31741,
+      31745,
+      31748,
+      31752,
+      31758,
+      31761,
+      31766,
+      31769,
+      31776,
+      31789,
+      31800,
+      31810,
+      31821,
+      31831,
+      31840,
+      31850,
+      31860,
+      31867,
+      31875,
+      31884,
+      31893,
+      31904,
+      31915,
+      31925,
+      31935,
+      31946,
+      31955,
+      31966,
+      31977,
+      31987,
+      31998,
+      32009,
+      32019,
+      32026,
+      32058,
+      32067,
+      32072,
+      32089,
+      32100,
+      32105,
+      32126,
+      32133,
+      32139,
+      32147,
+      32153,
+      32161,
+      32178,
+      32180,
+      32206,
+      32222,
+      32232,
+      32261,
+      32279,
+      32291,
+      32850,
+      32861,
+      32887,
+      32894,
+      32902,
+      32905,
+      32908,
+      32917,
+      32923,
+      32928,
+      32933,
+      32935,
+      32939,
+      32943,
+      32945,
+      32962,
+      32980,
+      32986,
+      33030,
+      33036,
+      33037,
+      33150,
+      33156,
+      33157,
+      33197,
+      33203,
+      33204,
+      33226,
+      33232,
+      33233,
+      33340,
+      33352,
+      33353,
+      33363,
+      33373,
+      33384,
+      33396,
+      33404,
+      33413,
+      33421,
+      33432,
+      33489,
+      33515,
+      33520,
+      33535,
+      33539,
+      33545,
+      33552,
+      33553,
+      33567,
+      33583,
+      33592,
+      33604,
+      33614,
+      33625,
+      33630,
+      33643,
+      33653,
+      33664,
+      33673,
+      33679,
+      33726,
+      33752,
+      33790,
+      33796,
+      33798,
+      33803,
+      33805,
+      33810,
+      33819,
+      33826,
+      33834,
+      33836,
+      33843,
+      33845,
+      33848,
+      34249,
+      34250,
+      34255,
+      34260,
+      34275,
+      34283,
+      34285,
+      34288,
+      34290,
+      34292,
+      34294,
+      34297,
+      34299,
+      34302,
+      34304,
+      34305,
+      34315,
+      34319,
+      34320,
+      34327,
+      34361,
+      34437,
+      34454
+    ],
+    "raw_process_count": 746,
+    "remaining": {},
+    "raw_ps_sha256": "4d9e14301dc275e6b2c84c30a85978eb4542a6026df35d3c04f075391caeebc9"
+  },
+  "evidence_files": {
+    "check.log": {
+      "bytes": 16879,
+      "sha256": "207eafe4316dba17e36aefe689330c639723afd0893f253be4163205deaa7aae"
+    },
+    "cleanup-final.json": {
+      "bytes": 2224,
+      "sha256": "1c960fabefa9473d64c4ea263368cb9450d04253b50c5bad8e6385968c3151f3"
+    },
+    "cleanup-final.ps": {
+      "bytes": 149783,
+      "sha256": "4d9e14301dc275e6b2c84c30a85978eb4542a6026df35d3c04f075391caeebc9"
+    },
+    "cleanup.json": {
+      "bytes": 2072,
+      "sha256": "a99e6504554a666cd74935b522e1fd08ac4626ff9e0d092c79eb3c0fcacbc252"
+    },
+    "frozen-after.json": {
+      "bytes": 205504,
+      "sha256": "cdef3b2c524d2960333418706619f4eb2642c5db99bd2668ccb04630d54aab2e"
+    },
+    "frozen-before.json": {
+      "bytes": 205504,
+      "sha256": "cdef3b2c524d2960333418706619f4eb2642c5db99bd2668ccb04630d54aab2e"
+    },
+    "memory.jsonl": {
+      "bytes": 262906,
+      "sha256": "d1fc5986af502f1c20f97076cfad90873c2ed07b7b7babcb92eba6bd27f12ab2"
+    },
+    "preflight.json": {
+      "bytes": 1562,
+      "sha256": "6d6999417fedb91c8f6fc9840241c7a4700db86aaf109ca97ba356570f3aec6a"
+    },
+    "result.json": {
+      "bytes": 28585,
+      "sha256": "cc4c3314741f30ae5e47255f8048dde2df24e9935cd756576454100cddf392a9"
+    }
+  },
+  "limits": "RSS maxima are sampled only; configured 0.5s polling is not a continuous bound.",
+  "record_type": "Admitted ONE author check, A1500/T1392; publication withheld",
+  "runtime": {
+    "python": "3.14.7",
+    "uv": "0.13.10",
+    "ruff": "0.17.6",
+    "pytest": "9.2.0"
+  },
+  "test_result": {
+    "ruff": "All checks passed!",
+    "pytest_passed": 5273,
+    "warnings": 1,
+    "pytest_seconds": 592.06,
+    "warning": "Starlette TestClient httpx deprecation"
+  },
+  "recovered_pins": {
+    "head": "65b616a3fb1d81ce5631b6665587b35f2d1b4552",
+    "original_files_equal": [
+      "tests/test_effect_currency_populations.py",
+      "docs/qa/effect_currency_populations/synthetic.xml",
+      "docs/qa/effect_currency_populations/source-hashes.json",
+      "docs/qa/effect_currency_populations/expected.json",
+      "docs/qa/effect_currency_populations/actual.json",
+      "docs/qa/effect_currency_populations/README.md"
+    ],
+    "pins": {
+      "docs/qa/effect_currency_populations/README.md": {
+        "bytes": 5797,
+        "sha256": "81a8e0c941336ed8d9a055100b07371998ef43dfeeac00ea02b0c460875e9b6e"
+      },
+      "docs/qa/effect_currency_populations/actual.json": {
+        "bytes": 2774,
+        "sha256": "40b51af8241e9d8548061cf86cde8d63c8dd820ea2aa451f34eb3b73a982852e"
+      },
+      "docs/qa/effect_currency_populations/expected.json": {
+        "bytes": 1226,
+        "sha256": "6db28bf5e3f1ec10ed83df78388f3209d12ed20ceb7d4cb1ee4f0d69aecee97c"
+      },
+      "docs/qa/effect_currency_populations/source-hashes.json": {
+        "bytes": 1153,
+        "sha256": "45b61356c433731ad5cc7f8fffc99bc0b7efd818a94c9dfe997933354209d82c"
+      },
+      "docs/qa/effect_currency_populations/synthetic.xml": {
+        "bytes": 2743,
+        "sha256": "cd3132a2bfbfeab89a36ceb121b59680b65fd097221a0440317a46903de3ee92"
+      },
+      "pyproject.toml": {
+        "bytes": 735,
+        "sha256": "fcbcbe040a5597e9e1fc2699453f9a587463ac8b1ba7ef98da77d26fcac148aa"
+      },
+      "scripts/check.sh": {
+        "bytes": 301,
+        "sha256": "be3d1ba0ceb24880e5ac4edcb69d23d1f4e6707df0a03e1747dc08d46577091d"
+      },
+      "src/search/build.py": {
+        "bytes": 8777,
+        "sha256": "64b7c07e866113ccb51f17c0da477d183f102c66d883415017e4168a54d84eda"
+      },
+      "src/search/catalogue_prices.py": {
+        "bytes": 3884,
+        "sha256": "cfd3aca8ebe98b4d106b0b0960d5d95b75549426b472fcb82f7c6b5ec167a46c"
+      },
+      "src/search/effect.py": {
+        "bytes": 9785,
+        "sha256": "f48db27c764cac60f069e60d485e11fb35afdcf5df4257bf2d207bfc98cf64d1"
+      },
+      "src/search/feed.py": {
+        "bytes": 7355,
+        "sha256": "de72c5943b6f0ac9aa0c24208694dbb3970e20ab4f262526fad9683be902ef05"
+      },
+      "src/search/models.py": {
+        "bytes": 2878,
+        "sha256": "c3723d587994b8188c6610137556f6d9ca17d0dfd57b8bd32f418af487d962db"
+      },
+      "src/search/monetary_json.py": {
+        "bytes": 2523,
+        "sha256": "7f5fa9160d45aa13fef2da9dd649e0c60c75598c46df49f23e77afe652d28cc1"
+      },
+      "tests/test_effect_currency_populations.py": {
+        "bytes": 7285,
+        "sha256": "35f004e690508e195306f6ecf9de774578839a757f10839cac252ac261e43285"
+      },
+      "uv.lock": {
+        "bytes": 137155,
+        "sha256": "586800279ba9475ea1276fdac4a231f1fcac5dffeb5718dc7ec0886235257ead"
+      }
+    },
+    "guard": {
+      "bytes": 4842,
+      "sha256": "2485ada3ab865a9f6803cf28e75bb925b8b1cfe1b90ed6ecc906fd07fad80ded"
+    }
+  },
+  "own_preflight": {
+    "time": "2026-11-27T04:06:06.802657+00:00",
+    "host": "10.211.59.139-vpn.dhcp.yndx.net",
+    "computer_name": "Mike Moiseev MacBook Pro",
+    "cwd": "/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1392-e2-a3",
+    "head": "65b616a3fb1d81ce5631b6665587b35f2d1b4552",
+    "runner_roots": [
+      27403
+    ],
+    "idle_rss": 558727168,
+    "heavy": {},
+    "raw_ps_sha256": "46bf0433f2989fabe31406bc2c2391e3e44aeefb04b0807d7017199324e96167",
+    "raw_process_count": 751
+  },
+  "guard_preflight": {
+    "time": "2026-11-27T04:06:17.389909+00:00",
+    "runner_roots": [
+      27403
+    ],
+    "idle_rss": 640319488,
+    "heavy": {}
+  },
+  "committed_raw_evidence": {
+    "author-check-check.log.gz": {
+      "bytes": 2688,
+      "sha256": "d26c1fde80e863d71cbbd615a253880a5f77f429985c6a649e0bed6805a52759",
+      "uncompressed_sha256": "207eafe4316dba17e36aefe689330c639723afd0893f253be4163205deaa7aae"
+    },
+    "author-check-memory.jsonl.gz": {
+      "bytes": 35271,
+      "sha256": "97954c57b12d8d6de8606a57d93020d5b62a53ee4a7bf94b7a0f5823389db35d",
+      "uncompressed_sha256": "d1fc5986af502f1c20f97076cfad90873c2ed07b7b7babcb92eba6bd27f12ab2"
+    }
+  }
+}

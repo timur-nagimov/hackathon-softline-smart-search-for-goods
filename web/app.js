@@ -6,6 +6,19 @@
   let searchSerial = 0, suggestSerial = 0, searchController, suggestController, timer;
   let choices = [], active = -1;
   let composing = false, committedInput = null;
+  const queryLimit = 1000, queryNotice = $('query-notice');
+  const validationMessage = 'Не удалось обработать запрос. Используйте не более 1000 символов и удалите управляющие символы.';
+  function limitQuery() {
+    const characters = Array.from(input.value);
+    if (characters.length <= queryLimit) return;
+    input.value = characters.slice(0, queryLimit).join('');
+    queryNotice.textContent = 'Запрос сокращён до 1000 символов';
+  }
+  function responseError(response) {
+    const error = new Error(response.status === 422 ? validationMessage : `HTTP ${response.status}`);
+    error.status = response.status;
+    return error;
+  }
   const el = (tag, text, cls) => {
     const node = document.createElement(tag);
     if (text !== undefined) node.textContent = text;
@@ -116,13 +129,14 @@
   }
   async function suggest() {
     if (composing) return;
+    limitQuery();
     const q = input.value.trim(), serial = ++suggestSerial;
     suggestController?.abort();
     if (!q) { closeSuggestions(); return; }
     suggestController = new AbortController();
     try {
       const response = await fetch(`/suggest?${new URLSearchParams({q})}`, {signal: suggestController.signal});
-      if (!response.ok) throw new Error();
+      if (!response.ok) throw responseError(response);
       const data = await response.json();
       if (composing || serial !== suggestSerial || q !== input.value.trim()) return;
       closeSuggestions(); suggestions.replaceChildren();
@@ -149,7 +163,10 @@
       input.setAttribute('aria-expanded', String(choices.length > 0));
     } catch (error) {
       if (error.name !== 'AbortError' && serial === suggestSerial) {
-        closeSuggestions(); status.textContent = 'Подсказки недоступны. Введите запрос и нажмите «Найти».';
+        closeSuggestions();
+        status.className = error.status === 422 ? 'error' : '';
+        status.textContent = error.status === 422 ? validationMessage
+          : 'Подсказки недоступны. Введите запрос и нажмите «Найти».';
       }
     }
   }
@@ -331,6 +348,7 @@
   const mechanismLabels = {normalization: 'нормализация', alias: 'алиас', slang: 'жаргон', former_name: 'бывшее название', layout: 'раскладка', translit: 'транслитерация', morphology: 'морфология', typo: 'опечатка', exact: 'точное совпадение'};
   async function runSearch() {
     if (composing) return;
+    limitQuery();
     cancelSuggestions();
     const serial = ++searchSerial, q = input.value.trim();
     searchController?.abort();
@@ -341,7 +359,7 @@
     status.textContent = `Ищем «${q}»…`; searchController = new AbortController();
     try {
       const response = await fetch(`/search?${new URLSearchParams({q, mode})}`, {signal: searchController.signal});
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      if (!response.ok) throw responseError(response);
       const data = await response.json();
       if (serial !== searchSerial) return;
       const baseline = data.baseline;
@@ -370,7 +388,9 @@
       }
     } catch (error) {
       if (serial !== searchSerial || error.name === 'AbortError') return;
-      status.className = 'error'; status.textContent = `Не удалось выполнить поиск (${error.message}). Попробуйте ещё раз.`;
+      status.className = 'error';
+      status.textContent = error.status === 422 ? validationMessage
+        : `Не удалось выполнить поиск (${error.message}). Попробуйте ещё раз.`;
     }
   }
   function queryEdited() {
@@ -380,9 +400,26 @@
     status.textContent = input.value.trim() ? 'Нажмите «Найти» или выберите подсказку.' : 'Введите запрос для поиска.';
   }
   function scheduleSuggestions() {
+    queryNotice.textContent = '';
+    limitQuery();
     queryEdited();
     if (input.value.trim()) timer = setTimeout(suggest, 180);
   }
+  input.addEventListener('paste', event => {
+    const text = event.clipboardData?.getData('text/plain');
+    if (text === undefined || composing) return;
+    const start = input.selectionStart ?? input.value.length;
+    const end = input.selectionEnd ?? start;
+    const value = input.value.slice(0, start) + text + input.value.slice(end);
+    if (Array.from(value).length <= queryLimit) return;
+    // Native maxlength truncates paste before input fires; announce that change here.
+    event.preventDefault();
+    input.value = value;
+    committedInput = null;
+    scheduleSuggestions();
+    const caret = Math.min(start + text.length, input.value.length);
+    input.setSelectionRange(caret, caret);
+  });
   input.addEventListener('compositionstart', () => {
     composing = true; committedInput = null;
     queryEdited();

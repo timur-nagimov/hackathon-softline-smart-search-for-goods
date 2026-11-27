@@ -30,3 +30,16 @@ bash scripts/check.sh
 The walk derives from the previous audit's committed driver, with new freeform
 inputs, synthetic context HTTP cases and business-report route probes. `prepare.py`
 records the derivation; do not rerun it over the extended driver.
+
+The first full browser attempt completed all 97 search flows and 121 screenshots,
+then timed out trying to screenshot a raw JSON API response containing every
+sibling SKU. This is a QA-harness failure, not the shop UI. Its log and projected
+observations are retained as `walk-full-first-attempt.log` and
+`full-first-attempt-observations.json`; the child was reaped and its port refused.
+The final walk removes that unnecessary raw-JSON navigation. Context and audience
+evidence retains selected-SKU/profile fields and omits unrelated sibling variants.
+The completed rerun replaces the first attempt's numbered full screenshots;
+the first attempt's screenshot hashes are historical and not a second manifest
+for the final files.
+
+The independent [buyer eligibility finding](audience-finding.md) is the new defect.

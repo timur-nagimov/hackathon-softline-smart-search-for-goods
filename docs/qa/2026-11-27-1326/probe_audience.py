@@ -17,6 +17,48 @@ for query in (
 ):
     with urlopen(base + "/search?" + urlencode({"q": query}), timeout=120) as response:
         body = json.load(response)
-    report.append({"query": query, "response": body})
+    cards = []
+    for card in body["results"][:4]:
+        selected = next(v for v in card["variants"] if v["sku"] == card["selected_sku"])
+        cards.append(
+            {
+                key: card[key]
+                for key in (
+                    "product_key",
+                    "name",
+                    "section",
+                    "relevant",
+                    "explanation",
+                    "selected_sku",
+                    "constraint_status",
+                    "url",
+                    "price",
+                )
+            }
+            | {
+                "selected_variant": {
+                    key: selected[key]
+                    for key in (
+                        "sku",
+                        "name",
+                        "params",
+                        "description",
+                        "price",
+                        "available",
+                        "url",
+                    )
+                }
+            }
+        )
+    report.append(
+        {
+            "query": query,
+            "response": {
+                "understanding": body["understanding"],
+                "results": cards,
+                "projection": "Top four cards and their selected SKU; sibling variants omitted.",
+            },
+        }
+    )
     print(query, [row["name"] for row in body["results"][:4]], flush=True)
 (HERE / "audience-probes.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")

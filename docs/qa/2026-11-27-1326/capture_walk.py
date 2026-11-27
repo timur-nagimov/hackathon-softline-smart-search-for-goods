@@ -134,6 +134,33 @@ OWN = [
 PREFIXES = ["аст", "фыек", "каспер", "криптоп", "мдае", "серв", "а", "zzzzqq", "Ф", "1", "ms"]
 
 
+def context_projection(body):
+    result = {
+        key: body[key] for key in ("query", "understanding", "context", "detail") if key in body
+    }
+    if "results" in body:
+        result["results"] = [
+            {
+                key: card[key]
+                for key in (
+                    "product_key",
+                    "name",
+                    "selected_sku",
+                    "section",
+                    "relevant",
+                    "constraint_status",
+                    "context_status",
+                    "context_explanation",
+                    "context_evidence",
+                )
+                if key in card
+            }
+            for card in body["results"]
+        ]
+    result["projection"] = "Profile evidence retained; sibling variants and pictures omitted."
+    return result
+
+
 def main():
     prefix = sys.argv[1]
     with socket.socket() as reservation:
@@ -432,9 +459,11 @@ def main():
             page.locator("#query").fill("анти")
             page.wait_for_selector("#suggestions [role=option]")
             capture("category-home-antivirus-suggestion")
-            home = page.locator("#suggestions [role=option]").filter(
-                has_text="Антивирусы для дома"
-            ).first
+            home = (
+                page.locator("#suggestions [role=option]")
+                .filter(has_text="Антивирусы для дома")
+                .first
+            )
             with page.expect_response(
                 lambda response: urlsplit(response.url).path == "/search"
             ) as pending:
@@ -489,12 +518,14 @@ def main():
                 if context is not None:
                     params["context"] = context
                 response = page.request.get(base + "/search", params=params)
-                report["context_api"].append({
-                    "params": params, "status": response.status, "body": response.json(),
-                })
-            page.goto(base + "/search?q=" + quote("антивирус")
-                      + "&context=linuxprocurement")
-            capture("context-api-linux")
+                report["context_api"].append(
+                    {
+                        "params": params,
+                        "status": response.status,
+                        "body": context_projection(response.json()),
+                    }
+                )
+            capture("context-api-scope", note="Profiles are API-only; no selector is served.")
 
             edges = [
                 "/search",
